@@ -186,11 +186,15 @@
   var cup = C.SCRIPTS && C.SCRIPTS.swann;
   if (cup) C.SCRIPTS.swann = function* (sc, B, id) {
     if (!T.tester()) { yield* cup(sc, B, id); return; }
-    var a = yield sc.ask('The cup, or the cards? Save your game before adventuring in the cards.', ['THE CUP (5 SP)', 'READ THE CARDS', 'LEAVE'], 'attentive'); // (his line, 11-16 night: "have sylvias text say 'save you game before adventuring in the cards'")
+    // (11-28, Griz: "Give sylvia a 'I predict you'll want to return to this moment' save on talking to her, and be sure leave goes to that slot with the cards you worked":
+    // the game kept in her own slot as she is spoken to -- js/house.js H.saveSylvia -- and her table's LEAVE and the cards' XP go there; where nothing could be kept
+    // (a staged game, a full browser) her 11-16 line stands: "have sylvias text say 'save you game before adventuring in the cards'")
+    var HbS = D.house, keptS = HbS && HbS.saveSylvia ? HbS.saveSylvia(B) : false; S.kept = keptS;
+    var a = yield sc.ask(keptS ? 'I predict you\'ll want to return to this moment. The cup, or the cards?' : 'The cup, or the cards? Save your game before adventuring in the cards.', ['THE CUP (5 SP)', 'READ THE CARDS', 'LEAVE'], 'attentive');
     if (a === 0) { yield* cup(sc, B, id); return; }
     if (a !== 1) return;
     yield sc.say([T.LINES.booth, '{g}' + T.LINES.leave + '{/}'], 'work');
-    var Hb = D.house; if (T.setWalkFrom && Hb && Hb.playing && Hb.cur && !Hb.cur.staged && !Hb.cur.situation) T.setWalkFrom(Hb.slot); // (the walk's XP comes back to this game: js/tour.js T.walkFrom, 11-16 night)
+    var Hb = D.house; if (T.setWalkFrom && Hb && Hb.playing && Hb.cur && !Hb.cur.staged && !Hb.cur.situation) T.setWalkFrom(keptS || Hb.slot); // (her own slot, the moment kept above, 11-28; else the slot he plays as before) (the walk's XP comes back to this game: js/tour.js T.walkFrom, 11-16 night)
     sc.next = function* () { var tb = S.open({ from: 'booth' }); while (!tb.done) yield 1; }; // (her table over the walk, once her counter is down: js/counter.js C.talk)
   };
 })();

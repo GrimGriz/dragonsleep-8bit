@@ -1523,6 +1523,47 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preEW);
     return;
   }
+  // SYLVIA'S MOMENT, 11-28 (mode=sylvia1128; deep16/js/house.js H.saveSylvia, deep16/js/swann.js her booth and her table's LEAVE, deep16/js/main.js ?resume=sylvia -- Griz:
+  // "'leave' being tied to slot 1 seems problematic. Give sylvia a 'I predict you'll want to return to this moment' save on talking to her, and be sure leave goes to that
+  // slot with the cards you worked"): 1 the game kept in her own slot, his three untouched, the slot he plays still his; 2 a staged game keeps nothing; 3 her table's
+  // LEAVE goes to ?resume=sylvia; 4 a card's XP is written into her slot and not his; 5 her booth's line
+  if (get('mode', '') === 'sylvia1128') {
+    var repSy = { checks: [], errors: [] }, memSy = {}, stGSy = D.store.get, stSSy = D.store.set, TSy = window.DS.TOUR, HSy = D.house, lsSy = null, navSy = TSy && TSy.nav, dlSy = TSy && TSy.navDelay;
+    var wasSy = { cur: HSy.cur, slot: HSy.slot, playing: HSy.playing };
+    function okSy(what, v) { repSy.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memSy[k] ? JSON.parse(memSy[k]) : null; }; D.store.set = function (k, v) { memSy[k] = JSON.stringify(v); return true; };
+    try { lsSy = window.localStorage.getItem('dsl-eyeswalk:v1'); window.localStorage.removeItem('dsl-eyeswalk:v1'); } catch (eL) { /* (no store) */ }
+    try {
+      var oldSy = HSy.fresh(); oldSy.silver = 111; oldSy.saved = 5; memSy[HSy.key(1)] = JSON.stringify(oldSy); var slot1Sy = memSy[HSy.key(1)];
+      var curSy = HSy.fresh(); curSy.silver = 222; curSy.staged = false; curSy.party.forEach(function (h) { h.xp = 1000; h.hp = h.hp || 10; });
+      HSy.cur = curSy; HSy.slot = 1; HSy.playing = true;
+      var k1 = HSy.saveSylvia(null), sy1 = memSy[HSy.key('sylvia')] ? JSON.parse(memSy[HSy.key('sylvia')]) : null;
+      okSy('1 her own slot: saveSylvia -> ' + k1 + ', deep16.game.sylvia silver ' + (sy1 && sy1.silver) + ' (want 222, the game as played), sylFrom ' + (sy1 && sy1.sylFrom) + '; slot 1 as it was ' + (memSy[HSy.key(1)] === slot1Sy) + ', slots 2 and 3 empty ' + (!memSy[HSy.key(2)] && !memSy[HSy.key(3)]) + ', the slot he plays ' + HSy.slot,
+        k1 === 'sylvia' && !!sy1 && sy1.silver === 222 && sy1.sylFrom === 1 && memSy[HSy.key(1)] === slot1Sy && !memSy[HSy.key(2)] && !memSy[HSy.key(3)] && HSy.slot === 1 && !!HSy.read('sylvia'));
+      var tr1 = (HSy.cur.trail || []).slice(-1)[0];
+      okSy('1b the trail says so: ' + JSON.stringify(tr1 && [tr1.k, tr1.s]), !!tr1 && tr1.k === 'save' && /Sylvia/.test(tr1.s));
+      HSy.cur.staged = true; var before2 = memSy[HSy.key('sylvia')], k2 = HSy.saveSylvia(null); HSy.cur.staged = false;
+      okSy('2 a staged game keeps nothing: ' + k2 + ', her slot as it was ' + (memSy[HSy.key('sylvia')] === before2), k2 === false && memSy[HSy.key('sylvia')] === before2);
+      TSy.setWalkFrom(k1); var went3 = null; TSy.navDelay = 0; TSy.nav = function (h) { went3 = h; };
+      var tb3 = new D.swann.Table({}); tb3.press({ go: 'leave' });
+      okSy('3 her table\'s LEAVE: to ' + went3 + ' (want deep16/?resume=sylvia), walkFrom ' + TSy.walkFrom(), /deep16\/\?resume=sylvia$/.test(String(went3 || '')) && TSy.walkFrom() === 'sylvia');
+      // (a card's pay as js/eyeswalk.js EW.tick writes it: the slot T.walkFrom names, read, banked, set)
+      var sl4 = TSy.walkFrom(), rec4 = HSy.read(sl4), bk4 = HSy.bank(50 * rec4.party.length, rec4.party); D.store.set(HSy.key(sl4), rec4);
+      var sy4 = JSON.parse(memSy[HSy.key('sylvia')]);
+      okSy('4 a card\'s XP: her slot ' + sy4.party.map(function (h) { return h.xp; }).join(',') + ' (want 1050 each, ' + bk4.each + ' banked), slot 1 as it was ' + (memSy[HSy.key(1)] === slot1Sy),
+        sy4.party.every(function (h) { return h.xp === 1050; }) && memSy[HSy.key(1)] === slot1Sy);
+      var srcSy = String(D.counter && D.counter.SCRIPTS && D.counter.SCRIPTS.swann);
+      okSy('5 her booth: the line "I predict you\'ll want to return to this moment" and the save on talking, in her script', /I predict you\\?'ll want to return to this moment/.test(srcSy) && /saveSylvia/.test(srcSy));
+    } catch (eSy) { repSy.errors.push(String(eSy && eSy.stack || eSy).slice(0, 900)); }
+    try { if (TSy) { TSy.nav = navSy; TSy.navDelay = dlSy; } } catch (eU) { /* (no bar) */ }
+    HSy.cur = wasSy.cur; HSy.slot = wasSy.slot; HSy.playing = wasSy.playing;
+    try { if (lsSy == null) window.localStorage.removeItem('dsl-eyeswalk:v1'); else window.localStorage.setItem('dsl-eyeswalk:v1', lsSy); } catch (eL) { /* (no store) */ }
+    D.store.get = stGSy; D.store.set = stSSy;
+    if (errs.length) repSy.errors = repSy.errors.concat(errs.slice(0, 5));
+    var preSy = document.createElement('pre'); preSy.id = 'out'; preSy.textContent = 'BENCH16 ' + JSON.stringify(repSy);
+    document.body.appendChild(preSy);
+    return;
+  }
   if (get('mode', '') === 'book1116') {
     var repB = { checks: [], errors: [] }, memB = {}, stGB = D.store.get, stSB = D.store.set, HB = D.house, IB = D.input, BKB = D.book, dtB = D.text, dsTB = window.DS.text;
     function okB(what, v) { repB.checks.push((v ? 'ok   ' : 'FAIL ') + what); }

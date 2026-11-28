@@ -700,6 +700,18 @@
     H.trail('save', 'slot ' + n); H.slot = n; H.cur.saved = Date.now(); H.cur.v = H.V;
     return D.store.set(H.key(n), H.cur);
   };
+  // SYLVIA'S MOMENT (11-28, Griz: "'leave' being tied to slot 1 seems problematic. Give sylvia a 'I predict you'll want to return to this moment' save on talking to her,
+  // and be sure leave goes to that slot with the cards you worked" -- his LEAVE had taken up slot 1 as last saved, a day old, and dropped what he had played since): the game
+  // as it stands at her booth, kept in a slot of her own (deep16.game.sylvia) and none of his three; her table's LEAVE takes it up (deep16/?resume=sylvia, js/main.js) and
+  // the cards' XP is written into it (js/eyeswalk.js). `sylFrom` is the slot he was playing, so the game taken up again knows its own. Returns the slot's name, or false
+  H.SYL = 'sylvia';
+  H.saveSylvia = function (B) {
+    if (!H.playing || !H.cur || H.cur.situation || H.cur.staged) return false;
+    try { if (B && B.roam) { H.fromFloor(B); H.cur.at = H.atOf(B); } } catch (e) { return false; }
+    H.trail('save', 'Sylvia\'s moment');
+    var rec = JSON.parse(JSON.stringify(H.cur)); rec.saved = Date.now(); rec.v = H.V; rec.sylFrom = H.slot || 0;
+    return D.store.set(H.key(H.SYL), rec) ? H.SYL : false;
+  };
   H.where = function (rec) {
     var W = D.world, M = W.M(), at = rec.at || {}, s = at.town && H.siteOf(at.town);
     if (s) return s.name;
