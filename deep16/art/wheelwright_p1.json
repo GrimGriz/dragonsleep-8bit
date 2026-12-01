@@ -1,37 +1,44 @@
 {
  "image": "art/wheelwright_p1.png",
- "fw": 96,
- "fh": 96,
- "ax": 48,
- "ay": 84,
- "top": 57,
+ "fw": 36,
+ "fh": 64,
+ "ax": 18,
+ "ay": 61,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
+   "fw": 36,
+   "fh": 64,
+   "ax": 18,
+   "ay": 61,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
-   "y": 768,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 512,
+   "fw": 38,
+   "fh": 64,
+   "ax": 19,
+   "ay": 61,
    "frames": 8,
    "fps": 10
   },
   "attack": {
-   "y": 1536,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 1024,
+   "fw": 56,
+   "fh": 64,
+   "ax": 28,
+   "ay": 61,
    "frames": 8,
-   "fps": 12
+   "fps": 12,
+   "release": 3
   }
- }
+ },
+ "name": "Wheelwright",
+ "hold": [
+  "walk: S and N foreshorten the leg transfer, N's two lift-to-pass transitions are shallow, and SE and E have close extensions across 4-5 and 8-1 (the art desk's own notes)",
+  "attack: printed 4 (zero-based 3) is the proposed visual hit, the release; S and N foreshorten the blade path -- check contact timing in engine playback before changing gameplay timing"
+ ],
+ "source": "drawn by the art desk (WHEELWRIGHT-P1, 11-28: the Wheelwright on realistic proportions -- the ART-122 generic man's face, the teal tunic, work belt, long gloves, apron and short steel blade), cut by tools/wheelwright-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by the Wheelwright and the Night Crew"
 }
