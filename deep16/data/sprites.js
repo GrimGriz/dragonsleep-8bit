@@ -5216,7 +5216,7 @@
 "source": "drawn by the art desk (ART-159, 11-24: art-wanted section 95, the Dominion's dragger with the pike in gladiator harness in five views, the thrust and the Pike Rank over the mannequin's human guides), cut by tools/dragger-sheet.py over tools/vivian-sheet.py; SW W NW mirrored -- rows added by tools/pike-wall-sheet.py (keepback, shove, net, hook), drawn by the art desk (ART-166, ART-168, 11-25)"
 },
 "drider_p1": {
-"image": "art/drider_p1.png?v=a0acd18d15",
+"image": "art/drider_p1.png?v=78120d3dbd",
 "fw": 126,
 "fh": 144,
 "ax": 63,
@@ -5229,7 +5229,7 @@
 "fh": 144,
 "ax": 63,
 "ay": 116,
-"frames": 8,
+"frames": 4,
 "fps": 6
 },
 "walk": {
@@ -5247,10 +5247,59 @@
 "fh": 144,
 "ax": 63,
 "ay": 116,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"longsword": {
+"y": 3456,
+"fw": 126,
+"fh": 144,
+"ax": 63,
+"ay": 116,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"bite": {
+"y": 4608,
+"fw": 126,
+"fh": 144,
+"ax": 63,
+"ay": 116,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"longbow": {
+"y": 5760,
+"fw": 126,
+"fh": 144,
+"ax": 63,
+"ay": 116,
 "frames": 8,
-"fps": 12
+"fps": 12,
+"release": 4
+},
+"cast": {
+"y": 6912,
+"fw": 126,
+"fh": 144,
+"ax": 63,
+"ay": 116,
+"frames": 8,
+"fps": 10,
+"release": 4
 }
-}
+},
+"name": "Drider",
+"hold": [
+"walk: the far-side overlaps in E and rear NE make a per-leg trace uncertain, SE keeps a far toe merging in parts of the cycle; S changes the leading front foot at 1 and 5 (the art desk's notes)",
+"registration: every frame's lowest toe on one line (row 130 of the 144 cell, the anchor 116 as installed); the installed sheet let that line move with the facing by 7 to 22 rows",
+"longbow: the S upper bow tip (frames 2-5) and the N longsword tip (frame 3) sit close to the source window edges (the art desk's note); longbow release printed 5 (zero-based 4)",
+"the `attack` row is the Longsword page cut a second time, the engine's fallback; Faerie Fire plays `attack` until wiring points it at `cast`, the bloom on printed 5 (zero-based 4)"
+],
+"source": "drawn by the art desk (DRIDER-P1, 11-28: the Drider, drow upper body and graphite-chitin spider body -- idle, walk, longsword, bite, longbow, Faerie Fire), cut by tools/drider-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "drillmaster_p1": {
 "image": "art/drillmaster_p1.png?v=519597a5ed",

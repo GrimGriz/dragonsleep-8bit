@@ -217,6 +217,9 @@ def cut(look):
     for pg in [p for p in scale if scale[p] is None]:   # (a page of one re-drawn frame -- vivian_p2's SE-CONTACT-SOURCE, attack 4: its batch's page of the same view)
         v = [c[0] for c, p in pageof.items() if p == pg][0]
         scale[pg] = [scale[p] for c, p in pageof.items() if p[0] == pg[0] and c[0] == v and scale.get(p)][0]
+    for pg, k in (L.get('absscale') or {}).items():   # (`absscale`: the art desk's own scale for each page, {(batch, file): k} -- drider_p1, 12-01: a spider's height is no body height, each page is
+        if pg in scale:                               #  drawn at its own size and the desk gave each its preview scale; wins over every rule above)
+            scale[pg] = k
     cells = {}
     RS = None
     if L.get('reskin'):   # (`reskin`: an orc's or half-orc's drawn skin turned to the palette's orc ramp before the snap -- tools/portrait-sheet.py reskin(), the
