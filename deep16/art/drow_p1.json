@@ -1,28 +1,45 @@
 {
  "image": "art/drow_p1.png",
- "fw": 96,
- "fh": 96,
- "ax": 48,
- "ay": 84,
- "top": 65,
+ "fw": 36,
+ "fh": 64,
+ "ax": 18,
+ "ay": 61,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
+   "fw": 36,
+   "fh": 64,
+   "ax": 18,
+   "ay": 61,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
-   "y": 768,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 512,
+   "fw": 46,
+   "fh": 64,
+   "ax": 23,
+   "ay": 61,
    "frames": 8,
    "fps": 10
+  },
+  "shortsword": {
+   "y": 1024,
+   "fw": 54,
+   "fh": 64,
+   "ax": 27,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
   }
- }
+ },
+ "name": "Drow",
+ "hold": [
+  "walk: SE and rear NE are assembled from separately illustrated half-strides, frames 1 and 5 with opposing lead legs; the SE 8-1 step opens a wider stance and N's 8-1 foot change is abrupt in the foreshortened view (the art desk's own notes)",
+  "shortsword: guard, chamber, drive, contact (printed 4, zero-based 3), withdraw, return; S is foreshortened toward the camera, N and rear NE are raised screen projections of the thrust",
+  "the SE and rear NE walk cloak has brighter highlights than the idle's (the art desk's own note)"
+ ],
+ "source": "drawn by the art desk (DROW-P1, 11-28: the Drow, graphite skin, plum hood and cloak, steel mail, shortsword -- idle, walk, shortsword), cut by tools/drow-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 }
