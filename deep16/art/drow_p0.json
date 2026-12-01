@@ -1,55 +1,75 @@
 {
  "image": "art/drow_p0.png",
- "fw": 64,
+ "fw": 38,
  "fh": 64,
- "ax": 32,
+ "ax": 19,
  "ay": 61,
- "top": 49,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 64,
+   "fw": 38,
    "fh": 64,
-   "ax": 32,
+   "ax": 19,
    "ay": 61,
-   "frames": 2,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
    "y": 512,
-   "fw": 64,
+   "fw": 40,
    "fh": 64,
-   "ax": 32,
+   "ax": 20,
    "ay": 61,
-   "frames": 9,
+   "frames": 8,
    "fps": 10
   },
   "attack": {
    "y": 1024,
-   "fw": 64,
+   "fw": 48,
    "fh": 64,
-   "ax": 32,
+   "ax": 24,
    "ay": 61,
    "frames": 8,
-   "fps": 12
+   "fps": 12,
+   "release": 3
   },
   "hurt": {
    "y": 1536,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 4,
+   "fps": 10
+  },
+  "cast": {
+   "y": 2048,
+   "fw": 44,
+   "fh": 64,
+   "ax": 22,
+   "ay": 61,
+   "frames": 7,
+   "fps": 10,
+   "release": 5
+  },
+  "shortsword": {
+   "y": 2560,
    "fw": 64,
    "fh": 64,
    "ax": 32,
    "ay": 61,
    "frames": 6,
-   "fps": 10
-  },
-  "cast": {
-   "y": 2048,
-   "fw": 64,
-   "fh": 64,
-   "ax": 32,
-   "ay": 61,
-   "frames": 7,
-   "fps": 10
+   "fps": 12,
+   "release": 3
   }
- }
+ },
+ "name": "Drow Captain",
+ "hold": [
+  "walk: frames 1 and 5 alternate the lead leg; N's foot crossing is foreshortened, S has a restrained passing motion (the art desk's own notes); N Walk was reordered 1 2 3 7 4 8 6 5 by the art desk",
+  "attack: the hand-crossbow shot, the bolt leaves on printed 4 (zero-based 3); shortsword: the thrust, contact printed 4 (zero-based 3) -- the engine looks up `shortsword` by attack name",
+  "hurt: four drawings, fully down on printed 4; the East hurt page was drawn on a wider cell (80 x 64): check its clearance",
+  "cast: 7 empty-handed frames, the peak on printed 6 (zero-based 5): Darkness and Faerie Fire effects stay in the engine, nothing plays a cue there yet"
+ ],
+ "source": "drawn by the art desk (DROW-P0, 11-28: the Drow Captain, charcoal skin, +2 studded leather, plum hood, hand crossbow and shortsword -- idle, walk, crossbow shot, hurt, cast, shortsword), cut by tools/drow-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 }

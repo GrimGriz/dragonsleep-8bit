@@ -5367,87 +5367,124 @@
 "source": "drawn by the art desk (DRILL-SERGEANT-TOWN-SOURCES, 11-18: art-wanted section 66, the drill-sergeant's town figure in five views, on its approved South Idle), cut by tools/trooper-town-sheet.py over tools/vivian-sheet.py at the trooper's 38; SW W NW mirrored"
 },
 "drow_p0": {
-"image": "art/drow_p0.png?v=f44c92b74c",
-"fw": 64,
+"image": "art/drow_p0.png?v=f04795091f",
+"fw": 38,
 "fh": 64,
-"ax": 32,
+"ax": 19,
 "ay": 61,
-"top": 49,
+"top": 48,
 "anims": {
 "idle": {
 "y": 0,
-"fw": 64,
+"fw": 38,
 "fh": 64,
-"ax": 32,
+"ax": 19,
 "ay": 61,
-"frames": 2,
+"frames": 4,
 "fps": 6
 },
 "walk": {
 "y": 512,
-"fw": 64,
+"fw": 40,
 "fh": 64,
-"ax": 32,
+"ax": 20,
 "ay": 61,
-"frames": 9,
+"frames": 8,
 "fps": 10
 },
 "attack": {
 "y": 1024,
-"fw": 64,
+"fw": 48,
 "fh": 64,
-"ax": 32,
+"ax": 24,
 "ay": 61,
 "frames": 8,
-"fps": 12
+"fps": 12,
+"release": 3
 },
 "hurt": {
 "y": 1536,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 61,
+"frames": 4,
+"fps": 10
+},
+"cast": {
+"y": 2048,
+"fw": 44,
+"fh": 64,
+"ax": 22,
+"ay": 61,
+"frames": 7,
+"fps": 10,
+"release": 5
+},
+"shortsword": {
+"y": 2560,
 "fw": 64,
 "fh": 64,
 "ax": 32,
 "ay": 61,
 "frames": 6,
-"fps": 10
+"fps": 12,
+"release": 3
+}
 },
-"cast": {
-"y": 2048,
-"fw": 64,
-"fh": 64,
-"ax": 32,
-"ay": 61,
-"frames": 7,
-"fps": 10
-}
-}
+"name": "Drow Captain",
+"hold": [
+"walk: frames 1 and 5 alternate the lead leg; N's foot crossing is foreshortened, S has a restrained passing motion (the art desk's own notes); N Walk was reordered 1 2 3 7 4 8 6 5 by the art desk",
+"attack: the hand-crossbow shot, the bolt leaves on printed 4 (zero-based 3); shortsword: the thrust, contact printed 4 (zero-based 3) -- the engine looks up `shortsword` by attack name",
+"hurt: four drawings, fully down on printed 4; the East hurt page was drawn on a wider cell (80 x 64): check its clearance",
+"cast: 7 empty-handed frames, the peak on printed 6 (zero-based 5): Darkness and Faerie Fire effects stay in the engine, nothing plays a cue there yet"
+],
+"source": "drawn by the art desk (DROW-P0, 11-28: the Drow Captain, charcoal skin, +2 studded leather, plum hood, hand crossbow and shortsword -- idle, walk, crossbow shot, hurt, cast, shortsword), cut by tools/drow-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "drow_p1": {
-"image": "art/drow_p1.png?v=3cf7e425dd",
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
-"top": 65,
+"image": "art/drow_p1.png?v=aaece3834a",
+"fw": 36,
+"fh": 64,
+"ax": 18,
+"ay": 61,
+"top": 48,
 "anims": {
 "idle": {
 "y": 0,
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
-"frames": 8,
+"fw": 36,
+"fh": 64,
+"ax": 18,
+"ay": 61,
+"frames": 4,
 "fps": 6
 },
 "walk": {
-"y": 768,
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
+"y": 512,
+"fw": 46,
+"fh": 64,
+"ax": 23,
+"ay": 61,
 "frames": 8,
 "fps": 10
+},
+"shortsword": {
+"y": 1024,
+"fw": 54,
+"fh": 64,
+"ax": 27,
+"ay": 61,
+"frames": 6,
+"fps": 12,
+"release": 3
 }
-}
+},
+"name": "Drow",
+"hold": [
+"walk: SE and rear NE are assembled from separately illustrated half-strides, frames 1 and 5 with opposing lead legs; the SE 8-1 step opens a wider stance and N's 8-1 foot change is abrupt in the foreshortened view (the art desk's own notes)",
+"shortsword: guard, chamber, drive, contact (printed 4, zero-based 3), withdraw, return; S is foreshortened toward the camera, N and rear NE are raised screen projections of the thrust",
+"the SE and rear NE walk cloak has brighter highlights than the idle's (the art desk's own note)"
+],
+"source": "drawn by the art desk (DROW-P1, 11-28: the Drow, graphite skin, plum hood and cloak, steel mail, shortsword -- idle, walk, shortsword), cut by tools/drow-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "duergar_p0": {
 "image": "art/duergar_p0.png?v=5782a00c23",
