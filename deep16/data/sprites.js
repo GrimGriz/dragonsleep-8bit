@@ -2401,41 +2401,49 @@
 "source": "drawn by the art desk (ART-145-COMBAT, 11-20: art-wanted section 88, Brann with a battleaxe in both hands in five views, the Attack the jumping chop over the mannequin's guide), cut by tools/silversands-fight-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "brawler_p1": {
-"image": "art/brawler_p1.png?v=5a6442484f",
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
-"top": 57,
+"image": "art/brawler_p1.png?v=e8d5587e75",
+"fw": 28,
+"fh": 64,
+"ax": 14,
+"ay": 61,
+"top": 48,
 "anims": {
 "idle": {
 "y": 0,
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
-"frames": 8,
+"fw": 28,
+"fh": 64,
+"ax": 14,
+"ay": 61,
+"frames": 4,
 "fps": 6
 },
 "walk": {
-"y": 768,
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
+"y": 512,
+"fw": 42,
+"fh": 64,
+"ax": 21,
+"ay": 61,
 "frames": 8,
 "fps": 10
 },
 "attack": {
-"y": 1536,
-"fw": 96,
-"fh": 96,
-"ax": 48,
-"ay": 84,
+"y": 1024,
+"fw": 48,
+"fh": 64,
+"ax": 24,
+"ay": 61,
 "frames": 8,
-"fps": 12
+"fps": 12,
+"release": 4
 }
-}
+},
+"name": "Bar Brawler",
+"hold": [
+"walk: N's passing positions are foreshortened, rear NE has a more noticeable shoulder turn at the half-stride joins; check the joins and planted-foot registration in engine (the art desk's own notes)",
+"NE walk: the order is the revised one (Griz's pick, original poses 4 1 7 5 / 8 6 2 3 -- printed numbers on the page stay the originals); NW mirrors it",
+"attack: printed 5 (zero-based 4) is the proposed visual contact, the release; compare 4 and 5 in engine playback before changing gameplay timing (S and N foreshorten the punch)"
+],
+"source": "drawn by the art desk (BRAWLER-P1, 11-28, with its NE Walk revision: the Bar Brawler on realistic proportions -- the ART-122 generic man, bald and shirtless, beard, brow nick, chest scars, combat bracers, empty hands), cut by tools/brawler-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by the Bar Brawler"
 },
 "brennan_p1": {
 "image": "art/brennan_p1.png?v=48002edbea",
