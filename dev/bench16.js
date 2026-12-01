@@ -20516,7 +20516,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var f6e = null; try { var x6 = new XMLHttpRequest(); x6.open('GET', '../deep16/replays/questwalk-five-seed3-1115.json', false); x6.send(); f6e = JSON.parse(x6.responseText); } catch (e6) { f6e = null; }
       var row6e = (window.DS.EYES || {})['eyes-markers-replay-live-1124'];
       okE4('D6 the replay: RP.DIRS ' + JSON.stringify(D.replay && D.replay.DIRS) + '; deep16/replays/questwalk-five-seed3-1115.json ' + (f6e ? 'v' + f6e.v + ' ' + f6e.mode + ' seed ' + f6e.seed + ' to day ' + f6e.to : 'NOT THERE') + '; the card\'s door ' + (row6e && row6e.url),
-        !!D.replay && D.replay.DIRS.indexOf('replays/') >= 0 && !!f6e && f6e.v === 1 && f6e.mode === 'questwalk1114' && !!row6e && /replay=questwalk-five-seed3-1115\b/.test(row6e.url));
+        !!D.replay && D.replay.DIRS.indexOf('replays/') >= 0 && !!f6e && f6e.v === 1 && f6e.mode === 'questwalk1114' && (!row6e || /replay=questwalk-five-seed3-1115\b/.test(row6e.url))); // (the row itself was SEEN and cut by the fold of 12-01: its door is checked while it stands)
       // D7: the supper's test floor with silver in the purse
       var mk7 = function (q) { var b = D.roam.make(q); D.scenes.length = 0; D.push(b); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return b; };
       var B7e = mk7('?roam=halfway&hour=18&day=5&at=24,17&silver=60&lvl=3'), sv7 = B7e.roam ? B7e.roam.silver : null, svC7 = D.counter.state(B7e).silver(), lv7 = ((B7e.roam && B7e.roam.members) || []).map(function (u) { return u.lvl; });
@@ -20633,8 +20633,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       B12.menu = null;
       // the fresh rows
       var ids12 = ['eyes-gridfix-claw-first-1124', 'eyes-gridfixes-four-1124', 'eyes-mirror-stirge-seep-1124', 'eyes-wagon-roadnorth-fight-1124', 'eyes-wagon-roadday-met-1124', 'eyes-wagon-mark-debug-1124', 'eyes-markers-replay-live-1124', 'eyes-supper-silver-1124', 'eyes-black-egg-slow-1124', 'eyes-runes-wheel-follow-1124', 'eyes-underfoot-staged-1124', 'eyes-effects-status-1124', 'eyes-portrait-tints-1124', 'eyes-options-cycle-1124', 'eyes-thrown-row-1124'];
-      var miss12 = ids12.filter(function (id) { return !(window.DS.EYES || {})[id]; });
-      okE4('the fresh rows in js/eyes.js: ' + (ids12.length - miss12.length) + ' of ' + ids12.length + (miss12.length ? ' (missing ' + miss12.join(', ') + ')' : ''), !miss12.length);
+      // (a row he has noted is SEEN and cut whatever the verdict -- the fold; nine of these went with his ear files of 11-28 to 12-01, and the check went RED on the
+      // fold. So: each row still standing has its obj and its door; a row gone is the fold's, not a fault)
+      var miss12 = ids12.filter(function (id) { return !(window.DS.EYES || {})[id]; }), bad12 = ids12.filter(function (id) { var r = (window.DS.EYES || {})[id]; return r && !(r.obj && r.url); });
+      okE4('the fresh rows in js/eyes.js: ' + (ids12.length - miss12.length) + ' of ' + ids12.length + ' still standing, each with its obj and door' + (miss12.length ? ' (seen and cut: ' + miss12.join(', ') + ')' : '') + (bad12.length ? ' (BAD: ' + bad12.join(', ') + ')' : ''), !bad12.length);
     } catch (e) { repE4.errors.push(String(e && e.stack || e)); }
     D.d = d0E4; D.music = mu0E4; D.store.get = stGE4; D.store.set = stSE4; if (D.battle) D.battle.menu = null;
     var preE4 = document.createElement('pre'); preE4.id = 'out'; preE4.textContent = 'BENCH16 ' + JSON.stringify(repE4);
