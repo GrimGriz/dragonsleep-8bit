@@ -2,6 +2,10 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-01
+
+- 2026-12-01 · `bc65b6e9` · the eyes · Sylvia's moment is a pop-up over her dialog, her line and a SAVE button: E or a click keeps the game in her own slot, X keeps nothing, and her question reads as it did; bench `sylvia1128` · *"As a pop-up with a save button on it rather than part of her first dialog though"*, *"like over the top of her dialog box"*
+
 ## 2026-11-28
 
 - 2026-11-28 · `eb49e177` · the eyes · Sylvia keeps the moment: talking to her saves the game as it stands in a slot of her own, and her table's LEAVE returns to it with the cards' XP, where it had reloaded slot 1 a day old; bench `sylvia1128` · *"Give sylvia a 'I predict you'll want to return to this moment' save on talking to her"*
