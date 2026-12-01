@@ -4,6 +4,49 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-01
 
+- 2026-12-01 · seen · the game show · `eyes-feast-show-1127` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"worked well enough for the stream"*
+- 2026-12-01 · seen · the game show · `eyes-feast-fight-1126` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · no note
+- 2026-12-01 · seen · the game show · `eyes-feast-retry-1126` (broken), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"retry the wave kicks me out of this (i had to back arrow) - and armor 'goes on at the rest' - so it requires the bed turn for them to use the items in the chest?"*
+- 2026-12-01 · seen · the Monster Party Game Show · `eyes-gameshow-four-1114` (no verdict), noted 2026-11-24 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"passed"*
+- 2026-12-01 · seen · the grid's rules · `eyes-wall-pivot-1126` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"see associated notes timestamp"*
+- 2026-12-01 · seen · the grid's rules · `eyes-sphere-ring-1125` (broken), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · *"didn't make second turn :)"*, then *"should open with wheel closed and move selected, and not pop the wheel open every time you click a square"*
+- 2026-12-01 · seen · the Pocket DM and the races · `eyes-fare-home-1125` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"playtested previously - asks worked but I think the gelatinous cube attacks the gibbering"*
+- 2026-12-01 · seen · the Pocket DM and the races · `eyes-pocket-slots-1125` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"i think so, what's 'read apart' mean?"*
+- 2026-12-01 · seen · the Pocket DM and the races · `eyes-pocketmade-down-1126` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"took fogcloud for lvl 1 up, charm for lvl 2  - charm was gone after level drop, fog cloud was still there"*
+- 2026-12-01 · seen · the Pocket DM and the races · `eyes-pocketcampsix-1126` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"didn't see party portraits - did after i typed that and opened the menu again"*
+- 2026-12-01 · seen · the Pocket DM and the races · `eyes-pocketswap-1126` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · no note
+- 2026-12-01 · seen · the Halfway Inn · `eyes-nell-1124` (unclear), noted 2026-11-29 in `situations-ear-file-2026-11-29-0214Z.json`; cut · *"let's talk about this one - the barn scene dialog does't match (i.e. she was chained by the ankle)"*
+- 2026-12-01 · seen · eyes on the screen · `eyes-supper-silver-1124` (broken), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · *"i didn't see the perception read on top she was counting heads, did the flag flip - is she allowed to say the girl does without making a check? She might have, but it ended up being midday when i talked and she said come back when gennet is by well"*, then *"i didn't see the perception read on top she was counting heads, did the flag flip - is she allowed to say the girl does without making a check? She might have, but it ended up being midday when i talked and she said come back when gennet is by well - dinner night makes morning noon?!"*
+- 2026-12-01 · seen · the Halfway Inn · `eyes-elsbeth-flip-1124` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · no note
+- 2026-12-01 · seen · eyes on the screen · `eyes-gridfix-claw-first-1124` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · no note
+- 2026-12-01 · seen · eyes on the screen · `eyes-gridfixes-four-1124` (broken), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · *"the last one something"*
+- 2026-12-01 · seen · the story build · `eyes-two-walls-1125` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-ambush-seen-1125` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · no note
+- 2026-12-01 · seen · the road and its rewards · `eyes-hooks-hold-1126` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2111Z.json`; cut · no note
+- 2026-12-01 · seen · the Halfway Inn · `eyes-yard-end-1124` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2120Z.json`; cut · no note
+- 2026-12-01 · seen · the Halfway Inn · `eyes-kat-doran-box-1124` (broken), noted 2026-11-29 in `situations-ear-file-2026-11-29-2120Z.json`; cut · *"Kat gets in front of doran between him and the horse, instead of on his left!!"*
+- 2026-12-01 · seen · the story build · `eyes-dmlady-fight-1125c` (broken), noted 2026-11-29 in `situations-ear-file-2026-11-29-2120Z.json`; cut · *"cast and prone both seem to have a cuff flare of crimson instead of patron color"*
+- 2026-12-01 · seen · the leveling · `eyes-ledger-plays-1125` (unclear), noted 2026-11-29 in `situations-ear-file-2026-11-29-2120Z.json`; cut · *"his page's Ledger? wut?"*
+- 2026-12-01 · seen · Silverton's hours and words · `eyes-wayout-1126` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2120Z.json`; cut · no note
+- 2026-12-01 · seen · Silverton's hours and words · `eyes-pete-hex-1126` (works), noted 2026-11-29 in `situations-ear-file-2026-11-29-2120Z.json`; cut · no note
+- 2026-12-01 · seen · the bestiary · `eyes-vivian-hire-1125` (works), noted 2026-11-30 in `situations-ear-file-2026-11-30-2346Z.json`; cut · no note
+- 2026-12-01 · seen · eyes on the screen · `eyes-mirror-stirge-seep-1124` (works), noted 2026-11-30 in `situations-ear-file-2026-11-30-2346Z.json`; cut · no note
+- 2026-12-01 · seen · eyes on the screen · `eyes-wagon-roadnorth-fight-1124` (unclear), noted 2026-11-30 in `situations-ear-file-2026-11-30-2346Z.json`; cut · *"that history line seems inaccurate - I saw a single child and the name Amara - old clunk interface not portrait"*
+- 2026-12-01 · seen · eyes on the screen · `eyes-wagon-roadday-met-1124` (unclear), noted 2026-11-30 in `situations-ear-file-2026-11-30-2346Z.json`; cut · *"technically works - clunky interface (not the portrait one) - fight is on a walled road with attack goblin sprites and a nonwagon)"*
+- 2026-12-01 · seen · eyes on the screen · `eyes-runes-wheel-follow-1124` (works), noted 2026-11-30 in `situations-ear-file-2026-11-30-2346Z.json`; cut · no note
+- 2026-12-01 · seen · eyes on the screen · `eyes-gennet-whichone-1124` (broken), noted 2026-11-30 in `situations-ear-file-2026-11-30-2346Z.json`; cut · *"couldn't give either of them a simples, what type heal did you want to test"*
+- 2026-12-01 · seen · eyes on the screen · `eyes-markers-replay-live-1124` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · eyes on the screen · `eyes-black-egg-slow-1124` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-wand-mainhand-1124` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-pike-brace-1124` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-wall-forming-1126` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-offhand-fifth-1124` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-ready-once-1124` (unclear), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · *"wizard doesn't have burning hands."*
+- 2026-12-01 · seen · the grid's rules · `eyes-feedthem-toggle-1125` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-firebolt-oil-1125` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the Pocket DM and the races · `eyes-troopers-card-1125` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · *"awful long line"*
+- 2026-12-01 · seen · the AI and the dark · `eyes-ambush-fight2-1125` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
+- 2026-12-01 · seen · the grid's rules · `eyes-hide-blindsight-1125` (works), noted 2026-12-01 in `situations-ear-file-2026-12-01-0720Z.json`; cut · no note
 - 2026-12-01 · `bc65b6e9` · the eyes · Sylvia's moment is a pop-up over her dialog, her line and a SAVE button: E or a click keeps the game in her own slot, X keeps nothing, and her question reads as it did; bench `sylvia1128` · *"As a pop-up with a save button on it rather than part of her first dialog though"*, *"like over the top of her dialog box"*
 
 ## 2026-11-28
