@@ -1,46 +1,83 @@
 {
  "image": "art/drillsergeant_p0.png",
- "fw": 64,
+ "fw": 48,
  "fh": 64,
- "ax": 32,
+ "ax": 24,
  "ay": 61,
- "top": 42,
+ "top": 40,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 64,
+   "fw": 48,
    "fh": 64,
-   "ax": 32,
+   "ax": 24,
    "ay": 61,
-   "frames": 2,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
    "y": 512,
-   "fw": 64,
+   "fw": 46,
    "fh": 64,
-   "ax": 32,
+   "ax": 23,
    "ay": 61,
-   "frames": 9,
+   "frames": 8,
    "fps": 10
   },
   "attack": {
    "y": 1024,
-   "fw": 192,
-   "fh": 192,
-   "ax": 96,
-   "ay": 125,
-   "frames": 6,
-   "fps": 12
-  },
-  "hurt": {
-   "y": 2560,
-   "fw": 64,
+   "fw": 62,
    "fh": 64,
-   "ax": 32,
+   "ax": 31,
    "ay": 61,
    "frames": 6,
+   "fps": 12,
+   "release": 3
+  },
+  "hurt": {
+   "y": 1536,
+   "fw": 62,
+   "fh": 64,
+   "ax": 31,
+   "ay": 61,
+   "frames": 4,
    "fps": 10
+  },
+  "double_slash": {
+   "y": 2048,
+   "fw": 54,
+   "fh": 64,
+   "ax": 27,
+   "ay": 61,
+   "frames": 8,
+   "fps": 12,
+   "release": 2,
+   "drawn": [
+    1,
+    7
+   ]
+  },
+  "shortsword_poke": {
+   "y": 2560,
+   "fw": 60,
+   "fh": 64,
+   "ax": 30,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3,
+   "drawn": [
+    1,
+    7
+   ]
   }
- }
+ },
+ "name": "Drill-sergeant",
+ "hold": [
+  "walk: S and N show different boots leading at 1 and 5; SE, E and rear NE have repeated or obscured lead-foot silhouettes at 1 and 5, the 8-1 join repetitive in SE and rear NE -- the art desk keeps these three walk pages provisional for gait review (its own notes)",
+  "attack: longsword slash 6, contact printed 4 (zero-based 3); hurt: 4 frames ending prone on index 3 (the legacy 6-frame row inferred prone at 4: set and verify the terminal pose when wiring)",
+  "double_slash (SE only): one action, two visual impacts by the right-hand longsword at printed 3 and 6 (indices 2 and 5); the release is set at index 2 -- wiring proposal only",
+  "shortsword_poke (SE only): the left-hand shortsword reaches on printed 4 (index 3); its first and last poses hold a slightly higher longsword guard than the idle"
+ ],
+ "source": "drawn by the art desk (DRILLSERGEANT-P0, 11-28: the Drill-sergeant, bronze-rimmed helmet, splint armour, red chevrons, longsword and shortsword -- idle, walk, slash, hurt-to-prone, and in SE the double slash and the shortsword poke), cut by tools/drillsergeant-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 }
