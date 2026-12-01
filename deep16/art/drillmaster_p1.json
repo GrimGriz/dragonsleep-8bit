@@ -1,0 +1,64 @@
+{
+ "image": "art/drillmaster_p1.png",
+ "fw": 42,
+ "fh": 64,
+ "ax": 21,
+ "ay": 61,
+ "top": 36,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 42,
+   "fh": 64,
+   "ax": 21,
+   "ay": 61,
+   "frames": 4,
+   "fps": 6
+  },
+  "walk": {
+   "y": 512,
+   "fw": 40,
+   "fh": 64,
+   "ax": 20,
+   "ay": 61,
+   "frames": 8,
+   "fps": 10
+  },
+  "attack": {
+   "y": 1024,
+   "fw": 60,
+   "fh": 64,
+   "ax": 30,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
+  },
+  "hurt": {
+   "y": 1536,
+   "fw": 42,
+   "fh": 64,
+   "ax": 21,
+   "ay": 61,
+   "frames": 4,
+   "fps": 10
+  },
+  "jumpattack": {
+   "y": 2048,
+   "fw": 58,
+   "fh": 64,
+   "ax": 29,
+   "ay": 61,
+   "frames": 8,
+   "fps": 12,
+   "release": 3
+  }
+ },
+ "name": "Drill-sergeant (staff)",
+ "hold": [
+  "walk: the adjacent extensions at 8-1 make a brief hold in the diagonals and profile; E and rear NE foreshorten the boot overlap -- check the in-engine speed against the 100 ms review timing (the art desk's notes)",
+  "attack: a two-hand staff sweep, contact printed 4 (zero-based 3); jumpattack: frame 3 is the airborne anticipation, contact printed 4; in N the top end still projects high on 4 and the landing is clearer on 5 -- check the contact before locking that facing",
+  "jumpattack is an additional proposed animation key; no rules or damage changes come with the art (the art desk's note); the sleeve chevrons flip in the SW W NW mirrors"
+ ],
+ "source": "drawn by the art desk (DRILLMASTER-STAFF-COMBAT, 11-28: Solskaft's drillmaster in his town kit, chain mail, steel helmet and capped quarterstaff -- idle, walk, staff sweep, hurt, jumping chop), cut by tools/drillmaster-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
+}
