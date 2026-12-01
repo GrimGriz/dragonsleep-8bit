@@ -387,7 +387,7 @@
     attacks: {
       longsword: { name: 'Longsword', atk: 5, dice: '1d8', mod: 3, type: 'slashing', reach: 5 },
       shortsword: { name: 'Shortsword', atk: 5, dice: '1d6', mod: 3, type: 'piercing', reach: 5 },
-      crossbow: { name: 'Heavy Crossbow', atk: 3, dice: '1d10', mod: 1, type: 'piercing', range: [100, 400], ranged: true }
+      crossbow: { name: 'Heavy Crossbow', atk: 3, dice: '1d10', mod: 1, type: 'piercing', range: [100, 400], ranged: true, row: 'crossbow' } // (row: veteran_p1's own `crossbow`, the art desk's 12-01 page -- his "Compare with weapon loadout")
     },
     multi: ['longsword', 'longsword', 'shortsword'], src: 'SRD 5.1 Veteran (CR 3); content/monsters.json veteran (the line\'s Sergeant); the Heavy Crossbow +3 1d10+1 100/400 (SRD 5.1, loosed when nothing is in reach: ai.js volley; 10-02 runner)'
   },
