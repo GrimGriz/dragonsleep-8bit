@@ -1,37 +1,44 @@
 {
  "image": "art/berserker_p1.png",
- "fw": 96,
- "fh": 96,
- "ax": 48,
- "ay": 84,
- "top": 57,
+ "fw": 48,
+ "fh": 72,
+ "ax": 24,
+ "ay": 69,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
+   "fw": 48,
+   "fh": 72,
+   "ax": 24,
+   "ay": 69,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
-   "y": 768,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 576,
+   "fw": 48,
+   "fh": 72,
+   "ax": 24,
+   "ay": 69,
    "frames": 8,
    "fps": 10
   },
   "attack": {
-   "y": 1536,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 1152,
+   "fw": 78,
+   "fh": 72,
+   "ax": 39,
+   "ay": 69,
    "frames": 8,
-   "fps": 12
+   "fps": 12,
+   "release": 4
   }
- }
+ },
+ "name": "Berserker",
+ "hold": [
+  "walk: contacts 1 and 5 alternate the lead leg; in rear NE frames 8 and 1 share the lead phase; confirm ground registration, especially in the foreshortened rear views (the art desk's own notes)",
+  "attack: printed 5 (zero-based 4) is the proposed visual contact, the release; in rear NE the axe projects forward and upscreen at 5 and is lower at 6, and N foreshortens the reach and partly hides the axe -- confirm against engine events before changing timing"
+ ],
+ "source": "drawn by the art desk (BERSERKER-P1, 11-28: the Visiting Barbarian on realistic proportions -- the ART-122 generic man, slate plate, brown cloak, russet leather, two-handed double-bit axe), cut by tools/berserker-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by the Berserker"
 }
