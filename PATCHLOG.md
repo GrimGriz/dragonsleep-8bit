@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-01
 
+- 2026-12-01 · `2109836b` · the art · The Sergeant's Heavy Crossbow plays his sheet's own `crossbow` row (the attack names its row); the drider's, the drows' and the bandit captain's new rows went in by their attacks' names with the cut · *"Compare with weapon loadout - other than the dwarf quarterstaff I thought they'd go in"*
+- 2026-12-01 · ruled · the grid's rules · THE CUBE AND THE MOUTHER STAY SRD: a gibbering creature may strike its own side; nothing to build · *"SRD Gibbering is fine, just didn't know the rules I was watching and thought it was a bug"*
 - 2026-12-01 · `195e9d98` · the grid's rules · The Flaming Sphere's roll opens on its gold squares and comes back to them after each roll; BACK opens its ring for RAM and END ROLL; bench `grid1125c` · *"should open with wheel closed and move selected, and not pop the wheel open every time you click a square"*
 - 2026-12-01 · `195e9d98` · the grid's rules · A healing item reaches an ally in a creature's claws or swallowed from 5 ft of the holder's body, where it had measured to the holder's far corner; bench `notes1201` · *"couldn't give either of them a simples"*
 - 2026-12-01 · ruled · the Halfway Inn · NO TAKE HER AT NELL: the option is pulled (`195e9d98`); her name and her road in pieces stay, the walk round and the yard's shore words stand unreached · *"I don't think we should allow a take-her option"*, *"pull the 'TAKE HER' part"*
