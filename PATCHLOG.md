@@ -4,6 +4,12 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-01
 
+- 2026-12-01 · `4edf6cfe` · the bestiary · `drillsergeant_p0` re-cut from the art desk's DRILLSERGEANT-P0, dwarf-sized (42 rows): idle, walk, attack 6, hurt 4 ending prone, and SE-only `double_slash` and `shortsword_poke`, not wired · *"safe to start a sonnet on the cutting in Fresh, even if we have an Opus doing the wirings"*
+- 2026-12-01 · `c06abb1d` · the bestiary · `berserker_p1` re-cut from BERSERKER-P1 on the generic man, in a 72-high cell so the raised axe is not clipped · *"Yes, start it"*
+- 2026-12-01 · `2ce6ea69` · the bestiary · `veteran_p1` re-cut from VETERAN-P1 on the generic man, with a new `crossbow` row that nothing plays yet · *"Yes, start it"*
+- 2026-12-01 · `a16881a8` · the bestiary · `brawler_p1` re-cut from BRAWLER-P1 on the generic man, with its NE Walk revision · *"Yes, start it"*
+- 2026-12-01 · `e9d9ad2d` · the bestiary · `wheelwright_p1` re-cut from WHEELWRIGHT-P1 on the generic man, 50 rows · *"Yes, start it"*
+- 2026-12-01 · `64a0567b` · the bestiary · `bandit_p1` re-cut from BANDIT-P1 on the generic man, 50 rows; the shared reader `tools/fresh1201.py` · *"Yes, start it"*
 - 2026-12-01 · seen · the game show · `eyes-feast-show-1127` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"worked well enough for the stream"*
 - 2026-12-01 · seen · the game show · `eyes-feast-fight-1126` (works), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · no note
 - 2026-12-01 · seen · the game show · `eyes-feast-retry-1126` (broken), noted 2026-11-28 in `situations-ear-file-2026-11-28-2231Z.json`; cut · *"retry the wave kicks me out of this (i had to back arrow) - and armor 'goes on at the rest' - so it requires the bed turn for them to use the items in the chest?"*
