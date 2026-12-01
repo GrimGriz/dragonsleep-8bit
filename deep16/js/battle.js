@@ -4605,7 +4605,9 @@
     if (use.effect === 'damage') return G.hostile(u, w) && (w.hp > 0 || !!w.regenDown) && G.range(u, w) <= 20 && G.los(u, w).clear; // (a troll lying at 0 and knitting is a target for the flask: the oil runner's find, 10-05)
     if (use.effect === 'light') return w === u;
     if (use.effect === 'mirror') return !!(D.magic.mirrorWhy && !D.magic.mirrorWhy(this, u, w)); // (a gazer that sees its own reflection: js/traits.js, 10-15)
-    if (w.side !== u.side || (w !== u && G.dist(u, w) > 5)) return false;
+    var heldReach = false; // (one held in a claw or engulfed: touched within 5 ft of the holder's body, as layOnHands and js/ui.js heldNear measure it)
+    if (w !== u && w.side === u.side) { if (w.conds && w.conds.engulfed && D.engulf) heldReach = D.engulf.near(this, u, w); else if (w.inClaws) { var byI = this.units.filter(function (c) { return c.id === w.inClaws.by; })[0]; heldReach = !!byI && G.dist(u, byI) <= 5; } }
+    if (w.side !== u.side || (w !== u && G.dist(u, w) > 5 && !heldReach)) return false;
     if (use.effect === 'revive') return w.hp <= 0;
     if (use.effect === 'heal') return w.hp < w.maxhp;
     if (use.effect === 'fortify') return w.hp > 0; // (a second while one holds: eaten, nothing more -- his 11-08, js/rules.js R.eatPie)

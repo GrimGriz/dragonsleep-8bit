@@ -457,7 +457,7 @@
     S.handed++;
     var bond = on && it.attune ? ' and bonds with it' : '';
     if (!on) say(B, S, '{y}' + nmK + '{/} keeps what is worn: the ' + nm(e.id) + ' stays in the chest.');
-    else if (pl === 'armor' || pl === 'over') { S.bed.push({ k: k, id: e.id }); say(B, S, '{y}' + nmK + '{/}: the ' + nm(e.id) + ', for the bed  {g}(armour goes on at the rest){/}'); }
+    else if (pl === 'armor' || pl === 'over') { S.bed.push({ k: k, id: e.id }); say(B, S, '{y}' + nmK + '{/}: the ' + nm(e.id) + (S.prewave ? ', set by  {g}(armour goes on before the wave){/}' : ', for the bed  {g}(armour goes on at the rest){/}')); } // (the chest before a retried wave has no bed: dress() runs at the scatter all the same, js/waves.js afterWave -- 12-01, Griz: "and armor 'goes on at the rest' - so it requires the bed turn for them to use the items in the chest?", "reword as necessary")
     else if (k === 'beholda' && (pl === 'ring' || pl === 'cloak' || pl === 'neck')) say(B, S, '{y}Goose{/} ' + (pl === 'ring' ? 'slips the ' + nm(e.id) + ' onto one of Beholda\'s eyestalks' : pl === 'cloak' ? 'ties the ' + nm(e.id) + ' round Beholda' : 'hangs the ' + nm(e.id) + ' on Beholda') + (bond ? '; Beholda bonds with it' : '') + '.');
     else say(B, S, '{y}' + nmK + '{/} ' + (pl === 'weapon' ? 'takes up' : 'puts on') + ' the ' + nm(e.id) + bond + (e.gains ? ' {c}(' + e.gains.ab.toUpperCase() + ' +' + e.gains.n + '){/}' : '') + '.');
     o.off.filter(function (x) { return x !== e.id; }).forEach(function (x) { say(B, S, '{g}The ' + nm(x) + ' goes back in the chest.{/}'); });

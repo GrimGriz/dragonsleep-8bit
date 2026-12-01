@@ -500,7 +500,10 @@
       if (hk === 'again') { location.search = GS.special ? GS.special.door : '?gameshow'; return; }
       if (hk === 'retry' && st.canRetry) {   // (the loss's high score taken back: the run goes on)
         var sc = GS.scores(); if (st.mine >= 0 && sc[st.mine] && sc[st.mine].t === row.t) { sc.splice(st.mine, 1); D.store.set(SK(), sc); }
-        location.search = (GS.special ? GS.special.door : '?gameshow') + '&retry'; return;
+        // (her card kept across the retry: the page comes up again with its &tour= -- and &tourrow=, &fresh= -- so Sylvia's bar is still on it. 12-01, Griz, on RETRY
+        // THE WAVE from her card: "just a clean URL as if pasted, was no longer in sylvia's card")
+        var keepQ = (location.search.match(/[?&](tour|tourrow|fresh)=[^&]*/g) || []).map(function (s) { return '&' + s.slice(1); }).join('');
+        location.search = (GS.special ? GS.special.door : '?gameshow') + '&retry' + keepQ; return;
       }
       yield 1;
     }

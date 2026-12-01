@@ -2324,7 +2324,9 @@
   In.SEARCH = function (L) { return [[L.heads, [-1, 0]], [[L.down[0], L.down[1] + 1], [-1, -1]], [L.tail, [0, -1]], [[L.down[0], L.down[1] + 2], [-1, 0]]]; }; // (the greys' heads; the box's side, under the bench; behind the arch; along the cover)
   // (beside the box's front, and up: her square the bench's far seat, but drawn at the near seat's front corner beside Doran -- the far seat sits behind the cover's end, where
   // nobody is seen: looked at in a pane, 11-24)
-  In.KATBOX = function (L) { return { side: [L.down[0], L.down[1] - 1], seat: [L.box[0] - 1, L.box[1]], draw: { x: L.box[0] + 0.3, y: L.box[1] - 0.5 } }; };
+  // (DRAWN ON HER OWN SEAT, 12-01, Griz, on the near-corner drawing above: "Kat gets in front of doran between him and the horse, instead of on his left!!", then
+  // "she's allowed to move out of view, parts of her will be visible beside Doran" -- no drawAt: she is drawn where she sits, the cover's end over what it hides)
+  In.KATBOX = function (L) { return { side: [L.down[0], L.down[1] - 1], seat: [L.box[0] - 1, L.box[1]] }; };
   In.yardAfter = function* (B, st, f, willemDead, loose) {
     var pay = [], book = willemDead && !In.has(st, 'willembook'), WL = In.WAGONL, R0 = B.roam, R = D.roam;
     if (book) { D.counter.give(st, 'willembook', 1); pay.push(L('g.got', { item: DS.DATA.items.willembook.name })); } // (his book when the party kills him, not when he yields or runs: the house lane's item 7, 09-30c)
@@ -2358,7 +2360,7 @@
       var KB = In.KATBOX(WL);
       ku = In.unit(B, { id: 'katYard', kind: 'commonerwoman', at: [In.DOORS.front[0] - 1, In.DOORS.front[1]], name: f.katLooked ? 'Katarina' : 'A traveler', face: [-1, 0] }); ku.bystander = true;
       yield* In.walk(B, ku, KB.side, [-1, 0]);
-      ku.drawAt = { x: KB.draw.x, y: KB.draw.y }; yield* In.upOnBox(B, ku, KB.seat, [0, -1]); In.katBoarded = [ku.x, ku.y];
+      yield* In.upOnBox(B, ku, KB.seat, [0, -1]); In.katBoarded = [ku.x, ku.y];
       yield* In.card(B, [In.WN.katRides.split('{who}').join(f.katLooked ? 'Katarina' : 'The one with the pen')], 360);
     }
     // the party in, and the drive: a fade, the words on the black, the yard without the wagon as it lifts
@@ -2531,7 +2533,10 @@
       var list = In.flipList(four, function (e) { var k = e.key, ops = [];
         if (!f.nellNamed) ops.push({ id: 'name', label: In.BY.NAMEQ[k] || In.BY.NAMEQ.barley });
         else { var pc = N.order.filter(function (p) { return N.pieces[p].who === k && !had[p]; })[0]; ops.push(pc ? { id: 'piece', p: pc, label: N.pieces[pc].q } : { id: 'idle', label: N.idle[k] || 'Good throw.' }); }
-        if (can) ops.push({ id: 'take', label: N.take, shade: true });
+        // (TAKE HER PULLED, RULED 12-01, Griz, on his ear file's "let's talk about this one - the barn scene dialog does't match (i.e. she was chained by the ankle)":
+        // "I don't think we should allow a take-her option", then "pull the 'TAKE HER' part". She keeps her name and her road in pieces; nothing here walks her round
+        // to the yard. In.nellTake and the yard's `shore` words stand below unreached, for a later ruling)
+        if (can && N.takeOpen) ops.push({ id: 'take', label: N.take, shade: true });
         ops.push({ id: 'leave', label: N.leave }); return ops; });
       if (!list.length) return;
       var r = yield* In.flipPick(s, who, [f.nellNamed ? N.prompt : N.prompt0], list, 0), op = r.op;

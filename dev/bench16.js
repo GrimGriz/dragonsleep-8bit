@@ -1523,6 +1523,63 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preEW);
     return;
   }
+  // GRIZ'S NOTES OF 12-01 (mode=notes1201): 1 a healing item on an ally held in a big one's claws (js/battle.js itemTargetOK -- "couldn't give either of them a simples");
+  // 2 the Soldiering lines ("awful long line"); 3 the wagon's opening line on the road north (js/wagon.js, by its source); 4 the chest before a retried wave (js/supplies.js,
+  // by the file's text); 5 RETRY THE WAVE keeps Sylvia's card (js/gameshow.js GS.gameOver, by its source); 6 Katarina on the wagon box (In.KATBOX); 7 Nell out back, no TAKE HER
+  if (get('mode', '') === 'notes1201') {
+    var repNt = { checks: [], errors: [] }, d0Nt = D.d, bat0Nt = D.battle, UINt = D.ui, GGNt = D.grid, RUNt = D.rules, InNt = D.inn, WgNt = D.wagon, GSNt = D.gameshow;
+    function okNt(what, v) { repNt.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkNt(q) { var Bx = D.npcFight(q, { bench: true }); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 400) Bx.co.next(); Bx.dark = false; return Bx; }
+    function openNt(w, h) { var m = GGNt.map; for (var y = 2; y + h + 1 < m.h; y++) for (var x = 2; x + w + 1 < m.w; x++) { var z = m.gz(x, y), good = true; for (var j = 0; j < h && good; j++) for (var i = 0; i < w && good; i++) { var s = m.at(x + i, y + j); if (!s || !s.walk || m.gz(x + i, y + j) !== z) good = false; } if (good) return [x, y]; } return null; }
+    function placeNt(B, list) { list.forEach(function (e) { e[0].x = e[1]; e[0].y = e[2]; }); GGNt.setup(GGNt.map, B.units.filter(function (w) { return !w.dead; })); B.cache = null; }
+    function onlyNt(B, keep) { B.units.forEach(function (w) { if (keep.indexOf(w) < 0) { w.x = 0; w.y = 0; w.hp = 0; w.dead = true; } }); }
+    function clsNt(B, c) { return B.units.filter(function (w) { return w.side === 'party' && w.src && w.src.cls === c; })[0]; }
+    function cardNt(u) { var seen = [], t0 = D.text; D.text = function (c, s) { seen.push(window.DS.stripCodes(String(s))); return t0.apply(this, arguments); }; try { var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; UINt.inspect(cv.getContext('2d'), u, { right: 6, y: 32, w: 4000 }); } finally { D.text = t0; } return seen; }
+    function srcNt(p) { var x = new XMLHttpRequest(); x.open('GET', p, false); x.send(); return x.responseText || ''; }
+    try {
+      // 1. a healing item on an ally held by a bigger creature: the user 5 ft from the HOLDER's body but 10 ft from the held ally's square (the holder's anchor) may; 10 ft from the body may not; an ally not held, 10 ft off, may not
+      var B1 = mkNt('?npc=chuul&lvl=3&vs=cleric:3:human,rogue:3:human,fighter:3:human'), c1 = clsNt(B1, 'cleric'), r1 = clsNt(B1, 'rogue'), f1 = clsNt(B1, 'fighter'), ch1 = B1.units.filter(function (w) { return w.side === 'foe'; })[0], o1 = openNt(12, 4);
+      onlyNt(B1, [c1, r1, f1, ch1]); placeNt(B1, [[ch1, o1[0] + 2, o1[1] + 1], [c1, o1[0] + 5, o1[1] + 1], [r1, o1[0] + 9, o1[1] + 1], [f1, o1[0] + 9, o1[1] + 3]]);
+      f1.inClaws = { by: ch1.id, side: 1, from: [f1.x, f1.y] }; f1.x = ch1.x; f1.y = ch1.y; f1.conds.grappled = { by: ch1.id, dc: 14 }; ch1.clawing = true; ch1.holding = [f1];
+      GGNt.setup(GGNt.map, B1.units.filter(function (w) { return !w.dead; })); B1.cache = null; RUNt.startTurn(c1); B1.active = c1;
+      f1.hp = 5; f1.maxhp = 20; r1.hp = 5; r1.maxhp = 20;
+      var near1 = null, far1 = null, rows1 = [];
+      for (var dx1 = 3; dx1 <= 8; dx1++) { c1.x = o1[0] + dx1; c1.y = o1[1] + 1; GGNt.setup(GGNt.map, B1.units.filter(function (w) { return !w.dead; })); var dB = GGNt.dist(c1, ch1), dH = GGNt.dist(c1, f1); rows1.push(c1.x - o1[0] + ':' + dB + '/' + dH); if (!near1 && dB <= 5 && dH > 5) near1 = [c1.x, dB, dH]; if (!far1 && dB > 5 && dH > 5) far1 = [c1.x, dB, dH]; }
+      var yes1 = false, no1 = null, no1b = null;
+      if (near1) { c1.x = near1[0]; GGNt.setup(GGNt.map, B1.units.filter(function (w) { return !w.dead; })); B1.cache = null; yes1 = B1.itemTargetOK(c1, 'simples', f1); }
+      if (far1) { c1.x = far1[0]; GGNt.setup(GGNt.map, B1.units.filter(function (w) { return !w.dead; })); B1.cache = null; no1 = B1.itemTargetOK(c1, 'simples', f1); r1.x = c1.x + 2; r1.y = c1.y; GGNt.setup(GGNt.map, B1.units.filter(function (w) { return !w.dead; })); B1.cache = null; no1b = B1.itemTargetOK(c1, 'simples', r1) || !!r1.inClaws || GGNt.dist(c1, r1) !== 10; if (no1b === false) no1b = false; }
+      var unheldOK = far1 ? B1.itemTargetOK(c1, 'simples', r1) : null;
+      okNt('1 a simples on the held fighter: user ' + (near1 ? near1[1] + ' ft from the holder, ' + near1[2] + ' ft from the held ally\'s square' : 'NO such square (' + rows1.join(' ') + ')') + ' -> ' + yes1 + ' (want true); user ' + (far1 ? far1[1] + ' ft from the holder' : 'none') + ' -> ' + no1 + ' (want false); an ally not held 10 ft off (' + (far1 ? GGNt.dist(c1, r1) : '-') + ' ft) -> ' + unheldOK + ' (want false)',
+        !!near1 && yes1 === true && !!far1 && no1 === false && unheldOK === false && GGNt.dist(c1, r1) === 10);
+      // 2. the Soldiering lines on a trooper's card: both present, each at most 60 characters with the markup stripped
+      var B2 = mkNt('?npc=trooper,goblin&lvl=3&vs=fighter:3'), t2 = B2.units.filter(function (w) { return w.kind === 'trooper'; })[0], ln2 = cardNt(t2).map(function (s) { return s.trim(); });
+      var a2 = ln2.filter(function (s) { return /^Soldiering: sets shields with a trained mate$/.test(s); })[0], b2 = ln2.filter(function (s) { return /^\+2 AC, cover behind, the push; a pike sets behind\.$/.test(s); })[0];
+      okNt('2 the trooper\'s Soldiering lines: "' + a2 + '" (' + (a2 ? a2.length : 0) + ' chars), "' + b2 + '" (' + (b2 ? b2.length : 0) + ' chars), each at most 60', !!a2 && !!b2 && a2.length <= 60 && b2.length <= 60);
+      // 3. (BY SOURCE: the road scene is a generator needing a scene and a running house) the wagon's opening line on the road north: glamourBroken turns "goblins" to "children"
+      var s3 = String(WgNt.roadScene), base3 = WgNt.LINES.openN[0], with3 = base3.replace('Chained in the back, goblins', 'Chained in the back, children');
+      okNt('3 [source text] the road north\'s first line: the base "' + base3.slice(0, 60) + '..." says goblins ' + /Chained in the back, goblins/.test(base3) + '; the scene swaps it for children under glamourBroken ' + /if \(f\.glamourBroken\) open\[0\] = open\[0\]\.replace\('Chained in the back, goblins', 'Chained in the back, children'\)/.test(s3) + '; broken reads children, not goblins ' + (/Chained in the back, children/.test(with3) && !/goblins/.test(with3.split('.')[0])),
+        /Chained in the back, goblins/.test(base3) && /if \(f\.glamourBroken\) open\[0\] = open\[0\]\.replace\('Chained in the back, goblins', 'Chained in the back, children'\)/.test(s3) && /Chained in the back, children/.test(with3) && !/Chained in the back, goblins/.test(with3) && /openN/.test(s3));
+      // 4. (BY SOURCE: the line sits inside a private function of js/supplies.js, read from the file) the chest before a retried wave: S.prewave says before the wave, else at the rest
+      var s4 = srcNt('../deep16/js/supplies.js');
+      okNt('4 [source text] supplies.js: the armour line under S.prewave reads "armour goes on before the wave" ' + /S\.prewave \? '[^']*\(armour goes on before the wave\)[^']*' : '[^']*\(armour goes on at the rest\)/.test(s4) + ' (file ' + s4.length + ' chars)',
+        s4.length > 1000 && /S\.prewave \? '[^']*armour goes on before the wave[^']*' : '[^']*armour goes on at the rest/.test(s4));
+      // 5. (BY SOURCE: it is a click inside the loss screen) RETRY THE WAVE carries tour=, tourrow= and fresh= from the current address
+      var s5 = String(GSNt.gameOver);
+      okNt('5 [source text] RETRY THE WAVE keeps the card: the pattern names tour|tourrow|fresh ' + /\(tour\|tourrow\|fresh\)=/.test(s5) + ', appended after &retry ' + /'&retry' \+ keepQ/.test(s5), /\(tour\|tourrow\|fresh\)=/.test(s5) && /'&retry' \+ keepQ/.test(s5) && /location\.search\.match/.test(s5));
+      // 6. Katarina on the wagon box: side and seat, no draw; the seat one square west of the box
+      var kb6 = InNt.KATBOX(InNt.WAGONL), L6 = InNt.WAGONL;
+      okNt('6 In.KATBOX: keys ' + Object.keys(kb6).join(',') + ', seat ' + JSON.stringify(kb6.seat) + ' (want ' + JSON.stringify([L6.box[0] - 1, L6.box[1]]) + '), draw ' + ('draw' in kb6),
+        !!kb6.side && !!kb6.seat && !('draw' in kb6) && kb6.seat[0] === L6.box[0] - 1 && kb6.seat[1] === L6.box[1] && Array.isArray(kb6.side));
+      // 7. Nell out back: takeOpen falsy; the visit pushes the take option only under N.takeOpen (by the visit's source)
+      var s7 = String(InNt.nellVisit), takes7 = (s7.match(/ops\.push\(\{ id: 'take'/g) || []).length;
+      okNt('7 Nell: takeOpen ' + InNt.NELL.takeOpen + ' (want falsy); [source text] the take option pushed ' + takes7 + ' time(s), under N.takeOpen ' + /N\.takeOpen\) ops\.push\(\{ id: 'take'/.test(s7),
+        !InNt.NELL.takeOpen && takes7 === 1 && /if \(can && N\.takeOpen\) ops\.push\(\{ id: 'take'/.test(s7));
+    } catch (eNt) { repNt.errors.push(String(eNt && eNt.stack || eNt).slice(0, 900)); }
+    D.d = d0Nt; D.battle = bat0Nt;
+    var preNt = document.createElement('pre'); preNt.id = 'out'; preNt.textContent = 'BENCH16 ' + JSON.stringify(repNt);
+    document.body.appendChild(preNt);
+    return;
+  }
   // SYLVIA'S MOMENT, 11-28 (mode=sylvia1128; deep16/js/house.js H.saveSylvia, deep16/js/swann.js her booth and her table's LEAVE, deep16/js/main.js ?resume=sylvia -- Griz:
   // "'leave' being tied to slot 1 seems problematic. Give sylvia a 'I predict you'll want to return to this moment' save on talking to her, and be sure leave goes to that
   // slot with the cards you worked"): 1 the game kept in her own slot, his three untouched, the slot he plays still his; 2 a staged game keeps nothing; 3 her table's
@@ -6583,11 +6640,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var n1 = runS4(BN, fireS4(BN, 'adoptedKid'), [{ key: 'barley', id: 'name' }]), plate1 = gu && gu.name;
       var n2 = runS4(BN, fireS4(BN, 'adoptedKid'), [{ key: 'lymen', id: 'piece' }]), can2 = InS4.nellCanTake(fN);
       var n3 = runS4(BN, fireS4(BN, 'adoptedKid'), [{ key: 'aurdin', id: 'piece' }]), can3 = InS4.nellCanTake(fN);
-      var n4 = runS4(BN, fireS4(BN, 'adoptedKid'), [{ id: 'take' }, { id: 'hush' }, { id: 'keep' }]), end4 = BN.roam.barnEnd; // (the yard's talk walked to END A: "Easy. Nobody's hurt." then "Keep her, then.")
-      okS4('NELL: the plate "' + plate0 + '" then "' + plate1 + '", the face ' + face + '; the name "' + n1.slice(-120) + '"; Lymen\'s piece "' + n2.slice(-140) + '" (TAKE HER ' + can2 + '); Aurdin\'s "' + n3.slice(-140) + '" (TAKE HER ' + can3 + '); TAKE HER "' + n4.slice(0, 500) + '" -- the end ' + JSON.stringify(end4),
+      // (TAKE HER PULLED, RULED 12-01, Griz: "I don't think we should allow a take-her option", "pull the 'TAKE HER' part" -- the counting told, the visit after it
+      // offers no TAKE HER, she is not walked round and the yard's talk does not open; the check till then walked TAKE HER to the yard's END A)
+      var n4 = runS4(BN, fireS4(BN, 'adoptedKid'), [{ id: 'leave' }]), end4 = BN.roam.barnEnd;
+      okS4('NELL: the plate "' + plate0 + '" then "' + plate1 + '", the face ' + face + '; the name "' + n1.slice(-120) + '"; Lymen\'s piece "' + n2.slice(-140) + '"; Aurdin\'s "' + n3.slice(-140) + '"; after the counting, no TAKE HER (takeOpen ' + InS4.NELL.takeOpen + '): "' + n4.slice(0, 300) + '" -- taken ' + fN.nellTaken + ', the yard\'s end ' + JSON.stringify(end4 || null),
         plate0 === 'A small girl' && plate1 === 'Nell' && face === 'pt_keptchild' && /barley:name/.test(n1) && /"Nell\."/.test(n1) && fN.nellNamed === 1 && fN.nellAsker === 'barley' &&
         /Newland\. By the sea wall/.test(n2) && can2 === false && /She counts\. At the window/.test(n3) && can3 === true &&
-        /Nell takes a hand and comes away from the water/.test(InS4.saidBlack.join(' ')) && /Where are you taking her\?/.test(n4) && !!end4 && !!end4.end && fN.nellTaken === 1);
+        !InS4.NELL.takeOpen && !/TAKE HER/.test(n4) && !/Where are you taking her\?/.test(n4) && !fN.nellTaken && !(end4 && end4.end));
       HS4.playing = false; HS4.cur = null;
       // 3. GENNET THE MORNING AFTER: the yard won, Doran gone with them -- her opener; Vivian names the girl, the lie and its read by the best Insight (DC 13); her regard cooled;
       // the next talk her rooms as ever
@@ -20792,10 +20851,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // the clicks: a square 10 ft on, then the goblin's square (a ram, and it stops); the bonus action spent once -- since 11-25 by the sphere's own ring (grid-1125b, his "1 yes" and
         // "the player clicking the FS on the ring swaps to the sphere's ring"): MOVE, then the square; RAM, then the goblin (mode grid1125b checks the ring itself)
         RUg.startTurn(w4); B4.active = w4; var b0 = w4.turn.bonus, n4 = nG(B4), picks4 = [];
-        var asked4 = runG(Mg.cast(B4, w4, 'flamingsphere', 2, w4), function (p, k) { if (p.ring) return k === 1 ? 'move' : 'ram'; picks4.push(p.opts.length); var want = k === 2 ? [X + 3, Y + 2] : [gs4[0].x, gs4[0].y], o = p.opts.filter(function (q) { return q.value && q.value.x === want[0] && q.value.y === want[1]; })[0]; return o ? o.value : 0; });
+        var asked4 = runG(Mg.cast(B4, w4, 'flamingsphere', 2, w4), function (p, k) { if (p.ring) return 'ram'; picks4.push(p.opts.length); if (k === 2) return 0; /* (12-01, Griz: "should open with wheel closed and move selected, and not pop the wheel open every time you click a square": the squares first, a click rolls, BACK from them opens the ring, there RAM) */ var want = k === 1 ? [X + 3, Y + 2] : [gs4[0].x, gs4[0].y], o =p.opts.filter(function (q) { return q.value && q.value.x === want[0] && q.value.y === want[1]; })[0]; return o ? o.value : 0; });
         var l4 = logG(B4, n4), adj = Math.max(Math.abs(z4.x - gs4[0].x), Math.abs(z4.y - gs4[0].y)) === 1;
         okG('rolled by clicks: asked ' + asked4.length + ' (' + asked4.join('; ') + '), gold squares ' + picks4.join('/') + '; it stands ' + z4.x + ',' + z4.y + ' beside the goblin ' + adj + '; rammed (' + /rammed/.test(l4) + '), the bonus action ' + b0 + ' -> ' + w4.turn.bonus,
-          asked4.length === 4 && /30 FT LEFT/.test(asked4[0]) && /MOVE THE SPHERE/.test(asked4[1]) && /20 FT LEFT/.test(asked4[2]) && /RAM WITH/.test(asked4[3]) && adj && /rammed/.test(l4) && w4.turn.bonus === 0);
+          asked4.length === 4 && /MOVE THE SPHERE/.test(asked4[0]) && /30 FT LEFT/.test(asked4[0]) && /MOVE THE SPHERE/.test(asked4[1]) && /20 FT LEFT/.test(asked4[1]) && /THE FLAMING SPHERE/.test(asked4[2]) && /20 FT LEFT/.test(asked4[2]) && /RAM WITH/.test(asked4[3]) && adj && /rammed/.test(l4) && w4.turn.bonus === 0);
       } else okG('the sphere: cast (none made)', false);
       // 5. B1: a heal on the claw's square (his "gennet shows in party / healing targeting viv")
       var B5 = mkG('?npc=chuul&lvl=3&vs=cleric:3:human,rogue:3:human,fighter:3:human'), c5 = cls(B5, 'cleric'), r5 = cls(B5, 'rogue'), f5 = cls(B5, 'fighter'), ch5 = foesG(B5)[0], o5 = openG(6, 4);
@@ -21400,18 +21459,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       RUc.startTurn(w1); B1.active = w1; stepGc(Mc.cast(B1, w1, 'flamingsphere', 2, { x: X + 1, y: Y + 1 }), function (p) { return p.opts[0].value; });
       var z1 = (B1.zones || []).filter(function (z) { return z.id === 'flamingsphere'; })[0]; z1.x = X + 1; z1.y = Y + 1; GGc.setup(GGc.map, B1.units.filter(function (w) { return !w.dead; }));
       RUc.startTurn(w1); B1.active = w1;
-      var seq = ['move', 0, 'move', 'sq', 0], seen1 = stepGc(Mc.cast(B1, w1, 'flamingsphere', 2, w1), function (p, k) { var a = seq[k - 1]; if (a === 'sq') { var o = p.opts.filter(function (q) { return q.value && q.value.x === X + 3 && q.value.y === Y + 1; })[0]; return o ? o.value : 0; } return a; });
-      var r0 = seen1[0] || {}, ram0 = (r0.opts || []).filter(function (o) { return o.label === 'RAM'; })[0];
-      okGc('1 the roll\'s first ask is the sphere\'s own ring: ring ' + !!r0.ring + ' (on the ring: ' + !!(UIc.ringPrompt && UIc.ringPrompt(B1, r0)) + '), drawn round the sphere ' + !!(r0.who && r0.who.sphereOf === w1 && r0.who.x === X + 1 && r0.who.y === Y + 1) + ', "' + r0.title + '": ' + (r0.opts || []).map(function (o) { return o.label + (o.ok === false ? ' (greyed: ' + o.why + ')' : ''); }).join(', '),
-        !!r0.ring && UIc.ringPrompt(B1, r0) && r0.who && r0.who.sphereOf === w1 && /30 FT LEFT/.test(r0.title) && (r0.opts || []).map(function (o) { return o.label; }).join() === 'MOVE,RAM,END ROLL' && ram0 && ram0.ok === false && /no creature within its 30 ft/.test(ram0.why));
-      okGc('1b MOVE opens its gold squares (' + (seen1[1] && seen1[1].pick ? seen1[1].pick.length : 0) + ', squares ' + !!(seen1[1] && seen1[1].squares) + ', BACK at the foot ' + !!(seen1[1] && seen1[1].opts.slice(-1)[0].label === 'BACK') + '); BACK: the sphere\'s ring again ("' + (seen1[2] && seen1[2].title) + '"); MOVE, a square 10 ft on: the ring with "' + (seen1[4] && seen1[4].title) + '"; END ROLL ends it -- asked ' + seen1.length + ', the sphere at ' + z1.x + ',' + z1.y + ', the bonus action ' + w1.turn.bonus,
-        seen1.length === 5 && !!seen1[1].pick && seen1[1].squares && !seen1[1].ring && seen1[2].ring && /30 FT LEFT/.test(seen1[2].title) && /MOVE THE SPHERE/.test(seen1[3].title) && seen1[4].ring && /20 FT LEFT/.test(seen1[4].title) && z1.x === X + 3 && z1.y === Y + 1 && w1.turn.bonus === 0);
+      // (12-01, Griz: "should open with wheel closed and move selected, and not pop the wheel open every time you click a square": the roll now OPENS on the gold squares, a square
+      // rolls and the squares come up again with no ring between; BACK (0) from the squares opens the sphere's ring. Was: ['move', 0, 'move', 'sq', 0], the ring first every pass)
+      var seq = ['sq', 0, 'move', 0, 0, 0], seen1 = stepGc(Mc.cast(B1, w1, 'flamingsphere', 2, w1), function (p, k) { var a = seq[k - 1]; if (a === 'sq') { var o = p.opts.filter(function (q) { return q.value && q.value.x === X + 3 && q.value.y === Y + 1; })[0]; return o ? o.value : 0; } return a; });
+      var r0 = seen1[0] || {}, r2g = seen1[2] || {}, ram0 = (r2g.opts || []).filter(function (o) { return o.label === 'RAM'; })[0];
+      okGc('1 the roll\'s first ask is the gold squares, the wheel closed: ring ' + !!r0.ring + ', squares ' + !!r0.squares + ', "' + r0.title + '", ' + (r0.pick ? r0.pick.length : 0) + ' squares, BACK at the foot ' + !!(r0.opts && r0.opts.slice(-1)[0].label === 'BACK'),
+        !r0.ring && !!r0.squares && !!r0.pick && /MOVE THE SPHERE/.test(r0.title || '') && /30 FT LEFT/.test(r0.title || '') && r0.opts.slice(-1)[0].label === 'BACK');
+      okGc('1a BACK from the squares opens the sphere\'s own ring: ring ' + !!r2g.ring + ' (on the ring: ' + !!(UIc.ringPrompt && UIc.ringPrompt(B1, r2g)) + '), drawn round the sphere ' + !!(r2g.who && r2g.who.sphereOf === w1 && r2g.who.x === X + 3 && r2g.who.y === Y + 1) + ', "' + r2g.title + '": ' + (r2g.opts || []).map(function (o) { return o.label + (o.ok === false ? ' (greyed: ' + o.why + ')' : ''); }).join(', '),
+        !!r2g.ring && UIc.ringPrompt(B1, r2g) && r2g.who && r2g.who.sphereOf === w1 && /20 FT LEFT/.test(r2g.title) && (r2g.opts || []).map(function (o) { return o.label; }).join() === 'MOVE,RAM,END ROLL' && ram0 && ram0.ok === false && /no creature within its 20 ft/.test(ram0.why));
+      okGc('1b a square rolls it and the squares come straight back, no ring between ("' + (seen1[1] && seen1[1].title) + '", ring ' + !!(seen1[1] && seen1[1].ring) + '); BACK: the ring; MOVE: the squares again ("' + (seen1[3] && seen1[3].title) + '"), BACK from them: the ring again, not the squares a second time (ring ' + !!(seen1[4] && seen1[4].ring) + ', "' + (seen1[4] && seen1[4].title) + '"); END ROLL ends it -- asked ' + seen1.length + ', the sphere at ' + z1.x + ',' + z1.y + ', the bonus action ' + w1.turn.bonus,
+        seen1.length === 5 && !seen1[1].ring && seen1[1].squares && /20 FT LEFT/.test(seen1[1].title) && seen1[2].ring && !seen1[3].ring && seen1[3].squares && /MOVE THE SPHERE/.test(seen1[3].title) && seen1[4].ring && /20 FT LEFT/.test(seen1[4].title) && z1.x === X + 3 && z1.y === Y + 1 && w1.turn.bonus === 0);
       // 1c. RAM: a goblin 15 ft from the sphere -- RAM lit, its pick the goblin itself (a creature, not a square), and the roll ends on the ram
       placeGc(B1, [[gs1[0], X + 6, Y + 1]]); RUc.startTurn(w1); B1.active = w1; var n1 = (B1.log || []).length;
-      var seen1c = stepGc(Mc.cast(B1, w1, 'flamingsphere', 2, w1), function (p, k) { if (k === 1) return 'ram'; return p.opts[0].value; });
-      var r1c = seen1c[0] || {}, ram1c = (r1c.opts || []).filter(function (o) { return o.label === 'RAM'; })[0], l1c = (B1.log || []).slice(n1).join(' / ');
-      okGc('1c RAM lit (' + !!(ram1c && ram1c.ok !== false) + ': "' + (ram1c && ram1c.note) + '"); its pick ' + (seen1c[1] ? seen1c[1].pick.map(function (w) { return w.id || (w.x + ',' + w.y); }).join(',') + ' "' + seen1c[1].opts[0].label + '"' : 'none') + '; asked ' + seen1c.length + '; rammed ' + /rammed/.test(l1c),
-        !!ram1c && ram1c.ok !== false && seen1c.length === 2 && seen1c[1].pick[0] === gs1[0] && !seen1c[1].squares && /RAM THE GOBLIN/.test(seen1c[1].opts[0].label) && /rammed/.test(l1c));
+      var seen1c = stepGc(Mc.cast(B1, w1, 'flamingsphere', 2, w1), function (p, k) { if (k === 1) return 0; if (k === 2) return 'ram'; return p.opts[0].value; }); // (12-01: the squares first, BACK to the ring, then RAM)
+      var r1c = seen1c[1] || {}, ram1c = (r1c.opts || []).filter(function (o) { return o.label === 'RAM'; })[0], l1c = (B1.log || []).slice(n1).join(' / ');
+      okGc('1c RAM lit (' + !!(ram1c && ram1c.ok !== false) + ': "' + (ram1c && ram1c.note) + '") on the ring reached by BACK (squares first ' + !!(seen1c[0] && seen1c[0].squares) + ', ring ' + !!r1c.ring + '); its pick ' + (seen1c[2] ? seen1c[2].pick.map(function (w) { return w.id || (w.x + ',' + w.y); }).join(',') + ' "' + seen1c[2].opts[0].label + '"' : 'none') + '; asked ' + seen1c.length + '; rammed ' + /rammed/.test(l1c),
+        !!ram1c && ram1c.ok !== false && seen1c.length === 3 && !!seen1c[0].squares && !seen1c[0].ring && !!r1c.ring && seen1c[2].pick[0] === gs1[0] && !seen1c[2].squares && /RAM THE GOBLIN/.test(seen1c[2].opts[0].label) && /rammed/.test(l1c));
       // 2. HIDE AND BLINDSIGHT: a rogue and the ochre jelly (blindsight 60) on the grid -- greyed with the why; with a goblin too, greyed still (on the grid every foe must lose her);
       //    the jelly 70 ft off, lit. In the simple fight a hide from one is a hide: the jelly alone, greyed; the jelly and a goblin, lit, its note naming the jelly. The card's line
       var hideOf = function (B, r) { RUc.startTurn(r); B.active = r; return (B.commands(r) || []).filter(function (c) { return c.id === 'hide'; })[0]; };
@@ -21624,7 +21687,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var B6 = D.npcFight('?npc=trooper,guard,goblin&lvl=3&vs=fighter:3', { bench: true }); D.battle = B6; B6.enter(); var k6 = 0; while (!B6.order.length && k6++ < 400) B6.co.next();
       var fo6 = function (k) { return B6.units.filter(function (w) { return w.kind === k; })[0]; }, B6L = mkStoryGb('line', 4), gl6 = byIdGb(B6L, 'g1');
       var c6t = cardLines(fo6('trooper')), c6g = cardLines(fo6('guard')), c6b = cardLines(fo6('goblin')), c6l = cardLines(gl6);
-      var WANT6 = 'Soldiering: sets shields with a trained mate (+2 AC, cover behind, the push); a pike sets behind a set shield.';
+      // (12-01, Griz: "awful long line" -- the card's Soldiering line is now two: the first, then the +2 AC one; the lines are joined with " / " here)
+      var WANT6 = 'Soldiering: sets shields with a trained mate / +2 AC, cover behind, the push; a pike sets behind.';
       okGb('6 the card\'s line: the trooper ' + (c6t.indexOf(WANT6) >= 0) + ', the Line\'s guard ' + (c6l.indexOf('Soldiering:') >= 0) + ', a guard on the class floor ' + (c6g.indexOf('Soldiering') >= 0) + ', a goblin ' + (c6b.indexOf('Soldiering') >= 0) + ' (want true, true, false, false)',
         c6t.indexOf(WANT6) >= 0 && c6l.indexOf('Soldiering:') >= 0 && c6g.indexOf('Soldiering') < 0 && c6b.indexOf('Soldiering') < 0);
     } catch (eGb6) { repGb.errors.push('6: ' + String(eGb6 && eGb6.stack || eGb6).slice(0, 500)); }

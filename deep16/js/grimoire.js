@@ -1790,20 +1790,24 @@
         var rolls = keys.filter(function (k) { return !reach[k].ram; }), rams = [];
         keys.forEach(function (k) { var r0 = reach[k]; if (!r0.ram) return; var have = rams.filter(function (q) { return q.w === r0.ram; })[0]; if (!have) rams.push({ w: r0.ram, k: k }); else if (r0.cost < reach[have.k].cost) have.k = k; }); // (a big one's nearest square)
         var ramNames = rams.map(function (q) { return nm(B, q.w); }).join(', ');
+        var sqPrompt = function () { return { prompt: { who: u, title: u.name + ': MOVE THE SPHERE -- ' + mv.left + ' FT LEFT', lines: ['A gold square rolls it there.', "X: the sphere's ring -- RAM, END ROLL."], pick: rolls.map(function (k) { return { x: reach[k].x, y: reach[k].y }; }), squares: true,
+            opts: rolls.map(function (k) { var r0 = reach[k]; return { label: 'ROLL ' + r0.cost + ' FT' + (r0.jump ? ', A JUMP' : ''), value: { x: r0.x, y: r0.y } }; }).concat([{ label: 'BACK', value: 0, no: true }]) } }; };
+        var to = null;
+        var backToRing = B.sphereBackToRing === u; B.sphereBackToRing = null; // (BACK from the squares or the ram the ring opened: the ring again, not the squares a second time)
+        if (rolls.length && !backToRing) to = yield sqPrompt(); // (2026-12-01, Griz: "should open with wheel closed and move selected, and not pop the wheel open every time you click a square": the gold squares first, each click rolls; BACK/X opens the ring)
+        if (to) { yield* sphereLeg(B, u, z, mv, to); continue; }
         var ask = yield { prompt: { who: sphereWho(), ring: true, sphere: true, title: u.name + ': THE FLAMING SPHERE -- ' + mv.left + ' FT LEFT', lines: ['Roll it, ram with it, or end the roll (the bonus action is spent).'], opts: [
           { label: 'MOVE', value: 'move', icon: 'move', ok: rolls.length > 0, why: 'no square it can roll to from here', note: 'Its gold squares: a click rolls it there (' + mv.left + ' ft left) -- round what stands in the way, over 5 ft, across a pit up to 10 ft.' },
           { label: 'RAM', value: 'ram', icon: 'shove', ok: rams.length > 0, why: 'no creature within its ' + mv.left + ' ft', note: 'Into ' + ramNames + ': it saves (DEX ' + z.dc + ' or ' + z.dice + ' fire, half), and the sphere stops for this turn.' },
           { label: 'END ROLL', value: 0, icon: 'end', no: true, note: 'The roll ends here; the feet left go with it.' }] } };
         if (!ask) break;
-        var to = null;
         if (ask === 'move') {
-          to = yield { prompt: { who: u, title: u.name + ': MOVE THE SPHERE -- ' + mv.left + ' FT LEFT', lines: ['A gold square rolls it there.'], pick: rolls.map(function (k) { return { x: reach[k].x, y: reach[k].y }; }), squares: true,
-            opts: rolls.map(function (k) { var r0 = reach[k]; return { label: 'ROLL ' + r0.cost + ' FT' + (r0.jump ? ', A JUMP' : ''), value: { x: r0.x, y: r0.y } }; }).concat([{ label: 'BACK', value: 0, no: true }]) } };
+          to = yield sqPrompt();
         } else if (ask === 'ram') {
           to = yield { prompt: { who: u, title: u.name + ': RAM WITH THE SPHERE', lines: ['A creature in its reach: it saves, and the sphere stops for this turn.'], pick: rams.map(function (q) { return q.w; }),
             opts: rams.map(function (q) { var r0 = reach[q.k]; return { label: 'RAM ' + nm(B, q.w).toUpperCase() + ' (' + r0.cost + ' FT)', value: { x: r0.x, y: r0.y } }; }).concat([{ label: 'BACK', value: 0, no: true }]) } };
         }
-        if (!to) continue; // (BACK: the sphere's ring again)
+        if (!to) { B.sphereBackToRing = u; continue; } // (BACK: the sphere's ring again)
         yield* sphereLeg(B, u, z, mv, to);
       }
       if (!mv.rammed && mv.left < 30) B.card(['{y}' + u.name + '{/} rolls the flaming sphere ' + (30 - mv.left) + ' ft.'], 200);

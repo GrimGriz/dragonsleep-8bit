@@ -224,6 +224,9 @@
     var st = sc.st, f = st.flags, north = w.leg === 'north', party = st.party.filter(function (h) { return !h.dead && !h.ko && h.hp > 0 && !h.guest; }), Ln = Wg.LINES;
     var seen = function () { return !!(f.glamourSeen || f.glamourBroken); };
     var open = (north ? Ln.openN : Ln.openS).slice(); if (Wg.katRides(f, w)) open.push(Ln.kat);
+    // (the glamour already broken, the bed holds children and the picture draws them -- Wg.tailPic: the words say so too. 12-01, Griz, on the road north's row: "that
+    // history line seems inaccurate - I saw a single child", then "reword as necessary")
+    if (f.glamourBroken) open[0] = open[0].replace('Chained in the back, goblins', 'Chained in the back, children');
     yield sc.narr(open);
     yield sc.say(In.who('Amara', north ? Ln.amaraN : Ln.amaraS));
     if (!f.wagonBackwards && (In.read(st, 'History', 10) || In.read(st, 'Insight', 10))) { f.wagonBackwards = 1; yield sc.narr(Ln.backwards); } // (the house's silent read, once)
