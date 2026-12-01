@@ -1552,8 +1552,21 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var sy4 = JSON.parse(memSy[HSy.key('sylvia')]);
       okSy('4 a card\'s XP: her slot ' + sy4.party.map(function (h) { return h.xp; }).join(',') + ' (want 1050 each, ' + bk4.each + ' banked), slot 1 as it was ' + (memSy[HSy.key(1)] === slot1Sy),
         sy4.party.every(function (h) { return h.xp === 1050; }) && memSy[HSy.key(1)] === slot1Sy);
-      var srcSy = String(D.counter && D.counter.SCRIPTS && D.counter.SCRIPTS.swann);
-      okSy('5 her booth: the line "I predict you\'ll want to return to this moment" and the save on talking, in her script', /I predict you\\?'ll want to return to this moment/.test(srcSy) && /saveSylvia/.test(srcSy));
+      // (the same day, his "As a pop-up with a save button on it rather than part of her first dialog though", "like over the top of her dialog box": D.swann.Moment)
+      var srcSy = String(D.counter && D.counter.SCRIPTS && D.counter.SCRIPTS.swann), MoSy = D.swann.Moment;
+      okSy('5 her booth puts THE MOMENT up over her question, which reads as it did: the script pushes it ' + /new Moment\(B\)/.test(srcSy) + ', her line "' + (MoSy && MoSy.LINE) + '" not in her dialog ' + !/ask\([^)]*I predict/.test(srcSy),
+        !!MoSy && /new Moment\(B\)/.test(srcSy) && MoSy.LINE === 'I predict you\'ll want to return to this moment.' && !/ask\([^)]*I predict/.test(srcSy) &&/Save your game before adventuring in the cards/.test(srcSy));
+      delete memSy[HSy.key('sylvia')]; D.swann.kept = false; var nSc = D.scenes.length, mo6 = new MoSy(null); D.push(mo6);
+      var top6 = D.top() === mo6, in6 = D.input, pr6 = in6.pressed, ms6 = in6.mouse; in6.mouse = { inside: false };
+      for (var f6 = 0; f6 < 9; f6++) { in6.pressed = function (k) { return k === 'a' && f6 < 3; }; mo6.update(); } // (E held from the talk in its first frames: nothing kept)
+      var early6 = !!memSy[HSy.key('sylvia')];
+      in6.pressed = function (k) { return k === 'a'; }; mo6.update(); in6.pressed = function () { return false; };
+      var kept6 = D.swann.kept, has6 = !!memSy[HSy.key('sylvia')], msg6 = mo6.msg; for (var g6 = 0; g6 < 80 && D.top() === mo6; g6++) mo6.update();
+      okSy('6 THE MOMENT: up on top ' + top6 + '; the talk\'s own E keeps nothing ' + !early6 + '; SAVE keeps her slot (' + kept6 + ', ' + has6 + ') and says "' + msg6 + '", then shuts itself (' + (D.scenes.length === nSc) + '); slot 1 as it was ' + (memSy[HSy.key(1)] === slot1Sy),
+        top6 && !early6 && kept6 === 'sylvia' && has6 && /Kept/.test(String(msg6)) && D.scenes.length === nSc && memSy[HSy.key(1)] === slot1Sy);
+      delete memSy[HSy.key('sylvia')]; D.swann.kept = false; var mo7 = new MoSy(null); D.push(mo7); for (var f7 = 0; f7 < 9; f7++) mo7.update();
+      in6.pressed = function (k) { return k === 'b'; }; mo7.update(); in6.pressed = pr6; in6.mouse = ms6;
+      okSy('7 X: shut, nothing kept (' + D.swann.kept + ', her slot ' + !!memSy[HSy.key('sylvia')] + '), so the cards go to the slot he plays', D.scenes.length === nSc && D.swann.kept === false && !memSy[HSy.key('sylvia')]);
     } catch (eSy) { repSy.errors.push(String(eSy && eSy.stack || eSy).slice(0, 900)); }
     try { if (TSy) { TSy.nav = navSy; TSy.navDelay = dlSy; } } catch (eU) { /* (no bar) */ }
     HSy.cur = wasSy.cur; HSy.slot = wasSy.slot; HSy.playing = wasSy.playing;

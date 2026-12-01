@@ -182,15 +182,49 @@
   S.open = function (o) { var tb = new Table(o); D.push(tb); return tb; };
   S.tester = T.tester;
 
+  // ------------------------------------------------------------------ THE MOMENT (11-28, Griz: "As a pop-up with a save button on it rather than part of her first dialog
+  // though", "like over the top of her dialog box"): a small window over her question, her line and one button, SAVE -- E or a click keeps the game in her own slot
+  // (js/house.js H.saveSylvia: none of his three written) and says so; X, or a click off the window, shuts it and keeps nothing
+  function Moment(B) { this.kind = 'swannmoment'; this.B = B; this.t = 0; this.msg = null; this.closeIn = 0; this.opaque = false; }
+  Moment.LINE = 'I predict you\'ll want to return to this moment.';
+  Moment.prototype.box = function () { var w = 276, h = 58, x = Math.round((D.W - w) / 2), y = Math.round((D.H - h) / 2); return { x: x, y: y, w: w, h: h, bx: x + Math.round((w - 80) / 2), by: y + 30, bw: 80, bh: 16 }; };
+  Moment.prototype.save = function () {
+    var k = D.house.saveSylvia(this.B); S.kept = k || false; D.sfx(k ? 'confirm' : 'error');
+    this.msg = k ? 'Kept. LEAVE at her table returns here.' : 'The save would not keep (the browser is full?).'; this.closeIn = k ? 70 : 0; return k;
+  };
+  Moment.prototype.shut = function () { if (D.top() === this) D.pop(); };
+  Moment.prototype.update = function () {
+    this.t++;
+    if (this.closeIn) { if (--this.closeIn === 0) this.shut(); return; }
+    if (this.t < 8) return; // (the E that spoke to her is not the E that saves)
+    var m = I.mouse, b = this.box(), inBox = m.inside && m.x >= b.x && m.x < b.x + b.w && m.y >= b.y && m.y < b.y + b.h, onBtn = m.inside && m.x >= b.bx && m.x < b.bx + b.bw && m.y >= b.by && m.y < b.by + b.bh;
+    if (I.pressed('a') || (m.click && onBtn)) { this.save(); return; }
+    if (I.pressed('b') || m.rclick || (m.click && !inBox)) { D.sfx('cancel'); this.shut(); }
+  };
+  Moment.prototype.draw = function (ctx) {
+    var b = this.box(), W8 = D.WIN8;
+    ctx.fillStyle = 'rgba(4,3,10,.45)'; ctx.fillRect(0, 0, D.W, D.H);
+    D.win8(ctx, b.x, b.y, b.w, b.h);
+    D.text(ctx, Moment.LINE, D.W / 2, b.y + 10, W8.text, 'center');
+    if (this.msg) D.text(ctx, '{y}' + this.msg + '{/}', D.W / 2, b.y + 34, W8.text, 'center');
+    else { ctx.fillStyle = W8.sel; ctx.fillRect(b.bx, b.by, b.bw, b.bh); D.text(ctx, '{y}SAVE{/}', b.bx + b.bw / 2, b.by + 4, W8.text, 'center'); }
+    ctx.fillStyle = 'rgba(4,3,10,.95)'; ctx.fillRect(0, D.H - 17, D.W, 17);
+    D.hint(ctx, 'E save · X not now', D.W / 2, D.H - 12, '#9a96a8', 'center');
+  };
+  S.Moment = Moment;
+
   // ------------------------------------------------------------------ her booth: THE CUP or READ THE CARDS, the tester switch on
-  var cup = C.SCRIPTS && C.SCRIPTS.swann;
+  var cup =C.SCRIPTS && C.SCRIPTS.swann;
   if (cup) C.SCRIPTS.swann = function* (sc, B, id) {
     if (!T.tester()) { yield* cup(sc, B, id); return; }
     // (11-28, Griz: "Give sylvia a 'I predict you'll want to return to this moment' save on talking to her, and be sure leave goes to that slot with the cards you worked":
-    // the game kept in her own slot as she is spoken to -- js/house.js H.saveSylvia -- and her table's LEAVE and the cards' XP go there; where nothing could be kept
-    // (a staged game, a full browser) her 11-16 line stands: "have sylvias text say 'save you game before adventuring in the cards'")
-    var HbS = D.house, keptS = HbS && HbS.saveSylvia ? HbS.saveSylvia(B) : false; S.kept = keptS;
-    var a = yield sc.ask(keptS ? 'I predict you\'ll want to return to this moment. The cup, or the cards?' : 'The cup, or the cards? Save your game before adventuring in the cards.', ['THE CUP (5 SP)', 'READ THE CARDS', 'LEAVE'], 'attentive');
+    // the game kept in her own slot -- js/house.js H.saveSylvia -- and her table's LEAVE and the cards' XP go there. Then, the same day, on the first build's line inside
+    // her dialog: "As a pop-up with a save button on it rather than part of her first dialog though", "like over the top of her dialog box" -- S.Moment below, up over
+    // her question as it stood (his 11-16 "have sylvias text say 'save you game before adventuring in the cards'"); a game that keeps no save (staged, a situation) gets none)
+    var HbS = D.house; S.kept = false;
+    if (HbS && HbS.saveSylvia && HbS.playing && HbS.cur && !HbS.cur.staged && !HbS.cur.situation) setTimeout(function () { var tp = D.top(); if (tp && tp.kind === 'counter') D.push(new Moment(B)); }, 0); // (once her counter is up: pushed here it sat under her dialog)
+    var a = yield sc.ask('The cup, or the cards? Save your game before adventuring in the cards.', ['THE CUP (5 SP)', 'READ THE CARDS', 'LEAVE'], 'attentive');
+    var keptS = S.kept;
     if (a === 0) { yield* cup(sc, B, id); return; }
     if (a !== 1) return;
     yield sc.say([T.LINES.booth, '{g}' + T.LINES.leave + '{/}'], 'work');
