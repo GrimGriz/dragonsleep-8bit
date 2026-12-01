@@ -4,6 +4,13 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-01
 
+- 2026-12-01 · `5c24354b` · the bestiary · `drider_p1` re-cut from DRIDER-P1 with `longsword`, `bite`, `longbow` and `cast` rows, every frame's lowest toe on one row, the old anchor kept; the new rows not wired · *"Yes, start it"*
+- 2026-12-01 · `f657fc7a` · the bestiary · `drillmaster_p1`, a new sheet from DRILLMASTER-STAFF-COMBAT (38 rows): idle, walk, staff sweep, hurt, `jumpattack`; nothing wears it yet · *"Yes, start it"*
+- 2026-12-01 · `1932999d` · the bestiary · `drow_p1` re-cut from DROW-P1 with a new `shortsword` row · *"Yes, start it"*
+- 2026-12-01 · `e5a6be56` · the bestiary · `drow_p0`, the Drow Captain, re-cut from DROW-P0 with a new `shortsword` row beside the crossbow attack, hurt and cast · *"Yes, start it"*
+- 2026-12-01 · `7b27328e` · the bestiary · `spellweaver_p1` re-cut from SPELLWEAVER-P1: idle, walk, attack, cast · *"Yes, start it"*
+- 2026-12-01 · `de462f40` · the bestiary · `hask_p0`, the Bandit Captain, re-cut from HASK-P0 with new `dagger` and `throwndagger` rows · *"Yes, start it"*
+- 2026-12-01 · `3d9bc71a` · the bestiary · `duergar_p0` re-cut from DUERGAR-P0, dwarf-sized (44 rows): idle, walk, pick attack, hurt, cast · *"Yes, start it"*
 - 2026-12-01 · `4edf6cfe` · the bestiary · `drillsergeant_p0` re-cut from the art desk's DRILLSERGEANT-P0, dwarf-sized (42 rows): idle, walk, attack 6, hurt 4 ending prone, and SE-only `double_slash` and `shortsword_poke`, not wired · *"safe to start a sonnet on the cutting in Fresh, even if we have an Opus doing the wirings"*
 - 2026-12-01 · `c06abb1d` · the bestiary · `berserker_p1` re-cut from BERSERKER-P1 on the generic man, in a 72-high cell so the raised axe is not clipped · *"Yes, start it"*
 - 2026-12-01 · `2ce6ea69` · the bestiary · `veteran_p1` re-cut from VETERAN-P1 on the generic man, with a new `crossbow` row that nothing plays yet · *"Yes, start it"*
