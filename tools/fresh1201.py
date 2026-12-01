@@ -58,3 +58,29 @@ def install_clean():
         keep = [i + 1 for i in range(n) if i + 1 == big or sz[i] >= 0.04 * sz.max() or (near & (lab == i + 1)).any()]
         return np.isin(lab, keep)
     VS.figure = clean
+
+
+def windows_json(delivery, rename=None, only=None):
+    """the same table from a FRAME-MAP.json package (Duergar, Spellweaver, Drow, Drillmaster, Drider): a list `rows` or `pages` of {facing, key | action | runtime_row_proposed,
+    source, frames: [{index | runtime_index, bounds_px | crop_ltrb | source_window_xyxy}]}; a page with `source_boxes_xyxy` and `playback_frames` (the Drillmaster's) takes frame i
+    from box playback_frames[i] less one. Rows are lower-cased, then renamed by `rename`"""
+    import json
+    j = json.load(open(os.path.join(delivery, 'FRAME-MAP.json'), encoding='utf-8'))
+    out = []
+    for e in (j.get('rows') or j.get('pages')):
+        act = (e.get('key') or e.get('runtime_row_proposed') or e.get('action')).lower()
+        act = (rename or {}).get(act, act)
+        if only and act not in only:
+            continue
+        src = e['source']
+        if not os.path.exists(os.path.join(delivery, src)):
+            src = [d + '/' + src.split('/')[-1] for d in ('SOURCES', 'sources') if os.path.exists(os.path.join(delivery, d, src.split('/')[-1]))][0]
+        if e.get('frames'):
+            for f in e['frames']:
+                b = f.get('bounds_px') or f.get('crop_ltrb') or f.get('source_window_xyxy')
+                i = f['index'] if 'index' in f else f['runtime_index']
+                out.append((delivery, e['facing'], act, int(i), src, tuple(int(v) for v in b)))
+        else:
+            for i, n in enumerate(e['playback_frames']):
+                out.append((delivery, e['facing'], act, i, src, tuple(int(v) for v in e['source_boxes_xyxy'][n - 1])))
+    return out

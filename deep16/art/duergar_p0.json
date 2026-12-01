@@ -1,55 +1,64 @@
 {
  "image": "art/duergar_p0.png",
- "fw": 64,
+ "fw": 42,
  "fh": 64,
- "ax": 32,
+ "ax": 21,
  "ay": 61,
- "top": 38,
+ "top": 42,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 64,
+   "fw": 42,
    "fh": 64,
-   "ax": 32,
+   "ax": 21,
    "ay": 61,
-   "frames": 2,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
    "y": 512,
-   "fw": 64,
+   "fw": 42,
    "fh": 64,
-   "ax": 32,
+   "ax": 21,
    "ay": 61,
-   "frames": 9,
+   "frames": 8,
    "fps": 10
   },
   "attack": {
    "y": 1024,
-   "fw": 192,
-   "fh": 192,
-   "ax": 96,
-   "ay": 125,
-   "frames": 6,
-   "fps": 12
-  },
-  "hurt": {
-   "y": 2560,
-   "fw": 64,
+   "fw": 60,
    "fh": 64,
-   "ax": 32,
+   "ax": 30,
    "ay": 61,
    "frames": 6,
+   "fps": 12,
+   "release": 3
+  },
+  "hurt": {
+   "y": 1536,
+   "fw": 52,
+   "fh": 64,
+   "ax": 26,
+   "ay": 61,
+   "frames": 4,
    "fps": 10
   },
   "cast": {
-   "y": 3072,
-   "fw": 64,
+   "y": 2048,
+   "fw": 50,
    "fh": 64,
-   "ax": 32,
+   "ax": 25,
    "ay": 61,
    "frames": 7,
-   "fps": 10
+   "fps": 10,
+   "release": 5
   }
- }
+ },
+ "name": "Duergar",
+ "hold": [
+  "attack: one right-handed hooking pick strike, contact printed 4 (zero-based 3); the melee row depicts the pick, the foe's javelin attack has no row of its own",
+  "hurt: four drawings condensing the legacy collapse, the last down on the ground; check clearance in engine",
+  "cast: the shared empty-handed gesture (Enlarge and Invisibility), pick and shield out of the hands, peak on printed 6 (zero-based 5) -- nothing plays a cue there until the engine wires one"
+ ],
+ "source": "drawn by the art desk (DUERGAR-P0, 11-28: dark steel scale mail, round shield, hooked war pick, javelins -- idle, walk, pick attack, hurt, cast), cut by tools/duergar-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 }
