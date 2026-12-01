@@ -1,37 +1,44 @@
 {
  "image": "art/bandit_p1.png",
- "fw": 96,
- "fh": 96,
- "ax": 48,
- "ay": 84,
- "top": 60,
+ "fw": 38,
+ "fh": 64,
+ "ax": 19,
+ "ay": 61,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
+   "fw": 38,
+   "fh": 64,
+   "ax": 19,
+   "ay": 61,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
-   "y": 768,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 512,
+   "fw": 42,
+   "fh": 64,
+   "ax": 21,
+   "ay": 61,
    "frames": 8,
    "fps": 10
   },
   "attack": {
-   "y": 1536,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 1024,
+   "fw": 56,
+   "fh": 64,
+   "ax": 28,
+   "ay": 61,
    "frames": 8,
-   "fps": 12
+   "fps": 12,
+   "release": 4
   }
- }
+ },
+ "name": "Bandit",
+ "hold": [
+  "walk: the contacts 1 and 5 alternate the lead leg; the 4-5 and 8-1 joins in SE and E have close stride extensions, and rear NE hides some of the foot transfer through 5-6 under the cape (the art desk's own notes)",
+  "attack: printed 5 (zero-based 4) is the proposed visual contact, the release; in S and SE frames 5 and 6 differ little in arm extension -- check engine playback before changing any timing"
+ ],
+ "source": "drawn by the art desk (BANDIT-P1, 11-28: the Bandit on realistic proportions -- the ART-122 generic man's face, shaggy brown hair and beard, the teal hood and cape, slate armour and short steel blade), cut by tools/bandit-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by the Bandit and Skell"
 }
