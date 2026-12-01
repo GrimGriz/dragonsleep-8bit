@@ -1,37 +1,55 @@
 {
  "image": "art/veteran_p1.png",
- "fw": 96,
- "fh": 96,
- "ax": 48,
- "ay": 84,
- "top": 64,
+ "fw": 52,
+ "fh": 64,
+ "ax": 26,
+ "ay": 61,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
+   "fw": 52,
+   "fh": 64,
+   "ax": 26,
+   "ay": 61,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
-   "y": 768,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 512,
+   "fw": 52,
+   "fh": 64,
+   "ax": 26,
+   "ay": 61,
    "frames": 8,
    "fps": 10
   },
   "attack": {
-   "y": 1536,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 1024,
+   "fw": 94,
+   "fh": 64,
+   "ax": 47,
+   "ay": 61,
    "frames": 8,
-   "fps": 12
+   "fps": 12,
+   "release": 3
+  },
+  "crossbow": {
+   "y": 1536,
+   "fw": 58,
+   "fh": 64,
+   "ax": 29,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
   }
- }
+ },
+ "name": "Sergeant",
+ "hold": [
+  "walk: contacts 1 and 5 and the loop 8-1; the cape, the stride foreshortening and the shin-guard lighting make the lead-leg swap subtle in profile and rear NE; check 7-8 in N (the art desk's own notes)",
+  "attack: melee contact printed 4 (zero-based 3) is the release; the row is the Melee page (longsword right, shortsword left)",
+  "crossbow: a new row, one firing cycle from low ready and back, release printed 4 (zero-based 3); the engine supplies the bolt (the art desk's own note) -- nothing plays it until the Heavy Crossbow wiring"
+ ],
+ "source": "drawn by the art desk (VETERAN-P1, 11-28: the Sergeant on realistic proportions -- the ART-122 generic man in the teal cloak, splint armour and quilted padding, longsword and shortsword, and a Heavy Crossbow row), cut by tools/veteran-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by the Sergeant"
 }
