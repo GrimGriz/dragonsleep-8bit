@@ -1,37 +1,65 @@
 {
  "image": "art/hask_p0.png",
- "fw": 96,
- "fh": 96,
- "ax": 48,
- "ay": 84,
- "top": 61,
+ "fw": 48,
+ "fh": 64,
+ "ax": 24,
+ "ay": 61,
+ "top": 48,
  "anims": {
   "idle": {
    "y": 0,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
+   "fw": 48,
+   "fh": 64,
+   "ax": 24,
+   "ay": 61,
+   "frames": 4,
    "fps": 6
   },
   "walk": {
-   "y": 768,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
+   "y": 512,
+   "fw": 50,
+   "fh": 64,
+   "ax": 25,
+   "ay": 61,
    "frames": 8,
    "fps": 10
   },
   "attack": {
+   "y": 1024,
+   "fw": 70,
+   "fh": 64,
+   "ax": 35,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
+  },
+  "dagger": {
    "y": 1536,
-   "fw": 96,
-   "fh": 96,
-   "ax": 48,
-   "ay": 84,
-   "frames": 8,
-   "fps": 12
+   "fw": 64,
+   "fh": 64,
+   "ax": 32,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
+  },
+  "throwndagger": {
+   "y": 2048,
+   "fw": 60,
+   "fh": 64,
+   "ax": 30,
+   "ay": 61,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
   }
- }
+ },
+ "name": "Bandit Captain",
+ "hold": [
+  "walk: rear NE has a short stride and overlapping knees in the passing poses; the contact rolls in SE and E are small (the art desk's own notes)",
+  "melee is Scimitar, Scimitar, Dagger (attack twice, dagger once); ranged is two Thrown Daggers: check the recovery into idle and the stock of thrown daggers in engine",
+  "several E action poses angle slightly toward the viewer (the art desk's own note)"
+ ],
+ "source": "drawn by the art desk (HASK-P0, 11-28: the generic Bandit Captain on realistic proportions -- the ART-122 generic man in studded leather, scimitar and dagger), cut by tools/hask-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by the Bandit Captain"
 }
