@@ -4,6 +4,14 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-01
 
+- 2026-12-01 · `195e9d98` · the grid's rules · The Flaming Sphere's roll opens on its gold squares and comes back to them after each roll; BACK opens its ring for RAM and END ROLL; bench `grid1125c` · *"should open with wheel closed and move selected, and not pop the wheel open every time you click a square"*
+- 2026-12-01 · `195e9d98` · the grid's rules · A healing item reaches an ally in a creature's claws or swallowed from 5 ft of the holder's body, where it had measured to the holder's far corner; bench `notes1201` · *"couldn't give either of them a simples"*
+- 2026-12-01 · ruled · the Halfway Inn · NO TAKE HER AT NELL: the option is pulled (`195e9d98`); her name and her road in pieces stay, the walk round and the yard's shore words stand unreached · *"I don't think we should allow a take-her option"*, *"pull the 'TAKE HER' part"*
+- 2026-12-01 · `195e9d98` · the Halfway Inn · Katarina is drawn on her own seat on Doran's left, the cover's end over part of her · *"she's allowed to move out of view, parts of her will be visible beside Doran"*
+- 2026-12-01 · `195e9d98` · the game show · RETRY THE WAVE keeps Sylvia's card on the address, and the chest before a retried wave says armour goes on before the wave · *"just a clean URL as if pasted, was no longer in sylvia's card"*
+- 2026-12-01 · `195e9d98` · the leveling · Soldiering on the creature card in two short lines · *"awful long line"*
+- 2026-12-01 · `195e9d98` · eyes on the screen · The wagon on the road north opens on "children" once the glamour is broken; the readied spell's door gives its wizard Burning Hands · *"reword as necessary"*
+- 2026-12-01 · ruled · the story build · The patrol lady's cuffs approved for a cutter, and both wagon beats laned for a seat (the portrait talk, an open road with a wagon, the riders glamoured children); unbuilt · *"approve cuff fix"*, *"that they are battle goblins not glamoured child ones too"*, *"lane them"*
 - 2026-12-01 · `5c24354b` · the bestiary · `drider_p1` re-cut from DRIDER-P1 with `longsword`, `bite`, `longbow` and `cast` rows, every frame's lowest toe on one row, the old anchor kept; the new rows not wired · *"Yes, start it"*
 - 2026-12-01 · `f657fc7a` · the bestiary · `drillmaster_p1`, a new sheet from DRILLMASTER-STAFF-COMBAT (38 rows): idle, walk, staff sweep, hurt, `jumpattack`; nothing wears it yet · *"Yes, start it"*
 - 2026-12-01 · `1932999d` · the bestiary · `drow_p1` re-cut from DROW-P1 with a new `shortsword` row · *"Yes, start it"*
