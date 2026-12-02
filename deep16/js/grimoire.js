@@ -424,7 +424,23 @@
   };
   // Command (SRD 5.1): one word, WIS; the dead and those with no speech are deaf to it. The Mirror's asking (RULED 09-28)
   var WORDS = [{ label: 'GROVEL (prone, its turn gone)', value: 'grovel', icon: 'grovel', note: 'On its next turn it falls prone, and that turn ends.' }, { label: 'HALT (no move, no action)', value: 'halt', icon: 'halt', note: 'On its next turn it does not move and takes no action.' }, { label: 'FLEE (away from you, its turn)', value: 'flee', icon: 'dash', note: 'On its next turn it spends the move getting away from you, the fastest way it has.' }, { label: 'DROP (what it holds)', value: 'drop', icon: 'drop', note: 'On its next turn it drops whatever it holds, and that turn ends.' }]; // (icon, note: the word on the ring -- THE POPUP RULE, js/ui.js promptRing, 11-18)
-  function deaf(w) { return w.type === 'undead' || (w.abil && w.abil.int <= 3) ? 'it does not understand' : ''; }
+  // WHO UNDERSTANDS A WORD (12-02, the fixes seat; the grid's rules lane, his 11-26 "should a shambling mound count as a person (re command, et al)"): SRD 5.1 Command, "The spell
+  // has no effect if the target is undead, if it doesn't understand your language". It guessed "undead or INT 3 or less", and the shambling mound (INT 5, "Languages —") obeyed.
+  // Now the block's own Languages line (deep16/data/languages.js, tools/languages.py from srd/): a bare dash understands no word. A hero, or one with a language, does; a block
+  // the SRD has not (the game's own makings) keeps the old guess. Spells that need the word understood read M.speaksNone -- Command alone of the built ones (Suggestion, Mass
+  // Suggestion and Geas, "that can hear and understand you", are not built; Vicious Mockery's "it need not understand you" and Hideous Laughter's INT 4 are their own rules)
+  M.langsOf = function (w) {
+    var L = D.LANGS || (window.D16 && window.D16.LANGS); if (!w || !L) return null;
+    var blk = w.kind && D.FOES && D.FOES[w.kind], names = [blk && blk.name, w.srdName, w.name].filter(Boolean);
+    for (var i = 0; i < names.length; i++) { var k = String(names[i]).toLowerCase(); if (Object.prototype.hasOwnProperty.call(L, k)) return L[k]; }
+    return null;
+  };
+  M.speaksNone = function (w) {
+    if (!w || w.cls || (w.side === 'party' && w.src && w.src.cls)) return false; // (a hero speaks Common)
+    var l = M.langsOf(w); if (l != null) return /^\s*[—–-]\s*$/.test(l);
+    return !!(w.abil && w.abil.int <= 3); // (no SRD block: the old guess)
+  };
+  function deaf(w) { return w.type === 'undead' ? 'it is undead' : M.speaksNone(w) ? 'it understands no language' : ''; }
   E.command = {
     summary: function () { return 'a foe you can see within 60 ft · WIS · one word it obeys on its turn: GROVEL, HALT, FLEE, DROP'; },
     cast: function* (B, u, t, slot, head, x) {

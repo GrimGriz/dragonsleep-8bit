@@ -24097,6 +24097,35 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // COMMAND AND A CREATURE WITH NO LANGUAGE (mode=command1202; the fixes seat of 12-02, the grid's rules lane, his 11-26 "should a shambling mound count as a person (re command,
+  // et al)"; SRD 5.1 Command: "no effect if the target is undead, if it doesn't understand your language"): 1 the blocks' Languages lines read (deep16/data/languages.js); 2 a
+  // cleric's Command, every save failed, at a shambling mound (INT 5, no language) and a wyvern (INT 5, none): no effect, said why; at a gnoll and a bugbear: obeyed; at a
+  // skeleton: undead; 3 the AI's Command passes over the mound; 4 a hero understands
+  if (get('mode', '') === 'command1202') {
+    var repCM = { checks: [], errors: [] }, d0CM = D.d, MCM = D.magic;
+    function okCM(what, v) { repCM.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runCM(g) { var v, k = 0, st; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; if (st.value && st.value.aim) v = null; } }
+    try {
+      var B = D.npcFight('?npc=shamblingmound,wyvern,gnoll,bugbear,skeleton&lvl=9&vs=cleric', {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); B.dark = false;
+      var cl = B.units.filter(function (u) { return u.cls === 'cleric'; })[0], foe = function (k) { return B.units.filter(function (u) { return u.kind === k; })[0]; };
+      var ks = ['shamblingmound', 'wyvern', 'gnoll', 'bugbear', 'skeleton'];
+      okCM('1 the Languages lines: ' + ks.map(function (k) { return k + ' "' + MCM.langsOf(foe(k)) + '" none ' + MCM.speaksNone(foe(k)); }).join('; ') + '; the cleric none ' + MCM.speaksNone(cl) + ' (want the mound and the wyvern none, the rest not)',
+        MCM.speaksNone(foe('shamblingmound')) && MCM.speaksNone(foe('wyvern')) && !MCM.speaksNone(foe('gnoll')) && !MCM.speaksNone(foe('bugbear')) && !MCM.speaksNone(cl) && foe('shamblingmound').abil.int === 5);
+      var said = [];
+      D.d = function () { return 1; }; // (every save a 1)
+      var res = ks.map(function (k) { var t = foe(k); t.x = cl.x + 2; t.y = cl.y; D.rules.startTurn(cl); B.active = cl; B.cards = []; delete t.conds.commanded; runCM(MCM.cast(B, cl, 'command', 1, t)); said = (B.cards || []).map(function (c) { return c.lines.join(' / ').replace(/\{\/?[a-z]*\}/g, ''); }); return { k: k, obeyed: !!t.conds.commanded, why: said.join(' | ') }; });
+      D.d = d0CM;
+      var by = {}; res.forEach(function (r) { by[r.k] = r; });
+      okCM('2 Command, every save failed: ' + res.map(function (r) { return r.k + (r.obeyed ? ' obeys' : ' no effect') + ' ("' + (r.why.match(/(undead|understands no language|obeys)[^|/]*/) || [''])[0] + '")'; }).join('; ') + ' (want the mound, the wyvern and the skeleton untouched, the gnoll and the bugbear obeying)',
+        !by.shamblingmound.obeyed && /understands no language/.test(by.shamblingmound.why) && !by.wyvern.obeyed && !by.skeleton.obeyed && /undead/.test(by.skeleton.why) && by.gnoll.obeyed && by.bugbear.obeyed);
+      // 3. the AI's pick: the mound alone in reach, then the mound and the gnoll
+      foe('shamblingmound').x = cl.x + 2; foe('shamblingmound').y = cl.y - 1; foe('gnoll').x = cl.x + 2; foe('gnoll').y = cl.y + 1; ['shamblingmound', 'gnoll'].forEach(function (k) { delete foe(k).conds.commanded; }); D.grid.setup(D.grid.map, B.units); B.cache = null; var why3 = ['shamblingmound', 'gnoll'].map(function (k) { return k + ' targetOK ' + MCM.targetOK(B, cl, MCM.geo('command'), foe(k)); }).join(', '); var E3 = { g: MCM.geo('command') }, fs3 = [foe('shamblingmound')], a3 = MCM.EFFECT.command.ai(B, cl, E3, 1, fs3), a3b = MCM.EFFECT.command.ai(B, cl, E3, 1, [foe('shamblingmound'), foe('gnoll')]);
+      okCM('3 the AI\'s Command: at the mound alone ' + (a3 && a3.t ? a3.t.kind : a3) + ', with the gnoll by ' + (a3b && a3b.t ? a3b.t.kind : a3b) + ' (want none, the gnoll; ' + why3 + ', DC ' + cl.spellDC + ')', !(a3 && a3.t) && a3b && a3b.t && a3b.t.kind === 'gnoll');
+    } catch (eCM) { repCM.errors.push(String(eCM && eCM.stack || eCM).slice(0, 900)); D.d = d0CM; }
+    var preCM = document.createElement('pre'); preCM.id = 'out'; preCM.textContent = 'BENCH16 ' + JSON.stringify(repCM);
+    document.body.appendChild(preCM);
+    return;
+  }
   // PAPA AND LYMEN AT THE FRONT DOOR'S AREA (mode=papadoor1202; the fixes seat of 12-02, Silverton's lane, his 11-27: "the papa and lymen talk trigger should probably be the area
   // around the front door of the hex, they might get there by leaving the hex after having gone in north, west or east"): 1 the party stood two squares off the front door after a
   // walk (R0.path an empty list, as js/roam.js leaves it): due; 2 a walk up the plaza toward the door, the roam's own loop driven: the talk plays before the Hex, the walk stopped;
