@@ -4,6 +4,11 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `d49c42f8` · shipped · main to live, 50 commits from `d13a1f2f`: the day's five seats (the first game's mouse, the fixes, the maps, the gate's health, the Pocket DM's rework A B D E F, the cutter's stock); the full gate GREEN (467 checks) on `55d7bbf8` · *"continue with push to live and then close"*
+- 2026-12-02 · ruled · the grid's rules · The human's and half-elf's extra language stays off the heroes' sheets · *"that's for players, changing it changes plenty - leave it until another issue brings up languages"*
+- 2026-12-02 · ruled · the maps · The road's bank, hedgerow and drystone wall kept as the seat chose them, and the dwarven hallway behind Holding the Stair waits for the caves art · *"Leans for now, I'll see re: #1 when I finally look at the eye rows or do another playthrough"*
+- 2026-12-02 · ruled · the Pocket DM and the races · The formation pane's zoom, the roll dropped when a unit of his own is laid first, and five fights a page all stand · *"1 - fine for now"*, *"2 - leave it"*, *"3 - Good"*
+- 2026-12-02 · ruled · eyes on the screen · The full gate's show stays at one seed · *"1 - no"*
 - 2026-12-02 · `f9aac3cc` · eyes on the screen · Row `eyes-mouse8-1202` dropped; by the mouse-and-maps seat · *"4 - drop it"*
 - 2026-12-02 · `d1c5b40f` · the grid's rules · Command reads the caster's languages too: a gnoll (Gnoll only) no longer obeys a party that speaks only Common; a hero speaks their race's SRD languages, a druid Druidic, a rogue Thieves' cant; `eyes-command-tongue-1202` cut for `eyes-command-caster-1202b`; by the fixes seat · *"1- Check SRD, it's probably yes"*
 - 2026-12-02 · `71c72d24` · the menus · The Pocket DM camp's M menu EXIT offers TO THE FRONT PAGE, where it offered STAY alone · *"2 - yes"*
