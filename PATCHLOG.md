@@ -4,6 +4,13 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `fcbc5529` · the maps · `rubble_p1`'s scatter laid on the 21 other rough-ground fight maps (only camp and the Breach had it), the bog's reed-tussocks left as they are; by the mouse-and-maps seat · *"I suspect the reasoning was that weeks usage budget, let's overrule that"*
+- 2026-12-02 · `1d394b87` · the maps · THE INN YARD's fight map drawn in the Halfway Inn's own art: the inn and stable with their walls, lit windows, lamps and roofs, the well, woodpile, hitching rail, Amara's wagon and the ruts
+- 2026-12-02 · `1534f931` · the maps · THE OPEN ROAD's art on six fight maps: dirt road, ruts and verges, grass, and a bank, hedgerow or drystone wall where the cave rock stood (the Road South, the Pit road by day, the Bridge); the Road North and the Pit road's hills the ground only
+- 2026-12-02 · `958f4d29` · the maps · Holding the Stair moved to the Keeper's map: the party on the landing, the crews wading up the flooded steps; the dwarven hallway, his maybe, not built · *"Holding the Stair should use the keepers map, with maybe some dwarven hallway in the back?"*
+- 2026-12-02 · `7483e9c0` · the maps · Ceilings for the cloaker's deep gallery (25 ft) and the darkmantles' fork (20 ft) · *"1 yes"*
+- 2026-12-02 · `2bc0e7cc` · the maps · THE CHUUL'S LAKE on the Keeper's model: no rock rim, the lake to every edge, its bed stepping down under one sheet, two squares wadable then the deep only the chuul swims · *"we use water with depth in the keeper fight and lure him out of the water"*, *"yeah, just want the visuals of him coming out of it"*
+- 2026-12-02 · `e0314ca1` · eyes on the screen · Rows `eyes-inn-yard-1202`, `eyes-open-road-1202`, `eyes-stair-keeper-1202`, `eyes-chuul-lake-1202`
 - 2026-12-02 · `bbc05562` · the menus · The keyboard reaches every foe riding a hero: `,` and `.` step through them, and E, the outline, the tooltip and PULL IT OFF take the one picked (it reached only the first); by the fixes seat
 - 2026-12-02 · `4cbd8ec3` · Silverton's hours and words · Papa and Lymen's talk fires within 90 ft of the Hex's front door, by a walk, a clicked square or the door itself · *"the papa and lymen talk trigger should probably be the area around the front door of the hex, they might get there by leaving the hex after having gone in north, west or east"*
 - 2026-12-02 · `72ac96c6` · Silverton's hours and words · FIXED, seven other scheduled events waited for the party to go through a door and now fire after a walk: the hour's turn on the street, the Pit's word, the council's night, the Hex boy, the lantern man, the bands coming in, the true word's call; found by the fixes seat
