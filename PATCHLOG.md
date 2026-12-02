@@ -4,6 +4,9 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `d1c5b40f` · the grid's rules · Command reads the caster's languages too: a gnoll (Gnoll only) no longer obeys a party that speaks only Common; a hero speaks their race's SRD languages, a druid Druidic, a rogue Thieves' cant; `eyes-command-tongue-1202` cut for `eyes-command-caster-1202b`; by the fixes seat · *"1- Check SRD, it's probably yes"*
+- 2026-12-02 · `71c72d24` · the menus · The Pocket DM camp's M menu EXIT offers TO THE FRONT PAGE, where it offered STAY alone · *"2 - yes"*
+- 2026-12-02 · `8c351806` · the grid's rules · E on a foe in reach with no attack left brings up the ring with the "No attack left" card; a click still shows the card alone; row `eyes-ekey-ring-1202b` · *"3 - yes"*
 - 2026-12-02 · `0e668bde` `4834ecbf` · the Pocket DM and the races · A ROLLED FIGHT LAID WITH W: THE ROLL a tab of LAY THE RUNE ahead of the CR bands, a kind a rune, the rest of the roll kept; ADD THIS UNIT TO YOUR STABLE on its card, free the first time in a campaign, then the shop's price; a unit keeps its last formation; by the seat pdm-rework-1202 · *"Having unbound all of my units, I'm wondering if I should be able to place the units rolled with R via W"*, *"yes, rule it"*
 - 2026-12-02 · `7493a871` · the Pocket DM and the races · THE UNITS BY KIND: YOUR BINDINGS the landing page with the picked unit in its formation, UNBOUND a row a kind with its count · *"split the 'your bindings' as the landing page (on the left) with a slightly different colored button 'unbound' at the top that takes you to unbound receipts - replace the right-pane with the bound units"*
 - 2026-12-02 · `fa929f44` · the Pocket DM and the races · THE SHOP CARD AT ONE ZOOM: every figure behind a shop's page at 1, the grid's own (the Thug was doubled, the Hired Blade not) · *"the gnoll zoom looks good, and looks like large will be obviously large at that zoom"*
