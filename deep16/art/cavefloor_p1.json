@@ -1,0 +1,591 @@
+{
+ "_note": "The caves' floors (tools/caves-sheet.py, the art desk's CAVES-CUTTER-HANDOFFb page 1, art-wanted section 110 paste 2, 2026-12-02): 64 floor diamonds on the HIGHWAY's phase, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0); four variants a family. X runs lower-right, Y lower-left; DROP-EDGE-<UL|UR|LR|LL> is rock on that grey side and void opposite; DROP-OUT-<point> rock at that screen corner; DROP-IN-<point> void at that corner. The void is opaque #0a0810. Walkability is the map's, not the mask's.",
+ "image": "art/cavefloor_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "cave_floor_1": "0,0,64,32,32,0",
+  "cave_floor_2": "65,0,64,32,32,0",
+  "cave_floor_3": "130,0,64,32,32,0",
+  "cave_floor_4": "195,0,64,32,32,0",
+  "slate_floor_1": "260,0,64,32,32,0",
+  "slate_floor_2": "325,0,64,32,32,0",
+  "slate_floor_3": "390,0,64,32,32,0",
+  "slate_floor_4": "455,0,64,32,32,0",
+  "sandy_floor_1": "520,0,64,32,32,0",
+  "sandy_floor_2": "585,0,64,32,32,0",
+  "sandy_floor_3": "650,0,64,32,32,0",
+  "sandy_floor_4": "715,0,64,32,32,0",
+  "rough_ground_1": "780,0,64,32,32,0",
+  "rough_ground_2": "845,0,64,32,32,0",
+  "rough_ground_3": "910,0,64,32,32,0",
+  "rough_ground_4": "0,33,64,32,32,0",
+  "drop_edge_ul_1": "65,33,64,32,32,0",
+  "drop_edge_ul_2": "130,33,64,32,32,0",
+  "drop_edge_ul_3": "195,33,64,32,32,0",
+  "drop_edge_ul_4": "260,33,64,32,32,0",
+  "drop_edge_ur_1": "325,33,64,32,32,0",
+  "drop_edge_ur_2": "390,33,64,32,32,0",
+  "drop_edge_ur_3": "455,33,64,32,32,0",
+  "drop_edge_ur_4": "520,33,64,32,32,0",
+  "drop_edge_lr_1": "585,33,64,32,32,0",
+  "drop_edge_lr_2": "650,33,64,32,32,0",
+  "drop_edge_lr_3": "715,33,64,32,32,0",
+  "drop_edge_lr_4": "780,33,64,32,32,0",
+  "drop_edge_ll_1": "845,33,64,32,32,0",
+  "drop_edge_ll_2": "910,33,64,32,32,0",
+  "drop_edge_ll_3": "0,66,64,32,32,0",
+  "drop_edge_ll_4": "65,66,64,32,32,0",
+  "drop_out_t_1": "130,66,64,32,32,0",
+  "drop_out_t_2": "195,66,64,32,32,0",
+  "drop_out_t_3": "260,66,64,32,32,0",
+  "drop_out_t_4": "325,66,64,32,32,0",
+  "drop_out_r_1": "390,66,64,32,32,0",
+  "drop_out_r_2": "455,66,64,32,32,0",
+  "drop_out_r_3": "520,66,64,32,32,0",
+  "drop_out_r_4": "585,66,64,32,32,0",
+  "drop_out_b_1": "650,66,64,32,32,0",
+  "drop_out_b_2": "715,66,64,32,32,0",
+  "drop_out_b_3": "780,66,64,32,32,0",
+  "drop_out_b_4": "845,66,64,32,32,0",
+  "drop_out_l_1": "910,66,64,32,32,0",
+  "drop_out_l_2": "0,99,64,32,32,0",
+  "drop_out_l_3": "65,99,64,32,32,0",
+  "drop_out_l_4": "130,99,64,32,32,0",
+  "drop_in_t_1": "195,99,64,32,32,0",
+  "drop_in_t_2": "260,99,64,32,32,0",
+  "drop_in_t_3": "325,99,64,32,32,0",
+  "drop_in_t_4": "390,99,64,32,32,0",
+  "drop_in_r_1": "455,99,64,32,32,0",
+  "drop_in_r_2": "520,99,64,32,32,0",
+  "drop_in_r_3": "585,99,64,32,32,0",
+  "drop_in_r_4": "650,99,64,32,32,0",
+  "drop_in_b_1": "715,99,64,32,32,0",
+  "drop_in_b_2": "780,99,64,32,32,0",
+  "drop_in_b_3": "845,99,64,32,32,0",
+  "drop_in_b_4": "910,99,64,32,32,0",
+  "drop_in_l_1": "0,132,64,32,32,0",
+  "drop_in_l_2": "65,132,64,32,32,0",
+  "drop_in_l_3": "130,132,64,32,32,0",
+  "drop_in_l_4": "195,132,64,32,32,0"
+ },
+ "cells": {
+  "cave_floor_1": {
+   "page": "PAGE-1",
+   "id": "CAVE-FLOOR-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "cave_floor_2": {
+   "page": "PAGE-1",
+   "id": "CAVE-FLOOR-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "cave_floor_3": {
+   "page": "PAGE-1",
+   "id": "CAVE-FLOOR-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "cave_floor_4": {
+   "page": "PAGE-1",
+   "id": "CAVE-FLOOR-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "slate_floor_1": {
+   "page": "PAGE-1",
+   "id": "SLATE-FLOOR-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "slate_floor_2": {
+   "page": "PAGE-1",
+   "id": "SLATE-FLOOR-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "slate_floor_3": {
+   "page": "PAGE-1",
+   "id": "SLATE-FLOOR-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "slate_floor_4": {
+   "page": "PAGE-1",
+   "id": "SLATE-FLOOR-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "sandy_floor_1": {
+   "page": "PAGE-1",
+   "id": "SANDY-FLOOR-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "sandy_floor_2": {
+   "page": "PAGE-1",
+   "id": "SANDY-FLOOR-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "sandy_floor_3": {
+   "page": "PAGE-1",
+   "id": "SANDY-FLOOR-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "sandy_floor_4": {
+   "page": "PAGE-1",
+   "id": "SANDY-FLOOR-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "rough_ground_1": {
+   "page": "PAGE-1",
+   "id": "ROUGH-GROUND-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "rough_ground_2": {
+   "page": "PAGE-1",
+   "id": "ROUGH-GROUND-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "rough_ground_3": {
+   "page": "PAGE-1",
+   "id": "ROUGH-GROUND-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "rough_ground_4": {
+   "page": "PAGE-1",
+   "id": "ROUGH-GROUND-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ul_1": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UL-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ul_2": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UL-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ul_3": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UL-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ul_4": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UL-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ur_1": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UR-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ur_2": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UR-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ur_3": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UR-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ur_4": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-UR-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_lr_1": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LR-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_lr_2": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LR-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_lr_3": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LR-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_lr_4": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LR-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ll_1": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LL-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ll_2": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LL-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ll_3": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LL-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_edge_ll_4": {
+   "page": "PAGE-1",
+   "id": "DROP-EDGE-LL-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_t_1": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-T-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_t_2": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-T-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_t_3": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-T-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_t_4": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-T-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_r_1": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-R-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_r_2": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-R-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_r_3": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-R-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_r_4": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-R-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_b_1": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-B-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_b_2": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-B-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_b_3": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-B-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_b_4": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-B-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_l_1": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-L-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_l_2": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-L-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_l_3": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-L-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_out_l_4": {
+   "page": "PAGE-1",
+   "id": "DROP-OUT-L-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_t_1": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-T-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_t_2": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-T-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_t_3": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-T-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_t_4": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-T-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_r_1": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-R-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_r_2": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-R-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_r_3": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-R-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_r_4": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-R-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_b_1": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-B-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_b_2": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-B-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_b_3": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-B-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_b_4": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-B-4",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_l_1": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-L-1",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_l_2": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-L-2",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_l_3": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-L-3",
+   "foot": [
+    1,
+    1
+   ]
+  },
+  "drop_in_l_4": {
+   "page": "PAGE-1",
+   "id": "DROP-IN-L-4",
+   "foot": [
+    1,
+    1
+   ]
+  }
+ },
+ "source": "generated by the art desk (2026-12-02, CAVES-CUTTER-HANDOFFb: deep16/_src/caves/handoff), cut by tools/caves-sheet.py"
+}

@@ -1,0 +1,649 @@
+{
+ "_note": "The caves' rock walls, stubs and ledges (tools/caves-sheet.py, CAVES-CUTTER-HANDOFFb page 2, 2026-12-02): 44 modules on 72 x 132, each a box x,y,w,h and its anchor ax,ay = (36,94), the top vertex of its 1 x 1 ground square. `cells` names axis, rise, profile (X, Y, FRONT apex nearest the viewer, BACK apex farthest) and baseline origin. WALL-84 84 px faces; STUB-09 the full square of rock with its whole top and 9 px of face (the near-side stub); LEDGE-20 and LEDGE-40 the 20 and 40 px shelf faces and one ramp a facing.",
+ "image": "art/cavewall_p1.png",
+ "fw": 72,
+ "fh": 132,
+ "ax": 36,
+ "ay": 94,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "wall_84_x_plain_1": "0,0,72,132,36,94",
+  "wall_84_x_plain_2": "73,0,72,132,36,94",
+  "wall_84_x_plain_3": "146,0,72,132,36,94",
+  "wall_84_x_outer_corner": "219,0,72,132,36,94",
+  "wall_84_x_inner_corner": "292,0,72,132,36,94",
+  "wall_84_y_plain_1": "365,0,72,132,36,94",
+  "wall_84_y_plain_2": "438,0,72,132,36,94",
+  "wall_84_y_plain_3": "511,0,72,132,36,94",
+  "wall_84_y_outer_corner": "584,0,72,132,36,94",
+  "wall_84_y_inner_corner": "657,0,72,132,36,94",
+  "stub_09_x_plain_1": "730,0,72,132,36,94",
+  "stub_09_x_plain_2": "803,0,72,132,36,94",
+  "stub_09_x_plain_3": "876,0,72,132,36,94",
+  "stub_09_x_outer_corner": "949,0,72,132,36,94",
+  "stub_09_x_inner_corner": "0,133,72,132,36,94",
+  "stub_09_y_plain_1": "73,133,72,132,36,94",
+  "stub_09_y_plain_2": "146,133,72,132,36,94",
+  "stub_09_y_plain_3": "219,133,72,132,36,94",
+  "stub_09_y_outer_corner": "292,133,72,132,36,94",
+  "stub_09_y_inner_corner": "365,133,72,132,36,94",
+  "ledge_20_x_plain_1": "438,133,72,132,36,94",
+  "ledge_20_x_plain_2": "511,133,72,132,36,94",
+  "ledge_20_x_plain_3": "584,133,72,132,36,94",
+  "ledge_20_x_outer_corner": "657,133,72,132,36,94",
+  "ledge_20_x_inner_corner": "730,133,72,132,36,94",
+  "ledge_20_x_ramp": "803,133,72,132,36,94",
+  "ledge_20_y_plain_1": "876,133,72,132,36,94",
+  "ledge_20_y_plain_2": "949,133,72,132,36,94",
+  "ledge_20_y_plain_3": "0,266,72,132,36,94",
+  "ledge_20_y_outer_corner": "73,266,72,132,36,94",
+  "ledge_20_y_inner_corner": "146,266,72,132,36,94",
+  "ledge_20_y_ramp": "219,266,72,132,36,94",
+  "ledge_40_x_plain_1": "292,266,72,132,36,94",
+  "ledge_40_x_plain_2": "365,266,72,132,36,94",
+  "ledge_40_x_plain_3": "438,266,72,132,36,94",
+  "ledge_40_x_outer_corner": "511,266,72,132,36,94",
+  "ledge_40_x_inner_corner": "584,266,72,132,36,94",
+  "ledge_40_x_ramp": "657,266,72,132,36,94",
+  "ledge_40_y_plain_1": "730,266,72,132,36,94",
+  "ledge_40_y_plain_2": "803,266,72,132,36,94",
+  "ledge_40_y_plain_3": "876,266,72,132,36,94",
+  "ledge_40_y_outer_corner": "949,266,72,132,36,94",
+  "ledge_40_y_inner_corner": "0,399,72,132,36,94",
+  "ledge_40_y_ramp": "73,399,72,132,36,94"
+ },
+ "cells": {
+  "wall_84_x_plain_1": {
+   "page": "PAGE-2",
+   "id": "WALL-84-X-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 84,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "wall_84_x_plain_2": {
+   "page": "PAGE-2",
+   "id": "WALL-84-X-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 84,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "wall_84_x_plain_3": {
+   "page": "PAGE-2",
+   "id": "WALL-84-X-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 84,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "wall_84_x_outer_corner": {
+   "page": "PAGE-2",
+   "id": "WALL-84-X-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 84,
+   "profile": "FRONT",
+   "baseline_origin": [
+    36,
+    126
+   ]
+  },
+  "wall_84_x_inner_corner": {
+   "page": "PAGE-2",
+   "id": "WALL-84-X-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 84,
+   "profile": "BACK",
+   "baseline_origin": [
+    36,
+    94
+   ]
+  },
+  "wall_84_y_plain_1": {
+   "page": "PAGE-2",
+   "id": "WALL-84-Y-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 84,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "wall_84_y_plain_2": {
+   "page": "PAGE-2",
+   "id": "WALL-84-Y-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 84,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "wall_84_y_plain_3": {
+   "page": "PAGE-2",
+   "id": "WALL-84-Y-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 84,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "wall_84_y_outer_corner": {
+   "page": "PAGE-2",
+   "id": "WALL-84-Y-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 84,
+   "profile": "FRONT",
+   "baseline_origin": [
+    36,
+    126
+   ]
+  },
+  "wall_84_y_inner_corner": {
+   "page": "PAGE-2",
+   "id": "WALL-84-Y-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 84,
+   "profile": "BACK",
+   "baseline_origin": [
+    36,
+    94
+   ]
+  },
+  "stub_09_x_plain_1": {
+   "page": "PAGE-2",
+   "id": "STUB-09-X-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 9
+  },
+  "stub_09_x_plain_2": {
+   "page": "PAGE-2",
+   "id": "STUB-09-X-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 9
+  },
+  "stub_09_x_plain_3": {
+   "page": "PAGE-2",
+   "id": "STUB-09-X-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 9
+  },
+  "stub_09_x_outer_corner": {
+   "page": "PAGE-2",
+   "id": "STUB-09-X-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 9
+  },
+  "stub_09_x_inner_corner": {
+   "page": "PAGE-2",
+   "id": "STUB-09-X-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 9
+  },
+  "stub_09_y_plain_1": {
+   "page": "PAGE-2",
+   "id": "STUB-09-Y-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 9
+  },
+  "stub_09_y_plain_2": {
+   "page": "PAGE-2",
+   "id": "STUB-09-Y-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 9
+  },
+  "stub_09_y_plain_3": {
+   "page": "PAGE-2",
+   "id": "STUB-09-Y-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 9
+  },
+  "stub_09_y_outer_corner": {
+   "page": "PAGE-2",
+   "id": "STUB-09-Y-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 9
+  },
+  "stub_09_y_inner_corner": {
+   "page": "PAGE-2",
+   "id": "STUB-09-Y-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 9
+  },
+  "ledge_20_x_plain_1": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-X-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 20,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "ledge_20_x_plain_2": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-X-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 20,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "ledge_20_x_plain_3": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-X-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 20,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "ledge_20_x_outer_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-X-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 20,
+   "profile": "FRONT",
+   "baseline_origin": [
+    36,
+    126
+   ]
+  },
+  "ledge_20_x_inner_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-X-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 20,
+   "profile": "BACK",
+   "baseline_origin": [
+    36,
+    94
+   ]
+  },
+  "ledge_20_x_ramp": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-X-RAMP",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 20
+  },
+  "ledge_20_y_plain_1": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-Y-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 20,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "ledge_20_y_plain_2": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-Y-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 20,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "ledge_20_y_plain_3": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-Y-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 20,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "ledge_20_y_outer_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-Y-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 20,
+   "profile": "FRONT",
+   "baseline_origin": [
+    36,
+    126
+   ]
+  },
+  "ledge_20_y_inner_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-Y-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 20,
+   "profile": "BACK",
+   "baseline_origin": [
+    36,
+    94
+   ]
+  },
+  "ledge_20_y_ramp": {
+   "page": "PAGE-2",
+   "id": "LEDGE-20-Y-RAMP",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 20
+  },
+  "ledge_40_x_plain_1": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-X-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 40,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "ledge_40_x_plain_2": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-X-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 40,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "ledge_40_x_plain_3": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-X-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 40,
+   "profile": "X",
+   "baseline_origin": [
+    52,
+    102
+   ]
+  },
+  "ledge_40_x_outer_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-X-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 40,
+   "profile": "FRONT",
+   "baseline_origin": [
+    36,
+    126
+   ]
+  },
+  "ledge_40_x_inner_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-X-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 40,
+   "profile": "BACK",
+   "baseline_origin": [
+    36,
+    94
+   ]
+  },
+  "ledge_40_x_ramp": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-X-RAMP",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "X",
+   "rise_px": 40
+  },
+  "ledge_40_y_plain_1": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-Y-PLAIN-1",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 40,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "ledge_40_y_plain_2": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-Y-PLAIN-2",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 40,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "ledge_40_y_plain_3": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-Y-PLAIN-3",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 40,
+   "profile": "Y",
+   "baseline_origin": [
+    20,
+    102
+   ]
+  },
+  "ledge_40_y_outer_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-Y-OUTER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 40,
+   "profile": "FRONT",
+   "baseline_origin": [
+    36,
+    126
+   ]
+  },
+  "ledge_40_y_inner_corner": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-Y-INNER-CORNER",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 40,
+   "profile": "BACK",
+   "baseline_origin": [
+    36,
+    94
+   ]
+  },
+  "ledge_40_y_ramp": {
+   "page": "PAGE-2",
+   "id": "LEDGE-40-Y-RAMP",
+   "foot": [
+    1,
+    1
+   ],
+   "axis": "Y",
+   "rise_px": 40
+  }
+ },
+ "source": "generated by the art desk (2026-12-02, CAVES-CUTTER-HANDOFFb: deep16/_src/caves/handoff), cut by tools/caves-sheet.py"
+}
