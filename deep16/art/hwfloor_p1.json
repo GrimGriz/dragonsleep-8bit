@@ -1,5 +1,5 @@
 {
- "_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02): 116 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet).",
+ "_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02, revised): 200 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet).",
  "image": "art/hwfloor_p1.png",
  "fw": 64,
  "fh": 64,
@@ -123,7 +123,91 @@
   "join1": "455,231,64,32,32,0",
   "join2": "520,231,64,32,32,0",
   "join3": "585,231,64,32,32,0",
-  "join4": "650,231,64,32,32,0"
+  "join4": "650,231,64,32,32,0",
+  "join_y1": "715,231,64,32,32,0",
+  "join_y2": "780,231,64,32,32,0",
+  "join_y3": "845,231,64,32,32,0",
+  "join_y4": "910,231,64,32,32,0",
+  "pave_edge_ur1": "0,264,64,32,32,0",
+  "pave_edge_ur2": "65,264,64,32,32,0",
+  "pave_edge_ur3": "130,264,64,32,32,0",
+  "pave_edge_ur4": "195,264,64,32,32,0",
+  "pave_edge_lr1": "260,264,64,32,32,0",
+  "pave_edge_lr2": "325,264,64,32,32,0",
+  "pave_edge_lr3": "390,264,64,32,32,0",
+  "pave_edge_lr4": "455,264,64,32,32,0",
+  "pave_edge_ll1": "520,264,64,32,32,0",
+  "pave_edge_ll2": "585,264,64,32,32,0",
+  "pave_edge_ll3": "650,264,64,32,32,0",
+  "pave_edge_ll4": "715,264,64,32,32,0",
+  "pave_edge_ul1": "780,264,64,32,32,0",
+  "pave_edge_ul2": "845,264,64,32,32,0",
+  "pave_edge_ul3": "910,264,64,32,32,0",
+  "pave_edge_ul4": "0,297,64,32,32,0",
+  "pave_out_t1": "65,297,64,32,32,0",
+  "pave_out_t2": "130,297,64,32,32,0",
+  "pave_out_t3": "195,297,64,32,32,0",
+  "pave_out_t4": "260,297,64,32,32,0",
+  "pave_out_r1": "325,297,64,32,32,0",
+  "pave_out_r2": "390,297,64,32,32,0",
+  "pave_out_r3": "455,297,64,32,32,0",
+  "pave_out_r4": "520,297,64,32,32,0",
+  "pave_out_b1": "585,297,64,32,32,0",
+  "pave_out_b2": "650,297,64,32,32,0",
+  "pave_out_b3": "715,297,64,32,32,0",
+  "pave_out_b4": "780,297,64,32,32,0",
+  "pave_out_l1": "845,297,64,32,32,0",
+  "pave_out_l2": "910,297,64,32,32,0",
+  "pave_out_l3": "0,330,64,32,32,0",
+  "pave_out_l4": "65,330,64,32,32,0",
+  "pave_in_t1": "130,330,64,32,32,0",
+  "pave_in_t2": "195,330,64,32,32,0",
+  "pave_in_t3": "260,330,64,32,32,0",
+  "pave_in_t4": "325,330,64,32,32,0",
+  "pave_in_r1": "390,330,64,32,32,0",
+  "pave_in_r2": "455,330,64,32,32,0",
+  "pave_in_r3": "520,330,64,32,32,0",
+  "pave_in_r4": "585,330,64,32,32,0",
+  "pave_in_b1": "650,330,64,32,32,0",
+  "pave_in_b2": "715,330,64,32,32,0",
+  "pave_in_b3": "780,330,64,32,32,0",
+  "pave_in_b4": "845,330,64,32,32,0",
+  "pave_in_l1": "910,330,64,32,32,0",
+  "pave_in_l2": "0,363,64,32,32,0",
+  "pave_in_l3": "65,363,64,32,32,0",
+  "pave_in_l4": "130,363,64,32,32,0",
+  "cave_water_ur1": "195,363,64,32,32,0",
+  "cave_water_ur2": "260,363,64,32,32,0",
+  "cave_water_ur3": "325,363,64,32,32,0",
+  "cave_water_ur4": "390,363,64,32,32,0",
+  "cave_water_lr1": "455,363,64,32,32,0",
+  "cave_water_lr2": "520,363,64,32,32,0",
+  "cave_water_lr3": "585,363,64,32,32,0",
+  "cave_water_lr4": "650,363,64,32,32,0",
+  "cave_water_ll1": "715,363,64,32,32,0",
+  "cave_water_ll2": "780,363,64,32,32,0",
+  "cave_water_ll3": "845,363,64,32,32,0",
+  "cave_water_ll4": "910,363,64,32,32,0",
+  "cave_water_ul1": "0,396,64,32,32,0",
+  "cave_water_ul2": "65,396,64,32,32,0",
+  "cave_water_ul3": "130,396,64,32,32,0",
+  "cave_water_ul4": "195,396,64,32,32,0",
+  "edge_water_ur1": "260,396,64,32,32,0",
+  "edge_water_ur2": "325,396,64,32,32,0",
+  "edge_water_ur3": "390,396,64,32,32,0",
+  "edge_water_ur4": "455,396,64,32,32,0",
+  "edge_water_lr1": "520,396,64,32,32,0",
+  "edge_water_lr2": "585,396,64,32,32,0",
+  "edge_water_lr3": "650,396,64,32,32,0",
+  "edge_water_lr4": "715,396,64,32,32,0",
+  "edge_water_ll1": "780,396,64,32,32,0",
+  "edge_water_ll2": "845,396,64,32,32,0",
+  "edge_water_ll3": "910,396,64,32,32,0",
+  "edge_water_ll4": "0,429,64,32,32,0",
+  "edge_water_ul1": "65,429,64,32,32,0",
+  "edge_water_ul2": "130,429,64,32,32,0",
+  "edge_water_ul3": "195,429,64,32,32,0",
+  "edge_water_ul4": "260,429,64,32,32,0"
  },
  "cells": {
   "road_x1": {
@@ -1514,6 +1598,1014 @@
     1
    ],
    "facing": "carved (negative X) to paved (positive X)",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "join_y1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "JOIN-Y1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative Y, upper-right) to paved (positive Y, lower-left)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "join_y2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "JOIN-Y2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative Y, upper-right) to paved (positive Y, lower-left)",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "join_y3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "JOIN-Y3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative Y, upper-right) to paved (positive Y, lower-left)",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "join_y4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "JOIN-Y4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative Y, upper-right) to paved (positive Y, lower-left)",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_edge_ur1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_edge_ur2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_edge_ur3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_edge_ur4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_edge_lr1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_edge_lr2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_edge_lr3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_edge_lr4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_edge_ll1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_edge_ll2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_edge_ll3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_edge_ll4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-LL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_edge_ul1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_edge_ul2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_edge_ul3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_edge_ul4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-EDGE-UL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_out_t1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_out_t2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_out_t3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_out_t4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_out_r1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_out_r2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_out_r3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_out_r4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_out_b1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_out_b2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_out_b3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_out_b4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_out_l1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_out_l2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_out_l3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_out_l4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-OUT-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, water round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_in_t1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_in_t2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_in_t3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_in_t4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_in_r1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_in_r2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_in_r3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_in_r4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_in_b1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_in_b2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_in_b3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_in_b4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_in_l1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_in_l2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_in_l3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_in_l4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "PAVE-IN-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the water quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cave_water_ur1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cave_water_ur2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cave_water_ur3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cave_water_ur4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cave_water_lr1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cave_water_lr2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cave_water_lr3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cave_water_lr4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cave_water_ll1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cave_water_ll2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cave_water_ll3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cave_water_ll4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-LL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cave_water_ul1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cave_water_ul2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cave_water_ul3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cave_water_ul4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "CAVE-WATER-UL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_water_ur1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_water_ur2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_water_ur3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_water_ur4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_water_lr1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_water_lr2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_water_lr3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_water_lr4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_water_ll1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_water_ll2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_water_ll3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_water_ll4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-LL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_water_ul1": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_water_ul2": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_water_ul3": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_water_ul4": {
+   "page": "PAGE-3-NEW-TRANSITIONS",
+   "id": "EDGE-WATER-UL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed granite, water on the named side",
    "wall": null,
    "geometry": null,
    "variant": "4"
