@@ -1850,17 +1850,23 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   if (get('mode', '') === 'show') {
     var repS = { checks: [], errors: [] };
     try {
-      D.seed = seed0 * 7919;
-      var BS = D.show.fight('?show=' + foes.join(',') + '&lvl=' + (get('lvl', '') || 3) + (get('stone', '') ? '&stone=' + get('stone', '') : '') + (get('sheet', '') ? '&sheet=' + get('sheet', '') : ''), { bench: true });
-      D.battle = BS; BS.enter();
-      var resS = drive(BS);
-      repS.report = (BS.showReport || []).map(function (x) { return x.replace(/\{\/?[a-z]*\}/g, ''); });
-      Object.keys(BS.showTally).forEach(function (sheet) {
-        D.show.wanted(sheet, BS.showKind[sheet]).forEach(function (r) { var c = BS.showTally[sheet][r] || 0; repS.checks.push((c >= 2 ? 'ok   ' : 'FAIL ') + sheet + ' ' + r + ' ' + c); });
-        if (D.show.fallback(sheet, BS.showKind[sheet])) repS.checks.push('ok   ' + sheet + ' attack: the fallback, never played (every blow has a row of its own)');
+      // (&seeds=a,b,c: the line-up fought at each, one after another in this page -- 12-02, the gate-health seat, with js/show.js ONE STREAM A CREATURE and A BEAT A ROW:
+      // GREEN on seeds 1 to 30 one at a time. Each seed is a whole fight, about 20 s, so the gate keeps its one (seed=); &seeds=1,4,5 by hand. A later seed's lines say it)
+      var seedsS = (get('seeds', '') || String(seed0)).split(',').map(Number);
+      seedsS.forEach(function (sdS, kS) {
+        var tagS = kS ? ' (seed ' + sdS + ')' : '';
+        D.seed = sdS * 7919;
+        var BS = D.show.fight('?show=' + foes.join(',') + '&lvl=' + (get('lvl', '') || 3) + (get('stone', '') ? '&stone=' + get('stone', '') : '') + (get('sheet', '') ? '&sheet=' + get('sheet', '') : ''), { bench: true });
+        D.battle = BS; BS.enter();
+        var resS = drive(BS);
+        if (!kS) repS.report = (BS.showReport || []).map(function (x) { return x.replace(/\{\/?[a-z]*\}/g, ''); });
+        Object.keys(BS.showTally).forEach(function (sheet) {
+          D.show.wanted(sheet, BS.showKind[sheet]).forEach(function (r) { var c = BS.showTally[sheet][r] || 0; repS.checks.push((c >= 2 ? 'ok   ' : 'FAIL ') + sheet + ' ' + r + ' ' + c + tagS); });
+          if (D.show.fallback(sheet, BS.showKind[sheet])) repS.checks.push('ok   ' + sheet + ' attack: the fallback, never played (every blow has a row of its own)' + tagS);
+        });
+        repS.checks.push((resS === 'won' ? 'ok   ' : 'FAIL ') + 'the show ends ' + resS + ' in ' + BS.round + ' rounds' + tagS);
+        if (wantLog && !kS) repS.log = BS.log || [];
       });
-      repS.checks.push((resS === 'won' ? 'ok   ' : 'FAIL ') + 'the show ends ' + resS + ' in ' + BS.round + ' rounds');
-      if (wantLog) repS.log = BS.log || [];
     } catch (eS) { repS.errors.push(String(eS && eS.stack || eS).slice(0, 900)); }
     if (errs.length) repS.errors = repS.errors.concat(errs);
     var preS = document.createElement('pre'); preS.id = 'out'; preS.textContent = 'BENCH16 ' + JSON.stringify(repS);

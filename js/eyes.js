@@ -2572,5 +2572,10 @@
       obj: 'Page to the dwarf\'s last three rows — do the ladle-keeper, the cook and the blanketed survivor read, and does the blink look right?',
       url: 'deep16/?portraits&who=dwarf&fresh=1202d',
       look: 'Art-wanted 109 paste 1, three new rows at the end of the generic dwarf, six illustrated idle poses each (frame 1 the held speaking pose, the chin lifts on 3, the blink on 4). LAMPKEEPER: the red tunic under a stained leather apron, a rag at the belt. COOK: a headcloth, grey-brown sleeves, a pale apron tied at the waist. SURVIVOR: a headband, a torn dark blanket held shut at the chest, wrapped wrists. Same face as the rest. Nobody speaks on them yet. The three town figures (folkdwarf_lampkeeper_p1, folkdwarf_cook_p1, folkdwarf_survivor_p1, eight facings) are cut and stand nowhere: no door yet, the lay is the-lab/dwarf-costumes-lay-2026-12-02.png.' },
+    // THE GATE-HEALTH SEAT OF 1202: the show's director -- one stream of dice a creature, a beat a row (the eyes lane's 34)
+    'eyes-show-director-1202': { pri: 3, group: G2, title: 'THE SHOW\'S DIRECTOR: a beat for every blow still short, watchers stepping up sooner, a creature up till its sheet has every row twice (12-02)', pt: 'the eyes lane, 2026-11-25 item 34 (deep16/js/show.js ONE STREAM A CREATURE, A BEAT A ROW, shown(); mode=show) · eyes',
+      obj: 'Watch four creatures on the test ground — do the director\'s extra blows and watchers stepping up read as a show, not a mess?',
+      url: 'deep16/?show=troll,owlbear,roper,stonegiant&lvl=3&fresh=1202sh',
+      look: 'The lean you approved, "a fix to the director\'s design (a beat per row, or a stream per creature), not a patch per seed". Each creature and watcher now rolls its own dice. A creature with a blow row it has shown fewer than twice gets a card and a blow for EACH such row a turn (the troll\'s bite and both claws), not one; with no one in reach from its third turn, a watcher steps up beside it; one of a pair stays up until the pair has shown every row twice. The bench: GREEN on seeds 1 to 30. Judge the pace: more THE SHOW cards a turn, shows end in 5 to 8 rounds.' },
   };
 })();

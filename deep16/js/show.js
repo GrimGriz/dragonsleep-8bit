@@ -130,7 +130,13 @@
   var WEARERS = { shield: 1, bound: 1, storedcast: 1 };
   SH.wanted = function (sheet, kind) { var fb = SH.fallback(sheet, kind), an = (D.SHEETS[sheet] || {}).anims || {}, ob = SH.othersBlows(sheet, kind), shf = kind && D.FOES[kind] && D.FOES[kind].shift, gd = kind && D.FOES[kind] && D.FOES[kind].guardian; return SH.rowsOf(sheet).filter(function (r) { return !(gd && WEARERS[r]) && !(fb && r === 'attack') && r !== 'climb' && r !== 'headless' && r !== 'cackle' && r !== 'towolf' && r !== 'shove' && r !== 'keepback' && r !== 'pikerank' && r !== 'push' && r !== 'traces' && r !== 'sitdown' && !(r === 'shift' && !shf) && !(r === 'sit' && !(kind && D.FOES[kind] && D.FOES[kind].yields)) && !(an[r] && (an[r].same || an[r].held)) && !ob[r] && !(/^air./.test(r) && an[r.slice(3)]); }); }; // (held: a row cut and not played yet -- the lamia's human walk and cast, 10-28)
   // has it shown every row it has (but its death)?
-  function shown(u) { return SH.wanted(u.sheet, u.kind).every(function (r) { return r === 'hurt' || r === 'deathcollapse' || (u.showSeen || {})[r]; }); }
+  // every row it has shown -- on its SHEET's tally, twice, as the report counts (2026-12-02, the gate-health seat: till then each one went down once it had shown
+  // each row once itself, the two of a kind making the two; one of the pair stuck behind the crowd all fight, and the other went down with the sheet at one -- seed
+  // 17's owlbear and mound. Now the one still up stays till the sheet has them twice, or round 8). With no tally (no show), its own rows once, as before
+  function shown(u, B) {
+    var t = B && B.showTally && B.showTally[(u.made0 && u.made0.sheet) || u.sheet];
+    return SH.wanted(u.sheet, u.kind).every(function (r) { return r === 'hurt' || r === 'deathcollapse' || (t ? (t[r] || 0) >= 2 : (u.showSeen || {})[r]); });
+  }
 
   // ------------------------------------------------------------------ the director: the creature's turns (js/battle.js run hands them here; D.ai.turn
   // itself is left as it is -- dev/bench16.js reads its source for a rule)
@@ -194,10 +200,40 @@
     if (!m.turn) m.turn = { move: 0, action: 0, bonus: 0 };
     yield* B.moveAlong(m, D.grid.path(rm, best.x, best.y), { noOA: true, noGive: true }); m.anim = 'idle';
   }
-  SH.turn = function* (B, u) {
-    if (u.hp > 0 && !u.dead && ((shown(u) && !u.conds.prone) || B.round >= SH.ROUNDS)) { // (one knocked flat gets up first: the prone row played back)
+  // ONE STREAM A CREATURE (2026-12-02, the gate-health seat -- the eyes lane's 34, the lean he approved: "a fix to the director's design (a beat per row, or a
+  // stream per creature), not a patch per seed"). Till now every one on the test ground rolled from the fight's one D.seed, so a roll more or less in the grick's
+  // turn moved whose blow came up for the troll five creatures later: seeds 4 and 5 left the troll's claws, the wyvern's rake and the mirror worg's walk short
+  // (11-25), and any seat's change to any creature could do it again. Now each unit on the floor -- every creature on show and every watcher -- rolls from a
+  // stream of its own, seeded off the fight's seed and its own key (its kind and which of that kind it is, so adding a creature to the line-up moves no other's
+  // dice), switched in around every step of its turn and back out after, so what one rolls never moves what another rolls. Between turns (a familiar's, a
+  // legendary's, the round's own) the fight's stream goes on as before.
+  function keyOf(B, u) {
+    if (u.showKey) return u.showKey;
+    var same = B.units.filter(function (w) { return w.side === u.side && (w.kind || w.id) === (u.kind || u.id); });
+    return (u.showKey = u.side + ':' + (u.kind || u.id) + '#' + Math.max(0, same.indexOf(u)));
+  }
+  function streamOf(B, u) {
+    if (u.showStream != null) return u.showStream;
+    var s = keyOf(B, u), h = (B.showSeed0 | 0) ^ 0x2545f491; // (the mix js/battle.js Battle.lookOf reads a look by)
+    for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+    h ^= h >>> 16; h = Math.imul(h, 0x45d9f3b); h ^= h >>> 16;
+    return (u.showStream = h | 0);
+  }
+  function* onStream(B, u, gen) {
+    var v, r, g0;
+    while (true) {
+      g0 = D.seed; D.seed = streamOf(B, u);
+      try { r = gen.next(v); } finally { u.showStream = D.seed; D.seed = g0; }
+      if (r.done) return r.value;
+      v = yield r.value;
+    }
+  }
+  SH.onStream = onStream;
+  SH.turn = function* (B, u) { return yield* onStream(B, u, turnOnShow(B, u)); };
+  function* turnOnShow(B, u) {
+    if (u.hp > 0 && !u.dead && ((shown(u, B) && !u.conds.prone) || B.round >= SH.ROUNDS)) { // (one knocked flat gets up first: the prone row played back)
       u.showFree = true; B.focus(u);
-      B.card(['{c}THE SHOW{/}: the ' + u.name + (shown(u) ? ' has shown every row it has.' : ' is out of time (round ' + SH.ROUNDS + ').') + ' Down it goes.'], 260);
+      B.card(['{c}THE SHOW{/}: the ' + u.name + (shown(u, B) ? ' has shown every row it has twice.' : ' is out of time (round ' + SH.ROUNDS + ').') + ' Down it goes.'], 260);
       yield 30; B.hurt(u, u.hp, 'force'); yield 60; return;
     }
     // one that rises at half its hit points (the Harbinger: js/traits.js rise) and has not shown its rise by its second turn: cut to the mark,
@@ -231,7 +267,9 @@
     var landFly = D.ui && D.ui.aloftRow && D.ui.aloftRow(u, 'walk') === 'fly' && (seen.walk || 0) < 2;
     // (and a `run` row of its own: four squares and more at a run, through the engine's own move -- js/battle.js moveAlong's `gait`. A charger's run plays off its charge (js/ui.js),
     // Amara's and Willem's only in the road's chase (js/chase.js), so their shows saw none: 11-25, the seat module-1125, RULED -- the desk's "fix them", Griz's "good on the leans")
-    var gaits = [['walk', 1, 2], ['slither', 3, 6], ['run', 4, 6]].filter(function (g) { return (!seen[g[0]] || (landFly && g[0] === 'walk')) && D.spr.anim(u.sheet, g[0]) && (g[0] === 'walk' || D.spr.anim(u.sheet, 'walk')); });
+    // (and a gait its sheet has shown fewer than twice, though this one walked it once: its fellow held fast all fight -- seed 11's roper, 12-02, the gate-health seat, with shown() above)
+    var tallyG = (B.showTally || {})[(u.made0 && u.made0.sheet) || u.sheet] || {};
+    var gaits = [['walk', 1, 2], ['slither', 3, 6], ['run', 4, 6]].filter(function (g) { return (!seen[g[0]] || (tallyG[g[0]] || 0) < 2 && (seen[g[0]] || 0) < 2 && u.showTurns >= 2 || (landFly && g[0] === 'walk')) && D.spr.anim(u.sheet, g[0]) && (g[0] === 'walk' || D.spr.anim(u.sheet, 'walk')); });
     // THE RUG OF SMOTHERING (11-26, js/constructs.js): one wrapped round a watcher since its last turn -- the held one's turn has seen the 2d6 + 3 -- lets go: the held one breaks
     // free (the show's, never a rule), to see its Release; a rug that never walked walks after
     var smH = D.constructs && D.constructs.heldBy(u);
@@ -407,10 +445,17 @@
     // shortsword, the `attack` row he showed none of, every turn at the bow -- his Sweep the Ring swings it on its own row. The show's beat only: their AIs keep their own way)
     var blowsU = Object.assign({}, u.attacks || {}), mel = function (w) { return w && w.name && !w.ranged ? w : null; };
     if (!Object.keys(blowsU).length) { var wpU = mel(u.weapon) || mel(u.alt) || mel(u.offhand); if (wpU) blowsU.weapon = wpU; }
-    var mk = Object.keys(blowsU).filter(function (k) { var a = blowsU[k], r = rowOf(a, k); return !a.ranged && !a.spell && r && ((u.showSeen || {})[r] || 0) < 2 && (!a.needsHeld || B.units.some(function (w) { return w !== u && !w.dead && w.hp > 0 && heldBy(w) && D.grid.dist(u, w) <= (a.reach || u.reach || 5); })); })[0];
-    if (mk && u.showTurns >= 2 && RU.canAct(u) && !u.conds.prone && u.hp > 0 && !u.riding) {
-      var ma = blowsU[mk], mw = (yield* inReach(B, u, ma.reach || u.reach || 5, ma.needsHeld ? heldBy : function (w) { return !(w.conds.engulfed && (w.conds.engulfed.by === u.id || D.engulf.sealedFrom(u, w))); }))[0]; // (not at the one it has engulfed, left for its crush, nor one inside another's cube, out of reach -- js/engulf.js, 11-25)
-      if (!mw && !ma.needsHeld && shown(u)) { mw = bringUp(B, u, ma.reach || u.reach || 5, function (w) { return !w.conds.engulfed; }); if (mw) yield 12; } // (no room, and its last turn -- every row shown once, so down it goes next: a watcher brought up beside it -- bringUp, 11-25)
+    // (A BEAT A ROW, 2026-12-02, the gate-health seat -- the eyes lane's 34, with ONE STREAM A CREATURE above: till then one beat a turn, for the first row short, so a
+    // creature of three blows -- the troll's bite and two claws -- that spent turns out of reach ran out of rounds on what the dice had brought; seed 6 left the troll's
+    // claws, the stone giant's second club and the hag's claw at one once the streams were split. Now every blow row short of two gets its own beat each turn from its
+    // second, and with no one in reach a watcher is brought up beside it from its third turn (or two rounds before the show's last), not only on its last turn)
+    var mks = Object.keys(blowsU).filter(function (k) { var a = blowsU[k], r = rowOf(a, k); return !a.ranged && !a.spell && r && ((u.showSeen || {})[r] || 0) < 2 && (!a.needsHeld || B.units.some(function (w) { return w !== u && !w.dead && w.hp > 0 && heldBy(w) && D.grid.dist(u, w) <= (a.reach || u.reach || 5); })); });
+    for (var mi = 0; mi < mks.length; mi++) {
+      var mk = mks[mi], ma = blowsU[mk];
+      if (!(u.showTurns >= 2 && RU.canAct(u) && !u.conds.prone && u.hp > 0 && !u.dead && !u.riding) || B.over()) break;
+      if (((u.showSeen || {})[rowOf(ma, mk)] || 0) >= 2) continue; // (shown twice by a blow of this turn's: a multiattack plays its rows together)
+      var mw = (yield* inReach(B, u, ma.reach || u.reach || 5, ma.needsHeld ? heldBy : function (w) { return !(w.conds.engulfed && (w.conds.engulfed.by === u.id || D.engulf.sealedFrom(u, w))); }))[0]; // (not at the one it has engulfed, left for its crush, nor one inside another's cube, out of reach -- js/engulf.js, 11-25)
+      if (!mw && !ma.needsHeld && (u.showTurns >= 3 || B.round >= SH.ROUNDS - 2)) { mw = bringUp(B, u, ma.reach || u.reach || 5, function (w) { return !w.conds.engulfed; }); if (mw) yield 12; } // (no room, and time short: a watcher brought up beside it -- bringUp, 11-25)
       if (mw) {
         B.card(['{c}THE SHOW{/}: the ' + u.name + ' has not shown its ' + String(ma.name || mk).toLowerCase() + ' yet. One at ' + mw.name + ', to see it.'], 200);
         yield* B.attack(u, mw, ma); u.anim = 'idle'; u.animT = B.t;
@@ -561,6 +606,7 @@
     var enter0 = B.enter;
     B.enter = function () { enter0.apply(this, arguments); if (look) this.units.forEach(function (u) { if (u.side === 'foe') u.sheet = look; }); SH.setup(this); };
     B.finish = function* (res) { this.showReport = SH.report(this); this.card(this.showReport, 1e9); yield* D.Battle.prototype.finish.call(this, res); };
+    B.heroTurn = function (u) { return onStream(this, u, D.Battle.prototype.heroTurn.call(this, u)); }; // (the watchers on streams of their own too: ONE STREAM A CREATURE, above)
     return B;
   };
   // ==================================================================== the row gallery (?rows=<creature>[,<creature>], 10-08 -- Griz: "I think shows would
@@ -733,6 +779,7 @@
     if (v != null) { D.sfx(v === 0 ? 'confirm' : 'cursor'); B.answer(v); }
   };
   SH.setup = function (B) {
+    B.showSeed0 = D.seed | 0; // (the fight's seed as the floor is set: every unit's own stream is read off it -- ONE STREAM A CREATURE, above)
     B.units.forEach(function (u) {
       if (u.side !== 'foe') return;
       u.show = true; u.maxhp = u.hp = u.hp * SH.HP; u.init = (u.init || 0) + 100; // (first in the order: its Still and Reveal before anyone wakes it)
