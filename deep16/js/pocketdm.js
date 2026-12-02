@@ -160,10 +160,16 @@
   // a table at a CR, filled from the units first (his 4: "fills CR with units first, from most recently created units first"): each unit whole, the newest first, while its
   // CR fits what is left and its heads fit the floor's room; each unit once a table, never spent; the rest rolled from the DM's pot. The dial's own ladder (his 3: "their stored
   // units replace randomly assigned units on the ladder") is the same at the rung's rolled CR: the units take the place of rolled foes, the CR the same
-  PD.fill = function (pk, mapId, cr8, back) {
+  // (`want`, 12-02, BUILD's WHICH UNIT: the fight's own list of unit ids -- those units whole, whatever their CR against the fight's, and no others; the rest rolled to
+  // what CR is left. None given, the table's pick as above)
+  PD.fill = function (pk, mapId, cr8, back, want) {
     var cp = PD.camp(pk.st), room = PK.roomOn(mapId), rem = cr8, take = [], used = [];
     PD.newest(cp, back).forEach(function (u) {
       var ks = PD.unitKinds(u), c = PD.unitCR8(u);
+      if (Array.isArray(want)) {
+        if (want.indexOf(u.id) < 0 || !ks.length || take.length + ks.length > room || !ks.every(function (k) { return fits(k, mapId); })) return;
+        take = take.concat(ks); rem = Math.max(0, rem - c); used.push(u.id); return;
+      }
       if (!ks.length || c > rem || take.length + ks.length > room || !ks.every(function (k) { return fits(k, mapId); })) return;
       if (c === 0 && rem === 0) return; // (a unit of CR 0s rides with a table that has CR to fill, not on its own)
       take = take.concat(ks); rem -= c; used.push(u.id);
@@ -498,6 +504,7 @@
   Pocket.prototype.backMore = function (s) {
     if (!BACKTO[s]) return false;
     if (s === 'build' && this.naming) { this.naming = false; this.dropField(); return true; } // (X from the name's field lets the field go, not the builder)
+    if (s === 'build' && this.unitPick != null) { this.unitPick = null; this.scroll = 0; return true; } // (X from WHICH UNIT is BUILD's maps again: 12-02)
     if (s === 'units' && this.unitsTab === 'unbound') { this.toUnits('bound'); return true; } // (UNBOUND is a page of THE UNITS: back to YOUR BINDINGS, its landing page -- 12-02)
     this.keep(); this.go(BACKTO[s]); return true; // (USEFULS till 10-17 for the notes; THE CAMPAIGN's own pages back to it, a shop's to THE SHOPS since 10-17)
   };
@@ -860,7 +867,7 @@
   };
   var wheel0 = Pocket.prototype.wheelTo; // (js/pocket.js's: THE MODULES' fights, 11-25)
   Pocket.prototype.wheelTo = function (w) { // (THE MARKET's pack too, 10-17; BUILD's fights and YOUR MODULES' since the 20 of 11-25; THE UNITS is one list a page since 12-02)
-    var mine = (this.screen === 'market' && I.mouse.x >= 256) || (this.screen === 'build' && I.mouse.x >= 258) || (this.screen === 'dmmods' && I.mouse.x >= 162);
+    var mine = (this.screen === 'market' && I.mouse.x >= 256) || (this.screen === 'build' && I.mouse.x >= 236) || (this.screen === 'dmmods' && I.mouse.x >= 162);
     if (!mine) return wheel0.call(this, w);
     this.scroll2 = Math.max(0, (this.scroll2 || 0) + w); return true;
   };
@@ -972,69 +979,118 @@
   };
   // BUILD (his: "Next to each map a CR up/down, when you click the map it puts it in the next available slot"; 10-17, step C: "Maps chosen/bought here show up on the ladder
   // building screen (instead of all available maps). DM flag when he adds each map if he allows short rest, long rest, market visit between runs of his module(ladder)"):
-  // the maps you own on the left, a CR each; the module on the right -- its name (RENAME), its fights, each with R (filled again), x (taken off) and what follows it,
-  // S a short rest, L a long rest, M the market (a short rest on, the rest off: RULED 10-17); SAVE TO THE FOLDER writes it as a module file
+  // the maps you own on the left, a CR each; the module on the right -- its name (RENAME), its fights, and SAVE TO THE FOLDER writes it as a module file.
+  // THE ROWS RE-CUT (12-02, the rework's piece F, RULED 11-28 "else leans" on the draft's findings: six one-letter buttons, W R x S L M at 12 x 9 px, drawn over the line
+  // that names a fight's foes; the help line off both edges of the screen; U / R / O / D wanting a legend; nothing to say which unit fights where but W). A fight is three
+  // lines now: its floor and CR, its foes whole, and under them its buttons by name -- WALK (the floor, to lay runes: js/runes.js), ROLL (filled again), UNIT (which of your
+  // units fight here) and OFF (taken off), then what follows it, SHORT, LONG and MARKET (a short rest on, the rest off: RULED 10-17). The maps stand under their ground's
+  // name, spelled out, a dark one marked DARK. Five fights a page, ^ v under them past five
+  PD.buildPer = function () { return 5; };
+  // WHICH UNIT (piece F: "A clicked map fills itself; the only way to say which unit fights where is W. A 'which unit' pick on a fight's row would"): the fight's UNIT opens
+  // your bound units in the maps' place, each ticked or not; a tick changed sets the fight's own list (slot.want) and fills it again -- those units whole, the rest rolled to
+  // its CR -- and ROLL keeps to it. AUTO gives the pick back to the table (the newest first, as a map clicked fills). A laid fight is its runes: WALK it
+  PD.setWant = function (pk, m, i, want) {
+    var sl = m.slots[i]; if (!sl) return null;
+    if (want) sl.want = want.slice(); else delete sl.want;
+    var f = PD.fill(pk, sl.map, sl.cr8, PD.placed(m.slots, i), sl.want); sl.foes = f.foes; sl.mine = f.mine; sl.units = f.units;
+    if (sl.want) sl.want = sl.want.filter(function (id) { return f.units.indexOf(id) >= 0; }); // (one that would not go on this floor is not kept on its list)
+    m.at = Date.now(); return f;
+  };
   Pocket.prototype.drawBuild = function (ctx) {
     var self = this, st = this.st, cp = PD.camp(st), m = PD.editing(st), ids = PD.myMaps(this), per = 11;
     if (!m) { this.go('camp'); return; }
-    head(ctx, 'BUILD A MODULE', 'a map clicked adds a fight at its CR: your newest units first, the rest rolled · W walks a fight\'s floor to lay your runes');
-    var from = Math.min(this.scroll, Math.max(0, ids.length - per)); this.scroll = from;
-    var dflt = this.crI >= 0 ? this.crI : 5, full = m.slots.length >= PK.MODULE_MAX;
-    var b0 = this.btns.length;
-    ids.slice(from, from + per).forEach(function (id, i) {
-      var def = D.MAPS[id], yy = 36 + i * 16, ci = cp.mapCR[id] == null ? dflt : cp.mapCR[id];
-      self.btn(ctx, cut(def.name || id, 124), 14, yy, 132, 14, function () {
-        var s = PD.addSlot(self, m, id, PK.VALUES[ci]); if (!s) { D.sfx('error'); self.say('all ' + PK.MODULE_MAX + ' fights are set: take one off on the right', 240); return; }
-        self.scroll2 = Math.max(0, m.slots.length - (m.slots.length > 10 ? 9 : 10)); // (the page with the new fight on it, past the tenth: 11-25)
-        m.at = Date.now(); self.keep(); self.say('FIGHT ' + m.slots.length + ': ' + (def.name || id) + ', ' + PK.foesText(s.foes) + (s.mine ? ' (' + s.mine + ' yours)' : ''), 300);
-      }, { small: true, dis: full, why: 'all ' + PK.MODULE_MAX + ' fights are set: take one off on the right' });
-      D.text(ctx, '{g}' + ({ underground: 'U', urban: 'R', outdoors: 'O' }[PD.landOf(id)] || '?') + '{/}' + (def.dark ? '{p}D{/}' : ''), 150, yy + 3, P('stone', 5));
-      self.btn(ctx, '<', 166, yy, 14, 14, function () { cp.mapCR[id] = Math.max(0, ci - 1); self.keep(); }, { small: true });
-      D.text(ctx, 'CR ' + PK.fmt8(PK.VALUES[ci]), 208, yy + 3, P('gold', 4), 'center');
-      self.btn(ctx, '>', 236, yy, 14, 14, function () { cp.mapCR[id] = Math.min(PK.VALUES.length - 1, ci + 1); self.keep(); }, { small: true });
-    });
-    if (!ids.length) { D.text(ctx, 'no maps of your own yet:', 20, 44, P('stone', 5)); this.btn(ctx, 'THE LOCATIONS', 20, 56, 120, 14, function () { self.scroll = 0; self.go('locations'); }, { pri: true }); }
-    this.listRows(b0, 36, 16, ids.length, per, from);
-    this.pager(ctx, 14, 36 + per * 16, ids.length, per, from);
-    D.text(ctx, '{g}U{/} underground  {g}R{/} urban  {g}O{/} outdoors  {p}D{/} dark', 14, 226, P('stone', 5)); // (under ^ v since 10-27; it sat on the count before)
+    head(ctx, 'BUILD A MODULE', 'a map clicked adds a fight at its CR, your units first, the rest rolled · WALK a fight\'s floor to lay runes');
+    var dflt = this.crI >= 0 ? this.crI : 5, full = m.slots.length >= PK.MODULE_MAX, px = 236, pw = D.W - px - 8;
+    if (this.unitPick != null && (!m.slots[this.unitPick] || (m.slots[this.unitPick].runes || []).length)) this.unitPick = null;
+    if (this.unitPick != null) {
+      // ---------------- WHICH UNIT: your bound units in the maps' place, for one fight
+      var ui = this.unitPick, usl = m.slots[ui], us = PD.newest(cp, PD.placed(m.slots, ui)), inIt = usl.want || usl.units || [], perU = 9;
+      D.text(ctx, '{y}FIGHT ' + (ui + 1) + '{/}: WHICH UNITS  {g}CR ' + PK.fmt8(usl.cr8) + ' to fill{/}', 14, 37, P('bone', 1));
+      var fromU = Math.min(this.scroll, Math.max(0, us.length - perU)); this.scroll = fromU;
+      var bU = this.btns.length;
+      us.slice(fromU, fromU + perU).forEach(function (u, k) {
+        var yy = 50 + k * 16, on = inIt.indexOf(u.id) >= 0;
+        self.btn(ctx, '', 14, yy, 208, 14, function () {
+          var want = inIt.filter(function (id) { return id !== u.id && cp.units.some(function (x) { return x.id === id; }); }); if (!on) want.push(u.id);
+          var f = PD.setWant(self, m, ui, want); self.keep();
+          if (!on && f.units.indexOf(u.id) < 0) { D.sfx('error'); self.say(PD.unitName(u) + ' will not go on this floor: no room for its heads, or it keeps to water', 300); }
+          else self.say('FIGHT ' + (ui + 1) + ': ' + PK.foesText(usl.foes) + (usl.mine ? ' (' + usl.mine + ' yours)' : ''), 300);
+        }, { on: on, small: true });
+        D.text(ctx, on ? '{y}x{/}' : '{g}.{/}', 19, yy + 3, P('bone', 1));
+        D.text(ctx, cut(PD.unitName(u), 138), 30, yy + 3, on ? P('gold', 4) : P('bone', 1));
+        D.text(ctx, 'CR ' + PK.fmt8(PD.unitCR8(u)), 218, yy + 3, P('gold', 4), 'right');
+      });
+      if (!us.length) D.wrap('No units bound yet: THE UNITS binds your receipts. Till then every fight is rolled.', 200).forEach(function (l, k) { D.text(ctx, l, 20, 54 + k * 10, P('stone', 5)); });
+      this.listRows(bU, 50, 16, us.length, perU, fromU);
+      this.pager(ctx, 14, 50 + perU * 16, us.length, perU, fromU);
+      this.btn(ctx, 'AUTO', 14, 210, 66, 14, function () { PD.setWant(self, m, ui, null); self.keep(); self.say('FIGHT ' + (ui + 1) + ': the table picks again, your newest first -- ' + PK.foesText(usl.foes), 300); }, { small: true, on: !usl.want });
+      this.btn(ctx, 'DONE', 84, 210, 66, 14, function () { self.unitPick = null; self.scroll = 0; }, { pri: true });
+      D.text(ctx, usl.want ? '{g}this fight\'s own list{/}' : '{g}the table\'s pick{/}', 156, 213, P('stone', 5));
+    } else {
+      // ---------------- the maps you own, under their ground's name
+      var rows = [], lastL = null; ids.forEach(function (id) { var L = PD.landOf(id); if (L !== lastL) { rows.push({ head: (PD.LANDS.filter(function (x) { return x[0] === L; })[0] || [L, String(L).toUpperCase()])[1] }); lastL = L; } rows.push({ id: id }); });
+      var from = Math.min(this.scroll, Math.max(0, rows.length - per)); this.scroll = from;
+      var b0 = this.btns.length;
+      rows.slice(from, from + per).forEach(function (r, i) {
+        var yy = 36 + i * 16;
+        if (r.head) { D.text(ctx, '{g}' + r.head + '{/}', 16, yy + 5, P('stone', 5)); ctx.strokeStyle = P('stone', 3); ctx.beginPath(); ctx.moveTo(16 + D.textWidth(r.head) + 6, yy + 8.5); ctx.lineTo(222, yy + 8.5); ctx.stroke(); return; }
+        var id = r.id, def = D.MAPS[id], ci = cp.mapCR[id] == null ? dflt : cp.mapCR[id];
+        var b = self.btn(ctx, '', 14, yy, 132, 14, function () {
+          var s = PD.addSlot(self, m, id, PK.VALUES[ci]); if (!s) { D.sfx('error'); self.say('all ' + PK.MODULE_MAX + ' fights are set: take one off on the right', 240); return; }
+          self.scroll2 = Math.max(0, m.slots.length - PD.buildPer(m.slots.length)); // (the page with the new fight on it: 11-25)
+          m.at = Date.now(); self.keep(); self.say('FIGHT ' + m.slots.length + ': ' + (def.name || id) + ', ' + PK.foesText(s.foes) + (s.mine ? ' (' + s.mine + ' yours)' : ''), 300);
+        }, { small: true, dis: full, why: 'all ' + PK.MODULE_MAX + ' fights are set: take one off on the right' });
+        b.label = def.name || id;
+        D.text(ctx, cut(def.name || id, def.dark ? 98 : 124), 19, yy + 3, full ? P('stone', 4) : P('bone', 1));
+        if (def.dark) D.text(ctx, '{p}DARK{/}', 142, yy + 3, P('violet', 5), 'right');
+        self.btn(ctx, '<', 150, yy, 14, 14, function () { cp.mapCR[id] = Math.max(0, ci - 1); self.keep(); }, { small: true });
+        D.text(ctx, 'CR ' + PK.fmt8(PK.VALUES[ci]), 186, yy + 3, P('gold', 4), 'center');
+        self.btn(ctx, '>', 208, yy, 14, 14, function () { cp.mapCR[id] = Math.min(PK.VALUES.length - 1, ci + 1); self.keep(); }, { small: true });
+      });
+      if (!ids.length) { D.text(ctx, 'no maps of your own yet:', 20, 44, P('stone', 5)); this.btn(ctx, 'THE LOCATIONS', 20, 56, 120, 14, function () { self.scroll = 0; self.go('locations'); }, { pri: true }); }
+      this.listRows(b0, 36, 16, rows.length, per, from);
+      this.pager(ctx, 14, 36 + per * 16, rows.length, per, from);
+    }
     // the module
-    var px = 258, pw = D.W - px - 8;
     D.win8(ctx, px, 32, pw, 192);
     if (this.naming) {
       this.useField('input', { x: px + 6, y: 35, w: pw - 60, h: 13 }, m.name, function (v) { m.name = String(v || '').toUpperCase().slice(0, 24) || 'A MODULE'; self.keep(); });
       if (this.field && this.t - (this.nameT || 0) > 10 && document.activeElement !== this.field.el) { this.naming = false; this.dropField(); } // (Enter or a click away: the name kept)
     } else D.text(ctx, '{y}' + cut(m.name, pw - 70) + '{/}', px + 6, 38, P('gold', 4));
     this.btn(ctx, this.naming ? 'DONE' : 'RENAME', px + pw - 52, 35, 46, 12, function () { if (self.naming) { self.naming = false; self.dropField(); } else { self.naming = true; self.nameT = self.t; } }, { small: true, on: !!this.naming });
-    D.text(ctx, '{g}' + m.slots.length + ' of ' + PK.MODULE_MAX + ' fights · then S short, L long, M market{/}', px + 6, 50, P('stone', 5));
-    // (20 fights since 11-25, his "raise the ceiling on it?" -- "Yes, 20": ten rows fit this panel, so past ten it pages, nine a page, ^ v under them, the wheel
-    // over it and the arrows walking off its top or foot as every list here does)
-    var per2 = m.slots.length > 10 ? 9 : 10, from2 = Math.min(this.scroll2For('build:' + m.id), Math.max(0, m.slots.length - per2)); this.scroll2 = from2;
-    var b1 = this.btns.length;
+    D.text(ctx, '{g}' + m.slots.length + ' of ' + PK.MODULE_MAX + ' fights · after each: SHORT, LONG, MARKET{/}', px + 6, 50, P('stone', 5));
+    // (20 fights since 11-25, his "raise the ceiling on it?" -- "Yes, 20": past what fits it pages, ^ v under the rows, the wheel over it and the arrows walking off its
+    // top or foot as every list here does)
+    var per2 = PD.buildPer(m.slots.length), from2 = Math.min(this.scroll2For('build:' + m.id), Math.max(0, m.slots.length - per2)); this.scroll2 = from2;
+    var b1 = this.btns.length, RH = 28, wOf = function (l) { return D.textWidth(l) + 7; };
     m.slots.slice(from2, from2 + per2).forEach(function (sl, k) {
-      var i = from2 + k, yy = 60 + k * 16, last = i === m.slots.length - 1, rs = sl.rest = sl.rest || PD.REST0();
-      var nR = sl.runes && sl.runes.length ? sl.runes.length : 0; // (the DM's runes laid on it: js/runes.js -- a laid fight is its runes)
-      D.text(ctx, '{y}' + (i + 1) + '{/} ' + cut((D.MAPS[sl.map] || {}).name || sl.map, pw - 128) + '  {g}CR ' + PK.fmt8(PK.sum8(sl.foes || [])) + (nR ? ' · ' + nR + ' rune' + (nR === 1 ? '' : 's') : sl.mine ? ' · ' + sl.mine + ' yours' : '') + '{/}', px + 6, yy, P('bone', 1));
-      D.text(ctx, cut(PK.foesText(sl.foes || []), pw - 118), px + 14, yy + 8, nR ? P('gold', 4) : P('stone', 6));
-      // W: WALK IT -- the fight's floor, the elder mage, LAY THE RUNE (js/runes.js RN.floor; his 11-10, "seats on the DM placing his bound units on specific locations in the map")
-      self.btn(ctx, 'W', px + pw - 98, yy + 7, 12, 9, function () { if (!D.runes || !D.MAPS[sl.map]) return; self.keep(); D.push(D.runes.floor(self, m, i)); }, { small: true, on: !!nR });
-      self.btn(ctx, 'R', px + pw - 84, yy + 7, 12, 9, function () {
+      var i = from2 + k, yy = 60 + k * RH, last = i === m.slots.length - 1, rs = sl.rest = sl.rest || PD.REST0();
+      var nR = sl.runes && sl.runes.length ? sl.runes.length : 0; // (the DM's runes laid on it: js/runes.js)
+      if (self.unitPick === i) { ctx.fillStyle = 'rgba(248,214,122,.08)'; ctx.fillRect(px + 3, yy - 2, pw - 6, RH - 1); }
+      D.text(ctx, '{y}' + (i + 1) + '{/} ' + cut((D.MAPS[sl.map] || {}).name || sl.map, pw - 124) + '  {g}CR ' + PK.fmt8(PK.sum8(sl.foes || [])) + (nR ? ' · ' + nR + ' rune' + (nR === 1 ? '' : 's') : sl.mine ? ' · ' + sl.mine + ' yours' : '') + (sl.want ? ' · picked' : '') + '{/}', px + 6, yy, P('bone', 1));
+      D.text(ctx, cut(PK.foesText(sl.foes || []), pw - 14), px + 12, yy + 9, nR ? P('gold', 4) : P('stone', 6)); // (the foes' line whole: no button stands on it)
+      var bx = px + 6, by = yy + 18, put = function (label, fn, o) { var w = wOf(label), b = self.btn(ctx, label, bx, by, w, 9, fn, Object.assign({ small: true }, o || {})); bx += w + 2; return b; };
+      // WALK: the fight's floor, the elder mage, LAY THE RUNE (js/runes.js RN.floor; his 11-10, "seats on the DM placing his bound units on specific locations in the map")
+      put('WALK', function () { if (!D.runes || !D.MAPS[sl.map]) return; self.unitPick = null; self.keep(); D.push(D.runes.floor(self, m, i)); }, { on: !!nR });
+      put('ROLL', function () {
         var ask = self.ask || D.askTwice.bind(null, self);
-        if (nR && !ask('Fight ' + (i + 1) + ' is its ' + nR + ' rune' + (nR === 1 ? '' : 's') + '. Clear them and roll its CR again?')) return; // (R on a laid fight asks first: it clears the runes -- his 7 of 11-07)
+        if (nR && !ask('Fight ' + (i + 1) + ' is its ' + nR + ' rune' + (nR === 1 ? '' : 's') + '. Clear them and roll its CR again?')) return; // (ROLL on a laid fight asks first: it clears the runes -- his 7 of 11-07)
         if (nR) sl.runes = [];
-        var f = PD.fill(self, sl.map, sl.cr8, PD.placed(m.slots, i)); sl.foes = f.foes; sl.mine = f.mine; sl.units = f.units; self.keep();
-      }, { small: true }); // (filled again: the units as they stand now, a fresh roll for the rest)
-      self.btn(ctx, 'x', px + pw - 70, yy + 7, 12, 9, function () { m.slots.splice(i, 1); self.keep(); }, { small: true });
-      if (!last) [['short', 'S'], ['long', 'L'], ['market', 'M']].forEach(function (q, k) {
-        self.btn(ctx, q[1], px + pw - 46 + k * 13, yy + 7, 12, 9, function () { rs[q[0]] = !rs[q[0]]; if (q[0] === 'long' && rs.long) rs.short = false; if (q[0] === 'short' && rs.short) rs.long = false; self.keep(); }, { small: true, on: !!rs[q[0]] }); // (a long rest or a short one, not both)
-      });
-      else D.text(ctx, '{g}the end{/}', px + pw - 6, yy + 8, P('stone', 5), 'right');
+        var f = PD.fill(self, sl.map, sl.cr8, PD.placed(m.slots, i), sl.want); sl.foes = f.foes; sl.mine = f.mine; sl.units = f.units; self.keep();
+      }); // (filled again: its own units where UNIT set them, else the units as they stand now; a fresh roll for the rest)
+      put('UNIT', function () { self.unitPick = self.unitPick === i ? null : i; self.scroll = 0; }, { on: self.unitPick === i, dis: !!nR, why: 'fight ' + (i + 1) + ' is laid: WALK it to change who stands where, or ROLL clears its runes' });
+      put('OFF', function () { m.slots.splice(i, 1); self.unitPick = null; self.keep(); });
+      if (!last) {
+        var rr = [['short', 'SHORT'], ['long', 'LONG'], ['market', 'MARKET']], tw = rr.reduce(function (n, q) { return n + wOf(q[1]) + 2; }, -2); bx = px + pw - 6 - tw;
+        rr.forEach(function (q) { put(q[1], function () { rs[q[0]] = !rs[q[0]]; if (q[0] === 'long' && rs.long) rs.short = false; if (q[0] === 'short' && rs.short) rs.long = false; self.keep(); }, { on: !!rs[q[0]] }); }); // (a long rest or a short one, not both)
+      } else D.text(ctx, '{g}the end{/}', px + pw - 6, yy + 19, P('stone', 5), 'right');
     });
-    this.listRows(b1, 60, 16, m.slots.length, per2, from2, 'scroll2');
-    this.pager(ctx, px + 6, 60 + per2 * 16 + 2, m.slots.length, per2, from2, 'scroll2');
+    this.listRows(b1, 60 + 18, RH, m.slots.length, per2, from2, 'scroll2');
+    this.pager(ctx, px + 6, 60 + per2 * RH + 2, m.slots.length, per2, from2, 'scroll2');
     if (!m.slots.length) D.text(ctx, 'click a map on the left: it is fight 1', px + pw / 2, 90, P('stone', 5), 'center');
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
     this.btn(ctx, 'THE LOCATIONS', 86, 236, 100, 15, function () { self.scroll = 0; self.go('locations'); }, { small: true });
-    this.btn(ctx, 'CLEAR IT', 192, 236, 64, 15, function () { var ask = self.ask || D.askTwice.bind(null, self); if (ask('Take every fight off ' + m.name + '?')) { m.slots = []; self.keep(); } }, { dis: !m.slots.length, small: true });
+    this.btn(ctx, 'CLEAR IT', 192, 236, 64, 15, function () { var ask = self.ask || D.askTwice.bind(null, self); if (ask('Take every fight off ' + m.name + '?')) { m.slots = []; self.unitPick = null; self.keep(); } }, { dis: !m.slots.length, small: true });
     this.btn(ctx, 'SAVE TO THE FOLDER', D.W - 150, 236, 130, 15, function () { PD.saveModule(self, m); }, { pri: true, dis: !m.slots.length, why: 'no fights yet' }); // (into the modules folder, THE CAMP's LOAD MODULE reads it; a download without one)
   };
   // DOORS: every door of URLS.md (10-08 and before), opened in a tab of its own so the table stays where it is

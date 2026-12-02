@@ -779,6 +779,42 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var runesIn = function (m) { return m.slots.reduce(function (n, s) { return n + (s.runes ? s.runes.length : 0); }, 0); };
       okPW('E4 ' + gE.name + ' picked: COPY TO MINE alone (no OPEN ON BUILD, COPY or LET GO); taken: ' + (tE && tE.slots.length) + ' fights, ' + (tE && runesIn(tE)) + ' runes, at no cost, its floors the campaign\'s; then OPEN ON BUILD',
         !!cpB && lE4.indexOf('OPEN ON BUILD') < 0 && lE4.indexOf('LET GO') < 0 && lE4.indexOf('COPY') < 0 && cpE.modules.length === nM + 1 && tE.name === gE.name.slice(0, 24) && tE.slots.length === gE.slots.length && runesIn(tE) === runesIn(gE) && tE.slots.every(function (s, i) { return s.foes.join() === gE.slots[i].foes.join() && PDw.owns(Pe.st, s.map); }) && cpE.purse === purseE && Pe.dmSel === tE.id && lE4b.indexOf('OPEN ON BUILD') >= 0 && (D.MODULES || []).length === ownE.length);
+      // ---------------------------------------------------------------- F. BUILD'S ROWS, THE ORDER, WHICH UNIT
+      delete memPW['deep16.pocket']; var Pf = new D.Pocket(); Pf.enter(); Pf.ask = function () { return true; }; Pf.st = PDw.tryTable(); Pf.cache = {}; var cpF = PDw.camp(Pf.st), mF = PDw.editing(Pf.st);
+      var saidF = [], text0 = D.text; D.text = function (c, s, x, y) { saidF.push({ s: String(s), x: x, y: y }); return text0.apply(D, arguments); };
+      var drawF = function () { saidF.length = 0; return drawPW(Pf); };
+      try {
+        // F1 a fight's buttons by name on a line of their own under its foes: WALK ROLL UNIT OFF, then SHORT LONG MARKET on all but the last; no one-letter button left
+        Pf.go('build'); var lF1 = drawF(), inP = Pf.btns.filter(function (b) { return b.x >= 236 && b.y >= 60 && b.y < 224; });
+        var rowsF = [0, 1, 2].map(function (k) { return inP.filter(function (b) { return b.y === 60 + k * 28 + 18; }).map(function (b) { return b.label; }).join(' '); });
+        var foesF = saidF.filter(function (t) { return t.x === 236 + 12 && t.y === 60 + 9; })[0], overF = inP.filter(function (b) { return foesF && b.y < foesF.y + 8 && b.y + b.h > foesF.y; });
+        okPW('F1 BUILD\'s fights: ' + rowsF.join(' | ') + '; the foes\' line ("' + (foesF && foesF.s) + '") with no button on it',
+          rowsF[0] === 'WALK ROLL UNIT OFF SHORT LONG MARKET' && rowsF[1] === rowsF[0] && rowsF[2] === 'WALK ROLL UNIT OFF' && !lF1.some(function (l) { return /^[WRxSLM]$/.test(l); }) && !!foesF && /wolves/.test(foesF.s) && !overF.length && inP.every(function (b) { return b.x + b.w <= D.W - 8 && b.y + b.h <= 224; }));
+        // F2 the help line inside the screen; the grounds spelled out over their maps, a dark floor marked DARK, the U R O D legend gone
+        var subF = saidF.filter(function (t) { return t.y === 24; })[0], wSub = subF ? D.textWidth(subF.s) : 999, grounds = ['UNDERGROUND', 'URBAN', 'OUTDOORS'].filter(function (g) { return saidF.some(function (t) { return t.s === '{g}' + g + '{/}'; }); });
+        okPW('F2 the help line ' + wSub + ' px wide on a ' + D.W + ' px screen; the maps under ' + grounds.join(', ') + '; DARK on a dark floor; no U R O D legend',
+          wSub <= D.W - 8 && grounds.length === 3 && saidF.some(function (t) { return t.s === '{p}DARK{/}'; }) && !saidF.some(function (t) { return /\{g\}U\{\/\} underground/.test(t.s); }) && !saidF.some(function (t) { return /S short, L long, M market/.test(t.s); }));
+        // F3 the order a table takes them, set by hand: the ogre moved to the head is the unit a fresh fight takes first; a unit that fought goes to the back of the order
+        var uOgF = cpF.units.filter(function (u) { return PDw.unitKinds(u).join() === 'ogre'; })[0], ord0 = PDw.newest(cpF).map(function (u) { return u.id; }), movesF = 0;
+        while (PDw.newest(cpF)[0] !== uOgF && movesF++ < 10) PDw.moveUnit(Pf.st, uOgF.id, -1);
+        var ord1 = PDw.newest(cpF).map(function (u) { return u.id; }), fillF = PDw.fill(Pf, 'hexfloor', 16, {});
+        Pf.afterFight('won', { units: [uOgF.id] }, { kinds: ['ogre'] }); var ord2 = PDw.newest(cpF).map(function (u) { return u.id; });
+        okPW('F3 the order set by hand: the ogre from place ' + (ord0.indexOf(uOgF.id) + 1) + ' to the head in ' + movesF + ' moves, and a fight at CR 2 takes it first; after it fights it is last (' + (ord2.indexOf(uOgF.id) + 1) + ' of ' + ord2.length + ')',
+          ord0.indexOf(uOgF.id) > 0 && ord1[0] === uOgF.id && ord1.length === ord0.length && fillF.units[0] === uOgF.id && ord2[ord2.length - 1] === uOgF.id && ord2.slice(0, -1).join() === ord1.slice(1).join());
+        // F4 WHICH UNIT: a fight's UNIT lists the bound units in the maps' place; a tick sets the fight's own list and fills it again, ROLL keeps to it, the tick off is all rolled, AUTO gives it back
+        drawF(); Pf.fire(Pf.btns.filter(function (b) { return b.label === 'UNIT'; })[0]); var lF4 = drawF(), s0F = mF.slots[0], unitRows = Pf.btns.filter(function (b) { return b.x === 14 && b.w === 208; }), headF = saidF.filter(function (t) { return /WHICH UNITS/.test(t.s); })[0];
+        var uBatF = cpF.units.filter(function (u) { return PDw.unitKinds(u).join() === 'giantbat,giantbat'; })[0], rowBat = function () { drawF(); return Pf.btns.filter(function (b) { return b.x === 14 && b.w === 208; })[PDw.newest(cpF, PDw.placed(mF.slots, 0)).indexOf(uBatF)]; };
+        Pf.fire(rowBat()); var wantA = (s0F.want || []).join(), unitsA = s0F.units.join(), foesA = s0F.foes.slice(0, 2).join(), crA = PKw.sum8(s0F.foes);
+        drawF(); Pf.fire(Pf.btns.filter(function (b) { return b.label === 'ROLL'; })[0]); var unitsR = s0F.units.join(), foesR = s0F.foes.slice(0, 2).join();
+        Pf.fire(rowBat()); var wantB = JSON.stringify(s0F.want), unitsB = s0F.units.length, mineB = s0F.mine;
+        drawF(); Pf.fire(btnPW(Pf, /^AUTO$/)); var wantC = s0F.want; Pf.backMore('build'); var pickX = Pf.unitPick, scrX4 = Pf.screen;
+        okPW('F4 WHICH UNIT on fight 1: ' + unitRows.length + ' units listed ("' + (headF && headF.s) + '"); the bats ticked: the fight\'s own list, ' + PKw.foesText(['giantbat', 'giantbat']) + ' and the rest rolled (CR ' + PKw.fmt8(crA) + '); ROLL keeps them; unticked: all rolled; AUTO: the table\'s pick; X: the maps again',
+          unitRows.length === cpF.units.length && !!headF && lF4.indexOf('AUTO') >= 0 && lF4.indexOf('DONE') >= 0 && wantA === String(uBatF.id) && unitsA === String(uBatF.id) && foesA === 'giantbat,giantbat' && crA >= PDw.unitCR8(uBatF) && unitsR === String(uBatF.id) && foesR === 'giantbat,giantbat' && wantB === '[]' && unitsB === 0 && mineB === 0 && wantC === undefined && pickX === null && scrX4 === 'build');
+        // F5 a laid fight is its runes: its UNIT is greyed and says to WALK it
+        mF.slots[1].runes = [{ unit: null, foes: [mF.slots[1].foes[0]], at: (D.MAPS[mF.slots[1].map].entry || [[2, 2]])[0].slice(), post: 'stand', r: 15, sq: [] }]; drawF();
+        var unitL = Pf.btns.filter(function (b) { return b.label === 'UNIT'; })[1], walkL = Pf.btns.filter(function (b) { return b.label === 'WALK'; })[1];
+        okPW('F5 a laid fight: UNIT greyed ("' + (unitL && unitL.why) + '"), WALK lit', !!unitL && unitL.dis && /WALK it/.test(unitL.why || '') && !!walkL && walkL.on);
+      } finally { D.text = text0; }
       // [pdmrework1202: more]
     } catch (ePW) { repPW.errors.push(String(ePW && ePW.stack || ePW).slice(0, 900)); }
     D.store.get = stGPW; D.store.set = stSPW; D.push = push0PW;
@@ -33657,9 +33693,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okRn(mod2 && mod2.slots[0].runes.length === 2 && mod2.slots[0].entry.join() === farSq.join() && t0s.runes.length === 2 && t0s.runes.every(function (r) { return r.unit === null; }) && v1 && !v1.slots[0].runes && !v1.slots[0].entry && badM.slots[0].runes.length === 2 && warns.length === 3,
         'read back: the v2 file\'s runes and way in (into the campaign by FROM A FILE, unit-less); a v1 file as today (no runes); three bad runes dropped with a line each: ' + warns.map(function (w) { return w.replace(/^.*-- /, ''); }).join(', '));
       // 11. R on a laid fight asks first: no keeps the runes
-      Pr.go('build'); Pr.btns = []; Pr.draw(cxRn); var rBtn = Pr.btns.filter(function (b) { return b.label === 'R'; })[0], wBtn = Pr.btns.filter(function (b) { return b.label === 'W'; })[0], asked = 0;
+      Pr.go('build'); Pr.btns = []; Pr.draw(cxRn); var rBtn = Pr.btns.filter(function (b) { return b.label === 'ROLL'; })[0], wBtn = Pr.btns.filter(function (b) { return b.label === 'WALK'; })[0], asked = 0; // (W and R till 12-02: the rows' buttons by name)
       Pr.ask = function () { asked++; return false; }; Pr.fire(rBtn); var keptR = RNb.list(sR).length;
-      okRn(!!wBtn && !!rBtn && asked === 1 && keptR === 2 && sR.foes.length === 5, 'BUILD: W on the fight\'s row; R on a laid fight asks first, and no keeps its runes (' + keptR + ', ' + sR.foes.length + ' foes)');
+      okRn(!!wBtn && !!rBtn && asked === 1 && keptR === 2 && sR.foes.length === 5, 'BUILD: WALK on the fight\'s row; ROLL on a laid fight asks first, and no keeps its runes (' + keptR + ', ' + sR.foes.length + ' foes)');
       Pr.ask = function () { return true; };
       // 12. the play placement: the module started, the fight launched, each member where he laid it with u.post, the bats aloft into round 1, the party at the way in
       var modP = PKr.modules(Pr.st).filter(function (m) { return m.name === 'RUNES BENCH'; })[0];
@@ -34642,20 +34678,21 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okCp(addOK && mK.slots.length === 20 && !!refused && refused.dis && /all 20 fights are set/.test(refused.why || '') && mK.slots.every(function (s) { return s.foes.length && PK.sum8(s.foes) <= 1; }),
         'BUILD: twenty map clicks make twenty fights (' + mK.slots.length + '), each at CR 1/8 (' + mK.slots.map(function (s) { return s.foes.join('+'); }).slice(0, 4).join(', ') + '..); the 21st map greyed, "' + (refused && refused.why) + '"');
       // BUILD's fights, paged: the 20th added shows its page, 12-20
-      var rowsOn = function () { return Pk.btns.filter(function (b) { return b.label === 'x' && b.w === 12; }); };
-      var panelIn = Pk.btns.filter(function (b) { return b.x >= 258 && b.y > 50 && b.y < 232; }).every(function (b) { return b.y + b.h <= 224; }) && said.filter(function (t) { return t.x >= 258 && t.y > 50 && t.y < 232; }).every(function (t) { return t.y <= 216; });
-      var up = btnCp(Pk, /^\^$/, function (b) { return b.x >= 258; }), dn = btnCp(Pk, /^v$/, function (b) { return b.x >= 258; }), cnt = said.filter(function (t) { return /^\d+-\d+ of 20$/.test(t.s) && t.x >= 258; })[0];
-      var n20 = said.some(function (t) { return /^\{y\}20\{\/\} /.test(t.s); }), n11 = said.some(function (t) { return /^\{y\}11\{\/\} /.test(t.s); }), endT = said.some(function (t) { return /the end/.test(t.s); });
-      okCp(Pk.scroll2 === 11 && rowsOn().length === 9 && !!up && !up.dis && !!dn && dn.dis && !!cnt && cnt.s === '12-20 of 20' && n20 && !n11 && endT && panelIn && /20 of 20 fights/.test((said.filter(function (t) { return /of 20 fights/.test(t.s); })[0] || {}).s || ''),
-        'BUILD pages its fights past ten: the twentieth\'s page shown (' + (cnt && cnt.s) + '), nine rows, ^ lit and v greyed, "20 of 20 fights", "the end" on the last, every row inside the panel (' + panelIn + ')');
-      Pk.fire(up); drawCp(Pk, 'build ^'); var s2a = Pk.scroll2; Pk.fire(btnCp(Pk, /^\^$/, function (b) { return b.x >= 258; })); drawCp(Pk, 'build ^^'); var s2b = Pk.scroll2;
-      var first = said.some(function (t) { return /^\{y\}1\{\/\} /.test(t.s); }), tenth = said.some(function (t) { return /^\{y\}10\{\/\} /.test(t.s); });
+      // (BUILD's rows of 12-02, the rework's piece F: three lines a fight, its buttons by name under its foes, five a page with ^ v past five -- nine till then)
+      var rowsOn = function () { return Pk.btns.filter(function (b) { return b.label === 'OFF' && b.x >= 236; }); };
+      var panelIn = Pk.btns.filter(function (b) { return b.x >= 236 && b.y > 50 && b.y < 232; }).every(function (b) { return b.y + b.h <= 224; }) && said.filter(function (t) { return t.x >= 236 && t.y > 50 && t.y < 232; }).every(function (t) { return t.y <= 216; });
+      var up = btnCp(Pk, /^\^$/, function (b) { return b.x >= 236; }), dn = btnCp(Pk, /^v$/, function (b) { return b.x >= 236; }), cnt = said.filter(function (t) { return /^\d+-\d+ of 20$/.test(t.s) && t.x >= 236; })[0];
+      var n20 = said.some(function (t) { return /^\{y\}20\{\/\} /.test(t.s); }), n11 = said.some(function (t) { return /^\{y\}15\{\/\} /.test(t.s); }), endT = said.some(function (t) { return /the end/.test(t.s); });
+      okCp(Pk.scroll2 === 15 && rowsOn().length === 5 && !!up && !up.dis && !!dn && dn.dis && !!cnt && cnt.s === '16-20 of 20' && n20 && !n11 && endT && panelIn && /20 of 20 fights/.test((said.filter(function (t) { return /of 20 fights/.test(t.s); })[0] || {}).s || ''),
+        'BUILD pages its fights past five: the twentieth\'s page shown (' + (cnt && cnt.s) + '), five rows, ^ lit and v greyed, "20 of 20 fights", "the end" on the last, every row inside the panel (' + panelIn + ')');
+      Pk.fire(up); drawCp(Pk, 'build ^'); var s2a = Pk.scroll2; Pk.fire(btnCp(Pk, /^\^$/, function (b) { return b.x >= 236; })); drawCp(Pk, 'build ^^'); Pk.fire(btnCp(Pk, /^\^$/, function (b) { return b.x >= 236; })); drawCp(Pk, 'build ^^^'); var s2b = Pk.scroll2;
+      var first = said.some(function (t) { return /^\{y\}1\{\/\} /.test(t.s); }), tenth = said.some(function (t) { return /^\{y\}6\{\/\} /.test(t.s); });
       Pk.screen = 'build'; mouseCp({ x: 300, y: 120 }); var wOn = Pk.wheelTo(1), s2w = Pk.scroll2; mouseCp({ x: 60, y: 120 }); var wOff = Pk.wheelTo(1); D.input.mouse = m0Cp;
       Pk.scroll2 = 0; drawCp(Pk, 'build page 1'); var lastRow = rowsOn().sort(function (a, b) { return b.y - a.y; })[0]; Pk.ksel = Pk.btns.indexOf(lastRow); var stepped = Pk.listStep('down'), s2k = Pk.scroll2;
-      okCp(s2a === 2 && s2b === 0 && first && !tenth && wOn && s2w === 1 && !wOff && stepped && s2k === 1,
-        'BUILD\'s ^: fights 3-11, then 1-9 (' + s2a + ', ' + s2b + '); the wheel over the fights pages them (' + s2w + '), over the maps it does not; the arrows down off the ninth row scroll a row (' + s2k + ')');
+      okCp(s2a === 10 && s2b === 0 && first && !tenth && wOn && s2w === 1 && !wOff && stepped && s2k === 1,
+        'BUILD\'s ^: fights 11-15, then by two more 1-5 (' + s2a + ', ' + s2b + '); the wheel over the fights pages them (' + s2w + '), over the maps it does not; the arrows down off the fifth row scroll a row (' + s2k + ')');
       // a long rest and the market on fights of later pages: the rows' S L M are the fight's own
-      var setRest = function (i, lbl) { Pk.scroll2 = Math.min(11, i - 1); drawCp(Pk, 'build rest ' + i); var from = Pk.scroll2, yy = 60 + (i - 1 - from) * 16 + 7, b = Pk.btns.filter(function (q) { return q.label === lbl && q.w === 12 && q.y === yy; })[0]; if (b) Pk.fire(b); return !!b; };
+      var setRest = function (i, lbl) { lbl = { L: 'LONG', M: 'MARKET', S: 'SHORT' }[lbl]; Pk.scroll2 = Math.min(15, i - 1); drawCp(Pk, 'build rest ' + i); var from = Pk.scroll2, yy = 60 + (i - 1 - from) * 28 + 18, b = Pk.btns.filter(function (q) { return q.label === lbl && q.x >= 236 && q.y === yy; })[0]; if (b) Pk.fire(b); return !!b; };
       var rOK = [setRest(5, 'L'), setRest(10, 'L'), setRest(10, 'M'), setRest(15, 'L'), setRest(18, 'M')];
       var rsK = mK.slots.map(function (s) { return (s.rest.long ? 'L' : s.rest.short ? 'S' : '-') + (s.rest.market ? 'M' : ''); });
       okCp(rOK.every(Boolean) && rsK[4] === 'L' && rsK[9] === 'LM' && rsK[14] === 'L' && rsK[17] === 'SM' && rsK.filter(function (r) { return r === 'S'; }).length === 16,
@@ -38546,9 +38583,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okD(mapBtns.length === 1 && mapBtns[0].label.indexOf(D.MAPS[smallest].name.slice(0, 8)) === 0 && mC.name === 'MODULE 1', 'BUILD offers only the maps bought (' + mapBtns.length + ': ' + (mapBtns[0] && mapBtns[0].label) + ') -- his "Maps chosen/bought here show up on the ladder building screen"');
       // the slot's rest toggles on BUILD
       PD.addSlot(pkC, mC, smallest, 8); PD.addSlot(pkC, mC, smallest, 8); pkC.btns = []; drawOK(pkC, 'build (two fights)');
-      var tg = function (l) { return pkC.btns.filter(function (b) { return b.label === l && b.w === 12; })[0]; }, bL = tg('L'), bM = tg('M');
+      var tg = function (l) { return pkC.btns.filter(function (b) { return b.label === l && b.x >= 236; })[0]; }, bL = tg('LONG'), bM = tg('MARKET'); // (S L M by name since 12-02, the rework's piece F)
       if (bL) pkC.fire(bL); if (bM) pkC.fire(bM);
-      okD(!!bL && !!bM && mC.slots[0].rest.long && !mC.slots[0].rest.short && mC.slots[0].rest.market && pkC.btns.filter(function (b) { return b.label === 'S' && b.w === 12; }).length === 1, 'BUILD: S L M after each fight but the last; L and M on fight 1 set a long rest (the short one off) and the market');
+      okD(!!bL && !!bM && mC.slots[0].rest.long && !mC.slots[0].rest.short && mC.slots[0].rest.market && pkC.btns.filter(function (b) { return b.label === 'SHORT' && b.x >= 236; }).length === 1, 'BUILD: SHORT LONG MARKET after each fight but the last; LONG and MARKET on fight 1 set a long rest (the short one off) and the market');
       // THE VILLAINS: the story's named off the type shops; a stock card marked at a level, by the SRD's casters' line; MAKE
       okD(PK.levelCR(1) === '1/4' && PK.levelCR(5) === '2' && PK.levelCR(9) === '6' && PK.levelCR(12) === '8' && PK.levelCR(18) === '12' && PK.levelCR(3) === '1',
         'a villain\'s CR by its level: 1st 1/4 (the acolyte), 3rd ' + PK.levelCR(3) + ', 5th 2 (the priest), 9th 6 (the mage), 12th ' + PK.levelCR(12) + ', 18th 12 (the archmage)');
