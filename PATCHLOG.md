@@ -4,6 +4,13 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `bbc05562` · the menus · The keyboard reaches every foe riding a hero: `,` and `.` step through them, and E, the outline, the tooltip and PULL IT OFF take the one picked (it reached only the first); by the fixes seat
+- 2026-12-02 · `4cbd8ec3` · Silverton's hours and words · Papa and Lymen's talk fires within 90 ft of the Hex's front door, by a walk, a clicked square or the door itself · *"the papa and lymen talk trigger should probably be the area around the front door of the hex, they might get there by leaving the hex after having gone in north, west or east"*
+- 2026-12-02 · `72ac96c6` · Silverton's hours and words · FIXED, seven other scheduled events waited for the party to go through a door and now fire after a walk: the hour's turn on the street, the Pit's word, the council's night, the Hex boy, the lantern man, the bands coming in, the true word's call; found by the fixes seat
+- 2026-12-02 · `99828f85` · the grid's rules · Command reads each creature's SRD Languages line: the shambling mound, the wyvern and the beasts no longer obey · *"should a shambling mound count as a person (re command, et al)"*
+- 2026-12-02 · `0df89db0` · the grid's rules · FIXED, a shield wall's +2 AC counted from every side on the web shot, the net and Stand In; now only against attacks from its front
+- 2026-12-02 · `ecb168da` `8d6870a8` · the menus · The M menu's EXIT: THE WORLD and its camp offer TO THE TITLE, and a fight door opened directly exits to the second game's title, not the first game's; `mexit1202` checks five places · *"a check on where the m-menu exit goes from various invocations"*
+- 2026-12-02 · `07b9d0d8` · the grid's rules · FIXED, on a test door with no save a spider's hour of poison and its paralysis never ended; they end with the fight there
 - 2026-12-02 · `dadb923e` · the second game's house · The gate warns on a `//` that swallows code: `dev/swallow-probe.py` over `deep16/js`, `js` and `dev`, a WARN in every tier; by the gate-health seat · *"Yes, lane them"*
 - 2026-12-02 · `c88067f8` · the second game's house · FIXED, six lines a `//` had swallowed, each moved before its comment: Enlarge's AI pick, the grapple's idle, the replay's defaults, three bench setups; found by the new check
 - 2026-12-02 · `c01f26af` · the second game's house · The pages probe checks every script stamp against its file's bytes, by the build's own hash
