@@ -47,6 +47,27 @@ def main():
             for n, line in enumerate(open(os.path.join(ROOT, d, fn), encoding='utf-8', errors='replace').read().splitlines(), 1):
                 if MARK.match(line):
                     bad.append('%s/%s:%d a merge marker line' % (d, fn, n))
+    # each ?v= stamp is its file's own hash (12-02, the gate-health seat): 7316122 left the 8-bit's js/world.js stamp stale (10-14) and
+    # 7dbec58 deep16's js/eyes.js (10-15), both behind a GREEN gate, and a player's browser kept the old script. The hash is the build's
+    # own (tools/deep16-build.py stamp_hash; tools/compile.py --first stamps the first game's page by the same sum).
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('deep16_build', os.path.join(ROOT, 'tools', 'deep16-build.py'))
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    for page in PAGES:
+        path = os.path.join(ROOT, page)
+        stamps = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(path, encoding='utf-8').read())
+        stale = 0
+        for src, v in stamps:
+            p = os.path.normpath(os.path.join(os.path.dirname(path), src))
+            if re.match(r'^(https?:)?//', src) or not os.path.exists(p):
+                continue
+            h = build.stamp_hash(p)
+            if h != v:
+                stale += 1
+                bad.append('%s: %s stamped ?v=%s, its bytes are %s -- run %s' % (page, src, v, h, 'python tools/compile.py --first' if page == 'index.html' else 'python tools/deep16-build.py'))
+        if not stale:
+            print('ok   %s: %d stamps, each its file\'s own hash' % (page, len(stamps)))
     for b in bad:
         print('FAIL ' + b)
     if not bad:

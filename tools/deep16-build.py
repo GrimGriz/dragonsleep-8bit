@@ -14,6 +14,12 @@ def write(path, text):
         f.write(text)
 
 
+def stamp_hash(path):
+    """A script's ?v= stamp: its bytes' sha1, CRLF read as LF (a Windows and a Linux checkout stamp alike -- 10-06, the gate handoff §2.2),
+    ten hex. dev/pages-probe.py checks every page's stamps by this one function (12-02)."""
+    return hashlib.sha1(open(path, 'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:10]
+
+
 def main():
     pal = json.load(open(os.path.join(D16, 'palette.json'), encoding='utf-8'))
     write(os.path.join(D16, 'js', 'palette.js'),
@@ -43,7 +49,7 @@ def main():
         if not os.path.exists(p):
             print('  missing script', src)
             return m.group(0)
-        h = hashlib.sha1(open(p, 'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:10] # (CRLF read as LF: a Windows and a Linux checkout stamp alike -- 10-06, the gate handoff §2.2)
+        h = stamp_hash(p)
         return '<script src="%s?v=%s"></script>' % (src, h)
     html2 = re.sub(r'<script src="([^"]+)"></script>', stamp, html)
     if html2 != html:
