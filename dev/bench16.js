@@ -24097,6 +24097,41 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // WHERE THE M MENU'S EXIT GOES (mode=mexit1202; the fixes seat of 12-02, the menus lane, his 11-27 "a check on where the m-menu exit goes from various invocations"): the menu
+  // opened at each place, its EXIT list read and each way out run with the page's leaving caught (UI.go): 1 a fight door of its own; 2 the same fight called by the Pocket DM;
+  // 3 a test floor's door, no save; 4 a floor of the second game's house; 5 THE WORLD's menu. The table is the checks' own words
+  if (get('mode', '') === 'mexit1202') {
+    var repMX = { checks: [], errors: [] }, memMX = {}, stGMX = D.store.get, stSMX = D.store.set, UImx = D.ui, go0MX = UImx.go, HMX = D.house;
+    function okMX(what, v) { repMX.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveMX(g, cap) { var v, k = 0, st; while (g && k++ < (cap || 4000)) { st = g.next(v); v = undefined; if (st.done) return; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function labsMX(h) { return (h.exits ? h.exits() : []).map(function (e) { return e.label; }); }
+    function runMX(h, to) { var went = [], top0 = null; UImx.go = function (u) { went.push(u); }; try { h.run('exit', { to: to }, function () { }); } finally { UImx.go = go0MX; } top0 = D.top(); return { went: went[0] || null, top: top0 ? (top0.kind || (top0.roam ? 'floor' : top0.constructor && top0.constructor.name)) : null }; }
+    function hostMX(B) { D.battle = B; UImx.openMenu(B); var h = B.menu && B.menu.m && B.menu.m.host; return h; }
+    function fightMX(o) { var B = D.npcFight('?npc=goblin&vs=fighter:3&lvl=3', {}); if (o) Object.assign(B.o, o); D.scenes.length = 0; D.push(B); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); return B; }
+    function topMX() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } D.battle = s; if (s && s.co) driveMX(s.co, 2); return s; }
+    try {
+      D.store.get = function (k) { return memMX[k] ? JSON.parse(memMX[k]) : null; }; D.store.set = function (k, v) { memMX[k] = JSON.stringify(v); return true; };
+      // 1. a fight door of its own (?npc=, ?fight=)
+      var B1 = fightMX(null), h1 = hostMX(B1), l1 = labsMX(h1), r1 = runMX(h1, 'out'), B1b = fightMX(null), r1l = runMX(hostMX(B1b), 'ladder');
+      okMX('1 a fight door of its own: EXIT lists ' + JSON.stringify(l1) + '; TO THE TITLE goes to "' + r1.went + '", THE LADDER to "' + r1l.went + '" (want the second game\'s own page with no question -- ' + location.pathname + ' -- not the first game\'s "../")', JSON.stringify(l1) === '["RESTART THE FIGHT","THE LADDER","TO THE TITLE"]' && r1.went === location.pathname && r1l.went === '?ladder');
+      // 2. the Pocket DM's fight
+      var back2 = 0, B2 = fightMX({ pocket: true, onDone: function () { back2++; } }), h2 = hostMX(B2), l2 = labsMX(h2), r2 = runMX(h2, 'out');
+      okMX('2 a Pocket DM fight: EXIT lists ' + JSON.stringify(l2) + '; BACK goes to the caller ' + back2 + ' time(s), off the page "' + r2.went + '" (want RESTART THE FIGHT, BACK TO THE POCKET DM; the caller once, the page kept)', JSON.stringify(l2) === '["RESTART THE FIGHT","BACK TO THE POCKET DM"]' && back2 === 1 && !r2.went);
+      // 3. a test floor's door, no save
+      HMX.playing = false; HMX.cur = null; var F3 = D.roam.make('?roam=silverton&hour=10&watch'); D.scenes.length = 0; D.push(F3); F3 = topMX(); var h3 = hostMX(F3), l3 = labsMX(h3), r3 = runMX(h3, 'out');
+      okMX('3 a test floor\'s door (?roam=silverton, no save): EXIT lists ' + JSON.stringify(l3) + '; its last way goes to "' + r3.went + '"' + (F3.o.onDone ? ' (the floor has a caller)' : '') + ' (want the floor laid again by its own name, and the second game\'s title)', l3[0] === 'START THE FLOOR AGAIN' && (r3.went === location.pathname || !!F3.o.onDone));
+      // 4. a floor of the second game's house
+      var rec4 = HMX.fresh('barley'); rec4.flags.qSeen = 1; HMX.begin(rec4, 0); var F4 = topMX(), h4 = hostMX(F4), l4 = labsMX(h4), r4 = runMX(h4, 'title');
+      okMX('4 Silverton in a NEW GAME as Barley: EXIT lists ' + JSON.stringify(l4) + '; it goes to ' + r4.top + ', off the page "' + r4.went + '" (want TO THE TITLE alone, the second game\'s title on the page)', JSON.stringify(l4) === '["TO THE TITLE"]' && r4.top === 'housetitle' && !r4.went && !HMX.playing);
+      // 5. THE WORLD's menu (its camp opens the same: js/world.js CampPage.menu)
+      var rec5 = HMX.fresh('vivian'); rec5.flags.qSeen = 1; HMX.begin(rec5, 0); topMX(); var sc5 = { say: function () { } }; HMX.openMenu(sc5); var h5 = sc5.pm && sc5.pm.host, l5 = labsMX(h5), r5 = runMX(h5, 'title');
+      okMX('5 THE WORLD\'s menu: EXIT lists ' + JSON.stringify(l5) + '; it goes to ' + r5.top + ', the menu closed ' + !sc5.pm + ' (want TO THE TITLE -- it was STAY alone -- and the second game\'s title)', JSON.stringify(l5) === '["TO THE TITLE"]' && r5.top === 'housetitle' && !sc5.pm);
+    } catch (eMX) { repMX.errors.push(String(eMX && eMX.stack || eMX).slice(0, 900)); }
+    UImx.go = go0MX; D.store.get = stGMX; D.store.set = stSMX; if (HMX) { HMX.playing = false; HMX.cur = null; }
+    var preMX = document.createElement('pre'); preMX.id = 'out'; preMX.textContent = 'BENCH16 ' + JSON.stringify(repMX);
+    document.body.appendChild(preMX);
+    return;
+  }
   // A SHIELD WALL'S +2 FROM ITS FRONT ONLY, ON EVERY ROLL (mode=acby1202; the fixes seat of 12-02, the grid's rules lane: RU.ac asked with no attacker in the web shot -- js/ai.js
   // webShot -- and the net, F.throwNet / F.pNet, so the wall's +2 counted from every side there; and Stand In, F.standIn): two fighters' shields set north, joined; a dragger
   // with its net 10 ft behind them and one 10 ft before, the d20 pinned to hit the bare AC exactly: 1 the AC as each sees it; 2 the net's chance; 3 the net thrown from behind
