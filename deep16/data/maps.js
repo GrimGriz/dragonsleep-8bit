@@ -431,6 +431,7 @@ window.D16.MAPS.restcamp = {
 // wide over a drop (the rock either side of it is the drop); the camp's ground beyond.
 window.D16.MAPS.bridge = {
   name: 'The Bridge',
+  openRoad: { road: '', side: 'wall', keep: [[0, 4, 20, 6]] }, // (keep: the drop either side of the bridge stays the code's rock)
   sub: 'the way into the camp',
   step: 10,
   ground: 'earth',
@@ -460,6 +461,7 @@ window.D16.MAPS.bridge = {
 // way on toward the fork and the Tower (exit: the pair run for it); the party comes up from the south.
 window.D16.MAPS.northroad = {
   name: 'The Road North',
+  openRoad: { road: ',' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'past the gulch, at night',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -493,6 +495,7 @@ window.D16.MAPS.northroad = {
 // scrub and stones (the rubble), and the Snoot's young blood across it by day.
 window.D16.MAPS.snootroad = {
   name: 'The Road South',
+  openRoad: { road: '=', side: 'bank' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'south of the Halfway Inn',
   step: 10,
@@ -524,6 +527,7 @@ window.D16.MAPS.snootroad = {
 // is a story beat once a recruiting encounter exists. data/fights.js snootwagon
 window.D16.MAPS.dominionroad = {
   name: 'The Road South',
+  openRoad: { road: '=', side: 'bank' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'a Dominion wagon on it',
   step: 10,
@@ -560,6 +564,7 @@ window.D16.MAPS.dominionroad = {
 // stood; the walled Road South above stays for the north road's bandits, the ladder's glory-seekers and the module's first fight
 window.D16.MAPS.pithills = {
   name: 'The Pit Road',
+  openRoad: { road: ',' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the open hills south of the Halfway Inn',
   step: 10,
@@ -608,6 +613,7 @@ window.D16.MAPS.pithills = {
 // ways off: the party comes up from the south). Lit: it is day.
 window.D16.MAPS.southroad = {
   name: 'The Road by Day',
+  openRoad: { road: '=', side: 'hedge' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the Pit road, the wagon stopped on it',
   step: 10,
