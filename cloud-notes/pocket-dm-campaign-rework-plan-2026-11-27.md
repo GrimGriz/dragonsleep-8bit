@@ -1,6 +1,6 @@
 # The Pocket DM's campaign side: the rework, a build draft
 
-room: the lanes desk of 2026-11-27 evening, a Claude Code desktop Code tab on ggpc (config echo claude-fable-5-2), door 2026-11-28T01:45Z. A DRAFT, written on his *"draft the build and point the lane to it for the DM interface rework"*. Nothing here is built. Nothing is ruled but piece A.
+room: the lanes desk of 2026-11-27 evening, a Claude Code desktop Code tab on ggpc (config echo claude-fable-5-2), door 2026-11-28T01:45Z. A DRAFT, written on his *"draft the build and point the lane to it for the DM interface rework"*. ~~Nothing here is built. Nothing is ruled but piece A.~~ **(Header corrected 2026-12-02 by the seat pdm-rework-1202: that line was stale from 11-28. Every piece is RULED by HIS ANSWERS at the foot of this file, which outrank the pieces where they differ. BUILT 12-02 in the seat's worktree, for the desk to land: A, B, D, E and F; the children off the shelves were built 11-28, `d4fc52b5`. NOT built: C the shop trip, G the book, H the GM on the map. The record is the Pocket DM lane's 2026-12-02 section.)**
 
 Lane: `..\handoff-2026-10-04-the-pocket-dm-and-the-races.md`, its 2026-11-28 section.
 
