@@ -282,17 +282,19 @@
   function wsheet() { var S = sheet('house_plain_x'); return S && S.sh.tiles && S; }
   // the modules of a building's two faces the camera sees, square by square: its door where the floor's doorway is, a window every few squares (lit at dusk and by
   // night), none at either end -> { south: [names along x], east: [names along y] }
-  IP.faceNames = function (mat, r, lit) {
-    var rows = In.ROWS, at = function (x, y) { var w = rows[y]; return w ? w.charAt(x) : ''; }, cfg = IP.HOUSE[mat], out = { south: [], east: [] };
-    var kind = function (c, k, last) { if (c === 'D') return 'door'; var w = !last && k > 0 && cfg.win(k); return w ? w + (lit ? '_lit' : '') : 'plain'; };
+  // (o, 12-02: another floor's building -- the Inn Yard's fight map, IP.dressYard: o.rows its rows, o.doorCh its doorway's glyph, its doors' lamps on the south face too)
+  IP.faceNames = function (mat, r, lit, o) {
+    var rows = (o && o.rows) || In.ROWS, at = function (x, y) { var w = rows[y]; return w ? w.charAt(x) : ''; }, cfg = IP.HOUSE[mat], out = { south: [], east: [] };
+    var kind = function (c, k, last) { if (c === 'D' || (o && c === o.doorCh)) return 'door'; var w = !last && k > 0 && cfg.win(k); return w ? w + (lit ? '_lit' : '') : 'plain'; };
     for (var x = r[0]; x <= r[2]; x++) out.south.push(mat + '_' + kind(at(x, r[3]), x - r[0], x === r[2]) + '_x');
     for (var y = r[1]; y <= r[3]; y++) out.east.push(mat + '_' + kind(at(r[2], y), y - r[1], y === r[3]) + '_y');
     return out;
   };
-  IP.houseSpec = function (mat, r, lit) {
+  IP.houseSpec = function (mat, r, lit, o) {
     var S = wsheet(); if (!S) return null;
-    var H0 = (S.sh.height || {})[mat], rows = In.ROWS, at = function (x, y) { var w = rows[y]; return w ? w.charAt(x) : ''; }, cfg = IP.HOUSE[mat], fn = IP.faceNames(mat, r, lit);
+    var H0 = (S.sh.height || {})[mat], rows = (o && o.rows) || In.ROWS, at = function (x, y) { var w = rows[y]; return w ? w.charAt(x) : ''; }, cfg = IP.HOUSE[mat], fn = IP.faceNames(mat, r, lit, o);
     var lamps = [];
+    if (o) for (var xs = r[0]; xs <= r[2]; xs++) if (at(xs, r[3]) === o.doorCh) lamps.push([(lit ? 'lamplit' : 'lamp') + '_y', xs + 0.88, r[3] + 1, Math.round(H0 * (mat === 'barn' ? 0.62 : 0.5))]); // (a door on the south face: its lamp beside it on that wall, the piece as drawn for a wall along x)
     for (var y = r[1]; y <= r[3]; y++) if (at(r[2], y) === 'D') lamps.push([(lit ? 'lamplit' : 'lamp') + '_x', r[2] + 1, y - 0.12, // (`_x`, the piece as drawn: its plate on the wall and the lamp hung out over the yard. It was `_y`, the mirror, which stood the plate edge-on with the arm back along the wall -- 11-12, Griz: "the door out of the kitchen to the lake looked like it was rotated 90 degrees from sitting proper against the wall")
         Math.round(H0 * (mat === 'barn' ? 0.62 : 0.5))]);
     return { x0: r[0], y0: r[1], x1: r[2], y1: r[3], H: H0, R: cfg.R, base: cfg.base,
@@ -302,9 +304,9 @@
       gable: function () { return mat + '_plain_y'; }, corner: [mat + '_cornerL', mat + '_cornerR'],
       roof: { slope: 'roof_' + mat + '_slope', shade: 'roof_' + mat + '_shade', ridge: 'roof_' + mat + '_ridge', gable: 'roof_' + mat + '_gableA' }, extras: lamps };
   };
-  IP.house = function (mat, r, lit) { // its slices, made once a look
-    var key = mat + (lit ? 'n' : 'd'); if (HC[key]) return HC[key];
-    var sp = IP.houseSpec(mat, r, lit); if (!sp) return null;
+  IP.house = function (mat, r, lit, o) { // its slices, made once a look
+    var key = mat + (lit ? 'n' : 'd') + (o ? '|' + o.key + '|' + r.join(',') : ''); if (HC[key]) return HC[key];
+    var sp = IP.houseSpec(mat, r, lit, o); if (!sp) return null;
     var pic = iso.house(sp);
     return (HC[key] = { pic: pic, slices: iso.slices(pic, r[2] - r[0] + 1, r[3] - r[1] + 1) });
   };
@@ -456,12 +458,94 @@
     });
     return out;
   };
+  // THE INN YARD'S FIGHT MAP DRESSED (2026-12-02, the mouse-and-maps seat; the map review of 12-02: "innwalls_p1 and innprops are not used here; they dress only the halfway
+  // walk"): data/maps.js `yard` (`innYard: true`), the wagon night's yard as a grid fight, takes the inn's art -- its two buildings (each run of `b`, the larger the inn,
+  // `house`, the other the stable, `barn`) drawn as the walk draws a building the party is not in (IP.house: walls, windows lit by night, the doors where the rows have
+  // `=`, a lamp beside each, the roof), the well (w), the woodpiles (k), the hitching rail (the f run inside the yard, a drawing each two squares), Amara's wagon on its
+  // V/W four by two (page 6's, laid along x: drawn faint, as the inn's own fight draws it), and the ruts down the road (,). The code's rock, blocks and rails under them
+  // give way; the squares' rules are the map's as before. A building in front of a figure opens its window round it, as on the walk (IP.drawSee)
+  IP.YARD = { doorCh: '=', key: 'yard' };
+  var YS = { key: '' };
+  function yardSee(m) { // (who a building hides this frame: every figure standing, either side -- a fight, not the walk's four)
+    var B = D.battle; if (!B || !B.units) return;
+    var key = B.t + ',' + iso.cam.x + ',' + iso.cam.y + ',' + m.props.length; if (YS.key === key) return; YS.key = key;
+    var houses = m.props.filter(function (p) { return p.kind === 'innhouse' && p.yard; });
+    IP.seeing.cut = false;
+    IP.seeing.figs = B.units.filter(function (u) { return !u.dead && u.hp > 0 && u.x != null; }).map(function (u) { return IP.fig(B, u); }).filter(function (f) {
+      return houses.some(function (p) { if (p.depth <= f.depth) return false; var o = IP.at(p.sq, p.sl); return IP.covers(p.sl.canvas, o.x, o.y, f); });
+    });
+  }
+  IP.dressYard = function (m) {
+    if (!IP.on || !m.def || !m.def.innYard || !D.SHEETS || !D.SHEETS[SHEET]) return;
+    var need = [WALLS, 'innprops_p2'].filter(function (k) { var sh = D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return sh && !(im && im.naturalWidth); });
+    if (need.length) { // (the sheets not come yet: the code's yard this time, dressed when they come -- asked ONCE a floor: a page where they never come, a bench's, asked again for ever and hung)
+      if (!m.yardAsked && D.spr && D.spr.load) { m.yardAsked = true; Promise.all(need.map(function (k) { return D.spr.load(D.SHEETS[k].image); })).then(function () { if (iso.map === m) IP.dressYard(m); }); }
+      return;
+    }
+    var rows = m.def.rows, H = rows.length, Wd = rows[0].length, at = function (x, y) { var r = rows[y]; return r ? r.charAt(x) : ''; }, lit = !!(m.def.dark || m.def.night || m.def.dusk), mine = {};
+    m.props = m.props.filter(function (p) { return !p.innProp; });
+    // the buildings: each run of b, its bounding rectangle (the doorways' = in its row are the building's)
+    var seen = {}, comps = [];
+    for (var y = 0; y < H; y++) for (var x = 0; x < Wd; x++) {
+      if (at(x, y) !== 'b' || seen[x + ',' + y]) continue;
+      var st = [[x, y]], r = [x, y, x, y], n = 0; seen[x + ',' + y] = 1;
+      while (st.length) { var q = st.pop(); n++; r[0] = Math.min(r[0], q[0]); r[1] = Math.min(r[1], q[1]); r[2] = Math.max(r[2], q[0]); r[3] = Math.max(r[3], q[1]);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = q[0] + d[0], ny = q[1] + d[1], c = at(nx, ny); if ((c === 'b' || c === IP.YARD.doorCh && at(nx, ny - 1) === 'b') && !seen[nx + ',' + ny]) { seen[nx + ',' + ny] = 1; st.push([nx, ny]); } }); }
+      comps.push({ r: r, n: n });
+    }
+    comps.sort(function (a, b) { return b.n - a.n; });
+    comps.forEach(function (cp, k) {
+      var mat = k === 0 ? 'house' : 'barn', r = cp.r, h = IP.house(mat, r, lit, Object.assign({ rows: rows }, IP.YARD)); if (!h) return;
+      for (var x2 = r[0]; x2 <= r[2]; x2++) for (var y2 = r[1]; y2 <= r[3]; y2++) mine[x2 + ',' + y2] = 1;
+      Object.keys(h.slices).forEach(function (kk) {
+        var ij = kk.split(',').map(Number), sq = m.at(r[0] + ij[0], r[1] + ij[1]), sl = h.slices[kk]; if (!sq) return;
+        m.props.push({ innProp: true, kind: 'innhouse', yard: true, mat: mat, sq: sq, sl: sl, depth: sq.x + sq.y + 0.5, gz: 0, draw: function (ctx) {
+          yardSee(m); var o = IP.at(sq, sl); IP.drawSee(ctx, sl.canvas, o.x, o.y, this.depth, false);
+        } });
+      });
+    });
+    // the pieces: [name, gx, gy, a, b, mirrored, faint]
+    var pcs = [];
+    for (y = 0; y < H; y++) for (x = 0; x < Wd; x++) {
+      var c = at(x, y);
+      if (c === 'w') pcs.push(['yard_well', x, y, 1, 1]);
+      if (c === 'k') pcs.push(['yard_woodpile', x, y, 1, 1]);
+      if (c === 'f' && y > 0 && y < H - 1 && x > 0 && x < Wd - 1 && at(x - 1, y) !== 'f') { var nr = 0; while (at(x + nr, y) === 'f') nr++; for (var rr = 0; rr + 2 <= nr; rr += 2) pcs.push(['yard_rail', x + rr, y, 2, 1]); }
+      if (c === 'V' && at(x, y - 1) !== 'V' && at(x + 1, y) === 'W') { var wl = 1, wh = 0; while (at(x + wl, y) === 'W') wl++; while (at(x, y + wh) === 'V') wh++; if (wl === 4 && wh === 2) pcs.push(['yard_wagon', x, y, 4, 2, true, true]); }
+    }
+    pcs.forEach(function (pc) {
+      for (var i = 0; i < pc[3]; i++) for (var j = 0; j < pc[4]; j++) (function (i, j) {
+        var sq = m.at(pc[1] + i, pc[2] + j); if (!sq) return; mine[sq.x + ',' + sq.y] = 1;
+        m.props.push({ innProp: true, kind: 'innprop', piece: pc[0], sq: sq, depth: sq.x + sq.y + 0.5, gz: 0, draw: function (ctx) {
+          var sl = IP.slices(pc[0], 0, pc[3], pc[4], pc[5]), p = sl && sl[i + ',' + j]; if (!p) return;
+          var cc = iso.center(sq.x, sq.y, 0), s = iso.toScreen(cc.x, cc.y);
+          if (pc[6]) { ctx.save(); ctx.globalAlpha = IP.SEE; }
+          ctx.drawImage(p.canvas, Math.round(s.x - p.ax), Math.round(s.y - p.ay));
+          if (pc[6]) ctx.restore();
+        } });
+      })(i, j);
+    });
+    m.props = m.props.filter(function (p) { return p.innProp || !(p.sq && mine[p.sq.x + ',' + p.sq.y] && (p.kind === 'block' || p.kind === 'rock')); });
+    m.sorted = null;
+  };
   var load0 = iso.load;
   iso.load = function (def) {
+    if (def && def.innYard && IP.on) { // (the yard's road: the walk's ruts, 12-02 -- its sheet asked once a floor, the floor baked again only if it came)
+      IP.prefetch();
+      def.groundArt = function (x, y, m) {
+        var r = def.rows[y]; if (!r || r.charAt(x) !== ',') return null;
+        if (!sheet('ground_ruts')) {
+          var key = SHEETS.filter(function (k) { return D.SHEETS && D.SHEETS[k] && D.SHEETS[k].tiles.ground_ruts; })[0];
+          if (m && key && !m.rutsAsked && D.spr && D.spr.load) { m.rutsAsked = true; D.spr.load(D.SHEETS[key].image).then(function () { if (iso.map === m && sheet('ground_ruts')) iso.rebake(m); }); }
+          return null;
+        }
+        return IP.groundTile('ground_ruts', m);
+      };
+    }
     if (def && (def.key === In.KEY || def.key === In.UP) && IP.on) IP.prefetch(); // (the inn's sheets asked for as its floor is first laid: walls, roofs and props come with it)
     if (def && def.key === In.KEY && IP.on) def.groundArt = function (x, y, m) { var nm = IP.groundAt(x, y); return nm ? IP.groundTile(nm, m) : null; };
     if (def && def.key === In.KEY) def.wadeAt = function (x, y) { return IP.band(x, y) ? IP.WADE : 3; }; // (how far up a figure the water stands: to the knee on all four -- js/ui.js UI.wading)
-    var m = load0.apply(this, arguments); if (def && (def.key === In.KEY || def.key === In.UP)) IP.dress(m); return m; // (the yard, the barn and the shore too since 11-05)
+    var m = load0.apply(this, arguments); if (def && (def.key === In.KEY || def.key === In.UP)) IP.dress(m); if (def && def.innYard) IP.dressYard(m); return m; // (the yard, the barn and the shore too since 11-05)
   };
   var occ0 = D.roam && D.roam.occlude; // (the see-through's look each frame, beside the floor's own wall cut: js/roam.js R.occlude -- 11-11)
   if (occ0) D.roam.occlude = function (B) { var r = occ0.apply(this, arguments); IP.tick(B); return r; };

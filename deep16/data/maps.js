@@ -920,6 +920,7 @@ window.D16.MAPS.deep = {
 window.D16.MAPS.yard = {
   name: 'The Inn Yard',
   sub: 'the Halfway Inn, at night',
+  innYard: true, // (2026-12-02, the mouse-and-maps seat: dressed with the Halfway Inn's own art -- its walls, roofs, lamps, well, woodpile, rail, wagon and ruts: js/innprops.js IP.dressYard)
   dark: true, // torchdark (09-28): the inn's door lamp (already there)
   step: 10,
   ground: 'earth',
