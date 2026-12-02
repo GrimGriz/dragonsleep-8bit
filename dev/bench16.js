@@ -749,6 +749,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       Pt.toUnits('unbound'); Pt.backMore('units'); var tabX = Pt.unitsTab, scrX = Pt.screen; Pt.backMore('units'); var scrX2 = Pt.screen;
       Pt.toUnits('unbound'); Pt.pickN = {}; Pt.pickN[kA] = 2; drawPW(Pt); var purseL = cpT.purse, nL = cpT.bought.length; Pt.fire(btnPW(Pt, /^LET GO$/));
       okPW('B5 X on UNBOUND goes to YOUR BINDINGS (' + tabX + '), X there to THE CAMPAIGN (' + scrX2 + '); LET GO pays two ' + kA + 's back (' + PDw.fmt(cpT.purse - purseL) + ')', tabX === 'bound' && scrX === 'units' && scrX2 === 'camp' && cpT.bought.length === nL - 2 && cpT.purse - purseL === 2 * PDw.price(kA));
+      // ---------------------------------------------------------------- D. THE SHOP CARD AT ONE ZOOM
+      // D1 the figure behind a shop's page is drawn at the grid's own zoom, 1, whatever its sheet's height: the Thug and the Hired Blade (2 and 1 before), the gnoll, the ogre
+      var scD = [], cxD = document.createElement('canvas').getContext('2d'), scale0 = cxD.scale; cxD.scale = function (a, b) { scD.push(a + 'x' + b); return scale0.call(cxD, a, b); };
+      var kThug = Object.keys(D.FOES).filter(function (k) { return D.FOES[k].name === 'Thug'; })[0], kBlade = Object.keys(D.FOES).filter(function (k) { return D.FOES[k].name === 'Hired Blade'; })[0];
+      var figsD = [kThug, kBlade, 'gnoll', 'ogre'].map(function (k) { var u = PDw.unitFor(k); PDw.drawCreature(cxD, u, 0, PDw.PICK.cx, PDw.PICK.foot); return k + ' ' + (u && u.sheet) + ' top ' + (u && D.spr.top(u.sheet)); });
+      // (the old rule's 2 and 1 came off each sheet's measured height, 57 and 64, known only once its image is in: not provable on this page, where both read the default)
+      okPW('D1 the shop card\'s figure at 1 for all four (' + figsD.join('; ') + '): scales ' + scD.join(' '),
+        !!kThug && !!kBlade && PDw.PICK.zoom === 1 && scD.length === 4 && scD.every(function (s) { return s === '1x1'; }) && D.spr.top(PDw.unitFor('ogre').sheet) > D.spr.top(PDw.unitFor(kBlade).sheet));
       // [pdmrework1202: more]
     } catch (ePW) { repPW.errors.push(String(ePW && ePW.stack || ePW).slice(0, 900)); }
     D.store.get = stGPW; D.store.set = stSPW; D.push = push0PW;

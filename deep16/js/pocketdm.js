@@ -386,7 +386,7 @@
   // and stays the pick when the cursor leaves the list (a page's first row at first). A creature picked stands behind the page, dimmed, playing its rows one after another -- its
   // blows and its specials, as the row gallery has them (js/show.js SH.wanted), an idle between -- with the grid's own inspect card on the right (js/ui.js UI.inspect); a location
   // picked is its floor as the grid draws it (js/iso.js), dimmed behind the list
-  PD.PICK = { alpha: 0.78, floor: 0.6, veil: 'rgba(6,5,12,.5)', tall: 124, idle: 45, card: 178, cx: 386, foot: 222 }; // (the seat's calls: a half veil over the hall; the figure on the right under its card -- beside the list, not under its words -- about 124 px tall at most and a little dimmed; a floor at 0.6 under the whole list; 3/4 s of idle between rows; the card 178 px at most)
+  PD.PICK = { alpha: 0.78, floor: 0.6, veil: 'rgba(6,5,12,.5)', zoom: 1, tall: 124, idle: 45, card: 178, cx: 386, foot: 222 }; // (the seat's calls: a half veil over the hall; the figure on the right under its card -- beside the list, not under its words -- about 124 px tall at most and a little dimmed; a floor at 0.6 under the whole list; 3/4 s of idle between rows; the card 178 px at most)
   // the pick of a list: rows [{ word, b: [the row's buttons] }] as drawn; the cursor on one makes it the pick (pickT: when, for its rows to start from the first)
   PD.pickRows = function (pk, key, rows) {
     var k = pk.ksel, at = null, picks = pk.picks = pk.picks || {};
@@ -430,7 +430,10 @@
   PD.drawCreature = function (ctx, u, t, cx, foot) {
     var sh = u && u.sheet, S = D.spr; if (!sh || !D.SHEETS || !D.SHEETS[sh]) return null;
     var sd = D.SHEETS[sh], fw = sd.fw || 64, ax = sd.ax != null ? sd.ax : fw / 2;
-    var bt = PD.pickBeat(u, t), k = Math.max(1, Math.min(4, Math.floor(PD.PICK.tall / Math.max(24, S.top(sh))), Math.floor(200 / fw))); // (as tall as the room under the card, as wide as the right of the page)
+    // ONE ZOOM FOR EVERY FIGURE, THE GRID'S OWN (12-02, the rework's piece D; Griz, 11-27, on the Thug and the Hired Blade: "they're both chibi heads and it was weird they
+    // were shown at different zoom levels"; 11-28, "the gnoll zoom looks good, and looks like large will be obviously large at that zoom"): till then the zoom was a whole
+    // number picked from the sheet's height, floor(124 / top) -- the Thug at 2 and the Hired Blade at 1, the line between them at 62 px. Now 1 for all, as a fight draws them
+    var bt = PD.pickBeat(u, t), k = PD.PICK.zoom;
     cx = Math.min(cx, D.W - 2 - (fw - ax) * k); // (its frame inside the screen's right edge)
     ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(Math.round(cx), Math.round(foot)); ctx.scale(k, k);
     S.draw(ctx, sh, bt.row, 1, bt.t, 0, 0, { alpha: PD.PICK.alpha, once: bt.row !== 'idle' }); // (facing SW, toward the list; a sheet still on its way is fetched by S.draw and drawn when it lands)
