@@ -275,7 +275,7 @@
     if (u.traces) yield* traces(B, u);
     else if (u.familiar && D.familiar) yield* D.familiar.turn(B, u); // a wizard's familiar: Help, and the owl flies back out (js/familiar.js)
     else if (u.script && D.scripts && D.scripts[u.script]) yield* D.scripts[u.script](B, u); // a named NPC's own turn (js/pyro.js: Pyro's measure, 09-30)
-    else if ((u.summon || u.dominated || u.loose || u.ally) && !u.classAI) yield* brute(B, u); // (an ally a fight lent -- the Hex's men, the garrison in the Skylights, 10-05: the brute, as a summon) // a summoned creature, or a beast dominated for its caster (js/grimoire.js) (js/grimoire.js summonSpell): it fights for its caster's side, as if commanded (RULED 09-30)
+    else if ((u.summon || u.dominated || u.loose || u.ally || u.sideBlock) && !u.classAI) yield* brute(B, u); /* (sideBlock: a bestiary block seated on the party's squares by the class floor's &side= -- js/battle.js, 12-02: the brute, as a foe of its kind; till then the guest's turn walked it up and it never swung) */ // (an ally a fight lent -- the Hex's men, the garrison in the Skylights, 10-05: the brute, as a summon) // a summoned creature, or a beast dominated for its caster (js/grimoire.js) (js/grimoire.js summonSpell): it fights for its caster's side, as if commanded (RULED 09-30)
     else if (u.classAI && D.tactics) yield* D.tactics.turn(B, u); // a class NPC (js/classes.js), or a hero on the bench: the class's own tactics (js/tactics.js)
     else if (u.kind === 'phasespider') yield* spider(B, u);
     else if (u.kind === 'keeper' && u.side === 'foe' && D.keeper) yield* D.keeper.turn(B, u); // (the Keeper of the Flooded Stair: the Slam, the Wave, the deep, the Ice Wall -- js/keeper.js, 10-03)
@@ -1590,6 +1590,8 @@
     }
     if (u.cunning && !grudge && (yield* cunning(B, u, hs))) return; // (the Spy's Cunning Action: the kite, the Dash to close)
     var tgt = near[0], ranged = Object.keys(u.attacks || {}).filter(function (k) { return u.attacks[k].ranged; }).map(function (k) { return u.attacks[k]; });
+    // (a pike holding the rank throws only once it is SET with no foe in its pike's reach -- js/features.js F.rankThrow, 12-02, his "1 - yes"; on its way to the rank, or with one in reach, nothing, as his 11-20 "4 - good for test AI" had it: with two handaxes in the Pike Trooper's kit the pikes stood 45 ft off in round one and threw)
+    if (T.rankHeld && D.features && D.features.rankThrow && !D.features.rankThrow(u, B)) ranged = [];
     // all its attacks at range (Amara, Willem): keep off, step away when pressed, and shoot
     if (ranged.length && ranged.length === Object.keys(u.attacks).length) { yield* shooter(B, u); return; }
     // THE CROSSBOWMEN HOLD THEIR GROUND AND SHOOT (RULED 11-22, Griz: "Yes to the crossbowmen question", on the Code tab's "hold their ground and shoot when no one is in reach at the

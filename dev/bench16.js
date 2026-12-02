@@ -37,6 +37,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   var CLB = get('climb', ''); if (CLB !== '') Object.keys(D.MAPS).forEach(function (k) { D.MAPS[k].climb = +CLB || 0; });
   var card0 = B0.card; stats.climbs = {};
   B0.card = function (lines) { (lines || []).forEach(function (s) { var m = /^\{y\}(.+?)\{\/\} climbs: .*\{(n|o)\}(UP|SLIPS)/.exec(String(s)), f = /^\{o\}(.+?) (?:drops|falls) ([\d.]+) ft/.exec(String(s)); if (m) stats.climbs[m[1] + ' ' + m[3]] = (stats.climbs[m[1] + ' ' + m[3]] || 0) + 1; if (f) stats.climbs[f[1] + ' FALLS'] = (stats.climbs[f[1] + ' FALLS'] || 0) + 1; }); return card0.apply(this, arguments); };
+  // THE HOUSE'S WALL AI ALONE, save in the soldiering modes (2026-12-02, the soldiering seat): the dwarves and the Dominion each carry a profile of their own since
+  // today (js/soldier-dwarves.js, js/soldier-dominion.js -- each picks the fights it forms a wall in), and the staged checks of the wall written before it (pike1201's
+  // shields forming on a pike line, ambush1125's 5d march) stage two or three of a team alone and ask what the HOUSE's rules do. A team's own play is benched by
+  // mode=soldier1202 and mode=soldierai1202; every other mode sets the profiles aside (kept in WALL_TEAMS_SET)
+  if (D.features && D.features.WALL_TEAMS && !/^soldier/.test(get('mode', ''))) { D.features.WALL_TEAMS_SET = D.features.WALL_TEAMS; D.features.WALL_TEAMS = {}; }
   function drive(B) {
     var v, guard = 0, quietAt = null;
     while (B.co && guard++ < 400000) {
@@ -222,7 +227,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       if (pk1 && dbgWw === String(cur.seed)) (cur.trace = cur.trace || []).push(u.name + ' at ' + u.x + ',' + u.y + ' held ' + !!(u.turn && u.turn.rankHeld) + '; set: ' + B.units.filter(function (w) { return w.side === u.side && Fw.wallSet(w); }).map(function (w) { return w.name + '@' + w.x + ',' + w.y + ' face ' + w.conds.wall.face; }).join(' ') + '; foes: ' + B.units.filter(function (w) { return G16w.hostile(u, w) && !w.dead; }).map(function (w) { return w.x + ',' + w.y + ' d' + G16w.dist(u, w); }).join(' '));
       if (pk1) { if (u.turn && u.turn.rankHeld) cur.rankR1++; else if (elbow1) cur.elbowR1++; else if (!spot1) cur.norankR1++; else cur.otherR1++; } // (a piker's round-one turn: in the rank, a foe at its elbow, or neither)
     };
-    D.Battle.prototype.attack = function (a, t, wp) { if (cur && a && a.turn && a.turn.rankHeld && wp && wp.ranged) cur.rankThrows++; return att0w.apply(this, arguments); };
+    D.Battle.prototype.attack = function (a, t, wp) { if (cur && a && a.turn && a.turn.rankHeld && wp && wp.ranged && !(D.features.rankThrow && D.features.rankThrow(a, this)) && a.wallLoose !== this.round) cur.rankThrows++; /* (12-02: a set pike with no foe in its reach may throw -- his "1 - yes"; the count is of throws with a foe in reach, or not set) */ return att0w.apply(this, arguments); };
     D.Battle.prototype.exec = function (u, c) { if (cur && c && /^(dash|cdash)$/.test(c.do) && Fw.wallSet(u)) cur.setDashes++; return dash0.apply(this, arguments); };
     Fw.wheel = function (B, a, f) { if (cur && (Fw.wallSet(a) || Fw.wallSet(f)) && !(a.side === 'party' && !a.guest)) cur.setWheels++; return wheel0w.apply(this, arguments); };
     try {
@@ -21913,7 +21918,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var BS = D.npcFight('?npc=' + bS.join(',') + '&vs=' + aS.map(function () { return 'fighter:3'; }).join(',') + '&lvl=3' + (mapS ? '&map=' + mapS : ''), { bench: true }); D.push(BS); D.battle = BS; BS.enter();
         var kS = 0; while (!BS.order.length && kS++ < 400) BS.co.next(); BS.dark = false;
         var psS = BS.units.filter(function (u) { return u.side === 'party'; }), fsS = BS.units.filter(function (u) { return u.side === 'foe'; });
-        var alS = psS.slice(0, aS.length).map(function (p, i) { var u = BS.makeFoe({ id: 'a' + i + '-' + aS[i], kind: aS[i], side: 'party', at: [p.x, p.y] }); u.x = p.x; u.y = p.y; u.guest = true; u.ally = false; u.reaction = 1; u.initRoll = D.d(20) + (u.init || 0); return u; });
+        var alS = psS.slice(0, aS.length).map(function (p, i) { var u = BS.makeFoe({ id: 'a' + i + '-' + aS[i], kind: aS[i], side: 'party', at: [p.x, p.y] }); u.x = p.x; u.y = p.y; u.guest = true; u.ally = false; u.sideBlock = true; /* (12-02, the soldiering seat: without it js/ai.js gave these the story guest's turn, they walked up and never swung, and the side on the foes' squares won whatever it was -- this mode's six fights of 11-26, the garrison 5 of 6, were that) */ u.reaction = 1; u.initRoll = D.d(20) + (u.init || 0); return u; });
         BS.units = alS.concat(fsS); BS.order = BS.units.slice().sort(function (p, q) { return q.initRoll - p.initRoll; }); D.grid.setup(D.grid.map, BS.units); BS.cache = null;
         var resS = drive(BS), rS = BS.round; repS.results = repS.results || {}; repS.results[resS] = (repS.results[resS] || 0) + 1; // (the fight's own loop: its rounds, its reactions, its ends)
         var lgS = (BS.log || []).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); });
@@ -21925,6 +21930,174 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     }
     var preS = document.createElement('pre'); preS.id = 'out'; preS.textContent = 'BENCH16 ' + JSON.stringify(repS);
     document.body.appendChild(preS);
+    return;
+  }
+  // THE SOLDIERING GROUPS' TABLE (mode=soldier1202; 2026-12-02, Griz to the Code tab, 12-01: "bench those groups against various groups of opponents to figure out how the
+  // AI can best use these soldiering groups"; and what prompted it, "it felt something like the wall would form and push and would end up diagonal to the party still where
+  // it spawned it and/or it just seemed to me they'd break and surround the party and they're still finding staying in the wall a stronger weight"). One matchup a call:
+  // `a` a group (js/classes.js NPC.GROUPS, `@dwarfline`, or a list of kinds) on the foes' side; `b` the other side -- `story` (the four at level 3), `vs:<band>` (a made
+  // band of the class floor) or kinds / `@group` (blocks on the party's squares, the door's &side=). n fights on seeds seed..seed+n-1, both sides on the AI.
+  // wall=off stubs F.aiWall: the same fights with no forming at all, the baseline his "a stronger weight" is measured against. Out, a side: wins, rounds, who was left, and
+  // what the wall DID -- the round it first joined and where it stood then (off: squares its middle stood off the foes' middle along the line, past its own half-width;
+  // gap: squares the foes stood ahead of it), pushes and how many stepped, marches and their feet, pivots, about-faces, the breaks by reason, the turns a set member
+  // ended with no blow struck and no call made (idle), the turns set with no foe in front (noFront) or set alone, pikes set, the pike line's thrusts.
+  // A table by design (dev/check.py NO_CHECKS); dev/bench_soldier.py runs the matchups side by side and writes deep16-soldier-bench.md. log=<seed> gives one fight's log
+  // A MATCH THE TWO COMMANDERS PLAY (mode=soldiermatch1202; 2026-12-02, Griz: "can you have them actively play 5 matches against each other?"; dev/soldier_match.py): `a`
+  // on the foes' squares, `b` on the party's, one seed, and `orders` -- JSON { foe: { <round>: { '*': verb, <unit id>: verb } }, party: {...} }, js/features.js F.obey.
+  // The fight is played from its start, the same dice every time, as far as the last round BOTH sides have ordered, and stops as the next round opens: out, where
+  // everyone stands (id, name, side, square, hp, set and its front), the lines of the round just played, and the result when it is over
+  if (get('mode', '') === 'soldiermatch1202') {
+    var repM = { round: 0, over: null, units: [], log: [], errors: [] }, FM = D.features, turnM = D.ai.turn;
+    try {
+      var ordM = JSON.parse(get('orders', '{}') || '{}'), lastM = function (o) { return Math.max.apply(null, [0].concat(Object.keys(o || {}).map(Number))); };
+      var stopM = Math.min(lastM(ordM.foe), lastM(ordM.party)), bM = get('b', '@dominionline');
+      D.ai.turn = function* (B, u) { if (B.round > stopM || B.round > 40) { B.co = null; yield 1; return; } yield* turnM.apply(this, arguments); };
+      D.scenes.length = 0;
+      var BM = D.npcFight('?npc=' + D.npc.groupKinds(get('a', '@dwarfline')).join(',') + '&lvl=3&watch&side=' + bM + '&seed=' + (+get('seed', '1')), { bench: true }); D.push(BM); D.battle = BM; BM.orders = ordM; BM.enter();
+      var resM = drive(BM);
+      repM.round = BM.round; repM.played = Math.min(stopM, BM.round);
+      var upM = function (u) { return !u.dead && u.hp > 0 && !u.fled && !u.left; }, fUp = BM.units.filter(function (u) { return u.side === 'foe' && upM(u); }).length, pUp = BM.units.filter(function (u) { return u.side === 'party' && !u.familiar && !u.object && upM(u); }).length;
+      if (!fUp || !pUp || (resM && resM !== 'none' && resM !== 'stalled' && BM.round <= stopM) || BM.round > 40) repM.over = !pUp && fUp ? 'foe' : !fUp && pUp ? 'party' : 'neither';
+      repM.units = BM.units.filter(function (u) { return !u.object && !u.familiar; }).map(function (u) { FM.wallSet(u); FM.pikeSet(u, BM); /* (read through the rules: one down or out is out of its wall there and then -- F.wallSet; the first matches listed a downed trooper as set off the bare mark) */ var c = u.conds || {}; return { id: u.id, name: u.name, side: u.side, x: u.x, y: u.y, hp: Math.max(0, u.hp), maxhp: u.maxhp, down: !upM(u), set: c.wall ? 'shield' + (c.wall.corner ? ' corner' : '') : c.pikes ? 'pike' : '', face: c.wall ? c.wall.face : c.pikes ? c.pikes.face : null, joined: !!(c.wall && FM.joined(u, BM)) }; });
+      var lgM = (BM.log || []).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); });
+      repM.log = lgM.filter(function (l) { var m = /^R(\d+) /.exec(l); return m && +m[1] >= Math.max(0, stopM - 0) && +m[1] <= stopM; }).slice(-140);
+      if (!stopM) repM.log = lgM.filter(function (l) { return /^R0 /.test(l); });
+    } catch (eM) { repM.errors.push(String(eM && eM.stack || eM).slice(0, 500)); }
+    D.ai.turn = turnM; if (errs.length) repM.errors = repM.errors.concat(errs.slice(0, 3));
+    var preM = document.createElement('pre'); preM.id = 'out'; preM.textContent = 'BENCH16 ' + JSON.stringify(repM);
+    document.body.appendChild(preM);
+    return;
+  }
+  function soldierRun(P) { // (one matchup, its report: mode=soldier1202 below, and mode=soldierai1202's checks -- P the query's own words)
+    var get = function (k, d) { return P[k] != null && P[k] !== '' ? String(P[k]) : d; };
+    var FS2 = D.features, GS2 = D.grid, NP2 = D.npc;
+    var aW2 = get('a', '@dwarfline'), bW2 = get('b', 'story'), nS2 = +get('n', '6'), seed2 = +get('seed', '1'), off2 = get('wall', 'on') === 'off', log2 = get('log', ''), map2 = get('map', ''), cap2 = +get('cap', '30');
+    var blank2 = function () { return { won: 0, left: 0, joined: 0, joinR: 0, big: 0, off: 0, gap: 0, pushes: 0, stepped: 0, marches: 0, marchFt: 0, pivots: 0, abouts: 0, breaks: {}, setTurns: 0, idle: 0, noFront: 0, alone: 0, pikeTurns: 0, pikeIdle: 0, pikeSets: 0, thrusts: 0, swings: 0, turns: 0 }; };
+    var rep2 = { a: aW2, b: bW2, wall: off2 ? 'off' : 'on', n: 0, neither: 0, rounds: [], results: {}, foe: blank2(), party: blank2(), seeds: [], errors: [], log: null };
+    var cur2 = null, ai02 = FS2.aiWall, push02 = FS2.wallPush, march02 = FS2.wallMarch, piv02 = FS2.wallPivot, leave02 = FS2.leaveWall, setp02 = FS2.setPikes, thr02 = FS2.pikeThrust, turn02 = D.ai.turn, att02 = D.Battle.prototype.attack;
+    var up2 = function (u) { return u && !u.dead && u.hp > 0 && !u.fled && !u.left; };
+    var foes2 = function (B, u) { return B.units.filter(function (w) { return GS2.hostile(u, w) && !w.dead && w.hp > 0 && !w.object; }); };
+    FS2.aiWall = function* (B, u) {
+      if (off2) return;
+      yield* ai02.apply(this, arguments);
+      if (!cur2 || u.dead || u.hp <= 0 || !FS2.wallSet(u)) return;
+      var st = cur2[u.side], wl = FS2.wallOf(B, u), face = u.conds.wall.face, fs = foes2(B, u);
+      if (wl.length > st.bigNow) st.bigNow = wl.length;
+      if (wl.length >= 2 && !st.joinRNow && fs.length) { // (where the wall stood when it first joined: off the foes' middle along its line, and how far they were ahead)
+        var p = [-face[1], face[0]], al = wl.map(function (s) { return s.x * p[0] + s.y * p[1]; }), lo = Math.min.apply(null, al), hi = Math.max.apply(null, al);
+        var cen = fs.reduce(function (t, w) { return t + w.x * p[0] + w.y * p[1]; }, 0) / fs.length, fwd = fs.reduce(function (t, w) { return t + (w.x - u.x) * face[0] + (w.y - u.y) * face[1]; }, 0) / fs.length;
+        st.joinRNow = B.round; st.offNow = Math.max(0, Math.abs(cen - (lo + hi) / 2) - (hi - lo) / 2); st.gapNow = fwd;
+      }
+    };
+    FS2.wallPush = function* (B, u) { var st = cur2 && cur2[u.side], x0 = u.x, y0 = u.y; if (st) { st.pushes++; u._did2 = true; } yield* push02.apply(this, arguments); if (st && (u.x !== x0 || u.y !== y0)) st.stepped++; };
+    FS2.wallMarch = function* (B, u) { var st = cur2 && cur2[u.side], x0 = u.x, y0 = u.y, can = FS2.canMarch(B, u); yield* march02.apply(this, arguments); if (st && can) { st.marches++; u._did2 = true; st.marchFt += 5 * Math.max(Math.abs(u.x - x0), Math.abs(u.y - y0)); } };
+    FS2.wallPivot = function* (B, u, o) { var st = cur2 && cur2[u.side]; if (st) { u._did2 = true; if (o && o.about) st.abouts++; else st.pivots++; } yield* piv02.apply(this, arguments); };
+    FS2.leaveWall = function (B, u, free) {
+      if (cur2 && !free && u && u.conds && u.conds.wall && B && B.log) {
+        var last = String(B.log[B.log.length - 1] || ''), why = /two rounds of missiles/.test(last) ? 'missiles' : /to re-form it/.test(last) ? 'reform' : /at its flank/.test(last) ? 'flank' : /no mate left/.test(last) ? 'last one' : /nothing comes on/.test(last) ? 'idle' : 'no foe near';
+        cur2[u.side].breaks[why] = (cur2[u.side].breaks[why] || 0) + 1;
+      }
+      return leave02.apply(this, arguments);
+    };
+    FS2.setPikes = function (B, u) { if (cur2) cur2[u.side].pikeSets++; return setp02.apply(this, arguments); };
+    FS2.pikeThrust = function* (B, u) { if (cur2) { cur2[u.side].thrusts++; u._did2 = true; } yield* thr02.apply(this, arguments); };
+    D.Battle.prototype.attack = function (a) { if (cur2 && a) { a._sw2 = (a._sw2 || 0) + 1; if (cur2[a.side]) cur2[a.side].swings++; } return att02.apply(this, arguments); };
+    D.ai.turn = function* (B, u) {
+      u._sw2 = 0; u._did2 = false;
+      if (cur2 && B.round > cap2) { B.result = 'round ' + cap2; B.co = null; yield 1; return; } // (a standoff: called at the cap, neither side's)
+      if (cur2 && log2 && cur2.mapR !== B.round && B.log) { // (log=<seed>: where everyone stands as each round opens -- F a foes'-side one, P a party's; s a set shield and its front, p a set pike)
+        cur2.mapR = B.round;
+        B.logOnly(['MAP ' + B.units.filter(function (w) { return !w.dead && w.hp > 0 && !w.object && !w.familiar; }).map(function (w) { var c = w.conds || {}; return (w.side === 'foe' ? 'F' : 'P') + ':' + String(w.name).replace(/[^A-Za-z]/g, '').slice(0, 6) + '@' + w.x + ',' + w.y + (c.wall ? ' s' + c.wall.face.join('') : c.pikes ? ' p' + c.pikes.face.join('') : '') + ' hp' + w.hp; }).join(' | ')]);
+      }
+      yield* turn02.apply(this, arguments);
+      if (!cur2 || !cur2[u.side] || u.dead || u.hp <= 0) return;
+      var st = cur2[u.side]; st.turns++;
+      if (FS2.wallSet(u)) {
+        var wl = FS2.wallOf(B, u), fs = foes2(B, u), grp = wl.length ? wl : [u];
+        st.setTurns++; if (!u._sw2 && !u._did2) st.idle++;
+        if (!wl.length) st.alone++;
+        if (fs.length && !fs.some(function (w) { return FS2.inFront(grp, u.conds.wall.face, w); })) st.noFront++;
+      } else if (FS2.pikeSet(u, B)) { st.pikeTurns++; if (!u._sw2 && !u._did2) st.pikeIdle++; }
+    };
+    // (ai=centre:0,turn:0,idle:0,lone:0,rejoin:0 -- the wall AI's weights of 12-02, js/features.js F.WALL_AI, each set for this run: all five at 0 is the AI as it stood on 6aaae4bf)
+    var ai02k = Object.assign({}, FS2.WALL_AI); get('ai', '').split(',').filter(Boolean).forEach(function (kv) { var a = kv.split(':'); if (a[0] in FS2.WALL_AI) FS2.WALL_AI[a[0]] = +a[1]; });
+    var teams02 = FS2.WALL_TEAMS; if (get('teams', '') === 'off') FS2.WALL_TEAMS = {}; // (teams=off: the house's weights alone, no team's own profile -- js/soldier-<team>.js)
+    var pace02 = FS2.marchPace; if (get('pace', '')) FS2.marchPace = get('pace', ''); // (pace=full|half: the march's feet, js/features.js F.marchPace -- the default is half the slowest one's speed, rounded up)
+    var axe02 = D.FOES.trooperpike.attacks.handaxe; if (get('noaxe', '')) delete D.FOES.trooperpike.attacks.handaxe; // (noaxe=1: the Pike Trooper without its two handaxes, as before 12-02)
+    rep2.ai = JSON.stringify(FS2.WALL_AI);
+    var qB2 = bW2 === 'story' ? '' : /^vs:/.test(bW2) ? '&vs=' + bW2.slice(3) : '&side=' + bW2;
+    for (var i2 = 0; i2 < nS2; i2++) {
+      try {
+        var sd2 = seed2 + i2, q2 = '?npc=' + NP2.groupKinds(aW2).join(',') + '&lvl=3&watch' + qB2 + (map2 ? '&map=' + map2 : '') + '&seed=' + sd2;
+        cur2 = { foe: { bigNow: 0, joinRNow: 0, offNow: 0, gapNow: 0 }, party: { bigNow: 0, joinRNow: 0, offNow: 0, gapNow: 0 } };
+        ['foe', 'party'].forEach(function (k) { var b = blank2(); Object.keys(b).forEach(function (f) { if (f !== 'breaks') cur2[k][f] = 0; }); cur2[k].breaks = {}; });
+        D.scenes.length = 0;
+        var B2 = D.npcFight(q2, { bench: true }); D.push(B2); D.battle = B2; B2.enter();
+        var res2 = drive(B2), rd2 = B2.round;
+        var aUp = B2.units.filter(function (u) { return u.side === 'foe' && up2(u); }).length, bUp = B2.units.filter(function (u) { return u.side === 'party' && !u.familiar && !u.summon && !u.object && up2(u); }).length;
+        // (the calls of 12-02, counted off the cards, both sides together: FORM UP, the shields a call set, DRESS, a fallen one shoved on)
+        rep2.beats = rep2.beats || { formup: 0, formed: 0, dress: 0, fallen: 0 };
+        (B2.log || []).forEach(function (l) { l = String(l); if (/calls FORM UP!/.test(l)) rep2.beats.formup++; var mF = /the line stands: (?:\{y\})?(\d+)/.exec(l); if (mF) rep2.beats.formed += +mF[1]; if (/calls DRESS/.test(l)) rep2.beats.dress++; if (/down, on before it/.test(l)) rep2.beats.fallen++; if (/turns the CORNER|AS CORNER/.test(l)) rep2.beats.corner = (rep2.beats.corner || 0) + 1; if (/Pike Trooper > .*Thrown Handaxe/.test(l)) rep2.beats.throws = (rep2.beats.throws || 0) + 1; });
+        rep2.n++; rep2.rounds.push(rd2); rep2.results[res2] = (rep2.results[res2] || 0) + 1;
+        var win2 = aUp && !bUp ? 'a' : bUp && !aUp ? 'b' : '-';
+        if (win2 === 'a') rep2.foe.won++; else if (win2 === 'b') rep2.party.won++; else rep2.neither++;
+        rep2.seeds.push(sd2 + ':' + win2 + ':R' + rd2 + ':' + aUp + 'v' + bUp);
+        [['foe', aUp], ['party', bUp]].forEach(function (pr) {
+          var S = rep2[pr[0]], c = cur2[pr[0]]; S.left += pr[1];
+          if (c.joinRNow) { S.joined++; S.joinR += c.joinRNow; S.off += c.offNow; S.gap += c.gapNow; S.big += c.bigNow; }
+          ['pushes', 'stepped', 'marches', 'marchFt', 'pivots', 'abouts', 'setTurns', 'idle', 'noFront', 'alone', 'pikeTurns', 'pikeIdle', 'pikeSets', 'thrusts', 'swings', 'turns'].forEach(function (f) { S[f] += c[f]; });
+          Object.keys(c.breaks).forEach(function (k) { S.breaks[k] = (S.breaks[k] || 0) + c.breaks[k]; });
+        });
+        if (log2 && String(sd2) === log2) rep2.log = (B2.log || []).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); });
+      } catch (e2) { rep2.errors.push('seed ' + (seed2 + i2) + ': ' + String(e2 && e2.stack || e2).slice(0, 500)); }
+    }
+    cur2 = null; FS2.aiWall = ai02; FS2.wallPush = push02; FS2.wallMarch = march02; FS2.wallPivot = piv02; FS2.leaveWall = leave02; FS2.setPikes = setp02; FS2.pikeThrust = thr02; D.ai.turn = turn02; D.Battle.prototype.attack = att02; Object.assign(FS2.WALL_AI, ai02k); if (axe02) D.FOES.trooperpike.attacks.handaxe = axe02; FS2.marchPace = pace02; FS2.WALL_TEAMS = teams02;
+    if (errs.length) { rep2.errors = rep2.errors.concat(errs.slice(0, 4)); errs.length = 0; }
+    return rep2;
+  }
+  if (get('mode', '') === 'soldier1202') {
+    var Q2 = {}; ['a', 'b', 'n', 'seed', 'wall', 'log', 'map', 'cap', 'ai', 'teams', 'pace', 'noaxe'].forEach(function (k) { var v = get(k, ''); if (v !== '') Q2[k] = v; });
+    var pre2 = document.createElement('pre'); pre2.id = 'out'; pre2.textContent = 'BENCH16 ' + JSON.stringify(soldierRun(Q2));
+    document.body.appendChild(pre2);
+    return;
+  }
+  // THE SOLDIERING GROUPS AND THE WALL AI OF 12-02, CHECKED (mode=soldierai1202; js/classes.js NPC.GROUPS and the door's &side=; js/features.js F.WALL_AI, FORM UP, DRESS,
+  // CORNER, the fallen, the rank's throw; js/soldier-dwarves.js, js/soldier-dominion.js): whole fights on fixed seeds, soldierRun above, each weight on against off.
+  // Griz, 12-01: "bench those groups against various groups of opponents to figure out how the AI can best use these soldiering groups"
+  if (get('mode', '') === 'soldierai1202') {
+    var repA = { checks: [], errors: [] }, NA = D.npc;
+    function okA(what, v) { repA.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runA(P) { var r = soldierRun(P); (r.errors || []).forEach(function (e) { repA.errors.push(String(e).slice(0, 300)); }); return r; }
+    function sh(S, a, b) { return S[b] ? Math.round(100 * S[a] / S[b]) : 0; }
+    try {
+      // 1. the six groups: each a commander, a shield row, a pike row, of blocks that exist (or a class word the floor knows)
+      var gs = Object.keys(NA.GROUPS), badA = []; gs.forEach(function (g) { NA.GROUPS[g].kinds.forEach(function (k) { if (!D.FOES[k] && !NA.spec(k, 3)) badA.push(g + ':' + k); }); });
+      okA('the six groups (' + gs.join(', ') + '): every member a block or a class word; unknown ' + (badA.join(' ') || 'none') + '; the dwarves\' cleric ' + NA.GROUPS.dwarfcleric.kinds.filter(function (k) { return /cleric/.test(k); }).join(), gs.length === 6 && !badA.length && NA.GROUPS.dwarfcleric.kinds.indexOf('cleric:2:dwarf') >= 0);
+      // 2. the side door: blocks on the party's squares swing (till 12-02 the guest's turn walked them up and they never struck)
+      var H = runA({ a: '@dwarfline', b: '@dominionline', n: 12, seed: 1, teams: 'off' });
+      okA('&side=: twelve fights, the Dwarf Line against the Dominion Line on the party\'s squares -- the dwarves won ' + H.foe.won + ', the Dominion ' + H.party.won + ', neither ' + H.neither + '; blows struck ' + H.foe.swings + ' / ' + H.party.swings, H.n === 12 && H.party.swings > 100 && H.foe.swings > 100 && H.party.won >= 2 && H.foe.won >= 2);
+      // 3. the line square to them: the forming wall's middle stands nearer the foes' middle with the weight on
+      var C1 = runA({ a: '@dwarfline', b: 'story', n: 12, seed: 1, teams: 'off' }), C0 = runA({ a: '@dwarfline', b: '@dominionline', n: 12, seed: 1, teams: 'off', ai: 'centre:0' });
+      var offA = function (r) { var j = r.foe.joined + r.party.joined; return j ? (r.foe.off + r.party.off) / j : 9; }, o1 = offA(H), o0 = offA(C0);
+      okA('centre: the two lines against each other, squares a wall\'s middle stands off the foes\' middle when it first joins, both sides -- ' + o1.toFixed(2) + ' with the weight, ' + o0.toFixed(2) + ' without (walls joined ' + (H.foe.joined + H.party.joined) + ' / ' + (C0.foe.joined + C0.party.joined) + ' of 24); against the four the dwarves\' wall joined in ' + C1.foe.joined + ' of 12', H.foe.joined + H.party.joined >= 16 && C1.foe.joined >= 8 && o1 < o0);
+      // 4. nothing comes on: the set shields' idle turns fall with the break on, and the break is called
+      var I0 = runA({ a: '@dwarfline', b: '@dominionline', n: 12, seed: 1, teams: 'off', ai: 'idle:0' });
+      okA('idle: the set shields\' turns ended with no blow and no call, both sides -- ' + sh(H.foe, 'idle', 'setTurns') + '% and ' + sh(H.party, 'idle', 'setTurns') + '% with the break, ' + sh(I0.foe, 'idle', 'setTurns') + '% and ' + sh(I0.party, 'idle', 'setTurns') + '% without; breaks called ' + ((H.foe.breaks.idle || 0) + (H.party.breaks.idle || 0)) + ' / ' + ((I0.foe.breaks.idle || 0) + (I0.party.breaks.idle || 0)), (H.foe.breaks.idle || 0) + (H.party.breaks.idle || 0) > 0 && !(I0.foe.breaks.idle || I0.party.breaks.idle) && H.foe.idle + H.party.idle < I0.foe.idle + I0.party.idle);
+      // 5. the last of a wall leaves
+      var L0 = runA({ a: '@dwarfline', b: '@dominionline', n: 12, seed: 1, teams: 'off', ai: 'lone:0' });
+      okA('lone: "no mate left" leaves ' + ((H.foe.breaks['last one'] || 0) + (H.party.breaks['last one'] || 0)) + ' with the rule, ' + ((L0.foe.breaks['last one'] || 0) + (L0.party.breaks['last one'] || 0)) + ' without', (H.foe.breaks['last one'] || 0) + (H.party.breaks['last one'] || 0) > 0 && !(L0.foe.breaks['last one'] || L0.party.breaks['last one']));
+      // 6. the calls of 12-02 are made: FORM UP sets a line, DRESS, CORNER, the fallen shoved on, a set pike's throw
+      var O = runA({ a: '@dwarfline', b: 'ogre,ogre,ogre', n: 12, seed: 1, teams: 'off' }), X = runA({ a: '@dwarfline', b: 'trooperxbow,trooperxbow,trooperxbow,trooperxbow,trooperxbow,trooperxbow', n: 6, seed: 1, teams: 'off' });
+      var Mn = runA({ a: '@dwarfline', b: '@dominionmender', n: 12, seed: 1, teams: 'off' }), Lz = runA({ a: '@dominionline', b: '@dwarfline', n: 12, seed: 1, teams: 'off' });
+      var bt = function (k) { return (H.beats[k] || 0) + (O.beats[k] || 0) + (X.beats[k] || 0) + (C1.beats[k] || 0) + (Mn.beats[k] || 0) + (Lz.beats[k] || 0); };
+      okA('the calls, over 66 fights: FORM UP ' + bt('formup') + ' (shields set by it ' + bt('formed') + '), DRESS ' + bt('dress') + ', CORNER ' + bt('corner') + ', the fallen shoved on ' + bt('fallen') + ', a set Pike Trooper\'s throws ' + bt('throws'), bt('formup') > 0 && bt('formed') >= 2 * bt('formup') - 4 && bt('dress') > 0 && bt('corner') > 0 && bt('fallen') > 0 && bt('throws') > 0);
+      // 7. the teams' own play (js/soldier-<team>.js): on the cells each commander named, its rule does no worse than the house's alone
+      var T1 = runA({ a: '@dominionline', b: 'ogre,ogre,ogre', n: 12, seed: 1 }), T0 = runA({ a: '@dominionline', b: 'ogre,ogre,ogre', n: 12, seed: 1, teams: 'off' });
+      var U1 = runA({ a: '@dwarfbows', b: 'vs:wizard:3,sorcerer:3,warlock:3', n: 12, seed: 1 }), U0 = runA({ a: '@dwarfbows', b: 'vs:wizard:3,sorcerer:3,warlock:3', n: 12, seed: 1, teams: 'off' });
+      okA('the teams\' own rules against the house\'s alone, wins of 12: the Dominion Line against three ogres ' + T1.foe.won + ' / ' + T0.foe.won + '; the dwarves\' crossbow line against three casters ' + U1.foe.won + ' / ' + U0.foe.won, T1.foe.won >= T0.foe.won && U1.foe.won >= U0.foe.won);
+    } catch (eA) { repA.errors.push(String(eA && eA.stack || eA).slice(0, 500)); }
+    var preA = document.createElement('pre'); preA.id = 'out'; preA.textContent = 'BENCH16 ' + JSON.stringify(repA);
+    document.body.appendChild(preA);
     return;
   }
   // THE PIKE LINE, THE PIKES TURNING WITH A PIVOT, THE WALL'S MARK (2026-12-01, js/features.js F.pikeLineOf, F.pikeThrust, F.pivotOptions `ride`, F.wallMarks): his "a pike line
@@ -23159,10 +23332,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 8. A NEIGHBOUR'S DOOR STILL SHOWS WHAT ITS ROW ASKS (js/eyes.js eyes-garrison-saves-1125, seed 3, watched): the Crossbow Trooper now shoots from where it stands and the
       // clerics weigh the bonus action -- the seeded fight runs another way: seed 3 stages no Sacred Flame on a trooper in round one now, so the row is written fresh on a seed that
       // does (reads=scan lists them)
-      var SEED8 = 4; // (the scan on these files: 4, 6, 9, 10, 11, 14, 15, 16 -- the first)
+      var SEED8 = 2; // (the scan on these files, 12-02 -- the wall AI's changes of that day moved the dice: 2, 3, 6 to 16 -- the first; 4 till then)
       var sfAt8 = function (seed) {
         D.scenes.length = 0; var B8 = D.npcFight('?npc=trooper,trooper,trooperxbow,trooperpike&vs=cleric:3,wizard:3,cleric:3&lvl=3&watch&seed=' + seed, {}); D.push(B8); D.battle = B8; B8.enter();
-        drAB(B8.co, function () { return B8.round >= 2 || (B8.over && B8.over()); }, 40000);
+        var tm8 = D.features.WALL_TEAMS; if (D.features.WALL_TEAMS_SET) D.features.WALL_TEAMS = D.features.WALL_TEAMS_SET; // (the door as he opens it: the dwarves' own play on, js/soldier-dwarves.js -- 12-02)
+        drAB(B8.co, function () { return B8.round >= 2 || (B8.over && B8.over()); }, 40000); D.features.WALL_TEAMS = tm8;
         var lg = (B8.log || []).map(String), i = -1; lg.some(function (l, j) { if (/SACRED FLAME/.test(l) && /Trooper/.test(l)) { i = j; return true; } return false; });
         return i < 0 ? null : lg.slice(i, i + 3).join(' / ');
       };

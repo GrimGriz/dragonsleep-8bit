@@ -1046,4 +1046,46 @@
     };
     return B;
   };
+  // THE SOLDIERING GROUPS (2026-12-02, Griz to the Code tab, 12-01: "Start a fable seat with a commander unit, shield row and pike row (with version you finish building)
+  // for dwarves and dominion (like drill sgt for dwarves and Ledger or other fella for dominion), maybe with dwarven crossbow & cleric variants and Dominion Lady and Mender
+  // variants) that are roughly balanced against each other - and then bench those groups against various groups of opponents to figure out how the AI can best use these
+  // soldiering groups"). Each a line-up of data/foes.js blocks that exist -- nothing new made: a commander, a shield row, a pike row. The COUNTS are the bench's
+  // (dev/bench_soldier.py, mode=soldier1202: dwarves against Dominion both ways); the blocks are untouched. The dwarves' cleric is a dwarf cleric of the 2nd level off the class floor (his 12-02, "make the drill sgt and cleric such they do okay vs a lady and a mender without any troops then use those versions for the benching": the Drill-sergeant with a cleric 2 took 17 of 40 from the Lady and the Mender, with a cleric 3 or Ingrith 36, with a cleric 1 15; Torvald, CR 3, 35) -- once the Dwarf Cleric's block, Torvald's
+  // (CR 3, a cleric 5 -- the only dwarf cleric there is; the seat's stand-in, his to overrule); the Dominion's pike row is its draggers ("we'll waive the glaive and call
+  // that the draggers pike", 11-24), who keep their Wagon Drill.
+  // THE DOOR: a word `@<group>` in ?npc= stands the group on the foes' side; &side=@<group> (or a list of kinds) stands one on the party's squares, run by the AI
+  // (js/battle.js `foe:<kind>`); with no &side= the group meets the four. deep16/?npc=@dwarfline&side=@dominionline&lvl=3&watch
+  NPC.GROUPS = {
+    dwarfline: { name: 'The Dwarf Line', kinds: ['drillsergeant', 'trooper', 'trooper', 'trooper', 'trooperpike', 'trooperpike', 'trooperpike'] },
+    dwarfbows: { name: 'The Dwarf Line, with crossbows', kinds: ['drillsergeant', 'trooper', 'trooper', 'trooper', 'trooperpike', 'trooperpike', 'trooperxbow', 'trooperxbow'] },
+    dwarfcleric: { name: 'The Dwarf Line, with a cleric', kinds: ['drillsergeant', 'trooper', 'trooper', 'trooper', 'trooperpike', 'trooperpike', 'cleric:2:dwarf'] },
+    dominionline: { name: 'The Dominion Line', kinds: ['sergeantledger', 'dominion', 'dominion', 'dragger', 'dragger', 'dragger'] },
+    dominionlady: { name: 'The Dominion Line, with the Lady', kinds: ['sergeantledger', 'dominion', 'dragger', 'patrollady'] },
+    dominionmender: { name: 'The Dominion Line, with the Mender', kinds: ['sergeantledger', 'dominion', 'dominion', 'dragger', 'dragger', 'mender'] }
+  };
+  NPC.groupKinds = function (list) { // ('@dwarfline,ogre' -> its kinds, in order; a word that names no group stays as it is)
+    var out = [];
+    String(list || '').split(',').filter(Boolean).forEach(function (w) { var g = w.charAt(0) === '@' ? NPC.GROUPS[w.slice(1)] : null; if (g) out = out.concat(g.kinds); else out.push(w); });
+    return out;
+  };
+  var npcFight3 = D.npcFight;
+  D.npcFight = function (q, o) {
+    q = String(q || '');
+    var get = function (k) { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(q); return m ? decodeURIComponent(m[1]) : null; };
+    var npc = get('npc'), side = get('side');
+    if (npc && npc.indexOf('@') >= 0) q = q.replace(/([?&]npc=)[^&]*/, '$1' + NPC.groupKinds(npc).join(','));
+    if (!side) return npcFight3.call(this, q, o);
+    var kinds = NPC.groupKinds(side); // (a word that names no block is the class floor's own: ingrith, cleric:3 -- a named one or a class NPC beside the blocks)
+    var B = npcFight3.call(this, q.replace(/([?&])vs=[^&]*/, '$1'), o);
+    if (kinds.length) B.o.npc.party = kinds.map(function (k) { return D.FOES[k] ? 'foe:' + k : k; });
+    return B;
+  };
+  var npcRecord3 = D.npcRecord;
+  D.npcRecord = function (q) {
+    q = String(q || '');
+    var r = npcRecord3.call(this, q), m = /[?&]side=([^&]*)/.exec(q), n = /[?&]npc=([^&]*)/.exec(q);
+    var word = function (s) { return decodeURIComponent(s).split(',').map(function (w) { var g = w.charAt(0) === '@' ? NPC.GROUPS[w.slice(1)] : null; return g ? g.name : w; }).join(', '); };
+    if (r && r.record && ((m && m[1]) || (n && n[1].indexOf('@') >= 0))) r.record.name = (/[?&]watch\b/.test(q) ? 'Watched -- ' : '') + 'The class floor: ' + word(n ? n[1] : 'fighter') + ' against ' + (m && m[1] ? word(m[1]) : 'our four') + (/[?&]seed=(\d+)/.test(q) ? ' (seed ' + /[?&]seed=(\d+)/.exec(q)[1] + ')' : '');
+    return r;
+  };
 })();

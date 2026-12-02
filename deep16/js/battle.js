@@ -45,8 +45,13 @@
     // tester ladder, ?ladder&party=ours: "AI now, buttons later")
     var NB = this.o.npc;
     // (a word -- 'talmok:5:grown' -- or a spec the camp made up for the morning, js/camp.js o.ours; its id is the camp's)
-    if (NB && NB.party) party = NB.party.map(function (w, i) { return D.npc.build(w, F.level, 'party', { id: typeof w === 'string' ? 'p' + i + '-' + String(w).split(':')[0].split('.')[0].split('+')[0] : w.id || ('p' + i + '-' + String(w.word || 'x').split(':')[0].split('.')[0].split('+')[0]) }); }).filter(Boolean); // (a `~` code or a `+item` word keeps a short id: js/classes.js NPC.spec, 10-02)
-    if ((NB && (this.o.bench || this.o.watch)) || (this.o.watch && this.o.ladder)) party.forEach(function (u) { u.guest = true; u.classAI = true; }); // (and a ladder fight's &watch, 10-08: its four as the bench runs them)
+    // (A BESTIARY BLOCK ON THE PARTY'S SQUARES, 2026-12-02, the soldiering seat -- Griz: "bench those groups against various groups of opponents"; his set-aside of 11-26,
+    // "can a DM make a party (can you?) of Domion, sgt 2 foot and 2 draggers?": a word `foe:<kind>` in the class floor's band, the door's &side=, is that data/foes.js block
+    // standing with the party and run by the AI, as dev/bench16.js mode=sides1126 seated one by hand -- not a fight's lent `ally`: it is the side itself, and the side
+    // falls with the last of them)
+    var selfNB = this;
+    if (NB && NB.party) party = NB.party.map(function (w, i) { var fk = typeof w === 'string' && /^foe:/.test(w) ? w.slice(4) : null; if (fk) { if (!D.FOES[fk]) return null; var fu = selfNB.makeFoe({ id: 'p' + i + '-' + fk, kind: fk, side: 'party', at: [0, 0] }); if (fu) { fu.guest = true; fu.ally = false; fu.sideBlock = true; } return fu; } return D.npc.build(w, F.level, 'party', { id: typeof w === 'string' ? 'p' + i + '-' + String(w).split(':')[0].split('.')[0].split('+')[0] : w.id || ('p' + i + '-' + String(w.word || 'x').split(':')[0].split('.')[0].split('+')[0]) }); }).filter(Boolean); // (a `~` code or a `+item` word keeps a short id: js/classes.js NPC.spec, 10-02)
+    if ((NB && (this.o.bench || this.o.watch)) || (this.o.watch && this.o.ladder)) party.forEach(function (u) { u.guest = true; if (!u.sideBlock) u.classAI = true; }); // (a block on the party's squares keeps its own AI, js/ai.js: 12-02) (and a ladder fight's &watch, 10-08: its four as the bench runs them)
     // the wizard's familiar, if the save has one and he is here (Find Familiar: js/familiar.js)
     var famData = this.o.familiar ? { flags: { familiar: this.o.familiar } } : NB ? null : this.from.data; // (the camp's pick for our four: o.familiar)
     // a rung's own familiar (data/fights.js `familiar`) when the save brings none: the Bat Swarms' bat on the four's wizard (10-02, Griz: "slap a familiar bat on

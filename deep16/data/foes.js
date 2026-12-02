@@ -347,7 +347,7 @@
   // Drillyard plays, and the Ledger a Drillyard 3: below)
   // SERGEANT OF THE RIGHT HAND, "the Blade": fighter 3, the Champion as the page has him, Great Weapon Fighting, the greatsword; the handaxe to throw
   sergeantblade: {
-    name: 'Sergeant (the Blade)', type: 'humanoid', sheet: 'dmsergeant_p2', humanoid: true, soldiering: true, cr: '2', ac: 18, metalArmor: 'plate', hp: 28, speed: 30, size: 1, reach: 5,
+    name: 'Sergeant (the Blade)', type: 'humanoid', sheet: 'dmsergeant_p2', humanoid: true, soldiering: true, commander: true, cr: '2', ac: 18, metalArmor: 'plate', hp: 28, speed: 30, size: 1, reach: 5,
     abil: { str: 16, dex: 10, con: 14, int: 9, wis: 11, cha: 12 }, init: 0, perception: 10, athletics: 5,
     saves: { str: 5, dex: 0, con: 4, int: -1, wis: 0, cha: 1 },
     attacks: { greatsword: { name: 'Greatsword', atk: 5, dice: '2d6', mod: 3, type: 'slashing', reach: 5, gwf: true } },
@@ -359,7 +359,7 @@
   // has no javelin. A DRILLYARD 3 SINCE 11-25 (RULED, Griz: "Ledger:  Drilyard plays:  with 'spook' instead of 'cow"; the seat snoot-1125): the page's Trip, Menacing and
   // Riposte as the Drillyard's TAKE THE LEGS, SPOOK and STRIKE BACK, DC 13 by his STR, four openings for the page's 4d8 (js/classes.js NPC.NAMED ledgersergeant)
   sergeantledger: {
-    name: 'Sergeant (the Ledger)', type: 'humanoid', sheet: 'dmsergeantshield_p2', humanoid: true, soldiering: true, cr: '2', ac: 20, metalArmor: 'plate', shield: true, hp: 28, speed: 30, size: 1, reach: 5,
+    name: 'Sergeant (the Ledger)', type: 'humanoid', sheet: 'dmsergeantshield_p2', humanoid: true, soldiering: true, commander: true, cr: '2', ac: 20, metalArmor: 'plate', shield: true, hp: 28, speed: 30, size: 1, reach: 5,
     abil: { str: 16, dex: 10, con: 14, int: 12, wis: 12, cha: 10 }, init: 0, perception: 12, athletics: 5,
     saves: { str: 5, dex: 0, con: 4, int: 1, wis: 1, cha: 0 },
     attacks: { longsword: { name: 'Longsword', atk: 5, dice: '1d8', mod: 5, type: 'slashing', reach: 5 } },
@@ -717,7 +717,8 @@
     abil: { str: 13, dex: 12, con: 12, int: 10, wis: 11, cha: 10 }, init: 1, perception: 12,
     saves: { str: 1, dex: 1, con: 1, int: 0, wis: 0, cha: 0 },
     attacks: {
-      pike: { name: 'Pike', atk: 3, dice: '1d10', mod: 1, type: 'piercing', reach: 10, kind: 'pike', props: ['heavy', 'reach', 'two-handed'] }
+      pike: { name: 'Pike', atk: 3, dice: '1d10', mod: 1, type: 'piercing', reach: 10, kind: 'pike', props: ['heavy', 'reach', 'two-handed'] },
+      handaxe: { name: 'Thrown Handaxe', atk: 3, dice: '1d6', mod: 1, type: 'slashing', range: [20, 60], ranged: true, count: 2 } // (two, as the Trooper's; thrown, gone -- 12-02, Griz, on a set pike throwing from the rank: "a handaxe in the kit sounds like something pyro would approve"; SRD handaxe 1d6 20/60, +3 as the Trooper's; no row of its own on trooperpike_p2: the sheet's attack plays)
     },
     multi: 1, resist: ['poison'], poisonAdv: true, portrait: { sheet: 'pt_dwarf', row: 'pikeman' },
     src: 'SRD 5.1 Guard (CR 1/8) as a dwarf in the hold\'s kit, the second rank of the pike wall (11-20): chain mail AC 16, no shield, the pike +3 1d10+1 reach 10 ft (srd/04-equipment.md: two-handed, heavy, reach); CR 1/4 as the trooper; art-wanted 93'
@@ -743,7 +744,7 @@
   // shield AC 18 -- STR 15 carries chain mail's Str 13 -- the battleaxe +4 1d8+2, two handaxes +4 1d6+2 20/60), the dwarf. CR 1, beside the SRD's: the Thug (1/2) is these HP and two
   // blows at AC 11; the Knight (3) is AC 18 with 52 HP and two 2d6+3 blows; the Bugbear (1) is AC 16, 27 HP, one 2d8+2 blow -- the file leader stands with the Bugbear
   fileleader: {
-    name: 'File Leader', type: 'humanoid', sheet: 'trooper_p2', humanoid: true, soldiering: true, cr: '1', ac: 18, metalArmor: 'chain mail', shield: true, hp: 32, speed: 25, size: 1, reach: 5, darkvision: 60,
+    name: 'File Leader', type: 'humanoid', sheet: 'trooper_p2', humanoid: true, soldiering: true, commander: true, cr: '1', ac: 18, metalArmor: 'chain mail', shield: true, hp: 32, speed: 25, size: 1, reach: 5, darkvision: 60,
     abil: { str: 15, dex: 11, con: 14, int: 10, wis: 10, cha: 11 }, init: 0, perception: 10,
     saves: { str: 2, dex: 0, con: 2, int: 0, wis: 0, cha: 0 },
     attacks: {
@@ -757,7 +758,7 @@
   // attack", the longsword +5 1d8+3, the shortsword +5 1d6+3, the heavy crossbow +3 1d10+1 100/400) -- till 11-12 he carried the longswords alone; the garrison seat gave him the
   // block's shortsword and heavy crossbow (one bolt a turn: no ranged Multiattack)
   drillsergeant: {
-    name: 'Drill-sergeant', type: 'humanoid', sheet: 'drillsergeant_p0', humanoid: true, soldiering: true, cr: '3', ac: 17, metalArmor: 'splint', hp: 58, speed: 25, size: 1, reach: 5, darkvision: 60,
+    name: 'Drill-sergeant', type: 'humanoid', sheet: 'drillsergeant_p0', humanoid: true, soldiering: true, commander: true, cr: '3', ac: 17, metalArmor: 'splint', hp: 58, speed: 25, size: 1, reach: 5, darkvision: 60,
     abil: { str: 16, dex: 13, con: 14, int: 10, wis: 11, cha: 10 }, init: 1, perception: 12,
     saves: { str: 3, dex: 1, con: 2, int: 0, wis: 0, cha: 0 },
     attacks: {
