@@ -41,6 +41,7 @@
   }
   F.WALL_TEAMS.dominion = {
     knobs: {},
+    calls: function (B, u) { return OFF || callWall(B, u); }, // (the seat's, 12-02: the house asks before the commander's readied FORM UP -- js/features.js F.callsWall)
     before: function* (B, u, K) {
       if (OFF || callWall(B, u)) return false; // (the house's wall, as ever)
       if (F.wallSet(u)) { F.leaveWall(B, u); yield 8; } // (never here: nobody sets in a fight it does not call)

@@ -62,6 +62,7 @@
   }
   F.WALL_TEAMS.dwarves = {
     knobs: { centre: 50 },
+    calls: callWall, // (the seat's, 12-02: the house asks before the commander's readied FORM UP -- js/features.js F.callsWall)
     before: function* (B, u, K) {
       if (callWall(B, u)) return yield* behindLine(B, u, K);
       if (F.wallSet(u)) { F.leaveWall(B, u, true); yield 8; }

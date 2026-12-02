@@ -1591,7 +1591,8 @@
     if (u.cunning && !grudge && (yield* cunning(B, u, hs))) return; // (the Spy's Cunning Action: the kite, the Dash to close)
     var tgt = near[0], ranged = Object.keys(u.attacks || {}).filter(function (k) { return u.attacks[k].ranged; }).map(function (k) { return u.attacks[k]; });
     // (a pike holding the rank throws only once it is SET with no foe in its pike's reach -- js/features.js F.rankThrow, 12-02, his "1 - yes"; on its way to the rank, or with one in reach, nothing, as his 11-20 "4 - good for test AI" had it: with two handaxes in the Pike Trooper's kit the pikes stood 45 ft off in round one and threw)
-    if (T.rankHeld && D.features && D.features.rankThrow && !D.features.rankThrow(u, B)) ranged = [];
+    // (FROM THE RANK ONLY, 12-02 -- Griz: "go on 1-3, and 6", the seat's 6, "keep the axes, throw only from the rank": loose, the Pike Troopers stood off and threw where they had closed with the pike, and the dwarves won about ten fights fewer in 414; a block that bears a pike throws nothing unless it is set in the rank with no foe in the pike's reach)
+    if ((T.rankHeld || Object.keys(u.attacks || {}).some(function (k) { return u.attacks[k] && u.attacks[k].kind === 'pike'; })) && D.features && D.features.rankThrow && !D.features.rankThrow(u, B)) ranged = [];
     // all its attacks at range (Amara, Willem): keep off, step away when pressed, and shoot
     if (ranged.length && ranged.length === Object.keys(u.attacks).length) { yield* shooter(B, u); return; }
     // THE CROSSBOWMEN HOLD THEIR GROUND AND SHOOT (RULED 11-22, Griz: "Yes to the crossbowmen question", on the Code tab's "hold their ground and shoot when no one is in reach at the

@@ -1767,7 +1767,7 @@
   // hero may call it from the ring. The seat's calls where his words are silent, standing for his overrule: the pace; that the caller, bearing a shield, takes its own
   // place in the line by the same step; once a round
   F.commander = function (u) { return !!(u && F.soldiering(u) && (u.commander || (u.kind && D.FOES && D.FOES[u.kind] && D.FOES[u.kind].commander))); };
-  function halfPace(w) { return 5 * Math.ceil(speedOf(w) / 2 / 5); }
+  function halfPace(w) { return Math.max(5, 5 * Math.floor((speedOf(w) - 5) / 5)); } // (a march's pace as it is since 12-02, the speed less 5 ft -- F.marchFt; half the speed, rounded up, when FORM UP was first built that day: at 15 ft the line could not come square to its foes)
   function formFit(B, c, w) { return w.side === c.side && !w.familiar && !w.dead && w.hp > 0 && RU.canAct(w) && !w.conds.prone && !w.conds.restrained && (w === c || w.reaction > 0) && G.dist(c, w) <= 30; }
   F.formUpAble = function (B, c) { return B.units.filter(function (w) { return formFit(B, c, w) && F.wallReady(w) && !F.wallSet(w); }); };
   F.formUpPlan = function (B, c) {
@@ -1781,13 +1781,18 @@
     return plan;
   };
   F.canFormUp = function (B, u) { return !!(u && u.turn && u.turn.bonus > 0 && F.soldiering(u) && !(B.formedUp && B.formedUp[u.side] === B.round) && F.formUpAble(B, u).length >= 2); };
-  F.formUp = function* (B, c) {
-    if (!F.canFormUp(B, c)) return false;
+  // (o.readied, 12-02 -- THE READIED CALL, his "go on 1-3", the seat's 2, "The Drill-sergeant's FORM UP as a readied call when troopers act before him": in round one,
+  // as the first of his trained ones comes to its turn before he has had his own, a commander who can act and has his reaction calls FORM UP then -- his reaction
+  // in place of the bonus action, the once-a-round the same. The AI's alone for now: a player's commander is not asked. F.WALL_AI.ready)
+  F.formUp = function* (B, c, o) {
+    var rdy = !!(o && o.readied);
+    if (rdy ? !(c.reaction > 0 && RU.canAct(c) && !(B.formedUp && B.formedUp[c.side] === B.round) && F.formUpAble(B, c).length >= 2) : !F.canFormUp(B, c)) return false;
     var plan = F.formUpPlan(B, c);
     if (!plan) { if (mine(c)) B.card(['{g}' + c.name + ' finds no line the shields can all come to at a march\'s pace.{/}'], 180); return false; }
-    c.turn.bonus = 0; (B.formedUp = B.formedUp || {})[c.side] = B.round; D.sfx('confirm');
+    if (rdy) c.reaction = 0; else c.turn.bonus = 0;
+    (B.formedUp = B.formedUp || {})[c.side] = B.round; D.sfx('confirm');
     var face = plan.face, taken = {}, set = [], rank = [];
-    B.card(['{y}' + c.name + '{/} calls FORM UP!  {g}(the bonus action: each trained mate within 30 ft steps to the line at a march\'s pace and sets, its reaction){/}'], 220); yield 8;
+    B.card(['{y}' + c.name + '{/} calls FORM UP!  {g}(' + (rdy ? 'readied, his reaction' : 'the bonus action') + ': each trained mate within 30 ft steps to the line at a march\'s pace and sets, its reaction){/}'], 220); yield 8;
     function* seat(w, sqs) {
       var rm = G.reach(w, halfPace(w)), best = null;
       sqs.forEach(function (q) { var k = q[0] + ',' + q[1]; if (taken[k]) return; var here = w.x === q[0] && w.y === q[1], e = rm[k]; if (!here && !(e && e.stand)) return; var cst = here ? 0 : e.cost; if (!best || cst < best.c) best = { q: q, c: cst }; });
@@ -1807,7 +1812,7 @@
         var w = todo[i], ok = w === plan.caller && !pass ? yield* seat(w, [[plan.x, plan.y]]) : yield* seat(w, plan.line);
         if (!ok) { left.push(w); continue; }
         w.conds.wall = { x: w.x, y: w.y, face: face.slice() }; if (w !== c) w.reaction = 0;
-        if (w === c) { w.turn.wallMove = w.turn.move; w.turn.move = 0; }
+        if (w === c && !rdy) { w.turn.wallMove = w.turn.move; w.turn.move = 0; }
         F.faceFront(B, w); set.push(w);
       }
       todo = left;
@@ -1916,8 +1921,14 @@
     // square the line's own middle stands off it (past half a square) costs more than a square forward gains. Till now the line was laid about the caller's own column:
     // on the class floor the dwarves' shields formed three columns east of the four, and the two lines of mode=soldier1202 passed each other squares apart
     var kfC = knownFoes(B, u).filter(function (w) { return G.dist(u, w) <= 60; }), cenC = kfC.length ? kfC.reduce(function (t, w) { return t + w.x * p[0] + w.y * p[1]; }, 0) / kfC.length : null;
+    // SET DEEP, AND WAIT (2026-12-02, Griz: "go on 1-3, and 6" -- the soldiering seat's 1, "Set where you stand, no forward call: build it. Three of the dwarves' four
+    // losses were a wall caught half formed"; the dwarves' commander, from the five matches, "the wall wins only when it is fully set before contact ... A commander
+    // would set early, deep, and wait"): the caller takes no spot forward of its own square that a foe it knows of stands within 30 ft of -- a move's reach -- so the
+    // line is whole before anything arrives; with none such it goes forward as ever. F.WALL_AI.deep
+    var deepF = !!(F.aiFor ? F.aiFor(u).deep : 0);
     cands.forEach(function (e) {
       var fwd = (e.x - u.x) * face[0] + (e.y - u.y) * face[1]; if (fwd < 0) return;
+      var nearE = deepF && fwd > 0 && kfC.some(function (w) { return 5 * Math.max(Math.abs(w.x - e.x), Math.abs(w.y - e.y)) <= 30; }); // (a spot FORWARD into a charge's reach: dropped below where another will do; a step along the line is no nearer)
       if (ahead.some(function (w) { return G.foot(w).every(function (q) { return (q[0] - e.x) * face[0] + (q[1] - e.y) * face[1] < 1; }); })) return; // (not past one that is ahead of it now)
       for (var o = 0; o < grp.length; o++) {
         var line = [], ok = true;
@@ -1930,10 +1941,11 @@
         var n1 = grp.length - 1, anch = (shut([line[0][0] - p[0], line[0][1] - p[1]]) ? 1 : 0) + (shut([line[n1][0] + p[0], line[n1][1] + p[1]]) ? 1 : 0);
         var aL = line.map(function (q) { return q[0] * p[0] + q[1] * p[1]; }), offL = cenC == null ? 0 : Math.max(0, Math.abs(cenC - (Math.min.apply(null, aL) + Math.max.apply(null, aL)) / 2) - 0.5);
         var sc = fwd * 100 - (e.cost || 0) / 5 - Math.abs((e.x - u.x) * p[0] + (e.y - u.y) * p[1]) - offL * ((F.aiFor ? F.aiFor(u).centre : 0) || 0);
-        all.push({ sc: sc, anch: anch, here: e.x === u.x && e.y === u.y, x: e.x, y: e.y, fwd: fwd, face: face.slice(), line: line, rank: line.map(function (q) { return [q[0] - face[0], q[1] - face[1]]; }), caller: u, group: grp });
+        all.push({ near: nearE, sc: sc, anch: anch, here: e.x === u.x && e.y === u.y, x: e.x, y: e.y, fwd: fwd, face: face.slice(), line: line, rank: line.map(function (q) { return [q[0] - face[0], q[1] - face[1]]; }), caller: u, group: grp });
       }
     });
     var a0 = Math.max.apply(null, [0].concat(all.filter(function (s) { return s.here; }).map(function (s) { return s.anch; })));
+    if (deepF && all.some(function (s) { return !s.near; })) all = all.filter(function (s) { return !s.near; }); // (SET DEEP: never the only plan there is)
     all.forEach(function (s) { if (s.anch >= a0 && (!best || s.sc > best.sc)) best = s; });
     return best;
   };
@@ -2081,6 +2093,11 @@
     if (mine(u) || !u.turn || u.dead || u.hp <= 0) return;
     var K = F.aiFor(u), TP = F.WALL_TEAMS[F.teamOf(u)];
     var od = F.orderFor(B, u); if (od && od !== 'ai' && (yield* F.obey(B, u, od))) return; // (a commander's order for the round: below F.obey)
+    // (THE READIED CALL, 12-02: F.formUp's o.readied -- round one, this one's commander still to act)
+    if (K.ready && K.formup && B.round === 1 && !F.commander(u) && (F.wallReady(u) || F.pikeReady(u)) && !(B.formedUp && B.formedUp[u.side] === B.round)) {
+      var ordR = B.order || [], cR = B.units.filter(function (w) { return w !== u && w.side === u.side && !w.dead && w.hp > 0 && F.commander(w) && ordR.indexOf(w) > ordR.indexOf(u); })[0];
+      if (cR && (!TP || !TP.before || F.callsWall(B, u))) yield* F.formUp(B, cR, { readied: true });
+    }
     if (TP && TP.before && (yield* TP.before(B, u, K))) return; // (a team's own play, ahead of the house's: js/soldier-<team>.js; true when it has done the turn's wall business)
     // (FORM UP, 12-02: a commander with two or more of its shields still to set calls it before anything else -- above F.formUp)
     // (a side with no commander on its feet: the first trained one to act calls it -- the formation door's eight, a band of trained fighters; 12-02, after the watched door's
@@ -2353,9 +2370,31 @@
   // a play of its own run at the head of F.aiWall. A team is told by its block (F.TEAM_OF); a unit's own `soldierTeam` names one for a bench or a fight. Neither file
   // changes a rule: what a trained one MAY do is this file's, and each profile only chooses among it
   F.WALL_TEAMS = {};
+  F.callsWall = function (B, u) { var t = F.WALL_TEAMS[F.teamOf(u)]; return !(t && t.calls) || !!t.calls(B, u); }; // (a team that picks its fights says whether this is one: js/soldier-<team>.js `calls`)
+  // ROUND ITS END (2026-12-02, Griz: "go on 1-3, and 6" -- the seat's 3, "Loose units go round a wall's open end before striking: build it; it is the Dominion's missing
+  // half"; the Dominion's commander, match two rounds 3-5, "our soldier and two draggers stood east of the dwarf wall and struck its front anyway"): a trained one that
+  // is not set, about to close with a JOINED member of a set wall from its front -- it walks instead to a square it can reach this turn from which a member of that
+  // wall is in its reach and it is NOT before that member's front (no +2 against it there), the cheapest such; none in its move, it goes on as it would. Trained ones
+  // only: soldiers know a wall's weak side. F.WALL_AI.flank; the order `flank`
+  F.flankStep = function* (B, u) {
+    if (!u.turn || !(u.turn.move > 0) || u.turn.rankHeld || u.conds.prone || u.conds.restrained) return false;
+    var kn = D.ai && D.ai.heroes ? D.ai.heroes(B, u) : B.units, reach = G.armOf(u);
+    var walls = kn.filter(function (w) { return G.hostile(u, w) && !w.dead && w.hp > 0 && F.wallSet(w) && F.joined(w, B); });
+    if (!walls.length) return false;
+    var near = walls.slice().sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0];
+    if (G.dist(u, near) > u.turn.move + reach || !F.wallFronts(near, u)) return false; // (not closing with it this turn, or off its front already)
+    var open = function (x, y) { return walls.some(function (m) { return 5 * Math.max(Math.abs(m.x - x), Math.abs(m.y - y)) <= reach && !F.wallFronts(m, { x: x, y: y }); }); };
+    if (open(u.x, u.y)) return false;
+    var rm = G.reach(u, u.turn.move), best = null;
+    Object.keys(rm).forEach(function (k) { var e = rm[k]; if (!e.stand) return; var q = k.split(',').map(Number); if (open(q[0], q[1]) && (!best || e.cost < best.c)) best = { q: q, c: e.cost }; });
+    if (!best) return false;
+    yield* B.exec(u, { do: 'move', x: best.q[0], y: best.q[1] });
+    return true;
+  };
   // A COMMANDER'S ORDERS (2026-12-02, Griz: "can you have them actively play 5 matches against each other?" -- the two commanders, dev/soldier_match.py): a fight may
   // carry orders by side and round, B.orders[side][round] = { '*': verb, <unit id>: verb }; a unit's own verb over the side's. At the head of its wall turn it obeys
   // one, in place of its team's play and the house's; its blows after are its own as ever. The verbs, each only what the rules let it do that turn:
+  //   stand set where it stands, no walk and no forward call   flank go round to a set wall's open end or rear before striking (loose ones)
   //   ai (or none) its own AI   loose leave the wall or the rank and fight, no forming this round   hold no wall business at all   form FORM UP if it can call it, then its own AI
   //   push   march or march:N (squares)   dress:N (N squares along the line: + or -)   pivot (the turn that faces the most of them)   about   corner   split (part beside a mate and wheel its run at the foes off the front)
   // An order that cannot be carried out falls through to its own AI
@@ -2366,6 +2405,8 @@
     switch (v) {
       case 'loose': if (set && u.turn.bonus > 0) F.leaveWall(B, u); else if (pk && u.turn.bonus > 0) F.leavePikes(B, u); u.wallLoose = B.round; yield 4; return true;
       case 'hold': return true;
+      case 'stand': if (F.canSet(u)) { F.setShields(B, u); yield 8; return true; } if (!set && !pk && F.canSetPikes(B, u)) { F.setPikes(B, u); yield 8; return true; } return set || pk;
+      case 'flank': if (!set && !pk) yield* F.flankStep(B, u); return true;
       case 'form': if (F.canFormUp(B, u)) yield* F.formUp(B, u); return false;
       case 'push': if (set && F.canPush(B, u) && F.pushers(B, u).length > 1) { yield* F.wallPush(B, u); return true; } return false;
       case 'march': if (set && F.canMarch(B, u)) { yield* F.wallMarch(B, u, n); return true; } if (pk && F.canPikeMarch(B, u)) { yield* F.pikeMarch(B, u, n); return true; } return false;
@@ -2388,7 +2429,15 @@
     dominion: 'dominion', dragger: 'dominion', sergeantledger: 'dominion', sergeantblade: 'dominion' };
   F.teamOf = function (u) { return (u && (u.soldierTeam || F.TEAM_OF[u.kind])) || null; };
   F.aiFor = function (u) { var t = F.WALL_TEAMS[F.teamOf(u)]; return t && t.knobs ? Object.assign({}, F.WALL_AI, t.knobs) : F.WALL_AI; };
-  F.WALL_AI = { centre: 150, turn: true, idle: 2, lone: true, rejoin: true, formup: true, dress: true, fallen: true, corner: true, split: true }; // (corner, 12-02: an end member turns the CORNER on a foe at its flank; split: the caller parts the line and wheels its run at a foe past its end)
+  F.WALL_AI = { centre: 150, turn: true, idle: 2, lone: true, rejoin: true, formup: true, dress: true, fallen: true, corner: true, split: true, deep: true, ready: true, flank: true };
+  // (12-02, on his "go on 1-3, and 6": deep -- the caller sets out of a charge's reach; ready -- the commander's readied FORM UP in round one; flank -- a loose trained
+  // one goes round a set wall's end. The flank runs after the wall's own business, for one still not set)
+  var aiWallF = F.aiWall;
+  F.aiWall = function* (B, u) {
+    yield* aiWallF.apply(this, arguments);
+    if (mine(u) || !u.turn || u.dead || u.hp <= 0 || !F.soldiering(u) || F.wallSet(u) || F.pikeSet(u, B)) return;
+    if (F.aiFor(u).flank) yield* F.flankStep(B, u);
+  }; // (corner, 12-02: an end member turns the CORNER on a foe at its flank; split: the caller parts the line and wheels its run at a foe past its end)
   TX.FIRST.unshift(function* (B, u) { yield* F.aiWall(B, u); });
   function hasMissile(u) {
     if (u.weapon && u.weapon.ranged) return true;
