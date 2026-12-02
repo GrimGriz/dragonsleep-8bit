@@ -109,11 +109,14 @@
       from: 'the 8-bit game: deep.js S.giant (a stone giant and three duergar)', won: 'IT GOES DOWN LIKE A WALL.',
       foes: [{ id: 'giant', kind: Math.random() < 0.5 ? 'stonegiant' : 'stonegiantm', at: [8, 1] },     // (her or him, a coin at page load: 10-04, Griz "2 yes")
               { id: 'dg1', kind: 'duergar', at: [5, 5] }, { id: 'dg2', kind: 'duergar', at: [11, 5] }, { id: 'dg3', kind: 'duergar', at: [14, 4] }], wave: null },
-    { id: 'stair', story: true, level: 2, map: 'siphon', name: 'Holding the Stair', sub: 'the Warrens, the siphon', music: 'boss',
+    // ON THE KEEPER'S MAP (2026-12-02, the mouse-and-maps seat; Griz 10-13: "Holding the Stair should use the keepers map, with maybe some dwarven hallway in the back?" --
+    // the hallway is his "maybe" and is not built): the party on the dry landing at the top of the stair (the map's own entry), the crews below them on the flooded steps,
+    // wading up out of the water. Was map 'siphon', its foes at (9,2) (6,3) (13,3) (4,5) (15,5)
+    { id: 'stair', story: true, level: 2, map: 'floodstair', name: 'Holding the Stair', sub: 'the Warrens, the flooded stair', music: 'boss',
       intro: 'The siphon runs backward, and the night crews come down the daytime way to stop it. You have the top of the stair.',
       from: 'the 8-bit game: deep.js S.holdStair (a crew boss, two thugs, two of the night crew; the 8-bit game\'s easy fight at 6, hard for four at 2)', won: 'THE STAIR HOLDS.',
-      foes: [{ id: 'boss', kind: 'crewboss', at: [9, 2] }, { id: 'th1', kind: 'thug', at: [6, 3] }, { id: 'th2', kind: 'thug', at: [13, 3] },
-             { id: 'nc1', kind: 'robber', at: [4, 5] }, { id: 'nc2', kind: 'robber', at: [15, 5] }], wave: null },
+      foes: [{ id: 'boss', kind: 'crewboss', at: [5, 8] }, { id: 'th1', kind: 'thug', at: [6, 7] }, { id: 'th2', kind: 'thug', at: [6, 10] },
+             { id: 'nc1', kind: 'robber', at: [4, 7] }, { id: 'nc2', kind: 'robber', at: [4, 10] }], wave: null },
     { id: 'snoot', story: true, level: 3, ladder: false, map: 'pithills', name: 'The Glory-Seekers', sub: 'the road south, by day', music: 'glory', // (map: the open hills since 11-24, E11 -- Griz of this fight, his play of 11-23: "we at least need to put this on a roaded hills map/one without walls"; data/maps.js pithills, the same squares)
       intro: 'Gnolls on the road: glory-seekers of the Snoot, young blood come north to prove themselves where somebody can see it. The challenge, by day.',
       from: 'the 8-bit game: events.js S.snoot (a glory-seeker, three gnolls, three hyenas)', won: 'THE LAST OF THEM RUNS SOUTH.',
