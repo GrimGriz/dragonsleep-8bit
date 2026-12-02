@@ -995,7 +995,11 @@
       },
       notes: function () { scene.pm = null; H.notes(); },
       wait: D.hours && D.hours.worldWait && scene && scene.campCard ? function () { scene.pm = null; D.hours.worldWait(scene); } : null, // (WAIT on THE WORLD's map, RULED 11-05, his "'wait' on world map works for short-rest or next bell": js/hours.js H16.worldWait)
+      // EXIT (12-02, the fixes seat; his 11-27 "a check on where the m-menu exit goes from various invocations"): THE WORLD's menu and its camp had none, so EXIT offered only
+      // STAY -- now TO THE TITLE, the second game's, as on a floor or in a fight of the house (what is unsaved is left: H.toTitle)
+      exits: function () { return [{ label: 'TO THE TITLE', value: 'title' }]; },
       run: function (kind, a, done) {
+        if (kind === 'exit') { scene.pm = null; if (a && a.to === 'title') H.toTitle(); if (done) done(); return; }
         var env = worldEnv(scene), lines = null; env.form = a.form;
         if (kind === 'save') { scene.pm = null; D.push(new Slots('save')); }
         else if (kind === 'cast' && a.h && a.sp) lines = FD.cast(a.h, a.sp, a.t || null, env);

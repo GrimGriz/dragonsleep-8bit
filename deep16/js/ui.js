@@ -1552,7 +1552,7 @@
       exits: function () {
         if (D.house && D.house.playing && (B.o.house || B.roam)) return [{ label: 'TO THE TITLE', value: 'title' }]; // (THE SECOND GAME's house: no way round a fight; the title, what is unsaved left -- js/house.js)
         if (story) return []; // (inside the 8-bit game the fight is the story's: no way round it)
-        return [{ label: 'RESTART THE FIGHT', value: 'restart' }].concat(B.o.onDone ? [] : [{ label: 'THE LADDER', value: 'ladder' }], [{ label: UI.backLabel(), value: 'out' }]);
+        return [{ label: B.roam ? 'START THE FLOOR AGAIN' : 'RESTART THE FIGHT', value: 'restart' }].concat(B.o.onDone ? [] : [{ label: 'THE LADDER', value: 'ladder' }], [{ label: UI.backLabel(), value: 'out' }]); // (a test floor's door, no house: the floor laid again, not "the fight" -- 12-02)
       },
       mascotGame: function () { return UI.mascotGame(B); }, // (the MENU STYLE row set the Mascot games' own setting here till 10-15; MENU TYPE is the one row now -- js/menu.js gridRows)
       optsChanged: function (o) { var was = [UI.opts.style, UI.opts.mpStyle, UI.opts.menu].join(); UI.opts.style = o.style === 'window' ? 'window' : o.style === 'ring2' ? 'ring2' : 'ring'; if (UI.STYLES.indexOf(o.mpStyle) >= 0) UI.opts.mpStyle = o.mpStyle; UI.opts.menu = UI.STYLES.indexOf(o.menu) >= 0 ? o.menu : null; if ([UI.opts.style, UI.opts.mpStyle, UI.opts.menu].join() !== was) { UI.urlMenu = null; B.cmdSel = 0; B.list = null; B.ringA = B.ringB = B.ringC = null; } /* (the new style's ring from its start, 10-17) */ /* (a MENU STYLE picked in the fight wins over the page's &menu=, 10-09) */ UI.opts.autoEnd = o.autoEnd !== false; if (UI.ASKS.indexOf(o.confirmEnd) >= 0) UI.opts.confirmEnd = o.confirmEnd; if (UI.PACES.indexOf(o.pace) >= 0) UI.opts.pace = D.PACE = o.pace; var sc0 = UI.opts.scale | 0; UI.opts.scale = o.scale >= 1 && o.scale <= 9 ? o.scale | 0 : 0; if (UI.opts.scale !== sc0 && !(D.embed && D.embed.on)) { D.forceScale = UI.opts.scale; D.fit(); } /* (GRID SCALE in the fight's own OPTIONS, 10-15, the menus lane's one OPTIONS: kept with the rest -- UI.saveOpts writes UI.opts -- and taken at once where the page is the grid's own; a fight inside the 8-bit's frame fits the frame, as main.js) */ UI.saveOpts(); restyle(B); },
@@ -1564,8 +1564,11 @@
           B.menu = null;
           if (a.to === 'title' && D.house) { D.house.toTitle(); done(); return; }
           if (a.to === 'restart') { D.pop(); D.push(new D.Battle(B.o)); }
-          if (a.to === 'ladder') location.search = '?ladder';
-          if (a.to === 'out') { if (B.o.onDone) { D.pop(); B.o.onDone(null); } else location.href = '../'; } // the ladder, or back to the 8-bit game: nothing is written
+          if (a.to === 'ladder') UI.go('?ladder');
+          // the ladder, the Pocket DM, the road -- the one that called the fight -- or, a door of its own, the SECOND game's title (12-02, the fixes seat, his 11-27 "a check on
+          // where the m-menu exit goes from various invocations": it went to '../', the first game's title, under a label from before the games were two, RETURN TO SILVERTON;
+          // the first game never hands off here since 10-20). Nothing is written
+          if (a.to === 'out') { if (B.o.onDone) { D.pop(); B.o.onDone(null); } else UI.go(UI.titleHref()); }
         }
         done();
       },
@@ -1582,7 +1585,9 @@
   UI.menuKeys = menuKeys; // (the climb's level-up pick drives the one menu with the grid's keys too, 10-14)
   // the hero whose turn it is, for EQUIP (a guest's gear is its own)
   function gearHero(B) { var u = B && B.req && B.req.turn; return u && u.side === 'party' && !u.guest && u.src ? u : null; }
-  UI.backLabel = function () { var B = D.battle; return B && B.o.onDone ? (B.o.backTo ? 'BACK TO ' + B.o.backTo.toUpperCase() : B.o.climb ? 'BACK TO THE CLIMB' : B.o.pocket ? 'BACK TO THE POCKET DM' : B.o.world ? 'BACK TO THE ROAD' : 'BACK TO THE LADDER') : 'RETURN TO SILVERTON'; };
+  UI.backLabel = function () { var B = D.battle; return B && B.o.onDone ? (B.o.backTo ? 'BACK TO ' + B.o.backTo.toUpperCase() : B.o.climb ? 'BACK TO THE CLIMB' : B.o.pocket ? 'BACK TO THE POCKET DM' : B.o.world ? 'BACK TO THE ROAD' : 'BACK TO THE LADDER') : 'TO THE TITLE'; }; // (a door of its own: the second game's title -- UI.titleHref, 12-02)
+  UI.titleHref = function () { return location.pathname; }; // (deep16/ with no question: the second game's title, js/main.js)
+  UI.go = function (href) { if (/^\?/.test(href)) location.search = href; else location.href = href; }; // (one way off the page, so a bench can catch it: dev/bench16.js mode=mexit1202)
   UI.menuInput = function (B) {
     if (B.menu && B.menu.m) B.menu.m.update(menuKeys()); // (the one menu, 10-06; the old grid menu cut 10-07, unreached since 3431a54)
   };
