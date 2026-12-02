@@ -2616,6 +2616,7 @@
     });
     PATHMARKS = [];
   }
+  var WALL_COLS = ['#4cc9f0', '#f08a3c', '#c86be0', '#9bd24a', '#f0e04c', '#f06a8a']; // (a wall's number to its colour: the first four are his "4 different colors")
   function overlay(ctx, B, u) {
     // the aura of protection round a standing paladin: a dashed gold circle, 10 ft (Griz, 09-27: "auras as circles centered
     // on him"). Its radius, 2.9 squares, takes in the centre of every square within 10 ft -- the 5x5 block the rules
@@ -2644,6 +2645,22 @@
     // the Rope & Grapple's picks: the tops of faces it can be tied to or thrown up to (the rope's 50 ft: ten squares out -- 10-05)
     if (u && B.tool === 'rope') for (var ry = u.y - 10; ry <= u.y + 10; ry++) for (var rx = u.x - 10; rx <= u.x + 10; rx++) if (D.Battle.ropeSq(B, u, rx, ry, null, B.ropeWith)) lineSq(ctx, rx, ry, R('gold', 3), 0.6, 4);
     if (u && B.tool === 'torch') for (var ty = u.y - 4; ty <= u.y + 4; ty++) for (var tx = u.x - 4; tx <= u.x + 4; tx++) if (UI.throwSq(u, tx, ty)) lineSq(ctx, tx, ty, R('gold', 3), 0.5, 4);
+    // THE WALL'S MARK (2026-12-01, Griz: "on the tiles of wall members that indicate they're in a wall and which way they're facing drawn below each dwarf, colored by wall
+    // number"): each set shield and set pike's square washed and edged in its wall's colour, an arrowhead at the square's front edge; one set alone (not joined) edged only,
+    // fainter; a pike's arrowhead hollow. js/features.js F.wallMarks
+    if (D.features && D.features.wallMarks) D.features.wallMarks(B).forEach(function (m) {
+      var col = WALL_COLS[(m.n - 1) % WALL_COLS.length], zq = sqZ(m.x, m.y);
+      if (m.joined) fillSq(ctx, m.x, m.y, col, 0.2, 2);
+      lineSq(ctx, m.x, m.y, col, m.joined ? 0.95 : 0.5, 2);
+      onSq(m.x, m.y, function (c) {
+        var at = function (ax, ay) { var p = D.iso.center(m.x, m.y, zq), q = D.iso.center(m.x + 1, m.y, zq), r = D.iso.center(m.x, m.y + 1, zq), s0 = D.iso.toScreen(p.x, p.y), s1 = D.iso.toScreen(q.x, q.y), s2 = D.iso.toScreen(r.x, r.y); return [s0.x + (s1.x - s0.x) * ax + (s2.x - s0.x) * ay, s0.y + (s1.y - s0.y) * ax + (s2.y - s0.y) * ay]; };
+        var f = m.face, pp = [-f[1], f[0]], tip = at(f[0] * 0.46, f[1] * 0.46), a = at(f[0] * 0.24 + pp[0] * 0.24, f[1] * 0.24 + pp[1] * 0.24), b = at(f[0] * 0.24 - pp[0] * 0.24, f[1] * 0.24 - pp[1] * 0.24);
+        c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.closePath();
+        c.globalAlpha = m.joined ? 0.95 : 0.55; c.strokeStyle = col; c.lineWidth = 1; c.stroke();
+        if (!m.pike) { c.fillStyle = col; c.fill(); }
+        c.globalAlpha = 1;
+      });
+    });
     if (B.active && !B.active.ethereal) G.foot(B.active).forEach(function (q) { lineSq(ctx, q[0], q[1], R('gold', 4), 0.9, 3); });
     // a pick on the grid (pickInput): the ones it may go to in gold, brighter under the cursor
     var pk = B.req && B.req.prompt && B.req.prompt.pick;

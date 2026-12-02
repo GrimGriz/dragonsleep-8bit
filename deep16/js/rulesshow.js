@@ -289,9 +289,12 @@
       say(['The wizard aims Sleep at the goblin, the bard beside it: beside the cursor, who of ours is in the sphere.']); yield W(140);
       var said = [], tx0 = D.text, cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var c0 = D.ctx;
       D.text = function (c, s) { said.push(String(s).replace(/\{\/?[a-z]*\}/g, '')); return tx0.apply(this, arguments); }; D.ctx = cv.getContext('2d');
+      // (the aim put back on the goblin for the read: his mouse over the pane moves the cursor during the wait, the words went with it, and the beat read its own card's
+      // "Sleep takes" line and said NOT AS IT SHOULD BE -- his "the last one something", 11-29, found 12-01 on his "i think it's that red NOT AS IT SHOULD BE")
+      B.tool = 'spell'; B.cursor = { x: gob.x, y: gob.y };
       try { B.draw(D.ctx); } catch (eD) { said.push('threw ' + eD); } finally { D.text = tx0; D.ctx = c0; }
       B.tool = null; B.spell = null; B.req = null; B.active = null;
-      var line = said.filter(function (s) { return /Sleep takes/.test(s); })[0] || '';
+      var line = said.filter(function (s) { return /is in it: Sleep takes/.test(s); })[0] || said.filter(function (s) { return /Sleep takes/.test(s); })[0] || '';
       return [new RegExp('^' + bard.name + ' \\(\\d+\\) is in it').test(line), line ? '"' + line + '"' : 'no words beside the cursor'];
     }
     // ---- the grid's fixes of 11-07 (his fights of 11-06 evening, the grid's rules lane; &only=gridfix1107): Gennet and two wolves joined the show's foes for them
