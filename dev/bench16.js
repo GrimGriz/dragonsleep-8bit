@@ -717,6 +717,38 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         fsO.length === 4 && gobO.length === 3 && gobO.every(function (u) { return u.post && u.post.kind === 'ambush' && [[13, 2], [12, 1], [12, 3]].some(function (q) { return q[0] === u.x && q[1] === u.y; }); }));
       // (the fight an older page's R rolled again under its runes is still found: a rune that names a creature the foes no longer hold)
       okPW('A13 runes left behind by an older roll are still dropped (a rune\'s creature the fight has not got)', RNw.stale({ foes: ['wolf', 'wolf'], runes: [{ foes: ['ogre'], at: [1, 1] }] }) && !RNw.stale({ foes: ['wolf', 'wolf', 'ogre'], runes: [{ foes: ['ogre'], at: [1, 1] }] }));
+      // ---------------------------------------------------------------- B. THE UNITS BY KIND
+      delete memPW['deep16.pocket']; var Pt = new D.Pocket(); Pt.enter(); Pt.ask = function () { return true; }; Pt.st = PDw.tryTable(); Pt.cache = {}; var cpT = PDw.camp(Pt.st);
+      // B1 YOUR BINDINGS is the landing page: the bound units a row each, UNBOUND a button of its own with the receipts' count, the picked unit's formation beside them
+      Pt.go('camp'); drawPW(Pt); Pt.fire(btnPW(Pt, /^THE UNITS/)); var lB1 = drawPW(Pt), unbB = btnPW(Pt, /^UNBOUND \(/), rowsB1 = Pt.btns.filter(function (b) { return b.x === 10 && b.w === 190 && b.y >= 52; });
+      var selB1 = PDw.picked(Pt, 'units'), uSel = cpT.units.filter(function (u) { return u.id === selB1; })[0];
+      okPW('B1 THE UNITS opens on YOUR BINDINGS: ' + rowsB1.length + ' units a row each, ' + (unbB && unbB.label) + ' at the top, no BIND AS UNIT here; the first unit picked (' + (uSel && PDw.unitName(uSel)) + ')',
+        Pt.screen === 'units' && Pt.unitsTab === 'bound' && rowsB1.length === cpT.units.length && cpT.units.length === 5 && !!unbB && unbB.label === 'UNBOUND (' + cpT.bought.length + ')' && lB1.indexOf('UNBIND') >= 0 && lB1.indexOf('MOVE UP') >= 0 && lB1.indexOf('MOVE DOWN') >= 0 && !lB1.some(function (l) { return /^BIND AS UNIT/.test(l); }) && !!uSel && uSel === PDw.newest(cpT)[0]);
+      // B2 the formation pane: a unit's own formation where it has one, the default where not; the zoom one closer than the squares' fit while the figures still stand in the pane
+      var uGo = cpT.units.filter(function (u) { return Array.isArray(u.form); })[0], kGo = PDw.unitKinds(uGo), sqSet = PDw.formSquares(kGo, uGo.form), sqDef = PDw.formSquares(kGo, null);
+      var PWW = 258, PWH = 134, vOne = PDw.formView(['goblin'], null, PWW, PWH), vGo = PDw.formView(kGo, uGo.form, PWW, PWH), vOg = PDw.formView(['ogre'], null, PWW, PWH), vBig = PDw.formView(['goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin'], null, PWW, PWH);
+      var fitsV = function (v) { return v.box.x1 - v.box.x0 <= PWW && v.box.y1 - v.box.y0 <= PWH; }, zB = [vOne, vGo, vOg, vBig].map(function (v) { return v.k + ' (squares fit at ' + v.fit + ')'; });
+      okPW('B2 the formation pane: the goblins\' own formation ' + JSON.stringify(sqSet) + ', not the default ' + JSON.stringify(sqDef) + '; zooms -- one goblin ' + zB[0] + ', the three ' + zB[1] + ', the ogre ' + zB[2] + ', nine ' + zB[3],
+        JSON.stringify(sqSet) !== JSON.stringify(sqDef) && sqSet[0].join() === '0,0' && [vOne, vGo, vOg].every(fitsV) && [vOne, vGo, vOg, vBig].every(function (v) { return PDw.ZOOMS.indexOf(v.k) >= 0 && PDw.ZOOMS.indexOf(v.k) <= PDw.ZOOMS.indexOf(v.fit) + 1; }) && vOne.k === 2 && vOne.k >= vGo.k && vGo.k >= vBig.k && vGo.k === 1 && vOg.k === 1);
+      // B3 UNBOUND: his page of 158 receipts is a row a kind with its count
+      cpT.bought = []; var n158 = 0, kinds158 = [['giantboar', 6], ['skeleton', 6], ['goblin', 20], ['wolf', 18], ['bandit', 16], ['hyena', 14], ['gnoll', 12], ['guard', 12], ['thug', 10], ['stirge', 10], ['giantspider', 8], ['ogre', 8], ['wolfspider', 8], ['bugbear', 6], ['hobgoblin', 4]].filter(function (e) { return PKw.foe(e[0]); });
+      kinds158.forEach(function (e) { for (var i = 0; i < e[1]; i++) { cpT.bought.push({ id: cpT.next++, kind: e[0], at: 1, paid: PDw.price(e[0]) }); n158++; } });
+      Pt.fire(btnPW(Pt, /^UNBOUND \(/) || { dis: true }); Pt.toUnits('unbound'); var lB3 = drawPW(Pt), rowsB3 = Pt.btns.filter(function (b) { return b.x === 10 && b.w === 138; }), rk3 = PDw.receiptKinds(cpT);
+      okPW('B3 UNBOUND: ' + n158 + ' receipts are ' + rk3.length + ' rows, a kind each with its count (' + rk3.slice(0, 3).map(function (g) { return g.kind + ' x' + g.ids.length; }).join(', ') + ' ...), ' + rowsB3.length + ' on the first page, - and + beside each',
+        Pt.unitsTab === 'unbound' && rk3.length === kinds158.length && rk3.reduce(function (n, g) { return n + g.ids.length; }, 0) === n158 && rowsB3.length === Math.min(10, rk3.length) && Pt.btns.filter(function (b) { return b.label === '+'; }).length === rowsB3.length && Pt.btns.filter(function (b) { return b.label === '-'; }).length === rowsB3.length && lB3.indexOf('BIND AS UNIT') >= 0 && rk3.every(function (g, i) { return !i || PDw.price(rk3[i - 1].kind) <= PDw.price(g.kind); }));
+      // B4 picking: + twice on a kind, E on another's row (one more; past its count, none), - back; BIND AS UNIT makes the picked one unit and shows it on YOUR BINDINGS
+      var kA = rk3[0].kind, kB = rk3[1].kind, plusOf = function (i) { drawPW(Pt); return Pt.btns.filter(function (b) { return b.label === '+'; })[i]; }, rowOf = function (i) { drawPW(Pt); return Pt.btns.filter(function (b) { return b.x === 10 && b.w === 138; })[i]; };
+      Pt.fire(plusOf(0)); Pt.fire(plusOf(0)); Pt.fire(rowOf(1)); var nA = Pt.pickN[kA], nB = Pt.pickN[kB];
+      for (var w4 = 0; w4 < rk3[1].ids.length; w4++) Pt.fire(rowOf(1)); var wrapB = Pt.pickN[kB] || 0; Pt.fire(rowOf(1));
+      drawPW(Pt); Pt.fire(Pt.btns.filter(function (b) { return b.label === '-'; })[0]); var nA2 = Pt.pickN[kA]; Pt.fire(plusOf(0));
+      var lB4 = drawPW(Pt), bindB4 = btnPW(Pt, /^BIND AS UNIT \(/), nU4 = cpT.units.length, nR4 = cpT.bought.length; Pt.fire(bindB4); Pt.egg = null; drawPW(Pt);
+      var uNew = cpT.units[cpT.units.length - 1];
+      okPW('B4 picking by kind: + twice (' + nA + '), E on the next row (' + nB + '; past its count, ' + wrapB + '), - (' + nA2 + '); ' + (bindB4 && bindB4.label) + ' binds ' + (uNew && PDw.unitName(uNew)) + ' and lands on YOUR BINDINGS with it picked',
+        nA === 2 && nB === 1 && wrapB === 0 && nA2 === 1 && !!bindB4 && /^BIND AS UNIT \(3: CR /.test(bindB4.label) && cpT.units.length === nU4 + 1 && cpT.bought.length === nR4 - 3 && uNew.members.length === 3 && Pt.unitsTab === 'bound' && Pt.screen === 'units' && PDw.picked(Pt, 'units') === uNew.id && void lB4 === undefined);
+      // B5 X on UNBOUND is YOUR BINDINGS; X there is THE CAMPAIGN. LET GO pays the picked back
+      Pt.toUnits('unbound'); Pt.backMore('units'); var tabX = Pt.unitsTab, scrX = Pt.screen; Pt.backMore('units'); var scrX2 = Pt.screen;
+      Pt.toUnits('unbound'); Pt.pickN = {}; Pt.pickN[kA] = 2; drawPW(Pt); var purseL = cpT.purse, nL = cpT.bought.length; Pt.fire(btnPW(Pt, /^LET GO$/));
+      okPW('B5 X on UNBOUND goes to YOUR BINDINGS (' + tabX + '), X there to THE CAMPAIGN (' + scrX2 + '); LET GO pays two ' + kA + 's back (' + PDw.fmt(cpT.purse - purseL) + ')', tabX === 'bound' && scrX === 'units' && scrX2 === 'camp' && cpT.bought.length === nL - 2 && cpT.purse - purseL === 2 * PDw.price(kA));
       // [pdmrework1202: more]
     } catch (ePW) { repPW.errors.push(String(ePW && ePW.stack || ePW).slice(0, 900)); }
     D.store.get = stGPW; D.store.set = stSPW; D.push = push0PW;
@@ -33339,7 +33371,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       walkK('THE MARKS', function () { Pk.st.dm = true; Pk.go('marks'); });
       walkK('a shop with every BUY greyed', function () { Pk.st.dm = true; cpK().purse = 0; Pk.toShop('beasts'); });
       walkK('THE FIGHTS, 15 kept', function () { Pk.st.fights = []; for (var i = 0; i < 15; i++) Pk.st.fights.push({ t: 1e12 + i * 6e4, result: i % 2 ? 'won' : 'lost', rounds: 3, foes: 'goblin x' + (i + 1), cr: '1', diff: 'EASY' }); Pk.go('fights'); });
-      walkK('THE UNITS\' receipts, 15', function () { Pk.st.dm = true; var cp = cpK(); cp.bought = []; for (var i = 0; i < 15; i++) cp.bought.push({ id: 900 + i, kind: 'goblin', paid: 50 }); Pk.scroll2 = 0; Pk.go('units'); });
+      // (THE UNITS by kind since 12-02: UNBOUND a row a kind, YOUR BINDINGS a row a unit -- fifteen of each)
+      walkK('THE UNITS\' UNBOUND, 15 kinds', function () { Pk.st.dm = true; var cp = cpK(); cp.bought = []; D.pocketdm.shelf(D.pocketdm.SHOPS[0], 'cheap').slice(0, 15).forEach(function (k, i) { cp.bought.push({ id: 900 + i, kind: k, paid: 50 }); }); Pk.toUnits('unbound'); });
+      walkK('THE UNITS\' YOUR BINDINGS, 15 units', function () { Pk.st.dm = true; var cp = cpK(); cp.units = []; for (var i = 0; i < 15; i++) cp.units.push({ id: 950 + i, members: [{ kind: 'goblin', paid: 50 }], at: 1e12 + i }); Pk.toUnits(); });
       walkK('THE MARKET\'s stock', function () { Pk.st.dm = false; Pk.st.purse = 100; Pk.openMarket('party'); Pk.marketTab = 'arms'; });
       // the wheel: a notch a step, a touchpad's burst by its travel, a line-mode notch one step
       var w0 = IK.wheelStep(100, 1000), w20 = 0; for (var q = 0; q < 20; q++) w20 += IK.wheelStep(4, 2000 + q); var w3 = IK.wheelStep(3 * 33, 5000);
@@ -38342,15 +38376,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       cp.purse = 100; var bNo = PD.buy(pk.st, 'drow'); cp.purse = afterB;
       okD(b1.ok && b2.ok && b3.ok && b4.ok && afterB === PD.START - 2000 - 500 - 500 - 250 && cp.bought.length === 4 && cp.units.length === 0 && !bNo.ok && /purse holds/.test(bNo.why), 'BUY: a Visiting Barbarian, two Stable Fighters and a goblin are four receipts and no unit, 675 sp left; a drow captain past a 10 sp purse is refused');
       var msD = function (o) { D.input.mouse = Object.assign({}, m0D || {}, { click: false, shift: false, ctrl: false }, o); };
-      pk.picked = {}; pk.anchor = null; var rsD = cp.bought;
-      msD({ click: true }); PD.pick(pk, rsD, 0); var s1 = Object.keys(pk.picked).length;
-      msD({ click: true, shift: true }); PD.pick(pk, rsD, 2); var s2 = Object.keys(pk.picked).length;
-      msD({ click: true, ctrl: true }); PD.pick(pk, rsD, 1); var s3 = Object.keys(pk.picked).length;
-      msD({}); PD.pick(pk, rsD, 1); var s4 = Object.keys(pk.picked).length;
-      msD({ click: true }); PD.pick(pk, rsD, 3); var s5 = Object.keys(pk.picked).length;
-      msD({ click: true }); PD.pick(pk, rsD, 0); msD({ click: true, shift: true }); PD.pick(pk, rsD, 2); msD({});
-      okD(s1 === 1 && s2 === 3 && s3 === 2 && s4 === 3 && s5 === 1 && Object.keys(pk.picked).length === 3 && !pk.picked[rsD[3].id], 'picking: a click one (1), shift+click to the third a run (3), ctrl+click drops the second (2), E adds it back (3), a click alone one again (1)');
-      var ids0 = Object.keys(pk.picked).map(Number), u1 = PD.bind(pk.st, ids0);
+      // (the receipts by kind since 12-02, the rework's piece B: a row a kind, how many of it picked -- the file-list picking of 10-09 went with the row a receipt; mode=pdmrework1202 B)
+      void msD; var rkD = PD.receiptKinds(cp); pk.pickN = {}; pk.pickN[kBarb] = 1; pk.pickN[kSF] = 5; var pkD = PD.pickedIds(pk);
+      okD(rkD.length === 3 && rkD.filter(function (g) { return g.kind === kSF; })[0].ids.length === 2 && pk.pickN[kSF] === 2 && pkD.ids.length === 3 && pkD.kinds.indexOf('goblin') < 0, 'picking by kind: three rows for the four receipts (the Stable Fighter x2); the barbarian and five fighters asked is the barbarian and the two there are (3)');
+      var ids0 = pkD.ids, u1 = PD.bind(pk.st, ids0);
       okD(u1 && u1.members.length === 3 && PD.unitCR8(u1) === 24 && PD.unitName(u1) === 'a Visiting Barbarian, 2 Stable Fighters' && cp.units.length === 1 && cp.bought.length === 1 && cp.bought[0].kind === 'goblin', 'BIND AS UNIT: one unit, ' + PD.unitName(u1) + ', CR ' + PK.fmt8(PD.unitCR8(u1)) + '; the goblin still a receipt');
       var ub = PD.unbind(pk.st, u1.id);
       okD(ub && cp.units.length === 0 && cp.bought.length === 4, 'UNBIND: the three are receipts again');
@@ -38437,9 +38466,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var esG = PK.entries(pk3.st).map(function (e) { return e.w; });
       okD(esG.indexOf('goose') >= 0 && esG.indexOf('denny') >= 0 && esG.indexOf('beholda') >= 0 && esG.indexOf('rascal') < 0, 'the release roster now shows Denny, Beholda and Goose, and not Rascal');
       // Rascal on the first unit bound (his "Creating first 'unit' ;)"), by THE UNITS' own button
-      var cp3 = PD.camp(pk3.st); PD.buy(pk3.st, 'goblin'); PD.buy(pk3.st, 'hyena'); pk3.picked = {}; cp3.bought.forEach(function (r) { pk3.picked[r.id] = true; });
-      pk3.go('units'); drawOK(pk3, 'units (to bind)'); var bindB = pk3.btns.filter(function (b) { return /^BIND AS UNIT/.test(b.label); })[0]; if (bindB) pk3.fire(bindB);
-      var rEgg = pk3.egg && pk3.egg.id === 'rascal'; pk3.egg = null; PD.buy(pk3.st, 'goblin'); pk3.picked = {}; pk3.picked[cp3.bought[0].id] = true; pk3.go('units'); drawOK(pk3, 'units'); bindB = pk3.btns.filter(function (b) { return /^BIND AS UNIT/.test(b.label); })[0]; if (bindB) pk3.fire(bindB);
+      var cp3 = PD.camp(pk3.st); PD.buy(pk3.st, 'goblin'); PD.buy(pk3.st, 'hyena'); pk3.pickN = {}; cp3.bought.forEach(function (r) { pk3.pickN[r.kind] = (pk3.pickN[r.kind] || 0) + 1; }); // (UNBOUND, a row a kind: 12-02)
+      pk3.toUnits('unbound'); drawOK(pk3, 'units (to bind)'); var bindB = pk3.btns.filter(function (b) { return /^BIND AS UNIT/.test(b.label); })[0]; if (bindB) pk3.fire(bindB);
+      var rEgg = pk3.egg && pk3.egg.id === 'rascal'; pk3.egg = null; PD.buy(pk3.st, 'goblin'); pk3.pickN = {}; pk3.pickN[cp3.bought[0].kind] = 1; pk3.toUnits('unbound'); drawOK(pk3, 'units'); bindB = pk3.btns.filter(function (b) { return /^BIND AS UNIT/.test(b.label); })[0]; if (bindB) pk3.fire(bindB);
       okD(bindB && rEgg && !pk3.egg && cp3.units.length === 2 && PD.unitName(cp3.units[0]) === 'a Goblin, a Hyena' && PK.entries(pk3.st).some(function (e) { return e.w === 'rascal'; }), 'Rascal: the first BIND AS UNIT lets him in with his egg (' + (cp3.units[0] && PD.unitName(cp3.units[0])) + '); the second, no egg');
       // m. DOORS' SITUATIONS opens the notes, not the page (USEFULS' till 10-17); every new screen draws
       pk3.go('title'); drawOK(pk3, 'title'); var drB = pk3.btns.filter(function (b) { return b.label === 'DOORS'; })[0], usB = pk3.btns.filter(function (b) { return b.label === 'USEFULS'; })[0]; if (drB) pk3.fire(drB);

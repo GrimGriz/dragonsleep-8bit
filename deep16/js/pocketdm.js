@@ -83,8 +83,14 @@
   // already in a slot behind the rest, by the slot, so five slots built in a row don't all take the same newest unit
   PD.newest = function (cp, back) {
     back = back || {};
+    // (12-02, piece F: an order the DM set by hand on THE UNITS -- u.ord, PD.moveUnit -- stands over the rest: the units he has placed in his order, one bound since ahead
+    // of them as the newest, one that has fought sent to the back of his order, Pocket.afterFight; the builder's `back` behind all, as before)
     var rank = function (u) { return back[u.id] != null ? 1e15 + back[u.id] : (u.usedAt || 0); };
-    return cp.units.slice().sort(function (a, b) { var ra = rank(a), rb = rank(b); if (!ra !== !rb) return ra ? 1 : -1; if (ra && rb && ra !== rb) return ra - rb; return (b.at - a.at) || (b.id - a.id); });
+    return cp.units.slice().sort(function (a, b) {
+      var ba = back[a.id] != null, bb = back[b.id] != null; if (ba !== bb) return ba ? 1 : -1; if (ba && bb) return back[a.id] - back[b.id];
+      var oa = a.ord != null, ob = b.ord != null; if (oa !== ob) return oa ? 1 : -1; if (oa && ob && a.ord !== b.ord) return a.ord - b.ord;
+      var ra = rank(a), rb = rank(b); if (!ra !== !rb) return ra ? 1 : -1; if (ra && rb && ra !== rb) return ra - rb; return (b.at - a.at) || (b.id - a.id);
+    });
   };
   PD.placed = function (plan, skip) { var back = {}; (plan || []).forEach(function (s, i) { if (i !== skip) (s.units || []).forEach(function (id) { if (back[id] == null) back[id] = i; }); }); return back; };
   function water(mapId) { var def = D.MAPS[mapId]; return !!def && def.rows.join('').indexOf('~') >= 0; }
@@ -324,7 +330,8 @@
     var cp = PD.camp(this.st), pay = PK.sum8(info.kinds) * PD.CP8 * 2, now = Date.now();
     cp.purse += pay;
     // the units that fought go to the back of the line, in the order they stood (his "treat it as 'used' or 'purchased last'")
-    (run.units || []).forEach(function (id, i) { var u = cp.units.filter(function (x) { return x.id === id; })[0]; if (u) u.usedAt = now + i; });
+    var last = cp.units.reduce(function (n, x) { return x.ord != null && x.ord > n ? x.ord : n; }, -1);
+    (run.units || []).forEach(function (id, i) { var u = cp.units.filter(function (x) { return x.id === id; })[0]; if (u) { u.usedAt = now + i; if (u.ord != null) u.ord = last + 1 + i; } }); // (in an order set by hand, to its back: 12-02)
     if (this.result) (this.result.lines = this.result.lines || []).push('The DM\'s purse: +' + PD.fmt(pay) + ' (twice the table\'s CR) -- ' + PD.fmt(cp.purse) + ' now');
   };
 
@@ -488,6 +495,7 @@
   Pocket.prototype.backMore = function (s) {
     if (!BACKTO[s]) return false;
     if (s === 'build' && this.naming) { this.naming = false; this.dropField(); return true; } // (X from the name's field lets the field go, not the builder)
+    if (s === 'units' && this.unitsTab === 'unbound') { this.toUnits('bound'); return true; } // (UNBOUND is a page of THE UNITS: back to YOUR BINDINGS, its landing page -- 12-02)
     this.keep(); this.go(BACKTO[s]); return true; // (USEFULS till 10-17 for the notes; THE CAMPAIGN's own pages back to it, a shop's to THE SHOPS since 10-17)
   };
   Pocket.prototype.scrolls = function (s) { return ['shop', 'units', 'build', 'doors', 'locations', 'villains', 'marks', 'dmmods'].indexOf(s) >= 0; };
@@ -542,7 +550,7 @@
     if (!us.length) D.text(ctx, nb ? 'bind your receipts into a unit: THE UNITS' : 'none yet: buy in THE SHOPS, then bind', lx + 6, ty + 17, P('stone', 5));
     else if (us.length > 5) D.text(ctx, '{g}and ' + (us.length - 5) + ' more{/}', lx + 6, ty + 67, P('stone', 5));
     this.btn(ctx, 'THE SHOPS', lx + 6, ty + 74, 100, 14, function () { self.go('shops'); }, { pri: true });
-    this.btn(ctx, 'THE UNITS', lx + 112, ty + 74, 100, 14, function () { self.scroll = 0; self.scroll2 = 0; self.go('units'); }, { dis: !us.length && !nb, why: 'nothing bought yet: THE SHOPS' });
+    this.btn(ctx, 'THE UNITS', lx + 112, ty + 74, 100, 14, function () { self.toUnits(); }, { dis: !us.length && !nb, why: 'nothing bought yet: THE SHOPS' });
     var rx = 246, rw = D.W - rx - 16, mine = PD.myMaps(this);
     panel(ctx, rx, ty, rw, ph);
     D.text(ctx, '{y}YOUR MAPS{/}  ' + mine.length, rx + 6, ty + 5, P('bone', 1));
@@ -583,7 +591,7 @@
     D.text(ctx, hov ? '{y}' + hov.name + '{/}: ' + hov.sub : 'a purchase is a receipt; receipts bound on THE UNITS are one unit, at their CRs summed', D.W / 2, ty + th + 10, P('bone', 1), 'center');
     D.text(ctx, '{y}THE RECEIPTS{/}  ' + cp.bought.length + ' to bind  ·  {y}THE UNITS{/}  ' + cp.units.length, D.W / 2, ty + th + 26, P('bone', 1), 'center');
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
-    this.btn(ctx, 'THE UNITS (' + cp.bought.length + ' TO BIND)', 88, 236, 160, 15, function () { self.scroll = 0; self.scroll2 = 0; self.go('units'); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' });
+    this.btn(ctx, 'THE UNITS (' + cp.bought.length + ' TO BIND)', 88, 236, 160, 15, function () { self.toUnits(); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' });
     this.btn(ctx, 'THE LOCATIONS', D.W - 130, 236, 110, 15, function () { self.scroll = 0; self.go('locations'); });
   };
 
@@ -628,7 +636,7 @@
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
     this.btn(ctx, 'MAKE A VILLAIN', 88, 236, 120, 15, function () { self.makeVillain(null); }, { pri: true });
     this.btn(ctx, 'THE MARKS', 214, 236, 90, 15, function () { self.scroll = 0; self.go('marks'); });
-    this.btn(ctx, 'THE UNITS (' + cp.bought.length + ')', 310, 236, 100, 15, function () { self.scroll = 0; self.scroll2 = 0; self.go('units'); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' });
+    this.btn(ctx, 'THE UNITS (' + cp.bought.length + ')', 310, 236, 100, 15, function () { self.toUnits(); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' });
     var ed = pr && pr.v && pr.v.i != null ? pr.v : null; // (EDIT, the maker on the one picked -- its level, its gear, its spells -- where it is one of yours: on the row till 11-05)
     this.btn(ctx, 'EDIT', D.W - 64, 236, 48, 15, function () { if (ed) self.makeVillain(ed.i); }, { dis: !ed, why: 'pick one of your own (MADE or MARKED from the roster) to edit it' });
   };
@@ -751,79 +759,183 @@
     var si = SORTS.map(function (s) { return s[0]; }).indexOf(sort);
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
     this.btn(ctx, SORTS[si < 0 ? 0 : si][1], 88, 236, 130, 15, function () { self.shopSort = SORTS[(si + 1) % SORTS.length][0]; self.scroll = 0; }, { small: true });
-    this.btn(ctx, 'BIND (' + cp.bought.length + ')', 224, 236, 110, 15, function () { self.scroll = 0; self.scroll2 = 0; self.go('units'); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' }); // (to THE UNITS, where receipts bind)
+    this.btn(ctx, 'BIND (' + cp.bought.length + ')', 224, 236, 110, 15, function () { self.toUnits(); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' }); // (to THE UNITS, where receipts bind)
     var j = PD.SHOPS.indexOf(sh);
     this.btn(ctx, 'NEXT SHOP >', D.W - 110, 236, 90, 15, function () { self.toShop(PD.SHOPS[(j + 1) % PD.SHOPS.length].id); }); // (THE VILLAINS the sixth: its own page, 10-17)
   };
-  // THE UNITS: the receipts on the left, picked as a file list picks (a click one, shift+click a run from the last, ctrl+click adds or drops one; E on a row
-  // adds or drops it, for the keys and a pad), BIND AS UNIT makes them one; the units on the right, newest first, each UNBIND back to receipts
-  PD.pick = function (pk, list, i) {
-    var m = I.mouse, id = list[i].id, sel = pk.picked = pk.picked || {}, mouse = !!m.click;
-    if (mouse && m.shift && pk.anchor != null && list[pk.anchor]) {
-      if (!m.ctrl) Object.keys(sel).forEach(function (k) { delete sel[k]; });
-      for (var j = Math.min(pk.anchor, i); j <= Math.max(pk.anchor, i); j++) sel[list[j].id] = true;
-      return;
-    }
-    if (!mouse || m.ctrl) { if (sel[id]) delete sel[id]; else sel[id] = true; }
-    else { Object.keys(sel).forEach(function (k) { delete sel[k]; }); sel[id] = true; }
-    pk.anchor = i;
+  // THE UNITS, BY KIND (12-02, the rework's piece B; Griz, 11-28, on a page of 158 receipts a row each: "split the 'your bindings' as the landing page (on the left) with a
+  // slightly different colored button 'unbound' at the top that takes you to unbound receipts - replace the right-pane with the bound units ... on the right side at a zoom
+  // based on their formation foot print (probably 1 zoom closer than the whole footprint onscreen) - on the bind screen the units selected that will be included in their
+  // bind"). Two pages, each a list on the left and a picture on the right. YOUR BINDINGS, the landing page: the bound units in the order a table takes them, the arrows on a
+  // row moving it (piece F), the one the cursor is on drawn on the right in its formation -- its last, kept on the unit (js/runes.js RN.keepForm), or the default. UNBOUND:
+  // the receipts one row a kind with its count, - and + (or E on the row: one more, and past the count none) for how many are picked, the picked drawn on the right as the
+  // unit they would make; BIND AS UNIT makes them one. The file-list picking of 10-09 (a click, shift+click, ctrl+click) went with the row a receipt
+  PD.receiptKinds = function (cp) {
+    var by = {}, out = [];
+    cp.bought.forEach(function (r) { var g = by[r.kind]; if (!g) { g = by[r.kind] = { kind: r.kind, ids: [], paid: 0 }; out.push(g); } g.ids.push(r.id); g.paid += PD.paidOf(r); });
+    out.sort(function (a, b) { var na = nameOf(a.kind), nb = nameOf(b.kind); return PD.price(a.kind) - PD.price(b.kind) || (na < nb ? -1 : na > nb ? 1 : 0); });
+    return out;
+  };
+  // the receipts picked: of each kind the first n bought (pk.pickN: kind -> n), kept inside what there is
+  PD.pickedIds = function (pk) {
+    var cp = PD.camp(pk.st), n = pk.pickN = pk.pickN || {}, ids = [], kinds = [];
+    PD.receiptKinds(cp).forEach(function (g) { var k = Math.max(0, Math.min(g.ids.length, n[g.kind] || 0)); g.ids.slice(0, k).forEach(function (id) { ids.push(id); kinds.push(g.kind); }); });
+    Object.keys(n).forEach(function (k) { var g = cp.bought.filter(function (r) { return r.kind === k; }).length; if (!g || !n[k]) delete n[k]; else if (n[k] > g) n[k] = g; });
+    return { ids: ids, kinds: kinds };
+  };
+  // THE ORDER A TABLE TAKES THEM, SET BY HAND (piece F: "THE UNITS says 'in the order a table takes them' and nothing sets the order ... Arrows on a unit would"): the list as
+  // it stands is numbered (u.ord) and the two swapped; PD.newest reads it. A unit bound after stands first, the newest, till it is moved or fights
+  PD.moveUnit = function (st, id, d) {
+    var cp = PD.camp(st), list = PD.newest(cp), i = list.map(function (u) { return u.id; }).indexOf(id), j = i + d;
+    if (i < 0 || j < 0 || j >= list.length) return false;
+    list.forEach(function (u, k) { u.ord = k; }); list[i].ord = j; list[j].ord = i;
+    return true;
+  };
+  // A UNIT IN ITS FORMATION, drawn in a pane (his "at a zoom based on their formation foot print (probably 1 zoom closer than the whole footprint onscreen)"): each member on
+  // its square off the rune -- form: [ahead, right] a member, js/runes.js RN.keepForm; none, RN.FORM's default -- facing the list. The zoom (the seat's reading, his "probably"):
+  // of 0.5, 1, 2 and 3, the closest at which the squares all fit the pane, then one closer where the figures still stand inside it
+  PD.ZOOMS = [0.5, 1, 2, 3];
+  PD.formSquares = function (kinds, form) {
+    var F0 = (D.runes && D.runes.FORM) || [[0, 0], [0, 1], [-1, 0], [-1, 1], [-2, 0], [-2, 1], [-3, 0], [-3, 1], [-4, 0]];
+    return kinds.map(function (k, i) { var o = form && Array.isArray(form[i]) ? form[i] : F0[i] || [-(i + 1), 0]; return [-o[1], o[0]]; }); // (facing +gy, SW on the screen: ahead is +gy, right is -gx)
+  };
+  PD.formView = function (kinds, form, w, h) {
+    var TW = D.iso.TW, TH = D.iso.TH, sq = PD.formSquares(kinds, form), us = kinds.map(function (k) { return PD.unitFor(k); });
+    var pts = sq.map(function (p, i) { var s0 = ((us[i] && us[i].size) || 1) - 1; return { x: (p[0] + s0 / 2 - (p[1] + s0 / 2)) * TW / 2, y: (p[0] + s0 / 2 + p[1] + s0 / 2) * TH / 2, s: s0 + 1, u: us[i], g: p }; });
+    var box = function (k, fig) {
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      pts.forEach(function (p) {
+        var sh = p.u && p.u.sheet && D.SHEETS[p.u.sheet], hw = p.s * TW / 2, top = fig && sh ? Math.max(D.spr.top(p.u.sheet), p.s * TH / 2) : p.s * TH / 2;
+        x0 = Math.min(x0, (p.x - hw) * k); x1 = Math.max(x1, (p.x + hw) * k); y0 = Math.min(y0, (p.y - top) * k); y1 = Math.max(y1, (p.y + p.s * TH / 2) * k);
+      });
+      return { x0: x0, x1: x1, y0: y0, y1: y1, fits: x1 - x0 <= w && y1 - y0 <= h };
+    };
+    var Z = PD.ZOOMS, fit = 0; Z.forEach(function (k, i) { if (box(k, false).fits) fit = i; });
+    var at = Math.min(Z.length - 1, fit + 1); while (at > 0 && !box(Z[at], true).fits) at--;
+    return { k: Z[at], fit: Z[fit], pts: pts, box: box(Z[at], true) };
+  };
+  PD.drawFormation = function (ctx, kinds, form, x, y, w, h, t) {
+    if (!kinds.length) return null;
+    var V = PD.formView(kinds, form, w, h), k = V.k, TW = D.iso.TW, TH = D.iso.TH, S = D.spr;
+    var ox = Math.round(x + w / 2 - (V.box.x0 + V.box.x1) / 2), oy = Math.round(y + h / 2 - (V.box.y0 + V.box.y1) / 2);
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.imageSmoothingEnabled = k < 1;
+    V.pts.forEach(function (p, i) { // (the squares they stand on; the rune's own, the first's, in gold)
+      var cx = ox + p.x * k, cy = oy + p.y * k, hw = p.s * TW / 2 * k, hh = p.s * TH / 2 * k;
+      ctx.beginPath(); ctx.moveTo(cx, cy - hh); ctx.lineTo(cx + hw, cy); ctx.lineTo(cx, cy + hh); ctx.lineTo(cx - hw, cy); ctx.closePath();
+      ctx.fillStyle = i ? 'rgba(150,170,210,.07)' : 'rgba(248,214,122,.10)'; ctx.fill(); ctx.strokeStyle = i ? 'rgba(150,170,210,.35)' : 'rgba(248,214,122,.7)'; ctx.stroke();
+    });
+    V.pts.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (a.p.y - b.p.y) || (a.i - b.i); }).forEach(function (e) {
+      var u = e.p.u; if (!u || !u.sheet || !D.SHEETS[u.sheet]) return;
+      ctx.save(); ctx.translate(Math.round(ox + e.p.x * k), Math.round(oy + e.p.y * k)); ctx.scale(k, k);
+      S.draw(ctx, u.sheet, 'idle', 1, t, 0, 0, {}); // (a sheet still on its way is fetched by S.draw and drawn when it lands)
+      ctx.restore();
+    });
+    ctx.restore();
+    return V;
   };
   var wheel0 = Pocket.prototype.wheelTo; // (js/pocket.js's: THE MODULES' fights, 11-25)
-  Pocket.prototype.wheelTo = function (w) { // (THE MARKET's pack too, 10-17; BUILD's fights and YOUR MODULES' since the 20 of 11-25)
-    var mine = (this.screen === 'units' && I.mouse.x >= 244) || (this.screen === 'market' && I.mouse.x >= 256) || (this.screen === 'build' && I.mouse.x >= 258) || (this.screen === 'dmmods' && I.mouse.x >= 162);
+  Pocket.prototype.wheelTo = function (w) { // (THE MARKET's pack too, 10-17; BUILD's fights and YOUR MODULES' since the 20 of 11-25; THE UNITS is one list a page since 12-02)
+    var mine = (this.screen === 'market' && I.mouse.x >= 256) || (this.screen === 'build' && I.mouse.x >= 258) || (this.screen === 'dmmods' && I.mouse.x >= 162);
     if (!mine) return wheel0.call(this, w);
     this.scroll2 = Math.max(0, (this.scroll2 || 0) + w); return true;
   };
+  // a button of another colour (his "slightly different colored button 'unbound'"): the page's own box under a row's ghost, so the keys' cursor still shows on it
+  Pocket.prototype.btnTeal = function (ctx, label, x, y, w, h, fn, o) {
+    ctx.fillStyle = 'rgba(14,44,52,.95)'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#58b8c8'; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    var b = this.btn(ctx, '', x, y, w, h, fn, Object.assign({ ghost: true }, o || {})); b.label = label;
+    D.text(ctx, label, x + w / 2, y + Math.floor((h - 8) / 2), '#b4ecf4', 'center');
+    return b;
+  };
+  // the two pages' names at the head of the list, on both: YOUR BINDINGS, and UNBOUND in its own colour with the receipts waiting
+  Pocket.prototype.unitsTabs = function (ctx, lx, lw, nU, nb) {
+    var self = this, un = this.unitsTab === 'unbound';
+    this.btn(ctx, 'YOUR BINDINGS (' + nU + ')', lx, 34, 108, 14, function () { self.toUnits('bound'); }, { small: true, on: !un });
+    var b = this.btnTeal(ctx, 'UNBOUND (' + nb + ')', lx + 112, 34, lw - 112, 14, function () { self.toUnits('unbound'); }, { dis: !nb && !un, why: 'no receipts waiting: THE SHOPS sell them' });
+    if (un) { ctx.strokeStyle = '#b4ecf4'; ctx.strokeRect(b.x + 1.5, b.y + 1.5, b.w - 3, b.h - 3); } // (the page one is on)
+  };
+  Pocket.prototype.toUnits = function (tab) { this.scroll = 0; this.scroll2 = 0; this.unitsTab = tab === 'unbound' ? 'unbound' : 'bound'; this.go('units'); };
   Pocket.prototype.drawUnits = function (ctx) {
-    var self = this, st = this.st, cp = PD.camp(st), rs = cp.bought, us = PD.newest(cp), per = 12, sel = this.picked = this.picked || {};
-    Object.keys(sel).forEach(function (k) { if (!rs.some(function (r) { return String(r.id) === k; })) delete sel[k]; });
-    var ids = rs.filter(function (r) { return sel[r.id]; }).map(function (r) { return r.id; }), pickedKinds = rs.filter(function (r) { return sel[r.id]; }).map(function (r) { return r.kind; });
-    head(ctx, 'THE UNITS', 'click one · shift+click a run · ctrl+click one more or less · then BIND AS UNIT · purse ' + PD.fmt(cp.purse));
-    // the receipts
-    var lx = 10, lw = 228, rx = 246, rw = D.W - rx - 10;
-    D.text(ctx, '{y}THE RECEIPTS{/}  ' + rs.length + (ids.length ? '  {g}' + ids.length + ' picked: CR ' + PK.fmt8(PK.sum8(pickedKinds)) + '{/}' : ''), lx, 34, P('bone', 1));
-    var from = Math.min(this.scroll, Math.max(0, rs.length - per)); this.scroll = from;
-    var b0 = this.btns.length;
-    rs.slice(from, from + per).forEach(function (r, k) {
-      var i = from + k, yy = 44 + k * 14, on = !!sel[r.id];
-      self.btn(ctx, '', lx, yy, lw, 13, function () { PD.pick(self, rs, i); }, { on: on, small: true });
-      D.text(ctx, (on ? '{y}x{/}' : '{g}.{/}'), lx + 5, yy + 3, P('bone', 1));
-      D.text(ctx, cut(nameOf(r.kind), 128), lx + 16, yy + 3, on ? P('stone', 1) : P('bone', 1));
-      D.text(ctx, 'CR ' + crOf(r.kind), lx + 150, yy + 3, on ? P('stone', 1) : P('gold', 4));
-      D.text(ctx, PD.fmt(r.paid || PD.price(r.kind)), lx + lw - 4, yy + 3, on ? P('stone', 1) : P('stone', 5), 'right');
+    var self = this, st = this.st, cp = PD.camp(st), us = PD.newest(cp), nb = cp.bought.length;
+    var lx = 10, lw = 190, rx = 204, rw = D.W - rx - 10, py = 34, ph = 186; // (the pane the wider half)
+    if (this.unitsTab === 'unbound') {
+      // ---------------- UNBOUND: the receipts, a row a kind
+      var gs = PD.receiptKinds(cp), pk = PD.pickedIds(this), ids = pk.ids, pickedKinds = pk.kinds, nN = this.pickN, per = 10;
+      head(ctx, 'THE UNITS', 'UNBOUND: a row a kind · + and - pick how many · BIND AS UNIT makes them one');
+      this.unitsTabs(ctx, lx, lw, us.length, nb);
+      var from = Math.min(this.scroll, Math.max(0, gs.length - per)); this.scroll = from;
+      var b0 = this.btns.length;
+      gs.slice(from, from + per).forEach(function (g, k) {
+        var yy = 52 + k * 16, n = g.ids.length, on = nN[g.kind] || 0;
+        self.btn(ctx, '', lx, yy, 138, 14, function () { nN[g.kind] = on >= n ? 0 : on + 1; }, { on: on > 0, small: true }); // (a click, or E: one more of them -- past the count, none)
+        D.text(ctx, cut(nameOf(g.kind), 72) + ' {g}x' + n + '{/}', lx + 5, yy + 3, on ? P('gold', 4) : P('bone', 1));
+        D.text(ctx, 'CR ' + crOf(g.kind), lx + 134, yy + 3, P('gold', 4), 'right');
+        self.btn(ctx, '-', lx + 142, yy, 14, 14, function () { nN[g.kind] = Math.max(0, on - 1); }, { small: true, dis: on <= 0, why: 'none of them picked' });
+        D.text(ctx, String(on), lx + 166, yy + 3, on ? P('gold', 4) : P('stone', 4), 'center'); // (how many of them are picked)
+        self.btn(ctx, '+', lx + 176, yy, 14, 14, function () { nN[g.kind] = Math.min(n, on + 1); }, { small: true, dis: on >= n, why: 'that is all ' + n + ' of them' });
+      });
+      if (!gs.length) D.text(ctx, 'none: what you buy in THE SHOPS waits here', lx + 6, 58, P('stone', 5));
+      this.listRows(b0, 52, 16, gs.length, per, from);
+      this.pager(ctx, lx, 52 + per * 16, gs.length, per, from);
+      // the bind: the ones picked, as the unit they would make
+      panel(ctx, rx, py, rw, ph);
+      D.text(ctx, '{y}THE BIND{/}' + (ids.length ? '  ' + ids.length + ' head' + (ids.length === 1 ? '' : 's') + ' · CR ' + PK.fmt8(PK.sum8(pickedKinds)) : ''), rx + 6, py + 5, P('bone', 1));
+      if (ids.length) {
+        D.wrap(PK.foesText(pickedKinds), rw - 12).slice(0, 2).forEach(function (l, k) { D.text(ctx, l, rx + 6, py + 16 + k * 9, P('bone', 2)); });
+        var fit = pickedKinds.slice(0, 12); PD.drawFormation(ctx, fit, null, rx + 4, py + 38, rw - 8, ph - 52, this.t);
+        D.text(ctx, '{g}' + (pickedKinds.length > fit.length ? 'the first ' + fit.length + ' shown, ' : '') + 'as the unit they would make{/}', rx + rw / 2, py + ph - 11, P('stone', 5), 'center');
+      } else D.wrap('Pick receipts on the left. They stand here as the unit they would make.', rw - 24).forEach(function (l, k) { D.text(ctx, l, rx + rw / 2, py + 76 + k * 10, P('stone', 5), 'center'); });
+      this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
+      this.btn(ctx, ids.length ? 'BIND AS UNIT (' + ids.length + ': CR ' + PK.fmt8(PK.sum8(pickedKinds)) + ')' : 'BIND AS UNIT', 86, 236, 170, 15, function () {
+        var u = PD.bind(st, ids); if (!u) return;
+        self.pickN = {};
+        var rascal = MP && MP.unlock ? MP.unlock(st, 'rascal') : false; // (the first unit bound: Rascal -- his 10-09, "Creating first 'unit' ;)")
+        self.keep(); self.toUnits('bound'); PD.setPick(self, 'units', u.id); // (to YOUR BINDINGS, the new unit picked: its formation on the right)
+        self.say('one unit: ' + PD.unitName(u) + ', CR ' + PK.fmt8(PD.unitCR8(u)), 300);
+        if (rascal) PD.egg(self, 'rascal');
+      }, { pri: true, dis: !ids.length, why: 'pick a receipt or more first: + on a row, or E' });
+      this.btn(ctx, 'LET GO', 262, 236, 62, 15, function () {
+        var back = 0, n = 0; ids.forEach(function (id) { var g = PD.dismiss(st, id); if (g) { back += PD.paidOf(g); n++; } });
+        self.pickN = {}; self.keep(); self.say(n + ' back to the shops: +' + PD.fmt(back), 240);
+      }, { dis: !ids.length, why: 'pick the receipts to let go first', small: true });
+      this.btn(ctx, ids.length === nb && nb ? 'NONE' : 'ALL', 330, 236, 46, 15, function () { var all = ids.length !== nb; self.pickN = {}; if (all) gs.forEach(function (g) { self.pickN[g.kind] = g.ids.length; }); }, { dis: !nb, small: true });
+      this.btn(ctx, 'THE SHOPS', D.W - 90, 236, 70, 15, function () { self.go('shops'); }, { small: true }); // (THE SHOPS' own page since 10-17)
+      return;
+    }
+    // ---------------- YOUR BINDINGS, the landing page: the bound units, the one picked in its formation
+    var perU = 10, pkey = 'units';
+    head(ctx, 'THE UNITS', 'YOUR BINDINGS: a unit fights whole · MOVE UP and DOWN set the order a table takes them');
+    this.unitsTabs(ctx, lx, lw, us.length, nb);
+    D.text(ctx, '{g}the purse ' + PD.fmt(cp.purse) + ' · a unit unbound is receipts again, on UNBOUND{/}', D.W / 2, 224, P('stone', 5), 'center');
+    var fromU = Math.min(this.scroll, Math.max(0, us.length - perU)); this.scroll = fromU;
+    var bU = this.btns.length, prow = [], pw = PD.picked(this, pkey);
+    if (pw != null && !us.some(function (u) { return u.id === pw; })) { this.picks[pkey] = null; pw = null; } // (the one picked was unbound)
+    us.slice(fromU, fromU + perU).forEach(function (u, k) {
+      var i = fromU + k, yy = 52 + k * 16, at = self.btns.length, on = pw === u.id;
+      self.btn(ctx, '', lx, yy, lw, 14, function () { PD.setPick(self, pkey, u.id); }, { on: on, small: true });
+      D.text(ctx, '{g}' + (i + 1) + '{/}', lx + 4, yy + 3, P('stone', 5));
+      D.text(ctx, cut(PD.unitName(u), lw - 66), lx + 20, yy + 3, on ? P('gold', 4) : P('bone', 1));
+      D.text(ctx, 'CR ' + PK.fmt8(PD.unitCR8(u)), lx + lw - 5, yy + 3, P('gold', 4), 'right');
+      prow.push({ word: u.id, b: [at] });
     });
-    if (!rs.length) D.text(ctx, 'none: buy in the shops, and they wait here', lx + 6, 50, P('stone', 5));
-    this.listRows(b0, 44, 14, rs.length, per, from);
-    this.pager(ctx, lx, 44 + per * 14, rs.length, per, from);
-    // the units
-    D.text(ctx, '{y}YOUR UNITS{/}  ' + us.length + ' · in the order a table takes them', rx, 34, P('bone', 1));
-    var per2 = 7, from2 = Math.min(this.scroll2 || 0, Math.max(0, us.length - per2)); this.scroll2 = from2; // (two lines a unit: its name whole, then its CR, its heads and UNBIND)
-    var b1 = this.btns.length;
-    us.slice(from2, from2 + per2).forEach(function (u, k) {
-      var yy = 44 + k * 24;
-      ctx.fillStyle = 'rgba(20,16,30,.9)'; ctx.fillRect(rx, yy, rw, 22); ctx.strokeStyle = P('stone', 3); ctx.strokeRect(rx + 0.5, yy + 0.5, rw - 1, 21);
-      D.text(ctx, cut(PD.unitName(u), rw - 8), rx + 4, yy + 3, P('bone', 1));
-      D.text(ctx, 'CR ' + PK.fmt8(PD.unitCR8(u)) + '  {g}' + u.members.length + ' head' + (u.members.length === 1 ? '' : 's') + (u.usedAt ? ' · fought: last' : '') + '{/}', rx + 4, yy + 12, P('gold', 4));
-      self.btn(ctx, 'UNBIND', rx + rw - 48, yy + 10, 46, 11, function () { var g = PD.unbind(st, u.id); if (g) { self.keep(); self.say(PD.unitName(g) + ': receipts again', 240); } }, { small: true });
-    });
-    if (!us.length) D.text(ctx, 'none yet: pick receipts and BIND AS UNIT', rx + 6, 50, P('stone', 5));
-    this.listRows(b1, 44, 24, us.length, per2, from2, 'scroll2');
-    this.pager(ctx, rx, 44 + per2 * 24, us.length, per2, from2, 'scroll2');
-    D.text(ctx, 'on a ladder a unit fights whole, at the sum of its CRs, your newest first · E on a receipt adds or drops it', D.W / 2, 224, P('stone', 5), 'center');
+    if (!us.length) D.wrap(nb ? 'No units yet. UNBOUND holds your ' + nb + ' receipt' + (nb === 1 ? '' : 's') + ': pick them there and BIND AS UNIT.' : 'No units yet, and no receipts: buy in THE SHOPS, then bind what you bought.', lw - 12).forEach(function (l, k) { D.text(ctx, l, lx + 6, 58 + k * 10, P('stone', 5)); });
+    this.listRows(bU, 52, 16, us.length, perU, fromU);
+    var pwN = PD.pickRows(this, pkey, prow), sel = us.filter(function (u) { return u.id === pwN; })[0] || null;
+    this.pager(ctx, lx, 52 + perU * 16, us.length, perU, fromU);
+    panel(ctx, rx, py, rw, ph);
+    if (sel) {
+      var ks = PD.unitKinds(sel);
+      D.wrap(PD.unitName(sel), rw - 12).slice(0, 2).forEach(function (l, k) { D.text(ctx, '{y}' + l + '{/}', rx + 6, py + 5 + k * 9, P('gold', 4)); });
+      D.text(ctx, 'CR ' + PK.fmt8(PD.unitCR8(sel)) + '  {g}' + ks.length + ' head' + (ks.length === 1 ? '' : 's') + (sel.usedAt ? ' · fought' : '') + '{/}', rx + 6, py + 25, P('gold', 4));
+      PD.drawFormation(ctx, ks.slice(0, 12), sel.form, rx + 4, py + 38, rw - 8, ph - 52, this.t);
+      D.text(ctx, sel.form ? '{g}its formation, as you last set it{/}' : '{g}never laid: the default formation{/}', rx + rw / 2, py + ph - 11, P('stone', 5), 'center');
+    } else D.wrap('A unit picked on the left stands here in its formation.', rw - 24).forEach(function (l, k) { D.text(ctx, l, rx + rw / 2, py + 76 + k * 10, P('stone', 5), 'center'); });
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
-    this.btn(ctx, ids.length ? 'BIND AS UNIT (' + ids.length + ': CR ' + PK.fmt8(PK.sum8(pickedKinds)) + ')' : 'BIND AS UNIT', 88, 236, 170, 15, function () {
-      var u = PD.bind(st, ids); if (!u) return;
-      self.picked = {}; self.anchor = null;
-      var rascal = MP && MP.unlock ? MP.unlock(st, 'rascal') : false; // (the first unit bound: Rascal -- his 10-09, "Creating first 'unit' ;)")
-      self.keep(); self.say('one unit: ' + PD.unitName(u) + ', CR ' + PK.fmt8(PD.unitCR8(u)), 300);
-      if (rascal) PD.egg(self, 'rascal');
-    }, { pri: true, dis: !ids.length, why: 'pick a receipt or more first: a click, shift+click, ctrl+click' });
-    this.btn(ctx, 'LET GO', 264, 236, 70, 15, function () {
-      var back = 0, n = 0; ids.forEach(function (id) { var g = PD.dismiss(st, id); if (g) { back += g.paid || PD.price(g.kind); n++; } });
-      self.picked = {}; self.anchor = null; self.keep(); self.say(n + ' back to the shops: +' + PD.fmt(back), 240);
-    }, { dis: !ids.length, why: 'pick the receipts to let go first', small: true });
-    this.btn(ctx, ids.length === rs.length && rs.length ? 'NONE' : 'ALL', 340, 236, 50, 15, function () { var all = ids.length !== rs.length; self.picked = {}; if (all) rs.forEach(function (r) { self.picked[r.id] = true; }); }, { dis: !rs.length, small: true });
-    this.btn(ctx, 'THE SHOPS', D.W - 86, 236, 70, 15, function () { self.go('shops'); }, { small: true }); // (THE SHOPS' own page since 10-17)
+    // (the order's arrows act on the unit picked, from the bar, so a second press carries the same unit on: the page follows it)
+    var at0 = sel ? us.indexOf(sel) : -1, carry = function (d) { if (!PD.moveUnit(st, sel.id, d)) return; var j = at0 + d; if (j < fromU) self.scroll = j; else if (j >= fromU + perU) self.scroll = j - perU + 1; self.keep(); };
+    this.btn(ctx, 'MOVE UP', 86, 236, 66, 15, function () { carry(-1); }, { dis: at0 <= 0, why: sel ? 'the first already' : 'no unit picked', small: true });
+    this.btn(ctx, 'MOVE DOWN', 156, 236, 78, 15, function () { carry(1); }, { dis: at0 < 0 || at0 >= us.length - 1, why: sel ? 'the last already' : 'no unit picked', small: true });
+    this.btn(ctx, 'UNBIND', 240, 236, 62, 15, function () { var g = PD.unbind(st, sel.id); if (g) { self.keep(); self.say(PD.unitName(g) + ': receipts again, on UNBOUND', 240); } }, { dis: !sel, why: 'no unit picked', small: true });
+    this.btn(ctx, 'THE SHOPS', D.W - 90, 236, 70, 15, function () { self.go('shops'); }, { small: true }); // (THE SHOPS' own page since 10-17)
   };
   // BUILD (his: "Next to each map a CR up/down, when you click the map it puts it in the next available slot"; 10-17, step C: "Maps chosen/bought here show up on the ladder
   // building screen (instead of all available maps). DM flag when he adds each map if he allows short rest, long rest, market visit between runs of his module(ladder)"):
@@ -1043,6 +1155,35 @@
     this.btn(ctx, 'SAVE', D.W - 100, 236, 80, 15, function () { self.saveFeedback(); }, { pri: true });
     this.btn(ctx, 'THE DISCORD', D.W - 200, 236, 90, 15, function () { self.open(PK.DISCORD); }, { small: true });
   };
+
+  // ------------------------------------------------------------------ THE REWORK'S TRY TABLES (12-02; js/pocket.js PK.TRIES, `deep16/?pocket&try=<name>`): a DM's table of
+  // its own for the eyes rows' doors, laid fresh each time the page opens -- his own table is neither read nor written. His 11-27 screenshot in small: receipts by the
+  // handful of a kind, five units bound (the goblins' formation set by hand), maps of every ground, a module of three fights as rolled, 300 sp
+  PD.tryTable = function () {
+    var st = { dm: true, party: PK.defaultParty ? PK.defaultParty() : null, roster: [], fights: [], pyro: false, run: null, purse: 100, pack: [] }, cp = PD.camp(st);
+    cp.purse = 1e7;
+    var buyN = function (k, n) { var ids = []; for (var i = 0; i < n && PK.foe(k); i++) { var r = PD.buy(st, k); if (r.ok) ids.push(r.receipt.id); } return ids; };
+    var bind = function (list) { var ids = []; list.forEach(function (e) { ids = ids.concat(buyN(e[0], e[1])); }); return ids.length ? PD.bind(st, ids) : null; };
+    var uG = bind([['goblin', 2], ['hobgoblin', 1]]), uO = bind([['ogre', 1]]); bind([['wolf', 3]]); bind([['giantbat', 2]]); bind([['bugbear', 1], ['goblin', 4]]);
+    if (uG) uG.form = [[0, 0], [1, 1], [1, -1]]; // (a goblin on the rune, the others a square ahead on either hand: a formation set by hand, kept on the unit)
+    [['skeleton', 6], ['giantboar', 6], ['bandit', 4], ['thug', 2], ['wolf', 5], ['gnoll', 3], ['guard', 4], ['giantspider', 2], ['hyena', 7], ['wolfspider', 3], ['phasespider', 1], ['owlbear', 1], ['stirge', 8]].forEach(function (e) { buyN(e[0], e[1]); });
+    ['hexfloor', 'yard', 'gulch', 'bridge', 'cavern', 'pool', 'northroad', 'trollcave'].forEach(function (id) { if (D.MAPS[id]) cp.maps.push({ id: id, paid: 0, at: Date.now() }); });
+    var m = PD.newModule(st, 'THE REWORK TEST'), ok = function (ks) { return ks.filter(function (k) { return !!PK.foe(k); }); };
+    var slot = function (map, foes, rest) { foes = ok(foes); if (D.MAPS[map] && foes.length) m.slots.push({ map: map, cr8: PK.sum8(foes), foes: foes, mine: 0, units: [], rest: Object.assign(PD.REST0(), rest || {}) }); };
+    slot('hexfloor', ['wolf', 'wolf', 'wolf', 'bandit', 'bandit', 'thug']); slot('gulch', ['gnoll', 'gnoll', 'hyena', 'hyena', 'hyena'], { short: false, long: true, market: true }); slot('cavern', ['ogre', 'goblin', 'goblin', 'goblin']);
+    void uO; cp.purse = 3000;
+    return st;
+  };
+  PD.TRY_OPEN = {
+    unbound1202: function (pk) { pk.unitsTab = 'unbound'; },
+    shop1202: function (pk) { pk.shop = 'humanoids'; var sh = PD.shopById('humanoids'), k = PD.shelf(sh, 'cheap').filter(function (x) { return D.FOES[x].name === 'Thug'; })[0]; if (k) { PD.setPick(pk, 'shop:humanoids', k); var i = PD.shelf(sh, 'cheap').indexOf(k); pk.scroll = Math.max(0, i - 3); pk.ksel = (i - pk.scroll) * 2 + 1; } } // (the cursor on the Thug's row: two buttons a row, drawShop)
+  };
+  ['units1202', 'unbound1202', 'shop1202', 'mods1202', 'build1202', 'camp1202'].forEach(function (n) {
+    var open = { units1202: 'units', unbound1202: 'units', shop1202: 'shop', mods1202: 'dmmods', build1202: 'build', camp1202: 'camp' }[n];
+    PK.TRIES[n] = function () { return { open: open, st: PD.tryTable() }; };
+  });
+  var enterPD = Pocket.prototype.enter;
+  Pocket.prototype.enter = function () { var r = enterPD.apply(this, arguments), f = PK.tryOn() && PD.TRY_OPEN[PK.TRY]; if (f && !this.st.run) f(this); return r; };
 
   // ------------------------------------------------------------------ the eggs: Denny on the first character made, Beholda on the first campaign saved (the release
   // edition's), Goose on the first notes saved; and the door itself
