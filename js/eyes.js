@@ -22,6 +22,29 @@
   var DS = window.DS = window.DS || {};
   var G1 = 'Eyes: first', G2 = 'Eyes: built this week', G3 = 'Eyes: built before, never seen';
   DS.EYES = {
+    // THE FIGHT MAPS' ART (12-02, the mouse-and-maps seat, on the map review of 12-02 and his "I suspect the reasoning was that weeks usage budget, let's overrule that";
+    // deep16/js/innprops.js IP.dressYard, js/openroad.js, data/maps.js yard/point/the roads, data/fights.js stair). The unseen rows on these doors ask songs and
+    // formations (eyes-song-gallery-1125, eyes-song-glory-1125, eyes-line-soldiering-1125, eyes-wall-front-1125), not the maps' look: none cut
+    'eyes-inn-yard-1202': { pri: 2, group: G2, title: 'THE INN YARD IN THE INN\'S OWN ART: the inn and stable, lamps, well, woodpile, rail, Amara\'s wagon (12-02)', pt: 'the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/js/innprops.js IP.dressYard)',
+      obj: 'Fight in the Inn Yard at night: do the inn, stable, wagon and well read as the Halfway Inn\'s?',
+      url: 'deep16/?fight=wagon&lvl=3&fresh=1202y',
+      steps: [['yard', 13, 9, 'the inn\'s door, its lamp'], ['yard', 6, 12, 'the stable'], ['yard', 5, 2, 'the well, the rail'], ['yard', 5, 4, 'Amara\'s wagon']],
+      look: 'A FIGHT DOOR. The map review\'s "innwalls_p1 and innprops are not used here": the yard fight now draws the inn and the stable with the walk\'s walls, windows lit by night, the doors and a lamp by each, the roofs; the well, the woodpiles, the hitching rail, Amara\'s wagon laid along the yard (faint, as the inn\'s own fight draws it), the ruts down the road. A building in front of someone opens a window round them. Judge the look, and whether the wagon faces the right way along x. &props=code shows the old code yard beside it.' },
+    'eyes-open-road-1202': { pri: 2, group: G2, title: 'THE OPEN ROAD WITHOUT CAVE ROCK: dirt road, verges and a hedgerow on the Pit road by day; banks, a wall, the ground (12-02)', pt: 'the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/js/openroad.js, roadfloor_p1 and roadside_p1)',
+      obj: 'Fight the wagon on the Pit road by day: does it read as open country, hedged, not a cave?',
+      url: 'deep16/?fight=roadday&lvl=3&fresh=1202r',
+      steps: [['southroad', 9, 8, 'the road: ruts, verges'], ['southroad', 1, 5, 'the hedge where rock stood'], ['southroad', 15, 7, 'rough grass, the stones']],
+      look: 'A FIGHT DOOR. The map review\'s "a road in the open is walled by the same 84 px cave rock as a cave": the art desk\'s open-road sheets laid -- the dirt road with its ruts and grass verges, grass and rough grass, and round the edge, where the rock stood, a hedgerow (the Pit road by day), a turf bank (the Road South: ?fight=snoot-ladder, ?fight=snootwagon), a drystone wall (the Bridge: ?fight=line, its drop still rock), the ground only on the Road North and the Pit road\'s hills (?fight=roadcatch1, ?fight=snoot). The edge still stands in the way. The choice of bank, hedge or wall per map is mine.' },
+    'eyes-stair-keeper-1202': { pri: 2, group: G2, title: 'HOLDING THE STAIR ON THE KEEPER\'S MAP: the party on the landing, the crews wading up the flooded steps (12-02)', pt: 'the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/data/fights.js stair)',
+      obj: 'Fight Holding the Stair: the four on the dry landing, the crews coming up through the water. Right place?',
+      url: 'deep16/?fight=stair&lvl=3&fresh=1202s',
+      steps: [['floodstair', 10, 8, 'the landing, the top'], ['floodstair', 5, 8, 'the crew boss in the water']],
+      look: 'A FIGHT DOOR. Your 10-13 "Holding the Stair should use the keepers map, with maybe some dwarven hallway in the back?": the fight moves from the siphon to the Flooded Stair -- the party on the dry landing at the top, the crew boss, the thugs and the night crew on the flooded steps below, wading up. The dwarven hallway (your "maybe") is not built.' },
+    'eyes-chuul-lake-1202': { pri: 2, group: G2, title: 'THE CHUUL\'S LAKE: water with depth to every edge, no rock rim, the chuul out in the deep (12-02)', pt: 'the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/data/maps.js point, js/keeper.js the sheet)',
+      obj: 'Fight the thing in the lake: is the point surrounded by deepening water, the chuul rising from the deep?',
+      url: 'deep16/?fight=chuul-ladder&lvl=3&fresh=1202l',
+      steps: [['point', 9, 9, 'the point, the lantern post'], ['point', 6, 4, 'the shallows, two squares out'], ['point', 8, 2, 'the deep: the chuul']],
+      look: 'A FIGHT DOOR. Your 10-19/20 "we use water with depth in the keeper fight and lure him out of the water", "the edges shouldn\'t be walls", "yeah, just want the visuals of him coming out of it": the Keeper\'s stair the model -- no rock rim; the lake to every edge, its bed stepping down from the shore under one sheet, two squares out wadable, then the deep that only the chuul swims. Judge the look of him coming out of it; the ladder\'s door, so the fight is the same as the story\'s but for the ring.' },
     // THE MOUSE IN THE FIRST GAME (12-02, the mouse-and-maps seat, on his 11-27 "I need the mouse to work on the 8-bit game"; first/js/core.js DS.input.mouse,
     // ui.js Menu.hitAt, world.js Field.mouseTo, battle.js TargetScene.hitAt) -- a live door, to be tested by his hands. No unseen row asked the first game's mouse: none cut
     'eyes-mouse8-1202': { pri: 2, group: G2, title: 'THE FIRST GAME BY THE MOUSE: menus and tabs, the title, shops, dialog, the battle\'s commands and targets, and walking the map by click (12-02)', pt: 'the first game lane, 2026-12-02 (the mouse-and-maps seat; first/js core, ui, menu, scenes, battle, world)',
