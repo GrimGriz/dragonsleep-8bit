@@ -2561,5 +2561,10 @@
       obj: 'Carry a lit light through Mouth One, and walk the Glowseep with Ned\'s Page pinned — more of the night crew, more snakes?',
       look: 'Your "increase bandit random encounter in 1 & 6 when party is carrying lamp" and "up the snake % ... when you have the ned\'s page journal pinned (by 15% or so)". The abandoned workings: the night crew is 17% of fights in the dark, 38% with a light lit (a torch counts). The Glowseep: snakes 15% to 30% by day, 10% to 25% by night, while the page is pinned. Dice: the change shows over several fights, not one.',
       url: 'deep16/?roam=warrens_c&lvl=3&fresh=1126m' },
+    // THE FRESH CUTTER OF 1202 (Sonnet), delivery 1 of 3: art-wanted 109 paste 1, the generic dwarf as lamp-keeper, station cook and Third Lamp survivor (pt_dwarf rows; folkdwarf_*_p1 stock)
+    'eyes-dwarf-costumes-1202': { pri: 3, group: G2, title: 'THE GENERIC DWARF AS LAMP-KEEPER, STATION COOK AND THIRD LAMP SURVIVOR: three talking portraits (12-02)', pt: 'the story build lane, 2026-12-02 (the Fresh cutter of 1202; tools/portrait-sheet.py dwarf rows lampkeeper, cook, survivor; tools/dwarf-costumes-sheet.py, stock)',
+      obj: 'Page to the dwarf\'s last three rows — do the ladle-keeper, the cook and the blanketed survivor read, and does the blink look right?',
+      url: 'deep16/?portraits&who=dwarf&fresh=1202d',
+      look: 'Art-wanted 109 paste 1, three new rows at the end of the generic dwarf, six illustrated idle poses each (frame 1 the held speaking pose, the chin lifts on 3, the blink on 4). LAMPKEEPER: the red tunic under a stained leather apron, a rag at the belt. COOK: a headcloth, grey-brown sleeves, a pale apron tied at the waist. SURVIVOR: a headband, a torn dark blanket held shut at the chest, wrapped wrists. Same face as the rest. Nobody speaks on them yet. The three town figures (folkdwarf_lampkeeper_p1, folkdwarf_cook_p1, folkdwarf_survivor_p1, eight facings) are cut and stand nowhere: no door yet, the lay is the-lab/dwarf-costumes-lay-2026-12-02.png.' },
   };
 })();

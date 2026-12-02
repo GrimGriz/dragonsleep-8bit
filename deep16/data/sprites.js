@@ -6404,6 +6404,74 @@
 },
 "source": "drawn by the art desk (ART-09 FINAL SE and NE, 10-10; ART-52 REVIEW S, E and N, 10-18; ART-52 RUN REVIEW S and N walks, 10-27), cut by tools/townsfolk-sheet.py through tools/artdesk.py (10-27)"
 },
+"folkdwarf_cook_p1": {
+"image": "art/folkdwarf_cook_p1.png?v=38a183b20b",
+"fw": 36,
+"fh": 64,
+"ax": 18,
+"ay": 61,
+"top": 38,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 36,
+"fh": 64,
+"ax": 18,
+"ay": 61,
+"frames": 4,
+"fps": 4
+},
+"walk": {
+"y": 512,
+"fw": 36,
+"fh": 64,
+"ax": 18,
+"ay": 61,
+"frames": 8,
+"fps": 9
+}
+},
+"name": "Dwarf (station cook)",
+"hold": [
+"walk gaits, the art desk's own notes: the SE walks redrawn but the two diagonal contacts still alike at 1x; the E walk's far leg hard to follow through the passing poses (cook, survivor); the rear NE lead change subtle at frames 1 and 5 (NW the same) -- verify in playback",
+"survivor: shorter steps and a longer stance on half the cycle suggest the limp (subtle at 1x); the preview timing is a suggestion, the frame map's, not wired"
+],
+"source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the station cook -- one wooden spoon), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
+},
+"folkdwarf_lampkeeper_p1": {
+"image": "art/folkdwarf_lampkeeper_p1.png?v=af71593424",
+"fw": 34,
+"fh": 64,
+"ax": 17,
+"ay": 61,
+"top": 38,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 34,
+"fh": 64,
+"ax": 17,
+"ay": 61,
+"frames": 4,
+"fps": 4
+},
+"walk": {
+"y": 512,
+"fw": 34,
+"fh": 64,
+"ax": 17,
+"ay": 61,
+"frames": 8,
+"fps": 9
+}
+},
+"name": "Dwarf (lamp-keeper)",
+"hold": [
+"walk gaits, the art desk's own notes: the SE walks redrawn but the two diagonal contacts still alike at 1x; the E walk's far leg hard to follow through the passing poses (cook, survivor); the rear NE lead change subtle at frames 1 and 5 (NW the same) -- verify in playback",
+"survivor: shorter steps and a longer stance on half the cycle suggest the limp (subtle at 1x); the preview timing is a suggestion, the frame map's, not wired"
+],
+"source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the lamp-keeper -- one long iron ladle, the scoop planted in Idle), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
+},
 "folkdwarf_p1": {
 "image": "art/folkdwarf_p1.png?v=f6792a90c8",
 "fw": 34,
@@ -6436,6 +6504,40 @@
 "walk: S returns abruptly to a longer stride in a few transitions; SE's chest more frontal than its travel; the rear NE lead change subtle (the art desk's own notes)"
 ],
 "source": "drawn by the art desk (ART-141-DWARF-TOWN, 11-12: art-wanted section 54, the generic dwarf's town figure in five views), cut by tools/folkdwarf-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
+},
+"folkdwarf_survivor_p1": {
+"image": "art/folkdwarf_survivor_p1.png?v=088414e5d0",
+"fw": 34,
+"fh": 64,
+"ax": 17,
+"ay": 61,
+"top": 38,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 34,
+"fh": 64,
+"ax": 17,
+"ay": 61,
+"frames": 4,
+"fps": 4
+},
+"walk": {
+"y": 512,
+"fw": 34,
+"fh": 64,
+"ax": 17,
+"ay": 61,
+"frames": 8,
+"fps": 9
+}
+},
+"name": "Dwarf (Third Lamp survivor)",
+"hold": [
+"walk gaits, the art desk's own notes: the SE walks redrawn but the two diagonal contacts still alike at 1x; the E walk's far leg hard to follow through the passing poses (cook, survivor); the rear NE lead change subtle at frames 1 and 5 (NW the same) -- verify in playback",
+"survivor: shorter steps and a longer stance on half the cycle suggest the limp (subtle at 1x); the preview timing is a suggestion, the frame map's, not wired"
+],
+"source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the Third Lamp survivor -- a blanket held closed in Idle, empty hands), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
 },
 "folkman_agent_p1": {
 "image": "art/folkman_agent_p1.png?v=c4db13fa89",
@@ -23849,7 +23951,7 @@ false
 "source": "deep16/_src/ART-139/source (the art desk's ART-139-DORAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_dwarf": {
-"image": "art/pt_dwarf.png?v=164d4ddfdf",
+"image": "art/pt_dwarf.png?v=e99aa1e36f",
 "fw": 173,
 "fh": 159,
 "ax": 92,
@@ -24051,6 +24153,57 @@ true
 "frames": 1,
 "fps": 1,
 "ledge": [
+false
+]
+},
+"lampkeeper": {
+"y": 2544,
+"fw": 173,
+"fh": 159,
+"ax": 92,
+"ay": 156,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"cook": {
+"y": 2703,
+"fw": 173,
+"fh": 159,
+"ax": 92,
+"ay": 156,
+"frames": 6,
+"fps": 3,
+"ledge": [
+true,
+true,
+true,
+true,
+true,
+true
+]
+},
+"survivor": {
+"y": 2862,
+"fw": 173,
+"fh": 159,
+"ax": 92,
+"ay": 156,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
 false
 ]
 }

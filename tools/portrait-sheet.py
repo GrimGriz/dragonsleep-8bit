@@ -38,7 +38,7 @@ BUST = 150                        # px from the head's top to the hands' line at
 MASK_D = 22                       # how far from the navy a channel must be to be figure
 HOLE_D, HOLE_MIN = 4, 1000        # a hole the counter closed: the page's navy to within HOLE_D, HOLE_MIN source px of it in one piece (Percy's work frame 1)
 ACTIONS = ['idle', 'attentive', 'welcoming', 'skeptical', 'concerned', 'work']   # (the default six; a layout may name its own: Sylvia's)
-FPS = {'idle': 3, 'work': 4, 'stretch': 4, 'coin': 4, 'sale': 4, 'bluespeak': 4, 'bucket': 5, 'speaking': 6, 'command': 4}   # (the idle a slow breath and blink; the work a deliberate unwrap; Vivian's coin and her candle sale a work's pace; the Blue speaking through Nerisse, its light pulsing as the mouth moves)
+FPS = {'idle': 3, 'work': 4, 'stretch': 4, 'coin': 4, 'sale': 4, 'bluespeak': 4, 'bucket': 5, 'speaking': 6, 'command': 4, 'lampkeeper': 3, 'cook': 3, 'survivor': 3}   # (the idle a slow breath and blink; the work a deliberate unwrap; Vivian's coin and her candle sale a work's pace; the Blue speaking through Nerisse, its light pulsing as the mouth moves)
 # a person's pages: (page, its bands' counts top to bottom, each drawing's action in reading order) -- the art desk's six-page plan by default
 LAYOUT = [(1, [3, 3], ['idle'] * 6), (2, [1], ['attentive']), (3, [1], ['welcoming']), (4, [1], ['skeptical']), (5, [1], ['concerned']), (6, [3, 3], ['work'] * 6)]
 # the generic man's and woman's fourteen (ART-122): their own clothes' idle, then a costume a page, each a still where the named have their moods
@@ -313,7 +313,12 @@ PEOPLE = {
               # the pike trooper (11-20, the cutter seat cutter-1120b, on the lanes desk's message; art-wanted section 93, the garrison's pike wall): the art desk's
               # PIKE-TROOPER-CUTTER-HANDOFF, sorted to deep16/_src/trooperpike/2026-11-20-PIKE-TROOPER/ -- the trooper's cap, mail and red quilted sleeves, the ash pike
               # upright in both hands and standing past the frame (`propfree`); its notes: "Route the approved portrait to pt_dwarf / pikeman"
-              + [('trooperpike/2026-11-20-PIKE-TROOPER/sources/PIKE-TROOPER-PORTRAIT-APPROVED.png', [1], ['pikeman'])],
+              + [('trooperpike/2026-11-20-PIKE-TROOPER/sources/PIKE-TROOPER-PORTRAIT-APPROVED.png', [1], ['pikeman'])]
+              # the three road costumes (12-02, the Fresh cutter of 1202; art-wanted section 109 paste 1): the art desk's SECTION-109-GENERIC-DWARF-COSTUMES-CUTTER-HANDOFF,
+              # sorted to deep16/_src/dwarf-costumes/handoff/ -- the lamp-keeper, the station cook and the Third Lamp survivor, each SIX illustrated idle poses (two bands of three,
+              # the blink on 4, frame 1 the held speaking pose), the idle's way, a row a costume -- appended, no existing row's index moved
+              + [('dwarf-costumes/handoff/sources/%s-HEAD-01-PAGE-01-PORTRAIT-IDLE-6.png' % pg, [3, 3], [act] * 6) for pg, act in [
+                  ('LAMP-KEEPER', 'lampkeeper'), ('STATION-COOK', 'cook'), ('THIRD-LAMP-SURVIVOR', 'survivor')]],
               'avoid': {'*': ['fire', '#e8624a'], 'gatewatch': ['#e8624a'], 'lampwarden': ['#e8624a']}}),
     # GENERAL GRIMLOCK GRIM (11-10, the cutter of 11-10, on the lanes desk's queue -- Griz: "they can churn through fresh one at a time as they complete at your discretion
     # as to next cut"; the General of the road redraft from his Beholda stream table, his 10-28 "was decided re: General Grimlock Grim beholda scripting for road redraft"):
