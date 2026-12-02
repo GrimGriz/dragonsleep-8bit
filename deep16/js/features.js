@@ -226,7 +226,7 @@
     var frac = u.hp / Math.max(1, u.maxhp), life = 1 + (1 - frac) * 1.5, inc = near.reduce(function (s, w) { return s + TX.dpr(w); }, 0), fv = 0;
     if (T.attackAction && !u.conds.disarmed) {
       var fist = F.fist(u), tg = near.slice().sort(function (a, b) { return a.hp - b.hp; })[0];
-      if (fist && tg) fv = 2 * TX.pHit(fist.atk, RU.ac(tg), 0) * (TX.avg(fist.dice) + (fist.mod || 0));
+      if (fist && tg) fv = 2 * TX.pHit(fist.atk, RU.ac(tg, u), 0) * (TX.avg(fist.dice) + (fist.mod || 0));
     }
     var pv = frac < 0.6 && !u.conds.dodge ? 0.4 * inc * life : 0;
     var sv = frac < 0.5 && T.move >= 10 && !u.conds.restrained && (near.length >= 2 || frac < 0.35) && lessCrowded(B, u, near.length) ? 0.55 * inc * life * (near.length >= 2 ? 1 : 0.7) - 3 : 0;
@@ -867,7 +867,7 @@
     var T = u.turn;
     if (!sub(u, 'the Grey Road', 11) || !T || !T.action || T.attacksLeft) return null;
     var out = [], sw = meleeIn(u), bw = bowIn(u);
-    var hitWorth = function (wp, t) { var e = RU.edges(u, t, wp); return TX.pHit(wp.atk + (e.pen || 0), RU.ac(t), e.net) * (avgDice(wp.dice) + (wp.mod || 0)); };
+    var hitWorth = function (wp, t) { var e = RU.edges(u, t, wp); return TX.pHit(wp.atk + (e.pen || 0), RU.ac(t, u), e.net) * (avgDice(wp.dice) + (wp.mod || 0)); };
     if (sw) {
       var ring = fs.filter(function (t) { return G.standing(t) && G.dist(u, t) <= 5; }).sort(function (a, b) { return a.hp - b.hp; }).slice(0, 3);
       if (ring.length >= 2) {
@@ -3000,7 +3000,7 @@
     var shot = { name: 'Net', atk: N.atk, dice: '0', mod: 0, type: 'net', range: N.range || [5, 15], ranged: true, fx: 'bolt' };
     u.facing = B.faceTo(u, w); u.anim = D.spr && D.spr.anim(u.sheet, 'net') ? 'net' : 'attack'; u.animT = B.t; // (a sheet's own `net` row when it comes: art-wanted 106)
     FX.projectile(u, w, 'bolt'); yield { fx: 1 };
-    var e = RU.edges(u, w, shot), r = RU.d20(e.net, u), tot = r.pick + N.atk + (e.pen || 0), ac = RU.ac(w) + G.los(u, w).cover, hit = r.pick === 20 || (r.pick !== 1 && tot >= ac);
+    var e = RU.edges(u, w, shot), r = RU.d20(e.net, u), tot = r.pick + N.atk + (e.pen || 0), ac = RU.ac(w, u) + G.los(u, w).cover, hit = r.pick === 20 || (r.pick !== 1 && tot >= ac);
     var why = (e.adv.length ? '  {n}adv: ' + e.adv.join(', ') + '{/}' : '') + (e.dis.length ? '  {o}dis: ' + e.dis.join(', ') + '{/}' : '') + (e.pen ? '  {o}' + e.penWhy + ' ' + e.pen + '{/}' : '');
     B.card(['{r}' + Nm(B, u) + '{/} > {y}' + nm(B, w) + '{/}  NET  {g}(Wagon Drill: thrown, 5/15 ft){/}', 'd20 ' + (r.rolls.length > 1 ? RU.fmtRolls(r.rolls) + '>' : '') + r.pick + ' ' + RU.sign(N.atk) + ' = ' + tot + '  vs AC ' + ac + '  ' + (hit ? '{n}HIT{/}: {o}RESTRAINED{/} {g}(free: a DC 10 STR check, an action -- or 5 slashing to the net, AC 10){/}' : '{g}MISS{/}') + why], 360);
     D.sfx(hit ? 'hit' : 'miss');
@@ -3013,7 +3013,7 @@
   F.pNet = function (u, w, ax, ay) { // (ax, ay: thrown from that square -- the net at one prone, from beside it: proneNet, 11-26)
     var N = F.netOf(u); if (!N) return 0;
     var shot = { name: 'Net', atk: N.atk, dice: '0', mod: 0, type: 'net', range: N.range || [5, 15], ranged: true }, e = RU.edges(u, w, shot, ax, ay);
-    var net = e.adv.length && !e.dis.length ? 1 : e.dis.length && !e.adv.length ? -1 : 0, p = Math.max(0.05, Math.min(0.95, (21 - (RU.ac(w) + G.los(u, w, ax, ay).cover - N.atk - (e.pen || 0))) / 20));
+    var net = e.adv.length && !e.dis.length ? 1 : e.dis.length && !e.adv.length ? -1 : 0, p = Math.max(0.05, Math.min(0.95, (21 - (RU.ac(w, u) + G.los(u, w, ax, ay).cover - N.atk - (e.pen || 0))) / 20));
     return net > 0 ? 1 - (1 - p) * (1 - p) : net < 0 ? p * p : p;
   };
   // FREE FROM THE NET (the SRD's "freeing itself or another creature within its reach"): the netted within u's reach, its own side's (BREAK FREE is the netted one's own)
@@ -3227,8 +3227,8 @@
   TX.FIRST.unshift(function* (B, u) {
     var T = u.turn;
     if (mine(u) || !F.followThrough(u) || !F.heavyInHand(u) || !T || T.wideDone || u.conds.wideSwing || !(T.action > 0 || T.attacksLeft > 0)) return;
-    var t = hostileNear(B, u, G.armOf(u)).sort(function (a, b) { return RU.ac(a) - RU.ac(b); })[0]; // (a glaive's 10 ft: G.armOf, 10-30)
-    if (t && RU.ac(t) - (u.weapon.atk || 0) <= 5) { F.wideSwing(B, u); yield 6; } // (a hit on 6 or better: four in five)
+    var t = hostileNear(B, u, G.armOf(u)).sort(function (a, b) { return RU.ac(a, u) - RU.ac(b, u); })[0]; // (a glaive's 10 ft: G.armOf, 10-30)
+    if (t && RU.ac(t, u) - (u.weapon.atk || 0) <= 5) { F.wideSwing(B, u); yield 6; } // (a hit on 6 or better: four in five)
   });
   // ------------------------------------------------------------------ the feat Long Guard (ours, 10-30 -- js/rules.js R.FEATS.longguard; the leveling lane §8 B, the role of the
   // PHB's Polearm Master, leveling-srd-by-class.md 6.3; RULED, Griz: "go with the leans" -- the SRD's reach weapons first, then this as drafted). With a reach weapon in hand:
@@ -3348,7 +3348,7 @@
   F.standIn = function* (B, att, tgt, total, nat) {
     var ws = B.units.filter(function (w) { return w !== tgt && w !== att && w.side === tgt.side && F.hasFeat(w, 'standin') && w.reaction > 0 && G.standing(w) && RU.canAct(w) && !w.conds.prone && !w.conds.restrained && G.dist(w, tgt) <= 5 && !(w.hang && G.hanging(w)) && !tgt.object && !w.riding; });
     for (var i = 0; i < ws.length; i++) {
-      var w = ws[i], ac = RU.ac(w), miss = nat !== 20 && total < ac;
+      var w = ws[i], ac = RU.ac(w, att), miss = nat !== 20 && total < ac; // (att: the one standing in meets the blow with its wall's +2 only from the front -- 12-02)
       if (mine(w)) {
         var go = yield { prompt: { who: w, title: w.name + ': STAND IN?', lines: [Nm(B, att) + '\'s ' + total + ' hits ' + nm(B, tgt) + '.', 'Lean in and take it: against your AC ' + ac + (miss ? ' it misses.' : ' it still hits -- you.') + ' (your reaction)'], opts: [{ label: 'STAND IN', value: 1 }, { label: 'NOT THIS TIME', value: 0 }] } };
         if (!go) continue;

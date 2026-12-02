@@ -2943,7 +2943,7 @@
     // STAND IN (a feat of ours, 10-30 -- js/features.js F.standIn): a friend beside the one hit leans in and takes it, and the blow meets the friend's own AC (no one moves, 10-31)
     if (hit && G.hostile(att, tgt) && D.features && D.features.standIn) {
       var stw = yield* D.features.standIn(this, att, tgt, total, nat);
-      if (stw) { line += '  {c}' + nameOf(stw).toUpperCase() + ' STANDS IN (AC ' + RU.ac(stw) + '){/}'; tgt = stw; ac = RU.ac(stw); hit = nat === 20 || (nat !== 1 && total >= ac); if (!hit) crit = false; }
+      if (stw) { line += '  {c}' + nameOf(stw).toUpperCase() + ' STANDS IN (AC ' + RU.ac(stw, att) + '){/}'; tgt = stw; ac = RU.ac(stw, att); hit = nat === 20 || (nat !== 1 && total >= ac); if (!hit) crit = false; }
     }
     D.sfx(crit ? 'crit' : hit ? 'hit' : 'miss');
     this.card([head, line + '  ' + (crit ? '{y}CRITICAL{/}' : hit ? '{n}HIT{/}' : '{g}MISS{/}') + why], 300, cid);

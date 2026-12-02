@@ -24097,6 +24097,41 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // A SHIELD WALL'S +2 FROM ITS FRONT ONLY, ON EVERY ROLL (mode=acby1202; the fixes seat of 12-02, the grid's rules lane: RU.ac asked with no attacker in the web shot -- js/ai.js
+  // webShot -- and the net, F.throwNet / F.pNet, so the wall's +2 counted from every side there; and Stand In, F.standIn): two fighters' shields set north, joined; a dragger
+  // with its net 10 ft behind them and one 10 ft before, the d20 pinned to hit the bare AC exactly: 1 the AC as each sees it; 2 the net's chance; 3 the net thrown from behind
+  // takes the shield, from the front it does not
+  if (get('mode', '') === 'acby1202') {
+    var repAB = { checks: [], errors: [] }, d0AB = D.d, FAB = D.features, RUAB = D.rules, GAB = D.grid;
+    function okAB(what, v) { repAB.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runAB(g) { var v, k = 0, st; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    try {
+      var mk = function () {
+        var B = D.npcFight('?npc=dragger,dragger&lvl=3&vs=fighter:3,fighter:3', {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); B.dark = false;
+        var ps = B.units.filter(function (w) { return w.side === 'party'; }), fs = B.units.filter(function (w) { return w.side === 'foe'; });
+        ps.forEach(function (u) { u.abil.str = u.src.abil.str = 15; u.src.featIds = ['soldiering']; u.src.equip = Object.assign({}, u.src.equip || {}, { shield: 'shield', weapon: 'longsword' }); u.weapon = D.save.weaponOf(u.src); u.conds = {}; });
+        fs.forEach(function (w) { w.maxhp = w.hp = 999; w.conds = {}; w.netGone = false; });
+        GAB.setup(B.map, []); var spot = null, W = B.map.w || 40, H = B.map.h || 30;
+        for (var y = 0; y <= H - 7 && !spot; y++) for (var x = 0; x <= W - 3 && !spot; x++) { var all = true; for (var yy = y; yy < y + 7 && all; yy++) for (var xx = x; xx < x + 3 && all; xx++) all = GAB.canStand(ps[0], xx, yy) && Math.abs(GAB.gzAt(ps[0], xx, yy) - GAB.gzAt(ps[0], x, y)) < 1; if (all) spot = [x + 1, y + 3]; }
+        var X = spot[0], Y = spot[1]; ps[0].x = X - 1; ps[0].y = Y; ps[1].x = X; ps[1].y = Y; fs[0].x = X; fs[0].y = Y - 2; fs[1].x = X; fs[1].y = Y + 2; B.round = 3; GAB.setup(B.map, B.units);
+        [ps[0], ps[1]].forEach(function (u) { RUAB.startTurn(u); B.active = u; FAB.setShields(B, u, [0, -1]); });
+        return { B: B, m: ps[1], k: ps[0], front: fs[0], back: fs[1] };
+      };
+      var h = mk(), m = h.m, bare = RUAB.ac(m, h.back), full = RUAB.ac(m, h.front);
+      okAB('1 the shields set north, joined ' + FAB.joined(m, h.B) + ': ' + m.name + '\'s AC from the dragger before ' + full + ', from the one behind ' + bare + ', asked with no one ' + RUAB.ac(m) + ' (want before = behind + 2)', FAB.joined(m, h.B) && full === bare + 2);
+      var pF = FAB.pNet(h.front, m), pB = FAB.pNet(h.back, m);
+      okAB('2 the net\'s chance on ' + m.name + ': from before ' + pF.toFixed(2) + ', from behind ' + pB.toFixed(2) + ' (want behind the better: no +2 from behind)', pB > pF + 0.01);
+      var shot = { name: 'Net', atk: 4, dice: '0', mod: 0, type: 'net', range: [5, 15], ranged: true }, eB = RUAB.edges(h.back, m, shot), need = bare - 4 - (eB.pen || 0);
+      D.d = function (n) { return n === 20 ? need : d0AB(n); };
+      RUAB.startTurn(h.back); h.B.active = h.back; runAB(FAB.throwNet(h.B, h.back, m)); var gotB = !!(m.conds.restrained && m.conds.restrained.net);
+      var h2 = mk(), m2 = h2.m; RUAB.startTurn(h2.front); h2.B.active = h2.front; runAB(FAB.throwNet(h2.B, h2.front, m2)); var gotF = !!(m2.conds.restrained && m2.conds.restrained.net);
+      D.d = d0AB;
+      okAB('3 the net thrown, the d20 a ' + need + ' (+4 = ' + (need + 4) + ', the bare AC ' + bare + '): from behind it takes ' + gotB + ', from before ' + gotF + ' (want true, false)', gotB && !gotF);
+    } catch (eAB) { repAB.errors.push(String(eAB && eAB.stack || eAB).slice(0, 900)); D.d = d0AB; }
+    var preAB = document.createElement('pre'); preAB.id = 'out'; preAB.textContent = 'BENCH16 ' + JSON.stringify(repAB);
+    document.body.appendChild(preAB);
+    return;
+  }
   // COMMAND AND A CREATURE WITH NO LANGUAGE (mode=command1202; the fixes seat of 12-02, the grid's rules lane, his 11-26 "should a shambling mound count as a person (re command,
   // et al)"; SRD 5.1 Command: "no effect if the target is undead, if it doesn't understand your language"): 1 the blocks' Languages lines read (deep16/data/languages.js); 2 a
   // cleric's Command, every save failed, at a shambling mound (INT 5, no language) and a wyvern (INT 5, none): no effect, said why; at a gnoll and a bugbear: obeyed; at a
