@@ -171,6 +171,17 @@ def patchlog_long():
     return out
 
 
+def swallowed():
+    """The `//` that may swallow code (dev/swallow-probe.py) -- a WARNING, never RED yet (2026-12-02, the gate-health seat; laned 11-27,
+    Griz: "Yes, lane them" -- the lane's plan: a WARN until its false alarms are zero, then RED). About three seconds."""
+    try:
+        p = subprocess.run([sys.executable, 'dev/swallow-probe.py'], cwd=ROOT, capture_output=True, timeout=120)
+    except Exception as e:
+        return ['the probe did not run: %s' % e]
+    txt = p.stdout.decode('utf-8', 'replace') + p.stderr.decode('utf-8', 'replace')
+    return [l[5:] for l in txt.splitlines() if l.startswith('warn ')] or ([] if p.returncode == 0 else ['exit %d: %s' % (p.returncode, txt.strip()[-200:])])
+
+
 def say(s):
     print(s.encode(sys.stdout.encoding or 'utf-8', 'replace').decode(sys.stdout.encoding or 'utf-8'))  # (a PATCHLOG line's · or Ó never stops the gate on a cp1252 pipe)
 
@@ -210,6 +221,11 @@ def main(argv):
     if long_lines:
         say('WARN  PATCHLOG.md: %d new line%s past %d characters -- a line is a line (the hash, one sentence of what, his words); trim the what, never his words' % (len(long_lines), '' if len(long_lines) == 1 else 's', PATCHLOG_LINE_MAX))
         for line in long_lines:
+            say('  ' + line)
+    sw = swallowed()
+    if sw:
+        say('WARN  dev/swallow-probe.py: %d `//` after code on a line whose comment reads as code -- move the code before the `//`' % len(sw))
+        for line in sw:
             say('  ' + line)
     took.sort(reverse=True)
     print('slowest: ' + ', '.join('%s %.0f s (from %.0f)' % (n, s, a) for s, n, a in took[:10]))
