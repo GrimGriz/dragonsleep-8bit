@@ -14906,6 +14906,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
               L.forEach(function (x) { x.reads.forEach(function (r) { seen.push('READ ' + x.key + ': ' + r); }); });
               var at = -1, k = -1; L.forEach(function (x, i) { if (at < 0) { var j = x.marks.map(function (m) { return !!(m && m.shade); }).indexOf(true); if (j >= 0) { at = i; k = j; } } });
               if (at < 0 && plain) L.forEach(function (x, i) { if (at < 0) { var j = x.ids.indexOf(plain); if (j >= 0) { at = i; k = j; } } });
+              if (at < 0 && !plain) L.forEach(function (x, i) { if (at < 0) { var j = x.ids.indexOf('what'); if (j >= 0) { at = i; k = j; } } }); // (a made thing's pieces wait for "What drove you out?" since 12-01: asked first where nothing is shaded yet)
               if (at < 0) { at = 0; k = L[0].ids.length - 1; }
               L.forEach(function (x, i) { sc.flipTo(i); }); sc.flipTo(at); // (every hero looked at: the read's follow-up stands)
               seen.push('> ' + L[at].key + ': ' + L[at].opts[k]);

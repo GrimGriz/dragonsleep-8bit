@@ -22,7 +22,7 @@
   var D = window.D16, W = D.world, HG = D.hunger, SV = D.survivors = {};
   SV.DC = { Insight: 12, Medicine: 12, Survival: 12, Arcana: 13, Perception: 12, History: 13, read: 13 }; // (the seat's numbers, the supper's band of them: a level-3 party's best makes them more often than not; Perception and History the Snoot's, 11-15)
   SV.AB = { Insight: 'wis', Medicine: 'wis', Survival: 'wis', Arcana: 'int', Perception: 'wis', History: 'int' };
-  SV.TURNS = 4; SV.CAP = 5; SV.WALK = 'WALK ON';
+  SV.TURNS = 5; SV.CAP = 5; SV.WALK = 'WALK ON'; // (TURNS 5 since 12-01, 4 till then: a made thing's four pieces now wait for "What drove you out?", so the first opening is that one and four are left for them)
   SV.MADE = { glowseep: ['wisp', 'stirge'], doors: ['wolf', 'worg'] }; // (js/world.js W.MADE: the two of each ground's table he makes over; the gnoll hills' hyenas send nobody)
 
   // ---------------------------------------------------------------- the band, by its kind: who speaks, who was stood over, how they are seen on the road
@@ -204,7 +204,12 @@
     var optsOf = function (e) {
       var out = [], shaded = 0, add = function (id, label, sk) { if (out.length >= SV.CAP) return; if (sk) { if (shaded) return; shaded++; } out.push({ id: id, label: label, shade: !!sk, tag: sk || null }); };
       if (RD && T.read === e.key && (T.turn === 1 || T.readSeen) && !T.asked[RD.opens.id]) add(RD.opens.id, typeof RD.opens.say === 'function' ? RD.opens.say(b) : RD.opens.say); // (what the read opens, at the head of the reader's list)
-      pieces.forEach(function (p) { if (T.asked[p.id] || owner[p.id] !== e.key) return; add(p.id, typeof p.ask === 'function' ? p.ask(b) : p.ask, p.skill); });
+      // (A MADE THING'S PIECES WAIT FOR WHAT IT WAS -- 2026-12-01, Griz, of the drovers on his Lymen playthrough: "there's this weird conversational thing that happens -
+      // like stuff barley can and aurdin can say seem to follow up coherently only vivian says her thing first (stirge, two drovers one with weak arms)". The opener says
+      // only "It came ...": "Let me look at him", "Has he ever had a knack ...", "Why him?" and "When it left you ..." all lean on the answer to "What drove you out?" --
+      // the creature, and whom it stood over. Till that is asked they are held; the Snoot's burnt-out name their gnolls in the opener and keep theirs from the first)
+      var held = b.fam === 'made' && !T.asked.what;
+      pieces.forEach(function (p) { if (held || T.asked[p.id] || owner[p.id] !== e.key) return; add(p.id, typeof p.ask === 'function' ? p.ask(b) : p.ask, p.skill); });
       if (!T.asked.what && b.fam) add('what', SV.ASKS.what.say);
       if (!T.asked.bound) add('bound', SV.ASKS.bound.say);
       return out.concat([{ id: 'walk', label: SV.WALK, shade: false, tag: null }]);
