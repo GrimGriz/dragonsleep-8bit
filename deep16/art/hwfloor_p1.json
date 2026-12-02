@@ -1,0 +1,1523 @@
+{
+ "_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02): 116 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet).",
+ "image": "art/hwfloor_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "road_x1": "0,0,64,32,32,0",
+  "road_x2": "65,0,64,32,32,0",
+  "road_x3": "130,0,64,32,32,0",
+  "road_x4": "195,0,64,32,32,0",
+  "road_y1": "260,0,64,32,32,0",
+  "road_y2": "325,0,64,32,32,0",
+  "road_y3": "390,0,64,32,32,0",
+  "road_y4": "455,0,64,32,32,0",
+  "edge_ur1": "520,0,64,32,32,0",
+  "edge_ur2": "585,0,64,32,32,0",
+  "edge_ur3": "650,0,64,32,32,0",
+  "edge_ur4": "715,0,64,32,32,0",
+  "edge_lr1": "780,0,64,32,32,0",
+  "edge_lr2": "845,0,64,32,32,0",
+  "edge_lr3": "910,0,64,32,32,0",
+  "edge_lr4": "0,33,64,32,32,0",
+  "edge_ll1": "65,33,64,32,32,0",
+  "edge_ll2": "130,33,64,32,32,0",
+  "edge_ll3": "195,33,64,32,32,0",
+  "edge_ll4": "260,33,64,32,32,0",
+  "edge_ul1": "325,33,64,32,32,0",
+  "edge_ul2": "390,33,64,32,32,0",
+  "edge_ul3": "455,33,64,32,32,0",
+  "edge_ul4": "520,33,64,32,32,0",
+  "out_t1": "585,33,64,32,32,0",
+  "out_t2": "650,33,64,32,32,0",
+  "out_t3": "715,33,64,32,32,0",
+  "out_t4": "780,33,64,32,32,0",
+  "out_r1": "845,33,64,32,32,0",
+  "out_r2": "910,33,64,32,32,0",
+  "out_r3": "0,66,64,32,32,0",
+  "out_r4": "65,66,64,32,32,0",
+  "out_b1": "130,66,64,32,32,0",
+  "out_b2": "195,66,64,32,32,0",
+  "out_b3": "260,66,64,32,32,0",
+  "out_b4": "325,66,64,32,32,0",
+  "out_l1": "390,66,64,32,32,0",
+  "out_l2": "455,66,64,32,32,0",
+  "out_l3": "520,66,64,32,32,0",
+  "out_l4": "585,66,64,32,32,0",
+  "in_t1": "650,66,64,32,32,0",
+  "in_t2": "715,66,64,32,32,0",
+  "in_t3": "780,66,64,32,32,0",
+  "in_t4": "845,66,64,32,32,0",
+  "in_r1": "910,66,64,32,32,0",
+  "in_r2": "0,99,64,32,32,0",
+  "in_r3": "65,99,64,32,32,0",
+  "in_r4": "130,99,64,32,32,0",
+  "in_b1": "195,99,64,32,32,0",
+  "in_b2": "260,99,64,32,32,0",
+  "in_b3": "325,99,64,32,32,0",
+  "in_b4": "390,99,64,32,32,0",
+  "in_l1": "455,99,64,32,32,0",
+  "in_l2": "520,99,64,32,32,0",
+  "in_l3": "585,99,64,32,32,0",
+  "in_l4": "650,99,64,32,32,0",
+  "raw1": "715,99,64,32,32,0",
+  "raw2": "780,99,64,32,32,0",
+  "raw3": "845,99,64,32,32,0",
+  "raw4": "910,99,64,32,32,0",
+  "block_x1": "0,132,64,32,32,0",
+  "block_x2": "65,132,64,32,32,0",
+  "block_x3": "130,132,64,32,32,0",
+  "block_x4": "195,132,64,32,32,0",
+  "block_y1": "260,132,64,32,32,0",
+  "block_y2": "325,132,64,32,32,0",
+  "block_y3": "390,132,64,32,32,0",
+  "block_y4": "455,132,64,32,32,0",
+  "drop_ur1": "520,132,64,32,32,0",
+  "drop_ur2": "585,132,64,32,32,0",
+  "drop_ur3": "650,132,64,32,32,0",
+  "drop_ur4": "715,132,64,32,32,0",
+  "drop_lr1": "780,132,64,32,32,0",
+  "drop_lr2": "845,132,64,32,32,0",
+  "drop_lr3": "910,132,64,32,32,0",
+  "drop_lr4": "0,165,64,32,32,0",
+  "drop_ll1": "65,165,64,32,32,0",
+  "drop_ll2": "130,165,64,32,32,0",
+  "drop_ll3": "195,165,64,32,32,0",
+  "drop_ll4": "260,165,64,32,32,0",
+  "drop_ul1": "325,165,64,32,32,0",
+  "drop_ul2": "390,165,64,32,32,0",
+  "drop_ul3": "455,165,64,32,32,0",
+  "drop_ul4": "520,165,64,32,32,0",
+  "cor_t1": "585,165,64,32,32,0",
+  "cor_t2": "650,165,64,32,32,0",
+  "cor_t3": "715,165,64,32,32,0",
+  "cor_t4": "780,165,64,32,32,0",
+  "cor_r1": "845,165,64,32,32,0",
+  "cor_r2": "910,165,64,32,32,0",
+  "cor_r3": "0,198,64,32,32,0",
+  "cor_r4": "65,198,64,32,32,0",
+  "cor_b1": "130,198,64,32,32,0",
+  "cor_b2": "195,198,64,32,32,0",
+  "cor_b3": "260,198,64,32,32,0",
+  "cor_b4": "325,198,64,32,32,0",
+  "cor_l1": "390,198,64,32,32,0",
+  "cor_l2": "455,198,64,32,32,0",
+  "cor_l3": "520,198,64,32,32,0",
+  "cor_l4": "585,198,64,32,32,0",
+  "water1": "650,198,64,32,32,0",
+  "water2": "715,198,64,32,32,0",
+  "water3": "780,198,64,32,32,0",
+  "water4": "845,198,64,32,32,0",
+  "pave_x1": "910,198,64,32,32,0",
+  "pave_x2": "0,231,64,32,32,0",
+  "pave_x3": "65,231,64,32,32,0",
+  "pave_x4": "130,231,64,32,32,0",
+  "pave_y1": "195,231,64,32,32,0",
+  "pave_y2": "260,231,64,32,32,0",
+  "pave_y3": "325,231,64,32,32,0",
+  "pave_y4": "390,231,64,32,32,0",
+  "join1": "455,231,64,32,32,0",
+  "join2": "520,231,64,32,32,0",
+  "join3": "585,231,64,32,32,0",
+  "join4": "650,231,64,32,32,0"
+ },
+ "cells": {
+  "road_x1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-X1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "road_x2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-X2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "road_x3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-X3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "road_x4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-X4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "road_y1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-Y1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "road_y2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-Y2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "road_y3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-Y3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "road_y4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "ROAD-Y4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road, X toward lower-right / Y toward lower-left",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_ur1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_ur2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_ur3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_ur4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_lr1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_lr2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_lr3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_lr4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_ll1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_ll2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_ll3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_ll4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-LL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "edge_ul1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "edge_ul2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "edge_ul3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "edge_ul4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "EDGE-UL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern on the named screen side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "out_t1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "out_t2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "out_t3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "out_t4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "out_r1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "out_r2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "out_r3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "out_r4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "out_b1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "out_b2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "out_b3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "out_b4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "out_l1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "out_l2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "out_l3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "out_l4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "OUT-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "in_t1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "in_t2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "in_t3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "in_t4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "in_r1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "in_r2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "in_r3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "in_r4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "in_b1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "in_b2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "in_b3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "in_b4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "in_l1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "in_l2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "in_l3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "in_l4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "IN-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "raw1": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "RAW1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "raw2": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "RAW2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "raw3": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "RAW3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "raw4": {
+   "page": "PAGE-1-CARVED-ROAD",
+   "id": "RAW4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "raw cavern",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "block_x1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-X1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "block_x2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-X2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "block_x3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-X3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "block_x4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-X4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "block_y1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-Y1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "block_y2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-Y2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "block_y3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-Y3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "block_y4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "BLOCK-Y4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "causeway block",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "drop_ur1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "drop_ur2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "drop_ur3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "drop_ur4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "drop_lr1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "drop_lr2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "drop_lr3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "drop_lr4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "drop_ll1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "drop_ll2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "drop_ll3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "drop_ll4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-LL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "drop_ul1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "drop_ul2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "drop_ul3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "drop_ul4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "DROP-UL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cor_t1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cor_t2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cor_t3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cor_t4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cor_r1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cor_r2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cor_r3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cor_r4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cor_b1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cor_b2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cor_b3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cor_b4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "cor_l1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "cor_l2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "cor_l3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "cor_l4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "COR-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "water exposed on the two sides meeting at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "water1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "WATER1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "black water",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "water2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "WATER2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "black water",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "water3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "WATER3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "black water",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "water4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "WATER4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "black water",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_x1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-X1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_x2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-X2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_x3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-X3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_x4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-X4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_y1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-Y1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_y2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-Y2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_y3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-Y3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_y4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "PAVE-Y4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "join1": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "JOIN1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative X) to paved (positive X)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "join2": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "JOIN2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative X) to paved (positive X)",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "join3": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "JOIN3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative X) to paved (positive X)",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "join4": {
+   "page": "PAGE-2-BLACK-WATER-AND-MADE-ROAD",
+   "id": "JOIN4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "carved (negative X) to paved (positive X)",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  }
+ },
+ "source": "generated by the art desk (2026-12-02, HIGHWAY-108-FLOOR-CUTTER-HANDOFF: deep16/_src/highway-108), cut by tools/highway-sheet.py"
+}
