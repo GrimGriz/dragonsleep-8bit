@@ -21553,6 +21553,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function placeGb(B, at) { Object.keys(at).forEach(function (id) { var u = byIdGb(B, id); if (u) { u.x = at[id][0]; u.y = at[id][1]; } }); GGb.setup(GGb.map, B.units.filter(function (w) { return !w.dead; })); B.cache = null; }
     function aiTurnGb(B, u) { RUGb.startTurn(u); B.active = u; runGb(FGb.aiWall(B, u)); }
     try {
+      // (12-02: these four stage the TWO WALLS weighing of 11-25 alone -- F.ownWall, a shield choosing between the standing wall's end and a wall of its own. The calls and
+      // weights of 12-02 that form a line another way -- the readied FORM UP, FORM UP, the corner, the split, the turn, set deep -- are set aside for them and put back after)
+      var kGb12 = Object.assign({}, D.features.WALL_AI); Object.assign(D.features.WALL_AI, { ready: false, formup: false, corner: false, split: false, turn: false, deep: false });
       // 1. TWO WALLS, the ground placed: the snootwagon's squads where its def stands them (the Blade's b1 b2 at 5,5 6,5; the Ledger's l1 l2 at 13,5 14,5 and the Ledger at 15,5),
       //    the west pair set facing south first; then the east squad's turn
       var party1 = function (B) { return B.units.filter(function (w) { return w.side === 'party'; }); };
@@ -21579,6 +21582,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var A5 = runA(0.5), A1 = runA(0.1);
       okGb('1d one front, the roll 0.5: walls ' + A5.walls.join(' ') + ', l1 at ' + A5.l1.x + ',' + A5.l1.y + ' (want no second wall: it walks to the west wall\'s end); the roll 0.1: walls ' + A1.walls.join(' ') + ' (want a second, 3S)',
         A5.walls.indexOf('3S') < 0 && A5.walls.indexOf('3E') < 0 && A1.walls.indexOf('3S') >= 0);
+      Object.assign(D.features.WALL_AI, kGb12);
       // (e) no choice where none is: one beside the wall joins (b2 when b1 is set); a far one with no mate of its own beside it has none to wall with
       var B1e = mkStoryGb('snootwagon', 3); setWest(B1e); delete byIdGb(B1e, 'b2').conds.wall;
       var nearE = FGb.ownWall(B1e, byIdGb(B1e, 'b2'), [byIdGb(B1e, 'b1')]);

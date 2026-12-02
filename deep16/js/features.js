@@ -2842,12 +2842,13 @@
       if (!planFace && !F.pikeLineCan(B, u)) return;
       u.turn.bonus = 0; u.conds.pikes = { x: u.x, y: u.y, face: planFace ? planFace.slice() : pikeLineFace(B, u), line: true };
       u.turn.pikeMove = u.turn.move; u.turn.move = 0; u.turn.rankHeld = true; D.sfx('confirm'); F.faceFront(B, u);
-      var nL = F.pikeLineMates(B, u).length, armL = F.pikeArm(u);
+      var nL = F.pikeLineMates(B, u).length, armL = F.pikeArm(u); if (!u.conds.pikes) return; // (F.pikeSet takes off a pike that cannot stand set -- in a Web, flat, out of the fight: nothing set, nothing said, as F.setShields; found 12-02 by the seat gate's fare1125, the AI's pike on the plan's row caught in a Web and the turn thrown reading its front)
       B.card(['{y}' + u.name + '{/} sets ' + (armL && armL.name ? 'the ' + armL.name.toLowerCase() : 'pikes') + ' in a pike line, facing ' + (FACE_WORD[u.conds.pikes.face.join(',')] || '') + (nL ? ', joined to ' + nL + ' beside' : ', alone') + '  {g}(the bonus action; ' + (nL ? 'KEEP BACK ahead of the line, set against the charge, THE THRUST' : 'nothing till a trained pike sets beside it') + '; its square held till it leaves){/}'], 220);
       return;
     }
     u.turn.bonus = 0; u.conds.pikes = { x: u.x, y: u.y, face: s.conds.wall.face.slice() };
     u.turn.pikeMove = u.turn.move; u.turn.move = 0; u.turn.rankHeld = true; D.sfx('confirm'); F.faceFront(B, u); // (it turns to the front it takes: F.frontOf, 11-25)
+    F.pikeSet(u, B); if (!u.conds.pikes) return; // (the same: one that cannot stand set is not)
     var j = F.joined(s, B), arm = F.pikeArm(u);
     B.card(['{y}' + u.name + '{/} sets ' + (arm && arm.name ? 'the ' + arm.name.toLowerCase() : 'pikes') + ' behind ' + s.name + ', facing ' + (FACE_WORD[u.conds.pikes.face.join(',')] || '') + '  {g}(the bonus action; ' + (j ? 'KEEP BACK on the square ahead of the shield, set against the charge, the brace on the push' : 'nothing till ' + s.name + ' is joined in a wall') + '; its square held till it leaves){/}'], 220);
   };
