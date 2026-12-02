@@ -4,6 +4,11 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `dadb923e` · the second game's house · The gate warns on a `//` that swallows code: `dev/swallow-probe.py` over `deep16/js`, `js` and `dev`, a WARN in every tier; by the gate-health seat · *"Yes, lane them"*
+- 2026-12-02 · `c88067f8` · the second game's house · FIXED, six lines a `//` had swallowed, each moved before its comment: Enlarge's AI pick, the grapple's idle, the replay's defaults, three bench setups; found by the new check
+- 2026-12-02 · `c01f26af` · the second game's house · The pages probe checks every script stamp against its file's bytes, by the build's own hash
+- 2026-12-02 · `413f2d80` · eyes on the screen · The show's director: one stream of dice a creature, a beat a row, so no beat hangs on an earlier creature's rolls; seeds 1 to 30 GREEN (4 and 5 came up short before) · *"good on the leans, build module"*
+- 2026-12-02 · `ffd45738` · the second game's house · Eight probes remove their headless profile once read
 - 2026-12-02 · `30954047` · the first game · THE MOUSE IN THE FIRST GAME: every menu and its tabs, the title, shops, dialog, the 8-bit battle's commands and targets, and the map (a square clicked is walked to; a person, chest, sign or door used from beside it; a right click opens the menu); keys and pad unchanged; by the mouse-and-maps seat · *"I need the mouse to work on the 8-bit game"*
 - 2026-12-02 · ruled · the difficulty · The second bulette at the Breach and the third xorn at the Seam are STRUCK, not to be built: the 10-29 lean to harden those two fights was benched on a game that has since changed; the made road stays solid stone · *"second bulette and third xorn are difficulty nonsense based on a game that changed underneath it, no? Make the changes so it stops coming up."*
 - 2026-12-02 · `1aea24ff` · the art · The generic dwarf as lamp-keeper, station cook and Third Lamp survivor: three `pt_dwarf` rows and three town sheets in eight facings (art-wanted 109 paste 1), stock, in no scene yet; by the Fresh cutter of 12-02 · *"there's stuff in Fresh but save that for the next lanes desk"*
