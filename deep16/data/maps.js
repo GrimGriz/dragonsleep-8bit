@@ -895,6 +895,7 @@ window.D16.MAPS.breach = {
 // The deep galleries (the 8-bit game's `deep`, galleries g4, the tail bounty): dark pools, and something up in the dark.
 window.D16.MAPS.deep = {
   name: 'The Deep Gallery',
+  sky: 25, // the deep gallery's ceiling, 25 ft over its floor: the cloaker's air, above the roost's 20 (2026-12-02, the mouse-and-maps seat; the fliers' ceilings, Griz 10-08: "1 yes" -- the height the seat's call: no page names it)
   sub: 'the galleries, below the roost',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -1018,6 +1019,7 @@ window.D16.MAPS.cutwalls = {
 // Leg two's fork (the 8-bit game's S.roper): a cavern of stalagmites, and one of them is not.
 window.D16.MAPS.roperfork = {
   name: 'The Fork',
+  sky: 20, // the fork's ceiling, 20 ft over its floor: where the darkmantles hang (2026-12-02, the mouse-and-maps seat; Griz 10-08: "1 yes" -- the height the seat's call: no page names it)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg two',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
