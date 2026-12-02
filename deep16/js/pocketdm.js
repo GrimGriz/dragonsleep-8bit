@@ -130,8 +130,10 @@
   // a receipt let go goes back to its shop for what was paid (the seat's call: the purse is a limit on how many at once, not a tax)
   PD.dismiss = function (st, id) {
     var cp = PD.camp(st), r = cp.bought.filter(function (x) { return x.id === id; })[0]; if (!r) return null;
-    cp.bought = cp.bought.filter(function (x) { return x !== r; }); cp.purse += r.paid || PD.price(r.kind); return r;
+    cp.bought = cp.bought.filter(function (x) { return x !== r; }); cp.purse += PD.paidOf(r); return r;
   };
+  // what a receipt goes back for: what was paid -- nothing, for one the roll gave free (js/runes.js RN.toStable, 12-02); its shop price where an old save kept no figure
+  PD.paidOf = function (r) { return typeof r.paid === 'number' ? r.paid : PD.price(r.kind); };
   // BIND AS UNIT: the receipts picked become one unit (in the order bought); UNBIND gives them back as receipts
   PD.bind = function (st, ids) {
     var cp = PD.camp(st), pick = cp.bought.filter(function (x) { return ids.indexOf(x.id) >= 0; });

@@ -54,18 +54,76 @@
   RN.list = function (slot) { if (!slot) return []; if (!Array.isArray(slot.runes)) slot.runes = []; return slot.runes; };
   RN.laid = function (slot) { return !!(slot && Array.isArray(slot.runes) && slot.runes.length); };
   // A LAID FIGHT IS ITS RUNES (his 7, 11-07): the foes exactly the runes' units, in the order laid; the DM's units among them; the CR their sum
+  // THE ROLL LAID (12-02, the rework's piece A; Griz, 11-27: "Having unbound all of my units, I'm wondering if I should be able to place the units rolled with R via W, where I
+  // guess a roll would be 'temp bound' as a unit for the DM to place", and on the desk's six points "all this is good regardless of the rest decided tonight"): a rune laid from
+  // THE ROLL (RN.rollGroups) holds creatures the fight already has, so the fight keeps the rest of its roll -- THE LOOSE, the foes no rune names, which seat themselves north as
+  // before (js/battle.js seatRunes leaves them where seatBand put them). The fight's foes are its runes' creatures and then the loose. A unit of the DM's own laid as the FIRST
+  // rune still makes the fight exactly its runes (his 7 of 11-07, RN.tickStomp); laid beside others it joins them. Nothing new is stored: the loose are the foes less the runes'
+  RN.loose = function (slot) {
+    var pool = (slot && Array.isArray(slot.foes) ? slot.foes : []).slice();
+    if (!RN.laid(slot)) return pool;
+    slot.runes.forEach(function (r) { (r && Array.isArray(r.foes) ? r.foes : []).forEach(function (k) { var j = pool.indexOf(k); if (j >= 0) pool.splice(j, 1); }); });
+    return pool;
+  };
   RN.sync = function (slot) {
     var rs = RN.list(slot); if (!rs.length) return slot;
-    var foes = [], units = [], mine = 0;
+    var loose = RN.loose(slot), foes = [], units = [], mine = 0;
     rs.forEach(function (r) { foes = foes.concat(r.foes); if (r.unit != null) { units.push(r.unit); mine += r.foes.length; } });
-    slot.foes = foes; slot.units = units; slot.mine = mine; slot.cr8 = PK.sum8(foes);
+    if (loose.length) (slot.units || []).forEach(function (id) { if (units.indexOf(id) < 0) units.push(id); }); // (the fill's own units may stand among the loose)
+    slot.foes = foes.concat(loose); slot.units = units; slot.mine = mine; slot.cr8 = PK.sum8(slot.foes);
     return slot;
   };
-  // runes left behind: a slot's runes whose creatures, joined, are no longer exactly its foes (an older page's R rolled the fight again under them) -- js/pocketdm.js PD.camp drops them
+  // runes left behind: a slot's runes that name a creature its foes no longer hold (an older page's R rolled the fight again under them) -- js/pocketdm.js PD.camp drops them.
+  // Since 12-02 the runes may be PART of the fight (the roll laid), so the test is "every rune's creatures are among the foes", not "the runes are the foes"
   RN.stale = function (slot) {
     if (!RN.laid(slot) || !Array.isArray(slot.foes)) return false;
-    var ks = []; slot.runes.forEach(function (r) { ks = ks.concat(r && Array.isArray(r.foes) ? r.foes : []); });
-    return RN.sig(ks) !== RN.sig(slot.foes);
+    var pool = slot.foes.slice();
+    return !slot.runes.every(function (r) { return !!r && Array.isArray(r.foes) && r.foes.every(function (k) { var j = pool.indexOf(k); if (j < 0) return false; pool.splice(j, 1); return true; }); });
+  };
+  // THE ROLL's rows: the loose by kind, a kind a rune ("three wolves, and the bandit"), so each takes its own posture; more than RN.ROLL_MAX of one kind come as two rows (the
+  // formation's box holds no more -- the seat's call). Bound to this fight alone: no unit, no cost, on no other fight
+  RN.ROLL_MAX = 8;
+  RN.rollGroups = function (slot) {
+    var n = {}, order = [], out = [];
+    RN.loose(slot).forEach(function (k) { if (!PK.foe(k)) return; if (!n[k]) { n[k] = 0; order.push(k); } n[k]++; });
+    order.forEach(function (k) {
+      for (var left = n[k], part = 0; left > 0; part++) {
+        var take = Math.min(left, RN.ROLL_MAX), ks = []; for (var i = 0; i < take; i++) ks.push(k);
+        out.push({ sig: 'roll:' + k + ':' + part, kinds: ks, cr8: PK.sum8(ks), name: RN.name(ks), type: RN.typeOf(ks), units: [], free: [null], roll: true });
+        left -= take;
+      }
+    });
+    return out;
+  };
+  // ADD THIS UNIT TO YOUR STABLE (his 4 of 11-28, "if the DM places the roll as a rune 'add this unit to your stable' when he finishes rune placement"; then "can we 'first one's
+  // free' that and 'played modules earn silver' if they don't have enough silver after?", "yes, rule it"): a roll's rune becomes a unit of the campaign, bound, and stays laid here
+  // as that unit. Free the first time in a campaign (cp.stabled), then its members' shop price; a short purse refuses it with the line on how a played fight pays
+  RN.stableCost = function (st, r) { return PD.camp(st).stabled ? RN.price(r.foes) : 0; };
+  RN.stableWhy = function (st, r) { var cp = PD.camp(st), cost = RN.stableCost(st, r); return cp.purse < cost ? 'the purse holds ' + PD.fmt(cp.purse) + ', this unit is ' + PD.fmt(cost) + ': a fight of yours played here pays twice its CR in silver' : null; };
+  RN.toStable = function (st, slot, r) {
+    var cp = PD.camp(st); if (!r || r.unit != null || !r.roll) return { ok: false, why: 'not a rune of the roll' };
+    var why = RN.stableWhy(st, r); if (why) return { ok: false, why: why };
+    var cost = RN.stableCost(st, r), free = !cp.stabled;
+    cp.purse -= cost; cp.stabled = true;
+    var u = { id: cp.next++, members: r.foes.map(function (k) { return { kind: k, paid: free ? 0 : PD.price(k) }; }), at: Date.now() };
+    cp.units.push(u); r.unit = u.id; delete r.roll;
+    RN.keepForm(st, r); RN.sync(slot);
+    return { ok: true, unit: u, cost: cost, free: free };
+  };
+  // A UNIT KEEPS ITS LAST FORMATION (his 11-28, "what about setting default formation when binding - are we saving it the first time he places it as a rune?"; RULED on "leans
+  // 1-3"): each member's square as [ahead, right] off the rune, in the rune's own facing, kept on the unit (u.form) whenever the DM lays or sets it; the unit's next rune starts
+  // from it, turned to that floor's way in (RN.aimAt). A unit never laid has none, and stands as RN.formation's default
+  RN.keepForm = function (st, r) {
+    if (!r || r.unit == null || !Array.isArray(r.sq) || !r.at) return null;
+    var u = PD.camp(st).units.filter(function (x) { return x.id === r.unit; })[0]; if (!u) return null;
+    var A = axes(r.fw || [0, 1]);
+    u.form = r.sq.map(function (p) { if (!p) return null; var dx = p[0] - r.at[0], dy = p[1] - r.at[1]; return [dx * A.f[0] + dy * A.f[1], dx * A.r[0] + dy * A.r[1]]; });
+    return u.form;
+  };
+  RN.formWant = function (u, at, fw) {
+    if (!u || !Array.isArray(u.form)) return null;
+    var A = axes(fw);
+    return u.form.map(function (o) { return Array.isArray(o) && o.length === 2 ? [at[0] + o[0] * A.f[0] + o[1] * A.r[0], at[1] + o[0] * A.f[1] + o[1] * A.r[1]] : null; });
   };
   // the type a rune shows: its highest-CR member's (the lean, 11-07: "A unit of mixed types shows its highest-CR member's type")
   RN.typeOf = function (kinds) {
@@ -90,9 +148,15 @@
   };
   RN.band = function (cr8) { return cr8 < 8 ? 0 : Math.floor(cr8 / 8); }; // (under CR 1 together, then a whole CR a band: as spell levels go a level a tab)
   RN.bandWord = function (lo, hi) { var w = function (b) { return b ? String(b) : '<1'; }; return 'CR ' + w(lo) + (hi !== lo ? '-' + w(hi) : ''); };
-  RN.tabs = function (groups) {
+  // the pick's tabs: THE ROLL first where the fight has creatures no rune names (12-02), then the CR bands of the DM's own units
+  RN.pickTabs = function (st, slot) {
+    var rg = RN.rollGroups(slot), tabs = RN.tabs(RN.groups(st, slot), rg.length ? RN.MAX_TABS - 2 : RN.MAX_TABS);
+    if (rg.length) tabs.unshift({ roll: true, label: 'THE ROLL', groups: rg });
+    return tabs;
+  };
+  RN.tabs = function (groups, max) {
     var seen = {}; groups.forEach(function (g) { seen[RN.band(g.cr8)] = 1; });
-    var keys = Object.keys(seen).map(Number).sort(function (a, b) { return a - b; }), per = Math.max(1, Math.ceil(keys.length / RN.MAX_TABS)), tabs = []; // (more bands than eight: runs of them share a tab)
+    var keys = Object.keys(seen).map(Number).sort(function (a, b) { return a - b; }), per = Math.max(1, Math.ceil(keys.length / (max || RN.MAX_TABS))), tabs = []; // (more bands than eight: runs of them share a tab)
     for (var i = 0; i < keys.length; i += per) {
       var ks = keys.slice(i, i + per);
       tabs.push({ lo: ks[0], hi: ks[ks.length - 1], label: RN.bandWord(ks[0], ks[ks.length - 1]), groups: groups.filter(function (g) { return ks.indexOf(RN.band(g.cr8)) >= 0; }) });
@@ -388,6 +452,14 @@
     if (L.mode === 'card') {
       if (I.pressed('ring') || (m.click && RN.onMage(B))) { RN.closeCard(B); return RN.openWheel(B); }
       if (b || m.rclick) { RN.closeCard(B); return; }
+      // (the keys' way to ADD THIS UNIT TO YOUR STABLE, 12-02: E twice on a roll's card -- the first says what it will do and cost, so the E that ended the formation
+      // cannot spend silver by a habit; the card's other buttons are the pointer's, as before)
+      if (a && L.card && L.card.roll && L.card.unit == null) {
+        if (L.armT != null && B.t - L.armT < 360 && L.armFor === L.card) { L.armT = null; RN.stable(B, L.card); return; }
+        var cst = RN.stableCost(L.pk.st, L.card), whyS = RN.stableWhy(L.pk.st, L.card);
+        if (whyS) { D.sfx('error'); L.msg = { text: whyS, t: 300 }; return; }
+        L.armT = B.t; L.armFor = L.card; D.sfx('cursor'); L.msg = { text: 'E AGAIN: ADD THIS UNIT TO YOUR STABLE -- ' + (cst ? PD.fmt(cst) : 'free, the first'), t: 360 }; return;
+      }
       if (m.click && L.floorHover) { var hc = RN.runeAt(B, L.floorHover.x, L.floorHover.y); if (hc && hc !== 'entry') return RN.openCard(B, hc); if (hc === 'entry') return RN.openEntry(B); }
       return;
     }
@@ -415,7 +487,7 @@
     return RN.WHEEL.map(function (w) {
       var e = Object.assign({ ok: true }, w);
       if (w.id === 'follow') { e.label = L.follow ? 'FOLLOW THE POINTER: ON' : 'FOLLOW THE POINTER: OFF'; e.note = L.follow ? 'he flies after the pointer -- take it, and he stays where he is' : 'he stays; a click on the floor sends him -- take it, and he follows again'; }
-      if (w.id === 'runes' && !RN.groups(L.pk.st, L.slot).length) { e.ok = false; e.why = 'no units bound yet: THE CAMPAIGN\'s shops, then BIND'; }
+      if (w.id === 'runes') { e.note = 'this fight\'s roll, or a unit of yours by its CR band -- then its square, the stomp, the formation'; if (!RN.pickTabs(L.pk.st, L.slot).length) { e.ok = false; e.why = 'nothing rolled here and no units bound: ROLL the fight on BUILD, or THE CAMPAIGN\'s shops'; } }
       return e;
     });
   };
@@ -480,14 +552,15 @@
 
   // ------------------------------------------------------------------ LAY THE RUNE: the pick (tabs by CR band, then the unit), as MAGIC's
   RN.openPick = function (B) {
-    var L = B.lay, gs = RN.groups(L.pk.st, L.slot);
-    if (!gs.length) { D.sfx('error'); B.card(['{g}No units bound yet: THE CAMPAIGN\'s shops, then BIND on THE UNITS. Then LAY THE RUNE.{/}'], 300, 'lay'); return; }
+    var L = B.lay, tabs = RN.pickTabs(L.pk.st, L.slot);
+    if (!tabs.length) { D.sfx('error'); B.card(['{g}Nothing rolled on this fight and no units bound: ROLL it on BUILD, or THE CAMPAIGN\'s shops and BIND on THE UNITS. Then LAY THE RUNE.{/}'], 300, 'lay'); return; }
     D.sfx('popup'); L.mode = 'pick'; L.pick = null;
-    var tabs = RN.tabs(gs); L.tab = Math.min(L.tab, tabs.length - 1);
+    // (a tab is found again by its label: THE ROLL comes and goes as the roll is laid, and the bands shift under a number)
+    var at = -1; tabs.forEach(function (t, i) { if (t.label === L.tabLabel) at = i; }); L.tab = at >= 0 ? at : 0;
     if (!tabs[L.tab] || !tabs[L.tab].groups.some(function (g) { return g.free.length; })) tabs.some(function (t, i) { if (t.groups.some(function (g) { return g.free.length; })) { L.tab = i; return true; } return false; }); // (the first tab with a unit to lay, as MAGIC opens on the first level with a spell to cast)
-    L.row = 0;
+    L.row = 0; L.tabLabel = tabs[L.tab].label;
   };
-  RN.pickState = function (B) { var L = B.lay, gs = RN.groups(L.pk.st, L.slot), tabs = RN.tabs(gs); L.tab = Math.max(0, Math.min(L.tab, tabs.length - 1)); var tb = tabs[L.tab] || { groups: [] }; L.row = Math.max(0, Math.min(L.row, tb.groups.length - 1)); return { tabs: tabs, tab: tb, g: tb.groups[L.row] || null }; };
+  RN.pickState = function (B) { var L = B.lay, tabs = RN.pickTabs(L.pk.st, L.slot); L.tab = Math.max(0, Math.min(L.tab, tabs.length - 1)); var tb = tabs[L.tab] || { groups: [] }; L.row = Math.max(0, Math.min(L.row, tb.groups.length - 1)); L.tabLabel = tb.label || null; return { tabs: tabs, tab: tb, g: tb.groups[L.row] || null }; };
   RN.pickInput = function (B) {
     var L = B.lay, ps = RN.pickState(B), n = ps.tabs.length, k = ps.tab.groups.length;
     if (I.repeat('right') && n > 1) { L.tab = (L.tab + 1) % n; L.row = 0; D.sfx('cursor'); }
@@ -519,7 +592,7 @@
     var reach = RN.reach(m, L.entry); if (!reach[x + ',' + y]) return { why: 'cut off from the party\'s way in' };
     var zft = RN.altFt(B, x, y), aloft = p.flies && zft > 0;
     if (q.deep && !q.walk && !aloft && !p.us.every(function (u) { return u.swims || (u.bound && u.bound.indexOf(q.ch) >= 0); })) return { why: 'deep water' + (p.flies ? ': lift the mage to lay them aloft' : '') };
-    var fw = RN.faceTo([x, y], L.entry), f = RN.formation(m, p.us, [x, y], fw, RN.takenBy(B, null), reach, aloft);
+    var fw = RN.faceTo([x, y], L.entry), f = RN.formation(m, p.us, [x, y], fw, RN.takenBy(B, null), reach, aloft, RN.formWant(p.unit, [x, y], fw)); // (the unit's last formation, turned to this way in: 12-02)
     if (f.why) return { why: f.why };
     return { sq: f.sq, fw: fw, z: aloft ? zft : null };
   };
@@ -535,11 +608,14 @@
       var p = L.pick, at = L.stompAt, plan = RN.aimAt(B, at[0], at[1]); if (plan.why) plan = L.stompPlan;
       var r = { unit: p.unit ? p.unit.id : null, foes: p.g.kinds.slice(), at: at.slice(), post: 'stand', to: null, ward: null, r: RN.R, z: plan.z || null, fw: plan.fw, sq: plan.sq.map(function (q) { return q.slice(); }) };
       var rs = RN.list(L.slot), first = !rs.length;
-      rs.push(r); RN.seatRune(B, r, rs.length - 1); G.setup(B.map, B.units); RN.save(B);
+      // (the roll laid keeps the rest of the roll, RN.loose; a unit of the DM's own laid first makes the fight its runes -- his 7 of 11-07 -- and laid after joins them)
+      if (p.g.roll) r.roll = true; else L.slot.foes = (first ? [] : (L.slot.foes || []).slice()).concat(r.foes);
+      rs.push(r); RN.seatRune(B, r, rs.length - 1); G.setup(B.map, B.units); RN.keepForm(L.pk.st, r); RN.save(B);
       RN.formUnits(B, r).forEach(function (u) { FX.sparkle(u, 'glow', 8); });
       D.sfx('earth'); setTimeout(function () { D.sfx('magic'); }, 120); B.shakeT = 8;
       L.laidNow = r;
-      B.card(['{y}THE RUNE IS LAID{/}: ' + RN.name(r.foes) + (r.z ? ', aloft at ' + r.z + ' ft' : '') + '.' + (first && L.slot.foes ? '  {g}The fight is its runes now: CR ' + PK.fmt8(PK.sum8(L.slot.foes)) + '.{/}' : '')], 300, 'lay');
+      var looseN = RN.loose(L.slot).length;
+      B.card(['{y}THE RUNE IS LAID{/}: ' + RN.name(r.foes) + (r.z ? ', aloft at ' + r.z + ' ft' : '') + '.' + (r.roll ? '  {g}' + (looseN ? 'The rest of the roll (' + looseN + ') seats itself as before.' : 'The whole roll is laid.') + '{/}' : first && L.slot.foes ? '  {g}The fight is its runes now: CR ' + PK.fmt8(PK.sum8(L.slot.foes)) + '.{/}' : '')], 300, 'lay');
       RN.warnCheck(B);
     }
     if (B.t >= L.stompEnd) { var rr = L.laidNow; L.laidNow = null; L.stompT = null; L.stompAt = null; L.mage.anim = 'hover'; L.mage.animT = B.t; if (rr) RN.openForm(B, rr); else L.mode = 'fly'; }
@@ -563,7 +639,7 @@
     if (m.rclick) { // (a right click: the formation as it stands, a quarter turn -- the roam's ORDER)
       var fw = r.fw || [0, 1]; r.fw = [-fw[1], fw[0]];
       var us = RN.formUnits(B, r); RN.unseat(B, r); r.sq = [];
-      RN.seatRune(B, r, RN.list(L.slot).indexOf(r)); G.setup(B.map, B.units); RN.save(B); F.sel = null; D.sfx('confirm'); void us;
+      RN.seatRune(B, r, RN.list(L.slot).indexOf(r)); G.setup(B.map, B.units); RN.keepForm(L.pk.st, r); RN.save(B); F.sel = null; D.sfx('confirm'); void us;
       return;
     }
     if (!m.click || !L.floorHover) return;
@@ -579,13 +655,22 @@
     var j = RN.formUnits(B, r).indexOf(u), g0 = G.gzAt(u, u.x, u.y);
     u.tween = { fx: u.x, fy: u.y, fz: g0, t: 0, dur: 6, mode: null }; u.x = x; u.y = y;
     if (u.fz != null) u.fz = RN.groundOf(B.map, u, x, y) + (r.z || 0) / 2.5 * L.step;
-    r.sq[j] = [x, y]; G.setup(B.map, B.units); RN.save(B); D.sfx('confirm'); RN.warnCheck(B, true);
+    r.sq[j] = [x, y]; G.setup(B.map, B.units); RN.keepForm(L.pk.st, r); RN.save(B); D.sfx('confirm'); RN.warnCheck(B, true);
     return true;
   };
   RN.formDone = function (B) {
     var L = B.lay, r = L.form && L.form.r; B.cards = B.cards.filter(function (c) { return c.id !== 'layform'; });
-    L.form = null; RN.save(B); D.sfx('confirm');
+    L.form = null; RN.keepForm(L.pk.st, r); RN.save(B); D.sfx('confirm');
     if (r) RN.openCard(B, r); else L.mode = 'fly';
+    // (the roll's rune placed: the offer, on its card -- his 4 of 11-28, "'add this unit to your stable' when he finishes rune placement")
+    if (r && r.roll && r.unit == null) { var cost = RN.stableCost(L.pk.st, r); B.card(['{y}ADD THIS UNIT TO YOUR STABLE{/}, on its card: ' + (cost ? PD.fmt(cost) + ', its shop price' : 'free, the first in this campaign') + '.  {g}Left as it is, it is this fight\'s alone.{/}'], 360, 'laystable'); }
+  };
+  RN.stable = function (B, r) {
+    var L = B.lay, res = RN.toStable(L.pk.st, L.slot, r);
+    if (!res.ok) { D.sfx('error'); L.msg = { text: res.why, t: 300 }; return null; }
+    D.sfx('coin'); B.cards = B.cards.filter(function (c) { return c.id !== 'laystable'; }); RN.save(B);
+    B.card(['{y}IN YOUR STABLE{/}: ' + RN.name(r.foes) + ', one unit' + (res.free ? ', free -- the first in this campaign' : ' for ' + PD.fmt(res.cost)) + '.  {g}' + PD.fmt(PD.camp(L.pk.st).purse) + ' in the purse. It keeps this formation; THE UNITS lists it.{/}'], 360, 'laybuy');
+    return res.unit;
   };
 
   // ------------------------------------------------------------------ THE RUNE'S CARD
@@ -615,7 +700,10 @@
   RN.remove = function (B, r) {
     var L = B.lay, rs = RN.list(L.slot), i = rs.indexOf(r); if (i < 0) return;
     rs.splice(i, 1); RN.unseat(B, r); L.card = null; L.mode = 'fly';
-    if (!rs.length) { var f = PD.fill(L.pk, L.slot.map, L.slot.cr8 || 0, PD.placed(L.mod.slots, L.si)); L.slot.foes = f.foes; L.slot.mine = f.mine; L.slot.units = f.units; B.card(['{g}The last rune is off: the fight rolls its CR again, as before the runes (CR ' + PK.fmt8(PK.sum8(f.foes)) + ').{/}'], 300, 'lay'); } // (a fight with no runes keeps today's fill -- his 7)
+    // (a roll's rune off: its creatures are the fight's still, loose again; any other rune's creatures leave with it)
+    if (!r.roll) { var left = (L.slot.foes || []).slice(); r.foes.forEach(function (k) { var j = left.indexOf(k); if (j >= 0) left.splice(j, 1); }); L.slot.foes = left; }
+    if (!rs.length && L.slot.foes.length) { L.slot.cr8 = PK.sum8(L.slot.foes); B.card(['{g}The last rune is off: the roll seats itself as before (CR ' + PK.fmt8(L.slot.cr8) + ').{/}'], 300, 'lay'); }
+    else if (!rs.length) { var f = PD.fill(L.pk, L.slot.map, L.slot.cr8 || 0, PD.placed(L.mod.slots, L.si)); L.slot.foes = f.foes; L.slot.mine = f.mine; L.slot.units = f.units; B.card(['{g}The last rune is off: the fight rolls its CR again, as before the runes (CR ' + PK.fmt8(PK.sum8(f.foes)) + ').{/}'], 300, 'lay'); } // (a fight with no runes keeps today's fill -- his 7)
     RN.save(B); RN.warnCheck(B, true); D.sfx('cancel');
   };
   // the things on a floor a DEFEND may ward by name: a map's own (its doors, the chest, the barrel, the bucket, the skylight, its lamps) and what the squares are (a door's threshold, a
@@ -728,7 +816,8 @@
     // the head: the floor, the fight, its CR -- a laid fight is its runes
     c.fillStyle = 'rgba(8,8,20,.78)'; c.fillRect(0, 0, D.W, 13);
     D.text(c, '{y}WALK IT{/}  ' + String(B.map.def.name || slot.map).toUpperCase() + '  {g}' + L.mod.name + ', fight ' + (L.si + 1) + '{/}', 5, 3, P('bone', 1));
-    D.text(c, (n ? '{y}' + n + ' rune' + (n === 1 ? '' : 's') + '{/} CR ' + PK.fmt8(PK.sum8(slot.foes || [])) : '{g}no runes: CR ' + PK.fmt8(PK.sum8(slot.foes || [])) + ' rolled{/}') + '   {g}purse{/} ' + PD.fmt(cp.purse), D.W - 40, 3, P('gold', 4), 'right'); // (the square under the cursor stands top right: js/ui.js drawBattle, B.cursor)
+    var looseN = n ? RN.loose(slot).length : 0;
+    D.text(c, (n ? '{y}' + n + ' rune' + (n === 1 ? '' : 's') + '{/}' + (looseN ? ' {g}+' + looseN + ' loose{/}' : '') + ' CR ' + PK.fmt8(PK.sum8(slot.foes || [])) : '{g}no runes: CR ' + PK.fmt8(PK.sum8(slot.foes || [])) + ' rolled{/}') + '   {g}purse{/} ' + PD.fmt(cp.purse), D.W - 40, 3, P('gold', 4), 'right'); // (the square under the cursor stands top right: js/ui.js drawBattle, B.cursor)
     // the bar along the foot, and the mage's height on it
     var by = D.H - 17, mg = L.mage, ft = RN.altFt(B, mg.x, mg.y);
     c.fillStyle = 'rgba(8,8,20,.6)'; c.fillRect(0, by - 3, D.W, 20);
@@ -757,12 +846,12 @@
     var L = B.lay, ps = RN.pickState(B), x = D.W - 214, y = 24, w = 208, h = 214, cp = PD.camp(L.pk.st);
     L.panels.push({ x: x, y: y, w: w, h: h });
     D.win8(c, x, y, w, h);
-    D.text(c, '{y}LAY THE RUNE{/}  {g}your bound units, by CR{/}', x + 6, y + 5, P('bone', 1));
-    // the tabs
-    var tw = Math.floor((w - 12) / Math.max(1, ps.tabs.length));
+    D.text(c, '{y}LAY THE RUNE{/}  {g}' + (ps.tab.roll ? 'what was rolled for this fight' : 'your bound units, by CR') + '{/}', x + 6, y + 5, P('bone', 1));
+    // the tabs: THE ROLL first, at its own width (12-02), then the CR bands sharing the rest
+    var hasRoll = !!(ps.tabs[0] && ps.tabs[0].roll), rw0 = hasRoll ? 52 : 0, tw = Math.floor((w - 12 - rw0) / Math.max(1, ps.tabs.length - (hasRoll ? 1 : 0)));
     ps.tabs.forEach(function (t, i) {
-      var tx = x + 6 + i * tw, on = i === L.tab, free = t.groups.some(function (g) { return g.free.length; });
-      RN.btn(B, c, t.label, tx, y + 16, tw - 2, 12, function () { L.tab = i; L.row = 0; }, { on: on, col: free ? null : P('stone', 3) });
+      var tx = t.roll ? x + 6 : x + 6 + rw0 + (i - (hasRoll ? 1 : 0)) * tw, on = i === L.tab, free = t.groups.some(function (g) { return g.free.length; });
+      RN.btn(B, c, t.label, tx, y + 16, (t.roll ? rw0 : tw) - 2, 12, function () { L.tab = i; L.row = 0; }, { on: on, col: t.roll ? RN.COL.ghost : free ? null : P('stone', 3) });
     });
     // the rows: a unit's make, its CR, its copies -- free on this fight, or all laid (then BUY ANOTHER)
     var per = 9, from = Math.max(0, Math.min(L.row - per + 1, ps.tab.groups.length - per)), ry = y + 32;
@@ -773,13 +862,16 @@
       D.ui.drawGlyph(c, g.type, x + 14, yy + 6, { edge: on ? 'gold' : 'grey' });
       D.text(c, cut(g.name, 106), x + 24, yy + 3, have ? (on ? P('gold', 4) : P('bone', 1)) : P('stone', 5));
       D.text(c, 'CR ' + PK.fmt8(g.cr8), x + 152, yy + 3, P('gold', 4), 'right');
-      D.text(c, have ? have + '/' + g.units.length : 'LAID', x + w - 10, yy + 3, have ? P('moss', 2) : P('stone', 5), 'right');
+      D.text(c, g.roll ? 'ROLLED' : have ? have + '/' + g.units.length : 'LAID', x + w - 10, yy + 3, g.roll ? RN.COL.ghost : have ? P('moss', 2) : P('stone', 5), 'right');
     });
     if (!ps.tab.groups.length) D.text(c, '{g}none in this band{/}', x + 10, ry + 4, P('stone', 5));
     // the box: the one the cursor is on
     var g0 = ps.g, bx = y + 32 + per * 14 + 2;
     c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(x + 6, bx, w - 12, h - (bx - y) - 22);
-    if (g0) {
+    if (g0 && g0.roll) {
+      [g0.kinds.length + ' head' + (g0.kinds.length === 1 ? '' : 's') + ' · CR ' + PK.fmt8(g0.cr8) + ' · rolled for this fight', '{g}E or a click again: aim it on the floor{/}', '{g}laid, it is this fight\'s alone, at no cost;{/}', '{g}the rest of the roll seats itself as before{/}']
+        .forEach(function (l, k) { D.text(c, l, x + 10, bx + 3 + k * 10, P('bone', 2)); });
+    } else if (g0) {
       var lines = [g0.units.length + ' bound · ' + g0.kinds.length + ' head' + (g0.kinds.length === 1 ? '' : 's') + ' · CR ' + PK.fmt8(g0.cr8) + (g0.kinds.every(function (k) { var f = PK.foe(k); return f && (f.fly || f.flies || f.speedFly); }) ? ' · all fly' : '')];
       lines.push(g0.free.length ? '{g}E or a click again: aim it on the floor{/}' : '{o}every copy is laid on this fight{/}');
       lines.forEach(function (l, k) { D.text(c, l, x + 10, bx + 3 + k * 10, P('bone', 2)); });
@@ -791,12 +883,19 @@
   function cut(s, w) { s = String(s); if (D.textWidth(s) <= w) return s; while (s.length > 1 && D.textWidth(s + '.') > w) s = s.slice(0, -1); return s + '.'; }
   // the rune's card: its unit, its posture's four, its radius, FORMATION and REMOVE
   RN.drawCard = function (c, B, r) {
-    var L = B.lay, x = 6, y = 30, w = 168, h = 158;
+    var L = B.lay, x = 6, y = 30, w = 168, offer = !!r.roll && r.unit == null, h = offer ? 204 : 158;
     L.panels.push({ x: x, y: y, w: w, h: h });
     D.win8(c, x, y, w, h);
     D.ui.drawGlyph(c, RN.typeOf(r.foes), x + 12, y + 11, { edge: RN.colOf(B, r) });
     D.text(c, '{y}' + cut(RN.name(r.foes), w - 30) + '{/}', x + 22, y + 5, P('bone', 1));
-    D.text(c, 'CR ' + PK.fmt8(PK.sum8(r.foes)) + (r.z ? '  {c}aloft ' + r.z + ' ft{/}' : '') + (r.unit == null ? '  {g}from a file{/}' : ''), x + 22, y + 15, P('gold', 4));
+    D.text(c, 'CR ' + PK.fmt8(PK.sum8(r.foes)) + (r.z ? '  {c}aloft ' + r.z + ' ft{/}' : '') + (offer ? '  {g}of the roll{/}' : r.unit == null ? '  {g}from a file{/}' : ''), x + 22, y + 15, P('gold', 4));
+    if (offer) { // (ADD THIS UNIT TO YOUR STABLE: free the first time in a campaign, then its shop price; greyed, with how a fight pays, while the purse is short -- 12-02)
+      var st = L.pk.st, cost = RN.stableCost(st, r), why = RN.stableWhy(st, r), oy = y + 134;
+      c.strokeStyle = P('stone', 3); c.beginPath(); c.moveTo(x + 6, oy - 5.5); c.lineTo(x + w - 6, oy - 5.5); c.stroke();
+      RN.btn(B, c, 'ADD THIS UNIT TO YOUR STABLE', x + 6, oy, w - 12, 14, function () { RN.stable(B, r); }, { dis: !!why, why: why, col: why ? null : P('gold', 3) });
+      D.text(c, why ? '{o}' + PD.fmt(cost) + ': the purse holds ' + PD.fmt(PD.camp(st).purse) + '{/}' : cost ? '{y}' + PD.fmt(cost) + '{/}, its shop price' : '{y}FREE{/}: the first in this campaign', x + 8, oy + 18, P('bone', 2));
+      D.wrap(why ? 'A fight of yours played here pays twice its CR in silver.' : 'Bound as one unit, yours on any fight. A click, or E twice.', w - 16).forEach(function (l, k) { D.text(c, '{g}' + l + '{/}', x + 8, oy + 28 + k * 9, P('stone', 5)); });
+    }
     D.text(c, RN.WORD[r.post] + ': ' + RN.SAY[r.post] + (r.post === 'defend' && r.to ? ' -- ' + (r.ward || 'the place at ' + r.to.join(',')) : ''), x + 6, y + 28, RN.colOf(B, r));
     RN.POSTS.forEach(function (p, k) {
       RN.btn(B, c, RN.WORD[p], x + 6 + (k % 2) * 79, y + 40 + Math.floor(k / 2) * 16, 76, 14, function () { RN.setPost(B, r, p); }, { on: r.post === p, col: RN.COL[p] });
@@ -819,10 +918,13 @@
     // (a whole table's state, as js/pocket.js PK.load fills a saved one: without its roster, BUILD's BACK to THE CAMP threw on st.roster -- his first play of the door, 11-10)
     var mp = (/[?&]map=([a-z0-9_]+)/.exec(q || '') || [])[1], st = { dm: true, party: PK.defaultParty ? PK.defaultParty() : null, roster: [], fights: [], pyro: false, run: null, purse: 100, pack: [] };
     var cp = PD.camp(st); cp.purse = 50000;
-    RN.SCRATCH.forEach(function (ks) { if (!ks.every(function (k) { return PK.foe(k); })) return; var ids = ks.map(function (k) { return PD.buy(st, k).receipt.id; }); PD.bind(st, ids); });
+    // (&roll, 12-02: the table of his 11-27 question -- "Having unbound all of my units" -- nothing bound, a purse of 30 sp, and a fight rolled: three wolves, two bandits, a thug)
+    var roll = /[?&]roll\b/.test(q || ''), rolled = ['wolf', 'wolf', 'wolf', 'bandit', 'bandit', 'thug'].filter(function (k) { return PK.foe(k); });
+    if (roll) cp.purse = 300;
+    else RN.SCRATCH.forEach(function (ks) { if (!ks.every(function (k) { return PK.foe(k); })) return; var ids = ks.map(function (k) { return PD.buy(st, k).receipt.id; }); PD.bind(st, ids); });
     var map = mp && D.MAPS[mp] ? mp : 'hexfloor';
     cp.maps.push({ id: map, paid: 0, at: Date.now() });
-    var m = PD.newModule(st, 'THE RUNES TEST'); m.slots.push({ map: map, cr8: 16, foes: ['goblin', 'goblin'], mine: 0, units: [], rest: PD.REST0() });
+    var m = PD.newModule(st, roll ? 'THE ROLL TEST' : 'THE RUNES TEST'); m.slots.push({ map: map, cr8: roll ? PK.sum8(rolled) : 16, foes: roll ? rolled : ['goblin', 'goblin'], mine: 0, units: [], rest: PD.REST0() });
     return st;
   };
   RN.door = function (q) {
@@ -832,7 +934,7 @@
       try { e0.call(this); } finally { PK.load = ld; }
       this.keep = function () { return true; }; // (a scratch table: nothing written to this browser's Pocket DM)
       this.go('build');
-      this.say('a scratch DM\'s table for the runes: nothing here is kept', 400);
+      this.say(/[?&]roll\b/.test(q || '') ? 'a scratch DM\'s table, no units bound, 30 sp in the purse: nothing here is kept' : 'a scratch DM\'s table for the runes: nothing here is kept', 400);
       D.push(RN.floor(this, PD.editing(this.st), 0, { show: show }));
     };
     return pk;
@@ -842,6 +944,7 @@
     var L = B.lay, gs = RN.groups(L.pk.st, L.slot), m = B.map, posts = ['stand', 'ambush', 'patrol', 'defend'], laid = 0;
     var cand = []; for (var y = 1; y < m.h - 1; y++) for (var x = 1; x < m.w - 1; x++) { var s = m.at(x, y); if (s && s.walk) cand.push([x, y]); }
     var spot = function (k) { var n = cand.length; return cand[Math.floor(n * (0.15 + 0.7 * k / 4)) % n]; };
+    if (gs.length) L.slot.foes = []; // (the staged fight is its four runes, as a unit laid first makes it: RN.tickStomp)
     gs.slice(0, 4).forEach(function (g, k) {
       RN.aim(B, g); if (L.mode !== 'aim') return;
       var at = spot(k), ok = null;

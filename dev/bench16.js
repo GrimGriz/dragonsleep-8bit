@@ -597,6 +597,133 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preBW);
     return;
   }
+  // THE POCKET DM'S CAMPAIGN SIDE, THE REWORK (mode=pdmrework1202; the seat pdm-rework-1202; the plan cloud-notes/pocket-dm-campaign-rework-plan-2026-11-27.md and his answers of
+  // 11-28 in the Pocket DM lane). A the roll laid with W: THE ROLL ahead of the CR bands, a kind a rune, laying part keeps the rest, at play the laid stand on their rune and the
+  // loose seat themselves, ADD THIS UNIT TO YOUR STABLE free the first time then the shop's price and refused on a short purse, a unit keeps its last formation, a save from
+  // before the rework loads. B THE UNITS: YOUR BINDINGS the landing page, UNBOUND a kind a row. D the shop card at the grid's own zoom. E one name for the way to THE UNITS,
+  // YOUR MODULES and the game's own with COPY TO MINE. F BUILD's rows, the grounds spelled out, the units' order, WHICH UNIT. On a stand-in store
+  if (get('mode', '') === 'pdmrework1202') {
+    var repPW = { checks: [], errors: [], notes: [] }, okPW = function (what, v) { repPW.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var memPW = {}, stGPW = D.store.get, stSPW = D.store.set, push0PW = D.push;
+    D.store.get = function (k) { return memPW[k] ? JSON.parse(memPW[k]) : null; }; D.store.set = function (k, v) { memPW[k] = JSON.stringify(v); return true; };
+    try {
+      var RNw = D.runes, PDw = D.pocketdm, PKw = D.pocket, Gw = D.grid;
+      var cvPW = document.createElement('canvas'); cvPW.width = D.W; cvPW.height = D.H; var cxPW = cvPW.getContext('2d');
+      var Pw = new D.Pocket(); Pw.enter(); Pw.ask = function () { return true; }; Pw.st.dm = true; var cpW = PDw.camp(Pw.st); cpW.purse = 100000;
+      var drawPW = function (pk) { pk.btns = []; pk.lists = []; pk.draw(cxPW); return pk.btns.map(function (b) { return b.label; }); };
+      var btnPW = function (pk, re, f) { return pk.btns.filter(function (b) { return re.test(b.label) && (!f || f(b)); })[0] || null; };
+      var bindPW = function (ks) { return PDw.bind(Pw.st, ks.map(function (k) { return PDw.buy(Pw.st, k).receipt.id; })); };
+      var floorPW = function (m, si) { var b = RNw.floor(Pw, m, si, {}); D.battle = b; b.enter(); return b; };
+      var openPW = function (B) { var o = []; for (var y = 0; y < B.map.h; y++) for (var x = 0; x < B.map.w; x++) { var q = B.map.at(x, y); if (q && q.walk) o.push([x, y]); } return o; };
+      var layPW = function (B, g, far) { // (aim a group, stomp it on the first square the aim allows `far` from the way in and from every rune, tick to the formation)
+        var L = B.lay, sl = L.slot, n0 = RNw.list(sl).length, at = null; RNw.aim(B, g);
+        openPW(B).some(function (p) { var ok = RNw.aimAt(B, p[0], p[1]); if (ok.why || Math.max(Math.abs(p[0] - L.entry[0]), Math.abs(p[1] - L.entry[1])) < (far || 8) || RNw.list(sl).some(function (r) { return Math.max(Math.abs(p[0] - r.at[0]), Math.abs(p[1] - r.at[1])) < 6; })) return false; at = p; return true; });
+        if (!at) return null;
+        L.cur = { x: at[0], y: at[1] }; L.stompAt = at.slice(); L.stompPlan = RNw.aimAt(B, at[0], at[1]); L.mode = 'stomp'; L.stompT = null;
+        for (var k = 0; k < 300 && L.mode === 'stomp'; k++) RNw.tick(B);
+        return RNw.list(sl).length === n0 + 1 ? RNw.list(sl)[n0] : null;
+      };
+      var sigPW = function (ks) { return ks.slice().sort().join(); };
+      // ---------------------------------------------------------------- A. THE ROLL LAID WITH W
+      // A1 no units bound at all (his "Having unbound all of my units"): LAY THE RUNE opens, on THE ROLL, a kind a row
+      var mA = PDw.newModule(Pw.st, 'REWORK BENCH'), sA = PDw.addSlot(Pw, mA, 'hexfloor', 16); sA.foes = ['wolf', 'wolf', 'wolf', 'bandit']; sA.mine = 0; sA.units = []; sA.cr8 = PKw.sum8(sA.foes);
+      var BA = floorPW(mA, 0), LA = BA.lay, wheelA = RNw.wheelItems(BA).filter(function (e) { return e.id === 'runes'; })[0];
+      RNw.openPick(BA); var psA = RNw.pickState(BA);
+      okPW('A1 no units bound: LAY THE RUNE opens on THE ROLL, a kind a row (' + psA.tabs.map(function (t) { return t.label; }).join(' | ') + ': ' + psA.tab.groups.map(function (g) { return g.name; }).join('; ') + ')',
+        cpW.units.length === 0 && wheelA.ok && LA.mode === 'pick' && psA.tabs.length === 1 && psA.tab.roll && psA.tab.label === 'THE ROLL' && psA.tab.groups.length === 2 && psA.tab.groups[0].kinds.join() === 'wolf,wolf,wolf' && psA.tab.groups[1].kinds.join() === 'bandit' && psA.tab.groups.every(function (g) { return g.roll && g.free.length === 1; }));
+      var errA = []; try { BA.paint(cxPW); BA.paint(cxPW); } catch (eA1) { errA.push('pick: ' + eA1); }
+      // A2 the wolves laid: a rune of the roll (no unit, no cost), the fight's foes the same four, the bandit loose
+      var purseA = cpW.purse, rW = layPW(BA, psA.tab.groups[0]);
+      okPW('A2 the three wolves laid: a rune of the roll, no unit and no cost; the fight still ' + PKw.foesText(sA.foes) + ', the loose ' + RNw.loose(sA).join(),
+        !!rW && rW.roll === true && rW.unit === null && rW.foes.join() === 'wolf,wolf,wolf' && sigPW(sA.foes) === 'bandit,wolf,wolf,wolf' && RNw.loose(sA).join() === 'bandit' && sA.cr8 === PKw.sum8(sA.foes) && cpW.purse === purseA && cpW.units.length === 0 && !RNw.stale(sA) && LA.mode === 'form');
+      // A3 the placement finished: the card, and on it ADD THIS UNIT TO YOUR STABLE, free
+      RNw.formDone(BA); try { BA.paint(cxPW); BA.paint(cxPW); } catch (eA3) { errA.push('card: ' + eA3); }
+      var addA = (LA.btnsDrawn || LA.btns).filter(function (b) { return b.label === 'ADD THIS UNIT TO YOUR STABLE'; })[0];
+      okPW('A3 the formation done: the rune\'s card with ADD THIS UNIT TO YOUR STABLE, free the first time (cost ' + RNw.stableCost(Pw.st, rW) + ')' + (errA.length ? ' -- ' + errA.join(' | ') : ''),
+        LA.mode === 'card' && LA.card === rW && !!addA && !addA.dis && RNw.stableCost(Pw.st, rW) === 0 && !errA.length);
+      // A4 THE ROLL now holds the bandit alone; the file carries the rune by kind beside all four foes, and reads back
+      RNw.closeCard(BA); RNw.openPick(BA); var psA4 = RNw.pickState(BA), fileA = JSON.parse(JSON.stringify(PDw.moduleFile(mA))), backA = PKw.moduleOf(fileA);
+      okPW('A4 THE ROLL holds the bandit alone; the module file keeps the four foes and the one rune by kind, and reads back so',
+        psA4.tab.roll && psA4.tab.groups.length === 1 && psA4.tab.groups[0].kinds.join() === 'bandit' && fileA.slots[0].foes.length === 4 && fileA.slots[0].runes.length === 1 && fileA.slots[0].runes[0].roll === undefined && fileA.slots[0].runes[0].unit === undefined &&
+        !!backA && backA.slots[0].runes.length === 1 && backA.slots[0].foes.length === 4);
+      LA.mode = 'fly';
+      // A5 at play: the wolves on their rune's squares with its post, the bandit seated as before with none
+      var playPW = function (name) {
+        var mod = PKw.modules(Pw.st).filter(function (m) { return m.name === name; })[0];
+        Pw.st.party = [{ w: 'barley', lvl: 3, loot: [] }, { w: 'aurdin', lvl: 3, loot: [] }, { w: 'vivian', lvl: 3, loot: [] }, { w: 'lymen', lvl: 3, loot: [] }]; Pw.st.pack = []; Pw.st.light = null; Pw.cache = {};
+        Pw.startModule(mod); var Bp = null; D.push = function (b) { Bp = b; }; try { Pw.launch(); } finally { D.push = push0PW; }
+        D.battle = Bp; Bp.enter(); Pw.st.run = null; return Bp.units.filter(function (u) { return u.side === 'foe'; });
+      };
+      var fsA = playPW('REWORK BENCH'), wolvesA = fsA.filter(function (u) { return u.kind === 'wolf'; }), banditA = fsA.filter(function (u) { return u.kind === 'bandit'; });
+      okPW('A5 at play: ' + fsA.map(function (u) { return u.kind + '@' + u.x + ',' + u.y + (u.post ? ' ' + u.post.kind : ''); }).join(' '),
+        fsA.length === 4 && wolvesA.length === 3 && wolvesA.every(function (u) { return u.post && u.post.at.join() === rW.at.join() && rW.sq.some(function (q) { return q && q[0] === u.x && q[1] === u.y; }); }) && banditA.length === 1 && !banditA[0].post);
+      // A6 ADD THIS UNIT TO YOUR STABLE: free the first time -- one unit, the rune its own now, the purse untouched, its formation kept on it, and no silver back for it
+      D.battle = BA; D.iso.load(D.MAPS.hexfloor); Gw.setup(BA.map, BA.units); D.iso.map = BA.map;
+      RNw.openCard(BA, rW); var uW = RNw.stable(BA, rW), purse6 = cpW.purse;
+      var ubW = uW ? PDw.unbind(Pw.st, uW.id) : null, backW = 0; cpW.bought.slice().forEach(function (r) { var g = PDw.dismiss(Pw.st, r.id); if (g) backW += PDw.paidOf(g); });
+      okPW('A6 ADD THIS UNIT TO YOUR STABLE, the first: free (the purse ' + PDw.fmt(purse6) + '), one unit of three wolves, the rune its own, its formation kept (' + JSON.stringify(uW && uW.form) + '); let go, it pays back ' + PDw.fmt(backW),
+        !!uW && purse6 === purseA && cpW.stabled === true && uW.members.length === 3 && uW.members.every(function (m) { return m.kind === 'wolf' && m.paid === 0; }) && rW.unit === uW.id && !rW.roll && Array.isArray(uW.form) && uW.form.length === 3 && uW.form[0].join() === '0,0' && !!ubW && backW === 0 && cpW.purse === purseA);
+      // A7 the second: its shop price; a purse too short refuses it and says how a fight pays; with the silver, it is bought
+      RNw.closeCard(BA); RNw.openPick(BA); var rB = layPW(BA, RNw.pickState(BA).tab.groups[0]); RNw.formDone(BA);
+      var costB = RNw.stableCost(Pw.st, rB); cpW.purse = costB - 1; try { BA.paint(cxPW); BA.paint(cxPW); } catch (eA7) { errA.push('card 2: ' + eA7); }
+      var addB = (LA.btnsDrawn || LA.btns).filter(function (b) { return b.label === 'ADD THIS UNIT TO YOUR STABLE'; })[0], noB = RNw.toStable(Pw.st, sA, rB);
+      cpW.purse = 100000; var yesB = RNw.toStable(Pw.st, sA, rB);
+      okPW('A7 the second: ' + PDw.fmt(costB) + ', the bandit\'s shop price; a short purse greys it ("' + (noB.why || '') + '"); with the silver it is bought',
+        !!rB && rB.foes.join() === 'bandit' && costB === PDw.price('bandit') && costB > 0 && !!addB && addB.dis && /pays twice its CR in silver/.test(addB.why || '') && !noB.ok && /pays twice its CR in silver/.test(noB.why) && yesB.ok && yesB.cost === costB && cpW.purse === 100000 - costB && yesB.unit.members[0].paid === costB && !errA.length);
+      // A8 a roll's rune taken off: its creatures loose again, the fight the same; the last rune off, the roll as it was (no fresh roll)
+      var sC = PDw.addSlot(Pw, mA, 'hexfloor', 16); sC.foes = ['goblin', 'goblin', 'hyena']; sC.mine = 0; sC.units = []; sC.runes = []; sC.cr8 = PKw.sum8(sC.foes);
+      var BC = floorPW(mA, 1); RNw.openPick(BC); var rG = layPW(BC, RNw.pickState(BC).tab.groups[0]); RNw.formDone(BC);
+      var looseC1 = RNw.loose(sC).join(); RNw.remove(BC, rG);
+      okPW('A8 a roll\'s rune off: its two goblins loose again and the fight as rolled (' + PKw.foesText(sC.foes) + '), no runes, no fresh roll', !!rG && looseC1 === 'hyena' && !RNw.laid(sC) && sigPW(sC.foes) === 'goblin,goblin,hyena' && RNw.loose(sC).length === 3);
+      // A9 a unit of the DM's own: laid FIRST it makes the fight its runes (his 7 of 11-07); laid after a roll's rune it joins the fight
+      var uOg = bindPW(['ogre']), gOg = function (sl) { return RNw.groups(Pw.st, sl).filter(function (g) { return g.kinds.join() === 'ogre'; })[0]; };
+      var rO = layPW(BC, gOg(sC)); RNw.formDone(BC); var firstC = sC.foes.join(), mineC = sC.mine; RNw.remove(BC, rO);
+      sC.foes = ['goblin', 'goblin', 'hyena']; sC.runes = []; RNw.openPick(BC); var rG2 = layPW(BC, RNw.pickState(BC).tab.groups[0]); RNw.formDone(BC); RNw.closeCard(BC);
+      var rO2 = layPW(BC, gOg(sC), 6); RNw.formDone(BC); RNw.closeCard(BC);
+      okPW('A9 the ogre unit laid first: the fight is its runes (' + firstC + '); laid after the roll\'s goblins: it joins them (' + PKw.foesText(sC.foes) + ', loose ' + RNw.loose(sC).join() + ')',
+        firstC === 'ogre' && mineC === 1 && !!rG2 && !!rO2 && sigPW(sC.foes) === 'goblin,goblin,hyena,ogre' && RNw.loose(sC).join() === 'hyena' && sC.mine === 1 && sC.units.join() === String(uOg.id) && !RNw.stale(sC));
+      // A10 a unit keeps its last formation: a member moved on the floor is moved on the unit, and its next rune starts from it
+      var mvO = RNw.formUnits(BC, rG2), uGb = bindPW(['goblin', 'goblin', 'hobgoblin']), gGb = RNw.groups(Pw.st, sC).filter(function (g) { return g.units.indexOf(uGb) >= 0; })[0];
+      RNw.remove(BC, rG2); RNw.remove(BC, rO2); sC.foes = []; sC.runes = [];
+      var rU = layPW(BC, gGb), dflt = JSON.stringify(uGb.form), usU = RNw.formUnits(BC, rU), tgtU = null;
+      for (var dyU = -2; dyU <= 2 && !tgtU; dyU++) for (var dxU = -2; dxU <= 2; dxU++) { var txU = rU.at[0] + dxU, tyU = rU.at[1] + dyU; if (RNw.formLegit(BC, usU[2], txU, tyU) && !usU.some(function (u) { return u.x === txU && u.y === tyU; })) { tgtU = [txU, tyU]; break; } }
+      RNw.formMove(BC, usU[2], tgtU[0], tgtU[1]); RNw.formDone(BC); RNw.closeCard(BC);
+      var setU = JSON.stringify(uGb.form), relU = [tgtU[0] - rU.at[0], tgtU[1] - rU.at[1]], fwU = rU.fw.slice();
+      RNw.remove(BC, rU); var gGb2 = RNw.groups(Pw.st, sC).filter(function (g) { return g.units.indexOf(uGb) >= 0; })[0]; RNw.aim(BC, gGb2);
+      var planU = RNw.aimAt(BC, rU.at[0], rU.at[1]), wantU = RNw.formWant(uGb, [20, 20], [1, 0]), wantU2 = RNw.formWant(uGb, [20, 20], [0, 1]);
+      okPW('A10 a unit keeps its last formation: the hobgoblin moved to ' + relU + ' off the rune (the unit: ' + dflt + ' > ' + setU + '); aimed again on that square it stands there; turned a quarter, it turns with them',
+        dflt !== setU && uGb.form.length === 3 && !planU.why && planU.sq[2].join() === tgtU.join() && planU.fw.join() === fwU.join() && !!wantU && wantU[0].join() === '20,20' && JSON.stringify(wantU) !== JSON.stringify(wantU2) && (mvO.length === 2));
+      BC.lay.mode = 'fly'; BC.lay.pick = null;
+      // A11 more of a kind than the formation's box holds come as two rows; R on a laid fight still asks first
+      var sD = { map: 'hexfloor', foes: ['rat', 'rat', 'rat', 'rat', 'rat', 'rat', 'rat', 'rat', 'rat', 'rat', 'rat'].filter(function (k) { return PKw.foe(k); }), runes: [] }; if (!sD.foes.length) sD.foes = ['goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin', 'goblin'];
+      var gD = RNw.rollGroups(sD);
+      okPW('A11 eleven of a kind on THE ROLL: two rows, ' + gD.map(function (g) { return g.kinds.length; }).join(' and '), gD.length === 2 && gD[0].kinds.length === RNw.ROLL_MAX && gD[1].kinds.length === 11 - RNw.ROLL_MAX);
+      // A12 A SAVE FROM BEFORE THE REWORK: a campaign whose laid fight is exactly its runes, units with no formation, receipts, a module -- loads, its runes kept, and plays
+      var OLD = { purse: 4200, next: 40, bought: [{ id: 30, kind: 'skeleton', at: 5, paid: 250 }, { id: 31, kind: 'skeleton', at: 6, paid: 250 }, { id: 32, kind: 'boar', at: 7, paid: 250 }],
+        units: [{ id: 20, members: [{ kind: 'goblin', paid: 250 }, { kind: 'goblin', paid: 250 }, { kind: 'hobgoblin', paid: 500 }], at: 3 }, { id: 21, members: [{ kind: 'ogre', paid: 2000 }], at: 4, usedAt: 9 }],
+        strike: [], plan: [], planMoved: true, mapCR: {}, maps: [{ id: 'hexfloor', paid: 1000, at: 1 }], marks: {}, vlvl: {}, edit: 35,
+        modules: [{ id: 35, name: 'BEFORE THE REWORK', about: '', at: 8, slots: [
+          { map: 'hexfloor', cr8: 32, foes: ['goblin', 'goblin', 'hobgoblin', 'ogre'], mine: 4, units: [20, 21], rest: { short: true, long: false, market: false }, entry: [1, 6],
+            runes: [{ unit: 20, foes: ['goblin', 'goblin', 'hobgoblin'], at: [11, 3], post: 'ambush', to: null, ward: null, r: 15, z: null, fw: [-1, 0], sq: [[13, 2], [12, 1], [12, 3]] }, { unit: 21, foes: ['ogre'], at: [13, 10], post: 'stand', to: null, ward: null, r: 15, z: null, fw: [-1, 0], sq: [[13, 10]] }] },
+          { map: 'hexfloor', cr8: 8, foes: ['wolf', 'wolf'], mine: 0, units: [], rest: { short: true, long: false, market: false } }] }] };
+      OLD.bought = OLD.bought.filter(function (r) { return PKw.foe(r.kind); });
+      delete memPW['deep16.pocket']; var Po = new D.Pocket(); Po.enter(); Po.ask = function () { return true; }; Po.st.dm = true; Po.st.camp = JSON.parse(JSON.stringify(OLD)); Po.keep();
+      var Po2 = new D.Pocket(); Po2.enter(); var cpO = PDw.camp(Po2.st), mO = cpO.modules[0], s0 = mO && mO.slots[0], errO = [];
+      ['camp', 'units', 'shops', 'build', 'dmmods', 'locations'].forEach(function (scr) { try { Po2.go(scr); drawPW(Po2); drawPW(Po2); } catch (eO) { errO.push(scr + ': ' + eO); } });
+      var keepP = Pw; Pw = Po2; var fsO = [], errPlay = ''; try { fsO = playPW('BEFORE THE REWORK'); } catch (eP) { errPlay = String(eP); } Pw = keepP;
+      var gobO = fsO.filter(function (u) { return u.kind === 'goblin' || u.kind === 'hobgoblin'; });
+      okPW('A12 a save from before the rework: ' + cpO.units.length + ' units, ' + cpO.bought.length + ' receipts, the laid fight\'s ' + (s0 ? s0.runes.length : 0) + ' runes kept (not stale), no loose; every campaign page draws; played, the goblins on their rune as ' + (gobO[0] && gobO[0].post ? gobO[0].post.kind : '?') + (errO.length ? ' -- ' + errO.join(' | ') : '') + (errPlay ? ' -- ' + errPlay : ''),
+        Po2.st.dm === true && cpO.purse === 4200 && cpO.units.length === 2 && cpO.bought.length === OLD.bought.length && !!s0 && s0.runes.length === 2 && !RNw.stale(s0) && RNw.loose(s0).length === 0 && s0.foes.length === 4 && !errO.length && !errPlay &&
+        fsO.length === 4 && gobO.length === 3 && gobO.every(function (u) { return u.post && u.post.kind === 'ambush' && [[13, 2], [12, 1], [12, 3]].some(function (q) { return q[0] === u.x && q[1] === u.y; }); }));
+      // (the fight an older page's R rolled again under its runes is still found: a rune that names a creature the foes no longer hold)
+      okPW('A13 runes left behind by an older roll are still dropped (a rune\'s creature the fight has not got)', RNw.stale({ foes: ['wolf', 'wolf'], runes: [{ foes: ['ogre'], at: [1, 1] }] }) && !RNw.stale({ foes: ['wolf', 'wolf', 'ogre'], runes: [{ foes: ['ogre'], at: [1, 1] }] }));
+      // [pdmrework1202: more]
+    } catch (ePW) { repPW.errors.push(String(ePW && ePW.stack || ePW).slice(0, 900)); }
+    D.store.get = stGPW; D.store.set = stSPW; D.push = push0PW;
+    var prePW = document.createElement('pre'); prePW.id = 'out'; prePW.textContent = 'BENCH16 ' + JSON.stringify(repPW);
+    document.body.appendChild(prePW);
+    return;
+  }
   // NO TWO ROWS OF A SHELF READ THE SAME, 11-27 (mode=shelf1127; Griz, on three rows of the humanoid shelf all reading "Gnoll (Longbow)": "Good to fix the duplicate shop
   // labels, though I think the gnolls vary by clan (grey keeping, etc) and should be in the shop in case DM wants matching colors"; and "also remove combat children and
   // disguised as goblin children from purchaseable units"). 1 every shelf's rows read differently (js/pocketdm.js PD.shelfLabels); 2 the gnolls by clan and by sex, the
@@ -33383,7 +33510,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var bandOf = function (u) { var g = gs.filter(function (x) { return x.units.indexOf(u) >= 0; })[0]; return tabs.filter(function (t) { return t.groups.indexOf(g) >= 0; })[0]; };
       okRn(labels.join() === 'CR <1,CR 1,CR 2' && bandOf(uBat).label === 'CR <1' && bandOf(uGob).label === 'CR 1' && bandOf(uBug).label === 'CR 1' && bandOf(uOgre).label === 'CR 2',
         'LAY THE RUNE\'s tabs by CR band: ' + labels.join(' | ') + ' -- the bats under 1, the goblins with their hobgoblin and the bugbear at 1, the ogre at 2');
-      RNb.openPick(Bq); okRn(Lq.mode === 'pick' && RNb.pickState(Bq).tab.label === 'CR <1', 'E opens the pick on the first band with a unit to lay (' + RNb.pickState(Bq).tab.label + ')');
+      RNb.openPick(Bq); var psRo = RNb.pickState(Bq); // (THE ROLL ahead of the bands since 12-02, the fight's two rolled goblins on it: mode=pdmrework1202 lays them)
+      okRn(Lq.mode === 'pick' && psRo.tab.label === 'THE ROLL' && psRo.tabs[1].label === 'CR <1' && psRo.tab.groups.length === 1 && psRo.tab.groups[0].kinds.join() === 'goblin,goblin', 'E opens the pick on the first tab with something to lay (' + psRo.tab.label + ', then ' + psRo.tabs[1].label + ')');
       // 3. the aim's refusals
       var gG = gs.filter(function (g) { return g.units.indexOf(uGob) >= 0; })[0], gO = gs.filter(function (g) { return g.units.indexOf(uOgre) >= 0; })[0], gB = gs.filter(function (g) { return g.units.indexOf(uBat) >= 0; })[0];
       RNb.aim(Bq, gG); var rock = null; for (var yy = 0; yy < Bq.map.h && !rock; yy++) for (var xx = 0; xx < Bq.map.w; xx++) { var qq = Bq.map.at(xx, yy); if (qq && !qq.walk && !qq.deep) { rock = [xx, yy]; break; } }
