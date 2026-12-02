@@ -1766,6 +1766,19 @@
   // two shields able: no call. The AI's caller is a COMMANDER (data/foes.js `commander`: the Drill-sergeant, the File Leader, the Dominion's two sergeants); any trained
   // hero may call it from the ring. The seat's calls where his words are silent, standing for his overrule: the pace; that the caller, bearing a shield, takes its own
   // place in the line by the same step; once a round
+  // THE TWO WALLS' ROLL COMES FIRST (2026-12-02, Griz: "all 4", on the soldiering seat's 4, "A commander makes the two-walls roll before FORM UP when a wall of his side
+  // already stands: yes, so your 11-25 ruling still decides it" -- his 11-25, "add it to the AI as an option, but have them weight the walls so separate isn't necessarily
+  // what happens every fight"): with a wall of his side standing, the AI's commander asks F.ownWall for his squad's lead shield before he calls; the roll for a wall of
+  // their own, he calls FORM UP; the roll to join, he does not, and his shields walk to that wall's end as they did before there was a call. No wall standing, or one
+  // close by, or no squad of his own beside him: he calls. F.WALL_AI.roll
+  F.formUpRolls = function (B, c) {
+    if (!F.aiFor(c).roll) return true;
+    var walls = sideWalls(B, c); if (!walls.length) return true;
+    var lead = F.wallReady(c) && !F.wallSet(c) ? c : F.formUpAble(B, c).filter(function (w) { return w !== c; }).sort(function (a, b) { return sqDist(c, a) - sqDist(c, b); })[0];
+    if (!lead) return true;
+    var ow = F.ownWall(B, lead, walls);
+    return !ow || !!ow.own;
+  };
   F.commander = function (u) { return !!(u && F.soldiering(u) && (u.commander || (u.kind && D.FOES && D.FOES[u.kind] && D.FOES[u.kind].commander))); };
   function halfPace(w) { return Math.max(5, 5 * Math.floor((speedOf(w) - 5) / 5)); } // (a march's pace as it is since 12-02, the speed less 5 ft -- F.marchFt; half the speed, rounded up, when FORM UP was first built that day: at 15 ft the line could not come square to its foes)
   function formFit(B, c, w) { return w.side === c.side && !w.familiar && !w.dead && w.hp > 0 && RU.canAct(w) && !w.conds.prone && !w.conds.restrained && (w === c || w.reaction > 0) && G.dist(c, w) <= 30; }
@@ -2096,13 +2109,13 @@
     // (THE READIED CALL, 12-02: F.formUp's o.readied -- round one, this one's commander still to act)
     if (K.ready && K.formup && B.round === 1 && !F.commander(u) && (F.wallReady(u) || F.pikeReady(u)) && !(B.formedUp && B.formedUp[u.side] === B.round)) {
       var ordR = B.order || [], cR = B.units.filter(function (w) { return w !== u && w.side === u.side && !w.dead && w.hp > 0 && F.commander(w) && ordR.indexOf(w) > ordR.indexOf(u); })[0];
-      if (cR && (!TP || !TP.before || F.callsWall(B, u))) yield* F.formUp(B, cR, { readied: true });
+      if (cR && (!TP || !TP.before || F.callsWall(B, u)) && F.formUpRolls(B, cR)) yield* F.formUp(B, cR, { readied: true });
     }
     if (TP && TP.before && (yield* TP.before(B, u, K))) return; // (a team's own play, ahead of the house's: js/soldier-<team>.js; true when it has done the turn's wall business)
     // (FORM UP, 12-02: a commander with two or more of its shields still to set calls it before anything else -- above F.formUp)
     // (a side with no commander on its feet: the first trained one to act calls it -- the formation door's eight, a band of trained fighters; 12-02, after the watched door's
     // seed 4 never joined a wall, mode=watchwall1120; a shield that acts first is the CALLER as ever, F.formPlan: its own walk forward, its mates' whole speed)
-    if (K.formup && (F.commander(u) || !F.wallReady(u) && !B.units.some(function (w) { return w.side === u.side && !w.dead && w.hp > 0 && F.commander(w); })) && u.turn.bonus > 0 && !F.wallSet(u) && F.canFormUp(B, u)) { var didF = yield* F.formUp(B, u); if (didF && (F.wallSet(u) || F.wallReady(u))) return; }
+    if (K.formup && (F.commander(u) || !F.wallReady(u) && !B.units.some(function (w) { return w.side === u.side && !w.dead && w.hp > 0 && F.commander(w); })) && u.turn.bonus > 0 && !F.wallSet(u) && F.canFormUp(B, u) && F.formUpRolls(B, u)) { var didF = yield* F.formUp(B, u); if (didF && (F.wallSet(u) || F.wallReady(u))) return; }
     if (F.pikeReady(u) && !F.bearsShield(u)) { // (a piker: to the rank)
       // THE PIKE WALL (11-21, the draft's AI): set, it holds -- it leaves only with no foe within 60 ft, as a set shield does; KEEP BACK always and the brace whenever its
       // wall pushes are F.keepBack's and F.wallPush's (the AI's pike is never asked); it throws nothing from the rank (rankHeld, tactics.js)
@@ -2269,13 +2282,23 @@
     if (u.conds.wall.corner) {
       var lmC = F.cornerMates(B, u)[0];
       if (!lmC) delete u.conds.wall.corner;
-      else if (!foeWithin(B, u, reach)) { u.turn.bonus = 0; u.conds.wall.face = lmC.conds.wall.face.slice(); delete u.conds.wall.corner; F.faceFront(B, u); B.card(['{g}' + u.name + ' falls back from the corner into the line\'s front (the bonus action).{/}'], 180); yield 8; return; }
+      else if (!foeWithin(B, u, reach) && !(u.conds.wall.hold && knownFoes(B, u).filter(function (w) { return G.dist(u, w) <= 60; }).length >= 3)) { u.turn.bonus = 0; u.conds.wall.face = lmC.conds.wall.face.slice(); delete u.conds.wall.corner; delete u.conds.wall.hold; F.faceFront(B, u); B.card(['{g}' + u.name + ' falls back from the corner into the line\'s front (the bonus action).{/}'], 180); yield 8; return; }
       else return;
     }
     if (K.corner && F.canCorner(B, u)) {
       var wlC = F.wallOf(B, u), fcC = u.conds.wall.face, ahC = F.ahead(B, u, fcC).who, wayC = F.endWay(B, u);
       var flankC = B.units.some(function (t) { return G.hostile(u, t) && !t.dead && t.hp > 0 && !t.object && G.dist(u, t) <= reach && !F.inFront(wlC.length ? wlC : [u], fcC, t) && (t.x - u.x) * wayC[0] + (t.y - u.y) * wayC[1] > 0; });
-      if (flankC && !(ahC && G.hostile(u, ahC) && ahC.hp > 0)) { F.setCorner(B, u); yield 10; return; }
+      // (STARTING OUTNUMBERED, 12-02 -- Griz: "In the non-game version I'd like the trained soldiers to know when to corner (get flanked and starting outnumbered seem
+      // good potential triggers)", then "all 4" on the seat's "Add the outnumbered-at-the-start corner": in the fight's first two rounds, a line of three or more with
+      // more foes it knows of within 60 ft than it has shields -- an end turns the corner before anyone has come round it; one end of a line of three (the one the
+      // foes' middle lies toward), both of a longer one, the line never fewer than two. Such a corner is held while three or more of them still stand. K.outnum)
+      var kfO = K.outnum && B.round <= 2 && wlC.length >= 3 ? knownFoes(B, u).filter(function (w) { return G.dist(u, w) <= 60; }) : [], outN = false;
+      if (kfO.length > wlC.length) {
+        var pO = [-fcC[1], fcC[0]], alO = wlC.map(function (m) { return m.x * pO[0] + m.y * pO[1]; }), midO = (Math.min.apply(null, alO) + Math.max.apply(null, alO)) / 2;
+        var cenO = kfO.reduce(function (t, w) { return t + w.x * pO[0] + w.y * pO[1]; }, 0) / kfO.length - midO, sideO = wayC[0] * pO[0] + wayC[1] * pO[1];
+        outN = wlC.length >= 4 || (Math.abs(cenO) < 0.5 ? sideO > 0 : sideO * cenO > 0);
+      }
+      if ((flankC || outN) && !(ahC && G.hostile(u, ahC) && ahC.hp > 0)) { F.setCorner(B, u); if (outN && !flankC && u.conds.wall) u.conds.wall.hold = true; yield 10; return; }
     }
     // missiles (his "2 - 2 rounds, reset after a march move"): a round it was shot at, with no foe in its reach, counts; two and it leaves the wall; a foe in reach or a march resets it
     var Wm = u.conds.wall; if (Wm.shot) { Wm.shotRounds = (Wm.shotRounds || 0) + 1; Wm.shot = false; }
@@ -2429,14 +2452,63 @@
     dominion: 'dominion', dragger: 'dominion', sergeantledger: 'dominion', sergeantblade: 'dominion' };
   F.teamOf = function (u) { return (u && (u.soldierTeam || F.TEAM_OF[u.kind])) || null; };
   F.aiFor = function (u) { var t = F.WALL_TEAMS[F.teamOf(u)]; return t && t.knobs ? Object.assign({}, F.WALL_AI, t.knobs) : F.WALL_AI; };
-  F.WALL_AI = { centre: 150, turn: true, idle: 2, lone: true, rejoin: true, formup: true, dress: true, fallen: true, corner: true, split: true, deep: true, ready: true, flank: true };
+  F.WALL_AI = { centre: 150, turn: true, idle: 2, lone: true, rejoin: true, formup: true, dress: true, fallen: true, corner: true, split: true, deep: true, ready: true, flank: true, back: true, outnum: true, roll: true }; // (the last three on his "all 4", 12-02: the hurt fall back to their healer, weighed; an end turns the corner when the line starts outnumbered; the two-walls roll before a commander's FORM UP)
   // (12-02, on his "go on 1-3, and 6": deep -- the caller sets out of a charge's reach; ready -- the commander's readied FORM UP in round one; flank -- a loose trained
   // one goes round a set wall's end. The flank runs after the wall's own business, for one still not set)
   var aiWallF = F.aiWall;
   F.aiWall = function* (B, u) {
     yield* aiWallF.apply(this, arguments);
     if (mine(u) || !u.turn || u.dead || u.hp <= 0 || !F.soldiering(u) || F.wallSet(u) || F.pikeSet(u, B)) return;
+    if (F.aiFor(u).back && (yield* F.fallBack(B, u))) return;
     if (F.aiFor(u).flank) yield* F.flankStep(B, u);
+  };
+  // THE HURT FALL BACK TO THEIR HEALER, WEIGHED (2026-12-02, Griz, on the Dominion's commander's "a hurt loose unit disengages toward its mender or Lady": "I like it, but
+  // as a weighted thing (vs Attacks of Opportunity and other situationals (finishing off target then moving for example)", then "all 4"). A trained one that is not set,
+  // at half its hit points or less, with one of its side up who can still heal it (Cure Wounds or Healing Word known, a slot left) and not already beside her.
+  //   FOR going: 2 for the hurt; 1 more at a quarter or less; 1 if she is within this turn's move; 1 if a mate of its side is still in the fight it leaves.
+  //   AGAINST: each foe that would strike as it leaves is 1, 2 if a blow could drop it (6 hit points or fewer); a Disengage answers them all for the price of the
+  //   action, which is 1; with no action left the blows are weighed as they stand.
+  //   FINISH, THEN MOVE: a foe in its reach at 5 hit points or fewer and the action in hand -- it strikes first (its own turn), and falls back after the blow with
+  //   what move it has, weighed again then.
+  // It goes when FOR is the greater. It walks to the square nearest her that it can reach, its move spent there (it does not run back in the same turn). The Lady, a
+  // warlock, heals nobody and is not fallen back to: the seat's reading of "its mender or Lady", standing for his overrule. F.WALL_AI.back
+  F.healerOf = function (B, u) {
+    return B.units.filter(function (w) { return w !== u && w.side === u.side && !w.dead && w.hp > 0 && RU.canAct(w) && (w.known || []).some(function (k) { return k === 'curewounds' || k === 'healingword'; }) && (w.slots || []).some(function (n) { return n > 0; }); })
+      .sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0] || null;
+  };
+  F.backWeigh = function (B, u) {
+    if (!u.turn || u.dead || u.hp <= 0 || u.hp > u.maxhp / 2 || !(u.turn.move > 0) || u.conds.prone || u.conds.restrained || u.conds.grappled) return null;
+    var h = F.healerOf(B, u); if (!h || G.dist(u, h) <= 10) return null;
+    var foes = B.units.filter(function (w) { return G.hostile(u, w) && !w.dead && w.hp > 0 && !w.object; });
+    var on = foes.filter(function (w) { return RU.canAct(w) && w.reaction > 0 && !(w.weapon && w.weapon.ranged) && G.dist(w, u) <= G.armOf(w); });
+    var prey = foes.filter(function (w) { return G.dist(u, w) <= G.armOf(u) && w.hp <= 5; })[0] || null;
+    var mates = B.units.some(function (w) { return w !== u && w !== h && w.side === u.side && !w.dead && w.hp > 0 && foes.some(function (f) { return G.dist(w, f) <= 10; }); });
+    var forIt = 2 + (u.hp <= u.maxhp / 4 ? 1 : 0) + (G.dist(u, h) <= u.turn.move + 10 ? 1 : 0) + (mates ? 1 : 0);
+    var blows = on.length + (u.hp <= 6 ? on.length : 0), dis = on.length > 0 && u.turn.action > 0 && !u.turn.disengaged;
+    return { healer: h, on: on, prey: prey, forIt: forIt, against: u.turn.disengaged ? 0 : dis ? Math.min(1, blows) : blows, dis: dis };
+  };
+  F.backStep = function* (B, u, w) {
+    var h = w.healer, rm = G.reach(u, u.turn.move), best = null;
+    Object.keys(rm).forEach(function (k) { var e = rm[k]; if (!e.stand) return; var q = k.split(',').map(Number), d = Math.max(Math.abs(q[0] - h.x), Math.abs(q[1] - h.y)); if (!best || d < best.d || (d === best.d && e.cost < best.c)) best = { q: q, d: d, c: e.cost }; });
+    if (!best || best.d >= Math.max(Math.abs(u.x - h.x), Math.abs(u.y - h.y))) return false; // (no square nearer her)
+    if (w.dis) yield* B.exec(u, { do: 'disengage' });
+    B.card(['{g}' + u.name + ' falls back toward ' + h.name + ': ' + u.hp + ' of ' + u.maxhp + ' hit points left.{/}'], 180);
+    yield* B.exec(u, { do: 'move', x: best.q[0], y: best.q[1] });
+    if (u.turn) u.turn.move = 0;
+    return true;
+  };
+  F.fallBack = function* (B, u) {
+    var w = F.backWeigh(B, u); if (!w) return false;
+    if (w.prey && u.turn.action > 0) { u.turn.backAfter = true; return false; } // (finish it first: the blow is its own turn's; then AI.turn below)
+    if (w.forIt <= w.against) return false;
+    return yield* F.backStep(B, u, w);
+  };
+  var aiTurnB = AI.turn;
+  AI.turn = function* (B, u) {
+    yield* aiTurnB.apply(this, arguments);
+    if (!u || !u.turn || !u.turn.backAfter || u.dead || u.hp <= 0 || !B.co) return;
+    delete u.turn.backAfter;
+    var w = F.backWeigh(B, u); if (w && w.forIt > w.against) yield* F.backStep(B, u, Object.assign(w, { dis: false }));
   }; // (corner, 12-02: an end member turns the CORNER on a foe at its flank; split: the caller parts the line and wheels its run at a foe past its end)
   TX.FIRST.unshift(function* (B, u) { yield* F.aiWall(B, u); });
   function hasMissile(u) {
