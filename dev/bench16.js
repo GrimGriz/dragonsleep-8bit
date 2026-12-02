@@ -22847,8 +22847,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var c2 = h2.conds, at0 = h2.hp, po = !!(c2.poisoned && c2.poisoned.hour), pa = !!(c2.paralyzed && c2.paralyzed.poison && !c2.paralyzed.save);
       h2.hp = 5; h2.ko = false; B2.sweep(); var held2 = !!(h2.conds.paralyzed && h2.conds.poisoned), ail2 = D.magic.ailments(h2), lab2 = ail2.length ? ail2[0].label : '';
       var car2 = D.roam.lasting(h2.conds); if (ail2.length) ail2[0].end(); B2.sweep(); var cured2 = !h2.conds.paralyzed && !h2.conds.poisoned;
-      okR9('THE SPIDER\'S POISON AT 0: the bite and the failed poison take ' + h2.name + ' to ' + at0 + ': poisoned for the hour (' + po + '), paralyzed by it with no save (' + pa + '); healed to 5, still held (' + held2 + '); Lesser Restoration\'s "' + lab2 + '" ends both (' + cured2 + '); off the fight it carries (' + Object.keys(car2).join(',') + ')',
-        at0 === 0 && po && pa && held2 && lab2 === 'the paralysing poison' && cured2 && !!car2.poisoned && !!car2.paralyzed);
+      okR9('THE SPIDER\'S POISON AT 0: the bite and the failed poison take ' + h2.name + ' to ' + at0 + ': poisoned for the hour (' + po + '), paralyzed by it with no save (' + pa + '); healed to 5, still held (' + held2 + '); Lesser Restoration\'s "' + lab2 + '" ends both (' + cured2 + '); off the fight, no save playing, it carries (' + Object.keys(car2).join(',') + ') -- the hour passes with the fight where no clock runs (12-02, the fixes seat; the clocked hour is mode=poisonhour1202)',
+        at0 === 0 && po && pa && held2 && lab2 === 'the paralysing poison' && cured2 && !car2.poisoned && !car2.paralyzed);
       // its hour on THE WORLD's clock: in a house game the sheet carries `until`; an hour and a bit on, H.lightsOut frees them with a word
       HR9.begin(HR9.fresh(), 0); var W2 = D.world, S2 = W2.state(), sh2 = HR9.cur.party[0], now2 = HR9.clock(HR9.cur);
       sh2.conds = D.roam.lasting({ poisoned: { paralysis: true, hour: true }, paralyzed: { poison: true, hour: true } }); var until2 = sh2.conds.poisoned && sh2.conds.poisoned.until;
@@ -24095,6 +24095,28 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eRB) { repRB.errors.push(String(eRB && eRB.stack || eRB).slice(0, 900)); }
     var preRB = document.createElement('pre'); preRB.id = 'out'; preRB.textContent = 'BENCH16 ' + JSON.stringify(repRB);
     document.body.appendChild(preRB);
+    return;
+  }
+  // A SPIDER'S HOUR OFF A FIGHT WITH NO CLOCK (mode=poisonhour1202; the fixes seat of 12-02, the play records lane's lead: "Poison's hour-long paralysis may never end on a test
+  // door's floor"): R.lasting on a hero the poison dropped -- 1 no save playing (a test door): the poison and the paralysis do not walk on; 2 a save playing: they do, stamped
+  // an hour from now, and H.lightsOut ends them when the clock passes it
+  if (get('mode', '') === 'poisonhour1202') {
+    var repPH = { checks: [], errors: [] }, memPH = {}, stGPH = D.store.get, stSPH = D.store.set, HPH = D.house, RPH = D.roam;
+    function okPH(what, v) { repPH.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function condsPH() { return { poisoned: { hour: true, by: 'spider' }, paralyzed: { hour: true, poison: true, by: 'spider' }, prone: true }; }
+    try {
+      D.store.get = function (k) { return memPH[k] ? JSON.parse(memPH[k]) : null; }; D.store.set = function (k, v) { memPH[k] = JSON.stringify(v); return true; };
+      HPH.playing = false; HPH.cur = null; var o1 = RPH.lasting(condsPH());
+      okPH('1 no save playing (a test door\'s floor): what walks on ' + JSON.stringify(Object.keys(o1)) + ' (want neither the poison nor the paralysis: no clock runs to end them)', !o1.poisoned && !o1.paralyzed && !o1.prone);
+      var rec = HPH.fresh('barley'); rec.flags.qSeen = 1; HPH.begin(rec, 0); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); }
+      var now = HPH.clock(HPH.cur), o2 = RPH.lasting(condsPH()), h = HPH.cur.party[0], u2 = o2.poisoned && o2.poisoned.until, p2 = !!o2.paralyzed, c2 = !!o2.poisoned; h.conds = o2;
+      var before = HPH.lightsOut(null).join(' '), still = !!h.conds.paralyzed; D.world.state().t += 1.01; var after = HPH.lightsOut(null).join(' ');
+      okPH('2 a save playing: the poison walks on to ' + u2 + ' (now ' + now + '), the paralysis ' + p2 + '; still on before the hour ' + still + ' ("' + before + '"); after it "' + after + '", paralyzed ' + !!h.conds.paralyzed + ' (want both carried an hour, then gone)',
+        c2 && Math.abs(u2 - now - 1) < 1e-9 && p2 && still && !before && /can move again/.test(after) && !h.conds.paralyzed && !h.conds.poisoned);
+    } catch (ePH) { repPH.errors.push(String(ePH && ePH.stack || ePH).slice(0, 900)); }
+    D.store.get = stGPH; D.store.set = stSPH; if (HPH) { HPH.playing = false; HPH.cur = null; }
+    var prePH = document.createElement('pre'); prePH.id = 'out'; prePH.textContent = 'BENCH16 ' + JSON.stringify(repPH);
+    document.body.appendChild(prePH);
     return;
   }
   // WHERE THE M MENU'S EXIT GOES (mode=mexit1202; the fixes seat of 12-02, the menus lane, his 11-27 "a check on where the m-menu exit goes from various invocations"): the menu
