@@ -1603,7 +1603,10 @@
   // action to make a DC 14 Strength [check] and succeeding"): held by its Whelm, u beside the elemental (10-14)
   Battle.whelmed = function (u, units) { return units.filter(function (w) { var r = w.conds && w.conds.restrained; if (!r || !r.whelm || w === u || G.hostile(u, w) || !G.standing(w)) return false; var h = units.filter(function (x) { return x.id === r.by; })[0]; return !!(h && G.standing(h) && G.dist(u, h) <= 5); }); };
   // the rider on w that u may strike at through w's square (ui.js valid: the attack tool on a friend's square, or one's own)
-  Battle.riderOn = function (u, w, units) { return w && !G.hostile(u, w) ? units.filter(function (r) { return r.attached && r.riding && r.master === w && G.hostile(u, r) && G.standing(r); })[0] || null : null; };
+  // every rider on w, in the units' order (the keyboard's , and . step through them: ui.js keyRider -- 12-02, the menus lane's open of 11-03: "the mouse picks each one but the keyboard
+  // reaches only the first"); riderOn is the first, the one a key's pick takes when none is stepped to
+  Battle.ridersOn = function (u, w, units) { return w && !G.hostile(u, w) ? units.filter(function (r) { return r.attached && r.riding && r.master === w && G.hostile(u, r) && G.standing(r); }) : []; };
+  Battle.riderOn = function (u, w, units) { return Battle.ridersOn(u, w, units)[0] || null; };
   // the dashes u has left this turn, 'a' and 'b' (10-04, Griz: "If she has dash and cunning dash should she be able to try the steepest climb?"): its action's, while the
   // Attack action is not begun, and a bonus action's -- Cunning Action, Expeditious Retreat; each is its speed more (ui.js reachCache: the squares a click dashes to; exec 'dashmove')
   // a dash's feet (SRD 5.1 Dash: "The increase equals your speed, after applying any modifiers"): the speed this turn is set from -- RU.speedNow (exhaustion, the

@@ -556,6 +556,7 @@
     B.peek = B.tool === 'spell' && B.spell ? underCursor(B) || null : null;
     ['up', 'down', 'left', 'right'].forEach(function (k) { if (k !== I.stickWay && I.repeat(k)) moveCursor(B, k); });
     if (I.repeat('stick')) stickCursor(B);
+    keyRider(B, u); // (the readied blow's aim too: keyRider, 12-02)
     if (I.mouse.rbtn || I.pressed('b')) { if (B.picks && B.picks.length) { D.sfx('cancel'); B.picks.pop(); return; } return holdAim(B); }
     if (I.mouse.click && B.hoverBtn >= 0 && B.buttons[B.hoverBtn].cast) return castPicks(B, u); // (the allies' CAST button)
     var byKey = I.pressed('a'), go = byKey || (I.mouse.click && !overUI(B));
@@ -764,6 +765,23 @@
   // an item aimed: the figure the mouse is on if the item takes it -- or, a flask, if it is a foe (the refusal then says why of it: out of reach, no line) -- else the square's creature
   function itemOn(B, u, hv, w) { var it = window.DS.DATA.items[B.itemId]; if (hv && (B.itemTargetOK(u, B.itemId, hv) || (it && it.use.effect === 'damage' && G.hostile(u, hv)))) return hv; var hd = w && !B.itemTargetOK(u, B.itemId, w) ? heldIn(B, u, w) : null; return hd && B.itemTargetOK(u, B.itemId, hd) ? hd : w; } // (hd: one of ours in a claw on that square, a potion for them -- heldIn, 11-21)
   UI.hoveredAt = hoveredAt; // (dev/bench16.js mode=aloftclicks1103)
+  // THE KEYBOARD'S RIDERS (12-02; the menus lane's open of 11-03, put to him 11-27: "the mouse picks each one but the keyboard reaches only the first" -- the stirges on one of
+  // the party): the cursor on a friend (or the hero) with two or more foes riding it, , and . step through them -- B.hoverUnit is set to the one stepped to, so the click, the
+  // confirm key, the outline and the tooltip all take it (hoveredAt); a key that moves the cursor onto such a square says so once
+  function keyRider(B, a) {
+    if (!a) return;
+    var x = B.cursor.x, y = B.cursor.y, rs = D.Battle.ridersOn(a, G.occupant(x, y), B.units), n = rs.length, k = x + ',' + y;
+    if (n < 2) { B.riderHint = null; return; }
+    var dir = I.pressed('turnr') ? 1 : I.pressed('turnl') ? -1 : 0;
+    if (!dir) {
+      if (B.riderHint !== k && !B.hoverUnit && ['up', 'down', 'left', 'right', 'stick'].some(function (d) { return I.repeat(d); })) { B.riderHint = k; B.card(['{y}' + n + ' riding ' + (rs[0].master === a ? 'you' : rs[0].master.name) + ':{/} the ' + B.shortName(rs[0]) + ' is aimed at.  {g}, and . pick another.{/}'], 150); }
+      return;
+    }
+    var i = rs.indexOf(B.hoverUnit); if (i < 0) i = 0;
+    var r = rs[(i + dir + n) % n]; B.hoverUnit = r; B.riderHint = k; D.sfx('cursor');
+    B.clearCards(); B.card(['{y}' + B.shortName(r) + '{/} (' + (rs.indexOf(r) + 1) + ' of ' + n + ' riding ' + (r.master === a ? 'you' : r.master.name) + ').  {g}, and . pick another.{/}'], 150);
+  }
+  UI.keyRider = keyRider; // (dev/bench16.js mode=riders1202)
   // the hero's turn, the mouse on the grid: the figure under it, else a rope's rung, else the tile. MOVE takes the tile (10-21, his 10-19 note: "when move is active, mouse hover
   // should ignore enemy hotboxes other than tiles (investigate 'fly' movement handling also)", and on the seat's lean "allies yes, the menu no", his "accept leans"): another's
   // figure, foe or friend -- or, for a flier picking at its height, any figure -- only when the tile under the mouse is on its footprint, so a tall sprite drawn over the squares
@@ -916,6 +934,7 @@
     // the grid (the left stick takes its own path, stickCursor)
     ['up', 'down', 'left', 'right'].forEach(function (k) { if (k !== I.stickWay && I.repeat(k)) moveCursor(B, k); });
     if (I.repeat('stick')) stickCursor(B);
+    keyRider(B, u); // (, and . step through the foes riding the one under the cursor -- 12-02)
     if (I.pressed('b')) {
       if (B.picks && B.picks.length) { D.sfx('cancel'); B.picks.pop(); return; }
       if (B.tool !== rest()) { D.sfx('cancel'); B.tool = rest(); B.spell = null; B.clearCards(); return; }
@@ -1336,7 +1355,7 @@
   function actAt0(B, u, x, y, byKey) {
     var T = u.turn, tool = B.tool, w = occ(x, y), hv = hoveredAt(B, x, y), foe = liveFoe(u, hv) || liveFoe(u, w), v = UI.valid(B, u, x, y); // (hv: the figure the mouse is on -- the click is on it, a foe first: UI.valid)
     if (!foe && tool === 'attack') foe = D.Battle.riderOn(u, w, B.units) || D.Battle.tendrilOn(u, w, B.units); // (a darkmantle riding a friend, or you: struck at through the square -- UI.valid; the roper's tendril the same, 10-02)
-    if (tool === 'detach') { if (v === 'ok') return UI.command(B, u, { do: 'detach', target: D.Battle.riderOn(u, w, B.units) }); return B.card(['{o}Pull it off: a friend beside you with a darkmantle on.{/}'], 120); }
+    if (tool === 'detach') { if (v === 'ok') return UI.command(B, u, { do: 'detach', target: hv && D.Battle.ridersOn(u, w, B.units).indexOf(hv) >= 0 ? hv : D.Battle.riderOn(u, w, B.units) }); /* (the rider stepped to or under the mouse, else the first -- keyRider, 12-02) */ return B.card(['{o}Pull it off: a friend beside you with a darkmantle on.{/}'], 120); }
     if (tool === 'pullout') { if (v === 'ok') return UI.command(B, u, { do: 'pullout', target: pullPick(B, u, w) }); return B.card(['{o}Pull out: a friend the water elemental or the gelatinous cube holds, it beside you.{/}'], 120); } // (the cube's: js/engulf.js, 11-25)
     if (tool === 'freenet') { if (v === 'ok') return UI.command(B, u, { do: 'freenet', target: w }); return B.card(['{o}Free from the net: a friend netted within your reach.{/}'], 120); }
     if (tool === 'breaktendril') { if (v === 'ok') return UI.command(B, u, { do: 'breaktendril', target: w }); return B.card(['{o}Break the tendril: the one it holds -- yourself, or a friend beside you.{/}'], 120); }

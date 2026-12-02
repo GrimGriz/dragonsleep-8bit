@@ -24097,6 +24097,58 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // THE KEYBOARD'S RIDERS (mode=riders1202; the fixes seat of 12-02, the menus lane's open of 11-03, put to him 11-27: "the mouse picks each one but the keyboard reaches only the
+  // first"): three stirges on one hero; 1 an arrow onto the host's square says how many ride and how to pick; 2 the friend beside, the attack cued: . steps to the second, E strikes
+  // it; , from none to the last; . wraps; 3 the host himself on his own square; 4 PULL IT OFF takes the one stepped to; 5 one rider: , and . do nothing
+  if (get('mode', '') === 'riders1202') {
+    var repRD = { checks: [], errors: [] }, UIrd = D.ui, IArd = D.input, GArd = D.grid, opts0RD = Object.assign({}, UIrd.opts);
+    function okRD(what, v) { repRD.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkRD(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function openRD(w, h) { var m = GArd.map; for (var y = 1; y + h < m.h; y++) for (var x = 1; x + w < m.w; x++) { var z = m.gz(x, y), good = true; for (var j = 0; j < h && good; j++) for (var i = 0; i < w && good; i++) { var s = m.at(x + i, y + j); if (!s || !s.walk || m.gz(x + i, y + j) !== z) good = false; } if (good) return [x, y]; } return null; }
+    function turnRD(Bx, u, tool, at) { D.rules.startTurn(u); Bx.active = u; Bx.req = { turn: u }; Bx.tool = tool; Bx.list = null; Bx.inspect = null; Bx.spell = null; Bx.picks = []; Bx.hoverUnit = null; Bx.riderHint = null; Bx.endAsk = null; Bx.cards = []; Bx.cache = null; Bx.cursor = { x: at.x, y: at.y }; }
+    function keyRD(Bx, k) { var got = [], an0 = Bx.answer; Bx.answer = function (c) { got.push(c); }; Object.assign(IArd.mouse, { inside: false, moved: false, click: false, rclick: false, rbtn: false }); IArd.edge[k] = true; try { UIrd.input(Bx, Bx.req); } finally { IArd.clear(); Bx.answer = an0; } return got; }
+    function cardRD(Bx) { var c = (Bx.cards || [])[(Bx.cards || []).length - 1]; return c ? c.lines.join(' / ').replace(/\{\/?[a-z]*\}/g, '') : ''; }
+    function idsRD(cs) { return JSON.stringify(cs.map(function (c) { return [c.do, c.target ? c.target.id : null]; })); }
+    try {
+      UIrd.opts.style = 'ring'; UIrd.opts.autoEnd = false;
+      var B = mkRD('?npc=stirge,stirge,stirge&vs=fighter:5,fighter:5&lvl=5'), o = openRD(6, 6);
+      if (!o) okRD('0 an open stretch of the class floor', false);
+      else {
+        var pa = B.units.filter(function (u) { return u.side === 'party'; }), hs = pa[0], pt = pa[1], sts = B.units.filter(function (u) { return u.side === 'foe'; });
+        hs.x = o[0] + 3; hs.y = o[1] + 3; pt.x = o[0] + 2; pt.y = o[1] + 3; sts.forEach(function (s, i) { s.x = o[0] + 5; s.y = o[1] + i; s.flies = false; s.fz = null; });
+        sts.forEach(function (s) { D.Battle.attach(hs, { by: s.id, dc: 12 }); B.mount(s, hs); s.tween = null; s.anim = 'idle'; }); B.cache = null;
+        var rs = D.Battle.ridersOn(pt, hs, B.units);
+        okRD('0 Battle.ridersOn: ' + rs.map(function (s) { return s.id; }).join(' / ') + ', riderOn ' + (D.Battle.riderOn(pt, hs, B.units) || {}).id + ' (want the three, the first)', rs.length === 3 && D.Battle.riderOn(pt, hs, B.units) === sts[0]);
+        // 1. an arrow onto the host's square: the card
+        var dirOK = null; ['up', 'down', 'left', 'right'].forEach(function (d) { if (dirOK) return; turnRD(B, pt, 'attack', hs); keyRD(B, d); var dx = B.cursor.x - hs.x, dy = B.cursor.y - hs.y; if (dx || dy) dirOK = { d: d, x: hs.x - dx, y: hs.y - dy }; });
+        turnRD(B, pt, 'attack', dirOK); keyRD(B, dirOK.d); var c1 = cardRD(B);
+        okRD('1 an arrow onto ' + hs.name + '\'s square (' + B.cursor.x + ',' + B.cursor.y + '): "' + c1 + '" (want three riding, the first aimed at, , and . named)', B.cursor.x === hs.x && B.cursor.y === hs.y && /^3 riding/.test(c1) && /, and \. pick another/.test(c1));
+        // 2. the friend beside: . then E
+        turnRD(B, pt, 'attack', hs); keyRD(B, 'turnr'); var c2 = cardRD(B), g2 = keyRD(B, 'a');
+        okRD('2 . then E (' + pt.name + ', the attack cued): stepped to ' + (B.hoverUnit ? B.hoverUnit.id : 'none') + ' -- "' + c2 + '"; E ' + idsRD(g2) + ' (want the second, ' + sts[1].id + ')', g2.length === 1 && g2[0].do === 'attack' && g2[0].target === sts[1] && /2 of 3/.test(c2));
+        turnRD(B, pt, 'attack', hs); keyRD(B, 'turnl'); var g2b = keyRD(B, 'a');
+        okRD('2 , from none: E ' + idsRD(g2b) + ' (want the last, ' + sts[2].id + ')', g2b.length === 1 && g2b[0].target === sts[2]);
+        turnRD(B, pt, 'attack', hs); keyRD(B, 'turnr'); keyRD(B, 'turnr'); keyRD(B, 'turnr'); var g2c = keyRD(B, 'a');
+        okRD('2 . three times wraps: E ' + idsRD(g2c) + ' (want the first, ' + sts[0].id + ')', g2c.length === 1 && g2c[0].target === sts[0]);
+        turnRD(B, pt, 'attack', hs); var g2d = keyRD(B, 'a');
+        okRD('2 E with nothing stepped to: ' + idsRD(g2d) + ' (want the first, as before)', g2d.length === 1 && g2d[0].target === sts[0]);
+        // 3. the host himself
+        turnRD(B, hs, 'attack', hs); keyRD(B, 'turnr'); keyRD(B, 'turnr'); var g3 = keyRD(B, 'a');
+        okRD('3 ' + hs.name + ' on his own square, . twice, E: ' + idsRD(g3) + ' (want the third, ' + sts[2].id + ')', g3.length === 1 && g3[0].do === 'attack' && g3[0].target === sts[2]);
+        // 4. PULL IT OFF
+        turnRD(B, pt, 'detach', hs); keyRD(B, 'turnl'); var g4 = keyRD(B, 'a');
+        okRD('4 PULL IT OFF, , then E: ' + idsRD(g4) + ' (want detach of the last, ' + sts[2].id + ')', g4.length === 1 && g4[0].do === 'detach' && g4[0].target === sts[2]);
+        // 5. one rider
+        sts[1].attached = false; sts[1].riding = false; sts[2].attached = false; sts[2].riding = false;
+        turnRD(B, pt, 'attack', hs); keyRD(B, 'turnr'); var g5 = keyRD(B, 'a');
+        okRD('5 one rider left: . steps to ' + (B.hoverUnit ? B.hoverUnit.id : 'none') + ', E ' + idsRD(g5) + ' (want none, the one)', !B.hoverUnit && g5.length === 1 && g5[0].target === sts[0]);
+      }
+    } catch (eRD) { repRD.errors.push(String(eRD && eRD.stack || eRD).slice(0, 900)); }
+    Object.keys(opts0RD).forEach(function (k) { UIrd.opts[k] = opts0RD[k]; });
+    var preRD = document.createElement('pre'); preRD.id = 'out'; preRD.textContent = 'BENCH16 ' + JSON.stringify(repRD);
+    document.body.appendChild(preRD);
+    return;
+  }
   if (get('mode', '') === 'aloftclicks1103') {
     var repAL = { checks: [], errors: [] }, UIal = D.ui, IAal = D.input, moAL = IAal.mouse, GAal = D.grid, opts0AL = Object.assign({}, UIal.opts);
     function okAL(what, v) { repAL.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
