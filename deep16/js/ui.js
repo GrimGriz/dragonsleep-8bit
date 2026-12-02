@@ -2588,7 +2588,9 @@
   var PATHDOTS = [];
   function dotSq(x, y, color) { var p = D.iso.center(x, y, sqZ(x, y)), s = D.iso.toScreen(p.x, p.y); PATHDOTS.push({ x: s.x, y: s.y, color: color }); }
   var LABELS = []; // (a few words pinned to a world point, drawn after the sort: the rung's height and cost -- 10-04 night)
-  function drawLabels(c) { LABELS.forEach(function (l) { D.text(c, l.text, l.x, l.y, l.color); }); LABELS = []; }
+  // (l.center: the words centred on their point and kept inside the view -- Sleep's "is in it" line, 12-01, Griz: "the text should be center-aligned on the cursor, now is a
+  // sentence that is usually half off screen to the right")
+  function drawLabels(c) { LABELS.forEach(function (l) { var x = l.x; if (l.center) { var w = D.textWidth(l.text), cw = (c.canvas && c.canvas.width) || D.W; x = Math.round(Math.max(2, Math.min(cw - w - 2, l.x - w / 2))); } D.text(c, l.text, x, l.y, l.color); }); LABELS = []; }
   function drawPathDots(c) { PATHDOTS.forEach(function (d) { c.fillStyle = R('outline', 0); c.fillRect(d.x - 2, d.y - 2, 5, 5); c.fillStyle = d.color; c.fillRect(d.x - 1, d.y - 1, 3, 3); }); PATHDOTS = []; }
   // difficult ground, marked while a move is being chosen (Griz, 10-04: "when a player's move is active, can there be markers on difficult terrain?"): a small gold X on each square the mover
   // could reach where a step in costs more than a plain one (rubble, water, web, ice, thorns); drawn with the dots, after the light pass
@@ -2747,7 +2749,7 @@
         // (Sleep's sphere on the party said in words beside the aim: the tint alone before (the gold outline only where height matters), and by the SRD its pool takes the weakest first, friend or foe -- 11-06, the desk's read of
         // his 17:42:29Z fight, Aurdin's Sleep on himself at R1, and two of the four in the 17:49 loss)
         // (shA.caught is filled only where height can matter -- sqA.inZ; on a flat floor, who stands in it: G.inArea)
-        if (S.id === 'sleep') { var slF = (sqA.inZ ? shA.caught : B.units.filter(function (w) { return G.present(w) && !w.object && G.inArea(w, sqA); })).filter(function (w) { return !G.hostile(u, w) && !w.dead && w.hp > 0 && !w.conds.asleep; }); if (slF.length) { var slP = D.iso.center(cx, cy, G.map.gz(cx, cy)), slS = D.iso.toScreen(slP.x, slP.y); LABELS.push({ x: slS.x + 18, y: slS.y - 4, text: '{o}' + slF.map(function (w) { return w.name + ' (' + w.hp + ')'; }).join(', ') + (slF.length > 1 ? ' are' : ' is') + ' in it: Sleep takes the weakest first, friend or foe{/}', color: R('bone', 1) }); } }
+        if (S.id === 'sleep') { var slF = (sqA.inZ ? shA.caught : B.units.filter(function (w) { return G.present(w) && !w.object && G.inArea(w, sqA); })).filter(function (w) { return !G.hostile(u, w) && !w.dead && w.hp > 0 && !w.conds.asleep; }); if (slF.length) { var slP = D.iso.center(cx, cy, G.map.gz(cx, cy)), slS = D.iso.toScreen(slP.x, slP.y); LABELS.push({ center: true, x: slS.x, y: slS.y - 22, text: '{o}' + slF.map(function (w) { return w.name + ' (' + w.hp + ')'; }).join(', ') + (slF.length > 1 ? ' are' : ' is') + ' in it: Sleep takes the weakest first, friend or foe{/}', color: R('bone', 1) }); } }
         shA.air.forEach(function (w) { var pa = UI.unitPos(B, w), ca = G.hostile(u, w) ? R('red', 4) : R('gold', 4); DEFER.push({ depth: 1e6, gz: 0, draw: function (c) { c.save(); c.globalAlpha = 0.9; c.strokeStyle = ca; c.lineWidth = 1; c.setLineDash([3, 2]); c.lineDashOffset = B.t / 4; c.beginPath(); c.ellipse(pa.x, pa.y, 12, 5.5, 0, 0, 7); c.stroke(); c.restore(); } }); }); // (caught up there: a ring where it flies -- the fold's 2(c))
       } else if (g.shape === 'teleport') B.mistyTargets(u, g.range, g.see).forEach(function (q) { lineSq(ctx, q[0], q[1], R('glow', 2), 0.6, 4); });
       else B.units.forEach(function (w) {

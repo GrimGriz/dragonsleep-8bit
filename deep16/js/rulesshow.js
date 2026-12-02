@@ -291,7 +291,7 @@
       D.text = function (c, s) { said.push(String(s).replace(/\{\/?[a-z]*\}/g, '')); return tx0.apply(this, arguments); }; D.ctx = cv.getContext('2d');
       // (the aim put back on the goblin for the read: his mouse over the pane moves the cursor during the wait, the words went with it, and the beat read its own card's
       // "Sleep takes" line and said NOT AS IT SHOULD BE -- his "the last one something", 11-29, found 12-01 on his "i think it's that red NOT AS IT SHOULD BE")
-      B.tool = 'spell'; B.cursor = { x: gob.x, y: gob.y };
+      turn(wizard); B.req = { turn: wizard }; B.tool = 'spell'; B.spell = { id: 'sleep', slot: 1, g: D.magic.geo('sleep'), sp: D.magic.data('sleep'), n: 1, name: 'Sleep' }; B.picks = []; B.cursor = { x: gob.x, y: gob.y }; // (the whole aim again: a click during the wait casts or drops it, 12-01)
       try { B.draw(D.ctx); } catch (eD) { said.push('threw ' + eD); } finally { D.text = tx0; D.ctx = c0; }
       B.tool = null; B.spell = null; B.req = null; B.active = null;
       var line = said.filter(function (s) { return /is in it: Sleep takes/.test(s); })[0] || said.filter(function (s) { return /Sleep takes/.test(s); })[0] || '';

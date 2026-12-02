@@ -21933,8 +21933,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function okK(what, v) { repK.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     function runK(g) { var v, k = 0, st; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
     function pinK(seq) { var i = 0; D.d = function (n) { return n === 20 ? seq[Math.min(i++, seq.length - 1)] : (n === 6 || n === 10 ? 4 : d0K(n)); }; }
-    function mkK(shields) { // (four trained fighters: the first `shields` of them with shields, the rest with pikes; two Dominion Soldiers and a goblin; all parked)
-      var B = D.npcFight('?npc=dominion,dominion,goblin&lvl=3&vs=fighter:3,fighter:3,fighter:3,fighter:3', {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); B.dark = false;
+    function mkK(shields, npc) { // (four trained fighters: the first `shields` of them with shields, the rest with pikes; two Dominion Soldiers and a goblin; all parked)
+      var B = D.npcFight('?npc=' + (npc || 'dominion,dominion,goblin') + '&lvl=3&vs=fighter:3,fighter:3,fighter:3,fighter:3', {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); B.dark = false;
       var ps = B.units.filter(function (w) { return w.side === 'party'; }), fs = B.units.filter(function (w) { return w.side === 'foe'; });
       ps.forEach(function (u, i) { u.abil.str = u.src.abil.str = 15; u.src.featIds = ['soldiering']; u.src.equip = Object.assign({}, u.src.equip || {}, i < shields ? { shield: 'shield', weapon: 'longsword' } : { shield: null, weapon: 'pike' }); u.weapon = D.save.weaponOf(u.src); u.conds = {}; });
       fs.forEach(function (w) { w.maxhp = w.hp = 999; w.conds = {}; });
@@ -21942,8 +21942,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       for (var y = 0; y <= H - 9 && !spot; y++) for (var x = 0; x <= W - 5 && !spot; x++) { var all = true; for (var yy = y; yy < y + 9 && all; yy++) for (var xx = x; xx < x + 5 && all; xx++) all = GK.canStand(ps[0], xx, yy) && Math.abs(GK.gzAt(ps[0], xx, yy) - GK.gzAt(ps[0], x, y)) < 2; if (all) spot = [x + 2, y + 4]; }
       var X = spot ? spot[0] : 5, Y = spot ? spot[1] : 5, park = [];
       for (var py = 0; py < H && park.length < 8; py++) for (var px = 0; px < W && park.length < 8; px++) if (Math.max(Math.abs(px - X), Math.abs(py - Y)) >= 6 && GK.canStand(ps[0], px, py)) park.push([px, py]);
-      var h = { B: B, a: ps[0], b: ps[1], c: ps[2], e: ps[3], d1: fs[0], d2: fs[1], g: fs[2], X: X, Y: Y, ok: !!spot };
-      [h.a, h.b, h.c, h.e, h.d1, h.d2, h.g].forEach(function (u, i) { var q = park[i] || [i, 0]; u.x = q[0]; u.y = q[1]; u.reaction = 1; });
+      var h = { B: B, a: ps[0], b: ps[1], c: ps[2], e: ps[3], d1: fs[0], d2: fs[1], g: fs[2], g2: fs[3], X: X, Y: Y, ok: !!spot };
+      [h.a, h.b, h.c, h.e, h.d1, h.d2, h.g].concat(fs.slice(3)).forEach(function (u, i) { var q = park[i] || [i, 0]; u.x = q[0]; u.y = q[1]; u.reaction = 1; });
       B.round = 3; GK.setup(B.map, B.units);
       return h;
     }
@@ -21991,6 +21991,31 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var l5 = logK(h5, n5);
       okK('no room behind the new front: the turn open ' + !!o5 + ', rides ' + (o5 ? o5.ride.length : '-') + ', steps aside ' + (o5 ? o5.swaps.length : '-') + '; the pike ' + atK(h5.c) + ', set ' + !!FK.pikeSet(h5.c, h5.B) + '; "' + (l5.match(/calls PIVOT[^/]*/) || [''])[0].slice(0, 200) + '"',
         !!o5 && o5.ride.length === 0 && o5.swaps.length === 1 && !FK.pikeSet(h5.c, h5.B) && /comes out of set/.test(l5));
+      // 6. THE PIKE LINE'S MARCH (his "don't see why a pike line shouldn't have march & pivot also"): two pikes abreast, a goblin 20 ft ahead -- the line moves together
+      // till the goblin is in the pikes' reach (10 ft), the caller's move; no PIVOT after it this round
+      var h6 = mkK(0); putK(h6, [[h6.a, 0, 2], [h6.b, 1, 2], [h6.g, 0, -2], [h6.c, -2, 4], [h6.e, 2, 4]]); RUK.startTurn(h6.a); doK(h6, h6.a, { do: 'setpikes' }); RUK.startTurn(h6.b); doK(h6, h6.b, { do: 'setpikes' });
+      var c6 = cmdK(h6, h6.a, 'pikemarch'), n6 = (h6.B.log || []).length; h6.g.reaction = 0; doK(h6, h6.a, { do: 'pikemarch' }); var l6 = logK(h6, n6), c6p = h6.B.commands(h6.a).filter(function (c) { return c.id === 'pikepivot'; })[0];
+      okK('the pike line\'s MARCH: on the ring ' + (c6 && c6.ok) + '; after -- ' + atK(h6.a) + ' and ' + atK(h6.b) + ' (from ' + h6.X + ',' + (h6.Y + 2) + '), still a line of ' + FK.pikeLineOf(h6.B, h6.a).length + ', the caller\'s held move ' + h6.a.turn.pikeMove + ', bonus ' + h6.a.turn.bonus + '; PIVOT after it "' + (c6p && c6p.why) + '"; "' + (l6.match(/calls MARCH[^/]*/) || [''])[0].slice(0, 190) + '"',
+        c6 && c6.ok && atK(h6.a) === h6.X + ',' + h6.Y && atK(h6.b) === (h6.X + 1) + ',' + h6.Y && FK.pikeLineOf(h6.B, h6.a).length === 2 && h6.a.turn.pikeMove === 0 && h6.a.turn.bonus === 1 && c6p && !c6p.ok && /move is spent|marched or turned/.test(c6p.why) && /calls MARCH: the pike line of 2 moves 10 ft north.*a foe in the pikes' reach/.test(l6));
+      // 7. THE PIKE LINE'S PIVOT: about the west one to the east -- the east one swings south of it, both face east, still joined; ABOUT FACE turns the line round in place
+      var h7 = mkK(0); putK(h7, [[h7.a, 0, 0], [h7.b, 1, 0], [h7.g, 0, -3], [h7.c, -2, 4], [h7.e, 2, 4]]); RUK.startTurn(h7.a); doK(h7, h7.a, { do: 'setpikes' }); RUK.startTurn(h7.b); doK(h7, h7.b, { do: 'setpikes' });
+      var c7 = cmdK(h7, h7.a, 'pikepivot'), os7 = FK.pikePivotOptions(h7.B, h7.a), n7 = (h7.B.log || []).length; doK(h7, h7.a, { do: 'pikepivot', pivot: h7.a, dir: 1 });
+      var l7 = logK(h7, n7), f7 = [h7.a, h7.b].map(function (u) { return u.conds.pikes ? u.conds.pikes.face.join() : '-'; }).join(' '), j7 = FK.pikeLineOf(h7.B, h7.a).length;
+      [h7.a, h7.b].forEach(function (u) { delete u.conds.pikes.marched; }); RUK.startTurn(h7.b); doK(h7, h7.b, { do: 'pikepivot', about: true }); var f7b = [h7.a, h7.b].map(function (u) { return u.conds.pikes ? u.conds.pikes.face.join() : '-'; }).join(' ');
+      okK('the pike line\'s PIVOT: on the ring ' + (c7 && c7.ok) + ', ' + os7.length + ' turns open; about the west one to the east -- ' + atK(h7.a) + ' and ' + atK(h7.b) + ' (pivot at ' + h7.X + ',' + h7.Y + '), fronts ' + f7 + ', a line of ' + j7 + '; ABOUT FACE after: fronts ' + f7b + ', at ' + atK(h7.a) + ' and ' + atK(h7.b) + ', a line of ' + FK.pikeLineOf(h7.B, h7.a).length + '; "' + (l7.match(/calls PIVOT[^/(]*/) || [''])[0] + '"',
+        c7 && c7.ok && os7.length >= 3 && atK(h7.a) === h7.X + ',' + h7.Y && atK(h7.b) === h7.X + ',' + (h7.Y + 1) && f7 === '1,0 1,0' && j7 === 2 && f7b === '-1,0 -1,0' && FK.pikeLineOf(h7.B, h7.a).length === 2 && /calls PIVOT: the pike line of 2 turns about itself to face east/.test(l7));
+      // 8. THE SHIELDS FORM ON A SET PIKE LINE (his "teach the shield AI to form on a set pike/pike like when they make their wall"): two Pike Troopers set in a line
+      // facing south, no wall yet; a Dominion Soldier's turn -- it walks to the square before one of the pikes and sets with the line's front, and that pike is a rank pike
+      var h8 = mkK(0, 'dominion,dominion,trooperpike,trooperpike'), fs8 = h8.B.units.filter(function (w) { return w.side === 'foe'; }), sh8 = fs8.filter(function (w) { return FK.bearsShield(w); }), pk8 = fs8.filter(function (w) { return !FK.bearsShield(w) && FK.pikeArm(w); });
+      fs8.forEach(function (w) { w.maxhp = w.hp = 40; });
+      if (sh8.length >= 2 && pk8.length >= 2) {
+        putK(h8, [[pk8[0], 0, -2], [pk8[1], 1, -2], [sh8[0], -2, -4], [sh8[1], 2, -4], [h8.a, 0, 4]]);
+        pk8.forEach(function (p) { RUK.startTurn(p); h8.B.active = p; p.conds.pikes = { x: p.x, y: p.y, face: [0, 1], line: true }; });
+        var ln8 = FK.pikeLineOf(h8.B, pk8[0]).length, n8 = (h8.B.log || []).length; RUK.startTurn(sh8[0]); h8.B.active = sh8[0]; h8.B.round = 1; runK(FK.aiWall(h8.B, sh8[0]));
+        var l8 = logK(h8, n8), front8 = pk8.filter(function (p) { return sh8[0].x === p.x && sh8[0].y === p.y + 1; })[0];
+        okK('the shields form on a set pike line: the line of ' + ln8 + ' facing south; the Soldier ends at ' + atK(sh8[0]) + ' (the pikes at ' + atK(pk8[0]) + ' and ' + atK(pk8[1]) + '), set ' + !!FK.wallSet(sh8[0]) + ', front ' + (sh8[0].conds.wall ? sh8[0].conds.wall.face.join() : '-') + '; the pike behind it a line pike still ' + !!(front8 && front8.conds.pikes && front8.conds.pikes.line) + ', set ' + !!(front8 && FK.pikeSet(front8, h8.B)) + '; "' + (l8.match(/takes the front[^/]*/) || [''])[0] + '"',
+          ln8 === 2 && !!front8 && FK.wallSet(sh8[0]) && sh8[0].conds.wall.face.join() === '0,1' && !front8.conds.pikes.line && FK.pikeSet(front8, h8.B) && /takes the front of .* pike line/.test(l8));
+      } else okK('the shields form on a set pike line: the harness has ' + sh8.length + ' shields and ' + pk8.length + ' pikes', false);
     } catch (e) { repK.errors.push(String(e && e.stack || e)); }
     D.d = d0K;
     var preK = document.createElement('pre'); preK.id = 'out'; preK.textContent = 'BENCH16 ' + JSON.stringify(repK);

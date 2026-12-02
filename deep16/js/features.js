@@ -1416,6 +1416,8 @@
     u.turn.bonus = 0; u.conds.wall = { x: u.x, y: u.y, face: face ? face.slice() : F.faceOf(B, u) };
     u.turn.wallMove = u.turn.move; u.turn.move = 0; D.sfx('confirm'); F.faceFront(B, u);
     var n = F.wallMates(B, u).length; if (!u.conds.wall) return false; // (F.wallSet takes off a wall that cannot stand -- prone, restrained, out of the fight: nothing set, nothing said)
+    // (a pike of a pike line straight behind it, the same front: the rank's pike from now, behind its shield -- 12-01, his "form on a set pike")
+    B.units.forEach(function (p) { var q = p.conds && p.conds.pikes, f = u.conds.wall.face; if (q && q.line && p.side === u.side && q.face[0] === f[0] && q.face[1] === f[1] && p.x === u.x - f[0] && p.y === u.y - f[1]) delete q.line; });
     var fw = FACE_WORD[u.conds.wall.face.join(',')] || '';
     B.card(['{y}' + u.name + '{/} sets shields, facing ' + fw + (n ? ', joined to ' + n + ' beside' : ', alone') + '  {g}(the bonus action; ' + (n ? '+2 AC, cover behind, THE PUSH' : 'nothing till a trained mate sets beside it') + '; its square held till it leaves){/}'], 220);
   };
@@ -1851,7 +1853,12 @@
         if (!foeWithin(B, u, 60)) { F.leavePikes(B, u); yield 8; return; }
         if (u.conds.pikes.line) { // (THE PIKE LINE, 12-01: no foe it knows of in front of the line, it leaves to set again facing them; else the thrust, where one is in reach)
           var lnA = F.pikeLineOf(B, u), frA = knownFoes(B, u).filter(function (w) { return G.dist(u, w) <= 60; });
-          if (frA.length && !frA.some(function (w) { return F.inFront(lnA.length ? lnA : [u], u.conds.pikes.face, w); })) { B.card(['{g}' + u.name + ' leaves the pike line to set it again: every foe behind it or on its flank.{/}'], 200); F.leavePikes(B, u); yield 8; return; }
+          if (frA.length && !frA.some(function (w) { return F.inFront(lnA.length ? lnA : [u], u.conds.pikes.face, w); })) {
+            // (PIVOT first, as the shields': the turn that puts the most of the foes it knows of in front of the new line)
+            var bestP = null; F.pikePivotOptions(B, u).forEach(function (o) { var ln2 = o.moves.map(function (mv) { return { x: mv.x, y: mv.y }; }), n = frA.filter(function (w) { return F.inFront(ln2, o.face, w); }).length; if (n && (!bestP || n > bestP.n)) bestP = { n: n, o: o }; });
+            if (bestP) { yield* F.pikePivot(B, u, bestP.o); if (F.canThrust(B, u)) yield* F.pikeThrust(B, u); return; }
+            B.card(['{g}' + u.name + ' leaves the pike line to set it again: every foe behind it or on its flank.{/}'], 200); F.leavePikes(B, u); yield 8; return; }
+          if (F.canPikeMarch(B, u) && !foeWithin(B, u, G.armOf(u))) { var nfA = frA.slice().sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0]; if (nfA && F.inFront(lnA.length ? lnA : [u], u.conds.pikes.face, nfA)) yield* F.pikeMarch(B, u); } // (MARCH: its nearest foe in front and none in reach)
           if (F.canThrust(B, u)) yield* F.pikeThrust(B, u);
         }
         return;
@@ -1887,7 +1894,10 @@
       if (inRank && B.round === 1 && !(u.turn && u.turn.rankHeld)) { B.card(['{g}' + u.name + ' takes the rank behind the shields, pike levelled.{/}'], 160); yield 6; }
       if (inRank) holdRank(u);
       else if (fpP && !foeWithin(B, u, G.armOf(u))) { holdRank(u); return; } // (the rank the caller's line will have, its square still held by a shield that has yet to step up: it comes as near as it can and waits there, 11-26)
-      if (inRank && F.pikeBehind(B, u) && F.canSetPikes(B, u)) { F.setPikes(B, u); yield 8; } // (behind a set shield only: with shields to form on it waits for the rank, never a pike line -- 12-01) // (the turn it stands behind a set member: SET PIKES, the bonus action -- the draft's AI)
+      // (behind a set shield only: with shields of its side to form on, the AI's pike waits in the rank's square and sets no pike line. Tried twice 12-01 -- the pike that
+      // won initiative setting a line where the rank would be -- and the watched wall of seed 4 never formed either time, the line's pikes standing in the shields' places
+      // (watchwall1120); the shields do form on a pike line that IS set -- a player's, or one left when its shields fell: "THE SHIELDS FORM ON A SET PIKE LINE", below)
+      if (inRank && F.pikeBehind(B, u) && F.canSetPikes(B, u)) { F.setPikes(B, u); yield 8; } // (the turn it stands behind a set member: SET PIKES, the bonus action -- the draft's AI)
       return;
     }
     if (!F.wallReady(u) || !(u.turn.bonus > 0)) return;
@@ -1908,6 +1918,18 @@
           var lineR = F.wallOf(B, matesR[0]), endR = yield* walkTo(B, u, lineSpots(B, u, lineR.length ? lineR : [matesR[0]]));
           if (endR && F.canSet(u)) { B.card(['{y}' + u.name + '{/} takes the end of the re-formed line.'], 160); F.setShields(B, u); yield 10; return; }
           u.wallReform = B.round; return;
+        }
+      }
+      // THE SHIELDS FORM ON A SET PIKE LINE (2026-12-01, Griz: "probably need to teach the shield AI to form on a set pike/pike like when they make their wall if a pike
+      // person got initiative before a shield person does"): a pike line of its side set, and the square before one of its pikes open -- it walks there and sets with that
+      // pike's front; the pike behind it is a rank pike from then (F.setShields). With a foe in its own reach it fights or sets as below
+      var plS = B.units.filter(function (p) { return p.side === u.side && p.conds && p.conds.pikes && p.conds.pikes.line && F.pikeSet(p, B); });
+      if (plS.length && !foeWithin(B, u, reach)) {
+        var spS = []; plS.forEach(function (p) { var f = p.conds.pikes.face, q = [p.x + f[0], p.y + f[1]]; if ((q[0] === u.x && q[1] === u.y) || (!G.occupant(q[0], q[1]) && G.canStand(u, q[0], q[1]))) spS.push(q); });
+        if (spS.length) {
+          var atS = yield* walkTo(B, u, spS), pkS = plS.filter(function (p) { var f = p.conds.pikes.face; return u.x === p.x + f[0] && u.y === p.y + f[1]; })[0];
+          if (atS && pkS && F.canSet(u)) { B.card(['{y}' + u.name + '{/} takes the front of ' + pkS.name + '\'s pike line.'], 160); F.setShields(B, u, pkS.conds.pikes.face); yield 10; }
+          return;
         }
       }
       if (!walls.length) { // (no wall of its side yet)
@@ -2235,8 +2257,7 @@
   // that front). JOINED (a set mate beside): KEEP BACK on the two squares ahead of it and SET AGAINST THE CHARGE, as the rank behind shields has them; and THE THRUST, the
   // line's own call -- a joined pike's bonus action, once a round for a line: it and every mate with its reaction to spend (the reaction spent) thrust at a foe in reach
   // ahead of the line. The desk's calls where his words are silent, standing for his overrule: the caller thrusts on its call (the bonus action), as a pushing shield's own
-  // shove is in its call; mates are not asked (the call is the line's, as the push is); no MARCH and no PIVOT of its own; a shield set before one of its pikes later changes
-  // nothing (it stays a line pike); the AI forms one only where its side has no trained shield left to form on (F.aiWall), and never a Wagon Drill dragger
+  // shove is in its call; mates are not asked (the call is the line's, as the push is); the AI forms one only where its side has no trained shield left to form on (F.aiWall), and never a Wagon Drill dragger
   function pikeMan(w) { return !!(w && !w.dead && w.hp > 0 && !w.familiar && F.soldiering(w) && !F.bearsShield(w) && F.pikeArm(w)); }
   F.pikeLineMates = function (B, u) {
     var p = u && u.conds && u.conds.pikes; if (!B || !p || !p.line || !F.pikeSet(u, B)) return [];
@@ -2281,6 +2302,83 @@
       yield 8;
     }
     F.restFront(B);
+  };
+  // THE PIKE LINE'S MARCH AND PIVOT (2026-12-01, Griz, on the desk's call that it had neither: "don't see why a pike line shouldn't have march & pivot also"). As the
+  // shield wall's (F.wallMarch, F.wallPivot): a joined line pike calls it with its own held move, one or the other a round for the line, the bonus action kept. MARCH:
+  // straight along the front, half the slowest one's speed rounded up, square by square, stopping where a foe comes into a pike's reach ahead or the ground will not take
+  // the whole line. PIVOT: a quarter turn about a member it names, who keeps its square, each other swinging no farther than a MARCH goes; or ABOUT FACE, in place (one
+  // row: nobody moves). Foes whose reach a mover leaves may strike first (F.wallLeaves)
+  F.pikeMarchFt = function (B, u) { var line = F.pikeLineOf(B, u); if (!line.length) return 0; return 5 * Math.ceil(Math.min.apply(null, line.map(speedOf)) / 2 / 5); };
+  function pikeMoved(B, line) { return line.some(function (w) { return w.conds.pikes.marched === B.round; }); }
+  function pikeAhead(B, line, face) { return line.some(function (p) { return !!thrustTarget(B, p, face); }); }
+  F.canPikeMarch = function (B, u) {
+    if (!(u && u.turn && u.turn.pikeMove > 0 && F.pikeSet(u, B) && u.conds.pikes.line)) return false;
+    var line = F.pikeLineOf(B, u), face = u.conds.pikes.face;
+    return line.length > 0 && !pikeMoved(B, line) && !pikeAhead(B, line, face) && lineCanStep(B, line, face);
+  };
+  F.pikeMarch = function* (B, u) {
+    if (!F.canPikeMarch(B, u)) return;
+    var line = F.pikeLineOf(B, u), face = u.conds.pikes.face, ft = F.pikeMarchFt(B, u), n = 0;
+    u.turn.pikeMove = 0; line.forEach(function (w) { w.conds.pikes.marched = B.round; }); D.sfx('confirm');
+    while (n * 5 < ft && !pikeAhead(B, line, face) && lineCanStep(B, line, face)) {
+      yield* F.wallLeaves(B, line.map(function (s) { return { u: s, x: s.x + face[0], y: s.y + face[1] }; }), 'marching with its line');
+      if (!F.pikeSet(u, B)) break;
+      var lineN = F.pikeLineOf(B, u); if (lineN.length !== line.length) { line = lineN; if (!line.length || pikeAhead(B, line, face) || !lineCanStep(B, line, face)) break; }
+      line.slice().sort(function (a, b) { return (b.x - a.x) * face[0] + (b.y - a.y) * face[1]; }).forEach(function (s) { F.wallStep(B, s, s.x + face[0], s.y + face[1]); });
+      if (G.setup && B.map) G.setup(B.map, B.units);
+      n++; yield 10;
+    }
+    B.card(['{y}' + u.name + '{/} calls MARCH: the pike line of ' + line.length + ' moves ' + n * 5 + ' ft ' + (FACE_WORD[face.join(',')] || 'forward') + ', as one  {g}(half the slowest one\'s speed, rounded up: ' + ft + ' ft; ' + u.name + '\'s move' + (n * 5 < ft ? '; it stops ' + (pikeAhead(B, line, face) ? 'with a foe in the pikes\' reach' : 'where the ground stops it') : '') + '){/}'], 240);
+    yield 8;
+  };
+  F.pikePivotOptions = function (B, u) {
+    if (!(u && u.turn && u.turn.pikeMove > 0 && F.pikeSet(u, B) && u.conds.pikes.line)) return [];
+    var line = F.pikeLineOf(B, u), face = u.conds.pikes.face, ft = F.pikeMarchFt(B, u), out = [];
+    if (!line.length || pikeMoved(B, line)) return [];
+    line.forEach(function (m) {
+      [1, -1].forEach(function (d) {
+        var moves = [], far = 0, nf = quarter(face, d);
+        line.forEach(function (s) { var v = quarter([s.x - m.x, s.y - m.y], d), q = { u: s, x: m.x + v[0], y: m.y + v[1] }; moves.push(q); far = Math.max(far, Math.max(Math.abs(q.x - s.x), Math.abs(q.y - s.y))); });
+        if (far * 5 > ft) return;
+        var ok = moves.every(function (mv) {
+          if (mv.x === mv.u.x && mv.y === mv.u.y) return true;
+          var o = G.occupant(mv.x, mv.y);
+          return G.canStand(mv.u, mv.x, mv.y, { ghost: true }) && (!o || o === mv.u || moves.some(function (m2) { return m2.u === o && (m2.x !== o.x || m2.y !== o.y); }));
+        });
+        if (ok) out.push({ pivot: m, dir: d, face: nf, moves: moves });
+      });
+    });
+    out.push({ about: true, pivot: null, dir: 2, face: [-face[0], -face[1]], moves: line.map(function (s) { return { u: s, x: s.x, y: s.y }; }) });
+    return out;
+  };
+  F.canPikePivot = function (B, u) { return F.pikePivotOptions(B, u).length > 0; };
+  F.pikePivot = function* (B, u, o) {
+    if (!o || !F.pikeLineOf(B, u).length || !(u.turn && u.turn.pikeMove > 0)) return;
+    var n0 = F.pikeLineOf(B, u).length; D.sfx('confirm');
+    B.card(['{y}' + u.name + '{/} calls ' + (o.about ? 'ABOUT FACE: the pike line of ' + n0 + ' turns round' : 'PIVOT: the pike line of ' + n0 + ' turns about ' + (o.pivot === u ? 'itself' : o.pivot.name)) + ' to face ' + (FACE_WORD[o.face.join(',')] || 'about') + '  {g}(' + u.name + '\'s move, in place of a MARCH; the bonus action kept){/}'], 260);
+    yield 8;
+    yield* F.wallLeaves(B, o.moves.filter(function (mv) { return mv.x !== mv.u.x || mv.y !== mv.u.y; }), 'turning with its line');
+    if (o.moves.some(function (mv) { return !F.pikeSet(mv.u, B); })) { var pv0 = o.pivot, d0 = o.dir; o = F.pikeSet(u, B) ? F.pikePivotOptions(B, u).filter(function (q) { return q.pivot === pv0 && q.dir === d0; })[0] : null; }
+    if (u.turn) u.turn.pikeMove = 0;
+    (o ? o.moves.map(function (mv) { return mv.u; }) : F.pikeLineOf(B, u)).concat(F.pikeSet(u, B) ? [u] : []).forEach(function (w) { if (w.conds.pikes) w.conds.pikes.marched = B.round; });
+    if (!o) { B.card(['  {g}the turn is broken: the line holds as it stands.{/}'], 160); yield 8; return; }
+    o.moves.forEach(function (mv) { var s = mv.u; if (mv.x !== s.x || mv.y !== s.y) F.wallStep(B, s, mv.x, mv.y); s.conds.pikes.face = o.face.slice(); });
+    if (G.setup && B.map) G.setup(B.map, B.units);
+    o.moves.forEach(function (mv) { F.faceFront(B, mv.u); });
+    yield 14;
+  };
+  F.pikePivotAsk = function* (B, u) {
+    var osAll = F.pikePivotOptions(B, u); if (!osAll.length) return null;
+    var ab = osAll.filter(function (o) { return o.about; })[0] || null, os = osAll.filter(function (o) { return !o.about; }), ms = [];
+    os.forEach(function (o) { if (ms.indexOf(o.pivot) < 0) ms.push(o.pivot); });
+    var mi = yield { prompt: { who: u, title: u.name + ': PIVOT ABOUT WHOM?', lines: ['The pike line turns a quarter about one of its members, lit on the floor, who keeps its square (your move, in place of a MARCH). ABOUT FACE turns it right round in place.'],
+      opts: ms.map(function (m, i) { return { label: (m === u ? 'YOURSELF' : Nm(B, m).toUpperCase()) + ' -- ' + (m === u ? 'HERE' : F.whereFrom(u, m)), value: i + 1 }; }).concat(ab ? [{ label: 'ABOUT FACE -- IN PLACE, TO FACE ' + (FACE_WORD[ab.face.join(',')] || '').toUpperCase(), value: -1 }] : []).concat([{ label: 'STAY', value: 0, no: true }]), pick: ms } };
+    if (!mi) return null;
+    if (mi === -1) return ab;
+    var mine2 = os.filter(function (o) { return o.pivot === ms[mi - 1]; });
+    var di = mine2.length > 1 ? yield { prompt: { who: u, title: u.name + ': PIVOT TO FACE?', lines: ['About ' + (ms[mi - 1] === u ? 'yourself' : ms[mi - 1].name) + ': which way does the line face after?'],
+      opts: mine2.map(function (o, i) { return { label: 'FACE ' + (FACE_WORD[o.face.join(',')] || '').toUpperCase(), value: i + 1 }; }).concat([{ label: 'STAY', value: 0, no: true }]) } } : 1;
+    return di ? mine2[di - 1] : null;
   };
   F.heldLine = function (u, B) { return F.wallSet(u) || F.pikeSet(u, B); }; // (a set shield or a set pike: its square held, no Dash, a move click asks)
   F.braceOf = function (p) { return F.longGuard(p) ? 2 : 1; };
@@ -2874,7 +2972,10 @@
         var lnP = !!u.conds.pikes.line;
         if (lnP) { var lineP = F.pikeLineOf(B, u); out.push({ id: 'pikethrust', label: 'THE THRUST', cost: 'B', icon: 'attack', skill: true, ok: F.canThrust(B, u), // (THE PIKE LINE, 12-01)
           why: !(T.bonus > 0) ? 'the bonus action is spent' : !lineP.length ? 'no set pike beside you' : lineP.some(function (w) { return w.conds.pikes.thrust === B.round; }) ? 'the line has thrust this round' : 'no foe ahead in the line\'s reach',
-          note: 'the whole pike line thrusts as one: you (the bonus action) and each mate with its reaction, each at a foe ahead in its reach; once a round for the line' }); }
+          note: 'the whole pike line thrusts as one: you (the bonus action) and each mate with its reaction, each at a foe ahead in its reach; once a round for the line' });
+          if (lineP.length) { var mvdP = lineP.some(function (w) { return w.conds.pikes.marched === B.round; }); // (the line's MARCH and PIVOT, 12-01)
+            out.push({ id: 'pikemarch', label: 'MARCH', cost: 'M', icon: 'move', skill: true, ok: F.canPikeMarch(B, u), why: !(T.pikeMove > 0) ? 'your move is spent' : mvdP ? 'the line has marched or turned this round' : 'a foe in the pikes\' reach, or no room ahead', note: 'no foe in reach ahead: the whole pike line moves ' + F.pikeMarchFt(B, u) + ' ft forward together (half the slowest one\'s speed, rounded up; your move)' });
+            out.push({ id: 'pikepivot', label: 'PIVOT', cost: 'M', icon: 'move', skill: true, ok: F.canPikePivot(B, u), why: !(T.pikeMove > 0) ? 'your move is spent' : 'the line has marched or turned this round', note: 'the whole pike line turns a quarter about the member you pick, who keeps its square -- or ABOUT FACE, right round in place (your move, in place of a MARCH; foes whose reach a member leaves may strike)' }); } }
         out.push({ id: 'leavepikes', label: lnP ? 'LEAVE THE PIKE LINE' : 'LEAVE THE PIKE WALL', cost: 'B', icon: 'attack', skill: true, ok: T.bonus > 0, why: 'the bonus action is spent', note: 'a bonus action: your move back' + (F.pikeJoined(u, B) ? '' : lnP ? ' (no set pike beside you: no pike line yet)' : ' (the shield before you is not joined: no pike wall yet)') });
       }
     }
@@ -2997,6 +3098,11 @@
       case 'setpikes': if (F.canSetPikes(B, u)) { F.setPikes(B, u); yield 10; } return; // (THE PIKE WALL, 11-21)
       case 'leavepikes': if (F.pikeSet(u, B) && u.turn.bonus > 0) { F.leavePikes(B, u); yield 8; } return;
       case 'pikethrust': yield* F.pikeThrust(B, u); return; // (THE PIKE LINE, 12-01)
+      case 'pikemarch': yield* F.pikeMarch(B, u); return;
+      case 'pikepivot': {
+        var ppo = c.about ? F.pikePivotOptions(B, u).filter(function (o) { return o.about; })[0] : c.pivot ? F.pikePivotOptions(B, u).filter(function (o) { return o.pivot === c.pivot && (c.dir == null || o.dir === c.dir); })[0] : (mine(u) ? yield* F.pikePivotAsk(B, u) : null);
+        if (ppo) yield* F.pikePivot(B, u, ppo); return;
+      }
       case 'wallmove': { // (a move click with shields set: asked -- LEAVE THE WALL? Yes leaves at LEAVE's cost and walks there; no holds. Griz, 11-20; ui.js actAt. Pikes set: the same, 11-21)
         var pkW = !F.wallSet(u) && F.pikeSet(u, B), wWord = pkW ? 'THE PIKE WALL' : 'THE WALL';
         if (!F.wallSet(u) && !pkW) return;
