@@ -605,10 +605,13 @@
     return best;
   };
   // the token onto a square, a step at a time as a click's walk (a room's spot across the counter from its keeper: js/town.js T.fire). True if it got there
+  // a beat that stops a walk where it stands (12-02: Papa and Lymen's talk at the Hex's front door, js/hours.js H16.papaDue -- a click on the Hex's door walked by here and in,
+  // and the floor's beats are asked only between the main loop's steps): the walk ends short, and the loop plays the beat next
+  R.walkStop = function (B) { return !!(D.hours && D.hours.papaDue && D.hours.papaDue(B)); };
   R.walkTo = function* (B, at) {
     var t = B.roam.token; if (t.x === at[0] && t.y === at[1]) return true;
     var p = R.walkRoute(t, at); if (!p) return false;
-    while (p.length) { yield* R.step(B, t, p.shift()); var ev = yield* R.arrive(B); if (ev) return false; }
+    while (p.length) { yield* R.step(B, t, p.shift()); var ev = yield* R.arrive(B); if (ev) return false; if (p.length && R.walkStop(B)) { t.anim = 'idle'; t.animT = B.t; return false; } }
     t.anim = 'idle'; t.animT = B.t; return t.x === at[0] && t.y === at[1];
   };
   // a door clicked -- drawn in its wall (js/town.js T.doorClick) or its threshold (R.useAt) -- walked to, and in from its threshold with the last step finished (10-28, his find
@@ -625,7 +628,7 @@
   // reached (10-28, his eye on the dens: "clicking on the chest in the poison gas area lets you collect from 6 away")
   R.walkBeside = function* (B, at) {
     var t = B.roam.token, best = R.besidePath(B, at);
-    while (best && best.length) { yield* R.step(B, t, best.shift()); var ev = yield* R.arrive(B); if (ev) break; }
+    while (best && best.length) { yield* R.step(B, t, best.shift()); var ev = yield* R.arrive(B); if (ev || (best.length && R.walkStop(B))) break; } // (R.walkStop: a beat on the way, 12-02)
     t.anim = 'idle'; t.animT = B.t;
     return Math.max(Math.abs(t.x - at[0]), Math.abs(t.y - at[1])) <= 1;
   };

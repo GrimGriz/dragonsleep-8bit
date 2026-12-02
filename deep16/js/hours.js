@@ -470,12 +470,18 @@
     work: 'Want a name? Winters pays for honest legs. Hessle\'s board pays for brave ones. The Warrens pay for strong backs. The sand pays for fools.',
     inside: '{g}Lymen goes back into the Hex.{/}'
   };
+  // THE AREA AROUND THE FRONT DOOR (12-02, the fixes seat; his 11-03 "This seems to trigger on first exit of hex in actual gameplay, can we get it before the player enters hex with
+  // proper triggering?", then 11-27: "the papa and lymen talk trigger should probably be the area around the front door of the hex, they might get there by leaving the hex after
+  // having gone in north, west or east"): it asked `!R0.path`, and a walk leaves R0.path an EMPTY list (js/roam.js shifts each step off), so after any walk on the street it never
+  // fired -- till a door's arrival set the path null, which on the town is coming back out of the Hex. Now it fires mid-walk too, a step at a time, the moment the party is within
+  // H16.DOOR_FT of the front door's squares (marks.hexFront) or of Papa in it -- walking up the plaza, by keys or a click, or out of the Hex by the front; the walk stops for it (papaScene)
   H16.papaDue = function (B) {
-    var R = D.roam, R0 = B && B.roam, def = R.def, Hs = D.house; if (!R0 || !def || !def.town || def.room || def.hexIn || !R.house() || R0.mode !== 'walk' || R0.path) return false;
+    var R = D.roam, R0 = B && B.roam, def = R.def, Hs = D.house; if (!R0 || !def || !def.town || def.room || def.hexIn || !R.house() || R0.mode !== 'walk') return false;
     var st = C.state(B), rec = Hs && Hs.cur; if (!st || !rec || st.flags.papaLymen) return false;
     if (rec.lead !== 'lymen' && ((rec.hired || []).indexOf('lymen') >= 0 || (rec.party || []).length >= 4)) { st.flags.papaLymen = 1; return false; } // (Lymen already with them: a save from before)
     var p = B.units.filter(function (u) { return u.npc === 'papa'; })[0], t = R0.token; if (!p) return false;
-    return Math.hypot(t.x - p.x, t.y - p.y) * (def.ft || 5) <= H16.DOOR_FT;
+    var at = ((def.marks && def.marks.hexFront) || []).concat([[p.x, p.y]]);
+    return at.some(function (q) { return Math.hypot(t.x - q[0], t.y - q[1]) * (def.ft || 5) <= H16.DOOR_FT; });
   };
   H16.HERO_NAME = { barley: 'Barley', vivian: 'Vivian', aurdin: 'Aurdin', lymen: 'Lymen' };
   H16.line = function (u, who, text) { return { prompt: { who: u, title: who, lines: D.roam.wrap([text]), opts: [{ label: 'NEXT', value: 0 }] } }; };
@@ -492,7 +498,7 @@
   H16.papaScene = function* (B) {
     var R = D.roam, R0 = B.roam, t = R0.token, st = C.state(B), f = st.flags, rec = D.house.cur, P = H16.PAPA, lyLead = rec.lead === 'lymen', G = D.grid;
     var papa = B.units.filter(function (u) { return u.npc === 'papa'; })[0], ly = lyLead ? t : null;
-    f.papaLymen = 1;
+    f.papaLymen = 1; R0.path = null; t.anim = 'idle'; t.animT = B.t; // (a walk up the plaza stops for it: H16.papaDue fires mid-walk, 12-02)
     if (!lyLead) { // (Lymen in the door beside Papa: his own figure, the save's look for him, as the hires stand -- js/company.js)
       var at = null, bd = Infinity; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var q = [papa.x + dx, papa.y + dy]; if ((dx || dy) && G.canStand && G.canStand(papa, q[0], q[1])) { var dd = Math.hypot(q[0] - t.x, q[1] - t.y); if (dd < bd) { bd = dd; at = q; } } }
       if (at) {

@@ -24097,6 +24097,53 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // PAPA AND LYMEN AT THE FRONT DOOR'S AREA (mode=papadoor1202; the fixes seat of 12-02, Silverton's lane, his 11-27: "the papa and lymen talk trigger should probably be the area
+  // around the front door of the hex, they might get there by leaving the hex after having gone in north, west or east"): 1 the party stood two squares off the front door after a
+  // walk (R0.path an empty list, as js/roam.js leaves it): due; 2 a walk up the plaza toward the door, the roam's own loop driven: the talk plays before the Hex, the walk stopped;
+  // 3 by the back door: not due; 4 out of the Hex by the front door: due
+  if (get('mode', '') === 'papadoor1202') {
+    var repPD = { checks: [], errors: [] }, memPD = {}, stGPD = D.store.get, stSPD = D.store.set, HHp = D.house, RHp = D.roam, HWp = D.hours, CHp = D.counter, THp = D.town;
+    function okPD(what, v) { repPD.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function drivePD(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 20000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function topPD() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
+    function newPD(lead) { HHp.playing = false; HHp.cur = null; var rec = HHp.fresh(lead); rec.flags.qSeen = 1; HHp.begin(rec, 0); var B = topPD(); D.battle = B; if (B && B.co) drivePD(B.co, null, 2); var k = 0; while (HWp.due(B) && HWp.next.play !== HWp.papaScene && k++ < 12) drivePD(HWp.beat(B), null, 600); HWp.next = null; return B; }
+    function standPD(B, q, far, side) { var t = B.roam.token, G0 = D.grid, best = null; for (var dy = -far; dy <= far; dy++) for (var dx = -far; dx <= far; dx++) { var x = q[0] + dx, y = q[1] + dy * side; if (side && dy * side <= 0 && dy) continue; var dd = Math.hypot(dx, dy); if (Math.round(dd) !== far || !G0.canStand(t, x, y) || G0.occupant(x, y)) continue; if (!best || Math.abs(dx) < Math.abs(best[0] - q[0])) best = [x, y]; } return best; }
+    function pathPD(B, from, to) { var t = B.roam.token, G0 = D.grid, p = [], c = from.slice(), seen = {}; for (var k = 0; k < 40 && (c[0] !== to[0] || c[1] !== to[1]); k++) { var nb = null, nd = 1e9; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var x = c[0] + dx, y = c[1] + dy, d = Math.hypot(x - to[0], y - to[1]); if ((!dx && !dy) || seen[x + ',' + y] || !(G0.canStand(t, x, y) || (x === to[0] && y === to[1]))) continue; if (d < nd) { nd = d; nb = [x, y]; } } if (!nb) break; seen[nb[0] + ',' + nb[1]] = 1; p.push(nb); c = nb; } return p; }
+    try {
+      D.store.get = function (k) { return memPD[k] ? JSON.parse(memPD[k]) : null; }; D.store.set = function (k, v) { memPD[k] = JSON.stringify(v); return true; };
+      var B = newPD('barley'), def = RHp.def, fr = def.marks.hexFront[0], bk = def.marks.hexBack[0], papa = B.units.filter(function (u) { return u.npc === 'papa'; })[0], t = B.roam.token, st = CHp.state(B);
+      okPD('0 Silverton by Barley: the front door at ' + fr + ', the back at ' + bk + ', Papa at ' + (papa && papa.x + ',' + papa.y) + ', ' + (def.ft || 5) + ' ft a square, the talk not had (' + !st.flags.papaLymen + ')', !!papa && !st.flags.papaLymen && !def.hexIn);
+      // 1. after a walk, two squares south of the front door
+      var s1 = standPD(B, fr, 2, 1); t.x = s1[0]; t.y = s1[1]; B.roam.path = []; B.roam.mode = 'walk';
+      var d1 = HWp.papaDue(B); okPD('1 stood at ' + s1 + ' after a walk (the path an empty list): due ' + d1 + ' (want true)', d1 === true);
+      // 2. a walk from eight squares off, up the plaza: the roam's loop driven
+      // (a) a square in front of the door clicked: R.walkRoute, the main loop's path
+      var s2 = standPD(B, fr, 8, 1) || standPD(B, fr, 7, 1), e2 = standPD(B, fr, 1, 1); t.x = s2[0]; t.y = s2[1]; var p2 = RHp.walkRoute(t, e2); B.roam.path = (p2 || []).slice(); var start2 = (p2 || []).length;
+      drivePD(B.co, function () { return !!st.flags.papaLymen || !!RHp.def.hexIn; }, 20000);
+      var in2 = !!RHp.def.hexIn, at2 = [t.x, t.y], left2 = B.roam.path ? B.roam.path.length : null;
+      okPD('2a walked from ' + s2 + ' to ' + e2 + ', before the door (' + start2 + ' steps): the talk ' + !!st.flags.papaLymen + ' at ' + at2 + ', ' + Math.round(Math.hypot(at2[0] - fr[0], at2[1] - fr[1]) * (def.ft || 5)) + ' ft from the door, inside the Hex ' + in2 + ', the walk left ' + left2 + ' (want the talk, outside, within 90 ft, the walk stopped)', !!st.flags.papaLymen && !in2 && !left2 && Math.hypot(at2[0] - fr[0], at2[1] - fr[1]) * (def.ft || 5) <= 90 && start2 > 3);
+      // (b) the Hex's door itself clicked: R.walkInto -- the walk stops short, the talk, and no Hex
+      var B2 = newPD('aurdin'), t2 = B2.roam.token, st2 = CHp.state(B2), tr2 = (RHp.def.src8.triggers || []).filter(function (x) { return x.id === 'hex:front'; })[0];
+      // (a square the click reaches the door from -- R.clickFt -- and outside the door's 90 ft: the plaza's nearest way round)
+      var s2b = null, r2b = null; for (var yy = fr[1] - 12; yy <= fr[1] + 12 && !s2b; yy++) for (var xx = fr[0] - 12; xx <= fr[0] + 12 && !s2b; xx++) { if (Math.hypot(xx - fr[0], yy - fr[1]) <= 4 || !D.grid.canStand(t2, xx, yy) || D.grid.occupant(xx, yy)) continue; t2.x = xx; t2.y = yy; var rr = RHp.walkRoute(t2, fr); if (rr && rr.length >= 5 && rr.length * 5 <= RHp.clickFt()) { s2b = [xx, yy]; r2b = rr; } }
+      t2.x = s2b[0]; t2.y = s2b[1]; B2.roam.path = null;
+      drivePD(RHp.walkInto(B2, tr2, fr), null, 20000); var in2b = !!RHp.def.hexIn, at2b = [t2.x, t2.y];
+      drivePD(B2.co, function () { return !!st2.flags.papaLymen || !!RHp.def.hexIn; }, 20000);
+      okPD('2b the front door clicked from ' + s2b + ' (' + (r2b ? r2b.length : 'no') + ' steps, the click\'s reach ' + RHp.clickFt() + ' ft): the walk stopped at ' + at2b + ' (inside the Hex ' + in2b + '), then the talk ' + !!st2.flags.papaLymen + ', inside after it ' + !!RHp.def.hexIn + ' (want stopped outside, the talk, still outside)', !in2b && !!st2.flags.papaLymen && !RHp.def.hexIn);
+      // 3. by the back door
+      var B3 = newPD('barley'), t3 = B3.roam.token, b3 = standPD(B3, RHp.def.marks.hexBack[0], 1, -1) || standPD(B3, RHp.def.marks.hexBack[0], 1, 0); t3.x = b3[0]; t3.y = b3[1]; B3.roam.path = [];
+      var d3 = HWp.papaDue(B3); okPD('3 by the back door at ' + b3 + ': due ' + d3 + ' (want false: the front door\'s area only)', d3 === false);
+      // 4. out of the Hex by the front: the floor laid at the door, as the town's door puts them
+      var B4 = newPD('vivian'), tr4 = (RHp.def.src8.triggers || []).filter(function (x) { return x.id === 'hex:front'; })[0];
+      drivePD(THp.fire(B4, tr4), function () { return !!RHp.def.hexIn; }, 3000); var inHex4 = !!RHp.def.hexIn;
+      var B4b = topPD(); D.battle = B4b; if (B4b && B4b.co) drivePD(B4b.co, null, 2); var stHex4 = CHp.state(B4b).flags.papaLymen;
+      okPD('4 into the Hex by the front door with no talk on the way (the trigger fired straight): inside ' + inHex4 + ', the talk had ' + !!stHex4 + ' (want inside; the talk waits for the street)', inHex4);
+    } catch (ePD) { repPD.errors.push(String(ePD && ePD.stack || ePD).slice(0, 900)); }
+    D.store.get = stGPD; D.store.set = stSPD; if (D.house) { D.house.playing = false; D.house.cur = null; }
+    var prePD = document.createElement('pre'); prePD.id = 'out'; prePD.textContent = 'BENCH16 ' + JSON.stringify(repPD);
+    document.body.appendChild(prePD);
+    return;
+  }
   // THE KEYBOARD'S RIDERS (mode=riders1202; the fixes seat of 12-02, the menus lane's open of 11-03, put to him 11-27: "the mouse picks each one but the keyboard reaches only the
   // first"): three stirges on one hero; 1 an arrow onto the host's square says how many ride and how to pick; 2 the friend beside, the attack cued: . steps to the second, E strikes
   // it; , from none to the last; . wraps; 3 the host himself on his own square; 4 PULL IT OFF takes the one stepped to; 5 one rider: , and . do nothing
