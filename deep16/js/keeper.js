@@ -620,7 +620,7 @@
     var out = props0.apply(this, arguments), gm = geo();
     if (def().waterLevel != null) { // the water: one flat sheet over the flooded steps, the steps showing through it (a drawing only)
       for (var wy = 0; wy < B.map.h; wy++) for (var wx = 0; wx < B.map.w; wx++) {
-        var ws = B.map.at(wx, wy); if (!ws || ws.ch !== '~') continue;
+        var ws = B.map.at(wx, wy); if (!ws || (ws.ch !== '~' && !ws.deep)) continue; // (the deep under the sheet too: the chuul's lake, data/maps.js point, 12-02 -- the stair has no deepWater)
         out.push({ depth: wx + wy + 0.12, gz: def().waterLevel, layer: 0, draw: (function (x, y) { return function (ctx) {
           var iso = D.iso, c = iso.center(x, y, def().waterLevel), s2 = iso.toScreen(c.x, c.y), hw = iso.TW / 2, hh = iso.TH / 2, t = B.t / 40, deep = 1 - Math.min(1, (def().waterLevel - B.map.gz(x, y)) / 40);
           ctx.globalAlpha = 0.34 + 0.2 * (1 - deep); ctx.fillStyle = deep > 0.5 ? '#1c3f78' : '#2c5f9a'; ctx.beginPath(); ctx.moveTo(s2.x, s2.y - hh); ctx.lineTo(s2.x + hw, s2.y); ctx.lineTo(s2.x, s2.y + hh); ctx.lineTo(s2.x - hw, s2.y); ctx.closePath(); ctx.fill();
