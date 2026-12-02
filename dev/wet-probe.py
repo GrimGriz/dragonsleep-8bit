@@ -1,6 +1,6 @@
 """THE SETTLING on the grid (09-30b): builds dev/wet-probe.html from DEEP16's own script list (bench16.build_page's way) with
 dev/wet-probe.js in place of bench16.js, runs it in headless Edge, prints the checks.  python dev/wet-probe.py"""
-import os, re, sys, json, subprocess, tempfile, urllib.parse
+import os, re, sys, json, subprocess, tempfile, urllib.parse, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench16
@@ -16,6 +16,7 @@ def main():
     url = 'file:///' + out.replace('\\', '/') + '?' + urllib.parse.urlencode(dict(a.split('=', 1) for a in sys.argv[1:] if '=' in a))
     try:
         p = subprocess.run([bench16.EDGE, '--headless=new', '--disable-gpu', '--no-first-run', '--allow-file-access-from-files'] + bench16.EXTRA + ['--user-data-dir=' + prof, '--dump-dom', url], capture_output=True, timeout=300)
+        shutil.rmtree(prof, ignore_errors=True)  # (its headless profile, once read: these left one a run in temp, ~4,000 folders and 510 MB by 12-02 -- the todo 6's lead of 10-08)
     finally:
         os.remove(out)
     dom = p.stdout.decode('utf-8', 'replace')

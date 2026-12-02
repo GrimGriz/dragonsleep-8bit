@@ -1,6 +1,6 @@
 """Pyro's measure in the 8-bit battle (09-30b): dev/bench8.py's page with dev/pyro8-probe.js in place of bench8.js.
   python dev/pyro8-probe.py"""
-import os, re, sys, json, subprocess, tempfile
+import os, re, sys, json, subprocess, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench8
@@ -16,6 +16,7 @@ def main():
     url = 'file:///' + out.replace('\\', '/')
     try:
         p = subprocess.run([bench8.EDGE, '--headless=new', '--disable-gpu', '--no-first-run', '--allow-file-access-from-files'] + bench8.EXTRA + ['--user-data-dir=' + prof, '--dump-dom', url], capture_output=True, timeout=300)
+        shutil.rmtree(prof, ignore_errors=True)  # (its headless profile, once read: these left one a run in temp, ~4,000 folders and 510 MB by 12-02 -- the todo 6's lead of 10-08)
     finally:
         os.remove(out)
     dom = p.stdout.decode('utf-8', 'replace')

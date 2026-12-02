@@ -18,7 +18,7 @@ Linux container set DEEP16_BROWSER=/opt/pw-browsers/chromium DEEP16_BROWSER_ARGS
   python dev/walk8.py leg=all n=20 table        every leg; writes here-to-there.md at the repo root (jobs=4 at a time)
   python dev/walk8.py leg=gulch n=1 check       the gate's line (dev/check.py all): one walk, FAIL on an error or a walk that found no path
 """
-import json, os, re, subprocess, sys, tempfile, time, urllib.parse, zlib, html as H
+import json, os, re, subprocess, sys, tempfile, time, urllib.parse, zlib, html as H, shutil
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -153,6 +153,7 @@ def run_leg(pg, name, n, seed=1, lvl=None, timeout=1800, log=False, hand=True, e
     cmd = [bench8.EDGE, '--headless=new', '--disable-gpu', '--no-first-run', '--allow-file-access-from-files'] + bench8.EXTRA + ['--user-data-dir=' + prof, '--dump-dom', url]
     t0 = time.time()
     p = subprocess.run(cmd, capture_output=True, timeout=timeout)
+    shutil.rmtree(prof, ignore_errors=True)  # (its headless profile, once read: these left one a run in temp, ~4,000 folders and 510 MB by 12-02 -- the todo 6's lead of 10-08)
     dom = p.stdout.decode('utf-8', 'replace')
     m = re.search(r'BENCH8 (\{.*\})', dom, re.S)
     if not m:

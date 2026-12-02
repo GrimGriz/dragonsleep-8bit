@@ -3,7 +3,7 @@ dev/keeper-probe.js in place of bench16.js, runs it in headless Edge, prints the
   runs=30 lvls=3,4,5 start=rune ...   whole fights by the class AI (start=ledge|rune: where the party comes in, 10-03)
   main=<ref>                          the commit the ladder's fight is diffed against (default MAIN_REF: main before the Keeper work landed)
   eight=0                             leave out the 8-bit half (dev/keeper8-probe.js: the stair's quest, the rune, the spawns through the seam)"""
-import os, re, sys, json, subprocess, tempfile, urllib.parse
+import os, re, sys, json, subprocess, tempfile, urllib.parse, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -120,6 +120,7 @@ def sheet_checks():
 def edge(page, params, tag, prof):
     url = 'file:///' + page.replace('\\', '/') + ('?' + urllib.parse.urlencode(params) if params else '')
     p = subprocess.run([bench16.EDGE] + bench16.EXTRA + ['--headless=new', '--disable-gpu', '--no-first-run', '--allow-file-access-from-files', '--user-data-dir=' + prof, '--dump-dom', url], capture_output=True, timeout=600)
+    shutil.rmtree(prof, ignore_errors=True)  # (its headless profile, once read: these left one a run in temp, ~4,000 folders and 510 MB by 12-02 -- the todo 6's lead of 10-08)
     dom = p.stdout.decode('utf-8', 'replace')
     import html as H
     m = re.search(tag + r' (\{.*?\})\s*</pre>', dom, re.S)

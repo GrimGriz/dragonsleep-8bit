@@ -1,6 +1,6 @@
 """Walks the spell gallery (deep16/js/gallery.js D.fxGallery) once per spell, headless, and prints each spell's cards as JSON.
   python dev/gallery-walk.py [raw=1] [only=a,b]   (raw=1: the foes as they were before 10-02's normies -- diff the two runs)"""
-import json, os, re, subprocess, sys, tempfile, importlib.util, html as H
+import json, os, re, subprocess, sys, tempfile, importlib.util, html as H, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('b', os.path.join(HERE, 'bench16.py')); b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
 args = dict(a.split('=', 1) for a in sys.argv[1:] if '=' in a)
@@ -29,6 +29,7 @@ url = 'file:///' + out.replace(chr(92), '/') + '?' + '&'.join('%s=%s' % kv for k
 prof = tempfile.mkdtemp()
 try:
     p = subprocess.run([b.EDGE, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--user-data-dir=' + prof, '--dump-dom', url], capture_output=True, timeout=900)
+    shutil.rmtree(prof, ignore_errors=True)  # (its headless profile, once read: these left one a run in temp, ~4,000 folders and 510 MB by 12-02 -- the todo 6's lead of 10-08)
 finally:
     os.remove(out)
 m = re.search(r'GW (\{.*\})</pre>', p.stdout.decode('utf8', 'replace'), re.S)
