@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · ruled · the art · THE HIGHWAY'S ART: road and cave tiles first, the stations code-built in grey and walked before their fittings are asked (pastes 2 to 4 held; paste 5, seals and cavern, added); a seal carries Rekknar's sign; one stone for all three stations; a people ask to come (generic dwarf costumes, a generic for the other playable races) · *"Yes, lamps"*, *"the seal of the appropriate dwarven deity (Rekknar?) makes sense from this end"*, *"get the tiles for the caves and the road first and code-build the stations and look/test before deciding what tiles it needs? lean yes"*
 - 2026-12-02 · `516754d8` · the clock · The survivors' skill lines (look, knack, why him, which way) wait for "What drove you out?"; five openings where there were four · *"there's this weird conversational thing that happens - like stuff barley can and aurdin can say seem to follow up coherently only vivian says her thing first (stirge, two drovers one with weak arms)"*
 - 2026-12-02 · `c046318a` · the art · ART WANTED 108, a draft in the outbox: the highway to Deepholm's floor, a lamp station's fittings, the chandlery and the bonded store, Deepholm's door; "ramps" read as the lamps and asked of him · *"review the plans for the roads and the dwarven stops on it (ramps) and outbox an art department request for what we'll find useful when we build it"*
 
