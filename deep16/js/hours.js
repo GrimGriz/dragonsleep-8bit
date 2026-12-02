@@ -964,7 +964,7 @@
   };
   // C2: renown 2 -- Papa's runner once, a Hex boy who finds the party on Silverton's street or in the Hex; on the third floor, the sitting
   H16.lookDue = function (B) {
-    var R = D.roam, R0 = B && B.roam, def = R.def; if (!R0 || !def || !R.house() || R0.mode !== 'walk' || R0.path) return false;
+    var R = D.roam, R0 = B && B.roam, def = R.def; if (!R0 || !def || !R.house() || R0.mode !== 'walk' || R.walking(R0)) return false;
     var street = def.key === 'silverton' && def.town && !def.room && !def.hexIn && !def.cut; if (!def.hexIn && !street) return false;
     var f = R0.flags; if (f.councilSeen || C.renownOf() < 2) return false;
     return def.hexIn === 3 || ((street || def.hexIn === 1) && !f.councilCalled);
@@ -1050,7 +1050,7 @@
     R.def.councilAt = null; D.grid.setup(B.map, B.units); B.focus(B.roam.token); B.card(R.wrap([H16.TABLE.rise]), 240);
   };
   // a council's night on the third floor: the shot once a night, the party at the back
-  H16.nightDue = function (B) { var R = D.roam, def = R.def, R0 = B && B.roam; return !!(def && def.hexIn === 3 && def.councilAt === 'night' && R0 && R0.mode === 'walk' && !R0.path && R0.tableDay !== H16.day()); };
+  H16.nightDue = function (B) { var R = D.roam, def = R.def, R0 = B && B.roam; return !!(def && def.hexIn === 3 && def.councilAt === 'night' && R0 && R0.mode === 'walk' && !R.walking(R0) && R0.tableDay !== H16.day()); };
   H16.nightPlay = function* (B) { B.roam.tableDay = H16.day(); yield* H16.tableShot(B, H16.TABLE.night); };
 
   // ---------------------------------------------------------------- SILVERTON'S HOURS (the lane's 3; RULED 10-28: his "1 - I'm onboard", the town's clock and WAIT; "2 - basically
@@ -1205,7 +1205,7 @@
     return ev;
   };
   // the turn: the hour's turn now not the street's -- laid again, and said
-  H16.turnDue = function (B) { var R = D.roam, def = R.def, R0 = B && B.roam; return !!(def && def.hours && !def.room && R0 && R0.mode === 'walk' && !R0.path && H16.phaseOf(H16.hourNow(R.q, B)) !== def.phase); };
+  H16.turnDue = function (B) { var R = D.roam, def = R.def, R0 = B && B.roam; return !!(def && def.hours && !def.room && R0 && R0.mode === 'walk' && !R.walking(R0) && H16.phaseOf(H16.hourNow(R.q, B)) !== def.phase); };
   H16.turnPlay = function* (B) {
     var h = H16.hourNow(D.roam.q, B), was = D.roam.def.phase; H16.relay(B, h); H16.light(B);
     if (D.roam.def.phase !== was) { D.sfx('popup'); B.card(D.roam.wrap([H16.TURN[D.roam.def.phase]]), 320); yield 20; }
@@ -1849,7 +1849,7 @@
   H16.pitTake = function (ff) { ff.forEach(function (f) { if (f) f.councilNotice = 1; }); };
   H16.pitTrail = function (where) { if (D.house && D.house.trail) D.house.trail('story', 'THE PIT\'S WORD at its hour (' + where + ')'); };
   H16.pitDue = function (B) {
-    var R = D.roam, R0 = B && B.roam; if (!R.def || !R0 || !R.house || !R.house() || R0.mode !== 'walk' || R0.path) return false;
+    var R = D.roam, R0 = B && B.roam; if (!R.def || !R0 || !R.house || !R.house() || R0.mode !== 'walk' || R.walking(R0)) return false;
     if ((R0.groups || []).some(function (g) { return (g.foes || []).some(function (u) { return !u.dead && u.hp > 0; }); })) return false; // (not while a group is on the floor, walking in or lost: 11-20, his walk in Web Gulch, "fascinating scene trigger at the same time as random encounter" -- the first free moment is after it)
     return H16.pitOpen(R0.flags);
   };

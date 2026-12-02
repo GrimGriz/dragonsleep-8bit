@@ -607,6 +607,9 @@
   // the token onto a square, a step at a time as a click's walk (a room's spot across the counter from its keeper: js/town.js T.fire). True if it got there
   // a beat that stops a walk where it stands (12-02: Papa and Lymen's talk at the Hex's front door, js/hours.js H16.papaDue -- a click on the Hex's door walked by here and in,
   // and the floor's beats are asked only between the main loop's steps): the walk ends short, and the loop plays the beat next
+  // a walk under way: steps still to take (12-02: a walk ENDED leaves R0.path an empty list -- the loop shifts each step off -- and the floor's beats asked `!R0.path`, so after any
+  // walk the hour's turn, the Pit's word, the Hex boy, the lantern man, the bands coming in and Papa's talk all waited for a door to null it)
+  R.walking = function (R0) { return !!(R0 && R0.path && R0.path.length); };
   R.walkStop = function (B) { return !!(D.hours && D.hours.papaDue && D.hours.papaDue(B)); };
   R.walkTo = function* (B, at) {
     var t = B.roam.token; if (t.x === at[0] && t.y === at[1]) return true;
@@ -771,7 +774,7 @@
   // and back up. Once; the second game only (the house's floor); his lines the seat's drafts (invented.json wet-lantern-man-*)
   R.WARN_AT = 3; R.HERD = 6;
   R.herdDead = function (R0) { return ((R0 && R0.kills) || {}).crawler || 0; };
-  R.warnDue = function (B) { var R0 = B.roam; return !!(R.def && R.def.wet && R.house() && R0.mode === 'walk' && !R0.path && !R.tracking(R0).length && !R0.flags.herdWarned && !R0.flags.stockDead && R.herdDead(R0) >= R.WARN_AT); };
+  R.warnDue = function (B) { var R0 = B.roam; return !!(R.def && R.def.wet && R.house() && R0.mode === 'walk' && !R.walking(R0) && !R.tracking(R0).length && !R0.flags.herdWarned && !R0.flags.stockDead && R.herdDead(R0) >= R.WARN_AT); };
   R.JORY = {
     come: '{y}A lantern{/} comes down the stalls\' stair, and a man under it, picking his way round the wet.',
     who: 'Jory Slade. Crew boss, up top. Skarn sent me down with the lamp.',

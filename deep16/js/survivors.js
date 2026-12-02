@@ -329,7 +329,7 @@
     var R = D.roam, R0 = B && B.roam, S = W.state && W.state(); if (!R || !R.def || !R0 || !R.house || !R.house() || !S || S.t == null) return false;
     var site = SV.siteOf(R.def); if (!site) return false;
     if (!S.svAt || S.svAt.site !== site) { S.svAt = { site: site, since: S.t }; return false; } // (just come: the hour kept)
-    if (R0.mode !== 'walk' || R0.path) return false;
+    if (R0.mode !== 'walk' || R.walking(R0)) return false;
     if (site === 'inn' && D.inn && R.def.key === D.inn.UP) return false; // (INTO THE YARD, NOT THE ROOM, 11-24 -- his NOTES of 11-23 at dawn upstairs: "all that 'into the yard' (escaped Ox (art request?)) stuff playing in the room isn't right": a band's coming waits for the party downstairs or out in the yard; the hour kept)
     var r = SV.arrivals(site, S.svAt.since, S.t)[0]; if (!r) return false;
     SV.next = r; return true;

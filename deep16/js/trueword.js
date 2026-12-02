@@ -159,7 +159,7 @@
       ['papa', 'That\'s all this was. Go on.']] };
     TW.wordDue = function (f) { return !!(f && f.councilSeen && f.ettercapDone && !f.councilWord && !f.snootWord); };
     TW.wordCallDue = function (B) {
-      var R = D.roam, R0 = B && B.roam, def = R.def; if (!R0 || !def || !R.house || !R.house() || R0.mode !== 'walk' || R0.path) return false;
+      var R = D.roam, R0 = B && B.roam, def = R.def; if (!R0 || !def || !R.house || !R.house() || R0.mode !== 'walk' || R.walking(R0)) return false;
       var street = def.key === 'silverton' && def.town && !def.room && !def.hexIn && !def.cut; if (!def.hexIn && !street) return false;
       var f = R0.flags; if (!TW.wordDue(f)) return false;
       return def.hexIn === 3 ? def.councilAt === 'word' : ((street || def.hexIn === 1) && !f.wordCalled);

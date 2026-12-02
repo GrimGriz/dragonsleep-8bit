@@ -24137,6 +24137,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var B4 = newPD('vivian'), tr4 = (RHp.def.src8.triggers || []).filter(function (x) { return x.id === 'hex:front'; })[0];
       drivePD(THp.fire(B4, tr4), function () { return !!RHp.def.hexIn; }, 3000); var inHex4 = !!RHp.def.hexIn;
       var B4b = topPD(); D.battle = B4b; if (B4b && B4b.co) drivePD(B4b.co, null, 2); var stHex4 = CHp.state(B4b).flags.papaLymen;
+      // 5. the same test in the floor's other beats (R.walking): the hour's turn on the street, a walk just ended (R0.path an empty list), the hour past the floor's phase
+      var B5 = newPD('barley'), def5 = RHp.def, ph5 = def5.phase; B5.roam.path = []; B5.roam.mode = 'walk'; def5.phase = 'not-this-one';
+      var d5 = HWp.turnDue(B5), w5 = RHp.walking(B5.roam); B5.roam.path = [[1, 1]]; var d5b = HWp.turnDue(B5); def5.phase = ph5; B5.roam.path = null;
+      okPD('5 the street\'s turn of the hour after a walk ended: due ' + d5 + ' (walking ' + w5 + '); with steps still to take: ' + d5b + ' (want true, false)', d5 === true && w5 === false && d5b === false);
       okPD('4 into the Hex by the front door with no talk on the way (the trigger fired straight): inside ' + inHex4 + ', the talk had ' + !!stHex4 + ' (want inside; the talk waits for the street)', inHex4);
     } catch (ePD) { repPD.errors.push(String(ePD && ePD.stack || ePD).slice(0, 900)); }
     D.store.get = stGPD; D.store.set = stSPD; if (D.house) { D.house.playing = false; D.house.cur = null; }
