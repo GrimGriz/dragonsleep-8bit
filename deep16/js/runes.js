@@ -668,8 +668,8 @@
   RN.stable = function (B, r) {
     var L = B.lay, res = RN.toStable(L.pk.st, L.slot, r);
     if (!res.ok) { D.sfx('error'); L.msg = { text: res.why, t: 300 }; return null; }
-    D.sfx('coin'); B.cards = B.cards.filter(function (c) { return c.id !== 'laystable'; }); RN.save(B);
-    B.card(['{y}IN YOUR STABLE{/}: ' + RN.name(r.foes) + ', one unit' + (res.free ? ', free -- the first in this campaign' : ' for ' + PD.fmt(res.cost)) + '.  {g}' + PD.fmt(PD.camp(L.pk.st).purse) + ' in the purse. It keeps this formation; THE UNITS lists it.{/}'], 360, 'laybuy');
+    D.sfx('coin'); B.cards = B.cards.filter(function (c) { return c.id !== 'laystable'; }); L.msg = null; RN.save(B);
+    B.card(['{y}IN YOUR STABLE{/}: ' + RN.name(r.foes) + ', one unit' + (res.free ? ', free: the first in this campaign.' : ' for ' + PD.fmt(res.cost) + '.'), '{g}' + PD.fmt(PD.camp(L.pk.st).purse) + ' in the purse. It keeps this formation; THE UNITS lists it.{/}'], 360, 'laybuy');
     return res.unit;
   };
 
@@ -869,7 +869,7 @@
     var g0 = ps.g, bx = y + 32 + per * 14 + 2;
     c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(x + 6, bx, w - 12, h - (bx - y) - 22);
     if (g0 && g0.roll) {
-      [g0.kinds.length + ' head' + (g0.kinds.length === 1 ? '' : 's') + ' · CR ' + PK.fmt8(g0.cr8) + ' · rolled for this fight', '{g}E or a click again: aim it on the floor{/}', '{g}laid, it is this fight\'s alone, at no cost;{/}', '{g}the rest of the roll seats itself as before{/}']
+      [g0.kinds.length + ' head' + (g0.kinds.length === 1 ? '' : 's') + ' · CR ' + PK.fmt8(g0.cr8) + ' · rolled for this fight', '{g}E or a click again: aim it on the floor{/}', '{g}this fight\'s alone, no cost; the rest seats itself{/}']
         .forEach(function (l, k) { D.text(c, l, x + 10, bx + 3 + k * 10, P('bone', 2)); });
     } else if (g0) {
       var lines = [g0.units.length + ' bound · ' + g0.kinds.length + ' head' + (g0.kinds.length === 1 ? '' : 's') + ' · CR ' + PK.fmt8(g0.cr8) + (g0.kinds.every(function (k) { var f = PK.foe(k); return f && (f.fly || f.flies || f.speedFly); }) ? ' · all fly' : '')];
