@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `fc2c5ece` · the art · `hwfloor_p1`: the highway to Deepholm's floor, 116 tiles cut from the art desk's redraw (art-wanted 108 paste 1) by the Sonnet cutter; stocked, laid on no map yet; the causeway's block courses do not run on from tile to tile (cut as it came) · *"Yes, start it"*, *"land the cutter"*
 - 2026-12-02 · ruled · the art · ART TILES MAY GO ON THE FIGHT MAPS' DIAMONDS: the 10-29 line "no art desk tiles on the diamonds" is overruled (his guess at its reason is unchecked; that line gives none). Given in the map-review seat's window; the review is `the-lab/pocket-dm-map-review-2026-12-02.md` (44 locations, 14 kinds of scenery with no art and no ask) · *"I suspect the reasoning was that weeks usage budget, let's overrule that"*
 - 2026-12-02 · records · the art · ART WANTED 110, a draft in the outbox: the fight maps' tiles and scenery in five pastes -- the open road and what lines it, the caves, water that moves, plants that sway, the Edifice's roof · *"draft the art requests the map review recommended for the outbox"*
 - 2026-12-02 · seen · the art · THE HIGHWAY'S FLOOR PAGES NOT TAKEN: 464 to 756 colours a tile against Sólskaft's 4, a flat fill under speckle; feedback in the outbox aimed at the Halfway Inn's pages as the style; nothing cut · *"these look code-drawn by the art dept to me.."*, *"having them redraw in the style of a code-drawn stone sounds like a way to get what we just got again..."*
