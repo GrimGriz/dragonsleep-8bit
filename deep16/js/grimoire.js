@@ -440,7 +440,48 @@
     var l = M.langsOf(w); if (l != null) return /^\s*[—–-]\s*$/.test(l);
     return !!(w.abil && w.abil.int <= 3); // (no SRD block: the old guess)
   };
-  function deaf(w) { return w.type === 'undead' ? 'it is undead' : M.speaksNone(w) ? 'it understands no language' : ''; }
+  // ... AND THE CASTER'S LANGUAGE (12-02, the fixes seat's second turn; his "1- Check SRD, it's probably yes", asked whether a gnoll -- Gnoll alone -- obeys a party that
+  // speaks none of it; the SRD's "if it doesn't understand your language"): the word lands only where the target understands a tongue the caster speaks. A hero's tongues are
+  // their race's (SRD 5.1 srd/01-races.md: Common and the race's own) and their class's (the druid's Druidic, the rogue's Thieves' cant), or `langs` on the sheet where one
+  // is given; a human's and a half-elf's "one extra language of your choice" is not chosen anywhere yet, so it is left out. A block's line: its named tongues ("understands
+  // ... but can't speak" understands); a line that names no fixed tongue ("any two languages", "the languages it knew in life", "of its creator") may know the caster's, and
+  // does; telepathy alone is not a tongue. No block (the game's makings): the old INT guess, and a caster with none known is heard by any creature that has a language.
+  M.RACE_TONGUES = { human: ['Common'], dwarf: ['Common', 'Dwarvish'], elf: ['Common', 'Elvish'], halfling: ['Common', 'Halfling'], halfelf: ['Common', 'Elvish'],
+    gnome: ['Common', 'Gnomish'], halforc: ['Common', 'Orc'], tiefling: ['Common', 'Infernal'], dragonborn: ['Common', 'Draconic'] };
+  M.CLASS_TONGUES = { druid: ['Druidic'], rogue: ['Thieves\' cant'] };
+  function heroRec(w) { var h = w.src && w.src.id ? w.src : w, H = window.DS && DS.DATA && DS.DATA.heroes; return (h.id && H && H[h.id]) || null; }
+  function isHero(w) { return !!(w.cls || (w.src && w.src.cls)); }
+  function tongueKey(s) { return String(s).toLowerCase().replace(/[’`]/g, '\'').replace(/\s+/g, ' ').trim(); }
+  M.tonguesOf = function (w) { // -> { any: bool, list: [lower-case names] }, or null where nothing is known
+    if (!w) return null;
+    var given = w.langs || (w.src && w.src.langs) || (heroRec(w) || {}).langs;
+    if (given && given.length) return { any: false, list: given.map(tongueKey) };
+    if (isHero(w)) {
+      var rk = String(w.race || (w.src && w.src.race) || (heroRec(w) || {}).race || 'human').toLowerCase().replace(/[^a-z]/g, '');
+      var l = (M.RACE_TONGUES[rk] || M.RACE_TONGUES.human).concat(M.CLASS_TONGUES[w.cls || (w.src && w.src.cls)] || []);
+      return { any: false, list: l.map(tongueKey) };
+    }
+    var line = M.langsOf(w); if (line == null) return null;
+    line = String(line).replace(/[’`]/g, '\'');
+    if (/^\s*[—–-]\s*$/.test(line)) return { any: false, list: [] };
+    var any = /\bany\b|knew in life|its creator|other languages|all languages/i.test(line), list = [];
+    line.replace(/\([^)]*\)/g, '').split(/,|;|\band\b|\bplus\b/).forEach(function (p) {
+      p = p.replace(/\bunderstands\b|\bspeaks\b|\bbut\b.*$|\bcan'?t speak.*$/gi, '').trim();
+      if (!p || /telepathy|languages?\b|^[—–-]$/i.test(p) || !/^[A-Z]/.test(p)) return;
+      list.push(tongueKey(p));
+    });
+    return { any: any, list: list };
+  };
+  M.understands = function (w, by) { // does w understand a tongue `by` speaks? (Command's word)
+    var t = M.tonguesOf(w);
+    if (!t) return !(w && w.abil && w.abil.int <= 3); // (no SRD block: the old guess)
+    if (t.any) return true;
+    if (!t.list.length) return false;
+    var b = by && M.tonguesOf(by);
+    if (!b || b.any || !b.list.length) return true; // (a caster whose tongues are not known: heard by any creature that has one)
+    return t.list.some(function (k) { return b.list.indexOf(k) >= 0; });
+  };
+  function deaf(w, by) { return w.type === 'undead' ? 'it is undead' : M.speaksNone(w) ? 'it understands no language' : (by && !M.understands(w, by)) ? 'it does not understand ' + (by.name || 'the caster') : ''; }
   E.command = {
     summary: function () { return 'a foe you can see within 60 ft · WIS · one word it obeys on its turn: GROVEL, HALT, FLEE, DROP'; },
     cast: function* (B, u, t, slot, head, x) {
@@ -448,7 +489,7 @@
       if (!word) word = (u.side !== 'party' || u.guest) ? E.command.pick(B, u, t) : yield { prompt: { who: u, ring: true, title: u.name + ': COMMAND ' + nm(B, t).toUpperCase(), lines: ['One word, and it must obey (WIS DC ' + x.dc + ').'], opts: WORDS } }; // (ring: THE POPUP RULE, js/ui.js promptRing, 11-18)
       if (!word) word = 'halt';
       var extra = (t.units ? t.units : [t]);
-      yield* saveAll(B, u, extra, 'wis', x.dc, null, '', false, head + ': "' + word.toUpperCase() + '!"', { skip: deaf, failText: 'obeys', cond: function (w) { w.conds.commanded = { word: word, by: u.id }; w.commandedBy = u.id; } });
+      yield* saveAll(B, u, extra, 'wis', x.dc, null, '', false, head + ': "' + word.toUpperCase() + '!"', { skip: function (w) { return deaf(w, u); }, failText: 'obeys', cond: function (w) { w.conds.commanded = { word: word, by: u.id }; w.commandedBy = u.id; } });
     },
     pick: function (B, u, t) {
       // GROVEL when one of its own can hit it prone next; FLEE when it stands at the caster's side (it leaves, and pays for it); else HALT
@@ -457,7 +498,7 @@
       if (G.dist(u, t) <= 5) return 'flee';
       return 'halt';
     },
-    ai: function (B, u, e, slot, fs) { var best = null; fs.forEach(function (t) { if (!M.targetOK(B, u, e.g, t) || deaf(t) || t.conds.commanded) return; var sc = TX().pFail(t, 'wis', u.spellDC) * (TX().dpr(t) * 0.9 + 2); if (!best || sc > best.score) best = { score: sc, t: t }; }); return best; }
+    ai: function (B, u, e, slot, fs) { var best = null; fs.forEach(function (t) { if (!M.targetOK(B, u, e.g, t) || deaf(t, u) || t.conds.commanded) return; var sc = TX().pFail(t, 'wis', u.spellDC) * (TX().dpr(t) * 0.9 + 2); if (!best || sc > best.score) best = { score: sc, t: t }; }); return best; }
   };
   E.entangle = {
     summary: function () { return '20-ft square within 90 ft · STR or restrained by vines; the ground difficult (concentration)'; },

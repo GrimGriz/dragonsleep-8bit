@@ -24417,7 +24417,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // COMMAND AND A CREATURE WITH NO LANGUAGE (mode=command1202; the fixes seat of 12-02, the grid's rules lane, his 11-26 "should a shambling mound count as a person (re command,
   // et al)"; SRD 5.1 Command: "no effect if the target is undead, if it doesn't understand your language"): 1 the blocks' Languages lines read (deep16/data/languages.js); 2 a
   // cleric's Command, every save failed, at a shambling mound (INT 5, no language) and a wyvern (INT 5, none): no effect, said why; at a gnoll and a bugbear: obeyed; at a
-  // skeleton: undead; 3 the AI's Command passes over the mound; 4 a hero understands
+  // skeleton: undead; 3 the AI's Command passes over the mound; 4 a hero understands. 12-02 (the second turn, his "1- Check SRD, it's probably yes"): the CASTER's language
+  // too -- the gnoll (Gnoll alone) no longer obeys a human cleric (Common), says why, and obeys one given Gnoll; 5 the tongues read: heroes by race and class, blocks by line
   if (get('mode', '') === 'command1202') {
     var repCM = { checks: [], errors: [] }, d0CM = D.d, MCM = D.magic;
     function okCM(what, v) { repCM.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
@@ -24433,11 +24434,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var res = ks.map(function (k) { var t = foe(k); t.x = cl.x + 2; t.y = cl.y; D.rules.startTurn(cl); B.active = cl; B.cards = []; delete t.conds.commanded; runCM(MCM.cast(B, cl, 'command', 1, t)); said = (B.cards || []).map(function (c) { return c.lines.join(' / ').replace(/\{\/?[a-z]*\}/g, ''); }); return { k: k, obeyed: !!t.conds.commanded, why: said.join(' | ') }; });
       D.d = d0CM;
       var by = {}; res.forEach(function (r) { by[r.k] = r; });
-      okCM('2 Command, every save failed: ' + res.map(function (r) { return r.k + (r.obeyed ? ' obeys' : ' no effect') + ' ("' + (r.why.match(/(undead|understands no language|obeys)[^|/]*/) || [''])[0] + '")'; }).join('; ') + ' (want the mound, the wyvern and the skeleton untouched, the gnoll and the bugbear obeying)',
-        !by.shamblingmound.obeyed && /understands no language/.test(by.shamblingmound.why) && !by.wyvern.obeyed && !by.skeleton.obeyed && /undead/.test(by.skeleton.why) && by.gnoll.obeyed && by.bugbear.obeyed);
+      okCM('2 Command, every save failed: ' + res.map(function (r) { return r.k + (r.obeyed ? ' obeys' : ' no effect') + ' ("' + (r.why.match(/(undead|understands no language|obeys)[^|/]*/) || [''])[0] + '")'; }).join('; ') + ' (want the mound, the wyvern, the skeleton and the gnoll untouched -- the gnoll "does not understand" -- the bugbear obeying)',
+        !by.shamblingmound.obeyed && /understands no language/.test(by.shamblingmound.why) && !by.wyvern.obeyed && !by.skeleton.obeyed && /undead/.test(by.skeleton.why) && !by.gnoll.obeyed && /does not understand/.test(by.gnoll.why) && by.bugbear.obeyed);
       // 3. the AI's pick: the mound alone in reach, then the mound and the gnoll
-      foe('shamblingmound').x = cl.x + 2; foe('shamblingmound').y = cl.y - 1; foe('gnoll').x = cl.x + 2; foe('gnoll').y = cl.y + 1; ['shamblingmound', 'gnoll'].forEach(function (k) { delete foe(k).conds.commanded; }); D.grid.setup(D.grid.map, B.units); B.cache = null; var why3 = ['shamblingmound', 'gnoll'].map(function (k) { return k + ' targetOK ' + MCM.targetOK(B, cl, MCM.geo('command'), foe(k)); }).join(', '); var E3 = { g: MCM.geo('command') }, fs3 = [foe('shamblingmound')], a3 = MCM.EFFECT.command.ai(B, cl, E3, 1, fs3), a3b = MCM.EFFECT.command.ai(B, cl, E3, 1, [foe('shamblingmound'), foe('gnoll')]);
-      okCM('3 the AI\'s Command: at the mound alone ' + (a3 && a3.t ? a3.t.kind : a3) + ', with the gnoll by ' + (a3b && a3b.t ? a3b.t.kind : a3b) + ' (want none, the gnoll; ' + why3 + ', DC ' + cl.spellDC + ')', !(a3 && a3.t) && a3b && a3b.t && a3b.t.kind === 'gnoll');
+      foe('shamblingmound').x = cl.x + 2; foe('shamblingmound').y = cl.y - 1; foe('bugbear').x = cl.x + 2; foe('bugbear').y = cl.y + 1; ['shamblingmound', 'bugbear'].forEach(function (k) { delete foe(k).conds.commanded; }); D.grid.setup(D.grid.map, B.units); B.cache = null; var why3 = ['shamblingmound', 'bugbear'].map(function (k) { return k + ' targetOK ' + MCM.targetOK(B, cl, MCM.geo('command'), foe(k)); }).join(', '); var E3 = { g: MCM.geo('command') }, fs3 = [foe('shamblingmound')], a3 = MCM.EFFECT.command.ai(B, cl, E3, 1, fs3), a3b = MCM.EFFECT.command.ai(B, cl, E3, 1, [foe('shamblingmound'), foe('gnoll'), foe('bugbear')]);
+      okCM('3 the AI\'s Command: at the mound alone ' + (a3 && a3.t ? a3.t.kind : a3) + ', with the gnoll and the bugbear by ' + (a3b && a3b.t ? a3b.t.kind : a3b) + ' (want none, the bugbear; ' + why3 + ', DC ' + cl.spellDC + ')', !(a3 && a3.t) && a3b && a3b.t && a3b.t.kind === 'bugbear');
+      // 4. the cleric given Gnoll: the gnoll obeys
+      D.d = function () { return 1; }; var gn = foe('gnoll'); gn.x = cl.x + 2; gn.y = cl.y; delete gn.conds.commanded; cl.langs = ['Common', 'Gnoll']; D.rules.startTurn(cl); B.active = cl; B.cards = []; runCM(MCM.cast(B, cl, 'command', 1, gn)); D.d = d0CM; delete cl.langs;
+      okCM('4 the cleric speaking Gnoll: the gnoll ' + (gn.conds.commanded ? 'obeys' : 'no effect') + ' (want obeys)', !!gn.conds.commanded);
+      // 5. the tongues read
+      var tg = function (w) { var t = MCM.tonguesOf(w); return t ? (t.any ? 'any+' : '') + t.list.join('/') : 'null'; };
+      var dw = { cls: 'fighter', race: 'Dwarf' }, ro = { cls: 'rogue', race: 'halforc' }, owl = { srdName: 'Giant Owl' }, cap = { srdName: 'Bandit Captain' }, made = { name: 'no such block', abil: { int: 8 } };
+      okCM('5 tongues: a dwarf fighter ' + tg(dw) + ', a half-orc rogue ' + tg(ro) + ', the giant owl ' + tg(owl) + ', the bandit captain ' + tg(cap) + ', the gnoll ' + tg(gn) + ', a block the SRD has not ' + tg(made) + '; the owl understands the cleric ' + MCM.understands(owl, cl) + ', the captain ' + MCM.understands(cap, cl) + ', the made thing ' + MCM.understands(made, cl) + ', the gnoll the half-orc ' + MCM.understands(gn, ro) + ' (want true, true, true, false)',
+        tg(dw) === 'common/dwarvish' && tg(ro) === 'common/orc/thieves\' cant' && /common/.test(tg(owl)) && /^any\+/.test(tg(cap)) && tg(gn) === 'gnoll' && tg(made) === 'null' && MCM.understands(owl, cl) && MCM.understands(cap, cl) && MCM.understands(made, cl) && !MCM.understands(gn, ro));
     } catch (eCM) { repCM.errors.push(String(eCM && eCM.stack || eCM).slice(0, 900)); D.d = d0CM; }
     var preCM = document.createElement('pre'); preCM.id = 'out'; preCM.textContent = 'BENCH16 ' + JSON.stringify(repCM);
     document.body.appendChild(preCM);
