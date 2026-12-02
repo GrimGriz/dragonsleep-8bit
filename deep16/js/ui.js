@@ -2590,7 +2590,16 @@
   var LABELS = []; // (a few words pinned to a world point, drawn after the sort: the rung's height and cost -- 10-04 night)
   // (l.center: the words centred on their point and kept inside the view -- Sleep's "is in it" line, 12-01, Griz: "the text should be center-aligned on the cursor, now is a
   // sentence that is usually half off screen to the right")
-  function drawLabels(c) { LABELS.forEach(function (l) { var x = l.x; if (l.center) { var w = D.textWidth(l.text), cw = (c.canvas && c.canvas.width) || D.W; x = Math.round(Math.max(2, Math.min(cw - w - 2, l.x - w / 2))); } D.text(c, l.text, x, l.y, l.color); }); LABELS = []; }
+  // (zoomed in, the view is narrower than the sentence -- 200 px against its 275 at the show's zoom: it then breaks at its ": " into two centred lines)
+  function drawLabels(c) {
+    LABELS.forEach(function (l) {
+      if (!l.center) { D.text(c, l.text, l.x, l.y, l.color); return; }
+      var cw = (c.canvas && c.canvas.width) || D.W, parts = [l.text], cut = l.text.indexOf(': ');
+      if (D.textWidth(l.text) > cw - 4 && cut > 0) { var tag = (l.text.match(/^\{[a-z]\}/) || [''])[0]; parts = [l.text.slice(0, cut + 1) + (tag ? '{/}' : ''), tag + l.text.slice(cut + 2)]; }
+      parts.forEach(function (t, i) { var w = D.textWidth(t); D.text(c, t, Math.round(Math.max(2, Math.min(cw - w - 2, l.x - w / 2))), l.y - (parts.length - 1 - i) * 9, l.color); });
+    });
+    LABELS = [];
+  }
   function drawPathDots(c) { PATHDOTS.forEach(function (d) { c.fillStyle = R('outline', 0); c.fillRect(d.x - 2, d.y - 2, 5, 5); c.fillStyle = d.color; c.fillRect(d.x - 1, d.y - 1, 3, 3); }); PATHDOTS = []; }
   // difficult ground, marked while a move is being chosen (Griz, 10-04: "when a player's move is active, can there be markers on difficult terrain?"): a small gold X on each square the mover
   // could reach where a step in costs more than a plain one (rubble, water, web, ice, thorns); drawn with the dots, after the light pass

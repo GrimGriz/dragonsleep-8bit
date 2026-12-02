@@ -294,7 +294,7 @@
       turn(wizard); B.req = { turn: wizard }; B.tool = 'spell'; B.spell = { id: 'sleep', slot: 1, g: D.magic.geo('sleep'), sp: D.magic.data('sleep'), n: 1, name: 'Sleep' }; B.picks = []; B.cursor = { x: gob.x, y: gob.y }; // (the whole aim again: a click during the wait casts or drops it, 12-01)
       try { B.draw(D.ctx); } catch (eD) { said.push('threw ' + eD); } finally { D.text = tx0; D.ctx = c0; }
       B.tool = null; B.spell = null; B.req = null; B.active = null;
-      var line = said.filter(function (s) { return /is in it: Sleep takes/.test(s); })[0] || said.filter(function (s) { return /Sleep takes/.test(s); })[0] || '';
+      var line = said.filter(function (s) { return /\) (is|are) in it:/.test(s); })[0] || said.filter(function (s) { return /Sleep takes/.test(s); })[0] || '';
       return [new RegExp('^' + bard.name + ' \\(\\d+\\) is in it').test(line), line ? '"' + line + '"' : 'no words beside the cursor'];
     }
     // ---- the grid's fixes of 11-07 (his fights of 11-06 evening, the grid's rules lane; &only=gridfix1107): Gennet and two wolves joined the show's foes for them
