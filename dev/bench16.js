@@ -24241,7 +24241,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var B1 = mkRB('?npc=goblin&vs=fighter:5&lvl=5', 'refused'), f1 = sideRB(B1, 'party')[0], g1 = sideRB(B1, 'foe')[0];
       g1.x = f1.x + 1; g1.y = f1.y; B1.cache = null; f1.offhand = null;
       turnRB(B1, f1, 'attack'); f1.turn.action = 0; f1.turn.attacksLeft = 0;
-      var n1 = B1.rec.steps.length; UIrb.actAt(B1, f1, g1.x, g1.y, true); UIrb.actAt(B1, f1, g1.x, g1.y, true);
+      var n1 = B1.rec.steps.length; UIrb.actAt(B1, f1, g1.x, g1.y, false); UIrb.actAt(B1, f1, g1.x, g1.y, false); /* (clicks, as its words say: E there brings the ring up since 12-02, ekeyring1202) */
       var s1 = B1.rec.steps[B1.rec.steps.length - 1] || {};
       okRB('1 two clicks at the goblin, the action spent: steps ' + n1 + ' -> ' + B1.rec.steps.length + ', the last refused "' + s1.refused + '" x' + (s1.times || 1) + ' clicked ' + JSON.stringify(s1.clicked || null) + ' (want one step more, "No attack left", x2, the goblin)',
         B1.rec.steps.length === n1 + 1 && /No attack left/.test(s1.refused || '') && s1.times === 2 && !!s1.clicked && s1.clicked.who === g1.id && !s1.cmd);
@@ -24417,6 +24417,34 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eAB) { repAB.errors.push(String(eAB && eAB.stack || eAB).slice(0, 900)); D.d = d0AB; }
     var preAB = document.createElement('pre'); preAB.id = 'out'; preAB.textContent = 'BENCH16 ' + JSON.stringify(repAB);
     document.body.appendChild(preAB);
+    return;
+  }
+  // E ON A FOE WITH NO ATTACK LEFT (mode=ekeyring1202; the fixes seat's second turn, 12-02, the grid's rules lane, his "3 - yes" on the lean from the 11-30 Guano Galleries
+  // record: "No attack left" on the confirm key): a fighter beside a goblin, the action and the bonus spent: 1 E (the confirm key) on the goblin brings the ring up, the card
+  // saying why; 2 a click on it keeps the card alone, the ring down; 3 E on a goblin out of reach is the old out-of-reach card, no ring; 4 with the action, E swings
+  if (get('mode', '') === 'ekeyring1202') {
+    var repEK = { checks: [], errors: [] }, UIek = D.ui;
+    function okEK(what, v) { repEK.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var B = D.npcFight('?npc=goblin,goblin&vs=fighter:3&lvl=3', {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); B.dark = false;
+      var u = B.units.filter(function (w) { return w.side === 'party'; })[0], gs = B.units.filter(function (w) { return w.side === 'foe'; }), g = gs[0], g2 = gs[1], GE = D.grid;
+      GE.setup(B.map, []); var spot = null, W = B.map.w || 40, H = B.map.h || 30;
+      for (var y = 1; y < H - 1 && !spot; y++) for (var x = 1; x < W - 8 && !spot; x++) { var all = true; for (var xx = x; xx < x + 8 && all; xx++) all = GE.canStand(u, xx, y) && Math.abs(GE.gzAt(u, xx, y) - GE.gzAt(u, x, y)) < 1; if (all) spot = [x, y]; }
+      u.x = spot[0]; u.y = spot[1]; g.x = spot[0] + 1; g.y = spot[1]; g2.x = spot[0] + 7; g2.y = spot[1]; g.maxhp = g.hp = g2.maxhp = g2.hp = 999; GE.setup(B.map, B.units); B.cache = null;
+      var spend = function () { D.rules.startTurn(u); B.active = u; var T = u.turn; T.action = 0; T.attacksLeft = 0; T.bonus = 0; T.hasteAction = 0; B.tool = 'move'; B.cards = []; };
+      var cardOf = function () { return (B.cards || []).map(function (c) { return c.lines.join(' / ').replace(/\{\/?[a-z]*\}/g, ''); }).join(' | '); };
+      spend(); UIek.actAt(B, u, g.x, g.y, true); var t1 = B.tool, c1 = cardOf();
+      okEK('1 E on the goblin, the action and the bonus spent: the tool "' + t1 + '", the card "' + c1 + '" (want the ring -- menu -- and No attack left)', t1 === 'menu' && /No attack left/.test(c1));
+      spend(); UIek.actAt(B, u, g.x, g.y, false); var t2 = B.tool, c2 = cardOf();
+      okEK('2 a click on it: the tool "' + t2 + '", the card "' + c2 + '" (want move kept, No attack left)', t2 === 'move' && /No attack left/.test(c2));
+      spend(); UIek.actAt(B, u, g2.x, g2.y, true); var t3 = B.tool, c3 = cardOf();
+      okEK('3 E on the goblin 35 ft off: the tool "' + t3 + '", the card "' + c3 + '" (want move kept, out of reach)', t3 === 'move' && /out of (reach|range)/.test(c3));
+      D.rules.startTurn(u); B.active = u; B.tool = 'move'; B.cards = []; var got4 = null, cmd0EK = UIek.command; UIek.command = function (B4, u4, cmd) { got4 = cmd; };
+      try { UIek.actAt(B, u, g.x, g.y, true); } finally { UIek.command = cmd0EK; }
+      okEK('4 with the action, E on the goblin: the command asked ' + (got4 ? got4.do + ' at ' + (got4.target && got4.target.name) : 'none') + ', the tool "' + B.tool + '" (want the swing, no ring)', !!got4 && /^(attack|twinstrike)$/.test(got4.do) && got4.target === g && B.tool !== 'menu');
+    } catch (eEK) { repEK.errors.push(String(eEK && eEK.stack || eEK).slice(0, 900)); }
+    var preEK = document.createElement('pre'); preEK.id = 'out'; preEK.textContent = 'BENCH16 ' + JSON.stringify(repEK);
+    document.body.appendChild(preEK);
     return;
   }
   // COMMAND AND A CREATURE WITH NO LANGUAGE (mode=command1202; the fixes seat of 12-02, the grid's rules lane, his 11-26 "should a shambling mound count as a person (re command,

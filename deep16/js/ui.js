@@ -1388,6 +1388,9 @@
         // remembered yet, the refusal names the way to one -- the throw, 11-11)
         var thR = !(u.weapon && u.weapon.ranged) && u.throwPick ? D.Battle.throwSrc(B, u, u.throwPick) : null;
         if (thR && thR.ok && !D.rules.charmedBy(u, foe) && !B.canHit(u, foe) && (T.attacksLeft > 0 || T.action > 0 || T.hasteAction > 0) && G.range(u, foe) <= thR.atk.range[1] && G.los(u, foe).clear) { D.sfx('popup'); return UI.command(B, u, { do: 'throw', target: foe, src: thR.key, ask: true }); }
+        // E on a foe in reach with no attack left (12-02, the fixes seat's second turn; his "3 - yes" on the lean from the 11-30 Guano Galleries record): the ring comes up,
+        // as E on yourself brings it, with the card saying why -- the turn's other things (a bonus, a dash, END) are a key away. A click keeps the card alone
+        if (byKey && !D.rules.charmedBy(u, foe) && B.canHit(u, foe)) { D.sfx('popup'); B.tool = 'menu'; return B.card(['{o}No attack left this turn: the action is spent.{/}'], 120); }
         D.sfx('error');
         if (D.rules.charmedBy(u, foe)) return B.card(['{o}' + u.name + ' is charmed: no raising a hand to the ' + B.shortName(foe) + '.{/}'], 160);
         if (B.canHit(u, foe)) return B.card(['{o}No attack left this turn: the action is spent.{/}'], 120);

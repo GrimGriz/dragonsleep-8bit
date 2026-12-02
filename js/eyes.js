@@ -56,6 +56,11 @@
     // ... and Command on a creature with no language (mode=command1202). No unseen row asked Command's targets: none cut
     // THE FIXES SEAT'S SECOND TURN (12-02, fixes-1202b): Command by the caster's language too. CUT eyes-command-tongue-1202 (it asked "does only the gnoll obey?" -- the
     // gnoll no longer obeys a Common speaker), replaced by eyes-command-caster-1202b
+    // ... and E on a foe with no attack left brings the ring up (mode=ekeyring1202). No unseen row asked the confirm key on a foe: none cut
+    'eyes-ekey-ring-1202b': { pri: 2, group: G2, title: 'E ON A FOE WITH NO ATTACK LEFT brings the ring up, the card saying why (12-02, the second)', pt: 'the grid\'s rules lane, 2026-12-02 (the fixes seat, second turn; deep16/js/ui.js actAt0)',
+      obj: 'Swing at the goblin by keys, then press E on it again: does the ring come up with "No attack left"?',
+      url: 'deep16/?npc=goblin,goblin&vs=fighter:3&lvl=3&fresh=1202ek',
+      look: 'A LIVE DOOR, your hands. Your "3 - yes", on the lean from your 11-30 Guano Galleries record ("No attack left" on the confirm key): with the action spent and no bonus swing, E on a foe in reach now brings the ring up -- as E on yourself does -- and the card still says "No attack left this turn: the action is spent." A mouse click on the foe keeps the card alone, the ring down. A foe out of reach keeps its own card. NOT SEEN by me on a screen; benched (mode=ekeyring1202).' },
     'eyes-command-caster-1202b': { pri: 2, group: G2, title: 'COMMAND AND THE CASTER\'S LANGUAGE: the mound and the gnoll do not obey a Common speaker, the bugbear does (12-02, the second)', pt: 'the grid\'s rules lane, 2026-12-02 (the fixes seat, second turn; deep16/js/grimoire.js M.understands, M.tonguesOf, M.RACE_TONGUES)',
       obj: 'As the cleric, cast Command on the mound, the gnoll, then the bugbear: does only the bugbear obey?',
       url: 'deep16/?npc=shamblingmound,gnoll,bugbear&vs=cleric:3,fighter:3&lvl=3&fresh=1202cc',
