@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `30954047` · the first game · THE MOUSE IN THE FIRST GAME: every menu and its tabs, the title, shops, dialog, the 8-bit battle's commands and targets, and the map (a square clicked is walked to; a person, chest, sign or door used from beside it; a right click opens the menu); keys and pad unchanged; by the mouse-and-maps seat · *"I need the mouse to work on the 8-bit game"*
 - 2026-12-02 · ruled · the difficulty · The second bulette at the Breach and the third xorn at the Seam are STRUCK, not to be built: the 10-29 lean to harden those two fights was benched on a game that has since changed; the made road stays solid stone · *"second bulette and third xorn are difficulty nonsense based on a game that changed underneath it, no? Make the changes so it stops coming up."*
 - 2026-12-02 · `1aea24ff` · the art · The generic dwarf as lamp-keeper, station cook and Third Lamp survivor: three `pt_dwarf` rows and three town sheets in eight facings (art-wanted 109 paste 1), stock, in no scene yet; by the Fresh cutter of 12-02 · *"there's stuff in Fresh but save that for the next lanes desk"*
 - 2026-12-02 · `3749a137` · the art · `cavefloor_p1`, `cavewall_p1` and `cavescenery_p1`: the caves' 122 cells (art-wanted 110 paste 2), the floors on the highway's diamond phase, stock, laid on no map; the first CAVES handoff superseded and not cut · *"draft the art requests the map review recommended for the outbox"*
