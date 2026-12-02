@@ -1,0 +1,935 @@
+{
+ "_note": "The open road's ground (tools/openroad-sheet.py, the art desk's OPEN-ROAD-110 page 1, art-wanted section 110, 2026-12-02): 92 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0); four variants a family. X runs lower-right, Y lower-left; RUTS-TURN-<point> joins the two sides touching that vertex; VERGE-EDGE-<side> is grass on that side; VERGE-OUT-<point> a grass corner there; VERGE-IN-<point> an earth corner there.",
+ "image": "art/roadfloor_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "dirt_road_x_1": "0,0,64,32,32,0",
+  "dirt_road_x_2": "65,0,64,32,32,0",
+  "dirt_road_x_3": "130,0,64,32,32,0",
+  "dirt_road_x_4": "195,0,64,32,32,0",
+  "dirt_road_y_1": "260,0,64,32,32,0",
+  "dirt_road_y_2": "325,0,64,32,32,0",
+  "dirt_road_y_3": "390,0,64,32,32,0",
+  "dirt_road_y_4": "455,0,64,32,32,0",
+  "ruts_x_1": "520,0,64,32,32,0",
+  "ruts_x_2": "585,0,64,32,32,0",
+  "ruts_x_3": "650,0,64,32,32,0",
+  "ruts_x_4": "715,0,64,32,32,0",
+  "ruts_y_1": "780,0,64,32,32,0",
+  "ruts_y_2": "845,0,64,32,32,0",
+  "ruts_y_3": "910,0,64,32,32,0",
+  "ruts_y_4": "0,33,64,32,32,0",
+  "ruts_turn_t_1": "65,33,64,32,32,0",
+  "ruts_turn_t_2": "130,33,64,32,32,0",
+  "ruts_turn_t_3": "195,33,64,32,32,0",
+  "ruts_turn_t_4": "260,33,64,32,32,0",
+  "ruts_turn_r_1": "325,33,64,32,32,0",
+  "ruts_turn_r_2": "390,33,64,32,32,0",
+  "ruts_turn_r_3": "455,33,64,32,32,0",
+  "ruts_turn_r_4": "520,33,64,32,32,0",
+  "ruts_turn_b_1": "585,33,64,32,32,0",
+  "ruts_turn_b_2": "650,33,64,32,32,0",
+  "ruts_turn_b_3": "715,33,64,32,32,0",
+  "ruts_turn_b_4": "780,33,64,32,32,0",
+  "ruts_turn_l_1": "845,33,64,32,32,0",
+  "ruts_turn_l_2": "910,33,64,32,32,0",
+  "ruts_turn_l_3": "0,66,64,32,32,0",
+  "ruts_turn_l_4": "65,66,64,32,32,0",
+  "grass_1": "130,66,64,32,32,0",
+  "grass_2": "195,66,64,32,32,0",
+  "grass_3": "260,66,64,32,32,0",
+  "grass_4": "325,66,64,32,32,0",
+  "rough_grass_1": "390,66,64,32,32,0",
+  "rough_grass_2": "455,66,64,32,32,0",
+  "rough_grass_3": "520,66,64,32,32,0",
+  "rough_grass_4": "585,66,64,32,32,0",
+  "bare_earth_1": "650,66,64,32,32,0",
+  "bare_earth_2": "715,66,64,32,32,0",
+  "bare_earth_3": "780,66,64,32,32,0",
+  "bare_earth_4": "845,66,64,32,32,0",
+  "verge_edge_ul_1": "910,66,64,32,32,0",
+  "verge_edge_ul_2": "0,99,64,32,32,0",
+  "verge_edge_ul_3": "65,99,64,32,32,0",
+  "verge_edge_ul_4": "130,99,64,32,32,0",
+  "verge_edge_ur_1": "195,99,64,32,32,0",
+  "verge_edge_ur_2": "260,99,64,32,32,0",
+  "verge_edge_ur_3": "325,99,64,32,32,0",
+  "verge_edge_ur_4": "390,99,64,32,32,0",
+  "verge_edge_lr_1": "455,99,64,32,32,0",
+  "verge_edge_lr_2": "520,99,64,32,32,0",
+  "verge_edge_lr_3": "585,99,64,32,32,0",
+  "verge_edge_lr_4": "650,99,64,32,32,0",
+  "verge_edge_ll_1": "715,99,64,32,32,0",
+  "verge_edge_ll_2": "780,99,64,32,32,0",
+  "verge_edge_ll_3": "845,99,64,32,32,0",
+  "verge_edge_ll_4": "910,99,64,32,32,0",
+  "verge_out_t_1": "0,132,64,32,32,0",
+  "verge_out_t_2": "65,132,64,32,32,0",
+  "verge_out_t_3": "130,132,64,32,32,0",
+  "verge_out_t_4": "195,132,64,32,32,0",
+  "verge_out_r_1": "260,132,64,32,32,0",
+  "verge_out_r_2": "325,132,64,32,32,0",
+  "verge_out_r_3": "390,132,64,32,32,0",
+  "verge_out_r_4": "455,132,64,32,32,0",
+  "verge_out_b_1": "520,132,64,32,32,0",
+  "verge_out_b_2": "585,132,64,32,32,0",
+  "verge_out_b_3": "650,132,64,32,32,0",
+  "verge_out_b_4": "715,132,64,32,32,0",
+  "verge_out_l_1": "780,132,64,32,32,0",
+  "verge_out_l_2": "845,132,64,32,32,0",
+  "verge_out_l_3": "910,132,64,32,32,0",
+  "verge_out_l_4": "0,165,64,32,32,0",
+  "verge_in_t_1": "65,165,64,32,32,0",
+  "verge_in_t_2": "130,165,64,32,32,0",
+  "verge_in_t_3": "195,165,64,32,32,0",
+  "verge_in_t_4": "260,165,64,32,32,0",
+  "verge_in_r_1": "325,165,64,32,32,0",
+  "verge_in_r_2": "390,165,64,32,32,0",
+  "verge_in_r_3": "455,165,64,32,32,0",
+  "verge_in_r_4": "520,165,64,32,32,0",
+  "verge_in_b_1": "585,165,64,32,32,0",
+  "verge_in_b_2": "650,165,64,32,32,0",
+  "verge_in_b_3": "715,165,64,32,32,0",
+  "verge_in_b_4": "780,165,64,32,32,0",
+  "verge_in_l_1": "845,165,64,32,32,0",
+  "verge_in_l_2": "910,165,64,32,32,0",
+  "verge_in_l_3": "0,198,64,32,32,0",
+  "verge_in_l_4": "65,198,64,32,32,0"
+ },
+ "cells": {
+  "dirt_road_x_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-X-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_x_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-X-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_x_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-X-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_x_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-X-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_y_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-Y-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_y_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-Y-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_y_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-Y-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "dirt_road_y_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "DIRT-ROAD-Y-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_x_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-X-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_x_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-X-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_x_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-X-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_x_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-X-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_y_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-Y-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_y_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-Y-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_y_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-Y-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_y_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-Y-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_t_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-T-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_t_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-T-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_t_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-T-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_t_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-T-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_r_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-R-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_r_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-R-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_r_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-R-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_r_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-R-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_b_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-B-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_b_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-B-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_b_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-B-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_b_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-B-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_l_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-L-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_l_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-L-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_l_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-L-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "ruts_turn_l_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "RUTS-TURN-L-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "grass_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "GRASS-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "grass_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "GRASS-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "grass_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "GRASS-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "grass_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "GRASS-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "rough_grass_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "ROUGH-GRASS-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "rough_grass_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "ROUGH-GRASS-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "rough_grass_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "ROUGH-GRASS-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "rough_grass_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "ROUGH-GRASS-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "bare_earth_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "BARE-EARTH-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "bare_earth_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "BARE-EARTH-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "bare_earth_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "BARE-EARTH-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "bare_earth_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "BARE-EARTH-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ul_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UL-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ul_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UL-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ul_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UL-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ul_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UL-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ur_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UR-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ur_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UR-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ur_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UR-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ur_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-UR-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_lr_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LR-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_lr_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LR-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_lr_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LR-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_lr_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LR-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ll_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LL-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ll_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LL-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ll_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LL-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_edge_ll_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-EDGE-LL-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_t_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-T-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_t_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-T-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_t_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-T-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_t_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-T-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_r_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-R-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_r_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-R-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_r_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-R-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_r_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-R-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_b_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-B-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_b_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-B-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_b_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-B-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_b_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-B-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_l_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-L-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_l_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-L-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_l_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-L-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_out_l_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-OUT-L-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_t_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-T-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_t_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-T-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_t_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-T-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_t_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-T-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_r_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-R-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_r_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-R-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_r_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-R-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_r_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-R-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_b_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-B-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_b_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-B-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_b_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-B-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_b_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-B-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_l_1": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-L-1",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_l_2": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-L-2",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_l_3": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-L-3",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  },
+  "verge_in_l_4": {
+   "page": "PAGE-1-GROUND",
+   "id": "VERGE-IN-L-4",
+   "foot": [
+    1,
+    1
+   ],
+   "wall": null
+  }
+ },
+ "source": "generated by the art desk (2026-12-02, OPEN-ROAD-110-CUTTER-HANDOFF: deep16/_src/open-road-110), cut by tools/openroad-sheet.py"
+}
