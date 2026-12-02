@@ -757,6 +757,28 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // (the old rule's 2 and 1 came off each sheet's measured height, 57 and 64, known only once its image is in: not provable on this page, where both read the default)
       okPW('D1 the shop card\'s figure at 1 for all four (' + figsD.join('; ') + '): scales ' + scD.join(' '),
         !!kThug && !!kBlade && PDw.PICK.zoom === 1 && scD.length === 4 && scD.every(function (s) { return s === '1x1'; }) && D.spr.top(PDw.unitFor('ogre').sheet) > D.spr.top(PDw.unitFor(kBlade).sheet));
+      // ---------------------------------------------------------------- E. ONE NAME PER WAY OUT
+      delete memPW['deep16.pocket']; var Pe = new D.Pocket(); Pe.enter(); Pe.ask = function () { return true; }; Pe.st = PDw.tryTable(); Pe.cache = {}; var cpE = PDw.camp(Pe.st), nbE = cpE.bought.length;
+      // E1 the way to THE UNITS reads "THE UNITS (n)", n the receipts unbound, on THE CAMPAIGN, THE SHOPS, a shop and THE VILLAINS -- the three bars' at one place; no "BIND (n)", no "TO BIND"
+      var atE = {}, allE = []; [['camp', function () { Pe.go('camp'); }], ['shops', function () { Pe.go('shops'); }], ['shop', function () { Pe.toShop('humanoids'); }], ['villains', function () { Pe.toShop('villains'); }]].forEach(function (e) {
+        e[1](); var ls = drawPW(Pe), b = btnPW(Pe, /^THE UNITS/); allE = allE.concat(ls); atE[e[0]] = b ? b.label + '@' + b.x + ',' + b.y + ',' + b.w : 'none';
+      });
+      var wantE = 'THE UNITS (' + nbE + ')@86,236,130';
+      okPW('E1 "THE UNITS (' + nbE + ')" on every bar at one place: ' + JSON.stringify(atE), atE.shops === wantE && atE.shop === wantE && atE.villains === wantE && atE.camp.indexOf('THE UNITS (' + nbE + ')@') === 0 && !allE.some(function (l) { return /TO BIND\)|^BIND \(/.test(l); }));
+      // E2 from a shop the button lands on YOUR BINDINGS; with nothing bought it says so and stays (never greyed: the arrows leave the list by it)
+      Pe.toShop('humanoids'); drawPW(Pe); Pe.fire(btnPW(Pe, /^THE UNITS/)); var landE = Pe.screen + ':' + Pe.unitsTab;
+      var keepB = cpE.bought, keepU = cpE.units; cpE.bought = []; cpE.units = []; Pe.toShop('humanoids'); drawPW(Pe); var ubE = btnPW(Pe, /^THE UNITS/); Pe.fire(ubE); var stayE = Pe.screen, sayE = Pe.msg && Pe.msg.text; cpE.bought = keepB; cpE.units = keepU;
+      okPW('E2 THE UNITS (n) in a shop lands on YOUR BINDINGS (' + landE + '); with nothing bought it stays and says "' + sayE + '"', landE === 'units:bound' && stayE === 'shop' && !ubE.dis && /nothing bought yet/.test(sayE || ''));
+      // E3 THE CAMPAIGN's LOAD MODULE is YOUR MODULES; the page lists his, then the game's own
+      Pe.go('camp'); var lE3 = drawPW(Pe), ymB = btnPW(Pe, /^YOUR MODULES$/); Pe.fire(ymB); var lE3b = drawPW(Pe), ownE = PDw.gameModules(Pe.st);
+      okPW('E3 THE CAMPAIGN: YOUR MODULES (no LOAD MODULE) opens the page; under THE REWORK TEST the game\'s own: ' + ownE.map(function (m) { return m.name; }).join(', '),
+        !!ymB && lE3.indexOf('LOAD MODULE') < 0 && Pe.screen === 'dmmods' && ownE.length >= 3 && ownE.length === (D.MODULES || []).length && ownE.every(function (m) { return lE3b.some(function (l) { return l === m.name || m.name.indexOf(l.replace(/\.\.$/, '')) === 0; }); }) && lE3b.indexOf('OPEN ON BUILD') >= 0 && lE3b.indexOf('COPY TO MINE') < 0);
+      // E4 one of the game's own picked: shown whole, COPY TO MINE the one thing to do; taken, it is his -- every fight, every rune, its floors the campaign's -- and opens on BUILD
+      var gE = ownE.filter(function (m) { return m.slots.some(function (s) { return s.runes && s.runes.length; }); })[0] || ownE[0], nM = cpE.modules.length, purseE = cpE.purse;
+      Pe.dmSel = gE.key; var lE4 = drawPW(Pe), cpB = btnPW(Pe, /^COPY TO MINE$/); Pe.fire(cpB); var lE4b = drawPW(Pe), tE = cpE.modules[cpE.modules.length - 1];
+      var runesIn = function (m) { return m.slots.reduce(function (n, s) { return n + (s.runes ? s.runes.length : 0); }, 0); };
+      okPW('E4 ' + gE.name + ' picked: COPY TO MINE alone (no OPEN ON BUILD, COPY or LET GO); taken: ' + (tE && tE.slots.length) + ' fights, ' + (tE && runesIn(tE)) + ' runes, at no cost, its floors the campaign\'s; then OPEN ON BUILD',
+        !!cpB && lE4.indexOf('OPEN ON BUILD') < 0 && lE4.indexOf('LET GO') < 0 && lE4.indexOf('COPY') < 0 && cpE.modules.length === nM + 1 && tE.name === gE.name.slice(0, 24) && tE.slots.length === gE.slots.length && runesIn(tE) === runesIn(gE) && tE.slots.every(function (s, i) { return s.foes.join() === gE.slots[i].foes.join() && PDw.owns(Pe.st, s.map); }) && cpE.purse === purseE && Pe.dmSel === tE.id && lE4b.indexOf('OPEN ON BUILD') >= 0 && (D.MODULES || []).length === ownE.length);
       // [pdmrework1202: more]
     } catch (ePW) { repPW.errors.push(String(ePW && ePW.stack || ePW).slice(0, 900)); }
     D.store.get = stGPW; D.store.set = stSPW; D.push = push0PW;
@@ -38569,8 +38591,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // every new screen of C draws
       var drC = []; pkC.st.dm = true; ['camp', 'shops', 'villains', 'marks', 'locations', 'dmmods', 'build'].forEach(function (s) { pkC.go(s); drC.push(drawOK(pkC, 'C ' + s)); });
       pkC.go('camp'); drawOK(pkC, 'camp'); var cL = pkC.btns.map(function (b) { return b.label; });
-      okD(drC.every(Boolean) && ['THE SHOPS', 'THE UNITS', 'THE LOCATIONS', 'BUILD MODULE', 'LOAD MODULE', 'SAVE CAMPAIGN', 'LOAD CAMPAIGN'].every(function (l) { return cL.indexOf(l) >= 0; }) && cL.indexOf('BUILD THE LADDER') < 0,
-        'THE CAMPAIGN\'s first page: THE SHOPS and THE UNITS by the units, THE LOCATIONS by the maps, BUILD MODULE and LOAD MODULE; every page of C draws');
+      // (12-02, the rework's piece E: "THE UNITS (n)" on every bar, and THE CAMPAIGN's LOAD MODULE is YOUR MODULES -- LOAD MODULE is THE CAMP's alone)
+      okD(drC.every(Boolean) && ['THE SHOPS', 'THE LOCATIONS', 'BUILD MODULE', 'YOUR MODULES', 'SAVE CAMPAIGN', 'LOAD CAMPAIGN'].every(function (l) { return cL.indexOf(l) >= 0; }) && cL.some(function (l) { return /^THE UNITS \(\d+\)$/.test(l); }) && cL.indexOf('LOAD MODULE') < 0 && cL.indexOf('BUILD THE LADDER') < 0,
+        'THE CAMPAIGN\'s first page: THE SHOPS and THE UNITS (n) by the units, THE LOCATIONS by the maps, BUILD MODULE and YOUR MODULES; every page of C draws');
       // o. the ladders: VILLAINS on the combat ladder, HEROES on the tester's; R saves the record on the combat ladder too
       memD['deep16.plays'] = JSON.stringify([{ fight: 'f0', started: 's0', steps: [], log: ['x'] }]); dlD.length = 0;
       var lad = new D.Ladder({}); lad.enter(); var ladOK = drawOK({ draw: function (c) { lad.draw(c); } }, 'ladder');

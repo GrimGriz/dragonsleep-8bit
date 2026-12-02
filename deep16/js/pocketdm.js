@@ -553,7 +553,7 @@
     if (!us.length) D.text(ctx, nb ? 'bind your receipts into a unit: THE UNITS' : 'none yet: buy in THE SHOPS, then bind', lx + 6, ty + 17, P('stone', 5));
     else if (us.length > 5) D.text(ctx, '{g}and ' + (us.length - 5) + ' more{/}', lx + 6, ty + 67, P('stone', 5));
     this.btn(ctx, 'THE SHOPS', lx + 6, ty + 74, 100, 14, function () { self.go('shops'); }, { pri: true });
-    this.btn(ctx, 'THE UNITS', lx + 112, ty + 74, 100, 14, function () { self.toUnits(); }, { dis: !us.length && !nb, why: 'nothing bought yet: THE SHOPS' });
+    this.unitsBtn(ctx, lx + 112, ty + 74, 100, 14);
     var rx = 246, rw = D.W - rx - 16, mine = PD.myMaps(this);
     panel(ctx, rx, ty, rw, ph);
     D.text(ctx, '{y}YOUR MAPS{/}  ' + mine.length, rx + 6, ty + 5, P('bone', 1));
@@ -569,9 +569,9 @@
       self.btn(ctx, cut(m.name, 150) + '  {g}' + m.slots.length + ' fight' + (m.slots.length === 1 ? '' : 's') + '{/}', 22 + (i % 2) * 220, my + 17 + Math.floor(i / 2) * 14, 212, 12, function () { cp.edit = m.id; self.scroll = 0; self.keep(); self.go('build'); }, { small: true });
     });
     if (!mods.length) D.text(ctx, 'none yet: BUILD MODULE -- a fight a map, your units first', 22, my + 19, P('stone', 5));
-    this.btn(ctx, 'BUILD MODULE', 22, my + 47, 120, 14, function () { var m = PD.newModule(st); if (!m) { D.sfx('error'); self.say(PD.MODULES_MAX + ' modules already: let one go on LOAD MODULE', 300); return; } self.scroll = 0; self.keep(); self.go('build'); }, { pri: true });
-    this.btn(ctx, 'LOAD MODULE', 148, my + 47, 110, 14, function () { self.scroll = 0; self.go('dmmods'); });
-    if (mods.length > 4) D.text(ctx, '{g}and ' + (mods.length - 4) + ' more on LOAD MODULE{/}', 266, my + 51, P('stone', 5));
+    this.btn(ctx, 'BUILD MODULE', 22, my + 47, 120, 14, function () { var m = PD.newModule(st); if (!m) { D.sfx('error'); self.say(PD.MODULES_MAX + ' modules already: let one go on YOUR MODULES', 300); return; } self.scroll = 0; self.keep(); self.go('build'); }, { pri: true });
+    this.btn(ctx, 'YOUR MODULES', 148, my + 47, 110, 14, function () { /* ("LOAD MODULE" till 12-02: that name is THE CAMP's alone, where a module is played) */ self.scroll = 0; self.go('dmmods'); });
+    if (mods.length > 4) D.text(ctx, '{g}and ' + (mods.length - 4) + ' more on YOUR MODULES{/}', 266, my + 51, P('stone', 5));
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
     this.btn(ctx, 'SAVE CAMPAIGN', 88, 236, 114, 15, function () { self.saveTable(); });
     this.btn(ctx, 'LOAD CAMPAIGN', 208, 236, 114, 15, function () { self.loadTable(); });
@@ -594,7 +594,7 @@
     D.text(ctx, hov ? '{y}' + hov.name + '{/}: ' + hov.sub : 'a purchase is a receipt; receipts bound on THE UNITS are one unit, at their CRs summed', D.W / 2, ty + th + 10, P('bone', 1), 'center');
     D.text(ctx, '{y}THE RECEIPTS{/}  ' + cp.bought.length + ' to bind  ·  {y}THE UNITS{/}  ' + cp.units.length, D.W / 2, ty + th + 26, P('bone', 1), 'center');
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
-    this.btn(ctx, 'THE UNITS (' + cp.bought.length + ' TO BIND)', 88, 236, 160, 15, function () { self.toUnits(); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' });
+    this.unitsBtn(ctx);
     this.btn(ctx, 'THE LOCATIONS', D.W - 130, 236, 110, 15, function () { self.scroll = 0; self.go('locations'); });
   };
 
@@ -637,9 +637,9 @@
     PD.pickCard(this, ctx, pkey, pr ? '{g}' + (pr.story ? 'THE STORY\'S' : pr.v.mark === 'only' ? 'VILLAIN ONLY' : pr.v.tag === 'MADE' ? 'MADE HERE' : 'MARKED') + '{/}' : '');
     this.pager(ctx, 14, 222, rows.length, per, from); // (^ v under every list, js/pocket.js pager: 10-27)
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
-    this.btn(ctx, 'MAKE A VILLAIN', 88, 236, 120, 15, function () { self.makeVillain(null); }, { pri: true });
-    this.btn(ctx, 'THE MARKS', 214, 236, 90, 15, function () { self.scroll = 0; self.go('marks'); });
-    this.btn(ctx, 'THE UNITS (' + cp.bought.length + ')', 310, 236, 100, 15, function () { self.toUnits(); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' });
+    this.unitsBtn(ctx);
+    this.btn(ctx, 'MAKE A VILLAIN', 222, 236, 104, 15, function () { self.makeVillain(null); }, { pri: true });
+    this.btn(ctx, 'THE MARKS', 330, 236, 80, 15, function () { self.scroll = 0; self.go('marks'); });
     var ed = pr && pr.v && pr.v.i != null ? pr.v : null; // (EDIT, the maker on the one picked -- its level, its gear, its spells -- where it is one of yours: on the row till 11-05)
     this.btn(ctx, 'EDIT', D.W - 64, 236, 48, 15, function () { if (ed) self.makeVillain(ed.i); }, { dis: !ed, why: 'pick one of your own (MADE or MARKED from the roster) to edit it' });
   };
@@ -696,33 +696,55 @@
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
     var ed = PD.editing(st); if (ed) this.btn(ctx, 'BACK TO BUILD', D.W - 130, 236, 110, 15, function () { self.scroll = 0; self.go('build'); });
   };
-  // LOAD MODULE at the DM's side: the campaign's modules, one picked shown whole; OPEN it on BUILD, COPY, LET GO, or one FROM A FILE taken into the campaign
+  // YOUR MODULES (the DM's side; "LOAD MODULE" on THE CAMPAIGN till 12-02 -- RULED 11-28: "THE CAMPAIGN's LOAD MODULE button is YOUR MODULES, and LOAD MODULE is THE CAMP's
+  // alone"): the campaign's modules, one picked shown whole; OPEN it on BUILD, COPY, LET GO, or one FROM A FILE taken into the campaign. THE GAME'S OWN UNDER THEM (12-02,
+  // the rework's piece E; Griz, 11-27: "i couldn't load the modules the seats have made for me as I don't know where they are" -- they showed on THE CAMP's list alone;
+  // RULED 11-28, "else leans": "YOUR MODULES lists the game's own under his, each with COPY TO MINE"): data/modules.js, read as THE CAMP reads them (PK.modules), each
+  // shown whole when picked; COPY TO MINE takes it into the campaign as FROM A FILE takes a file -- yours to change, its floors the campaign's at no cost
+  PD.gameModules = function (st) { return PK.modules(st).filter(function (m) { return m.builtin; }); };
   Pocket.prototype.drawDmMods = function (ctx) {
-    var self = this, st = this.st, cp = PD.camp(st), mods = cp.modules.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }), per = 10;
-    head(ctx, 'YOUR MODULES', 'open one on BUILD, copy it, let it go -- or take one in FROM A FILE to change it');
-    if (!mods.some(function (m) { return m.id === self.dmSel; })) this.dmSel = mods.length ? mods[0].id : null;
-    var from = Math.min(this.scroll, Math.max(0, mods.length - per)); this.scroll = from;
+    var self = this, st = this.st, cp = PD.camp(st), mods = cp.modules.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }), own = PD.gameModules(st), per = 10;
+    head(ctx, 'YOUR MODULES', 'yours: open one on BUILD, copy it, let it go, or take one in FROM A FILE · the game\'s own: COPY TO MINE');
+    var rows = mods.map(function (m) { return { id: m.id, name: m.name, m: m }; });
+    if (own.length) rows.push({ head: 'THE GAME\'S OWN' });
+    own.forEach(function (x) { rows.push({ id: x.key, name: x.name, x: x }); });
+    var picks = rows.filter(function (r) { return !r.head; });
+    if (!picks.some(function (r) { return r.id === self.dmSel; })) this.dmSel = picks.length ? picks[0].id : null;
+    var from = Math.min(this.scroll, Math.max(0, rows.length - per)); this.scroll = from;
     var b0 = this.btns.length;
-    mods.slice(from, from + per).forEach(function (m, i) { self.btn(ctx, cut(m.name, 128), 14, 36 + i * 17, 140, 15, function () { self.dmSel = m.id; }, { on: self.dmSel === m.id, small: true }); });
-    this.listRows(b0, 36, 17, mods.length, per, from);
-    this.pager(ctx, 14, 36 + per * 17, mods.length, per, from);
-    var m = PD.module(st, this.dmSel), px = 162, py = 34, pw = D.W - px - 10, ph = 194;
+    rows.slice(from, from + per).forEach(function (r, i) {
+      var yy = 36 + i * 17;
+      if (r.head) { D.text(ctx, '{g}' + r.head + '{/}', 16, yy + 5, P('stone', 5)); ctx.strokeStyle = P('stone', 3); ctx.beginPath(); ctx.moveTo(16 + D.textWidth(r.head) + 6, yy + 8.5); ctx.lineTo(154, yy + 8.5); ctx.stroke(); return; }
+      self.btn(ctx, cut(r.name, 128), 14, yy, 140, 15, function () { self.dmSel = r.id; }, { on: self.dmSel === r.id, small: true });
+    });
+    this.listRows(b0, 36, 17, rows.length, per, from);
+    this.pager(ctx, 14, 36 + per * 17, rows.length, per, from);
+    var sel = picks.filter(function (r) { return r.id === self.dmSel; })[0] || null, m = sel && sel.m ? sel.m : null, x = sel && sel.x ? sel.x : null, show = m || x;
+    var px = 162, py = 34, pw = D.W - px - 10, ph = 194;
     panel(ctx, px, py, pw, ph);
-    if (m) {
-      var yy = py + 5;
-      D.text(ctx, '{y}' + cut(m.name, pw - 20) + '{/}  {g}' + m.slots.length + ' of ' + PK.MODULE_MAX + ' fights{/}', px + 6, yy, P('gold', 4)); yy += 12;
-      // (ten fit the panel; past ten, since the 20 of 11-25, nine a page with ^ v at its foot and the wheel over it)
-      var per2 = m.slots.length > 10 ? 9 : 10, from2 = Math.min(this.scroll2For('dmmods:' + m.id), Math.max(0, m.slots.length - per2)); this.scroll2 = from2;
-      m.slots.slice(from2, from2 + per2).forEach(function (s, k) {
+    if (show) {
+      var yy = py + 5, abt = x ? D.wrap(x.about || '', pw - 12).slice(0, 2) : [];
+      D.text(ctx, '{y}' + cut(show.name, pw - 110) + '{/}  {g}' + (x ? 'the game\'s own · ' + show.slots.length + ' fight' + (show.slots.length === 1 ? '' : 's') + (x.party ? ' · for ' + x.party.n + ' at ' + x.party.lvl : '') : show.slots.length + ' of ' + PK.MODULE_MAX + ' fights') + '{/}', px + 6, yy, P('gold', 4)); yy += 12;
+      abt.forEach(function (l) { D.text(ctx, '{g}' + l + '{/}', px + 6, yy, P('stone', 5)); yy += 9; }); if (abt.length) yy += 2;
+      // (ten fit the panel; past ten, since the 20 of 11-25, nine a page with ^ v at its foot and the wheel over it; a game's own gives its words two lines of them)
+      var room = 10 - (abt.length ? Math.ceil((abt.length * 9 + 2) / 18) : 0), per2 = show.slots.length > room ? room - 1 : room, from2 = Math.min(this.scroll2For('dmmods:' + sel.id), Math.max(0, show.slots.length - per2)); this.scroll2 = from2;
+      show.slots.slice(from2, from2 + per2).forEach(function (s, k) {
         var i = from2 + k;
         D.text(ctx, cut('{y}' + (i + 1) + '{/} ' + ((D.MAPS[s.map] || {}).name || s.map) + '  {g}CR ' + PK.fmt8(PK.sum8(s.foes || [])) + '{/}  ' + PK.foesText(s.foes || []), pw - 12), px + 6, yy, P('bone', 1)); yy += 9;
-        if (i < m.slots.length - 1) { D.text(ctx, '{g}then ' + PK.restText(s.rest) + '{/}', px + 16, yy, P('stone', 5)); yy += 9; }
+        if (i < show.slots.length - 1) { D.text(ctx, '{g}then ' + PK.restText(s.rest) + '{/}', px + 16, yy, P('stone', 5)); yy += 9; }
       });
-      this.pager(ctx, px + 6, py + ph - 14, m.slots.length, per2, from2, 'scroll2', true, true);
-      if (!m.slots.length) D.text(ctx, 'no fights yet: OPEN it on BUILD', px + 6, yy, P('stone', 5));
+      this.pager(ctx, px + 6, py + ph - 14, show.slots.length, per2, from2, 'scroll2', true, true);
+      if (!show.slots.length) D.text(ctx, 'no fights yet: OPEN it on BUILD', px + 6, yy, P('stone', 5));
     } else D.text(ctx, 'none yet: BUILD MODULE on THE CAMPAIGN, or FROM A FILE', px + pw / 2, py + 80, P('stone', 5), 'center');
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
-    this.btn(ctx, 'FROM A FILE', 86, 236, 90, 15, function () { PK.readJSON(function (text) { var x = self.readModule(text); if (!x) return; var t = PD.takeModule(st, x); if (!t) { self.say(PD.MODULES_MAX + ' modules already', 300); return; } self.dmSel = t.id; self.keep(); self.say(t.name + ': ' + t.slots.length + ' fights, yours to change', 300); }); });
+    this.btn(ctx, 'FROM A FILE', 86, 236, 90, 15, function () { PK.readJSON(function (text) { var f = self.readModule(text); if (!f) return; var t = PD.takeModule(st, f); if (!t) { self.say(PD.MODULES_MAX + ' modules already', 300); return; } self.dmSel = t.id; self.keep(); self.say(t.name + ': ' + t.slots.length + ' fights, yours to change', 300); }); });
+    if (x) { // (one of the game's own picked: the one thing to do with it)
+      this.btn(ctx, 'COPY TO MINE', D.W - 130, 236, 110, 15, function () {
+        var t = PD.takeModule(st, x); if (!t) { D.sfx('error'); self.say(PD.MODULES_MAX + ' modules already: let one of yours go first', 300); return; }
+        self.dmSel = t.id; self.scroll = 0; self.keep(); self.say(t.name + ': ' + t.slots.length + ' fights, a copy of the game\'s own, yours to change -- OPEN ON BUILD', 360);
+      }, { pri: true });
+      return;
+    }
     this.btn(ctx, 'COPY', 182, 236, 54, 15, function () { var c = PD.copyModule(st, m.id); if (c) { self.dmSel = c.id; self.keep(); } }, { dis: !m, small: true });
     this.btn(ctx, 'LET GO', 242, 236, 62, 15, function () { var ask = self.ask || D.askTwice.bind(null, self); if (ask('Let ' + m.name + ' go? It cannot be had back (but a file of it can).')) { PD.dropModule(st, m.id); self.keep(); } }, { dis: !m, small: true });
     this.btn(ctx, 'OPEN ON BUILD', D.W - 130, 236, 110, 15, function () { cp.edit = m.id; self.scroll = 0; self.keep(); self.go('build'); }, { pri: true, dis: !m, why: 'no module picked' });
@@ -761,8 +783,8 @@
     this.pager(ctx, 14, 44 + per * 15 - 1, list.length, per, from);
     var si = SORTS.map(function (s) { return s[0]; }).indexOf(sort);
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
-    this.btn(ctx, SORTS[si < 0 ? 0 : si][1], 88, 236, 130, 15, function () { self.shopSort = SORTS[(si + 1) % SORTS.length][0]; self.scroll = 0; }, { small: true });
-    this.btn(ctx, 'BIND (' + cp.bought.length + ')', 224, 236, 110, 15, function () { self.toUnits(); }, { dis: !cp.bought.length && !cp.units.length, why: 'nothing bought yet' }); // (to THE UNITS, where receipts bind)
+    this.unitsBtn(ctx); // (to THE UNITS, where receipts bind: "BIND (n)" here till 12-02)
+    this.btn(ctx, SORTS[si < 0 ? 0 : si][1], 222, 236, 124, 15, function () { self.shopSort = SORTS[(si + 1) % SORTS.length][0]; self.scroll = 0; }, { small: true });
     var j = PD.SHOPS.indexOf(sh);
     this.btn(ctx, 'NEXT SHOP >', D.W - 110, 236, 90, 15, function () { self.toShop(PD.SHOPS[(j + 1) % PD.SHOPS.length].id); }); // (THE VILLAINS the sixth: its own page, 10-17)
   };
@@ -848,6 +870,14 @@
     var b = this.btn(ctx, '', x, y, w, h, fn, Object.assign({ ghost: true }, o || {})); b.label = label;
     D.text(ctx, label, x + w / 2, y + Math.floor((h - 8) / 2), '#b4ecf4', 'center');
     return b;
+  };
+  // ONE NAME FOR THE WAY TO THE UNITS (12-02, the rework's piece E; RULED 11-28 on "leans 1-3": "the way to THE UNITS reads 'THE UNITS (n)' at one place on every bar, n
+  // the receipts unbound"): it read "THE UNITS (102 TO BIND)" on THE SHOPS, "BIND (102)" in a shop and "THE UNITS (102)" on THE VILLAINS, at three places. On a bar it
+  // stands second, after BACK; THE CAMPAIGN's own, beside THE SHOPS in its panel, reads the same
+  Pocket.prototype.unitsBtn = function (ctx, x, y, w, h) {
+    var self = this, cp = PD.camp(this.st);
+    // (130 wide and never greyed: it stands under a shop's list, and the arrows leave the list by the button below its rows -- greyed or narrower, they could not: pocketkeys1027)
+    return this.btn(ctx, 'THE UNITS (' + cp.bought.length + ')', x == null ? 86 : x, y == null ? 236 : y, w || 130, h || 15, function () { if (!cp.bought.length && !cp.units.length) { D.sfx('error'); self.say('nothing bought yet: THE SHOPS', 240); return; } self.toUnits(); });
   };
   // the two pages' names at the head of the list, on both: YOUR BINDINGS, and UNBOUND in its own colour with the receipts waiting
   Pocket.prototype.unitsTabs = function (ctx, lx, lw, nU, nb) {
