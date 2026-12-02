@@ -1887,7 +1887,7 @@
       if (inRank && B.round === 1 && !(u.turn && u.turn.rankHeld)) { B.card(['{g}' + u.name + ' takes the rank behind the shields, pike levelled.{/}'], 160); yield 6; }
       if (inRank) holdRank(u);
       else if (fpP && !foeWithin(B, u, G.armOf(u))) { holdRank(u); return; } // (the rank the caller's line will have, its square still held by a shield that has yet to step up: it comes as near as it can and waits there, 11-26)
-      if (inRank && F.canSetPikes(B, u)) { F.setPikes(B, u); yield 8; } // (the turn it stands behind a set member: SET PIKES, the bonus action -- the draft's AI)
+      if (inRank && F.pikeBehind(B, u) && F.canSetPikes(B, u)) { F.setPikes(B, u); yield 8; } // (behind a set shield only: with shields to form on it waits for the rank, never a pike line -- 12-01) // (the turn it stands behind a set member: SET PIKES, the bonus action -- the draft's AI)
       return;
     }
     if (!F.wallReady(u) || !(u.turn.bonus > 0)) return;

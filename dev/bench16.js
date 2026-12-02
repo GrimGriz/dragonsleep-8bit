@@ -21819,7 +21819,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       RUPw.startTurn(h2.m); h2.B.active = h2.m; runPw(h2.B.exec(h2.m, { do: 'setshields' })); var j2b = FPw.pikeJoined(h2.p);
       var h2u = mkPw({ untrained: true });
       okPw('no shield set before it: the button ' + (c2 && c2.ok) + ' ("' + (c2 && c2.why) + '"); behind a lone shield: set ' + s2 + ', joined ' + j2 + '; the mate sets: joined ' + j2b + '; untrained: SET PIKES on the ring ' + !!cmd(h2u, h2u.p, 'setpikes'),
-        c2 && !c2.ok && /behind a set shield/.test(c2.why) && s2 && !j2 && j2b && !cmd(h2u, h2u.p, 'setpikes'));
+        c2 && c2.ok && /PIKE LINE/.test(c2.note) && s2 && !j2 && j2b && !cmd(h2u, h2u.p, 'setpikes')); // (the button on since 12-01: two trained pikes side by side with no shield set may set a PIKE LINE -- mode=pike1201; till then off, "behind a set shield")
       // 3. KEEP BACK, given by the formation (no Long Guard): the goblin walks up to the square ahead of the shield -- the pike's reaction, STR DC 12 (8 + 2 + 2), failed: pushed
       // 5 ft back and its walk ended; the pike not set, the goblin comes on
       var h3 = mkPw(); setP(h3, h3.p); RUPw.startTurn(h3.p); pinPw([1]); var w3 = walk(h3, h3.g1, h3.X, h3.Y - 1, true);
