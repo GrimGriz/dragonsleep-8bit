@@ -24346,7 +24346,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   }
   // WHERE THE M MENU'S EXIT GOES (mode=mexit1202; the fixes seat of 12-02, the menus lane, his 11-27 "a check on where the m-menu exit goes from various invocations"): the menu
   // opened at each place, its EXIT list read and each way out run with the page's leaving caught (UI.go): 1 a fight door of its own; 2 the same fight called by the Pocket DM;
-  // 3 a test floor's door, no save; 4 a floor of the second game's house; 5 THE WORLD's menu. The table is the checks' own words
+  // 3 a test floor's door, no save; 4 a floor of the second game's house; 5 THE WORLD's menu. The table is the checks' own words. 6 (12-02, the second turn, his "2 - yes"):
+  // the Pocket DM's camp -- TO THE FRONT PAGE, the sheets written back, the table kept
   if (get('mode', '') === 'mexit1202') {
     var repMX = { checks: [], errors: [] }, memMX = {}, stGMX = D.store.get, stSMX = D.store.set, UImx = D.ui, go0MX = UImx.go, HMX = D.house;
     function okMX(what, v) { repMX.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
@@ -24373,6 +24374,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 5. THE WORLD's menu (its camp opens the same: js/world.js CampPage.menu)
       var rec5 = HMX.fresh('vivian'); rec5.flags.qSeen = 1; HMX.begin(rec5, 0); topMX(); var sc5 = { say: function () { } }; HMX.openMenu(sc5); var h5 = sc5.pm && sc5.pm.host, l5 = labsMX(h5), r5 = runMX(h5, 'title');
       okMX('5 THE WORLD\'s menu: EXIT lists ' + JSON.stringify(l5) + '; it goes to ' + r5.top + ', the menu closed ' + !sc5.pm + ' (want TO THE TITLE -- it was STAY alone -- and the second game\'s title)', JSON.stringify(l5) === '["TO THE TITLE"]' && r5.top === 'housetitle' && !sc5.pm);
+      // 6. the Pocket DM's camp
+      var P6 = new D.Pocket(); P6.enter(); P6.st.party = [{ w: 'lymen', lvl: 4, loot: [] }, { w: 'cleric', lvl: 4, loot: [] }]; P6.cache = {}; P6.go('hub'); var back6 = 0, cb0 = P6.campBack; P6.campBack = function () { back6++; return cb0.apply(this, arguments); }; P6.openMenu();
+      var h6 = P6.pm && P6.pm.host, l6 = labsMX(h6), r6 = runMX(h6, 'front');
+      okMX('6 the Pocket DM\'s camp: EXIT lists ' + JSON.stringify(l6) + '; it goes to the screen "' + P6.screen + '", the sheets written back ' + back6 + ' time(s), the menu closed ' + !P6.pm + ', off the page "' + r6.went + '" (want TO THE FRONT PAGE -- it was STAY alone -- to its title, once, closed, the page kept)', JSON.stringify(l6) === '["TO THE FRONT PAGE"]' && P6.screen === 'title' && back6 === 1 && !P6.pm && !r6.went);
     } catch (eMX) { repMX.errors.push(String(eMX && eMX.stack || eMX).slice(0, 900)); }
     UImx.go = go0MX; D.store.get = stGMX; D.store.set = stSMX; if (HMX) { HMX.playing = false; HMX.cur = null; }
     var preMX = document.createElement('pre'); preMX.id = 'out'; preMX.textContent = 'BENCH16 ' + JSON.stringify(repMX);

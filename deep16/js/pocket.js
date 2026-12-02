@@ -2554,8 +2554,12 @@
       // a spell sheet is read on the road (the field's learn: js/house.js FD.item), not at this table: the page asks first, and a line says so
       whyNot: function (id) { var it = DS.DATA.items[id]; return it && it.use && it.use.effect === 'learn' ? 'A spell sheet is copied into a book on the road: the Pocket DM keeps no spellbook.' : ''; },
       // a light is the camp's own (lightHost: who carries it into the fight); the rest -- a potion, a cure, a skill -- is the field's, over these sheets and PK's pack
+      // EXIT (12-02, the fixes seat's second turn; his "2 - yes" on its lean, the camp's EXIT offering STAY alone): THE FRONT PAGE, the Pocket DM's own title -- the
+      // sheets written back as the menu's close writes them, the table kept (the run rests at the camp, and comes back to the fire), as X from THE PARTY goes
+      exits: function () { return [{ label: 'TO THE FRONT PAGE', value: 'front' }]; },
       run: function (kind, a, done) {
         a = a || {};
+        if (kind === 'exit') { shut(); if (a.to === 'front') { self.keep(); self.go('title'); } if (done) done(); return; }
         if (kind === 'light-off' || (kind === 'item' && a.id && PK.isLight(a.id))) { lh.run(kind, a, done); return; }
         var lines = null;
         try { lines = self.campField(kind, a, hs, at); }
@@ -2563,8 +2567,9 @@
         if (lines && lines.length) { self.say(lines.join(' '), 300); if (self.pm && self.pm.say) self.pm.say(lines); }
         if (done) done();
       },
-      close: function () { self.pm = null; self.campBack(hs, at, was); hs.forEach(function (h, k) { self.gearBack(at[k], h); }); }
+      close: function () { shut(); }
     });
+    function shut() { if (shut.done) return; shut.done = true; self.pm = null; self.campBack(hs, at, was); hs.forEach(function (h, k) { self.gearBack(at[k], h); }); }
   };
   // what the menu's ITEMS, MAGIC and SKILLS do at the camp: the second game's field rules (js/house.js H.field -- FD.item, FD.cast, FD.skill, the same words) over the camp's
   // sheets, PK's pack for env.has / env.take. No tent here (Rope Trick, the Tiny Hut: the module's slot decides the rests), no road for a chalk ward. Find Familiar is the
