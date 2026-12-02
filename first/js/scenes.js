@@ -299,8 +299,11 @@
     var self = this;
     if (I.repeat('right') || I.repeat('down')) { this.i = (this.i + 1) % 4; DS.audio.sfx('cursor'); }
     if (I.repeat('left') || I.repeat('up')) { this.i = (this.i + 3) % 4; DS.audio.sfx('cursor'); }
-    if (I.pressed('b')) { DS.audio.sfx('cancel'); DS.pop(this); return; }
-    if (I.pressed('a')) {
+    // the mouse (12-02): a card pointed at is chosen, a click on it is E, a right click X
+    var ms = I.mouse, card = ms && ms.y >= 20 && ms.y < 90 && ms.x >= 8 ? Math.floor((ms.x - 8) / 62) : -1, onCard = card >= 0 && card < 4 && (ms.x - 8) % 62 < 58;
+    if (onCard && (ms.moved || ms.click) && card !== this.i) { this.i = card; DS.audio.sfx('cursor'); }
+    if (I.pressed('b') || I.rtap()) { DS.audio.sfx('cancel'); DS.pop(this); return; }
+    if (I.pressed('a') || (onCard && ms.click)) {
       DS.audio.sfx('confirm');
       var id = this.ids[this.i], d = DS.DATA.heroes[id];
       DS.run(function* () {
@@ -672,11 +675,12 @@
   }
   DS.BookScene = BookScene;
   BookScene.prototype.update = function () {
-    if (I.pressed('b')) { DS.audio.sfx('cancel'); DS.pop(this); return; }
-    if (I.pressed('a') || I.pressed('right')) {
-      if (this.p < this.pages.length - 1) { this.p++; DS.audio.sfx('cursor'); } else { DS.audio.sfx('cancel'); DS.pop(this); }
+    if (I.pressed('b') || I.rtap()) { DS.audio.sfx('cancel'); DS.pop(this); return; }
+    var ms = I.mouse, back = ms && ((ms.click && ms.x < 64) || ms.wheel < 0); // (the mouse, 12-02: a click turns the page, on its left edge or the wheel up turns back)
+    if (I.pressed('a') || I.pressed('right') || (ms && ((ms.click && !back) || ms.wheel > 0))) {
+      if (this.p < this.pages.length - 1) { this.p++; DS.audio.sfx('cursor'); } else if (!(ms && ms.wheel > 0)) { DS.audio.sfx('cancel'); DS.pop(this); }
     }
-    if (I.pressed('left') && this.p > 0) { this.p--; DS.audio.sfx('cursor'); }
+    if ((I.pressed('left') || back) && this.p > 0) { this.p--; DS.audio.sfx('cursor'); }
   };
   BookScene.prototype.draw = function (ctx) {
     ctx.fillStyle = '#1a1210'; ctx.fillRect(0, 0, 256, 240);
@@ -694,8 +698,8 @@
   DS.Credits = Credits;
   Credits.prototype.enter = function () { if (this.ending) DS.audio.play('ending'); };
   Credits.prototype.update = function () {
-    this.y -= I.down('a') ? 1.6 : 0.4;
-    if (I.pressed('b') || this.y < -this.lines.length * 12 - 40) {
+    this.y -= I.down('a') || I.mdown() ? 1.6 : 0.4; // (the mouse held hurries them as E does; a right click is X -- 12-02)
+    if (I.pressed('b') || I.rtap() || this.y< -this.lines.length * 12 - 40) {
       if (this.ending) { DS.pop(this); DS.push(new AfterCredits(this.o)); }
       else DS.pop(this);
     }

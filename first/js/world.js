@@ -184,7 +184,7 @@
     var G = DS.G, m = DS.getMap(mapId);
     this.map = m; G.map = mapId; G.x = x; G.y = y; if (dir) G.dir = dir;
     if (this.chase) { G.flags.wagonOutcome = G.flags.wagonOutcome || 'fled'; G.flags.towerFled = 1; } // left the road mid-chase: they got away
-    this.px = x * T; this.py = y * T; this.moving = false; this.tint = null; this.chase = null;
+    this.px = x * T; this.py = y * T; this.moving = false; this.tint = null; this.chase = null; this.route = null;
     var self = this;
     this.npcs = (m.src.npcs || []).filter(function (n) { return DS.cond(n.cond) && !(n.hire && G.hired.indexOf(n.hire) >= 0); }).map(function (d) { return new Npc(d, m); });
     this.chests = (m.src.chests || []);
@@ -271,17 +271,100 @@
     this.npcs.forEach(function (n) { n.update(self); });
     G.time++;
     if (this.lock > 0) this.lock--;
-    if (this.pathWalk) return;
+    if (this.pathWalk) { this.route = null; return; }
+    // the mouse (12-02, Griz 11-27: "I need the mouse to work on the 8-bit game"): a square clicked is walked to, a neighbour -- a person, a chest, a sign, a
+    // door's handle -- is faced and used as E does, a right click is X (the menu); a key pressed lets the walk go. Taken mid-step too: the route starts where
+    // the step ends
+    if (I.tap() && !DS.scriptActive() && this.lock <= 0) this.mouseTo(I.mouse.x, I.mouse.y);
     if (this.moving) { this.step(); return; }
-    if (DS.scriptActive()) return;
+    if (DS.scriptActive()) { this.route = null; return; }
     if (this.pendingPath && this.pendingPath.length) return;
     // a level-up that asks the player something (Vivian's archetype) waits for the field
     if (G.party.some(function (h) { return h.pendingChoice; })) { DS.run(function* () { yield* DS.EV.pendingChoices(); }); return; }
     if (this.chase && this.chaseTick()) return;
-    if (I.pressed('b') || I.pressed('menu')) { DS.audio.sfx('confirm'); DS.push(new DS.FieldMenu()); return; }
-    if (I.pressed('a')) { this.interact(); return; }
+    if (I.pressed('b') || I.pressed('menu') || I.rtap()) { this.route = null; DS.audio.sfx('confirm'); DS.push(new DS.FieldMenu()); return; }
+    if (I.pressed('a')) { this.route = null; this.interact(); return; }
     var d = I.dir();
-    if (d) this.tryMove(d);
+    if (d) { this.route = null; this.tryMove(d); return; }
+    if (this.route) this.routeStep();
+  };
+  // ------------------------------------------------------------------ the mouse's walk (12-02)
+  // what a square holds that E would use from beside it: a person, a chest, a sign, a 'use' trigger
+  Field.prototype.usableAt = function (x, y) { return this.npcAt(x, y) || this.chestAt(x, y) || this.signAt(x, y) || this.triggerAt(x, y, 'use'); };
+  // a square the walk may cross: one a body stands on, and not a door, an edge's way off or a step's trigger -- those only as the walk's end
+  Field.prototype.crossable = function (x, y) { return this.free(x, y, 'player') && !this.warpAt(x, y) && !this.triggerAt(x, y, 'step'); };
+  // the shortest walk from where the party stands (or is stepping to) to any of `goals` ([{x, y}]); null when none is reached
+  Field.prototype.pathTo = function (goals) {
+    var G = DS.G, m = this.map, W = m.w, key = function (x, y) { return y * W + x; }, want = {}, seen = {}, q = [[G.x, G.y]], self = this;
+    goals.forEach(function (g) { want[key(g.x, g.y)] = true; });
+    if (want[key(G.x, G.y)]) return [];
+    seen[key(G.x, G.y)] = null;
+    for (var h = 0; h < q.length && h < 20000; h++) {
+      var c = q[h];
+      for (var d in DIRS) {
+        var nx = c[0] + DIRS[d][0], ny = c[1] + DIRS[d][1], k = key(nx, ny);
+        if (nx < 0 || ny < 0 || nx >= m.w || ny >= m.h || k in seen) continue;
+        var end = want[k];
+        if (!(end ? self.free(nx, ny, 'player') : self.crossable(nx, ny))) continue;
+        seen[k] = { from: key(c[0], c[1]), d: d };
+        if (end) { var path = [], at = k; while (seen[at]) { path.unshift(seen[at].d); at = seen[at].from; } return path; }
+        q.push([nx, ny]);
+      }
+    }
+    return null;
+  };
+  // a click at (mx, my) on the screen
+  Field.prototype.mouseTo = function (mx, my) {
+    var G = DS.G, m = this.map, cam = this.camera(), tx = Math.floor((mx + cam[0]) / T), ty = Math.floor((my + cam[1]) / T);
+    this.route = null;
+    if (tx < 0 || ty < 0 || tx >= m.w || ty >= m.h) return;
+    if (tx === G.x && ty === G.y) { // the party's own square: on a map's edge with a way off it, the step off; else E where it faces
+      var off = tx === 0 ? 'left' : tx === m.w - 1 ? 'right' : ty === 0 ? 'up' : ty === m.h - 1 ? 'down' : null;
+      var edge = off && { left: 'west', right: 'east', up: 'north', down: 'south' }[off];
+      if (off && ((m.src.exits && m.src.exits[edge]) || m.src.exit)) this.route = { steps: [off], tx: tx, ty: ty, tries: 0 };
+      else if (!this.moving) this.interact();
+      return;
+    }
+    this.plan(tx, ty, 0);
+  };
+  Field.prototype.plan = function (tx, ty, tries) {
+    var G = DS.G, self = this, goals = [], use = this.usableAt(tx, ty);
+    if (!use && !this.free(tx, ty, 'player')) { // a counter between: a person behind it is used from across it
+      var n = this.npcAt(tx, ty); if (n) use = n;
+    }
+    if (use) {
+      for (var d in DIRS) {
+        var ax = tx - DIRS[d][0], ay = ty - DIRS[d][1], at = this.map.at(ax, ay);
+        goals.push({ x: ax, y: ay, d: d });
+        if (at && DS.TILES[at] && DS.TILES[at].talk) goals.push({ x: ax - DIRS[d][0], y: ay - DIRS[d][1], d: d }); // (talk across a counter)
+      }
+      var here = goals.filter(function (g) { return g.x === G.x && g.y === G.y; })[0];
+      if (here) { this.route = { steps: [], tx: tx, ty: ty, face: here.d, tries: tries }; return; }
+      var path = this.pathTo(goals);
+      if (!path) { this.nope(); return; }
+      var ex = G.x, ey = G.y; path.forEach(function (s) { ex += DIRS[s][0]; ey += DIRS[s][1]; });
+      var g = goals.filter(function (q) { return q.x === ex && q.y === ey; })[0];
+      this.route = { steps: path, tx: tx, ty: ty, face: g ? g.d : null, tries: tries };
+      return;
+    }
+    if (!this.free(tx, ty, 'player')) { this.nope(); return; }
+    var p = this.pathTo([{ x: tx, y: ty }]);
+    if (!p) { this.nope(); return; }
+    this.route = { steps: p, tx: tx, ty: ty, tries: tries };
+  };
+  Field.prototype.nope = function () { if (!this.bumpT || DS.frame - this.bumpT > 18) { DS.audio.sfx('bump'); this.bumpT = DS.frame; } };
+  // the next step of the walk; at its end, the thing clicked faced and used
+  Field.prototype.routeStep = function () {
+    var r = this.route, G = DS.G;
+    if (!r.steps.length) { this.route = null; if (r.face) { G.dir = r.face; this.interact(); } return; }
+    var d = r.steps[0], nx = G.x + DIRS[d][0], ny = G.y + DIRS[d][1], m = this.map;
+    var offMap = nx < 0 || ny < 0 || nx >= m.w || ny >= m.h;
+    if (!offMap && !this.free(nx, ny, 'player')) { // someone stepped in the way: plan again, three times at most
+      if (r.tries < 3) this.plan(r.tx, r.ty, r.tries + 1); else { this.route = null; this.nope(); }
+      return;
+    }
+    r.steps.shift();
+    this.tryMove(d);
   };
   Field.prototype.tick = function () { var self = this; this.npcs.forEach(function (n) { if (n.path.length || n.moving || n.pause > 0) n.update(self); }); };
   Field.prototype.tryMove = function (d) {
@@ -440,6 +523,10 @@
     var tint = this.tint || m.src.tint; // scripts can drop night over a map (the wagon night)
     if (tint) { ctx.globalAlpha = tint[1]; ctx.fillStyle = tint[0]; ctx.fillRect(0, 0, 256, 240); ctx.globalAlpha = 1; }
     if (!this.chase) this.drawPin(ctx, cx, cy);
+    if (this.route && ((DS.frame >> 3) & 1)) { // the square the mouse's walk is bound for (12-02)
+      var rx = this.route.tx * T - cx, ry = this.route.ty * T - cy;
+      ctx.strokeStyle = '#F8D878'; ctx.lineWidth = 1; ctx.strokeRect(rx + 1.5, ry + 1.5, T - 3, T - 3);
+    }
     if (this.banner > 0) {
       this.banner--;
       var w = DS.textWidth(m.name) + 20;
@@ -667,7 +754,7 @@
     var c = this.chase, G = DS.G, self = this;
     if (c.hold > 0) { // the riders hold at the start until the player touches a key, or the hold runs out (playtest 09-25)
       c.hold--;
-      var pressed = ['up', 'down', 'left', 'right', 'a'].some(function (b) { return I.down(b); });
+      var pressed = !!self.route || ['up', 'down', 'left', 'right', 'a'].some(function (b) { return I.down(b); }); // (a walk the mouse set off counts as a key: 12-02)
       if (pressed || c.hold <= 0) {
         var cut = c.hold; c.hold = 0;
         c.real.concat(c.fake).forEach(function (n) {

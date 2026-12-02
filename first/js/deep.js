@@ -24,7 +24,7 @@
     this.t++;
     if (this.t < 40) { if (this.t % 3 === 0) { this.face = DS.d(20); DS.audio.sfx('cursor'); } return; }
     if (this.t === 40) { this.face = o.nat; DS.audio.sfx(o.ok ? 'confirm' : 'error'); }
-    if (this.t > 56 && (I.pressed('a') || I.pressed('b') || this.t > 170)) DS.pop(this);
+    if (this.t > 56 && (I.pressed('a') || I.pressed('b') || I.tap() || I.rtap() || this.t > 170)) DS.pop(this);
   };
   CheckScene.prototype.draw = function (ctx) {
     var o = this.o, landed = this.t >= 40, x = 48, y = 58, w = 160, h = 92;

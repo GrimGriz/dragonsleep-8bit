@@ -22,6 +22,12 @@
   var DS = window.DS = window.DS || {};
   var G1 = 'Eyes: first', G2 = 'Eyes: built this week', G3 = 'Eyes: built before, never seen';
   DS.EYES = {
+    // THE MOUSE IN THE FIRST GAME (12-02, the mouse-and-maps seat, on his 11-27 "I need the mouse to work on the 8-bit game"; first/js/core.js DS.input.mouse,
+    // ui.js Menu.hitAt, world.js Field.mouseTo, battle.js TargetScene.hitAt) -- a live door, to be tested by his hands. No unseen row asked the first game's mouse: none cut
+    'eyes-mouse8-1202': { pri: 2, group: G2, title: 'THE FIRST GAME BY THE MOUSE: menus and tabs, the title, shops, dialog, the battle\'s commands and targets, and walking the map by click (12-02)', pt: 'the first game lane, 2026-12-02 (the mouse-and-maps seat; first/js core, ui, menu, scenes, battle, world)',
+      obj: 'Play the first game by mouse alone: click squares to walk, people to talk, menus, a fight. Anything stuck?',
+      url: 'index.html?fresh=1202m',
+      look: 'A LIVE DOOR. Your 11-27 "I need the mouse to work on the 8-bit game". NEW GAME by a click, a hero\'s card clicked, BEGIN clicked. Dialog: a left click is E (the line whole, then the next page), a right click is X. On the map a left click on a square walks there by the shortest way (a gold box blinks on where it is bound; any key lets the walk go); a click on a person, a chest, a sign or a door\'s handle walks beside it, faces it and uses it as E does, across a counter too; a click on your own square at a map\'s edge with a way off steps off; a right click opens the menu. Every menu: pointing moves the cursor, a click is E on the row, a right click is X, the wheel scrolls; the big menu\'s tabs and the party cards take clicks. A shop\'s how-many: the wheel up and down, a click buys. The fight: the commands by click, the foe or hero under the mouse is the one aimed at, a click on them confirms, the wheel steps; a held line lets go on a click. The cradle: the wheel or a right click steps to the next one, as LEFT and RIGHT do; the left button held squeezes, as E held does. Keys and the pad as before.' },
     // THE ODDS SEAT (odds-1125), 11-25, on his answers 32, 33, 44, 47 and the bands' tent (mode=odds1125)
     // THE SEAT nets-1125 (11-25, Opus; content/shops.json marko, vilar, signy; deep16/js/counter.js C.VENDORS.signy; mode=shops1125): the shop review's three moves. No unseen row
     // asked these shelves (eyes-lucia-marko-1022 asks Lucia's shelf and Marko's rope, both still so; eyes-kael-shelf-1125 Kael's): none cut

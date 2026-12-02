@@ -72,6 +72,22 @@
     DS.ctx.imageSmoothingEnabled = false;
     window.addEventListener('resize', DS.fit);
     DS.fit();
+    // the mouse on the screen (12-02): where it points in the game's 256x240, and its buttons and wheel as this update's edges (DS.input)
+    function at(e) {
+      var r = c.getBoundingClientRect(), m = I.mouse || (I.mouse = { x: 0, y: 0, moved: false, click: false, rclick: false, wheel: 0, down: false });
+      m.x = (e.clientX - r.left) * DS.W / (r.width || 1); m.y = (e.clientY - r.top) * DS.H / (r.height || 1);
+      return m;
+    }
+    c.addEventListener('mousemove', function (e) { at(e).moved = true; });
+    c.addEventListener('mousedown', function (e) {
+      var m = at(e); e.preventDefault();
+      if (e.button === 0) { m.click = true; m.down = true; } else if (e.button === 2) m.rclick = true;
+      DS.audio && DS.audio.unlock && DS.audio.unlock();
+    });
+    window.addEventListener('mouseup', function (e) { if (I.mouse && e.button === 0) I.mouse.down = false; });
+    c.addEventListener('mouseleave', function () { if (I.mouse) I.mouse.down = false; });
+    c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    c.addEventListener('wheel', function (e) { if (!e.deltaY) return; e.preventDefault(); at(e).wheel += e.deltaY > 0 ? 1 : -1; }, { passive: false });
   };
   DS.fit = function () {
     var c = DS.canvas, pad = document.getElementById('pad');
@@ -119,8 +135,16 @@
     return t > 16 && (t % 5) === 0;
   };
   I.any = function () { return I.edge.a || I.edge.b || I.edge.menu; };
-  I.clearEdges = function () { I.edge = {}; };
-  I.flush = function () { I.edge = {}; };
+  // the mouse (2026-12-02, Griz 11-27: "I need the mouse to work on the 8-bit game"): I.mouse = { x, y, moved, click, rclick, wheel, down } in the
+  // screen's own 256x240, null till the mouse first comes over the screen; moved/click/rclick/wheel are this update's and go with the keys' edges.
+  // The menus (js/menu.js) read it as the grid's do; I.tap() is a left click (E), I.rtap() a right click (X)
+  I.mouse = null;
+  function mouseEdges() { var m = I.mouse; if (m) { m.moved = false; m.click = false; m.rclick = false; m.wheel = 0; } }
+  I.clearEdges = function () { I.edge = {}; mouseEdges(); };
+  I.flush = function () { I.edge = {}; mouseEdges(); };
+  I.tap = function () { return !!(I.mouse && I.mouse.click); };
+  I.rtap = function () { return !!(I.mouse && I.mouse.rclick); };
+  I.mdown = function () { return !!(I.mouse && I.mouse.down); };
   I.dir = function () { // held direction, most recent wins
     var best = null, bt = -1;
     ['up', 'down', 'left', 'right'].forEach(function (d) { if (I.held[d] && I.since[d] > bt) { bt = I.since[d]; best = d; } });
@@ -138,7 +162,7 @@
     e.preventDefault();
     I.release(b, 'k:' + e.code);
   });
-  window.addEventListener('blur', function () { I.held = {}; I.sources = {}; });
+  window.addEventListener('blur', function () { I.held = {}; I.sources = {}; if (I.mouse) I.mouse.down = false; });
 
   // the game pad (js/pad.js, loaded after this): the left stick and the d-pad walk; the face buttons as the keys are laid out,
   // A to act, B and X back, Y the menu (start and back too)

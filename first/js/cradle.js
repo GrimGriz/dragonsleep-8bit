@@ -552,14 +552,15 @@
   CradleScene.prototype.ph_intro = function () {
     var len = this.first ? 200 : 80;
     if (this.pt === 40) this.caption(this.deep ? 'w.cradle.enterDeep' : 'w.cradle.enter', null, 200);
-    if (this.pt >= len || (this.pt > 30 && I.pressed('a'))) { this.pickNext(); this.setPhase('ready'); this.camT = { x: 512, y: 560, z: 1 }; }
+    if (this.pt >= len || (this.pt > 30 && (I.pressed('a') || I.tap()))) { this.pickNext(); this.setPhase('ready'); this.camT = { x: 512, y: 560, z: 1 }; }
   };
   CradleScene.prototype.ph_ready = function () {
-    if (I.pressed('left')) this.cycle(-1);
-    if (I.pressed('right')) this.cycle(1);
+    var ms = I.mouse; // (the mouse, 12-02: the wheel or a right click steps to the next one; the left button held squeezes as E held does)
+    if (I.pressed('left') || (ms && ms.wheel < 0)) this.cycle(-1);
+    if (I.pressed('right') || (ms && ms.wheel > 0) || I.rtap()) this.cycle(1);
     var tip = this.cur().tip();
     this.camT = { x: lerp(512, tip.x, 0.35), y: 580, z: 1.06 };
-    if (I.pressed('a')) {
+    if (I.pressed('a') || I.tap()) {
       this.p = 0; this.twitch = null; this.setPhase('squeeze'); squeezeOn();
       this.camT = { x: tip.x, y: tip.y - 80, z: 1.22 };
     }
@@ -577,7 +578,7 @@
     }
     var c = this.bandC();
     if (this.p > c + b.w) this.shake = Math.max(this.shake, 2);
-    if (!I.down('a')) { this.release(); return; }
+    if (!I.down('a') && !I.mdown()) { this.release(); return; }
     if (this.p >= 1) this.wild();
   };
   CradleScene.prototype.release = function () {
@@ -645,7 +646,7 @@
     if (pt >= 210) { this.cam.rot = 0; this.setPhase('tally'); this.camT = { x: 512, y: 520, z: 1 }; }
   };
   CradleScene.prototype.ph_tally = function () {
-    if (this.pt > 20 && (I.pressed('a') || I.pressed('b'))) { DS.audio.sfx('confirm'); this.setPhase('out'); }
+    if (this.pt > 20 && (I.pressed('a') || I.pressed('b') || I.tap() || I.rtap())) { DS.audio.sfx('confirm'); this.setPhase('out'); }
   };
   CradleScene.prototype.ph_out = function () {
     this.fade = Math.min(1, this.fade + 1 / 30);

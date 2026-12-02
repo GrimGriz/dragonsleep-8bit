@@ -110,7 +110,7 @@
   // tabs: glyphs or words along a row; left/right steps them -- and, on a host with a mouse (the grid's), a click on one (10-21, the menus lane, Griz: "menu - no
   // reason mouse-click on the tabs shouldn't work"): drawTabs puts each tab in HITS, Menu.update leaves the one clicked here (TABCLICK), and the page's own
   // tabStep takes it as it takes the keys' steps, so each page does what it does on a step. `to`: the step each drawn tab stands for (STATUS draws its groups
-  // and steps its pages). The 8-bit's host has no mouse: nothing changes there
+  // and steps its pages). The 8-bit's host has a mouse too since 12-02 (DS.input.mouse in its core.js)
   var TABCLICK = null;
   function tabStep(k, n, i) {
     if (TABCLICK != null) { var j = TABCLICK; TABCLICK = null; if (j >= 0 && j < n && j !== i) { sfx('cursor'); return j; } return i; }

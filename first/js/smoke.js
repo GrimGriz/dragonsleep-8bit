@@ -131,7 +131,7 @@
   SmokeScene.prototype.update = function () {
     this.t++; this.pt++;
     var canSkip = this.o.again && (this.phase === 'dream' || this.phase === 'den');
-    if (canSkip) { if (I.down('a')) { if (++this.skipHold > 40) { this.skipHold = 0; fxShow(false); windStop(); this.setPhase('wake'); DS.audio.play('title'); return; } } else this.skipHold = 0; }
+    if (canSkip) { if (I.down('a') || I.mdown()) { if (++this.skipHold > 40) { this.skipHold = 0; fxShow(false); windStop(); this.setPhase('wake'); DS.audio.play('title'); return; } } else this.skipHold = 0; }
     if (this.phase === 'den') { // the pipe, the smoke rising and thickening, the screen filling grey from the top down
       if (this.pt % 5 === 0) this.puffs.push({ x: 150 + Math.random() * 6, y: 142, r: 2, vx: (Math.random() - 0.5) * 0.35, vy: -0.25 - Math.random() * 0.3, a: 0.9 });
       var self = this;
@@ -144,7 +144,7 @@
       return;
     }
     if (this.phase === 'dream') { this.stepDream(); if (this.pt >= DREAM_END) { fxShow(false); this.setPhase('wake'); windStop(); DS.audio.play('title'); } return; }
-    if (this.phase === 'wake') { if (this.pt >= 200 || (this.pt > 60 && I.pressed('a'))) DS.pop(this); }
+    if (this.phase === 'wake') { if (this.pt >= 200 || (this.pt > 60 && (I.pressed('a') || I.tap()))) DS.pop(this); }
   };
   SmokeScene.prototype.stepDream = function () {
     var d = this.d, f = this.pt, self = this;

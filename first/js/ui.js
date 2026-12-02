@@ -44,20 +44,38 @@
     if (row >= this.scroll + this.visible) this.scroll = row - this.visible + 1;
   };
   Menu.prototype.current = function () { return this.items[this.i]; };
+  // the row under the mouse (12-02, the mouse in the first game): the rows as draw lays them, the cursor's gutter included; -1 off every row
+  Menu.prototype.hitAt = function (mx, my) {
+    var ty = this.y + this.pad + this.titleH, start = this.scroll * this.cols, end = Math.min(this.items.length, start + this.visible * this.cols);
+    for (var k = start; k < end; k++) {
+      var r = Math.floor(k / this.cols) - this.scroll, c = k % this.cols, x = this.x + this.pad + c * this.colW, y = ty + r * this.rowH - 2;
+      var w = c === this.cols - 1 ? this.x + this.w - x : this.colW;
+      if (mx >= x && mx < x + w && my >= y && my < y + this.rowH) return k;
+    }
+    return -1;
+  };
   Menu.prototype.update = function () {
-    if (!this.active || !this.items.length) { if (this.active && I.pressed('b') && this.cancelable && this.onCancel) { DS.audio.sfx('cancel'); this.onCancel(); } return; }
+    var ms = this.active ? I.mouse : null, tapA = false, tapB = !!(ms && ms.rclick);
+    if (!this.active || !this.items.length) { if (this.active && (I.pressed('b') || tapB) && this.cancelable && this.onCancel) { DS.audio.sfx('cancel'); this.onCancel(); } return; }
     var n = this.items.length, old = this.i, c = this.cols;
     if (I.repeat('down')) { this.i += c; if (this.i >= n) this.i = this.i % c < n ? this.i % c : 0; }
     if (I.repeat('up')) { this.i -= c; if (this.i < 0) { var lastRow = Math.floor((n - 1) / c); this.i = Math.min(n - 1, lastRow * c + (old % c)); } }
     if (c > 1 && I.repeat('right')) { if (this.i % c < c - 1 && this.i + 1 < n) this.i++; }
     if (c > 1 && I.repeat('left')) { if (this.i % c > 0) this.i--; }
+    // the mouse: pointing at a row moves the cursor there, a click is E on it, a right click X, the wheel a row at a time
+    if (ms) {
+      var hk = this.hitAt(ms.x, ms.y);
+      if (ms.wheel) this.i = DS.clamp(this.i + (ms.wheel > 0 ? c : -c), 0, n - 1);
+      else if (hk >= 0 && (ms.moved || ms.click)) this.i = hk;
+      tapA = ms.click && hk >= 0;
+    }
     if (this.i !== old) { DS.audio.sfx('cursor'); this.fixScroll(); if (this.onMove) this.onMove(this.current(), this.i); }
-    if (I.pressed('a')) {
+    if (I.pressed('a') || tapA) {
       var it = this.current();
       if (!it || it.disabled) { DS.audio.sfx('error'); return; }
       DS.audio.sfx('confirm');
       if (this.onSelect) this.onSelect(it, this.i);
-    } else if (I.pressed('b') && this.cancelable) {
+    } else if ((I.pressed('b') || tapB) && this.cancelable) {
       DS.audio.sfx('cancel');
       if (this.onCancel) this.onCancel();
     }
@@ -125,11 +143,11 @@
     var len = this.pageLen();
     if (this.chars < len) {
       this.chars += (I.down('a') || I.down('b')) ? 6 : this.speed;
-      if (I.pressed('a')) this.chars = len;
+      if (I.pressed('a') || I.tap()) this.chars = len; // (a click anywhere is E: the line whole, then the next -- 12-02)
       return;
     }
     if (this.auto) { if (++this.timer > this.auto) { this.next(); } return; }
-    if (I.pressed('a') || I.pressed('b')) this.next();
+    if (I.pressed('a') || I.pressed('b') || I.tap() || I.rtap()) this.next();
   };
   DialogScene.prototype.next = function () {
     var self = this;
@@ -208,12 +226,13 @@
     this.result = 0;
   }
   Qty.prototype.update = function () {
-    var old = this.n;
+    var old = this.n, ms = I.mouse;
     if (I.repeat('up') || I.repeat('right')) this.n = Math.min(this.max, this.n + (I.repeat('right') ? 10 : 1));
     if (I.repeat('down') || I.repeat('left')) this.n = Math.max(1, this.n - (I.repeat('left') ? 10 : 1));
+    if (ms && ms.wheel) this.n = DS.clamp(this.n - ms.wheel, 1, this.max); // (the wheel: up for more, a step a notch -- 12-02)
     if (old !== this.n) DS.audio.sfx('cursor');
-    if (I.pressed('a')) { DS.audio.sfx('confirm'); this.result = this.n; DS.pop(this); }
-    else if (I.pressed('b')) { DS.audio.sfx('cancel'); this.result = 0; DS.pop(this); }
+    if (I.pressed('a') || I.tap()) { DS.audio.sfx('confirm'); this.result = this.n; DS.pop(this); }
+    else if (I.pressed('b') || I.rtap()) { DS.audio.sfx('cancel'); this.result = 0; DS.pop(this); }
   };
   Qty.prototype.draw = function (ctx) {
     DS.win(ctx, 120, 100, 132, 40);
@@ -225,5 +244,5 @@
   DS.qty = function (o) { return DS.W8.scene(new Qty(o)); };
 
   // wait for any button (used by cutscenes)
-  DS.waitKey = function () { return { update: function () { return I.pressed('a') || I.pressed('b'); } }; };
+  DS.waitKey = function () { return { update: function () { return I.pressed('a') || I.pressed('b') || I.tap() || I.rtap(); } }; };
 })();

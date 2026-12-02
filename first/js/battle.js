@@ -192,7 +192,7 @@
   Battle.prototype.say = function* (t, frames) {
     this.msg = t; this.holding = false;
     var n = 0, lim = (frames || 44) + (DS.wrap(t, 240).length > 1 ? 24 : 0);
-    yield W8.until(function () { n++; return n >= lim || (n > 8 && DS.top() && DS.top().kind === 'battle' && I.pressed('a')); });
+    yield W8.until(function () { n++; return n >= lim || (n > 8 && DS.top() && DS.top().kind === 'battle' && (I.pressed('a') || I.tap())); }); // (a click is E: 12-02, the mouse
   };
   // an effect line: held when it landed on one of ours, timed when on a foe
   Battle.prototype.note = function* (u, t, frames) {
@@ -203,7 +203,7 @@
     var self = this;
     this.msg = t; this.holding = true;
     var n = 0;
-    yield W8.until(function () { n++; return (n > 20 && DS.top() && DS.top().kind === 'battle' && I.pressed('a')) || n > 420; });
+    yield W8.until(function () { n++; return (n > 20 && DS.top() && DS.top().kind === 'battle' && (I.pressed('a') || I.tap())) || n > 420; });
     this.holding = false;
   };
   Battle.prototype.num = function (u, val, col) {
@@ -2196,9 +2196,24 @@
     var n = this.list.length, old = this.i;
     if (I.repeat('down') || I.repeat('right')) this.i = (this.i + 1) % n;
     if (I.repeat('up') || I.repeat('left')) this.i = (this.i - 1 + n) % n;
+    // the mouse (12-02): the body under it is aimed at, a click on it is E, a right click X, the wheel steps as the arrows do
+    var ms = I.mouse, hit = ms ? this.hitAt(ms.x, ms.y) : -1;
+    if (ms && ms.wheel) this.i = (this.i + (ms.wheel > 0 ? 1 : n - 1)) % n;
+    else if (hit >= 0 && (ms.moved || ms.click)) this.i = hit;
     if (old !== this.i) DS.audio.sfx('cursor');
-    if (I.pressed('a')) { DS.audio.sfx('confirm'); this.result = this.list[this.i]; DS.pop(this); }
-    else if (I.pressed('b')) { DS.audio.sfx('cancel'); this.result = null; DS.pop(this); }
+    if (I.pressed('a') || (hit >= 0 && ms.click)) { DS.audio.sfx('confirm'); this.result = this.list[this.i]; DS.pop(this); }
+    else if (I.pressed('b') || I.rtap()) { DS.audio.sfx('cancel'); this.result = null; DS.pop(this); }
+  };
+  // the target under the mouse: the nearest body whose own box (a foe's art, a hero's 16x24 and a little round) holds the point; -1 for none
+  TargetScene.prototype.hitAt = function (mx, my) {
+    var best = -1, bd = 1e9, self = this;
+    this.list.forEach(function (u, k) {
+      var hero = u.side === 'hero', x0 = hero ? u.x - 4 : u.x - 2, y0 = hero ? u.y - 8 : u.y - 2, w = hero ? 24 : u.art.w + 4, h = hero ? 32 : u.art.h + 4;
+      if (mx < x0 || mx >= x0 + w || my < y0 || my >= y0 + h) return;
+      var p = self.B.posOf(u), d = (p.x - mx) * (p.x - mx) + (p.y - my) * (p.y - my);
+      if (d < bd) { bd = d; best = k; }
+    });
+    return best;
   };
   TargetScene.prototype.draw = function (ctx) {
     var u = this.list[this.i]; if (!u) return;
