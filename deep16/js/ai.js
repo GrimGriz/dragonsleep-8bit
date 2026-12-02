@@ -1837,7 +1837,7 @@
     u.facing = B.faceTo(u, w); u.anim = 'attack'; u.animT = B.t;
     var rA = d20e(RU.checkEdges(u, 'str')), bA = G.athletics(u) - RU.shaken(u), tA = rA + bA, bS = G.athletics(w) - RU.shaken(w), bD = acrobatics(w) - RU.shaken(w), dex = bD > bS, rW = d20e(RU.checkEdges(w, dex ? 'dex' : 'str')), tW = rW + (dex ? bD : bS), won = tA > tW;
     B.card([(u.side === 'foe' ? '{r}' + the(B, u) : '{y}' + u.name) + '{/} > ' + (w.side === 'foe' ? '{r}' + the(B, w) : '{y}' + w.name) + '{/}  ' + (label || 'GRAPPLE'), 'Athletics d20 ' + rA + ' ' + RU.sign(bA) + ' = ' + tA + '  vs ' + (dex ? 'Acrobatics' : 'Athletics') + ' d20 ' + rW + ' ' + RU.sign(dex ? bD : bS) + ' = ' + tW + '  ' + (won ? '{y}held{/}' : '{o}it twists free{/}')], 260);
-    D.sfx(won ? 'hit' : 'miss'); if (D.features && D.features.dueGain) D.features.dueGain(won ? w : u); yield 20; // (Fortune's Due: the contest's loser failed its check -- 10-30) u.anim = 'idle';
+    D.sfx(won ? 'hit' : 'miss'); if (D.features && D.features.dueGain) D.features.dueGain(won ? w : u); yield 20; u.anim = 'idle'; // (Fortune's Due: the contest's loser failed its check -- 10-30; the anim's reset sat swallowed after this comment till 12-02, dev/swallow-probe.py)
     return won;
   };
   function* escapeGrip(B, w) {

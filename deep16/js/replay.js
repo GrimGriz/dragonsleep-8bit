@@ -108,7 +108,7 @@
     d.canon = (d.track || []).filter(function (e) { return e[4] == null; }).map(function (e, i) { return [e[0], e[1], e[2], e[3], i, e[5], e[6]]; }).sort(function (a, b) { return a[0] - b[0] || a[4] - b[4]; }); // ([hour, q, r, where, its order, x, y])
     d.lostBr = {}; (d.track || []).forEach(function (e) { if (e[4] != null) (d.lostBr[e[4]] = d.lostBr[e[4]] || []).push(e); });
     d.frames = (d.frames || []).slice().sort(function (a, b) { return a.t - b.t; });
-    d.meets = (d.meets || []).filter(function (m, i, all) { var p = all[i - 1]; return !(p && p.k === m.k && Math.abs(p.t - m.t) < 0.02 && String(p.hex) === String(m.hex) && p.s === m.s); }); d.refs = d.refs || {}; // (a game lost written twice at one minute, once) d.farms = d.farms || {}; d.bands = d.bands || []; d.rewinds = d.rewinds || [];
+    d.meets = (d.meets || []).filter(function (m, i, all) { var p = all[i - 1]; return !(p && p.k === m.k && Math.abs(p.t - m.t) < 0.02 && String(p.hex) === String(m.hex) && p.s === m.s); }); d.refs = d.refs || {}; d.farms = d.farms || {}; d.bands = d.bands || []; d.rewinds = d.rewinds || []; // (a game lost written twice at one minute, once; the three defaults sat swallowed after this comment till 12-02, dev/swallow-probe.py)
     d.bandOf = {}; d.bands.forEach(function (b) { d.bandOf[b.id] = b; });
     var ts = [d.canon.length ? d.canon[0][0] : null, d.frames.length ? d.frames[0].t : null].filter(function (x) { return x != null; });
     d.t0 = ts.length ? Math.min.apply(null, ts) : 0;
