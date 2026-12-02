@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `f9aac3cc` · eyes on the screen · Row `eyes-mouse8-1202` dropped; by the mouse-and-maps seat · *"4 - drop it"*
 - 2026-12-02 · `d1c5b40f` · the grid's rules · Command reads the caster's languages too: a gnoll (Gnoll only) no longer obeys a party that speaks only Common; a hero speaks their race's SRD languages, a druid Druidic, a rogue Thieves' cant; `eyes-command-tongue-1202` cut for `eyes-command-caster-1202b`; by the fixes seat · *"1- Check SRD, it's probably yes"*
 - 2026-12-02 · `71c72d24` · the menus · The Pocket DM camp's M menu EXIT offers TO THE FRONT PAGE, where it offered STAY alone · *"2 - yes"*
 - 2026-12-02 · `8c351806` · the grid's rules · E on a foe in reach with no attack left brings up the ring with the "No attack left" card; a click still shows the card alone; row `eyes-ekey-ring-1202b` · *"3 - yes"*
