@@ -30,6 +30,7 @@
 // TURNED A QUARTER (10-31, Griz: "quarter turn now"; the iso roam of this gully, js/gulch.js, closes to the NW and opens east, and this map's back wall had faced NE): every square below is the first draft's (x, y) as (y, 17 - x), the map now 14 wide and 18 tall -- the back wall the NW edge, the party's way in the SE; data/fights.js turns the foes' squares (the ettercap, the ettercap ladder, the snared lad) with it
 window.D16.MAPS.gulch = {
   name: 'Web Gulch',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the strung end',
   step: 10, climb: 2, // the ledge's 5 ft face can be climbed (10 ft of movement, no check: a body pulls itself up a 5 ft ledge) or dropped, the ramp still the free way up -- 10-04, Griz: "2 - Agreed" (handoff-2026-10-04-climbing-the-other-maps.md; the bench: no fight on it changed)
   ground: 'earth', // the gulch is open to the sky (the 8-bit game's `gulch` is an outdoor ground)
@@ -136,6 +137,7 @@ window.D16.MAPS.camp = {
 // in the 8-bit game; on the ladder there are only the four, and what comes out of the walls.
 window.D16.MAPS.cut = {
   name: 'The North Cut',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'off the king\'s road',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -164,6 +166,7 @@ window.D16.MAPS.cut = {
 // the middle something the size of a cart.
 window.D16.MAPS.nest = {
   name: 'The Nest',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the gallery\'s end, below the halls',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -194,6 +197,7 @@ window.D16.MAPS.nest = {
 // road, the made road's stone at its mouth, bones underfoot (rubble), and a smell like a butcher's yard in summer.
 window.D16.MAPS.trollcave = {
   name: 'The Troll Hole',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg four',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -280,6 +284,7 @@ window.D16.MAPS.threshold = {
 // and pale heads behind it. They have had a day to get ready.
 window.D16.MAPS.barricade = {
   name: 'The Fallback Line',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg four',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -308,6 +313,7 @@ window.D16.MAPS.barricade = {
 // quiet at their fire, and behind them, sitting against the wall as if it were part of it, a giant made of the same stone.
 window.D16.MAPS.giantcamp = {
   name: 'The Giant\'s Camp',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg three',
   dark: true, lights: [[9, 6, 20, 'fire']], // torchdark (09-28): dark ground; the duergar's fire
   fire: [9, 6], // the duergar's campfire (10-14: a map's campfire draws the goblin camp's fire and burns -- js/circles.js, js/oil.js)
@@ -337,6 +343,7 @@ window.D16.MAPS.giantcamp = {
 // Overhead, the roost -- millions of sleeping wings -- and its one law: no fire, no thunder (the fight's `roost`).
 window.D16.MAPS.roost = {
   name: 'The Dens',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the galleries, under the roost',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -366,6 +373,7 @@ window.D16.MAPS.roost = {
 // not go down. Something black lies across the floor down there, glossy and still. Two somethings.
 window.D16.MAPS.drain = {
   name: 'The Drain Cut',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'under the station',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -452,6 +460,7 @@ window.D16.MAPS.bridge = {
 // way on toward the fork and the Tower (exit: the pair run for it); the party comes up from the south.
 window.D16.MAPS.northroad = {
   name: 'The Road North',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'past the gulch, at night',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -484,6 +493,7 @@ window.D16.MAPS.northroad = {
 // scrub and stones (the rubble), and the Snoot's young blood across it by day.
 window.D16.MAPS.snootroad = {
   name: 'The Road South',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'south of the Halfway Inn',
   step: 10,
   ground: 'earth',
@@ -514,6 +524,7 @@ window.D16.MAPS.snootroad = {
 // is a story beat once a recruiting encounter exists. data/fights.js snootwagon
 window.D16.MAPS.dominionroad = {
   name: 'The Road South',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'a Dominion wagon on it',
   step: 10,
   ground: 'earth',
@@ -549,6 +560,7 @@ window.D16.MAPS.dominionroad = {
 // stood; the walled Road South above stays for the north road's bandits, the ladder's glory-seekers and the module's first fight
 window.D16.MAPS.pithills = {
   name: 'The Pit Road',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the open hills south of the Halfway Inn',
   step: 10,
   ground: 'earth',
@@ -596,6 +608,7 @@ window.D16.MAPS.pithills = {
 // ways off: the party comes up from the south). Lit: it is day.
 window.D16.MAPS.southroad = {
   name: 'The Road by Day',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the Pit road, the wagon stopped on it',
   step: 10,
   ground: 'earth',
@@ -627,6 +640,7 @@ window.D16.MAPS.southroad = {
 // cliff). Scrub and stones are rough going (r), lone trees on the crown and the west rise (T; the stones were the cave legend's stalagmites -- his "why are there stalagmites coming out of the hills?"). The Harbinger's ground: he waits on the crown.
 window.D16.MAPS.gnollhills = {
   name: 'The Gnoll Hills',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'on the walk north',
   step: 10,
   ground: 'earth',
@@ -819,6 +833,7 @@ window.D16.MAPS.testground = {
 // is where things come from. The gricks start hidden among the stone.
 window.D16.MAPS.grickden = {
   name: 'The Grick Den',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'south of the king\'s road',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -968,6 +983,7 @@ window.D16.MAPS.causeway = {
 // The made road's cut (the 8-bit game's S.elemental, leg four): the road runs into a cut, and the cut's walls move.
 window.D16.MAPS.cutwalls = {
   name: 'The Cut',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg four: the made road',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -995,6 +1011,7 @@ window.D16.MAPS.cutwalls = {
 // Leg two's fork (the 8-bit game's S.roper): a cavern of stalagmites, and one of them is not.
 window.D16.MAPS.roperfork = {
   name: 'The Fork',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg two',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10,
@@ -1177,6 +1194,7 @@ window.D16.MAPS['floodstair-old'] = {
 // post (the stalagmite stands in), the rowboat pulled up; forty paces out the water goes dark. The chuul comes up out of it.
 window.D16.MAPS.point = {
   name: 'The Point',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the lake, at night',
   dark: true, lights: [[10, 7, 30, 'gold']], // torchdark (09-28): dark ground; the lantern post
   step: 10,
@@ -1234,6 +1252,7 @@ window.D16.MAPS.hexfloor = {
 // the wall ahead bulges, cracks, and two things the size of barrels push out of the rock, chewing (the rubble they spat).
 window.D16.MAPS.seamwall = {
   name: 'The Seam',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg three',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
   step: 10, noBurrow: '=', // (10-29, Griz on the xorns at the Seam: "dwarven road should be solid stone" -- the made road worked stone, nothing glides under it or comes up through it; the wall and its seam still give)
@@ -1348,6 +1367,7 @@ window.D16.MAPS.bog = {
 // ground, and a thief behind a pillar in the dark at the foot of the terrace is out of every watch. Worked stone all through: nothing burrows up into it.
 window.D16.MAPS.cistern = {
   name: 'The Terraced Cistern',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'heights and every light',
   dark: true,
   lights: [[11, 10, 15, 'gold'], [4, 1, 20, 'fire'], [17, 5, 40, 'violet', 1]],
@@ -1575,6 +1595,7 @@ window.D16.MAPS.edifice = {
 // onto the four corners of its square. Both ends of the road are open: the ways out, and where a wave comes in.
 window.D16.MAPS.lampcircle = {
   name: 'Third Lamp Station',
+  rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, the dwarves\' circle in the floor',
   dark: true, // (the 8-bit map's `dark`: the halls are black; the tower is the station's light)
   step: 10, deepWater: 'D', noBurrow: '=',
