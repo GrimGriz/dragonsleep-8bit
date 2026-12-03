@@ -39007,6 +39007,82 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // one; a sheet drawn that nobody asked for is fetched then and drawn when it lands; a failed one holds no frame; the camp asks for its
   // four. Here, and only here, the sheets are fetched for real (D.spr.offline off), from deep16/art/ (this page is in dev/); each step
   // runs as its fetches land, and the page's load waits on them, so the result is in the DOM before it is read
+  // THE DENS' AUTO END, 12-02 (mode=autoend1202; the play records lane's "Two grid turns ended with move left", his record of 11-01 2017, fight 0, round 2): the dens' field on
+  // the grid with three giant bats, the four stood where the record stood them at each of their turns and its commands played; at Vivian's turn after her swing and Aurdin's after his
+  // Simples, AUTO END's test (js/ui.js spent) must find a square to step to or a command to take
+  if (get('mode', '') === 'autoend1202') {
+    var repAe = { checks: [], errors: [], report: [] }, memAe = {}, stGAe = D.store.get, stSAe = D.store.set, muAe = D.music, RAe = D.roam, MAe = D.mines, SAe = D.simple, skAe = null;
+    function okAe(what, v) { repAe.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveAe(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function topAe() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveAe(s.co, null, 2); return s; }
+    function testAe(q) { var B = RAe.make(q); D.scenes.length = 0; D.push(B); return topAe(); }
+    function runAe(B, gen) { var co0 = B.co; B.co = (function* () { yield* gen; yield* co0; })(); }
+    D.store.get = function (k) { return memAe[k] ? JSON.parse(memAe[k]) : null; }; D.store.set = function (k, v) { memAe[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    try { skAe = window.localStorage.getItem(SAe.KEY); window.localStorage.removeItem(SAe.KEY); } catch (eK) { }
+    try {
+      D.seed = +get('seed', 1202);
+      var STATE = { // (each turn's turnStart in the record: [x, y, hp] by id; a foe left out is down)
+        'r1aurdin': { aurdin: [9, 6, 2], barley: [9, 7, 48], vivian: [7, 9, 22], lymen: [10, 7, 30], familiar: [9, 6, 1], 'w0-giantbat': [5, 5, 22], 'w1-giantbat': [5, 8, 15], 'w2-giantbat': [4, 6, 22] },
+        'r2vivian': { vivian: [7, 9, 22], barley: [6, 8, 40], aurdin: [8, 5, 2], lymen: [7, 6, 23], familiar: [8, 5, 1], 'w0-giantbat': [5, 5, 22], 'w2-giantbat': [4, 6, 22] },
+        'r2aurdin': { aurdin: [8, 5, 2], barley: [6, 8, 40], vivian: [6, 7, 22], lymen: [7, 6, 23], familiar: [8, 5, 1], 'w0-giantbat': [5, 5, 22], 'w2-giantbat': [4, 6, 22] }
+      };
+      var CMDS = {
+        'r1aurdin': [{ do: 'move', x: 8, y: 5 }, { do: 'cast', id: 'web', slot: 2, target: { x: 3, y: 6 } }],
+        'r2vivian': [{ do: 'move', x: 6, y: 7 }, { do: 'dashmove', x: 3, y: 6, answer: 'NOT THAT FAR' }, { do: 'attack', target: 'w2-giantbat' }],
+        'r2aurdin': [{ do: 'move', x: 8, y: 8 }] // (then his Simples, the action: set as it leaves the turn -- the floor's pack here has none)
+      };
+      var B1 = testAe('?roam=galleries_g3&flags=cullHired&at=' + get('at', '20,10'));
+      runAe(B1, MAe.fieldFight(B1, 'asked', { list: ['giantbat', 'giantbat', 'giantbat'], line: 'Bats.', grid: true, gap: 'rule' }));
+      driveAe(B1.co, function () { var s = D.top(); return s !== B1 && s instanceof D.Battle; }, 4000);
+      var b = D.top(); if (b.baking) { b.baking = false; b.enter(); }
+      var G = D.grid, byId = function (id) { return b.units.filter(function (w) { return w.id === id; })[0]; };
+      repAe.report.push('field ' + b.map.def.name + ' ' + b.map.w + 'x' + b.map.h + ' units ' + b.units.map(function (w) { return w.id + '@' + w.x + ',' + w.y; }).join(' '));
+      var stand = function (st) { b.units.forEach(function (w) { var s = st[w.id]; if (!s) { if (w.side === 'foe') { w.hp = 0; w.dead = true; } return; } w.x = s[0]; w.y = s[1]; w.hp = s[2]; w.dead = false; w.tween = null; }); G.setup(b.map, b.units); b.cache = null; };
+      var probe = function (u, tag) {
+        var T = u.turn, rc = D.ui.spent ? null : null, sp = D.ui.spent(b, u), rk = b.cache || {}, mv = Object.keys(rk.move || {}).filter(function (k) { return rk.move[k].stand && rk.move[k].cost > 0; });
+        var cm = b.commands(u).filter(function (c) { return c.ok; }).map(function (c) { return c.id; });
+        repAe.report.push(tag + ': ' + u.id + ' at ' + u.x + ',' + u.y + ' move ' + T.move + ' action ' + T.action + ' bonus ' + T.bonus + ' restrained ' + !!u.conds.restrained + ' webs ' + (b.webs || []).length + ' squares ' + mv.length + ' (' + mv.slice(0, 8).join(' ') + ') ok ' + cm.join(','));
+        return { spent: sp, sq: mv.length, cmds: cm };
+      };
+      var gen = b.co, v, k = 0, seen = {}, out = {}, plan = null, pk = null;
+      while (k++ < 20000) {
+        var st = gen.next(v); v = undefined; if (st.done) break; var y = st.value;
+        if (typeof y === 'number') { b.t += Math.max(1, y); continue; }
+        if (!y) continue;
+        if (y.prompt) { var want = plan && plan.lastAnswer, o = y.prompt.opts.filter(function (x) { return x.label === want; })[0]; v = (o || y.prompt.opts[0]).value; continue; }
+        if (!y.turn) continue;
+        var u = y.turn, key = 'r' + b.round + u.id;
+        if (u.side !== 'party') { v = { do: 'end' }; continue; }
+        if (!seen[key]) { seen[key] = 1; plan = { cmds: (CMDS[key] || []).slice() }; pk = key; if (STATE[key]) { stand(STATE[key]); if (u.turn) { u.turn.move = u.speed; } } }
+        if (pk === key && plan.cmds.length) { var c = plan.cmds.shift(); plan.lastAnswer = c.answer; var cc = Object.assign({}, c); delete cc.answer; if (cc.target && typeof cc.target === 'string') cc.target = byId(cc.target) || cc.target; v = cc; continue; }
+        if (pk === key && CMDS[key] && !out[key]) {
+          if (key === 'r2aurdin') { u.turn.action = 0; b.cache = null; }
+          out[key] = probe(u, key);
+          // the right button on the bare ground, the action spent (his 10-30 "have warn on 'no action taken'": it ends at once) -- as the record writes it
+          if (key === 'r2aurdin') {
+            var IA = D.input, moA = IA.mouse, mo0A = Object.assign({}, moA), sent = [], step0 = b.step, free = null;
+            for (var dyA = -1; dyA <= 1 && !free; dyA++) for (var dxA = -1; dxA <= 1 && !free; dxA++) { var qx = u.x + dxA, qy = u.y + dyA; if ((dxA || dyA) && !G.occupant(qx, qy) && b.map.at(qx, qy) && b.map.at(qx, qy).walk) free = [qx, qy]; }
+            D.rec.start(b, { fight: 'minefield', name: 'The Guano Galleries: the dens (the bench)', level: 3 });
+            b.step = function (vv) { sent.push(vv); }; b.active = u; b.req = { turn: u }; b.tool = 'move'; b.list = null; b.inspect = null; b.spell = null; b.picks = []; b.hoverUnit = null; b.endAsk = null; b.cards = []; b.cursor = { x: free[0], y: free[1] };
+            Object.assign(moA, { inside: true, moved: false, click: false, rclick: true, rbtn: true, x: 120, y: 90 });
+            try { D.ui.input(b, b.req); } finally { IA.clear(); Object.assign(moA, mo0A); b.step = step0; }
+            var lastA = (b.rec.steps || [])[(b.rec.steps || []).length - 1] || {};
+            okAe('the right button on the bare ground at ' + free.join(',') + ', Aurdin\'s action spent: the turn ends at once (' + JSON.stringify(sent[0] || null) + '), and the record writes it as "' + lastA.via + '" (not "code": the dens\' two ends of 11-01 were read as AUTO END\'s)',
+              sent.length === 1 && sent[0].do === 'end' && lastA.cmd && lastA.cmd.do === 'end' && /^right-click \d+,\d+$/.test(lastA.via || ''));
+            b.rec = null; break;
+          }
+        }
+        if (b.round > 2) break;
+        v = { do: 'end' };
+      }
+      ['r2vivian', 'r2aurdin'].forEach(function (key) { var r = out[key]; okAe(key + ': AUTO END would not pass it (js/ui.js spent): ' + (r ? r.sq + ' squares to step to, and ' + r.cmds.join(',') : 'no probe'), !!r && !r.spent); });
+    } catch (eAe) { repAe.errors.push(String(eAe && eAe.stack || eAe).slice(0, 900)); }
+    D.store.get = stGAe; D.store.set = stSAe; D.music = muAe; try { if (skAe != null) window.localStorage.setItem(SAe.KEY, skAe); } catch (eK2) { }
+    var preAe = document.createElement('pre'); preAe.id = 'out'; preAe.textContent = 'BENCH16 ' + JSON.stringify(repAe);
+    document.body.appendChild(preAe);
+    return;
+  }
   if (get('mode', '') === 'lazy1003') {
     var repZ = { checks: [], errors: [] }, SZ = D.spr, BRAVE = '~fighter.3.dragonborn.16-14-16-10-12-8.greatsword_chainmail___handaxe__.Brokk';
     var okZ = function (c, s) { repZ.checks.push((c ? 'ok   ' : 'FAIL ') + s); };

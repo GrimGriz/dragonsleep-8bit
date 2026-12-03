@@ -141,6 +141,7 @@
   function via() {
     var I = D.input, m = I.mouse, E = I.edge || {}, k = Object.keys(E).filter(function (n) { return E[n]; });
     if (m.click) return 'click ' + m.x + ',' + m.y;
+    if (m.rbtn) return 'right-click ' + m.x + ',' + m.y; // (the mouse's own right button: it ends a turn off anyone, asked only with no action taken -- js/ui.js; it read 'code' till 12-02, and the dens' two turns of 11-01 were taken for AUTO END's)
     if (E.end) return 'space (END)';
     if (E.a) return 'confirm key';
     return k.length ? 'key ' + k.join('+') : 'code';
