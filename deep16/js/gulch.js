@@ -77,7 +77,9 @@
     // around if need be and total 3 tents with two more NPCs to sell secured workers camp"; ..\handoff-2026-10-21-the-warrens-and-galleries-on-the-tiles.md, its 11-16 section;
     // built 11-20 by the gulch seat): the third tent at (15,8) in Gu.ROWS; the camp's guard (the folk `guard` costume) out on the camp's south edge by night, the gully's way
     // in, and out at the webs with the cutters at noon; the crew boss (his own figure, crewboss_p1, data/foes.js crewboss) by the fire by night, with the cutters at noon
-    { id: 'gulchguard', look: 'guard', day: [16, 11], noon: [15, 26], night: [12, 14], dir: { day: 'down', noon: 'down', night: 'down' } },
+    // (THE ONE GUARD STAYS IN CAMP, 12-02 late -- Griz: "the one guard stays in camp": at noon too he keeps his day square at the camp, with the boy and his drums; he went out
+    // with the crew to the near webs, 15,26, till then)
+    { id: 'gulchguard', look: 'guard', day: [16, 11], noon: [16, 11], night: [12, 14], dir: { day: 'down', noon: 'down', night: 'down' } },
     { id: 'gulchboss', look: 'worker', day: [9, 11], noon: [12, 25], night: [10, 10], dir: { day: 'right', noon: 'down', night: 'right' } }];
   Gu.KINDS = { drummer: 'commonerchild', ettercap8: 'ettercap', gulchboss: 'crewboss' }; // (the boy a child's figure; the ettercap its own, braiding till it is woken -- js/ui.js; the crew boss the SRD's thug in his own figure)
   // their costumes (js/counter.js C.GENERIC, the unnamed in the job's clothes: the figure folk<man>_<costume>_p1, the portrait pt_genman's row): the silk-cutter in `hired`
@@ -101,7 +103,7 @@
   // the two new keepers' words by the hour (the seat's drafts, 11-20: invented.json web-gulch-camp-keepers); a word with either is M.talk's, their portrait the generic man's
   Gu.KEEPER_LINES = {
     gulchguard: { day: ['"The road\'s yours and the camp\'s the cutters\'. Keep to the one and you\'re welcome at the other."'],
-      noon: ['"I go out with them at noon. The spiders sulk in the heat, but sulking isn\'t sleeping."'],
+      noon: ['"They go out at noon. I keep the camp. The spiders sulk in the heat, but sulking isn\'t sleeping."'], // (re-worded 12-02 late for his "the one guard stays in camp": "I go out with them at noon" till then)
       night: ['"Sit by the fire if you\'re stopping. Anything comes up the gully, the boy hears it before I do."'] },
     gulchboss: { day: ['"Skeins go up to Silverton every third day. Fangs off the far end, Hessle\'s board pays for, if you\'ve the stomach for it."'],
       noon: ['"Cut it clean and roll it tight. Dirty silk sells for rope."'],
@@ -159,11 +161,11 @@
   };
   Gu.alive = function (flags) { return !flags.ettercapDone && !flags['trig:ettercap']; };
   // WORKING THE WEB (12-02 evening, the fixes seat fixes-1202b -- Griz: "see if we can cobble together a 'working the web' animation for while they're there"): at noon, out at the
-  // near webs, the silk-cutter and the crew boss work the silk and the camp's guard keeps watch down the gully. Cobbled, no art asked: the silk-cutter's sheet (folkman_hired_p1)
+  // near webs, the silk-cutter and the crew boss work the silk, and at the camp the camp's guard keeps watch down the gully. Cobbled, no art asked: the silk-cutter's sheet (folkman_hired_p1)
   // and the guard's (folkman_guard_p1) carry Idle and Walk alone, the crew boss's (crewboss_p1) an Attack too -- so the tug is the Walk played in place facing the nearest strand,
   // the cut the Attack where the sheet has one, a pale fleck off the strand as it gives, then Idle; each on its own count so they don't move as one. The guard turns his look
   // across the gully's width every few seconds. Only while the camp is out (Gu.phase noon), on its own squares, and no fight or question is up. One guard-type at the camp
-  // (the camp's guard): he goes out with the crew, as his noon line says ("I go out with them at noon"), and the boy keeps the camp with his drum -- his to overrule
+  // (the camp's guard): he stays in camp with the boy and his drums (RULED 12-02 late, Griz: "the one guard stays in camp"; out with the crew before that ruling)
   Gu.WORK = { period: 150, tug: 46, rest: 64, look: 180 };
   Gu.WORKERS = { silkcutter: 'cut', gulchboss: 'cut', gulchguard: 'watch' };
   Gu.webNear = function (x, y) { // (the nearest strand of the old webbing -- Gu.ROWS's 'x' -- within four squares, or null)

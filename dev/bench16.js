@@ -3766,7 +3766,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         B.units.forEach(function (u) { if (typeof u.npc === 'string') ppl[u.npc] = { at: u.x + ',' + u.y, sheet: u.sheet }; });
         return { h: h, ppl: ppl };
       });
-      var want = { 9: { silkcutter: '11,9', drummer: '11,12', gulchguard: '16,11', gulchboss: '9,11' }, 12: { silkcutter: '13,27', drummer: '11,12', gulchguard: '15,26', gulchboss: '12,25' }, 21: { silkcutter: '11,11', drummer: '13,10', gulchguard: '12,14', gulchboss: '10,10' } };
+      var want = { 9: { silkcutter: '11,9', drummer: '11,12', gulchguard: '16,11', gulchboss: '9,11' }, 12: { silkcutter: '13,27', drummer: '11,12', gulchguard: '16,11', gulchboss: '12,25' }, 21: { silkcutter: '11,11', drummer: '13,10', gulchguard: '12,14', gulchboss: '10,10' } };
       byHour.forEach(function (o) {
         var w = want[o.h], good = Object.keys(w).every(function (id) { return o.ppl[id] && o.ppl[id].at === w[id]; });
         okGC('the camp at ' + o.h + ':00: ' + Object.keys(w).map(function (id) { return id + ' ' + (o.ppl[id] ? o.ppl[id].at + ' ' + o.ppl[id].sheet : 'none'); }).join('; '), good);
@@ -39104,8 +39104,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var seenB = { cut: {}, boss: {}, faces: {} }, faceB0 = grdB && grdB.facing;
       for (var kB = 0; kB < 420; kB++) { D.update(); if (cutB) seenB.cut[cutB.anim] = 1; if (bossB) seenB.boss[bossB.anim] = 1; if (grdB) seenB.faces[String(grdB.facing)] = 1; }
       var BD = flT('?roam=webgulch&hour=9&at=12,15'), cutD = BD.units.filter(function (u) { return u.npc === 'silkcutter'; })[0], workD = false; for (var kD = 0; kD < 200; kD++) { D.update(); if (cutD && cutD.anim !== 'idle') workD = true; }
-      okR('B the gulch at noon: the boy at ' + (boyB && boyB.x + ',' + boyB.y) + ', the drum\'s reach at ' + (drB && drB.at.join(',')) + '; the silk-cutter played ' + Object.keys(seenB.cut).join('/') + ', the crew boss ' + Object.keys(seenB.boss).join('/') + ', the guard faced ' + Object.keys(seenB.faces).length + ' ways; by day the cutter worked ' + workD + ' (want 11,12 at his drums; walk and idle; attack among the boss\'s; 2 or more; false)',
-        !!boyB && boyB.x === 11 && boyB.y === 12 && !!drB && drB.at.join() === '11,12' && seenB.cut.walk && seenB.cut.idle && seenB.boss.attack && Object.keys(seenB.faces).length >= 2 && !workD);
+      okR('B the gulch at noon: the boy at ' + (boyB && boyB.x + ',' + boyB.y) + ', the drum\'s reach at ' + (drB && drB.at.join(',')) + '; the silk-cutter played ' + Object.keys(seenB.cut).join('/') + ', the crew boss ' + Object.keys(seenB.boss).join('/') + ', the guard at ' + (grdB && grdB.x + ',' + grdB.y) + ' faced ' + Object.keys(seenB.faces).length + ' ways; by day the cutter worked ' + workD + ' (want 11,12 at his drums; the guard in camp at 16,11 (his "the one guard stays in camp"); walk and idle; attack among the boss\'s; 2 or more; false)',
+        !!boyB && boyB.x === 11 && boyB.y === 12 && !!drB && drB.at.join() === '11,12' && seenB.cut.walk && seenB.cut.idle && seenB.boss.attack && Object.keys(seenB.faces).length >= 2 && !workD && !!grdB && grdB.x === 16 && grdB.y === 11);
       D.scenes.length = 0;
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
