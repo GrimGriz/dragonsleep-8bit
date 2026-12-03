@@ -171,6 +171,11 @@
     m.sorted = null;
     if (!CA.ready()) CA.fetch(m);
   };
+  // THE FIGHT'S OWN SHEETS (12-03, on the desk's batch gate, mode=lazy1003: "nothing it does not use fetched"): a map the art dresses names its sheets to the fight as the
+  // camp's and the rubble's props do (js/circles.js C.propSheets) -- so a fight is held for them with its figures (js/sprites.js S.gate) and its first frame is drawn in
+  // the art, not the code's floor baked again a moment later; CA.fetch stays for a floor laid outside a fight
+  var C0 = D.circles;
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && CA.on && (def.caveArt || def.caveScenery)) CA.SHEETS.forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   // the sheets asked for once a floor: when they come, the floor painted again and the rock's pictures made again
   CA.fetch = function (m) {
     if (!m || m.caveAsked || !D.spr || !D.spr.load || D.spr.offline) return; m.caveAsked = true;

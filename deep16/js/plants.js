@@ -82,6 +82,9 @@
     m.props = m.props.filter(function (p) { return !((p.kind === 'tree' && tree[p.sq.x + ',' + p.sq.y]) || (p.kind === 'stone' && reed[p.sq.x + ',' + p.sq.y])); }); // (the code's tree, the loose stones a reed stands for)
     m.sorted = null;
   };
+  // the fight's own sheets (12-03, mode=lazy1003): a map with plants names them to the fight as the camp's props do (js/circles.js C.propSheets), held for with its figures
+  var C0 = D.circles;
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && PL.on && def.plants) PL.SHEETS.forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   var load0 = iso.load;
   iso.load = function (def) {
     var m = load0.apply(this, arguments);

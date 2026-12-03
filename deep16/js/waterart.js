@@ -65,6 +65,9 @@
     if (!m || m.waterAsked || !D.spr || !D.spr.load || D.spr.offline || !(D.SHEETS && D.SHEETS[SHEET])) return; m.waterAsked = true;
     D.spr.load(D.SHEETS[SHEET].image);
   };
+  // the fight's own sheet (12-03, mode=lazy1003): a map whose water moves names it to the fight as the camp's props do (js/circles.js C.propSheets)
+  var C0 = D.circles;
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (WA.wants(def) && out.indexOf(SHEET) < 0 && D.SHEETS && D.SHEETS[SHEET]) out.push(SHEET); return out; }; }
   var load0 = iso.load;
   iso.load = function (def) {
     var m = load0.apply(this, arguments);
