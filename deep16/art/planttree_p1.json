@@ -1,0 +1,224 @@
+{
+ "_note": "Trees in a breeze (tools/plants-sheet.py, the art desk's DEEP16-PLANTS-CUTTER-HANDOFF page 1, art-wanted 110 paste 4, 2026-12-02): a tile is a loop, its frames' boxes in play order, 176 x 208, anchor (88,171) the top vertex of the one-square footprint. <tree>_whole alone; or <tree>_trunk then <tree>_crown at the same place and frame, the crown faded on an overlap trigger (the art desk's test: 28%). oak, young_oak, pine, dead_tree; stump_whole a still. `fps` each loop's rate.",
+ "image": "art/planttree_p1.png",
+ "fw": 176,
+ "fh": 208,
+ "ax": 88,
+ "ay": 171,
+ "prop": true,
+ "anims": {},
+ "fps": {
+  "oak_whole": 2.941,
+  "oak_trunk": 2.941,
+  "oak_crown": 2.941,
+  "young_oak_whole": 3.125,
+  "young_oak_trunk": 3.125,
+  "young_oak_crown": 3.125,
+  "pine_whole": 2.778,
+  "pine_trunk": 2.778,
+  "pine_crown": 2.778,
+  "dead_tree_whole": 2.381,
+  "dead_tree_trunk": 2.381,
+  "dead_tree_crown": 2.381
+ },
+ "tiles": {
+  "oak_whole": "0,0,176,208,88,171 177,0,176,208,88,171 354,0,176,208,88,171 531,0,176,208,88,171",
+  "oak_trunk": "708,0,176,208,88,171 885,0,176,208,88,171 1062,0,176,208,88,171 1239,0,176,208,88,171",
+  "oak_crown": "1416,0,176,208,88,171 1593,0,176,208,88,171 1770,0,176,208,88,171 0,209,176,208,88,171",
+  "young_oak_whole": "177,209,176,208,88,171 354,209,176,208,88,171 531,209,176,208,88,171 708,209,176,208,88,171",
+  "young_oak_trunk": "885,209,176,208,88,171 1062,209,176,208,88,171 1239,209,176,208,88,171 1416,209,176,208,88,171",
+  "young_oak_crown": "1593,209,176,208,88,171 1770,209,176,208,88,171 0,418,176,208,88,171 177,418,176,208,88,171",
+  "pine_whole": "354,418,176,208,88,171 531,418,176,208,88,171 708,418,176,208,88,171 885,418,176,208,88,171",
+  "pine_trunk": "1062,418,176,208,88,171 1239,418,176,208,88,171 1416,418,176,208,88,171 1593,418,176,208,88,171",
+  "pine_crown": "1770,418,176,208,88,171 0,627,176,208,88,171 177,627,176,208,88,171 354,627,176,208,88,171",
+  "dead_tree_whole": "531,627,176,208,88,171 708,627,176,208,88,171 885,627,176,208,88,171 1062,627,176,208,88,171",
+  "dead_tree_trunk": "1239,627,176,208,88,171 1416,627,176,208,88,171 1593,627,176,208,88,171 1770,627,176,208,88,171",
+  "dead_tree_crown": "0,836,176,208,88,171 177,836,176,208,88,171 354,836,176,208,88,171 531,836,176,208,88,171",
+  "stump_whole": "708,836,176,208,88,171"
+ },
+ "cells": {
+  "oak_whole": {
+   "part": "whole",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "OAK-WHOLE",
+   "frames": 4,
+   "playback_ms": 340
+  },
+  "oak_trunk": {
+   "part": "trunk",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "OAK-TRUNK",
+   "frames": 4,
+   "playback_ms": 340
+  },
+  "oak_crown": {
+   "part": "crown",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "OAK-CROWN",
+   "frames": 4,
+   "playback_ms": 340
+  },
+  "young_oak_whole": {
+   "part": "whole",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "YOUNG-OAK-WHOLE",
+   "frames": 4,
+   "playback_ms": 320
+  },
+  "young_oak_trunk": {
+   "part": "trunk",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "YOUNG-OAK-TRUNK",
+   "frames": 4,
+   "playback_ms": 320
+  },
+  "young_oak_crown": {
+   "part": "crown",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "YOUNG-OAK-CROWN",
+   "frames": 4,
+   "playback_ms": 320
+  },
+  "pine_whole": {
+   "part": "whole",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "PINE-WHOLE",
+   "frames": 4,
+   "playback_ms": 360
+  },
+  "pine_trunk": {
+   "part": "trunk",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "PINE-TRUNK",
+   "frames": 4,
+   "playback_ms": 360
+  },
+  "pine_crown": {
+   "part": "crown",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "PINE-CROWN",
+   "frames": 4,
+   "playback_ms": 360
+  },
+  "dead_tree_whole": {
+   "part": "whole",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "DEAD-TREE-WHOLE",
+   "frames": 4,
+   "playback_ms": 420
+  },
+  "dead_tree_trunk": {
+   "part": "trunk",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "DEAD-TREE-TRUNK",
+   "frames": 4,
+   "playback_ms": 420
+  },
+  "dead_tree_crown": {
+   "part": "crown",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "DEAD-TREE-CROWN",
+   "frames": 4,
+   "playback_ms": 420
+  },
+  "stump_whole": {
+   "part": "whole",
+   "ground_contact_px": [
+    88,
+    187
+   ],
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "id": "STUMP-WHOLE",
+   "frames": 1,
+   "playback_ms": null
+  }
+ },
+ "source": "generated by the art desk (2026-12-02, DEEP16-PLANTS-CUTTER-HANDOFF: deep16/_src/plants-110/handoff), cut by tools/plants-sheet.py"
+}
