@@ -11,7 +11,9 @@ Two sheets in deep16/art/:
                 registered to their square (a straight piece sits on the far half for a full one, the near half for a LOW one -- the art carries that, the map names it
                 in `cells`), so the engine places one by its tile and the sprite stands where it was drawn.
 Each cell is VERIFIED: the page's own pixels at the rectangle, the stated size, hard alpha, every opaque pixel ON the 64-colour palette (the count off it is printed;
-snapped to it after, as the other cutters do), a floor the diamond with no pixel outside it. A tile's name is the cell id in lower case, '-' to '_'.
+snapped to it after, as the other cutters do), a floor the diamond it was drawn on with no pixel outside it -- then RE-REGISTERED onto the highway's diamond (12-03,
+below at OLD: every floor mask equal to hwfloor_p1's ROAD-X1, so road grass meets cave floor, water and highway with no seam). A tile's name is the cell id in lower
+case, '-' to '_'.
 """
 import os, sys, json
 import importlib.util
@@ -28,14 +30,28 @@ SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(ROOT))) if '.
 if not os.path.isdir(os.path.join(SRC, 'open-road-110')): SRC = pix.SRC
 PALSET = {tuple(int(v) for v in c) for c in pix.PAL_RGB}
 ys, xs = np.mgrid[0:32, 0:64]
-# THE DIAMOND THIS ART USES is phased one pixel off the Solskaft/highway floors' (rows 2,6,..62,62,..2 wide, centred on x 31.5-32): its rows are 1,5,..61,63,59,..3 wide,
-# the top vertex a single pixel at x 32 and the widest row (63) the 17th. It tiles with itself with no hole and no overlap (checked laid 8 x 8) but NOT edge to edge with
-# the others (a 1-pixel hole or overlap along a boundary where the two meet): reported, not corrected -- a re-phase is the art desk's or a later cut's.
-INSIDE = np.zeros((32, 64), bool)
+# THE DIAMOND THIS ART WAS DRAWN ON is phased one pixel off the Solskaft/highway floors' (rows 2,6,..62,62,..2 wide, centred on x 31.5-32): its rows are 1,5,..61,63,59,..3
+# wide, the top vertex a single pixel at x 32 and the widest row (63) the 17th. It tiles with itself with no hole and no overlap but NOT edge to edge with the others (a
+# 1-pixel hole or overlap along a boundary where the two meet: the art desk's earth-shore notes, and the maps lane's 12-03 section -- 32 px of grass_1 differ).
+# RE-REGISTERED AT THE CUT (2026-12-03, the maps seat, the lane's lean "the re-registration, at the cut, before a pond goes on the open road"): each ground cell is checked
+# on the diamond it was drawn on (OLD), then moved onto the corrected one (INSIDE, the bake's own and hwfloor_p1 ROAD-X1's, pixel for pixel) by the art desk's own rule in
+# its closed-pond preview (measured: 16 of 16 on grass 1, 3, 4 and VERGE-EDGE-LR/UR): the 1,008 pixels the two share are kept; each of the 16 the corrected diamond adds
+# on its upper-left edge takes the pixel just inside it (to its right); the 16 the old one had past the lower-right edge are dropped.
+OLD = np.zeros((32, 64), bool)
 for _r in range(32):
     _w = 1 + 4 * _r if _r < 16 else 63 - 4 * (_r - 16)
     _x0 = 32 - 2 * _r if _r < 16 else 1 + 2 * (_r - 16)
-    INSIDE[_r, _x0:_x0 + _w] = True
+    OLD[_r, _x0:_x0 + _w] = True
+INSIDE = np.abs(xs + 0.5 - 32) / 32.0 + np.abs(ys + 0.5 - 16) / 16.0 <= 1.0 + 1e-6      # (the highway's diamond: highway-sheet.py's own mask, as caves-sheet.py)
+
+
+def rephase(img):
+    """A ground cell drawn on OLD, moved onto INSIDE: the shared pixels kept, each added pixel the one to its right, the dropped ones cleared."""
+    out = img.copy()
+    out[~INSIDE] = 0
+    for r, c in zip(*np.where(INSIDE & ~OLD)):
+        out[r, c] = img[r, c + 1]
+    return out
 
 
 def tname(cid):
@@ -58,8 +74,10 @@ def cut(src, page, png, floor):
         if o: bad.append('%d px off the palette' % o)
         if floor:
             n = int(solid.sum())
-            if int((solid & ~INSIDE).sum()): bad.append('%d px outside the diamond' % int((solid & ~INSIDE).sum()))
+            if int((solid & ~OLD).sum()): bad.append('%d px outside the diamond drawn on' % int((solid & ~OLD).sum()))
             if n != 1024: bad.append('%d opaque px, not 1024' % n)
+            img = rephase(img); a = img[..., 3]; solid = a > 0
+            if int((solid != INSIDE).sum()): bad.append('re-registered mask differs from the highway diamond at %d px' % int((solid != INSIDE).sum()))
         if bad: fails.append('%s: %s' % (cid, '; '.join(bad)))
         sn = pix.snap(img[..., :3].astype(np.float32) / 255.0)
         g = np.zeros_like(img); g[solid, :3] = sn[solid]; g[solid, 3] = 255
@@ -92,6 +110,11 @@ def main():
             json.dump(meta, fh_, indent=1)
         print('%s: %d cells, %d VERIFIED, %d px off the palette, %d moved by the snap; %d x %d' % (name, len(items), len(items) - len(fails), off, moved, sheet.shape[1], sheet.shape[0]))
         for f in fails: print('  FAIL', f)
+        if page == 1:   # the highway reference: hwfloor_p1's road_x1 mask, pixel for pixel (as tools/caves-sheet.py)
+            hw = json.load(open(os.path.join(pix.ART, 'hwfloor_p1.json'), encoding='utf-8'))['tiles']['road_x1'].split(',')
+            hx, hy, hw_, hh = [int(v) for v in hw[:4]]
+            hs = np.array(Image.open(os.path.join(pix.ART, 'hwfloor_p1.png')).convert('RGBA'))[hy:hy + hh, hx:hx + hw_, 3] > 0
+            print('  highway ROAD-X1 mask == every open-road floor mask:', all(((p['g'][..., 3] > 0) == hs).all() for n_, p in items))
         if 'check' in sys.argv[1:]: IP.check(items, 'openroad-check-%s.png' % name)
 
 

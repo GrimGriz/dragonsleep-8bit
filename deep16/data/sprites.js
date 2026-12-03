@@ -40986,7 +40986,7 @@ true
 },
 "roadfloor_p1": {
 "_note": "The open road's ground (tools/openroad-sheet.py, the art desk's OPEN-ROAD-110 page 1, art-wanted section 110, 2026-12-02): 92 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0); four variants a family. X runs lower-right, Y lower-left; RUTS-TURN-<point> joins the two sides touching that vertex; VERGE-EDGE-<side> is grass on that side; VERGE-OUT-<point> a grass corner there; VERGE-IN-<point> an earth corner there.",
-"image": "art/roadfloor_p1.png?v=311c94360c",
+"image": "art/roadfloor_p1.png?v=35a4ff4b24",
 "fw": 64,
 "fh": 64,
 "ax": 32,
