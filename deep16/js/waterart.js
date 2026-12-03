@@ -33,9 +33,13 @@
     var w = def.rows[0].length, h = def.rows.length; if (x <= 0 || y <= 0 || x >= w - 1 || y >= h - 1) return null;
     var o = def.waterArt || {}, sh = (o.shore || (def.caveArt ? 'rock' : 'earth')) === 'earth' ? 'shore_earth_' : 'shore_', v = '_v' + pick(x, y, 'w', 4);
     var open = (def.rows[y].charAt(x) === 'D' ? 'deep' : o.water || (def.caveArt ? 'cave_pool' : 'shallow')) + v;
-    if (o.shore === 'none') return open; // (no shore: water to the square's edge -- a bog's channels a square wide, where a shore would leave a sliver)
     var land = function (dx, dy) { return !WA.isWater(def, x + dx, y + dy); };
     var UL = land(-1, 0), UR = land(0, -1), LR = land(1, 0), LL = land(0, 1), n = UL + UR + LR + LL;
+    // A STREAM (12-03 later, his "are you saying we got props ... and are keeping the code ones"): water a square wide running between banks -- land across it on both
+    // sides, water on along it -- STREAM-X where it runs along x (flowing lower right), STREAM-Y along y
+    if (n === 2 && UR && LL && !UL && !LR) return 'stream_x' + v;
+    if (n === 2 && UL && LR && !UR && !LL) return 'stream_y' + v;
+    if (o.shore === 'none') return open; // (no shore: water to the square's edge -- the bog's pools two and three squares across, nearly every square an edge, where the earth shore left green bank and a sliver of water)
     if (n === 1) return sh + (UL ? 'ul' : UR ? 'ur' : LR ? 'lr' : 'll') + v;
     if (n === 2) return UL && UR ? sh + 'in_b' + v : UR && LR ? sh + 'in_l' + v : LR && LL ? sh + 'in_t' + v : LL && UL ? sh + 'in_r' + v : null;
     if (n > 2) return null;

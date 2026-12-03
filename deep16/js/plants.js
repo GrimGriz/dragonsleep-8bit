@@ -54,22 +54,26 @@
       var wet = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { var r = def.rows[y + d[1]] || ''; return '~D'.indexOf(r.charAt(x + d[0]) || '#') >= 0; });
       return wet ? 'reeds_plume' : 'reeds_cattail';
     }
+    if (lo && (lo.on || 'g').indexOf(ch) >= 0 && p.bushes && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { return (def.rows[y + d[1]] || '').charAt(x + d[0]) === 'T'; }) && pick(x, y, 'bu', 1000) < p.bushes * 1000)
+      return pick(x, y, 'bb', 4) === 0 ? 'berry_bush' : 'bush'; // (a bush, one in four a berry bush, at a tree's foot: `bushes` the share of the low squares beside a tree -- 12-03 later)
     if (lo && (lo.on || 'g').indexOf(ch) >= 0 && pick(x, y, 'low', 1000) < (lo.share == null ? 0.5 : lo.share) * 1000) return lo.kinds[pick(x, y, 'lk', lo.kinds.length)];
     return null;
   };
+  PL.stumpAt = function (def, x, y) { var p = def.plants || {}; return !!(p.stumps && pick(x, y, 'stump', 1000) < p.stumps * 1000); }; // (`stumps`: the share of the tree squares a felled tree's stump -- it stands in the way as the tree did)
   PL.dress = function (m, def) {
     var reed = {}, tree = {}, code = {};
     m.props.forEach(function (p) { if (p.kind === 'tree' && p.sq) code[p.sq.x + ',' + p.sq.y] = p; });
     m.sq.forEach(function (s) {
       if (s.tree) {
         tree[s.x + ',' + s.y] = 1;
-        var nm = PL.treeOf(def, s.x, s.y), was = code[s.x + ',' + s.y];
+        var nm = PL.stumpAt(def, s.x, s.y) ? 'stump' : PL.treeOf(def, s.x, s.y), was = code[s.x + ',' + s.y];
         m.props.push({ kind: 'plant', plant: nm, sq: s, depth: s.x + s.y + 0.5, gz: s.gz, draw: function (ctx) {
           if (!sheet(TREE)) { // (its sheet not come yet: the code's tree this time, and the sheet asked for)
             put(ctx, TREE, null, s); var im = was && (was.img || (was.make && (was.img = was.make())));
             if (im) { var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y); ctx.drawImage(im.canvas, o.x - im.ax, o.y - im.ay); }
             return;
           }
+          if (nm === 'stump') { put(ctx, TREE, PL.frameAt(TREE, 'stump_whole', s.x, s.y), s); return; } // (a stump: no crown to fade)
           var t = clock(); put(ctx, TREE, PL.frameAt(TREE, nm + '_trunk', s.x, s.y, t), s); put(ctx, TREE, PL.frameAt(TREE, nm + '_crown', s.x, s.y, t), s, PL.behind(s) ? CROWN_FADE : 1);
         } });
         return;

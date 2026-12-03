@@ -38904,6 +38904,60 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // (or a corner) where a floor lies north, an east or west where one lies east or west, an inner corner only where the floor's corner alone cuts in, and nothing where no
   // floor touches it -- and the squares read off the stalls in the pane; the rock south of Barley's square (19,15) drawn as a north rim a step of TV.ROCKDARK down as the
   // plain top is; a rock a square wide between two floors drawn a half from each side's rim; the cliff face under a rock the same with the rims on or off; &rims=off the plain top
+  // THE STOCK LAID, AND THE STONE (mode=stock1203; the maps seat, 12-03 later, on his answers -- "2 - leans", "4 - didn't we code the gricks to be adjustable to terrain
+  // cause they have some camouflage ability?", "5 - are you saying we got props from the art department and are keeping the code ones despite doing this map review?"):
+  // the dressed maps name the art's limestone, and the grick's and the roper's hides are drawn in it; Web Gulch's rock in the cave art over its own earth; the bog's turf
+  // bank in place of its rock, its floor its own; stalactites, trickles, drips and mushrooms on the caves; stumps and bushes outside; which water runs as a stream.
+  if (get('mode', '') === 'stock1203') {
+    var repK = { checks: [], errors: [] }, SRK = D.spr, CAk = D.caveart, isoK = D.iso, PLk = D.plants, WAk = D.waterart, ORk = D.openroad;
+    var okK = function (c, s) { repK.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endK = function () { if (errs.length) repK.errors = repK.errors.concat(errs); var fK = repK.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repK.ok = !fK && !repK.errors.length; repK.summary = (repK.checks.length - fK) + '/' + repK.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repK); document.body.appendChild(pz); };
+    var failK = function (e) { repK.errors.push(String(e && e.stack || e).slice(0, 900)); endK(); };
+    try {
+      okK(!!(CAk && CAk.more && PLk && PLk.stumpAt && WAk && ORk), 'the stock\'s layers loaded (caveart.js CA.more, plants.js stumps, waterart.js, openroad.js)');
+      if (!(CAk && CAk.more && PLk && PLk.stumpAt)) { endK(); return; }
+      SRK.offline = false;
+      Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRK.ensure(CAk.SHEETS.concat(['grick_p1', 'roper_p1', 'planttree_p1', 'plantlow_p1', 'roadfloor_p1', 'roadside_p1', 'waterfloor_p1'])).then(function () {
+        try {
+          var cpk = function (def) { return JSON.parse(JSON.stringify(def)); }, CAVE = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt; }).sort();
+          // 1. the stone: every dressed map names the limestone (none with the art off), and the hides are drawn in it, none of the brown left
+          var stoneBad = CAVE.filter(function (k) { isoK.load(cpk(D.MAPS[k])); return isoK.stoneOf() !== 'limestone'; });
+          CAk.on = false; isoK.load(cpk(D.MAPS.grickden)); var off = isoK.stoneOf(); CAk.on = true;
+          okK(!stoneBad.length && off === null, 'the ' + CAVE.length + ' dressed maps name the art\'s limestone (the den with the art off: ' + off + ')' + (stoneBad.length ? ' -- not: ' + stoneBad.join(' ') : ''));
+          var hex = function (c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)].join(','); };
+          var brown0 = D.PAL.ramps.stone.map(hex), brown = [], lime = []; // (each ramp's colours the other has not: the two share their tan, #94795f and #b49a7c)
+          var hide = function (name, map) { isoK.load(cpk(D.MAPS[map])); var l0 = isoK.ramp('stone').map(function (c) { return c.join(','); }); lime = l0.filter(function (c) { return brown0.indexOf(c) < 0; }); brown = brown0.filter(function (c) { return l0.indexOf(c) < 0; }); var im = D.images[D.SHEETS[name].image], cv = D.spr.rock(name, im); if (!cv || cv === im) return null; var d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, b = 0, l = 0; for (var i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; var k2 = d[i] + ',' + d[i + 1] + ',' + d[i + 2]; if (brown.indexOf(k2) >= 0) b++; if (lime.indexOf(k2) >= 0) l++; } return [b, l]; };
+          var hg = hide('grick_p1', 'grickden'), hr = hide('roper_p1', 'roperfork');
+          okK(!!hg && !!hr && hg[0] === 0 && hg[1] > 500 && hr[0] === 0 && hr[1] > 500, 'the grick in the den and the roper at the Fork drawn in the limestone, none of the brown stone left: grick ' + JSON.stringify(hg) + ', roper ' + JSON.stringify(hr) + ' (brown px, limestone px)');
+          var fork = isoK.load(cpk(D.MAPS.roperfork)), fp = fork.props.filter(function (p) { return p.kind === 'pillar'; });
+          okK(fp.length > 5 && fp.every(function (p) { return !p.caveName; }), 'the Fork\'s ' + fp.length + ' stalagmites the code\'s, in the limestone with the roper (the art\'s tallest is half his height)');
+          // 2. Web Gulch: its rock the cave art's, its floor its own
+          var gd = cpk(D.MAPS.gulch), gm = isoK.load(gd), gfar = gm.sq.filter(function (s) { return s.rock === 'far' && s.ch === '#'; }).length;
+          okK(!!gd.caveArt && CAk.groundAt(gd, 5, 10) === null && !!gm.def.rockArt && gfar > 10 && isoK.stoneOf() === 'limestone', 'Web Gulch: its ' + gfar + ' far walls through the cave art, its earth floor its own (5,10: ' + CAk.groundAt(gd, 5, 10) + ')');
+          // 3. the bog: the turf bank where the rock stood, its floor its own
+          var bd = cpk(D.MAPS.bog), bm = isoK.load(bd), banks = bm.props.filter(function (p) { return p.kind === 'roadside'; }), rockLeft = bm.props.filter(function (p) { return p.kind === 'rock'; }).length;
+          okK(banks.length > 20 && rockLeft === 0 && ORk.groundAt(bd, 5, 5) === null && /^grass_/.test(ORk.groundAt(bd, 0, 0) || '') && banks.every(function (p) { return /^bank_/.test(p.piece); }), 'the bog: ' + banks.length + ' pieces of turf bank, ' + rockLeft + ' rock left, its floor its own (5,5: ' + ORk.groundAt(bd, 5, 5) + '), grass under the bank (0,0: ' + ORk.groundAt(bd, 0, 0) + ')');
+          // 4. the caves' rest: stalactites, trickles and their drips, mushrooms -- every name on its sheet
+          var ct = { stalactite: 0, trickle: 0, drip: 0, mush: 0 }, cbad = [];
+          CAVE.forEach(function (k) { isoK.load(cpk(D.MAPS[k])).props.forEach(function (p) {
+            var sh = p.kind === 'stalactite' ? (/^stalactite_(long|cluster)$/.test(p.caveName) ? 'cavescenery_p1' : 'hwcavern_p1') : p.kind === 'trickle' || p.kind === 'drip' ? 'waterfall_p1' : p.caveName === 'cave_mushrooms' ? 'plantlow_p1' : null;
+            if (!sh) return; if (!D.SHEETS[sh].tiles[p.caveName]) cbad.push(k + ' ' + p.caveName); ct[p.kind === 'plant' ? 'mush' : p.kind]++; }); });
+          okK(!cbad.length && ct.stalactite > 30 && ct.trickle > 0 && ct.drip === ct.trickle && ct.mush > 0, 'the caves\' stock laid, every name on its sheet: ' + JSON.stringify(ct) + (cbad.length ? ' -- ' + cbad.slice(0, 4).join('; ') : ''));
+          // 5. stumps and bushes on the outdoor maps
+          var ot = { stump: 0, bush: 0, berry_bush: 0 };
+          ['northroad', 'pithills', 'gnollhills', 'yard'].forEach(function (k) { isoK.load(cpk(D.MAPS[k])).props.forEach(function (p) { if (p.kind === 'plant' && ot[p.plant] != null) ot[p.plant]++; }); });
+          okK(ot.stump > 2 && ot.bush > 5 && ot.berry_bush > 0 && D.SHEETS.planttree_p1.tiles.stump_whole && D.SHEETS.plantlow_p1.tiles.berry_bush, 'stumps and bushes laid outside: ' + JSON.stringify(ot));
+          // 6. the stream: water a square wide between banks -- a map with such a run takes STREAM-X/Y; which do
+          var sx = 0, sy = 0; Object.keys(D.MAPS).forEach(function (k) { var d0 = D.MAPS[k]; if (!d0.rows || !WAk.wants(d0)) return; for (var y = 0; y < d0.rows.length; y++) for (var x = 0; x < d0.rows[0].length; x++) { var n = WAk.tileAt(d0, x, y) || ''; if (/^stream_x/.test(n)) sx++; if (/^stream_y/.test(n)) sy++; } });
+          var test = { rows: ['#####', '#...#', '#~~~#', '#...#', '#####'], caveArt: true };
+          okK(WAk.tileAt(test, 2, 2) === 'stream_x_v' + WAk.tileAt(test, 2, 2).slice(-1) && /^stream_x_v\d$/.test(WAk.tileAt(test, 2, 2)), 'a run of water a square wide between banks is a stream (a test floor: ' + WAk.tileAt(test, 2, 2) + '); on the maps today: ' + sx + ' along x, ' + sy + ' along y (none has such a run)');
+        } catch (eK) { repK.errors.push(String(eK && eK.stack || eK).slice(0, 900)); }
+        endK();
+      }, failK);
+    } catch (e0K) { failK(e0K); }
+    return;
+  }
   // WATER THAT MOVES (mode=water1203; the maps seat of 12-03, piece 5): js/waterart.js draws waterfloor_p1's loops over the baked water of the cave maps and the bog,
   // through iso.js's floorAnim. The checks: which maps (the Point and the Flooded Stair keep their own sheet); every water square off the edge a loop on the sheet, the
   // shores by the land round it; drawn after the floor and before the overlay; its frame moves with the clock, one clock a family; the rules unchanged.
@@ -39036,7 +39090,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             m.props.forEach(function (p) {
               if (p.kind === 'tree') c.codeTrees++;
               if (p.kind !== 'plant') return;
-              if (p.sq.tree) { c.trees++; if (!PLp.has('planttree_p1', p.plant + '_trunk') || !PLp.has('planttree_p1', p.plant + '_crown')) bad.push(k + ' tree ' + p.plant); }
+              if (p.sq.tree) { c.trees++; if (p.plant === 'stump' ? !PLp.has('planttree_p1', 'stump_whole') : (!PLp.has('planttree_p1', p.plant + '_trunk') || !PLp.has('planttree_p1', p.plant + '_crown'))) bad.push(k + ' tree ' + p.plant); }
               else { if (/^reeds/.test(p.plant)) { c.reeds++; reedAt[p.sq.x + ',' + p.sq.y] = 1; } else c.low++; if (!PLp.has('plantlow_p1', p.plant)) bad.push(k + ' low ' + p.plant); }
             });
             m.props.forEach(function (p) { if (p.kind === 'stone' && reedAt[p.sq.x + ',' + p.sq.y]) c.stonesOnReeds++; });
@@ -39078,8 +39132,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okC(!!CAc, 'js/caveart.js loaded (D.caveart)');
       if (!CAc) { endC(); return; }
       var KEYS = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt; }).sort();
-      var WANT = ['barricade', 'breach', 'camp', 'causeway', 'cavern', 'cut', 'cutwalls', 'deep', 'drain', 'giantcamp', 'grickden', 'lamp', 'nest', 'pool', 'restcamp', 'roost', 'roperfork', 'seamwall', 'settling', 'siphon', 'trollcave'];
-      okC(KEYS.join(',') === WANT.join(','), 'the 21 natural cave maps carry caveArt (' + KEYS.length + ': ' + KEYS.join(' ') + ')');
+      var WANT = ['barricade', 'breach', 'camp', 'causeway', 'cavern', 'cut', 'cutwalls', 'deep', 'drain', 'giantcamp', 'grickden', 'gulch', 'lamp', 'nest', 'pool', 'restcamp', 'roost', 'roperfork', 'seamwall', 'settling', 'siphon', 'trollcave'];
+      okC(KEYS.join(',') === WANT.join(','), 'the 21 natural cave maps and Web Gulch\'s rock (12-03 later) carry caveArt (' + KEYS.length + ': ' + KEYS.join(' ') + ')');
       okC(['floodstair', 'threshold', 'burial', 'cistern'].every(function (k) { return D.MAPS[k] && !D.MAPS[k].caveArt; }), 'the four worked-stone floors left out, held for his word: floodstair, threshold, burial, cistern');
       SRC.offline = false;
       Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
@@ -39099,13 +39153,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
               if (s.open && s.gz) CAc.ledges(m, s).forEach(function (p) { tally.ledges++; if (!CAc.has('cavewall_p1', p[0])) bad.push(k + ' ' + s.x + ',' + s.y + ' ledge ' + p[0]); });
             });
             // the floor's pixels: an inner raw-floor square (no edge fade) laid with its tile's pixels at its middle row
-            var sq = m.sq.filter(function (s) { return s.ch === '.' && !s.gz && s.x > 1 && s.y > 1 && s.x < m.w - 2 && s.y < m.h - 2; })[0];
+            var sq = !CAc.family(def) ? null : m.sq.filter(function (s) { return s.ch === '.' && !s.gz && s.x > 1 && s.y > 1 && s.x < m.w - 2 && s.y < m.h - 2; })[0];
             if (sq) {
               var t = CAc.tile(CAc.groundAt(def, sq.x, sq.y)), c = isoC.center(sq.x, sq.y, 0), bx = Math.round(c.x - m.bake.x), by = Math.round(c.y - m.bake.y);
               var row = m.bake.canvas.getContext('2d').getImageData(bx - 20, by, 40, 1).data, same = 0;
               for (var i = 0; i < 40; i++) { var o = ((16) * 64 + (i + 12)) * 4; if (row[i * 4] === t.data[o] && row[i * 4 + 1] === t.data[o + 1] && row[i * 4 + 2] === t.data[o + 2]) same++; }
               if (same < 36) pxBad.push(k + ' ' + sq.x + ',' + sq.y + ' ' + same + '/40');
-            } else pxBad.push(k + ': no inner raw floor square');
+            } else if (CAc.family(def)) pxBad.push(k + ': no inner raw floor square');
             // each rock square's modules: its picture made the way iso.draw makes it (rockCanvas, through a draw of that one prop over a 1-px floor), the modules it laid caught
             m.rockImgs = {}; var bake0 = m.bake, tiny = document.createElement('canvas'); tiny.width = tiny.height = 1; m.bake = { canvas: tiny, x: bake0.x, y: bake0.y };
             var keepP = m.props, d0 = m.def.rockArt, ps = null, cvs = document.createElement('canvas'); cvs.width = 64; cvs.height = 64; isoC.map = m; isoC.inWorld = false;

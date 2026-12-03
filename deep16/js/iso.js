@@ -32,7 +32,10 @@
   function lum(c) { return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]; }
   var STONES = {
     slate: function () { var sv = D.PAL.ramps.silver.map(hex); return D.PAL.ramps.stone.map(function (c, i, a) { return sv[Math.round(i * (sv.length - 1) / (a.length - 1))]; }); },
-    grey: function () { return D.PAL.ramps.stone.map(function (c) { var l = Math.round(lum(hex(c))); return [l, l, Math.min(255, l + 3)]; }); }
+    grey: function () { return D.PAL.ramps.stone.map(function (c) { var l = Math.round(lum(hex(c))); return [l, l, Math.min(255, l + 3)]; }); },
+    // 'limestone' (12-03, the maps seat, on his "didn't we code the gricks to be adjustable to terrain"): the art desk's cave stone (cavewall_p1, cavefloor_p1), eight of its own
+    // colours dark to light -- its blue-grey shadows, its warm grey, its tan -- step for step against the brown ramp's lightness; js/caveart.js names it on the maps it dresses
+    limestone: function () { return ['#14171e', '#20252f', '#313846', '#475061', '#6e6a66', '#94795f', '#b49a7c', '#d8d4c4'].map(hex); }
   };
   iso.stoneOf = function () { var s = iso.map && iso.map.def && iso.map.def.stone; return s && STONES[s] ? s : null; };
 

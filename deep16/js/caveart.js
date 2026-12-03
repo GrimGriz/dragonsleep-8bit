@@ -35,10 +35,10 @@
   var pick = function (x, y, salt, n) { return 1 + (D.hash(salt + ':' + x + ',' + y) % n); };
   CA.FLOORS = { cave: 'cave_floor', slate: 'slate_floor', sandy: 'sandy_floor' };
   CA.FLOORED = '.PcLkfwy/';
-  CA.family = function (def) { var o = def.caveArt, f = (o && o.floor) || (def.stone === 'slate' ? 'slate' : 'cave'); return CA.FLOORS[f] || CA.FLOORS.cave; };
+  CA.family = function (def) { var o = def.caveArt, f = (o && o.floor) || (def.stone === 'slate' ? 'slate' : 'cave'); return f === 'none' ? null : CA.FLOORS[f] || CA.FLOORS.cave; }; // ('none': the walls only -- Web Gulch's earth floor stays)
   // the floor tile a square takes, by its glyph (null: the code's)
   CA.groundAt = function (def, x, y) {
-    var c = (def.rows[y] || '').charAt(x);
+    var c = (def.rows[y] || '').charAt(x); if (!CA.family(def)) return null;
     if (c === 'r') return 'rough_ground_' + pick(x, y, 'r', 4);
     if (c && CA.FLOORED.indexOf(c) >= 0) return CA.family(def) + '_' + pick(x, y, 'f', 4);
     return null;
@@ -105,6 +105,10 @@
   var load0 = iso.load;
   iso.load = function (def) {
     var on = !!(def && CA.on && def.caveArt);
+    // THE STONE THE CAVE IS DRAWN IN (12-03 later, his "didn't we code the gricks to be adjustable to terrain cause they have some camouflage ability?"): a map the art
+    // dresses names the art's own stone, 'limestone' (js/iso.js STONES), unless it names one -- so the grick's and the roper's hides (js/sprites.js S.STONE) and whatever
+    // the code still draws in the stone (a face no module fits, a rough square's stones) are the stone round them; with the art off (&props=code) the map's own, brown
+    if (on && !def.stone) def.stone = 'limestone';
     if (on) {
       def.groundArtZ = true;
       def.groundArt = function (x, y, m) {
@@ -139,8 +143,8 @@
   };
   // THE CAVES' SCENERY (piece 4, 12-03; cavescenery_p1, the cell map's placements): on a caveArt map, or one that carries `caveScenery: true` (Web Gulch), the props the
   // code drew go to the art's, each still the same prop -- so what reads them (circles.js's tents and heaps, battle.js's split cocoon) reads them as before:
-  //   a stalagmite ('P') the art's tall one, its cluster or its short one, by the square (not on a map whose `caveArt` says `codeStalagmites`: the Fork's roper is drawn
-  //     to match the code's -- js/sprites.js S.STONE);
+  //   a stalagmite ('P') the art's tall one, its cluster or its short one, by the square (not on a map whose `caveArt` says `codeStalagmites` -- none since 12-03 later: the
+  //     Fork's roper is drawn in the map's stone, the art's limestone now, js/sprites.js S.STONE);
   //   a cocoon on the wall ('c') COCOON-INTACT, COCOON-EMPTY once it has split (battle.js's second wave marks the husk: the prop's alpha) -- the torn one drawn whole;
   //   under each square of the map's strung `webs` the floor's web (WEB-FLOOR, flat), while the web holds there -- the silk in the round over it stays the code's (js/ui.js,
   //   his 09-30 "please do volumetric math"); a square the fire took shows bare floor.
@@ -168,6 +172,7 @@
       var s = m.at(q[0], q[1]); if (!s || !s.open) return;
       m.props.push({ kind: 'webfloor', sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz, draw: function (ctx) { if (CA.webHolds(s)) putScene(ctx, 'web_floor', s); } }); // (after the square's own tile)
     });
+    CA.more(m, def);
     m.sorted = null;
     if (!CA.ready()) CA.fetch(m);
   };
@@ -176,6 +181,48 @@
   // the art, not the code's floor baked again a moment later; CA.fetch stays for a floor laid outside a fight
   var C0 = D.circles;
   if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && CA.on && (def.caveArt || def.caveScenery)) CA.SHEETS.forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
+  // THE REST OF THE STOCK (12-03 later, his "are you saying we got props from the art department and are keeping the code ones despite doing this map review?"), each where
+  // the map has the place for it, by the square (so a map looks the same every time):
+  //   STALACTITES by the walls -- on an open square with a far wall on a back side, one in three: cavescenery_p1's long one or its cluster, hwcavern_p1's single, triple or
+  //     curtain, hung from just under the wall's top (no ceiling is drawn: the wall's top is where it would be), far over anyone's head;
+  //   A TRICKLE down a far wall that stands straight out of water, one face in two: waterfall_p1's TRICKLE-X or -Y over the wall's foot, and DRIP-RINGS on the water under it;
+  //   CAVE MUSHROOMS on the raw floor beside water, one square in two (plantlow_p1).
+  // Each loop on its own cell map's clock. Not laid, the code's kept: the falls and the spouts (the Edifice's, which waits on the road), the ledge ramps (a slab '/' is a
+  // raised square one step up: the art's ramp slopes across its whole square, so one standing on it would float or sink by up to half a step -- drawn right it wants the
+  // slab's square as a slope in the engine's heights).
+  CA.MORE = ['waterfall_p1', 'hwcavern_p1', 'plantlow_p1'];
+  CA.SHEETS = CA.SHEETS.concat(CA.MORE);
+  var frameOf = function (k, name, t) {
+    var sh = D.SHEETS && D.SHEETS[k], tl = sh && sh.tiles[name]; if (!tl) return null;
+    var fs = tl.split(' '), c = sh.cells && sh.cells[name], ms = (c && c.playback_ms) || 200;
+    return fs[fs.length > 1 ? Math.floor(t / ms) % fs.length : 0].split(',').map(Number);
+  };
+  CA.frameOf = frameOf;
+  function putAt(ctx, k, name, sx, sy) { // a cell with its anchor at a screen point, its frame by the clock
+    var S = sheet(k), b = frameOf(k, name, typeof performance !== 'undefined' ? performance.now() : Date.now()); if (!S || !b) return false;
+    ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(sx - b[4]), Math.round(sy - b[5]), b[2], b[3]); return true;
+  }
+  CA.STALACTITES = [['cavescenery_p1', 'stalactite_long', 66], ['cavescenery_p1', 'stalactite_cluster', 66], ['hwcavern_p1', 'stalactite_single', 0], ['hwcavern_p1', 'stalactite_triple', 0], ['hwcavern_p1', 'stalactite_curtain', 0]]; // (each: its sheet, its name, its anchor's height under its art's top)
+  CA.more = function (m, def) {
+    var far = function (x, y) { var r = m.at(x, y); return !!(r && !r.open && r.ch === '#' && r.rock === 'far'); }, wet = function (x, y) { var r = m.at(x, y); return !!(r && (r.ch === '~' || r.ch === 'D')); };
+    m.sq.forEach(function (s) {
+      if (!s.open) return;
+      var bx = far(s.x, s.y - 1), by = far(s.x - 1, s.y);
+      if ((bx || by) && pick(s.x, s.y, 'stc', 3) === 1) { // a stalactite hung by the wall
+        var st = CA.STALACTITES[pick(s.x, s.y, 'stk', CA.STALACTITES.length) - 1];
+        m.props.push({ kind: 'stalactite', caveName: st[1], sq: s, depth: s.x + s.y + 0.45, gz: s.gz, draw: function (ctx) {
+          var c = iso.center(s.x, s.y, s.gz), top = iso.toScreen(c.x, c.y - HH - (iso.WALL - 14)); putAt(ctx, st[0], st[1], top.x, top.y + st[2]);
+        } });
+      }
+      if (wet(s.x, s.y) && (bx !== by) && pick(s.x, s.y, 'tr', 2) === 1) { // a trickle down the wall into the water, the rings where it meets it
+        var tr = bx ? 'trickle_x' : 'trickle_y';
+        m.props.push({ kind: 'trickle', caveName: tr, sq: s, depth: s.x + s.y - 1 + 0.05, gz: 0, draw: function (ctx) { var c = iso.center(s.x, s.y, s.gz), a = iso.toScreen(c.x, c.y - HH); putAt(ctx, 'waterfall_p1', tr, a.x, a.y); } });
+        m.props.push({ kind: 'drip', caveName: 'drip_rings', sq: s, depth: s.x + s.y, layer: -0.85, gz: s.gz, draw: function (ctx) { var c = iso.center(s.x, s.y, s.gz), a = iso.toScreen(c.x, c.y - HH); putAt(ctx, 'waterfall_p1', 'drip_rings', a.x, a.y); } });
+      }
+      if (s.ch === '.' && (wet(s.x - 1, s.y) || wet(s.x + 1, s.y) || wet(s.x, s.y - 1) || wet(s.x, s.y + 1)) && pick(s.x, s.y, 'mu', 2) === 1)
+        m.props.push({ kind: 'plant', caveName: 'cave_mushrooms', sq: s, depth: s.x + s.y + 0.5, layer: -0.5, gz: s.gz, draw: function (ctx) { var c = iso.center(s.x, s.y, s.gz), a = iso.toScreen(c.x, c.y - HH); putAt(ctx, 'plantlow_p1', 'cave_mushrooms', a.x, a.y); } });
+    });
+  };
   // the sheets asked for once a floor: when they come, the floor painted again and the rock's pictures made again
   CA.fetch = function (m) {
     if (!m || m.caveAsked || !D.spr || !D.spr.load || D.spr.offline) return; m.caveAsked = true;

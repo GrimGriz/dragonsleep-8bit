@@ -29,7 +29,7 @@
 // above it the ettercap sits braiding. The slab at (3, 10-11) is the only way up.
 // TURNED A QUARTER (10-31, Griz: "quarter turn now"; the iso roam of this gully, js/gulch.js, closes to the NW and opens east, and this map's back wall had faced NE): every square below is the first draft's (x, y) as (y, 17 - x), the map now 14 wide and 18 tall -- the back wall the NW edge, the party's way in the SE; data/fights.js turns the foes' squares (the ettercap, the ettercap ladder, the snared lad) with it
 window.D16.MAPS.gulch = {
-  caveScenery: true, // (2026-12-03, the maps seat: the caves' scenery -- its stalagmites, the floor's web under the strung squares -- js/caveart.js)
+  caveArt: { floor: 'none' }, // (2026-12-03, the maps seat: a ravine's rock in the caves' art -- its walls, stubs and ledges, the stone, the scenery -- its earth floor its own: js/caveart.js; his "2 - leans")
   name: 'Web Gulch',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the strung end',
@@ -472,7 +472,7 @@ window.D16.MAPS.bridge = {
 // road fights): the road up the middle, grass and scrub either side, rubble, the trees closing in at the edges. North is the
 // way on toward the fork and the Tower (exit: the pair run for it); the party comes up from the south.
 window.D16.MAPS.northroad = {
-  plants: { trees: ['pine', 'oak', 'dead_tree', 'young_oak'], low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c', 'ferns'], share: 0.45 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
+  plants: { trees: ['pine', 'oak', 'dead_tree', 'young_oak'], stumps: 0.15, bushes: 0.5, low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c', 'ferns'], share: 0.45 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Road North',
   openRoad: { road: ',' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
@@ -576,7 +576,7 @@ window.D16.MAPS.dominionroad = {
 // going (r), meadow (g). Its squares are snootroad's own -- the road's four columns, the entry, every foe's square open -- so data/fights.js snoot and southroad stand where they
 // stood; the walled Road South above stays for the north road's bandits, the ladder's glory-seekers and the module's first fight
 window.D16.MAPS.pithills = {
-  plants: { trees: ['oak', 'young_oak'], low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.6 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
+  plants: { trees: ['oak', 'young_oak'], bushes: 0.6, low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.6 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Pit Road',
   openRoad: { road: ',' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
@@ -660,7 +660,7 @@ window.D16.MAPS.southroad = {
 // cliff). Scrub and stones are rough going (r), lone trees on the crown and the west rise (T; the stones were the cave legend's stalagmites -- his "why are there stalagmites coming out of the hills?"). The Harbinger's ground: he waits on the crown.
 window.D16.MAPS.gnollhills = {
   openRoad: { road: '' }, // (2026-12-03, the maps seat: the open road's grass, as the Pit road's hills have it -- js/openroad.js; it got none on 12-02)
-  plants: { trees: ['dead_tree', 'young_oak', 'oak'], low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.1 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
+  plants: { trees: ['dead_tree', 'young_oak', 'oak'], stumps: 0.25, bushes: 0.4, low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.1 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Gnoll Hills',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'on the walk north',
@@ -945,7 +945,7 @@ window.D16.MAPS.deep = {
 // road down the west side (off both ends: the way out), the wagon pulled in off it, the well and the hitching rail, the
 // inn's long wall on the east with its two doors (the four come out of the near one), the woodpile, the stable to the south.
 window.D16.MAPS.yard = {
-  plants: { trees: ['oak', 'young_oak'], low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.35 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
+  plants: { trees: ['oak', 'young_oak'], bushes: 0.4, low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.35 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Inn Yard',
   sub: 'the Halfway Inn, at night',
   innYard: true, // (2026-12-02, the mouse-and-maps seat: dressed with the Halfway Inn's own art -- its walls, roofs, lamps, well, woodpile, rail, wagon and ruts: js/innprops.js IP.dressYard)
@@ -1041,7 +1041,7 @@ window.D16.MAPS.cutwalls = {
 
 // Leg two's fork (the 8-bit game's S.roper): a cavern of stalagmites, and one of them is not.
 window.D16.MAPS.roperfork = {
-  caveArt: { codeStalagmites: true }, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js; the stalagmites the code's, the roper's disguise drawn to match them: js/sprites.js S.STONE)
+  caveArt: { codeStalagmites: true }, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js; the stalagmites the code's, drawn in the art's limestone as the roper is (js/sprites.js S.STONE): the art's tallest is half the roper's height, so among them he stands out by his size)
   name: 'The Fork',
   sky: 20, // the fork's ceiling, 20 ft over its floor: where the darkmantles hang (2026-12-02, the mouse-and-maps seat; Griz 10-08: "1 yes" -- the height the seat's call: no page names it)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
@@ -1334,7 +1334,8 @@ window.D16.MAPS.seamwall = {
 // under an open sky; frogs and snakes in the water.
 window.D16.MAPS.bog = {
   plants: { reeds: 'r', low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'ferns'], share: 0.12 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js) (its r are reed-tussocks)
-  waterArt: { water: 'shallow', shore: 'none' }, // (2026-12-03, the maps seat: water that moves -- js/waterart.js; no shore: its channels a square wide, the earth shore left a sliver of water in grass)
+  openRoad: { road: '', side: 'bank', ground: false }, // (2026-12-03 later, the maps seat, his "2 - leans": the open road's turf bank where the cave rock ringed the bog; its own floor kept -- js/openroad.js)
+  waterArt: { water: 'shallow', shore: 'none' }, // (2026-12-03, the maps seat: water that moves -- js/waterart.js; no shore: its pools two and three squares across, nearly every square an edge, the earth shore left green bank and a sliver of water)
   name: 'The Glowseep',
   sub: 'the bog, off the north road',
   step: 10,

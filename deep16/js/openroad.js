@@ -30,6 +30,7 @@
   // the ground tile a square takes, by its glyph
   OR.groundAt = function (def, x, y) {
     var o = def.openRoad, row = def.rows[y] || '', c = row.charAt(x), road = o.road || '', on = function (ch) { return !!ch && (road.indexOf(ch) >= 0 || 'WV'.indexOf(ch) >= 0); };
+    if (o.ground === false && c !== '#') return null; // (`ground: false`: the bounds only, the map's own floor kept -- the Glowseep's bog, 12-03 later; grass under the bank)
     if (road && on(c)) {
       var west = !on(row.charAt(x - 1)), east = !on(row.charAt(x + 1));
       var nm = west && !east ? 'verge_edge_ul' : east && !west ? 'verge_edge_lr' : on(row.charAt(x - 2)) ? 'dirt_road_y' : 'ruts_y';
@@ -62,6 +63,9 @@
       ctx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(s.x - q[4]), Math.round(s.y - q[5]), q[2], q[3]);
     } };
   }
+  // the fight's own sheets (12-03 later, as js/caveart.js after mode=lazy1003): a map on the open road names them to the fight as the camp's props do (js/circles.js C.propSheets)
+  var C0 = D.circles;
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && OR.on && def.openRoad) [FLOOR, SIDE].forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   var load0 = iso.load;
   iso.load = function (def) {
     var o = def && OR.on && def.openRoad;
