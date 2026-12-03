@@ -39238,6 +39238,29 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // one; a sheet drawn that nobody asked for is fetched then and drawn when it lands; a failed one holds no frame; the camp asks for its
   // four. Here, and only here, the sheets are fetched for real (D.spr.offline off), from deep16/art/ (this page is in dev/); each step
   // runs as its fetches land, and the page's load waits on them, so the result is in the DOM before it is read
+  // THE SNOOT'S WAGON AT ITS DOOR, STAGED AT LEVEL 5 (mode=snootdoor1202; RULED 2026-12-02, Griz: "They should be level 5 by the Snoot fight", then "Snoot Door - staged at 5";
+  // data/fights.js snootwagon): the door's own level 5, a Battle from the door with none given stands the four at 5, and the four, run by the class AI, win it -- at least 15 of 20
+  // (the grid seat's table: 20 of 20 at 5, 0 of 10 at 3); its twelve as they were, the lady's guard of eight still the Snoot's list's alone
+  if (get('mode', '') === 'snootdoor1202') {
+    var repSd = { checks: [], errors: [] };
+    function okSd(what, v) { repSd.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var Fsd = D.fight('snootwagon'), n0 = +get('runs', 20), won = 0, res = [];
+      var B0 = new D.Battle({ ladder: true, fight: 'snootwagon', bench: true }); D.battle = B0; B0.enter(); var k0 = 0; while (!B0.order.length && k0++ < 2000) B0.co.next();
+      var lv0 = B0.units.filter(function (u) { return u.side === 'party' && !u.familiar; }).map(function (u) { return u.name + ' ' + u.lvl; }), foes0 = B0.units.filter(function (u) { return u.side === 'foe'; }).length;
+      okSd('the door\'s level ' + Fsd.level + '; a Battle from the door with no level given stands ' + lv0.join(', ') + ' against ' + foes0 + ' (the twelve, the guard not fielded)', Fsd.level === 5 && lv0.length === 4 && lv0.every(function (s) { return / 5$/.test(s); }) && foes0 === 12);
+      for (var iS = 0; iS < n0; iS++) {
+        D.seed = 1202 * 7919 + iS * 104729;
+        var Bs = new D.Battle({ ladder: true, fight: 'snootwagon', bench: true }); D.battle = Bs; Bs.enter();
+        Bs.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
+        var rS = drive(Bs); if (rS === 'won') won++; res.push(rS + ' R' + Bs.round);
+      }
+      okSd('the four at its door, the class AI both sides, ' + n0 + ' runs: won ' + won + ' (want 15 or more) -- ' + res.join(', '), won >= Math.ceil(n0 * 0.75));
+    } catch (eSd) { repSd.errors.push(String(eSd && eSd.stack || eSd).slice(0, 900)); }
+    var preSd = document.createElement('pre'); preSd.id = 'out'; preSd.textContent = 'BENCH16 ' + JSON.stringify(repSd);
+    document.body.appendChild(preSd);
+    return;
+  }
   // THE SNOOT WAGON'S THREE FROM HIS RECORD, 12-02 (mode=wagonleads1202; the grid seat grid-1202, on the lanes desk's leads from his record of 11-29 21:08:18Z and 21:09:23Z,
   // deep16/?fight=snootwagon watched): 1 a caster dropped between rays (the Patrol Lady's Hellish Rebuke at the first) looses no more -- js/magic.js; 2 a foe that walks out, acts and
   // walks back has every stop on its record line -- js/record.js foeWalked; 3 a Spiritual Weapon's swing says the caster's own square, and the weapon's -- js/battle.js atkTail

@@ -136,7 +136,9 @@
     // the bench, a pike either side of the lady and the mender. Their spots come after the flanks', so the Snoot's list seats each squad on its own; `listOnly`: they are seats for
     // the Snoot's list, and the door alone (?fight=snootwagon) fields the patrol of his page as it stood -- the rows and benches on that door (the two walls, Wagon Drill) are
     // written to it (js/battle.js). The lady's spot seats whichever patron's lady the wagon sends (data/foes.js patrolladyfiend, -mirror, -fae: `seatAs`); the door's is the patrol lady
-    { id: 'snootwagon', story: true, level: 3, ladder: false, map: 'dominionroad', name: 'A Dominion Wagon', sub: 'the Snoot, by day', music: 'boss',
+    // THE DOOR AT LEVEL 5 (RULED 2026-12-02, Griz: "They should be level 5 by the Snoot fight", then "Snoot Door - staged at 5", on the grid seat's tables: the door alone
+    // at 3 lost 10 of 10, at 5 won 20 of 20). The door's own level: the benches that stage its rules pass their own (3), and the Snoot mode sends its own frozen party
+    { id: 'snootwagon', story: true, level: 5, ladder: false, map: 'dominionroad', name: 'A Dominion Wagon', sub: 'the Snoot, by day', music: 'boss',
       intro: 'A Dominion wagon on the road: a lady on the bench, her mender beside her, and two sergeants who will not stand together, each with his four -- two shields in front, two pikes behind.',
       from: 'the Snoot mode: snoot-mode/js/deep.js, a Dominion wagon on the grid (his patrol page, The Fare Home)', won: 'THE WAGON\'S MEN ARE DOWN.',
       foes: [{ id: 'lady', kind: 'patrollady', at: [9, 2] },
