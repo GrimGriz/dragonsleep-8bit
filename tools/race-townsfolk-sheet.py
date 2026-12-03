@@ -1,0 +1,252 @@
+"""DEEP16 pipeline 2 (generated art): the generic townsfolk of the other races, walking -- a man and a woman a race, in all eight facings, standing in the
+human folkman_p1's frame (fw 72, fh 64, ax 36, ay 60) so either can be dropped wherever a folkman_p1 walks. One entry a race in RACES.
+
+    python tools/race-townsfolk-sheet.py                  (every race: deep16/art/folk<race>{man,woman}_p1.png/.json)
+    python tools/race-townsfolk-sheet.py halforc          (one race)
+    python tools/race-townsfolk-sheet.py halforc check    (also the review sheets: every row of every drawn view at 3x on navy, deep16/art-src/<race>-townsfolk/)
+
+The art desk's townsfolk handoffs (art-wanted section 109 paste 2 onward, 12-02), each sorted out of Fresh to deep16/_src/<race>-townsfolk/handoff/: CUTTER-NOTES.md,
+FRAME-MAP.csv (target, facing, action, frame, ..., original_source, left, top, right_exclusive, bottom_exclusive -- windows on the untouched pages in ORIGINALS/),
+SOURCES/ (labelled), PREVIEWS-1X/ (the desk's diagnostic cuts: a guide, not what ships). Five drawn views S SE E NE N, Idle 4 and Walk 8; the portraits of the same
+handoff are tools/portrait-sheet.py's (pt_gen<race>man, pt_gen<race>woman). The other four (elf, gnome, half-elf, halfling) wait in deep16/_src/Fresh/ for a
+later cutter: sort one to deep16/_src/<race>-townsfolk/handoff/, read its notes, add its entry here.
+
+The cut is tools/dwarf-costumes-sheet.py's, over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py: each window grown by PAD and drawn tight round the
+figure (FD.tight), a page by its idle's median to the race's `tall`, a page with no idle matched to its view's idle (`match`), SW W NW the mirrors of SE E NE
+(RULED 10-14), boxed down, snapped to the 64, outlined; every row in the human's 72-wide cell (`fw`) on its foot line (VS.AY set to the human's 60 here).
+An entry's own keys:
+  tall      the figure's height in px at the idle (the outline not counted)
+  fix       {(target, facing, action): {'top'|'left'|'right'|'bottom': px}} -- a FRAME-MAP window the cutter corrected on the page
+  keyed     pages of a colour-keyed study (the desk's lead-leg cuffs, a far leg tinted): the keys put back to plain cloth before the cut
+  study     {target: {frame index: (page, window of the study's own drawing of that frame)}} -- a frame redrawn on a page of its own is scaled as the
+            study's drawing of the same frame (`pagescale`), the study as its view's own idle page's walk frame 1 (`ownwalk`: that page's walk window)
+  skin      ORCISH SKIN (js/sprites.js HALF-ORC SKIN, A RANGE): every orc or half-orc sheet is cut onto the palette's orc ramp and the engine swaps those four
+            greens for a half-orc step when it loads the sheet -- so ALL the skin must land on the orc ramp and NOTHING else may. The skin is found by region
+            (`core`: hue, saturation and value of the lit skin; `grow`: the shadows near it, `reach` px), turned to hue 78 at saturation 0.36 (the house's reskin,
+            tools/portrait-sheet.py), and snapped twice: a 1x pixel whose block is half skin or more takes the orc ramp only, every other pixel the 64 less the
+            orc ramp. Left GREEN on disk; the step is the engine's (S.SKIN).
+"""
+import csv, importlib.util, os, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_sp = importlib.util.spec_from_file_location('folkdwarf_town_sheet', os.path.join(ROOT, 'tools', 'folkdwarf-town-sheet.py'))
+FD = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(FD)
+VS = FD.VS
+_sp = importlib.util.spec_from_file_location('portrait_sheet', os.path.join(ROOT, 'tools', 'portrait-sheet.py'))
+PS = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PS)
+
+VS.AY = 60                      # (the human folkman_p1's foot line: this module's own copy of vivian-sheet.py, the other tools' untouched)
+FW = 72                         # (folkman_p1's cell)
+PAD = 14
+BATCH = 'handoff/ORIGINALS'
+VIEW = {'S': 'S', 'SE': 'SE', 'E': 'E', 'NE': 'NE', 'N': 'N'}
+ROW = {'Idle': 'idle', 'Walk': 'walk'}
+RAMPS = list(VS.P)              # (the palette's ramps by name)
+
+RACES = {
+    # THE HALF-ORC (12-02, the half-orc townsfolk cutter, on the lanes desk's brief; art-wanted section 109 paste 2): the art desk's half-orc townsfolk handoff.
+    # The man rows 1-3 and the woman 4-6 of each view's page (Idle 1-4, Walk 1-4, Walk 5-8); the rear NE walk from its colour-keyed leg study (the man the top two
+    # rows, the woman the bottom two; green and purple cuffs mark the lead legs, the man's far trouser leg tinted green), its frame 6 a separately drawn
+    # replacement page ("keeps the purple-keyed foot planted and lifts the green-keyed foot behind"); the NE Idle from the original 24-pose NE page. Both adults
+    # 54 px standing against the human's 50 (the notes). Its FRAME-MAP windows sit on the page's 256 px grid: the woman's NE Idle starts at y 768, her waist (the
+    # drawings start at 690 -- the desk's own PREVIEWS-1X show her headless), her N and S walks lose 15 to 29 rows of hair: `grown` takes each window to its drawing.
+    'halforc': dict(
+        src='halforc-townsfolk', tall=54, avoid=['moss'],   # (no moss green on a half-orc: a skin edge that missed the orc snap would stay green at every step)
+        looks=[('folkhalforcman_p1', 'Half-orc man', 'the generic half-orc man, his own clothes (the brown laced shirt, the trousers and boots)'),
+               ('folkhalforcwoman_p1', 'Half-orc woman', 'the generic half-orc woman, her own clothes (the rust blouse, the cream rolled sleeves, the ponytail)')],
+        keyed=('HALF-ORC-NE-WALK-LEG-STUDY.png', 'HALF-ORC-NE-WALK-FRAME-6.png'),
+        # (the study's own frame 6 for each, the frame the replacement page redraws; and the NE page's own walk 1 the study is scaled to)
+        # (windows grown to their drawings as the frame map's)
+        study={'folkhalforcman_p1': {5: ('HALF-ORC-NE-WALK-LEG-STUDY.png', (520, 256, 660, 503))},
+               'folkhalforcwoman_p1': {5: ('HALF-ORC-NE-WALK-LEG-STUDY.png', (520, 769, 660, 1014))}},
+        ownwalk={'folkhalforcman_p1': ('HALF-ORC-NE.png', (65, 227, 210, 450)), 'folkhalforcwoman_p1': ('HALF-ORC-NE.png', (65, 912, 210, 1155))},
+        skin=dict(core=((36, 90), 0.22, (0.25, 0.8)), grow=((26, 90), 0.18, (0.12, 0.72)), reach=3),
+        hold=['walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study\'s, '
+              'its frame 6 the redrawn replacement scaled as the study\'s own frame 6',
+              'the E view is slightly forward of full profile through the upper body (the art desk\'s own note)'],
+        source='drawn by the art desk (the half-orc townsfolk handoff, 12-02: art-wanted section 109 paste 2, %s), cut by tools/race-townsfolk-sheet.py over '
+               'tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock, laid on no map'),
+}
+
+_pages = {}
+
+
+def page(R, fn):
+    k = (R['src'], fn)
+    if k not in _pages:
+        _pages[k] = np.asarray(Image.open(os.path.join(VS.pix.SRC, R['src'], BATCH, fn)).convert('RGB')).astype(np.float32)
+    return _pages[k]
+
+
+def spans(on, lo, hi, join=3):
+    """the runs of True in `on` that meet [lo, hi), merged across gaps of `join` -- (first, last + 1)"""
+    idx = np.where(on)[0]; runs = []
+    for i in idx:
+        if runs and i - runs[-1][1] <= join:
+            runs[-1][1] = i
+        else:
+            runs.append([i, i])
+    mine = [r for r in runs if r[1] >= lo and r[0] < hi]
+    return (min(r[0] for r in mine), max(r[1] for r in mine) + 1) if mine else (lo, hi)
+
+
+def grown(R, fn, box, pad=PAD):
+    """the window grown to its whole drawing, then drawn tight (FD.tight): the half-orc's FRAME-MAP windows sit on the page's 256 px grid and cut 30 rows of the
+    woman's head off in N (the NE Idle from her waist) -- each window's rows grown to the runs of drawn rows (any channel 40 off the page's navy) that meet it in
+    its own columns, its columns likewise in its rows; the rows of the frames above and below stand 15 px or more clear"""
+    a = page(R, fn); H, W = a.shape[:2]
+    x0, y0, x1, y1 = box
+    navy = np.median(a[:, :6].reshape(-1, 3), 0)
+    d = np.abs(a - navy).max(-1) > 40
+    y0, y1 = spans(d[:, x0:x1].sum(1) > 2, y0, y1)
+    x0, x1 = spans(d[y0:y1].sum(0) > 2, x0, x1)
+    y0, y1 = spans(d[:, x0:x1].sum(1) > 2, y0, y1)
+    # (the foot of the cell 2 px under the drawn rows: the desk paints a faint ground shadow under the boots, 20 to 31 off the navy for 20 rows -- left
+    # in, its darkest pixels join the boots and the foot line drops)
+    cell = (max(0, x0 - pad), max(0, y0 - min(pad, 10)), min(W, x1 + pad), min(H, y1 + 2))
+    t = FD.tight(a, cell)
+    m = VS.figure(a[t[1]:t[3], t[0]:t[2]])
+    ys, xs = np.where(m.any(1))[0], np.where(m.any(0))[0]
+    if ys[0] <= 1 or xs[0] <= 1 or xs[-1] >= m.shape[1] - 2:
+        print('  WARNING: %s %s -- the figure meets its window\'s edge: clipped?' % (fn, box))
+    return t, int(ys[-1] - ys[0] + 1)
+
+
+def windows(R, look):
+    out, H = [], {}
+    rows = [r for r in csv.DictReader(open(os.path.join(VS.pix.SRC, R['src'], 'handoff', 'FRAME-MAP.csv'), encoding='utf-8-sig')) if r['target'] == look]
+    for r in rows:
+        box = [int(r['left']), int(r['top']), int(r['right_exclusive']), int(r['bottom_exclusive'])]
+        for k, v in R.get('fix', {}).get((look, r['facing'], r['action']), {}).items():
+            box[['left', 'top', 'right', 'bottom'].index(k)] = v
+        t, h = grown(R, r['original_source'], box)
+        view, row, i = VIEW[r['facing']], ROW[r['action']], int(r['frame']) - 1
+        out.append((BATCH, view, row, i, r['original_source'], t))
+        H[(view, row, i, r['original_source'])] = h
+    for view in VIEW:
+        for row, n in (('idle', 4), ('walk', 8)):
+            got = sorted(w[3] for w in out if w[1] == view and w[2] == row)
+            assert got == list(range(n)), (look, view, row, got)
+    # pagescale: a page of the view with no idle, against the view's idle page (scale = the idle page's x this ratio): the study as the idle page's own walk 1,
+    # a redrawn frame as the study's own drawing of it
+    ps = {}
+    for look_, (ofn, obox) in R.get('ownwalk', {}).items():
+        if look_ != look:
+            continue
+        idle_fn = [w[4] for w in out if w[1] == 'NE' and w[2] == 'idle'][0]
+        st = [w for w in out if w[1] == 'NE' and w[2] == 'walk' and w[3] == 0][0]
+        ps[(BATCH, idle_fn)] = 1.0
+        ps[(BATCH, st[4])] = grown(R, ofn, obox)[1] / float(H[('NE', 'walk', 0, st[4])])
+        for i, (sfn, sbox) in R.get('study', {}).get(look, {}).items():
+            rf = [w for w in out if w[1] == 'NE' and w[2] == 'walk' and w[3] == i][0]
+            ps[(BATCH, rf[4])] = ps[(BATCH, sfn)] * grown(R, sfn, sbox)[1] / float(H[('NE', 'walk', i, rf[4])])
+    return out, ps
+
+
+# ---- the keys and the skin, done inside the cut's own box-down (VS.to1x) ----
+_ctx = {}
+ORIG_TO1X = VS.to1x
+
+
+def unkey(rgb, fig):
+    """a colour-keyed study's keys put back to plain cloth: the bright green and purple cuffs take the colour of the nearest unkeyed figure pixel; a far
+    trouser leg tinted dark green (low, unlit, under the hands) turned to the trousers' brown, each pixel keeping its value"""
+    h, s, v = PS.hsv(rgb)
+    key = fig & (((h >= 75) & (h <= 165) & (s > 0.5) & (v > 0.35)) | ((h >= 250) & (h <= 325) & (s > 0.3) & (v > 0.3)))
+    key = ndimage.binary_dilation(key, iterations=3) & fig        # (the antialiased fringe, olive where the lime meets the brown: left in, it read as skin)
+    if key.any():
+        src = fig & ~key
+        _, (iy, ix) = ndimage.distance_transform_edt(~src, return_indices=True)
+        rgb = rgb.copy(); rgb[key] = rgb[iy[key], ix[key]]
+    H = rgb.shape[0]
+    low = np.zeros_like(fig); low[int(H * 0.5):] = True
+    h, s, v = PS.hsv(rgb)
+    leg = fig & low & (h >= 48) & (h <= 150) & (s < 0.42) & (v < 0.42)
+    if leg.any():
+        rgb = PS.recolour(rgb, leg, 16, 0.38)
+    return rgb
+
+
+def skin_mask(rgb, fig, sk):
+    h, s, v = PS.hsv(rgb)
+    (c0, c1), cs, (cv0, cv1) = sk['core']
+    (g0, g1), gs, (gv0, gv1) = sk['grow']
+    core = fig & (h >= c0) & (h <= c1) & (s >= cs) & (v >= cv0) & (v <= cv1)
+    core = ndimage.binary_opening(core, structure=np.ones((2, 2)))       # (a lone fleck of a boot or a belt is not skin)
+    grow = fig & (h >= g0) & (h <= g1) & (s >= gs) & (v >= gv0) & (v <= gv1)
+    return core | (ndimage.binary_dilation(core, iterations=sk['reach']) & grow)
+
+
+def to1x_skin(rgb, mask, k, avoid=None, thin=None):
+    R, fn = _ctx['race'], _ctx['fn']
+    x = np.clip(rgb, 0, 255).astype(np.uint8)
+    if fn in R.get('keyed', ()):
+        x = unkey(x, mask)
+    sm = skin_mask(x, mask, R['skin'])
+    if fn in R.get('keyed', ()):
+        sm[int(sm.shape[0] * 0.58):] = False    # (no skin below the hands on a keyed page: the lit side of the green-tinted leg read as skin, specks at the knee)
+    # the keyed pages' cloth drawn in other colours than the view's own page (the woman's study tunic redder and speckled, her frame 6 browner): their cloth matched,
+    # channel by channel (mean and spread), to the view's Idle 1's -- portrait-sheet.py's `match`, Marta's way
+    cloth = mask & ~sm
+    if _ctx['key'][1:] == ('idle', 0) and _ctx['key'][0] == _ctx.get('refview'):
+        _ctx['ref'] = (x[cloth].mean(0), x[cloth].std(0))
+    if fn in R.get('keyed', ()) and _ctx.get('ref') is not None:
+        mu, sd = x[cloth].astype(float).mean(0), x[cloth].astype(float).std(0)
+        x = x.copy(); x[cloth] = np.clip(np.round((x[cloth] - mu) * (_ctx['ref'][1] / np.maximum(sd, 1e-6)) + _ctx['ref'][0]), 0, 255).astype(np.uint8)
+    x = PS.recolour(x, sm, 78, 0.36).astype(np.float32)
+    rest = ORIG_TO1X(x, mask, k, (avoid or []) + ['orc'])
+    skin = ORIG_TO1X(x, mask, k, [r for r in RAMPS if r not in ('orc', 'outline')])
+    h, w = mask.shape; nw, nh = max(1, round(w * k)), max(1, round(h * k))
+    box = lambda m: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((nw, nh), Image.BOX)).astype(np.float32)
+    share = box(sm & mask) / np.maximum(box(mask), 1e-6)
+    take = np.zeros(rest.shape[:2], bool); take[1:-1, 1:-1] = share >= 0.5
+    take &= rest[..., 3] > 0
+    out = rest.copy(); out[take] = skin[take]
+    _ctx.setdefault('skinpx', 0); _ctx['skinpx'] += int(take.sum())
+    return out
+
+
+def cut_race(race, only=None):
+    R = RACES[race]
+    for look, name, who in R['looks']:
+        if only and look != only:
+            continue
+        wins, ps = windows(R, look)
+        VS.LOOKS[look] = dict(src=R['src'], windows=wins, tall=R['tall'], fw=FW, name=name, avoid=R.get('avoid'),
+                              rows=[('idle', 5, 4), ('walk', 12, 8)], match={'walk': ('idle', 0)}, pagescale=ps,
+                              hold=R['hold'], source=R['source'] % who)
+        _ctx['race'] = R
+        _cut_with_pages(look)
+        print('  %s: pagescale %s' % (look, {k[1]: round(v, 4) for k, v in ps.items()}))
+
+
+def _cut_with_pages(look):
+    """VS.cut, its crops' box-down told which page each crop is from (the keyed pages are unkeyed, the rest not): VS.cut boxes its crops down in
+    the windows' order (its `crops` dict)"""
+    wins = VS.LOOKS[look]['windows']
+    of = {(VS.FACE[w[1]], w[2], w[3]): w[4] for w in wins}
+    real = VS.to1x
+    fn1x = to1x_skin if _ctx['race'].get('skin') else real
+    order = [(VS.FACE[w[1]], w[2], w[3]) for w in wins]
+    keyed = [c for c in order if of[c] in _ctx['race'].get('keyed', ())]
+    _ctx['ref'], _ctx['refview'] = None, keyed[0][0] if keyed else None
+    if keyed:   # (the view's Idle 1 boxed down before its keyed frames, so its colours are there to match to)
+        assert order.index((keyed[0][0], 'idle', 0)) < min(order.index(c) for c in keyed), look
+    it = iter(order)
+    def per(rgb, mask, k, avoid=None, *a):
+        _ctx['key'] = next(it); _ctx['fn'] = of[_ctx['key']]
+        return fn1x(rgb, mask, k, avoid, *a)
+    VS.to1x = per
+    try:
+        VS.cut(look)
+    finally:
+        VS.to1x = real
+
+
+if __name__ == '__main__':
+    races = [a for a in sys.argv[1:] if a in RACES] or list(RACES)
+    for rc in races:
+        cut_race(rc)

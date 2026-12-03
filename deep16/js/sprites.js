@@ -24,11 +24,43 @@
   S.unders = undersOf;
   // fetched and settled (loaded, or failed: a broken image never holds a frame)
   function settled(src) { var im = D.images[src]; return !!(im && im.getAttribute('src') && im.complete); }
+  // HALF-ORC SKIN, A RANGE (12-02, Griz, of the orc family's portraits disagreeing -- Papa, Lymen, Hask green, Warda a brown woman with tusks: "Can we make the other 3
+  // half-orc variants with a range like genetics and dominance makes ranges"; then "the steps are right, full orcs at orc green, male half orc steps 1-2, female
+  // half-orc steps 2-3 ... default foe half-orcs to 1, otherwise let the cutter pick by what it gets from the art dept ... full orc only, cutter can request
+  // exemption"). EVERY SHEET IS CUT ON THE PALETTE'S ORC RAMP (the cutters' reskin, tools/portrait-sheet.py reskin); a half-orc's sheet names a step here (or `skin`
+  // in its json) and its image is laid, once, when it is fetched, with the ramp's four greens swapped shade for shade for that step's four -- the orc ramp mixed
+  // 25, 45 and 65 parts in a hundred toward the human skin ramp. A full orc names none and stays green. The swap takes every orc-ramp pixel on the sheet, so a
+  // half-orc's green CLOTH would turn with the skin: the cutter keeps cloth off the orc ramp (`avoid`), or leaves the sheet out.
+  S.SKINS = { 1: ['#292a1a', '#46482c', '#6b6f41', '#9a9e63'], 2: ['#322a1b', '#54472d', '#7c6e43', '#a99d67'], 3: ['#3b2a1c', '#62472e', '#8d6d46', '#b99c6b'] };
+  S.SKIN = { lymen_p0: 1, lymen_p1: 1, lymen_p2: 1, lymen_blend_p2: 1, lymen_check_p2: 1, pt_lymen: 1, pt_lymen_full: 1, // (Lymen: the art desk's "muted olive-green")
+    hask_p1: 1, hask_p2: 1, pt_hask: 1, npcdruid_p0: 1, // (a foe's default; the druid's look is Higertha's, and every druid's)
+    skarn_p1: 1, pt_skarn: 1, harrow_p1: 2, pt_harrow: 2, warda_p1: 3, pt_warda: 3,
+    folkhalforcman_p1: 1, pt_genhalforcman: 1, folkhalforcwoman_p1: 2, pt_genhalforcwoman: 2 }; // (the generic half-orc man and woman, art-wanted 109: the cutter's picks off the art -- he drawn a clean strong green, she warmer and yellower)
+  S.skinStep = function (src) { var SH = D.SHEETS || {}, k, st; for (k in SH) if (SH[k].image === src) { st = SH[k].skin != null ? SH[k].skin : S.SKIN[k]; if (st && S.SKINS[st]) return st; } return 0; };
+  function skinURL(raw, step) { // the image with the orc ramp swapped for a step's, as a data URL; null where the page may not read its pixels (file://)
+    try {
+      var cv = document.createElement('canvas'); cv.width = raw.naturalWidth; cv.height = raw.naturalHeight; var cx = cv.getContext('2d'); cx.drawImage(raw, 0, 0);
+      var id = cx.getImageData(0, 0, cv.width, cv.height), px = id.data, swap = {};
+      D.PAL.ramps.orc.forEach(function (c, i) { var v = parseInt(S.SKINS[step][i].slice(1), 16); swap[parseInt(c.slice(1), 16)] = [v >> 16, (v >> 8) & 255, v & 255]; });
+      for (var p = 0; p < px.length; p += 4) { if (!px[p + 3]) continue; var s = swap[(px[p] << 16) | (px[p + 1] << 8) | px[p + 2]]; if (s) { px[p] = s[0]; px[p + 1] = s[1]; px[p + 2] = s[2]; } }
+      cx.putImageData(id, 0, 0); return cv.toDataURL('image/png');
+    } catch (e) { return null; }
+  }
   S.load = function (src, low) {
     if (pend[src]) return pend[src];
     var im = D.images[src];
     if (S.offline && !im) return Promise.resolve(null);
     if (settled(src)) return (pend[src] = Promise.resolve(im));
+    var step = !im && typeof document !== 'undefined' && S.skinStep(src);
+    if (step) { // (a half-orc's sheet: fetched aside, and the image the game draws from is the swapped one -- nobody sees it green first; a sheet that will not load, or a page that may not read it, falls back on the file)
+      var raw = new Image(), sk = D.images[src] = new Image();
+      pend[src] = new Promise(function (res) {
+        var fin = function () { res(sk); }, go = function () { sk.src = (raw.naturalWidth && skinURL(raw, step)) || src; };
+        sk.addEventListener('load', fin); sk.addEventListener('error', fin); raw.addEventListener('load', go); raw.addEventListener('error', go);
+      });
+      if (low) raw.fetchPriority = 'low'; raw.src = src;
+      return pend[src];
+    }
     if (!im) { im = new Image(); D.images[src] = im; }
     pend[src] = new Promise(function (res) { var fin = function () { res(im); }; im.addEventListener('load', fin); im.addEventListener('error', fin); });
     if (!im.getAttribute('src')) { if (low) im.fetchPriority = 'low'; im.src = src; } // (one D.loadImages already started keeps its own: dev/camp-shot.py)

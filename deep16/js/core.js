@@ -517,6 +517,7 @@
     var left = list.length;
     if (!left) { done(); return; }
     list.forEach(function (src) {
+      if (D.spr && D.spr.skinStep && D.spr.skinStep(src)) { D.spr.load(src).then(function () { if (--left === 0) done(); }); return; } // (a half-orc's sheet goes by the lazy loader, which lays its skin: js/sprites.js S.SKIN)
       var im = new Image();
       im.onload = im.onerror = function () { if (--left === 0) done(); };
       im.src = src;

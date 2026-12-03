@@ -44,6 +44,8 @@ LAYOUT = [(1, [3, 3], ['idle'] * 6), (2, [1], ['attentive']), (3, [1], ['welcomi
 # the generic man's and woman's fourteen (ART-122): their own clothes' idle, then a costume a page, each a still where the named have their moods
 COSTUMES = ['drinker', 'gambler', 'barkeep', 'hired', 'shaft', 'scraper', 'crewboss', 'drivespear', 'crawler', 'guard', 'clerk', 'agent', 'lightcrew']
 GENERIC = [(1, [3, 3], ['idle'] * 6)] + [(p, [1], [c]) for p, c in enumerate(COSTUMES, 2)]
+# the generic half-orcs' thirteen stills are moods, not costumes (12-02): drawn in this order, filed under COSTUMES' row names in the same order
+HALFORC_MOODS = ['merry', 'watchful', 'welcoming', 'wary', 'tired', 'grimacing', 'authoritative', 'alert', 'reserved', 'stern', 'intent', 'shrewd', 'steady']
 SKARN_GOLD = [(0, 34, 0.58), (0, 360, 0.75)]   # (Skarn's gate-key, lantern-token and copper left as drawn by his reskin: `reskin` keep -- here and in tools/keeper-town-sheet.py)
 # name: (pages' folder, ART id, the keeper's door in deep16/js/town.js, overrides). The art desk's numbers: bare ART-78 to ART-81 are these shopkeepers --
 # its four heroes' 8-bit makeovers are ART-77-8BIT-<HERO> since its numbering resolution of 10-21 (Griz authorized; the collision is struck)
@@ -117,7 +119,7 @@ PEOPLE = {
     'papa': ('papa/ART-123-URTUSK', 'ART-123-URTUSK', 'npc:papa', {'edge': True, 'gap': {6: 3}, 'reskin': {'hue': 78, 'sat': 0.36}, 'avoid': ['skin', 'red'], 'bevel': (4,)}),   # (his work's ledges stand 6 px apart)
     # Warda, Papa and Lucia's daughter, who keeps the Hex's third floor and its keys (10-29, the cutscene cutter seat: the art desk's ART-123-WARDA, as it landed in Fresh
     # behind Papa's) -- her face for the third floor's word and the council's night
-    'warda': ('warda/ART-123-WARDA', 'ART-123-WARDA', 'hex:warda', {'edge': True, 'bevel': (2, 3, 4, 5)}),   # (her stills' counter tops bevelled, as Falstaff's)
+    'warda': ('warda/ART-123-WARDA', 'ART-123-WARDA', 'hex:warda', {'edge': True, 'bevel': (2, 3, 4, 5), 'reskin': {'hue': 78, 'sat': 0.36, 'hues': (26, 46), 'smin': 0.4, 'vmin': 0.25, 'vmax': 0.72}, 'avoid': ['skin', 'gold']}),   # (her stills' counter tops bevelled, as Falstaff's; her olive skin, drawn at hue 26 to 45, had snapped to the skin and leather ramps -- a brown woman with tusks, not one orc pixel: turned to the orc ramp as her father's (12-02, Griz: "full orcs at orc green ... female half-orc steps 2-3"), and worn at half-orc step 3 by the engine, js/sprites.js S.SKIN)
     # Ottak Harrow, the council's farmer (10-29, the cutscene cutter seat, on Griz's "harrows in, might as well spin up another cutter for skarn"): the art desk's
     # ART-123-HARROW -- his face for the council's sittings (C1's "Post it twice.", C2's who's-who)
     'harrow': ('harrow/ART-123-HARROW', 'ART-123-HARROW', 'council:harrow', {'edge': True, 'reskin': {'hue': 78, 'sat': 0.36, 'hues': (33, 60), 'vmax': 0.75, 'smin': 0.3}, 'avoid': ['red']}),   # (his skin as Papa's, turned to the orc green -- its band narrower, his cream shirt sits just under it)
@@ -289,6 +291,19 @@ PEOPLE = {
                'avoid': {'*': ['fire', '#e8624a'], 'drinker': ['fire', 'red'], 'drivespear': ['fire', 'red']}}),
     'genwoman': ('genwoman/ART-122', 'ART-122-WOMAN', 'the unnamed (js/counter.js C.GENERIC)', {'propfree': True, 'layout': GENERIC,
                  'avoid': {'*': ['fire', '#e8624a'], 'drinker': ['fire', '#e8624a', '#b83428']}}),
+    # the generic HALF-ORC man and woman (12-02, the half-orc townsfolk cutter, on the lanes desk's brief; art-wanted section 109 paste 2): the art desk's half-orc
+    # townsfolk handoff, sorted to deep16/_src/halforc-townsfolk/handoff/ -- one untouched page each (ORIGINALS/, 5-5-5-4 drawings, no labels): Idle 6 and thirteen
+    # single stills in the generic human sheet's layout, the singles FACIAL VARIATIONS in one everyday outfit, not costumes. The rows keep pt_genman's names so code
+    # that asks a row by name finds one (`moods`: each row's drawn mood, written to the json). Waist-up, the forearms folded at the foot, no counter: `noledge` and
+    # `cutline` (Asdis's way). THE SKIN (sprites.js HALF-ORC SKIN, A RANGE): cut onto the orc ramp, as Papa's -- the man's drawn at hue 54 to 78, the woman's 48 to 66
+    # with darker shading down to 36 round her eyes and jaw; their band (36/38 to 85) stops above the shirt and lacing (<= 36), her hair, blouse and cream cuffs
+    # (<= 36); `avoid` skin and fire, so no shade of the face lands on the human ramp. Worn at a half-orc step by the engine (S.SKIN), green on disk
+    'genhalforcman': ('halforc-townsfolk/handoff/ORIGINALS', 'HALF-ORC-MAN', 'the unnamed half-orc (no counter id yet)', {'edge': True, 'noledge': True, 'cutline': True, 'gap': {'halforc-townsfolk/handoff/ORIGINALS/HALF-ORC-MAN-PORTRAIT.png': 3},
+                      'reskin': {'hue': 78, 'sat': 0.36, 'hues': (38, 85), 'smin': 0.2, 'vmin': 0.12, 'vmax': 0.8}, 'avoid': ['fire', 'moss'], 'moods': dict(zip(COSTUMES, HALFORC_MOODS)),
+                      'layout': [('halforc-townsfolk/handoff/ORIGINALS/HALF-ORC-MAN-PORTRAIT.png', [5, 5, 5, 4], ['idle'] * 6 + COSTUMES)]}),
+    'genhalforcwoman': ('halforc-townsfolk/handoff/ORIGINALS', 'HALF-ORC-WOMAN', 'the unnamed half-orc (no counter id yet)', {'edge': True, 'noledge': True, 'cutline': True, 'gap': {'halforc-townsfolk/handoff/ORIGINALS/HALF-ORC-WOMAN-PORTRAIT.png': 3},
+                        'reskin': {'hue': 78, 'sat': 0.36, 'hues': (36, 85), 'smin': 0.2, 'vmin': 0.12, 'vmax': 0.8}, 'avoid': ['fire', 'moss'], 'moods': dict(zip(COSTUMES, HALFORC_MOODS)),
+                        'layout': [('halforc-townsfolk/handoff/ORIGINALS/HALF-ORC-WOMAN-PORTRAIT.png', [5, 5, 5, 4], ['idle'] * 6 + COSTUMES)]}),
     # the generic dwarf of Solskaft (11-12, the Ingrith cutter on the lanes desk's relay; art-wanted section 54, his "include a 'generic dwarf' like we did for
     # generic NPC, various costumes"): the art desk's ART-141-DWARF, one face, sorted to deep16/_src/dwarf/PORTRAITS/sources/ -- his own clothes' idle (6, the red
     # quilted tunic, thumbs in the belt, the blink on 4) and a still for each job's costume, the genman's way (`propfree`: the gate watch's spear and the smelter
@@ -863,6 +878,8 @@ def cut_person(name):
             on = sub[..., 3] > 0
             dst[on] = sub[on]
         meta['anims'][act] = {'y': r * fh, 'fw': fw, 'fh': fh, 'ax': axx, 'ay': ayy, 'frames': len(small[act]), 'fps': FPS.get(act, 1), 'ledge': [bool(f[3]) for f in small[act]]}
+        if act in ov.get('moods', {}):
+            meta['anims'][act]['mood'] = ov['moods'][act]           # (the still's drawn mood under a costume's row name: the generic half-orcs')
     os.makedirs(ART, exist_ok=True)
     Image.fromarray(sheet, 'RGBA').save(os.path.join(ART, 'pt_%s.png' % name), optimize=True)
     json.dump(meta, open(os.path.join(ART, 'pt_%s.json' % name), 'w'), indent=1)

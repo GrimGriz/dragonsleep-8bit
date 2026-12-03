@@ -8150,6 +8150,74 @@
 ],
 "source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the Third Lamp survivor -- a blanket held closed in Idle, empty hands), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
 },
+"folkhalforcman_p1": {
+"image": "art/folkhalforcman_p1.png?v=642097bb8c",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 54,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Half-orc man",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+"the E view is slightly forward of full profile through the upper body (the art desk's own note)"
+],
+"source": "drawn by the art desk (the half-orc townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-orc man, his own clothes (the brown laced shirt, the trousers and boots)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock, laid on no map"
+},
+"folkhalforcwoman_p1": {
+"image": "art/folkhalforcwoman_p1.png?v=e83b389379",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 54,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Half-orc woman",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+"the E view is slightly forward of full profile through the upper body (the art desk's own note)"
+],
+"source": "drawn by the art desk (the half-orc townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-orc woman, her own clothes (the rust blouse, the cream rolled sleeves, the ponytail)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock, laid on no map"
+},
 "folkman_agent_p1": {
 "image": "art/folkman_agent_p1.png?v=c4db13fa89",
 "fw": 72,
@@ -26507,6 +26575,406 @@ false
 "door": "General Grimlock Grim (the road redraft, no scene yet: js/counter.js C.VENDORS.generalgrim)",
 "source": "deep16/_src/generalgrim (the art desk's H1, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
+"pt_genhalforcman": {
+"image": "art/pt_genhalforcman.png?v=866baf37e7",
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"top": 152,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 155,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 310,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 465,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 620,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 775,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 930,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1085,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1240,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1395,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1550,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1705,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1860,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2015,
+"fw": 168,
+"fh": 155,
+"ax": 89,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "HALF-ORC-MAN",
+"door": "the unnamed half-orc (no counter id yet)",
+"source": "deep16/_src/halforc-townsfolk/handoff/ORIGINALS (the art desk's HALF-ORC-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_genhalforcwoman": {
+"image": "art/pt_genhalforcwoman.png?v=abf178b3f9",
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"top": 152,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 155,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 310,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 465,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 620,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 775,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 930,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1085,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1240,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1395,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1550,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1705,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1860,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2015,
+"fw": 159,
+"fh": 155,
+"ax": 95,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "HALF-ORC-WOMAN",
+"door": "the unnamed half-orc (no counter id yet)",
+"source": "deep16/_src/halforc-townsfolk/handoff/ORIGINALS (the art desk's HALF-ORC-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
 "pt_genman": {
 "image": "art/pt_genman.png?v=b220b445a8",
 "fw": 285,
@@ -32521,7 +32989,7 @@ false
 "source": "deep16/_src/vivian/CANDLE-GIRL-1105 (the art desk's VIVIAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_warda": {
-"image": "art/pt_warda.png?v=572f198d62",
+"image": "art/pt_warda.png?v=d5d3e1c137",
 "fw": 226,
 "fh": 157,
 "ax": 118,
@@ -44739,7 +45207,7 @@ true
 "source": "drawn by the art desk (2026-10-17, ART-71: every row in all five views), cut and snapped by tools/snoothorse-sheet.py"
 },
 "warda_p1": {
-"image": "art/warda_p1.png?v=b86ecc7ef9",
+"image": "art/warda_p1.png?v=af8f4f6447",
 "fw": 33,
 "fh": 53,
 "ax": 16,

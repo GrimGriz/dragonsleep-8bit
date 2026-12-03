@@ -24344,6 +24344,39 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(prePH);
     return;
   }
+  // HALF-ORC SKIN, A RANGE (mode=orcskin1202; the lanes desk of 12-02 evening, his "full orcs at orc green, male half orc steps 1-2, female half-orc steps 2-3 ... default foe
+  // half-orcs to 1"): js/sprites.js S.SKINS and S.SKIN, read with no image fetched -- 1 three steps of four shades, each shade between the orc ramp's and the human
+  // skin ramp's and further from the orc's step by step; 2 no step's shade is a palette colour (a swapped sheet can be told from a cut one); 3 every sheet S.SKIN names
+  // is a sheet, at a step that is; 4 Papa, the full orc, names none, and the family's steps are his word's (Lymen and Hask 1, Warda 2 or 3); 5 the image S.skinStep
+  // finds for a sheet is that sheet's own. The pixels themselves are the pane's to show (the bench fetches no image): js/eyes.js eyes-halforc-skin-1202
+  if (get('mode', '') === 'orcskin1202') {
+    var repOS = { checks: [], errors: [] }, SOS = D.spr;
+    function okOS(what, v) { repOS.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function rgbOS(c) { var v = parseInt(c.slice(1), 16); return [v >> 16, (v >> 8) & 255, v & 255]; }
+    function distOS(a, b) { a = rgbOS(a); b = rgbOS(b); return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); }
+    try {
+      var orcOS = D.PAL.ramps.orc, skOS = D.PAL.ramps.skin, stepsOS = Object.keys(SOS.SKINS).sort(), betweenOS = true, fartherOS = true, allOS = [];
+      Object.keys(D.PAL.ramps).forEach(function (r) { allOS = allOS.concat(D.PAL.ramps[r]); });
+      stepsOS.forEach(function (st, n) { SOS.SKINS[st].forEach(function (c, i) {
+        var a = rgbOS(orcOS[i]), b = rgbOS(skOS[i]), v = rgbOS(c);
+        for (var k = 0; k < 3; k++) if (v[k] < Math.min(a[k], b[k]) - 1 || v[k] > Math.max(a[k], b[k]) + 1) betweenOS = false;
+        if (n && distOS(c, orcOS[i]) <= distOS(SOS.SKINS[stepsOS[n - 1]][i], orcOS[i])) fartherOS = false;
+      }); });
+      okOS('1 the steps: ' + stepsOS.map(function (st) { return st + ' ' + SOS.SKINS[st].join(' '); }).join(' | ') + ' (want three of four shades, each between the orc ramp ' + orcOS.join(' ') + ' and the skin ramp, each step further from the orc green)', stepsOS.join() === '1,2,3' && stepsOS.every(function (st) { return SOS.SKINS[st].length === orcOS.length; }) && betweenOS && fartherOS);
+      var clashOS = []; stepsOS.forEach(function (st) { SOS.SKINS[st].forEach(function (c) { if (allOS.indexOf(c) >= 0) clashOS.push(c); }); });
+      okOS('2 no step shade is a palette colour: clashes ' + JSON.stringify(clashOS), !clashOS.length);
+      var badOS = Object.keys(SOS.SKIN).filter(function (n) { return !D.SHEETS[n] || !SOS.SKINS[SOS.SKIN[n]]; });
+      okOS('3 every sheet S.SKIN names is a sheet at a real step: ' + Object.keys(SOS.SKIN).length + ' named, missing or stepless ' + JSON.stringify(badOS), !badOS.length);
+      var stOS = function (n) { return D.SHEETS[n] ? SOS.skinStep(D.SHEETS[n].image) : -1; };
+      okOS('4 the family: Papa ' + stOS('pt_papa') + ' and ' + stOS('papa_p1') + ' (a full orc: none), Lymen ' + stOS('pt_lymen') + ' and ' + stOS('lymen_p2') + ', Hask ' + stOS('pt_hask') + ' and ' + stOS('hask_p2') + ' (a foe: 1), Warda ' + stOS('pt_warda') + ' and ' + stOS('warda_p1') + ' (a woman: 2 or 3), a human ' + stOS('folkman_p1'),
+        stOS('pt_papa') === 0 && stOS('papa_p1') === 0 && stOS('pt_lymen') === 1 && stOS('lymen_p2') === 1 && stOS('pt_hask') === 1 && stOS('hask_p2') === 1 && stOS('pt_warda') >= 2 && stOS('pt_warda') === stOS('warda_p1') && stOS('folkman_p1') === 0);
+      var jsonOS = D.SHEETS.pt_papa.skin; D.SHEETS.pt_papa.skin = 2; var j2OS = stOS('pt_papa'); if (jsonOS == null) delete D.SHEETS.pt_papa.skin; else D.SHEETS.pt_papa.skin = jsonOS;
+      okOS('5 a sheet\'s own `skin` (its json) is read: Papa given 2 reads ' + j2OS + ', and ' + stOS('pt_papa') + ' with it taken back', j2OS === 2 && stOS('pt_papa') === 0);
+    } catch (eOS) { repOS.errors.push(String(eOS && eOS.stack || eOS).slice(0, 900)); }
+    var preOS = document.createElement('pre'); preOS.id = 'out'; preOS.textContent = 'BENCH16 ' + JSON.stringify(repOS);
+    document.body.appendChild(preOS);
+    return;
+  }
   // WHERE THE M MENU'S EXIT GOES (mode=mexit1202; the fixes seat of 12-02, the menus lane, his 11-27 "a check on where the m-menu exit goes from various invocations"): the menu
   // opened at each place, its EXIT list read and each way out run with the page's leaving caught (UI.go): 1 a fight door of its own; 2 the same fight called by the Pocket DM;
   // 3 a test floor's door, no save; 4 a floor of the second game's house; 5 THE WORLD's menu. The table is the checks' own words. 6 (12-02, the second turn, his "2 - yes"):

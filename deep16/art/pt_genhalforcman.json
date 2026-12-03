@@ -1,0 +1,200 @@
+{
+ "image": "art/pt_genhalforcman.png",
+ "fw": 168,
+ "fh": 155,
+ "ax": 89,
+ "ay": 152,
+ "top": 152,
+ "portrait": true,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 6,
+   "fps": 3,
+   "ledge": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "drinker": {
+   "y": 155,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "merry"
+  },
+  "gambler": {
+   "y": 310,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "watchful"
+  },
+  "barkeep": {
+   "y": 465,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "welcoming"
+  },
+  "hired": {
+   "y": 620,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "wary"
+  },
+  "shaft": {
+   "y": 775,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "tired"
+  },
+  "scraper": {
+   "y": 930,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "grimacing"
+  },
+  "crewboss": {
+   "y": 1085,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "authoritative"
+  },
+  "drivespear": {
+   "y": 1240,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "alert"
+  },
+  "crawler": {
+   "y": 1395,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "reserved"
+  },
+  "guard": {
+   "y": 1550,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "stern"
+  },
+  "clerk": {
+   "y": 1705,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "intent"
+  },
+  "agent": {
+   "y": 1860,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "shrewd"
+  },
+  "lightcrew": {
+   "y": 2015,
+   "fw": 168,
+   "fh": 155,
+   "ax": 89,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "steady"
+  }
+ },
+ "art": "HALF-ORC-MAN",
+ "door": "the unnamed half-orc (no counter id yet)",
+ "source": "deep16/_src/halforc-townsfolk/handoff/ORIGINALS (the art desk's HALF-ORC-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+}

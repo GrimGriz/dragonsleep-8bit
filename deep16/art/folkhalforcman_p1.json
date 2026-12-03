@@ -1,0 +1,34 @@
+{
+ "image": "art/folkhalforcman_p1.png",
+ "fw": 72,
+ "fh": 64,
+ "ax": 36,
+ "ay": 60,
+ "top": 54,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 60,
+   "frames": 4,
+   "fps": 5
+  },
+  "walk": {
+   "y": 512,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 60,
+   "frames": 8,
+   "fps": 12
+  }
+ },
+ "name": "Half-orc man",
+ "hold": [
+  "walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+  "the E view is slightly forward of full profile through the upper body (the art desk's own note)"
+ ],
+ "source": "drawn by the art desk (the half-orc townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-orc man, his own clothes (the brown laced shirt, the trousers and boots)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock, laid on no map"
+}
