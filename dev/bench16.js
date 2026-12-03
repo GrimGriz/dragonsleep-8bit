@@ -39007,6 +39007,46 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // one; a sheet drawn that nobody asked for is fetched then and drawn when it lands; a failed one holds no frame; the camp asks for its
   // four. Here, and only here, the sheets are fetched for real (D.spr.offline off), from deep16/art/ (this page is in dev/); each step
   // runs as its fetches land, and the page's load waits on them, so the result is in the DOM before it is read
+  // THE SNOOT WAGON'S THREE FROM HIS RECORD, 12-02 (mode=wagonleads1202; the grid seat grid-1202, on the lanes desk's leads from his record of 11-29 21:08:18Z and 21:09:23Z,
+  // deep16/?fight=snootwagon watched): 1 a caster dropped between rays (the Patrol Lady's Hellish Rebuke at the first) looses no more -- js/magic.js; 2 a foe that walks out, acts and
+  // walks back has every stop on its record line -- js/record.js foeWalked; 3 a Spiritual Weapon's swing says the caster's own square, and the weapon's -- js/battle.js atkTail
+  if (get('mode', '') === 'wagonleads1202') {
+    var repWl = { checks: [], errors: [] }, d0Wl = D.d;
+    function okWl(what, v) { repWl.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runWl(g) { var v, k = 0, st; while (g && k++ < 8000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function mkWl(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function clsWl(Bx, c) { return Bx.units.filter(function (w) { return w.side === 'party' && w.cls === c; })[0]; }
+    function foeWl(Bx) { return Bx.units.filter(function (w) { return w.side === 'foe'; })[0]; }
+    function logWl(Bx, n) { return (Bx.log || []).slice(n).join(' | '); }
+    try {
+      // 1. THE RAYS: a wizard's Scorching Ray at a goblin, every d20 18; after the first ray he is put at 0 (the Rebuke's place) -- the second and third are not loosed
+      var B1 = mkWl('?npc=goblin&vs=wizard:5,fighter:5&lvl=5'), wz1 = clsWl(B1, 'wizard'), g1 = foeWl(B1); g1.maxhp = g1.hp = 200;
+      wz1.x = 2; wz1.y = 2; g1.x = 7; g1.y = 2; D.grid.setup(B1.map, B1.units); B1.cache = null; if ((wz1.known || []).indexOf('scorchingray') < 0) wz1.known.push('scorchingray'); wz1.slots = [4, 3, 3, 0, 0, 0, 0, 0, 0];
+      var atk1 = B1.attack, n1 = 0; B1.attack = function* (a) { var r = yield* atk1.apply(this, arguments); if (a === wz1 && ++n1 === 1) { wz1.hp = 0; wz1.ko = true; } return r; };
+      D.d = function (n) { return n === 20 ? 18 : d0Wl(n); }; D.rules.startTurn(wz1); B1.active = wz1; var L1 = (B1.log || []).length;
+      try { runWl(D.magic.cast(B1, wz1, 'scorchingray', 2, { units: [g1, g1, g1] })); } finally { D.d = d0Wl; B1.attack = atk1; }
+      var rays1 = (logWl(B1, L1).match(/> Goblin  Scorching Ray/g) || []).length;
+      okWl('1 the rays: the wizard at 0 after the first -- rays loosed ' + rays1 + ', the card "' + (logWl(B1, L1).match(/is down: [^|]*/) || [''])[0] + '"', rays1 === 1 && /is down: the other 2 rays go unloosed/.test(logWl(B1, L1)));
+      // 2. A FOE'S WALK OUT AND BACK: the goblin from 6,4 to 9,4, then back to 6,5 in one turn -- its record line has every stop and the feet walked
+      var B2 = mkWl('?npc=goblin&vs=fighter:5&lvl=5'), g2 = foeWl(B2), f2 = clsWl(B2, 'fighter'); f2.x = 1; f2.y = 1; g2.x = 6; g2.y = 4; D.grid.setup(B2.map, B2.units); B2.cache = null;
+      D.rec.start(B2, { fight: 'bench', name: 'the walk', level: 5 }); D.rules.startTurn(g2); var from2 = D.rec.foeFrom(B2, g2);
+      runWl(B2.moveAlong(g2, [[7, 4], [8, 4], [9, 4]], {})); runWl(B2.moveAlong(g2, [[8, 5], [7, 5], [6, 5]], {}));
+      D.rec.foeWalked(B2, g2, from2);
+      var line2 = [].concat(B2.rec.opening || [], (B2.rec.last && B2.rec.last.then) || []).filter(function (l) { return /'s turn: /.test(l); }).pop() || '';
+      okWl('2 the walk out and back: "' + line2 + '"', /: 6,4 to 9,4 to 6,5 \(30 ft\)\.$/.test(line2));
+      // 3. THE SPIRITUAL WEAPON'S SWING: a cleric at 2,2 sends it at a goblin at 8,2 -- the swing's line names the cleric at 2,2 and the weapon beside the goblin
+      var B3 = mkWl('?npc=mender&vs=fighter:5&lvl=5'), c3 = foeWl(B3), g3 = clsWl(B3, 'fighter'); g3.maxhp = g3.hp = 200; // (a foe's blow is the one whose line has the squares: the Mender's)
+      c3.x = 2; c3.y = 2; g3.x = 8; g3.y = 2; D.grid.setup(B3.map, B3.units); B3.cache = null; if ((c3.known || []).indexOf('spiritualweapon') < 0) c3.known.push('spiritualweapon'); c3.slots = [4, 3, 3, 0, 0, 0, 0, 0, 0];
+      D.d = function (n) { return n === 20 ? 18 : d0Wl(n); }; D.rules.startTurn(c3); B3.active = c3; var L3 = (B3.log || []).length;
+      try { runWl(D.magic.cast(B3, c3, 'spiritualweapon', 2, g3)); } finally { D.d = d0Wl; }
+      var sw3 = (logWl(B3, L3).match(/Mender > [^|]*Spiritual Weapon[^|]*/) || [''])[0];
+      okWl('3 the weapon\'s swing: "' + sw3 + '"', /\(Mender at 2,2, its weapon at 7,2; [^;]* at 8,2/.test(sw3));
+    } catch (eWl) { repWl.errors.push(String(eWl && eWl.stack || eWl).slice(0, 900)); }
+    D.d = d0Wl;
+    var preWl = document.createElement('pre'); preWl.id = 'out'; preWl.textContent = 'BENCH16 ' + JSON.stringify(repWl);
+    document.body.appendChild(preWl);
+    return;
+  }
   // THE DENS' AUTO END, 12-02 (mode=autoend1202; the play records lane's "Two grid turns ended with move left", his record of 11-01 2017, fight 0, round 2): the dens' field on
   // the grid with three giant bats, the four stood where the record stood them at each of their turns and its commands played; at Vivian's turn after her swing and Aurdin's after his
   // Simples, AUTO END's test (js/ui.js spent) must find a square to step to or a command to take

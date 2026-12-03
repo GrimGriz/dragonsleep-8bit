@@ -3735,7 +3735,7 @@
   // the readers find a blow by "X > Y"); the card on the screen keeps its short head (Battle.card's logTail)
   Battle.SIZE_WORD = { 2: 'Large', 3: 'Huge', 4: 'Gargantuan' };
   Battle.atkTail = function (att, tgt, atk, melee) {
-    var sq = function (u) { var s = u.size || 1; return window.DS.stripCodes(String(nameOf(u))) + ' at ' + u.x + ',' + u.y + (s > 1 ? ', ' + Battle.SIZE_WORD[Math.min(4, s)] : ''); };
+    var sq = function (u) { var s = u.size || 1, d = u === att && u.drawAt; return window.DS.stripCodes(String(nameOf(u))) + ' at ' + (d ? d.x + ',' + d.y : u.x + ',' + u.y) + (s > 1 ? ', ' + Battle.SIZE_WORD[Math.min(4, s)] : '') + (d ? ', its weapon at ' + u.x + ',' + u.y : ''); }; // (drawAt: a caster whose floating weapon swings -- Spiritual Weapon, js/grimoire.js -- stood beside the target for the blow; its own square is drawAt. 12-02, the grid seat: "Mender at 10,12" was the weapon's)
     var reach = melee ? (atk.reach || (atk === att.weapon ? G.armOf(att) : G.reachOf(att, null))) : 0, rg = !melee && atk.range ? [].concat(atk.range).join('/') + ' ft' : '';
     var ft = '?'; try { ft = G.dist(att, tgt); } catch (e) { /* (a thing with no square of its own) */ }
     return '  (' + sq(att) + '; ' + sq(tgt) + '; ' + (melee ? 'reach ' + reach + ' ft, ' : rg ? 'range ' + rg + ', ' : '') + ft + ' ft off)';
