@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `c9a9d505` · the story build · Half-orc skin as a range the game lays at the fetch (Papa orc green; Lymen, Hask, Skarn step 1; Harrow 2; Warda re-cut off her brown, 3), and the generic half-orc man and woman cut to stock; by the lanes desk and its cutter · *"full orcs at orc green, male half orc steps 1-2, female half-orc steps 2-3"*
+- 2026-12-02 · ruled · the story build · A foe half-orc defaults to step 1, the cutter picks the rest off the art, and only a full orc wears the orc green unless the cutter asks an exemption · *"default foe half-orcs to 1, otherwise let the cutter pick by what it gets from the art dept as per #1"*, *"full orc only, cutter can request exemption"*
 - 2026-12-02 · `d49c42f8` · shipped · main to live, 50 commits from `d13a1f2f`: the day's five seats (the first game's mouse, the fixes, the maps, the gate's health, the Pocket DM's rework A B D E F, the cutter's stock); the full gate GREEN (467 checks) on `55d7bbf8` · *"continue with push to live and then close"*
 - 2026-12-02 · ruled · the grid's rules · The human's and half-elf's extra language stays off the heroes' sheets · *"that's for players, changing it changes plenty - leave it until another issue brings up languages"*
 - 2026-12-02 · ruled · the maps · The road's bank, hedgerow and drystone wall kept as the seat chose them, and the dwarven hallway behind Holding the Stair waits for the caves art · *"Leans for now, I'll see re: #1 when I finally look at the eye rows or do another playthrough"*
