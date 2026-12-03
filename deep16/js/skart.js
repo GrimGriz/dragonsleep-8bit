@@ -169,7 +169,7 @@
   };
   ['x', 'y', 'turn_xp_yp', 'turn_xn_yn', 'turn_xp_yn', 'turn_xn_yp', 'raw'].forEach(function (k) { use('solskaft_cart', [1, 2, 3, 4].map(function (v) { return 'floor_' + k + '_' + v; })); });
   CA.HANG = { R: { '12,20': 'armory_rack_y', '12,21': 'armory_rack_y', '12,22': 'armory_rack_y', '12,23': 'armory_rack_y', '12,24': 'armory_rack_y', '30,22': 'trade_hall_boarded_y', '30,25': 'ledger_lamp_rack_y' },
-    L: { '11,18': 'mint_sealed_x', '12,18': 'treasury_open_x' } };
+    L: { '11,18': 'mint_sealed_x' } }; // (the treasury's open door, treasury_open_x, hung at 12,18 till 12-03: the treasury a strongroom off the throne room now, js/solskaft.js SK.TREASURY)
   use('solskaft_cart', ['armory_rack_y', 'trade_hall_boarded_y', 'ledger_lamp_rack_y', 'mint_sealed_x', 'treasury_open_x', 'drum_straight_x', 'drum_straight_y', 'cut_rock_plain_x', 'cut_rock_plain_y']);
   CA.wall = function (s, side) {
     var r = R(s.y), h = CA.HANG[side][s.x + ',' + r]; if (h) return h;
@@ -178,7 +178,7 @@
   };
   CA.PIC = { anvil: ['anvil'], furnace: ['cold_furnace'], cupel: ['cupel_hearth'], trap: ['hoist_trap_overhead', { first: true }] };
   use('solskaft_cart', ['anvil', 'cold_furnace', 'cupel_hearth', 'hoist_trap_overhead', 'dead_lift_well', 'dead_lift_rear', 'dead_lift_near', 'forge_fire_01', 'forge_fire_02', 'forge_fire_03',
-    'forge_fire_04', 'forge_fire_05', 'forge_fire_06', 'hand_cart_x_loaded', 'crate_tall', 'crate_low', 'barrel', 'highway_gate_x_down', 'shroom_bed_1', 'shroom_bed_2', 'shroom_bed_3']);
+    'forge_fire_04', 'forge_fire_05', 'forge_fire_06', 'hand_cart_x_loaded', 'crate_tall', 'crate_low', 'barrel', SK.GATEOPEN ? 'highway_gate_x_raised' : 'highway_gate_x_down', 'shroom_bed_1', 'shroom_bed_2', 'shroom_bed_3']);
   var LIFT = null;
   CA.pic = function (nm, args) {
     if (nm === 'rack' || nm === 'carve' || nm === 'chevron' || nm === 'face') return A.blank();      // (the lamp rack, the drum's carving and the mint's and treasury's doors are modules on the walls; the floor's ruts)
@@ -196,7 +196,7 @@
     noFire(m, [[17, SK.Y(25)], [18, SK.Y(25)]]);
     animAt(m, sq(17, 25), ['forge_fire_01', 'forge_fire_02', 'forge_fire_03', 'forge_fire_04', 'forge_fire_05', 'forge_fire_06'], 8, { d: 1.5 });  // (the forge, its fire in its mouth)
     lay(sq(2, 5), 'hand_cart_x_loaded', { first: true }, 1.5); lay(sq(4, 5), 'crate_tall', { first: true }); lay(sq(7, 7), 'crate_low', { first: true }); lay(sq(8, 7), 'barrel', { first: true });
-    lay(sq(31, 26), 'highway_gate_x_down', { first: true }, -0.4);                                                                              // (the gate, down and barred, across the lane)
+    lay(sq(31, 26), SK.GATEOPEN ? 'highway_gate_x_raised' : 'highway_gate_x_down', { first: true }, -0.4);                                      // (the gate across the lane: down and barred, or raised since 12-03, SK.GATEOPEN)
     for (var y = 0; y < SK.H; y++) for (var x = 0; x < SK.W; x++) if ((SK.CROWS[y] || '').charAt(x) === 'n') (function (s, k) { if (s) m.props.push({ skArt: true, kind: 'decal', sq: s, depth: s.x + s.y, gz: s.gz, layer: -1, make: function () { return A.cell('shroom_bed_' + k, { first: true }) || A.blank(); } }); })(m.at(x, y), 1 + ((x + y) % 3));
   };
 
@@ -260,7 +260,7 @@
   A.whole = function (m) { if (!SK.WHOLE) return; m.sq.forEach(function (q) { if (q.open) return; if (A.eastWall(m, q)) { q.rock = 'near'; delete q.skWhole; q.skEast = true; } else if (q.rock === 'near' && R(q.y) > 0) q.rock = 'far'; }); m.rockImgs = {}; };
   A.ROOMS = [ // (x0 r0 x1 r1: each walled room's floor, its name -- PASS TWO, 11-12: the hallway and the rooms off it, js/solskaft.js SK.ROOMSAT)
     SK.ROOMSAT.templeW.concat('Rekknar\'s temple'), SK.ROOMSAT.templeE.concat('the Dormant\'s temple'), [1, 4, 8, 6, 'the tollhouse'], [29, 4, 34, 6, 'the stable'], SK.ROOMSAT.assay.concat('the assay house'),
-    SK.ROOMSAT.guard.concat('the guardroom'), SK.ROOMSAT.ledger.concat('Ingrith\'s ledger-room'), SK.ROOMSAT.petition.concat('the petitioners\' room'), SK.ROOMSAT.hall.concat('the hallway'), SK.ROOMSAT.throne.concat('the throne room')];
+    SK.ROOMSAT.guard.concat('the guardroom'), SK.ROOMSAT.ledger.concat('Ingrith\'s ledger-room'), SK.ROOMSAT.petition.concat('the petitioners\' room'), SK.ROOMSAT.hall.concat('the hallway'), SK.ROOMSAT.throne.concat('the throne room'), SK.ROOMSAT.treasury.concat('the treasury')]; // (the treasury off the throne room, 12-03)
   A.roomAt = function (x, y) { var r = R(y); for (var i = 0; i < A.ROOMS.length; i++) { var b = A.ROOMS[i]; if (x >= b[0] && x <= b[2] && r >= b[1] && r <= b[3]) return b; } return null; };
   // a room's walls toward the eye: the row under its south edge and the column past its east edge, corners and all
   A.roomFront = function (m, b) { var out = [], add = function (x, r) { var q = m.at(x, SK.Y(r)); if (q && !q.open) out.push(q); };
