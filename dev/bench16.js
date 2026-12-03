@@ -7446,6 +7446,60 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preQ);
     return;
   }
+  // SÓLSKAFT, A BATTLESTATION: HIS PICKS OF 12-03 (mode=solskaft1203; the Sólskaft seat solskaft-1203, on his "4 - Solskaft should be a fully functional battlestation before we
+  // send them down the road" and his answers to its survey): (1) the east walls see-through by default -- "I think we'd do better with most of the east walls usually transparent,
+  // save maybe the back wall of the stables" (11-20), his "lean" -- the court's, the stable's and the hallway's east walls stubs, the stable's back wall and the halls' south walls
+  // whole (RED: js/skart.js A.EASTSEE off, every wall whole); (2) Ketil on his own face, pt_ketil, his plain line attentive, his blasphemy line stern only with the flag (RED: his
+  // card the first game's, and his `blasphemy>=1` read as always true); (3) Ásdís's room saves, a load standing the party where it saved (RED: save false); (4) the garrison
+  // stores sell the useful things -- "If the dwarves have someone manning a store anyway, might as well sell useful stuff" (RED: the spec's seven); (5) the highway gate says
+  // COMING SOON -- "pop up a 'coming soon' if players try use it now" (RED: shut and nothing more)
+  if (get('mode', '') === 'solskaft1203') {
+    var repS3 = { checks: [], errors: [] }, memS3 = {}, stGS3 = D.store.get, stSS3 = D.store.set, muS3 = D.music, CS3 = D.counter, RS3 = D.roam, SKs3 = D.solskaft, HS3 = D.house;
+    function okS3(what, v) { repS3.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveS3(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function topS3() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveS3(s.co, null, 2); return s; }
+    function floorS3(q) { var B = RS3.make(q + '&watch'); D.scenes.length = 0; D.push(B); return topS3(); }
+    // E from the square `from` facing `at`: the screen it opens, or the cards it says
+    function useS3(B, from, at) {
+      var t = B.roam.token; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [at[0] - from[0], at[1] - from[1]]; B.roam.path = null; D.grid.setup(B.map, B.units);
+      B.cards = []; B.roam.keys.push('use'); driveS3(B.co, function () { return (B.cards || []).length > 0 || D.top() !== B; }, 400);
+      return { sc: D.top() !== B ? D.top() : null, cards: window.DS.stripCodes(((B.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')) };
+    }
+    D.store.get = function (k) { return memS3[k]; }; D.store.set = function (k, v) { memS3[k] = v; }; D.music = function () {};
+    try {
+      var Y = function (r) { return SKs3.H - 1 - r; }, A3 = SKs3.art;
+      // 1. THE EAST WALLS: stubs by default (near, skEast), the rest whole (far)
+      var wallsS3 = function () { var B = floorS3('?roam=solskaft&hour=12&lvl=3'), m = B.map, at = function (x, r) { var q = m.at(x, Y(r)); return q ? (q.open ? 'open' : q.rock + (q.skEast ? '+east' : '')) : '-'; };
+        return { n: m.sq.filter(function (q) { return q.skEast; }).length, court: at(25, 10), stableE: at(35, 5), hallE: at(22, 18), tollE: at(9, 5), stableBack: at(31, 7), templeS: at(10, 14), throneE: at(28, 28) }; };
+      var w1 = wallsS3(); A3.EASTSEE = false; var w0 = wallsS3(); A3.EASTSEE = true;
+      okS3('the east walls see-through: ' + w1.n + ' stubs by default -- the court\'s ' + w1.court + ', the stable\'s ' + w1.stableE + ', the hallway\'s ' + w1.hallE + ', the tollhouse\'s ' + w1.tollE + ', the throne room\'s ' + w1.throneE + '; whole: the stable\'s back wall ' + w1.stableBack + ', Rekknar\'s hall\'s south wall ' + w1.templeS + ' (RED: A.EASTSEE off, ' + w0.n + ' stubs, the court\'s ' + w0.court + ')',
+        w1.n > 20 && w1.court === 'near+east' && w1.stableE === 'near+east' && w1.hallE === 'near+east' && w1.tollE === 'near+east' && w1.throneE === 'near+east' && w1.stableBack === 'far' && w1.templeS === 'far' && w0.n === 0 && w0.court === 'far');
+      // 2. KETIL ON HIS FACE: E on him at the vault doors opens the counter's screen on pt_ketil, his plain line attentive; with the flag his blasphemy line stern
+      var ketS3 = function (bl) { var B = floorS3('?roam=solskaft&hour=10&lvl=3'), u = B.units.filter(function (x) { return x.npc === 'ketil'; })[0]; if (!u) return { none: true }; if (bl) B.roam.flags.blasphemy = 1;
+        var r = useS3(B, [u.x, u.y - 1], [u.x, u.y]), sc = r.sc, w = sc && sc.wait || {}; var o = { counter: !!sc && sc instanceof CS3.Counter, sheet: sc && sc.sheet, face: w.face, said: [].concat(w.say || w.ask || []).join(' '), cards: r.cards }; if (sc && sc.close) sc.close(); return o; };
+      var k0 = ketS3(false), k1 = ketS3(true), N8 = window.DS.DATA.npcs.ketil.talk, plain = N8.filter(function (e) { return !e['if']; })[0].say[0], blas = N8.filter(function (e) { return e['if']; })[0].say[0];
+      okS3('Ketil at the vault doors: ' + (k0.counter ? 'the counter on ' + k0.sheet + ', ' + k0.face + ': "' + k0.said.slice(0, 60) + '"' : 'NO COUNTER, cards "' + k0.cards.slice(0, 80) + '"') + '; with blasphemy: ' + (k1.counter ? k1.face + ': "' + k1.said.slice(0, 60) + '"' : 'NO COUNTER'),
+        k0.counter && k0.sheet === 'pt_ketil' && k0.face === 'attentive' && k0.said.indexOf(plain) >= 0 && k0.said.indexOf(blas) < 0 && k1.counter && k1.face === 'stern' && k1.said.indexOf(blas) >= 0);
+      // 3. ÁSDÍS'S ROOM SAVES: the floor saves, a save names her room, a load stands the party where it saved
+      D.scenes.length = 0; SKs3.play({ key: 'solskaft_asdis', at: [4, 2], hour: 18 }); var Ba = topS3(), canA = RS3.canSave(Ba), recA = HS3.atOf(Ba), defSave = RS3.def.save;
+      D.scenes.length = 0; HS3.toTown(recA.town, recA.gate, recA.sq, recA.dir); var Bl = topS3(), tl = Bl && Bl.roam && Bl.roam.token, lkey = RS3.def.key; HS3.playing = false; HS3.cur = null;
+      okS3('Ásdís\'s room saves: the floor ' + defSave + ', can save ' + canA + ', saved as ' + recA.town + ' at ' + recA.sq + ', loaded ' + lkey + ' at ' + (tl ? tl.x + ',' + tl.y : '-'),
+        defSave === true && canA && recA.town === 'solskaft_asdis' && lkey === 'solskaft_asdis' && !!tl && tl.x === recA.sq[0] && tl.y === recA.sq[1]);
+      // 4. THE GARRISON STORES: the useful things on his shelf, each at its own price -- E on the quartermaster, THE SHELVES
+      var QM = window.DS.DATA.shops.qm, IT = window.DS.DATA.items, want3 = ['rope', 'oil', 'torch', 'lantern', 'antitoxin', 'kit', 'potion', 'greaterpotion', 'tent', 'arrows', 'bolts'];
+      var Bq = floorS3('?roam=solskaft&hour=10&lvl=3'), uq = Bq.units.filter(function (x) { return x.npc === 'quartermaster'; })[0], rq = uq ? useS3(Bq, [uq.x + 1, uq.y], [uq.x, uq.y]) : {}, scq = rq.sc, rowsQ = [];
+      if (scq && scq.buttons) { var bq = scq.buttons().filter(function (b) { return b.go === 'opt' && b.label === 'THE SHELVES'; })[0]; if (bq) scq.press(bq); rowsQ = scq.shop ? scq.rows().map(function (r) { return r.label + ' ' + r.right; }) : []; scq.close(); }
+      okS3('the garrison stores: ' + QM.items.join(', ') + '; on THE SHELVES -- ' + rowsQ.join('; '),
+        want3.every(function (id) { return QM.items.indexOf(id) >= 0 && IT[id] && IT[id].price > 0; }) && QM.buys === false && ['Arrows 1 sp', 'Crossbow Bolts 1 sp', 'Hooded Lantern 50 sp', 'Greater Potion 1500 sp'].every(function (s) { return rowsQ.indexOf(s) >= 0; }));
+      // 5. THE GATE, COMING SOON: E on the highway gate from the lane says it is shut and that the road is coming soon; nothing opens
+      var Bg = floorS3('?roam=solskaft_cart&hour=10&lvl=3'), rg = useS3(Bg, [32, Y(25)], [32, Y(26)]);
+      okS3('the highway gate: "' + rg.cards + '"' + (rg.sc ? ', a screen ' + (rg.sc.id || rg.sc.kind) : '') + ', still on ' + RS3.def.key, /shut/.test(rg.cards) && /COMING SOON/.test(rg.cards) && !rg.sc && RS3.def.key === 'solskaft_cart');
+    } catch (eS3) { repS3.errors.push(String(eS3 && eS3.stack || eS3).slice(0, 900)); }
+    D.store.get = stGS3; D.store.set = stSS3; D.music = muS3;
+    var preS3 = document.createElement('pre'); preS3.id = 'out'; preS3.textContent = 'BENCH16 ' + JSON.stringify(repS3);
+    document.body.appendChild(preS3);
+    return;
+  }
   // THE COPPERBOTTOM AT THE FORGE, A VENDOR, 11-18 (mode=smith1118; the forge-smith seat, on Griz's "It's not the shop-smith it's the garrison smith", then "one to make the
   // copperbottom at the forge the vendor"): E on the smith at the forge on the cart level opens his counter on the generic dwarf in the smith's costume, his word and THE
   // SHELVES; the first game's stock (content/shops.json copperbottom), each item in the second game's items at its SRD price; a buy and a sell at half; the trade store by
@@ -9893,7 +9947,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var side = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(function (o) { return [u.x + o[0], u.y + o[1]]; }).filter(function (q) { return D.grid.canStand(Bp.roam.token, q[0], q[1]) && !Bp.units.some(function (v) { return v !== Bp.roam.token && v.x === q[0] && v.y === q[1]; }); })[0];
         if (!side) { bad.push(p.id + ' unreachable'); return; }
         var w = useSk(Bp, side, [u.x, u.y]); if (p.id === 'pyro') pyFaceSk = (/\[(pt_[a-z_]+):/.exec(w) || [])[1] || ''; /* (Pyro's word on his counter screen since 11-12, the inn seat: his sheet read from useSk's line) */
-        var want = p.id === 'pyro' ? window.DS.DATA.text['deep.pyro1'].t : p.id === 'quartermaster' ? window.DS.DATA.shops.qm.greeting : ((N8[p.id].talk || [])[0] || {}).say;
+        var want = p.id === 'pyro' ? window.DS.DATA.text['deep.pyro1'].t : p.id === 'quartermaster' ? window.DS.DATA.shops.qm.greeting : (((N8[p.id].talk || []).filter(function (e) { return !e['if']; })[0]) || {}).say; // (the line with no condition: Ketil's blasphemy line is his only when the party carried the dead's gear in -- 12-03, its `blasphemy>=1` had read as always true on the grid, js/town.js T.cond)
         want = [].concat(want || [])[0] || '';
         if (w.indexOf(want.slice(0, 40)) < 0 || w.indexOf(N8[p.id].name) < 0) bad.push(p.id + ': "' + w.slice(0, 90) + '"'); else words.push(p.id + (u.sheet ? '(' + u.sheet + ')' : '(' + u.kind + ')'));
       });
@@ -10057,12 +10111,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 24. THE TEMPLES CLOSED (RULED 11-11 night, Griz: "go ahead and build your leans 1-3 (assay and garrison) and temples as suggested", on his "temples as open air was sort of complaint"): each a hall of 25 squares with one door on the court, four pillars, the god's piece at its back, a lamp, the stair behind a door in its back wall; its walls stand whole, none cut to a stub (RED: the draw's own cut, SK.WHOLE off)
       var hall = function (x0, x1) { var n = 0; for (var r = 15; r <= 17; r++) for (var x = x0; x <= x1; x++) if ('=pLD'.indexOf(rowsAt(r).charAt(x)) >= 0 || rowsAt(r).charAt(x) === 'p') n++; return n; }; // (PASS TWO, 11-12: the halls off the hallway, 7 by 3)
       var courtDoors = function (x) { var n = 0; for (var r = 14; r <= 18; r++) if (rowsAt(r).charAt(x) === 'D') n++; return n; }; // (their doors on the hallway now)
-      var nearIn = function (Bq) { var n = 0; SKk.TEMPLEWALLS.forEach(function (b) { for (var x = b[0]; x <= b[2]; x++) for (var r = b[1]; r <= b[3]; r++) { var q = Bq.map.at(x, Y(r)); if (q && !q.open && q.rock === 'near') n++; } }); return n; };
-      var Bt1 = testSk('?roam=solskaft&hour=12'), nearOn = nearIn(Bt1); SKk.WHOLE = false; var Bt2 = testSk('?roam=solskaft&hour=12'), nearOff = nearIn(Bt2); SKk.WHOLE = true;
+      var eastIn = 0, nearIn = function (Bq) { var n = 0; eastIn = 0; SKk.TEMPLEWALLS.forEach(function (b) { for (var x = b[0]; x <= b[2]; x++) for (var r = b[1]; r <= b[3]; r++) { var q = Bq.map.at(x, Y(r)); if (q && !q.open && q.rock === 'near') { if (q.skEast) eastIn++; else n++; } } }); return n; }; // (since 12-03 the east walls stand as stubs by his "most of the east walls usually transparent" -- js/skart.js A.eastWall, mode=solskaft1203: counted apart, every other wall still whole)
+      var Bt1 = testSk('?roam=solskaft&hour=12'), nearOn = nearIn(Bt1), eastOn = eastIn; SKk.WHOLE = false; var Bt2 = testSk('?roam=solskaft&hour=12'), nearOff = nearIn(Bt2); SKk.WHOLE = true;
       var Bt3 = testSk('?roam=solskaft&hour=12'); atSk(Bt3, 17, Y(16)); var inW = RSk.walkRoute(Bt3.roam.token, [11, Y(16)]), inE; atSk(Bt3, 20, Y(16)); inE = RSk.walkRoute(Bt3.roam.token, [26, Y(16)]);
       var lit = (d.ownLights || []).filter(function (l) { return l.id === 'skRekknar' || l.id === 'skDormant'; }).length, backW = rowsAt(15).charAt(7) === 'D' && rowsAt(14).charAt(7) === 'X', backE = rowsAt(15).charAt(30) === 'D' && rowsAt(14).charAt(30) === 'X';
-      okSk('the temples closed: halls of ' + hall(8, 14) + ' and ' + hall(23, 29) + ' squares, one door each on the hallway (' + courtDoors(15) + ', ' + courtDoors(22) + '), four pillars each (' + SKk.PILLARS.length + '), Rekknar\'s stone at the west hall\'s back (' + (rowsAt(16).charAt(8) === 'L') + '), lamps (' + lit + '), the stair behind a door in each back wall (' + backW + ', ' + backE + '), walked into from the hallway (' + !!inW + ', ' + !!inE + '); walls cut to stubs: ' + nearOn + ' (RED: the draw\'s own cut, ' + nearOff + ')',
-        hall(8, 14) === 21 && hall(23, 29) === 21 && courtDoors(15) === 1 && courtDoors(22) === 1 && SKk.PILLARS.length === 8 && rowsAt(16).charAt(8) === 'L' && lit === 2 && backW && backE && !!inW && !!inE && nearOn === 0 && nearOff > 0);
+      okSk('the temples closed: halls of ' + hall(8, 14) + ' and ' + hall(23, 29) + ' squares, one door each on the hallway (' + courtDoors(15) + ', ' + courtDoors(22) + '), four pillars each (' + SKk.PILLARS.length + '), Rekknar\'s stone at the west hall\'s back (' + (rowsAt(16).charAt(8) === 'L') + '), lamps (' + lit + '), the stair behind a door in each back wall (' + backW + ', ' + backE + '), walked into from the hallway (' + !!inW + ', ' + !!inE + '); walls cut to stubs: ' + nearOn + ', the east walls see-through since 12-03 ' + eastOn + ' (RED: the draw\'s own cut, ' + nearOff + ')',
+        hall(8, 14) === 21 && hall(23, 29) === 21 && courtDoors(15) === 1 && courtDoors(22) === 1 && SKk.PILLARS.length === 8 && rowsAt(16).charAt(8) === 'L' && lit === 2 && backW && backE && !!inW && !!inE && nearOn === 0 && eastOn > 0 && nearOff > 0);
       // 25. THE VAULT DOORS JOINED AND SAVING ON (RULED 11-11 night, his lean 3): Silverton's vault threshold (E) in to a step inside the doors; out by the vault doors to the Gate Plaza a step south of the threshold; the street and the cart level save, and a save stands the party where it saved
       var Bs = testSk('?roam=silverton&gate=south'), vt = RSk.def.src8.triggers.filter(function (t) { return t.id === 'vault:solskaft'; })[0], inTo = null, outTo = null;
       if (vt) { var vx = vt.rect[0] + Math.floor(vt.rect[2] / 2), vy = vt.rect[1]; var wIn = useSk(Bs, [vx, vy + 1], [vx, vy]); driveSk(Bs.co, function () { return D.top() !== Bs; }, 400); var Bi = topSk(); inTo = { key: RSk.def.key, at: Bi && Bi.roam ? [Bi.roam.token.x, SKk.H - 1 - Bi.roam.token.y] : null };
@@ -10110,7 +10164,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       try { // (on a file before these fixes the pieces it reads are not there: a FAIL line, not a throw)
       D.scenes.length = 0; SKk.play({ key: 'solskaft', at: [18, 1], hour: 10 }); var B28 = topSk(); var t28 = B28.roam.token; t28.x = 18; t28.y = Y(0); B28.cards = []; driveSk(RSk.arrive(B28), null, 400); driveSk(B28.co, function () { return D.top() !== B28; }, 600); var T28 = topSk(), vo28 = SKk.vaultOut();
       var outAt28 = T28 && T28.roam ? [T28.roam.token.x, T28.roam.token.y] : null, outOk = !!outAt28 && RSk.def.key === 'silverton' && outAt28[0] === vo28[0] && outAt28[1] === vo28[1];
-      var S28 = testSk('?roam=solskaft&hour=22'), m28 = S28.map, near28 = m28.sq.filter(function (q) { return !q.open && q.rock === 'near' && SKk.H - 1 - q.y > 0; }).length;
+      var S28 = testSk('?roam=solskaft&hour=22'), m28 = S28.map, near28 = m28.sq.filter(function (q) { return !q.open && q.rock === 'near' && !q.skEast && SKk.H - 1 - q.y > 0; }).length; // (the east walls' stubs apart since 12-03, his "most of the east walls usually transparent": mode=solskaft1203)
       var lamps28 = SKk.LAMPS.filter(function (q) { var s28 = m28.at(q[0], Y(q[1])); return s28 && !s28.walk && m28.props.some(function (p) { return p.sq === s28 && p.kind === 'sk'; }); }).length;
       var shut28 = [23, 24, 25, 26, 27].filter(function (x) { return /store_shut/.test(SKk.art.FLOOR.solskaft.store({ x: x, y: Y(3) }, 'L')); }).length;
       var stairs28 = [[7, 13], [7, 14], [30, 13], [30, 14]].filter( /* (the stairs behind the halls since PASS TWO) */function (q) { return m28.props.some(function (p) { return p.skArt && p.kind === 'decal' && p.sq && p.sq.x === q[0] && p.sq.y === Y(q[1]); }); }).length;
@@ -10235,7 +10289,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // not offered inside the 24 hours of a long rest, the hour it opens at said, offered again after -- "only one long rest per 24 hour implementation not included in this sleep
       // place" (RED: offered every time)
       try {
-        var S33 = testSk('?roam=solskaft&hour=10'), m33 = S33.map, cut33 = function (x, r) { var q = m33.at(x, Y(r)); return !!(q && q.occCut); }, see33 = function (x, r) { atSk(S33, x, Y(r)); m33.occKey = null; m33.skSeeKey = null; D.roam.occlude(S33); };
+        var S33 = testSk('?roam=solskaft&hour=10'), m33 = S33.map, cut33 = function (x, r) { var q = m33.at(x, Y(r)); return !!(q && (q.occCut || q.skEast)); }, see33 = function (x, r) { atSk(S33, x, Y(r)); m33.occKey = null; m33.skSeeKey = null; D.roam.occlude(S33); };
         var store33 = []; for (var xs33 = 23; xs33 <= 27; xs33++) for (var rs33 = 3; rs33 <= 7; rs33++) store33.push([xs33, rs33]);
         var storeCut33 = function () { return store33.filter(function (q) { return cut33(q[0], q[1]); }).length; };
         see33(18, 5); var onMain33 = storeCut33(); see33(18, 10); var court33 = storeCut33(); see33(31, 2); var apron33 = storeCut33(); // (on the apron the store is behind the party: it stands)

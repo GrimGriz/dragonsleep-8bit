@@ -555,7 +555,7 @@
   // costumes"): the art desk's ART-141-DWARF, one face, each of Solskaft's unnamed in the costume of the job they stand at -- pt_dwarf (tools/portrait-sheet.py dwarf),
   // its still held the whole talk on the counter's screen, the generic man's way (js/counter.js C.GENERIC: added here, not there); their word the first game's as before
   // (C.words), the quartermaster's his standing line (SK.WORDS). Those who are not soldiers walk on the dwarf's own town figure, folkdwarf_p1 (tools/folkdwarf-town-sheet.py);
-  // the drill and the gate watch keep the garrison's (11-13: the drill and Ketil on the trooper's town figure, trooper_p1 -- Ketil on his own, ketil_p1, since 11-20; the gate watch on his spear, gatewatch_p2). Ketil is named and keeps his card. Drawn looking screen left: mirrored on the left (C.FACES_LEFT)
+  // the drill and the gate watch keep the garrison's (11-13: the drill and Ketil on the trooper's town figure, trooper_p1 -- Ketil on his own, ketil_p1, since 11-20; the gate watch on his spear, gatewatch_p2). Ketil is named, and speaks on his own face, pt_ketil, since 12-03 (below). Drawn looking screen left: mirrored on the left (C.FACES_LEFT)
   SK.DWARF = { quartermaster: 'quartermaster', yardhand: 'yardhand', shaftwatch: 'shaftwatch', smith: 'smith', smelterhand: 'smelter', gatewatch: 'gatewatch', shroomer: 'shroom',
     drill1: 'trooper', drill2: 'trooper', drill3: 'trooper', drill4: 'trooper', drillmaster: 'sergeant' };
   SK.DWARFWALK = ['quartermaster', 'yardhand', 'shaftwatch', 'smith', 'smelterhand', 'shroomer'];
@@ -567,7 +567,12 @@
   (function () {
     var C = D.counter; if (!C || !C.VENDORS) return;
     Object.keys(SK.DWARF).forEach(function (id) { if (!C.VENDORS[id]) C.VENDORS[id] = { sheet: 'pt_dwarf', look: SK.DWARF[id], wait: '' }; if (SK.JOB[id]) C.VENDORS[id].name = SK.JOB[id]; }); // (his job on the screen: SK.JOB, 11-18)
-    C.VENDORS.quartermaster.shop = 'qm'; // (his counter open, the garrison stores' shelf: 11-15, Griz on the counters' list, "leans")
+    C.VENDORS.quartermaster.shop = 'qm'; // (his counter open, the garrison stores' shelf: 11-15, Griz on the counters' list, "leans"; its shelf the useful things since 12-03, his "If the dwarves have someone manning a store anyway, might as well sell useful stuff" -- content/shops.json qm)
+    // KETIL ON HIS OWN FACE (12-03, the Sólskaft seat solskaft-1203, his "lean" on its survey's 3): Pyro's second at the vault doors speaks on pt_ketil (the art desk's ART-WANTED-87,
+    // cut 11-21: idle, attentive, halt, dry, stern, proud) -- his words the first game's (content/npcs.json ketil, C.words: the blasphemy line when the party carried the dead's gear
+    // in), the plain line attentive (he counts who goes by), the blasphemy one stern. His card had been the first game's T.say since the town figure came (11-20)
+    if (!C.VENDORS.ketil) C.VENDORS.ketil = { sheet: 'pt_ketil', script: 'ketil' };
+    if (C.SCRIPTS) C.SCRIPTS.ketil = function* (sc, B) { var st = C.state(B), bl = !!(st && st.flags && st.flags.blasphemy >= 1), w = C.words(B, 'ketil'); yield sc.say(w.length ? w : [''], bl ? 'stern' : 'attentive'); };
     C.VENDORS.smith.shop = 'copperbottom'; // (the Copperbottom at the forge, the garrison's smith, his shelves: 11-18, Griz: "It's not the shop-smith it's the garrison smith", then "one to make the copperbottom at the forge the vendor" -- the first game's shop, its stock and its buying; the store front by the ramp, storeW, stays shut)
     if (C.FACES_LEFT) C.FACES_LEFT.pt_dwarf = 1;
     var words0 = C.words; // (a dwarf with a standing line of the floor's own says it on the counter's screen, as on his card)
@@ -605,7 +610,11 @@
     o[Ln.holding] = 'the wagon'; o[Ln.trap] = 'the hoist-trap'; o[Ln.drum] = 'the drum'; o[Ln.rackArm] = 'the armory\'s racks'; o[Ln.forgeAnvil] = 'the smith\'s anvil'; })();
   SK.WORDS.smith = function () { var s = ((DS.DATA || {}).shops || {}).copperbottom || {}; return [s.greeting || 'Welcome.']; }; /* (no "(His shop and the Winnower are to come.)" (11-16, Griz: "the is to come lines is either removed or built, not reworded" -- removed, the words-and-boxes seat)) */
   SK.WORDS.gatewatch = function () { return [SK.L('deep.gateShut')]; }; // (no "(The gate and the muster are the story's, to come.)" (11-16, Griz: "the is to come lines is either removed or built, not reworded" -- removed, the words-and-boxes seat))
-  SK.cdoorSay = function (d) { return d.id === 'cGate' ? ['{y}' + d.title + '{/}', SK.CLINES.gate, '{g}Where it goes: ' + d.to + '{/}'] : d.id === 'cTrade' ? ['{y}' + d.title + '{/}', SK.CS8.trade, '{g}Where it goes: ' + d.to + '{/}'] : null; };
+  // THE GATE, COMING SOON (12-03, the Sólskaft seat solskaft-1203, his "that's probably an area with a scripted scene, gate opening and such - I'd lean build this end of the hand
+  // off and pop up a 'coming soon' if players try use it now"): E on the gate, or a click on it, says it is shut and that the road is coming soon -- his words; the scene that
+  // opens it (piece A: Pyro's sending, the bar lifted) and the road past it are the road's to build
+  SK.SOON = 'COMING SOON: the road to Deepholm.';
+  SK.cdoorSay = function (d) { return d.id === 'cGate' ? ['{y}' + d.title + '{/}', SK.CLINES.gate, '{g}Where it goes: ' + d.to + '{/}', '{y}' + SK.SOON + '{/}'] :d.id === 'cTrade' ? ['{y}' + d.title + '{/}', SK.CS8.trade, '{g}Where it goes: ' + d.to + '{/}'] : null; };
   SK.DRUM = function () { var out = []; SK.CROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === 'Q') out.push([x, y]); }); return out; };
   SK.clights = function () {
     var out = [], Y = SK.Y, lamp = function (id, x, r, b, d, c) { out.push({ id: id, kind: 'map', x: x, y: Y(r), bright: b == null ? 10 : b, dim: d || 10, color: c || 'fire', flame: true, seep: true }); };
@@ -966,7 +975,9 @@
   };
   Object.keys(SK.LODGE).forEach(function (key) {
     var Lg = SK.LODGE[key];
-    M.FLOORS[key] = { src: key, own: true, map: function () { return SK.lmap(key); }, door: null, place: 'Sólskaft', sub: Lg.name, save: false, clock: true, iso: true,
+    // (SAVE ON, 12-03, the Sólskaft seat solskaft-1203, his "lean" on its survey's 5: her room a rest point that saves, as the Halfway Inn's upstairs does (js/inn.js In.UP) --
+    // the morning after her cot asks for it, and a load stands the party where it saved: its own world door, below, as the street's and the cart level's. It had been `save: false`)
+    M.FLOORS[key] = { src: key, own: true, map: function () { return SK.lmap(key); }, door: key, place: 'Sólskaft', sub: Lg.name, save: true, clock: true, iso: true,
       rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: M.seepPhase, phaseLine: function () { return ''; }, gates: { stair: [Lg.at[0], Lg.at[1], Lg.face] } };
   });
   SK.CFOLK_ALL = function () { var o = SK.FOLK.concat(SK.CFOLK || []); Object.keys(SK.LODGE).forEach(function (k) { o = o.concat(SK.LODGE[k].folk || []); }); return o; };
@@ -991,6 +1002,7 @@
     W.DOORS.solskaft = { roam: SK.KEY, gates: { doors: [0, 1] } };
     W.DOORS.solskaft_cart = { roam: SK.CART, gates: { rampW: [0, 1] } };
     if (W.APPROACH) { W.APPROACH.solskaft = { mi: 4, z: Infinity }; W.APPROACH.solskaft_cart = { mi: 4, z: Infinity }; } // (as the Warrens' site-less door has: every door's approach the area's closest zoom, js/world.js W.closeZ -- bench world1103)
+    Object.keys(SK.LODGE).forEach(function (k) { W.DOORS[k] = { roam: k, gates: { stair: [0, 1] } }; if (W.APPROACH) W.APPROACH[k] = { mi: 4, z: Infinity }; }); // (Ásdís's room saves, 12-03: its own door, as the street's)
   }
   SK.WALK8 = '.=r,gdo'; // (the town's squares a party can stand on, as js/iso.js lays them: open and nothing standing)
   SK.vaultOut = function () { // (the plaza square nearest the threshold's south, ring by ring, that the party can stand on -- 11-12: the square a step south was a woodpile, and the town stood the party at its south gate)

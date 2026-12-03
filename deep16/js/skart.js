@@ -249,7 +249,15 @@
   // whole, a storey with its dressed top (WALLFT), and is cut to its stub only by the party's presence: standing in a room, that room's walls toward the eye (its south and east
   // walls, the camera's side) and nothing else; out on the street, as before, the faces between the eye and the party. The front wall (the facade) stays a stub, the doors in it
   A.WALLFT = 15;
-  A.whole = function (m) { if (!SK.WHOLE) return; m.sq.forEach(function (q) { if (!q.open && q.rock === 'near' && R(q.y) > 0) q.rock = 'far'; }); m.rockImgs = {}; };
+  // MOST OF THE EAST WALLS USUALLY SEE-THROUGH (12-03, the Sólskaft seat solskaft-1203, his "lean" on its survey's 2 -- his note of 11-20 from the court at noon: "I think we'd
+  // do better with most of the east walls usually transparent, save maybe the back wall of the stables"): a wall with open floor straight west of it -- the east wall of the room,
+  // hall or street it stands beside, its face the one the eye sees -- stands as its stub by default (the occluder's cut, never taken back), so the rooms read from outside them:
+  // the tollhouse, the stable from the apron, the court's east side, both halls off the hallway and the rooms behind them, the throne room. Every other wall stands whole as
+  // before (11-12, his "wall stub method instead?"), the south walls toward the eye cut only by the party's presence. The stable's back wall is the one its mangers stand
+  // against (r7, a back wall the eye looks at): it is never cut. A.EASTSEE false: the walls as they were
+  A.EASTSEE = true;
+  A.eastWall = function (m, q) { return A.EASTSEE && !q.open && R(q.y) > 0 && !(m.def.roofs && m.def.roofs[q.ch]) && m.isOpen(q.x - 1, q.y); }; // (a wall, not a building: the stores stand by their own rule, A.MAINCUT)
+  A.whole = function (m) { if (!SK.WHOLE) return; m.sq.forEach(function (q) { if (q.open) return; if (A.eastWall(m, q)) { q.rock = 'near'; delete q.skWhole; q.skEast = true; } else if (q.rock === 'near' && R(q.y) > 0) q.rock = 'far'; }); m.rockImgs = {}; };
   A.ROOMS = [ // (x0 r0 x1 r1: each walled room's floor, its name -- PASS TWO, 11-12: the hallway and the rooms off it, js/solskaft.js SK.ROOMSAT)
     SK.ROOMSAT.templeW.concat('Rekknar\'s temple'), SK.ROOMSAT.templeE.concat('the Dormant\'s temple'), [1, 4, 8, 6, 'the tollhouse'], [29, 4, 34, 6, 'the stable'], SK.ROOMSAT.assay.concat('the assay house'),
     SK.ROOMSAT.guard.concat('the guardroom'), SK.ROOMSAT.ledger.concat('Ingrith\'s ledger-room'), SK.ROOMSAT.petition.concat('the petitioners\' room'), SK.ROOMSAT.hall.concat('the hallway'), SK.ROOMSAT.throne.concat('the throne room')];
