@@ -4,6 +4,11 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `875a7dd8` · the story build · `hwfloor_p1` to 312 tiles: the shore corners, outer and inner, and the made road against raw cavern, the 200 before kept in place; stock, laid on no map; by the Fresh cutter of 1202 evening · *"deepholm road to first lamp is our main session goal"*
+- 2026-12-02 · `18a02b3b` · the story build · Water that moves, art-wanted 110 paste 3: `waterfloor_p1` (68 loops) and `waterfall_p1` (9), four frames each; stock, laid on no map; the earth shore asked again · *"start a cutter for the other things in fresh"*
+- 2026-12-02 · `ef418017` · the story build · The generic elf, gnome, half-elf and halfling man and woman: portraits and town figures at the art desk's heights, art-wanted 109 paste 2; stock, worn by no one · *"start a cutter for the other things in fresh"*
+- 2026-12-02 · `4e2f52ba` · the play records · The record writes the mouse's right button as a right-click, not "code": the dens' two turns of 11-01 that ended with move left were his right-clicks, not AUTO END; by the grid seat · *"5 - check out the first two"*
+- 2026-12-02 · `b32fdf63` · the Halfway Inn and the lake · `wagonnotes1121` check (h) reads the yard fight's opening card from its log, not the screen: it was RED on any dice that put the foes first; the bench only · *"5 - check out the first two"*
 - 2026-12-02 · ruled · the Pocket DM and the races · The rework seat's seven other calls stand; C, G and H unbuilt · *"The Pocket DM seat's seven open calls stand as not-overruled - anything i have problems with I'll run into during playtesting, 9 is fine"*
 - 2026-12-02 · ruled · the first game · The two eggs (the Joke, the Void) stay unbuilt · *"8-bit is frozen except for exceptions, those eggs can sit"*
 - 2026-12-02 · ruled · Silverton's hours and words · The dialog sitting's five: its reserved-word drafts, Korvin's unnamed Vair, Androit at renown 3 and the stepped-around ages stand; the burned voice is Merrick's alone, the realm wiki's Falstaff line struck · *"falstaff's was probably a misread, merrick only"*
