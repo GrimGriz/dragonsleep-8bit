@@ -608,7 +608,7 @@
       if (id === 'holdmonster' && t.type === 'undead') { B.card([head + ' on ' + (t.side === 'foe' ? D.Battle.nm(t) : t.name) + ': {g}the dead are not held{/}  (SRD 5.1: "no effect on undead")']); FX.ring(t, 'violet', 20); } // (10-06)
       else if (id === 'holdmonster' || id === 'holdperson') {
         var sv2 = RU.save(t, 'wis', dc, false, 'paralyzed');
-        B.card([head + ' on ' + (t.side === 'foe' ? D.Battle.nm(t) : t.name) + '  WIS ' + RU.saveText(sv2) + ' vs DC ' + dc + '  ' + (sv2.ok ? '{n}SAVED{/}' : '{p}HELD FAST: paralyzed{/}')]);
+        B.card([head + ' on ' + (t.side === 'foe' ? D.Battle.nm(t) : t.name) + '  WIS ' + RU.saveText(sv2) + ' vs DC ' + dc + '  ' + (sv2.ok ? '{n}SAVED{/}' : '{p}HELD FAST: paralyzed{/}')], undefined, undefined, D.clog ? D.clog.nm(B, u) + ' ' + D.clog.spellIc(sp.el) + ' ' + D.clog.save(B, t, 'wis', sv2.ok, sv2.ok ? null : D.clog.cond('paralyzed', true)) : undefined); // (the combat log's shorthand: js/clog.js, 12-02)
         FX.ring(t, 'violet', 40);
         if (!sv2.ok && RU.immuneTo(t, 'paralyzed')) B.card(['  ' + t.name + ': {g}cannot be held{/}']);
         else if (!sv2.ok) { t.conds.paralyzed = { dc: dc, save: 'wis', by: u.id }; M.concentrate(B, u, id, sp.name, function () { delete t.conds.paralyzed; }, [t]); }
@@ -635,7 +635,7 @@
       var w2 = g.shape === 'self' ? u : t;
       if (id === 'curewounds') {
         var cr = D.roll((1 + n) + 'd8'), amt = cr.total + M.mod(u), got = B.heal(w2, amt);
-        B.card([head + ' on ' + w2.name + ': ' + (1 + n) + 'd8' + RU.sign(M.mod(u)) + ' ' + RU.fmtRolls(cr.rolls) + ' = {n}' + amt + '{/}' + (got <= 0 ? ' (already whole)' : got < amt ? ' (' + got + ' to full)' : '')]);
+        B.card([head + ' on ' + w2.name + ': ' + (1 + n) + 'd8' + RU.sign(M.mod(u)) + ' ' + RU.fmtRolls(cr.rolls) + ' = {n}' + amt + '{/}' + (got <= 0 ? ' (already whole)' : got < amt ? ' (' + got + ' to full)' : '')], undefined, undefined, D.clog ? D.clog.heal(B, u, w2, amt, sp) : undefined); // (the combat log's shorthand: js/clog.js, 12-02)
       } else if (id === 'lesserrestoration') {
         // ONE thing ends (the docket, "Lesser Restoration ends one condition, chosen"): a player chooses where more than one afflicts the creature
         // (the worst is the first of the list, which the benches take); an NPC takes the worst
@@ -827,22 +827,22 @@
       // a second die of its own kind (Ice Storm's 4d6 cold beside its 2d8 bludgeoning, SRD 5.1 -- 10-03, Griz: "yes; it is a bug": it all landed as the first kind)
       var d1 = r.total + aff, d2 = r2 ? r2.total : 0;
       lines.push(head + '  ' + dd + ' ' + RU.fmtRolls(r.rolls) + (r2 ? ' + ' + dd2 + ' ' + RU.fmtRolls(r2.rolls) : '') + (aff ? ' {y}+' + aff + ' affinity{/}' : '') + (r2 ? ' = {o}' + d1 + '{/} ' + sp.el + ' + {o}' + d2 + '{/} ' + sp.el2 : ' = {o}' + tot + '{/} ' + sp.el) + '  ' + ab.toUpperCase() + ' DC ' + dc);
-      var hits = [];
+      var hits = [], each = [];
       // Sculpt Spells (the evoker, SRD 5.1 wizard 2): up to 1 + the spell's level of his own in an evocation are spared -- they save, and
       // take nothing where a save would halve it (js/features.js M.sculpted)
       var spared = M.sculpted ? M.sculpted(u, id, sp, caught, slot) : [];
       caught.forEach(function (w) {
-        if (spared.indexOf(w) >= 0) { lines.push('  ' + w.name + ': {c}sculpted out of it{/}'); return; }
+        if (spared.indexOf(w) >= 0) { lines.push('  ' + w.name + ': {c}sculpted out of it{/}'); each.push({ w: w, what: '{c}spared{/}' }); return; }
         // (an object makes no save -- SRD 5.1 Shatter: "A nonmagical object that isn't being worn or carried also takes the damage"; its card read "d20 3 NaN = NaN": 10-05 night, the show's find)
-        if (w.object) { lines.push('  ' + w.name + ': {g}an object, no save{/} -> {r}' + (d1 + d2) + '{/}'); hits.push([w, d1, false, d2]); return; }
+        if (w.object) { lines.push('  ' + w.name + ': {g}an object, no save{/} -> {r}' + (d1 + d2) + '{/}'); hits.push([w, d1, false, d2]); each.push({ w: w, n: d1 + d2 }); return; }
         var sv = RU.save(w, ab, dc, sp.el === 'poison' && RU.vsPoison(w), null, tot, id === 'shatter' && !!w.inorganic), evade = ab === 'dex' && RU.evasion(w); // (Evasion: the rogue's and the monk's 7, js/rules.js) (Shatter: "A creature made of inorganic material such as stone, crystal, or metal has disadvantage on this saving throw", SRD 5.1 -- 10-06)
         var share = function (x) { return sv.ok ? (evade ? 0 : (sp.half ? Math.floor(x / 2) : 0)) : (evade ? Math.floor(x / 2) : x); }, d = share(d1), dB = share(d2);
         lines.push('  ' + w.name + ': ' + RU.saveText(sv) + ' ' + (sv.ok ? '{n}saved{/}' : '{o}failed{/}') + (evade ? ' {c}evasion{/}' : '') + ' -> {r}' + (d + dB) + '{/}');
-        hits.push([w, d, sv.ok, dB]);
+        hits.push([w, d, sv.ok, dB]); each.push({ w: w, ok: sv.ok, n: d + dB });
       });
       globeLines.forEach(function (l) { lines.push(l); });
       if (!caught.length && !globeLines.length) lines.push('  {g}no one in it.{/}');
-      B.cardCut(lines, 7, 420);
+      B.cardCut(lines, 7, 420, D.clog ? D.clog.area(B, u, sp, each) : undefined); // (the combat log's shorthand, each one caught from the same save and share as its line: js/clog.js, 12-02)
       yield { fx: 1 };
       hits.forEach(function (h) { B.hurtAll(h[0], [[h[1], sp.el], [h[3] || 0, sp.el2]], MAGIC); }); // (each kind its own hurt, as Flame Strike's: grimoire.js -- one concentration save on the sum, B.hurtAll)
       // Thunderwave: a failed save is pushed 10 ft straight away from the caster (stopped by a wall, a creature, the edge)
@@ -980,7 +980,7 @@
     var p = u.conds.paralyzed;
     if (p && p.save) {
       var sv = RU.save(u, p.save, p.dc, !!p.poison && RU.vsPoison(u), 'paralyzed'); // (the chuul's and the crawler's hold is a poison: Protection from Poison)
-      B.card([(u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}') + ' strains against the hold: ' + p.save.toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + p.dc + '  ' + (sv.ok ? '{n}FREE{/}' : '{g}still held{/}')]);
+      B.card([(u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}') + ' strains against the hold: ' + p.save.toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + p.dc + '  ' + (sv.ok ? '{n}FREE{/}' : '{g}still held{/}')], undefined, undefined, D.clog ? D.clog.save(B, u, p.save, sv.ok, sv.ok ? D.clog.cond('paralyzed', false) : '{g}held{/}') : undefined); // (the combat log's shorthand: js/clog.js, 12-02)
       if (sv.ok && p.poison) delete u.conds.poisoned; // (the chuul's, the crawler's: paralyzed while poisoned; one save ends both)
       if (sv.ok) { delete u.conds.paralyzed; var c = B.units.filter(function (w) { return w.conc && (w.conc.id === 'holdmonster' || w.conc.id === 'holdperson') && w.id === p.by; })[0]; if (c) delete c.conc; }
     }

@@ -1298,7 +1298,7 @@
   // uniformity)"): kept where the grid keeps them, localStorage deep16.opts, so a story fight reads them when it opens; a host holding the grid live
   // applies them at once (host.optsChanged). The volumes were one store already (js/audio.js ds8-audio)
   var OPT_KEY = 'deep16.opts', PACES = [1, 1.25, 1.5, 2, 2.5, 3, 4], ASKS = ['idle', 'always', 'never'], ASKW = { idle: 'IF IDLE', always: 'ALWAYS', never: 'NEVER' };
-  function readOpts() { var o = { help: false, style: 'ring', mpStyle: 'ring2', autoEnd: true, pace: 1.25, confirmEnd: 'idle', menu: null, scale: 0 }; try { var s = JSON.parse(window.localStorage.getItem(OPT_KEY) || 'null'); if (s) Object.keys(o).forEach(function (k) { if (k in s) o[k] = s[k]; }); } catch (e) { } return o; }
+  function readOpts() { var o = { help: false, style: 'ring', mpStyle: 'ring2', autoEnd: true, pace: 1.25, confirmEnd: 'idle', menu: null, scale: 0, logFull: false }; try { var s = JSON.parse(window.localStorage.getItem(OPT_KEY) || 'null'); if (s) Object.keys(o).forEach(function (k) { if (k in s) o[k] = s[k]; }); } catch (e) { } return o; }
   function cyc(list, v, d) { var i = list.indexOf(v); return list[((i < 0 ? 0 : i) + d + list.length) % list.length]; }
   // the front door's two (10-09, Griz: "OPTIONS button on the front door with a slider for a default &scale= value - translated into resolution sizes if possible (and
   // music off, a default 'menu type' select that is originally 'let the map decide' and overrides the mascots using Ring2 by default if it is set to ring 1"): GRID SCALE,
@@ -1318,7 +1318,10 @@
         now: function () { return { style: o.style, mpStyle: o.mpStyle }; } },
       { label: 'AUTO END TURN', get: function () { return o.autoEnd ? 'ON' : 'OFF'; }, step: function () { o.autoEnd = !o.autoEnd; save(); } },
       { label: 'END TURN ASKS', get: function () { return ASKW[o.confirmEnd] || 'IF IDLE'; }, step: function (d) { o.confirmEnd = cyc(ASKS, o.confirmEnd, d); save(); } },
-      { label: 'AI + MESSAGE TIME', get: function () { return o.pace + 'x'; }, step: function (d) { o.pace = cyc(PACES, o.pace, d); save(); } }
+      { label: 'AI + MESSAGE TIME', get: function () { return o.pace + 'x'; }, step: function (d) { o.pace = cyc(PACES, o.pace, d); save(); } },
+      // (the combat log at the bottom left, 12-02 -- deep16/js/clog.js: its scroll in SHORTHAND, his "a shorthand version, with less explicit math and icon versions of
+      // words", or the FULL sentences; the review is always the full ones)
+      { label: 'COMBAT LOG', key: 'logFull', get: function () { return o.logFull ? 'FULL' : 'SHORTHAND'; }, step: function () { o.logFull = !o.logFull; save(); } }
     ];
   };
   function OptionsPage(m) { this.m = m; this.grid = MN.gridRows(m.host); this.list = new List({ visible: 12 }); this.refresh(); }

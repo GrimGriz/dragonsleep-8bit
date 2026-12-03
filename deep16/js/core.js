@@ -142,7 +142,7 @@
     PageUp: 'layerup', PageDown: 'layerdown', BracketLeft: 'bracketl', BracketRight: 'bracketr', // (flight at a height: PageUp/PageDown and [ ] a flier's layer while its move is out -- js/ui.js UI.stepLayer, 10-08; the brackets' words are neutral, the one gallery reads them too)
     Backquote: 'stats',
     KeyP: 'play', KeyR: 'rec', KeyO: 'order', // (O: the formation in token mode -- js/roam.js, 10-13)
-    Comma: 'turnl', Period: 'turnr', KeyL: 'list', KeyF: 'dice', KeyV: 'verdict', KeyN: 'eyesnext', KeyT: 'note', ShiftLeft: 'shift', ShiftRight: 'shift', // (the one gallery's, js/onegallery.js, 10-08)
+    Comma: 'turnl', Period: 'turnr', KeyL: 'list', KeyF: 'dice', KeyV: 'verdict', KeyN: 'eyesnext', KeyT: 'note', KeyJ: 'log', ShiftLeft: 'shift', ShiftRight: 'shift', // (the one gallery's, js/onegallery.js, 10-08)
     Digit1: 'n1', Digit2: 'n2', Digit3: 'n3', Digit4: 'n4', Digit5: 'n5', Digit6: 'n6', Digit7: 'n7', Digit8: 'n8', Digit9: 'n9',
     Numpad1: 'n1', Numpad2: 'n2', Numpad3: 'n3', Numpad4: 'n4', Numpad5: 'n5', Numpad6: 'n6', Numpad7: 'n7', Numpad8: 'n8', Numpad9: 'n9'
   };
@@ -190,13 +190,13 @@
   // Y is END TURN (Space), X/square INFO (the right-click), start MENU, back and R3 recentre (C), the bumpers turn the
   // wheel and the triggers zoom, for a hand that would rather press than push
   var PADMAP = {
-    buttons: { 0: 'a', 1: 'b', 2: 'info', 3: 'end', 4: 'bumpl', 5: 'bumpr', 6: 'zoomout', 7: 'zoomin', 8: 'center', 9: 'menu', // (the bumpers their own: on the ring they go as the d-pad, the right stick as a swipe -- js/ui.js ringStep, 10-06; 7, 8 and 9 had sat behind this note since, 10-08)
+    buttons: { 0: 'a', 1: 'b', 2: 'info', 3: 'end', 4: 'bumpl', 5: 'bumpr', 6: 'zoomout', 7: 'zoomin', 8: 'log', 9: 'menu', // (the bumpers their own: on the ring they go as the d-pad, the right stick as a swipe -- js/ui.js ringStep, 10-06; 7, 8 and 9 had sat behind this note since, 10-08)
       10: 'drop', 11: 'center', 12: 'up', 13: 'down', 14: 'left', 15: 'right' },
     ls: { up: 'up', down: 'down', left: 'left', right: 'right' },
     rs: { up: 'rsup', down: 'rsdown', left: 'wheell', right: 'wheelr' }, // (up and down: the zoom, or a flier's layer while its move is out -- js/ui.js camera, 10-08)
     hint: {
-      xbox: 'LEFT STICK cursor &middot; D-PAD along the grid &middot; A confirm &middot; B back &middot; RIGHT STICK &#9664;&#9654; the wheel, &#9650;&#9660; zoom &middot; L3 drop the wheel &middot; X inspect &middot; Y end turn &middot; START menu &middot; R3 recentre &middot; LB/RB the wheel &middot; LT/RT zoom',
-      ps: 'LEFT STICK cursor &middot; D-PAD along the grid &middot; &#10005; confirm &middot; &#9675; back &middot; RIGHT STICK &#9664;&#9654; the wheel, &#9650;&#9660; zoom &middot; L3 drop the wheel &middot; &#9633; inspect &middot; &#9651; end turn &middot; OPTIONS menu &middot; R3 recentre &middot; L1/R1 the wheel &middot; L2/R2 zoom'
+      xbox: 'LEFT STICK cursor &middot; D-PAD along the grid &middot; A confirm &middot; B back &middot; RIGHT STICK &#9664;&#9654; the wheel, &#9650;&#9660; zoom &middot; L3 drop the wheel &middot; X inspect &middot; Y end turn &middot; START menu &middot; R3 recentre &middot; BACK the log &middot; LB/RB the wheel &middot; LT/RT zoom',
+      ps: 'LEFT STICK cursor &middot; D-PAD along the grid &middot; &#10005; confirm &middot; &#9675; back &middot; RIGHT STICK &#9664;&#9654; the wheel, &#9650;&#9660; zoom &middot; L3 drop the wheel &middot; &#9633; inspect &middot; &#9651; end turn &middot; OPTIONS menu &middot; R3 recentre &middot; SHARE the log &middot; L1/R1 the wheel &middot; L2/R2 zoom'
     }
   };
   // the hints drawn in the game, in the pad's names while the hand is on it (D.keys wraps each hint where it's drawn)
@@ -219,7 +219,8 @@
   I.pollPad = function () {
     var P = window.DS.pad;
     if (!P) return;
-    var busy = P.poll(PADMAP, I.press, I.release);
+    // (BACK, 8: the combat log's review in a fight -- js/clog.js, 12-02 -- and still the recentre it was, as R3, wherever no fight takes it)
+    var busy = P.poll(PADMAP, function (b) { I.press(b); if (b === 'log') I.press('center'); }, function (b) { I.release(b); if (b === 'log') I.release('center'); });
     I.stickWay = P.ways.ls || null;
     // the stick's own beat: pressed afresh whenever it swings to another eighth of the compass, repeating while it stays
     var s = P.stick, oct = Math.hypot(s.x, s.y) >= (I.held.stick ? 0.3 : 0.5) ? (Math.round(Math.atan2(-s.y, s.x) / (Math.PI / 4)) + 8) % 8 : -1;

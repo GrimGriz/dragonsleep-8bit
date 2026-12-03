@@ -35,7 +35,7 @@
   UI.PACES = [1, 1.25, 1.5, 2, 2.5, 3, 4]; // (2 to 4 slower still, 10-08, Griz: "Can you add me longer lag (greater AI speed variables in the option section of the menu)" -- js/menu.js PACES the same)
   UI.ASKS = ['idle', 'always', 'never'];
   UI.STYLES = ['ring', 'ring2', 'window'];
-  try { var o0 = JSON.parse(window.localStorage.getItem('deep16.opts') || 'null'); if (o0) { if (o0.style === 'window' || o0.style === 'ring2') UI.opts.style = o0.style; if (UI.STYLES.indexOf(o0.mpStyle) >= 0) UI.opts.mpStyle = o0.mpStyle; if (o0.autoEnd === false) UI.opts.autoEnd = false; if (UI.PACES.indexOf(o0.pace) >= 0) UI.opts.pace = o0.pace; if (UI.ASKS.indexOf(o0.confirmEnd) >= 0) UI.opts.confirmEnd = o0.confirmEnd; if (UI.STYLES.indexOf(o0.menu) >= 0) UI.opts.menu = o0.menu; if (o0.scale >= 1 && o0.scale <= 9) UI.opts.scale = o0.scale | 0; } } catch (e) { }
+  try { var o0 = JSON.parse(window.localStorage.getItem('deep16.opts') || 'null'); if (o0) { if (o0.style === 'window' || o0.style === 'ring2') UI.opts.style = o0.style; if (UI.STYLES.indexOf(o0.mpStyle) >= 0) UI.opts.mpStyle = o0.mpStyle; if (o0.autoEnd === false) UI.opts.autoEnd = false; if (UI.PACES.indexOf(o0.pace) >= 0) UI.opts.pace = o0.pace; if (UI.ASKS.indexOf(o0.confirmEnd) >= 0) UI.opts.confirmEnd = o0.confirmEnd; if (UI.STYLES.indexOf(o0.menu) >= 0) UI.opts.menu = o0.menu; if (o0.scale >= 1 && o0.scale <= 9) UI.opts.scale = o0.scale | 0; if (o0.logFull) UI.opts.logFull = true; } } catch (e) { }
   // a unit in the air plays its sheet's `fly` row in place of its idle and walk (10-28, RULED, Griz: "1 yes"; the draw, unitObj; dev/bench16.js mode=fly1028)
   UI.aloftRow = function (u, anim) { return (anim === 'idle' || anim === 'walk') && D.spr.anim(u.sheet, 'fly') && G.aloft(u) ? 'fly' : anim; };
   UI.saveOpts = function () { try { window.localStorage.setItem('deep16.opts', JSON.stringify(UI.opts)); } catch (e) { } };
@@ -1560,7 +1560,7 @@
         return [{ label: B.roam ? 'START THE FLOOR AGAIN' : 'RESTART THE FIGHT', value: 'restart' }].concat(B.o.onDone ? [] : [{ label: 'THE LADDER', value: 'ladder' }], [{ label: UI.backLabel(), value: 'out' }]); // (a test floor's door, no house: the floor laid again, not "the fight" -- 12-02)
       },
       mascotGame: function () { return UI.mascotGame(B); }, // (the MENU STYLE row set the Mascot games' own setting here till 10-15; MENU TYPE is the one row now -- js/menu.js gridRows)
-      optsChanged: function (o) { var was = [UI.opts.style, UI.opts.mpStyle, UI.opts.menu].join(); UI.opts.style = o.style === 'window' ? 'window' : o.style === 'ring2' ? 'ring2' : 'ring'; if (UI.STYLES.indexOf(o.mpStyle) >= 0) UI.opts.mpStyle = o.mpStyle; UI.opts.menu = UI.STYLES.indexOf(o.menu) >= 0 ? o.menu : null; if ([UI.opts.style, UI.opts.mpStyle, UI.opts.menu].join() !== was) { UI.urlMenu = null; B.cmdSel = 0; B.list = null; B.ringA = B.ringB = B.ringC = null; } /* (the new style's ring from its start, 10-17) */ /* (a MENU STYLE picked in the fight wins over the page's &menu=, 10-09) */ UI.opts.autoEnd = o.autoEnd !== false; if (UI.ASKS.indexOf(o.confirmEnd) >= 0) UI.opts.confirmEnd = o.confirmEnd; if (UI.PACES.indexOf(o.pace) >= 0) UI.opts.pace = D.PACE = o.pace; var sc0 = UI.opts.scale | 0; UI.opts.scale = o.scale >= 1 && o.scale <= 9 ? o.scale | 0 : 0; if (UI.opts.scale !== sc0 && !(D.embed && D.embed.on)) { D.forceScale = UI.opts.scale; D.fit(); } /* (GRID SCALE in the fight's own OPTIONS, 10-15, the menus lane's one OPTIONS: kept with the rest -- UI.saveOpts writes UI.opts -- and taken at once where the page is the grid's own; a fight inside the 8-bit's frame fits the frame, as main.js) */ UI.saveOpts(); restyle(B); },
+      optsChanged: function (o) { var was = [UI.opts.style, UI.opts.mpStyle, UI.opts.menu].join(); UI.opts.style = o.style === 'window' ? 'window' : o.style === 'ring2' ? 'ring2' : 'ring'; if (UI.STYLES.indexOf(o.mpStyle) >= 0) UI.opts.mpStyle = o.mpStyle; UI.opts.menu = UI.STYLES.indexOf(o.menu) >= 0 ? o.menu : null; if ([UI.opts.style, UI.opts.mpStyle, UI.opts.menu].join() !== was) { UI.urlMenu = null; B.cmdSel = 0; B.list = null; B.ringA = B.ringB = B.ringC = null; } /* (the new style's ring from its start, 10-17) */ /* (a MENU STYLE picked in the fight wins over the page's &menu=, 10-09) */ UI.opts.autoEnd = o.autoEnd !== false; UI.opts.logFull = !!o.logFull; /* (the COMBAT LOG row: js/clog.js, 12-02) */ if (UI.ASKS.indexOf(o.confirmEnd) >= 0) UI.opts.confirmEnd = o.confirmEnd; if (UI.PACES.indexOf(o.pace) >= 0) UI.opts.pace = D.PACE = o.pace; var sc0 = UI.opts.scale | 0; UI.opts.scale = o.scale >= 1 && o.scale <= 9 ? o.scale | 0 : 0; if (UI.opts.scale !== sc0 && !(D.embed && D.embed.on)) { D.forceScale = UI.opts.scale; D.fit(); } /* (GRID SCALE in the fight's own OPTIONS, 10-15, the menus lane's one OPTIONS: kept with the rest -- UI.saveOpts writes UI.opts -- and taken at once where the page is the grid's own; a fight inside the 8-bit's frame fits the frame, as main.js) */ UI.saveOpts(); restyle(B); },
       order: calm && B.menuOrder ? function () { B.menuOrder(); } : null,
       run: function (kind, a, done) {
         if (calm && B.menuAct && B.menuAct(kind, a, unitOf)) { done(); return; }
@@ -1690,6 +1690,7 @@
     FX.list.forEach(function (f) { if (f.screen) f.draw(ctx); });
     if (!B.cine) strip(ctx, B); // (B.cine: a show's scene, js/gameshow.js -- no turn strip and no bar over it)
     if (B.skylight) D.text(ctx, B.skylight.name.toUpperCase() + '  ' + (G.standing(B.skylight) ? B.skylight.hp + '/' + B.skylight.maxhp : 'BROKEN'), D.W / 2, 14, G.standing(B.skylight) ? R('glow', 2) : R('red', 4), 'center'); // (the defend fight's object, under the strip)
+    if (!B.menu && D.clog) D.clog.draw(ctx, B); // (the combat log, bottom left: js/clog.js, 12-02)
     if (!B.menu) cards(ctx, B); // (the M menu open: its cards go over it, below -- a cast's word from the menu sat under the menu, 11-05)
     var ey = B.dark && B.eyes; // (the one under the mouse, or the hero whose turn it is on a map with no light: js/light.js L.pass)
     if (ey) { var vm = D.light.viewMap(B, ey); D.text(ctx, 'EYES: ' + ey.name + ' · ' + [vm.blind ? 'blinded' : vm.dv ? 'darkvision ' + vm.dv : 'no darkvision', vm.bs ? (ey.truesight ? 'truesight ' : 'blindsight ') + vm.bs : ''].filter(Boolean).join(', '), 5, BAR_Y - 22, R('glow', 2)); } // (whose eyes the dark is drawn by: a line above the tooltip's bottom one)
@@ -1711,6 +1712,7 @@
     if (req && req.entry) entry(ctx, B);
     if (req && req.scene) scene(ctx, B, req.scene);
     if (req && req.victory) victory(ctx, B, req.victory);
+    if (B.review && D.clog) D.clog.drawReview(ctx, B); // (the combat log's review over everything: js/clog.js, 12-02)
     if (B.menu) { menu(ctx, B); cards(ctx, B); } // (Tuesday 3, his 10-31 "the 'nothing happens' appears underneath the menus that don't drop when you click to cast it": a cast's card over the menu, the menu kept open for the next -- RULED 11-05, "go with leans")
   };
   UI.drawReq =function (ctx, B, req) { if (req.prompt) prompt(ctx, B, req.prompt); if (req.entry) entry(ctx, B); if (req.scene) scene(ctx, B, req.scene); if (req.victory) victory(ctx, B, req.victory); }; // (the simple fight's: its boxes under them -- js/simple.js)
@@ -2829,8 +2831,9 @@
     });
   }
   function cards(ctx, B) {
-    var y = 15;
+    var y = 15, logOn = D.clog && D.clog.on(B);
     B.cards.forEach(function (c, i) {
+      if (logOn && !c.beat) return; // (a running log line is drawn at the bottom left: js/clog.js, 12-02; asks and story beats stay here)
       // a line wider than the screen wraps onto the next (Griz, 09-29: "spell can be complicated, add a line"), colour codes and glyphs kept
       var lines = [], w = 0;
       c.lines.filter(function (l) { return l; }).forEach(function (l) { (D.textWidth(l) > D.W - 18 ? D.wrap(l, D.W - 18) : [l]).forEach(function (x) { lines.push(x); }); });

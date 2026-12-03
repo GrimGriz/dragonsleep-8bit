@@ -648,6 +648,7 @@
     this.flyCheck(); // (a flier aloft that can no longer stay up falls: flight at a height, 10-08)
     this.cards = this.cards.filter(function (c) { return this.t - c.t0 < c.life; }, this);
     if (D.magic.laughTick) { if (this.req && this.req.scene) D.magic.laughHold(this); else D.magic.laughTick(this); } // (a gnoll's fit and its laughs on their beats, js/grimoire.js M.LAUGH -- held still under a cutscene beat, the egg's: the fight pauses)
+    if (D.clog && D.clog.frame(this)) return; // (the combat log's review open, or opened now: the fight waits as under the M menu -- js/clog.js, 12-02)
     if (this.menu) { D.ui.menuInput(this); return; }
     if (I.pressed('menu')) { D.ui.openMenu(this); return; }
     if (this.req) { D.ui.input(this, this.req); return; }
@@ -662,24 +663,30 @@
   // a card with an id updates in place (an attack's card grows as the reactions and the damage come in), in the log too:
   // the log keeps { id, text } so an update replaces its own lines even after the screen's cards were cleared
   // (this.logTail[id]: words the log and the play record keep after a card's head line and the screen does not show -- a foe's attack's squares and sizes, Battle.atkTail; 11-05)
-  Battle.prototype.card = function (lines, life, id) {
-    var round = this.round, ls = [].concat(lines), last = this.cards[this.cards.length - 1], lt = id != null && this.logTail ? this.logTail[id] : null;
+  // (sh, 12-02 the log seat: the card's SHORTHAND for the combat log at the bottom left -- a string or rows, made from the same values as the lines; or BEAT, a story beat or an
+  // ask that stays a card at the centre. Left out: a blow's own maker registered under its id (this.shorts), else the full lines cut to fit -- js/clog.js. The lines, the log
+  // and the play record are as they were; `w` on a log entry is whose turn it was, for the review's marks)
+  Battle.prototype.card = function (lines, life, id, sh) {
+    var round = this.round, ls = [].concat(lines), last = this.cards[this.cards.length - 1], lt = id != null && this.logTail ? this.logTail[id] : null, who = this.active ? this.active.name : null;
     if (D.STREAM) ls = RU.streamLines(ls); // (the stream, 10-07: names and numbers, no dice -- js/rules.js RU.streamLines; &stream or ?gameshow, js/core.js D.STREAM)
     this.logEntries = (this.logEntries || []).filter(function (e) { return !id || e.id !== id; });
-    ls.forEach(function (l, k) { if (l) this.logEntries.push({ id: id, text: 'R' + round + ' ' + window.DS.stripCodes(l) + (k === 0 && lt ? lt : '') }); }, this);
+    ls.forEach(function (l, k) { if (l) this.logEntries.push({ id: id, text: 'R' + round + ' ' + window.DS.stripCodes(l) + (k === 0 && lt ? lt : ''), w: who }); }, this);
     this.log = this.logEntries.map(function (e) { return e.text; });
-    if (id && last && last.id === id) { last.lines = ls; last.t0 = this.t; return; }
-    this.cards.push({ lines: ls, t0: this.t, life: this.pace(life || 300), id: id }); // (the message's time: D.PACE, whoever's turn -- Battle.prototype.pace)
+    var beat = D.clog ? D.clog.isBeat(this, life, id, sh === BEAT) : true;
+    if (D.clog) D.clog.note(this, id, ls, life, sh === BEAT ? null : sh !== undefined ? sh : id != null && this.shorts && this.shorts[id] ? this.shorts[id] : undefined, beat);
+    if (id && last && last.id === id) { last.lines = ls; last.t0 = this.t; last.beat = beat; return; }
+    this.cards.push({ lines: ls, t0: this.t, life: this.pace(life || 300), id: id, beat: beat }); // (the message's time: D.PACE, whoever's turn -- Battle.prototype.pace)
     if (this.cards.length > 3) this.cards.shift();
   };
+  var BEAT = Battle.BEAT = { beat: true };
   // a long card cut to the lines the screen holds, every line kept in the log (11-24, the grid seat: his Ice Storm of 11-23 on five gnolls and two hyenas -- the card held its
   // head and six saves, and the seventh, the second hyena's, was in neither the card nor the play record, while "The Hyena falls" was twice)
-  Battle.prototype.cardCut = function (lines, n, life) { var ls = [].concat(lines); this.card(ls.slice(0, n), life); if (ls.length > n) this.logOnly(ls.slice(n)); };
+  Battle.prototype.cardCut = function (lines, n, life, sh) { var ls = [].concat(lines); this.card(ls.slice(0, n), life, undefined, sh); if (ls.length > n) this.logOnly(ls.slice(n)); };
   Battle.prototype.clearCards = function () { this.cards = []; };
   // lines for the log (and the play record's transcript) with no card on the screen: what the VICTORY panel says (finish, js/roam.js R.after; 11-05)
   Battle.prototype.logOnly = function (lines) {
     var round = this.round; this.logEntries = this.logEntries || [];
-    [].concat(lines).forEach(function (l) { if (l) this.logEntries.push({ id: null, text: 'R' + round + ' ' + window.DS.stripCodes(l) }); }, this);
+    var who = this.active ? this.active.name : null; [].concat(lines).forEach(function (l) { if (l) this.logEntries.push({ id: null, text: 'R' + round + ' ' + window.DS.stripCodes(l), w: who }); }, this);
     this.log = this.logEntries.map(function (e) { return e.text; });
   };
   // THE VICTORY PANEL, shown (deep16/?victoryshow -- the eyes row's door, 11-05): the class floor, a goblin and a wolf against four, the two fallen as the fight opens, and
@@ -815,7 +822,7 @@
     });
     if (!names.length) return;
     this.focus(come[0]); D.sfx('popup');
-    this.card(['{y}' + names.join(', ') + '{/} ' + (names.length > 1 ? 'come' : 'comes') + ' out of the inn!  {g}(' + come.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ') + '){/}'], 360);
+    this.card(['{y}' + names.join(', ') + '{/} ' + (names.length > 1 ? 'come' : 'comes') + ' out of the inn!  {g}(' + come.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ') + '){/}'], 360, undefined, BEAT);
     yield 50;
   };
 
@@ -905,7 +912,7 @@
       if (fs.length) { this.focus({ x: fs[0].from0[0], y: fs[0].from0[1] + 4, size: fs[0].size }); D.sfx('encounter'); }
       else if (als.length) { this.focus({ x: als[0].from0[0], y: als[0].from0[1] - 4, size: 1 }); D.sfx('popup'); }
       else if (mvs.length) this.focus(mvs[0]);
-      if (wv.card) this.card([wv.card], 360);
+      if (wv.card) this.card([wv.card], 360, undefined, BEAT);
       fs.forEach(function (u) { file.push({ u: u, from: u.from0, to: [u.x, u.y], face: D.spr.facingFor(1, 0), dash: !!wv.dash }); });
       mvs.forEach(function (u) { file.push({ u: u, from: [u.x, u.y], to: u.then0.slice(), face: D.spr.facingFor(1, 0) }); }); // (a second leg for those already on the field, to each one's `then` -- 10-05, Griz: "give the front trolls another move before the troops arrive")
       var folk = wv.flee ? this.townsfolk(wv.flee) : [];
@@ -927,11 +934,11 @@
     var self = this, A = this.fight.arrive, m = this.map, look = function (g) { if (g) self.keepInView(g.u); };
     var lead = function (u) { return (self.fight.guests || []).indexOf(u.id) >= 0 ? 1 : 0; }; // (the fight's own guests: the bench makes everyone a guest)
     ours.sort(function (a, b) { return lead(b) - lead(a); });
-    m.doorsOpen = true; this.focus({ x: A.doors[0][0], y: A.doors[0][1] + 1, size: 1 }); if (A.open) this.card([A.open], 300); D.sfx('earth');
+    m.doorsOpen = true; this.focus({ x: A.doors[0][0], y: A.doors[0][1] + 1, size: 1 }); if (A.open) this.card([A.open], 300, undefined, BEAT); D.sfx('earth');
     yield 30;
     yield* this.walkIn(ours.map(function (u, i) { return { u: u, from: A.doors[i % A.doors.length], to: [u.x, u.y], face: D.spr.facingFor(-1, 0), spark: true, riders: (riders || []).filter(function (r) { return r.master === u; }) }; }), look);
     m.doorsOpen = this.passagesOpen;
-    if (A.lock) { this.card(['{y}' + A.lock + '{/}'], 360); D.sfx('clack'); }
+    if (A.lock) { this.card(['{y}' + A.lock + '{/}'], 360, undefined, BEAT); D.sfx('clack'); }
     yield 40;
   };
   // the late ones (10-05, Griz: "I'd also like to stall them another round (citizens go get them) and stall another round before the heroes show up (word went down the road quick and a
@@ -946,7 +953,7 @@
       var l = now[i], before = this.units.slice();
       if (l.party) yield* this.doorsOut(l.ours, l.riders);
       else if (l.walk) { // (one on its way back onto the field -- Pyro out of the falls' curtain, js/pyro.js: its turn kept in the order)
-        if (l.card) this.card(['{y}' + l.card + '{/}'], 320); this.focus({ x: l.walk[0].from[0], y: l.walk[0].from[1], size: 1 }); yield 20;
+        if (l.card) this.card(['{y}' + l.card + '{/}'], 320, undefined, BEAT); this.focus({ x: l.walk[0].from[0], y: l.walk[0].from[1], size: 1 }); yield 20;
         yield* this.walkIn(l.walk.map(function (w) { return { u: w.u, from: w.from, to: w.to, face: w.face != null ? w.face : D.spr.facingFor(0, 1), spark: true }; }), look);
         l.walk.forEach(function (w) { delete w.u.away; });
       }
@@ -954,7 +961,7 @@
         var wv = l.wave, file = [];
         if (l.foes.length) { this.focus({ x: l.foes[0].from0[0], y: l.foes[0].from0[1] + 4, size: l.foes[0].size }); D.sfx('encounter'); }
         else if (l.allies.length) { this.focus({ x: l.allies[0].from0[0], y: l.allies[0].from0[1] - 4, size: 1 }); D.sfx('popup'); }
-        if (wv.card) this.card([wv.card], 360);
+        if (wv.card) this.card([wv.card], 360, undefined, BEAT);
         l.foes.forEach(function (u) { file.push({ u: u, from: u.from0, to: [u.x, u.y], face: D.spr.facingFor(1, 0), dash: !!wv.dash }); });
         l.allies.forEach(function (u) { file.push({ u: u, from: u.from0, to: [u.x, u.y], face: D.spr.facingFor(-1, 0) }); });
         if (file.length) { yield* this.walkIn(file, look); yield 20; }
@@ -972,7 +979,7 @@
       var at = 0; while (at < self.order.length && (self.order[at].initRoll > u.initRoll || (self.order[at].initRoll === u.initRoll && self.order[at].abil.dex >= u.abil.dex))) at++;
       self.order.splice(at, 0, u);
     });
-    if (came.length) this.card(['{y}INITIATIVE{/}  ' + came.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ')], 300);
+    if (came.length) this.card(['{y}INITIATIVE{/}  ' + came.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ')], 300, undefined, BEAT);
   };
   // the street's people (a wave's `flee`, 10-05): townsfolk made for the look of it -- ours, no one's target, never in the order -- each at a door or an alley's mouth, running for a
   // square down the south road; walked with the wave by walkIn and taken off the field after. They wear the art desk's townsfolk since 10-27 -- the man, the woman and
@@ -997,7 +1004,7 @@
     var self = this, H = this.fight.hatch, held = this.held || []; this.held = [];
     if (!H || !held.length) return;
     if (H.doors) { this.map.doorsOpen = true; D.sfx('earth'); } // (out of the vault's doors, the leaves open while they come -- the Skylights since 10-05 late)
-    this.focus({ x: H.from[0][0], y: H.from[0][1] + (H.doors ? 1 : 0), size: 1 }); D.sfx('clack'); if (H.card) this.card(['{y}' + H.card + '{/}'], 420); yield 30;
+    this.focus({ x: H.from[0][0], y: H.from[0][1] + (H.doors ? 1 : 0), size: 1 }); D.sfx('clack'); if (H.card) this.card(['{y}' + H.card + '{/}'], 420, undefined, BEAT); yield 30;
     yield* this.walkIn(held.map(function (u, i) { return { u: u, from: H.from[i % H.from.length], to: [u.x, u.y], face: D.spr.facingFor(0, H.doors ? 1 : -1), spark: true }; }), function (g) { if (g) self.keepInView(g.u); });
     if (H.doors) this.map.doorsOpen = this.passagesOpen;
     var dealt = held.filter(function (u) { return self.units.indexOf(u) >= 0; });
@@ -1007,7 +1014,7 @@
       self.order.splice(at, 0, u);
     });
     this.hatched = this.round;
-    this.card(['{y}INITIATIVE{/}  ' + dealt.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ')], 300);
+    this.card(['{y}INITIATIVE{/}  ' + dealt.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ')], 300, undefined, BEAT);
     yield 30;
   };
   // off the field until they arrive (Battle.enter, as soon as everyone is made, so the entry card shows an empty street): the foes on the road and everyone behind the doors, kept
@@ -1032,7 +1039,7 @@
     if (!who) return; // (not out yet -- the party late behind the doors, 10-05: he says it when he is, if one is still up there)
     this.climbSaid = true;
     this.focus(up); D.sfx('popup');
-    this.card(['{y}' + who.name + '{/}: "' + CL.line + '"'], 420);
+    this.card(['{y}' + who.name + '{/}: "' + CL.line + '"'], 420, undefined, BEAT);
     yield 50;
   };
 
@@ -1051,7 +1058,7 @@
     D.music(this.fight.music || 'battle'); // (it starts on the first key or click: browsers hold sound till then; a set piece's boss tune)
     if (D.postures) D.postures.start(this); // (the DM's laid foes, each by its rune's posture: its home, and the ambushers hidden with their Stealth held -- js/postures.js, 11-10)
     if (!this.fight.noCards) yield { entry: true }; // (the wet has none: RULED 09-30c, "no press e, just go")
-    if (this.fight.announce) { this.card(this.fight.announce, 720); D.sfx('popup'); yield 90; } // (said as the title card goes: the rings of flying's room -- js/flight-ai.js, 10-08)
+    if (this.fight.announce) { this.card(this.fight.announce, 720, undefined, BEAT); D.sfx('popup'); yield 90; } // (said as the title card goes: the rings of flying's room -- js/flight-ai.js, 10-08)
     if (this.fight.arrive) yield* this.arrive(); // (the foes walk in and the party comes out, before initiative: the Edifice's, 10-05)
     // initiative: d20 + DEX (and the fighter's Remarkable Athlete), rolled once
     var rolls = this.units.map(function (u) { var d = D.d(20); if (u.initAdv) d = Math.max(d, D.d(20)); u.initRoll = d + u.init + (u.kind === 'keeper' && D.keeper ? D.keeper.CFG.initBonus : 0); return { u: u, d: d }; }); // (initAdv: the barbarian's Feral Instinct, 7; the Keeper's initiative bonus: js/keeper.js K.CFG.initBonus, 0 -- so a fight can be scripted for it to go first)
@@ -1061,7 +1068,7 @@
     // to everything (hurt) -- no turn of its own, no square to stand on; every foe's mission (ai.js brute); broken, the fight is lost (over)
     if (this.fight && this.fight.defend && this.map && this.map.def && this.map.def.skylight) this.skyUp();
     this.order = this.units.filter(function (u) { return !u.familiar && !u.object && !u.look; }).sort(function (a, b) { return b.initRoll - a.initRoll || b.abil.dex - a.abil.dex; }); // (!u.look: the street's people waiting at the road's foot take no turns -- 10-05)
-    this.card(['{y}INITIATIVE{/}  ' + this.order.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ')], 360);
+    this.card(['{y}INITIATIVE{/}  ' + this.order.map(function (u) { return shortName(u) + ' ' + u.initRoll; }).join(' · ')], 360, undefined, BEAT);
     yield 50;
     // SURPRISE (RULED 11-10, Griz: "we should have 'real' surprise"): any fight where creatures start hidden -- a lurker, a rune's AMBUSH, a story's hidden foes, one of
     // ours who hid -- rolls the SRD's (Battle.surpriseRoll, below: each hider's Stealth against each passive Perception on the other side); a story's `ambush` (the sect
@@ -1072,7 +1079,7 @@
     if (sur === 'party' || sur === 'foes') {
       var side = sur === 'party' ? 'party' : 'foe';
       this.units.forEach(function (w) { if (w.side === side && w.hp > 0) w.conds.surprised = true; });
-      this.card([sur === 'party' ? '{r}CAUGHT OFF GUARD{/}: they have the first round.' : '{y}THEY NEVER SAW YOU COMING{/}: the first round is yours.'], 360);
+      this.card([sur === 'party' ? '{r}CAUGHT OFF GUARD{/}: they have the first round.' : '{y}THEY NEVER SAW YOU COMING{/}: the first round is yours.'], 360, undefined, BEAT);
       D.sfx(sur === 'party' ? 'encounter' : 'popup');
       yield 60;
     } else if (!this.o.embed) yield* this.surpriseRoll(null, { allHide: this.fight.ambush ? 'foe' : null }); // (the story's ambush rolled one Stealth, the best bonus, for every foe till 11-10)
@@ -1151,7 +1158,7 @@
     this.focus(u);
     FX.sparkle(u, 'bone', 24);
     D.sfx('encounter'); D.music('boss');
-    this.card(['{r}A cocoon on the far wall splits.{/} Something drops out of it on eight legs.', '{r}A DRIDER{/}: a drow above, a spider below.  {g}initiative ' + u.initRoll + '{/}'], 420);
+    this.card(['{r}A cocoon on the far wall splits.{/} Something drops out of it on eight legs.', '{r}A DRIDER{/}: a drow above, a spider below.  {g}initiative ' + u.initRoll + '{/}'], 420, undefined, BEAT);
     yield 70;
   };
   Battle.prototype.shortName = shortName;
@@ -2652,12 +2659,13 @@
         (onMain ? '  both {r}' + (mc.dealt + took) + '{/}' : '');
     };
     var cardT = function (took) { return onMain ? mc.lines.concat([lineT(took)]) : ['{y}' + nameOf(u) + '{/} ' + lineT(took)]; };
-    this.card(cardT(all), 300, cidT);
+    var bT = this, shT = function (took) { return D.clog ? D.clog.atk(bT, u, tgt, off, { res: crit ? 'crit' : 'hit', n: onMain ? mc.dealt + took : took, twin: Battle.twinIcon(u) }) : undefined; }; // (the pair's shorthand, from the same `took` as its line: both blows' sum on the main card, as its "both N" -- js/clog.js, 12-02)
+    this.card(cardT(all), 300, cidT, shT(all));
     var self = this;
     rides.forEach(function (r) { if (!tgt.dead) self.hurt(tgt, r[0], r[1], { magic: true, blow: blT }); }); // (the riders their own kind, as attack()'s)
     if (!tgt.dead) this.hurt(tgt, dr.total, ox.type, { magic: mag, blow: blT });
     var tookT = blT.took - (blT.oil || 0); // (the oil's own burn apart: js/oil.js, its own card -- 12-02 evening)
-    if (all > 0 && tookT !== all && !tgt.dead && tgt.hp > 0) this.card(cardT(tookT), 300, cidT);
+    if (all > 0 && tookT !== all && !tgt.dead && tgt.hp > 0) this.card(cardT(tookT), 300, cidT, shT(tookT));
     this.blowEnd(tgt, blT);
     if (disT && !tgt.dead && tgt.hp > 0 && tgt.hp <= disT.hp) { // (the disruption's save, as attack()'s)
       var dsT = RU.save(tgt, 'wis', disT.dc, false, 'frightened');
@@ -2762,6 +2770,9 @@
     if (att.turn && !atk.offhandSwing && !(o && o.oa) && atk.hand !== 'off' && att.weapon && (atk === att.weapon || atk.hand === 'main' || atk.name === att.weapon.name)) att.turn.mainAttacked = true; // (the main hand struck this turn: Battle.bonusHand, 11-21)
     this.spendThrow(att, atk, tgt); // (out of the hand, hit or miss)
     var self = this, melee = !atk.ranged && (!atk.spell || atk.touch), cid = 'atk' + (++this.cardSeq || (this.cardSeq = 1));
+    // (the blow's SHORTHAND for the combat log, read each time its card is said, from this blow's own values: who, at whom, hit or miss or critical, and what landed --
+    // the card's "= N", or what its parts took where the card is said again with that. js/clog.js CL.atk; 12-02, the log seat)
+    if (D.clog) (this.shorts = this.shorts || {})[cid] = function () { return D.clog.atk(self, att, tgt, atk, { res: hit == null ? null : crit ? 'crit' : hit ? 'hit' : 'miss', n: !hit || !atkL ? null : bl ? bl.took - (bl.oil || 0) : dmg + fire + rad + ext + xtra.reduce(function (a, x) { return a + x[0]; }, 0) }); };
     if (att.side === 'foe') (this.logTail = this.logTail || {})[cid] = Battle.atkTail(att, tgt, atk, melee); // (the log's: where each stood, 11-05)
     // (one in a claw: its holder striking it keeps its facing -- the held one is in the claw already, and kept on the holder's own corner square the turn swung the claw, and the
     // held one with it, round to that corner; anyone else turns to the claw it is drawn at, Battle.clawSquare. 11-24, his lake fight: the second Pincer at Barley turned the chuul
@@ -3914,7 +3925,7 @@
       D.sfx(u.side === 'party' ? 'ko' : 'die');
       if (u.familiar && D.familiar && D.familiar.vanish) D.familiar.vanish(this, u); // (a familiar at 0 HP is gone, not down: SRD 5.1)
       else if (u.ally && !u.fated) { u.dead = true; u.deadT = this.t; delete u.conds.ablaze; if (u.holding && u.holding.length) this.release(u); this.card(['{r}' + u.name + ' is cut down.{/}']); } // (one of ours the fight lent -- the Hex's men, the garrison: it dies as a foe does, 10-05)
-      else if (u.side === 'party' && !u.object) { if (u.conds.pelt && D.features && D.features.peltOff) D.features.peltOff(this, u); u.ko = true; delete u.downSaid; /* (the Pelt's parts go at 0, 10-30) */ /* (downSaid: a fresh fall is said again at the turn, heroTurn -- 11-06) */ delete u.conds.ablaze; D.light.fell(this, u); var ltF = D.light.torchAt(this, u.x, u.y); this.card(['{r}' + u.name + ' goes down.{/}' + (ltF ? '  {g}The ' + D.light.word(ltF) + ' burns where ' + u.name + ' fell.{/}' : '')]); } // (the name, never "him"; the light by its own word -- "The torch burns beside Aurdin" was the Ledger-Lamp on his own square, the Breach 10-11)
+      else if (u.side === 'party' && !u.object) { if (u.conds.pelt && D.features && D.features.peltOff) D.features.peltOff(this, u); u.ko = true; delete u.downSaid; /* (the Pelt's parts go at 0, 10-30) */ /* (downSaid: a fresh fall is said again at the turn, heroTurn -- 11-06) */ delete u.conds.ablaze; D.light.fell(this, u); var ltF = D.light.torchAt(this, u.x, u.y); this.card(['{r}' + u.name + ' goes down.{/}' + (ltF ? '  {g}The ' + D.light.word(ltF) + ' burns where ' + u.name + ' fell.{/}' : '')], undefined, undefined, D.clog ? D.clog.fall(this, u) + ' {o}down{/}' : undefined); } // (the name, never "him"; the light by its own word -- "The torch burns beside Aurdin" was the Ledger-Lamp on his own square, the Breach 10-11)
       else if (u.object) { u.dead = true; u.deadT = this.t; this.breached = true; D.sfx('crit'); this.card(['{r}' + u.name.charAt(0).toUpperCase() + u.name.slice(1) + ' gives way!{/}  {g}(the Edifice is breached){/}'], 300); }
       // a troll at 0 is down, not dead (SRD 5.1 Regeneration: "The troll dies only if it starts its turn with 0 hit points and doesn't regenerate"; acid or fire stops it -- 10-05,
       // Griz: "i think the regen is there it's just turning off when they die"): it lies there, still a target, and gets up at its turn unless it burned (ai.js AI.turn)
@@ -3922,7 +3933,7 @@
       // trigger troll death")
       else if (u.regen > 0 && u.burned) { u.dead = true; u.deadT = this.t; this.card(['{y}' + Battle.theName(u) + ' falls, burning. It will not knit: it is dead.{/}'], 300); if (u.holding && u.holding.length) this.release(u); }
       else if (u.regen > 0) { u.regenDown = true; u.conds.prone = true; delete u.knit;this.card(['{y}' + Battle.theName(u) + ' falls -- and starts to knit.{/}  {g}(fire or acid before its turn, and it is dead){/}'], 300); if (u.holding && u.holding.length) this.release(u); }
-      else { u.dead = true; u.deadT = this.t; this.card(['{y}' + Battle.theName(u) + ' falls.{/}']); /* (a named foe -- The Keeper -- has its own article: "The The Keeper falls", 10-02; and a name that opens with one, the lake's: Battle.theName) */ if (u.holding && u.holding.length) this.release(u); }
+      else { u.dead = true; u.deadT = this.t; this.card(['{y}' + Battle.theName(u) + ' falls.{/}'], undefined, undefined, D.clog ? D.clog.fall(this, u) : undefined); /* (a named foe -- The Keeper -- has its own article: "The The Keeper falls", 10-02; and a name that opens with one, the lake's: Battle.theName) */ if (u.holding && u.holding.length) this.release(u); }
       // a darkmantle down off the one it rode, or off one who went down, now -- not at the coroutine's next step: the blow that ends the fight leaves no
       // next step, and the one it rode kept "attached" and "blinded" (10-01, the roper window's bench: Barley and Vivian, their darkmantles dead)
       this.rideSync();

@@ -24486,6 +24486,99 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // cleric's Command, every save failed, at a shambling mound (INT 5, no language) and a wyvern (INT 5, none): no effect, said why; at a gnoll and a bugbear: obeyed; at a
   // skeleton: undead; 3 the AI's Command passes over the mound; 4 a hero understands. 12-02 (the second turn, his "1- Check SRD, it's probably yes"): the CASTER's language
   // too -- the gnoll (Gnoll alone) no longer obeys a human cleric (Common), says why, and obeys one given Gnoll; 5 the tongues read: heroes by race and class, blocks by line
+  // THE COMBAT LOG AT THE BOTTOM LEFT (mode=log1202; the log seat of 12-02 evening -- deep16/js/clog.js; Griz: "1 on the combat log, with a pass (the log is full
+  // sentences) where before you click to review it, it's a shorthand version, with less explicit math and icon versions of words"): 1 the cards' homes -- a blow's card
+  // is a log line (not drawn at the centre), INITIATIVE and a ui.js ask stay cards; 2 the ten kinds of event, each one feed entry holding the full lines and the shorthand
+  // made with them, the two agreeing (a hit, a miss, a crit, a save made, a save failed, a heal, a condition on, a condition off, a spell on several, a fall); 3 the rows
+  // drawn at the bottom left, inside 240 x [120, 226]; 4 the review: opens, the fight waits under it, C scrolls to the fight's first line, X closes; 5 the play record's
+  // log the same with the combat log as without it (two runs of one seeded watched fight, D.clog set aside for one), and the same twice (the seed holds)
+  if (get('mode', '') === 'log1202') {
+    var repLG = { checks: [], errors: [], examples: [] }, d0LG = D.d, CLg = D.clog, Mg = D.magic;
+    function okLG(what, v) { repLG.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runLG(g) { var v, k = 0, st; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[st.value.prompt.opts.length - 1].value; if (st.value && st.value.aim) v = null; } }
+    function plainLG(s) { return String(s == null ? '' : s).replace(/\{\/?[a-z]?\}/g, ''); }
+    function shLG(e) { return e ? [].concat(e.sh == null ? [] : e.sh).join(' | ') : ''; }
+    function lastLG(B) { var f = B.feed || []; return f[f.length - 1] || null; }
+    function exLG(kind, e) { if (e) repLG.examples.push({ kind: kind, full: e.lines.map(plainLG).join(' / '), short: shLG(e) }); }
+    function pin(nat) { D.d = function (s) { return s === 20 ? nat : Math.max(1, Math.ceil(s / 2)); }; }
+    // (the seeded fight's log first, and alone: on the old files -- no clog.js -- it still runs, and its hash is main's to set beside this one's)
+    try {
+      var runSeed0 = function () { var F = D.npcFight('?npc=goblin,goblin,wolf&lvl=3&watch&seed=4242', { bench: true }); D.battle = F; F.enter(); drive(F); return (F.log || []).join('\n'); };
+      var lg0 = runSeed0(); repLG.seedHash = D.hash ? D.hash(lg0) : lg0.length; repLG.seedLines = lg0.split('\n').length;
+    } catch (eS0) { repLG.errors.push('seed: ' + String(eS0 && eS0.stack || eS0).slice(0, 600)); }
+    try {
+      if (!CLg) throw new Error('no D.clog: deep16/js/clog.js not loaded');
+      // ---- 1, 2: our four against goblins
+      var B = D.npcFight('?npc=goblin,goblin,goblin,goblin&lvl=5', {}); D.battle = B; B.enter(); var gk = 0; while (!B.order.length && gk++ < 500) B.co.next(); B.dark = false;
+      var ini = B.cards.filter(function (c) { return /INITIATIVE/.test(plainLG(c.lines[0])); })[0];
+      var hero = function (id) { return B.units.filter(function (u) { return u.id === id || u.key === id || (u.name || '').toLowerCase() === id; })[0]; };
+      var gobs = B.units.filter(function (u) { return u.side === 'foe'; }), bar = hero('barley'), aur = hero('aurdin');
+      // the goblins beside Barley, the rest in a line before Aurdin
+      bar.x = 6; bar.y = 6; gobs[0].x = 7; gobs[0].y = 6; aur.x = 6; aur.y = 10; gobs[1].x = 7; gobs[1].y = 10; gobs[2].x = 8; gobs[2].y = 10; gobs[3].x = 12; gobs[3].y = 2;
+      B.units.forEach(function (u) { if (u.side === 'party' && u !== bar && u !== aur) { u.x = 1 + B.units.indexOf(u); u.y = 1; } }); D.grid.setup(D.grid.map, B.units);
+      B.active = bar; D.rules.startTurn(bar);
+      var ev = {}, atkOf = function (nat, tag) { pin(nat); gobs[0].hp = gobs[0].maxhp = 99; runLG(B.attack(bar, gobs[0], bar.weapon, {})); D.d = d0LG; ev[tag] = lastLG(B); exLG(tag, ev[tag]); };
+      atkOf(15, 'hit'); atkOf(1, 'miss'); atkOf(20, 'crit');
+      var cardOf = function (e) { return B.cards.filter(function (c) { return c.id === e.id; })[0]; };
+      var hc = ev.hit && cardOf(ev.hit);
+      okLG('1 the cards\' homes: the blow\'s card a log line (beat ' + (hc && hc.beat) + ', in the feed ' + !!ev.hit + '); INITIATIVE a card at the centre (beat ' + (ini && ini.beat) + ')', !!hc && hc.beat === false && !!ini && ini.beat === true);
+      var nAsk = B.cards.length; D.ui.flatHint(B); var ask = B.cards[B.cards.length - 1], askFed = (B.feed || []).some(function (e) { return e.id === 'aim-layer'; });
+      okLG('1b a ui.js ask (AIM on the ground) stays a card at the centre: beat ' + (ask && ask.beat) + ', in the scroll ' + askFed + (ask && ask.beat ? '' : ' (the stack read: ' + String(CLg.lastStack).slice(0, 600) + ')'),!!ask && ask.beat === true && !askFed);
+      var totOf = function (e) { var m = e ? e.lines.map(plainLG).join(' ').match(/= (\d+)(?!.*= \d)/) : null; return m ? +m[1] : null; };
+      okLG('2a a hit: "' + (ev.hit && plainLG(ev.hit.lines.join(' / '))) + '" -> "' + shLG(ev.hit) + '" (want HIT, and the total ' + totOf(ev.hit) + ' as -N)', !!ev.hit && /HIT/.test(plainLG(ev.hit.lines.join(' '))) && shLG(ev.hit).indexOf('-' + totOf(ev.hit) + '{') >= 0 && /\{i:attack\}/.test(shLG(ev.hit)));
+      okLG('2b a miss: "' + (ev.miss && plainLG(ev.miss.lines.join(' / '))) + '" -> "' + shLG(ev.miss) + '"', !!ev.miss && /MISS/.test(plainLG(ev.miss.lines.join(' '))) && /miss/.test(shLG(ev.miss)) && !/-\d/.test(shLG(ev.miss)));
+      okLG('2c a crit: "' + (ev.crit && plainLG(ev.crit.lines.join(' / '))) + '" -> "' + shLG(ev.crit) + '"', !!ev.crit && /CRITICAL/.test(plainLG(ev.crit.lines.join(' '))) && shLG(ev.crit).indexOf('CRIT -' + totOf(ev.crit)) >= 0);
+      // a spell on several: Burning Hands at the two goblins before Aurdin
+      B.active = aur; D.rules.startTurn(aur); gobs[1].hp = gobs[1].maxhp = 99; gobs[2].hp = gobs[2].maxhp = 99;
+      D.d = function (s) { return s === 20 ? 2 : Math.max(1, Math.ceil(s / 2)); }; runLG(Mg.cast(B, aur, 'burninghands', 1, { x: 8, y: 10 })); D.d = d0LG; ev.area = lastLG(B); exLG('area', ev.area);
+      var arFull = ev.area ? ev.area.lines.map(plainLG) : [], arHits = arFull.filter(function (l) { return /->/.test(l); }).map(function (l) { return +l.match(/-> (\d+)/)[1]; }), arSh = shLG(ev.area), arN = (arSh.match(/\{i:save(ok|fail)\}\{o\}(\d+)/g) || []).map(function (x) { return +x.match(/(\d+)$/)[1]; });
+      okLG('2d a spell on several: "' + arFull.join(' / ') + '" -> "' + arSh + '" (the takes ' + arHits + ' and ' + arN + ')', arHits.length >= 2 && arHits.join() === arN.join() && /BURNING HANDS|Burning Hands/i.test(arSh));
+      // a fall: a goblin brought to 0
+      gobs[3].hp = 3; B.hurt(gobs[3], 9, 'slashing'); ev.fall = lastLG(B); exLG('fall', ev.fall);
+      okLG('2e a fall: "' + (ev.fall && plainLG(ev.fall.lines.join(' / '))) + '" -> "' + shLG(ev.fall) + '"', !!ev.fall && /falls\./.test(plainLG(ev.fall.lines.join(' '))) && /^\{i:skull\} \{r\}Goblin/.test(shLG(ev.fall)));
+      // ---- 3: the rows drawn at the bottom left
+      var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var ctxL = cv.getContext('2d');
+      B.t += 1; try { B.draw(ctxL); } catch (eD) { repLG.errors.push('draw: ' + String(eD && eD.stack || eD).slice(0, 400)); }
+      var rr = (B.clogRects || []).filter(function (r) { return r.row; }), inBox = rr.every(function (r) { return r.x >= 0 && r.x + r.w <= 240 && r.y >= 120 && r.y + r.h <= 226; });
+      okLG('3 the scroll drawn: ' + rr.length + ' rows, ' + rr.map(function (r) { return r.x + ',' + r.y + ' ' + r.w + 'x' + r.h; }).join('; ') + ' (want 5, all inside x 0-240, y 120-226; the newest the last event)', rr.length === CLg.ROWS && inBox && rr[0].row.e === lastLG(B));
+      // ---- 4: the review
+      var stepped = 0, st0 = B.step; B.step = function () { stepped++; return st0.apply(this, arguments); };
+      D.input.press('log'); B.frame(); D.input.release('log'); D.input.clear();
+      var opened = !!B.review, top0 = opened ? B.review.top : null, rowsN = opened ? B.review.rows.length : 0;
+      for (var fi = 0; fi < 5; fi++) { B.wait = 0; B.frame(); }
+      D.input.press('center'); B.frame(); D.input.release('center'); D.input.clear();
+      var first = (B.logEntries || [])[CLg.from(B)], firstTxt = first ? String(first.text).replace(/^R\d+ /, '') : null, shown = opened && B.review ? B.review.rows.slice(B.review.top, B.review.top + 2) : [];
+      var atFirst = !!B.review && B.review.top === 0 && shown[0] && shown[0].head && shown[1] && shown[1].s === (D.textWidth(firstTxt) > CLg.PANEL.w - 16 ? D.wrap(firstTxt, CLg.PANEL.w - 16)[0] : firstTxt);
+      var cv2 = document.createElement('canvas'); cv2.width = D.W; cv2.height = D.H; try { B.draw(cv2.getContext('2d')); } catch (eD2) { repLG.errors.push('draw review: ' + String(eD2).slice(0, 300)); }
+      D.input.press('b'); B.frame(); D.input.release('b'); D.input.clear(); B.step = st0;
+      okLG('4 the review: opened by J ' + opened + ' at row ' + top0 + ' of ' + rowsN + '; the fight stepped ' + stepped + ' times under it (want 0); C to the first line: "' + (shown[0] && plainLG(shown[0].s)) + '" then "' + (shown[1] && shown[1].s) + '" (the log\'s first: "' + firstTxt + '"); closed by X ' + !B.review,
+        opened && top0 === Math.max(0, rowsN - CLg.fits()) && rowsN > 0 && stepped === 0 && atFirst && !B.review);
+      // ---- 2 (cont.): the cleric's -- Hold Person made and failed, the strain that frees, a heal
+      var C = D.npcFight('?npc=hobgoblin,hobgoblin&lvl=5&vs=cleric', {}); D.battle = C; C.enter(); gk = 0; while (!C.order.length && gk++ < 500) C.co.next(); C.dark = false;
+      var cl = C.units.filter(function (u) { return u.cls === 'cleric'; })[0], hb = C.units.filter(function (u) { return u.side === 'foe'; });
+      cl.x = 4; cl.y = 4; hb[0].x = 7; hb[0].y = 4; hb[1].x = 7; hb[1].y = 6; D.grid.setup(D.grid.map, C.units); C.active = cl; D.rules.startTurn(cl);
+      pin(20); runLG(Mg.cast(C, cl, 'holdperson', 2, hb[0])); D.d = d0LG; ev.saveok = lastLG(C); exLG('save made', ev.saveok);
+      pin(1); D.rules.startTurn(cl); delete cl.conc; runLG(Mg.cast(C, cl, 'holdperson', 2, hb[1])); D.d = d0LG; ev.savefail = lastLG(C); exLG('save failed, condition on', ev.savefail);
+      okLG('2f a save made: "' + (ev.saveok && plainLG(ev.saveok.lines.join(' / '))) + '" -> "' + shLG(ev.saveok) + '"', !!ev.saveok && /SAVED/.test(plainLG(ev.saveok.lines.join(' '))) && /\{i:saveok\}/.test(shLG(ev.saveok)) && !/paralyzed/.test(shLG(ev.saveok)));
+      okLG('2g a save failed, a condition on: "' + (ev.savefail && plainLG(ev.savefail.lines.join(' / '))) + '" -> "' + shLG(ev.savefail) + '" (paralyzed on the hobgoblin ' + !!hb[1].conds.paralyzed + ')', !!ev.savefail && /HELD FAST/.test(plainLG(ev.savefail.lines.join(' '))) && /\{i:savefail\} \{p\}\+paralyzed/.test(shLG(ev.savefail)) && !!hb[1].conds.paralyzed);
+      pin(20); Mg.endTurn(C, hb[1]); D.d = d0LG; ev.off = lastLG(C); exLG('condition off', ev.off);
+      okLG('2h a condition off: "' + (ev.off && plainLG(ev.off.lines.join(' / '))) + '" -> "' + shLG(ev.off) + '" (paralyzed gone ' + !hb[1].conds.paralyzed + ')', !!ev.off && /FREE/.test(plainLG(ev.off.lines.join(' '))) && /\{i:saveok\} \{n\}-paralyzed/.test(shLG(ev.off)) && !hb[1].conds.paralyzed);
+      cl.hp = 3; D.rules.startTurn(cl); runLG(Mg.cast(C, cl, 'healingword', 1, cl)); ev.heal = lastLG(C); exLG('heal', ev.heal);
+      var hAmt = ev.heal ? (plainLG(ev.heal.lines.join(' ')).match(/= (\d+)/) || [])[1] : null;
+      okLG('2i a heal: "' + (ev.heal && plainLG(ev.heal.lines.join(' / '))) + '" -> "' + shLG(ev.heal) + '"', !!ev.heal && !!hAmt && shLG(ev.heal).indexOf('+' + hAmt + '{') >= 0 && /\{i:spell\.heal\}/.test(shLG(ev.heal)));
+      okLG('2j ten kinds, each one feed entry with its full lines and its shorthand: ' + ['hit', 'miss', 'crit', 'saveok', 'savefail', 'heal', 'savefail', 'off', 'area', 'fall'].map(function (k) { return k + (ev[k] && ev[k].lines.length && ev[k].sh != null ? ' yes' : ' NO'); }).join(', '),
+        ['hit', 'miss', 'crit', 'saveok', 'savefail', 'heal', 'off', 'area', 'fall'].every(function (k) { return ev[k] && ev[k].lines.length && ev[k].sh != null; }));
+      // ---- 5: the record's log, with the combat log and without it
+      var runSeed = function (on) { var keep = D.clog; if (!on) D.clog = null; try { var F = D.npcFight('?npc=goblin,goblin,wolf&lvl=3&watch&seed=4242', { bench: true }); D.battle = F; F.enter(); drive(F); return { log: (F.log || []).join('\n'), r: F.result, n: (F.log || []).length }; } finally { D.clog = keep; } };
+      var a1 = runSeed(true), a2 = runSeed(true), a0 = runSeed(false);
+      var h = function (s) { return D.hash ? D.hash(s) : s.length; };
+      okLG('5 a seeded watched fight\'s log (' + a1.n + ' lines, ' + a1.r + ', hash ' + h(a1.log) + '): the same again ' + (a1.log === a2.log) + ', the same with the combat log set aside ' + (a1.log === a0.log) + ' (hash ' + h(a0.log) + ')', a1.n > 10 && a1.log === a2.log && a1.log === a0.log);
+      repLG.seedHash = h(a1.log);
+    } catch (eLG) { repLG.errors.push(String(eLG && eLG.stack || eLG).slice(0, 900)); D.d = d0LG; }
+    var preLG = document.createElement('pre'); preLG.id = 'out'; preLG.textContent = 'BENCH16 ' + JSON.stringify(repLG);
+    document.body.appendChild(preLG);
+    return;
+  }
   if (get('mode', '') === 'command1202') {
     var repCM = { checks: [], errors: [] }, d0CM = D.d, MCM = D.magic;
     function okCM(what, v) { repCM.checks.push((v ? 'ok   ' : 'FAIL ') + what); }

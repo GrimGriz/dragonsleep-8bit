@@ -571,7 +571,7 @@
     var got = B.heal(w, amt, { max: max });
     // Blessed Healer (Life 6): healing another heals the caster 2 + the slot
     var self = u.subclass === 'Life Domain' && u.lvl >= 6 && w !== u && slot ? B.heal(u, 2 + slot) : 0;
-    B.card([head + ' on ' + w.name + ': ' + h.expr + RU.sign(h.plus) + ' ' + RU.fmtRolls(r.rolls) + ' = {n}' + amt + '{/}' + (got < amt ? ' (' + got + ' to full)' : '') + (self ? '  {g}(blessed healer +' + self + '){/}' : '')]);
+    B.card([head + ' on ' + w.name + ': ' + h.expr + RU.sign(h.plus) + ' ' + RU.fmtRolls(r.rolls) + ' = {n}' + amt + '{/}' + (got < amt ? ' (' + got + ' to full)' : '') + (self ? '  {g}(blessed healer +' + self + '){/}' : '')], undefined, undefined, D.clog ? D.clog.heal(B, u, w, amt, sp) : undefined); // (the combat log's shorthand: js/clog.js, 12-02)
     FX.sparkle(w, 'glow', 14);
   }
   E._healOne = healOne;

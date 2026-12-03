@@ -72,6 +72,11 @@
     cloud: ['............', '............', '....ooo.....', '...oSSSo.oo.', '.oooSwSSoSSo', 'oSSSSSSSSSSo', 'oSwSSSSSSSso', 'osSSSSSSSsso', '.osssssssso.', '..oooooooo..', '............', '............'],
     dark: ['............', '....vvvv....', '..vvooooVv..', '.vooooooooV.', '.voooooooov.', 'voooooooooov', 'voooooooooov', '.voooooooov.', '.vooooooooV.', '..vvooooVv..', '....vvvv....', '............'],
     wall: ['............', 'oooooooooooo', 'oSSSSoSSSSSo', 'oSSSSoSSSSSo', 'oooooooooooo', 'oSSoSSSSSoSo', 'oSSoSSSSSoSo', 'oooooooooooo', 'oSSSSoSSSSSo', 'oSSSSoSSSSSo', 'oooooooooooo', '............'],
+    // THE COMBAT LOG's three marks (12-02, the log seat; js/clog.js -- code-drawn marks, no art asked): a SKULL for one who falls, a SHIELD for a save made and the
+    // shield CRACKED for a save failed
+    skull: ['............', '...oooooo...', '..owwwwwwo..', '.owwwwwwwwo.', '.owoowwoowo.', '.owoowwoowo.', '.owwwwwwwwo.', '..owwoowwo..', '...owwwwo...', '...owowow...', '....ooooo...', '............'],
+    saveok: ['............', '.oooooooooo.', '.oCCCCCCCCo.', '.oCcccccCCo.', '.oCcwwwccCo.', '.oCccwwccCo.', '..oCcccccCo.', '..oCCccCCo..', '...oCCCCo...', '....oCCo....', '.....oo.....', '............'],
+    savefail: ['............', '.oooooooooo.', '.oRRRoRRRRo.', '.oRrrorrrRo.', '.oRrrrorrRo.', '.oRrrorrrRo.', '..oRrorrrRo.', '..oRRoRRRo..', '...oRRoRo...', '....oRRo....', '.....oo.....', '............'],
     // READY: an hourglass, the action's gold running down -- held for the trigger (10-08, Griz: "i'd like the icon changed from the star one that we're using for spells"; it had no glyph)
     ready: ['.oooooooooo.', '.oLLLLLLLLo.', '..owwwwwwo..', '..owGGGGwo..', '...oGGGGo...', '....oGGo....', '....oGGo....', '...owGGwo...', '..owwGGwwo..', '..oGGGGGGo..', '.oLLLLLLLLo.', '.oooooooooo.'],
     // RING2's two rings (js/ui.js cmds2): ACTIONS in the action's yellow, BONUSES a B in the bonus action's blue
