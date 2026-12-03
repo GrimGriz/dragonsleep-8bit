@@ -42,8 +42,11 @@ def tname(cid):
     return cid.lower().replace('-', '_')
 
 
-def cut(src, page, png, kind):
-    cmap = json.load(open(os.path.join(src, 'production', 'WATER-PAGE-%d-CELL-MAP.json' % page), encoding='utf-8'))
+EARTH = os.path.join('water', 'earth-shore-1202', 'handoff')   # (the earth shore, asked again in the return of 12-02g: DEEP16-EARTH-SHORE-CUTTER-HANDOFF)
+
+
+def cut(src, page, png, kind, cmapfile=None):
+    cmap = json.load(open(os.path.join(src, 'production', cmapfile or 'WATER-PAGE-%d-CELL-MAP.json' % page), encoding='utf-8'))
     cm, loops = cmap['1x'], cmap['loops']
     pg = np.array(Image.open(os.path.join(src, 'production', png)).convert('RGBA'))
     want = {'floor': (64, 32), 'fall': (72, 132)}[kind]
@@ -75,10 +78,11 @@ def cut(src, page, png, kind):
         ax, ay = L['anchor_px']; nm = tname(lid)
         for i in L['frame_order']:                                     # (1-based play order)
             items.append((nm, dict(g=fr[i - 1], ax=int(ax), ay=int(ay), foot=list(L.get('footprint_squares', [1, 1])))))
-        meta = {'page': 'PAGE-%d' % page, 'id': lid, 'frames': len(L['frame_order']), 'playback_ms': L['playback_ms']}
-        for k in ('family', 'variant', 'facing', 'layer', 'contact_px', 'contact_reference', 'rise_px', 'visible_wall_width_px'):
+        ms = L.get('playback_ms', L.get('frame_duration_ms'))           # (the earth shore's map says frame_duration_ms)
+        meta = {'page': 'PAGE-%d' % page if not cmapfile else 'EARTH-SHORE', 'id': lid, 'frames': len(L['frame_order']), 'playback_ms': ms}
+        for k in ('family', 'variant', 'facing', 'layer', 'contact_px', 'contact_reference', 'rise_px', 'visible_wall_width_px', 'shore_type', 'screen_direction'):
             if k in L and L[k] is not None: meta[k] = L[k]
-        cells[nm] = meta; fps[nm] = round(1000.0 / L['playback_ms'], 3)
+        cells[nm] = meta; fps[nm] = round(1000.0 / ms, 3)
     return items, cells, fps, fails, notes, off, moved, n
 
 
@@ -87,6 +91,9 @@ def main():
     src = args[0] if args else os.path.join(pix.SRC, 'water', 'handoff')
     for name, page, png, kind in PAGES:
         items, cells, fps, fails, notes, off, moved, n = cut(src, page, png, kind)
+        if kind == 'floor' and os.path.isdir(os.path.join(pix.SRC, EARTH)):   # (APPENDED after page 1's 68: their names and places kept)
+            r = cut(os.path.join(pix.SRC, EARTH), 1, 'SHORE-EARTH-1X.png', 'floor', 'SHORE-EARTH-CELL-MAP.json')
+            items += r[0]; cells.update(r[1]); fps.update(r[2]); fails += r[3]; notes += r[4]; off += r[5]; moved += r[6]; n += r[7]
         sheet, tiles = IP.pack(items, width=1024)
         Image.fromarray(sheet, 'RGBA').save(os.path.join(pix.ART, name + '.png'), optimize=True)
         fw, fh = {'floor': (64, 64), 'fall': (72, 132)}[kind]
