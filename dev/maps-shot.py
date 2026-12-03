@@ -29,6 +29,7 @@ var D = window.D16; D.initCanvas(); if (D.audio) D.audio.musicVol = 0;
 if (/[?&]props=code\\b/.test(%r)) ['caveart', 'plants', 'waterart', 'openroad'].forEach(function (k) { if (D[k]) D[k].on = false; }); // (&props=code: the code's look, for a before)
 var Q = %r, AT = %r, ZS = %r, NF = %d;
 D.loadImages(D.spr.images(), function () {
+  if (/[?&]wsswap\\b/.test(Q) && D.SHEETS.workedstone_p1) D.SHEETS.cavewall_p1 = Object.assign({}, D.SHEETS.workedstone_p1); // (&wsswap: the cave kit's walls and stubs from workedstone_p1, the same names -- the worked stone through the engine's own wall code; a map with ledges loses them)
   var fm = /[?&]fight=([a-z0-9]+)/.exec(Q), lq = /[?&]lvl=(\\d+)/.exec(Q), sq = /[?&]seed=(\\d+)/.exec(Q);
   D.seed = sq ? +sq[1] | 0 : 1203; // (the same fight the same way each shot: a before and an after line up)
   var B = fm ? new D.Battle({ ladder: true, fight: fm[1], level: lq ? +lq[1] : undefined }) : D.npcFight(Q, null);

@@ -54597,8 +54597,8 @@ true
 "source": "drawn by the art desk (WORG-SOURCE-SHEETS, 11-13: Idle 8, Walk 8, Bite 8 in five views), cut by tools/worg-sheet.py through tools/wolfpages.py; SW W NW mirrored -- the SRD 5.1 Worg: deep16/data/foes.js worg"
 },
 "workedstone_p1": {
-"_note": "The worked-stone halls (tools/workedstone-sheet.py; art-wanted section 113, the maps seat's ask -- the art desk's notes call it 112; the page 1 checkpoint cut 2026-12-03): cells on 72 x 132, each a box x,y,w,h and its anchor ax,ay = (36,94), the top vertex of its 1 x 1 ground square -- the CAVE KIT's cell and names (cavewall_p1), the names js/caveart.js lays walls and stubs by. wall_84_x_plain_1: a dressed wall's X face, 32 occupied columns of exactly 84 px (a clean parallelogram, no capstone; the engine's far wall is 84 x D.hscale and stacks the module again above it, darkened). stub_09_x_plain_1: the near stub, the whole square, its 64 x 32 top diamond up 9 px (top vertex 36,85), 9 px of face. `cells` names axis, profile and rise. More cells are appended as the art desk's page 1 and 2 come; earlier names and boxes stay. Stock, laid on no map.",
-"image": "art/workedstone_p1.png?v=5c265b074a",
+"_note": "The worked-stone halls (tools/workedstone-sheet.py; art-wanted section 113, the maps seat's ask -- the art desk's notes call it 112; the page 1 checkpoint cut 2026-12-03, the full handoff cut that evening): cells on 72 x 132, each a box x,y,w,h and its anchor ax,ay = (36,94), the top vertex of its 1 x 1 ground square -- the CAVE KIT's cell and, where the cave kit has the piece, its names (cavewall_p1), the names js/caveart.js lays walls and stubs by. The first two cells, wall_84_x_plain_1 (a dressed wall's X face, 32 occupied columns of exactly 84 px, a clean parallelogram, no capstone; the engine's far wall is 84 x D.hscale and stacks the module again above it, darkened) and stub_09_x_plain_1 (the near stub, the whole square, its 64 x 32 top diamond up 9 px, top vertex 36,85, 9 px of face), are the checkpoint's. Then page 1: wall_84_<x|y>_plain_1..3, _outer_corner, _inner_corner, the feature walls wall_84_<x|y>_doorway, _sealed_door, _rune_panel, _burial_niche, _lamp_bracket, the stubs stub_09_<x|y>_plain_1..3 and corners; page 2: step_10_*, terrace_20_*, terrace_40_* (the vertical FACE only: lay the highway paving at the raised height as the tread), pillar_60, pillar_broken (one square, foot baseline y 118), coping_x/_y/_outer_corner/_inner_corner (7 px, the water laid independently behind), balustrade_x_full/_y_full (22 px) and _low (9 px). `cells` names each one's id, axis, profile and rise (base_point or top_vertex where it has one). Stock, laid on no map.",
+"image": "art/workedstone_p1.png?v=f46aef7c72",
 "fw": 72,
 "fh": 132,
 "ax": 36,
@@ -54607,7 +54607,63 @@ true
 "anims": {},
 "tiles": {
 "wall_84_x_plain_1": "0,0,72,132,36,94",
-"stub_09_x_plain_1": "73,0,72,132,36,94"
+"stub_09_x_plain_1": "73,0,72,132,36,94",
+"wall_84_x_plain_2": "146,0,72,132,36,94",
+"wall_84_x_plain_3": "219,0,72,132,36,94",
+"wall_84_x_outer_corner": "292,0,72,132,36,94",
+"wall_84_x_inner_corner": "365,0,72,132,36,94",
+"wall_84_y_plain_1": "438,0,72,132,36,94",
+"wall_84_y_plain_2": "511,0,72,132,36,94",
+"wall_84_y_plain_3": "584,0,72,132,36,94",
+"wall_84_y_outer_corner": "657,0,72,132,36,94",
+"wall_84_y_inner_corner": "730,0,72,132,36,94",
+"wall_84_x_doorway": "803,0,72,132,36,94",
+"wall_84_x_sealed_door": "876,0,72,132,36,94",
+"wall_84_x_rune_panel": "949,0,72,132,36,94",
+"wall_84_x_burial_niche": "0,133,72,132,36,94",
+"wall_84_x_lamp_bracket": "73,133,72,132,36,94",
+"wall_84_y_doorway": "146,133,72,132,36,94",
+"wall_84_y_sealed_door": "219,133,72,132,36,94",
+"wall_84_y_rune_panel": "292,133,72,132,36,94",
+"wall_84_y_burial_niche": "365,133,72,132,36,94",
+"wall_84_y_lamp_bracket": "438,133,72,132,36,94",
+"stub_09_x_plain_2": "511,133,72,132,36,94",
+"stub_09_x_plain_3": "584,133,72,132,36,94",
+"stub_09_x_outer_corner": "657,133,72,132,36,94",
+"stub_09_x_inner_corner": "730,133,72,132,36,94",
+"stub_09_y_plain_1": "803,133,72,132,36,94",
+"stub_09_y_plain_2": "876,133,72,132,36,94",
+"stub_09_y_plain_3": "949,133,72,132,36,94",
+"stub_09_y_outer_corner": "0,266,72,132,36,94",
+"stub_09_y_inner_corner": "73,266,72,132,36,94",
+"step_10_x_plain": "146,266,72,132,36,94",
+"step_10_x_outer_corner": "219,266,72,132,36,94",
+"step_10_x_inner_corner": "292,266,72,132,36,94",
+"step_10_y_plain": "365,266,72,132,36,94",
+"step_10_y_outer_corner": "438,266,72,132,36,94",
+"step_10_y_inner_corner": "511,266,72,132,36,94",
+"terrace_20_x_plain": "584,266,72,132,36,94",
+"terrace_20_x_outer_corner": "657,266,72,132,36,94",
+"terrace_20_x_inner_corner": "730,266,72,132,36,94",
+"terrace_20_y_plain": "803,266,72,132,36,94",
+"terrace_20_y_outer_corner": "876,266,72,132,36,94",
+"terrace_20_y_inner_corner": "949,266,72,132,36,94",
+"terrace_40_x_plain": "0,399,72,132,36,94",
+"terrace_40_x_outer_corner": "73,399,72,132,36,94",
+"terrace_40_x_inner_corner": "146,399,72,132,36,94",
+"terrace_40_y_plain": "219,399,72,132,36,94",
+"terrace_40_y_outer_corner": "292,399,72,132,36,94",
+"terrace_40_y_inner_corner": "365,399,72,132,36,94",
+"pillar_60": "438,399,72,132,36,94",
+"pillar_broken": "511,399,72,132,36,94",
+"coping_x": "584,399,72,132,36,94",
+"coping_y": "657,399,72,132,36,94",
+"coping_outer_corner": "730,399,72,132,36,94",
+"coping_inner_corner": "803,399,72,132,36,94",
+"balustrade_x_full": "876,399,72,132,36,94",
+"balustrade_y_full": "949,399,72,132,36,94",
+"balustrade_x_low": "0,532,72,132,36,94",
+"balustrade_y_low": "73,532,72,132,36,94"
 },
 "cells": {
 "wall_84_x_plain_1": {
@@ -54629,9 +54685,569 @@ true
 85
 ],
 "id": "STUB-09-X-PLAIN-1"
+},
+"wall_84_x_plain_2": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-PLAIN-2"
+},
+"wall_84_x_plain_3": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-PLAIN-3"
+},
+"wall_84_x_outer_corner": {
+"axis": "X",
+"profile": "FRONT",
+"rise": 84,
+"baseline_origin": [
+36,
+126
+],
+"id": "WALL-84-X-OUTER-CORNER"
+},
+"wall_84_x_inner_corner": {
+"axis": "X",
+"profile": "BACK",
+"rise": 84,
+"baseline_origin": [
+36,
+94
+],
+"id": "WALL-84-X-INNER-CORNER"
+},
+"wall_84_y_plain_1": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-PLAIN-1"
+},
+"wall_84_y_plain_2": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-PLAIN-2"
+},
+"wall_84_y_plain_3": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-PLAIN-3"
+},
+"wall_84_y_outer_corner": {
+"axis": "Y",
+"profile": "FRONT",
+"rise": 84,
+"baseline_origin": [
+36,
+126
+],
+"id": "WALL-84-Y-OUTER-CORNER"
+},
+"wall_84_y_inner_corner": {
+"axis": "Y",
+"profile": "BACK",
+"rise": 84,
+"baseline_origin": [
+36,
+94
+],
+"id": "WALL-84-Y-INNER-CORNER"
+},
+"wall_84_x_doorway": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-DOORWAY"
+},
+"wall_84_x_sealed_door": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-SEALED-DOOR"
+},
+"wall_84_x_rune_panel": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-RUNE-PANEL"
+},
+"wall_84_x_burial_niche": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-BURIAL-NICHE"
+},
+"wall_84_x_lamp_bracket": {
+"axis": "X",
+"profile": "X",
+"rise": 84,
+"baseline_origin": [
+52,
+102
+],
+"id": "WALL-84-X-LAMP-BRACKET"
+},
+"wall_84_y_doorway": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-DOORWAY"
+},
+"wall_84_y_sealed_door": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-SEALED-DOOR"
+},
+"wall_84_y_rune_panel": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-RUNE-PANEL"
+},
+"wall_84_y_burial_niche": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-BURIAL-NICHE"
+},
+"wall_84_y_lamp_bracket": {
+"axis": "Y",
+"profile": "Y",
+"rise": 84,
+"baseline_origin": [
+20,
+102
+],
+"id": "WALL-84-Y-LAMP-BRACKET"
+},
+"stub_09_x_plain_2": {
+"axis": "X",
+"profile": "FULL-DIAMOND",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-X-PLAIN-2"
+},
+"stub_09_x_plain_3": {
+"axis": "X",
+"profile": "FULL-DIAMOND",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-X-PLAIN-3"
+},
+"stub_09_x_outer_corner": {
+"axis": "X",
+"profile": "FULL-DIAMOND-OUTER",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-X-OUTER-CORNER"
+},
+"stub_09_x_inner_corner": {
+"axis": "X",
+"profile": "FULL-DIAMOND-INNER",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-X-INNER-CORNER"
+},
+"stub_09_y_plain_1": {
+"axis": "Y",
+"profile": "FULL-DIAMOND",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-Y-PLAIN-1"
+},
+"stub_09_y_plain_2": {
+"axis": "Y",
+"profile": "FULL-DIAMOND",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-Y-PLAIN-2"
+},
+"stub_09_y_plain_3": {
+"axis": "Y",
+"profile": "FULL-DIAMOND",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-Y-PLAIN-3"
+},
+"stub_09_y_outer_corner": {
+"axis": "Y",
+"profile": "FULL-DIAMOND-OUTER",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-Y-OUTER-CORNER"
+},
+"stub_09_y_inner_corner": {
+"axis": "Y",
+"profile": "FULL-DIAMOND-INNER",
+"rise": 9,
+"top_vertex": [
+36,
+85
+],
+"id": "STUB-09-Y-INNER-CORNER"
+},
+"step_10_x_plain": {
+"axis": "X",
+"profile": "X",
+"rise": 10,
+"baseline_origin": [
+52,
+102
+],
+"id": "STEP-10-X-PLAIN"
+},
+"step_10_x_outer_corner": {
+"axis": "X",
+"profile": "FRONT",
+"rise": 10,
+"baseline_origin": [
+36,
+126
+],
+"id": "STEP-10-X-OUTER-CORNER"
+},
+"step_10_x_inner_corner": {
+"axis": "X",
+"profile": "BACK",
+"rise": 10,
+"baseline_origin": [
+36,
+94
+],
+"id": "STEP-10-X-INNER-CORNER"
+},
+"step_10_y_plain": {
+"axis": "Y",
+"profile": "Y",
+"rise": 10,
+"baseline_origin": [
+20,
+102
+],
+"id": "STEP-10-Y-PLAIN"
+},
+"step_10_y_outer_corner": {
+"axis": "Y",
+"profile": "FRONT",
+"rise": 10,
+"baseline_origin": [
+36,
+126
+],
+"id": "STEP-10-Y-OUTER-CORNER"
+},
+"step_10_y_inner_corner": {
+"axis": "Y",
+"profile": "BACK",
+"rise": 10,
+"baseline_origin": [
+36,
+94
+],
+"id": "STEP-10-Y-INNER-CORNER"
+},
+"terrace_20_x_plain": {
+"axis": "X",
+"profile": "X",
+"rise": 20,
+"baseline_origin": [
+52,
+102
+],
+"id": "TERRACE-20-X-PLAIN"
+},
+"terrace_20_x_outer_corner": {
+"axis": "X",
+"profile": "FRONT",
+"rise": 20,
+"baseline_origin": [
+36,
+126
+],
+"id": "TERRACE-20-X-OUTER-CORNER"
+},
+"terrace_20_x_inner_corner": {
+"axis": "X",
+"profile": "BACK",
+"rise": 20,
+"baseline_origin": [
+36,
+94
+],
+"id": "TERRACE-20-X-INNER-CORNER"
+},
+"terrace_20_y_plain": {
+"axis": "Y",
+"profile": "Y",
+"rise": 20,
+"baseline_origin": [
+20,
+102
+],
+"id": "TERRACE-20-Y-PLAIN"
+},
+"terrace_20_y_outer_corner": {
+"axis": "Y",
+"profile": "FRONT",
+"rise": 20,
+"baseline_origin": [
+36,
+126
+],
+"id": "TERRACE-20-Y-OUTER-CORNER"
+},
+"terrace_20_y_inner_corner": {
+"axis": "Y",
+"profile": "BACK",
+"rise": 20,
+"baseline_origin": [
+36,
+94
+],
+"id": "TERRACE-20-Y-INNER-CORNER"
+},
+"terrace_40_x_plain": {
+"axis": "X",
+"profile": "X",
+"rise": 40,
+"baseline_origin": [
+52,
+102
+],
+"id": "TERRACE-40-X-PLAIN"
+},
+"terrace_40_x_outer_corner": {
+"axis": "X",
+"profile": "FRONT",
+"rise": 40,
+"baseline_origin": [
+36,
+126
+],
+"id": "TERRACE-40-X-OUTER-CORNER"
+},
+"terrace_40_x_inner_corner": {
+"axis": "X",
+"profile": "BACK",
+"rise": 40,
+"baseline_origin": [
+36,
+94
+],
+"id": "TERRACE-40-X-INNER-CORNER"
+},
+"terrace_40_y_plain": {
+"axis": "Y",
+"profile": "Y",
+"rise": 40,
+"baseline_origin": [
+20,
+102
+],
+"id": "TERRACE-40-Y-PLAIN"
+},
+"terrace_40_y_outer_corner": {
+"axis": "Y",
+"profile": "FRONT",
+"rise": 40,
+"baseline_origin": [
+36,
+126
+],
+"id": "TERRACE-40-Y-OUTER-CORNER"
+},
+"terrace_40_y_inner_corner": {
+"axis": "Y",
+"profile": "BACK",
+"rise": 40,
+"baseline_origin": [
+36,
+94
+],
+"id": "TERRACE-40-Y-INNER-CORNER"
+},
+"pillar_60": {
+"axis": "XY",
+"profile": "PILLAR",
+"rise": 60,
+"base_point": [
+36,
+118
+],
+"id": "PILLAR-60"
+},
+"pillar_broken": {
+"axis": "XY",
+"profile": "PILLAR",
+"rise": 29,
+"base_point": [
+36,
+118
+],
+"id": "PILLAR-BROKEN"
+},
+"coping_x": {
+"axis": "X",
+"profile": "X",
+"rise": 7,
+"baseline_origin": [
+52,
+102
+],
+"id": "COPING-X"
+},
+"coping_y": {
+"axis": "Y",
+"profile": "Y",
+"rise": 7,
+"baseline_origin": [
+20,
+102
+],
+"id": "COPING-Y"
+},
+"coping_outer_corner": {
+"axis": "XY",
+"profile": "FRONT",
+"rise": 7,
+"baseline_origin": [
+36,
+126
+],
+"id": "COPING-OUTER-CORNER"
+},
+"coping_inner_corner": {
+"axis": "XY",
+"profile": "BACK",
+"rise": 7,
+"baseline_origin": [
+36,
+94
+],
+"id": "COPING-INNER-CORNER"
+},
+"balustrade_x_full": {
+"axis": "X",
+"profile": "X",
+"rise": 22,
+"baseline_origin": [
+52,
+102
+],
+"id": "BALUSTRADE-X-FULL"
+},
+"balustrade_y_full": {
+"axis": "Y",
+"profile": "Y",
+"rise": 22,
+"baseline_origin": [
+20,
+102
+],
+"id": "BALUSTRADE-Y-FULL"
+},
+"balustrade_x_low": {
+"axis": "X",
+"profile": "X",
+"rise": 9,
+"baseline_origin": [
+52,
+102
+],
+"id": "BALUSTRADE-X-LOW"
+},
+"balustrade_y_low": {
+"axis": "Y",
+"profile": "Y",
+"rise": 9,
+"baseline_origin": [
+20,
+102
+],
+"id": "BALUSTRADE-Y-LOW"
 }
 },
-"source": "generated by the art desk (2026-12-03, WORKED-STONE-HALLS-X-CHECKPOINT, art-wanted section 113: deep16/_src/worked-stone-113/checkpoint-1203), cut by tools/workedstone-sheet.py"
+"source": "generated by the art desk (2026-12-03: WORKED-STONE-HALLS-X-CHECKPOINT, deep16/_src/worked-stone-113/checkpoint-1203, then WORKED-STONE-HALLS-CUTTER-HANDOFF, deep16/_src/worked-stone-113/full-1203; art-wanted section 113), cut by tools/workedstone-sheet.py"
 },
 "wynn_p1": {
 "image": "art/wynn_p1.png?v=da3ccd8618",
