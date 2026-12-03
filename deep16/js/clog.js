@@ -162,7 +162,7 @@
     ctx.globalAlpha = 0.85; ctx.fillStyle = 'rgba(10,8,16,.78)'; ctx.fillRect(3, ty, tw, 9);
     ctx.strokeStyle = R('silver', 2); ctx.strokeRect(3.5, ty + 0.5, tw - 1, 8);
     D.text(ctx, tl, 6, ty + 1, R('silver', 5)); ctx.globalAlpha = 1;
-    B.clogRects.push({ x: 3, y: ty, w: tw, h: 9 });
+    B.clogRects.push({ x: 3, y: ty, w: tw, h: 9, tab: true });
     var y = ty - 2 - CL.PITCH + slide;
     // (a figure standing under the rows: the rows it is under thin to a third, so the feet and the square stay seen -- his "not cover what a player needs")
     var figs = []; if (D.ui && D.ui.unitPos && D.grid && D.grid.standing) (B.units || []).forEach(function (u) { if (!D.grid.standing(u) || (D.fog && D.fog.hides && D.fog.hides(B, u))) return; try { var p = D.ui.unitPos(B, u); if (p && p.x < CL.W + 16 && p.y > yb - 90) figs.push({ x0: p.x - 10, x1: p.x + 10, y0: p.y - 30, y1: p.y + 6 }); } catch (e) { } });
@@ -178,11 +178,12 @@
     }
     ctx.globalAlpha = 1;
   };
-  // the mouse over the log (a drawn row or the tab), and not over the ring, a button or a prompt drawn above it
+  // the mouse over the log's tab, and not over the ring, a button or a prompt drawn above it. ONLY THE TAB OPENS THE REVIEW (2026-12-03, Griz: "the mouse-click on
+  // the combat log is too large, we'll have to make them click a button"): the scrolling rows are no longer a click, so a click on the floor under them goes to the floor
   CL.over = function (B, x, y) {
     var inR = function (r) { return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; };
     if ((B.uiRects || []).some(inR) || (B.buttons || []).some(inR)) return false;
-    return (B.clogRects || []).some(inR);
+    return (B.clogRects || []).some(function (r) { return r.tab && inR(r); });
   };
 
   // ------------------------------------------------------------------ the review: the whole fight's log, full sentences, round and turn marked

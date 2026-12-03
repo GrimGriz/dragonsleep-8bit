@@ -24641,6 +24641,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       B.t += 1; try { B.draw(ctxL); } catch (eD) { repLG.errors.push('draw: ' + String(eD && eD.stack || eD).slice(0, 400)); }
       var rr = (B.clogRects || []).filter(function (r) { return r.row; }), inBox = rr.every(function (r) { return r.x >= 0 && r.x + r.w <= 240 && r.y >= 120 && r.y + r.h <= 226; });
       okLG('3 the scroll drawn: ' + rr.length + ' rows, ' + rr.map(function (r) { return r.x + ',' + r.y + ' ' + r.w + 'x' + r.h; }).join('; ') + ' (want 5, all inside x 0-240, y 120-226; the newest the last event)', rr.length === CLg.ROWS && inBox && rr[0].row.e === lastLG(B));
+      // ---- 3b: only the tab is a click (2026-12-03, Griz: "the mouse-click on the combat log is too large, we'll have to make them click a button")
+      var tabR = (B.clogRects || []).filter(function (r) { return r.tab; })[0], inTab = function (x, y) { return !!tabR && x >= tabR.x && x < tabR.x + tabR.w && y >= tabR.y && y < tabR.y + tabR.h; };
+      var clickAt = function (x, y) { var Mo = D.input.mouse; Mo.x = x; Mo.y = y; Mo.click = true; var took = CLg.frame(B); Mo.click = false; return took; };
+      // (each row clicked at a point of its own off the tab: the newest row slides up over the tab as it comes in, and a point on the tab there is the tab)
+      var rowPts = rr.map(function (r) { var y = r.y + Math.floor(r.h / 2), x = r.x + r.w - 2; return inTab(x, y) ? null : [x, y]; }).filter(Boolean);
+      var rowOpened = rowPts.map(function (p) { var t = clickAt(p[0], p[1]) || !!B.review; B.review = null; return t; }).some(Boolean);
+      var tabTook = !!tabR && clickAt(tabR.x + Math.floor(tabR.w / 2), tabR.y + Math.floor(tabR.h / 2)), tabOpened = !!B.review; B.review = null; D.input.clear();
+      okLG('3b a click on the log: on its rows (' + rowPts.length + ' of ' + rr.length + ' clicked off the tab) opens it ' + rowOpened + ' (want false: the floor under them takes the click); on the tab ' + (tabR ? tabR.w + 'x' + tabR.h : 'none') + ' opens it ' + tabOpened, !!tabR && rowPts.length >= 4 && !rowOpened && tabTook && tabOpened);
       // ---- 4: the review
       var stepped = 0, st0 = B.step; B.step = function () { stepped++; return st0.apply(this, arguments); };
       D.input.press('log'); B.frame(); D.input.release('log'); D.input.clear();
