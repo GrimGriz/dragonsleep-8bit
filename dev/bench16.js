@@ -3324,8 +3324,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var mSK = D.iso.load(MSK), rimSK = [], rimOpenSK = 0;
       for (var ySK = 0; ySK < mSK.h; ySK++) for (var xSK = 0; xSK < mSK.w; xSK++) if (xSK === 0 || ySK === 0 || xSK === mSK.w - 1 || ySK === mSK.h - 1) { rimSK.push([xSK, ySK]); if (mSK.at(xSK, ySK).walk) rimOpenSK++; }
       var hashSK = MSK.rows.join('').split('#').length - 1, oldHashSK = D.MAPS.snootroad.rows.join('').split('#').length - 1;
-      okSK('2 ' + MSK.name + ' (' + mSK.w + ' x ' + mSK.h + ', ground ' + MSK.ground + '): ' + hashSK + ' squares of rock (the walled Road South has ' + oldHashSK + '); the rim open all round, ' + rimOpenSK + ' of ' + rimSK.length + ' squares',
-        hashSK === 0 && oldHashSK > 0 && rimOpenSK === rimSK.length && rimSK.length === 2 * (mSK.w + mSK.h) - 4 && MSK.ground === 'earth');
+      okSK('2 ' + MSK.name + ' (' + mSK.w + ' x ' + mSK.h + ', ground ' + MSK.ground + '): ' + hashSK + ' squares of rock (the Road South ' + oldHashSK + ': open to its edges too since 12-03 evening, mode=outdoor1203); the rim open all round, ' + rimOpenSK + ' of ' + rimSK.length + ' squares',
+        hashSK === 0 && rimOpenSK === rimSK.length && rimSK.length === 2 * (mSK.w + mSK.h) - 4 && MSK.ground === 'earth');
       // 3. the road through it: the columns that are road in every row, from the far edge to the near; the four walk in on it
       var roadColsSK = []; for (var cSK = 0; cSK < mSK.w; cSK++) if (MSK.rows.every(function (r) { return r.charAt(cSK) === ','; })) roadColsSK.push(cSK);
       var entryOnSK = MSK.entry.every(function (q) { return MSK.rows[q[1]].charAt(q[0]) === ','; });
@@ -38933,6 +38933,55 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // cause they have some camouflage ability?", "5 - are you saying we got props from the art department and are keeping the code ones despite doing this map review?"):
   // the dressed maps name the art's limestone, and the grick's and the roper's hides are drawn in it; Web Gulch's rock in the cave art over its own earth; the bog's turf
   // bank in place of its rock, its floor its own; stalactites, trickles, drips and mushrooms on the caves; stumps and bushes outside; which water runs as a stream.
+  // AN OUTSIDE FIGHT HAS NO WALLS (mode=outdoor1203; the maps seat maps-1203s, 12-03 evening -- RULED, Griz: "1 - yes, the outdoor ones ringed in by a wall", "2 - replace
+  // walls with open ground, edges can escape", on his note "this is an outside encounter that should have zero walls"): the five outdoor maps the 12-02 pass had ringed in a
+  // bank, hedge or wall -- snootroad, dominionroad, southroad, bridge, bog -- open ground to every edge, the Bridge's drop either side of it kept. 1. no '#' but the drop;
+  // 2. every rim square open but the drop's, and a fight on each has ways out on all four edges; 3. every fight's foes, entry and riders on open squares as before, the
+  // rules of the squares that were open unchanged; 4. nothing of the bank, hedge or wall left standing; 5. no other outdoor map ringed in rock (Web Gulch, a ravine, kept).
+  if (get('mode', '') === 'outdoor1203') {
+    var repO = { checks: [], errors: [] }, isoO = D.iso;
+    var okO = function (c, s) { repO.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endO = function () { if (errs.length) repO.errors = repO.errors.concat(errs); var fO = repO.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repO.ok = !fO && !repO.errors.length; repO.summary = (repO.checks.length - fO) + '/' + repO.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repO); document.body.appendChild(pz); };
+    try {
+      var FIVE = ['snootroad', 'dominionroad', 'southroad', 'bridge', 'bog'], dropO = function (k, x, y) { return k === 'bridge' && y >= 5 && y <= 9; };
+      var cpO = function (def) { return JSON.parse(JSON.stringify(def)); };
+      // 1. no rock but the Bridge's drop
+      var hashO = FIVE.map(function (k) { var n = 0, out = 0; D.MAPS[k].rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#') { n++; if (!dropO(k, x, y)) out++; } }); return [k, n, out]; });
+      okO(hashO.every(function (h) { return h[2] === 0; }) && hashO.filter(function (h) { return h[0] === 'bridge'; })[0][1] === 78, 'no rock on the five but the Bridge\'s drop (rows 5-9): ' + hashO.map(function (h) { return h[0] + ' ' + h[1]; }).join(', '));
+      // 2. the rim open; a fight on each with ways out on all four edges
+      var rimBad = [], exitBad = [];
+      FIVE.forEach(function (k) {
+        var m = isoO.load(cpO(D.MAPS[k]));
+        for (var y = 0; y < m.h; y++) for (var x = 0; x < m.w; x++) if ((x === 0 || y === 0 || x === m.w - 1 || y === m.h - 1) && !dropO(k, x, y) && !m.at(x, y).walk && 'WV'.indexOf(m.at(x, y).ch) < 0) rimBad.push(k + ' ' + x + ',' + y);
+        var fid = ((D.FIGHTS || []).filter(function (f) { return f.map === k; })[0] || {}).id || null;
+        var B = fid ? new D.Battle({ ladder: true, fight: fid, bench: true }) : null;
+        if (!B) { exitBad.push(k + ': no fight'); return; }
+        D.battle = B; B.enter(); var n = 0; while (!B.order.length && n++ < 400) B.co.next();
+        var ex = B.exits || [], sides = [ex.some(function (q) { return q[1] === 0; }), ex.some(function (q) { return q[0] === B.map.w - 1; }), ex.some(function (q) { return q[1] === B.map.h - 1; }), ex.some(function (q) { return q[0] === 0; })];
+        if (!sides.every(Boolean)) exitBad.push(k + ' (' + fid + '): ' + sides.join(','));
+      });
+      okO(!rimBad.length, 'every edge square of the five open ground (the Bridge\'s drop and the wagons\' squares aside)' + (rimBad.length ? ' -- closed: ' + rimBad.slice(0, 6).join('; ') : ''));
+      okO(!exitBad.length, 'a fight on each has ways out (LEAVE THE FIGHT) on the far, right, near and left edges' + (exitBad.length ? ' -- ' + exitBad.join('; ') : ''));
+      // 3. every fight on them: its foes, entry and riders on open squares; the squares that were open keep their rules
+      var onBad = [], FS = (D.FIGHTS || []).filter(function (f) { return FIVE.indexOf(f.map) >= 0; }), FIDS = FS.map(function (f) { return f.id; });
+      FS.forEach(function (F) {
+        var f = F.id, m = isoO.load(cpO(D.MAPS[F.map])), at = function (q, w) { var s = m.at(q[0], q[1]); if (!s || !s.open) onBad.push(f + ' ' + w + ' ' + q.join(',')); };
+        (F.foes || []).forEach(function (u) { if (u.at) at(u.at, u.id); }); (D.MAPS[F.map].entry || []).forEach(function (q) { at(q, 'entry'); });
+      });
+      okO(FIDS.length >= 7 && !onBad.length, 'the ' + FIDS.length + ' fights on the five (' + FIDS.join(' ') + '): every foe and entry square open' + (onBad.length ? ' -- ' + onBad.slice(0, 5).join('; ') : ''));
+      var ringRule = [];
+      FIVE.forEach(function (k) { var m = isoO.load(cpO(D.MAPS[k])); m.sq.forEach(function (s) { if ((s.ch === '.' || s.ch === 'g') && (!s.walk || s.difficult || s.gz)) ringRule.push(k + ' ' + s.x + ',' + s.y); }); });
+      okO(!ringRule.length, 'the open ground plain going: walked, not difficult, on the ground (meadow, g, as grass)' + (ringRule.length ? ' -- ' + ringRule.slice(0, 5).join('; ') : ''));
+      // 4. nothing of the bank, hedge or wall
+      var sideLeft = FIVE.filter(function (k) { var d = D.MAPS[k]; return (d.openRoad && d.openRoad.side) || isoO.load(cpO(d)).props.some(function (p) { return p.kind === 'roadside'; }); });
+      okO(!sideLeft.length, 'no bank, hedge or drystone wall left on the five' + (sideLeft.length ? ' -- on: ' + sideLeft.join(' ') : ''));
+      // 5. no other outdoor map ringed in rock
+      var ringed = Object.keys(D.MAPS).filter(function (k) { var d = D.MAPS[k]; if (d.ground !== 'earth' || FIVE.indexOf(k) >= 0 || k === 'gulch' || !d.rows) return false; var r0 = d.rows[0], rN = d.rows[d.rows.length - 1]; return /^#+$/.test(r0.replace(/[=~]/g, '#')) && /#/.test(rN); });
+      okO(!ringed.length, 'no other outdoor map (ground earth) ringed in rock; Web Gulch, a ravine, keeps its own' + (ringed.length ? ' -- ringed: ' + ringed.join(' ') : ''));
+    } catch (eO) { repO.errors.push(String(eO && eO.stack || eO).slice(0, 900)); }
+    endO();
+    return;
+  }
   // TWO MAP SIGNATURES (mode=signature1203; the maps seat maps-1203e, 12-03 evening, on Griz's "start the seat on the two map signatures" -- the maps lane's list, items 1
   // and 4): THE KING'S ROAD -- every '=' square on a cave map in the highway's carved road (hwfloor_p1 ROAD-Y), the Causeway's crossing in its causeway blocks (BLOCK-Y), only a
   // map with the road asking for the highway's sheet; THE POINT -- its ground the open road's grass, reeds at the water's edge, its lantern post the Wet's drawn lamp. The look
@@ -39033,9 +39082,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           // 2. Web Gulch: its rock the cave art's, its floor its own
           var gd = cpk(D.MAPS.gulch), gm = isoK.load(gd), gfar = gm.sq.filter(function (s) { return s.rock === 'far' && s.ch === '#'; }).length;
           okK(!!gd.caveArt && CAk.groundAt(gd, 5, 10) === null && !!gm.def.rockArt && gfar > 10 && isoK.stoneOf() === 'limestone', 'Web Gulch: its ' + gfar + ' far walls through the cave art, its earth floor its own (5,10: ' + CAk.groundAt(gd, 5, 10) + ')');
-          // 3. the bog: the turf bank where the rock stood, its floor its own
+          // 3. the bog: its floor its own; its ring of rock, a turf bank till 12-03 evening, open ground to the edge since (his "replace walls with open ground, edges can
+          // escape": mode=outdoor1203 has the five such maps)
           var bd = cpk(D.MAPS.bog), bm = isoK.load(bd), banks = bm.props.filter(function (p) { return p.kind === 'roadside'; }), rockLeft = bm.props.filter(function (p) { return p.kind === 'rock'; }).length;
-          okK(banks.length > 20 && rockLeft === 0 && ORk.groundAt(bd, 5, 5) === null && /^grass_/.test(ORk.groundAt(bd, 0, 0) || '') && banks.every(function (p) { return /^bank_/.test(p.piece); }), 'the bog: ' + banks.length + ' pieces of turf bank, ' + rockLeft + ' rock left, its floor its own (5,5: ' + ORk.groundAt(bd, 5, 5) + '), grass under the bank (0,0: ' + ORk.groundAt(bd, 0, 0) + ')');
+          okK(banks.length === 0 && rockLeft === 0 && ORk.groundAt(bd, 5, 5) === null && ORk.groundAt(bd, 0, 0) === null && bm.at(0, 0).walk, 'the bog: its floor its own (5,5: ' + ORk.groundAt(bd, 5, 5) + '), its ring open ground to the edge since 12-03 evening (0,0 walked: ' + bm.at(0, 0).walk + '), ' + banks.length + ' bank, ' + rockLeft + ' rock left');
           // 4. the caves' rest: stalactites, trickles and their drips, mushrooms -- every name on its sheet
           var ct = { stalactite: 0, trickle: 0, drip: 0, mush: 0 }, cbad = [];
           CAVE.forEach(function (k) { isoK.load(cpk(D.MAPS[k])).props.forEach(function (p) {

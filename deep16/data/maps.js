@@ -24,6 +24,10 @@
 // Set design (09-27): these roads now run off the map's far edge -- an open edge is a way out (LEAVE THE FIGHT) --
 // snootroad, bridge, causeway, breach, restcamp (both ends), barricade, cutwalls. The seam, the lamp, the camps, the
 // bog, the point and the gulch keep their dead ends.
+// AN OUTSIDE FIGHT HAS NO WALLS (12-03 evening, Griz, on the open road's banks where the cave rock had stood: "it looks like the last map pass took what used to be walls and
+// replaced them with not-walls, rather than saying 'oh, this is an outside encounter that should have zero walls'"; then "1 - yes, the outdoor ones ringed in by a wall",
+// "2 - replace walls with open ground, edges can escape"): the Road South and its wagon twin, the Road by Day, the Bridge and the Glowseep open to every edge, as the Pit
+// road's hills (11-24); the Bridge keeps the drop either side of it. Web Gulch, a ravine, keeps its rock. A new outdoor map: no ring of '#'.
 
 // Web Gulch, the strung end (the 8-bit game's `gulch`): the ravine closes into a knot of web, and on a shelf of rock
 // above it the ettercap sits braiding. The slab at (3, 10-11) is the only way up.
@@ -443,25 +447,25 @@ window.D16.MAPS.restcamp = {
 // wide over a drop (the rock either side of it is the drop); the camp's ground beyond.
 window.D16.MAPS.bridge = {
   name: 'The Bridge',
-  openRoad: { road: '', side: 'wall', keep: [[0, 4, 20, 6]] }, // (keep: the drop either side of the bridge stays the code's rock)
+  openRoad: { road: '', keep: [[0, 5, 20, 5]] }, // (keep: the drop either side of the bridge stays the code's rock) (12-03 evening, the maps seat maps-1203s, his "replace walls with open ground, edges can escape": the camp's end and the near bank, a drystone wall since 12-02, open ground to the edge; the drop, rows 5-9, kept)
   sub: 'the way into the camp',
   step: 10,
   ground: 'earth',
   rows: [
-    '########====########',
-    '##......====......##',
-    '#.......====.......#',
-    '#...P...====.P.....#',
-    '##......======....##',
+    'g.g.....====g..g...g',
+    '........====......g.',
+    '........====........',
+    'g...P...====.P......',
+    '........======......',
     '########====########',
     '########====########',
     '########====########',
     '########====########',
     '#######.====.#######',
-    '####....====....####',
-    '###..............###',
-    '####............####',
-    '######........######'
+    '........====........',
+    'g................g..',
+    '.g..................',
+    'g..g................'
   ],
   entry: [[9, 12], [10, 12], [9, 13], [10, 13], [8, 12]],
   foes: [],
@@ -508,26 +512,26 @@ window.D16.MAPS.northroad = {
 // scrub and stones (the rubble), and the Snoot's young blood across it by day.
 window.D16.MAPS.snootroad = {
   name: 'The Road South',
-  openRoad: { road: '=', side: 'bank' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
+  openRoad: { road: '=' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js) (12-03 evening, the maps seat maps-1203s, Griz: "1 - yes, the outdoor ones ringed in by a wall", "2 - replace walls with open ground, edges can escape": the ring of rock -- a turf bank since 12-02 -- open ground to the map's edge, every edge square a way out; a few of its squares meadow, g)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'south of the Halfway Inn',
   step: 10,
   ground: 'earth',
   rows: [
-    '########====########',
-    '#####...====...#####',
-    '###.....====.....###',
-    '##....r.====.r....##',
-    '#.......====.......#',
-    '#.......====.......#',
-    '#...rr..====.......#',
-    '#.......====...rr..#',
-    '#.......====.......#',
-    '##......====......##',
-    '###.....====.....###',
-    '####....====....####',
-    '######..====..######',
-    '########====########'
+    'g.g.....====.gg.....',
+    'g.g.....====....g.gg',
+    '........====........',
+    '......r.====.r....g.',
+    '........====.......g',
+    '........====........',
+    '....rr..====........',
+    '........====...rr...',
+    '........====........',
+    '........====........',
+    '........====.....g..',
+    '...g....====.......g',
+    '........====.....g..',
+    '........====..g.g...'
   ],
   entry: [[9, 12], [10, 12], [9, 13], [10, 13], [8, 12]],
   foes: [],
@@ -540,7 +544,7 @@ window.D16.MAPS.snootroad = {
 // is a story beat once a recruiting encounter exists. data/fights.js snootwagon
 window.D16.MAPS.dominionroad = {
   name: 'The Road South',
-  openRoad: { road: '=', side: 'bank' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
+  openRoad: { road: '=' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js) (12-03 evening, the maps seat maps-1203s, his "replace walls with open ground, edges can escape": the ring open ground, as the Road South's)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'a Dominion wagon on it',
   step: 10,
@@ -548,20 +552,20 @@ window.D16.MAPS.dominionroad = {
   wagon: [9, 0, 'dmwagon_ne'],   // (the prison wagon drawn over the W two-by-two -- art-wanted 107, ART-169's HEAD 2, its door to screen lower left, toward the lady (9,2)
                                  //  and the mender (10,2): js/circles.js roadProps. `dmwagon_ne_open` for the recruits' encounter when it is built)
   rows: [
-    '########=WW=########',
-    '#####...=WW=...#####',
-    '###.....====.....###',
-    '##....r.====.r....##',
-    '#.......====.......#',
-    '#.......====.......#',
-    '#...rr..====.......#',
-    '#.......====...rr..#',
-    '#.......====.......#',
-    '##......====......##',
-    '###.....====.....###',
-    '####....====....####',
-    '######..====..######',
-    '########====########'
+    '..g....g=WW=g.......',
+    'gg..g...=WW=........',
+    'g.g.....====........',
+    'g.....r.====.r.....g',
+    '........====.......g',
+    '........====.......g',
+    '....rr..====........',
+    '........====...rr..g',
+    '........====........',
+    'g.......====........',
+    '........====.......g',
+    '........====........',
+    '.g......====...g....',
+    '.....g..====.g......'
   ],
   entry: [[9, 12], [10, 12], [9, 13], [10, 13], [8, 12]],
   foes: [],
@@ -627,26 +631,26 @@ window.D16.MAPS.pithills = {
 // ways off: the party comes up from the south). Lit: it is day.
 window.D16.MAPS.southroad = {
   name: 'The Road by Day',
-  openRoad: { road: '=', side: 'hedge' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
+  openRoad: { road: '=' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js) (12-03 evening, the maps seat maps-1203s, his "replace walls with open ground, edges can escape": the ring -- a hedgerow since 12-02 -- open ground; the pair still run for the north end, the map's `exit`)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the Pit road, the wagon stopped on it',
   step: 10,
   ground: 'earth',
   rows: [
-    '########====########',
-    '#####...====...#####',
-    '###.....====.....###',
-    '##....r.====.r....##',
-    '#.......=WW=.......#',
-    '#.......=WW=.......#',
-    '#...rr..=WW=.......#',
-    '#.......=VV=...rr..#',
-    '#.......====.......#',
-    '##......====......##',
-    '###.....====.....###',
-    '####....====....####',
-    '######..====..######',
-    '########====########'
+    '..gg...g====......g.',
+    '........====...g..gg',
+    '..g.....====......g.',
+    '......r.====.r....g.',
+    '........=WW=........',
+    '........=WW=........',
+    '....rr..=WW=........',
+    '........=VV=...rr...',
+    '........====........',
+    '........====........',
+    '..g.....====.......g',
+    '...g....====........',
+    'gg......====........',
+    '........====gg.g.g..'
   ],
   entry: [[9, 12], [10, 12], [9, 13], [10, 13], [8, 12]],
   exit: [[8, 0], [9, 0], [10, 0], [11, 0]],
@@ -1336,27 +1340,27 @@ window.D16.MAPS.seamwall = {
 // under an open sky; frogs and snakes in the water.
 window.D16.MAPS.bog = {
   plants: { reeds: 'r', low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'ferns'], share: 0.12 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js) (its r are reed-tussocks)
-  openRoad: { road: '', side: 'bank', ground: false }, // (2026-12-03 later, the maps seat, his "2 - leans": the open road's turf bank where the cave rock ringed the bog; its own floor kept -- js/openroad.js)
+  openRoad: { road: '', ground: false }, // (2026-12-03 later, the maps seat, his "2 - leans": the open road's turf bank where the cave rock ringed the bog; its own floor kept -- js/openroad.js) (12-03 evening, the maps seat maps-1203s, his "replace walls with open ground, edges can escape": the ring the bog's own ground to the edge, no bank)
   waterArt: { water: 'shallow', shore: 'none' }, // (2026-12-03, the maps seat: water that moves -- js/waterart.js; no shore: its pools two and three squares across, nearly every square an edge, the earth shore left green bank and a sliver of water)
   name: 'The Glowseep',
   sub: 'the bog, off the north road',
   step: 10,
   ground: 'earth',
   rows: [
-    '##################',
-    '####..~~~...r.####',
-    '###..~~~~~....~###',
-    '##..r~~~~...~~~~##',
-    '#.....~~..r.~~~~.#',
-    '#..r.......~~~...#',
-    '#~~~....r........#',
-    '#~~~~.......r..~~#',
-    '##~~..r.......~~~#',
-    '###.........r..###',
-    '####....~~.....###',
-    '######..~~..######',
-    '######......######',
-    '#######....#######'
+    '..................',
+    '......~~~...r.....',
+    '.....~~~~~....~...',
+    '....r~~~~...~~~~..',
+    '......~~..r.~~~~..',
+    '...r.......~~~....',
+    '.~~~....r.........',
+    '.~~~~.......r..~~.',
+    '..~~..r.......~~~.',
+    '............r.....',
+    '........~~........',
+    '........~~........',
+    '..................',
+    '..................'
   ],
   entry: [[8, 12], [9, 12], [8, 13], [9, 13], [7, 12]],
   foes: [],
