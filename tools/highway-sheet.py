@@ -31,15 +31,24 @@ if not os.path.isdir(os.path.join(SRC, 'highway-108')): SRC = pix.SRC
 NAME = 'hwfloor_p1'
 PAGES = {'PAGE-1-CARVED-ROAD': 'pages/HIGHWAY-PAGE-1-CARVED-ROAD-1X.png', 'PAGE-2-BLACK-WATER-AND-MADE-ROAD': 'pages/HIGHWAY-PAGE-2-BLACK-WATER-AND-MADE-ROAD-1X.png',
          'PAGE-3-NEW-TRANSITIONS': 'pages/HIGHWAY-PAGE-3-NEW-TRANSITIONS-1X.png',   # (page 3, the revision's 84 transitions, 12-02)
-         'PAGE-4-SHORELINE-AND-LAND-JOINS': 'pages/HIGHWAY-PAGE-4-SHORELINE-AND-LAND-JOINS-1X.png'}   # (page 4, the shoreline completion's 112, 12-02 evening)
-DEFAULT = os.path.join('highway-108', 'shoreline-1202', 'handoff')   # cut by default: the shoreline completion (12-02 evening, HIGHWAY-108-SHORELINE-CUTTER-HANDOFF):
+         'PAGE-4-SHORELINE-AND-LAND-JOINS': 'pages/HIGHWAY-PAGE-4-SHORELINE-AND-LAND-JOINS-1X.png',   # (page 4, the shoreline completion's 112, 12-02 evening)
+         'PAGE-5-PAVE-TO-ROAD': 'pages/HIGHWAY-PAGE-5-PAVE-TO-ROAD-1X.png',   # (page 5, the follow-up's 48: the made road against the dressed road, 12-02 night)
+         'PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL': 'pages/HIGHWAY-PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL-1X.png'}   # (page 6, its optional thin worked lip, 12, its own map)
+LIPMAP = 'OPTIONAL-LIP-CELL-MAP.csv'
+DEFAULT = os.path.join('highway-108', 'followup-1202d', 'handoff')   # cut by default since 12-02 night: the FOLLOW-UP (HIGHWAY-108-FLOOR-FOLLOW-UP-CUTTER-HANDOFF) --
+# the shoreline completion's 312 at their places with the water of DROP, COR, PAVE-EDGE, PAVE-OUT and PAVE-IN (80 cells) recoloured to open WATER in place, then
+# page 5's 48 PAVE-ROAD-EDGE/OUT/IN and page 6's 12 PAVE-ROAD-LIP-* appended (360 + 12 = 372). Before it, the shoreline completion
+# (highway-108/shoreline-1202/handoff, 12-02 evening, HIGHWAY-108-SHORELINE-CUTTER-HANDOFF):
 # pages 1 and 2 byte-identical to revision-1202/, page 3 the same but for the 32 CAVE-WATER and EDGE-WATER sides' water recoloured to the WATER tile's, page 4 new.
 # Its CELL-MAP.csv keeps the revision's 200 rows in their order, so every earlier tile keeps its name AND its place on the sheet; page 4's 112 are appended after them.
 # The revision itself is highway-108/revision-1202/, the first delivery highway-108/.
 
 # which side of the cell each family's edge lies on (the cutter notes): EDGE-<side> the screen side where raw cavern meets dressed floor; OUT-<pt> the dressed
 # quadrant at that point; IN-<pt> the raw quadrant at that point; DROP-<side> the exposed water side; COR-<pt> where two exposed sides meet
-FAMILY = {'PAVE-RAW-EDGE': 'made road, raw cavern on the named side', 'PAVE-RAW-OUT': 'made road quadrant at the named point, raw cavern round it',
+FAMILY = {'PAVE-ROAD-LIP-EDGE': 'made road, dressed road on the named side, the thin worked lip (optional)', 'PAVE-ROAD-LIP-OUT': 'made road point at the named corner, the lip (optional)',
+          'PAVE-ROAD-LIP-IN': 'dressed road quadrant at the named point, the lip (optional)', 'PAVE-ROAD-EDGE': 'made road, dressed road on the named side',
+          'PAVE-ROAD-OUT': 'made road quadrant at the named point, dressed road round it', 'PAVE-ROAD-IN': 'made road with the dressed road quadrant at the named point',
+          'PAVE-RAW-EDGE':'made road, raw cavern on the named side', 'PAVE-RAW-OUT': 'made road quadrant at the named point, raw cavern round it',
           'PAVE-RAW-IN': 'made road with the raw cavern quadrant at the named point', 'CAVE-WATER-OUT': 'raw cavern point at the named corner, water round it',
           'CAVE-WATER-IN': 'raw cavern with the water quadrant at the named point', 'EDGE-WATER-OUT': 'dressed granite point at the named corner, water round it',
           'EDGE-WATER-IN': 'dressed granite with the water quadrant at the named point',
@@ -59,7 +68,9 @@ def main():
     args = [a for a in sys.argv[1:] if a not in ('check', 'lay') and not a.endswith('.png')]
     src = args[0] if args else os.path.join(SRC, DEFAULT)
     rows = [r for r in csv.DictReader(open(os.path.join(src, 'CELL-MAP.csv'), encoding='utf-8')) if r['scale'] == '1']
-    imgs = {p: np.array(Image.open(os.path.join(src, f)).convert('RGBA')) for p, f in PAGES.items()}
+    if os.path.exists(os.path.join(src, LIPMAP)):
+        rows += list(csv.DictReader(open(os.path.join(src, LIPMAP), encoding='utf-8')))
+    imgs = {p: np.array(Image.open(os.path.join(src, f)).convert('RGBA')) for p, f in PAGES.items() if os.path.exists(os.path.join(src, f))}
     ys, xs = np.mgrid[0:32, 0:64]
     inside = np.abs(xs + 0.5 - 32) / 32.0 + np.abs(ys + 0.5 - 16) / 16.0 <= 1.0 + 1e-6
     items, cells, fails, moved, seen = [], {}, [], 0, set()
@@ -116,7 +127,7 @@ def lay(out):
         return sh.crop((b[0], b[1], b[0] + b[2], b[1] + b[3]))
     # (land, other, side family, corner family): a side tile is named by the side the OTHER material is on, a corner by the land's point (OUT) / the other's point (IN)
     SETS = [('raw', 'water', 'cave_water', 'cave_water'), ('road_x', 'water', 'edge_water', 'edge_water'),
-            ('pave_x', 'water', 'pave_edge', 'pave'), ('pave_x', 'raw', 'pave_raw_edge', 'pave_raw')]
+            ('pave_x', 'water', 'pave_edge', 'pave'), ('pave_x', 'raw', 'pave_raw_edge', 'pave_raw'), ('pave_x', 'road_x', 'pave_road_edge', 'pave_road')]
     def ring(i, j, n, land_inside, side, corner, v):
         lo, hi = 0, n - 1
         if land_inside:   # an island: the other material is outside

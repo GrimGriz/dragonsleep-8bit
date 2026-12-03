@@ -319,7 +319,67 @@
   "pave_raw_in_l1": "520,660,64,32,32,0",
   "pave_raw_in_l2": "585,660,64,32,32,0",
   "pave_raw_in_l3": "650,660,64,32,32,0",
-  "pave_raw_in_l4": "715,660,64,32,32,0"
+  "pave_raw_in_l4": "715,660,64,32,32,0",
+  "pave_road_edge_ur1": "780,660,64,32,32,0",
+  "pave_road_edge_ur2": "845,660,64,32,32,0",
+  "pave_road_edge_ur3": "910,660,64,32,32,0",
+  "pave_road_edge_ur4": "0,693,64,32,32,0",
+  "pave_road_edge_lr1": "65,693,64,32,32,0",
+  "pave_road_edge_lr2": "130,693,64,32,32,0",
+  "pave_road_edge_lr3": "195,693,64,32,32,0",
+  "pave_road_edge_lr4": "260,693,64,32,32,0",
+  "pave_road_edge_ll1": "325,693,64,32,32,0",
+  "pave_road_edge_ll2": "390,693,64,32,32,0",
+  "pave_road_edge_ll3": "455,693,64,32,32,0",
+  "pave_road_edge_ll4": "520,693,64,32,32,0",
+  "pave_road_edge_ul1": "585,693,64,32,32,0",
+  "pave_road_edge_ul2": "650,693,64,32,32,0",
+  "pave_road_edge_ul3": "715,693,64,32,32,0",
+  "pave_road_edge_ul4": "780,693,64,32,32,0",
+  "pave_road_out_t1": "845,693,64,32,32,0",
+  "pave_road_out_t2": "910,693,64,32,32,0",
+  "pave_road_out_t3": "0,726,64,32,32,0",
+  "pave_road_out_t4": "65,726,64,32,32,0",
+  "pave_road_out_r1": "130,726,64,32,32,0",
+  "pave_road_out_r2": "195,726,64,32,32,0",
+  "pave_road_out_r3": "260,726,64,32,32,0",
+  "pave_road_out_r4": "325,726,64,32,32,0",
+  "pave_road_out_b1": "390,726,64,32,32,0",
+  "pave_road_out_b2": "455,726,64,32,32,0",
+  "pave_road_out_b3": "520,726,64,32,32,0",
+  "pave_road_out_b4": "585,726,64,32,32,0",
+  "pave_road_out_l1": "650,726,64,32,32,0",
+  "pave_road_out_l2": "715,726,64,32,32,0",
+  "pave_road_out_l3": "780,726,64,32,32,0",
+  "pave_road_out_l4": "845,726,64,32,32,0",
+  "pave_road_in_t1": "910,726,64,32,32,0",
+  "pave_road_in_t2": "0,759,64,32,32,0",
+  "pave_road_in_t3": "65,759,64,32,32,0",
+  "pave_road_in_t4": "130,759,64,32,32,0",
+  "pave_road_in_r1": "195,759,64,32,32,0",
+  "pave_road_in_r2": "260,759,64,32,32,0",
+  "pave_road_in_r3": "325,759,64,32,32,0",
+  "pave_road_in_r4": "390,759,64,32,32,0",
+  "pave_road_in_b1": "455,759,64,32,32,0",
+  "pave_road_in_b2": "520,759,64,32,32,0",
+  "pave_road_in_b3": "585,759,64,32,32,0",
+  "pave_road_in_b4": "650,759,64,32,32,0",
+  "pave_road_in_l1": "715,759,64,32,32,0",
+  "pave_road_in_l2": "780,759,64,32,32,0",
+  "pave_road_in_l3": "845,759,64,32,32,0",
+  "pave_road_in_l4": "910,759,64,32,32,0",
+  "pave_road_lip_edge_ur1": "0,792,64,32,32,0",
+  "pave_road_lip_edge_lr1": "65,792,64,32,32,0",
+  "pave_road_lip_edge_ll1": "130,792,64,32,32,0",
+  "pave_road_lip_edge_ul1": "195,792,64,32,32,0",
+  "pave_road_lip_out_t1": "260,792,64,32,32,0",
+  "pave_road_lip_out_r1": "325,792,64,32,32,0",
+  "pave_road_lip_out_b1": "390,792,64,32,32,0",
+  "pave_road_lip_out_l1": "455,792,64,32,32,0",
+  "pave_road_lip_in_t1": "520,792,64,32,32,0",
+  "pave_road_lip_in_r1": "585,792,64,32,32,0",
+  "pave_road_lip_in_b1": "650,792,64,32,32,0",
+  "pave_road_lip_in_l1": "715,792,64,32,32,0"
  },
  "cells": {
   "road_x1": {
@@ -4065,6 +4125,726 @@
    "wall": null,
    "geometry": null,
    "variant": "4"
+  },
+  "pave_road_edge_ur1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_edge_ur2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_edge_ur3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_edge_ur4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_edge_lr1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_edge_lr2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LR2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_edge_lr3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LR3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_edge_lr4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LR4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_edge_ll1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_edge_ll2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_edge_ll3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_edge_ll4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-LL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_edge_ul1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_edge_ul2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UL2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_edge_ul3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UL3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_edge_ul4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-EDGE-UL4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_out_t1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_out_t2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_out_t3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_out_t4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_out_r1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_out_r2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_out_r3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_out_r4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_out_b1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_out_b2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_out_b3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_out_b4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_out_l1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_out_l2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_out_l3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_out_l4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-OUT-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road quadrant at the named point, dressed road round it",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_in_t1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_in_t2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-T2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_in_t3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-T3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_in_t4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-T4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_in_r1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_in_r2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-R2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_in_r3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-R3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_in_r4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-R4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_in_b1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_in_b2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-B2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_in_b3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-B3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_in_b4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-B4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_in_l1": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_in_l2": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-L2",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "2"
+  },
+  "pave_road_in_l3": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-L3",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "3"
+  },
+  "pave_road_in_l4": {
+   "page": "PAGE-5-PAVE-TO-ROAD",
+   "id": "PAVE-ROAD-IN-L4",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road with the dressed road quadrant at the named point",
+   "wall": null,
+   "geometry": null,
+   "variant": "4"
+  },
+  "pave_road_lip_edge_ur1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-EDGE-UR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_edge_lr1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-EDGE-LR1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_edge_ll1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-EDGE-LL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_edge_ul1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-EDGE-UL1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_out_t1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-OUT-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road point at the named corner, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_out_r1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-OUT-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road point at the named corner, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_out_b1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-OUT-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road point at the named corner, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_out_l1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-OUT-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "made road point at the named corner, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_in_t1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-IN-T1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road quadrant at the named point, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_in_r1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-IN-R1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road quadrant at the named point, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_in_b1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-IN-B1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road quadrant at the named point, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
+  },
+  "pave_road_lip_in_l1": {
+   "page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+   "id": "PAVE-ROAD-LIP-IN-L1",
+   "foot": [
+    1,
+    1
+   ],
+   "facing": "dressed road quadrant at the named point, the lip (optional)",
+   "wall": null,
+   "geometry": null,
+   "variant": "1"
   }
  },
  "source": "generated by the art desk (2026-12-02, HIGHWAY-108-FLOOR-CUTTER-HANDOFF: deep16/_src/highway-108), cut by tools/highway-sheet.py"
