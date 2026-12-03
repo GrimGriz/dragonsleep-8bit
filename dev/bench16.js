@@ -7519,10 +7519,27 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       if (up8 === 'solskaft_garrison') { var gt = Bg8.roam.token; [['armory', [3, 5]], ['west barracks', [3, 11]], ['smokehouse', [19, 5]], ['east barracks', [19, 11]], ['the pool', [11, 2]]].forEach(function (p) { gt.x = GA.stair[0]; gt.y = GA.stair[1]; if (RS3.walkRoute(gt, p[1])) rooms8.push(p[0]); }); }
       var bunks8 = Object.keys(SKs3.GBUNKS || {}), dark8 = bunks8.filter(function (k) { return !SKs3.GBUNKS[k]; }).length;
       var out8 = null, down8 = null;
-      if (up8 === 'solskaft_garrison') { var g8 = Bg8.roam.token; g8.x = 16; g8.y = 2; Bg8.roam.fw = [0, -1]; g8.y = 1; Bg8.cards = []; driveS3(RS3.arrive(Bg8), null, 400); out8 = window.DS.stripCodes(((Bg8.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')) + ' @' + g8.x + ',' + g8.y;
+      if (up8 === 'solskaft_garrison') { var g8 = Bg8.roam.token; out8 = 'to the falls-works since 12-03 later: check 9'; // (barred at first; his "garrison to behind the falls another [way in]")
         g8.x = 11; g8.y = 14; Bg8.roam.fw = [0, 1]; g8.y = 15; Bg8.cards = []; driveS3(RS3.arrive(Bg8), function () { return D.top() !== Bg8 || RS3.def.key !== 'solskaft_garrison'; }, 2000); var Bd8 = topS3(); down8 = RS3.def.key + ' ' + (Bd8 && Bd8.roam ? Bd8.roam.token.x + ',' + (SKs3.H - 1 - Bd8.roam.token.y) : '-'); }
       okS3('the garrison\'s floor: up the guardroom\'s stair to ' + up8 + ' ' + at8 + '; walked to ' + rooms8.join(', ') + '; bunk tiers ' + bunks8.length + ', stripped ' + dark8 + '; the way out "' + (out8 || '-') + '"; down the stair to ' + down8 + '; saves ' + (D.mines.FLOORS.solskaft_garrison || {}).save,
-        up8 === 'solskaft_garrison' && !!at8 && at8.join() === GA.stair.join() && rooms8.length === 5 && bunks8.length === 6 && dark8 === 4 && /barred/.test(out8 || '') && /@16,2$/.test(out8 || '') && down8 === 'solskaft 27,20' && (D.mines.FLOORS.solskaft_garrison || {}).save === true);
+        up8 === 'solskaft_garrison' && !!at8 && at8.join() === GA.stair.join() && rooms8.length === 5 && bunks8.length === 6 && dark8 === 4 && down8 === 'solskaft 27,20' && (D.mines.FLOORS.solskaft_garrison || {}).save === true);
+      try { (function () {
+      // 9. THE FALLS-WORKS, ITS TWO LIFTS AND THE ORCHARD (his "by engaging different water wheels the lifts bring things down from the third floor and down into the mines, one on
+      // each side of the fall"; "the mine one ... from there to processing on the level with the forge would be one way the area is entered, garrison to behind the falls another";
+      // "ragna's wheel is part of waterfall to fountain plumbing"): every way in and out ridden, the race crossed by its footbridge, the shaft head stepped back from, the old
+      // stamp-mill wheel's words the first game's (RED: the garrison's way out barred, no falls-works, no orchard, no landing)
+      var hop9 = function (key, from, to) { var B = floorS3('?roam=' + key + '&hour=10&lvl=3'), t = B.roam.token, ky = RS3.def.key; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [to[0] - from[0], to[1] - from[1]]; t.x = to[0]; t.y = to[1]; B.cards = [];
+        driveS3(RS3.arrive(B), function () { return RS3.def.key !== ky; }, 2000); var B2 = topS3(), t2 = B2 && B2.roam && B2.roam.token; return RS3.def.key + ' ' + (t2 ? t2.x + ',' + t2.y : '-') + (RS3.def.key === ky ? ' "' + window.DS.stripCodes(((B.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')).slice(0, 60) + '"' : ''); };
+      var Yc = function (r) { return SKs3.H - 1 - r; };
+      var h9 = { garrToFalls: hop9('solskaft_garrison', [16, 2], [16, 1]), fallsToGarr: hop9('solskaft_falls', [18, 10], [18, 11]), fallsToOrchard: hop9('solskaft_falls', [4, 3], [3, 3]), orchardToFalls: hop9('solskaft_orchard', [3, 7], [2, 7]),
+        fallsToCart: hop9('solskaft_falls', [17, 3], [18, 3]), cartToFalls: hop9('solskaft_cart', [24, Yc(28)], [24, Yc(29)]), shaft: hop9('solskaft_cart', [25, Yc(28)], [25, Yc(29)]) };
+      var Bf9 = floorS3('?roam=solskaft_falls&hour=10&lvl=3'), tf = Bf9.roam.token; tf.x = 4; tf.y = 5; var cross9 = RS3.walkRoute(tf, [16, 5]);
+      var stamp9 = (RS3.def.src8.triggers || []).filter(function (t) { return t.label === 'the stamp-mill wheel'; })[0], m8s = (window.DS.DATA.maps.solskaft.signs || []).map(function (s) { return s.text; });
+      var Bo9 = floorS3('?roam=solskaft_orchard&hour=12&lvl=3'), trees9 = {}; (RS3.def.src8.triggers || []).forEach(function (t) { if (/trees$/.test(t.label || '')) trees9[t.label] = (trees9[t.label] || 0) + 1; });
+      okS3('the falls-works, its lifts and the orchard: ' + Object.keys(h9).map(function (k) { return k + ' ' + h9[k]; }).join('; ') + '; across the race by the footbridge ' + !!cross9 + '; the stamp-mill wheel the first game\'s words ' + !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) + '; the orchard ' + JSON.stringify(trees9),
+        h9.garrToFalls === 'solskaft_falls 18,10' && h9.fallsToGarr === 'solskaft_garrison 16,2' && h9.fallsToOrchard === 'solskaft_orchard 3,7' && h9.orchardToFalls === 'solskaft_falls 4,3' && h9.fallsToCart === 'solskaft_cart 24,' + Yc(28) && h9.cartToFalls === 'solskaft_falls 17,3'
+        && /^solskaft_cart 25,3 "THE MINE SHAFT.*down into the mines/.test(h9.shaft.replace(String(Yc(28)), '3')) && !!cross9 && !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) && trees9['the apple trees'] === 12 && trees9['the pear trees'] === 8 && trees9['the cherry trees'] === 8 && (D.mines.FLOORS.solskaft_orchard || {}).save === true);
+      })(); } catch (e9) { okS3('the falls-works, its lifts and the orchard: THREW ' + String(e9).slice(0, 160), false); } // (a page before them: a FAIL line, not a throw)
     } catch (eS3) { repS3.errors.push(String(eS3 && eS3.stack || eS3).slice(0, 900)); }
     D.store.get = stGS3; D.store.set = stSS3; D.music = muS3;
     var preS3 = document.createElement('pre'); preS3.id = 'out'; preS3.textContent = 'BENCH16 ' + JSON.stringify(repS3);
@@ -10014,7 +10031,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 9. THE SHOW (?solskaft): every beat stands up in the house, the party on its square at its hour; the Edifice untouched by any of it
       var beatsSk = [];
       SKk.BEATS.forEach(function (bt) {
-        try { D.scenes.length = 0; SKk.play(bt); var Bb = topSk(), tb = Bb && Bb.roam && Bb.roam.token; beatsSk.push(bt.id + (tb && tb.x === bt.at[0] && tb.y === (SKk.isLodge(bt.key) || bt.key === SKk.GARRISON ? bt.at[1] : Y(bt.at[1])) /* (the garrison's floor in raw squares, as the lodging's: 12-03) */ && RSk.def.key === (bt.key || 'solskaft') ? '' : ' WRONG at ' + (tb ? tb.x + ',' + tb.y : '-'))); }
+        try { D.scenes.length = 0; SKk.play(bt); var Bb = topSk(), tb = Bb && Bb.roam && Bb.roam.token; beatsSk.push(bt.id + (tb && tb.x === bt.at[0] && tb.y === (SKk.isLodge(bt.key) || (SKk.UP && SKk.UP[bt.key]) ? bt.at[1] : Y(bt.at[1])) /* (the garrison's floor in raw squares, as the lodging's: 12-03) */ && RSk.def.key === (bt.key || 'solskaft') ? '' : ' WRONG at ' + (tb ? tb.x + ',' + tb.y : '-'))); }
         catch (eB) { beatsSk.push(bt.id + ' THREW ' + String(eB).slice(0, 80)); }
         HSk.playing = false; HSk.cur = null;
       });

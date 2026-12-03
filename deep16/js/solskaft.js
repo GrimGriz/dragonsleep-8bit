@@ -187,7 +187,7 @@
   (function () { var S8 = SK.S8, Ln = SK.LINES, o = {}; o[S8.scales] = 'the scales'; o[S8.tariff] = 'the tariff board'; o[S8.throne] = 'the high seat'; o[S8.oath] = 'the oathstone'; o[S8.hero] = 'the hero-wall';
     o[S8.rekknar] = 'Rekknar\'s ledger-stone'; o[S8.dormant] = 'the Dormant\'s cut'; o[Ln.counter] = 'the trade-counter'; o[Ln.ledger] = 'the ledger desk'; o[Ln.trough] = 'the trough'; o[Ln.fodder] = 'the fodder'; o[Ln.window] = 'the lit window'; SK.LABEL = o; })();
   SK.L = function (k) { return D.counter && D.counter.L ? D.counter.L(k) : k; };
-  SK.doorById = function (id) { return SK.DOORS.concat(SK.CDOORS || [], SK.BDOORS || [], SK.LDOORS || [], SK.GDOORS || []).filter(function (z) { return z.id === id; })[0] || null; };
+  SK.doorById = function (id) { return SK.DOORS.concat(SK.CDOORS || [], SK.BDOORS || [], SK.LDOORS || [], SK.UPDOORS || SK.GDOORS || []).filter(function (z) { return z.id === id; })[0] || null; };
   SK.doorAt = function (x, r) { for (var i = 0; i < SK.DOORS.length; i++) if (SK.DOORS[i].at.some(function (q) { return q[0] === x && q[1] === r; })) return SK.DOORS[i]; return null; };
   SK.doorSay = function (d) {
     var c = SK.cdoorSay && SK.cdoorSay(d); if (c) return c;
@@ -251,7 +251,7 @@
   SK.RAMPH = { w: { 14: 3, 13: 3, 12: 3, 11: 3, 10: 3, 9: 3, 8: 3, 7: 2, 6: 1, 5: 0 }, n: { 1: 3, 2: 3, 3: 2, 4: 1, 5: 1, 6: 0 } };
   SK.sheights = function () { return SK.ROWS.map(function (row, y) { var r = SK.H - 1 - y, out = ''; for (var x = 0; x < row.length; x++) { var h = 3; if ((r === 1 || r === 2) && x >= 5 && x <= 14) h = SK.RAMPH.w[x]; else if (x === 36 && r >= 2 && r <= 6) h = SK.RAMPH.n[r]; out += String(h); } return out; }); };
   SK.cheights = function () { return SK.CROWS.map(function (row, y) { var r = SK.H - 1 - y, out = ''; for (var x = 0; x < row.length; x++) { var h = 0; if ((r === 1 || r === 2) && SK.RAMPC[x] != null) h = SK.RAMPC[x]; else if (x === 36 && r === 6) h = 1; out += String(h); } return out; }); }; // (the narrow ramp's foot the same, 11-12: the one step up at r6, the street's ramp at 1 there)
-  SK.isFloor = function (key) { return key === SK.KEY || key === SK.CART || key === 'solskaft_below' || key === 'solskaft_asdis' || key === 'solskaft_garrison'; }; // (the garrison's floor since 12-03)
+  SK.isFloor = function (key) { return key === SK.KEY || key === SK.CART || key === 'solskaft_below' || key === 'solskaft_asdis' || !!(SK.UP && SK.UP[key]); }; // (the floors above, 12-03: the garrison, the falls-works, the orchard -- SK.UP)
   SK.CART = 'solskaft_cart';
   SK.folkOf = function (id) { return (SK.CFOLK_ALL ? SK.CFOLK_ALL() : SK.FOLK.concat(SK.CFOLK || [])).filter(function (p) { return p.id === id; })[0] || null; };
   SK.sheetOf = function (id) { var f = SK.folkOf(id); return f && f.sheet; };
@@ -259,19 +259,19 @@
   M.floor = function (key, q, flags, hour) {
     var def = floor0.apply(this, arguments); if (!SK.isFloor(key)) return def;
     flags = flags || {};
-    var cart = key === SK.CART, below = key === SK.BELOW, lodge = SK.isLodge && SK.isLodge(key), garr = key === SK.GARRISON;
+    var cart = key === SK.CART, below = key === SK.BELOW, lodge = SK.isLodge && SK.isLodge(key), up = SK.UP && SK.UP[key];
     if (below) def.heights = SK.bheights(); else if (cart) def.heights = SK.cheights(); else if (key === SK.KEY) def.heights = SK.sheights(); // (the tiers a true heightmap: js/iso.js `heights`, a step a tier as the grid walks it)
     def.page = true;            // (paged: painted in pieces as the camera comes to it -- the weigh's measure, ~0 at the door; RULED 11-11, "7 - sounds good")
     def.ft = 5; def.stone = 'grey'; def.hud = 'Sólskaft'; def.where = function () { return SK.where(); };
     def.roofs = Object.assign({}, def.roofs, SK.ROOFS);
-    if (!lodge && !garr) def.doorClick = SK.doorClick; // (a click on a door drawn in its wall: in by it -- js/roam.js, as Silverton's T.doorClick; 11-12, his "doors like this to be clickable like silverton?")
+    if (!lodge && !up) def.doorClick = SK.doorClick; // (a click on a door drawn in its wall: in by it -- js/roam.js, as Silverton's T.doorClick; 11-12, his "doors like this to be clickable like silverton?")
     def.under = def.rows.map(function (row) { return row.split('').map(function (c) { return 'kKwUWf'.indexOf(c) >= 0 ? '=' : ' '; }).join(''); }); // (the dressed stone under the things standing on it, as the inn's boards: js/iso.js `under`)
     def.people.forEach(function (p) { var f = SK.folkOf(p.id); if (f) p.kind = f.kind; });
     var h = hour != null ? hour : M.hourNow(q), first = !flags['seen:' + key]; flags['seen:' + key] = 1; // (the first-visit flag, by floor: the fog's small half -- seen:solskaft, seen:solskaft_cart)
     def.firstVisit = first;
     // (a player's words, the hour added by js/roam.js R.script as on every floor's line: 11-16, the words-and-boxes seat -- not "on the grid's diamonds (38 x 32 squares)")
-    def.hello = ['{y}SÓLSKAFT{/}, ' + (lodge ? SK.LODGE[key].name : garr ? 'the garrison, behind the falls' : below ? 'the funerary, under the oathstone' : cart ? 'the cart level' : 'the street level') + '.']
-      .concat(first ? (lodge ? SK.LLINES.arrive : garr ? SK.GLINES.arrive : below ? SK.BLINES.arrive : cart ? SK.CLINES.arrive : SK.LINES.arrive) : [], [lodge ? SK.LLINES.hello : garr ? SK.GLINES.hello : below ? SK.BLINES.hello : cart ? SK.CLINES.hello : SK.LINES.hello, '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
+    def.hello = ['{y}SÓLSKAFT{/}, ' + (lodge ? SK.LODGE[key].name : up ? up.name : below ? 'the funerary, under the oathstone' : cart ? 'the cart level' : 'the street level') + '.']
+      .concat(first ? (lodge ? SK.LLINES.arrive : up ? up.lines.arrive : below ? SK.BLINES.arrive : cart ? SK.CLINES.arrive : SK.LINES.arrive) : [], [lodge ? SK.LLINES.hello : up ? up.lines.hello : below ? SK.BLINES.hello : cart ? SK.CLINES.hello : SK.LINES.hello, '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
     return def;
   };
   // A CLICK ON A DOOR DRAWN IN ITS WALL (11-12, his note from live at 15,28, the lodging door: "doors like this to be clickable like silverton?"): Silverton's way -- js/town.js
@@ -301,8 +301,9 @@
     var t = D.roam && D.battle && D.battle.roam && D.battle.roam.token, key = D.roam && D.roam.def && D.roam.def.key; if (!t) return 'main street';
     var r = SK.H - 1 - t.y;
     if (SK.isLodge && SK.isLodge(key)) return SK.LODGE[key].name;
-    if (key === SK.GARRISON) return SK.whereG(t); // (12-03)
+    if (SK.UP && SK.UP[key]) return SK.UP[key].where(t); // (the floors above, 12-03)
     if (key === SK.BELOW) return SK.where3(t);
+    if (key === SK.CART && r >= 26 && t.x >= 23 && t.x <= 25) return 'the mine lift\'s landing'; // (12-03)
     if (key === SK.CART) return r <= 7 && t.x <= 8 ? 'the wagon holding' : r <= 2 && t.x <= 14 ? 'the cart ramp' : t.x === 36 && r <= 6 ? 'the narrow ramp' : r <= 14 && t.x >= 9 && t.x <= 13 ? 'the west loading lane' : r <= 14 && t.x >= 24 && t.x <= 28 ? 'the east loading lane' : r <= 14 && t.x <= 8 ? 'the shroom farm' : r <= 14 && t.x >= 29 ? 'the road to the narrow ramp' : r <= 14 ? 'the road round the drum' : r >= 15 && r <= 17 && t.x >= 10 && t.x <= 13 ? 'the road behind the drum, at the mint\'s door' : r <= 17 && t.x <= 30 ? 'the road behind the drum' : t.x >= 31 ? 'the highway\'s mouth' : t.x <= 10 ? 'the Forge-Father\'s temple' : t.x <= 22 ? 'the forge' : 'the smelters';
     if (r >= 13 && r <= 15 && (t.x === 7 || t.x === 30)) return 'the stair down';
     var rm = function (k) { var b = SK.ROOMSAT[k]; return t.x >= b[0] && t.x <= b[2] && r >= b[1] && r <= b[3]; }; // (PASS TWO, 11-12: the hallway and the rooms off it)
@@ -467,7 +468,7 @@
     if (def.key === SK.CART) { SK.dressCart(m, def, sq, off, piece, add); m.sorted = null; return m; }
     if (def.key === SK.BELOW) { SK.dressBelow(m, def, sq, off, piece, add); m.sorted = null; return m; }
     if (SK.isLodge(def.key)) { m.sorted = null; return m; } // (the lodging: the grid's own beds and table, the hearth's fire -- code-drawn till ART-138)
-    if (def.key === SK.GARRISON) { m.sorted = null; return m; } // (the garrison's floor, 12-03: grey-boxed, the grid's own racks, bunks, fires and water -- his "it doesn't have to be pretty")
+    if (SK.UP && SK.UP[def.key]) { m.sorted = null; return m; } // (the garrison's floor, 12-03: grey-boxed, the grid's own racks, bunks, fires and water -- his "it doesn't have to be pretty")
     // the oathstone on its pedestal, and the beam on it by day
     off(sq(18, 10), 'the oathstone'); off(sq(19, 10), 'the oathstone');
     piece(18, 10, SK.pic.oathstone, { fx: 19, fy: Y(10) + 0.5, d: 1.5 });
@@ -547,13 +548,14 @@
     set(24, 19, 29, 25, '='); set(26, 18, 26, 18, 'D');
     set(25, 25, 27, 25, 'F'); set(29, 21, 29, 21, 'C');
     set(28, 23, 29, 24, 'H');                                     // the dead lift, an old shaft beside the smelters (RULED 11-11, lean 3)
+    set(24, 26, 24, 26, 'D'); set(23, 27, 25, 28, '='); set(23, 29, 24, 29, 'M'); set(25, 29, 25, 29, 'Y'); // the working mine lift's landing north of the smelters, the raw ore up it to be processed, and its shaft going on down (12-03: SK.FALLS)
     // the highway's mouth: the lane north from the road, the gate across it, the road beyond going away into the dark
     set(31, 15, 34, 25, '='); set(31, 26, 34, 26, SK.GATEOPEN ? 'g' : 'G'); set(31, 27, 34, 30, '='); // (the gate drawn open since 12-03, his "can we build the gate open until we script the pyro part": SK.GATEOPEN)
     return g.map(function (row) { return row.join(''); });
   };
   SK.CROWS = SK.cbuild();
   SK.CLEGEND = { '#': 'dwarfWall', '=': 'dwarfFloor', D: 'doorway', v: 'skRamp', U: 'skStair', W: 'skWagon', k: 'crate', Q: 'skDrum', n: 'fungus', A: 'skAnvil', b: 'firepit',
-    S: 'skRack', F: 'skFurnace', C: 'skCupel', G: 'skGate', g: 'skGateUp', H: 'skLift' };
+    S: 'skRack', F: 'skFurnace', C: 'skCupel', G: 'skGate', g: 'skGateUp', H: 'skLift', M: 'skStair', Y: 'skMouth' };
   Object.assign(M.LAY, { skWagon: ['W'], skDrum: ['#'], skAnvil: ['k'], skRack: ['S'], skFurnace: ['k'], skCupel: ['k'], skGate: ['f'], skGateUp: ['='], skLift: ['k'] });
   SK.CFOLK = [
     { id: 'smith', at: [19, 22], dir: 'left', kind: 'trooper' },            // (the Copperbottom smith at the forge -- "AT THE FORGE" on the family's bar)
@@ -620,7 +622,11 @@
     SK.GATEOPEN ? { id: 'cGate', at: [[31, 30], [32, 30], [33, 30], [34, 30]], step: true, title: 'THE HIGHWAY', say: [null], to: 'the highway: four days and three lamps to Deepholm\'s door.' } // (the gate open, 12-03: a step at the road's dark end, past it)
       : { id: 'cGate', at: [[31, 26], [32, 26], [33, 26], [34, 26]], title: 'THE HIGHWAY GATE', say: [null], to: 'the highway: four days and three lamps to Deepholm\'s door.' }, /* (no "(its legs are floors to come)" (11-16, Griz: "the is to come lines is either removed or built, not reworded" -- removed, the words-and-boxes seat)) */
     { id: 'cTrade', at: [[30, 22]], title: 'THE TRADE HALL', say: [null], to: 'nowhere: it is boarded from this side.' }, // (no "(not yet built)": story-closed, 12-03, his "they're storyline closed unless you're referencing something else", then "4 - looks handled")
-    { id: 'mint', at: [[11, 18]], title: 'THE MINT', say: [null], to: 'nowhere: the king sealed it.' }
+    { id: 'mint', at: [[11, 18]], title: 'THE MINT', say: [null], to: 'nowhere: the king sealed it.' },
+    // (the mine lift's landing north of the smelters, 12-03 later, his "the mine one that goes down brings up raw to be processed, so from there to processing on the level with the
+    // forge would be one way the area is entered": up it to the falls-works by the east wheel; its shaft going on down into the mines, not built -- a step there says so and steps back)
+    { id: 'cMineLift', at: [[23, 29], [24, 29]], step: true, title: 'THE MINE LIFT', say: ['The mine lift, the raw ore riding it up to the smelters; up it to the falls-works by the east wheel.'], to: 'the falls-works behind the falls.', go: ['solskaft_falls', 17, 3, [-1, 0], 'raw'] },
+    { id: 'cShaft', at: [[25, 29]], step: true, title: 'THE MINE SHAFT', say: ['The lift\'s shaft goes on down into the mines below, cold air coming up it.'], to: 'down into the mines.' }
     // (the treasury's door gone from the cart level, 12-03, his "1 - lean": the treasury a strongroom off the throne room's west end on the street, SK.TREASURY)
   ];
   (function () { var o = SK.LABEL || (SK.LABEL = {}), S8 = SK.CS8, Ln = SK.CLINES; o[S8.smelters] = 'the smelters'; o[S8.cupel] = 'the cupel-hearth'; o[S8.rack] = 'the ledger-lamp rack'; o[S8.anvil] = 'the Forge-Father\'s anvil'; o[S8.shrooms] = 'the shroom beds';
@@ -1059,7 +1065,7 @@
   SK.GBUNKS = { '1,9': 0, '1,11': 0, '1,13': 0, '22,9': 0, '22,11': 1, '22,13': 1 }; // (six tiers, four dark: "four dark barracks tiers out of six" -- 1 made up)
   SK.GDOORS = [
     { id: 'gDown', at: [[11, 15], [12, 15]], step: true, raw: true, title: 'THE GARRISON\'S STAIR', say: ['Down the stair to the guardroom off the hallway.'], to: 'the street level.', go: ['solskaft', 27, 20, [-1, 0]] },
-    { id: 'gOut', at: [[16, 1]], step: true, raw: true, title: 'THE WAY OUT BEHIND THE FALLS', say: ['A passage behind the water: the garrison\'s own way out onto the mountain, barred from this side.'], to: 'out behind the waterfall, onto the mountainside: barred.' }
+    { id: 'gOut', at: [[16, 1]], step: true, raw: true, title: 'THE WAY BEHIND THE FALLS', say: ['A passage behind the water, to the falls-works.'], to: 'the falls-works behind the falls.', go: ['solskaft_falls', 18, 10, [0, -1], 'raw'] } // (barred till 12-03 later; since his "garrison to behind the falls another [way in]", the falls-works, SK.FROWS)
   ];
   SK.gmap = function () {
     var trig = [], sgn = function (x, y, text, label) { trig.push({ id: 'gsign' + x + '_' + y, rect: [x, y, 1, 1], on: 'use', script: 'sk:sign', text: text, label: label }); };
@@ -1078,6 +1084,97 @@
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: M.seepPhase, phaseLine: function () { return ''; }, gates: { stair: [SK.GAT.stair[0], SK.GAT.stair[1], SK.GAT.face] } };
   (function () { var d = SK.DOORS.filter(function (z) { return z.id === 'stair'; })[0]; if (d) { d.go = [SK.GARRISON, SK.GAT.stair[0], SK.GAT.stair[1], SK.GAT.face, 'raw']; d.to = 'the garrison\'s floor behind the falls.'; } })(); // (the guardroom's stair up goes there now: 12-03)
 
+  // ================================================================ THE FALLS-WORKS, ITS TWO LIFTS AND THE ORCHARD (12-03 later, the Sólskaft seat solskaft-1203 in its second worktree, his words to the
+  // lanes desk: "the notion is by engaging different water wheels the lifts bring things down from the third floor and down into the mines, one on each side of the fall"; "based on
+  // distance and the fall - the mine one that goes down brings up raw to be processed, so from there to processing on the level with the forge would be one way the area is entered,
+  // garrison to behind the falls another"; the orchard "fruit trees and something else" -- SK-6 RULED 09-26d, "apple orchard and whatever else makes sense for east Washington state
+  // climate" (TarlynsPit/wiki/ear-queue.md); "ragna's wheel is part of waterfall to fountain plumbing I think" -- the realm page's falls-works: "the race comes down off the Sunshaft
+  // and turns the old stamp-mill wheel ... it turns because the water covenant says the town's fountains must run, and the wheel is what meters them", the bricked cut beside it).
+  // GREY-BOXED, as the garrison (his "it doesn't have to be pretty, but if we can get all of solskaft walkable its a win"). THE FALLS-WORKS behind the falls: the fall coming down at
+  // its north end and its race running south down the middle to the culvert (on to the cistern by the doors and the fountains), a footbridge across it; a water wheel on each bank by
+  // the fall, each geared to its lift -- the WEST lift up to the orchard, the EAST lift (the mine lift) down past the forge's level into the mines; on the race the old stamp-mill
+  // wheel, Ragna's, that meters the fountains; the bricked cut in the west wall; the way behind the water to the garrison. THE ORCHARD on the third floor under the glass: apples, pears
+  // and cherries in rows (the seat's reading of "whatever else makes sense for east Washington state climate", with the art desk's roof crowns, apple and pear), the Sunshaft's hole
+  // railed in its middle, the lift's head at its west side. ON THE CART LEVEL, by the smelters: the mine lift's landing, and its shaft head going on down (stopped there: the mines
+  // below are not built). Every SK.UP floor is its own grid in raw squares (y down the rows); its words the seat's: invented.json solskaft-falls-orchard-1203
+  SK.UP = {}; SK.UPDOORS = SK.GDOORS.slice();
+  SK.UP[SK.GARRISON] = { name: 'the garrison, behind the falls', lines: SK.GLINES, where: SK.whereG };
+  M.LAY.skWheel = ['k'];
+  SK.upFloor = function (key, o) { // (o: name, sub, rows, legend, lines {arrive, hello}, doors, signs [[x, y, text, label]], lights(hour), rooms {k: [x0 y0 x1 y1 name]}, at [x, y], face, dflt)
+    SK.UP[key] = { name: o.name, lines: o.lines, where: function (t) { var ks = Object.keys(o.rooms || {}); for (var i = 0; i < ks.length; i++) { var b = o.rooms[ks[i]]; if (t.x >= b[0] && t.x <= b[2] && t.y >= b[1] && t.y <= b[3]) return b[4]; } return o.dflt; } };
+    SK.UPDOORS = SK.UPDOORS.concat(o.doors);
+    M.FLOORS[key] = { src: key, own: true, door: key, place: 'Sólskaft', sub: o.sub, save: true, clock: true, iso: true, rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: M.seepPhase, phaseLine: function () { return ''; }, gates: { stair: [o.at[0], o.at[1], o.face] },
+      map: function (hour) {
+        var trig = [];
+        (o.signs || []).forEach(function (s) { trig.push({ id: 'usign' + s[0] + '_' + s[1], rect: [s[0], s[1], 1, 1], on: 'use', script: 'sk:sign', text: s[2], label: s[3] }); });
+        o.doors.forEach(function (d) { d.at.forEach(function (q, i) { trig.push({ id: 'door_' + d.id + i, rect: [q[0], q[1], 1, 1], on: 'step', script: 'sk:door', door: d.id, label: d.title.toLowerCase() }); }); });
+        trig.forEach(function (t) { if (t.label && D.roam && D.roam.USE_NAME) D.roam.USE_NAME[t.id] = t.label; });
+        return { id: key, name: 'Sólskaft', rows: o.rows.slice(), legend: o.legend, music: 'dungeon', exits: {}, dark: true, lights: o.lights(hour), npcs: [], triggers: trig, chests: [] };
+      } };
+  };
+  SK.FALLS = 'solskaft_falls'; SK.ORCHARD = 'solskaft_orchard';
+  SK.FROWS = [
+    '######################',
+    '##########FF##########',
+    '##========FF========##',
+    '##LL====WWFFWW====LL##',
+    '##LL====WWFFWW====LL##',
+    '##========FF========##',
+    '##========FF========##',
+    '##========oo========##',
+    '##========FFV=======##',
+    '##========FFV=======##',
+    '##========FF========##',
+    '##========FF======XX##',
+    '##########FF##########',
+    '######################'];
+  SK.FLINES = {
+    arrive: ['Behind the falls: the falls-works, the water loud, a wheel turning on each bank and the race running down the middle.'],
+    hello: 'The falls-works: the fall at the north end, a water wheel and a lift on each bank -- the west lift up to the orchard, the east one down to the mines -- the race down the middle under a footbridge, the old wheel on it; the way behind the water to the garrison.',
+    fall: 'The fall: the mountain\'s water coming down from the intake at the back of the glass, loud enough to talk under.',
+    wheelW: 'A water wheel on the fall\'s west edge, geared to the lift beside it: engaged, it hoists the orchard\'s lift.',
+    wheelE: 'A water wheel on the fall\'s east edge, geared to the lift beside it: engaged, it winds the mine lift up and down its shaft.',
+    stamp: 'The stamp-mill wheel. The ore it broke is long gone; it turns because the covenant says the town\'s fountains must run, and the wheel is what meters them.', // (the first game's, verbatim: first/content/maps/solskaft.json)
+    race: 'The race goes on under the floor through its culvert: to the cistern by the doors, and the fountains.',
+    bridge: 'A footbridge across the race, wet with the spray.'
+  };
+  SK.FDOORS = [
+    { id: 'fLiftW', at: [[2, 3], [3, 3], [2, 4], [3, 4]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The west wheel\'s lift, up to the orchard under the glass.'], to: 'the orchard on the third floor.', go: [SK.ORCHARD, 3, 7, [1, 0], 'raw'] },
+    { id: 'fLiftE', at: [[18, 3], [19, 3], [18, 4], [19, 4]], step: true, raw: true, title: 'THE MINE LIFT', say: ['The east wheel\'s lift, down past the forge\'s level into the mines: it brings the raw ore up to be processed.'], to: 'the cart level, by the smelters.', go: ['solskaft_cart', 24, 28, [0, 1]] },
+    { id: 'fGarrison', at: [[18, 11], [19, 11]], step: true, raw: true, title: 'THE WAY BEHIND THE FALLS', say: ['Behind the water, back to the garrison\'s hall.'], to: 'the garrison.', go: [SK.GARRISON, 16, 2, [0, 1], 'raw'] }
+  ];
+  SK.upFloor(SK.FALLS, { name: 'the falls-works, behind the falls', sub: 'the falls-works, behind the falls', rows: SK.FROWS, lines: SK.FLINES, doors: SK.FDOORS, at: [17, 3], face: [-1, 0],
+    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', F: 'water', o: 'bridgeV', W: 'skWheel', V: 'skWheel', L: 'skStair', X: 'skMouth' },
+    signs: [[10, 1, SK.FLINES.fall, 'the fall'], [11, 1, SK.FLINES.fall, 'the fall'], [8, 3, SK.FLINES.wheelW, 'the west wheel'], [8, 4, SK.FLINES.wheelW, 'the west wheel'], [13, 3, SK.FLINES.wheelE, 'the east wheel'], [13, 4, SK.FLINES.wheelE, 'the east wheel'],
+      [12, 8, SK.FLINES.stamp, 'the stamp-mill wheel'], [12, 9, SK.FLINES.stamp, 'the stamp-mill wheel'], [1, 10, SK.S8.brick, 'the bricked cut'], [10, 12, SK.FLINES.race, 'the culvert'], [11, 12, SK.FLINES.race, 'the culvert'], [10, 7, SK.FLINES.bridge, 'the footbridge']],
+    rooms: { west: [2, 2, 9, 11, 'the falls-works, the west bank'], east: [12, 2, 19, 11, 'the falls-works, the east bank'], bridge: [10, 7, 11, 7, 'the footbridge over the race'] }, dflt: 'the falls-works',
+    lights: function () { var L = function (id, x, y, b, dm) { return { id: id, kind: 'map', x: x, y: y, bright: b, dim: dm, color: 'fire', flame: true, seep: true }; }; return [L('fkW', 5, 5, 5, 10), L('fkE', 16, 5, 5, 10), L('fkS', 7, 10, 5, 10), L('fkStamp', 14, 9, 5, 10)]; } });
+  SK.OROWS = (function () { // (the orchard, built: grass under the glass, its trees in rows, the Sunshaft's hole railed, the lift's head on the west)
+    var W = 24, H = 15, g = [], x, y; for (y = 0; y < H; y++) { g.push([]); for (x = 0; x < W; x++) g[y].push(x === 0 || y === 0 || x === W - 1 || y === H - 1 ? '#' : 'g'); }
+    [2, 4, 10, 12].forEach(function (r) { [5, 7, 9].forEach(function (c) { g[r][c] = 'a'; }); });   // apples, west
+    [2, 4].forEach(function (r) { [15, 17, 19, 21].forEach(function (c) { g[r][c] = 'p'; }); });       // pears, east
+    [10, 12].forEach(function (r) { [15, 17, 19, 21].forEach(function (c) { g[r][c] = 'c'; }); });     // cherries, east
+    for (y = 6; y <= 8; y++) for (x = 11; x <= 13; x++) g[y][x] = 'f';                                  // the Sunshaft's hole, railed
+    for (y = 6; y <= 7; y++) for (x = 1; x <= 2; x++) g[y][x] = 'L';                                    // the lift's head
+    return g.map(function (row) { return row.join(''); });
+  })();
+  SK.OLINES = {
+    arrive: ['Up the lift to the third floor: the orchard under the glass, light coming down through it onto rows of fruit trees.'],
+    hello: 'The orchard under the glass: apples on the west side, pears and cherries on the east, the Sunshaft\'s hole railed in the middle; the lift down to the falls-works on the west.',
+    apple: 'Apple trees in their rows, pruned low and wide under the glass.',
+    pear: 'Pear trees, the fruit set along the spurs.',
+    cherry: 'Cherry trees in a short row, the fruit netted.',
+    hole: 'The Sunshaft\'s hole in the orchard\'s floor, railed: straight down through the street to the oathstone.'
+  };
+  SK.ODOORS = [
+    { id: 'oLift', at: [[1, 6], [2, 6], [1, 7], [2, 7]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The lift down by the fall, the crops riding it to the falls-works.'], to: 'the falls-works.', go: [SK.FALLS, 4, 3, [1, 0], 'raw'] }
+  ];
+  SK.upFloor(SK.ORCHARD, { name: 'the orchard, under the glass', sub: 'the orchard, under the glass', rows: SK.OROWS, lines: SK.OLINES, doors: SK.ODOORS, at: [3, 7], face: [1, 0],
+    legend: { '#': 'dwarfWall', g: 'grass', a: 'tree', p: 'tree', c: 'tree', f: 'fence', L: 'skStair' },
+    signs: (function () { var s = []; SK.OROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { var c = row.charAt(x); if (c === 'a') s.push([x, y, SK.OLINES.apple, 'the apple trees']); else if (c === 'p') s.push([x, y, SK.OLINES.pear, 'the pear trees']); else if (c === 'c') s.push([x, y, SK.OLINES.cherry, 'the cherry trees']); else if (c === 'f') s.push([x, y, SK.OLINES.hole, 'the Sunshaft\'s hole']); } }); return s; })(),
+    rooms: {}, dflt: 'the orchard, under the glass',
+    lights: function (hour) { var day = hour == null || !M.night(hour), out = []; if (day) [[6, 3], [18, 3], [6, 11], [18, 11], [12, 7]].forEach(function (q, i) { out.push({ id: 'okGlass' + i, kind: 'map', x: q[0], y: q[1], bright: 10, dim: 20, color: 'bone', flame: false, seep: true }); }); out.push({ id: 'okLift', kind: 'map', x: 3, y: 6, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }); return out; } }); // (the glass's light by day, as the street's south stretch: SK.lights)
+
   // ---------------------------------------------------------------- THE VAULT DOORS JOINED (RULED 11-11 night, his "go ahead and build your leans 1-3": the street joined to Silverton's
   // vault doors, saving on). Out: the vault doors onto the Gate Plaza a step south of the Edifice's threshold (js/town.js marks.vault). In: E at that threshold, Silverton's floor, to a
   // step inside the doors. A save on the street or the cart level names its own door (W.DOORS solskaft, solskaft_cart: no site of their own, as the Warrens' mouth camp) and a load
@@ -1086,7 +1183,7 @@
     W.DOORS.solskaft = { roam: SK.KEY, gates: { doors: [0, 1] } };
     W.DOORS.solskaft_cart = { roam: SK.CART, gates: { rampW: [0, 1] } };
     if (W.APPROACH) { W.APPROACH.solskaft = { mi: 4, z: Infinity }; W.APPROACH.solskaft_cart = { mi: 4, z: Infinity }; } // (as the Warrens' site-less door has: every door's approach the area's closest zoom, js/world.js W.closeZ -- bench world1103)
-    Object.keys(SK.LODGE).concat([SK.GARRISON]).forEach(function (k) { W.DOORS[k] = { roam: k, gates: { stair: [0, 1] } }; if (W.APPROACH) W.APPROACH[k] = { mi: 4, z: Infinity }; }); // (Ásdís's room and the garrison's floor save, 12-03: each its own door, as the street's)
+    Object.keys(SK.LODGE).concat(Object.keys(SK.UP || {})).forEach(function (k) { W.DOORS[k] = { roam: k, gates: { stair: [0, 1] } }; if (W.APPROACH) W.APPROACH[k] = { mi: 4, z: Infinity }; }); // (Ásdís's room and the garrison's floor save, 12-03: each its own door, as the street's)
   }
   SK.WALK8 = '.=r,gdo'; // (the town's squares a party can stand on, as js/iso.js lays them: open and nothing standing)
   SK.vaultOut = function () { // (the plaza square nearest the threshold's south, ring by ring, that the party can stand on -- 11-12: the square a step south was a woodpile, and the town stood the party at its south gate)
@@ -1126,13 +1223,16 @@
     { id: 'ramp', key: 'solskaft', label: 'THE RAMP, STEPPED: down to the cart level as the Keeper\'s stair goes down', note: 'At the head of the cart ramp by the doors: walk west down it -- the floor drops a step every few squares (the slope tiles are the art desk\'s) to its mouth and the cart level.', at: [15, 2], hour: 10 },
     // (12-03, the Sólskaft seat solskaft-1203: the treasury off the throne room, the garrison's floor -- his "1 - lean", "10 - ... if we can get all of solskaft walkable its a win")
     { id: 'treasury', key: 'solskaft', label: 'THE TREASURY: the strongroom off the throne room', note: 'In the throne room by its west wall: the treasury\'s door, the king\'s own. Step in: open, and empty -- what it held went down to Deepholm at the withdrawal.', at: [11, 28], hour: 12 },
-    { id: 'garrison', key: 'solskaft_garrison', label: 'THE GARRISON BEHIND THE FALLS: the hall, the armory, the barracks, the smokehouse', note: 'At the head of the garrison\'s stair, up from the guardroom: the hall runs north to the fall\'s pool. West, the armory and a barracks of three tiers, stripped; east, the smokehouse with the brewhouse vat and a barracks, two tiers made up. Past the pool the way out behind the water, barred. Grey-boxed: the grid\'s own squares.', at: [11, 14], hour: 10 }
+    { id: 'garrison', key: 'solskaft_garrison', label: 'THE GARRISON BEHIND THE FALLS: the hall, the armory, the barracks, the smokehouse', note: 'At the head of the garrison\'s stair, up from the guardroom: the hall runs north to the fall\'s pool. West, the armory and a barracks of three tiers, stripped; east, the smokehouse with the brewhouse vat and a barracks, two tiers made up. Past the pool the way behind the water to the falls-works. Grey-boxed: the grid\'s own squares.', at: [11, 14], hour: 10 },
+    { id: 'falls', key: 'solskaft_falls', label: 'THE FALLS-WORKS: the fall, the two wheels and their lifts, the stamp-mill wheel', note: 'In the falls-works behind the falls, by the east wheel: the fall at the north end, a water wheel each side of it geared to a lift -- the west one up to the orchard, the east one down to the mines; the race down the middle under a footbridge, the old stamp-mill wheel on it that meters the fountains (Ragna\'s); the bricked cut in the west wall; the way behind the water to the garrison. Grey-boxed.', at: [17, 3], hour: 10 },
+    { id: 'orchard', key: 'solskaft_orchard', label: 'THE ORCHARD UNDER THE GLASS: apples, pears, cherries', note: 'At the lift\'s head on the third floor at noon: the orchard under the glass, apple trees in rows on the west, pears and cherries on the east, the Sunshaft\'s hole railed in the middle. Grey-boxed.', at: [3, 7], hour: 12 },
+    { id: 'minelift', key: 'solskaft_cart', label: 'THE MINE LIFT\'S LANDING by the smelters', note: 'On the cart level north of the smelters: the working mine lift, the raw ore riding it up to be processed, up it to the falls-works; its shaft going on down into the mines.', at: [24, 27], hour: 10 }
   ]);
   SK.play = function (bt) {
     var H = D.house, R = D.roam, rec = H.fresh(); rec.at = { town: null }; rec.flags = Object.assign({ councilNotice: 1, councilSeen: 1 }, bt.flags || {});
     H.begin(rec, 0, null);
     var S = W && W.state && W.state(); if (S && bt.hour != null) S.t = Math.floor((S.t || 0) / 24) * 24 + bt.hour;
-    D.push(R.make('?roam=' + (bt.key || SK.KEY) + '&hour=' + bt.hour, { save: H.living(H.cur), opts: { at8: (SK.isLodge && SK.isLodge(bt.key)) || bt.key === SK.GARRISON ? bt.at.slice() : [bt.at[0], SK.Y(bt.at[1])] }, house: true })); // (the garrison's floor in raw squares, as the lodging's: 12-03)
+    D.push(R.make('?roam=' + (bt.key || SK.KEY) + '&hour=' + bt.hour, { save: H.living(H.cur), opts: { at8: (SK.isLodge && SK.isLodge(bt.key)) || (SK.UP && SK.UP[bt.key]) ? bt.at.slice() : [bt.at[0], SK.Y(bt.at[1])] }, house: true })); // (the garrison's floor in raw squares, as the lodging's: 12-03)
   };
   SK.show = function (q) { return new D.roam.WetShow(q, { kind: 'solskaft', beats: SK.BEATS, play: SK.play, title: '{y}SÓLSKAFT, 11-11{/} -- the street level and the cart level on the diamonds (a show)' }); };
 })();
