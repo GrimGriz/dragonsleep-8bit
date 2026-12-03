@@ -4,6 +4,15 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-03
 
+- 2026-12-03 · `610c17ec` · the menus · Only the combat log's J: LOG tab opens the fight's whole log; a click on the scrolling lines goes to the floor under them (`mode=log1202` 3b); by the lanes desk · *"the mouse-click on the combat log is too large, we'll have to make them click a button"*
+- 2026-12-03 · `6f9e3dcf` · eyes on the screen · His ear file of 12-03 18:59Z folded (six rows cut, the receipt in `receipts/`) and the combat log's row cut on his note, `eyes-log-tab-1203` in its place; by the lanes desk
+- 2026-12-03 · seen · the menus · `eyes-combat-log-1202`, his note in chat to the lanes desk; cut, replaced by `eyes-log-tab-1203` · *"the mouse-click on the combat log is too large, we'll have to make them click a button"*
+- 2026-12-03 · seen · the grid's rules · `eyes-underfoot-staged-1124` (unclear), noted 2026-12-03 in `situations-ear-file-2026-12-03-1859Z.json`; cut, the fix OPEN in the lane · *"couldn't pick up handaxe"*
+- 2026-12-03 · seen · the menus · `eyes-effects-status-1124` (unclear), noted 2026-12-03 in `situations-ear-file-2026-12-03-1859Z.json`; cut, the fix OPEN in the lane · *"works, says 2 and shows light in two different ways?"*
+- 2026-12-03 · seen · the menus · `eyes-portrait-tints-1124` (works), noted 2026-12-03 in `situations-ear-file-2026-12-03-1859Z.json`; cut · no note
+- 2026-12-03 · seen · the menus · `eyes-options-cycle-1124` (no verdict), noted 2026-12-03 in `situations-ear-file-2026-12-03-1859Z.json`; cut · *"passed"*
+- 2026-12-03 · seen · the menus · `eyes-thrown-row-1124` (works), noted 2026-12-03 in `situations-ear-file-2026-12-03-1859Z.json`; cut · no note
+- 2026-12-03 · seen · the grid's rules · `eyes-protection-ready-1124` (unclear), noted 2026-12-03 in `situations-ear-file-2026-12-03-1859Z.json`; cut, nothing owed · *"this seems like something that is answered mechanically, why eyes row? Non-scripted, the gnolls didn't cooperate."*
 - 2026-12-03 · `5e5d18c8` · shipped · main to live, 2 commits from `e78cffb6`: the worked-stone halls' first two cells (stock) and the records; the full gate GREEN (481 checks) on `5e5d18c8`; the lanes desk's close · *"archive finished seats and close once everything is on live"*
 - 2026-12-03 · `2027b872` · the maps · `workedstone_p1`: the worked-stone halls' first two cells cut to stock, the dressed wall and its near stub, the sheet the rest of page 1 appends to; art-wanted 113; by the Fresh cutter · *"Why am I being checkpointed again, I approved it art dept side?"*
 - 2026-12-03 · `e78cffb6` · shipped · main to live, 38 commits from `82cbb31a`: the fight maps in the art desk's stone, plants, scenery and water; Sólskaft walkable end to end; Pyro's heels; Ingrith's drawn fight figure; GitHub's gate one check at a time; the full gate GREEN (481 checks) on `e78cffb6` · *"wait for all the seats, then main to live"*
