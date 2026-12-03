@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-03
 
+- 2026-12-03 · `e9ebe5dc` · the maps · The worked-stone halls whole: 58 cells in `workedstone_p1` (the checkpoint's two kept, the same pixels), verified, laid on no map; `eyes-worked-stone-halls-1203e` replaces the checkpoint's row; art-wanted 113; by the Fresh cutter · *"something new in Fresh, but I don't think it's anything new - just a new zip with files already received and cut"*; *"Yes, start it"*
 - 2026-12-03 · `610c17ec` · the menus · Only the combat log's J: LOG tab opens the fight's whole log; a click on the scrolling lines goes to the floor under them (`mode=log1202` 3b); by the lanes desk · *"the mouse-click on the combat log is too large, we'll have to make them click a button"*
 - 2026-12-03 · `6f9e3dcf` · eyes on the screen · His ear file of 12-03 18:59Z folded (six rows cut, the receipt in `receipts/`) and the combat log's row cut on his note, `eyes-log-tab-1203` in its place; by the lanes desk
 - 2026-12-03 · seen · the menus · `eyes-combat-log-1202`, his note in chat to the lanes desk; cut, replaced by `eyes-log-tab-1203` · *"the mouse-click on the combat log is too large, we'll have to make them click a button"*
