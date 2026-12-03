@@ -1,0 +1,33 @@
+{
+ "image": "art/hal_p1.png",
+ "fw": 72,
+ "fh": 64,
+ "ax": 36,
+ "ay": 60,
+ "top": 50,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 60,
+   "frames": 4,
+   "fps": 5
+  },
+  "walk": {
+   "y": 512,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 60,
+   "frames": 8,
+   "fps": 12
+  }
+ },
+ "name": "Hal Urtusk",
+ "hold": [
+  "walk: a knee or boot hides behind the other at contact in the diagonal and profile views, most in E (the art desk's note)"
+ ],
+ "source": "drawn by the art desk (the Hal Urtusk handoff, 12-02 night: art-wanted section 111, Hal Urtusk, the arena family's shieldman, his own kit (the mail, the shield on his left arm, the sheathed longsword, the two handaxes behind)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock"
+}

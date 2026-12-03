@@ -123,13 +123,33 @@ RACES['halfling'] = _other('halfling', 'HALFLING', 24, ['orc', 'fire', '#e8624a'
                            'the generic halfling woman, her own clothes (the cream blouse, the olive sash, barefoot)', False,
                            ['Halfling', 'both 24 px, stockier than the 22 px gnomes, barefoot (the art desk\'s notes)'])
 
+# TWO NAMED PEOPLE, THE ARENA FAMILY'S HALF-ORC MEN (12-02 night, the Fresh cutter cutter-1202b; art-wanted 111 pastes 2 and 4): the art desk's RUE- and
+# HAL-URTUSK-CUTTER-HANDOFFs, one sheet a facing (S SE E NE N, the man alone, Idle 4 above Walk 8), their FRAME-MAP read as the townsfolk's (windows(): `source_path`,
+# `crop_*`) from the entry's own `batch`. Rue's South walk is printed in the order 4 1 6 7 5 3 2 8: the map's frame numbers are the playback order already. Both
+# 50 px, a grown man's height (the notes). THE SKIN as the half-orc's: the town pages draw it a khaki olive (Hal's face hue ~46, saturation <= ~0.5) below their
+# portraits' (Rue ~73, Hal ~62), down among the browns -- so hue 38 up (32 up beside it), and `smax` 0.56: Hal's brass badge sits at the same hue but saturated
+# ~0.64, the gilt hilt and the belt below hue 30. Rue at step 1 in S.SKIN as his portrait; Hal at step 2, drawn yellower. `nogrow`: these maps' windows hold each
+# whole drawing and the printed frame numbers lie just outside them.
+for _key, _name, _who, _core, _grow, _hold in (
+        ('rue', 'Rue Urtusk', 'Rue Urtusk, the arena family\'s scribe, his own clothes (the brown vest, the navy coat, the lute on his back, the writing case, the rapier)',
+         ((38, 95), 0.22, (0.20, 0.80)), ((32, 95), 0.16, (0.10, 0.75)),
+         ['walk: the South walk printed 4 1 6 7 5 3 2 8, cut in playback order; its 8 to 1 weight change is abrupt (the art desk\'s note)',
+          'walk: the near and far boots are close in tone in the turning views, most in E (the art desk\'s note)']),
+        ('hal', 'Hal Urtusk', 'Hal Urtusk, the arena family\'s shieldman, his own kit (the mail, the shield on his left arm, the sheathed longsword, the two handaxes behind)',
+         ((38, 95), 0.22, (0.20, 0.80)), ((32, 95), 0.16, (0.10, 0.75)),
+         ['walk: a knee or boot hides behind the other at contact in the diagonal and profile views, most in E (the art desk\'s note)'])):
+    RACES[_key] = dict(src='%s/handoff-1202d' % _key, batch='handoff/source/%s_p1' % _key, tall=50, avoid=['moss', 'fire'],
+                       looks=[('%s_p1' % _key, _name, _who)], skin=dict(core=_core, grow=_grow, reach=3, smax=0.56), nogrow=True, hold=_hold,
+                       source='drawn by the art desk (the %s handoff, 12-02 night: art-wanted section 111, %%s), cut by tools/race-townsfolk-sheet.py over '
+                              'tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock' % _name)
+
 _pages = {}
 
 
 def page(R, fn):
     k = (R['src'], fn)
     if k not in _pages:
-        _pages[k] = np.asarray(Image.open(os.path.join(VS.pix.SRC, R['src'], BATCH, fn)).convert('RGB')).astype(np.float32)
+        _pages[k] = np.asarray(Image.open(os.path.join(VS.pix.SRC, R['src'], R.get('batch', BATCH), fn)).convert('RGB')).astype(np.float32)
     return _pages[k]
 
 
@@ -153,6 +173,9 @@ def grown(R, fn, box, pad=PAD):
     x0, y0, x1, y1 = box
     navy = np.median(a[:, :6].reshape(-1, 3), 0)
     d = np.abs(a - navy).max(-1) > 40
+    if R.get('nogrow'):   # (the Urtusks' maps: windows measured from each drawing with padding, the printed numbers outside -- grown, they took the numbers in)
+        t = FD.tight(a, (x0, y0, x1, y1)); m = VS.figure(a[t[1]:t[3], t[0]:t[2]]); ys = np.where(m.any(1))[0]
+        return t, int(ys[-1] - ys[0] + 1)
     y0, y1 = spans(d[:, x0:x1].sum(1) > 2, y0, y1)
     x0, x1 = spans(d[y0:y1].sum(0) > 2, x0, x1)
     y0, y1 = spans(d[:, x0:x1].sum(1) > 2, y0, y1)
@@ -171,12 +194,15 @@ def windows(R, look):
     out, H = [], {}
     rows = [r for r in csv.DictReader(open(os.path.join(VS.pix.SRC, R['src'], 'handoff', 'FRAME-MAP.csv'), encoding='utf-8-sig')) if r['target'] == look]
     for r in rows:
+        if 'source_path' in r:   # (a named person's map, the Urtusks' 12-02 night: source_path, facing s|se|..., action idle|walk, crop_* -- read as the townsfolk's)
+            r = dict(r, facing=r['facing'].upper(), action=r['action'].title(), original_source=os.path.basename(r['source_path']),
+                     left=r['crop_left'], top=r['crop_top'], right_exclusive=r['crop_right_exclusive'], bottom_exclusive=r['crop_bottom_exclusive'])
         box = [int(r['left']), int(r['top']), int(r['right_exclusive']), int(r['bottom_exclusive'])]
         for k, v in R.get('fix', {}).get((look, r['facing'], r['action']), {}).items():
             box[['left', 'top', 'right', 'bottom'].index(k)] = v
         t, h = grown(R, r['original_source'], box)
         view, row, i = VIEW[r['facing']], ROW[r['action']], int(r['frame']) - 1
-        out.append((BATCH, view, row, i, r['original_source'], t))
+        out.append((R.get('batch', BATCH), view, row, i, r['original_source'], t))
         H[(view, row, i, r['original_source'])] = h
     for view in VIEW:
         for row, n in (('idle', 4), ('walk', 8)):
@@ -226,9 +252,9 @@ def skin_mask(rgb, fig, sk):
     h, s, v = PS.hsv(rgb)
     (c0, c1), cs, (cv0, cv1) = sk['core']
     (g0, g1), gs, (gv0, gv1) = sk['grow']
-    core = fig & (h >= c0) & (h <= c1) & (s >= cs) & (v >= cv0) & (v <= cv1)
+    core = fig & (h >= c0) & (h <= c1) & (s >= cs) & (v >= cv0) & (v <= cv1) & (s <= sk.get('smax', 1.0))   # (`smax`: a brass badge at the skin's hue is more saturated)
     core = ndimage.binary_opening(core, structure=np.ones((2, 2)))       # (a lone fleck of a boot or a belt is not skin)
-    grow = fig & (h >= g0) & (h <= g1) & (s >= gs) & (v >= gv0) & (v <= gv1)
+    grow = fig & (h >= g0) & (h <= g1) & (s >= gs) & (v >= gv0) & (v <= gv1) & (s <= sk.get('smax', 1.0))
     return core | (ndimage.binary_dilation(core, iterations=sk['reach']) & grow)
 
 

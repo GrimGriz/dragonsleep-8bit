@@ -494,10 +494,22 @@ PEOPLE['dmlady'] = (os.path.dirname(_pg), 'ART-165', 'no one yet: no scene speak
 # concerned, work) are appended to `layout` when they come. THE SKIN (sprites.js HALF-ORC SKIN, A RANGE): drawn olive at hue ~73, saturation ~0.4, as the
 # ask's THE SKIN paragraph asked; `reskin` takes hue 55 to 90 onto the orc ramp -- above the vest's and the lute's browns and the pendant's gold -- and `avoid`
 # moss and fire, so no shade of his face lands off the ramp and nothing else on it. Green on disk; worn at step 1 (S.SKIN: drawn no greener than Lymen, the grandson).
-_pg = 'rue/HEAD-1/PT-RUE-HEAD-1-PAGE-1-IDLE-6.png'
-PEOPLE['rue'] = (os.path.dirname(_pg), 'PT-RUE', 'no one yet: the arena family are not on the grid (art-wanted 111)',
+# 12-02 night: the art desk's RUE-URTUSK-CUTTER-HANDOFF (sorted to deep16/_src/rue/handoff-1202d/handoff/source/pt_rue/): HEAD 1 byte-identical to the page cut
+# first, HEADs 2-6 one still each (attentive, welcoming, skeptical, concerned, work -- writing in his ledger) appended after the idle, the house's six rows.
+_RUE = 'rue/handoff-1202d/handoff/source/pt_rue/PT-RUE-HEAD-%d-PAGE-1-%s.png'
+PEOPLE['rue'] = (os.path.dirname(_RUE), 'PT-RUE', 'no one yet: the arena family are not on the grid (art-wanted 111)',
                  {'edge': True, 'noledge': True, 'cutline': True, 'reskin': {'hue': 78, 'sat': 0.36, 'hues': (55, 90), 'smin': 0.2, 'vmin': 0.12, 'vmax': 0.85},
-                  'avoid': ['fire', 'moss'], 'layout': [(_pg, [3, 3], ['idle'] * 6)]})
+                  'avoid': ['fire', 'moss'], 'layout': [(_RUE % (1, 'IDLE-6'), [3, 3], ['idle'] * 6)] +
+                  [(_RUE % (h, m.upper()), [1], [m]) for h, m in enumerate(['attentive', 'welcoming', 'skeptical', 'concerned', 'work'], 2)]})
+# HAL (HALDEN) URTUSK, the arena family's half-orc shieldman (12-02 night, the same cutter; art-wanted 111 paste 3): the art desk's HAL-URTUSK-CUTTER-HANDOFF, sorted
+# to deep16/_src/hal/handoff-1202d/handoff/source/pt_hal/ -- Idle 6 (the blink on 4) and five stills (concerned lowers the hand toward the stowed sword; work raises the
+# shield). THE SKIN: drawn a yellower olive than Rue's (hue ~62 against his ~73); `reskin` hue 52 to 90 -- above the brass badge (~40), the brown straps and the
+# shield's wood -- with moss and fire kept off, so his skin is all on the orc ramp and the mail, the badge and the shield are not. Worn at step 2 (S.SKIN).
+_HAL = 'hal/handoff-1202d/handoff/source/pt_hal/PT-HAL-HEAD-%d-PAGE-1-%s.png'
+PEOPLE['hal'] = (os.path.dirname(_HAL), 'PT-HAL', 'no one yet: the arena family are not on the grid (art-wanted 111)',
+                 {'edge': True, 'noledge': True, 'cutline': True, 'reskin': {'hue': 78, 'sat': 0.36, 'hues': (52, 90), 'smin': 0.2, 'vmin': 0.12, 'vmax': 0.85},
+                  'avoid': ['fire', 'moss'], 'layout': [(_HAL % (1, 'IDLE-6'), [3, 3], ['idle'] * 6)] +
+                  [(_HAL % (h, m.upper()), [1], [m]) for h, m in enumerate(['attentive', 'welcoming', 'skeptical', 'concerned', 'work'], 2)]})
 
 
 def page_path(folder, art, n, pat='%s_HEAD-1_PAGE-%d.png'):
