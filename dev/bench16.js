@@ -3538,8 +3538,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var grp3 = B3.roam.groups[B3.roam.groups.length - 1], dr3 = 'none', r3 = grp3 ? runDR(B3, RDR.engage(B3, grp3, false, 'yours'), function (B) { dr3 = B.drum ? 'on' : 'none'; B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); return { do: 'end' }; }) : { cards: [] };
       okDR('1 out of his hearing (20,45, ' + (GuDR.drummer(B3) ? Math.max(Math.abs(GuDR.drummer(B3).x - 20), Math.abs(GuDR.drummer(B3).y - 45)) * 5 : '?') + ' ft off): no drum (' + dr3 + ', no card ' + !/drummer boy/.test(r3.cards.join(' ')) + '), the fight fought (' + B3.roam.lastOutcome + ')', !!grp3 && dr3 === 'none' && !/drummer boy/.test(r3.cards.join(' ')) && B3.roam.lastOutcome === 'won');
       // 1d. at noon he is out at the near webs with the cutters: the ring goes with him
-      var B4 = floorDR('?roam=webgulch&hour=12&at=16,32'), n4 = GuDR.drumNear(B4);
-      okDR('1 at noon the boy at the near webs (' + (n4 && n4.at.join(',')) + '), the party at 16,32 in his hearing (' + !!n4 + ')', !!n4 && n4.at.join() === '14,28');
+      // (since 12-02 evening, his "make sure the drummer boy is at his drums and not out with him": at noon too the boy keeps the camp, 11,12 -- he was out at the near webs, 14,28)
+      var B4 = floorDR('?roam=webgulch&hour=12&at=12,15'), n4 = GuDR.drumNear(B4);
+      okDR('1 at noon the boy at his drums by the tents (' + (n4 && n4.at.join(',')) + '), the party at 12,15 in his hearing (' + !!n4 + ')', !!n4 && n4.at.join() === '11,12');
       // 2. every way in
       var gq = MDR.FLOORS[GuDR.KEY].gates, arrive = function (gate) { var B = floorDR('?roam=webgulch&hour=10&gate=' + gate), t = B.roam.token; return [t.x, t.y]; };
       var aE = arrive('east'), aW = arrive('west'), aN = arrive('north'), aS = arrive('south');
@@ -3765,7 +3766,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         B.units.forEach(function (u) { if (typeof u.npc === 'string') ppl[u.npc] = { at: u.x + ',' + u.y, sheet: u.sheet }; });
         return { h: h, ppl: ppl };
       });
-      var want = { 9: { silkcutter: '11,9', drummer: '11,12', gulchguard: '16,11', gulchboss: '9,11' }, 12: { silkcutter: '13,27', drummer: '14,28', gulchguard: '15,26', gulchboss: '12,25' }, 21: { silkcutter: '11,11', drummer: '13,10', gulchguard: '12,14', gulchboss: '10,10' } };
+      var want = { 9: { silkcutter: '11,9', drummer: '11,12', gulchguard: '16,11', gulchboss: '9,11' }, 12: { silkcutter: '13,27', drummer: '11,12', gulchguard: '15,26', gulchboss: '12,25' }, 21: { silkcutter: '11,11', drummer: '13,10', gulchguard: '12,14', gulchboss: '10,10' } };
       byHour.forEach(function (o) {
         var w = want[o.h], good = Object.keys(w).every(function (id) { return o.ppl[id] && o.ppl[id].at === w[id]; });
         okGC('the camp at ' + o.h + ':00: ' + Object.keys(w).map(function (id) { return id + ' ' + (o.ppl[id] ? o.ppl[id].at + ' ' + o.ppl[id].sheet : 'none'); }).join('; '), good);
@@ -39057,6 +39058,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var aT5 = []; BT5.answer = function (c) { aT5.push(c); }; UIr.actAt(BT5, fT5, 4, 3, false); delete BT5.answer;
       var rfT5 = BT5.rec.steps.filter(function (s) { return s.refused != null; })[0];
       okR('T5 a click on a foe with no attack left, refused: "' + (rfT5 ? rfT5.refused + '" clicked ' + JSON.stringify(rfT5.clicked) : '(no refusal step)"') + ' (want the tool written attack)', !!rfT5 && rfT5.clicked && rfT5.clicked.tool === 'attack');
+      // B. THE GULCH AT NOON (12-02 evening, his "make sure the drummer boy is at his drums and not out with him ... see if we can cobble together a 'working the web' animation for
+      // while they're there"): at noon the boy keeps the camp at 11,12, his drum's reach there; out at the near webs the silk-cutter and the crew boss work the silk -- the Walk in
+      // place facing a strand, the crew boss's Attack as the cut -- and the guard's look turns down the gully; by day nobody works
+      var BB = flT('?roam=webgulch&hour=12&at=12,15'), ppB = function (id) { return BB.units.filter(function (u) { return u.npc === id; })[0]; };
+      var boyB = ppB('drummer'), cutB = ppB('silkcutter'), bossB = ppB('gulchboss'), grdB = ppB('gulchguard'), drB = D.gulch.drumNear(BB);
+      var seenB = { cut: {}, boss: {}, faces: {} }, faceB0 = grdB && grdB.facing;
+      for (var kB = 0; kB < 420; kB++) { D.update(); if (cutB) seenB.cut[cutB.anim] = 1; if (bossB) seenB.boss[bossB.anim] = 1; if (grdB) seenB.faces[String(grdB.facing)] = 1; }
+      var BD = flT('?roam=webgulch&hour=9&at=12,15'), cutD = BD.units.filter(function (u) { return u.npc === 'silkcutter'; })[0], workD = false; for (var kD = 0; kD < 200; kD++) { D.update(); if (cutD && cutD.anim !== 'idle') workD = true; }
+      okR('B the gulch at noon: the boy at ' + (boyB && boyB.x + ',' + boyB.y) + ', the drum\'s reach at ' + (drB && drB.at.join(',')) + '; the silk-cutter played ' + Object.keys(seenB.cut).join('/') + ', the crew boss ' + Object.keys(seenB.boss).join('/') + ', the guard faced ' + Object.keys(seenB.faces).length + ' ways; by day the cutter worked ' + workD + ' (want 11,12 at his drums; walk and idle; attack among the boss\'s; 2 or more; false)',
+        !!boyB && boyB.x === 11 && boyB.y === 12 && !!drB && drB.at.join() === '11,12' && seenB.cut.walk && seenB.cut.idle && seenB.boss.attack && Object.keys(seenB.faces).length >= 2 && !workD);
+      D.scenes.length = 0;
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)

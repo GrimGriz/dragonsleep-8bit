@@ -70,7 +70,9 @@
   Gu.CHESTS = [{ x: 9, y: 83, item: 'potion', n: 1 }, { x: 28, y: 74, item: 'kit', n: 2 }]; // (the first game's two: a potion by the ettercap, two kits off the bed)
   // the cutter and the boy where the hour puts them: at the camp, out at the near webs at noon, by the fire at night
   Gu.PEOPLE = [{ id: 'silkcutter', look: 'worker', day: [11, 9], noon: [13, 27], night: [11, 11], dir: { day: 'right', noon: 'left', night: 'right' } },
-    { id: 'drummer', look: 'boy', day: [11, 12], noon: [14, 28], night: [13, 10], dir: { day: 'left', noon: 'left', night: 'left' } }, // (by night beside the fire to its east: on the diamonds 13,11 stood straight in front of it, the flames on his head -- 10-29)
+    // (AT NOON THE BOY STAYS AT HIS DRUMS, 12-02 evening -- Griz, on the fixes seat's read that the camp stood south only at noon: "that'd be it then, make sure the drummer boy is
+    // at his drums and not out with him": his day square by the tents at noon too, so the drum's reach, Gu.DRUM, is the camp's; he was out at the near webs, 14,28, till then)
+    { id: 'drummer', look: 'boy', day: [11, 12], noon: [11, 12], night: [13, 10], dir: { day: 'left', noon: 'left', night: 'left' } }, // (by night beside the fire to its east: on the diamonds 13,11 stood straight in front of it, the flames on his head -- 10-29)
     // THE CUTTERS' CAMP, FOUR KEEPERS AND THREE TENTS (RULED 11-16, Griz: "yes on the leans - what's there now NPC wise, one guy and a drummer boy? We'd want to shuffle things
     // around if need be and total 3 tents with two more NPCs to sell secured workers camp"; ..\handoff-2026-10-21-the-warrens-and-galleries-on-the-tiles.md, its 11-16 section;
     // built 11-20 by the gulch seat): the third tent at (15,8) in Gu.ROWS; the camp's guard (the folk `guard` costume) out on the camp's south edge by night, the gully's way
@@ -155,7 +157,41 @@
       lights: [{ id: 'gulchfire', kind: 'map', x: Gu.FIRE[0], y: Gu.FIRE[1], bright: 10, dim: 10, color: 'fire', flame: true, seep: true }],
       npcs: npcs, triggers: trig, zones: [{ zone: ph === 'day' ? 'gulch' : 'gulch_' + ph, rect: Gu.ZONE.slice() }], chests: Gu.CHESTS.map(function (c) { return Object.assign({}, c); }) };
   };
-  Gu.alive = function (flags) { return !flags.ettercapDone && !flags['trig:ettercap']; }; // (the first game's '!flag:ettercapDone & !has:ettercapfangs': beaten here, or its fangs paid at Hessle's)
+  Gu.alive = function (flags) { return !flags.ettercapDone && !flags['trig:ettercap']; };
+  // WORKING THE WEB (12-02 evening, the fixes seat fixes-1202b -- Griz: "see if we can cobble together a 'working the web' animation for while they're there"): at noon, out at the
+  // near webs, the silk-cutter and the crew boss work the silk and the camp's guard keeps watch down the gully. Cobbled, no art asked: the silk-cutter's sheet (folkman_hired_p1)
+  // and the guard's (folkman_guard_p1) carry Idle and Walk alone, the crew boss's (crewboss_p1) an Attack too -- so the tug is the Walk played in place facing the nearest strand,
+  // the cut the Attack where the sheet has one, a pale fleck off the strand as it gives, then Idle; each on its own count so they don't move as one. The guard turns his look
+  // across the gully's width every few seconds. Only while the camp is out (Gu.phase noon), on its own squares, and no fight or question is up. One guard-type at the camp
+  // (the camp's guard): he goes out with the crew, as his noon line says ("I go out with them at noon"), and the boy keeps the camp with his drum -- his to overrule
+  Gu.WORK = { period: 150, tug: 46, rest: 64, look: 180 };
+  Gu.WORKERS = { silkcutter: 'cut', gulchboss: 'cut', gulchguard: 'watch' };
+  Gu.webNear = function (x, y) { // (the nearest strand of the old webbing -- Gu.ROWS's 'x' -- within four squares, or null)
+    var best = null, bd = 1e9;
+    for (var yy = Math.max(0, y - 4); yy <= Math.min(Gu.ROWS.length - 1, y + 4); yy++) { var r = Gu.ROWS[yy] || ''; for (var xx = Math.max(0, x - 4); xx <= Math.min(r.length - 1, x + 4); xx++) { if (r.charAt(xx) !== 'x') continue; var d = Math.max(Math.abs(xx - x), Math.abs(yy - y)); if (d && d < bd) { bd = d; best = [xx, yy]; } } }
+    return best;
+  };
+  Gu.work = function (B) {
+    var R = D.roam, def = R && R.def; if (!def || def.key !== Gu.KEY || !B || !B.units) return;
+    if (Gu.phase(M.hourNow(R.q, B)) !== 'noon' || (B.order && B.order.length) || (B.req && (B.req.prompt || B.req.scene))) return;
+    var t = B.t || 0;
+    B.units.forEach(function (u, i) {
+      var job = Gu.WORKERS[u.npc]; if (!job || u.dead || u.tween || u.run) return;
+      var p = Gu.PEOPLE.filter(function (q) { return q.id === u.npc; })[0]; if (!p || u.x !== p.noon[0] || u.y !== p.noon[1]) return; // (on its own square: walked off, or carried into a fight, it is left be)
+      if (job === 'watch') { var lk = (t + i * 53) % Gu.WORK.look; if (lk === 0) { var ds = [[0, 1], [1, 1], [-1, 1]], d = ds[Math.floor(t / Gu.WORK.look + i) % ds.length]; u.facing = D.spr.facingFor(d[0], d[1]); } return; }
+      var w = u.webAt || (u.webAt = Gu.webNear(u.x, u.y)); if (!w) return;
+      var ph = (t + i * 37) % Gu.WORK.period;
+      if (ph === 0) { u.facing = D.spr.facingFor(w[0] - u.x, w[1] - u.y); u.anim = D.spr.anim(u.sheet, 'walk') ? 'walk' : 'idle'; u.animT = t; u.working = true; } // (the tug: walking in place at the strand)
+      else if (ph === Gu.WORK.tug) { u.anim = D.spr.anim(u.sheet, 'attack') ? 'attack' : 'idle'; u.animT = t; if (D.fx && D.fx.sparkle) D.fx.sparkle({ x: w[0], y: w[1], size: 1 }, 'bone', 6); } // (the cut, and the strand gives)
+      else if (ph === Gu.WORK.rest) { u.anim = 'idle'; u.animT = t; }
+    });
+  };
+  var peopleGu = T.people;
+  T.people = function (B) { // (the floor's people stood: the work's beat on the frame -- js/battle.js frame's B.ambient, kept beside any other)
+    var r = peopleGu.apply(this, arguments);
+    if (B && !B.workOn && D.roam && D.roam.def && D.roam.def.key === Gu.KEY) { B.workOn = true; var a0 = B.ambient; B.ambient = function (bb) { if (a0) a0.call(this, bb); Gu.work(bb); }; }
+    return r;
+  }; // (the first game's '!flag:ettercapDone & !has:ettercapfangs': beaten here, or its fangs paid at Hessle's)
   // the gulch's fights by the hour (content/encounters.json gulch: wolf spiders to a giant spider): at noon half as often, by night twice
   (function () {
     var E = (DS.DATA && DS.DATA.encounters) || {}, Z = E.gulch; if (!Z) return;
