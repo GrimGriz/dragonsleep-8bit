@@ -869,7 +869,7 @@
     if (UI.opts.autoEnd && !B.list && B.tool !== 'spell' && B.autoHold !== B.req && spent(B, u)) {
       if (B.autoFor !== B.req) { B.autoFor = B.req; B.autoT = B.t; B.card([D.keys('{g}' + (u.turn.attacksLeft > 0 ? 'No foe in reach for the attack left: it goes unspent, and the turn passes.' : 'Nothing left to spend: the turn passes.') + '  X holds it{/}')], 50); } // (the attack left named: Lymen's on the rope passed unsaid, 10-13)
       if (I.pressed('b')) { B.autoHold = B.req; B.clearCards(); return; }
-      if (B.t - B.autoT >= 45 || I.pressed('a')) return UI.command(B, u, { do: 'end' });
+      if (B.t - B.autoT >= 45 || I.pressed('a')) { B.recVia = I.pressed('a') ? null : 'auto end (nothing left to spend)'; try { return UI.command(B, u, { do: 'end' }); } finally { B.recVia = null; } } // (the play record names it: js/record.js via -- it read 'code', RULED 12-03, the audit's 5)
     }
     // the mouse: over the menus, or on the grid
     B.hoverBtn = -1;

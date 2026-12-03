@@ -16,6 +16,8 @@ full log, then the later `ended`, then the more steps).
         NOTES stamp names the fight in front by its `started`, since 11-03 night), PARTY / PARTY END / OPENING and the
         transcript (the log when there is none); and notes.txt -- his NOTES (hero_situations_feedback-*) saved since, the new lines of
         each save only (every save re-sends the whole box; one that shares no start with the last is his own clear, written whole).
+        Since 12-03 a NOTES save carries the fights since the last NOTES save (`fightRecords`): they are read as a play record's are, and
+        a fight's head counts the tools put away with no answer, SQUARES gives each one's facing, and AFTER the floor's lines once it closed.
 
 Reading the transcripts (the memory feedback-read-his-play-record): lines printed ABOVE a turn's `== R<n> <who>` header belong to that
 turn; a step `REFUSED: ...` is a click the game turned away, `(the AI's turn)` a watched fight's turn of ours (js/record.js, 11-03 night).
@@ -71,6 +73,8 @@ def fights_of(p, d):
     """(record, card) pairs a file carries: a play record's fights, the Pocket DM's kept fights with their cards, one Pocket DM fight"""
     k = kind(os.path.basename(p))
     if not isinstance(d, dict): return []
+    if isinstance(d.get('fightRecords'), list):  # (a NOTES save carries the fights since the last NOTES save, 12-03 -- deep16/js/record.js REC.notesFights; a NOTES save before it has none)
+        return [(x, None) for x in d['fightRecords'] if isinstance(x, dict) and x.get('started')]
     if k == 'deep16-play-record':
         return [(x, None) for x in d.get('fights') or [] if isinstance(x, dict) and x.get('started')]
     if k == 'pocket-dm-fights':
@@ -119,12 +123,14 @@ def cmd_list():
 def head(r, c, where):
     st = r.get('steps') or []
     n_ai = sum(1 for s in st if s.get('ai')); n_rf = sum(1 for s in st if s.get('refused') is not None)
+    n_tl = sum(1 for s in st if s.get('tool') and not s.get('cmd'))  # (a tool picked and put away with no answer, 12-03: deep16/js/record.js toolWatch)
+    n_ho = sum(1 for s in st if s.get('turnOf') and not s.get('ai'))  # (a familiar's, a summons', a guest's or a lent ally's turn in a played fight: its header, 12-03 -- REC.aiTurn)
     # the way it was fought (11-15, the records seat: deep16/js/record.js REC.start writes `simple` since then; a record before it does not say). A SIMPLE fight's SQUARES are
     # each one's home in the lineup and a blow out of reach is struck from beside its target (deep16/js/simple.js), so a melee blow "at 40 ft" there is no fault
     way = 'way=SIMPLE (SQUARES are the lineup\'s homes; anyone strikes anyone)' if r.get('simple') is True else 'way=grid' if r.get('simple') is False else 'way=unsaid (before 11-15)'
-    return ('FIGHT %s  door=%s  name=%s  L%s  %s  result=%s  rounds=%s  ended=%s  steps %d (answers %d, refused %d, AI turns %d)  (in %s)'
+    return ('FIGHT %s  door=%s  name=%s  L%s  %s  result=%s  rounds=%s  ended=%s  steps %d (answers %d, refused %d, AI turns %d%s)  (in %s)'
             % (r.get('started'), r.get('fight'), r.get('name'), r.get('level'), way, r.get('result'), r.get('rounds'), r.get('ended'),
-               len(st), len(st) - n_ai - n_rf, n_rf, n_ai, ', '.join(sorted(where))))
+               len(st), len(st) - n_ai - n_rf - n_tl - n_ho, n_rf, n_ai, ((', tools put away %d' % n_tl) if n_tl else '') + ((', allies\' turns %d' % n_ho) if n_ho else ''), ', '.join(sorted(where))))
 
 
 STAMP = re.compile(r'^-- day .* --$')
@@ -158,6 +164,7 @@ def squares_line(ts):
     def one(w):
         s = '%s %s' % (w.get('name') or w.get('id'), ','.join(str(v) for v in (w.get('at') or [])))
         if (w.get('size') or 1) > 1: s += ' ' + SIZE_WORD.get(min(4, w['size']), 'size %s' % w['size'])
+        if w.get('facing') is not None: s += ' facing %s' % w['facing']  # (which way it looks, 12-03: deep16/js/record.js brief)
         if w.get('dist') is not None: s += ' %s ft' % w['dist']
         if w.get('seen') is False: s += ' unseen'
         return s
@@ -196,6 +203,9 @@ def text_of(r, c, where):
     else:
         L.append('--- (no transcript -- the log:)')
         L.extend(str(t) for t in r.get('log') or [])
+    if r.get('after'):  # (the floor's cards after the fight closed, till the party walked again, 12-03: deep16/js/record.js tailTick)
+        L.append('--- AFTER (the floor\'s lines once the fight had closed, till the party walked again)')
+        L.extend('      ' + str(t) for t in r['after'])
     return '\n'.join(L) + '\n'
 
 
@@ -228,6 +238,7 @@ def cmd_new(args):
     if '--slices' in args: nsl = max(1, int(args[args.index('--slices') + 1]))
     if '--out' in args: out = args[args.index('--out') + 1]
     all_f = [(p, load(p)) for p in files() if kind(os.path.basename(p)) in ('deep16-play-record', 'pocket-dm-fights', 'pocket-dm')]
+    all_f += [(p, d) for p, d in ((p, load(p)) for p in files() if kind(os.path.basename(p)) == 'hero_situations_feedback') if isinstance(d, dict) and isinstance(d.get('fightRecords'), list)]  # (a NOTES save with its fights, 12-03; one before it is not a fight file)
     best, where, cards = {}, {}, {}
     for p, d in all_f:
         for r, c in fights_of(p, d):

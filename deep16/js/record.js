@@ -56,6 +56,7 @@
   function brief(B, w, u) {
     var o = { id: w.id, name: w.name, at: [w.x, w.y], hp: w.hp, maxhp: w.maxhp, conds: Object.keys(w.conds || {}) };
     if ((w.size || 1) > 1) o.size = w.size; // (a big one's squares from its corner: dev/records.py prints it with the square, 11-05)
+    if (typeof w.facing === 'number' && D.spr && D.spr.FACINGS) o.facing = D.spr.FACINGS[w.facing] || w.facing; // (which way it looks, S..SE: a hide against its sight cone read from the record -- RULED 12-03, Griz: "leans 1-6 from the fixes seat", the audit's 4; his 11-30 23:14:47 SEEN-then-HIDDEN could not be settled without it)
     if (u) { o.dist = G.dist(u, w); try { o.seen = !!D.magic.sees(B, u, w); } catch (e) { /* (the sight question can't be asked here) */ } }
     return o;
   }
@@ -138,7 +139,8 @@
   function unwrite(r, w) { var arr = w.s ? w.s.then : r.opening, j = arr ? arr.lastIndexOf(w.text) : -1; if (j >= 0) arr.splice(j, 1); }
   // what the answer came from, so a slip (a click that was meant for the wheel, the space bar early) can be told from a choice:
   // a mouse click (with where), the END key (space), the confirm key, another key by its name, or code (a helper, a test)
-  function via() {
+  function via(B) {
+    if (B && B.recVia) return B.recVia; // (AUTO END by name: js/ui.js turnInput sets it round its own command -- it read 'code', the one answer that still did; the audit's 5, RULED 12-03)
     var I = D.input, m = I.mouse, E = I.edge || {}, k = Object.keys(E).filter(function (n) { return E[n]; });
     if (m.click) return 'click ' + m.x + ',' + m.y;
     if (m.rbtn) return 'right-click ' + m.x + ',' + m.y; // (the mouse's own right button: it ends a turn off anyone, asked only with no action taken -- js/ui.js; it read 'code' till 12-02, and the dens' two turns of 11-01 were taken for AUTO END's)
@@ -158,7 +160,7 @@
     var out = (opening || []).length ? ['== before the first answer'].concat(opening.map(function (l) { return '      ' + l; })) : []; // (10-29, the notes seat in his record: the wolf spider's opening bite that dropped Aurdin was in the log alone)
     steps.forEach(function (s) {
       if (s.turnStart) out.push('', '== R' + s.round + ' ' + s.who + '  hp ' + s.hp + '  at ' + s.at.join(',') + '  AI would: ' + (s.turnStart.ai || []).map(function (a) { return a.why + ' ' + a.score; }).join(' | '));
-      out.push('  ' + (s.cmd ? (s.readied ? 'readied ' + s.readied + ': ' : '') + short(s.cmd) : s.ai ? '(the AI\'s turn)' : s.refused != null ? 'REFUSED' + (s.times > 1 ? ' x' + s.times : '') + ': ' + s.refused + (s.clicked ? '  -- ' + clicked(s.clicked) : '') : (s.prompt ? '[' + s.prompt.title + '] ' + s.answer : '?')) + '   (' + s.via + ')' + (s.left ? '  left: move ' + s.left.move + ', action ' + s.left.action + ', bonus ' + s.left.bonus : ''));
+      out.push('  ' + (s.tool && !s.cmd ? 'picked ' + s.tool + (s.spell ? ' (' + s.spell + ')' : '') + ', put away with no answer' : s.cmd ? (s.readied ? 'readied ' + s.readied + ': ' : '') + short(s.cmd) : s.ai ? '(the AI\'s turn)' : s.turnOf ? '(the ' + s.turnOf + '\'s turn)' : s.refused != null ? 'REFUSED' + (s.times > 1 ? ' x' + s.times : '') + ': ' + s.refused + (s.clicked ? '  -- ' + clicked(s.clicked) : '') : (s.prompt ? '[' + s.prompt.title + '] ' + s.answer : '?')) + '   (' + s.via + ')' + (s.left ? '  left: move ' + s.left.move + ', action ' + s.left.action + ', bonus ' + s.left.bonus : ''));
       (s.screen || []).forEach(function (l) { out.push('      on screen: ' + l); });
       (s.then || []).forEach(function (l) { out.push('      ' + l); });
     });
@@ -173,7 +175,8 @@
     if (!u || u.side !== 'party') return; // (a prompt of the foes' is the AI's; only ours are the player's)
     flush(B);
     if (!r.party.length) partyBlock(B);
-    var step = { round: B.round, who: u.id, at: [u.x, u.y], hp: u.hp, via: via() };
+    var step = { round: B.round, who: u.id, at: [u.x, u.y], hp: u.hp, via: via(B) };
+    r.nAns = (r.nAns || 0) + 1; // (answers counted: a tool picked and put away with none between is a step of its own -- toolWatch, below)
     var shown = (B.cards || []).map(function (c) { return (c.lines || []).map(function (l) { return window.DS.stripCodes(String(l)); }).join(' / '); }).filter(Boolean);
     if (shown.length) step.screen = shown; // (the cards on the screen when it was answered: what the player was looking at)
     if (req.turn) {
@@ -260,10 +263,17 @@
   // (never by wrapping D.ai.turn: a bench reads its source)
   REC.aiTurn = function (B, u) {
     var r = B && B.rec;
-    if (!r || r.done || !B.o.watch || !u || u.side !== 'party') return;
+    // (A GUEST'S, A LENT ALLY'S, A SUMMONS' AND A FAMILIAR'S TURN IN A PLAYED FIGHT -- RULED 12-03, Griz: "leans 1-6 from the fixes seat", the audit's 6: their lines hung under the
+    // last step of ours, so the owl's Help read as Aurdin's. Their turns are the AI's in any fight, so each gets its header too, its via saying whose it is: battle.js's round loop,
+    // js/roam.js's, js/familiar.js FM.after)
+    var whose = !u ? null : u.familiar ? 'familiar' : u.summon ? 'summons' : u.guest ? 'guest' : u.ally ? 'lent ally' : null;
+    if (!r || r.done || !u || u.side !== 'party' || (!B.o.watch && !whose)) return;
     flush(B);
     if (!r.party.length) partyBlock(B);
-    var step = { round: B.round, who: u.id, at: [u.x, u.y], hp: u.hp, via: 'the AI (watched)', ai: true };
+    // (in a played fight it is a HEADER, `turnOf`, never an AI step: records1103's 11-03 rule, "a played fight's guests stay in the log" -- the desk's RED of 12-03 on the first
+    // build, which wrote them `ai`. A watched fight's turns of ours are AI steps, as ever)
+    var step = { round: B.round, who: u.id, at: [u.x, u.y], hp: u.hp, via: 'the AI (' + (B.o.watch ? 'watched' : whose) + ')' };
+    if (B.o.watch) step.ai = true; else step.turnOf = whose;
     r.turnKey = B.round + ':' + u.id; step.turnStart = turnStart(B, u, true); // (fresh: the AI's own turn has not begun it yet)
     r.steps.push(step); r.last = step;
   };
@@ -308,6 +318,7 @@
     if (!r || r.done) return;
     r.done = true;
     write(B, result);
+    if (B.roam) B.recTail = { fight: r.fight, started: r.started, seen: new WeakSet((B.logEntries || []).filter(function (e) { return e && typeof e === 'object'; })), lines: [], t0: B.t || 0 }; // (the floor's cards after it: tailTick, below)
   };
   // a fight not over yet, kept as far as it has gone: at each round's turn (battle.js, the round's top) and as the tab goes (pagehide,
   // below) -- 10-02, Griz, a bulette fight lost to a closed tab: "yes, if it's overwriting (or not really) that should be pretty cheap".
@@ -330,7 +341,7 @@
     r.packEnd = packOf(B);
     r.log = (B.logEntries || []).slice(r.logFrom || 0).map(logText);
     try { r.transcript = transcript(r.steps, r.opening); } catch (e) { (r.errors = r.errors || []).push(String(e)); }
-    var out = {}; Object.keys(r).forEach(function (k) { if (k !== 'last' && k !== 'turnKey' && k !== 'logAt' && k !== 'logFrom' && k !== 'done' && k !== 'seen' && k !== 'cardTxt' && k !== 'cardAt' && k !== 'trying' && k !== 'outcome') out[k] = r[k]; });
+    var out = {}; Object.keys(r).forEach(function (k) { if (k !== 'last' && k !== 'turnKey' && k !== 'logAt' && k !== 'logFrom' && k !== 'done' && k !== 'seen' && k !== 'cardTxt' && k !== 'cardAt' && k !== 'trying' && k !== 'outcome' && k !== 'toolOn' && k !== 'nAns') out[k] = r[k]; });
     out = JSON.parse(JSON.stringify(out)); // (a copy: the live record goes on growing, and the shrink below must not cut its log)
     var all = D.store.get(KEY) || [], at = -1;
     all.forEach(function (f, i) { if (f.fight === r.fight && f.started === r.started) at = i; });
@@ -408,6 +419,61 @@
     fileHas = { name: name, tags: sb.all.map(tag) };
     return name;
   };
+
+  // THE FIGHTS IN A NOTES SAVE (RULED 12-03, Griz: "leans 1-6 from the fixes seat", the audit's 1 -- his 11-28 "do the fight records save with these, or do i still need to get
+  // them from pocket DM fight record?"): every NOTES box's SAVE (js/house.js Notes.save -- the game's M menu, a card of Sylvia's, the Pocket DM's) carries `fightRecords`, the
+  // fights this browser kept that ended (or, unfinished, began) since the last NOTES save, the Snoot's after the story's, each whole as R writes it; `fightRecordsSince` the
+  // last NOTES save's stamp (none the first time). Their own stamp (NOTES_KEY), apart from R's: an R between two NOTES saves takes nothing from the next. No cap past the
+  // browser's own: it keeps 40 fights in 1.5 MB and the Snoot's 40 in 0.6 MB (KEEP, ROOM, SNOOT_ROOM above), so a 40-fight evening's NOTES save is about 1 to 1.5 MB
+  REC.NOTES_KEY = 'deep16.plays.notesSaved';
+  REC.notesFights = function (d) {
+    var all = (D.store.get(KEY) || []).concat(snootAll()), mk = REC.marks(all, REC.NOTES_KEY, (d || new Date()).toISOString());
+    return { since: mk.since, fights: mk.fights.filter(function (f) { return f.fresh; }).map(function (f) { var o = Object.assign({}, f); delete o.fresh; return o; }), keep: mk.keep };
+  };
+  // A TOOL PICKED AND PUT AWAY (RULED 12-03, the audit's 2: his 11-30 23:22 dens' "THROW THE CANDLE-KNIFE" card read as if it came from NOT NOW -- a tool taken up off the ring
+  // and put down with no answer left only its card, when it carded). Watched frame by frame: while a turn of ours is asked, an aimed tool (any but the ring's own `menu` and
+  // the walk's `move`; a spell once one is picked) that goes -- put away, or changed for another -- with no answer since it was taken up is a step, `tool` (and `spell`),
+  // no `cmd`, its via the key or button that put it away. A refusal in between is not an answer: it is written as ever, and the tool's step after it
+  function aimedKey(B) { var t = B.tool; if (!t || t === 'menu' || t === 'move' || (t === 'spell' && !B.spell)) return null; return t + '|' + (t === 'spell' && B.spell ? (B.spell.id || B.spell.name || '') : ''); }
+  function toolWatch(B) {
+    var r = B.rec; if (!r || r.done) return;
+    var req = B.req, u = req && req.turn, mine = u && u.side === 'party', k = mine ? aimedKey(B) : null, w = r.toolOn;
+    if (w && (k !== w.key || req !== w.req)) {
+      r.toolOn = null;
+      if (req === w.req && (r.nAns || 0) === w.n) {
+        flush(B);
+        var step = { round: B.round, who: w.who.id, at: [w.who.x, w.who.y], hp: w.who.hp, via: via(B), tool: w.tool };
+        if (w.spell) step.spell = w.spell;
+        r.steps.push(step); r.last = step;
+      }
+    }
+    if (k && !r.toolOn) r.toolOn = { key: k, req: req, n: r.nAns || 0, who: u, tool: B.tool, spell: B.tool === 'spell' && B.spell ? (B.spell.name || B.spell.id) : null };
+  }
+  REC.toolWatch = toolWatch;
+  // THE FLOOR'S CARDS AFTER A FIGHT (RULED 12-03, the audit's 3: Gennet's yield line, the inn's after-talk came after the record had closed): a fight on a floor (B.roam), once
+  // closed, keeps writing the floor's new log lines into its record's `after` until the party walks again (the token off the square it stood on when the walk came back), another
+  // fight's record begins, 80 lines, or the tab goes. Written into the kept fight at the close (dev/records.py prints it: AFTER)
+  var TAIL_MAX = 80;
+  function tailTick(B, end) {
+    var t = B.recTail; if (!t) return;
+    (B.logEntries || []).forEach(function (e) { if (!e || typeof e !== 'object' || t.seen.has(e)) return; t.seen.add(e); var s = logText(e); if (s && t.lines.length < TAIL_MAX) t.lines.push(s); });
+    var R0 = B.roam, tok = R0 && R0.token, moved = false;
+    if (R0 && R0.mode === 'walk' && tok) { if (!t.at) t.at = [tok.x, tok.y]; else moved = tok.x !== t.at[0] || tok.y !== t.at[1]; }
+    if (!(end || moved || t.lines.length >= TAIL_MAX || (B.rec && !B.rec.done && B.rec.started !== t.started) || !R0)) return;
+    B.recTail = null;
+    if (!t.lines.length) return;
+    var all = D.store.get(KEY) || [], hit = false;
+    all.forEach(function (f) { if (f.fight === t.fight && f.started === t.started) { f.after = t.lines.slice(); hit = true; } });
+    if (hit) D.store.set(KEY, all);
+  }
+  REC.tailTick = tailTick;
+  var frame0 = D.Battle.prototype.frame;
+  if (frame0) D.Battle.prototype.frame = function () {
+    var out = frame0.apply(this, arguments);
+    try { if (this.rec) toolWatch(this); if (this.recTail) tailTick(this); } catch (e) { /* (the record must never stop the frame) */ }
+    return out;
+  };
+  window.addEventListener('pagehide', function () { try { (D.scenes || []).concat([D.battle]).forEach(function (s) { if (s && s.recTail) tailTick(s, true); }); } catch (e) { /* (nothing to keep) */ } });
 
   // the seam: every answer passes Battle.answer; a fight asked to record starts at its enter (so RESTART records the new one, and
   // the one it replaced is kept as 'restarted')

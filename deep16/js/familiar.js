@@ -86,6 +86,7 @@
     var f = FM.of(B, m);
     if (!here(f) || B.over()) return;
     B.active = f;
+    if (B.rec && D.rec && D.rec.aiTurn) { try { D.rec.aiTurn(B, f); } catch (eR) { /* (the record must never stop a turn) */ } } // (its turn a header in the play record, its lines under it and not its caster's -- js/record.js REC.aiTurn, RULED 12-03)
     yield* D.ai.turn(B, f);
     B.active = null;
   };

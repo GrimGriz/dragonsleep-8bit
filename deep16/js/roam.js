@@ -1855,7 +1855,7 @@
         B.active = u;
         if (u.side === 'party') R.setExits(B, u);
         if (u.side === 'party' && !u.guest && !u.ally) yield* B.heroTurn(u);
-        else yield* D.ai.turn(B, u);
+        else { var fromR = null; if (B.rec && D.rec && D.rec.aiTurn) { try { D.rec.aiTurn(B, u); fromR = D.rec.foeFrom ? D.rec.foeFrom(B, u) : null; } catch (eR) { /* (the record must never stop a turn) */ } } yield* D.ai.turn(B, u); if (fromR) { try { D.rec.foeWalked(B, u, fromR); } catch (eR2) { /* (as above) */ } } } // (the grid's record hooks on a floor's fight too, as battle.js's round loop: a guest's or a lent ally's turn a header -- RULED 12-03, the audit's 6 -- and a foe's walk a line, which a floor's fight never wrote)
         B.active = null;
         if (B.readyArmed && B.readyArmed()) yield* B.readyAfter({ turnOf: u });
         if (D.familiar && !u.familiar) yield* D.familiar.after(B, u);

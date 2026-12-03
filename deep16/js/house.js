@@ -1112,13 +1112,16 @@
   Notes.prototype.close = function () { this.drop(); this.keepClosed(); D.sfx('cancel'); D.pop(); };
   Notes.prototype.save = function () {
     if (!this.text.replace(/^--.*--$/gm, '').trim()) { D.sfx('error'); this.msg = 'Nothing written yet: type what you noticed, then SAVE.'; return null; }
-    var name = this.src.name();
+    var name = this.src.name(), nf = null;
     try {
-      var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(this.src.file(H.unstamp(this.text, this.src.re)), null, 1)], { type: 'application/json' }));
+      var body = this.src.file(H.unstamp(this.text, this.src.re));
+      try { nf = D.rec && D.rec.notesFights ? D.rec.notesFights() : null; if (nf) { body.fightRecordsSince = nf.since; body.fightRecords = nf.fights; } } catch (eF) { nf = null; } // (the fight records since the last NOTES save ride with it -- RULED 12-03, his 11-28 "do the fight records save with these...?": js/record.js REC.notesFights)
+      var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(body, null, 1)], { type: 'application/json' }));
       a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     } catch (e) { D.sfx('error'); this.msg = 'Could not write the file: ' + e; return null; }
-    D.sfx('confirm'); this.msg = 'Saved ' + name + ' where your browser puts downloads.';
+    if (nf) nf.keep();
+    D.sfx('confirm'); this.msg = 'Saved ' + name + (nf && nf.fights.length ? ', with ' + nf.fights.length + ' fight record' + (nf.fights.length === 1 ? '' : 's') + '.' : ' where your browser puts downloads.'); // (the count in place of where it went: the line's width)
     if (this.src.saved) this.src.saved(name);
     return name;
   };

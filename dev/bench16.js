@@ -38994,6 +38994,102 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preO = document.createElement('pre'); preO.id = 'out'; preO.textContent = 'BENCH16 ' + JSON.stringify(repO); document.body.appendChild(preO);
     return;
   }
+  // WHAT THE PLAY RECORD STILL DID NOT WRITE (mode=recaudit1203; the fixes seat fixes-1202b on branch fixes-1203, RULED 12-03, Griz: "leans 1-6 from the fixes seat" --
+  // ..\handoff-2026-11-03-the-play-records.md, its 2026-12-02 late audit): a check a lean, each RED on the files before it
+  if (get('mode', '') === 'recaudit1203') {
+    var repA = { checks: [], errors: [], report: [] }, UIa = D.ui, IA = D.input, moA = IA.mouse, d0A = D.d, opts0A = Object.assign({}, UIa.opts), held0A = D.spr.held;
+    function okA(what, v) { repA.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkA(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function sideA(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function heroA(Bx, u) { Bx.co = (function* () { yield* Bx.heroTurn(u); })(); Bx.req = null; Bx.step(); }
+    // one frame as the page runs it (Battle.frame, the record's watch wrapped round it), the mouse and keys down for it, then let go; the sprites' gate open
+    function frameA(Bx, o) {
+      o = o || {}; Object.assign(moA, { inside: true, moved: !!o.moved, click: !!o.click, rclick: !!(o.rbtn || o.rclick), rbtn: !!o.rbtn, x: o.x == null ? 100 : o.x, y: o.y == null ? 100 : o.y });
+      (o.keys || []).forEach(function (k) { IA.edge[k] = true; });
+      try { Bx.frame(); } finally { IA.clear(); }
+    }
+    function tickA(Bx, o) {
+      o = o || {}; Object.assign(moA, { inside: true, moved: false, click: false, rclick: false, rbtn: false, x: 100, y: 100 });
+      (o.keys || []).forEach(function (k) { IA.edge[k] = true; });
+      try { if (Bx.req) UIa.input(Bx, Bx.req); } finally { IA.clear(); }
+    }
+    var store0A = { plays: window.localStorage.getItem('deep16.plays'), notes: window.localStorage.getItem('deep16.plays.notesSaved') };
+    try {
+      D.spr.held = function () { return false; };
+      UIa.opts.style = 'ring'; UIa.opts.confirmEnd = 'idle'; UIa.opts.autoEnd = true;
+      // 1. A NOTES SAVE CARRIES THE FIGHTS (his 11-28 "do the fight records save with these, or do i still need to get them from pocket DM fight record?"): the house's NOTES box
+      // SAVE writes `fightRecords`, the fights kept since the last NOTES save -- the first save all three, the next only the one fought after it -- and `notes` as ever
+      var fx1 = function (n, at) { return { v: 1, fight: 'recaudit-' + n, name: 'fight ' + n, started: at, ended: at, steps: [], party: [], transcript: [] }; };
+      window.localStorage.removeItem('deep16.plays.notesSaved');
+      D.store.set('deep16.plays', [fx1(1, '2026-12-01T01:00:00.000Z'), fx1(2, '2026-12-01T02:00:00.000Z'), fx1(3, '2026-12-01T03:00:00.000Z')]);
+      var blob0 = window.Blob, url0 = URL.createObjectURL, got1 = [];
+      window.Blob = function (parts, o) { got1.push(String(parts && parts[0])); return new blob0(parts, o); };
+      URL.createObjectURL = function () { return 'blob:recaudit1203'; };
+      var src1 = { get: function () { return ''; }, set: function () { }, stamp: function () { return '-- day 1 · bench --'; }, re: /^-- day .* --$/, file: function (t) { return { kind: 'hero-situations-feedback', notes: t }; }, name: function () { return 'hero_situations_feedback-bench.json'; } };
+      var sv1 = [];
+      try {
+        var nb1 = new D.house.Notes(src1); nb1.text += 'the first note'; sv1.push(nb1.save());
+        var all1 = D.store.get('deep16.plays'); all1.push(fx1(4, new Date(Date.now() + 60000).toISOString())); D.store.set('deep16.plays', all1);
+        var nb2 = new D.house.Notes(src1); nb2.text += 'the second note'; sv1.push(nb2.save());
+      } finally { window.Blob = blob0; URL.createObjectURL = url0; }
+      var f1a = got1[0] ? JSON.parse(got1[0]) : {}, f1b = got1[1] ? JSON.parse(got1[1]) : {};
+      var n1a = (f1a.fightRecords || []).map(function (f) { return f.fight; }), n1b = (f1b.fightRecords || []).map(function (f) { return f.fight; });
+      okA('1 NOTES SAVE twice, a fight between: the first file\'s fightRecords [' + n1a.join(', ') + '], the second\'s [' + n1b.join(', ') + '], its notes kept (' + /the second note/.test(f1b.notes || '') + ') (want 1, 2, 3; then 4 alone; true)',
+        n1a.join() === 'recaudit-1,recaudit-2,recaudit-3' && n1b.join() === 'recaudit-4' && /the second note/.test(f1b.notes || '') && !!f1b.fightRecordsSince);
+      // 2. A TOOL PICKED AND PUT AWAY (11-30 23:22, the dens: "THROW THE CANDLE-KNIFE" read as if from NOT NOW): HELP taken up off the ring, the mouse's right button puts it
+      // down with no answer -- a step, `tool` help, via the right-click, and the transcript says so
+      var B2 = mkA('?npc=goblin&lvl=3&vs=fighter:3'), u2 = sideA(B2, 'party')[0];
+      D.rec.start(B2, { fight: 'recaudit1203-2', name: 'the tool', level: 3 }); B2.rec.party = [];
+      heroA(B2, u2); var st2 = B2.rec.steps.length;
+      B2.tool = 'help'; frameA(B2); frameA(B2, { rbtn: true, x: 40, y: 200 }); frameA(B2);
+      var s2 = B2.rec.steps.slice(st2).filter(function (s) { return s.tool; })[0];
+      okA('2 HELP picked and put away by the right button: tool now ' + B2.tool + ', the step ' + (s2 ? JSON.stringify({ tool: s2.tool, via: s2.via, cmd: s2.cmd }) : '(none)') + ' (want a step, tool help, via right-click, no cmd)',
+        B2.tool !== 'help' && !!s2 && s2.tool === 'help' && /right-click/.test(s2.via) && !s2.cmd);
+      // 3. THE FLOOR'S CARDS AFTER A FIGHT (Gennet's yield line, the inn's after-talk): a fight on a floor closed, its next lines go into the kept fight's `after` until the party walks
+      var B3 = mkA('?npc=goblin&lvl=3&vs=fighter:3');
+      B3.roam = { mode: 'walk', token: { x: 5, y: 5 } };
+      D.rec.start(B3, { fight: 'recaudit1203-3', name: 'the floor', level: 3 }); B3.rec.party = [];
+      B3.card(['{o}Before the close.{/}']); D.rec.finish(B3, 'won'); var rec3 = B3.rec; B3.rec = null;
+      frameA(B3); B3.card(['{y}Gennet: I yield. Take what you came for.{/}']); frameA(B3);
+      B3.roam.token.x = 6; frameA(B3); B3.card(['{g}A line after the walk.{/}']); frameA(B3);
+      var k3 = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'recaudit1203-3' && f.started === rec3.started; })[0], af3 = (k3 && k3.after) || [];
+      okA('3 THE AFTER TAIL: the kept fight\'s after ' + JSON.stringify(af3) + ' (want the yield line, not the line before the close, not the one after the walk)',
+        af3.some(function (l) { return /I yield/.test(l); }) && !af3.some(function (l) { return /Before the close|after the walk/.test(l); }));
+      delete B3.roam;
+      // 4. A FOE'S FACING IN SQUARES (11-30 23:14:47, the cloaker's SEEN-then-HIDDEN): the turn's start writes which way each one looks
+      var B4 = mkA('?npc=goblin&lvl=3&vs=fighter:3'), u4 = sideA(B4, 'party')[0], g4 = sideA(B4, 'foe')[0];
+      g4.facing = 2;
+      D.rec.start(B4, { fight: 'recaudit1203-4', name: 'the facing', level: 3 }); B4.rec.party = [];
+      heroA(B4, u4); B4.answer({ do: 'end' });
+      var ts4 = (B4.rec.steps.filter(function (s) { return s.turnStart; })[0] || {}).turnStart || {}, fo4 = (ts4.foes || [])[0] || {};
+      okA('4 SQUARES: the goblin facing ' + fo4.facing + ' (want W)', fo4.facing === 'W');
+      // 5. AUTO END BY NAME: every command spent, the beat passes and the turn ends itself -- its via says so (it read 'code')
+      var B5 = mkA('?npc=goblin&lvl=3&vs=rogue:3'), u5 = sideA(B5, 'party')[0];
+      D.rec.start(B5, { fight: 'recaudit1203-5', name: 'auto end', level: 3 }); B5.rec.party = [];
+      heroA(B5, u5); Object.assign(u5.turn, { action: 0, bonus: 0, move: 0, attacksLeft: 0, reaction: 0 });
+      tickA(B5); B5.t += 60; tickA(B5);
+      var s5 = B5.rec.steps.filter(function (s) { return s.cmd && s.cmd.do === 'end'; })[0];
+      okA('5 AUTO END: the end step\'s via ' + (s5 ? s5.via : '(no end step)') + ' (want auto end)', !!s5 && /^auto end/.test(s5.via));
+      // 6. A FAMILIAR'S AND A LENT ALLY'S TURN, IN A FIGHT PLAYED (not watched): each a header step of its own, so its lines do not hang under the caster's last step
+      var dat6 = D.save.fixture(4); dat6.flags = { familiar: { kind: 'owl', by: 'aurdin', hp: 1 } };
+      var B6 = new D.Battle({ ladder: true, fight: 'snoot', bench: true, data: dat6 }); D.battle = B6; B6.enter(); while (!B6.order.length) B6.co.next();
+      var au6 = B6.units.filter(function (u) { return u.id === 'aurdin'; })[0], fam6 = B6.units.filter(function (u) { return u.familiar; })[0], ly6 = B6.units.filter(function (u) { return u.side === 'party' && !u.familiar && u !== au6; })[0];
+      D.rec.start(B6, { fight: 'recaudit1203-6', name: 'the owl', level: 4 }); B6.rec.party = [];
+      var g6 = D.familiar.after(B6, au6); for (var i6 = 0; i6 < 400; i6++) { if (g6.next().done) break; }
+      ly6.ally = true; D.rec.aiTurn(B6, ly6); delete ly6.ally;
+      var h6 = B6.rec.steps.filter(function (s) { return s.turnOf || s.ai; }).map(function (s) { return s.who + ' ' + s.via + (s.ai ? ' AI-STEP' : ''); }), tr6 = '';
+      D.rec.checkpoint(B6); try { tr6 = ((D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'recaudit1203-6'; })[0] || {}).transcript.join('\n'); } catch (eT) { tr6 = ''; }
+      okA('6 A PLAYED FIGHT\'S HEADERS, not AI steps (records1103\'s "a played fight\'s guests stay in the log"): ' + (h6.join(' | ') || '(none)') + '; the transcript says "(the familiar\'s turn)" ' + /\(the familiar's turn\)/.test(tr6) + ' (want the owl as the familiar, ' + ly6.id + ' as a lent ally, no AI-STEP, true)',
+        !!fam6 && !h6.some(function (h) { return / AI-STEP$/.test(h); }) && /\(the familiar's turn\)/.test(tr6) && h6.some(function (h) { return h.indexOf(fam6.id + ' the AI (familiar)') === 0; }) && h6.some(function (h) { return h.indexOf(ly6.id + ' the AI (lent ally)') === 0; }));
+      D.scenes.length = 0;
+    } catch (eA) { repA.errors.push(String(eA && eA.stack || eA).slice(0, 900)); }
+    D.spr.held = held0A; UIa.opts = Object.assign(UIa.opts, opts0A); D.d = d0A;
+    try { if (store0A.plays == null) window.localStorage.removeItem('deep16.plays'); else window.localStorage.setItem('deep16.plays', store0A.plays); if (store0A.notes == null) window.localStorage.removeItem('deep16.plays.notesSaved'); else window.localStorage.setItem('deep16.plays.notesSaved', store0A.notes); } catch (eS) { /* (a bench page's own store) */ }
+    if (errs.length) repA.errors = repA.errors.concat(errs);
+    var preA = document.createElement('pre'); preA.id = 'out'; preA.textContent = 'BENCH16 ' + JSON.stringify(repA);
+    document.body.appendChild(preA);
+    return;
+  }
   // THE RECORDS OF 11-28 TO 12-01 (mode=records1202; the fixes seat of 12-02 evening, fixes-1202b; ..\handoff-2026-11-03-the-play-records.md, its 2026-12-02 evening section):
   // a numbered check an item, each RED on the file before its fix
   if (get('mode', '') === 'records1202') {
