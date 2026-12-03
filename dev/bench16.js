@@ -38955,6 +38955,20 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var inFoes2 = (ts2.foes || []).some(function (b) { return /Gennet/.test(JSON.stringify(b)); }), inFolk2 = (ts2.folk || []).some(function (b) { return /Gennet/.test(JSON.stringify(b)); });
       okR('2 Gennet sitting as the offering (side offering, a bystander), nothing else up: the owl\'s Help plan ' + (pl2 ? 'at ' + (pl2.f && pl2.f.name) : 'none') + '; Aurdin\'s turn in the record -- foes [' + nm2(ts2.foes) + '], folk [' + nm2(ts2.folk) + '] (want none; Gennet among the folk, not the foes)',
         !pl2 && !inFoes2 && inFolk2);
+      // 3. MIRROR IMAGE ON A FOE CASTER (11-30 06:44:45 the inn yard, R2: Willem's three images up, Lymen's swing printed no image roll): the image die is rolled at every blow
+      // that can see him; a die that goes at the one that is there is now said on the blow's line ("d20 3 vs 6: not an image") -- a die of 15 goes at an image, as before
+      function runR(g) { var v, k = 0, st; while (g && k++ < 6000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[st.value.prompt.opts.length - 1].value; } }
+      [3, 15].forEach(function (img) {
+        var B3 = mkR('?npc=goblin&lvl=4&vs=paladin:4'), p3 = sideR(B3, 'party')[0], g3 = sideR(B3, 'foe')[0];
+        sideR(B3, 'foe').slice(1).forEach(function (f) { f.hp = 0; f.dead = true; });
+        p3.x = 5; p3.y = 5; g3.x = 6; g3.y = 5; D.grid.setup(D.grid.map, B3.units); g3.images = 3; g3.conds.mirrorImage = { by: g3.id }; g3.hp = g3.maxhp = 200;
+        D.rules.startTurn(p3); B3.active = p3; var n3 = (B3.log || []).length, k3 = 0, d03 = D.d;
+        D.d = function (s) { if (s === 20) { k3++; return k3 === 1 ? img : 10; } return d03.apply(this, arguments); };
+        try { runR(B3.exec(p3, { do: 'attack', target: g3 })); } finally { D.d = d03; }
+        var lg3 = logR(B3, n3);
+        okR('3 Mirror Image up (3), the image die ' + img + ': "' + lg3.slice(0, 220) + '" (want ' + (img < 6 ? '"d20 ' + img + ' vs 6: not an image" on the blow\'s line' : 'a false image') + ')',
+          img < 6 ? /d20 3 vs 6: not an image/.test(lg3) : /d20 15 vs 6: a false image/.test(lg3));
+      });
     } catch (eR) { repR.errors.push(String(eR && eR.stack || eR).slice(0, 900)); }
     UIr.opts = Object.assign(UIr.opts, opts0R); D.d = d0R;
     if (errs.length) repR.errors = repR.errors.concat(errs);

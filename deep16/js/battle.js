@@ -2860,7 +2860,7 @@
     // inside Aurdin's Light): gone the moment it stands in bright light (magic.js M.dupesLit); "that creature rolls randomly to determine whether it targets the cloaker or one of the
     // duplicates" -- a die of one side more than the duplicates, its 1 the cloaker (M.dupeRoll); "A duplicate has the cloaker's AC". Neither fools one who can't see the target or
     // has it in its blindsight or truesight (M.imagesFool -- the SRD's words for both, Phantasms and Mirror Image)
-    var dupes = !!(tgt.images > 0 && D.magic.dupesUp && D.magic.dupesUp(tgt));
+    var dupes = !!(tgt.images > 0 && D.magic.dupesUp && D.magic.dupesUp(tgt)), imgSay = '';
     if (dupes && D.magic.dupesLit(this, tgt)) dupes = false;
     if (tgt.images > 0 && !atk.save && (!(dupes || tgt.conds.mirrorImage) || !D.magic.imagesFool || D.magic.imagesFool(this, att, tgt))) {
       var nI = Math.min(3, tgt.images), need = dupes ? 2 : [0, 11, 8, 6][nI], id20 = D.d(dupes ? nI + 1 : 20);
@@ -2874,6 +2874,9 @@
         this.card(['{y}' + nameOf(att) + '{/} > {r}' + nameOf(tgt) + '{/}  ' + atk.name, (dupes ? 'd' + (nI + 1) + ' ' + id20 + ': {p}a duplicate{/}' : 'd20 ' + id20 + ' vs ' + need + ': {p}a false image{/}') + '  d20 ' + (ir.rolls.length > 1 ? RU.fmtRolls(ir.rolls) + '>' : '') + ir.pick + ' ' + RU.sign(atk.atk) + ' = ' + itot + ' vs AC ' + iac + '  ' + (ihit ? '{n}the ' + (dupes ? 'duplicate' : 'image') + ' bursts{/} (' + tgt.images + ' left)' : '{g}MISS{/}') + iwhy], 300, cid);
         yield o.oa ? 16 : 26; att.anim = 'idle'; return;
       }
+      // (the die that went at the one that is there, said on the blow's own line: his inn yard of 11-30 06:44:45, R2 -- Willem's three images up, Lymen's swing printed no image
+      // roll at all and the readers took the spell for doing nothing; the play records lane's 12-02 evening list, item 3, the fixes seat fixes-1202b)
+      imgSay = '  {p}' + (dupes ? 'd' + (nI + 1) + ' ' + id20 + ': not a duplicate' : 'd20 ' + id20 + ' vs ' + need + ': not an image') + '{/}';
     }
     if (tgt.conds.helped && tgt.conds.helped.side === att.side) delete tgt.conds.helped; // help is spent on the first swing
     // the one-shot marks, spent by this roll: Guiding Bolt's glow on the target, Vicious Mockery on the attacker, True Strike
@@ -2906,7 +2909,7 @@
       || (att.assassinate && tgt.conds.surprised)); // Assassinate: any hit on one caught unaware is a critical (the SRD's Assassin, a foe; the Cutthroat's Opening Cut that did the same gave way to Stab Debut, 10-29)
     var rivets = crit && tgt.critProof; if (rivets) crit = false; // (SRD 5.1, Adamantine Armor: "any critical hit against you becomes a normal hit" -- the Game Show's Rivet Job, deep16/js/supplies.js, 10-07)
     var head ='{y}' + nameOf(att) + '{/} > {r}' + nameOf(tgt) + '{/}  ' + atk.name + (atk.twin === true /* (a TWIN STRIKE blow; a foe's `twin: 'spear'` names its other attack -- data/foes.js the gnoll, 11-12, his record: "Thrown Spear (twin strike: a swing and the bonus)") */ ? ' {c}(twin strike: ' + (atk.twinPay === 'swings' ? 'two swings' : 'a swing and the bonus') + '){/}' : '') + (o.ready ? ' {c}(readied){/}' : ''); // (readied: the Ready action's strike, sprung -- readyHook, 10-02)
-    var line = 'd20 ' + (r.rolls.length > 1 ? RU.fmtRolls(r.rolls) + '>' : '') + nat + ' ' + RU.sign(atk.atk) + (bless ? ' {y}+' + bless + ' bless{/}' : '') + (sacred ? ' {y}+' + sacred + ' sacred{/}' : '') + (pen ? ' {o}' + pen + ' ' + e.penWhy + '{/}' : '') + (dueA ? ' {y}+' + dueA + ' fortune\'s due{/}' : '') + ' = ' + total + '  vs AC ' + RU.ac(tgt, att) + (RU.ac(tgt) > RU.ac(tgt, att) ? ' {c}(not from its wall\'s front: no +2){/}' : '') /* (the +2 the front's: js/features.js F.wallFronts, 11-26) */ + (cover ? ' {c}+' + cover + ' cover{/}' : '') + (madAC ? ' {c}+4 multiattack defense{/}' : '') + glass + (rivets ? '  {c}RIVETS: not a critical{/}' : '');
+    var line = 'd20 ' + (r.rolls.length > 1 ? RU.fmtRolls(r.rolls) + '>' : '') + nat + ' ' + RU.sign(atk.atk) + (bless ? ' {y}+' + bless + ' bless{/}' : '') + (sacred ? ' {y}+' + sacred + ' sacred{/}' : '') + (pen ? ' {o}' + pen + ' ' + e.penWhy + '{/}' : '') + (dueA ? ' {y}+' + dueA + ' fortune\'s due{/}' : '') + ' = ' + total + '  vs AC ' + RU.ac(tgt, att) + (RU.ac(tgt) > RU.ac(tgt, att) ? ' {c}(not from its wall\'s front: no +2){/}' : '') /* (the +2 the front's: js/features.js F.wallFronts, 11-26) */ + (cover ? ' {c}+' + cover + ' cover{/}' : '') + (madAC ? ' {c}+4 multiattack defense{/}' : '') + glass + (rivets ? '  {c}RIVETS: not a critical{/}' : '') + imgSay;
     var why = (e.adv.length ? '  {n}adv: ' + e.adv.join(', ') + '{/}' : '') + (e.dis.length ? '  {o}dis: ' + e.dis.join(', ') + '{/}' : '') + ((r2 || r).lucky ? '  {y}lucky: a 1 rolled again{/}' : ''); // (the halfling's Lucky, rules.js RU.d20 -- 11-14)
     // Shield: Aurdin's reaction, +5 AC against this and every attack till his turn (a class NPC's too, 09-28: it takes it whenever
     // the +5 turns the blow; one run by the AI never asks)
