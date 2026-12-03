@@ -4,6 +4,10 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · ruled · the Pocket DM and the races · The rework seat's seven other calls stand; C, G and H unbuilt · *"The Pocket DM seat's seven open calls stand as not-overruled - anything i have problems with I'll run into during playtesting, 9 is fine"*
+- 2026-12-02 · ruled · the first game · The two eggs (the Joke, the Void) stay unbuilt · *"8-bit is frozen except for exceptions, those eggs can sit"*
+- 2026-12-02 · ruled · Silverton's hours and words · The dialog sitting's five: its reserved-word drafts, Korvin's unnamed Vair, Androit at renown 3 and the stepped-around ages stand; the burned voice is Merrick's alone, the realm wiki's Falstaff line struck · *"falstaff's was probably a misread, merrick only"*
+- 2026-12-02 · ruled · the story build · A primer per lane, one lane at a time as each is next worked; one list to look from and staged doors to see by; the walkthrough and the difficulty lane meet after the road · *"1 yes"*, *"2 read the old answer, compare and go with the best"*, *"3 prolly wait til the whole road is built"*
 - 2026-12-02 · `c9a9d505` · the story build · Half-orc skin as a range the game lays at the fetch (Papa orc green; Lymen, Hask, Skarn step 1; Harrow 2; Warda re-cut off her brown, 3), and the generic half-orc man and woman cut to stock; by the lanes desk and its cutter · *"full orcs at orc green, male half orc steps 1-2, female half-orc steps 2-3"*
 - 2026-12-02 · ruled · the story build · A foe half-orc defaults to step 1, the cutter picks the rest off the art, and only a full orc wears the orc green unless the cutter asks an exemption · *"default foe half-orcs to 1, otherwise let the cutter pick by what it gets from the art dept as per #1"*, *"full orc only, cutter can request exemption"*
 - 2026-12-02 · `d49c42f8` · shipped · main to live, 50 commits from `d13a1f2f`: the day's five seats (the first game's mouse, the fixes, the maps, the gate's health, the Pocket DM's rework A B D E F, the cutter's stock); the full gate GREEN (467 checks) on `55d7bbf8` · *"continue with push to live and then close"*
