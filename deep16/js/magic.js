@@ -505,6 +505,9 @@
       // the first ray that lands carries it
       var affA = M.affinity ? M.affinity(u, sp.el) : 0;
       for (var i = 0; i < shots.length; i++) {
+        // (the caster dropped between rays -- a Hellish Rebuke at the first that landed: the rest are not loosed. 12-02, the grid seat, his record of 11-29 21:09:23Z: "R1 Aurdin goes
+        // down." and then his second and third rays at the Patrol Lady)
+        if (i > 0 && (u.dead || !(u.hp > 0) || !RU.canAct(u))) { B.card(['{g}' + u.name + ' is down: the ' + (shots.length - i === 1 ? 'last ray goes' : 'other ' + (shots.length - i) + ' rays go') + ' unloosed.{/}'], 220); break; }
         if (shots[i].dead || (shots[i].hp <= 0 && !shots[i].regenDown)) { var nx = g.shape === 'rays' ? M.spareRay(B, u, shots[i]) : null; if (!nx) continue; shots[i] = nx; } // (a troll down and knitting takes the ray: fire on it where it lies -- 10-05, Griz: "is scorching ray supposed to stop regen? Aurdin was shooting him when they were down and there was no real card")
         var spAtk = { name: sp.name, atk: u.spellAtk, dice: dice, mod: affA, type: sp.el, spell: true, ranged: true, range: [g.range, g.range], fx: 'fire' }, hpA = shots[i].hp;
         if (shots[i].tendril) { yield* B.strikeTendril(u, shots[i], spAtk); continue; } // (a roper's tendril, the spell's object -- js/ui.js spellTarget, 10-06: the grid's rules §2.4)
