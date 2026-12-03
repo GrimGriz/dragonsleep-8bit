@@ -29,6 +29,7 @@
 // above it the ettercap sits braiding. The slab at (3, 10-11) is the only way up.
 // TURNED A QUARTER (10-31, Griz: "quarter turn now"; the iso roam of this gully, js/gulch.js, closes to the NW and opens east, and this map's back wall had faced NE): every square below is the first draft's (x, y) as (y, 17 - x), the map now 14 wide and 18 tall -- the back wall the NW edge, the party's way in the SE; data/fights.js turns the foes' squares (the ettercap, the ettercap ladder, the snared lad) with it
 window.D16.MAPS.gulch = {
+  caveScenery: true, // (2026-12-03, the maps seat: the caves' scenery -- its stalagmites, the floor's web under the strung squares -- js/caveart.js)
   name: 'Web Gulch',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the strung end',
@@ -1040,7 +1041,7 @@ window.D16.MAPS.cutwalls = {
 
 // Leg two's fork (the 8-bit game's S.roper): a cavern of stalagmites, and one of them is not.
 window.D16.MAPS.roperfork = {
-  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
+  caveArt: { codeStalagmites: true }, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js; the stalagmites the code's, the roper's disguise drawn to match them: js/sprites.js S.STONE)
   name: 'The Fork',
   sky: 20, // the fork's ceiling, 20 ft over its floor: where the darkmantles hang (2026-12-02, the mouse-and-maps seat; Griz 10-08: "1 yes" -- the height the seat's call: no page names it)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)

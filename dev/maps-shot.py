@@ -41,7 +41,7 @@ D.loadImages(D.spr.images(), function () {
     look(); D.draw();
     setTimeout(function () { look(); D.draw(); var p = document.createElement('pre'); p.textContent = 'SHOT ' + D.canvas.toDataURL('image/png'); document.body.appendChild(p);
       var bk = D.iso.map && D.iso.map.bake; if (bk && bk.canvas && bk.canvas.toDataURL) { var pb = document.createElement('pre'); pb.textContent = 'BAKE ' + bk.canvas.toDataURL('image/png'); document.body.appendChild(pb); } // (the baked floor whole, no UI)
-      var m = D.iso.map, p2 = document.createElement('pre'); p2.textContent = 'DONE ' + (D.lastError || '') + ' map=' + (m && m.def && m.def.name) + ' ' + (m ? m.w + 'x' + m.h : '') + ' props=' + (m ? m.props.length : 0); document.body.appendChild(p2); }, 800);
+      var m = D.iso.map, p2 = document.createElement('pre'); p2.textContent = 'DONE ' + (D.lastError || '') + ' map=' + (m && m.def && m.def.name) + ' ' + (m ? m.w + 'x' + m.h : '') + ' props=' + (m ? m.props.length : 0) + ' code pillars=' + (m ? m.props.filter(function (p) { return p.kind === 'pillar' && !p.caveName; }).map(function (p) { return p.sq.x + ',' + p.sq.y + (p.draw ? 'd' : '') + (/[?&]probe\\b/.test(Q) ? ' {' + Object.keys(p).join(',') + '} ' + String(p.draw || '').slice(0, 160) : ''); }).join(' ') : ''); document.body.appendChild(p2); }, 800);
   }, 3000);
 });
 </script>""" % (q, q, q, at, zs, frames)

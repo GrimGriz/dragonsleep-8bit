@@ -38904,6 +38904,59 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // (or a corner) where a floor lies north, an east or west where one lies east or west, an inner corner only where the floor's corner alone cuts in, and nothing where no
   // floor touches it -- and the squares read off the stalls in the pane; the rock south of Barley's square (19,15) drawn as a north rim a step of TV.ROCKDARK down as the
   // plain top is; a rock a square wide between two floors drawn a half from each side's rim; the cliff face under a rock the same with the rims on or off; &rims=off the plain top
+  // THE CAVES' SCENERY (mode=scenery1203; the maps seat of 12-03, piece 4): js/caveart.js lays cavescenery_p1's stalagmites, cocoons and the floor's web on the cave maps
+  // and Web Gulch. The checks: every stalagmite the art's (the Fork's the code's, for the roper); a cocoon whole, and torn once it has split; the floor's web under each
+  // strung square while the web holds there, none where the fire took it; the rules unchanged.
+  if (get('mode', '') === 'scenery1203') {
+    var repS = { checks: [], errors: [] }, SRS = D.spr, CAs = D.caveart, isoS = D.iso;
+    var okS = function (c, s) { repS.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endS = function () { if (errs.length) repS.errors = repS.errors.concat(errs); var fS = repS.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repS.ok = !fS && !repS.errors.length; repS.summary = (repS.checks.length - fS) + '/' + repS.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repS); document.body.appendChild(pz); };
+    var failS = function (e) { repS.errors.push(String(e && e.stack || e).slice(0, 900)); endS(); };
+    try {
+      okS(!!(CAs && CAs.scenery && CAs.SHEETS.indexOf('cavescenery_p1') >= 0), 'js/caveart.js lays the scenery (D.caveart.scenery, cavescenery_p1 among its sheets)');
+      if (!(CAs && CAs.scenery)) { endS(); return; }
+      SRS.offline = false;
+      Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRS.ensure(CAs.SHEETS).then(function () {
+        try {
+          var cps = function (def) { return JSON.parse(JSON.stringify(def)); };
+          var box = function (nm) { return +D.SHEETS.cavescenery_p1.tiles[nm].split(',')[0]; };
+          var rec = function () { var calls = []; return { calls: calls, globalAlpha: 1, drawImage: function (im, sx) { calls.push(sx); } }; };
+          var KS = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt || D.MAPS[k].caveScenery; }).sort();
+          var st = { art: 0, code: 0, bad: [] }, B0 = D.battle;
+          KS.forEach(function (k) {
+            var m = isoS.load(cps(D.MAPS[k])), code = !!(D.MAPS[k].caveArt && D.MAPS[k].caveArt.codeStalagmites);
+            m.props.forEach(function (p) {
+              if (p.kind !== 'pillar' || !p.sq || p.sq.ch !== 'P') return;
+              if (code) { if (p.caveName || p.draw) st.bad.push(k + ' ' + p.sq.x + ',' + p.sq.y + ' art on the roper\'s map'); else st.code++; return; }
+              if (!p.caveName || !D.SHEETS.cavescenery_p1.tiles[p.caveName]) { st.bad.push(k + ' ' + p.sq.x + ',' + p.sq.y + ' ' + p.caveName); return; }
+              var r = rec(); p.draw(r); if (r.calls[0] !== box(p.caveName)) st.bad.push(k + ' ' + p.sq.x + ',' + p.sq.y + ' drew ' + r.calls[0]); else st.art++;
+            });
+          });
+          okS(!st.bad.length && st.art > 30 && st.code > 0, 'every stalagmite the art\'s, drawn from its cell (' + st.art + '), the Fork\'s the code\'s for the roper (' + st.code + ')' + (st.bad.length ? ' -- ' + st.bad.slice(0, 6).join('; ') : ''));
+          // the cocoons: whole, then torn once split (battle.js marks the husk's prop alpha 0.3)
+          var mc = isoS.load(cps(D.MAPS.cavern)), cocs = mc.props.filter(function (p) { return p.kind === 'cocoon'; }), cw = [], ct = [];
+          cocs.forEach(function (p) { var r = rec(); p.draw(r); cw.push(r.calls[0]); p.alpha = 0.3; var r2 = rec(); p.draw(r2); ct.push(r2.calls[0]); p.alpha = 1; });
+          okS(cocs.length === mc.sq.filter(function (s) { return s.ch === 'c'; }).length && cocs.length > 0 && cw.every(function (x) { return x === box('cocoon_intact'); }) && ct.every(function (x) { return x === box('cocoon_empty'); }), 'the cavern\'s ' + cocs.length + ' cocoons the art\'s whole, and torn once one has split');
+          // the floor's web: one under each strung square, drawn while the web holds there and not once the fire took it
+          ['nest', 'gulch'].forEach(function (k) {
+            var def = cps(D.MAPS[k]), m = isoS.load(def), wf = m.props.filter(function (p) { return p.kind === 'webfloor'; }), open = def.webs.filter(function (q) { var s = m.at(q[0], q[1]); return s && s.open; });
+            var burnt = open[0], held = 0, after = 0, gone = -1;
+            D.battle = { webs: [{ ground: true, sq: open.slice() }] }; wf.forEach(function (p) { var r = rec(); p.draw(r); if (r.calls[0] === box('web_floor')) held++; });
+            D.battle = { webs: [{ ground: true, sq: open.slice(1) }] }; wf.forEach(function (p) { var r = rec(); p.draw(r); if (r.calls.length) after++; if (p.sq.x === burnt[0] && p.sq.y === burnt[1]) gone = r.calls.length; });
+            D.battle = B0;
+            okS(wf.length === open.length && held === open.length && after === open.length - 1 && gone === 0, k + ': the floor\'s web under each of its ' + open.length + ' strung squares (' + held + '), and not on the one the fire took (' + burnt + ': ' + (gone === 0 ? 'bare' : 'still drawn') + ')');
+          });
+          // the rules unchanged with the scenery on and off
+          var ruleS = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.gz, s.stands || '', s.pillar].join(':'); }).join('|'); }, rb = [];
+          KS.forEach(function (k) { CAs.on = false; var a = ruleS(isoS.load(cps(D.MAPS[k]))); CAs.on = true; if (ruleS(isoS.load(cps(D.MAPS[k]))) !== a) rb.push(k); });
+          okS(!rb.length, 'the rules unchanged on the ' + KS.length + ' maps with the scenery on and off' + (rb.length ? ' -- changed: ' + rb.join(' ') : ''));
+        } catch (eS) { repS.errors.push(String(eS && eS.stack || eS).slice(0, 900)); }
+        endS();
+      }, failS);
+    } catch (e0S) { failS(e0S); }
+    return;
+  }
   // PLANTS IN A BREEZE ON THE FIGHT MAPS (mode=plants1203; the maps seat of 12-03, piece 3 of Griz's "Opus maps seat, your 5"): js/plants.js lays planttree_p1 and
   // plantlow_p1 on the five outdoor maps that carry `plants`. The checks: the rules unchanged square for square (the art off against on); every 'T' the art's tree and
   // no code tree; the bog's reed-tussocks reeds and no loose stones; low plants laid, every name on its sheet; the breeze's frames move with the clock; the crown faint

@@ -18,8 +18,8 @@
 'use strict';
 (function () {
   var D = window.D16, iso = D && D.iso; if (!iso) return;
-  var CA = D.caveart = {}, FLOOR = 'cavefloor_p1', WALL = 'cavewall_p1', HW = 32, HH = 16, STUB = 9;
-  CA.SHEETS = [FLOOR, WALL];
+  var CA = D.caveart = {}, FLOOR = 'cavefloor_p1', WALL = 'cavewall_p1', SCENE = 'cavescenery_p1', HW = 32, HH = 16, STUB = 9;
+  CA.SHEETS = [FLOOR, WALL, SCENE];
   CA.on = !/[?&]props=code\b/.test(typeof location !== 'undefined' ? location.search || '' : '');
   function sheet(k) { var sh = D.SHEETS && D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; }
   function box(k, name) { var sh = D.SHEETS && D.SHEETS[k], t = sh && sh.tiles[name]; return t ? t.split(',').map(Number) : null; }
@@ -133,7 +133,43 @@
         });
       };
     }
-    return load0.apply(this, arguments);
+    var m = load0.apply(this, arguments);
+    if (def && CA.on && (def.caveArt || def.caveScenery)) CA.scenery(m, def);
+    return m;
+  };
+  // THE CAVES' SCENERY (piece 4, 12-03; cavescenery_p1, the cell map's placements): on a caveArt map, or one that carries `caveScenery: true` (Web Gulch), the props the
+  // code drew go to the art's, each still the same prop -- so what reads them (circles.js's tents and heaps, battle.js's split cocoon) reads them as before:
+  //   a stalagmite ('P') the art's tall one, its cluster or its short one, by the square (not on a map whose `caveArt` says `codeStalagmites`: the Fork's roper is drawn
+  //     to match the code's -- js/sprites.js S.STONE);
+  //   a cocoon on the wall ('c') COCOON-INTACT, COCOON-EMPTY once it has split (battle.js's second wave marks the husk: the prop's alpha) -- the torn one drawn whole;
+  //   under each square of the map's strung `webs` the floor's web (WEB-FLOOR, flat), while the web holds there -- the silk in the round over it stays the code's (js/ui.js,
+  //   his 09-30 "please do volumetric math"); a square the fire took shows bare floor.
+  // Not laid: the stalactites (no ceiling is drawn for them to hang from), the web sheets and wall webs (the code's silk is there), the burnt web.
+  CA.SCENE = SCENE;
+  CA.STALAGMITES = ['stalagmite_tall', 'stalagmite_tall', 'stalagmite_cluster', 'stalagmite_short'];
+  function putScene(ctx, name, sq) {
+    var S = sheet(SCENE), q = box(SCENE, name); if (!S || !q) return false;
+    var c = iso.center(sq.x, sq.y, sq.gz), s = iso.toScreen(c.x, c.y - HH); // (the anchor: the top vertex of its square)
+    ctx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(s.x - q[4]), Math.round(s.y - q[5]), q[2], q[3]); return true;
+  }
+  function codePic(ctx, p) { // (the code's picture, as iso.draw lays it: the sheet not come yet)
+    var im = p.img || (p.make && (p.img = p.make())); if (!im) return;
+    var c = iso.center(p.sq.x, p.sq.y, p.gz), s = iso.toScreen(c.x, c.y);
+    ctx.globalAlpha = p.alpha == null ? 1 : p.alpha; ctx.drawImage(im.canvas, s.x - im.ax, s.y - im.ay); ctx.globalAlpha = 1;
+  }
+  CA.webHolds = function (s) { var B = D.battle; return !!(B && B.webs && B.webs.some(function (w) { return w.ground && w.sq.some(function (q) { return q[0] === s.x && q[1] === s.y; }); })); };
+  CA.scenery = function (m, def) {
+    var o = def.caveArt || {};
+    m.props.forEach(function (p) {
+      if (p.kind === 'pillar' && p.sq && p.sq.ch === 'P' && !o.codeStalagmites) { p.caveName = CA.STALAGMITES[pick(p.sq.x, p.sq.y, 'st', CA.STALAGMITES.length) - 1]; p.draw = function (ctx) { if (!putScene(ctx, p.caveName, p.sq)) codePic(ctx, p); }; } // (pick counts from 1)
+      if (p.kind === 'cocoon' && p.sq) p.draw = function (ctx) { if (!putScene(ctx, p.alpha != null && p.alpha < 1 ? 'cocoon_empty' : 'cocoon_intact', p.sq)) codePic(ctx, p); };
+    });
+    (def.webs || []).forEach(function (q) {
+      var s = m.at(q[0], q[1]); if (!s || !s.open) return;
+      m.props.push({ kind: 'webfloor', sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz, draw: function (ctx) { if (CA.webHolds(s)) putScene(ctx, 'web_floor', s); } }); // (after the square's own tile)
+    });
+    m.sorted = null;
+    if (!CA.ready()) CA.fetch(m);
   };
   // the sheets asked for once a floor: when they come, the floor painted again and the rock's pictures made again
   CA.fetch = function (m) {
