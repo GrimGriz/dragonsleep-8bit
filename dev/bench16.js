@@ -38904,6 +38904,64 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // (or a corner) where a floor lies north, an east or west where one lies east or west, an inner corner only where the floor's corner alone cuts in, and nothing where no
   // floor touches it -- and the squares read off the stalls in the pane; the rock south of Barley's square (19,15) drawn as a north rim a step of TV.ROCKDARK down as the
   // plain top is; a rock a square wide between two floors drawn a half from each side's rim; the cliff face under a rock the same with the rims on or off; &rims=off the plain top
+  // PLANTS IN A BREEZE ON THE FIGHT MAPS (mode=plants1203; the maps seat of 12-03, piece 3 of Griz's "Opus maps seat, your 5"): js/plants.js lays planttree_p1 and
+  // plantlow_p1 on the five outdoor maps that carry `plants`. The checks: the rules unchanged square for square (the art off against on); every 'T' the art's tree and
+  // no code tree; the bog's reed-tussocks reeds and no loose stones; low plants laid, every name on its sheet; the breeze's frames move with the clock; the crown faint
+  // for one behind the tree under it, whole for one in front or off to the side; the Gnoll Hills on the open road's grass.
+  if (get('mode', '') === 'plants1203') {
+    var repP = { checks: [], errors: [] }, SRP = D.spr, PLp = D.plants, isoP = D.iso;
+    var okP = function (c, s) { repP.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endP = function () { if (errs.length) repP.errors = repP.errors.concat(errs); var fP = repP.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repP.ok = !fP && !repP.errors.length; repP.summary = (repP.checks.length - fP) + '/' + repP.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repP); document.body.appendChild(pz); };
+    var failP = function (e) { repP.errors.push(String(e && e.stack || e).slice(0, 900)); endP(); };
+    try {
+      okP(!!PLp, 'js/plants.js loaded (D.plants)');
+      if (!PLp) { endP(); return; }
+      var KP = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].plants; }).sort();
+      okP(KP.join(',') === 'bog,gnollhills,northroad,pithills,yard', 'the five outdoor maps carry plants (' + KP.join(' ') + ')');
+      SRP.offline = false;
+      Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRP.ensure(PLp.SHEETS.concat(['roadfloor_p1'])).then(function () {
+        try {
+          var cp = function (def) { return JSON.parse(JSON.stringify(def)); };
+          var ruleP = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.stands || '', s.pillar].join(':'); }).join('|'); };
+          var ruleBad = [], bad = [], cnt = {};
+          KP.forEach(function (k) {
+            PLp.on = false; var r0 = ruleP(isoP.load(cp(D.MAPS[k]))); PLp.on = true;
+            var def = cp(D.MAPS[k]), m = isoP.load(def), c = cnt[k] = { trees: 0, low: 0, reeds: 0, codeTrees: 0, stonesOnReeds: 0 };
+            if (ruleP(m) !== r0) ruleBad.push(k);
+            var reedAt = {};
+            m.props.forEach(function (p) {
+              if (p.kind === 'tree') c.codeTrees++;
+              if (p.kind !== 'plant') return;
+              if (p.sq.tree) { c.trees++; if (!PLp.has('planttree_p1', p.plant + '_trunk') || !PLp.has('planttree_p1', p.plant + '_crown')) bad.push(k + ' tree ' + p.plant); }
+              else { if (/^reeds/.test(p.plant)) { c.reeds++; reedAt[p.sq.x + ',' + p.sq.y] = 1; } else c.low++; if (!PLp.has('plantlow_p1', p.plant)) bad.push(k + ' low ' + p.plant); }
+            });
+            m.props.forEach(function (p) { if (p.kind === 'stone' && reedAt[p.sq.x + ',' + p.sq.y]) c.stonesOnReeds++; });
+            var nT = m.sq.filter(function (s) { return s.tree; }).length; if (c.trees !== nT) bad.push(k + ' trees ' + c.trees + ' of ' + nT);
+          });
+          okP(!ruleBad.length, 'the rules unchanged square for square on the five, the plants on against off (glyph, open, walk, difficult, deep, height, stands, pillar)' + (ruleBad.length ? ' -- changed: ' + ruleBad.join(' ') : ''));
+          var tot = function (f) { return KP.reduce(function (a, k) { return a + cnt[k][f]; }, 0); };
+          okP(!bad.length && tot('codeTrees') === 0 && tot('trees') > 30, 'every tree the art\'s, trunk and crown on the sheet, no code tree left: ' + KP.map(function (k) { return k + ' ' + cnt[k].trees; }).join(', ') + (bad.length ? ' -- ' + bad.slice(0, 6).join('; ') : ''));
+          okP(cnt.bog.reeds === D.MAPS.bog.rows.join('').split('r').length - 1 && cnt.bog.stonesOnReeds === 0, 'the bog\'s reed-tussocks reeds, every r (' + cnt.bog.reeds + '), no loose stones under them (' + cnt.bog.stonesOnReeds + ')');
+          okP(KP.every(function (k) { return cnt[k].low > 0 || k === 'bog' && cnt[k].reeds > 0; }) && tot('low') > 40, 'low plants laid: ' + KP.map(function (k) { return k + ' ' + cnt[k].low; }).join(', '));
+          // the breeze: a crown's frame moves on with the clock, four in a loop; two trees side by side not in step
+          var f0 = PLp.frameAt('planttree_p1', 'oak_crown', 3, 3, 0), seen = {}; for (var t = 0; t < 4 * 340; t += 340) seen[PLp.frameAt('planttree_p1', 'oak_crown', 3, 3, t).join(',')] = 1;
+          var phase = [0, 1, 2, 3, 4, 5].map(function (x) { return PLp.frameAt('planttree_p1', 'oak_crown', x, 2, 1000).join(','); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
+          okP(!!f0 && Object.keys(seen).length === 4 && phase > 1, 'the breeze: the oak\'s crown four frames in its 1.36 s loop (' + Object.keys(seen).length + '), six trees in a row in ' + phase + ' phases');
+          // the crown's fade: one behind the tree and under its crown, one in front, one off to the side
+          var mN = isoP.load(cp(D.MAPS.pithills)), tq = mN.sq.filter(function (s) { return s.tree; })[0], B0 = D.battle;
+          var at = function (x, y) { D.battle = { units: [{ x: x, y: y, hp: 10, size: 1, conds: {} }], cursor: null }; var r = PLp.behind(tq); D.battle = B0; return r; };
+          var bk = at(tq.x - 1, tq.y - 1), fr = at(tq.x + 1, tq.y + 1), sd = at(tq.x + 4, tq.y - 4);
+          okP(bk && !fr && !sd, 'the crown on ' + tq.x + ',' + tq.y + ' faint for one behind it (' + bk + '), whole for one in front (' + !fr + ') or off to the side (' + !sd + ')');
+          // the Gnoll Hills on the open road's grass
+          var gd = cp(D.MAPS.gnollhills), gs = D.openroad && D.openroad.groundAt(gd, 1, 1);
+          okP(!!gd.openRoad && /^grass_/.test(gs || ''), 'the Gnoll Hills on the open road\'s ground (1,1: ' + gs + ')');
+        } catch (eP) { repP.errors.push(String(eP && eP.stack || eP).slice(0, 900)); }
+        endP();
+      }, failP);
+    } catch (e0P) { failP(e0P); }
+    return;
+  }
   // THE CAVES' ART ON THE FIGHT MAPS (mode=caves1203; the maps seat of 12-03, piece 2 of Griz's "Opus maps seat, your 5"): js/caveart.js lays cavefloor_p1 and cavewall_p1 on
   // the 21 natural cave maps -- the floor through groundArt, the far walls, the near stubs and the ledges' faces over the code's. The checks: the four worked-stone floors left
   // out; on every map every floored square's tile, every rock square's and raised square's modules named on the sheet; the rules unchanged square for square (the same
