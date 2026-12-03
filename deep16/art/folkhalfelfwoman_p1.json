@@ -1,0 +1,34 @@
+{
+ "image": "art/folkhalfelfwoman_p1.png",
+ "fw": 72,
+ "fh": 64,
+ "ax": 36,
+ "ay": 60,
+ "top": 50,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 60,
+   "frames": 4,
+   "fps": 5
+  },
+  "walk": {
+   "y": 512,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 60,
+   "frames": 8,
+   "fps": 12
+  }
+ },
+ "name": "Half-elf woman",
+ "hold": [
+  "walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+  "both 50 px, the human's scale (the art desk's notes); the ear tips are clearest in the portraits"
+ ],
+ "source": "drawn by the art desk (the half-elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-elf woman, her own clothes (the brown waistcoat, the cream blouse, the hair up)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+}

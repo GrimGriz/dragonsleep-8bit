@@ -1,0 +1,200 @@
+{
+ "image": "art/pt_genhalflingman.png",
+ "fw": 159,
+ "fh": 161,
+ "ax": 82,
+ "ay": 157,
+ "top": 157,
+ "portrait": true,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 6,
+   "fps": 3,
+   "ledge": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "drinker": {
+   "y": 161,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "merry"
+  },
+  "gambler": {
+   "y": 322,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "watchful"
+  },
+  "barkeep": {
+   "y": 483,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "welcoming"
+  },
+  "hired": {
+   "y": 644,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "wary"
+  },
+  "shaft": {
+   "y": 805,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "tired"
+  },
+  "scraper": {
+   "y": 966,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "grimacing"
+  },
+  "crewboss": {
+   "y": 1127,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "authoritative"
+  },
+  "drivespear": {
+   "y": 1288,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "alert"
+  },
+  "crawler": {
+   "y": 1449,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "reserved"
+  },
+  "guard": {
+   "y": 1610,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "stern"
+  },
+  "clerk": {
+   "y": 1771,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "intent"
+  },
+  "agent": {
+   "y": 1932,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "shrewd"
+  },
+  "lightcrew": {
+   "y": 2093,
+   "fw": 159,
+   "fh": 161,
+   "ax": 82,
+   "ay": 157,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "steady"
+  }
+ },
+ "art": "HALFLING-MAN",
+ "door": "the unnamed halfling (no counter id yet)",
+ "source": "deep16/_src/halfling-townsfolk/handoff/ORIGINALS (the art desk's HALFLING-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+}

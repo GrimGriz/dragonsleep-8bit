@@ -71,6 +71,58 @@ RACES = {
                'tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock, laid on no map'),
 }
 
+# THE OTHER FOUR PEOPLES (12-02 evening, the Fresh cutter cutter-1202b, on the lanes desk's brief and Griz's "start a cutter for the other things in fresh"; art-wanted
+# section 109 paste 2): the art desk's ELF-, GNOME-, HALF-ELF- and HALFLING-TOWNSFOLK handoffs, each in the half-orc's layout (the man rows 1-3 and the woman 4-6 of each
+# view's page; the NE walk from the colour-keyed leg study, the man the top two rows and the woman the bottom two; the NE Idle from the original 24-pose NE page).
+# The elf's and the half-elf's NE walk frame 6 is a separately drawn replacement page (the half-orc's way: `study`); the gnome's and the halfling's frame 6 is the
+# study's own. ORDINARY SKIN: no `skin`, `orc` in `avoid` (nothing on the ramp the engine swaps), no S.SKIN line; the keyed pages still go through `unkey` and the
+# cloth match (to1x_skin's first half). THE HEIGHTS ARE THE ART DESK'S (each CUTTER-NOTES.md): elf 46, half-elf 50 (the human's), halfling 24 (barefoot, stockier),
+# gnome 22. `ownwalk` (the NE idle page's own walk 1) and `study` (the study's own drawing of frame 6) are read off the FRAME-MAP's own windows -- the NE idle's
+# window moved by the S page's idle-to-walk step, the study's frame 6 between its 5 and 7 -- and `grown` takes each to its drawing (checked on the half-orc: the
+# same drawings as its hand-set windows).
+def _other(race, pfx, tall, avoid, man, woman, f6, notes):
+    fm = list(csv.DictReader(open(os.path.join(VS.pix.SRC, race + '-townsfolk', 'handoff', 'FRAME-MAP.csv'), encoding='utf-8-sig'))) \
+        if os.path.isfile(os.path.join(VS.pix.SRC, race + '-townsfolk', 'handoff', 'FRAME-MAP.csv')) else []
+    def box(look, f, a, n):
+        r = [r for r in fm if r['target'] == look and r['facing'] == f and r['action'] == a and r['frame'] == str(n)][0]
+        return r['original_source'], tuple(int(r[k]) for k in ('left', 'top', 'right_exclusive', 'bottom_exclusive'))
+    looks = [('folk%sman_p1' % race, '%s man' % notes[0], man), ('folk%swoman_p1' % race, '%s woman' % notes[0], woman)]
+    own, study = {}, {}
+    for look, _, _ in looks if fm else []:
+        (_, si), (_, sw) = box(look, 'S', 'Idle', 1), box(look, 'S', 'Walk', 1)
+        nfn, ni = box(look, 'NE', 'Idle', 1)
+        dx, dy = sw[0] - si[0], sw[1] - si[1]
+        q = (ni[3] - ni[1]) // 4         # (its middle half only: a whole moved window can reach the next row's drawing, and `grown` would join the two)
+        own[look] = (nfn, (ni[0] + dx, ni[1] + dy + q, ni[2] + dx, ni[3] + dy - q))
+        if f6:
+            sfn, a = box(look, 'NE', 'Walk', 5)
+            _, b = box(look, 'NE', 'Walk', 7)
+            study[look] = {5: (sfn, ((a[0] + b[0]) // 2, a[1], (a[2] + b[2]) // 2, a[3]))}
+    keyed = ('%s-NE-WALK-LEG-STUDY.png' % pfx,) + (('%s-NE-WALK-FRAME-6.png' % pfx,) if f6 else ())
+    return dict(src=race + '-townsfolk', tall=tall, avoid=avoid, looks=looks, keyed=keyed, study=study, ownwalk=own,
+                hold=['walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed '
+                      'study\'s' + (', its frame 6 the redrawn replacement scaled as the study\'s own frame 6' if f6 else '')] + notes[1:],
+                source='drawn by the art desk (the %s townsfolk handoff, 12-02: art-wanted section 109 paste 2, %%s), cut by tools/race-townsfolk-sheet.py over '
+                       'tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map' % notes[0].lower())
+
+
+RACES['elf'] = _other('elf', 'ELF', 46, ['orc', 'fire'],
+                      'the generic elf man, his own clothes (the olive sleeveless tunic over cream sleeves, the long brown hair)',
+                      'the generic elf woman, her own clothes (the navy laced bodice, the cream blouse, the long dark hair)', True,
+                      ['Elf', 'both 46 px against the human\'s 50 (the art desk\'s notes)'])
+RACES['gnome'] = _other('gnome', 'GNOME', 22, ['orc', 'fire', 'red'],
+                        'the generic gnome man, his own clothes (the ochre jacket, the white beard)',
+                        'the generic gnome woman, her own clothes (the silver bun, the navy waistcoat, the plum skirt)', False,
+                        ['Gnome', 'both 22 px (the art desk\'s notes): fine features are the portraits\'; the red ramp left out, as in their portraits (the tan skin snapped red)'])
+RACES['halfelf'] = _other('halfelf', 'HALF-ELF', 50, ['orc', 'fire'],
+                          'the generic half-elf man, his own clothes (the navy shirt, the brown hair and beard)',
+                          'the generic half-elf woman, her own clothes (the brown waistcoat, the cream blouse, the hair up)', True,
+                          ['Half-elf', 'both 50 px, the human\'s scale (the art desk\'s notes); the ear tips are clearest in the portraits'])
+RACES['halfling'] = _other('halfling', 'HALFLING', 24, ['orc', 'fire', '#e8624a'],
+                           'the generic halfling man, his own clothes (the red waistcoat, barefoot)',
+                           'the generic halfling woman, her own clothes (the cream blouse, the olive sash, barefoot)', False,
+                           ['Halfling', 'both 24 px, stockier than the 22 px gnomes, barefoot (the art desk\'s notes)'])
+
 _pages = {}
 
 
@@ -185,8 +237,10 @@ def to1x_skin(rgb, mask, k, avoid=None, thin=None):
     x = np.clip(rgb, 0, 255).astype(np.uint8)
     if fn in R.get('keyed', ()):
         x = unkey(x, mask)
-    sm = skin_mask(x, mask, R['skin'])
-    if fn in R.get('keyed', ()):
+    # (an ordinary-skinned race -- no `skin` -- passes here only for its keyed pages' unkeying and cloth match: no skin mask, the whole figure matched, and
+    # its own `avoid`, which names `orc`, so nothing lands on the ramp the engine swaps)
+    sm = skin_mask(x, mask, R['skin']) if R.get('skin') else np.zeros_like(mask)
+    if fn in R.get('keyed', ()) and R.get('skin'):
         sm[int(sm.shape[0] * 0.58):] = False    # (no skin below the hands on a keyed page: the lit side of the green-tinted leg read as skin, specks at the knee)
     # the keyed pages' cloth drawn in other colours than the view's own page (the woman's study tunic redder and speckled, her frame 6 browner): their cloth matched,
     # channel by channel (mean and spread), to the view's Idle 1's -- portrait-sheet.py's `match`, Marta's way
@@ -196,6 +250,8 @@ def to1x_skin(rgb, mask, k, avoid=None, thin=None):
     if fn in R.get('keyed', ()) and _ctx.get('ref') is not None:
         mu, sd = x[cloth].astype(float).mean(0), x[cloth].astype(float).std(0)
         x = x.copy(); x[cloth] = np.clip(np.round((x[cloth] - mu) * (_ctx['ref'][1] / np.maximum(sd, 1e-6)) + _ctx['ref'][0]), 0, 255).astype(np.uint8)
+    if not R.get('skin'):
+        return ORIG_TO1X(x.astype(np.float32), mask, k, avoid)
     x = PS.recolour(x, sm, 78, 0.36).astype(np.float32)
     rest = ORIG_TO1X(x, mask, k, (avoid or []) + ['orc'])
     skin = ORIG_TO1X(x, mask, k, [r for r in RAMPS if r not in ('orc', 'outline')])
@@ -229,7 +285,7 @@ def _cut_with_pages(look):
     wins = VS.LOOKS[look]['windows']
     of = {(VS.FACE[w[1]], w[2], w[3]): w[4] for w in wins}
     real = VS.to1x
-    fn1x = to1x_skin if _ctx['race'].get('skin') else real
+    fn1x = to1x_skin if _ctx['race'].get('skin') or _ctx['race'].get('keyed') else real
     order = [(VS.FACE[w[1]], w[2], w[3]) for w in wins]
     keyed = [c for c in order if of[c] in _ctx['race'].get('keyed', ())]
     _ctx['ref'], _ctx['refview'] = None, keyed[0][0] if keyed else None

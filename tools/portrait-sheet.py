@@ -434,6 +434,22 @@ for _key, _moods, _door in [('torvald', ['attentive', 'healing', 'evasive', 'afr
                             ('dagny', ['attentive', 'counting', 'remembering', 'firm', 'warm'], 'no one yet: the threshold is not on the grid')]:
     PEOPLE[_key] = (os.path.dirname(_TD), 'ART-WANTED-88', _door, {'edge': True, 'noledge': True, 'cutline': True, 'avoid': ['fire'], 'layout':
                     [(_TD % (_key, 1, 'IDLE-REV'), [3, 3], ['idle'] * 6)] + [(_TD % (_key, h, m.upper()), [1], [m]) for h, m in enumerate(_moods, 2)]})
+# THE OTHER FOUR PEOPLES' GENERIC MAN AND WOMAN (12-02 evening, the Fresh cutter cutter-1202b, on the lanes desk's brief and Griz's "start a cutter for the other
+# things in fresh"; art-wanted section 109 paste 2): the art desk's ELF-, GNOME-, HALF-ELF- and HALFLING-TOWNSFOLK handoffs, sorted to
+# deep16/_src/<race>-townsfolk/handoff/ -- one untouched page each in the half-orc's layout (5-5-5-4: Idle 6, then the same thirteen moods in the same order,
+# checked against each FRAME-MAP.csv), filed under the generic human's row names (`moods`). ORDINARY SKIN: no `reskin`, and `orc` in `avoid`, so nothing of
+# theirs lands on the orc ramp the engine swaps (sprites.js HALF-ORC SKIN, A RANGE); no S.SKIN line. Stock: no counter id speaks with them yet.
+# The gnomes' warm tan skin and ruddy noses snapped to the red ramp, the faces turned red: the red ramp left out for them (their ochre, plum and navy clothes are
+# not on it). The halflings' soft blush snapped to the lightest red in hard blots: that one red left out (the man's waistcoat keeps the red ramp), the generic
+# human's way. The half-elf woman, the halfling woman and the gnome man are drawn at a table rail: theirs is cut off at its top (no `noledge`), the screen draws the counter.
+_AVOID = {'elf': ['orc', 'fire'], 'halfelf': ['orc', 'fire'], 'gnome': ['orc', 'fire', 'red'], 'halfling': ['orc', 'fire', '#e8624a']}
+_RAIL = {('halfelf', 'WOMAN'), ('halfling', 'WOMAN'), ('gnome', 'MAN')}
+for _race, _pfx in (('elf', 'ELF'), ('gnome', 'GNOME'), ('halfelf', 'HALF-ELF'), ('halfling', 'HALFLING')):
+    for _who in ('MAN', 'WOMAN'):
+        _pg = '%s-townsfolk/handoff/ORIGINALS/%s-%s-PORTRAIT.png' % (_race, _pfx, _who)
+        PEOPLE['gen%s%s' % (_race, _who.lower())] = (os.path.dirname(_pg), '%s-%s' % (_pfx, _who), 'the unnamed %s (no counter id yet)' % _race.replace('halfelf', 'half-elf'),
+            {'edge': True, 'noledge': (_race, _who) not in _RAIL, 'cutline': True, 'gap': {_pg: 3}, 'avoid': _AVOID[_race], 'moods': dict(zip(COSTUMES, HALFORC_MOODS)),
+             'layout': [(_pg, [5, 5, 5, 4], ['idle'] * 6 + COSTUMES)]})
 # TOBIN THORNE, Marko's son, nineteen, who wants out (11-21, the cutter seat cutter-1121, on Griz's "fresh isn't empty, more incoming as well"; art-wanted 92):
 # the art desk's ART-157-TOBIN-THORNE-CUTTER-HANDOFF, sorted to deep16/_src/tobin/2026-11-21-ART-157/ -- its untouched 1672x941 pages under SOURCES/pt_tobin/
 # (not its PORTRAITS-1440x810 review pages): Idle 6 (the sack on his left shoulder, the lids lowering on 4, closed on 5) and five stills: attentive, restless,

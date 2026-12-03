@@ -1,0 +1,200 @@
+{
+ "image": "art/pt_gengnomewoman.png",
+ "fw": 151,
+ "fh": 159,
+ "ax": 82,
+ "ay": 154,
+ "top": 154,
+ "portrait": true,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 6,
+   "fps": 3,
+   "ledge": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "drinker": {
+   "y": 159,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "merry"
+  },
+  "gambler": {
+   "y": 318,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "watchful"
+  },
+  "barkeep": {
+   "y": 477,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "welcoming"
+  },
+  "hired": {
+   "y": 636,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "wary"
+  },
+  "shaft": {
+   "y": 795,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "tired"
+  },
+  "scraper": {
+   "y": 954,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "grimacing"
+  },
+  "crewboss": {
+   "y": 1113,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "authoritative"
+  },
+  "drivespear": {
+   "y": 1272,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "alert"
+  },
+  "crawler": {
+   "y": 1431,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "reserved"
+  },
+  "guard": {
+   "y": 1590,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "stern"
+  },
+  "clerk": {
+   "y": 1749,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "intent"
+  },
+  "agent": {
+   "y": 1908,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "shrewd"
+  },
+  "lightcrew": {
+   "y": 2067,
+   "fw": 151,
+   "fh": 159,
+   "ax": 82,
+   "ay": 154,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ],
+   "mood": "steady"
+  }
+ },
+ "art": "GNOME-WOMAN",
+ "door": "the unnamed gnome (no counter id yet)",
+ "source": "deep16/_src/gnome-townsfolk/handoff/ORIGINALS (the art desk's GNOME-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+}

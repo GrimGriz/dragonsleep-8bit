@@ -1,0 +1,200 @@
+{
+ "image": "art/pt_genhalflingwoman.png",
+ "fw": 153,
+ "fh": 154,
+ "ax": 81,
+ "ay": 152,
+ "top": 152,
+ "portrait": true,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 6,
+   "fps": 3,
+   "ledge": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "drinker": {
+   "y": 154,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "merry"
+  },
+  "gambler": {
+   "y": 308,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "watchful"
+  },
+  "barkeep": {
+   "y": 462,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "welcoming"
+  },
+  "hired": {
+   "y": 616,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "wary"
+  },
+  "shaft": {
+   "y": 770,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "tired"
+  },
+  "scraper": {
+   "y": 924,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "grimacing"
+  },
+  "crewboss": {
+   "y": 1078,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "authoritative"
+  },
+  "drivespear": {
+   "y": 1232,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "alert"
+  },
+  "crawler": {
+   "y": 1386,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "reserved"
+  },
+  "guard": {
+   "y": 1540,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "stern"
+  },
+  "clerk": {
+   "y": 1694,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "intent"
+  },
+  "agent": {
+   "y": 1848,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "shrewd"
+  },
+  "lightcrew": {
+   "y": 2002,
+   "fw": 153,
+   "fh": 154,
+   "ax": 81,
+   "ay": 152,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    true
+   ],
+   "mood": "steady"
+  }
+ },
+ "art": "HALFLING-WOMAN",
+ "door": "the unnamed halfling (no counter id yet)",
+ "source": "deep16/_src/halfling-townsfolk/handoff/ORIGINALS (the art desk's HALFLING-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+}

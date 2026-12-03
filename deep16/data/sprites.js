@@ -8150,6 +8150,278 @@
 ],
 "source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the Third Lamp survivor -- a blanket held closed in Idle, empty hands), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
 },
+"folkelfman_p1": {
+"image": "art/folkelfman_p1.png?v=8fa6b08c2e",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 46,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Elf man",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+"both 46 px against the human's 50 (the art desk's notes)"
+],
+"source": "drawn by the art desk (the elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic elf man, his own clothes (the olive sleeveless tunic over cream sleeves, the long brown hair)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkelfwoman_p1": {
+"image": "art/folkelfwoman_p1.png?v=81fd6b0bcb",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 46,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Elf woman",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+"both 46 px against the human's 50 (the art desk's notes)"
+],
+"source": "drawn by the art desk (the elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic elf woman, her own clothes (the navy laced bodice, the cream blouse, the long dark hair)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkgnomeman_p1": {
+"image": "art/folkgnomeman_p1.png?v=55c7224bfe",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 22,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Gnome man",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's",
+"both 22 px (the art desk's notes): fine features are the portraits'; the red ramp left out, as in their portraits (the tan skin snapped red)"
+],
+"source": "drawn by the art desk (the gnome townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic gnome man, his own clothes (the ochre jacket, the white beard)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkgnomewoman_p1": {
+"image": "art/folkgnomewoman_p1.png?v=f0f17b5501",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 22,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Gnome woman",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's",
+"both 22 px (the art desk's notes): fine features are the portraits'; the red ramp left out, as in their portraits (the tan skin snapped red)"
+],
+"source": "drawn by the art desk (the gnome townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic gnome woman, her own clothes (the silver bun, the navy waistcoat, the plum skirt)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkhalfelfman_p1": {
+"image": "art/folkhalfelfman_p1.png?v=34f1a97fa1",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 50,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Half-elf man",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+"both 50 px, the human's scale (the art desk's notes); the ear tips are clearest in the portraits"
+],
+"source": "drawn by the art desk (the half-elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-elf man, his own clothes (the navy shirt, the brown hair and beard)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkhalfelfwoman_p1": {
+"image": "art/folkhalfelfwoman_p1.png?v=efddf065d5",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 50,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Half-elf woman",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's, its frame 6 the redrawn replacement scaled as the study's own frame 6",
+"both 50 px, the human's scale (the art desk's notes); the ear tips are clearest in the portraits"
+],
+"source": "drawn by the art desk (the half-elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-elf woman, her own clothes (the brown waistcoat, the cream blouse, the hair up)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkhalflingman_p1": {
+"image": "art/folkhalflingman_p1.png?v=b7ad2c5203",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 24,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Halfling man",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's",
+"both 24 px, stockier than the 22 px gnomes, barefoot (the art desk's notes)"
+],
+"source": "drawn by the art desk (the halfling townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic halfling man, his own clothes (the red waistcoat, barefoot)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
+"folkhalflingwoman_p1": {
+"image": "art/folkhalflingwoman_p1.png?v=66fdb2ee98",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 24,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Halfling woman",
+"hold": [
+"walk: the rear NE lead change is carried by the cuffs the cut takes away -- check it reads at 1x (NW the same); the NE walk is the colour-keyed study's",
+"both 24 px, stockier than the 22 px gnomes, barefoot (the art desk's notes)"
+],
+"source": "drawn by the art desk (the halfling townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic halfling woman, her own clothes (the cream blouse, the olive sash, barefoot)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
+},
 "folkhalforcman_p1": {
 "image": "art/folkhalforcman_p1.png?v=642097bb8c",
 "fw": 72,
@@ -27822,6 +28094,406 @@ false
 "door": "no one yet: Third Lamp is not on the grid",
 "source": "deep16/_src/road-portraits/2026-11-21-AW87-CUTTER-HANDOFF (the art desk's ART-WANTED-87, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
+"pt_genelfman": {
+"image": "art/pt_genelfman.png?v=8ff70f019c",
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"top": 153,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 158,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 316,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 474,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 632,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 790,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 948,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1106,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1264,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1422,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1580,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1738,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1896,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2054,
+"fw": 153,
+"fh": 158,
+"ax": 75,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "ELF-MAN",
+"door": "the unnamed elf (no counter id yet)",
+"source": "deep16/_src/elf-townsfolk/handoff/ORIGINALS (the art desk's ELF-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_genelfwoman": {
+"image": "art/pt_genelfwoman.png?v=a5438e57eb",
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"top": 152,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 156,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 312,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 468,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 624,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 780,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 936,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1092,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1248,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1404,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1560,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1716,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1872,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2028,
+"fw": 140,
+"fh": 156,
+"ax": 71,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "ELF-WOMAN",
+"door": "the unnamed elf (no counter id yet)",
+"source": "deep16/_src/elf-townsfolk/handoff/ORIGINALS (the art desk's ELF-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
 "pt_generalgrim": {
 "image": "art/pt_generalgrim.png?v=ba95af2ce5",
 "fw": 247,
@@ -28030,6 +28702,1206 @@ false
 "art": "H1",
 "door": "General Grimlock Grim (the road redraft, no scene yet: js/counter.js C.VENDORS.generalgrim)",
 "source": "deep16/_src/generalgrim (the art desk's H1, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_gengnomeman": {
+"image": "art/pt_gengnomeman.png?v=87d871e751",
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"top": 156,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 6,
+"fps": 3,
+"ledge": [
+true,
+true,
+true,
+true,
+true,
+true
+]
+},
+"drinker": {
+"y": 159,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 318,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 477,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 636,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 795,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 954,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1113,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1272,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1431,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1590,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1749,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1908,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2067,
+"fw": 163,
+"fh": 159,
+"ax": 81,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "steady"
+}
+},
+"art": "GNOME-MAN",
+"door": "the unnamed gnome (no counter id yet)",
+"source": "deep16/_src/gnome-townsfolk/handoff/ORIGINALS (the art desk's GNOME-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_gengnomewoman": {
+"image": "art/pt_gengnomewoman.png?v=c0e5268904",
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"top": 154,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 159,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 318,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 477,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 636,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 795,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 954,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1113,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1272,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1431,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1590,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1749,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1908,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2067,
+"fw": 151,
+"fh": 159,
+"ax": 82,
+"ay": 154,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "GNOME-WOMAN",
+"door": "the unnamed gnome (no counter id yet)",
+"source": "deep16/_src/gnome-townsfolk/handoff/ORIGINALS (the art desk's GNOME-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_genhalfelfman": {
+"image": "art/pt_genhalfelfman.png?v=226019c0fe",
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"top": 156,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 160,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 320,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 480,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 640,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 800,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 960,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1120,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1280,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1440,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1600,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1760,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1920,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2080,
+"fw": 166,
+"fh": 160,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "HALF-ELF-MAN",
+"door": "the unnamed half-elf (no counter id yet)",
+"source": "deep16/_src/halfelf-townsfolk/handoff/ORIGINALS (the art desk's HALF-ELF-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_genhalfelfwoman": {
+"image": "art/pt_genhalfelfwoman.png?v=955c031309",
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"top": 153,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 6,
+"fps": 3,
+"ledge": [
+true,
+true,
+true,
+true,
+true,
+true
+]
+},
+"drinker": {
+"y": 156,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 312,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 468,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 624,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 780,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 936,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1092,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1248,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1404,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1560,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1716,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1872,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2028,
+"fw": 139,
+"fh": 156,
+"ax": 73,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "steady"
+}
+},
+"art": "HALF-ELF-WOMAN",
+"door": "the unnamed half-elf (no counter id yet)",
+"source": "deep16/_src/halfelf-townsfolk/handoff/ORIGINALS (the art desk's HALF-ELF-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_genhalflingman": {
+"image": "art/pt_genhalflingman.png?v=6fd5959e72",
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"top": 157,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"drinker": {
+"y": 161,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 322,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 483,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 644,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 805,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 966,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1127,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1288,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1449,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1610,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1771,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1932,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2093,
+"fw": 159,
+"fh": 161,
+"ax": 82,
+"ay": 157,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+],
+"mood": "steady"
+}
+},
+"art": "HALFLING-MAN",
+"door": "the unnamed halfling (no counter id yet)",
+"source": "deep16/_src/halfling-townsfolk/handoff/ORIGINALS (the art desk's HALFLING-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_genhalflingwoman": {
+"image": "art/pt_genhalflingwoman.png?v=93d39f540b",
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"top": 152,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 6,
+"fps": 3,
+"ledge": [
+true,
+true,
+true,
+true,
+true,
+true
+]
+},
+"drinker": {
+"y": 154,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "merry"
+},
+"gambler": {
+"y": 308,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "watchful"
+},
+"barkeep": {
+"y": 462,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "welcoming"
+},
+"hired": {
+"y": 616,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "wary"
+},
+"shaft": {
+"y": 770,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "tired"
+},
+"scraper": {
+"y": 924,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "grimacing"
+},
+"crewboss": {
+"y": 1078,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "authoritative"
+},
+"drivespear": {
+"y": 1232,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "alert"
+},
+"crawler": {
+"y": 1386,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "reserved"
+},
+"guard": {
+"y": 1540,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "stern"
+},
+"clerk": {
+"y": 1694,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "intent"
+},
+"agent": {
+"y": 1848,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "shrewd"
+},
+"lightcrew": {
+"y": 2002,
+"fw": 153,
+"fh": 154,
+"ax": 81,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+true
+],
+"mood": "steady"
+}
+},
+"art": "HALFLING-WOMAN",
+"door": "the unnamed halfling (no counter id yet)",
+"source": "deep16/_src/halfling-townsfolk/handoff/ORIGINALS (the art desk's HALFLING-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_genhalforcman": {
 "image": "art/pt_genhalforcman.png?v=866baf37e7",
