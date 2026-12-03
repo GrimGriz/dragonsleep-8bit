@@ -488,6 +488,17 @@ _pg = 'patrollady/2026-11-25-ART-165-PATROL-LADY/reference/ART-165-PT-DMLADY-PAG
 PEOPLE['dmlady'] = (os.path.dirname(_pg), 'ART-165', 'no one yet: no scene speaks to the Dominion\'s patrol (art-wanted 101)',
                     {'edge': True, 'avoid': ['fire', 'blue', '#14171e', '#20252f', '#313846'], 'bevel': (_pg,), 'layout': [(_pg, [3, 3], ['idle'] * 6)]})
 
+# RUE (RUEN) URTUSK, the arena family's half-orc scribe (12-02 evening, the Fresh cutter cutter-1202b, on the lanes desk's brief; art-wanted section 111 paste 1,
+# the ask deep16/_src/art-desk/sent/ASK-2026-12-02-rue-and-hal-urtusk/): HEAD 1 only so far, one page, Idle 6 in two bands of three under a printed title (the
+# title and numbers fall away as small pieces), sorted to deep16/_src/rue/HEAD-1/. Cut idle-only as pt_dmlady was; HEADs 2-6 (attentive, welcoming, skeptical,
+# concerned, work) are appended to `layout` when they come. THE SKIN (sprites.js HALF-ORC SKIN, A RANGE): drawn olive at hue ~73, saturation ~0.4, as the
+# ask's THE SKIN paragraph asked; `reskin` takes hue 55 to 90 onto the orc ramp -- above the vest's and the lute's browns and the pendant's gold -- and `avoid`
+# moss and fire, so no shade of his face lands off the ramp and nothing else on it. Green on disk; worn at step 1 (S.SKIN: drawn no greener than Lymen, the grandson).
+_pg = 'rue/HEAD-1/PT-RUE-HEAD-1-PAGE-1-IDLE-6.png'
+PEOPLE['rue'] = (os.path.dirname(_pg), 'PT-RUE', 'no one yet: the arena family are not on the grid (art-wanted 111)',
+                 {'edge': True, 'noledge': True, 'cutline': True, 'reskin': {'hue': 78, 'sat': 0.36, 'hues': (55, 90), 'smin': 0.2, 'vmin': 0.12, 'vmax': 0.85},
+                  'avoid': ['fire', 'moss'], 'layout': [(_pg, [3, 3], ['idle'] * 6)]})
+
 
 def page_path(folder, art, n, pat='%s_HEAD-1_PAGE-%d.png'):
     fs = glob.glob(os.path.join(SRC, folder, pat % (art, n)))

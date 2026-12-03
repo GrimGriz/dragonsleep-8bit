@@ -35,7 +35,8 @@
   S.SKIN = { lymen_p0: 1, lymen_p1: 1, lymen_p2: 1, lymen_blend_p2: 1, lymen_check_p2: 1, pt_lymen: 1, pt_lymen_full: 1, // (Lymen: the art desk's "muted olive-green")
     hask_p1: 1, hask_p2: 1, pt_hask: 1, npcdruid_p0: 1, // (a foe's default; the druid's look is Higertha's, and every druid's)
     skarn_p1: 1, pt_skarn: 1, harrow_p1: 2, pt_harrow: 2, warda_p1: 3, pt_warda: 3,
-    folkhalforcman_p1: 1, pt_genhalforcman: 1, folkhalforcwoman_p1: 2, pt_genhalforcwoman: 2 }; // (the generic half-orc man and woman, art-wanted 109: the cutter's picks off the art -- he drawn a clean strong green, she warmer and yellower)
+    folkhalforcman_p1: 1, pt_genhalforcman: 1, folkhalforcwoman_p1: 2, pt_genhalforcwoman: 2,
+    pt_rue: 1 }; // (Rue Urtusk, art-wanted 111: drawn olive and no greener than Lymen, as the ask asked -- step 1, the cutter's pick in a man's 1-2, 12-02 evening) // (the generic half-orc man and woman, art-wanted 109: the cutter's picks off the art -- he drawn a clean strong green, she warmer and yellower)
   S.skinStep = function (src) { var SH = D.SHEETS || {}, k, st; for (k in SH) if (SH[k].image === src) { st = SH[k].skin != null ? SH[k].skin : S.SKIN[k]; if (st && S.SKINS[st]) return st; } return 0; };
   function skinURL(raw, step) { // the image with the orc ramp swapped for a step's, as a data URL; null where the page may not read its pixels (file://)
     try {
