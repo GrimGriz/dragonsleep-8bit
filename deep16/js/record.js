@@ -257,11 +257,19 @@
   // high in initiative walked their 30 ft and reached no one, and a walk logs nothing, so their turns read as none taken): a foe's turn that ends off the square it began on writes
   // "R1 Fire Beetle's turn: 6,7 to 12,7 (30 ft)." into the transcript, ahead of what its turn logged -- never into the battle's log on the screen. foeFrom at the turn's top
   // (the lines before it placed first), foeWalked at its end
-  REC.foeFrom = function (B, u) { if (!B || !B.rec || B.rec.done || !u || u.side === 'party') return null; flush(B); return [u.x, u.y]; };
+  // (EVERY STOP OF ITS WALKS -- 12-02, the grid seat, the lanes desk's lead from his record of 11-29 21:09:23Z: "Sergeant (the Blade)'s turn: 4,5 to 4,7 (10 ft)." read as one step
+  // beside Barley, yet Barley's opportunity attack came and the Handaxe line put the sergeant at 6,8 -- it had walked out to 6,8, thrown, surged and walked back. Now each walk's end is
+  // a stop on the line, "4,5 to 6,8 to 4,7 (25 ft)", the feet the legs walked: u.recWay, kept by the moveAlong wrap below)
+  REC.foeFrom = function (B, u) { if (!B || !B.rec || B.rec.done || !u || u.side === 'party') return null; flush(B); u.recWay = []; return [u.x, u.y]; };
+  var moveAlong0 = D.Battle.prototype.moveAlong;
+  if (moveAlong0) D.Battle.prototype.moveAlong = function* (u) { var r = yield* moveAlong0.apply(this, arguments); if (u && u.recWay) { var l = u.recWay[u.recWay.length - 1]; if (!l || l[0] !== u.x || l[1] !== u.y) u.recWay.push([u.x, u.y]); } return r; };
   REC.foeWalked = function (B, u, from) {
     var r = B && B.rec; if (!r || r.done || !from || !u) return;
-    if (from[0] !== u.x || from[1] !== u.y) {
-      var line = 'R' + B.round + ' ' + (u.name || u.id) + '\'s turn: ' + from.join(',') + ' to ' + u.x + ',' + u.y + ' (' + Math.max(Math.abs(u.x - from[0]), Math.abs(u.y - from[1])) * 5 + ' ft).';
+    var way = [from].concat((u.recWay || []).filter(function (q, i, a) { return i < a.length - 1 || q[0] !== u.x || q[1] !== u.y; })).concat([[u.x, u.y]]); delete u.recWay;
+    way = way.filter(function (q, i) { return i === 0 || q[0] !== way[i - 1][0] || q[1] !== way[i - 1][1]; });
+    if (from[0] !== u.x || from[1] !== u.y || way.length > 2) {
+      var ft = 0; for (var wi = 1; wi < way.length; wi++) ft += Math.max(Math.abs(way[wi][0] - way[wi - 1][0]), Math.abs(way[wi][1] - way[wi - 1][1])) * 5;
+      var line = 'R' + B.round + ' ' + (u.name || u.id) + '\'s turn: ' + way.map(function (q) { return q.join(','); }).join(' to ') + ' (' + ft + ' ft).';
       var dest = r.last || null; if (dest) dest.then = (dest.then || []).concat([line]); else r.opening = (r.opening || []).concat([line]);
     }
     flush(B); // (what its turn logged, after the walk)
