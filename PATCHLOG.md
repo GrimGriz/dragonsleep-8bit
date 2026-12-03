@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `8d514a40` · eyes on the screen · ruled · Seven eyes rows stale by code cut (504 to 497); the walked-past trim is not to be run again expecting more · *"looks like trimming is a waste of time, cut the seven stale rows"*
 - 2026-12-02 · `a5df005b` · the gulch revisions · At noon the camp's one guard stays in camp with the boy and his drums; by the fixes seat · *"the one guard stays in camp"*
 - 2026-12-02 · `bc2fcaf4` · the Pocket DM and the races · The scene simulator is the top door of the Pocket DM's DOORS; by the scenes seat · *"html scenes leans stand, make it the top door in the pocket DM doors"*
 - 2026-12-02 · `fb31c604` · eyes on the screen · seen · 62 eyes rows cut that his playthroughs of 11-16 to 12-01 walked past with no note (565 to 503); the rows by id and the record for each in `the-lab/eyes-trim-2026-12-02.md`; by the eyes trim seat · *"I doubt I'll ever plow through 400+"*
