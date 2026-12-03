@@ -38999,6 +38999,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var lg8 = logR(B8, n8);
       okR('8 the Oil Flask thrown by one of STR 10 and DEX 18: +' + oa8.atk + ' (want +4, DEX, no proficiency); a Fire Bolt for 1 on an oiled goblin: "' + lg8.slice(0, 260) + '" (want the oil\'s 5 its own line, no "after the vulnerability")',
         oa8.atk === 4 && /The oil on .* catches/.test(lg8) && !/after the vulnerability/.test(lg8));
+      // 9. THE WEB SHOT'S COVER (11-29 22:08:43 R1 and 22:28:27 R2, Web Gulch: the Giant Spider's Web "vs AC 20" at Lymen's 18, nothing said): the shot's AC took the cover in
+      // (ai.js webShot) and its card never named it. Half cover between them (the sight line's own word, G.los, held at 2 for the shot): the card says "AC 18 +2 cover"
+      var B9 = mkR('?npc=ettercap&lvl=3&vs=paladin:3'), e9 = sideR(B9, 'foe')[0], p9 = sideR(B9, 'party')[0];
+      sideR(B9, 'foe').slice(1).forEach(function (f) { f.hp = 0; f.dead = true; }); e9.web.ready = true; e9.x = 3; e9.y = 3; p9.x = 3; p9.y = 8; D.grid.setup(D.grid.map, B9.units);
+      var ac9 = D.rules.ac(p9, e9), los9 = D.grid.los, n9 = (B9.log || []).length;
+      D.grid.los = function (a, b) { var r = los9.apply(this, arguments); return (a === e9 && b === p9) ? Object.assign({}, r, { clear: true, cover: 2 }) : r; };
+      try { D.rules.startTurn(e9); B9.active = e9; runR(D.ai.turn(B9, e9)); } finally { D.grid.los = los9; }
+      var lg9 = logR(B9, n9), wl9 = (lg9.match(/WEB \(recharge[^|]*\|[^|]*/) || [''])[0];
+      okR('9 the web shot at one of AC ' + ac9 + ' behind half cover: "' + wl9 + '" (want "vs AC ' + ac9 + ' +2 cover")', new RegExp('vs AC ' + ac9 + ' \\+2 cover').test(wl9));
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)

@@ -616,10 +616,13 @@
     var shot = { name: 'Web', atk: W.atk, dice: '0', mod: 0, type: 'web', range: W.range, ranged: true, fx: 'bolt' };
     u.facing = B.faceTo(u, tgt); u.anim = D.spr.anim(u.sheet, 'cast') ? 'cast' : 'attack'; u.animT = B.t; // (a sheet's throw row, if it has one: the ettercap's Web Shot)
     FX.projectile(u, tgt, 'bolt'); yield { fx: 1 };
-    var e = RU.edges(u, tgt, shot), r = RU.d20(e.net), tot = r.pick + W.atk + (e.pen || 0), ac = RU.ac(tgt, u) + G.los(u, tgt).cover; // (u: a shield wall's +2 is its front's -- rules.js RU.ac, 12-02)
+    var e = RU.edges(u, tgt, shot), r = RU.d20(e.net), tot = r.pick + W.atk + (e.pen || 0), cvW = G.los(u, tgt).cover || 0, ac = RU.ac(tgt, u) + cvW; // (u: a shield wall's +2 is its front's -- rules.js RU.ac, 12-02)
+    // (the cover said, as the blow's card says it -- battle.js attack's "+2 cover": his Web Gulch of 11-29 22:08:43 R1 and 22:28:27 R2 read "vs AC 20" at Lymen's 18 with nothing
+    // to say why; the play records lane's 12-02 evening list, item 9, the fixes seat fixes-1202b)
+    var acW = (ac - cvW) + (cvW ? ' {c}+' + cvW + ' cover{/}' : '');
     var hit = r.pick === 20 || (r.pick !== 1 && tot >= ac);
     var why = (e.adv.length ? '  {n}adv: ' + e.adv.join(', ') + '{/}' : '') + (e.dis.length ? '  {o}dis: ' + e.dis.join(', ') + '{/}' : '') + (e.pen ? '  {o}' + e.penWhy + ' ' + e.pen + '{/}' : '');
-    B.card(['{r}' + u.name + '{/} > {y}' + tgt.name + '{/}  WEB (recharge ' + W.recharge + '-6)', 'd20 ' + (r.rolls.length > 1 ? RU.fmtRolls(r.rolls) + '>' : '') + r.pick + ' ' + RU.sign(W.atk) + ' = ' + tot + '  vs AC ' + ac + '  ' + (hit ? '{n}HIT{/}: {o}RESTRAINED{/} {g}(escape DC ' + W.dc + ', an action){/}' : '{g}MISS{/}') + why], 360);
+    B.card(['{r}' + u.name + '{/} > {y}' + tgt.name + '{/}  WEB (recharge ' + W.recharge + '-6)', 'd20 ' + (r.rolls.length > 1 ? RU.fmtRolls(r.rolls) + '>' : '') + r.pick + ' ' + RU.sign(W.atk) + ' = ' + tot + '  vs AC ' + acW + '  ' + (hit ? '{n}HIT{/}: {o}RESTRAINED{/} {g}(escape DC ' + W.dc + ', an action){/}' : '{g}MISS{/}') + why], 360);
     D.sfx(hit ? 'hit' : 'miss');
     // THE WEBBING, THE SRD'S (11-16, the bug seat; the grid's rules lane 11-03, "READY by the SRD"): "The effect also ends if the webbing is destroyed. The webbing has AC 10,
     // 5 hit points, vulnerability to fire damage, and immunity to bludgeoning, poison, and psychic damage" -- struck at through the webbed one's square as the roper's tendril is
