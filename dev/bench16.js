@@ -39018,6 +39018,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var pl11 = D.tactics.plans(B11, c11, false).concat(D.tactics.plans(B11, c11, true)), heals11 = pl11.filter(function (p) { return /Preserve Life|Healing Word|Cure Wounds|Prayer of Healing|Heal\b|Mass/.test(p.why) && p.score > 0; });
       okR('11 a Life cleric, her one friend in need down under Chill Touch: need ' + D.tactics.healNeed(B11, c11, z11) + '; heals weighed [' + heals11.map(function (p) { return p.why + ' ' + Math.round(p.score * 10) / 10; }).join(', ') + '] (want 0, none)',
         D.tactics.healNeed(B11, c11, z11) === 0 && !heals11.length);
+      // 13. ROADDAY, LEFT BEFORE AN ANSWER (11-30 23:39:53, the Wagon on the Road: "no foe in its initiative", PARTY empty, 0 steps): its foes ARE the pair -- the fight's own
+      // roster, Amara and Willem (data/fights.js roadday) -- and he left it after 73 s with no answer given; the PARTY block was taken at the first answer only. Now a fight written
+      // with none (closed, or kept at a checkpoint) says who fought it
+      var F13 = D.fight('roadday'), fo13 = ((F13 && F13.foes) || []).map(function (f) { return f.name || f.kind || f.id; }).join(', ');
+      var dR13 = D.save.fixture(3), BR13 = new D.Battle({ embed: { canRun: true }, data: dR13, npc: { foes: ['goblin'] }, fightDef: D.classFight(3), onDone: function () { }, record: { fight: 'records1202-13', name: 'left at once', level: 3 } });
+      D.battle = BR13; BR13.enter(); while (!BR13.order.length) BR13.co.next();
+      var st13 = BR13.rec && BR13.rec.started; runR(BR13.finish('escaped'));
+      var kept13 = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'records1202-13' && f.started === st13; })[0];
+      okR('13 roadday\'s own foes: ' + fo13 + '; a fight closed with no answer given -- PARTY ' + (kept13 ? (kept13.party || []).length + ' (' + (kept13.party || []).map(function (p) { return p.name; }).join(', ') + ')' : '(no record)') + ', PARTY END ' + (kept13 ? (kept13.partyEnd || []).length : '-') + ' (want the pair among the foes; PARTY as full as PARTY END)',
+        /amara/i.test(fo13) && /willem/i.test(fo13) && !!kept13 && (kept13.party || []).length > 0 && (kept13.party || []).length === (kept13.partyEnd || []).length);
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)

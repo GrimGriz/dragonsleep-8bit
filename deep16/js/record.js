@@ -322,6 +322,9 @@
   function write(B, result) {
     var r = B.rec;
     flush(B);
+    // (a fight written before any answer -- left at once, or watched, or kept at a checkpoint -- still says who fought it: the PARTY block is taken at the first answer (note), and
+    // his `roadday` of 11-30 23:39:53, left after 73 s with none, read PARTY [] beside a full PARTY END; the play records lane's 12-02 evening list, item 13. hp0 keeps it the start's)
+    try { if (!r.party.length) partyBlock(B); } catch (e) { (r.errors = r.errors || []).push(String(e)); }
     r.result = result; r.rounds = B.round; r.ended = new Date().toISOString();
     r.partyEnd = B.units.filter(ours).map(function (w) { var o = { id: w.id, hp: Math.max(0, w.hp), maxhp: w.maxhp, down: !!(w.ko || w.hp <= 0 || (w.dead && !w.left)), left: w.left ? true : undefined }; /* (11-14, the play records lane 10: Battle.leave marks one who gets out `dead` beside `left`, so the getaway wrote Barley down at 26/26 -- out on their feet is not down) */ if (w.slots) o.slots = w.slots.slice(); var e = worn(w); if (e) o.equip = e; return o; }); // (the slots and the gear it ends with, 11-10)
     r.packEnd = packOf(B);
