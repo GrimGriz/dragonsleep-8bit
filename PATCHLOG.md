@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-03
 
+- 2026-12-03 · `d6acef45` · the maps · The gricks' and the roper's hides in the art's limestone; Web Gulch's rock in the cave art, the bog's ring a turf bank; stalactites, trickles, mushrooms, stumps and bushes laid; by the maps seat · *"4 - didn't we code the gricks to be adjustable to terrain"*; *"we're making them signature"*
+- 2026-12-03 · `f8fe7bf2` · the maps · Art-wanted 113, the worked-stone halls (walls, stubs, doorways, a sealed door, a rune panel, niches; steps, terraces, pillars, coping, a balustrade), sent to the art desk; drafted by the maps seat as 112, renumbered after Ingrith's · *"1 - worked stone, I think it wants walls et al"*
 - 2026-12-03 · `9740c6f4` · the maps · The open road's grass re-cut onto the corrected diamond: it meets cave, water and highway tiles with no seam, and the six open-road maps lose a dotted line of code dirt along every tile; by the maps seat · *"Opus maps seat, your 5"*
 - 2026-12-03 · `7ddc825c` · the maps · The caves in the art desk's stone on 21 cave maps: limestone floors, walls rising into the dark, corners, near stubs, ledge faces; the four worked-stone floors held; by the maps seat · *"Opus maps seat, your 5"*
 - 2026-12-03 · `1d17dbf2` · the maps · Plants in a breeze on five outdoor maps: the art desk's trees with crowns that fade when someone stands behind, tufts, ferns, the bog's reeds; the Gnoll Hills on the open road's grass; by the maps seat · *"Opus maps seat, your 5"*
