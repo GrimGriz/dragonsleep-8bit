@@ -39058,6 +39058,28 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var aT5 = []; BT5.answer = function (c) { aT5.push(c); }; UIr.actAt(BT5, fT5, 4, 3, false); delete BT5.answer;
       var rfT5 = BT5.rec.steps.filter(function (s) { return s.refused != null; })[0];
       okR('T5 a click on a foe with no attack left, refused: "' + (rfT5 ? rfT5.refused + '" clicked ' + JSON.stringify(rfT5.clicked) : '(no refusal step)"') + ' (want the tool written attack)', !!rfT5 && rfT5.clicked && rfT5.clicked.tool === 'attack');
+      // A. THE QUIVER'S COUNT AND THE LAST ARROW (12-02 evening, his "when bow attack icon has a [ammo count] next to it - warning on last arrow like we do last handaxe?"): a bow's
+      // ATTACK wears [n] beside its icon on the ring and in its label; the last one asked first, as the last handaxe's throw is -- "SHOOT THE SHORTBOW?", "Your last arrow.",
+      // NOT NOW spends nothing, SHOOT shoots; a crossbow's "crossbow bolt" the same; the AI's hand never asked
+      var BA = mkR('?npc=goblin&lvl=3&vs=rogue:3&items=arrows:2'), vA = sideR(BA, 'party')[0], gA = sideR(BA, 'foe')[0];
+      sideR(BA, 'foe').slice(1).forEach(function (f) { f.hp = 0; f.dead = true; }); vA.src.equip.weapon = 'shortbow'; vA.weapon = D.save.weaponOf(vA.src);
+      vA.x = 3; vA.y = 3; gA.x = 8; gA.y = 3; gA.hp = gA.maxhp = 200; D.grid.setup(D.grid.map, BA.units); D.rules.startTurn(vA); turnR(BA, vA);
+      var atA = function () { return BA.commands(vA).filter(function (c) { return c.id === 'attack'; })[0]; }, lab2 = atA().label;
+      var txA = [], dtA = D.text; D.text = function (c, s) { txA.push(String(s)); return dtA.apply(this, arguments); }; BA.tool = 'menu'; try { drawR(BA); } finally { D.text = dtA; } var ringA = txA.some(function (s) { return s === '[2]'; });
+      BA.inv.filter(function (s) { return s.id === 'arrows'; })[0].n = 1;
+      var gA1 = BA.exec(vA, { do: 'attack', target: gA }), sA1 = gA1.next(), pA1 = sA1.value && sA1.value.prompt; if (pA1) sA1 = gA1.next(false); while (!sA1.done) sA1 = gA1.next();
+      var keptA = vA.turn.action === 1 && BA.ammoLeft(vA) === 1, lab1 = atA().label;
+      var gA2 = BA.exec(vA, { do: 'attack', target: gA }), sA2 = gA2.next(); if (sA2.value && sA2.value.prompt) sA2 = gA2.next(true); while (!sA2.done) { sA2 = gA2.next(sA2.value && sA2.value.prompt ? sA2.value.prompt.opts[sA2.value.prompt.opts.length - 1].value : undefined); }
+      var shotA = BA.ammoLeft(vA) === 0 && !(vA.turn.attacksLeft > 0);
+      vA.src.equip.weapon = 'lightcrossbow'; vA.weapon = D.save.weaponOf(vA.src); BA.inv = BA.inv.filter(function (s) { return s.id !== 'bolts'; }).concat([{ id: 'bolts', n: 1 }]); D.rules.startTurn(vA);
+      var gA3 = BA.exec(vA, { do: 'attack', target: gA }), sA3 = gA3.next(), pA3 = sA3.value && sA3.value.prompt; if (pA3) gA3.next(false);
+      vA.classAI = true; vA.guest = true; D.rules.startTurn(vA); var gA4 = BA.exec(vA, { do: 'attack', target: gA }), sA4 = gA4.next(), aiAsked = !!(sA4.value && sA4.value.prompt && /SHOOT THE/.test(sA4.value.prompt.title)); delete vA.classAI; delete vA.guest;
+      okR('A the bow at 2 arrows: ATTACK "' + lab2 + '", [2] beside the ring\'s icon ' + ringA + '; at 1: asked "' + (pA1 ? pA1.title + ' / ' + pA1.lines.join(' / ') : 'nothing') + '", NOT NOW kept the action and the arrow ' + keptA + ', the label then "' + lab1 + '"; SHOOT shot it ' + shotA + '; the crossbow\'s "' + (pA3 ? pA3.lines[1] : 'nothing') + '"; the AI asked ' + aiAsked + ' (want [2], true, SHOOT THE SHORTBOW? / Your last arrow., true, [1], true, Your last crossbow bolt., false)',
+        /\[2\]$/.test(lab2) && ringA && !!pA1 && /SHOOT THE SHORTBOW\?/.test(pA1.title) && /Your last arrow\./.test(pA1.lines.join(' ')) && keptA && /\[1\]$/.test(lab1) && shotA && !!pA3 && /Your last crossbow bolt\./.test(pA3.lines.join(' ')) && !aiAsked);
+      // (the eyes row's door, eyes-quiver-count-1202: Vivian at level 3, two arrows, a goblin)
+      var BAd = mkR('?npc=goblin&vs=vivian:3&lvl=3&wield=shortbow&items=arrows:2&seed=7'), vAd = sideR(BAd, 'party')[0]; D.rules.startTurn(vAd);
+      var atAd = BAd.commands(vAd).filter(function (c) { return c.id === 'attack'; })[0];
+      okR('A and the door ?npc=goblin&vs=vivian:3&lvl=3&wield=shortbow&items=arrows:2: ' + vAd.name + ' with the ' + (vAd.weapon && vAd.weapon.name) + ', ATTACK "' + (atAd && atAd.label) + '" (want Vivian, a bow, [2])', /Vivian/.test(vAd.name) && !!vAd.weapon.ammo && !!atAd && /\[2\]$/.test(atAd.label));
       // B. THE GULCH AT NOON (12-02 evening, his "make sure the drummer boy is at his drums and not out with him ... see if we can cobble together a 'working the web' animation for
       // while they're there"): at noon the boy keeps the camp at 11,12, his drum's reach there; out at the near webs the silk-cutter and the crew boss work the silk -- the Walk in
       // place facing a strand, the crew boss's Attack as the cut -- and the guard's look turns down the gully; by day nobody works

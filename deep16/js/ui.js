@@ -3214,6 +3214,7 @@
       ctx.strokeStyle = front ? R('gold', 4) : o.c.ok ? R('silver', 3) : R('stone', 3); ctx.strokeRect(bx - 1.5, by - 1.5, 12 * s + 3, 12 * s + 3);
       if (tgl && ctx.setLineDash) ctx.setLineDash([]);
       ctx.globalAlpha = !o.c.ok ? 0.4 : tgl ? 0.65 : 1; ctx.drawImage(ic, bx, by, 12 * s, 12 * s); ctx.globalAlpha = 1;
+      if (o.c.ammo != null) { var amT = '[' + o.c.ammo + ']', amX = Math.round(bx + 12 * s + 3), amY = Math.round(by + 6 * s - 4); ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(amX - 1, amY - 1, D.textWidth(amT) + 2, 9); D.text(ctx, amT, amX, amY, o.c.ammo <= 1 ? R('red', 3) : R('bone', 2)); } // (the quiver's count beside the bow's ATTACK, the last one in red -- battle.js commands, 12-02 evening)
       if (o.c.kind === 'level') D.text(ctx, o.c.level ? String(o.c.level) : 'C', bx + 6 * s, by + 3 * s, R('outline', 0), 'center');
       // a level's stars share colours by element, so the ones behind wear their initials (Shield of Faith: SF);
       // the one at the front is named in full below the ring

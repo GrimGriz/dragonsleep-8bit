@@ -123,6 +123,7 @@
     // and in the record; fname: its own name on the cards, not the bestiary's short one -- shortName)
     var ourNames = party.map(function (u) { return u.name; }); foes.forEach(function (u) { if (u.name && ourNames.indexOf(u.name) >= 0) { u.name += ' (foe)'; u.fname = true; } });
     if (this.o.flyTest) party.forEach(function (u) { if (!u.familiar) u.flies = true; }); // (&fly: the testing room's wings for the party -- flight at a height, 10-08)
+    if (this.o.wieldTest && window.DS.DATA.items[this.o.wieldTest] && window.DS.DATA.items[this.o.wieldTest].weapon) { var hwT = party.filter(function (u) { return !u.familiar && u.src && u.src.equip; })[0]; if (hwT) { hwT.src.equip.weapon = this.o.wieldTest; hwT.weapon = D.save.weaponOf(hwT.src); } } // (&wield=<item>: the first hero's main hand, the testing room's -- the eyes door of the quiver's count, 12-02 evening)
     if (this.o.fearTest && foes[0]) { var hfT = party.filter(function (u) { return !u.familiar; })[(+this.o.fearTest || 1) - 1]; if (hfT) hfT.conds.frightened = { by: foes[0].id }; } // (&afraid=<n>: the nth hero frightened of the first foe -- the testing room's, 10-29: the squares the fear refuses, js/ui.js fearSquares)
     if (this.o.spellsTest) party.forEach(function (u) { if (!u.known || !u.slots) return; String(this.o.spellsTest).split(',').forEach(function (id) { if (D.SPELLS && D.SPELLS[id] && u.known.indexOf(id) < 0) u.known.push(id); }); }, this); // (&spells=fly,...: the testing room's casters given those spells to try -- 10-08)
     // (&legend and &breath=cold|fire|lightning|stone: the testing room's first foe made legendary -- three actions, a blow and Detect, three Legendary Resistances -- or given a breath,
@@ -1359,7 +1360,11 @@
     var twinC = Battle.twinOK(u), twinP = twinC && Battle.twinPay(u);
     // (its own glyph by the pair in hand -- 11-18, his 11-07 "two maces and one with two swords depending on char equip (blunt/slashing & piercing (for now)": js/icons.js twinmaces, twinswords)
     if (twinP) out.push({ id: 'twinstrike', twin: true, pay: twinP, icon: Battle.twinIcon(u), label: 'TWIN STRIKE', cost: 'A', ok: foeNear || canWalk, why: 'no foe in reach, and no feet left', tool: 'attack', note: 'both weapons in one attack at +2 -- one roll, each weapon\'s own damage; ' + (twinP === 'swings' ? 'it takes two of the Attack\'s swings' : 'it takes a swing and the bonus action') });
-    out.push({ id: 'attack', icon: (u.weapon && u.weapon.icon) || null, label: T.attacksLeft ? 'ATTACK (' + T.attacksLeft + ')' : !T.action && T.hasteAction ? 'ATTACK (HASTE)' : 'ATTACK' + (u.attacks > 1 ? ' x' + u.attacks : ''), cost: 'A',ok: (T.attacksLeft > 0 || T.action > 0 || T.hasteAction > 0) && (foeNear || canWalk), why: foeNear || canWalk ? '' : 'no foe in reach, and no feet left', tool: 'attack' });
+    // THE QUIVER'S COUNT (12-02 evening, Griz, on the fixes seat's read that the count showed only in the M menu's pack: "when bow attack icon has a [ammo count] next to it -
+    // warning on last arrow like we do last handaxe?"): a weapon that shoots ammunition -- bow, crossbow, sling -- wears what is left in the pack beside its ATTACK, [n], on the
+    // ring by the icon (js/ui.js cmdRing) and in its label; the last one asked first (exec 'attack', Battle.lastShot)
+    var ammoN = u.weapon && u.weapon.ammo ? this.ammoLeft(u) : null;
+    out.push({ id: 'attack', icon: (u.weapon && u.weapon.icon) || null, ammo: ammoN, label: (T.attacksLeft ? 'ATTACK (' + T.attacksLeft + ')' : !T.action && T.hasteAction ? 'ATTACK (HASTE)' : 'ATTACK' + (u.attacks > 1 ? ' x' + u.attacks : '')) + (ammoN != null ? ' [' + ammoN + ']' : ''), cost: 'A',ok: (T.attacksLeft > 0 || T.action > 0 || T.hasteAction > 0) && (foeNear || canWalk), why: foeNear || canWalk ? '' : 'no foe in reach, and no feet left', tool: 'attack' });
     // SKIP ATTACK: the attacks left this turn let go, free -- Lymen's second on the rope had no one in reach and no way to put it down (10-13, the grid's rules §2h;
     // Griz: "No way to cancel left over attack player can't figure out how to spend"). It holds no turn open (ui.js spent): the auto end passes over it
     if (T.attacksLeft > 0) out.push({ id: 'skipattack', icon: 'back', label: 'SKIP ATTACK', cost: 'F', ok: true, why: '', note: 'the attack' + (T.attacksLeft > 1 ? 's' : '') + ' left this turn go unspent' });
@@ -1979,6 +1984,7 @@
         }
         // (the quiver empty: checked before the Attack is opened, so the shot that cannot be made costs nothing -- it took Vivian's action in the Grick Den, 10-13)
         if (u.weapon.ammo && !this.ammoLeft(u)) { yield* this.emptyQuiver(u); return; }
+        if (u.weapon.ammo && this.ammoLeft(u) === 1 && !byAI(u) && !(yield* this.lastShot(u, c.target))) return; // (the last arrow asked first, as the last handaxe's throw is: Battle.lastShot)
         if (!Battle.openAttack(u)) return; // (the action's attacks -- Slow's one -- else Haste's one: js/grimoire.js)
         T.attacksLeft--;
         if (u.weapon.ammo) this.spendAmmo(u);
@@ -4097,6 +4103,15 @@
     var ans = yield { prompt: { who: u, title: u.name + ': THE QUIVER IS EMPTY', lines: [msg, 'Take up another weapon instead? The swap is the action.'],
       opts: opts.map(function (o) { return { label: o.label.toUpperCase(), value: o }; }).concat([{ label: 'NOT NOW', value: false }]) } };
     if (ans) this.swapGear(u, ans);
+  };
+  // THE LAST ARROW (12-02 evening, Griz: "warning on last arrow like we do last handaxe?"): the last handaxe's throw is asked first -- "THROW THE HANDAXE?", the warning "Your
+  // last handaxe.", THROW or NOT NOW (Battle.throwWarn, exec 'throw') -- so the last of a bow's, a crossbow's or a sling's ammunition is asked the same way: SHOOT or NOT NOW,
+  // nothing spent on NOT NOW. True: shoot it
+  Battle.prototype.lastShot = function* (u, t) {
+    var one = this.itemName(u.weapon.ammo).toLowerCase().replace(/s$/, '');
+    var ans = yield { prompt: { who: u, title: u.name + ': SHOOT THE ' + u.weapon.name.toUpperCase() + '?', lines: ['At ' + Battle.theWord(t) + ', ' + G.range(u, t) + ' ft.', 'Your last ' + one + '.'],
+      opts: [{ label: 'SHOOT', value: true }, { label: 'NOT NOW', value: false }] } };
+    return !!ans;
   };
   Battle.prototype.spendAmmo = function (u) { var s = packOf(this, u.weapon.ammo); if (s && s.n > 0) s.n--; };
   // thrown weapons run out (the grid's rules §2.16; RULED 10-06, Griz: "pickup is bound to be a headache (art), they'll not use up ammo in 8-bit - gotta do it for pocket DM, do it"):
