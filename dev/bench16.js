@@ -39080,6 +39080,20 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var BAd = mkR('?npc=goblin&vs=vivian:3&lvl=3&wield=shortbow&items=arrows:2&seed=7'), vAd = sideR(BAd, 'party')[0]; D.rules.startTurn(vAd);
       var atAd = BAd.commands(vAd).filter(function (c) { return c.id === 'attack'; })[0];
       okR('A and the door ?npc=goblin&vs=vivian:3&lvl=3&wield=shortbow&items=arrows:2: ' + vAd.name + ' with the ' + (vAd.weapon && vAd.weapon.name) + ', ATTACK "' + (atAd && atAd.label) + '" (want Vivian, a bow, [2])', /Vivian/.test(vAd.name) && !!vAd.weapon.ammo && !!atAd && /\[2\]$/.test(atAd.label));
+      // S. THE SPHERE'S ROLL ENDED WITH NOTHING ROLLED (11-29 22:36 R3, his right-click on the sphere's ring: END ROLL at 30 ft left, the bonus spent; RULED 12-02 evening, "gennet
+      // and flaming sphere leans stand"): ended with not a foot rolled and no ram, the bonus action comes back; a roll of any length keeps it spent
+      var rollS = function (steps) {
+        var BS = mkR('?npc=goblin&lvl=5&vs=wizard:5'), wS = sideR(BS, 'party')[0], gS = sideR(BS, 'foe')[0];
+        sideR(BS, 'foe').slice(1).forEach(function (f) { f.hp = 0; f.dead = true; }); wS.known = (wS.known || []).concat(['flamingsphere']); wS.slots = [4, 3, 2];
+        wS.x = 3; wS.y = 3; gS.x = 12; gS.y = 12; gS.hp = gS.maxhp = 200; D.grid.setup(D.grid.map, BS.units);
+        D.rules.startTurn(wS); BS.active = wS; runR(BS.exec(wS, { do: 'cast', id: 'flamingsphere', slot: 2, target: { x: 5, y: 3 } }));
+        D.rules.startTurn(wS); var g = BS.exec(wS, { do: 'cast', id: 'flamingsphere', target: wS }), st = g.next(), rolled = 0, k = 0;
+        while (!st.done && k++ < 50) { var p = st.value && st.value.prompt, v; if (!p) { st = g.next(); continue; }
+          if (p.squares) v = rolled < steps ? (rolled++, p.opts.filter(function (o) { return o.value; })[0].value) : 0; else v = 0; st = g.next(v); }
+        return wS.turn.bonus;
+      };
+      var bS0 = rollS(0), bS1 = rollS(1);
+      okR('S the sphere\'s roll ended at once: the bonus action ' + bS0 + '; after a roll: ' + bS1 + ' (want 1, 0)', bS0 === 1 && bS1 === 0);
       // B. THE GULCH AT NOON (12-02 evening, his "make sure the drummer boy is at his drums and not out with him ... see if we can cobble together a 'working the web' animation for
       // while they're there"): at noon the boy keeps the camp at 11,12, his drum's reach there; out at the near webs the silk-cutter and the crew boss work the silk -- the Walk in
       // place facing a strand, the crew boss's Attack as the cut -- and the guard's look turns down the gully; by day nobody works

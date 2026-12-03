@@ -1853,10 +1853,10 @@
         var backToRing = B.sphereBackToRing === u; B.sphereBackToRing = null; // (BACK from the squares or the ram the ring opened: the ring again, not the squares a second time)
         if (rolls.length && !backToRing) to = yield sqPrompt(); // (2026-12-01, Griz: "should open with wheel closed and move selected, and not pop the wheel open every time you click a square": the gold squares first, each click rolls; BACK/X opens the ring)
         if (to) { yield* sphereLeg(B, u, z, mv, to); continue; }
-        var ask = yield { prompt: { who: sphereWho(), ring: true, sphere: true, title: u.name + ': THE FLAMING SPHERE -- ' + mv.left + ' FT LEFT', lines: ['Roll it, ram with it, or end the roll (the bonus action is spent).'], opts: [
+        var ask = yield { prompt: { who: sphereWho(), ring: true, sphere: true, title: u.name + ': THE FLAMING SPHERE -- ' + mv.left + ' FT LEFT', lines: [mv.left >= 30 ? 'Roll it, ram with it, or end the roll (nothing rolled yet: the bonus action is kept).' : 'Roll it, ram with it, or end the roll (the bonus action is spent).'], opts: [
           { label: 'MOVE', value: 'move', icon: 'move', ok: rolls.length > 0, why: 'no square it can roll to from here', note: 'Its gold squares: a click rolls it there (' + mv.left + ' ft left) -- round what stands in the way, over 5 ft, across a pit up to 10 ft.' },
           { label: 'RAM', value: 'ram', icon: 'shove', ok: rams.length > 0, why: 'no creature within its ' + mv.left + ' ft', note: 'Into ' + ramNames + ': it saves (DEX ' + z.dc + ' or ' + z.dice + ' fire, half), and the sphere stops for this turn.' },
-          { label: 'END ROLL', value: 0, icon: 'end', no: true, note: 'The roll ends here; the feet left go with it.' }] } };
+          { label: 'END ROLL', value: 0, icon: 'end', no: true, note: mv.left >= 30 ? 'Nothing rolled: the bonus action is kept.' : 'The roll ends here; the feet left go with it.' }] } };
         if (!ask) break;
         if (ask === 'move') {
           to = yield sqPrompt();
@@ -1868,6 +1868,10 @@
         yield* sphereLeg(B, u, z, mv, to);
       }
       if (!mv.rammed && mv.left < 30) B.card(['{y}' + u.name + '{/} rolls the flaming sphere ' + (30 - mv.left) + ' ft.'], 200);
+      // NOTHING ROLLED, THE BONUS KEPT (RULED 2026-12-02 evening, Griz: "gennet and flaming sphere leans stand", on the fixes seat's lean: "backing out before a foot is rolled
+      // costs nothing, as the empty quiver's shot does"): his 11-29 22:36 R3 right-click on the sphere's ring ended a roll of 0 ft and the bonus went with it. Ended with not a
+      // foot rolled and no ram, the roll's bonus action comes back (js/magic.js paid it as the roll was taken); a roll of any length keeps it spent
+      else if (t === u && !mv.rammed && mv.left >= 30 && u.turn && !(u.dead || u.hp <= 0)) { u.turn.bonus = 1; B.card(['{g}' + u.name + ' lets the sphere be: nothing rolled, the bonus action kept.{/}'], 200); }
     },
     ai: function (B, u, e, slot, fs) {
       var z = zoneOf(B, u, 'flamingsphere'), d = avg(z ? z.dice : dice(e.sp, u, slot)), best = null, zz = z || { save: 'dex' };
