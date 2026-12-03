@@ -77,6 +77,7 @@ window.D16.MAPS.gulch = {
 // stone round it and the worked stair coming down into it. What lives in the pool will not leave the water, but its
 // tentacles reach ten feet past the edge: the rim is all in its reach, the stair's lower steps are not.
 window.D16.MAPS.pool = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Deepest Pool',
   sub: 'the Warrens, under the fall',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -106,6 +107,7 @@ window.D16.MAPS.pool = {
 // broken at the neck (rubble); beyond, hide tents (goblincamp_p1 since 10-14, js/circles.js: two lean-tos on two squares each, two small tents; they block and give cover), the goblins' fire and their bones,
 // a shelf of rock at the back where the chief keeps his bedding.
 window.D16.MAPS.camp = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Cut Seal',
   sub: 'the king\'s road, leg one: the camp',
   dark: true, lights: [[9, 6, 20, 'fire']], // torchdark (09-28): dark ground; the goblins' fire
@@ -136,6 +138,7 @@ window.D16.MAPS.camp = {
 // across the neck a wall of crates and packs (the P squares: they block and give cover). Halldor's unit is behind it
 // in the 8-bit game; on the ladder there are only the four, and what comes out of the walls.
 window.D16.MAPS.cut = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The North Cut',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'off the king\'s road',
@@ -165,6 +168,7 @@ window.D16.MAPS.cut = {
 // The nest (the 8-bit game's S.brood): a chamber hung with cocoons (c, on the walls), silk strung across it, and in
 // the middle something the size of a cart.
 window.D16.MAPS.nest = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Nest',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the gallery\'s end, below the halls',
@@ -196,6 +200,7 @@ window.D16.MAPS.nest = {
 // Leg four of the king's road: the troll hole (the 8-bit game's S.trolls, `highway`): a cavern off the south side of the
 // road, the made road's stone at its mouth, bones underfoot (rubble), and a smell like a butcher's yard in summer.
 window.D16.MAPS.trollcave = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Troll Hole',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg four',
@@ -225,6 +230,7 @@ window.D16.MAPS.trollcave = {
 // Third Lamp (the 8-bit game's S.raid, `highway`): the lamp-station on the king's road -- the made road down the middle,
 // the garrison's crates pulled into barricades (the P squares), the lamp's platform at the back (the ledge), a slab up to it.
 window.D16.MAPS.lamp = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'Third Lamp',
   sub: 'the king\'s road: the station, taken',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -283,6 +289,7 @@ window.D16.MAPS.threshold = {
 // The drow's fallback line (the 8-bit game's S.fallback, leg four): a line of crates across the road with gaps in it,
 // and pale heads behind it. They have had a day to get ready.
 window.D16.MAPS.barricade = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Fallback Line',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg four',
@@ -312,6 +319,7 @@ window.D16.MAPS.barricade = {
 // The stone giant's camp (the 8-bit game's S.giant, leg three): a cut off the south side of the road, duergar grey and
 // quiet at their fire, and behind them, sitting against the wall as if it were part of it, a giant made of the same stone.
 window.D16.MAPS.giantcamp = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Giant\'s Camp',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg three',
@@ -342,6 +350,7 @@ window.D16.MAPS.giantcamp = {
 // The dens under the roost (the 8-bit game's S.rescue, `guano`, the galleries): a side gallery where a drive went wrong.
 // Overhead, the roost -- millions of sleeping wings -- and its one law: no fire, no thunder (the fight's `roost`).
 window.D16.MAPS.roost = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Dens',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the galleries, under the roost',
@@ -372,6 +381,7 @@ window.D16.MAPS.roost = {
 // The drainage cut under the station (the 8-bit game's S.drainCut): Thyra's people keep a weighted grate over it and do
 // not go down. Something black lies across the floor down there, glossy and still. Two somethings.
 window.D16.MAPS.drain = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Drain Cut',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'under the station',
@@ -401,6 +411,7 @@ window.D16.MAPS.drain = {
 // The rest (the 8-bit game's sect blades, "wherever you rest"): the four camped on the road where it runs through a
 // wide cave, the stalagmites round it, and the dark at the edges. The party starts where it lay down.
 window.D16.MAPS.restcamp = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Rest',
   sub: 'the king\'s road, past Torvald',
   dark: true, lights: [[10, 6, 20, 'fire']], // torchdark (09-28): dark ground; the party's own fire, where it lay down
@@ -775,6 +786,7 @@ window.D16.MAPS.burial = {
 // The siphon stair (the 8-bit game's S.holdStair, warrens_d): the four hold the landing at the top of a flight (the
 // ledge; the slabs are the steps) over the siphon's pool, and the night crews come up at them.
 window.D16.MAPS.siphon = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Siphon Stair',
   sub: 'the Warrens, holding the stair',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -838,6 +850,7 @@ window.D16.MAPS.testground = {
 // The open cavern south of the road (the 8-bit game's S.grickDen, leg one): stalagmites everywhere, and the dark in it
 // is where things come from. The gricks start hidden among the stone.
 window.D16.MAPS.grickden = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Grick Den',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'south of the king\'s road',
@@ -866,6 +879,7 @@ window.D16.MAPS.grickden = {
 
 // The breach on leg two (the 8-bit game's S.bulette): the made road torn up from below, its slabs thrown about.
 window.D16.MAPS.breach = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Breach',
   sub: 'the king\'s road, leg two',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -894,6 +908,7 @@ window.D16.MAPS.breach = {
 
 // The deep galleries (the 8-bit game's `deep`, galleries g4, the tail bounty): dark pools, and something up in the dark.
 window.D16.MAPS.deep = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Deep Gallery',
   sky: 25, // the deep gallery's ceiling, 25 ft over its floor: the cloaker's air, above the roost's 20 (2026-12-02, the mouse-and-maps seat; the fliers' ceilings, Griz 10-08: "1 yes" -- the height the seat's call: no page names it)
   sub: 'the galleries, below the roost',
@@ -963,6 +978,7 @@ window.D16.MAPS.yard = {
 // The causeway over the black water (the 8-bit game's S.naga, leg four): the made road crosses on dressed blocks, the
 // water both sides. Halfway over, the water stands up -- and what stands up keeps to it (the naga is bound to '~').
 window.D16.MAPS.causeway = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Causeway',
   sub: 'the king\'s road, leg four: the black water',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -990,6 +1006,7 @@ window.D16.MAPS.causeway = {
 
 // The made road's cut (the 8-bit game's S.elemental, leg four): the road runs into a cut, and the cut's walls move.
 window.D16.MAPS.cutwalls = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Cut',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg four: the made road',
@@ -1018,6 +1035,7 @@ window.D16.MAPS.cutwalls = {
 
 // Leg two's fork (the 8-bit game's S.roper): a cavern of stalagmites, and one of them is not.
 window.D16.MAPS.roperfork = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Fork',
   sky: 20, // the fork's ceiling, 20 ft over its floor: where the darkmantles hang (2026-12-02, the mouse-and-maps seat; Griz 10-08: "1 yes" -- the height the seat's call: no page names it)
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
@@ -1048,6 +1066,7 @@ window.D16.MAPS.roperfork = {
 // The Warrens' settling pools (the 8-bit game's `wet`, warrens_d): dressed walkways between two pools; the second pool
 // heaves, and the wet stone moves.
 window.D16.MAPS.settling = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Settling Pools',
   sub: 'the Warrens, the lower works',
   dark: true, // torchdark (09-28): dark ground (the 8-bit map's `dark`), no light of its own
@@ -1278,6 +1297,7 @@ window.D16.MAPS.hexfloor = {
 // The seam on leg three (the 8-bit game's S.xorn, `highway`): the made road under a wall with a mineral seam in it;
 // the wall ahead bulges, cracks, and two things the size of barrels push out of the rock, chewing (the rubble they spat).
 window.D16.MAPS.seamwall = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Seam',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the king\'s road, leg three',

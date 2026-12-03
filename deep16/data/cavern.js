@@ -6,6 +6,7 @@
 'use strict';
 (window.D16 = window.D16 || {}).MAPS = (window.D16.MAPS || {});
 window.D16.MAPS.cavern = {
+  caveArt: true, // (2026-12-03, the maps seat: the caves' art on the floor and the walls -- js/caveart.js)
   name: 'The Cocoon Gallery',
   sub: 'off the road, below Third Lamp',
   step: 10, // px per step of elevation (a step is ~2.5 ft; the ledge is two). 20 until 09-28: taller than a row's 16 px on screen, a raised square drew over the lower one behind it (Vivian and a thug on the siphon stair read as one square)

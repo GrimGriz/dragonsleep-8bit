@@ -303,6 +303,7 @@
       if (pb) { doorOpen = []; return; } // (a page's pixels, written straight: no square's own canvas, no raised square's tile -- a paged floor's heights fall away from the eye, so nothing behind them is lower)
       var tc = document.createElement('canvas'); tc.width = W; tc.height = H;
       tc.getContext('2d').putImageData(sqImg, 0, 0);
+      if (s.gz && faceH && m.def.ledgeArt) m.def.ledgeArt(tc.getContext('2d'), m, s, { ox: HW, oy: HH, faceH: faceH }); // (a raised square's faces laid with drawn modules over the code's: js/caveart.js, 12-03)
       dst.drawImage(tc, sqc.x0 - dx0, sqc.y0 - dy0);
       if (s.gz) s.tile = { canvas: tc, ax: HW, ay: HH };
       if (doorOpen.length) { // the same square with its door standing open: the doorway dark within (iso.draw shows it while the map's doorsOpen is set -- battle.js)

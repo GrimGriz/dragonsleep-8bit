@@ -38904,6 +38904,79 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // (or a corner) where a floor lies north, an east or west where one lies east or west, an inner corner only where the floor's corner alone cuts in, and nothing where no
   // floor touches it -- and the squares read off the stalls in the pane; the rock south of Barley's square (19,15) drawn as a north rim a step of TV.ROCKDARK down as the
   // plain top is; a rock a square wide between two floors drawn a half from each side's rim; the cliff face under a rock the same with the rims on or off; &rims=off the plain top
+  // THE CAVES' ART ON THE FIGHT MAPS (mode=caves1203; the maps seat of 12-03, piece 2 of Griz's "Opus maps seat, your 5"): js/caveart.js lays cavefloor_p1 and cavewall_p1 on
+  // the 21 natural cave maps -- the floor through groundArt, the far walls, the near stubs and the ledges' faces over the code's. The checks: the four worked-stone floors left
+  // out; on every map every floored square's tile, every rock square's and raised square's modules named on the sheet; the rules unchanged square for square (the same
+  // map loaded with the art off); the floor's pixels the tile's where it is laid; a far wall's picture not the code's.
+  if (get('mode', '') === 'caves1203') {
+    var repC = { checks: [], errors: [] }, SRC = D.spr, CAc = D.caveart, isoC = D.iso;
+    var okC = function (c, s) { repC.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endC = function () { if (errs.length) repC.errors = repC.errors.concat(errs); var fC = repC.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repC.ok = !fC && !repC.errors.length; repC.summary = (repC.checks.length - fC) + '/' + repC.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repC); document.body.appendChild(pz); };
+    var failC = function (e) { repC.errors.push(String(e && e.stack || e).slice(0, 900)); endC(); };
+    try {
+      okC(!!CAc, 'js/caveart.js loaded (D.caveart)');
+      if (!CAc) { endC(); return; }
+      var KEYS = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt; }).sort();
+      var WANT = ['barricade', 'breach', 'camp', 'causeway', 'cavern', 'cut', 'cutwalls', 'deep', 'drain', 'giantcamp', 'grickden', 'lamp', 'nest', 'pool', 'restcamp', 'roost', 'roperfork', 'seamwall', 'settling', 'siphon', 'trollcave'];
+      okC(KEYS.join(',') === WANT.join(','), 'the 21 natural cave maps carry caveArt (' + KEYS.length + ': ' + KEYS.join(' ') + ')');
+      okC(['floodstair', 'threshold', 'burial', 'cistern'].every(function (k) { return D.MAPS[k] && !D.MAPS[k].caveArt; }), 'the four worked-stone floors left out, held for his word: floodstair, threshold, burial, cistern');
+      SRC.offline = false;
+      Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRC.ensure(CAc.SHEETS).then(function () {
+        try {
+          okC(CAc.ready(), 'the two sheets landed: cavefloor_p1, cavewall_p1');
+          var copy = function (def) { return JSON.parse(JSON.stringify(def)); };
+          var rule = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || ''].join(':'); }).join('|'); };
+          var tally = { floor: 0, faces: 0, outer: 0, inner: 0, stubs: 0, liftedStubs: 0, ledges: 0 }, bad = [], ruleBad = [], pxBad = [], drawn = { wall: 0, stub: 0, ledge: 0 }, codeKept = { wall: 0, stub: 0, ledge: 0 };
+          KEYS.forEach(function (k) {
+            CAc.on = false; var r0 = rule(isoC.load(copy(D.MAPS[k])));
+            CAc.on = true; var def = copy(D.MAPS[k]), m = isoC.load(def);
+            if (rule(m) !== r0) ruleBad.push(k);
+            m.sq.forEach(function (s) {
+              var g = CAc.groundAt(def, s.x, s.y);
+              if (g) { tally.floor++; if (!CAc.has('cavefloor_p1', g)) bad.push(k + ' ' + s.x + ',' + s.y + ' floor ' + g); }
+              if (s.open && s.gz) CAc.ledges(m, s).forEach(function (p) { tally.ledges++; if (!CAc.has('cavewall_p1', p[0])) bad.push(k + ' ' + s.x + ',' + s.y + ' ledge ' + p[0]); });
+            });
+            // the floor's pixels: an inner raw-floor square (no edge fade) laid with its tile's pixels at its middle row
+            var sq = m.sq.filter(function (s) { return s.ch === '.' && !s.gz && s.x > 1 && s.y > 1 && s.x < m.w - 2 && s.y < m.h - 2; })[0];
+            if (sq) {
+              var t = CAc.tile(CAc.groundAt(def, sq.x, sq.y)), c = isoC.center(sq.x, sq.y, 0), bx = Math.round(c.x - m.bake.x), by = Math.round(c.y - m.bake.y);
+              var row = m.bake.canvas.getContext('2d').getImageData(bx - 20, by, 40, 1).data, same = 0;
+              for (var i = 0; i < 40; i++) { var o = ((16) * 64 + (i + 12)) * 4; if (row[i * 4] === t.data[o] && row[i * 4 + 1] === t.data[o + 1] && row[i * 4 + 2] === t.data[o + 2]) same++; }
+              if (same < 36) pxBad.push(k + ' ' + sq.x + ',' + sq.y + ' ' + same + '/40');
+            } else pxBad.push(k + ': no inner raw floor square');
+            // each rock square's modules: its picture made the way iso.draw makes it (rockCanvas, through a draw of that one prop over a 1-px floor), the modules it laid caught
+            m.rockImgs = {}; var bake0 = m.bake, tiny = document.createElement('canvas'); tiny.width = tiny.height = 1; m.bake = { canvas: tiny, x: bake0.x, y: bake0.y };
+            var keepP = m.props, d0 = m.def.rockArt, ps = null, cvs = document.createElement('canvas'); cvs.width = 64; cvs.height = 64; isoC.map = m; isoC.inWorld = false;
+            m.def.rockArt = function (cx, mm, ss, o) { ps = CAc.pieces(mm, ss, o); d0(cx, mm, ss, o); };
+            keepP.filter(function (p) { return p.kind === 'rock'; }).forEach(function (prop) {
+              var s = prop.sq; ps = null; m.props = [prop]; m.sorted = null;
+              var c0 = isoC.center(s.x, s.y, 0); isoC.cam.x = c0.x; isoC.cam.y = c0.y; isoC.draw(cvs.getContext('2d'), [], null);
+              (ps || []).forEach(function (p) {
+                if (!CAc.has('cavewall_p1', p[0])) bad.push(k + ' ' + s.x + ',' + s.y + ' ' + p[0]);
+                if (/_outer_corner/.test(p[0]) && /^wall/.test(p[0])) tally.outer++; else if (/_inner_corner/.test(p[0]) && /^wall/.test(p[0])) tally.inner++; else if (/^wall/.test(p[0])) tally.faces++;
+                else if (/^stub/.test(p[0])) { if (p[3]) tally.liftedStubs++; else tally.stubs++; }
+              });
+              var pic = m.rockImgs[s.x + ',' + s.y];
+              if (pic && ps && ps.length) { if (s.rock === 'far') drawn.wall++; else drawn.stub++; } else if (s.rock === 'far') codeKept.wall++; else codeKept.stub++;
+            });
+            m.props = keepP; m.sorted = null; m.def.rockArt = d0; m.bake = bake0;
+          });
+          okC(!ruleBad.length, 'the rules unchanged square for square on every map, the art on against the art off (glyph, open, walk, difficult, deep, height, rock, stands)' + (ruleBad.length ? ' -- changed: ' + ruleBad.join(' ') : ''));
+          okC(!bad.length && tally.floor > 2000 && tally.faces > 200 && tally.outer > 0 && tally.inner > 0 && tally.stubs > 100 && tally.ledges > 0, 'every module named is on its sheet: ' + JSON.stringify(tally) + (bad.length ? ' -- missing: ' + bad.slice(0, 6).join('; ') : ''));
+          okC(!pxBad.length, 'the floor laid: an inner raw-floor square on each map carries its tile\'s pixels (36 of 40 at its middle row at least)' + (pxBad.length ? ' -- ' + pxBad.slice(0, 6).join('; ') : ''));
+          okC(drawn.wall > 300 && drawn.stub > 100, 'the rock\'s pictures made with the modules: far walls ' + drawn.wall + ', stubs ' + drawn.stub + ' (the code\'s kept where no module fits: walls ' + codeKept.wall + ', stubs ' + codeKept.stub + ')');
+          // a far wall's picture is not the code's: the same square drawn with the art off and on
+          var mC = isoC.load(copy(D.MAPS.cavern)), fw = mC.sq.filter(function (s) { return s.rock === 'far' && s.ch === '#' && CAc.pieces(mC, s, { far: true, fL: mC.isOpen(s.x, s.y + 1) ? mC.gz(s.x, s.y + 1) : null, fR: mC.isOpen(s.x + 1, s.y) ? mC.gz(s.x + 1, s.y) : null, top: 84 }).length; })[0];
+          var pic = function (on) { CAc.on = on; var m2 = isoC.load(copy(D.MAPS.cavern)); m2.rockImgs = {}; isoC.map = m2; var one = m2.props.filter(function (p) { return p.kind === 'rock' && p.sq.x === fw.x && p.sq.y === fw.y; }); var keep = m2.props; m2.props = one; m2.sorted = null; var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; var c0 = isoC.center(fw.x, fw.y, 0); isoC.cam.x = c0.x; isoC.cam.y = c0.y; isoC.draw(cv.getContext('2d'), [], null); m2.props = keep; var im = m2.rockImgs[fw.x + ',' + fw.y]; return im ? im.canvas.getContext('2d').getImageData(0, 0, im.canvas.width, im.canvas.height).data : null; };
+          var pOff = pic(false), pOn = pic(true), diff = 0; if (pOff && pOn && pOff.length === pOn.length) for (var j = 0; j < pOn.length; j += 4) if (pOn[j] !== pOff[j] || pOn[j + 1] !== pOff[j + 1] || pOn[j + 2] !== pOff[j + 2]) diff++;
+          okC(!!fw && diff > 1500, 'the cavern\'s far wall at ' + (fw ? fw.x + ',' + fw.y : '?') + ' drawn from the art, not the code\'s face: ' + diff + ' px differ');
+        } catch (eC) { repC.errors.push(String(eC && eC.stack || eC).slice(0, 900)); }
+        endC();
+      }, failC);
+    } catch (e0C) { failC(e0C); }
+    return;
+  }
   if (get('mode', '') === 'rims1124') {
     var repR = { checks: [], errors: [] }, SR = D.spr, TVR = D.topview, RR = D.roam, memR = {}, stGR = D.store.get, stSR = D.store.set, muR = D.music;
     var okR = function (c, s) { repR.checks.push((c ? 'ok   ' : 'FAIL ') + s); };

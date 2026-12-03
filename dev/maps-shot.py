@@ -25,6 +25,8 @@ for m in re.finditer(r'<script(?: src="([^"]+)")?>(.*?)</script>', html, re.S):
 test = """<script>
 window.onerror = function (m, s, l) { var p = document.createElement('pre'); p.textContent = 'LOADERR ' + m + ' @ ' + s + ':' + l; document.body.appendChild(p); };
 var D = window.D16; D.initCanvas(); if (D.audio) D.audio.musicVol = 0;
+(function () { var h = /[?&]hscale=([0-9.]+)/.exec(%r); D.hscale = h && +h[1] > 0 ? +h[1] : 2; if (D.hscale !== 1 && D.iso.setWall) D.iso.setWall(Math.round(D.iso.WALL * D.hscale)); })(); // (the heights as the game draws them: js/main.js, 2 unless &hscale=)
+if (D.caveart && /[?&]props=code\\b/.test(%r)) D.caveart.on = false; // (&props=code: the code's look, for a before)
 var Q = %r, AT = %r, ZS = %r, NF = %d;
 D.loadImages(D.spr.images(), function () {
   var fm = /[?&]fight=([a-z0-9]+)/.exec(Q), lq = /[?&]lvl=(\\d+)/.exec(Q), sq = /[?&]seed=(\\d+)/.exec(Q);
@@ -33,6 +35,7 @@ D.loadImages(D.spr.images(), function () {
   D.push(B);
   setTimeout(function () {
     for (var i = 0; i < NF; i++) { D.update(); if (B.req && B.req.entry) B.answer(true); } // (past the fight's card: the floor bare)
+    if (/[?&]lit\\b/.test(Q)) { B.dark = false; if (B.fight) B.fight.dark = false; B.lightMap = null; } // (&lit: a dark map lit, so the look can be judged)
     if (ZS !== '' && D.ui && D.ui.zooms) { var Lz = D.ui.zooms(); D.iso.zoom = Lz[Math.min(+ZS, Lz.length - 1)]; }
     var look = function () { if (AT) { var c = AT.split(',').map(Number); D.iso.lookAt(c[0], c[1], 0); } };
     look(); D.draw();
@@ -41,7 +44,7 @@ D.loadImages(D.spr.images(), function () {
       var m = D.iso.map, p2 = document.createElement('pre'); p2.textContent = 'DONE ' + (D.lastError || '') + ' map=' + (m && m.def && m.def.name) + ' ' + (m ? m.w + 'x' + m.h : '') + ' props=' + (m ? m.props.length : 0); document.body.appendChild(p2); }, 800);
   }, 3000);
 });
-</script>""" % (q, at, zs, frames)
+</script>""" % (q, q, q, at, zs, frames)
 page = os.path.join(ROOT, 'deep16', '_maps-shot-%d.html' % os.getpid())
 open(page, 'w', encoding='utf-8').write('<!doctype html><html><head><meta charset="utf-8"></head><body>\n<canvas id="screen" width="480" height="270" tabindex="0"></canvas>\n' + '\n'.join(tags) + '\n' + test + '\n</body></html>')
 prof = os.path.join(tempfile.gettempdir(), 'deep16-mapshot-%d' % os.getpid())

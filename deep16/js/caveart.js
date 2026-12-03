@@ -1,0 +1,146 @@
+/* DEEP16 -- THE CAVES' ART ON THE FIGHT MAPS (2026-12-03, the maps seat maps-1203, on Griz's "Opus maps seat, your 5" -- piece 2; the map review of 12-02,
+   the-lab/pocket-dm-map-review-2026-12-02.md, ask 5: "cave floor and wall pieces on the diamonds"; his 12-02, lifting the 10-29 rule against art on the diamonds: "I suspect
+   the reasoning was that weeks usage budget, let's overrule that"). The art desk's CAVES-CUTTER-HANDOFFb, cut by tools/caves-sheet.py: cavefloor_p1 (64 floor diamonds on the
+   highway's phase) and cavewall_p1 (the 84 px walls, the 9 px near stubs, the ledges). THE LOOK ONLY: no square of a map changes -- its rows, heights and rules are as built.
+   A map in data/maps.js (or data/cavern.js) that carries `caveArt: true` -- or `caveArt: { floor: 'slate' | 'sandy' }` -- is dressed as it loads:
+     THE FLOOR -- painted into the baked floor through js/iso.js's `groundArt` (on raised squares too, `groundArtZ`): raw floor ('.') and what stands on it (P c k f w y), and the
+       ledges' and slabs' tops (L /), take the map's floor family -- CAVE-FLOOR, the approved limestone, unless the map says, or its `stone` is slate -- four variants by square;
+       rubble ('r') ROUGH-GROUND (the rubble's scatter still lies over it: js/circles.js). Dressed stone ('=' 'd') and water ('~' 'D') stay the code's.
+     THE WALLS -- a rock square's faces laid with the wall modules over the code's own (js/iso.js `rockArt`), where the face's foot is the floor at ground level: a far wall's
+       face toward +gy (along x) the module's WALL-84-X, toward +gx (along y) WALL-84-Y, each on the open square it faces (the art's anchor is that square's top vertex, the
+       cell map's `ground_anchor`); a far rock showing both faces the OUTER corner on its own square (the FRONT profile, apex nearest the eye); a face whose open square has
+       rock with a face toward it on its other back side too the INNER corner (BACK), its two halves drawn one into each rock's canvas. The engine's far wall is 84 px x
+       D.hscale (168 at the default 2): the module stands its 84 px from the foot and the code's face goes on above it into the dark. A near wall cut to its 9 px stub (every
+       open floor round it at ground level) is the STUB-09 square whole: a straight run along x or y by the floor behind it, an outer corner where floor lies behind on both
+       back sides, an inner corner where only the diagonal is open. Built walls ('b') and roofs stay the code's. Not laid: the ledge faces (LEDGE-20, -40) -- the raised squares'
+       faces are baked with the floor, and the brief named floors, walls and stubs.
+   Until the sheets have come (they load as the floor is first laid) the code draws as before, and the floor is painted again when they land. `&props=code` keeps the code's. */
+'use strict';
+(function () {
+  var D = window.D16, iso = D && D.iso; if (!iso) return;
+  var CA = D.caveart = {}, FLOOR = 'cavefloor_p1', WALL = 'cavewall_p1', HW = 32, HH = 16, STUB = 9;
+  CA.SHEETS = [FLOOR, WALL];
+  CA.on = !/[?&]props=code\b/.test(typeof location !== 'undefined' ? location.search || '' : '');
+  function sheet(k) { var sh = D.SHEETS && D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; }
+  function box(k, name) { var sh = D.SHEETS && D.SHEETS[k], t = sh && sh.tiles[name]; return t ? t.split(',').map(Number) : null; }
+  CA.has = function (k, name) { return !!box(k, name); };
+  CA.ready = function () { return CA.on && CA.SHEETS.every(function (k) { return !!sheet(k); }); };
+  var GT = {};
+  CA.tile = function (name) { // a floor diamond's pixels, { data, w, h }, or null while its sheet has not come
+    if (GT[name] !== undefined) return GT[name];
+    var S = sheet(FLOOR), q = box(FLOOR, name); if (!S || !q) return null;
+    var cv = document.createElement('canvas'); cv.width = q[2]; cv.height = q[3]; var cx = cv.getContext('2d'); cx.drawImage(S.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
+    try { return (GT[name] = { data: cx.getImageData(0, 0, q[2], q[3]).data, w: q[2], h: q[3] }); } catch (e) { return (GT[name] = null); } // (a page that may not read its pixels: the code's floor)
+  };
+  var pick = function (x, y, salt, n) { return 1 + (D.hash(salt + ':' + x + ',' + y) % n); };
+  CA.FLOORS = { cave: 'cave_floor', slate: 'slate_floor', sandy: 'sandy_floor' };
+  CA.FLOORED = '.PcLkfwy/';
+  CA.family = function (def) { var o = def.caveArt, f = (o && o.floor) || (def.stone === 'slate' ? 'slate' : 'cave'); return CA.FLOORS[f] || CA.FLOORS.cave; };
+  // the floor tile a square takes, by its glyph (null: the code's)
+  CA.groundAt = function (def, x, y) {
+    var c = (def.rows[y] || '').charAt(x);
+    if (c === 'r') return 'rough_ground_' + pick(x, y, 'r', 4);
+    if (c && CA.FLOORED.indexOf(c) >= 0) return CA.family(def) + '_' + pick(x, y, 'f', 4);
+    return null;
+  };
+  var rockAt = function (m, x, y) { var s = m.at(x, y); return !!(s && !s.open && s.ch === '#'); };
+  // a far wall's face: 'L' (toward +gy, along x) or 'R' (toward +gx, along y); the inner corner where the open square it faces has a far wall on its other back side too
+  CA.face = function (m, s, side) {
+    var fx = side === 'L' ? s.x : s.x + 1, fy = side === 'L' ? s.y + 1 : s.y, o = side === 'L' ? m.at(fx - 1, fy) : m.at(fx, fy - 1);
+    if (o && o.rock === 'far' && o.ch === '#' && m.gz(fx, fy) === 0) return 'wall_84_' + (pick(fx, fy, 'i', 2) === 1 ? 'x' : 'y') + '_inner_corner'; // (the same piece in both rocks' canvases: picked by the open square)
+    var ax = side === 'L' ? 'x' : 'y'; return 'wall_84_' + ax + '_plain_' + pick(s.x, s.y, 'w' + ax, 3);
+  };
+  CA.outer = function (s) { return 'wall_84_' + (pick(s.x, s.y, 'o', 2) === 1 ? 'x' : 'y') + '_outer_corner'; };
+  // a near stub by the floor behind it: across its upper-right edge (x, y-1) a run along x, its upper-left (x-1, y) along y; both an outer corner, only the diagonal an inner
+  CA.stub = function (m, s) {
+    var bx = m.isOpen(s.x, s.y - 1), by = m.isOpen(s.x - 1, s.y), ax = pick(s.x, s.y, 'sc', 2) === 1 ? 'x' : 'y';
+    if (bx && !by) return 'stub_09_x_plain_' + pick(s.x, s.y, 's', 3);
+    if (by && !bx) return 'stub_09_y_plain_' + pick(s.x, s.y, 's', 3);
+    return 'stub_09_' + ax + (bx && by ? '_outer_corner' : '_inner_corner');
+  };
+  // the modules a rock square takes, each [name, the anchor square's top vertex off the rock's ground centre in px: dx, dy, the face's foot px up] -- the canvas's ox, oy are
+  // that centre. A far face stands on whatever its foot is (the floor in front at its height, a ledge, a stub's cut top: js/iso.js rockCanvas's fR, fL)
+  CA.pieces = function (m, s, o) {
+    if (s.ch !== '#') return [];
+    if (o.far) {
+      var L = o.fL != null, R = o.fR != null;
+      if (L && R && o.fL === o.fR) return [[CA.outer(s), 0, -HH, o.fL]];
+      var out = []; if (L) out.push([L && R ? 'wall_84_x_plain_' + pick(s.x, s.y, 'wx', 3) : CA.face(m, s, 'L'), -HW, 0, o.fL]); if (R) out.push([L && R ? 'wall_84_y_plain_' + pick(s.x, s.y, 'wy', 3) : CA.face(m, s, 'R'), HW, 0, o.fR]); return out;
+    }
+    if (m.def.nearFoot) return [];
+    if (o.top === STUB) return [[CA.stub(m, s), 0, -HH, 0]];
+    var h = o.top - STUB; // (a stub beside a ledge is cut a stub's height over the ledge: its face from the ground is the ledge's outer corner, the stub lifted onto it)
+    return h === 20 || h === 40 ? [['ledge_' + h + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH, 0], [CA.stub(m, s), 0, -HH, h]] : [];
+  };
+  // A RAISED SQUARE'S FACES (the ledges 'L' and slabs '/', and a map's heights): where a face drops 20 or 40 px -- one or two 2.5 ft steps at the game's D.hscale 2, the art
+  // desk's LEDGE-20 and LEDGE-40 -- the module stands on the lower square in front (anchor: its top vertex at its own floor), as a wall's does; both faces the same drop,
+  // the outer corner on the square's own; the lower square with a raised square of the same height on its other back side, the inner corner. Any other drop keeps the
+  // code's face. The ramps (LEDGE-*-RAMP) are not laid: a slab's rules are a raised square's and its top is the floor's art.
+  CA.ledges = function (m, s) {
+    var dropTo = function (x, y) { var n = m.at(x, y); return s.gz - (n && n.open ? n.gz : 0); };
+    var dL = dropTo(s.x, s.y + 1), dR = dropTo(s.x + 1, s.y), ok = function (d) { return d === 20 || d === 40; }, out = [];
+    var inner = function (ox, oy) { var o2 = m.at(ox, oy); return !!(o2 && o2.open && o2.gz === s.gz); }; // (the lower square's other back side raised as high: its face drops as far)
+    if (ok(dL) && dL === dR) return [['ledge_' + dL + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH + dL]];
+    if (ok(dL)) out.push([inner(s.x - 1, s.y + 1) ? 'ledge_' + dL + '_' + (pick(s.x, s.y + 1, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + dL + '_x_plain_' + pick(s.x, s.y, 'lx', 3), -HW, dL]);
+    if (ok(dR)) out.push([inner(s.x + 1, s.y - 1) ? 'ledge_' + dR + '_' + (pick(s.x + 1, s.y, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + dR + '_y_plain_' + pick(s.x, s.y, 'ly', 3), HW, dR]);
+    return out;
+  };
+  // A FAR FACE AS TALL AS THE ENGINE'S: the module is 84 px (the engine's WALL at &hscale=1); the far wall is WALL x D.hscale (168 at the default 2: js/main.js). So the face
+  // is the module from its foot, and the module again over it as often as the face is tall, each darkened up the face as the code's face goes into the dark (js/iso.js
+  // rockCanvas: v - pow(up, 1.6) x 0.62 of the ramp; here black over the module, the same curve, 0.95 at most) -- the code's brown face no longer shows over the grey stone
+  CA.RISE = 84;
+  CA.fade = function (up) { return Math.min(0.95, Math.pow(Math.max(0, up), 1.6) * 0.62 / 0.46); };
+  var FD = {};
+  CA.dark = function (name, a0, a1) { // the module with black over it from a0 at its face's foot to a1 a module's rise above (null: the module as drawn)
+    if (!(a1 > 0.01)) return null;
+    var key = name + '|' + a0.toFixed(2) + '|' + a1.toFixed(2); if (FD[key]) return FD[key];
+    var S = sheet(WALL), q = box(WALL, name); if (!S || !q) return null;
+    var cv = document.createElement('canvas'); cv.width = q[2]; cv.height = q[3]; var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = false;
+    cx.drawImage(S.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
+    cx.globalCompositeOperation = 'source-atop';
+    var foot = q[5] + HH; // (the face's foot: its baseline's middle, a half square under the anchor)
+    for (var y = 0; y < q[3]; y++) { var t = Math.max(0, Math.min(1, (foot - y) / CA.RISE)), a = a0 + (a1 - a0) * t; if (a > 0.005) { cx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; cx.fillRect(0, y, q[2], 1); } }
+    return (FD[key] = cv);
+  };
+  var load0 = iso.load;
+  iso.load = function (def) {
+    var on = !!(def && CA.on && def.caveArt);
+    if (on) {
+      def.groundArtZ = true;
+      def.groundArt = function (x, y, m) {
+        if (!CA.ready()) { CA.fetch(m); return null; } // (its sheets not come yet: the code's floor this time, baked again when they come)
+        var nm = CA.groundAt(def, x, y); return nm ? CA.tile(nm) : null;
+      };
+      def.ledgeArt = function (cx, m, s, o) { // (a raised square's faces: js/iso.js bake)
+        if (!CA.ready()) { CA.fetch(m); return; }
+        var S = sheet(WALL);
+        CA.ledges(m, s).forEach(function (p) {
+          var q = box(WALL, p[0]); if (q) cx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(o.ox + p[1] - q[4]), Math.round(o.oy + p[2] - q[5]), q[2], q[3]);
+        });
+      };
+      def.rockArt = function (cx, m, s, o) {
+        if (!CA.ready()) { CA.fetch(m); return; }
+        var S = sheet(WALL);
+        CA.pieces(m, s, o).forEach(function (p) {
+          var q = box(WALL, p[0]); if (!q) return;
+          var x0 = Math.round(o.ox + p[1] - q[4]), y0 = Math.round(o.oy + p[2] - q[5] - p[3]);
+          if (!o.far) { cx.drawImage(S.im, q[0], q[1], q[2], q[3], x0, y0, q[2], q[3]); return; }
+          var span = Math.max(CA.RISE, o.top - p[3]), n = Math.ceil(span / CA.RISE - 0.01);
+          for (var k = n - 1; k >= 0; k--) { // (the highest first: each lower module's ragged top over the one above it)
+            var dk = n > 1 ? CA.dark(p[0], CA.fade(k * CA.RISE / span), CA.fade((k + 1) * CA.RISE / span)) : null;
+            if (dk) cx.drawImage(dk, x0, y0 - k * CA.RISE); else cx.drawImage(S.im, q[0], q[1], q[2], q[3], x0, y0 - k * CA.RISE, q[2], q[3]);
+          }
+        });
+      };
+    }
+    return load0.apply(this, arguments);
+  };
+  // the sheets asked for once a floor: when they come, the floor painted again and the rock's pictures made again
+  CA.fetch = function (m) {
+    if (!m || m.caveAsked || !D.spr || !D.spr.load || D.spr.offline) return; m.caveAsked = true;
+    Promise.all(CA.SHEETS.map(function (k) { return D.SHEETS && D.SHEETS[k] ? D.spr.load(D.SHEETS[k].image) : null; })).then(function () {
+      if (iso.map !== m || !CA.ready()) return;
+      m.rockImgs = {}; iso.rebake(m);
+    });
+  };
+})();
