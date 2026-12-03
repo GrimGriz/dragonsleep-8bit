@@ -38933,6 +38933,79 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // cause they have some camouflage ability?", "5 - are you saying we got props from the art department and are keeping the code ones despite doing this map review?"):
   // the dressed maps name the art's limestone, and the grick's and the roper's hides are drawn in it; Web Gulch's rock in the cave art over its own earth; the bog's turf
   // bank in place of its rock, its floor its own; stalactites, trickles, drips and mushrooms on the caves; stumps and bushes outside; which water runs as a stream.
+  // TWO MAP SIGNATURES (mode=signature1203; the maps seat maps-1203e, 12-03 evening, on Griz's "start the seat on the two map signatures" -- the maps lane's list, items 1
+  // and 4): THE KING'S ROAD -- every '=' square on a cave map in the highway's carved road (hwfloor_p1 ROAD-Y), the Causeway's crossing in its causeway blocks (BLOCK-Y), only a
+  // map with the road asking for the highway's sheet; THE POINT -- its ground the open road's grass, reeds at the water's edge, its lantern post the Wet's drawn lamp. The look
+  // only: each map's squares and rules the same with the art on and off.
+  if (get('mode', '') === 'signature1203') {
+    var repS = { checks: [], errors: [] }, SRS = D.spr, CAs = D.caveart, isoS = D.iso, ORs = D.openroad, PLs = D.plants;
+    var okS = function (c, s) { repS.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endS = function () { if (errs.length) repS.errors = repS.errors.concat(errs); var fS = repS.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repS.ok = !fS && !repS.errors.length; repS.summary = (repS.checks.length - fS) + '/' + repS.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repS); document.body.appendChild(pz); };
+    var failS = function (e) { repS.errors.push(String(e && e.stack || e).slice(0, 900)); endS(); };
+    try {
+      okS(!!(CAs && CAs.roadAt && CAs.sheetsFor && ORs && ORs.lampAt && PLs), 'the layers loaded (caveart.js CA.roadAt, openroad.js OR.lampAt, plants.js)');
+      if (!(CAs && CAs.roadAt && ORs && ORs.lampAt)) { endS(); return; }
+      SRS.offline = false;
+      Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRS.ensure(CAs.SHEETS.concat(['hwfloor_p1', 'roadfloor_p1', 'roadside_p1', 'planttree_p1', 'plantlow_p1', 'wetlamp_p1'])).then(function () {
+        try {
+          var cps = function (def) { return JSON.parse(JSON.stringify(def)); };
+          var ruleS = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || '', !!s.pillar].join(':'); }).join('|'); };
+          var px = function (m, s, t) { // the baked floor's middle row on a square against its tile's (the square's own top; 36 of 40 at least)
+            var c = isoS.center(s.x, s.y, s.gz), bx = Math.round(c.x - m.bake.x), by = Math.round(c.y - m.bake.y), row = m.bake.canvas.getContext('2d').getImageData(bx - 20, by, 40, 1).data, same = 0;
+            for (var i = 0; i < 40; i++) { var o = (16 * 64 + (i + 12)) * 4; if (row[i * 4] === t.data[o] && row[i * 4 + 1] === t.data[o + 1] && row[i * 4 + 2] === t.data[o + 2]) same++; }
+            return same;
+          };
+          // 1. THE KING'S ROAD on every cave map that has it
+          var CAVE = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt; }).sort(), ROADED = CAVE.filter(function (k) { return CAs.hasRoad(D.MAPS[k]); });
+          var tR = { road: 0, block: 0 }, badR = [], ruleBad = [], pxBad = [], sheetBad = [];
+          ROADED.forEach(function (k) {
+            CAs.on = false; var r0 = ruleS(isoS.load(cps(D.MAPS[k]))); CAs.on = true;
+            var def = cps(D.MAPS[k]), m = isoS.load(def); if (ruleS(m) !== r0) ruleBad.push(k);
+            if (CAs.sheetsFor(def).indexOf('hwfloor_p1') < 0 || D.circles.propSheets(def).indexOf('hwfloor_p1') < 0) sheetBad.push(k);
+            var inner = null;
+            m.sq.forEach(function (s) {
+              var nm = CAs.roadAt(def, s.x, s.y);
+              if (s.ch !== '=') { if (nm) badR.push(k + ' ' + s.x + ',' + s.y + ' not road: ' + nm); return; }
+              if (!nm || !CAs.has('hwfloor_p1', nm)) { badR.push(k + ' ' + s.x + ',' + s.y + ' ' + nm); return; }
+              tR[/^block_y/.test(nm) ? 'block' : 'road']++;
+              if (!inner && s.x > 1 && s.y > 1 && s.x < m.w - 2 && s.y < m.h - 2) inner = s;
+            });
+            if (inner) { var sm = px(m, inner, CAs.tile(CAs.roadAt(def, inner.x, inner.y), 'hwfloor_p1')); if (sm < 36) pxBad.push(k + ' ' + inner.x + ',' + inner.y + ' ' + sm + '/40'); }
+          });
+          var noRoad = CAVE.filter(function (k) { return !CAs.hasRoad(D.MAPS[k]); }), askBad = noRoad.filter(function (k) { return CAs.sheetsFor(D.MAPS[k]).indexOf('hwfloor_p1') >= 0 || D.circles.propSheets(cps(D.MAPS[k])).indexOf('hwfloor_p1') >= 0; });
+          okS(ROADED.length === 19 && !badR.length, 'the king\'s road on the ' + ROADED.length + ' cave maps that carry it, every \'=\' square a highway tile on hwfloor_p1: ' + JSON.stringify(tR) + (badR.length ? ' -- ' + badR.slice(0, 5).join('; ') : ''));
+          okS(!ruleBad.length, 'the rules unchanged square for square on each, the art on against the art off' + (ruleBad.length ? ' -- changed: ' + ruleBad.join(' ') : ''));
+          okS(!pxBad.length, 'the road laid in the bake: an inner road square on each map carries its tile\'s pixels (36 of 40 at its middle row at least)' + (pxBad.length ? ' -- ' + pxBad.join('; ') : ''));
+          okS(!sheetBad.length && !askBad.length, 'only a map with the road asks for the highway\'s sheet (' + ROADED.length + ' do; ' + noRoad.length + ' do not: ' + noRoad.join(' ') + ')' + (sheetBad.length ? ' -- not asked: ' + sheetBad.join(' ') : '') + (askBad.length ? ' -- asked needlessly: ' + askBad.join(' ') : ''));
+          var cw = D.MAPS.causeway, cwBad = [];
+          cw.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { if (r.charAt(x) !== '=') continue; var wetRow = /~/.test(r), nm = CAs.roadAt(cw, x, y); if (wetRow !== /^block_y/.test(nm)) cwBad.push(x + ',' + y + ' ' + nm); } });
+          var setl = D.MAPS.settling, stBad = []; setl.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) === '=' && !/^road_y/.test(CAs.roadAt(setl, x, y))) stBad.push(x + ',' + y); });
+          okS(!cwBad.length && !stBad.length, 'the Causeway\'s crossing in its blocks (rows with water either side), its ends on the rock the carved road; the Settling\'s walk between the pools the carved road (its ends meet the floor, not water)' + (cwBad.length ? ' -- causeway: ' + cwBad.slice(0, 4).join('; ') : '') + (stBad.length ? ' -- settling: ' + stBad.slice(0, 4).join('; ') : ''));
+          okS(['floodstair', 'threshold', 'burial', 'cistern'].every(function (k) { return !D.MAPS[k].caveArt; }), 'the four worked-stone halls untouched (their walls with the art desk, art-wanted 113): floodstair, threshold, burial, cistern');
+          // 2. THE POINT
+          ORs.on = false; PLs.on = false; var p0 = ruleS(isoS.load(cps(D.MAPS.point))); ORs.on = true; PLs.on = true;
+          var pd = cps(D.MAPS.point), pm = isoS.load(pd);
+          okS(ruleS(pm) === p0, 'the Point\'s rules unchanged square for square, the art on against the art off (the post at 10,7 still stands in the way and gives cover)');
+          var land = pm.sq.filter(function (s) { return '.rP'.indexOf(s.ch) >= 0; }), wetS = pm.sq.filter(function (s) { return s.ch === '~' || s.ch === 'D'; });
+          var lBad = land.filter(function (s) { return !/^(rough_)?grass_\d$/.test(ORs.groundAt(pd, s.x, s.y) || ''); }), wBad = wetS.filter(function (s) { return ORs.groundAt(pd, s.x, s.y) !== null; });
+          var inner2 = land.filter(function (s) { return s.ch === '.' && s.x > 6 && s.x < 13 && s.y > 6 && s.y < 11; })[0], sm2 = inner2 ? px(pm, inner2, ORs.tile(ORs.groundAt(pd, inner2.x, inner2.y))) : 0;
+          okS(!lBad.length && !wBad.length && sm2 >= 36, 'the Point\'s ' + land.length + ' dry squares the open road\'s grass (rough on the rubble), its ' + wetS.length + ' water squares under the Keeper\'s sheet, and the grass in the bake (' + sm2 + '/40 at ' + (inner2 ? inner2.x + ',' + inner2.y : '?') + ')' + (lBad.length ? ' -- not grass: ' + lBad.slice(0, 4).map(function (s) { return s.x + ',' + s.y; }).join(' ') : ''));
+          var reeds = pm.props.filter(function (p) { return p.kind === 'plant' && /^reeds/.test(p.plant); }), tufts = pm.props.filter(function (p) { return p.kind === 'plant' && !/^reeds/.test(p.plant); });
+          var rBad = reeds.filter(function (p) { var x = p.sq.x, y = p.sq.y; return '.r'.indexOf(p.sq.ch) < 0 || ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { var q = pm.at(x + d[0], y + d[1]); return q && (q.ch === '~' || q.ch === 'D'); }); });
+          okS(reeds.length >= 8 && !rBad.length && tufts.length >= 8 && reeds.concat(tufts).every(function (p) { return !!D.SHEETS.plantlow_p1.tiles[p.plant]; }), 'reeds at the water\'s edge (' + reeds.length + ', every one on a dry square with water beside it) and tufts and ferns in the grass (' + tufts.length + ')' + (rBad.length ? ' -- off the shore: ' + rBad.slice(0, 4).map(function (p) { return p.sq.x + ',' + p.sq.y; }).join(' ') : ''));
+          var post = pm.props.filter(function (p) { return p.kind === 'pillar' && p.sq.x === 10 && p.sq.y === 7; })[0];
+          var cvP = document.createElement('canvas'); cvP.width = 400; cvP.height = 300; var cxP = cvP.getContext('2d'); isoS.map = pm; var cP = isoS.center(10, 7, post ? post.sq.gz : 0); isoS.cam.x = cP.x; isoS.cam.y = cP.y;
+          var drew = 0; if (post && post.lampPost && post.draw) { post.draw(cxP); var dP = cxP.getImageData(0, 0, 400, 300).data; for (var j = 3; j < dP.length; j += 4) if (dP[j]) drew++; }
+          okS(!!post && post.lampPost && drew > 150 && !!pd.lights.some(function (l) { return l[0] === 10 && l[1] === 7; }), 'the lantern post at 10,7 drawn as the Wet\'s lamp (wetlamp_p1, ' + drew + ' px laid), the map\'s light on its square as before');
+          var others = Object.keys(D.MAPS).filter(function (k) { return k !== 'point' && D.MAPS[k].openRoad && D.MAPS[k].openRoad.lamp; });
+          okS(!others.length && D.circles.propSheets(cps(D.MAPS.point)).indexOf('wetlamp_p1') >= 0 && D.circles.propSheets(cps(D.MAPS.snootroad)).indexOf('wetlamp_p1') < 0, 'only the Point asks for the lamp\'s sheet' + (others.length ? ' -- also: ' + others.join(' ') : ''));
+        } catch (eS) { repS.errors.push(String(eS && eS.stack || eS).slice(0, 900)); }
+        endS();
+      }, failS);
+    } catch (e0S) { failS(e0S); }
+    return;
+  }
   if (get('mode', '') === 'stock1203') {
     var repK = { checks: [], errors: [] }, SRK = D.spr, CAk = D.caveart, isoK = D.iso, PLk = D.plants, WAk = D.waterart, ORk = D.openroad;
     var okK = function (c, s) { repK.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
@@ -39099,7 +39172,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okP(!!PLp, 'js/plants.js loaded (D.plants)');
       if (!PLp) { endP(); return; }
       var KP = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].plants; }).sort();
-      okP(KP.join(',') === 'bog,gnollhills,northroad,pithills,yard', 'the five outdoor maps carry plants (' + KP.join(' ') + ')');
+      okP(KP.join(',') === 'bog,gnollhills,northroad,pithills,point,yard', 'the six outdoor maps carry plants, the Point since 12-03 evening (mode=signature1203) (' + KP.join(' ') + ')');
       SRP.offline = false;
       Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
       SRP.ensure(PLp.SHEETS.concat(['roadfloor_p1'])).then(function () {

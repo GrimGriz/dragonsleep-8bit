@@ -63,9 +63,26 @@
       ctx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(s.x - q[4]), Math.round(s.y - q[5]), q[2], q[3]);
     } };
   }
+  // THE LANTERN POST AS A DRAWN LAMP (2026-12-03 evening, the maps seat maps-1203e, on Griz's "start the seat on the two map signatures" -- the signature list's item 4,
+  // the Point): `openRoad: { lamp: [[x, y], ...] }` -- each of those squares' post ('P', a post's rules: it stands in the way and gives half cover, as ever) drawn as the
+  // Wet's deep-station lamp (wetlamp_p1: an iron cage lantern on a wooden post's arm, its flame four frames), in place of the code's stalagmite; the glow is the map's
+  // `lights`, as before. Until its sheet comes the code's post stands
+  var LAMP = 'wetlamp_p1';
+  OR.lampAt = function (def, x, y) { var o = def && def.openRoad; return !!(o && o.lamp && o.lamp.some(function (q) { return q[0] === x && q[1] === y; })); };
+  function lampDraw(p) {
+    var was = p.draw;
+    return function (ctx) {
+      var sh = D.SHEETS && D.SHEETS[LAMP], im = sh && D.images && D.images[sh.image];
+      if (!im || !im.naturalWidth) { if (sh && D.spr && D.spr.load && !D.spr.offline) D.spr.load(sh.image); if (was) was.call(p, ctx); else codePost(ctx, p); return; }
+      var a = sh.anims.lit, f = Math.floor((typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000 * a.fps) % a.frames;
+      var c = iso.center(p.sq.x, p.sq.y, p.sq.gz), s = iso.toScreen(c.x, c.y);
+      ctx.drawImage(im, f * sh.fw, a.row * sh.fh, sh.fw, sh.fh, Math.round(s.x - sh.ax), Math.round(s.y - sh.ay), sh.fw, sh.fh);
+    };
+  }
+  function codePost(ctx, p) { var im = p.img || (p.make && (p.img = p.make())); if (!im) return; var c = iso.center(p.sq.x, p.sq.y, p.gz), s = iso.toScreen(c.x, c.y); ctx.drawImage(im.canvas, s.x - im.ax, s.y - im.ay); }
   // the fight's own sheets (12-03 later, as js/caveart.js after mode=lazy1003): a map on the open road names them to the fight as the camp's props do (js/circles.js C.propSheets)
   var C0 = D.circles;
-  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && OR.on && def.openRoad) [FLOOR, SIDE].forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && OR.on && def.openRoad) [FLOOR, SIDE].concat(def.openRoad.lamp ? [LAMP] : []).forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   var load0 = iso.load;
   iso.load = function (def) {
     var o = def && OR.on && def.openRoad;
@@ -86,6 +103,7 @@
     if (o) {
       m.props = m.props.filter(function (p) { return !(p.kind === 'rock' && p.sq && OR.dressed(def, p.sq.x, p.sq.y)); });
       if (o.side) m.sq.forEach(function (s) { if (OR.dressed(def, s.x, s.y)) OR.sidePieces(m, s.x, s.y, o.side).forEach(function (nm) { m.props.push(sideProp(s, nm)); }); });
+      if (o.lamp) { m.props.forEach(function (p) { if (p.kind === 'pillar' && p.sq && OR.lampAt(def, p.sq.x, p.sq.y)) { p.lampPost = true; p.draw = lampDraw(p); } }); if (D.SHEETS && D.SHEETS[LAMP] && D.spr && D.spr.load && !D.spr.offline) D.spr.load(D.SHEETS[LAMP].image); }
       m.sorted = null;
     }
     return m;

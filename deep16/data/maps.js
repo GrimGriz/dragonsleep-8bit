@@ -1227,6 +1227,8 @@ window.D16.MAPS['floodstair-old'] = {
 // The point (the 8-bit game's `lake`, at night): a flat oval stone, a stack of stones on its landward edge, the lantern
 // post (the stalagmite stands in), the rowboat pulled up; forty paces out the water goes dark. The chuul comes up out of it.
 window.D16.MAPS.point = {
+  openRoad: { road: '', lamp: [[10, 7]] }, // (2026-12-03 evening, the maps seat maps-1203e, the signature list's item 4: the point's ground the open road's grass, its lantern post the Wet's drawn lamp -- js/openroad.js; the lake keeps its sheet, js/keeper.js)
+  plants: { low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c', 'ferns'], share: 0.3 }, shore: 0.6 }, // (the same: tufts and ferns in the grass, reeds at the water's edge -- js/plants.js)
   name: 'The Point',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the lake, at night',

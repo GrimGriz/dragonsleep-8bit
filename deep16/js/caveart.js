@@ -5,7 +5,8 @@
    A map in data/maps.js (or data/cavern.js) that carries `caveArt: true` -- or `caveArt: { floor: 'slate' | 'sandy' }` -- is dressed as it loads:
      THE FLOOR -- painted into the baked floor through js/iso.js's `groundArt` (on raised squares too, `groundArtZ`): raw floor ('.') and what stands on it (P c k f w y), and the
        ledges' and slabs' tops (L /), take the map's floor family -- CAVE-FLOOR, the approved limestone, unless the map says, or its `stone` is slate -- four variants by square;
-       rubble ('r') ROUGH-GROUND (the rubble's scatter still lies over it: js/circles.js). Dressed stone ('=' 'd') and water ('~' 'D') stay the code's.
+       rubble ('r') ROUGH-GROUND (the rubble's scatter still lies over it: js/circles.js). The made road ('=') the highway's carved road since 12-03 evening (CA.roadAt,
+       hwfloor_p1); a door's threshold ('d') and water ('~' 'D') stay the code's.
      THE WALLS -- a rock square's faces laid with the wall modules over the code's own (js/iso.js `rockArt`), where the face's foot is the floor at ground level: a far wall's
        face toward +gy (along x) the module's WALL-84-X, toward +gx (along y) WALL-84-Y, each on the open square it faces (the art's anchor is that square's top vertex, the
        cell map's `ground_anchor`); a far rock showing both faces the OUTER corner on its own square (the FRONT profile, apex nearest the eye); a face whose open square has
@@ -24,13 +25,18 @@
   function sheet(k) { var sh = D.SHEETS && D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; }
   function box(k, name) { var sh = D.SHEETS && D.SHEETS[k], t = sh && sh.tiles[name]; return t ? t.split(',').map(Number) : null; }
   CA.has = function (k, name) { return !!box(k, name); };
-  CA.ready = function () { return CA.on && CA.SHEETS.every(function (k) { return !!sheet(k); }); };
+  // THE KING'S ROAD (2026-12-03 evening, the maps seat maps-1203e, on Griz's "start the seat on the two map signatures" -- the maps lane's signature list, item 1): a map
+  // whose rows carry the made road ('=') wants the highway's floor too (hwfloor_p1, the art desk's §108 page 1, the carved road), and only such a map asks for it
+  var HWF = 'hwfloor_p1';
+  CA.hasRoad = function (def) { return !!(def && def.rows && def.rows.some(function (r) { return r.indexOf('=') >= 0; })); };
+  CA.sheetsFor = function (def) { return CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  CA.ready = function (def) { return CA.on && CA.sheetsFor(def).every(function (k) { return !!sheet(k); }); };
   var GT = {};
-  CA.tile = function (name) { // a floor diamond's pixels, { data, w, h }, or null while its sheet has not come
-    if (GT[name] !== undefined) return GT[name];
-    var S = sheet(FLOOR), q = box(FLOOR, name); if (!S || !q) return null;
+  CA.tile = function (name, k) { // a floor diamond's pixels, { data, w, h }, or null while its sheet has not come (k: the sheet, else the cave floor's)
+    k = k || FLOOR; var key = k + ':' + name; if (GT[key] !== undefined) return GT[key];
+    var S = sheet(k), q = box(k, name); if (!S || !q) return null;
     var cv = document.createElement('canvas'); cv.width = q[2]; cv.height = q[3]; var cx = cv.getContext('2d'); cx.drawImage(S.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
-    try { return (GT[name] = { data: cx.getImageData(0, 0, q[2], q[3]).data, w: q[2], h: q[3] }); } catch (e) { return (GT[name] = null); } // (a page that may not read its pixels: the code's floor)
+    try { return (GT[key] = { data: cx.getImageData(0, 0, q[2], q[3]).data, w: q[2], h: q[3] }); } catch (e) { return (GT[key] = null); } // (a page that may not read its pixels: the code's floor)
   };
   var pick = function (x, y, salt, n) { return 1 + (D.hash(salt + ':' + x + ',' + y) % n); };
   CA.FLOORS = { cave: 'cave_floor', slate: 'slate_floor', sandy: 'sandy_floor' };
@@ -42,6 +48,16 @@
     if (c === 'r') return 'rough_ground_' + pick(x, y, 'r', 4);
     if (c && CA.FLOORED.indexOf(c) >= 0) return CA.family(def) + '_' + pick(x, y, 'f', 4);
     return null;
+  };
+  // the road's tile on a '=' square (null: not the road): the carved road, dressed granite along the grid's y (ROAD-Y, the way every road on these maps runs), four variants by
+  // the square; where the road's run across its row meets water at either end it is a causeway over the water -- the art desk's causeway blocks (BLOCK-Y; the Causeway's
+  // crossing), the pool's own rock shore on the water beside it (js/waterart.js), so no DROP edge is laid. Its edges against the limestone are the diamond's own: the art's
+  // EDGE/OUT/IN and PAVE-RAW pieces run to the highway's own slate cavern, not to this limestone
+  CA.roadAt = function (def, x, y) {
+    var row = def.rows[y] || ''; if (row.charAt(x) !== '=') return null;
+    var a = x, b = x; while (row.charAt(a - 1) === '=') a--; while (row.charAt(b + 1) === '=') b++;
+    var wet = function (ch) { return ch === '~' || ch === 'D'; };
+    return (wet(row.charAt(a - 1)) || wet(row.charAt(b + 1)) ? 'block_y' : 'road_y') + pick(x, y, 'rd', 4);
   };
   var rockAt = function (m, x, y) { var s = m.at(x, y); return !!(s && !s.open && s.ch === '#'); };
   // a far wall's face: 'L' (toward +gy, along x) or 'R' (toward +gx, along y); the inner corner where the open square it faces has a far wall on its other back side too
@@ -113,7 +129,10 @@
       def.groundArtZ = true;
       def.groundArt = function (x, y, m) {
         if (!CA.ready()) { CA.fetch(m); return null; } // (its sheets not come yet: the code's floor this time, baked again when they come)
-        var nm = CA.groundAt(def, x, y); return nm ? CA.tile(nm) : null;
+        var nm = CA.groundAt(def, x, y); if (nm) return CA.tile(nm);
+        var rd = CA.roadAt(def, x, y); if (!rd) return null; // (the king's road, 12-03 evening)
+        if (!sheet(HWF)) { CA.fetchRoad(m); return null; } // (the highway's sheet not come yet: the code's slabs this time, the floor baked again when it comes)
+        return CA.tile(rd, HWF);
       };
       def.ledgeArt = function (cx, m, s, o) { // (a raised square's faces: js/iso.js bake)
         if (!CA.ready()) { CA.fetch(m); return; }
@@ -174,13 +193,13 @@
     });
     CA.more(m, def);
     m.sorted = null;
-    if (!CA.ready()) CA.fetch(m);
+    if (!CA.ready(def)) CA.fetch(m);
   };
   // THE FIGHT'S OWN SHEETS (12-03, on the desk's batch gate, mode=lazy1003: "nothing it does not use fetched"): a map the art dresses names its sheets to the fight as the
   // camp's and the rubble's props do (js/circles.js C.propSheets) -- so a fight is held for them with its figures (js/sprites.js S.gate) and its first frame is drawn in
   // the art, not the code's floor baked again a moment later; CA.fetch stays for a floor laid outside a fight
   var C0 = D.circles;
-  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && CA.on && (def.caveArt || def.caveScenery)) CA.SHEETS.forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && CA.on && (def.caveArt || def.caveScenery)) CA.sheetsFor(def).forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   // THE REST OF THE STOCK (12-03 later, his "are you saying we got props from the art department and are keeping the code ones despite doing this map review?"), each where
   // the map has the place for it, by the square (so a map looks the same every time):
   //   STALACTITES by the walls -- on an open square with a far wall on a back side, one in three: cavescenery_p1's long one or its cluster, hwcavern_p1's single, triple or
@@ -223,11 +242,16 @@
         m.props.push({ kind: 'plant', caveName: 'cave_mushrooms', sq: s, depth: s.x + s.y + 0.5, layer: -0.5, gz: s.gz, draw: function (ctx) { var c = iso.center(s.x, s.y, s.gz), a = iso.toScreen(c.x, c.y - HH); putAt(ctx, 'plantlow_p1', 'cave_mushrooms', a.x, a.y); } });
     });
   };
+  // the highway's sheet for the road, asked for once a floor (a cave floor laid before it came): the floor baked again when it comes
+  CA.fetchRoad = function (m) {
+    if (!m || m.roadAsked || !D.spr || !D.spr.load || D.spr.offline || !D.SHEETS || !D.SHEETS[HWF]) return; m.roadAsked = true;
+    D.spr.load(D.SHEETS[HWF].image).then(function () { if (iso.map === m && sheet(HWF)) iso.rebake(m); });
+  };
   // the sheets asked for once a floor: when they come, the floor painted again and the rock's pictures made again
   CA.fetch = function (m) {
     if (!m || m.caveAsked || !D.spr || !D.spr.load || D.spr.offline) return; m.caveAsked = true;
-    Promise.all(CA.SHEETS.map(function (k) { return D.SHEETS && D.SHEETS[k] ? D.spr.load(D.SHEETS[k].image) : null; })).then(function () {
-      if (iso.map !== m || !CA.ready()) return;
+    Promise.all(CA.sheetsFor(m.def).map(function (k) { return D.SHEETS && D.SHEETS[k] ? D.spr.load(D.SHEETS[k].image) : null; })).then(function () {
+      if (iso.map !== m || !CA.ready(m.def)) return;
       m.rockImgs = {}; iso.rebake(m);
     });
   };
