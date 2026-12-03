@@ -42,4 +42,18 @@ jobs:
           # (two checks at once here, four at the desk: 2026-11-27, Griz, "assume you're right and cap how many checks run at once on github" -- two runs were
           # killed with exit 143 a few minutes in, no check answered; dev/check.py reads it)
           DEEP16_GATE_JOBS: '2'
-        run: python dev/check.py all
+          # (2026-12-03, the lanes desk, on Griz's "getting emails from git about gate fails": five runs since 12-02 22:26Z were killed the same way,
+          # exit 143 with no check named -- check.py's lines are buffered to the end, so a killed run showed nothing. Unbuffered, the log names the
+          # check running at the kill; the memory line every 30 s and the step below name what killed it.)
+          PYTHONUNBUFFERED: '1'
+        run: |
+          ( while sleep 30; do echo "-- $(date -u +%H:%M:%S) memory $(free -m | awk 'NR==2{print $3"/"$2}') MB, swap $(free -m | awk 'NR==3{print $3"/"$2}') MB, load $(cut -d' ' -f1 /proc/loadavg), browsers $(pgrep -c msedge || true)"; done ) &
+          python dev/check.py all
+
+      - name: what stopped the gate (only when it fails)
+        if: failure()
+        run: |
+          free -m || true
+          ps aux --sort=-rss | head -15 || true
+          sudo dmesg -T 2>/dev/null | grep -i -E "kill|oom|memory" | tail -20 || true
+          journalctl -u systemd-oomd --no-pager 2>/dev/null | tail -20 || true
