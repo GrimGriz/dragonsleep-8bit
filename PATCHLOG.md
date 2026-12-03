@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-03
 
+- 2026-12-03 · `54154b22` · shipped · main to live, 10 commits from `5e5d18c8`: the combat log's tab, his ear file folded, the worked-stone halls whole, the king's road and the Point, an outside fight has no walls; the full gate GREEN (483 checks) on `4417d4e6`, PATCHLOG only after it; the lanes desk's close · *"should be good to get it live and close"*
 - 2026-12-03 · `4417d4e6` · the maps · An outside fight has no walls: the Road South, its wagon twin, the Road by Day, the Bridge's camp end and the Glowseep open ground to every edge, every edge a way out, each fight's squares as they stood; by the maps seat · *"1 - yes, the outdoor ones ringed in by a wall"*; *"2 - replace walls with open ground, edges can escape"*
 - 2026-12-03 · ruled · the maps · The Bridge's drop stays rock (the seat's call: drawn as a fall it should stop blocking sight, a rule change to the Line's fight); no before-and-after benches of the opened fights · *"3 - ... do what you want (including nothing) with that one"*; *"4 - not concerned with the benches"*
 - 2026-12-03 · `7199475d` · the maps · Two signatures: the king's road in the highway's carved granite on 19 cave maps (a run into water a causeway), the Point's grass, reeds and the Wet's drawn lamp; by the maps seat · *"start the seat on the two map signatures mention and give it the feedback re outdoor walls"*
