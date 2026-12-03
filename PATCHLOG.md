@@ -4,6 +4,13 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `bc2fcaf4` · the Pocket DM and the races · The scene simulator is the top door of the Pocket DM's DOORS; by the scenes seat · *"html scenes leans stand, make it the top door in the pocket DM doors"*
+- 2026-12-02 · `fb31c604` · eyes on the screen · seen · 62 eyes rows cut that his playthroughs of 11-16 to 12-01 walked past with no note (565 to 503); the rows by id and the record for each in `the-lab/eyes-trim-2026-12-02.md`; by the eyes trim seat · *"I doubt I'll ever plow through 400+"*
+- 2026-12-02 · `9d63ebe3` · the story build · The Edifice's roof (art-wanted 110 paste 5) held as a progress checkpoint, not cut: the art desk's own notes call the delivery pending
+- 2026-12-02 · `118a5542` · the story build · `planttree_p1` and `plantlow_p1`: trees with crowns that can fade, grass, reeds, bushes, ferns, swaying; art-wanted 110 paste 4; stock
+- 2026-12-02 · `2a4eff97` · the story build · Rue and Hal Urtusk whole, talking portraits and town figures, cut on the orc ramp and worn at half-orc steps 1 and 2; art-wanted 111; stock
+- 2026-12-02 · `70117e7e` · the story build · `hwfloor_p1` at 372 tiles: the paving against the dressed road, and the paved water matched to open water; art-wanted 108 paste 1 has nothing still asked; stock
+- 2026-12-02 · `ddb24634` · the story build · `hwseal_p1` (the seals, the slate and both seams in both wall facings) and `hwcavern_p1` (the great cavern's floor, rim-path, chasm and stalactites): art-wanted 108 paste 5 whole; stock; by the Fresh cutter · *"we got some of the stuff from the art dept in Fresh, but hit their ceiling as well"*
 - 2026-12-02 · `290f823c` · the grid's rules · The Snoot's wagon at its door staged at level 5, its twelve as they were (at 3 the four lost 10 of 10, at 5 they won 20 of 20); by the grid seat · *"They should be level 5 by the Snoot fight"*, *"Snoot Door - staged at 5"*
 - 2026-12-02 · `ef21c75d` · eyes on the screen · The scene simulator's PLAY-THROUGH (`deep16/scenes.html#play`): the state set at the top, a person clicked and their talk played by the game's own code, what it set kept for the second time; N notes in a file of their own; by the scenes seat · *"can we set it up (opus seat) so that I select the flags at the top, then click the NPC to simulate a play-through version of the conversation - with a N, notes that does like the main menu notes but is its own file"*
 - 2026-12-02 · `769fbfc6` · the grid's rules · A Flaming Sphere roll ended with nothing rolled keeps the bonus action; no XP for yielding Gennet, ruled · *"gennet and flaming sphere leans stand"*
