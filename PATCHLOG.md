@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `fc540cb7` · the play records · The play record writes what it still did not: a NOTES save carries the fights since the last one, a ring pick backed out of, the cards after a fight, each foe's facing, AUTO END by name, and a turn header for guests, allies, summons and familiars; by the fixes seat · *"leans 1-6 from the fixes seat"*
 - 2026-12-02 · `7e518b93` · the menus · THE COMBAT LOG AT THE BOTTOM LEFT: a fight's running lines scroll up at the bottom left in shorthand and fade, asks and story beats stay cards, and a click, J or the pad's BACK opens the whole fight's log in full sentences; OPTIONS has COMBAT LOG, SHORTHAND or FULL; by the log seat · *"1 on the combat log, with a pass (the log is full sentences) where before you click to review it, it's a shorthand version, with less explicit math and icon versions of words"*
 - 2026-12-02 · `8d514a40` · eyes on the screen · ruled · Seven eyes rows stale by code cut (504 to 497); the walked-past trim is not to be run again expecting more · *"looks like trimming is a waste of time, cut the seven stale rows"*
 - 2026-12-02 · `a5df005b` · the gulch revisions · At noon the camp's one guard stays in camp with the boy and his drums; by the fixes seat · *"the one guard stays in camp"*
