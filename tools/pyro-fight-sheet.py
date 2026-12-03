@@ -109,9 +109,12 @@ FIT = {act: {v: (TALL / float(crown(H, act, v))) / REF[v] for v in VIEWS} for ac
 FIT['fall'] = {v: IDLE[v] / float(boxh(WC, 'fall', v, 0)) for v in VIEWS}   # (its own page, by its frame 1 -- still standing, staggered -- against the view's idle: by the Attack's page S and SE fell a third smaller, by its own crown reading E a size bigger)
 FIT['prone'] = {v: FIT['fall'][v] * WWC[('fall', 5, v)] / float(WWC[('prone', 0, v)]) for v in VIEWS}
 
-SOURCES = {'c': dict(folder=os.path.join(_P, 'COMBAT'), windows=WC, letters=False),
-           'w': dict(folder=os.path.join(_P, 'TWIN-STRIKE'), windows=WT, letters=False),
-           't': dict(folder=os.path.join(_P, 'TOWN'), windows=WW, letters=False)}
+HEEL = {'N': (0.6, 300, 6)}    # (12-03, his heels: in the N view the heel is a brown block drawn a hair under the greave, which was itself a kept piece -- 37 px from the body, 650 px against the 3%
+                               # keep-rule's ~900 -- and fell out of the twin strike's six frames, the walk's seven, the attack's first and the flinch's second; a piece of 300 px, in the figure's
+                               # lower 40%, within 6 px of ANY kept piece now stays: tools/doran-sheet.py figure(heel=); the other views were passed by him and are cut as they were)
+SOURCES = {'c': dict(folder=os.path.join(_P, 'COMBAT'), windows=WC, letters=False, heel=HEEL),
+           'w': dict(folder=os.path.join(_P, 'TWIN-STRIKE'), windows=WT, letters=False, heel=HEEL),
+           't': dict(folder=os.path.join(_P, 'TOWN'), windows=WW, letters=False, heel=HEEL)}
 GROUPS = {('c', 'ref'): (['ref'], [('idle', i) for i in range(4)])}
 TIE = {('c', a): ('c', 'ref', FIT[a]) for a in ['idle', 'attack', 'flinch', 'fall', 'prone']}
 TIE[('w', 'twin')] = ('c', 'ref', FIT['twin'])

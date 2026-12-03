@@ -94,7 +94,7 @@ def letters(pg, floors=(), tol=None):
     return out
 
 
-def figure(a, shadow=False, drop=None, below=False, tol=None):
+def figure(a, shadow=False, drop=None, below=False, tol=None, heel=None):
     """the drawing in a window: not the navy reaching in from the window's edges (nor, with `shadow`, the baked dark ground shadow beside it), a navy
     hole bigger than HOLE left navy, nor `drop` (the page's lettering); then the main body and what is near it or big -- a neighbour's edge at the side goes"""
     bg = np.median(np.concatenate([a[:, :3].reshape(-1, 3), a[:, -3:].reshape(-1, 3), a[:3].reshape(-1, 3), a[-3:].reshape(-1, 3)]), axis=0)
@@ -147,6 +147,20 @@ def figure(a, shadow=False, drop=None, below=False, tol=None):
         at_edge = sl[0].start == 0 or sl[1].start == 0 or sl[0].stop == H or sl[1].stop == W
         if not at_edge and (sz[i - 1] >= BIG * sz[big - 1] or (reach & (fl == i)).any()):
             keep.append(i)
+    if heel:                                              # (12-03, Pyro's heels in the N view: `heel` = (top, minpx, near) -- a piece of at least `minpx` px, its top in the lower part of the
+        top_f, min_px, near_f = heel                      # kept figure (at `top` of its height or below), and within `near` px of ANY kept piece stays, not only of the main body: a heel
+        km = np.isin(fl, keep); kr = np.where(km.any(1))[0]; y_top, y_bot = kr[0], kr[-1] + 1    # drawn a hair under a greave that is itself a kept piece was 37 px from the body and 650 px
+        more = True                                       # against the 3% (~900) and fell out of every N frame; the figure's height is the first pass's)
+        while more:
+            more = False; reach = ndimage.binary_dilation(np.isin(fl, keep), iterations=near_f)
+            for i in range(1, fn + 1):
+                if i in keep or sz[i - 1] < min_px:
+                    continue
+                sl = objs[i - 1]
+                if sl[0].start == 0 or sl[1].start == 0 or sl[0].stop == H or sl[1].stop == W or sl[0].start < y_top + top_f * (y_bot - y_top):
+                    continue
+                if (reach & (fl == i)).any():
+                    keep.append(i); more = True
     return np.isin(fl, keep)
 
 
@@ -189,8 +203,8 @@ def cut(L, look):
                 fl_ = [(w[1][0], w[1][1], w[1][2], w[2]) for w in S['windows'].values() if w[0] == fn and w[2] is not None]
                 pages[(src, fn)] = (pg, letters(pg, fl_, S.get('tol')) if S.get('letters', True) else np.zeros(pg.shape[:2], bool))   # (`letters` False: no lettering in its windows)
             pg, lt = pages[(src, fn)]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(pg.shape[1], x1), min(pg.shape[0], y1)
-            a = pg[y0:y1, x0:x1]
-            m = figure(a, S.get('shadow', False), lt[y0:y1, x0:x1], S.get('below', False), S.get('tol')); ys, xs = np.where(m)
+            a = pg[y0:y1, x0:x1]; hv = (S.get('heel') or {}).get(view); hk = {'heel': hv} if hv else {}
+            m = figure(a, S.get('shadow', False), lt[y0:y1, x0:x1], S.get('below', False), S.get('tol'), **hk); ys, xs = np.where(m)   # (`heel`: a view -> (top, minpx, near), see figure(); passed only where a source names one -- generalgrim-sheet.py wraps figure() with five arguments; and not called `foot`, a name Willem's and Gennet's sources and figure()'s own `below` branch already use)
             sl = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
             crops[(src, act, i, view)] = (a[sl], m[sl], (floor - (y0 + sl[0].stop)) if floor is not None else 0)   # (how far its lowest row stands above its band's floor)
     # one scale a group: (source, group) -> its actions and the frames it is measured by

@@ -40631,7 +40631,7 @@ true
 "source": "drawn by the art desk (ART-141-PYRO-TOWN, 11-12: art-wanted section 54, his town figure in five views), cut by tools/pyro-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "pyro_p2": {
-"image": "art/pyro_p2.png?v=c1ada1723a",
+"image": "art/pyro_p2.png?v=aac57dcf71",
 "fw": 48,
 "fh": 100,
 "ax": 24,
