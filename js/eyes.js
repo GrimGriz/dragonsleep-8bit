@@ -22,6 +22,12 @@
   var DS = window.DS = window.DS || {};
   var G1 = 'Eyes: first', G2 = 'Eyes: built this week', G3 = 'Eyes: built before, never seen';
   DS.EYES = {
+    // THE SHIELD GUARDIAN'S AMULET (12-02, the grid seat grid-1202, on his ruling of 11-26; deep16/js/constructs.js, js/amuletshow.js, js/runes.js). The unseen row on the guardian,
+    // eyes-shieldguardian-1126, asks its look at its size, which this show does not: kept
+    'eyes-amulet-1202': { pri: 2, group: G2, title: 'THE SHIELD GUARDIAN\'S AMULET: the Shield, Bound, the master falls, the stored spell, the amulet taken (12-02)', pt: 'the Pocket DM and the races lane, 2026-12-02 (the grid seat grid-1202; deep16/js/constructs.js)',
+      obj: 'Watch the spellweaver fall: does its guardian fire the stored bolt, stand idle, then turn when Vivian takes the amulet?',
+      url: 'deep16/?amuletshow&lvl=3&fresh=1202am',
+      look: 'A SHOW, the dice pinned, six beats, your 11-26 "Let\'s do amulet on the floor where the master fell, and after the spell empties on master\'s death it\'s idle (qualifies as win if no other opponents) - where opponent or players can take amulet, which shatters at the end of fight": 1 Vivian\'s blow meets the spellweaver\'s AC exactly and the guardian beside it raises its shield (+2, its reaction): a miss; 2 a blow lands and half of it goes to the guardian (Bound); 3 the spellweaver falls -- the guardian casts the Lightning Bolt stored in it, the amulet lies on the square where it fell, the guardian stands idle; 4 Vivian takes up the amulet (TAKE THE AMULET, the action) and the guardian turns; 5 its fists at the goblin, for her; 6 the fight\'s end: the amulet shatters. Judge the beats\' look and read -- the amulet on the floor is a small gold ring. In the Pocket DM: a shield guardian\'s rune card has AMULET and STORED rows, and DEFEND clicked on another rune puts the amulet on that unit (the desk\'s three leans of 11-26).' },
     // THE FIGHT MAPS' ART (12-02, the mouse-and-maps seat, on the map review of 12-02 and his "I suspect the reasoning was that weeks usage budget, let's overrule that";
     // deep16/js/innprops.js IP.dressYard, js/openroad.js, data/maps.js yard/point/the roads, data/fights.js stair). The unseen rows on these doors ask songs and
     // formations (eyes-song-gallery-1125, eyes-song-glory-1125, eyes-line-soldiering-1125, eyes-wall-front-1125), not the maps' look: none cut

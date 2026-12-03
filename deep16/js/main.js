@@ -58,6 +58,7 @@
   else if (/[?&]starsshow\b/.test(q) && D.blackEgg) D.push(D.blackEgg.showDoor(q)); // SOMETHING WENT BY, the black egg: the pass (nothing shows), the night it pays, the third dawn -- the four at 3rd, the hours pinned (js/blackegg.js, 11-15)
   else if (/[?&]ripplesshow\b/.test(q) && D.ripples) D.push(D.ripples.make(q)); // the Walking Old One met on his road: the fight that is a cut and a game over, shown, the dice pinned (&first: he wins the initiative; js/ripplesfight.js, 11-13)
   else if (/[?&]dacefail\b/.test(q) && D.mines) D.push(new D.mines.DaceFail()); // Corwen Dace fallen in a fight he walked into with the party: the run's end, shown (js/mines.js, 10-28)
+  else if (/[?&]amuletshow\b/.test(q) && D.amuletshow) D.push(D.amuletshow.make(q)); // the shield guardian's amulet, shown: the master falls, the stored spell fires, the amulet taken (js/amuletshow.js, 12-02)
   else if (/[?&]rulesshow\b/.test(q) && D.rulesshow) D.push(D.rulesshow.make(q)); // the grid's rules, shown: the antitoxin, the pudding's acid, Heat Metal's end, the dice pinned, ENTER again (js/rulesshow.js, 10-21 night)
   else if (/[?&]barleyshow\b/.test(q) && D.barleyshow) D.push(D.barleyshow.make(q)); // Barley's new sheet, shown: its rows played where the engine plays them, slow, ENTER again (js/barleyshow.js, 10-20)
   else if (/[?&]readyshow\b/.test(q)) D.push(D.ui.readyShow(q)); // READY! AT THE ASK, 11-18: the readied blade's aim and the readied Dodge's NOW / HOLD, the word over the fighter as each comes up (&p=1|2; js/ui.js UI.readyShow)

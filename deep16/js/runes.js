@@ -184,6 +184,7 @@
       var o = { foes: r.foes.slice(), at: r.at.slice(), post: r.post, r: r.r || RN.R };
       if (r.to) o.to = r.to.slice(); if (r.ward) o.ward = r.ward; if (r.z) o.z = r.z; if (r.fw) o.fw = r.fw.slice();
       if (r.sq && r.sq.length) o.sq = r.sq.map(function (p) { return p ? p.slice() : null; });
+      if (r.amulet) o.amulet = RN.cleanAmulet(r.amulet); // (a shield guardian's master and stored spell: RN.amuletRows, 12-02)
       return o;
     });
   };
@@ -203,9 +204,16 @@
       if ((post === 'patrol' || post === 'defend') && !to) post = 'stand';
       out.push({ unit: r.unit != null ? r.unit : null, foes: r.foes.slice(), at: [r.at[0], r.at[1]], post: post, to: post === 'patrol' || post === 'defend' ? to : null, ward: post === 'defend' && r.ward ? String(r.ward).slice(0, 40) : null,
         r: Math.max(5, Math.min(60, +r.r || RN.R)), z: +r.z > 0 ? Math.min(300, Math.round(+r.z)) : null, fw: Array.isArray(r.fw) && r.fw.length === 2 ? [Math.sign(r.fw[0]) | 0, Math.sign(r.fw[1]) | 0] : null,
-        sq: Array.isArray(r.sq) ? r.sq.slice(0, r.foes.length).map(function (p) { return sqIn(def, p) ? [p[0], p[1]] : null; }) : [] });
+        sq: Array.isArray(r.sq) ? r.sq.slice(0, r.foes.length).map(function (p) { return sqIn(def, p) ? [p[0], p[1]] : null; }) : [],
+        amulet: r.amulet && r.foes.indexOf('shieldguardian') >= 0 ? RN.cleanAmulet(r.amulet, def) : null }); // (the shield guardian's amulet: its master and stored spell, 12-02)
     });
     return out.length ? out : null;
+  };
+  // a rune's amulet as a file or a page left it: `on` the master's rune's square (null: the guardian's own unit), `who` the member of that unit who wears it, `stored` a spell id
+  RN.cleanAmulet = function (a, def) {
+    if (!a || typeof a !== 'object') return null;
+    var on = Array.isArray(a.on) && a.on.length === 2 && (!def || sqIn(def, a.on)) ? [a.on[0] | 0, a.on[1] | 0] : null;
+    return { on: on, who: a.who != null && +a.who >= 0 ? Math.min(40, +a.who | 0) : null, stored: typeof a.stored === 'string' && /^[a-z]{2,40}$/i.test(a.stored) ? a.stored : null };
   };
   RN.cleanEntry = function (e, mapId) { var def = D.MAPS[mapId]; return def && sqIn(def, e) && !rockAt(def, e[0], e[1]) ? [e[0], e[1]] : null; };
   // what the launch hands the fight (js/pocket.js launch): the runes that check out against the fight's own foes, and the party's way in
@@ -679,7 +687,7 @@
   RN.setPost = function (B, r, post) {
     var L = B.lay;
     if (post === 'patrol' || post === 'defend') { L.mode = post === 'patrol' ? 'second' : 'ward'; L.wantPost = post; B.card(['{y}' + RN.WORD[post] + '{/}: ' + (post === 'patrol' ? 'click its second square -- the rune walked there and back.' : 'click its ward -- a square, or a thing on the floor (a door, a crate, the chest): held within ' + (r.r || RN.R) + ' ft of it.') + '  {g}X back{/}'], 100000, 'laysecond'); return; }
-    r.post = post; r.to = null; r.ward = null; RN.save(B); D.sfx('confirm');
+    r.post = post; r.to = null; r.ward = null; if (r.amulet && r.amulet.on) r.amulet = null; RN.save(B); D.sfx('confirm'); // (off DEFEND, a guardian's amulet is its own unit's again)
   };
   RN.setTo = function (B, r, x, y) {
     var L = B.lay, m = B.map, q = m.at(x, y), post = L.wantPost;
@@ -690,6 +698,13 @@
       if (x === r.at[0] && y === r.at[1]) { D.sfx('error'); L.msg = { text: 'the rune\'s own square: pick another', t: 200 }; return; }
       r.post = 'patrol'; r.to = [x, y]; r.ward = null;
     } else {
+      // (a shield guardian's DEFEND on another rune: that unit wears its amulet -- RN.amuletRows, the desk's lean 1 of 11-26 standing for his overrule)
+      var rw = RN.guardian(r) ? RN.runeAt(B, x, y) : null;
+      if (rw && rw !== 'entry' && rw !== r) {
+        r.post = 'defend'; r.to = rw.at.slice(); r.amulet = { on: rw.at.slice(), who: null, stored: null }; r.ward = 'the amulet on ' + RN.oneName(RN.amuletPool(B, r)[0]);
+        B.cards = B.cards.filter(function (c) { return c.id !== 'laysecond'; }); RN.save(B); D.sfx('confirm'); L.mode = 'card'; return;
+      }
+      if (r.amulet && r.amulet.on) r.amulet = null; // (a ward that is not a rune: the guardian's own unit again)
       var th = RN.thingAt(m, x, y);
       if ((!q || (!q.walk && !q.deep)) && !th) { D.sfx('error'); L.msg = { text: 'rock: pick a square, or a thing on the floor', t: 200 }; return; }
       r.post = 'defend'; r.to = th ? th.at.slice() : [x, y]; r.ward = th ? th.name : null;
@@ -881,9 +896,54 @@
     D.text(c, '{g}< > a band  ^ v a unit{/}', x + 8, y + h - 15, P('stone', 5));
   };
   function cut(s, w) { s = String(s); if (D.textWidth(s) <= w) return s; while (s.length > 1 && D.textWidth(s + '.') > w) s = s.slice(0, -1); return s + '.'; }
+  // THE SHIELD GUARDIAN'S AMULET ON THE RUNE'S CARD (2026-12-02, the grid seat grid-1202; the desk's three leans of 11-26, put to him and standing for his overrule -- the Pocket DM
+  // lane's 11-26 ~03:10Z section): 1 DEFEND's ward clicked on ANOTHER rune -- that unit wears the amulet (RN.setTo); 2 an AMULET row, < name >, through the members of the unit that
+  // wears it, the highest-CR the default (a guardian bought in a unit with others, or the DEFENDed rune's); 3 a STORED row, shown only when that one casts: < a spell >, its own of
+  // 1st to 4th level, or NONE -- fired when it falls. The fight seats them (js/battle.js seatRunes, js/constructs.js C.seatRunes). A guardian with no master is the brute
+  RN.guardian = function (r) { return !!r && (r.foes || []).indexOf('shieldguardian') >= 0; };
+  RN.oneName = function (k) { var f = k && PK.foe(k); return (f && f.name) || k || 'no one'; };
+  var notG = function (k) { return k !== 'shieldguardian'; };
+  RN.amuletPool = function (B, r) {
+    var am = r.amulet || {};
+    if (am.on) { var r2 = RN.list(B.lay.slot).filter(function (q) { return q !== r && q.at[0] === am.on[0] && q.at[1] === am.on[1]; })[0]; return r2 ? r2.foes.filter(notG) : []; }
+    return (r.foes || []).filter(notG);
+  };
+  RN.amuletWho = function (B, r) {
+    var pool = RN.amuletPool(B, r), am = r.amulet || {}; if (!pool.length) return -1;
+    if (am.who != null && pool[am.who]) return am.who;
+    if (am.on) return 0;
+    var C = D.constructs, best = 0; pool.forEach(function (k, i) { if (C && C.crOf(k) > C.crOf(pool[best])) best = i; }); return best;
+  };
+  RN.storedList = function (B, r) { var C = D.constructs, pool = RN.amuletPool(B, r), i = RN.amuletWho(B, r); return i < 0 || !C ? [] : C.storable(C.knownOfKind(pool[i])); };
+  RN.amuletStep = function (B, r, d) {
+    var pool = RN.amuletPool(B, r), n = pool.length; if (n < 2) { D.sfx('error'); return; }
+    var i = (RN.amuletWho(B, r) + d + n) % n; r.amulet = { on: r.amulet && r.amulet.on ? r.amulet.on.slice() : null, who: i, stored: null };
+    if (r.post === 'defend' && r.amulet.on) r.ward = 'the amulet on ' + RN.oneName(pool[i]);
+    RN.save(B); D.sfx('cursor');
+  };
+  RN.storedStep = function (B, r, d) {
+    var list = [null].concat(RN.storedList(B, r)), n = list.length; if (n < 2) { D.sfx('error'); return; }
+    var am = r.amulet || { on: null, who: null, stored: null }, i = Math.max(0, list.indexOf(am.stored || null));
+    r.amulet = { on: am.on ? am.on.slice() : null, who: RN.amuletWho(B, r), stored: list[(i + d + n) % n] };
+    RN.save(B); D.sfx('cursor');
+  };
+  RN.amuletRows = function (c, B, r, x, y, w) {
+    var pool = RN.amuletPool(B, r), i = RN.amuletWho(B, r), sp = RN.storedList(B, r), st = r.amulet && r.amulet.stored;
+    c.strokeStyle = P('stone', 3); c.beginPath(); c.moveTo(x + 6, y - 3.5); c.lineTo(x + w - 6, y - 3.5); c.stroke();
+    if (i < 0) { D.text(c, '{g}AMULET: no one to wear it -- a brute{/}', x + 8, y + 2, P('stone', 5)); D.text(c, '{g}(DEFEND on another rune: that unit wears it){/}', x + 8, y + 18, P('stone', 5)); return; }
+    D.text(c, 'AMULET', x + 8, y + 2, P('bone', 2));
+    RN.btn(B, c, '<', x + 52, y - 1, 14, 13, function () { RN.amuletStep(B, r, -1); }, { dis: pool.length < 2, why: 'one to wear it' });
+    D.text(c, cut(RN.oneName(pool[i]), 78), x + 108, y + 2, P('gold', 4), 'center');
+    RN.btn(B, c, '>', x + 150, y - 1, 14, 13, function () { RN.amuletStep(B, r, 1); }, { dis: pool.length < 2, why: 'one to wear it' });
+    if (!sp.length) { D.text(c, '{g}STORED: ' + RN.oneName(pool[i]).toLowerCase() + ' casts nothing to store{/}', x + 8, y + 18, P('stone', 5)); return; }
+    D.text(c, 'STORED', x + 8, y + 18, P('bone', 2));
+    RN.btn(B, c, '<', x + 52, y + 15, 14, 13, function () { RN.storedStep(B, r, -1); });
+    var sd = st && D.magic.data(st); D.text(c, cut(sd ? sd.name : 'NONE', 78), x + 108, y + 18, sd ? P('gold', 4) : P('stone', 5), 'center');
+    RN.btn(B, c, '>', x + 150, y + 15, 14, 13, function () { RN.storedStep(B, r, 1); });
+  };
   // the rune's card: its unit, its posture's four, its radius, FORMATION and REMOVE
   RN.drawCard = function (c, B, r) {
-    var L = B.lay, x = 6, y = 30, w = 168, offer = !!r.roll && r.unit == null, h = offer ? 204 : 158;
+    var L = B.lay, x = 6, y = 30, w = 168, offer = !!r.roll && r.unit == null, h0 = offer ? 204 : 158, gd = RN.guardian(r), h = h0 + (gd ? 36 : 0);
     L.panels.push({ x: x, y: y, w: w, h: h });
     D.win8(c, x, y, w, h);
     D.ui.drawGlyph(c, RN.typeOf(r.foes), x + 12, y + 11, { edge: RN.colOf(B, r) });
@@ -908,6 +968,7 @@
     RN.btn(B, c, 'REMOVE', x + 85, y + 96, 76, 14, function () { RN.remove(B, r); }, { col: RN.COL.bad });
     if (r.cut) D.text(c, '{o}cut off from the way in{/}', x + 8, y + 116, P('bone', 1));
     else if (RN.near(B).indexOf(r) >= 0) D.text(c, '{o}within ' + RN.WARN_FT + ' ft of the way in{/}', x + 8, y + 116, P('bone', 1));
+    if (gd) RN.amuletRows(c, B, r, x, y + h0 - 14, w); // (the shield guardian's amulet: its wearer and stored spell, 12-02)
     RN.btn(B, c, 'CLOSE (X)', x + w - 66, y + h - 18, 60, 13, function () { RN.closeCard(B); });
   };
 

@@ -39047,6 +39047,75 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preWl);
     return;
   }
+  // THE SHIELD GUARDIAN'S AMULET, 12-02 (mode=amulet1202; the grid seat grid-1202, the Pocket DM lane's 11-26 ~03:10Z section and his ruling: "Let's do amulet on the floor
+  // where the master fell, and after the spell empties on master's death it's idle (qualifies as win if no other opponents) - where opponent or players can take amulet, which
+  // shatters at the end of fight"; js/constructs.js, js/amuletshow.js, js/runes.js): the show door's six beats headless (&fast), then the rules the show does not stage -- a guardian
+  // with no master the brute; an idle guardian no opponent; a foe and the party's AI each taking a dropped amulet; the runes' AMULET and STORED seated; the rune card's rows
+  if (get('mode', '') === 'amulet1202') {
+    var repAm = { checks: [], errors: [] }, d0Am = D.d, CAm = D.constructs;
+    function okAm(what, v) { repAm.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runAm(g) { var v, k = 0, st; while (g && k++ < 8000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function mkAm(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function kindAm(Bx, k) { return Bx.units.filter(function (u) { return u.kind === k; })[0]; }
+    function clsAm(Bx, c) { return Bx.units.filter(function (w) { return w.side === 'party' && w.cls === c; })[0]; }
+    function putAm(Bx, list) { list.forEach(function (p) { p[0].x = p[1]; p[0].y = p[2]; p[0].tween = null; }); D.grid.setup(Bx.map, Bx.units); Bx.cache = null; }
+    try {
+      if (!CAm || !CAm.bind) throw new Error('no js/constructs.js amulet (C.bind): the old file');
+      // 1-6. THE SHOW DOOR, its beats (deep16/?amuletshow&lvl=3)
+      var BS = D.amuletshow.make('?amuletshow&lvl=3&fast'); D.scenes.length = 0; D.push(BS); if (BS.baking) { BS.baking = false; BS.enter(); } D.battle = BS;
+      for (var kS = 0; kS < 60000 && (BS.amuletReport || []).length < 7; kS++) { var stS = BS.co.next(); if (stS.done) break; if (typeof stS.value === 'number') BS.t += Math.max(1, stS.value); }
+      (BS.amuletReport || ['FAIL the show made no report']).forEach(function (l) { repAm.checks.push(l.replace(/^(ok   |FAIL )/, '$1the show: ')); });
+      if ((BS.amuletReport || []).length < 7) okAm('the show ran its seven checks (' + (BS.amuletReport || []).length + ')', false);
+      D.scenes.length = 0;
+      // 7. A GUARDIAN WITH NO MASTER: the brute, as the cutter built it -- no amulet, standing, its two fists, a blow on it its own
+      var B7 = mkAm('?npc=shieldguardian&vs=fighter:5&lvl=5'), g7 = kindAm(B7, 'shieldguardian'), f7 = clsAm(B7, 'fighter');
+      var hp7 = g7.hp; B7.hurt(g7, 10, 'slashing'); D.rules.startTurn(f7);
+      okAm('7 no master: the brute (amulet ' + JSON.stringify(g7.amu || null) + ', standing ' + D.grid.standing(g7) + ', fists ' + JSON.stringify(g7.multi) + ', a blow of 10 took ' + (hp7 - g7.hp) + ', the TAKE row ' + B7.commands(f7).some(function (c) { return c.id === 'takeamulet'; }) + ')',
+        !g7.amu && D.grid.standing(g7) && hp7 - g7.hp === 10 && !B7.commands(f7).some(function (c) { return c.id === 'takeamulet'; }));
+      // 8. AN IDLE GUARDIAN IS NO OPPONENT: the master killed, the guardian left idle -- the fight WON; with a goblin still up, not yet
+      var B8 = mkAm('?npc=spellweaver,shieldguardian,goblin&vs=fighter:5,rogue:5&lvl=5'), s8 = kindAm(B8, 'spellweaver'), g8 = kindAm(B8, 'shieldguardian'), gb8 = kindAm(B8, 'goblin');
+      CAm.bind(B8, g8, s8, null); putAm(B8, [[s8, 4, 4], [g8, 7, 4]]);
+      B8.hurt(s8, 999, 'force'); B8.sweep && B8.sweep(); var o8a = B8.over(), a8 = (B8.amulets || [])[0];
+      B8.hurt(gb8, 999, 'force'); B8.sweep && B8.sweep(); var o8b = B8.over();
+      okAm('8 the master killed: the amulet at ' + (a8 && [a8.x, a8.y].join(',')) + ' (it fell at 4,4), the guardian idle ' + !!g8.idleGuard + '; with the goblin up the fight is ' + o8a + ', with only the idle guardian left ' + o8b,
+        !!a8 && a8.x === 4 && a8.y === 4 && g8.idleGuard && !o8a && o8b === 'won');
+      // 9. A FOE'S AI TAKES IT UP: the master killed, a bugbear (INT 8) the nearest of its side walks to it and takes it -- the guardian theirs
+      var B9 = mkAm('?npc=spellweaver,shieldguardian,bugbear&vs=fighter:5,rogue:5&lvl=5'), s9 = kindAm(B9, 'spellweaver'), g9 = kindAm(B9, 'shieldguardian'), bb9 = kindAm(B9, 'bugbear');
+      CAm.bind(B9, g9, s9, null); putAm(B9, [[s9, 5, 5], [g9, 9, 2], [bb9, 8, 5]]); B9.units.filter(function (w) { return w.side === 'party'; }).forEach(function (w, i) { w.x = 1; w.y = 1 + i * 2; }); D.grid.setup(B9.map, B9.units);
+      s9.hp = 1; B9.hurt(s9, 2, 'force'); /* (a blow of 2: Bound sends 1 to the guardian -- 999 would kill it through Bound) */ var tk9 = runAm(CAm.aiTurn(B9, bb9));
+      okAm('9 a foe takes it: the bugbear\'s turn taken by it ' + tk9 + ', now at ' + bb9.x + ',' + bb9.y + '; the guardian\'s wearer ' + (g9.amu && g9.amu.wearer) + ', side ' + g9.side + ', idle ' + !!g9.idleGuard + '; the floor ' + (B9.amulets || []).length,
+        tk9 === true && g9.amu && g9.amu.wearer === bb9.id && g9.side === 'foe' && !g9.idleGuard && !(B9.amulets || []).length && bb9.turn.action === 0);
+      // 10. THE PARTY'S AI TAKES IT UP: a hero the class AI runs (&watch), the nearest of the party -- the guardian an ally the AI runs; a Bound blow on her then
+      var B10 = mkAm('?npc=spellweaver,shieldguardian,goblin&vs=fighter:5,rogue:5&lvl=5'), s10 = kindAm(B10, 'spellweaver'), g10 = kindAm(B10, 'shieldguardian'), r10 = clsAm(B10, 'rogue'), f10 = clsAm(B10, 'fighter'), gb10 = kindAm(B10, 'goblin');
+      CAm.bind(B10, g10, s10, null); putAm(B10, [[s10, 6, 6], [g10, 8, 6], [r10, 4, 6], [f10, 1, 1], [gb10, 14, 12]]); r10.guest = r10.classAI = true;
+      s10.hp = 1; B10.hurt(s10, 2, 'force'); var tk10 = runAm(CAm.aiTurn(B10, r10));
+      var hpR10 = r10.hp, hpG10 = g10.hp; r10.maxhp = r10.hp = Math.max(r10.hp, 40); hpR10 = r10.hp; B10.hurt(r10, 9, 'slashing');
+      okAm('10 the party takes it: the rogue\'s turn taken by it ' + tk10 + '; the guardian\'s side ' + g10.side + ', ally ' + !!g10.ally + ', its wearer ' + (g10.amu && g10.amu.wearer) + '; a blow of 9 on her: she took ' + (hpR10 - r10.hp) + ', the guardian ' + (hpG10 - g10.hp),
+        tk10 === true && g10.side === 'party' && g10.ally && g10.amu.wearer === r10.id && hpR10 - r10.hp === 4 && hpG10 - g10.hp === 5);
+      // 11. THE RUNES SEATED: DEFEND on another rune -- that unit's first wears it, Hold Person stored; a guardian bought with others -- the highest-CR of its own unit wears it
+      var B11 = mkAm('?npc=spellweaver,shieldguardian,goblin,shieldguardian&vs=fighter:5&lvl=5'), sw11 = kindAm(B11, 'spellweaver'), gs11 = B11.units.filter(function (u) { return u.kind === 'shieldguardian'; }), gb11 = kindAm(B11, 'goblin');
+      CAm.seatRunes(B11, [{ at: [2, 2], foes: ['shieldguardian'], amulet: { on: [9, 9], who: null, stored: 'holdperson' } }, { at: [9, 9], foes: ['spellweaver'] }], [[gs11[0]], [sw11]]);
+      CAm.seatRunes(B11, [{ at: [3, 3], foes: ['goblin', 'shieldguardian'] }], [[gb11, gs11[1]]]);
+      okAm('11 the runes seated: DEFEND on the spellweaver\'s rune -- worn by ' + (gs11[0].amu && gs11[0].amu.wearer) + ', stored ' + JSON.stringify(gs11[0].amu && gs11[0].amu.stored && gs11[0].amu.stored.id) + '; a guardian in a unit with a goblin -- worn by ' + (gs11[1].amu && gs11[1].amu.wearer),
+        gs11[0].amu && gs11[0].amu.wearer === sw11.id && gs11[0].amu.stored && gs11[0].amu.stored.id === 'holdperson' && gs11[0].amu.stored.dc === sw11.spellDC && gs11[1].amu && gs11[1].amu.wearer === gb11.id);
+      // 12. THE RUNE'S CARD ROWS (js/runes.js): AMULET steps through the wearer's unit, the highest-CR first; STORED through the spellweaver's own of 1st to 4th level and NONE; kept
+      // through a file (RN.fileRunes, RN.clean)
+      var RNm = D.runes, slot12 = { runes: [] }, Bl = { lay: { slot: slot12, entry: [0, 0] }, cards: [] };
+      var rg = { at: [2, 2], foes: ['goblin', 'spellweaver', 'shieldguardian'], post: 'stand' }; slot12.runes.push(rg);
+      var save0 = RNm.save; RNm.save = function () { };
+      try {
+        var who12a = RNm.oneName(RNm.amuletPool(Bl, rg)[RNm.amuletWho(Bl, rg)]), sp12 = RNm.storedList(Bl, rg);
+        RNm.storedStep(Bl, rg, 1); var st12 = rg.amulet && rg.amulet.stored; RNm.amuletStep(Bl, rg, 1); var who12b = RNm.oneName(RNm.amuletPool(Bl, rg)[RNm.amuletWho(Bl, rg)]), sp12b = RNm.storedList(Bl, rg);
+        var file12 = RNm.fileRunes(slot12)[0];
+      } finally { RNm.save = save0; }
+      okAm('12 the card: AMULET first on ' + who12a + ', STORED steps to ' + st12 + ' (of ' + sp12.join(',') + '); AMULET > on ' + who12b + ' (stored ' + JSON.stringify(rg.amulet.stored) + ', the goblin casts ' + sp12b.length + '); in the file ' + JSON.stringify(file12.amulet),
+        /Spell-Weaver/.test(who12a) && sp12.indexOf('lightningbolt') >= 0 && sp12.indexOf('firebolt') < 0 && sp12.indexOf('coneofcold') < 0 && st12 === sp12[0] && /Goblin/.test(who12b) && rg.amulet.stored === null && sp12b.length === 0 && !!file12.amulet && file12.amulet.who === 0);
+    } catch (eAm) { repAm.errors.push(String(eAm && eAm.stack || eAm).slice(0, 900)); }
+    D.d = d0Am;
+    var preAm = document.createElement('pre'); preAm.id = 'out'; preAm.textContent = 'BENCH16 ' + JSON.stringify(repAm);
+    document.body.appendChild(preAm);
+    return;
+  }
   // THE DENS' AUTO END, 12-02 (mode=autoend1202; the play records lane's "Two grid turns ended with move left", his record of 11-01 2017, fight 0, round 2): the dens' field on
   // the grid with three giant bats, the four stood where the record stood them at each of their turns and its commands played; at Vivian's turn after her swing and Aurdin's after his
   // Simples, AUTO END's test (js/ui.js spent) must find a square to step to or a command to take

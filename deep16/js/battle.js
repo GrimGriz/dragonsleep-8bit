@@ -118,6 +118,7 @@
     if (this.o.embed && this.o.embed.revealed) foes.forEach(function (u) { u.hidden0 = false; }); // (seen coming: the roper under the ledger-lamp)
     var lent = (F.allies || []).map(function (f) { return self.makeFoe(Object.assign({ side: 'party', ally: true }, f)); }); // (ours for the fight, the brute's to run: the Skylights' stable fighters up the south road, the garrison behind the hatch -- 10-05)
     this.units = party.concat(foes, lent);
+    if (D.constructs && D.constructs.seatOwn) D.constructs.seatOwn(this); // (a shield guardian's amulet on its master, a fight's own `master`: js/constructs.js, 12-02)
     // (11-10, his record of 11-09: Talmok on each side, and the cards read "R1 Talmok > Talmok  Battleaxe" -- a foe that has the name of one of ours is "(foe)" on every card
     // and in the record; fname: its own name on the cards, not the bestiary's short one -- shortName)
     var ourNames = party.map(function (u) { return u.name; }); foes.forEach(function (u) { if (u.name && ourNames.indexOf(u.name) >= 0) { u.name += ' (foe)'; u.fname = true; } });
@@ -312,7 +313,7 @@
   // seat B (the postures in js/ai.js and js/tactics.js): u.post = { kind: 'stand'|'ambush'|'patrol'|'defend', at: [x, y], to: [x, y] (patrol's second square, or defend's
   // ward), r: ft }. A foe no rune names keeps the square seatBand gave it
   Battle.prototype.seatRunes = function (foes, runes, m, party) {
-    var used = [], taken = {}, reach = {}, step = (m.def && m.def.step) || 10, out = [];
+    var used = [], taken = {}, reach = {}, step = (m.def && m.def.step) || 10, out = [], mems = [];
     var mark = function (u, x, y) { var s = u.size || 1; for (var j = 0; j < s; j++) for (var i = 0; i < s; i++) taken[(x + i) + ',' + (y + j)] = 1; };
     party.forEach(function (u) { if (!u.riding) taken[u.x + ',' + u.y] = 1; });
     var fr = party.filter(function (u) { var q = m.at(u.x, u.y); return !u.riding && q && q.walk; }).map(function (u) { return [u.x, u.y]; });
@@ -338,6 +339,7 @@
     runes.forEach(function (r) {
       var mem = [];
       (r.foes || []).forEach(function (k) { var u = foes.filter(function (f) { return used.indexOf(f) < 0 && (f.rword || f.kind) === k; })[0]; if (u) { used.push(u); mem.push(u); } });
+      mems.push(mem);
       var aloft = !!r.z && mem.length > 0 && mem.every(function (u) { return u.flies || (u.kind && D.FOES[u.kind] && D.FOES[u.kind].fly); }), fw = r.fw || null, toP = party[0] ? [party[0].x, party[0].y] : null;
       mem.forEach(function (u, j) {
         var want = r.sq && r.sq[j], at = want && fits(u, want[0], want[1], aloft) ? want : null;
@@ -350,6 +352,7 @@
         out.push(u);
       });
     });
+    if (D.constructs && D.constructs.seatRunes) D.constructs.seatRunes(this, runes, mems); // (a shield guardian's amulet on the master its rune names -- js/runes.js r.amulet, js/constructs.js; 12-02)
     return out;
   };
   // a story fight: one the 8-bit game sent (this.o.embed), or a story fight's own (data/fights.js `story`) at its door or on the bench -- never the Pocket DM,
@@ -438,7 +441,7 @@
       reckless: !!d.reckless, rageOnHit: !!d.rageOnHit, raging: false,
       // (the 8-bit wagon yard, fight.runWhenHurt: nobody runs until the one at the traces is hit -- then both do, Battle.startRun)
       yields: !!d.yields, // (stops at half his hit points: Battle.over's 'yielded', the 8-bit game's yield)
-      flees: !!d.flees && !(this.fight && (this.fight.noFlee || this.fight.runWhenHurt)), traces: !!f.traces, transfer: !!d.transfer, images: 0, named: !!d.named || !!f.name, swims: !!d.swims, swarm: !!d.swarm, noProne: !!d.noProne,
+      flees: !!d.flees && !(this.fight && (this.fight.noFlee || this.fight.runWhenHurt)), traces: !!f.traces, master0: f.master || null, stored0: f.stored || null, /* (a shield guardian's master and its stored spell, a fight's own: js/constructs.js C.seatOwn) */ transfer: !!d.transfer, images: 0, named: !!d.named || !!f.name, swims: !!d.swims, swarm: !!d.swarm, noProne: !!d.noProne,
       moan: d.moan ? Object.assign({ ready: true }, d.moan) : null,
       gibber: d.gibber || null, aberrant: d.aberrant || null, spittle: d.spittle ? Object.assign({ ready: true }, d.spittle) : null, whelm: d.whelm ? Object.assign({ ready: true }, d.whelm) : null, freeze: !!d.freeze, // (the water elemental's Whelm and Freeze, SRD 5.1: js/ai.js whelm, Battle.hurt -- 10-14) // (the gibbering mouther, SRD 5.1: js/traits.js, ai.js spit -- 10-06)
       leap: d.leap ? Object.assign({ ready: true }, d.leap) : null,
@@ -772,7 +775,7 @@
     // the skylight broken (a defend fight, 10-04 night): the Edifice is breached, and it is lost
     if (this.units.some(function (u) { return u.object && u.breachLoses && (u.dead || u.hp <= 0); })) return 'lost';
     // (a foe turned wholly to stone -- Flesh to Stone's third failed save -- holds no fight open: it had stalled one for good, 10-01)
-    if (!this.alive('foe').filter(function (u) { return !u.summon && !u.dominated && !u.conds.petrified && !(u.conds.stoning && u.conds.stoning.done); }).length && !this.units.some(function (u) { return u.side === 'foe' && u.regenDown && !u.dead; }) && !(this.late || []).some(function (l) { return l.foes && l.foes.length && l.round !== Infinity; })) return 'won'; // (a troll down and knitting holds it open: 10-05) (so does a late wave of foes still to come: Battle.lateOut -- not one held for a call that never came, the Skylights' spiders, 10-05 evening)
+    if (!this.alive('foe').filter(function (u) { return !u.summon && !u.dominated && !u.conds.petrified && !u.idleGuard /* (a shield guardian idle, its amulet on the floor: no opponent -- his 11-26 "qualifies as win if no other opponents", js/constructs.js) */ && !(u.conds.stoning && u.conds.stoning.done); }).length && !this.units.some(function (u) { return u.side === 'foe' && u.regenDown && !u.dead; }) && !(this.late || []).some(function (l) { return l.foes && l.foes.length && l.round !== Infinity; })) return 'won'; // (a troll down and knitting holds it open: 10-05) (so does a late wave of foes still to come: Battle.lateOut -- not one held for a call that never came, the Skylights' spiders, 10-05 evening)
     // one who yields when he is beaten (the cleric at Deepholm's door): at half his hit points, standing, it is over (the
     // 8-bit battle's `yields`: a blow that drops him from above half to nothing kills him instead)
     if (this.units.some(function (u) { return u.side === 'foe' && u.yields && u.hp > 0 && u.hp <= u.maxhp / 2; })) return 'yielded';
@@ -2919,6 +2922,10 @@
         line += '  {c}SHIELD +5{/}';
       }
     }
+    // the SHIELD GUARDIAN's Shield (SRD 5.1, its reaction: "When a creature makes an attack against the wearer of the guardian's amulet, the guardian grants a +2 bonus to the
+    // wearer's AC if the guardian is within 5 feet of the wearer"): taken as Parry is, when the +2 turns the blow (js/constructs.js C.shieldFor; the grid seat 12-02)
+    var sgd = hit && nat !== 20 && D.constructs && D.constructs.shieldFor ? D.constructs.shieldFor(this, tgt) : null;
+    if (sgd && total < ac + 2) { D.constructs.shieldUp(this, sgd, tgt); ac += 2; hit = false; crit = false; line += '  {c}THE SHIELD GUARDIAN +2{/}'; }
     // Parry (the Bandit Captain, SRD 5.1: "The captain adds 2 to its AC against one melee attack that would hit it. To do so, the captain must see the attacker and be
     // wielding a melee weapon." -- a reaction, taken when the +2 turns the blow: a natural 20 is not turned, AC does not make it a miss; 10-02)
     if (hit && nat !== 20 && melee && tgt.parry && tgt.reaction > 0 && RU.canAct(tgt) && !tgt.conds.disarmed && total < ac + tgt.parry && D.magic.seeWhy(this, tgt, att).ok && G.los(tgt, att).clear) {
