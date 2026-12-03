@@ -4,6 +4,13 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `64c8f12a` · the Pocket DM and the races · THE SHIELD GUARDIAN'S AMULET: Bound, the Shield, Spell Storing; the amulet on the floor where the master fell, the guardian idle and no opponent, taken by either side, shattered at the end; the rune card's AMULET and STORED rows; by the grid seat · *"Let's do amulet on the floor where the master fell, and after the spell empties on master's death it's idle (qualifies as win if no other opponents) - where opponent or players can take amulet, which shatters at the end of fight"*
+- 2026-12-02 · `896c5256` · the grid's rules · A caster put down between rays looses no more: Aurdin's second and third Scorching Rays flew after the Patrol Lady's Hellish Rebuke dropped him (his snootwagon run of 11-29) · *"Fix the bugs, we'll get to the road when its right to"*
+- 2026-12-02 · `43c5c12c` · the play records · A foe's walk in the record has every stop, where a walk out, a throw and a walk back read as one 10 ft step
+- 2026-12-02 · `b385689a` · the play records · A Spiritual Weapon's swing names the caster's own square and the weapon's, where it printed the weapon's square as the Mender's
+- 2026-12-02 · `b7389f41` · the story build · Rekknar's seals for the highway, facing X: one whole and four cut, art-wanted 108 paste 5 in part; stock; by the Fresh cutter · *"got some seals in Fresh but the art desk is on hold til 9 pm central, so whats in fresh is what we're getting for now"*
+- 2026-12-02 · `1c911c98` · the story build · The water's earth shore appended to `waterfloor_p1`, art-wanted 110 paste 3 whole; stock
+- 2026-12-02 · `acf97026` · the story build · Rue Urtusk's talking portrait, his idle only, cut on the orc ramp and worn at half-orc step 1; art-wanted 111 opened
 - 2026-12-02 · `875a7dd8` · the story build · `hwfloor_p1` to 312 tiles: the shore corners, outer and inner, and the made road against raw cavern, the 200 before kept in place; stock, laid on no map; by the Fresh cutter of 1202 evening · *"deepholm road to first lamp is our main session goal"*
 - 2026-12-02 · `18a02b3b` · the story build · Water that moves, art-wanted 110 paste 3: `waterfloor_p1` (68 loops) and `waterfall_p1` (9), four frames each; stock, laid on no map; the earth shore asked again · *"start a cutter for the other things in fresh"*
 - 2026-12-02 · `ef418017` · the story build · The generic elf, gnome, half-elf and halfling man and woman: portraits and town figures at the art desk's heights, art-wanted 109 paste 2; stock, worn by no one · *"start a cutter for the other things in fresh"*
