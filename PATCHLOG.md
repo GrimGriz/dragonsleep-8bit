@@ -4,6 +4,22 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-02
 
+- 2026-12-02 · `290f823c` · the grid's rules · The Snoot's wagon at its door staged at level 5, its twelve as they were (at 3 the four lost 10 of 10, at 5 they won 20 of 20); by the grid seat · *"They should be level 5 by the Snoot fight"*, *"Snoot Door - staged at 5"*
+- 2026-12-02 · `ef21c75d` · eyes on the screen · The scene simulator's PLAY-THROUGH (`deep16/scenes.html#play`): the state set at the top, a person clicked and their talk played by the game's own code, what it set kept for the second time; N notes in a file of their own; by the scenes seat · *"can we set it up (opus seat) so that I select the flags at the top, then click the NPC to simulate a play-through version of the conversation - with a N, notes that does like the main menu notes but is its own file"*
+- 2026-12-02 · `769fbfc6` · the grid's rules · A Flaming Sphere roll ended with nothing rolled keeps the bonus action; no XP for yielding Gennet, ruled · *"gennet and flaming sphere leans stand"*
+- 2026-12-02 · `47cd19b9` · the menus · A bow's, crossbow's or sling's ATTACK wears its count [n], and the last shot is asked first · *"when bow attack icon has a [ammo count] next to it - warning on last arrow like we do last handaxe?"*
+- 2026-12-02 · `5cc59a6e` · the gulch revisions · At noon the drummer boy stays at his drums and the crew works the near webs, the one guard with them · *"make sure the drummer boy is at his drums and not out with him"*
+- 2026-12-02 · `33b3c7b1` · the play records · Text and labels from his records: the drum's round, "starts the turn in the web", no "nothing done yet" after a PIVOT, a failed push says why, a foe click written as an attack; by the fixes seat · *"Fix the bugs, we'll get to the road when its right to"*
+- 2026-12-02 · `0919f1a1` · the play records · A fight recorded with no answer given still says who fought it (the Wagon on the Road's foes were Amara and Willem)
+- 2026-12-02 · `fe9f0148` · the grid's rules · The AI weighs no heal on one under Chill Touch, and Preserve Life says what came back
+- 2026-12-02 · `567e2090` · the grid's rules · A web shot's card names the cover it rolls against (Lymen's AC 20 was 18 and cover)
+- 2026-12-02 · `d2b325b3` · the grid's rules · The Oil Flask is thrown with DEX by the SRD, and its burn no longer reads as a vulnerability
+- 2026-12-02 · `7c24d54c` · the grid's rules · Sculpt Spells counts 1 + the level the spell was cast at, by the SRD
+- 2026-12-02 · `718697e9` · the gulch revisions · The gulch's camp stands where the hour puts it whichever way in: a guard check; the south-entry lead was the noon hour · *"that'd be it then"*
+- 2026-12-02 · `4cb85bd8` · the grid's rules · TAKE THE LEGS and the Drillyard's readied plays say they last this turn's next swing, as ruled 11-20
+- 2026-12-02 · `c5a95b11` · the grid's rules · A Mirror Image die that goes at the caster himself is said on the blow
+- 2026-12-02 · `b4a8718e` · the play records · Yielded Gennet at the lake gets no owl's Help and is filed as folk, not a foe
+- 2026-12-02 · `a450ae50` · the play records · The record writes a weapon swap from the M menu's EQUIP as a step; the empty quiver's NOT NOW was clean
 - 2026-12-02 · `64c8f12a` · the Pocket DM and the races · THE SHIELD GUARDIAN'S AMULET: Bound, the Shield, Spell Storing; the amulet on the floor where the master fell, the guardian idle and no opponent, taken by either side, shattered at the end; the rune card's AMULET and STORED rows; by the grid seat · *"Let's do amulet on the floor where the master fell, and after the spell empties on master's death it's idle (qualifies as win if no other opponents) - where opponent or players can take amulet, which shatters at the end of fight"*
 - 2026-12-02 · `896c5256` · the grid's rules · A caster put down between rays looses no more: Aurdin's second and third Scorching Rays flew after the Patrol Lady's Hellish Rebuke dropped him (his snootwagon run of 11-29) · *"Fix the bugs, we'll get to the road when its right to"*
 - 2026-12-02 · `43c5c12c` · the play records · A foe's walk in the record has every stop, where a walk out, a throw and a walk back read as one 10 ft step
