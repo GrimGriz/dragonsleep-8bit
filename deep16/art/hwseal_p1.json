@@ -1,5 +1,5 @@
 {
- "_note": "The highway's seals (tools/hwseal-sheet.py, the art desk's HIGHWAY-PASTE-5-CUT-VARIANTS, art-wanted 108 paste 5, 2026-12-02): a one-square section of rough-cut rock wall with Rekknar's round plug, pale whole (seal_whole_x) or cut and stained red (seal_cut_x1..x4). X FACING ONLY: the wall on the square's upper-right edge, running lower-right; no Y seal yet. Each a box x,y,w,h,ax,ay with the anchor (0,40) the square's REAR (top) vertex.",
+ "_note": "The highway's walls (tools/hwseal-sheet.py, the art desk's HIGHWAY-PASTE-5-CUTTER-HANDOFF page 1, art-wanted 108 paste 5, 2026-12-02): 48 one-square rough-rock wall sections, each a box x,y,w,h,ax,ay. Rekknar's seal whole (seal_whole_*) or cut four ways and stained red (seal_cut_*1..4), the seal slate, the truesilver seam 1..3 and the eaten seam 1..3; each _x (the wall on the square's upper-right edge, running lower-right) and _y (upper-left, running lower-left); each full (39 x 60, anchor X 0,40 / Y 38,40) and _stub (39 x 33, the same wall cut to 12 px, anchor X 0,15 / Y 38,15). The anchor is the square's REAR (top) vertex. The chalk on the slate's shelf is part of the slate cell.",
  "image": "art/hwseal_p1.png",
  "fw": 39,
  "fh": 60,
@@ -12,59 +12,532 @@
   "seal_cut_x1": "40,0,39,60,0,40",
   "seal_cut_x2": "80,0,39,60,0,40",
   "seal_cut_x3": "120,0,39,60,0,40",
-  "seal_cut_x4": "160,0,39,60,0,40"
+  "seal_cut_x4": "160,0,39,60,0,40",
+  "seal_slate_x": "200,0,39,60,0,40",
+  "truesilver_1_x": "240,0,39,60,0,40",
+  "truesilver_2_x": "280,0,39,60,0,40",
+  "truesilver_3_x": "320,0,39,60,0,40",
+  "eaten_seam_1_x": "360,0,39,60,0,40",
+  "eaten_seam_2_x": "400,0,39,60,0,40",
+  "eaten_seam_3_x": "440,0,39,60,0,40",
+  "seal_whole_x_stub": "0,61,39,33,0,15",
+  "seal_cut_x1_stub": "40,61,39,33,0,15",
+  "seal_cut_x2_stub": "80,61,39,33,0,15",
+  "seal_cut_x3_stub": "120,61,39,33,0,15",
+  "seal_cut_x4_stub": "160,61,39,33,0,15",
+  "seal_slate_x_stub": "200,61,39,33,0,15",
+  "truesilver_1_x_stub": "240,61,39,33,0,15",
+  "truesilver_2_x_stub": "280,61,39,33,0,15",
+  "truesilver_3_x_stub": "320,61,39,33,0,15",
+  "eaten_seam_1_x_stub": "360,61,39,33,0,15",
+  "eaten_seam_2_x_stub": "400,61,39,33,0,15",
+  "eaten_seam_3_x_stub": "440,61,39,33,0,15",
+  "seal_whole_y": "0,95,39,60,38,40",
+  "seal_cut_y1": "40,95,39,60,38,40",
+  "seal_cut_y2": "80,95,39,60,38,40",
+  "seal_cut_y3": "120,95,39,60,38,40",
+  "seal_cut_y4": "160,95,39,60,38,40",
+  "seal_slate_y": "200,95,39,60,38,40",
+  "truesilver_1_y": "240,95,39,60,38,40",
+  "truesilver_2_y": "280,95,39,60,38,40",
+  "truesilver_3_y": "320,95,39,60,38,40",
+  "eaten_seam_1_y": "360,95,39,60,38,40",
+  "eaten_seam_2_y": "400,95,39,60,38,40",
+  "eaten_seam_3_y": "440,95,39,60,38,40",
+  "seal_whole_y_stub": "0,156,39,33,38,15",
+  "seal_cut_y1_stub": "40,156,39,33,38,15",
+  "seal_cut_y2_stub": "80,156,39,33,38,15",
+  "seal_cut_y3_stub": "120,156,39,33,38,15",
+  "seal_cut_y4_stub": "160,156,39,33,38,15",
+  "seal_slate_y_stub": "200,156,39,33,38,15",
+  "truesilver_1_y_stub": "240,156,39,33,38,15",
+  "truesilver_2_y_stub": "280,156,39,33,38,15",
+  "truesilver_3_y_stub": "320,156,39,33,38,15",
+  "eaten_seam_1_y_stub": "360,156,39,33,38,15",
+  "eaten_seam_2_y_stub": "400,156,39,33,38,15",
+  "eaten_seam_3_y_stub": "440,156,39,33,38,15"
  },
  "cells": {
   "seal_whole_x": {
    "id": "SEAL-WHOLE-X",
-   "facing": "X",
-   "state": "Whole",
    "foot": [
     1,
     1
    ],
-   "wall": "x"
+   "source": "HIGHWAY-PASTE-5-SEAL-SOURCE",
+   "wall": "x",
+   "stub": false
   },
   "seal_cut_x1": {
    "id": "SEAL-CUT-X1",
-   "facing": "X",
-   "state": "Cut lower right",
    "foot": [
     1,
     1
    ],
-   "wall": "x"
+   "source": "HIGHWAY-PASTE-5-SEAL-SOURCE",
+   "wall": "x",
+   "stub": false
   },
   "seal_cut_x2": {
    "id": "SEAL-CUT-X2",
-   "facing": "X",
-   "state": "Cut upper left",
    "foot": [
     1,
     1
    ],
-   "wall": "x"
+   "source": "HIGHWAY-PASTE-5-THREE-NEW-CUTS-SOURCE",
+   "wall": "x",
+   "stub": false
   },
   "seal_cut_x3": {
    "id": "SEAL-CUT-X3",
-   "facing": "X",
-   "state": "Cut top with a vertical split",
    "foot": [
     1,
     1
    ],
-   "wall": "x"
+   "source": "HIGHWAY-PASTE-5-THREE-NEW-CUTS-SOURCE",
+   "wall": "x",
+   "stub": false
   },
   "seal_cut_x4": {
    "id": "SEAL-CUT-X4",
-   "facing": "X",
-   "state": "Cut lower left",
    "foot": [
     1,
     1
    ],
-   "wall": "x"
+   "source": "HIGHWAY-PASTE-5-THREE-NEW-CUTS-SOURCE",
+   "wall": "x",
+   "stub": false
+  },
+  "seal_slate_x": {
+   "id": "SEAL-SLATE-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-STATION-SEAL-SLATE",
+   "wall": "x",
+   "stub": false
+  },
+  "truesilver_1_x": {
+   "id": "TRUESILVER-1-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "x",
+   "stub": false
+  },
+  "truesilver_2_x": {
+   "id": "TRUESILVER-2-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "x",
+   "stub": false
+  },
+  "truesilver_3_x": {
+   "id": "TRUESILVER-3-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "x",
+   "stub": false
+  },
+  "eaten_seam_1_x": {
+   "id": "EATEN-SEAM-1-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "x",
+   "stub": false
+  },
+  "eaten_seam_2_x": {
+   "id": "EATEN-SEAM-2-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "x",
+   "stub": false
+  },
+  "eaten_seam_3_x": {
+   "id": "EATEN-SEAM-3-X",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "x",
+   "stub": false
+  },
+  "seal_whole_x_stub": {
+   "id": "SEAL-WHOLE-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "seal_cut_x1_stub": {
+   "id": "SEAL-CUT-X1-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "seal_cut_x2_stub": {
+   "id": "SEAL-CUT-X2-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "seal_cut_x3_stub": {
+   "id": "SEAL-CUT-X3-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "x",
+   "stub": true
+  },
+  "seal_cut_x4_stub": {
+   "id": "SEAL-CUT-X4-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "seal_slate_x_stub": {
+   "id": "SEAL-SLATE-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "truesilver_1_x_stub": {
+   "id": "TRUESILVER-1-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "truesilver_2_x_stub": {
+   "id": "TRUESILVER-2-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "x",
+   "stub": true
+  },
+  "truesilver_3_x_stub": {
+   "id": "TRUESILVER-3-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "x",
+   "stub": true
+  },
+  "eaten_seam_1_x_stub": {
+   "id": "EATEN-SEAM-1-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "x",
+   "stub": true
+  },
+  "eaten_seam_2_x_stub": {
+   "id": "EATEN-SEAM-2-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "x",
+   "stub": true
+  },
+  "eaten_seam_3_x_stub": {
+   "id": "EATEN-SEAM-3-X-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "x",
+   "stub": true
+  },
+  "seal_whole_y": {
+   "id": "SEAL-WHOLE-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-SEALS-Y",
+   "wall": "y",
+   "stub": false
+  },
+  "seal_cut_y1": {
+   "id": "SEAL-CUT-Y1",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-SEALS-Y",
+   "wall": "y",
+   "stub": false
+  },
+  "seal_cut_y2": {
+   "id": "SEAL-CUT-Y2",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-SEALS-Y",
+   "wall": "y",
+   "stub": false
+  },
+  "seal_cut_y3": {
+   "id": "SEAL-CUT-Y3",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-SEALS-Y",
+   "wall": "y",
+   "stub": false
+  },
+  "seal_cut_y4": {
+   "id": "SEAL-CUT-Y4",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-SEALS-Y",
+   "wall": "y",
+   "stub": false
+  },
+  "seal_slate_y": {
+   "id": "SEAL-SLATE-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-STATION-SEAL-SLATE",
+   "wall": "y",
+   "stub": false
+  },
+  "truesilver_1_y": {
+   "id": "TRUESILVER-1-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "y",
+   "stub": false
+  },
+  "truesilver_2_y": {
+   "id": "TRUESILVER-2-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "y",
+   "stub": false
+  },
+  "truesilver_3_y": {
+   "id": "TRUESILVER-3-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "y",
+   "stub": false
+  },
+  "eaten_seam_1_y": {
+   "id": "EATEN-SEAM-1-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "y",
+   "stub": false
+  },
+  "eaten_seam_2_y": {
+   "id": "EATEN-SEAM-2-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "y",
+   "stub": false
+  },
+  "eaten_seam_3_y": {
+   "id": "EATEN-SEAM-3-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+   "wall": "y",
+   "stub": false
+  },
+  "seal_whole_y_stub": {
+   "id": "SEAL-WHOLE-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "seal_cut_y1_stub": {
+   "id": "SEAL-CUT-Y1-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "seal_cut_y2_stub": {
+   "id": "SEAL-CUT-Y2-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "seal_cut_y3_stub": {
+   "id": "SEAL-CUT-Y3-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "y",
+   "stub": true
+  },
+  "seal_cut_y4_stub": {
+   "id": "SEAL-CUT-Y4-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "seal_slate_y_stub": {
+   "id": "SEAL-SLATE-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "truesilver_1_y_stub": {
+   "id": "TRUESILVER-1-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "truesilver_2_y_stub": {
+   "id": "TRUESILVER-2-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "y",
+   "stub": true
+  },
+  "truesilver_3_y_stub": {
+   "id": "TRUESILVER-3-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "y",
+   "stub": true
+  },
+  "eaten_seam_1_y_stub": {
+   "id": "EATEN-SEAM-1-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-A",
+   "wall": "y",
+   "stub": true
+  },
+  "eaten_seam_2_y_stub": {
+   "id": "EATEN-SEAM-2-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "y",
+   "stub": true
+  },
+  "eaten_seam_3_y_stub": {
+   "id": "EATEN-SEAM-3-Y-STUB",
+   "foot": [
+    1,
+    1
+   ],
+   "source": "P1-WALL-STUBS-B",
+   "wall": "y",
+   "stub": true
   }
  },
- "source": "generated by the art desk (2026-12-02, HIGHWAY-PASTE-5-CUT-VARIANTS: deep16/_src/highway-108/paste5-seals-1202), cut by tools/hwseal-sheet.py"
+ "source": "generated by the art desk (2026-12-02, HIGHWAY-PASTE-5-CUTTER-HANDOFF: deep16/_src/highway-108/paste5-1202d), cut by tools/hwseal-sheet.py"
 }
