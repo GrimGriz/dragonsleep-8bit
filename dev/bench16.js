@@ -38941,6 +38941,20 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var eq1 = B1.rec.steps.slice(st1).filter(function (s) { return s.cmd && s.cmd.do === 'equip'; })[0];
       okR('1b EQUIP in the M menu, the quarterstaff: in hand ' + v1.weapon.name + ', the action ' + v1.turn.action + '; the record\'s step ' + (eq1 ? JSON.stringify(eq1.cmd) + ' via ' + eq1.via : '(none)') + ' (want Quarterstaff, 0, an equip step via the menu)',
         !!qs1 && v1.weapon.name === 'Quarterstaff' && v1.turn.action === 0 && !!eq1 && eq1.cmd.id === 'quarterstaff' && /M menu/.test(eq1.via));
+      // 2. GENNET YIELDED, THE LAKE'S OFFERING (11-30 08:41:21, R1): she sits as `side: 'offering'`, a bystander (js/secondact.js A.lakeFight) -- the owl's Help went to her
+      // ("the next ally to swing at Gennet Waterby") and the record's SQUARES listed her under foes. Now the owl's Help passes over a bystander and the record files her as folk
+      var dat2 = D.save.fixture(4); dat2.flags = { familiar: { kind: 'owl', by: 'aurdin', hp: 1 } };
+      var B2 = new D.Battle({ ladder: true, fight: 'snoot', bench: true, data: dat2 }); D.battle = B2; B2.enter();
+      var fam2 = B2.units.filter(function (u) { return u.familiar; })[0], au2 = B2.units.filter(function (u) { return u.id === 'aurdin'; })[0], fo2 = B2.units.filter(function (u) { return u.side === 'foe'; });
+      var gn2 = fo2[0]; fo2.slice(1).forEach(function (f) { f.hp = 0; f.dead = true; }); gn2.side = 'offering'; gn2.bystander = true; gn2.offering = true; gn2.name = 'Gennet Waterby';
+      au2.x = 10; au2.y = 12; gn2.x = 10; gn2.y = 9; D.grid.setup(D.grid.map, B2.units); D.rules.startTurn(fam2);
+      var pl2 = D.familiar.helpPlan(B2, fam2, fam2.speed || 60);
+      D.rec.start(B2, { fight: 'records1202-2', name: 'the lake', level: 4 }); B2.rec.party = [];
+      B2.co = (function* () { yield { turn: au2 }; yield { turn: au2 }; })(); D.rules.startTurn(au2); B2.req = null; B2.step(); B2.answer({ do: 'wait' });
+      var ts2 = (B2.rec.steps.filter(function (s) { return s.turnStart; })[0] || {}).turnStart || {}, nm2 = function (L) { return (L || []).map(function (b) { return b.name || b.id || JSON.stringify(b).slice(0, 30); }).join(', '); };
+      var inFoes2 = (ts2.foes || []).some(function (b) { return /Gennet/.test(JSON.stringify(b)); }), inFolk2 = (ts2.folk || []).some(function (b) { return /Gennet/.test(JSON.stringify(b)); });
+      okR('2 Gennet sitting as the offering (side offering, a bystander), nothing else up: the owl\'s Help plan ' + (pl2 ? 'at ' + (pl2.f && pl2.f.name) : 'none') + '; Aurdin\'s turn in the record -- foes [' + nm2(ts2.foes) + '], folk [' + nm2(ts2.folk) + '] (want none; Gennet among the folk, not the foes)',
+        !pl2 && !inFoes2 && inFolk2);
     } catch (eR) { repR.errors.push(String(eR && eR.stack || eR).slice(0, 900)); }
     UIr.opts = Object.assign(UIr.opts, opts0R); D.d = d0R;
     if (errs.length) repR.errors = repR.errors.concat(errs);

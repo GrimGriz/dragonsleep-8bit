@@ -125,7 +125,9 @@
   function helpPlan(B, u, move) {
     if (!u.turn) u.turn = { move: u.speed, action: 1, bonus: 0, disengaged: false };
     var mates = B.units.filter(function (w) { return w.side === u.side && w !== u && !w.familiar && G.standing(w); });
-    var foes = B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && !w.ethereal && !w.conds.invisible && !w.conds.hidden; });
+    // (never a bystander: Gennet yielded and sat as the lake's offering, side 'offering', took the owl's Help -- "the next ally to swing at Gennet Waterby" -- in his lake fight of
+    // 11-30 08:41:21, R1; the play records lane's 12-02 evening list, item 2, the fixes seat fixes-1202b)
+    var foes = B.units.filter(function (w) { return G.hostile(u, w) && !w.bystander && G.standing(w) && !w.ethereal && !w.conds.invisible && !w.conds.hidden; });
     if (!foes.length) return null;
     var rm = G.reach(u, u.flyby ? Math.floor(move / 2) : move), best = null;
     foes.forEach(function (f) {

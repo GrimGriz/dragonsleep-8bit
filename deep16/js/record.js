@@ -99,9 +99,9 @@
   function turnStart(B, u, fresh) {
     var live = function (w) { return !w.dead && w.hp > 0 && !w.left && !w.fled; };
     var o = { slots: u.slots && u.slots.slice(), conds: Object.keys(u.conds || {}), torch: u.torch && u.torch.lit ? (u.torch.kind === 'lantern' ? (u.torch.hood ? (u.torch.item || 'lantern') + ' (hooded)' : (u.torch.item || 'lantern')) : true) : false,
-      foes: B.units.filter(function (w) { return w.side !== u.side && live(w); }).map(function (w) { return brief(B, w, u); }),
-      allies: B.units.filter(function (w) { return w.side === u.side && w !== u && live(w) && !folk(w); }).map(function (w) { return brief(B, w, u); }),
-      folk: B.units.filter(function (w) { return w !== u && live(w) && folk(w); }).map(function (w) { return brief(B, w, u); }), // (11-21, the reader of his 11-20 record: the gulch's Ettercap stood among ALLIES -- a floor's own people stand on its fights on the party's side, nobody's allies (ours, above): their own list, dev/records.py prints it)
+      foes: B.units.filter(function (w) { return w.side !== u.side && live(w) && !w.bystander; }).map(function (w) { return brief(B, w, u); }),
+      allies: B.units.filter(function (w) { return w.side === u.side && w !== u && live(w) && !folk(w) && !w.bystander; }).map(function (w) { return brief(B, w, u); }),
+      folk: B.units.filter(function (w) { return w !== u && live(w) && (folk(w) || w.bystander); }).map(function (w) { return brief(B, w, u); }), // (a bystander -- the lake's yielded Gennet, the offering; Elsbeth on the path -- folk, never a foe or an ally: his lake fight of 11-30 08:41:21 listed Gennet under foes, 12-02 evening) // (11-21, the reader of his 11-20 record: the gulch's Ettercap stood among ALLIES -- a floor's own people stand on its fights on the party's side, nobody's allies (ours, above): their own list, dev/records.py prints it)
       ai: u.hp > 0 && !u.dead ? plans(B, u, false, 3, fresh) : [], aiBonus: u.hp > 0 && !u.dead ? plans(B, u, true, 2, fresh) : [] }; // (one who is down has no plan to show: his Fare Home record's "AI would: strikes ... | disengages from 1" beside "Drill is down", 11-26)
     try { o.light = D.light.name(D.light.levelAt(B, u.x, u.y)); } catch (e) { /* (a lit map: nothing to say) */ }
     return o;
