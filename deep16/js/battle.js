@@ -2650,7 +2650,8 @@
     var self = this;
     rides.forEach(function (r) { if (!tgt.dead) self.hurt(tgt, r[0], r[1], { magic: true, blow: blT }); }); // (the riders their own kind, as attack()'s)
     if (!tgt.dead) this.hurt(tgt, dr.total, ox.type, { magic: mag, blow: blT });
-    if (all > 0 && blT.took !== all && !tgt.dead && tgt.hp > 0) this.card(cardT(blT.took), 300, cidT);
+    var tookT = blT.took - (blT.oil || 0); // (the oil's own burn apart: js/oil.js, its own card -- 12-02 evening)
+    if (all > 0 && tookT !== all && !tgt.dead && tgt.hp > 0) this.card(cardT(tookT), 300, cidT);
     this.blowEnd(tgt, blT);
     if (disT && !tgt.dead && tgt.hp > 0 && tgt.hp <= disT.hp) { // (the disruption's save, as attack()'s)
       var dsT = RU.save(tgt, 'wis', disT.dc, false, 'frightened');
@@ -3135,7 +3136,8 @@
     // the card's total says what lands (11-03 night, his "3 - yes": "= 15" read on the card and "Talmok resists slashing: 8 > 4" on the next line, 11 dealt): the blow re-carded
     // in place with what its parts took (`bl.took`, after resistance, vulnerability, immunity, a ward) -- unless it killed mid-blow, its later parts never dealt
     var sumT = dmg + fire + rad + ext + xtra.reduce(function (a, x) { return a + x[0]; }, 0);
-    if (sumT > 0 && bl.took !== sumT && !tgt.dead && tgt.hp > 0) this.card(atkL = [head, line + '  ' + (crit ? '{y}CRITICAL{/}' : '{n}HIT{/}') + why, parts.join('  ') + '  = {r}' + sumT + '{/}, {o}' + bl.took + ' after the ' + (bl.transfer ? 'Damage Transfer' : bl.took > sumT ? 'vulnerability' : bl.took === 0 ? Battle.zeroWhy(bl) : 'resistance') + '{/}'], 300, cid);
+    var tookB = bl.took - (bl.oil || 0); // (the oil's own burn apart -- js/oil.js, its own card "The oil on it catches: 5 fire more": his 11-29 03:45:55 Fire Bolt on an oiled Rat Swarm read "1 fire = 1, 6 after the vulnerability"; the play records lane's 12-02 evening list)
+    if (sumT > 0 && tookB !== sumT && !tgt.dead && tgt.hp > 0) this.card(atkL = [head, line + '  ' + (crit ? '{y}CRITICAL{/}' : '{n}HIT{/}') + why, parts.join('  ') + '  = {r}' + sumT + '{/}, {o}' + tookB + ' after the ' + (bl.transfer ? 'Damage Transfer' : tookB > sumT ? 'vulnerability' : tookB === 0 ? Battle.zeroWhy(bl) : 'resistance') + '{/}'], 300, cid);
     if (foundTxt && !tgt.dead && tgt.hp > 0) this.card([foundTxt], 200); // (found by the blow, said under it -- above)
     this.atkCard = { id: cid, lines: atkL, dealt: bl.took }; // (the blow's card as it stands: TWIN STRIKE's second weapon joins it -- Battle.twinOff, 11-05)
     // Called to Account (ours, 10-30 -- grimoire.js): the one called, harming anyone but its caller, takes the radiant

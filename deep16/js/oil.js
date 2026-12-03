@@ -22,7 +22,10 @@
   // the lit throw: a torch burning in one hand (not a lantern: its flame is shut in) and the other free for the flask
   OIL.lit = function (u) { var L = D.light; return !!(u.torch && L.kindOf(u.torch) !== 'lantern' && L.handsFree(u) >= 1); };
   // the throw as an attack: improvised, Strength alone, 20 ft; the lit one 5 fire on a hit (flat, as the torch's 1: a critical doubles no dice), the plain one no damage (battle.js attack's noDamage)
-  OIL.atk = function (u, lit) { return { name: lit ? 'Oil Flask, lit' : 'Oil Flask', atk: D.mod(((u.abil || {}).str) || 10), dice: lit ? String(OIL.BURN) : '0', mod: 0, type: 'fire', range: [OIL.RANGE, OIL.RANGE], ranged: true, improvised: true, fx: 'fire', noDamage: !lit }; };
+  // (DEXTERITY, 12-02 evening -- the fixes seat fixes-1202b, the play records lane's list item 8: Vivian threw at +0 on 11-29 03:45:55 and 01:41:43, her STR, where she shoots at +6.
+  // SRD 5.1, srd/08-combat.md: "the ability modifier used for a ranged weapon attack is Dexterity. Weapons that have the finesse or thrown property break this rule" -- the flask
+  // is "a ranged attack ... treating the oil as an improvised weapon" and has neither property; the torch's STR is a swing's, a melee attack. No proficiency: an improvised weapon)
+  OIL.atk = function (u, lit) { return { name: lit ? 'Oil Flask, lit' : 'Oil Flask', atk: D.mod(((u.abil || {}).dex) || 10), dice: lit ? String(OIL.BURN) : '0', mod: 0, type: 'fire', range: [OIL.RANGE, OIL.RANGE], ranged: true, improvised: true, fx: 'fire', noDamage: !lit }; };
   // a square the flask may be thrown at: open ground within 20 ft, in a clear line, not the thrower's own (to pour it there, a square beside)
   OIL.squareOK = function (B, u, x, y) {
     var s = G.map.at(x, y); if (!s || !s.open || !s.walk || s.deep) return false;
@@ -127,7 +130,9 @@
     if (u && u.conds && u.conds.oiled && n > 0 && /fire/.test(type || '') && !(o && o.oilBurn) && !u.dead && !u.object && !(u.immune && u.immune.indexOf('fire') >= 0)) {
       delete u.conds.oiled; FX.sparkle(u, 'fire', 16);
       this.card(['{o}The oil on ' + nm(u) + ' catches:{/} {r}' + OIL.BURN + '{/} fire more'], 260);
+      var bw = o && o.blow, t0 = bw ? bw.took : 0;
       hurt0.call(this, u, OIL.BURN, 'fire', Object.assign({}, o || {}, { oilBurn: true }));
+      if (bw) bw.oil = (bw.oil || 0) + (bw.took - t0); // (the oil's own burn, its card above: a blow's card counts it apart -- "1 fire = 1, 6 after the vulnerability" on a Rat Swarm, 11-29 03:45:55)
       oilfire(this, u);
     }
     return r;

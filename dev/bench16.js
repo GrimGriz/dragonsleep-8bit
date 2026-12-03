@@ -38986,6 +38986,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       runR(B7.exec(wz7, { do: 'cast', id: 'shatter', slot: 3, target: { x: 10, y: 10 } }));
       var lg7 = logR(B7, n7), sc7 = (lg7.match(/sculpted out of it/g) || []).length;
       okR('7 Sculpt Spells, Shatter (2nd) from a 3rd-level slot, four friends in it: ' + sc7 + ' sculpted (want 4 -- 1 + the casting\'s level, 3)  "' + lg7.slice(0, 200) + '"', sc7 === 4);
+      // 8. THE OIL FLASK (11-29 03:45:55 and 01:41:43: Vivian threw at +0, her STR, where she shoots at +6): SRD 5.1, a ranged attack "treating the oil as an improvised weapon" --
+      // DEXTERITY (srd/08-combat.md: the ranged attack's; only finesse or thrown break it), no proficiency. And the oil's 5 more on fire is its own card: the Fire Bolt's card no
+      // longer reads "1 fire = 1, 6 after the vulnerability" on an oiled Rat Swarm
+      var B8 = mkR('?npc=goblin&lvl=4&vs=rogue:4,wizard:4'), v8 = sideR(B8, 'party').filter(function (w) { return w.cls === 'rogue'; })[0], w8 = sideR(B8, 'party').filter(function (w) { return w.cls === 'wizard'; })[0], g8 = sideR(B8, 'foe')[0];
+      sideR(B8, 'foe').slice(1).forEach(function (f) { f.hp = 0; f.dead = true; }); v8.abil.str = 10; v8.abil.dex = 18;
+      var oa8 = D.oil.atk(v8, false);
+      v8.x = 3; v8.y = 3; w8.x = 3; w8.y = 5; g8.x = 6; g8.y = 3; g8.hp = g8.maxhp = 200; D.grid.setup(D.grid.map, B8.units);
+      g8.conds.oiled = { till: { who: g8.id, at: 'end', n: 10 } }; D.rules.startTurn(w8); B8.active = w8; var n8 = (B8.log || []).length, d08 = D.d;
+      D.d = function (s) { return s === 20 ? 15 : s === 10 ? 1 : d08.apply(this, arguments); };
+      try { runR(B8.exec(w8, { do: 'cast', id: 'firebolt', target: g8 })); } finally { D.d = d08; }
+      var lg8 = logR(B8, n8);
+      okR('8 the Oil Flask thrown by one of STR 10 and DEX 18: +' + oa8.atk + ' (want +4, DEX, no proficiency); a Fire Bolt for 1 on an oiled goblin: "' + lg8.slice(0, 260) + '" (want the oil\'s 5 its own line, no "after the vulnerability")',
+        oa8.atk === 4 && /The oil on .* catches/.test(lg8) && !/after the vulnerability/.test(lg8));
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)
