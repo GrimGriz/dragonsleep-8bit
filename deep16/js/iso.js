@@ -683,6 +683,7 @@
     var m = iso.map, b = m.bake, o = iso.toScreen(b.x, b.y);
     if (b.paged) drawPages(ctx, b, o, iso.inWorld ? D.W / iso.zoom : D.W, iso.inWorld ? D.H / iso.zoom : D.H); // (a floor too big for one picture: js/town.js's Silverton)
     else ctx.drawImage(b.canvas, o.x, o.y);
+    if (m.floorAnim) m.floorAnim(ctx); // (a floor that moves -- water from its loops, js/waterart.js, 12-03: drawn over the baked floor each frame, under the overlay and all that stands)
     if (overlay) overlay(ctx);
     if (!m.sorted || m.sortedN !== m.props.length) { m.sorted = m.props.slice().sort(byDepth); m.sortedN = m.props.length; }
     var A = m.sorted, Bl = (objs || []).slice().sort(byDepth), list = [], i = 0, j = 0, iEnd = A.length;

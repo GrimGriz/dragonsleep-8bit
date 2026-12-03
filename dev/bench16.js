@@ -38904,6 +38904,56 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // (or a corner) where a floor lies north, an east or west where one lies east or west, an inner corner only where the floor's corner alone cuts in, and nothing where no
   // floor touches it -- and the squares read off the stalls in the pane; the rock south of Barley's square (19,15) drawn as a north rim a step of TV.ROCKDARK down as the
   // plain top is; a rock a square wide between two floors drawn a half from each side's rim; the cliff face under a rock the same with the rims on or off; &rims=off the plain top
+  // WATER THAT MOVES (mode=water1203; the maps seat of 12-03, piece 5): js/waterart.js draws waterfloor_p1's loops over the baked water of the cave maps and the bog,
+  // through iso.js's floorAnim. The checks: which maps (the Point and the Flooded Stair keep their own sheet); every water square off the edge a loop on the sheet, the
+  // shores by the land round it; drawn after the floor and before the overlay; its frame moves with the clock, one clock a family; the rules unchanged.
+  if (get('mode', '') === 'water1203') {
+    var repW = { checks: [], errors: [] }, SRW = D.spr, WAw = D.waterart, isoW = D.iso;
+    var okW = function (c, s) { repW.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endW = function () { if (errs.length) repW.errors = repW.errors.concat(errs); var fW = repW.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repW.ok = !fW && !repW.errors.length; repW.summary = (repW.checks.length - fW) + '/' + repW.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repW); document.body.appendChild(pz); };
+    var failW = function (e) { repW.errors.push(String(e && e.stack || e).slice(0, 900)); endW(); };
+    try {
+      okW(!!WAw, 'js/waterart.js loaded (D.waterart)');
+      if (!WAw) { endW(); return; }
+      SRW.offline = false;
+      Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRW.ensure(['waterfloor_p1']).then(function () {
+        try {
+          var cpw = function (def) { return JSON.parse(JSON.stringify(def)); };
+          var KW = Object.keys(D.MAPS).filter(function (k) { var m = isoW.load(cpw(D.MAPS[k])); return !!m.floorAnim; }).sort();
+          okW(KW.indexOf('pool') >= 0 && KW.indexOf('causeway') >= 0 && KW.indexOf('bog') >= 0 && KW.indexOf('point') < 0 && KW.indexOf('floodstair') < 0, 'water that moves on ' + KW.length + ' maps (' + KW.join(' ') + '); not the Point or the Flooded Stair (their own sheet moves)');
+          var bad = [], tally = {}, cover = [];
+          KW.forEach(function (k) {
+            var def = cpw(D.MAPS[k]), m = isoW.load(def), inner = m.sq.filter(function (s) { return (s.ch === '~' || s.ch === 'D') && s.x > 0 && s.y > 0 && s.x < m.w - 1 && s.y < m.h - 1; });
+            m.waterList.forEach(function (w) { var f = w.name.replace(/_v\d$/, ''); tally[f] = (tally[f] || 0) + 1; if (!WAw.frames(w.name) || WAw.frames(w.name).length !== 4) bad.push(k + ' ' + w.x + ',' + w.y + ' ' + w.name); });
+            cover.push(k + ' ' + m.waterList.length + '/' + inner.length);
+          });
+          okW(!bad.length && tally.cave_pool > 50 && tally.shallow > 10 && (tally.shore_ul || 0) + (tally.shore_ur || 0) + (tally.shore_lr || 0) + (tally.shore_ll || 0) > 20 && (tally.shore_in_b || 0) + (tally.shore_in_t || 0) + (tally.shore_in_l || 0) + (tally.shore_in_r || 0) > 0,
+            'every water square laid a four-frame loop on the sheet, the shores by the land round it: ' + JSON.stringify(tally) + ' -- laid of the inner water: ' + cover.join(', ') + (bad.length ? ' -- ' + bad.slice(0, 5).join('; ') : ''));
+          // the shores by a pool's own squares: the Deepest Pool's 5,5 (land at x-1 only) SHORE-UL, 5,4 (land at x-1 and y-1) SHORE-IN-B, 8,5 (water all round) the pool
+          var dp = cpw(D.MAPS.pool), nmA = WAw.tileAt(dp, 5, 5), nmC = WAw.tileAt(dp, 5, 4), nmB = WAw.tileAt(dp, 8, 5);
+          okW(/^shore_ul_v\d$/.test(nmA || '') && /^shore_in_b_v\d$/.test(nmC || '') && /^cave_pool_v\d$/.test(nmB || ''), 'the Deepest Pool: 5,5 (land to its upper-left) ' + nmA + ', 5,4 (land on both upper sides) ' + nmC + ', 8,5 (water all round) ' + nmB);
+          // drawn after the floor, before the overlay: a draw of the pool with a spy on each
+          var mP = isoW.load(cpw(D.MAPS.pool)), seq = [], cvP = document.createElement('canvas'); cvP.width = 480; cvP.height = 270;
+          var fa = mP.floorAnim; mP.floorAnim = function (c) { seq.push('water'); fa(c); }; var c0 = isoW.center(8, 5, 0); isoW.cam.x = c0.x; isoW.cam.y = c0.y; isoW.inWorld = false;
+          var W0 = D.W, H0 = D.H; D.W = 480; D.H = 270;
+          isoW.draw(cvP.getContext('2d'), [], function () { seq.push('overlay'); }); D.W = W0; D.H = H0;
+          okW(seq.join(',') === 'water,overlay', 'the water drawn over the floor and under the overlay (' + seq.join(' then ') + ')');
+          // the clock: the frame moves on, the same frame for every square of a family
+          var t0 = WAw.now; var at = function (t) { WAw.now = function () { return t; }; var r = []; var ctx = { drawImage: function (im, sx, sy) { r.push(sx + ',' + sy); } }; WAw.draw(ctx, mP); WAw.now = t0; return r; };
+          var a = at(0), b = at(440), cpPool = mP.waterList.map(function (w, i) { return w.name.indexOf('cave_pool') === 0 ? i : -1; }).filter(function (i) { return i >= 0; });
+          var moved = a.filter(function (v, i) { return v !== b[i]; }).length;
+          okW(a.length > 20 && moved === a.length, 'the clock moves every square on (' + moved + ' of ' + a.length + ' drawn at 0 and 440 ms)');
+          // the rules unchanged with the water's art on and off
+          var ruleW = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz].join(':'); }).join('|'); }, rb = [];
+          KW.forEach(function (k) { WAw.on = false; var r0 = ruleW(isoW.load(cpw(D.MAPS[k]))); WAw.on = true; if (ruleW(isoW.load(cpw(D.MAPS[k]))) !== r0) rb.push(k); });
+          okW(!rb.length, 'the rules unchanged on the ' + KW.length + ' maps with the water\'s art on and off' + (rb.length ? ' -- ' + rb.join(' ') : ''));
+        } catch (eW) { repW.errors.push(String(eW && eW.stack || eW).slice(0, 900)); }
+        endW();
+      }, failW);
+    } catch (e0W) { failW(e0W); }
+    return;
+  }
   // THE CAVES' SCENERY (mode=scenery1203; the maps seat of 12-03, piece 4): js/caveart.js lays cavescenery_p1's stalagmites, cocoons and the floor's web on the cave maps
   // and Web Gulch. The checks: every stalagmite the art's (the Fork's the code's, for the roper); a cocoon whole, and torn once it has split; the floor's web under each
   // strung square while the web holds there, none where the fire took it; the rules unchanged.

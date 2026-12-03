@@ -26,7 +26,7 @@ test = """<script>
 window.onerror = function (m, s, l) { var p = document.createElement('pre'); p.textContent = 'LOADERR ' + m + ' @ ' + s + ':' + l; document.body.appendChild(p); };
 var D = window.D16; D.initCanvas(); if (D.audio) D.audio.musicVol = 0;
 (function () { var h = /[?&]hscale=([0-9.]+)/.exec(%r); D.hscale = h && +h[1] > 0 ? +h[1] : 2; if (D.hscale !== 1 && D.iso.setWall) D.iso.setWall(Math.round(D.iso.WALL * D.hscale)); })(); // (the heights as the game draws them: js/main.js, 2 unless &hscale=)
-if (D.caveart && /[?&]props=code\\b/.test(%r)) D.caveart.on = false; // (&props=code: the code's look, for a before)
+if (/[?&]props=code\\b/.test(%r)) ['caveart', 'plants', 'waterart', 'openroad'].forEach(function (k) { if (D[k]) D[k].on = false; }); // (&props=code: the code's look, for a before)
 var Q = %r, AT = %r, ZS = %r, NF = %d;
 D.loadImages(D.spr.images(), function () {
   var fm = /[?&]fight=([a-z0-9]+)/.exec(Q), lq = /[?&]lvl=(\\d+)/.exec(Q), sq = /[?&]seed=(\\d+)/.exec(Q);

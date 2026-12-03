@@ -1334,6 +1334,7 @@ window.D16.MAPS.seamwall = {
 // under an open sky; frogs and snakes in the water.
 window.D16.MAPS.bog = {
   plants: { reeds: 'r', low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'ferns'], share: 0.12 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js) (its r are reed-tussocks)
+  waterArt: { water: 'shallow', shore: 'none' }, // (2026-12-03, the maps seat: water that moves -- js/waterart.js; no shore: its channels a square wide, the earth shore left a sliver of water in grass)
   name: 'The Glowseep',
   sub: 'the bog, off the north road',
   step: 10,
