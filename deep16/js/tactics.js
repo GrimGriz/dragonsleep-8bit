@@ -618,7 +618,9 @@
   EV.holdperson = holdEval; EV.holdmonster = holdEval;
   // the heals: what it gives back where it's needed (the down first, then the worst under half)
   TX.healNeed = function (B, u, w) {
-    if (!w || w.dead || w.fled) return 0;
+    // (none for one no healing reaches -- Chill Touch's "can't regain hit points" (battle.js heal's noHeal), or dead for good: the watched Pocket DM of 11-29 05:52:41, R5, spent
+    // Healing Word and Preserve Life on Teodor under the grave's hand; the play records lane's 12-02 evening list, item 11, the fixes seat fixes-1202b)
+    if (!w || w.dead || w.fled || w.slain || (w.conds && w.conds.noHeal)) return 0;
     var frac = w.hp / Math.max(1, w.maxhp);
     return w.hp <= 0 ? 3 : frac < 0.3 ? 1.6 : frac < 0.55 ? 1 : frac < 0.8 ? 0.35 : 0;
   };
@@ -630,7 +632,7 @@
   // instead: that round of blows, weighed as hit points kept on the other (0.6, a wound's share in TX.worth). Nothing where the foe's next would be as hard a target, or there
   // is no one else. Cure Wounds, Lay on Hands, the potion (below); Healing Word and its Mass (js/grimoire.js)
   TX.raiseWorth = function (B, u, w, got) {
-    if (!w || w.hp > 0 || w.dead) return 0;
+    if (!w || w.hp > 0 || w.dead || !TX.healNeed(B, u, w)) return 0; // (no raise where no heal reaches: TX.healNeed, Chill Touch)
     var acW = RU.ac(w), mine = B.units.filter(function (a) { return a !== w && a.side === w.side && G.standing(a) && !a.object && !a.familiar && !a.summon; });
     return B.units.reduce(function (s, f) {
       if (!G.hostile(w, f) || !G.standing(f) || f.object || !RU.canAct(f) || G.dist(f, w) > G.reachOf(f)) return s;

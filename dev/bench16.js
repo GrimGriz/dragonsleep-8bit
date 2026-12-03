@@ -39008,6 +39008,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       try { D.rules.startTurn(e9); B9.active = e9; runR(D.ai.turn(B9, e9)); } finally { D.grid.los = los9; }
       var lg9 = logR(B9, n9), wl9 = (lg9.match(/WEB \(recharge[^|]*\|[^|]*/) || [''])[0];
       okR('9 the web shot at one of AC ' + ac9 + ' behind half cover: "' + wl9 + '" (want "vs AC ' + ac9 + ' +2 cover")', new RegExp('vs AC ' + ac9 + ' \\+2 cover').test(wl9));
+      // 11. NO HEAL WHERE NONE REACHES (11-29 05:52:41 the Pocket DM, watched, R5: Teodor down under the Patrol Lady's Chill Touch -- "cannot be healed: the grave's hand is on
+      // them" -- and the AI's cleric spent Healing Word and Preserve Life on him, Preserve Life's line reading "+18"): the heals weigh nothing on one under it (TX.healNeed)
+      var B11 = mkR('?npc=goblin&lvl=5&vs=cleric:5,wizard:5'), c11 = sideR(B11, 'party').filter(function (w) { return w.cls === 'cleric'; })[0], z11 = sideR(B11, 'party').filter(function (w) { return w.cls === 'wizard'; })[0], g11 = sideR(B11, 'foe')[0];
+      sideR(B11, 'foe').forEach(function (f) { f.x = 1; f.y = 1; }); D.grid.setup(D.grid.map, B11.units);
+      c11.subclass = 'Life Domain'; c11.feats = Object.assign({}, c11.feats || {}, { channel: 1 }); c11.known = (c11.known || []).concat(['healingword', 'curewounds']).filter(function (k, i, a) { return a.indexOf(k) === i; });
+      z11.x = c11.x + 1; z11.y = c11.y; z11.hp = 0; z11.ko = true; z11.conds.noHeal = { by: g11.id, till: { who: g11.id, at: 'start', n: 1 } }; D.grid.setup(D.grid.map, B11.units);
+      D.rules.startTurn(c11); B11.active = c11;
+      var pl11 = D.tactics.plans(B11, c11, false).concat(D.tactics.plans(B11, c11, true)), heals11 = pl11.filter(function (p) { return /Preserve Life|Healing Word|Cure Wounds|Prayer of Healing|Heal\b|Mass/.test(p.why) && p.score > 0; });
+      okR('11 a Life cleric, her one friend in need down under Chill Touch: need ' + D.tactics.healNeed(B11, c11, z11) + '; heals weighed [' + heals11.map(function (p) { return p.why + ' ' + Math.round(p.score * 10) / 10; }).join(', ') + '] (want 0, none)',
+        D.tactics.healNeed(B11, c11, z11) === 0 && !heals11.length);
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)

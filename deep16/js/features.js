@@ -328,23 +328,23 @@
   // ------------------------------------------------------------------ the cleric: Preserve Life (Life 2, Channel Divinity)
   TX.ACTIONS.push(function (B, u, fs, allies) {
     if (u.cls !== 'cleric' || u.lvl < 2 || u.subclass !== 'Life Domain' || !feat(u, 'channel') || !u.turn.action || u.turn.attacksLeft) return null;
-    var low = allies.filter(function (w) { return !w.dead && G.dist(u, w) <= 30 && w.hp < w.maxhp / 2; });
+    var low = allies.filter(function (w) { return !w.dead && !w.conds.noHeal && G.dist(u, w) <= 30 && w.hp < w.maxhp / 2; }); // (noHeal: Chill Touch -- no hit points come back, 12-02 evening)
     if (low.length < 2 && !low.some(function (w) { return w.hp <= 0; })) return null;
     var pool = 5 * u.lvl, sc = 0, left = pool;
     low.sort(function (a, b) { return a.hp - b.hp; }).forEach(function (w) { var g = Math.min(left, Math.floor(w.maxhp / 2) - Math.max(0, w.hp)); if (g > 0) { left -= g; sc += g * TX.healNeed(B, u, w) + (w.hp <= 0 ? TX.dpr(w) * 2 : 0); } });
     return { kind: 'feature', why: 'Preserve Life', score: sc, go: function* () {
       u.turn.action = 0; u.feats.channel--; var left2 = pool, got = [];
-      low.forEach(function (w) { var g = Math.min(left2, Math.floor(w.maxhp / 2) - Math.max(0, w.hp)); if (g > 0) { left2 -= g; B.heal(w, g); got.push(w.name + ' +' + g); } });
+      low.forEach(function (w) { var g = Math.min(left2, Math.floor(w.maxhp / 2) - Math.max(0, w.hp)); if (g > 0) { left2 -= g; var hg = B.heal(w, g); if (hg > 0) got.push(w.name + ' +' + hg); } }); // (what came back, said: a heal refused says why on its own card)
       D.sfx('heal'); FX.ring(u, 'gold', 50);
       B.card(['{y}' + Nm(B, u) + '{/}: PRESERVE LIFE  {n}' + got.join(', ') + '{/}  {g}(Channel Divinity){/}'], 300); yield 24;
     } };
   });
 
   // the same, for a Life cleric the player runs (the CHANNEL DIVINITY list): the lowest first, each to half its maximum, from 5 x her level
-  F.lifeLow = function (B, u) { return B.units.filter(function (w) { return w.side === u.side && !w.dead && !w.left && G.dist(u, w) <= 30 && w.hp < w.maxhp / 2 && w.type !== 'undead' && w.type !== 'construct'; }); };
+  F.lifeLow = function (B, u) { return B.units.filter(function (w) { return w.side === u.side && !w.dead && !w.left && !w.conds.noHeal && G.dist(u, w) <= 30 && w.hp < w.maxhp / 2 && w.type !== 'undead' && w.type !== 'construct'; }); }; // (noHeal: Chill Touch's hand on it -- the pool goes to the others, 12-02 evening)
   F.preserveLife = function* (B, u) {
     u.turn.action = 0; u.feats.channel--; var left = 5 * u.lvl, got = [];
-    F.lifeLow(B, u).sort(function (a, b) { return a.hp - b.hp; }).forEach(function (w) { var g = Math.min(left, Math.floor(w.maxhp / 2) - Math.max(0, w.hp)); if (g > 0) { left -= g; B.heal(w, g); got.push(w.name + ' +' + g); } });
+    F.lifeLow(B, u).sort(function (a, b) { return a.hp - b.hp; }).forEach(function (w) { var g = Math.min(left, Math.floor(w.maxhp / 2) - Math.max(0, w.hp)); if (g > 0) { left -= g; var hg = B.heal(w, g); if (hg > 0) got.push(w.name + ' +' + hg); } });
     D.sfx('heal'); FX.ring(u, 'gold', 50);
     B.card(['{y}' + Nm(B, u) + '{/}: PRESERVE LIFE  {n}' + (got.join(', ') || 'nobody needed it') + '{/}  {g}(Channel Divinity){/}'], 300); yield 24;
   };
