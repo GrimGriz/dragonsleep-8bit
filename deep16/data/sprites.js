@@ -13039,8 +13039,8 @@
 }
 },
 "hwfloor_p1": {
-"_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02, revised): 200 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet).",
-"image": "art/hwfloor_p1.png?v=f015eb7554",
+"_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02, revised): 200 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet). SHORELINE COMPLETION (12-02 evening): 312 tiles; the 200 before keep their names and places; appended CAVE-WATER-OUT/IN, EDGE-WATER-OUT/IN and PAVE-RAW-EDGE/OUT/IN. A ring round water or round raw cavern, i runs lower-right and j lower-left: an ISLAND (land inside) top corner <fam>-OUT-B, right OUT-L, bottom OUT-T, left OUT-R,its edges the side tiles named by the side the water is on (min j UR, max i LR, max j LL, min i UL); a POCKET (water inside) top corner <fam>-IN-B, right IN-L, bottom IN-T, left IN-R, its edges the side tiles named by the side the water is on (min j LL, max i UL, max j UR, min i LR). The art desk's eight ring previews rebuild pixel for pixel from these tiles; the test lay: the-lab/highway-art/.",
+"image": "art/hwfloor_p1.png?v=c95bfca1c0",
 "fw": 64,
 "fh": 64,
 "ax": 32,
@@ -13247,7 +13247,119 @@
 "edge_water_ul1": "65,429,64,32,32,0",
 "edge_water_ul2": "130,429,64,32,32,0",
 "edge_water_ul3": "195,429,64,32,32,0",
-"edge_water_ul4": "260,429,64,32,32,0"
+"edge_water_ul4": "260,429,64,32,32,0",
+"cave_water_out_t1": "325,429,64,32,32,0",
+"cave_water_out_t2": "390,429,64,32,32,0",
+"cave_water_out_t3": "455,429,64,32,32,0",
+"cave_water_out_t4": "520,429,64,32,32,0",
+"cave_water_out_r1": "585,429,64,32,32,0",
+"cave_water_out_r2": "650,429,64,32,32,0",
+"cave_water_out_r3": "715,429,64,32,32,0",
+"cave_water_out_r4": "780,429,64,32,32,0",
+"cave_water_out_b1": "845,429,64,32,32,0",
+"cave_water_out_b2": "910,429,64,32,32,0",
+"cave_water_out_b3": "0,462,64,32,32,0",
+"cave_water_out_b4": "65,462,64,32,32,0",
+"cave_water_out_l1": "130,462,64,32,32,0",
+"cave_water_out_l2": "195,462,64,32,32,0",
+"cave_water_out_l3": "260,462,64,32,32,0",
+"cave_water_out_l4": "325,462,64,32,32,0",
+"cave_water_in_t1": "390,462,64,32,32,0",
+"cave_water_in_t2": "455,462,64,32,32,0",
+"cave_water_in_t3": "520,462,64,32,32,0",
+"cave_water_in_t4": "585,462,64,32,32,0",
+"cave_water_in_r1": "650,462,64,32,32,0",
+"cave_water_in_r2": "715,462,64,32,32,0",
+"cave_water_in_r3": "780,462,64,32,32,0",
+"cave_water_in_r4": "845,462,64,32,32,0",
+"cave_water_in_b1": "910,462,64,32,32,0",
+"cave_water_in_b2": "0,495,64,32,32,0",
+"cave_water_in_b3": "65,495,64,32,32,0",
+"cave_water_in_b4": "130,495,64,32,32,0",
+"cave_water_in_l1": "195,495,64,32,32,0",
+"cave_water_in_l2": "260,495,64,32,32,0",
+"cave_water_in_l3": "325,495,64,32,32,0",
+"cave_water_in_l4": "390,495,64,32,32,0",
+"edge_water_out_t1": "455,495,64,32,32,0",
+"edge_water_out_t2": "520,495,64,32,32,0",
+"edge_water_out_t3": "585,495,64,32,32,0",
+"edge_water_out_t4": "650,495,64,32,32,0",
+"edge_water_out_r1": "715,495,64,32,32,0",
+"edge_water_out_r2": "780,495,64,32,32,0",
+"edge_water_out_r3": "845,495,64,32,32,0",
+"edge_water_out_r4": "910,495,64,32,32,0",
+"edge_water_out_b1": "0,528,64,32,32,0",
+"edge_water_out_b2": "65,528,64,32,32,0",
+"edge_water_out_b3": "130,528,64,32,32,0",
+"edge_water_out_b4": "195,528,64,32,32,0",
+"edge_water_out_l1": "260,528,64,32,32,0",
+"edge_water_out_l2": "325,528,64,32,32,0",
+"edge_water_out_l3": "390,528,64,32,32,0",
+"edge_water_out_l4": "455,528,64,32,32,0",
+"edge_water_in_t1": "520,528,64,32,32,0",
+"edge_water_in_t2": "585,528,64,32,32,0",
+"edge_water_in_t3": "650,528,64,32,32,0",
+"edge_water_in_t4": "715,528,64,32,32,0",
+"edge_water_in_r1": "780,528,64,32,32,0",
+"edge_water_in_r2": "845,528,64,32,32,0",
+"edge_water_in_r3": "910,528,64,32,32,0",
+"edge_water_in_r4": "0,561,64,32,32,0",
+"edge_water_in_b1": "65,561,64,32,32,0",
+"edge_water_in_b2": "130,561,64,32,32,0",
+"edge_water_in_b3": "195,561,64,32,32,0",
+"edge_water_in_b4": "260,561,64,32,32,0",
+"edge_water_in_l1": "325,561,64,32,32,0",
+"edge_water_in_l2": "390,561,64,32,32,0",
+"edge_water_in_l3": "455,561,64,32,32,0",
+"edge_water_in_l4": "520,561,64,32,32,0",
+"pave_raw_edge_ur1": "585,561,64,32,32,0",
+"pave_raw_edge_ur2": "650,561,64,32,32,0",
+"pave_raw_edge_ur3": "715,561,64,32,32,0",
+"pave_raw_edge_ur4": "780,561,64,32,32,0",
+"pave_raw_edge_lr1": "845,561,64,32,32,0",
+"pave_raw_edge_lr2": "910,561,64,32,32,0",
+"pave_raw_edge_lr3": "0,594,64,32,32,0",
+"pave_raw_edge_lr4": "65,594,64,32,32,0",
+"pave_raw_edge_ll1": "130,594,64,32,32,0",
+"pave_raw_edge_ll2": "195,594,64,32,32,0",
+"pave_raw_edge_ll3": "260,594,64,32,32,0",
+"pave_raw_edge_ll4": "325,594,64,32,32,0",
+"pave_raw_edge_ul1": "390,594,64,32,32,0",
+"pave_raw_edge_ul2": "455,594,64,32,32,0",
+"pave_raw_edge_ul3": "520,594,64,32,32,0",
+"pave_raw_edge_ul4": "585,594,64,32,32,0",
+"pave_raw_out_t1": "650,594,64,32,32,0",
+"pave_raw_out_t2": "715,594,64,32,32,0",
+"pave_raw_out_t3": "780,594,64,32,32,0",
+"pave_raw_out_t4": "845,594,64,32,32,0",
+"pave_raw_out_r1": "910,594,64,32,32,0",
+"pave_raw_out_r2": "0,627,64,32,32,0",
+"pave_raw_out_r3": "65,627,64,32,32,0",
+"pave_raw_out_r4": "130,627,64,32,32,0",
+"pave_raw_out_b1": "195,627,64,32,32,0",
+"pave_raw_out_b2": "260,627,64,32,32,0",
+"pave_raw_out_b3": "325,627,64,32,32,0",
+"pave_raw_out_b4": "390,627,64,32,32,0",
+"pave_raw_out_l1": "455,627,64,32,32,0",
+"pave_raw_out_l2": "520,627,64,32,32,0",
+"pave_raw_out_l3": "585,627,64,32,32,0",
+"pave_raw_out_l4": "650,627,64,32,32,0",
+"pave_raw_in_t1": "715,627,64,32,32,0",
+"pave_raw_in_t2": "780,627,64,32,32,0",
+"pave_raw_in_t3": "845,627,64,32,32,0",
+"pave_raw_in_t4": "910,627,64,32,32,0",
+"pave_raw_in_r1": "0,660,64,32,32,0",
+"pave_raw_in_r2": "65,660,64,32,32,0",
+"pave_raw_in_r3": "130,660,64,32,32,0",
+"pave_raw_in_r4": "195,660,64,32,32,0",
+"pave_raw_in_b1": "260,660,64,32,32,0",
+"pave_raw_in_b2": "325,660,64,32,32,0",
+"pave_raw_in_b3": "390,660,64,32,32,0",
+"pave_raw_in_b4": "455,660,64,32,32,0",
+"pave_raw_in_l1": "520,660,64,32,32,0",
+"pave_raw_in_l2": "585,660,64,32,32,0",
+"pave_raw_in_l3": "650,660,64,32,32,0",
+"pave_raw_in_l4": "715,660,64,32,32,0"
 },
 "cells": {
 "road_x1": {
@@ -15646,6 +15758,1350 @@
 1
 ],
 "facing": "dressed granite, water on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_out_t1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-T1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_out_t2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-T2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_out_t3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-T3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_out_t4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-T4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_out_r1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-R1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_out_r2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-R2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_out_r3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-R3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_out_r4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-R4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_out_b1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-B1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_out_b2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-B2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_out_b3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-B3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_out_b4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-B4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_out_l1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-L1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_out_l2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-L2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_out_l3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-L3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_out_l4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-OUT-L4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_in_t1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-T1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_in_t2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-T2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_in_t3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-T3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_in_t4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-T4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_in_r1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-R1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_in_r2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-R2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_in_r3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-R3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_in_r4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-R4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_in_b1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-B1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_in_b2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-B2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_in_b3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-B3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_in_b4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-B4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"cave_water_in_l1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-L1",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"cave_water_in_l2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-L2",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"cave_water_in_l3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-L3",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"cave_water_in_l4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "CAVE-WATER-IN-L4",
+"foot": [
+1,
+1
+],
+"facing": "raw cavern with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_out_t1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-T1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_out_t2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-T2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_out_t3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-T3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_out_t4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-T4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_out_r1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-R1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_out_r2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-R2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_out_r3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-R3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_out_r4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-R4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_out_b1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-B1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_out_b2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-B2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_out_b3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-B3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_out_b4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-B4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_out_l1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-L1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_out_l2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-L2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_out_l3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-L3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_out_l4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-OUT-L4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite point at the named corner, water round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_in_t1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-T1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_in_t2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-T2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_in_t3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-T3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_in_t4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-T4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_in_r1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-R1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_in_r2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-R2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_in_r3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-R3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_in_r4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-R4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_in_b1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-B1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_in_b2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-B2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_in_b3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-B3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_in_b4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-B4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"edge_water_in_l1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-L1",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"edge_water_in_l2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-L2",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"edge_water_in_l3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-L3",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"edge_water_in_l4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "EDGE-WATER-IN-L4",
+"foot": [
+1,
+1
+],
+"facing": "dressed granite with the water quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_edge_ur1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UR1",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_edge_ur2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UR2",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_edge_ur3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UR3",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_edge_ur4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UR4",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_edge_lr1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LR1",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_edge_lr2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LR2",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_edge_lr3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LR3",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_edge_lr4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LR4",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_edge_ll1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LL1",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_edge_ll2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LL2",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_edge_ll3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LL3",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_edge_ll4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-LL4",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_edge_ul1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UL1",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_edge_ul2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UL2",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_edge_ul3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UL3",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_edge_ul4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-EDGE-UL4",
+"foot": [
+1,
+1
+],
+"facing": "made road, raw cavern on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_out_t1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-T1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_out_t2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-T2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_out_t3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-T3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_out_t4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-T4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_out_r1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-R1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_out_r2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-R2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_out_r3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-R3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_out_r4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-R4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_out_b1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-B1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_out_b2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-B2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_out_b3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-B3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_out_b4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-B4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_out_l1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-L1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_out_l2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-L2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_out_l3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-L3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_out_l4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-OUT-L4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, raw cavern round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_in_t1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-T1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_in_t2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-T2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_in_t3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-T3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_in_t4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-T4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_in_r1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-R1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_in_r2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-R2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_in_r3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-R3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_in_r4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-R4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_in_b1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-B1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_in_b2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-B2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_in_b3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-B3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_in_b4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-B4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_raw_in_l1": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-L1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_raw_in_l2": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-L2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_raw_in_l3": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-L3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_raw_in_l4": {
+"page": "PAGE-4-SHORELINE-AND-LAND-JOINS",
+"id": "PAVE-RAW-IN-L4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the raw cavern quadrant at the named point",
 "wall": null,
 "geometry": null,
 "variant": "4"
