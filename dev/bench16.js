@@ -34268,10 +34268,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var optQ = function (Bx, u, kind, id) { return Bx.gearOptions(u).filter(function (o) { return o.kind === kind && (!id || o.id === id); })[0]; };
       // 4. INGRITH: her own build at her register's 4
       var i4 = NPq.build('ingrith:4', 4, 'party'), i4b = NPq.build('ingrith', 9, 'party'), i6 = NPq.build('ingrith:6', 6, 'party'), i2 = NPq.build('ingrith:2', 2, 'party'), hdI = DS.DATA.heroes.ingrith;
-      okQ(!!i4 && i4.hero === 'ingrith' && i4.name === 'Ingrith' && i4.sheet === 'ingrith_p0' && i4.lvl === 4 && i4.maxhp === hdI.hp && i4.subclass === 'Life Domain' && i4.known.join() === hdI.spells.join() && i4.slots.join() === '4,3',
+      okQ(!!i4 && i4.hero === 'ingrith' && i4.name === 'Ingrith' && i4.sheet === 'ingrith_p2' && i4.lvl === 4 && i4.maxhp === hdI.hp && i4.subclass === 'Life Domain' && i4.known.join() === hdI.spells.join() && i4.slots.join() === '4,3',
         '4a "ingrith:4" is her own sheet (the first game\'s: hero ' + (i4 && i4.hero) + ', ' + (i4 && i4.name) + ', ' + (i4 && i4.sheet) + ', HP ' + (i4 && i4.maxhp) + ', ' + (i4 && i4.subclass) + ', her drafted list in its order, slots ' + (i4 && i4.slots.join('/')) + ')');
       okQ(!!i4b && i4b.hero === 'ingrith' && i4b.lvl === 4, '4b the bare word stands at her register\'s 4 whatever the floor\'s level, on her own sheet (level ' + (i4b && i4b.lvl) + ')');
-      okQ(!!i6 && !i6.hero && i6.lvl === 6 && i6.name === 'Ingrith' && i6.sheet === 'ingrith_p0' && i6.known.indexOf('spiritguardians') >= 0 && !!i2 && !i2.hero && i2.lvl === 2 && i2.name === 'Ingrith' && i2.slots.join() === '3',
+      okQ(!!i6 && !i6.hero && i6.lvl === 6 && i6.name === 'Ingrith' && i6.sheet === 'ingrith_p2' && i6.known.indexOf('spiritguardians') >= 0 && !!i2 && !i2.hero && i2.lvl === 2 && i2.name === 'Ingrith' && i2.slots.join() === '3',
         '4c at 6 and at 2 (no sheet of hers there) the generator\'s Life cleric stands in, by her name and in her figure (6: ' + (i6 && i6.known.length) + ' spells with Spirit Guardians; 2: slots ' + (i2 && i2.slots.join('/')) + ')');
       var Pi = new D.Pocket(); Pi.enter(); Pi.st.party = [{ w: 'ingrith', lvl: 4, loot: [] }]; Pi.st.roster = []; Pi.st.run = null; Pi.cache = {};
       var hI = PKq.sheetOf(PKq.specOf(Pi.st, Pi.st.party[0]));

@@ -280,7 +280,7 @@
     var pyro = B.units.filter(function (u) { return u.name === 'Pyro' || /^pyro/.test(u.sheet || ''); })[0];
     // (the word 'ingrith' builds her cleric -- js/classes.js NPC.NAMED.ingrith, the stats -- with no name or figure of her own: hers are the 8-bit's)
     var ing = B.units.filter(function (u) { return u.side === 'party' && !u.mpmon && u !== pyro; })[0];
-    if (ing) { ing.name = 'Ingrith'; if (D.SHEETS && D.SHEETS.ingrith_p0) ing.sheet = 'ingrith_p0'; }
+    if (ing) { ing.name = 'Ingrith'; if (D.SHEETS && D.SHEETS.ingrith_p2) ing.sheet = 'ingrith_p2'; } // (12-03: her drawn fight figure, art-wanted 112, for the 8-bit's ingrith_p0)
     // a return (CONTINUE) opens on the spinning circle with the four popping out, and the king and his cleric are not there (11-14, the Game Show lane's head 1b; Griz, 10-15:
     // "No reason for them to be (back) there, opening on a spinning portal with the lobstamonkees popping out then "GANGOF4 are back at the Third Lamp" should be plenty")
     if (GS.resume) { [pyro, ing].forEach(function (u) { var j = u ? B.units.indexOf(u) : -1; if (j >= 0) B.units.splice(j, 1); }); pyro = null; ing = null; }

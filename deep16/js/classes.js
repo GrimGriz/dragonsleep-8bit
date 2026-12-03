@@ -404,7 +404,7 @@
       known: ['mageArmor', 'shield', 'protectionfromevilandgood', 'dispelmagic', 'counterspell', 'protectionfromenergy'],
       equip: { weapon: null, armor: null }, alt: null, grimlock: true, twoActions: true,
       naturals: { claw: { name: 'Claw', dice: '1d6', type: 'slashing' }, bite: { name: 'Bite', dice: '1d8', type: 'piercing' } }, combo: ['claw', 'claw', 'bite'] },
-    ingrith: { overlay: true, name: 'Ingrith', named: true, look: 'ingrith_p0', cls: 'cleric', lvl: 4, slots: [4, 3], subclass: 'Life Domain', race: 'dwarf', abil: { str: 12, dex: 10, con: 14, int: 13, wis: 16, cha: 13 },
+    ingrith: { overlay: true, name: 'Ingrith', named: true, look: 'ingrith_p2' /* (12-03, art-wanted 112: her own drawn fight figure, the art desk's INGRITH-P2, tools/ingrith-fight-sheet.py; ingrith_p0, the LPC composite, retires) */, cls: 'cleric', lvl: 4, slots: [4, 3], subclass: 'Life Domain', race: 'dwarf', abil: { str: 12, dex: 10, con: 14, int: 13, wis: 16, cha: 13 },
       equip: { weapon: 'mace', armor: 'chainmail', shield: 'shield' }, hp: 31,
       known: ['sacredflame', 'guidance', 'curewounds', 'healingword', 'bless', 'shieldoffaith', 'aid', 'lesserrestoration', 'spiritualweapon'] }
   };

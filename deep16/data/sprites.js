@@ -20725,6 +20725,100 @@
 ],
 "source": "drawn by the art desk (ART-141-INGRITH-TOWN, 11-12: art-wanted section 54, her town figure in five views), cut by tools/ingrith-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
+"ingrith_p2": {
+"image": "art/ingrith_p2.png?v=be790dba26",
+"fw": 34,
+"fh": 96,
+"ax": 17,
+"ay": 76,
+"top": 38,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 34,
+"fh": 96,
+"ax": 17,
+"ay": 76,
+"frames": 4,
+"fps": 4
+},
+"walk": {
+"y": 768,
+"fw": 40,
+"fh": 96,
+"ax": 20,
+"ay": 76,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"y": 1536,
+"fw": 54,
+"fh": 96,
+"ax": 27,
+"ay": 76,
+"frames": 6,
+"fps": 10,
+"release": 2
+},
+"cast": {
+"y": 2304,
+"fw": 40,
+"fh": 96,
+"ax": 20,
+"ay": 76,
+"frames": 6,
+"fps": 10,
+"release": 3
+},
+"castup": {
+"y": 3072,
+"fw": 36,
+"fh": 96,
+"ax": 18,
+"ay": 76,
+"frames": 6,
+"fps": 10,
+"release": 3
+},
+"flinch": {
+"y": 3840,
+"fw": 34,
+"fh": 96,
+"ax": 17,
+"ay": 76,
+"frames": 4,
+"fps": 12
+},
+"hurt": {
+"y": 4608,
+"fw": 60,
+"fh": 96,
+"ax": 30,
+"ay": 76,
+"frames": 6,
+"fps": 8
+},
+"prone": {
+"y": 5376,
+"fw": 60,
+"fh": 96,
+"ax": 30,
+"ay": 76,
+"frames": 1,
+"fps": 1
+}
+},
+"name": "Ingrith",
+"hold": [
+"walk: all five drawn; the East and North walks' second halves are separately illustrated and assembled (the art desk's source-components/), the opposite leads at frames 1 and 5 hard to verify in E at 1x (its own note): check the cadence at the loop seam",
+"attack: the overhand mace blow, contact on printed frame 3 (`release` 2)",
+"cast: the token lifted in the left hand on frame 4 (`release` 3); castup: the mace overhead, a high hold on frames 3-4 (`release` 3, the last of the hold) -- no glow drawn, the engine's spells are the light",
+"hurt: a knee, then side-lying; frames 3 to 6 carry the mace let go of the grip; prone: settled side-lying with the mace on the ground, matched by width to Hurt 6",
+"the shield on the left forearm and the mace in the right hand throughout; the token a dull steel disc"
+],
+"source": "drawn by the art desk (INGRITH-P2, 12-03: art-wanted section 112, Ingrith Scalebeam's fight figure in five views), cut by tools/ingrith-fight-sheet.py over tools/mender-sheet.py and tools/vivian-sheet.py; SW W NW mirrored"
+},
 "innprops_p1": {
 "_note": "the Halfway Inn's props (tools/innprops-sheet.py, the art desk's return of art-wanted section 36, 2026-11-04): each piece a box x,y,w,h and its anchor ax,ay -- the back corner of its footprint on the ground; `foot` its squares along the grid's x and y; the flames each a frame over its hearth, the hearth's own anchor. js/innprops.js lays them on the inn's floor and cuts each a square at a time for the sort.",
 "image": "art/innprops_p1.png?v=34a31c17da",

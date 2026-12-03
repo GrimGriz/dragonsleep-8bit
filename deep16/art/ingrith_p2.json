@@ -1,0 +1,94 @@
+{
+ "image": "art/ingrith_p2.png",
+ "fw": 34,
+ "fh": 96,
+ "ax": 17,
+ "ay": 76,
+ "top": 38,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 34,
+   "fh": 96,
+   "ax": 17,
+   "ay": 76,
+   "frames": 4,
+   "fps": 4
+  },
+  "walk": {
+   "y": 768,
+   "fw": 40,
+   "fh": 96,
+   "ax": 20,
+   "ay": 76,
+   "frames": 8,
+   "fps": 10
+  },
+  "attack": {
+   "y": 1536,
+   "fw": 54,
+   "fh": 96,
+   "ax": 27,
+   "ay": 76,
+   "frames": 6,
+   "fps": 10,
+   "release": 2
+  },
+  "cast": {
+   "y": 2304,
+   "fw": 40,
+   "fh": 96,
+   "ax": 20,
+   "ay": 76,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "castup": {
+   "y": 3072,
+   "fw": 36,
+   "fh": 96,
+   "ax": 18,
+   "ay": 76,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "flinch": {
+   "y": 3840,
+   "fw": 34,
+   "fh": 96,
+   "ax": 17,
+   "ay": 76,
+   "frames": 4,
+   "fps": 12
+  },
+  "hurt": {
+   "y": 4608,
+   "fw": 60,
+   "fh": 96,
+   "ax": 30,
+   "ay": 76,
+   "frames": 6,
+   "fps": 8
+  },
+  "prone": {
+   "y": 5376,
+   "fw": 60,
+   "fh": 96,
+   "ax": 30,
+   "ay": 76,
+   "frames": 1,
+   "fps": 1
+  }
+ },
+ "name": "Ingrith",
+ "hold": [
+  "walk: all five drawn; the East and North walks' second halves are separately illustrated and assembled (the art desk's source-components/), the opposite leads at frames 1 and 5 hard to verify in E at 1x (its own note): check the cadence at the loop seam",
+  "attack: the overhand mace blow, contact on printed frame 3 (`release` 2)",
+  "cast: the token lifted in the left hand on frame 4 (`release` 3); castup: the mace overhead, a high hold on frames 3-4 (`release` 3, the last of the hold) -- no glow drawn, the engine's spells are the light",
+  "hurt: a knee, then side-lying; frames 3 to 6 carry the mace let go of the grip; prone: settled side-lying with the mace on the ground, matched by width to Hurt 6",
+  "the shield on the left forearm and the mace in the right hand throughout; the token a dull steel disc"
+ ],
+ "source": "drawn by the art desk (INGRITH-P2, 12-03: art-wanted section 112, Ingrith Scalebeam's fight figure in five views), cut by tools/ingrith-fight-sheet.py over tools/mender-sheet.py and tools/vivian-sheet.py; SW W NW mirrored"
+}
