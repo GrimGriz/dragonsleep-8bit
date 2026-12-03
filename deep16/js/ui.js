@@ -1548,6 +1548,7 @@
       fightSwap: function (o) {
         if (!gu) return;
         B.list = null; B.clearCards();
+        if (o.kind !== 'cmd' && o.kind !== 'item' && D.rec && D.rec.equip) D.rec.equip(B, gu, o); // (the swap a step in the play record: js/record.js REC.equip, 12-02 evening)
         if (o.kind === 'cmd') return pickCommand(B, gu, o.cmd);
         if (o.kind === 'item') return itemAim(B, gu, o.e);
         B.swapGear(gu, o);

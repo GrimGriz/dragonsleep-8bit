@@ -214,6 +214,22 @@
     }
     r.steps.push(step); r.last = step;
   };
+  // A SWAP FROM THE M MENU'S EQUIP (12-02 evening, the fixes seat fixes-1202b, on the readers' lead "THE QUIVER IS EMPTY, NOT NOW still swaps": his 11-30 23:22:36 dens, R2,
+  // read NOT NOW, then "Vivian stows one weapon and takes up the Quarterstaff (the action)" with no step between -- the prompt's NOT NOW benched clean (dev/bench16.js
+  // records1202 1); the one way to that line with no answer is EQUIP in the M menu, js/ui.js fightSwap -> battle.js swapGear, and it wrote nothing). A step of its own now,
+  // `cmd` { do: 'equip', id, kind } and `via` 'M menu EQUIP', in its place among the answers, so a reader sees the swap was the menu's and not the prompt's
+  REC.equip = function (B, u, o) {
+    var r = B && B.rec;
+    if (!r || r.done || !u || u.side !== 'party' || !o) return;
+    try {
+      flush(B);
+      if (!r.party.length) partyBlock(B);
+      var step = { round: B.round, who: u.id, at: [u.x, u.y], hp: u.hp, via: 'M menu EQUIP', cmd: { do: 'equip', id: o.id || (o.cmd && o.cmd.id) || (o.e && o.e.id) || o.kind, kind: o.kind } };
+      var T = u.turn || {};
+      if (B.req && B.req.turn === u) { var key = B.round + ':' + u.id; if (r.turnKey !== key) { r.turnKey = key; step.turnStart = turnStart(B, u); } step.left = { move: T.move, action: T.action, bonus: T.bonus, attacksLeft: T.attacksLeft }; }
+      r.steps.push(step); r.last = step;
+    } catch (e) { (r.errors = r.errors || []).push(String(e)); } // (the record must never stop the swap)
+  };
   // the click run (js/ui.js actAt, READY's aim): an answer came of it -- note() wrote it -- or it was turned away, with a refusal's card ({o} or {p}, the orange and the fear's
   // purple) or the error sound; a click that did nothing and said nothing (a wall clicked on MOVE) is not a refusal and leaves nothing. The card's own log lines are the why,
   // so they are not written again under it

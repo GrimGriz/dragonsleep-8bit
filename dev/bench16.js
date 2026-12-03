@@ -38898,6 +38898,56 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preO = document.createElement('pre'); preO.id = 'out'; preO.textContent = 'BENCH16 ' + JSON.stringify(repO); document.body.appendChild(preO);
     return;
   }
+  // THE RECORDS OF 11-28 TO 12-01 (mode=records1202; the fixes seat of 12-02 evening, fixes-1202b; ..\handoff-2026-11-03-the-play-records.md, its 2026-12-02 evening section):
+  // a numbered check an item, each RED on the file before its fix
+  if (get('mode', '') === 'records1202') {
+    var repR = { checks: [], errors: [], report: [] }, UIr = D.ui, IR = D.input, moR = IR.mouse, d0R = D.d, opts0R = Object.assign({}, UIr.opts);
+    function okR(what, v) { repR.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkR(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function sideR(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function logR(Bx, n) { return (Bx.log || []).slice(n || 0).join(' | ').replace(/\{\/?[a-z]*\}/g, ''); }
+    var cvR = document.createElement('canvas'); cvR.width = D.W; cvR.height = D.H; var cxR = cvR.getContext('2d');
+    function drawR(Bx) { var c0 = D.ctx; D.ctx = cxR; try { Bx.draw(cxR); } catch (eD) { repR.report.push('draw: ' + String(eD).slice(0, 200)); } finally { D.ctx = c0; } }
+    // one frame as the page runs it (Battle.frame's input and step, the sprites' gate and the effects left out): the mouse and keys down for it, then all let go (core.js I.clear)
+    function tickR(Bx, o) {
+      o = o || {}; Object.assign(moR, { inside: true, moved: !!o.moved, click: !!o.click, rclick: !!(o.rbtn || o.rclick), rbtn: !!o.rbtn, x: o.x == null ? 100 : o.x, y: o.y == null ? 100 : o.y });
+      (o.keys || []).forEach(function (k) { IR.edge[k] = true; });
+      try { if (Bx.menu) UIr.menuInput(Bx); else if (Bx.req) UIr.input(Bx, Bx.req); else { Bx.wait = 0; Bx.waitFx = false; if (Bx.co) Bx.step(); } } finally { IR.clear(); }
+      drawR(Bx);
+    }
+    try {
+      UIr.opts.style = 'ring'; UIr.opts.confirmEnd = 'idle'; UIr.opts.autoEnd = true;
+      // 1. THE QUIVER IS EMPTY (11-30 23:22:36 the dens, R2): NOT NOW clicked by its own button changes nothing, the frames after it included (a guard: it passed before too);
+      // the swap his record showed after it was EQUIP in the M menu, which wrote no step (1b, RED before js/record.js REC.equip)
+      var B1 = mkR('?npc=giantbat&lvl=4&vs=rogue:4'), v1 = sideR(B1, 'party')[0], g1 = sideR(B1, 'foe')[0];
+      v1.src.equip.weapon = 'shortbow'; v1.weapon = D.save.weaponOf(v1.src);
+      B1.inv = B1.inv.filter(function (s) { return s.id !== 'arrows'; }).concat([{ id: 'quarterstaff', n: 1 }]);
+      B1.co = (function* () { yield* B1.heroTurn(v1); })(); B1.req = null; B1.step();
+      drawR(B1);
+      B1.answer({ do: 'attack', target: g1 });
+      var p1 = B1.req && B1.req.prompt;
+      drawR(B1);
+      var no1 = p1 ? UIr.noOf(p1) : -1, r1 = (B1.promptRects || [])[no1];
+      var n1 = (B1.log || []).length;
+      if (r1) tickR(B1, { click: true, moved: true, x: r1.x + Math.round(r1.w / 2), y: r1.y + Math.round(r1.h / 2) });
+      for (var k1 = 0; k1 < 30; k1++) tickR(B1, { x: r1 ? r1.x + 4 : 100, y: r1 ? r1.y + 4 : 100 });
+      var lg1 = logR(B1, n1);
+      okR('1a THE QUIVER IS EMPTY (' + (p1 ? p1.opts.map(function (o) { return o.label; }).join(' / ') : 'no prompt') + '): NOT NOW clicked at its own button, then 30 frames -- in hand ' + v1.weapon.name + ', the action ' + v1.turn.action + ', no swap line (' + !/stows one weapon/.test(lg1) + ') (want Shortbow, 1, true)',
+        !!p1 && v1.weapon.name === 'Shortbow' && v1.turn.action === 1 && !/stows one weapon/.test(lg1));
+      // 1b. the swap that 11-30's record showed after NOT NOW: EQUIP in the M menu (js/ui.js fightSwap), the one road to swapGear with no answer -- a step of its own in the record now
+      D.rec.start(B1, { fight: 'records1202-1b', name: 'the quiver', level: 4 }); B1.rec.party = []; var st1 = B1.rec.steps.length;
+      D.ui.openMenu(B1); var host1 = B1.menu && B1.menu.m && B1.menu.m.host, qs1 = host1 ? host1.fightEquip().filter(function (o) { return o.kind === 'weapon' && o.id === 'quarterstaff'; })[0] : null;
+      if (qs1) host1.fightSwap(qs1); B1.menu = null;
+      var eq1 = B1.rec.steps.slice(st1).filter(function (s) { return s.cmd && s.cmd.do === 'equip'; })[0];
+      okR('1b EQUIP in the M menu, the quarterstaff: in hand ' + v1.weapon.name + ', the action ' + v1.turn.action + '; the record\'s step ' + (eq1 ? JSON.stringify(eq1.cmd) + ' via ' + eq1.via : '(none)') + ' (want Quarterstaff, 0, an equip step via the menu)',
+        !!qs1 && v1.weapon.name === 'Quarterstaff' && v1.turn.action === 0 && !!eq1 && eq1.cmd.id === 'quarterstaff' && /M menu/.test(eq1.via));
+    } catch (eR) { repR.errors.push(String(eR && eR.stack || eR).slice(0, 900)); }
+    UIr.opts = Object.assign(UIr.opts, opts0R); D.d = d0R;
+    if (errs.length) repR.errors = repR.errors.concat(errs);
+    var preR = document.createElement('pre'); preR.id = 'out'; preR.textContent = 'BENCH16 ' + JSON.stringify(repR);
+    document.body.appendChild(preR);
+    return;
+  }
   // BARLEY'S CHAIN-MAIL BUST AND THE ANCHOR-PIN (mode=mailpin1124; 11-24, the cutter seat cutter-1124c, on the art desk's ART-161 and ART-162 -- Griz's "if we lack the barley
   // chain portrait the regular portrait is better than what we're using for barley portrait scenes" and "art dept request anchor pin for portrait slot (glory seeker fight end)"):
   // the sheets fetched for real, as hexart1028 fetches. Barley in his chain (barley_p3) speaks on pt_barley_mail in the hero box and pt_barley_mail_full on the open screens, both at
