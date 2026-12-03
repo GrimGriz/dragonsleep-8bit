@@ -1,0 +1,83 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-03T18:59:37.871Z",
+ "previous_save": "2026-12-01T07:20:23.126Z",
+ "items": [
+  {
+   "id": "eyes-underfoot-staged-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "DRILL'S TURN BEGINS ON HIS THROWN DAGGER: taken up free, back in the off hand; PICK UP the handaxe beside it at the action (level 3) (11-24)",
+   "pt": "eyes on the screen, 2026-11-24 D10 (the seat eyes-1124; deep16/js/classes.js &underfoot; deep16/js/battle.js Battle.groundUnder, pickUpThrown)",
+   "url": "deep16/?npc=bugbear&lvl=3&vs=~fighter.3.human.16-14-15-9-13-11.rapier_chainmail__dagger_____.Drill..twf.drillyard+shortsword+off:dagger&underfoot&fresh=1124k",
+   "verdict": "unclear",
+   "note": "couldn't pick up handaxe",
+   "at": "2026-12-03T18:59:31.124Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-effects-status-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "STATUS > EFFECTS: what runs on a hero -- spells carried, conditions, the light it gives, and who laid them (level 3) (11-24)",
+   "pt": "the menus, 2026-11-24 (the seat eyes-1124; js/menu.js effectsOf, StatusPage; deep16/js/ui.js UI.condList)",
+   "url": "deep16/?npc=giantspider&lvl=3&conds=poisoned:1,restrained:2,paralyzed:3,light:4&fresh=1124l",
+   "verdict": "unclear",
+   "note": "works, says 2 and shows light in two different ways?",
+   "at": "2026-12-03T18:55:34.270Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-portrait-tints-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE MENU'S PORTRAITS WEAR THE FIGHT'S LOOK: poisoned green, paralyzed violet, a web over the webbed (level 3) (11-24)",
+   "pt": "the menus, 2026-11-24 (the seat eyes-1124; js/menu.js lookOf, drawFace; deep16/js/ui.js UI.condTint; deep16/js/looks.js LK.web)",
+   "url": "deep16/?npc=giantspider&lvl=3&conds=poisoned:1,restrained:2,paralyzed:3,light:4&fresh=1124m",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-03T18:54:40.357Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-options-cycle-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "OPTIONS: a click on MUSIC or SOUND steps it up, 1 to 10, then OFF (11-24)",
+   "pt": "the menus, 2026-11-22 and 11-24 (the seat eyes-1124; js/menu.js OptionsPage.cycle)",
+   "url": "deep16/?npc=goblin&lvl=3&fresh=1124n",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-03T18:54:27.427Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-thrown-row-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "EQUIP'S \"ALT\" ROW NAMED: THROWN, and its words under the list (11-24)",
+   "pt": "the menus, 2026-11-24 C2 (the seat eyes-1124; js/menu.js altRow, MN.ALT_LABEL, MN.ALT_NOTE)",
+   "url": "deep16/?npc=goblin&lvl=3&fresh=1124o",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-03T18:54:14.155Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-protection-ready-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "PROTECTION HELD BACK FOR A READY, and the ask names the blow (11-24)",
+   "pt": "the grid's rules, 2026-11-24 (the grid seat; deep16/js/battle.js the Protection ask, Battle.clawSquare) -- his \"should we not let it fire when readied instead? Check which position locations allow the protection, leave the coverage SRD\"",
+   "url": "deep16/?npc=gnoll,gnoll&vs=~paladin.3.halforc.16-10-14-8-12-15.longsword_chainmail_shield______.Shieldbearer..protection,rogue:3:human&lvl=3&fresh=1124pr",
+   "verdict": "unclear",
+   "note": "this seems like something that is answered mechanically, why eyes row? Non-scripted, the gnolls didn't cooperate.",
+   "at": "2026-12-03T18:53:26.764Z",
+   "new_since_last_save": true
+  }
+ ]
+}
