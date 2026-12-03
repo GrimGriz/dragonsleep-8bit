@@ -22,6 +22,34 @@
   var DS = window.DS = window.DS || {};
   var G1 = 'Eyes: first', G2 = 'Eyes: built this week', G3 = 'Eyes: built before, never seen';
   DS.EYES = {
+    // SÓLSKAFT, A BATTLESTATION: HIS PICKS OF 12-03 (the Sólskaft seat solskaft-1203, on his "4 - Solskaft should be a fully functional battlestation before we send them down the road"
+    // and his answers to its survey; deep16/js/solskaft.js, js/skart.js, content/shops.json qm, content/npcs.json ketil; mode=solskaft1203). Unseen rows on the same things: none
+    // asks what these change (eyes-road-ketil-1120 asks his town figure, kept); eyes-solskaft-street-live-1111, the whole street walked, left standing
+    'eyes-solskaft-eastwalls-1203': { pri: 2, group: G2, title: 'SÓLSKAFT\'S EAST WALLS SEE-THROUGH: the court, the stable, the halls and rooms off the hallway (12-03)', pt: 'the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; deep16/js/skart.js A.eastWall)',
+      obj: 'Walk the court, the stable\'s apron and the hallway: with the east walls down to stubs, do the rooms read?',
+      url: 'deep16/?solskaft&beat=court&lvl=3&fresh=1203e',
+      steps: [['solskaft', 24, 21, 'the court\'s east side, its wall a stub'], ['solskaft', 31, 29, 'the stable from the apron: its east wall down, its back wall whole'], ['solskaft', 7, 27, 'the tollhouse'], ['solskaft', 18, 13, 'the hallway: the halls and rooms either side']],
+      look: 'NEW, your 11-20 note from the court at noon, "I think we\'d do better with most of the east walls usually transparent, save maybe the back wall of the stables", and your "lean" on it: every wall with open floor straight west of it -- the east wall of the room, hall or street beside it, the face the eye sees -- stands as its stub by default. The tollhouse, the stable (the yard hand and the trough seen from the apron), the court\'s east side, Rekknar\'s and the Dormant\'s halls and the rooms behind them read from the hallway, the throne room. Whole as before: the back walls and the south walls (cut only while the party is behind them), the stores (the east store by its own rule on main street), and the stable\'s back wall, the one its mangers stand against. JUDGE: the rooms read; nothing looks like a slab on the floor; whether any east wall should stand after all.' },
+    'eyes-solskaft-ketil-face-1203': { pri: 2, group: G2, title: 'KETIL SPEAKS ON HIS OWN FACE at the vault doors (level 3) (12-03)', pt: 'the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; deep16/js/solskaft.js C.VENDORS.ketil, content/npcs.json ketil)',
+      obj: 'E on Ketil beside Pyro at the vault doors: does he speak on his own portrait, counting who goes by?',
+      url: 'deep16/?solskaft&beat=doors&lvl=3&fresh=1203k',
+      steps: [['solskaft', 20, 29, 'Ketil Silversands: E']],
+      look: 'NEW, your "lean" on the survey\'s 3: Ketil on his portrait pt_ketil (the art desk\'s ART-WANTED-87), the counter\'s screen as Pyro\'s, his first-game line "Ketil Silversands, second at the door. The king stands there. I stand beside him and count who goes by." on his attentive face. FOUND AND FIXED on the way: his other line, "I saw what you carried in from below. It goes out the way it came in: not at all.", was meant only for a party that carried the dead\'s gear in, and its condition read as always true on the grid -- he greeted every party with it. Now only then, on his stern face. JUDGE: his face and the line.' },
+    'eyes-solskaft-qm-shelf-1203': { pri: 2, group: G2, title: 'THE GARRISON STORES SELL THE USEFUL THINGS: arrows, bolts, a lantern, greater potions (level 3) (12-03)', pt: 'the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; content/shops.json qm)',
+      obj: 'E on the quartermaster in the tollhouse, THE SHELVES: are these the right things for four days on the road?',
+      url: 'deep16/?solskaft&beat=toll&lvl=3&fresh=1203q',
+      steps: [['solskaft', 7, 25, 'the quartermaster: E, THE SHELVES']],
+      look: 'NEW, your "If the dwarves have someone manning a store anyway, might as well sell useful stuff": the garrison stores\' shelf was the spec\'s seven (rope, oil, torch, antitoxin, a healer\'s kit, a potion of healing, a tent); added at the items\' own prices: a hooded lantern 50 sp, a greater potion 1500 sp, arrows and crossbow bolts 1 sp each. He still buys nothing. The Ledger-Lamp\'s recharge (50 gp, three charges) comes with the road\'s piece H, by your "lean". JUDGE: the list -- anything a party leaving for four days would still look for.' },
+    'eyes-solskaft-asdis-save-1203': { pri: 2, group: G2, title: 'ÁSDÍS\'S ROOM SAVES: M, SAVE by her hearth, and the morning after her cot (level 3) (12-03)', pt: 'the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; deep16/js/solskaft.js M.FLOORS solskaft_asdis, W.DOORS)',
+      obj: 'In Ásdís\'s room, open M: is SAVE offered there now, and in the morning after EAT AND SLEEP?',
+      url: 'deep16/?solskaft&beat=asdis&lvl=3&fresh=1203a',
+      steps: [['solskaft_asdis', 4, 2, 'by Ásdís: M, then E on her, EAT AND SLEEP']],
+      look: 'NEW, your "lean" on the survey\'s 5: her room was a rest point with no save (the Halfway Inn\'s upstairs has one); now it saves, and a load stands the party where it saved, in her room. A show\'s game writes no slot, so here judge that SAVE is offered; in your own game it saves. JUDGE: SAVE in her room and in the morning\'s card.' },
+    'eyes-solskaft-gate-soon-1203': { pri: 2, group: G2, title: 'THE HIGHWAY GATE SAYS COMING SOON (level 3) (12-03)', pt: 'the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; deep16/js/solskaft.js SK.cdoorSay, SK.SOON)',
+      obj: 'On the cart level, E on the highway gate: does it say it is shut, and that the road is coming soon?',
+      url: 'deep16/?solskaft&beat=gate&lvl=3&fresh=1203g',
+      steps: [['solskaft_cart', 32, 6, 'the highway gate: E']],
+      look: 'NEW, your "that\'s probably an area with a scripted scene, gate opening and such - I\'d lean build this end of the hand off and pop up a \'coming soon\' if players try use it now": the gate\'s card now ends "COMING SOON: the road to Deepholm." The scene that opens it (Pyro\'s sending, the bar lifted) is sized for you as its own piece. JUDGE: the words.' },
     // THE SHIELD GUARDIAN'S AMULET (12-02, the grid seat grid-1202, on his ruling of 11-26; deep16/js/constructs.js, js/amuletshow.js, js/runes.js). The unseen row on the guardian,
     // eyes-shieldguardian-1126, asks its look at its size, which this show does not: kept
     'eyes-amulet-1202': { pri: 2, group: G2, title: 'THE SHIELD GUARDIAN\'S AMULET: the Shield, Bound, the master falls, the stored spell, the amulet taken (12-02)', pt: 'the Pocket DM and the races lane, 2026-12-02 (the grid seat grid-1202; deep16/js/constructs.js)',
