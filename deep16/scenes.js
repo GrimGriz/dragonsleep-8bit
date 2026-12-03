@@ -27,7 +27,7 @@
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, $ = function (id) { return document.getElementById(id); };
-  var SIM = window.SCENES = {}, statusEl = $('status');
+  var SIM = window.SCENES = window.SCENES || {}, statusEl = $('status'); // (the play-through's file loads first and hangs its hooks here: deep16/scenes-play.js)
   if (!D || !D.inn || !D.counter || !D.house || !D.roam) { statusEl.textContent = 'the game did not load: ' + (window.SCENES_LOADERR || []).slice(0, 3).join(' · '); statusEl.className = 'bad'; return; }
   var In = D.inn, C = D.counter, H = D.house, R = D.roam, W = D.world, H16 = D.hours;
   var strip = function (s) { return DS.stripCodes ? DS.stripCodes(String(s == null ? '' : s)) : String(s == null ? '' : s); };
@@ -326,6 +326,7 @@
   function stage(e, o) {
     clean(); SIM.stop = false;
     var st = e.stage || {}, m = st.more || {}, flags = {}, off = o.off || {};
+    if (st.play && SIM.playStage) return SIM.playStage(e, o); // (the play-through's own staging: deep16/scenes-play.js)
     Object.keys(o.flags).forEach(function (k) { if (!off[k]) flags[k] = o.flags[k]; });
     if (st.door) {
       var q = '?' + (st.door.split('?')[1] || '');
@@ -370,7 +371,7 @@
     if (kind === 'sys') { d.textContent = said; log.appendChild(d); return d; }
     var tagHtml = (tags || []).map(function (t, i) { return '<span class="tag ' + (t.c || '') + '" data-t="' + i + '" title="' + esc(t.title || t.t) + '">' + esc(t.t) + '</span>'; }).join('');
     d.innerHTML = '<div class="who">' + esc(who || '') + '</div><div><div class="said">' + esc(said) + '</div>' + (tagHtml ? '<div class="tags">' + tagHtml + '</div>' : '') + '</div><button class="noteBtn">NOTE</button>';
-    var n = LINE; d.querySelector('.noteBtn').onclick = function () { noteOn(n, who, said, tags, meta); d.classList.add('noted'); };
+    var n = LINE; d.querySelector('.noteBtn').onclick = function () { if (SIM.playOn && SIM.playNote) SIM.playNote(n, who, said); else noteOn(n, who, said, tags, meta); d.classList.add('noted'); }; // (the play-through's NOTE stamps its own notes: deep16/scenes-play.js)
     Array.prototype.forEach.call(d.querySelectorAll('.tag.more'), function (x) { x.onclick = function () { var t = tags[+x.getAttribute('data-t')]; (t.all || []).forEach(function (s) { var y = document.createElement('span'); y.className = 'tag ' + t.c.replace('more', ''); y.textContent = s; x.parentNode.insertBefore(y, x); }); x.remove(); }; });
     log.appendChild(d); d.scrollIntoView({ block: 'nearest' });
     return d;
@@ -592,7 +593,7 @@
               fired = true; if (!o.pending) sys('(' + o.talk + ' is not standing here on this stage)');
             }
             if (!used) { used = true; if ((s.inv || []).some(function (x) { return x.id === o.use && x.n > 0; })) { useItem(s, o.use); continue; } sys('(no ' + o.use + ' in the pack on this stage)'); }
-            if (!(await idle(s))) break; continue;
+            if (!(await (o.play && SIM.playIdle ? SIM.playIdle(s, o) : idle(s)))) break; continue; // (the play-through: the cast, the bar brought up to the floor -- deep16/scenes-play.js)
           }
           continue;
         }
@@ -617,10 +618,11 @@
     try { o.had = C.renownOf ? C.renownOf() : o.renown; } catch (e2) { o.had = o.renown; } drawStage();
     sys('staged: ' + how + ' · renown ' + o.had + (o.renown == null ? ' (the stage\'s own)' : '') + ' · level ' + (o.lvl || 3) + (o.lead ? ' · ' + o.lead + ' leads' : ''));
     SIM.flush();
-    return SIM.drive({ talk: e.talk || autoTalk(e), use: e.use }).then(function () { }, function (err) { if (err !== STOP) sys('the scene broke: ' + (err && err.message)); });
+    return SIM.drive({ talk: e.talk || autoTalk(e), use: e.use, play: !!(e.stage || {}).play }).then(function () { }, function (err) { if (err !== STOP) sys('the scene broke: ' + (err && err.message)); });
   };
   function autoTalk(e) { // a supper beat or a beat stood beside someone: E on the inn lady, as each beat's note says (E on the inn lady / the traveler / Elsbeth / him)
     var st = e.stage || {}, bt = st.show ? beatOf(st.show, st.beat) : null, n = String((bt && bt.note) || '');
+    if (st.play) return null; // (the play-through talks to whoever he clicks, no one else)
     if (st.show === 'inn' && SUPPERS[st.beat]) return 'gennet'; // (every supper is had of the inn lady: a room, then the table)
     if (st.show === 'inn' && /^barn/.test(st.beat)) return 'barnGoblin';
     if (st.show === 'inn') { var m = /E on (the inn lady|the traveler|Elsbeth|Doran|the girl|him|her|the runner|it)/.exec(n); if (m) return { 'the inn lady': 'gennet', 'the traveler': 'katarina', Elsbeth: 'elsbeth', Doran: 'doranYard|doranIn', 'the girl': 'adoptedKid', 'the runner': 'snootRunner', it: 'barnGoblin', him: 'snootRunner' }[m[1]] || null; }
@@ -630,6 +632,7 @@
   }
   function route() {
     var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (SIM.playRoute && SIM.playRoute(id)) return; // (the play-through's own view: deep16/scenes-play.js)
     var e = id && SIM.byId[id];
     $('front').classList.toggle('hidden', !!e); $('player').classList.toggle('hidden', !e); $('toFront').classList.toggle('hidden', !e);
     if (!e) { clean(); front(); window.scrollTo(0, 0); return; }
@@ -681,8 +684,9 @@
       out.push(r);
     }
     SIM.auto = null; clean();
+    var play = !all && SIM.playProbe ? await SIM.playProbe() : null; // (the play-through clicked through: deep16/scenes-play.js SIM.playProbe)
     var realKeys = []; for (var j = 0; ; j++) { var k = window.SCENES_STORE.real.key.call(window.localStorage, j); if (k == null) break; realKeys.push(k); }
-    var res = { scenes: SIM.entries.length, review: SIM.REVIEW.map(function (r) { return r.id; }), code: CODE.length, series: Object.keys(SERIES).length, loadErrors: (window.SCENES_LOADERR || []).slice(0, 5), all: !!all, runs: out,
+    var res = { scenes: SIM.entries.length, review: SIM.REVIEW.map(function (r) { return r.id; }), code: CODE.length, series: Object.keys(SERIES).length, loadErrors: (window.SCENES_LOADERR || []).slice(0, 5), all: !!all, runs: out, play: play,
       storage: { browser: realKeys, gameKeysOutside: realKeys.filter(function (k) { return !window.SCENES_STORE.mine.test(k); }) }, unreached: SIM.unreached };
     var pre = document.createElement('pre'); pre.id = 'scenes-probe'; pre.textContent = 'SCENES ' + JSON.stringify(res); document.body.appendChild(pre);
     return res;
@@ -694,8 +698,10 @@
   buildCode().then(function () {
     statusEl.textContent = 'the game\'s own scripts: ' + window.SCENES_SCRIPTS + ' loaded' + ((window.SCENES_LOADERR || []).length ? ', ' + window.SCENES_LOADERR.length + ' errors' : '') + ' · ' + SIM.entries.length + ' scenes · ' + CODE.length + ' lines of the code indexed · saves nothing';
     var pq = /[?&]probe(=all)?\b/.exec(location.search);
-    if (pq) { SIM.probe(!!pq[1]); return; }
-    route();
+    if (pq) { (SIM.playBoot ? SIM.playBoot() : Promise.resolve()).then(function () { SIM.probe(!!pq[1]); }); return; }
+    if (SIM.playBoot) SIM.playBoot().then(route, route); else route(); // (the play-through's flag lists read first: deep16/scenes-play.js)
   });
   SIM.CODE = CODE; SIM.SERIES = SERIES; SIM.codeOf = codeOf; SIM.seriesOf = seriesOf;
+  // (what the play-through uses of this file -- deep16/scenes-play.js: the hand, the talk fired, the people here, the log, a clean world)
+  SIM.choose = choose; SIM.fire = fire; SIM.trigsHere = trigsHere; SIM.addLine = addLine; SIM.sys = sys; SIM.clean = clean; SIM.STOP = STOP; SIM.front = front; SIM.autoHand = autoHand;
 })();
