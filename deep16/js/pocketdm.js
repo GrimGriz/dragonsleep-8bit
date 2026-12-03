@@ -1146,7 +1146,10 @@
     ['EVERY URL', 'https://github.com/GrimGriz/dragonsleep-8bit/blob/main/URLS.md', 'URLS.md: the whole list, with what each does'],
     PD.DISCORD
   ];
-  PD.doorsFor = function (st) { return st && st.dm ? [PD.NOTES].concat(PD.DOORS, [PD.DISCORD]) : PD.PUBLIC; };
+  // THE SCENE SIMULATOR, the top door on both tables (12-02, Griz to the lanes desk: "html scenes leans stand, make it the top door in the pocket DM doors"): its front
+  // page, PLAY-THROUGH the top button there (deep16/scenes.html; the seat scenes-1202b). '../deep16/' so it resolves from deep16/ or deep16/index.html alike (PD.doorUrl)
+  PD.SCENES = ['THE SCENE SIMULATOR', '../deep16/scenes.html', 'the talks without loading a game: PLAY-THROUGH sets the flags and you click a person; the scenes and REVIEW'];
+  PD.doorsFor = function (st) { return [PD.SCENES].concat(st && st.dm ? [PD.NOTES].concat(PD.DOORS, [PD.DISCORD]) : PD.PUBLIC); };
   PD.doorUrl = function (u) { if (/^https?:/.test(u)) return u; if (/^\.\.\//.test(u) || u === './') return new URL(u, location.href).href; return location.origin + location.pathname + u; };
   Pocket.prototype.drawDoors = function (ctx) {
     var self = this, per = 11, list = PD.doorsFor(this.st);
