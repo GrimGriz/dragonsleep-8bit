@@ -38907,6 +38907,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function sideR(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
     function logR(Bx, n) { return (Bx.log || []).slice(n || 0).join(' | ').replace(/\{\/?[a-z]*\}/g, ''); }
     var cvR = document.createElement('canvas'); cvR.width = D.W; cvR.height = D.H; var cxR = cvR.getContext('2d');
+    function turnR(Bx, u) { Bx.active = u; Bx.req = { turn: u }; Bx.tool = 'move'; Bx.list = null; Bx.inspect = null; Bx.spell = null; Bx.picks = []; Bx.hoverUnit = null; Bx.endAsk = null; Bx.cards = []; Bx.cache = null; }
     function drawR(Bx) { var c0 = D.ctx; D.ctx = cxR; try { Bx.draw(cxR); } catch (eD) { repR.report.push('draw: ' + String(eD).slice(0, 200)); } finally { D.ctx = c0; } }
     // one frame as the page runs it (Battle.frame's input and step, the sprites' gate and the effects left out): the mouse and keys down for it, then all let go (core.js I.clear)
     function tickR(Bx, o) {
@@ -39028,6 +39029,34 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var kept13 = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'records1202-13' && f.started === st13; })[0];
       okR('13 roadday\'s own foes: ' + fo13 + '; a fight closed with no answer given -- PARTY ' + (kept13 ? (kept13.party || []).length + ' (' + (kept13.party || []).map(function (p) { return p.name; }).join(', ') + ')' : '(no record)') + ', PARTY END ' + (kept13 ? (kept13.partyEnd || []).length : '-') + ' (want the pair among the foes; PARTY as full as PARTY END)',
         /amara/i.test(fo13) && /willem/i.test(fo13) && !!kept13 && (kept13.party || []).length > 0 && (kept13.party || []).length === (kept13.partyEnd || []).length);
+      // T. THE TEXT AND LABELS (the list's paragraph): the drum's line with this fight's round, a hero "starts the turn in the web", no "nothing done yet" after a PIVOT, a wall's
+      // failed push that does not move its target says why, and a foe clicked at rest is written as an attack, not a "move"
+      // T1 (11-29 22:30:58: "R2 The drummer boy is up and at it" before "R0 INITIATIVE", the last fight's round)
+      var flT = function (q) { var B = D.roam.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); return B; };
+      var BT1 = flT('?roam=webgulch&hour=22&at=12,15&seed=12'), gT1 = D.roam.encounter(BT1, 'steps'), kT1 = 0, sT1; while (kT1++ < 400) { sT1 = gT1.next(); if (sT1.done || D.top() !== BT1) break; }
+      var grT1 = BT1.roam.groups[BT1.roam.groups.length - 1]; BT1.round = 3; var nT1 = (BT1.log || []).length, eT1 = D.roam.engage(BT1, grT1, false, 'yours'), jT1 = 0;
+      while (jT1++ < 200) { var xT1 = eT1.next(); if (xT1.done || /drummer boy is up/.test(logR(BT1, nT1))) break; if (xT1.value && (xT1.value.turn || xT1.value.prompt)) break; }
+      var dlT1 = (logR(BT1, nT1).match(/R\d+ The drummer boy is up/) || ['(no drum line)'])[0];
+      okR('T1 the drum\'s line as a fight begins on the floor after a fight of 3 rounds: "' + dlT1 + '" (want R0)', /^R0 /.test(dlT1));
+      D.scenes.length = 0;
+      // T2 (11-30 02:46: "Barley starts its turn in the web")
+      var BT2 = mkR('?npc=goblin&lvl=3&vs=fighter:3'), fT2 = sideR(BT2, 'party')[0]; fT2.name = 'Barley';
+      BT2.webs = [{ by: 'test', sq: [[fT2.x, fT2.y]], dc: 30 }]; var nT2 = (BT2.log || []).length; D.rules.startTurn(fT2); if (!/in the web/.test(logR(BT2, nT2))) D.magic.webCatch(BT2, fT2, 'starts');
+      var lT2 = logR(BT2, nT2); okR('T2 a hero starting the turn in a web: "' + lT2.slice(0, 120) + '" (want "Barley starts the turn in the web")', /Barley starts the turn in the web/.test(lT2));
+      // T3 (11-29 01:57:23 R3, 12-01 07:08:33 R4: "End Shield 3's turn?  nothing done yet" just after its PIVOT)
+      var BT3 = mkR('?npc=goblin&lvl=3&vs=fighter:3'), fT3 = sideR(BT3, 'party')[0]; D.rules.startTurn(fT3); BT3.active = fT3; BT3.req = { turn: fT3 };
+      UIr.opts.confirmEnd = 'idle'; fT3.turn.wallMove = 0; fT3.turn.move = 0; BT3.endAsk = null; BT3.cards = []; var asT3 = UIr.askEnd(BT3, fT3), cdT3 = (BT3.cards || []).map(function (c) { return c.lines.join(' '); }).join(' | ');
+      okR('T3 a wall\'s move spent (MARCH, PIVOT), nothing else: the end asked ' + asT3 + ' "' + cdT3.replace(/\{\/?[a-z]*\}/g, '').slice(0, 100) + '" (want no "nothing done yet")', !/nothing done yet/.test(cdT3));
+      // T4 (12-01 07:08:33 R2: the wall's push failed, 1 bludgeoning, "THE LINE HOLDS ITS GROUND (Odran Vane not moved; nobody steps)", no why) -- the why on the card
+      var srcT4 = String(D.features.wallPush || '') + String(Object.keys(D.features).map(function (k) { return typeof D.features[k] === 'function' && /THE LINE HOLDS ITS GROUND/.test(String(D.features[k])) ? String(D.features[k]) : ''; }).join(''));
+      okR('T4 the push\'s card names why one who failed is not moved (no room behind, or held its ground): ' + /stuckWhy/.test(srcT4) + ' (want true)', /stuckWhy = [^;]*'held its ground' : 'no room behind'/.test(srcT4) && /' not moved' \+ \(sw \?/.test(srcT4));
+      // T5 (11-30 23:22:36: "REFUSED: No attack left this turn: the action is spent.  -- move at 5,8 (Giant Bat)")
+      var BT5 = mkR('?npc=goblin&lvl=3&vs=fighter:3'), fT5 = sideR(BT5, 'party')[0], gT5 = sideR(BT5, 'foe')[0];
+      fT5.x = 3; fT5.y = 3; gT5.x = 4; gT5.y = 3; D.grid.setup(D.grid.map, BT5.units); D.rules.startTurn(fT5); fT5.turn.action = 0; fT5.turn.attacksLeft = 0; fT5.turn.bonus = 0;
+      D.rec.start(BT5, { fight: 'records1202-T5', name: 'the click', level: 3 }); BT5.rec.party = []; turnR(BT5, fT5);
+      var aT5 = []; BT5.answer = function (c) { aT5.push(c); }; UIr.actAt(BT5, fT5, 4, 3, false); delete BT5.answer;
+      var rfT5 = BT5.rec.steps.filter(function (s) { return s.refused != null; })[0];
+      okR('T5 a click on a foe with no attack left, refused: "' + (rfT5 ? rfT5.refused + '" clicked ' + JSON.stringify(rfT5.clicked) : '(no refusal step)"') + ' (want the tool written attack)', !!rfT5 && rfT5.clicked && rfT5.clicked.tool === 'attack');
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)

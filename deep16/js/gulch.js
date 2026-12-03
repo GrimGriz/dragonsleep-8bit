@@ -764,6 +764,7 @@
       B.floorMarks = function (c) { if (fm0) fm0.apply(this, arguments); Gu.drawDrum(c, B); };
       B.heroTurn = function* (u) { yield* ht0.call(this, u); if (Gu.drumAllIn(B)) yield* Gu.drumFlee(B); }; // (the last of them in: the flight at once, before the next turn)
       if (D.house && D.house.trail && D.roam.house && D.roam.house()) D.house.trail('fight', 'Web Gulch: the drummer boy drums (at ' + dr.at[0] + ',' + dr.at[1] + ', ' + dr.ft + ' ft)');
+      B.round = 0; // (this fight's: R.fight zeroes it as it begins, after this card -- the line read "R2 The drummer boy is up and at it" with the last fight's round, his 11-29 22:30:58)
       D.sfx('popup'); B.card(D.roam.wrap(['{y}' + Gu.LINES.drum.on + '{/}']), 300);
     }
     try { return yield* fightGu0.apply(this, arguments); }

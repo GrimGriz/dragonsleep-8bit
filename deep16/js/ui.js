@@ -953,7 +953,7 @@
   // leans"). Asked, the same end again ends it -- but not the right button, which keeps the turn as on every other card (10-30, his "don't let right-click on the warning
   // = yes to end turn warning (other popup it means no)"): SPACE ends it, or the bar's END TURN. how: 'mouse' (the right button), 'bar', 'simple' (where SPACE ends nothing
   // but this card: js/simple.js). True when it asked: the caller ends on false
-  function idleTurn(u) { var T = u.turn || {}; return T.action > 0 && T.bonus > 0 && !(T.moved > 0) && !T.attackAction && !T.spellAction; }
+  function idleTurn(u) { var T = u.turn || {}; return T.action > 0 && T.bonus > 0 && !(T.moved > 0) && T.wallMove !== 0 && !T.attackAction && !T.spellAction; } // (T.wallMove 0: a wall's move spent -- MARCH, DRESS, PIVOT, js/features.js -- "End Shield 3's turn? nothing done yet" just after its PIVOT, his 11-29 01:57:23 and 12-01 07:08:33)
   function noAction(u) { var T = u.turn || {}; return T.action > 0 && !T.attackAction && !T.spellAction; } // (the Action unspent: no Attack, no spell, no Dash or Dodge or the rest -- each sets it to 0)
   UI.noAction = noAction; // (dev/bench16.js gridclicks1029)
   UI.askEnd = function (B, u, how) {
@@ -1349,6 +1349,7 @@
   function tried(B, u, x, y, run) {
     if (!B.rec || !D.rec || !D.rec.tried) return run();
     var w = hoveredAt(B, x, y) || occ(x, y), tool = B.tool === 'spell' && B.spell ? 'spell ' + (B.spell.name || B.spell.id) : B.tool === 'item' && B.itemId ? 'item ' + B.itemId : B.tool;
+    if ((tool === 'move' || tool === 'menu') && w && w.side !== u.side && !w.bystander && G.standing(w)) tool = 'attack'; // (a click on a foe at rest is the swing, as actAt reads it: his 11-30 23:22:36 "REFUSED: No attack left this turn ... -- move at 5,8 (Giant Bat)", 12-02 evening)
     return D.rec.tried(B, u, { x: x, y: y, who: w ? w.id : null, name: w ? (w.side === 'foe' && B.shortName ? B.shortName(w) : w.name) : null, tool: tool || null }, run);
   }
   function actAt(B, u, x, y, byKey) { return tried(B, u, x, y, function () { return actAt0(B, u, x, y, byKey); }); }

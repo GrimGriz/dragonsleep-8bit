@@ -961,11 +961,11 @@
   };
   M.webCatch = function (B, u, how) {
     var wb = M.webAt(B, u);
-    if (!wb && M.zoneShut && !u.webWalker && !u.conds.restrained && !RU.immuneTo(u, 'restrained') && !(u.turn && u.turn.webSaved)) { var shut = M.webAt(B, u, true); if (shut) { if (u.turn) u.turn.webSaved = true; M.zoneShut(B, shut, u, how === 'enters' ? 'blunders into the web' : 'starts its turn in the web'); } }
+    if (!wb && M.zoneShut && !u.webWalker && !u.conds.restrained && !RU.immuneTo(u, 'restrained') && !(u.turn && u.turn.webSaved)) { var shut = M.webAt(B, u, true); if (shut) { if (u.turn) u.turn.webSaved = true; M.zoneShut(B, shut, u, how === 'enters' ? 'blunders into the web' : u.side === 'foe' ? 'starts its turn in the web' : 'starts the turn in the web'); } }
     if (!wb || u.webWalker || u.conds.restrained || RU.immuneTo(u, 'restrained') || (u.turn && u.turn.webSaved)) return false;
     var sv = RU.save(u, 'dex', wb.dc), who = u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}';
     if (u.turn) u.turn.webSaved = true;
-    B.card([who + (how === 'enters' ? ' blunders into the web' : ' starts its turn in the web') + ': DEX ' + RU.saveText(sv) + ' vs DC ' + wb.dc + '  ' + (sv.ok ? '{n}pulls through{/}' : '{p}stuck fast{/}')]);
+    B.card([who + (how === 'enters' ? ' blunders into the web' : u.side === 'foe' ? ' starts its turn in the web' : ' starts the turn in the web') + ': DEX ' /* ("Barley starts its turn in the web", 11-30 02:46: a hero is no "it" -- 12-02 evening) */ + RU.saveText(sv) + ' vs DC ' + wb.dc + '  ' + (sv.ok ? '{n}pulls through{/}' : '{p}stuck fast{/}')]);
     if (sv.ok) return false;
     u.conds.restrained = { dc: wb.dc, by: wb.by }; FX.sparkle(u, 'bone', 12);
     return true;

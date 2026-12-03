@@ -1646,11 +1646,11 @@
     yield 10;
     var stepped = false, stuck = [];
     if (!held.length) {
-      failed.forEach(function (f) { var x0 = f.x, y0 = f.y; D.magic.push(B, { x: f.x - face[0], y: f.y - face[1] }, f, 1); if (f.x === x0 && f.y === y0) stuck.push(f); }); // (not moved: no room behind it, or it held its ground -- HOLD GROUND, the roots)
+      failed.forEach(function (f) { var x0 = f.x, y0 = f.y; D.magic.push(B, { x: f.x - face[0], y: f.y - face[1] }, f, 1); if (f.x === x0 && f.y === y0) { f.stuckWhy = G.canStand(f, x0 + face[0], y0 + face[1]) ? 'held its ground' : 'no room behind'; stuck.push(f); } }); // (not moved: no room behind it, or it held its ground -- HOLD GROUND, the roots; the why said on the card, 12-02 evening: his 12-01 07:08:33 R2 read only "Odran Vane not moved")
       if (!stuck.length && lineCanStep(B, wall, face)) { stepLine(B, wall, face); stepped = true; }
     }
     failed.forEach(function (f) { var dmg = D.roll('1d6').total; B.card(['  ' + Nm(B, f) + ' takes {r}' + dmg + '{/} bludgeoning' + (stepped ? ', driven back 5 ft' : '')], 200); B.hurt(f, dmg, 'bludgeoning', {}); });
-    B.card([stepped ? '  {y}THE LINE STEPS FORWARD{/} 5 ft, as one' : '  {n}THE LINE HOLDS ITS GROUND{/}  {g}(' + (held.length ? held.map(function (f) { return nm(B, f); }).join(', ') + ' held' : stuck.length ? stuck.map(function (f) { return nm(B, f); }).join(', ') + ' not moved' : 'no room for the line to step') + '; nobody steps){/}'], 240);
+    B.card([stepped ? '  {y}THE LINE STEPS FORWARD{/} 5 ft, as one' : '  {n}THE LINE HOLDS ITS GROUND{/}  {g}(' + (held.length ? held.map(function (f) { return nm(B, f); }).join(', ') + ' held' : stuck.length ? stuck.map(function (f) { var sw = f.stuckWhy; delete f.stuckWhy; return nm(B, f) + ' not moved' + (sw ? ', ' + sw : ''); }).join('; ') : 'no room for the line to step') + '; nobody steps){/}'], 240);
     yield stepped ? 14 : 8;
     rowers.forEach(function (w) { if (w.anim === 'push') { w.anim = 'idle'; w.animT = B.t; } }); // (the row played out: back to idle)
     // the pikes' thrust: each pike that braced, HIT OR HOLD (THE PIKE WALL, 11-21; till then a piker behind thrust with its reaction only at a foe that failed) -- the foe before
