@@ -12192,6 +12192,39 @@
 "source": "deep16/_src/gull/ART-104/ART-104_HEAD-2_PAGE-1.png (the art desk's south idle, 10-21) and PAGE-2 to PAGE-5 (SE, E, NE, N: ART-121, 10-28), cut by tools/keeper-town-sheet.py",
 "door": "talk:gull"
 },
+"hal_p1": {
+"image": "art/hal_p1.png?v=8234adb175",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 50,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Hal Urtusk",
+"hold": [
+"walk: a knee or boot hides behind the other at contact in the diagonal and profile views, most in E (the art desk's note)"
+],
+"source": "drawn by the art desk (the Hal Urtusk handoff, 12-02 night: art-wanted section 111, Hal Urtusk, the arena family's shieldman, his own kit (the mail, the shield on his left arm, the sheathed longsword, the two handaxes behind)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock"
+},
 "halldor_p0": {
 "image": "art/halldor_p0.png?v=fc08c8e4b3",
 "fw": 64,
@@ -13310,9 +13343,684 @@
 }
 }
 },
+"hwcavern_p1": {
+"_note": "The great cavern (tools/hwseal-sheet.py, HIGHWAY-PASTE-5-CUTTER-HANDOFF page 2, 2026-12-02): 70 floor diamonds on the highway's phase (= hwfloor_p1, anchor the top vertex 32,0) and 3 stalactite overlays (anchor their top centre; the lift is the map's). cavern_floor_1..4; rim_path_x_/y_/turn_t_/turn_b_1..4 (turn_t joins the upper side midpoints, turn_b the lower); chasm_depth_1..2 (black depth, tiles); chasm_side_<ul|ur|lr|ll>_n the depth on that screen side; chasm_out_<t|r|b|l>_n the rock quarter left at that point (an island's corners); chasm_in_<t|r|b|l>_n the depth quarter at that point (a pocket's). Passability is the map's.",
+"image": "art/hwcavern_p1.png?v=cbb8b0467e",
+"fw": 64,
+"fh": 32,
+"ax": 32,
+"ay": 0,
+"prop": true,
+"anims": {},
+"tiles": {
+"cavern_floor_1": "0,0,64,32,32,0",
+"cavern_floor_2": "65,0,64,32,32,0",
+"cavern_floor_3": "130,0,64,32,32,0",
+"cavern_floor_4": "195,0,64,32,32,0",
+"rim_path_x_1": "260,0,64,32,32,0",
+"rim_path_x_2": "325,0,64,32,32,0",
+"rim_path_x_3": "390,0,64,32,32,0",
+"rim_path_x_4": "455,0,64,32,32,0",
+"rim_path_y_1": "520,0,64,32,32,0",
+"rim_path_y_2": "585,0,64,32,32,0",
+"rim_path_y_3": "650,0,64,32,32,0",
+"rim_path_y_4": "715,0,64,32,32,0",
+"rim_path_turn_t_1": "780,0,64,32,32,0",
+"rim_path_turn_t_2": "845,0,64,32,32,0",
+"rim_path_turn_t_3": "910,0,64,32,32,0",
+"rim_path_turn_t_4": "0,33,64,32,32,0",
+"rim_path_turn_b_1": "65,33,64,32,32,0",
+"rim_path_turn_b_2": "130,33,64,32,32,0",
+"rim_path_turn_b_3": "195,33,64,32,32,0",
+"rim_path_turn_b_4": "260,33,64,32,32,0",
+"chasm_depth_1": "325,33,64,32,32,0",
+"chasm_depth_2": "390,33,64,32,32,0",
+"chasm_side_ul_1": "455,33,64,32,32,0",
+"chasm_side_ul_2": "520,33,64,32,32,0",
+"chasm_side_ul_3": "585,33,64,32,32,0",
+"chasm_side_ul_4": "650,33,64,32,32,0",
+"chasm_side_ur_1": "715,33,64,32,32,0",
+"chasm_side_ur_2": "780,33,64,32,32,0",
+"chasm_side_ur_3": "845,33,64,32,32,0",
+"chasm_side_ur_4": "910,33,64,32,32,0",
+"chasm_side_lr_1": "0,66,64,32,32,0",
+"chasm_side_lr_2": "65,66,64,32,32,0",
+"chasm_side_lr_3": "130,66,64,32,32,0",
+"chasm_side_lr_4": "195,66,64,32,32,0",
+"chasm_side_ll_1": "260,66,64,32,32,0",
+"chasm_side_ll_2": "325,66,64,32,32,0",
+"chasm_side_ll_3": "390,66,64,32,32,0",
+"chasm_side_ll_4": "455,66,64,32,32,0",
+"chasm_out_t_1": "520,66,64,32,32,0",
+"chasm_out_t_2": "585,66,64,32,32,0",
+"chasm_out_t_3": "650,66,64,32,32,0",
+"chasm_out_t_4": "715,66,64,32,32,0",
+"chasm_out_r_1": "780,66,64,32,32,0",
+"chasm_out_r_2": "845,66,64,32,32,0",
+"chasm_out_r_3": "910,66,64,32,32,0",
+"chasm_out_r_4": "0,99,64,32,32,0",
+"chasm_out_b_1": "65,99,64,32,32,0",
+"chasm_out_b_2": "130,99,64,32,32,0",
+"chasm_out_b_3": "195,99,64,32,32,0",
+"chasm_out_b_4": "260,99,64,32,32,0",
+"chasm_out_l_1": "325,99,64,32,32,0",
+"chasm_out_l_2": "390,99,64,32,32,0",
+"chasm_out_l_3": "455,99,64,32,32,0",
+"chasm_out_l_4": "520,99,64,32,32,0",
+"chasm_in_t_1": "585,99,64,32,32,0",
+"chasm_in_t_2": "650,99,64,32,32,0",
+"chasm_in_t_3": "715,99,64,32,32,0",
+"chasm_in_t_4": "780,99,64,32,32,0",
+"chasm_in_r_1": "845,99,64,32,32,0",
+"chasm_in_r_2": "910,99,64,32,32,0",
+"chasm_in_r_3": "0,132,64,32,32,0",
+"chasm_in_r_4": "65,132,64,32,32,0",
+"chasm_in_b_1": "130,132,64,32,32,0",
+"chasm_in_b_2": "195,132,64,32,32,0",
+"chasm_in_b_3": "260,132,64,32,32,0",
+"chasm_in_b_4": "325,132,64,32,32,0",
+"chasm_in_l_1": "390,132,64,32,32,0",
+"chasm_in_l_2": "455,132,64,32,32,0",
+"chasm_in_l_3": "520,132,64,32,32,0",
+"chasm_in_l_4": "585,132,64,32,32,0",
+"stalactite_single": "650,132,18,43,9,0",
+"stalactite_triple": "669,132,39,42,19,0",
+"stalactite_curtain": "709,132,64,42,32,0"
+},
+"cells": {
+"cavern_floor_1": {
+"id": "CAVERN-FLOOR-1",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r1c1"
+},
+"cavern_floor_2": {
+"id": "CAVERN-FLOOR-2",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r2c1"
+},
+"cavern_floor_3": {
+"id": "CAVERN-FLOOR-3",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r3c1"
+},
+"cavern_floor_4": {
+"id": "CAVERN-FLOOR-4",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r4c1"
+},
+"rim_path_x_1": {
+"id": "RIM-PATH-X-1",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r1c2"
+},
+"rim_path_x_2": {
+"id": "RIM-PATH-X-2",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r2c2"
+},
+"rim_path_x_3": {
+"id": "RIM-PATH-X-3",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r3c2"
+},
+"rim_path_x_4": {
+"id": "RIM-PATH-X-4",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r4c2"
+},
+"rim_path_y_1": {
+"id": "RIM-PATH-Y-1",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r1c3"
+},
+"rim_path_y_2": {
+"id": "RIM-PATH-Y-2",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r2c3"
+},
+"rim_path_y_3": {
+"id": "RIM-PATH-Y-3",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r3c3"
+},
+"rim_path_y_4": {
+"id": "RIM-PATH-Y-4",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r4c3"
+},
+"rim_path_turn_t_1": {
+"id": "RIM-PATH-TURN-T-1",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r1c4"
+},
+"rim_path_turn_t_2": {
+"id": "RIM-PATH-TURN-T-2",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r2c4"
+},
+"rim_path_turn_t_3": {
+"id": "RIM-PATH-TURN-T-3",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r3c4"
+},
+"rim_path_turn_t_4": {
+"id": "RIM-PATH-TURN-T-4",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r4c4"
+},
+"rim_path_turn_b_1": {
+"id": "RIM-PATH-TURN-B-1",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r1c5"
+},
+"rim_path_turn_b_2": {
+"id": "RIM-PATH-TURN-B-2",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r2c5"
+},
+"rim_path_turn_b_3": {
+"id": "RIM-PATH-TURN-B-3",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r3c5"
+},
+"rim_path_turn_b_4": {
+"id": "RIM-PATH-TURN-B-4",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r4c5"
+},
+"chasm_depth_1": {
+"id": "CHASM-DEPTH-1",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r1c6"
+},
+"chasm_depth_2": {
+"id": "CHASM-DEPTH-2",
+"foot": [
+1,
+1
+],
+"source": "P2-FLOOR-RIM-AND-DEPTH r3c6"
+},
+"chasm_side_ul_1": {
+"id": "CHASM-SIDE-UL-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r1c1"
+},
+"chasm_side_ul_2": {
+"id": "CHASM-SIDE-UL-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r1c1"
+},
+"chasm_side_ul_3": {
+"id": "CHASM-SIDE-UL-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r1c1"
+},
+"chasm_side_ul_4": {
+"id": "CHASM-SIDE-UL-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r1c1"
+},
+"chasm_side_ur_1": {
+"id": "CHASM-SIDE-UR-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r1c2"
+},
+"chasm_side_ur_2": {
+"id": "CHASM-SIDE-UR-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r1c2"
+},
+"chasm_side_ur_3": {
+"id": "CHASM-SIDE-UR-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r1c2"
+},
+"chasm_side_ur_4": {
+"id": "CHASM-SIDE-UR-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r1c2"
+},
+"chasm_side_lr_1": {
+"id": "CHASM-SIDE-LR-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r1c3"
+},
+"chasm_side_lr_2": {
+"id": "CHASM-SIDE-LR-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r1c3"
+},
+"chasm_side_lr_3": {
+"id": "CHASM-SIDE-LR-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r1c3"
+},
+"chasm_side_lr_4": {
+"id": "CHASM-SIDE-LR-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r1c3"
+},
+"chasm_side_ll_1": {
+"id": "CHASM-SIDE-LL-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r1c4"
+},
+"chasm_side_ll_2": {
+"id": "CHASM-SIDE-LL-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r1c4"
+},
+"chasm_side_ll_3": {
+"id": "CHASM-SIDE-LL-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r1c4"
+},
+"chasm_side_ll_4": {
+"id": "CHASM-SIDE-LL-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r1c4"
+},
+"chasm_out_t_1": {
+"id": "CHASM-OUT-T-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r2c1"
+},
+"chasm_out_t_2": {
+"id": "CHASM-OUT-T-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r2c1"
+},
+"chasm_out_t_3": {
+"id": "CHASM-OUT-T-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r2c1"
+},
+"chasm_out_t_4": {
+"id": "CHASM-OUT-T-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r2c1"
+},
+"chasm_out_r_1": {
+"id": "CHASM-OUT-R-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r2c2"
+},
+"chasm_out_r_2": {
+"id": "CHASM-OUT-R-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r2c2"
+},
+"chasm_out_r_3": {
+"id": "CHASM-OUT-R-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r2c2"
+},
+"chasm_out_r_4": {
+"id": "CHASM-OUT-R-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r2c2"
+},
+"chasm_out_b_1": {
+"id": "CHASM-OUT-B-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r2c3"
+},
+"chasm_out_b_2": {
+"id": "CHASM-OUT-B-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r2c3"
+},
+"chasm_out_b_3": {
+"id": "CHASM-OUT-B-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r2c3"
+},
+"chasm_out_b_4": {
+"id": "CHASM-OUT-B-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r2c3"
+},
+"chasm_out_l_1": {
+"id": "CHASM-OUT-L-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r2c4"
+},
+"chasm_out_l_2": {
+"id": "CHASM-OUT-L-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r2c4"
+},
+"chasm_out_l_3": {
+"id": "CHASM-OUT-L-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r2c4"
+},
+"chasm_out_l_4": {
+"id": "CHASM-OUT-L-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r2c4"
+},
+"chasm_in_t_1": {
+"id": "CHASM-IN-T-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r3c1"
+},
+"chasm_in_t_2": {
+"id": "CHASM-IN-T-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r3c1"
+},
+"chasm_in_t_3": {
+"id": "CHASM-IN-T-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r3c1"
+},
+"chasm_in_t_4": {
+"id": "CHASM-IN-T-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r3c1"
+},
+"chasm_in_r_1": {
+"id": "CHASM-IN-R-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r3c2"
+},
+"chasm_in_r_2": {
+"id": "CHASM-IN-R-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r3c2"
+},
+"chasm_in_r_3": {
+"id": "CHASM-IN-R-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r3c2"
+},
+"chasm_in_r_4": {
+"id": "CHASM-IN-R-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r3c2"
+},
+"chasm_in_b_1": {
+"id": "CHASM-IN-B-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r3c3"
+},
+"chasm_in_b_2": {
+"id": "CHASM-IN-B-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r3c3"
+},
+"chasm_in_b_3": {
+"id": "CHASM-IN-B-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r3c3"
+},
+"chasm_in_b_4": {
+"id": "CHASM-IN-B-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r3c3"
+},
+"chasm_in_l_1": {
+"id": "CHASM-IN-L-1",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V1 r3c4"
+},
+"chasm_in_l_2": {
+"id": "CHASM-IN-L-2",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V2 r3c4"
+},
+"chasm_in_l_3": {
+"id": "CHASM-IN-L-3",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V3 r3c4"
+},
+"chasm_in_l_4": {
+"id": "CHASM-IN-L-4",
+"foot": [
+1,
+1
+],
+"source": "P2-EDGE-SOURCE-V4 r3c4"
+},
+"stalactite_single": {
+"id": "STALACTITE-SINGLE",
+"foot": [
+1,
+1
+],
+"source": "P2-STALACTITE-SOURCE c1",
+"overlay": "ceiling"
+},
+"stalactite_triple": {
+"id": "STALACTITE-TRIPLE",
+"foot": [
+1,
+1
+],
+"source": "P2-STALACTITE-SOURCE c2",
+"overlay": "ceiling"
+},
+"stalactite_curtain": {
+"id": "STALACTITE-CURTAIN",
+"foot": [
+1,
+1
+],
+"source": "P2-STALACTITE-SOURCE c3",
+"overlay": "ceiling"
+}
+},
+"source": "generated by the art desk (2026-12-02, HIGHWAY-PASTE-5-CUTTER-HANDOFF: deep16/_src/highway-108/paste5-1202d), cut by tools/hwseal-sheet.py"
+},
 "hwfloor_p1": {
 "_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02, revised): 200 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet). SHORELINE COMPLETION (12-02 evening): 312 tiles; the 200 before keep their names and places; appended CAVE-WATER-OUT/IN, EDGE-WATER-OUT/IN and PAVE-RAW-EDGE/OUT/IN. A ring round water or round raw cavern, i runs lower-right and j lower-left: an ISLAND (land inside) top corner <fam>-OUT-B, right OUT-L, bottom OUT-T, left OUT-R,its edges the side tiles named by the side the water is on (min j UR, max i LR, max j LL, min i UL); a POCKET (water inside) top corner <fam>-IN-B, right IN-L, bottom IN-T, left IN-R, its edges the side tiles named by the side the water is on (min j LL, max i UL, max j UR, min i LR). The art desk's eight ring previews rebuild pixel for pixel from these tiles; the test lay: the-lab/highway-art/.",
-"image": "art/hwfloor_p1.png?v=c95bfca1c0",
+"image": "art/hwfloor_p1.png?v=e6bf4ddf13",
 "fw": 64,
 "fh": 64,
 "ax": 32,
@@ -13631,7 +14339,67 @@
 "pave_raw_in_l1": "520,660,64,32,32,0",
 "pave_raw_in_l2": "585,660,64,32,32,0",
 "pave_raw_in_l3": "650,660,64,32,32,0",
-"pave_raw_in_l4": "715,660,64,32,32,0"
+"pave_raw_in_l4": "715,660,64,32,32,0",
+"pave_road_edge_ur1": "780,660,64,32,32,0",
+"pave_road_edge_ur2": "845,660,64,32,32,0",
+"pave_road_edge_ur3": "910,660,64,32,32,0",
+"pave_road_edge_ur4": "0,693,64,32,32,0",
+"pave_road_edge_lr1": "65,693,64,32,32,0",
+"pave_road_edge_lr2": "130,693,64,32,32,0",
+"pave_road_edge_lr3": "195,693,64,32,32,0",
+"pave_road_edge_lr4": "260,693,64,32,32,0",
+"pave_road_edge_ll1": "325,693,64,32,32,0",
+"pave_road_edge_ll2": "390,693,64,32,32,0",
+"pave_road_edge_ll3": "455,693,64,32,32,0",
+"pave_road_edge_ll4": "520,693,64,32,32,0",
+"pave_road_edge_ul1": "585,693,64,32,32,0",
+"pave_road_edge_ul2": "650,693,64,32,32,0",
+"pave_road_edge_ul3": "715,693,64,32,32,0",
+"pave_road_edge_ul4": "780,693,64,32,32,0",
+"pave_road_out_t1": "845,693,64,32,32,0",
+"pave_road_out_t2": "910,693,64,32,32,0",
+"pave_road_out_t3": "0,726,64,32,32,0",
+"pave_road_out_t4": "65,726,64,32,32,0",
+"pave_road_out_r1": "130,726,64,32,32,0",
+"pave_road_out_r2": "195,726,64,32,32,0",
+"pave_road_out_r3": "260,726,64,32,32,0",
+"pave_road_out_r4": "325,726,64,32,32,0",
+"pave_road_out_b1": "390,726,64,32,32,0",
+"pave_road_out_b2": "455,726,64,32,32,0",
+"pave_road_out_b3": "520,726,64,32,32,0",
+"pave_road_out_b4": "585,726,64,32,32,0",
+"pave_road_out_l1": "650,726,64,32,32,0",
+"pave_road_out_l2": "715,726,64,32,32,0",
+"pave_road_out_l3": "780,726,64,32,32,0",
+"pave_road_out_l4": "845,726,64,32,32,0",
+"pave_road_in_t1": "910,726,64,32,32,0",
+"pave_road_in_t2": "0,759,64,32,32,0",
+"pave_road_in_t3": "65,759,64,32,32,0",
+"pave_road_in_t4": "130,759,64,32,32,0",
+"pave_road_in_r1": "195,759,64,32,32,0",
+"pave_road_in_r2": "260,759,64,32,32,0",
+"pave_road_in_r3": "325,759,64,32,32,0",
+"pave_road_in_r4": "390,759,64,32,32,0",
+"pave_road_in_b1": "455,759,64,32,32,0",
+"pave_road_in_b2": "520,759,64,32,32,0",
+"pave_road_in_b3": "585,759,64,32,32,0",
+"pave_road_in_b4": "650,759,64,32,32,0",
+"pave_road_in_l1": "715,759,64,32,32,0",
+"pave_road_in_l2": "780,759,64,32,32,0",
+"pave_road_in_l3": "845,759,64,32,32,0",
+"pave_road_in_l4": "910,759,64,32,32,0",
+"pave_road_lip_edge_ur1": "0,792,64,32,32,0",
+"pave_road_lip_edge_lr1": "65,792,64,32,32,0",
+"pave_road_lip_edge_ll1": "130,792,64,32,32,0",
+"pave_road_lip_edge_ul1": "195,792,64,32,32,0",
+"pave_road_lip_out_t1": "260,792,64,32,32,0",
+"pave_road_lip_out_r1": "325,792,64,32,32,0",
+"pave_road_lip_out_b1": "390,792,64,32,32,0",
+"pave_road_lip_out_l1": "455,792,64,32,32,0",
+"pave_road_lip_in_t1": "520,792,64,32,32,0",
+"pave_road_lip_in_r1": "585,792,64,32,32,0",
+"pave_road_lip_in_b1": "650,792,64,32,32,0",
+"pave_road_lip_in_l1": "715,792,64,32,32,0"
 },
 "cells": {
 "road_x1": {
@@ -17377,13 +18145,733 @@
 "wall": null,
 "geometry": null,
 "variant": "4"
+},
+"pave_road_edge_ur1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UR1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_edge_ur2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UR2",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_edge_ur3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UR3",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_edge_ur4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UR4",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_edge_lr1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LR1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_edge_lr2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LR2",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_edge_lr3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LR3",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_edge_lr4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LR4",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_edge_ll1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LL1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_edge_ll2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LL2",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_edge_ll3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LL3",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_edge_ll4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-LL4",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_edge_ul1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UL1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_edge_ul2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UL2",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_edge_ul3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UL3",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_edge_ul4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-EDGE-UL4",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_out_t1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-T1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_out_t2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-T2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_out_t3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-T3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_out_t4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-T4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_out_r1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-R1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_out_r2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-R2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_out_r3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-R3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_out_r4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-R4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_out_b1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-B1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_out_b2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-B2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_out_b3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-B3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_out_b4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-B4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_out_l1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-L1",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_out_l2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-L2",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_out_l3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-L3",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_out_l4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-OUT-L4",
+"foot": [
+1,
+1
+],
+"facing": "made road quadrant at the named point, dressed road round it",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_in_t1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-T1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_in_t2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-T2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_in_t3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-T3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_in_t4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-T4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_in_r1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-R1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_in_r2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-R2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_in_r3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-R3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_in_r4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-R4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_in_b1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-B1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_in_b2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-B2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_in_b3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-B3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_in_b4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-B4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_in_l1": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-L1",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_in_l2": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-L2",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "2"
+},
+"pave_road_in_l3": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-L3",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "3"
+},
+"pave_road_in_l4": {
+"page": "PAGE-5-PAVE-TO-ROAD",
+"id": "PAVE-ROAD-IN-L4",
+"foot": [
+1,
+1
+],
+"facing": "made road with the dressed road quadrant at the named point",
+"wall": null,
+"geometry": null,
+"variant": "4"
+},
+"pave_road_lip_edge_ur1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-EDGE-UR1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_edge_lr1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-EDGE-LR1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_edge_ll1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-EDGE-LL1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_edge_ul1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-EDGE-UL1",
+"foot": [
+1,
+1
+],
+"facing": "made road, dressed road on the named side, the thin worked lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_out_t1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-OUT-T1",
+"foot": [
+1,
+1
+],
+"facing": "made road point at the named corner, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_out_r1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-OUT-R1",
+"foot": [
+1,
+1
+],
+"facing": "made road point at the named corner, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_out_b1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-OUT-B1",
+"foot": [
+1,
+1
+],
+"facing": "made road point at the named corner, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_out_l1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-OUT-L1",
+"foot": [
+1,
+1
+],
+"facing": "made road point at the named corner, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_in_t1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-IN-T1",
+"foot": [
+1,
+1
+],
+"facing": "dressed road quadrant at the named point, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_in_r1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-IN-R1",
+"foot": [
+1,
+1
+],
+"facing": "dressed road quadrant at the named point, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_in_b1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-IN-B1",
+"foot": [
+1,
+1
+],
+"facing": "dressed road quadrant at the named point, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
+},
+"pave_road_lip_in_l1": {
+"page": "PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL",
+"id": "PAVE-ROAD-LIP-IN-L1",
+"foot": [
+1,
+1
+],
+"facing": "dressed road quadrant at the named point, the lip (optional)",
+"wall": null,
+"geometry": null,
+"variant": "1"
 }
 },
 "source": "generated by the art desk (2026-12-02, HIGHWAY-108-FLOOR-CUTTER-HANDOFF: deep16/_src/highway-108), cut by tools/highway-sheet.py"
 },
 "hwseal_p1": {
-"_note": "The highway's seals (tools/hwseal-sheet.py, the art desk's HIGHWAY-PASTE-5-CUT-VARIANTS, art-wanted 108 paste 5, 2026-12-02): a one-square section of rough-cut rock wall with Rekknar's round plug, pale whole (seal_whole_x) or cut and stained red (seal_cut_x1..x4). X FACING ONLY: the wall on the square's upper-right edge, running lower-right; no Y seal yet. Each a box x,y,w,h,ax,ay with the anchor (0,40) the square's REAR (top) vertex.",
-"image": "art/hwseal_p1.png?v=45fce88b89",
+"_note": "The highway's walls (tools/hwseal-sheet.py, the art desk's HIGHWAY-PASTE-5-CUTTER-HANDOFF page 1, art-wanted 108 paste 5, 2026-12-02): 48 one-square rough-rock wall sections, each a box x,y,w,h,ax,ay. Rekknar's seal whole (seal_whole_*) or cut four ways and stained red (seal_cut_*1..4), the seal slate, the truesilver seam 1..3 and the eaten seam 1..3; each _x (the wall on the square's upper-right edge, running lower-right) and _y (upper-left, running lower-left); each full (39 x 60, anchor X 0,40 / Y 38,40) and _stub (39 x 33, the same wall cut to 12 px, anchor X 0,15 / Y 38,15). The anchor is the square's REAR (top) vertex. The chalk on the slate's shelf is part of the slate cell.",
+"image": "art/hwseal_p1.png?v=5874811103",
 "fw": 39,
 "fh": 60,
 "ax": 0,
@@ -17395,61 +18883,534 @@
 "seal_cut_x1": "40,0,39,60,0,40",
 "seal_cut_x2": "80,0,39,60,0,40",
 "seal_cut_x3": "120,0,39,60,0,40",
-"seal_cut_x4": "160,0,39,60,0,40"
+"seal_cut_x4": "160,0,39,60,0,40",
+"seal_slate_x": "200,0,39,60,0,40",
+"truesilver_1_x": "240,0,39,60,0,40",
+"truesilver_2_x": "280,0,39,60,0,40",
+"truesilver_3_x": "320,0,39,60,0,40",
+"eaten_seam_1_x": "360,0,39,60,0,40",
+"eaten_seam_2_x": "400,0,39,60,0,40",
+"eaten_seam_3_x": "440,0,39,60,0,40",
+"seal_whole_x_stub": "0,61,39,33,0,15",
+"seal_cut_x1_stub": "40,61,39,33,0,15",
+"seal_cut_x2_stub": "80,61,39,33,0,15",
+"seal_cut_x3_stub": "120,61,39,33,0,15",
+"seal_cut_x4_stub": "160,61,39,33,0,15",
+"seal_slate_x_stub": "200,61,39,33,0,15",
+"truesilver_1_x_stub": "240,61,39,33,0,15",
+"truesilver_2_x_stub": "280,61,39,33,0,15",
+"truesilver_3_x_stub": "320,61,39,33,0,15",
+"eaten_seam_1_x_stub": "360,61,39,33,0,15",
+"eaten_seam_2_x_stub": "400,61,39,33,0,15",
+"eaten_seam_3_x_stub": "440,61,39,33,0,15",
+"seal_whole_y": "0,95,39,60,38,40",
+"seal_cut_y1": "40,95,39,60,38,40",
+"seal_cut_y2": "80,95,39,60,38,40",
+"seal_cut_y3": "120,95,39,60,38,40",
+"seal_cut_y4": "160,95,39,60,38,40",
+"seal_slate_y": "200,95,39,60,38,40",
+"truesilver_1_y": "240,95,39,60,38,40",
+"truesilver_2_y": "280,95,39,60,38,40",
+"truesilver_3_y": "320,95,39,60,38,40",
+"eaten_seam_1_y": "360,95,39,60,38,40",
+"eaten_seam_2_y": "400,95,39,60,38,40",
+"eaten_seam_3_y": "440,95,39,60,38,40",
+"seal_whole_y_stub": "0,156,39,33,38,15",
+"seal_cut_y1_stub": "40,156,39,33,38,15",
+"seal_cut_y2_stub": "80,156,39,33,38,15",
+"seal_cut_y3_stub": "120,156,39,33,38,15",
+"seal_cut_y4_stub": "160,156,39,33,38,15",
+"seal_slate_y_stub": "200,156,39,33,38,15",
+"truesilver_1_y_stub": "240,156,39,33,38,15",
+"truesilver_2_y_stub": "280,156,39,33,38,15",
+"truesilver_3_y_stub": "320,156,39,33,38,15",
+"eaten_seam_1_y_stub": "360,156,39,33,38,15",
+"eaten_seam_2_y_stub": "400,156,39,33,38,15",
+"eaten_seam_3_y_stub": "440,156,39,33,38,15"
 },
 "cells": {
 "seal_whole_x": {
 "id": "SEAL-WHOLE-X",
-"facing": "X",
-"state": "Whole",
 "foot": [
 1,
 1
 ],
-"wall": "x"
+"source": "HIGHWAY-PASTE-5-SEAL-SOURCE",
+"wall": "x",
+"stub": false
 },
 "seal_cut_x1": {
 "id": "SEAL-CUT-X1",
-"facing": "X",
-"state": "Cut lower right",
 "foot": [
 1,
 1
 ],
-"wall": "x"
+"source": "HIGHWAY-PASTE-5-SEAL-SOURCE",
+"wall": "x",
+"stub": false
 },
 "seal_cut_x2": {
 "id": "SEAL-CUT-X2",
-"facing": "X",
-"state": "Cut upper left",
 "foot": [
 1,
 1
 ],
-"wall": "x"
+"source": "HIGHWAY-PASTE-5-THREE-NEW-CUTS-SOURCE",
+"wall": "x",
+"stub": false
 },
 "seal_cut_x3": {
 "id": "SEAL-CUT-X3",
-"facing": "X",
-"state": "Cut top with a vertical split",
 "foot": [
 1,
 1
 ],
-"wall": "x"
+"source": "HIGHWAY-PASTE-5-THREE-NEW-CUTS-SOURCE",
+"wall": "x",
+"stub": false
 },
 "seal_cut_x4": {
 "id": "SEAL-CUT-X4",
-"facing": "X",
-"state": "Cut lower left",
 "foot": [
 1,
 1
 ],
-"wall": "x"
+"source": "HIGHWAY-PASTE-5-THREE-NEW-CUTS-SOURCE",
+"wall": "x",
+"stub": false
+},
+"seal_slate_x": {
+"id": "SEAL-SLATE-X",
+"foot": [
+1,
+1
+],
+"source": "P1-STATION-SEAL-SLATE",
+"wall": "x",
+"stub": false
+},
+"truesilver_1_x": {
+"id": "TRUESILVER-1-X",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "x",
+"stub": false
+},
+"truesilver_2_x": {
+"id": "TRUESILVER-2-X",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "x",
+"stub": false
+},
+"truesilver_3_x": {
+"id": "TRUESILVER-3-X",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "x",
+"stub": false
+},
+"eaten_seam_1_x": {
+"id": "EATEN-SEAM-1-X",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "x",
+"stub": false
+},
+"eaten_seam_2_x": {
+"id": "EATEN-SEAM-2-X",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "x",
+"stub": false
+},
+"eaten_seam_3_x": {
+"id": "EATEN-SEAM-3-X",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "x",
+"stub": false
+},
+"seal_whole_x_stub": {
+"id": "SEAL-WHOLE-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"seal_cut_x1_stub": {
+"id": "SEAL-CUT-X1-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"seal_cut_x2_stub": {
+"id": "SEAL-CUT-X2-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"seal_cut_x3_stub": {
+"id": "SEAL-CUT-X3-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "x",
+"stub": true
+},
+"seal_cut_x4_stub": {
+"id": "SEAL-CUT-X4-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"seal_slate_x_stub": {
+"id": "SEAL-SLATE-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"truesilver_1_x_stub": {
+"id": "TRUESILVER-1-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"truesilver_2_x_stub": {
+"id": "TRUESILVER-2-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "x",
+"stub": true
+},
+"truesilver_3_x_stub": {
+"id": "TRUESILVER-3-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "x",
+"stub": true
+},
+"eaten_seam_1_x_stub": {
+"id": "EATEN-SEAM-1-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "x",
+"stub": true
+},
+"eaten_seam_2_x_stub": {
+"id": "EATEN-SEAM-2-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "x",
+"stub": true
+},
+"eaten_seam_3_x_stub": {
+"id": "EATEN-SEAM-3-X-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "x",
+"stub": true
+},
+"seal_whole_y": {
+"id": "SEAL-WHOLE-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-SEALS-Y",
+"wall": "y",
+"stub": false
+},
+"seal_cut_y1": {
+"id": "SEAL-CUT-Y1",
+"foot": [
+1,
+1
+],
+"source": "P1-SEALS-Y",
+"wall": "y",
+"stub": false
+},
+"seal_cut_y2": {
+"id": "SEAL-CUT-Y2",
+"foot": [
+1,
+1
+],
+"source": "P1-SEALS-Y",
+"wall": "y",
+"stub": false
+},
+"seal_cut_y3": {
+"id": "SEAL-CUT-Y3",
+"foot": [
+1,
+1
+],
+"source": "P1-SEALS-Y",
+"wall": "y",
+"stub": false
+},
+"seal_cut_y4": {
+"id": "SEAL-CUT-Y4",
+"foot": [
+1,
+1
+],
+"source": "P1-SEALS-Y",
+"wall": "y",
+"stub": false
+},
+"seal_slate_y": {
+"id": "SEAL-SLATE-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-STATION-SEAL-SLATE",
+"wall": "y",
+"stub": false
+},
+"truesilver_1_y": {
+"id": "TRUESILVER-1-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "y",
+"stub": false
+},
+"truesilver_2_y": {
+"id": "TRUESILVER-2-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "y",
+"stub": false
+},
+"truesilver_3_y": {
+"id": "TRUESILVER-3-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "y",
+"stub": false
+},
+"eaten_seam_1_y": {
+"id": "EATEN-SEAM-1-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "y",
+"stub": false
+},
+"eaten_seam_2_y": {
+"id": "EATEN-SEAM-2-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "y",
+"stub": false
+},
+"eaten_seam_3_y": {
+"id": "EATEN-SEAM-3-Y",
+"foot": [
+1,
+1
+],
+"source": "P1-TRUESILVER-AND-EATEN-SEAMS",
+"wall": "y",
+"stub": false
+},
+"seal_whole_y_stub": {
+"id": "SEAL-WHOLE-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"seal_cut_y1_stub": {
+"id": "SEAL-CUT-Y1-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"seal_cut_y2_stub": {
+"id": "SEAL-CUT-Y2-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"seal_cut_y3_stub": {
+"id": "SEAL-CUT-Y3-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "y",
+"stub": true
+},
+"seal_cut_y4_stub": {
+"id": "SEAL-CUT-Y4-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"seal_slate_y_stub": {
+"id": "SEAL-SLATE-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"truesilver_1_y_stub": {
+"id": "TRUESILVER-1-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"truesilver_2_y_stub": {
+"id": "TRUESILVER-2-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "y",
+"stub": true
+},
+"truesilver_3_y_stub": {
+"id": "TRUESILVER-3-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "y",
+"stub": true
+},
+"eaten_seam_1_y_stub": {
+"id": "EATEN-SEAM-1-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-A",
+"wall": "y",
+"stub": true
+},
+"eaten_seam_2_y_stub": {
+"id": "EATEN-SEAM-2-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "y",
+"stub": true
+},
+"eaten_seam_3_y_stub": {
+"id": "EATEN-SEAM-3-Y-STUB",
+"foot": [
+1,
+1
+],
+"source": "P1-WALL-STUBS-B",
+"wall": "y",
+"stub": true
 }
 },
-"source": "generated by the art desk (2026-12-02, HIGHWAY-PASTE-5-CUT-VARIANTS: deep16/_src/highway-108/paste5-seals-1202), cut by tools/hwseal-sheet.py"
+"source": "generated by the art desk (2026-12-02, HIGHWAY-PASTE-5-CUTTER-HANDOFF: deep16/_src/highway-108/paste5-1202d), cut by tools/hwseal-sheet.py"
 },
 "hyena_p1": {
 "image": "art/hyena_p1.png?v=b0febb426b",
@@ -25001,6 +26962,390 @@
 },
 "source": "drawn by the art desk (2026-10-17, ART-70: every row in all five views), cut and snapped by tools/snoothorse-sheet.py"
 },
+"plantlow_p1": {
+"_note": "Low plants in a breeze (tools/plants-sheet.py, DEEP16-PLANTS-CUTTER-HANDOFF page 2, 2026-12-02): a tile is a loop, 72 x 72, anchor (36,38) the top vertex of the square (root 36,54): grass_tuft_a/b/c, reeds_cattail, reeds_plume (at a wet bank: the root nudged -3,-2 toward the land), bush, berry_bush, ferns; cave_mushrooms a still.",
+"image": "art/plantlow_p1.png?v=02df00ea97",
+"fw": 72,
+"fh": 72,
+"ax": 36,
+"ay": 38,
+"prop": true,
+"anims": {},
+"fps": {
+"grass_tuft_a": 4.545,
+"grass_tuft_b": 4.0,
+"grass_tuft_c": 4.348,
+"reeds_cattail": 3.448,
+"reeds_plume": 3.571,
+"bush": 2.941,
+"berry_bush": 2.857,
+"ferns": 3.333
+},
+"tiles": {
+"grass_tuft_a": "0,0,72,72,36,38 73,0,72,72,36,38 146,0,72,72,36,38 219,0,72,72,36,38",
+"grass_tuft_b": "292,0,72,72,36,38 365,0,72,72,36,38 438,0,72,72,36,38 511,0,72,72,36,38",
+"grass_tuft_c": "584,0,72,72,36,38 657,0,72,72,36,38 730,0,72,72,36,38 803,0,72,72,36,38",
+"reeds_cattail": "876,0,72,72,36,38 949,0,72,72,36,38 0,73,72,72,36,38 73,73,72,72,36,38",
+"reeds_plume": "146,73,72,72,36,38 219,73,72,72,36,38 292,73,72,72,36,38 365,73,72,72,36,38",
+"bush": "438,73,72,72,36,38 511,73,72,72,36,38 584,73,72,72,36,38 657,73,72,72,36,38",
+"berry_bush": "730,73,72,72,36,38 803,73,72,72,36,38 876,73,72,72,36,38 949,73,72,72,36,38",
+"ferns": "0,146,72,72,36,38 73,146,72,72,36,38 146,146,72,72,36,38 219,146,72,72,36,38",
+"cave_mushrooms": "292,146,72,72,36,38"
+},
+"cells": {
+"grass_tuft_a": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "GRASS-TUFT-A",
+"frames": 4,
+"playback_ms": 220
+},
+"grass_tuft_b": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "GRASS-TUFT-B",
+"frames": 4,
+"playback_ms": 250
+},
+"grass_tuft_c": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "GRASS-TUFT-C",
+"frames": 4,
+"playback_ms": 230
+},
+"reeds_cattail": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "REEDS-CATTAIL",
+"frames": 4,
+"playback_ms": 290
+},
+"reeds_plume": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "REEDS-PLUME",
+"frames": 4,
+"playback_ms": 280
+},
+"bush": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "BUSH",
+"frames": 4,
+"playback_ms": 340
+},
+"berry_bush": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "BERRY-BUSH",
+"frames": 4,
+"playback_ms": 350
+},
+"ferns": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "FERNS",
+"frames": 4,
+"playback_ms": 300
+},
+"cave_mushrooms": {
+"part": "whole",
+"ground_contact_px": [
+36,
+54
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "CAVE-MUSHROOMS",
+"frames": 1,
+"playback_ms": null
+}
+},
+"source": "generated by the art desk (2026-12-02, DEEP16-PLANTS-CUTTER-HANDOFF: deep16/_src/plants-110/handoff), cut by tools/plants-sheet.py"
+},
+"planttree_p1": {
+"_note": "Trees in a breeze (tools/plants-sheet.py, the art desk's DEEP16-PLANTS-CUTTER-HANDOFF page 1, art-wanted 110 paste 4, 2026-12-02): a tile is a loop, its frames' boxes in play order, 176 x 208, anchor (88,171) the top vertex of the one-square footprint. <tree>_whole alone; or <tree>_trunk then <tree>_crown at the same place and frame, the crown faded on an overlap trigger (the art desk's test: 28%). oak, young_oak, pine, dead_tree; stump_whole a still. `fps` each loop's rate.",
+"image": "art/planttree_p1.png?v=017e136629",
+"fw": 176,
+"fh": 208,
+"ax": 88,
+"ay": 171,
+"prop": true,
+"anims": {},
+"fps": {
+"oak_whole": 2.941,
+"oak_trunk": 2.941,
+"oak_crown": 2.941,
+"young_oak_whole": 3.125,
+"young_oak_trunk": 3.125,
+"young_oak_crown": 3.125,
+"pine_whole": 2.778,
+"pine_trunk": 2.778,
+"pine_crown": 2.778,
+"dead_tree_whole": 2.381,
+"dead_tree_trunk": 2.381,
+"dead_tree_crown": 2.381
+},
+"tiles": {
+"oak_whole": "0,0,176,208,88,171 177,0,176,208,88,171 354,0,176,208,88,171 531,0,176,208,88,171",
+"oak_trunk": "708,0,176,208,88,171 885,0,176,208,88,171 1062,0,176,208,88,171 1239,0,176,208,88,171",
+"oak_crown": "1416,0,176,208,88,171 1593,0,176,208,88,171 1770,0,176,208,88,171 0,209,176,208,88,171",
+"young_oak_whole": "177,209,176,208,88,171 354,209,176,208,88,171 531,209,176,208,88,171 708,209,176,208,88,171",
+"young_oak_trunk": "885,209,176,208,88,171 1062,209,176,208,88,171 1239,209,176,208,88,171 1416,209,176,208,88,171",
+"young_oak_crown": "1593,209,176,208,88,171 1770,209,176,208,88,171 0,418,176,208,88,171 177,418,176,208,88,171",
+"pine_whole": "354,418,176,208,88,171 531,418,176,208,88,171 708,418,176,208,88,171 885,418,176,208,88,171",
+"pine_trunk": "1062,418,176,208,88,171 1239,418,176,208,88,171 1416,418,176,208,88,171 1593,418,176,208,88,171",
+"pine_crown": "1770,418,176,208,88,171 0,627,176,208,88,171 177,627,176,208,88,171 354,627,176,208,88,171",
+"dead_tree_whole": "531,627,176,208,88,171 708,627,176,208,88,171 885,627,176,208,88,171 1062,627,176,208,88,171",
+"dead_tree_trunk": "1239,627,176,208,88,171 1416,627,176,208,88,171 1593,627,176,208,88,171 1770,627,176,208,88,171",
+"dead_tree_crown": "0,836,176,208,88,171 177,836,176,208,88,171 354,836,176,208,88,171 531,836,176,208,88,171",
+"stump_whole": "708,836,176,208,88,171"
+},
+"cells": {
+"oak_whole": {
+"part": "whole",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "OAK-WHOLE",
+"frames": 4,
+"playback_ms": 340
+},
+"oak_trunk": {
+"part": "trunk",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "OAK-TRUNK",
+"frames": 4,
+"playback_ms": 340
+},
+"oak_crown": {
+"part": "crown",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "OAK-CROWN",
+"frames": 4,
+"playback_ms": 340
+},
+"young_oak_whole": {
+"part": "whole",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "YOUNG-OAK-WHOLE",
+"frames": 4,
+"playback_ms": 320
+},
+"young_oak_trunk": {
+"part": "trunk",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "YOUNG-OAK-TRUNK",
+"frames": 4,
+"playback_ms": 320
+},
+"young_oak_crown": {
+"part": "crown",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "YOUNG-OAK-CROWN",
+"frames": 4,
+"playback_ms": 320
+},
+"pine_whole": {
+"part": "whole",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "PINE-WHOLE",
+"frames": 4,
+"playback_ms": 360
+},
+"pine_trunk": {
+"part": "trunk",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "PINE-TRUNK",
+"frames": 4,
+"playback_ms": 360
+},
+"pine_crown": {
+"part": "crown",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "PINE-CROWN",
+"frames": 4,
+"playback_ms": 360
+},
+"dead_tree_whole": {
+"part": "whole",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "DEAD-TREE-WHOLE",
+"frames": 4,
+"playback_ms": 420
+},
+"dead_tree_trunk": {
+"part": "trunk",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "DEAD-TREE-TRUNK",
+"frames": 4,
+"playback_ms": 420
+},
+"dead_tree_crown": {
+"part": "crown",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "DEAD-TREE-CROWN",
+"frames": 4,
+"playback_ms": 420
+},
+"stump_whole": {
+"part": "whole",
+"ground_contact_px": [
+88,
+187
+],
+"footprint_squares": [
+1,
+1
+],
+"id": "STUMP-WHOLE",
+"frames": 1,
+"playback_ms": null
+}
+},
+"source": "generated by the art desk (2026-12-02, DEEP16-PLANTS-CUTTER-HANDOFF: deep16/_src/plants-110/handoff), cut by tools/plants-sheet.py"
+},
 "pt_aldric": {
 "image": "art/pt_aldric.png?v=24e29be8d2",
 "fw": 189,
@@ -31085,6 +33430,97 @@ true
 "door": "talk:gull",
 "source": "deep16/_src/gull/ART-104 (the art desk's ART-104, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
+"pt_hal": {
+"image": "art/pt_hal.png?v=8f7749ec60",
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"top": 153,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"attentive": {
+"y": 157,
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"welcoming": {
+"y": 314,
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"skeptical": {
+"y": 471,
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"concerned": {
+"y": 628,
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"work": {
+"y": 785,
+"fw": 188,
+"fh": 157,
+"ax": 94,
+"ay": 153,
+"frames": 1,
+"fps": 4,
+"ledge": [
+false
+]
+}
+},
+"art": "PT-HAL",
+"door": "no one yet: the arena family are not on the grid (art-wanted 111)",
+"source": "deep16/_src/hal/handoff-1202d/handoff/source/pt_hal (the art desk's PT-HAL, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
 "pt_halldor": {
 "image": "art/pt_halldor.png?v=d7c3b2e57f",
 "fw": 184,
@@ -34740,19 +37176,19 @@ false
 "source": "deep16/_src/road-portraits/2026-11-21-AW88-CUTTER-HANDOFF (the art desk's ART-WANTED-88, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_rue": {
-"image": "art/pt_rue.png?v=35420a67e4",
-"fw": 147,
-"fh": 156,
-"ax": 74,
+"image": "art/pt_rue.png?v=a8f1a3ff94",
+"fw": 185,
+"fh": 157,
+"ax": 104,
 "ay": 153,
 "top": 153,
 "portrait": true,
 "anims": {
 "idle": {
 "y": 0,
-"fw": 147,
-"fh": 156,
-"ax": 74,
+"fw": 185,
+"fh": 157,
+"ax": 104,
 "ay": 153,
 "frames": 6,
 "fps": 3,
@@ -34764,11 +37200,71 @@ false,
 false,
 false
 ]
+},
+"attentive": {
+"y": 157,
+"fw": 185,
+"fh": 157,
+"ax": 104,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"welcoming": {
+"y": 314,
+"fw": 185,
+"fh": 157,
+"ax": 104,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"skeptical": {
+"y": 471,
+"fw": 185,
+"fh": 157,
+"ax": 104,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"concerned": {
+"y": 628,
+"fw": 185,
+"fh": 157,
+"ax": 104,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"work": {
+"y": 785,
+"fw": 185,
+"fh": 157,
+"ax": 104,
+"ay": 153,
+"frames": 1,
+"fps": 4,
+"ledge": [
+false
+]
 }
 },
 "art": "PT-RUE",
 "door": "no one yet: the arena family are not on the grid (art-wanted 111)",
-"source": "deep16/_src/rue/HEAD-1 (the art desk's PT-RUE, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+"source": "deep16/_src/rue/handoff-1202d/handoff/source/pt_rue (the art desk's PT-RUE, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_sabeth": {
 "image": "art/pt_sabeth.png?v=f729b20776",
@@ -40012,6 +42508,40 @@ true
 }
 },
 "source": "generated by the art desk (Griz's ChatGPT project, 2026-10-14: ART-59, FINAL SHEETS), cut by tools/roadprops-sheet.py"
+},
+"rue_p1": {
+"image": "art/rue_p1.png?v=5284be8dec",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"top": 50,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 4,
+"fps": 5
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 60,
+"frames": 8,
+"fps": 12
+}
+},
+"name": "Rue Urtusk",
+"hold": [
+"walk: the South walk printed 4 1 6 7 5 3 2 8, cut in playback order; its 8 to 1 weight change is abrupt (the art desk's note)",
+"walk: the near and far boots are close in tone in the turning views, most in E (the art desk's note)"
+],
+"source": "drawn by the art desk (the Rue Urtusk handoff, 12-02 night: art-wanted section 111, Rue Urtusk, the arena family's scribe, his own clothes (the brown vest, the navy coat, the lute on his back, the writing case, the rapier)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock"
 },
 "rugofsmothering_p1": {
 "image": "art/rugofsmothering_p1.png?v=0dc7ba4f8f",
