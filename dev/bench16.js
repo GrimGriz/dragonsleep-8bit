@@ -38969,6 +38969,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okR('3 Mirror Image up (3), the image die ' + img + ': "' + lg3.slice(0, 220) + '" (want ' + (img < 6 ? '"d20 ' + img + ' vs 6: not an image" on the blow\'s line' : 'a false image') + ')',
           img < 6 ? /d20 3 vs 6: not an image/.test(lg3) : /d20 15 vs 6: a false image/.test(lg3));
       });
+      // 4. TAKE THE LEGS AFTER A MISS (11-30 08:56:19 the Hex, Talmok: Barley at 4th readied it, missed, and R2's hit took no legs): the readied play is the turn's, as ruled 11-20
+      // ("a miss keeps it readied for the turn's next swing") -- the card said "a miss keeps it readied", read as across the rounds. The card and the ring's note now say "this turn"
+      var B4 = mkR('?npc=goblin&lvl=4&vs=fighter:4'), f4 = sideR(B4, 'party')[0]; f4.subclass = 'the Drillyard'; f4.plays = ['takelegs', 'spook', 'strikeback']; f4.feats = Object.assign({}, f4.feats || {}, { openings: 4 });
+      D.rules.startTurn(f4); B4.active = f4; var n4 = (B4.log || []).length; D.features.readyPlay(B4, f4, 'takelegs');
+      var lg4 = logR(B4, n4), kept4 = f4.turn.armPlay; D.rules.startTurn(f4); var next4 = f4.turn.armPlay;
+      okR('4 TAKE THE LEGS readied: "' + lg4 + '"; readied this turn ' + kept4 + ', the next turn ' + (next4 || 'none') + ' (want the card to say the miss keeps it for this turn\'s next swing; takelegs, none)',
+        /readies TAKE THE LEGS/.test(lg4) && /on your next hit this turn/.test(lg4) && /for this turn's next swing/.test(lg4) && kept4 === 'takelegs' && !next4);
     } catch (eR) { repR.errors.push(String(eR && eR.stack || eR).slice(0, 900)); }
     UIr.opts = Object.assign(UIr.opts, opts0R); D.d = d0R;
     if (errs.length) repR.errors = repR.errors.concat(errs);

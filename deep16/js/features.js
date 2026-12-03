@@ -1225,8 +1225,8 @@
   // TAKE THE LEGS finds legs to take: standing, not proof against prone, Large or smaller
   F.legsTakeable = function (t) { return !!t && !t.dead && t.hp > 0 && !t.conds.prone && !t.noProne && !RU.immuneTo(t, 'prone') && (t.size || 1) <= 2; };
   var PLAY_WORD = { pinshield: 'PIN THE SHIELD', bind: 'BIND', breakstride: 'BREAK STRIDE', takelegs: 'TAKE THE LEGS', spook: 'SPOOK' };
-  var PLAY_NOTE = { pinshield: 'on your next hit, its shield\'s +2 off its AC till your next turn', bind: 'on your next hit, it takes no reactions till its next turn', breakstride: 'on your next hit, 10 ft less speed through its next turn',
-    takelegs: 'on your next hit, a STR save or it falls prone', spook: 'on your next hit, a WIS save or it is frightened of you till the end of your next turn' };
+  var PLAY_NOTE = { pinshield: 'on your next hit this turn, its shield\'s +2 off its AC till your next turn', bind: 'on your next hit this turn, it takes no reactions till its next turn', breakstride: 'on your next hit this turn, 10 ft less speed through its next turn',
+    takelegs: 'on your next hit this turn, a STR save or it falls prone', spook: 'on your next hit this turn, a WIS save or it is frightened of you till the end of your next turn' };
   F.PLAY_WORD = PLAY_WORD;
   // STRIKE BACK (the Ledger's third, 11-25, his ruling as above): a play and the reaction -- a creature that misses the fighter in melee takes one weapon attack back. On Answer Back's
   // hook (battle.js attack calls F.answerBack on a miss): Answer Back first, and a reaction it spent is spent. No once-a-turn: it is the foe's turn (as HOLD GROUND). A player's fighter
@@ -1248,7 +1248,9 @@
   F.readyPlay = function (B, u, id) {
     if (u.turn.armPlay === id) { delete u.turn.armPlay; B.card(['{g}' + u.name + ' sets down ' + PLAY_WORD[id] + '.{/}'], 140); return; }
     u.turn.armPlay = id; D.sfx('confirm');
-    B.card(['{y}' + u.name + '{/} readies {y}' + PLAY_WORD[id] + '{/}  {g}(' + PLAY_NOTE[id] + '; an opening, spent on the hit -- a miss keeps it readied){/}'], 200);
+    // ("for this turn's next swing": the ruling's own reach, 11-20 above -- the readied play is the turn's, u.turn.armPlay. The card said "a miss keeps it readied", and his Hex bout
+    // of 11-30 08:56:19 read it as kept into the next round: Barley at 4th, one swing, missed, and R2's hit took no legs. The play records lane's 12-02 evening list, item 4)
+    B.card(['{y}' + u.name + '{/} readies {y}' + PLAY_WORD[id] + '{/}  {g}(' + PLAY_NOTE[id] + '; an opening, spent on the hit -- a miss keeps it readied for this turn\'s next swing, and it goes with the turn){/}'], 200);
   };
   // ------------------------------------------------------------------ the feat Soldiering (ours -- js/rules.js R.FEATS.soldiering; the leveling lane's 2026-11-20 sections, the
   // formation training: RULED, Griz: "1 one feat", "1 wheel leaves", "2 - trained only, they'll have to use a feat slot if they want to do it with the party, but should work with
