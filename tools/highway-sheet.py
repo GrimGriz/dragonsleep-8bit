@@ -11,6 +11,8 @@ then snapped to the game's 64 colours (tools/pixelate.py snap; the count of pixe
 One sheet, deep16/art/hwfloor_p1 (.png and .json), shaped as skcart_p1's: `tiles` name -> "x,y,w,h,ax,ay" with the anchor the diamond's TOP vertex (32,0), the
 Solskaft floors' own; `cells` names each tile's page, id and what the cutter notes say of its side. A tile's name is its label in lower case, '-' to '_'
 (ROAD-X1 -> road_x1, EDGE-UR3 -> edge_ur3). Floors only, no walls: nothing here rises above the diamond.
+`layouts` (12-03) rebuilds the art desk's closed 7 x 7 preview layouts from the cut and prints `error N px` (`layouts -v` prints each grid of tile names).
+Since 12-03 the follow-up's REVISION (highway-108/followup-1203/handoff) is the default: the 48 PAVE-ROAD cells all independently drawn, 372 tiles, names and places kept.
 Since 12-02 evening 312 tiles: page 4 adds the CAVE-WATER and EDGE-WATER outer and inner corners and the made road against raw cavern (PAVE-RAW-EDGE, -OUT, -IN).
 `check` also writes the shore and land-join test lay (an island and a pocket in water for the cavern, the dressed granite and the made road; the made road against
 raw cavern) to the path given after `lay`, default dev/visions/highway-shore-lay.png.
@@ -35,7 +37,9 @@ PAGES = {'PAGE-1-CARVED-ROAD': 'pages/HIGHWAY-PAGE-1-CARVED-ROAD-1X.png', 'PAGE-
          'PAGE-5-PAVE-TO-ROAD': 'pages/HIGHWAY-PAGE-5-PAVE-TO-ROAD-1X.png',   # (page 5, the follow-up's 48: the made road against the dressed road, 12-02 night)
          'PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL': 'pages/HIGHWAY-PAGE-6-PAVE-TO-ROAD-LIP-OPTIONAL-1X.png'}   # (page 6, its optional thin worked lip, 12, its own map)
 LIPMAP = 'OPTIONAL-LIP-CELL-MAP.csv'
-DEFAULT = os.path.join('highway-108', 'followup-1202d', 'handoff')   # cut by default since 12-02 night: the FOLLOW-UP (HIGHWAY-108-FLOOR-FOLLOW-UP-CUTTER-HANDOFF) --
+DEFAULT = os.path.join('highway-108', 'followup-1203', 'handoff')   # cut by default since 12-03: the FOLLOW-UP's REVISION (the same zip name; the 12-02 copy is superseded/followup-1202d):
+# pages 1-4 and 6 byte-identical, page 5's 48 PAVE-ROAD cells re-drawn (the eleven mirrored variant-2 cells now their own drawings), the other 324 cells unchanged.
+# Cut by default since 12-02 night: the FOLLOW-UP (HIGHWAY-108-FLOOR-FOLLOW-UP-CUTTER-HANDOFF) --
 # the shoreline completion's 312 at their places with the water of DROP, COR, PAVE-EDGE, PAVE-OUT and PAVE-IN (80 cells) recoloured to open WATER in place, then
 # page 5's 48 PAVE-ROAD-EDGE/OUT/IN and page 6's 12 PAVE-ROAD-LIP-* appended (360 + 12 = 372). Before it, the shoreline completion
 # (highway-108/shoreline-1202/handoff, 12-02 evening, HIGHWAY-108-SHORELINE-CUTTER-HANDOFF):
@@ -65,7 +69,7 @@ def tname(label):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a not in ('check', 'lay') and not a.endswith('.png')]
+    args = [a for a in sys.argv[1:] if a not in ('check', 'lay', 'layouts', '-v') and not a.endswith('.png')]
     src = args[0] if args else os.path.join(SRC, DEFAULT)
     rows = [r for r in csv.DictReader(open(os.path.join(src, 'CELL-MAP.csv'), encoding='utf-8')) if r['scale'] == '1']
     if os.path.exists(os.path.join(src, LIPMAP)):
@@ -115,6 +119,7 @@ def main():
     if 'lay' in sys.argv[1:]:
         outs = [a for a in sys.argv[1:] if a.endswith('.png')]
         lay(outs[0] if outs else os.path.join(ROOT, 'dev', 'visions', 'highway-shore-lay.png'))
+    if 'layouts' in sys.argv[1:]: layouts(src)
 
 
 def lay(out):
@@ -161,13 +166,50 @@ def lay(out):
             panels.append((('%s %s %s' % (land, 'island in' if land_inside else 'with a pocket of', other)), cv))
     from PIL import ImageDraw
     W, H = panels[0][1].width, panels[0][1].height + 14
-    outim = Image.new('RGBA', (W * 2, H * 4), (0, 0, 0, 255)); d = ImageDraw.Draw(outim)
+    outim = Image.new('RGBA', (W * 2, H * ((len(panels) + 1) // 2)), (0, 0, 0, 255)); d = ImageDraw.Draw(outim)   # (12-03: was H * 4, which dropped the fifth set -- the PAVE-ROAD joins -- from every lay made since 12-02 night)
     for k, (cap, cv) in enumerate(panels):
         x, y = (k % 2) * W, (k // 2) * H
         outim.alpha_composite(cv, (x, y + 14)); d.text((x + 4, y + 1), cap, fill=(255, 255, 255, 255))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     outim.resize((outim.width * 2, outim.height * 2), Image.NEAREST).save(out)
     print('lay:', out)
+
+
+def layouts(src):
+    """the art desk's closed layouts, REBUILT from the cut (12-03): each previews/*.png of a delivery that is a 7 x 7 iso block of 49 whole diamonds (448 x 224) --
+    the paved island in the road, the road pocket in paving, their lip counterparts, the paved island on water, the water pocket in paving -- is read cell by cell,
+    each diamond matched pixel for pixel (inside the diamond; RGB) to the tile of hwfloor_p1 that equals it, then the block is composed again from the cut's tiles and
+    compared with the preview (RGBA). Prints each block's grid of tile names and `error N px`; a cell no tile equals is a MISS. Exits 1 on any miss or any error."""
+    import glob
+    m = json.load(open(os.path.join(pix.ART, NAME + '.json'), encoding='utf-8'))
+    sh = np.array(Image.open(os.path.join(pix.ART, NAME + '.png')).convert('RGBA'))
+    tiles = {}
+    for n, b in m['tiles'].items():
+        x, y, w, h = [int(v) for v in b.split(',')[:4]]; tiles[n] = sh[y:y + h, x:x + w]
+    ys, xs = np.mgrid[0:32, 0:64]
+    inside = np.abs(xs + 0.5 - 32) / 32.0 + np.abs(ys + 0.5 - 16) / 16.0 <= 1.0 + 1e-6
+    bad = 0
+    for f in sorted(glob.glob(os.path.join(src, 'previews', '*.png'))):
+        pv = np.array(Image.open(f).convert('RGBA'))
+        if pv.shape[:2] != (224, 448): continue
+        rebuilt = np.zeros_like(pv); grid, miss = [], 0
+        for i in range(7):
+            row = []
+            for j in range(7):
+                x, y = 192 + (i - j) * 32, (i + j) * 16
+                cell = pv[y:y + 32, x:x + 64]
+                hit = [n for n, t in tiles.items() if np.array_equal(t[inside][:, :3], cell[inside][:, :3]) and (cell[inside][:, 3] == 255).all()]
+                if not hit: miss += 1; row.append('MISS'); continue
+                row.append(hit[0] + ('+%d' % (len(hit) - 1) if len(hit) > 1 else ''))
+                t = tiles[hit[0]]; reg = rebuilt[y:y + 32, x:x + 64]; reg[inside] = t[inside]
+            grid.append(row)
+        seen = (pv[..., 3] > 0) | (rebuilt[..., 3] > 0)
+        err = int(((pv[..., 3] != rebuilt[..., 3]) | (seen & (pv[..., :3] != rebuilt[..., :3]).any(-1))).sum())
+        print('%s: %d of 49 cells matched, %d miss, error %d px' % (os.path.basename(f), 49 - miss, miss, err))
+        bad += miss + (1 if err else 0)
+        if '-v' in sys.argv[1:]: print('   ' + '\n   '.join(' '.join(r) for r in grid))
+    print('layouts:', 'ALL REBUILD, no error' if not bad else '%d PROBLEMS' % bad)
+    if bad: sys.exit(1)
 
 
 if __name__ == '__main__':

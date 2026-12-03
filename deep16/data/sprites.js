@@ -14020,7 +14020,7 @@
 },
 "hwfloor_p1": {
 "_note": "The highway to Deepholm's floor (tools/highway-sheet.py, the art desk's HIGHWAY-108-FLOOR redraw, art-wanted section 108 paste 1, 2026-12-02, revised): 200 floor diamonds, each a box x,y,w,h and its anchor ax,ay (the top vertex, 32,0, as Solskaft's floors); four variants a family; `cells` names each tile's page, id and what its edge is (X runs lower-right, Y lower-left; EDGE side = screen side of the raw cavern, OUT/IN point = the quadrant, DROP side = exposed water, COR point = where two sides meet). SHORELINE COMPLETION (12-02 evening): 312 tiles; the 200 before keep their names and places; appended CAVE-WATER-OUT/IN, EDGE-WATER-OUT/IN and PAVE-RAW-EDGE/OUT/IN. A ring round water or round raw cavern, i runs lower-right and j lower-left: an ISLAND (land inside) top corner <fam>-OUT-B, right OUT-L, bottom OUT-T, left OUT-R,its edges the side tiles named by the side the water is on (min j UR, max i LR, max j LL, min i UL); a POCKET (water inside) top corner <fam>-IN-B, right IN-L, bottom IN-T, left IN-R, its edges the side tiles named by the side the water is on (min j LL, max i UL, max j UR, min i LR). The art desk's eight ring previews rebuild pixel for pixel from these tiles; the test lay: the-lab/highway-art/.",
-"image": "art/hwfloor_p1.png?v=e6bf4ddf13",
+"image": "art/hwfloor_p1.png?v=bd2aefdb69",
 "fw": 64,
 "fh": 64,
 "ax": 32,
