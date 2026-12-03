@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-03
 
+- 2026-12-03 · `5e5d18c8` · shipped · main to live, 2 commits from `e78cffb6`: the worked-stone halls' first two cells (stock) and the records; the full gate GREEN (481 checks) on `5e5d18c8`; the lanes desk's close · *"archive finished seats and close once everything is on live"*
 - 2026-12-03 · `2027b872` · the maps · `workedstone_p1`: the worked-stone halls' first two cells cut to stock, the dressed wall and its near stub, the sheet the rest of page 1 appends to; art-wanted 113; by the Fresh cutter · *"Why am I being checkpointed again, I approved it art dept side?"*
 - 2026-12-03 · `e78cffb6` · shipped · main to live, 38 commits from `82cbb31a`: the fight maps in the art desk's stone, plants, scenery and water; Sólskaft walkable end to end; Pyro's heels; Ingrith's drawn fight figure; GitHub's gate one check at a time; the full gate GREEN (481 checks) on `e78cffb6` · *"wait for all the seats, then main to live"*
 - 2026-12-03 · `edc2d2d7` · the story build · Sólskaft all walkable: the falls-works (the race, a footbridge, Ragna's stamp-mill wheel metering the fountains), two lifts on water wheels -- west up to the orchard of apples, pears and cherries, east down to the mine lift's landing by the smelters; the mines not built; grey-boxed; by the Sólskaft seat · *"one on each side of the fall"*
