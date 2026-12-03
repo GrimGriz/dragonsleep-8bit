@@ -17,10 +17,12 @@
   // (an evocation by the spell's own record, the SRD's school -- js/rules.js R.school; 10-31, Griz: "have sculpt read the new tag you made". The hand list it replaced held Produce
   // Flame and Call Lightning, conjurations, and left out 33 evocations -- Wall of Fire, Flame Strike, Moonbeam, Sunbeam among them. Ours by his word: the Scourges, 10-14 "works with sculpt")
   M.sculpts = function (u, id) { return u.subclass === 'School of Evocation' && u.lvl >= 2 && window.DS.R.school(id) === 'evocation'; };
-  M.sculpted = function (u, id, sp, caught) {
+  M.sculpted = function (u, id, sp, caught, slot) {
     if (!M.sculpts(u, id)) return [];
     // (SRD 5.1: "other creatures that you can see" -- not himself, and never an object: the Skylights' glass was being sculpted out of his Shatter, 10-05 night, the show's find)
-    return caught.filter(function (w) { return w.side === u.side && w !== u && !w.object; }).slice(0, 1 + (sp.level || 0));
+    // ("1 + the spell's level", and a spell cast with a higher slot "assumes the higher level for that casting" (srd/09-spellcasting.md): the slot's level, where it was cast
+    // with one -- his Pocket DM's Burning Hands at 2nd of 11-29 05:50:52 sculpted two, the printed level's count; the play records lane's 12-02 evening list, item 7)
+    return caught.filter(function (w) { return w.side === u.side && w !== u && !w.object; }).slice(0, 1 + Math.max(sp.level || 0, slot || 0));
   };
   // ------------------------------------------------------------------ the sorcerer: Elemental Affinity (Draconic 6)
   M.affinity = function (u, el) { var a = u.src && u.src.ancestry; return u.subclass === 'Draconic Bloodline' && u.lvl >= 6 && el === ((D.npc && D.npc.DRAGONS || {})[a] || a || 'fire') ? // (the sheet's dragon ancestor's element: NPC.DRAGONS, 10-31)

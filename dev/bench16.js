@@ -38976,6 +38976,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var lg4 = logR(B4, n4), kept4 = f4.turn.armPlay; D.rules.startTurn(f4); var next4 = f4.turn.armPlay;
       okR('4 TAKE THE LEGS readied: "' + lg4 + '"; readied this turn ' + kept4 + ', the next turn ' + (next4 || 'none') + ' (want the card to say the miss keeps it for this turn\'s next swing; takelegs, none)',
         /readies TAKE THE LEGS/.test(lg4) && /on your next hit this turn/.test(lg4) && /for this turn's next swing/.test(lg4) && kept4 === 'takelegs' && !next4);
+      // 7. SCULPT SPELLS AT A HIGHER SLOT (11-29 05:50:52 the Pocket DM, R5 and R6: Teodor's Burning Hands at 2nd sculpted two, the third ally saved for half): SRD 5.1, "a number of
+      // them equal to 1 + the spell's level", and a spell cast with a higher slot "assumes the higher level for that casting" -- Shatter (2nd) from a 3rd-level slot spares four
+      var B7 = mkR('?npc=goblin&lvl=5&vs=wizard:5,fighter:5,paladin:5,rogue:5,cleric:5'), pt7 = sideR(B7, 'party'), wz7 = pt7.filter(function (w) { return w.cls === 'wizard'; })[0], g7 = sideR(B7, 'foe')[0];
+      sideR(B7, 'foe').slice(1).forEach(function (f) { f.hp = 0; f.dead = true; }); wz7.subclass = 'School of Evocation'; wz7.known = (wz7.known || []).concat(['shatter']); wz7.slots = [4, 3, 3];
+      var mates7 = pt7.filter(function (w) { return w !== wz7; }), at7 = [[11, 10], [9, 10], [10, 11], [10, 9]];
+      wz7.x = 3; wz7.y = 3; g7.x = 10; g7.y = 10; g7.hp = g7.maxhp = 200; mates7.forEach(function (w, i) { w.x = at7[i][0]; w.y = at7[i][1]; }); D.grid.setup(D.grid.map, B7.units);
+      D.rules.startTurn(wz7); B7.active = wz7; var n7 = (B7.log || []).length;
+      runR(B7.exec(wz7, { do: 'cast', id: 'shatter', slot: 3, target: { x: 10, y: 10 } }));
+      var lg7 = logR(B7, n7), sc7 = (lg7.match(/sculpted out of it/g) || []).length;
+      okR('7 Sculpt Spells, Shatter (2nd) from a 3rd-level slot, four friends in it: ' + sc7 + ' sculpted (want 4 -- 1 + the casting\'s level, 3)  "' + lg7.slice(0, 200) + '"', sc7 === 4);
       // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
       // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
       // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)

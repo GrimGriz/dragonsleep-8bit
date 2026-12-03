@@ -830,7 +830,7 @@
       var hits = [];
       // Sculpt Spells (the evoker, SRD 5.1 wizard 2): up to 1 + the spell's level of his own in an evocation are spared -- they save, and
       // take nothing where a save would halve it (js/features.js M.sculpted)
-      var spared = M.sculpted ? M.sculpted(u, id, sp, caught) : [];
+      var spared = M.sculpted ? M.sculpted(u, id, sp, caught, slot) : [];
       caught.forEach(function (w) {
         if (spared.indexOf(w) >= 0) { lines.push('  ' + w.name + ': {c}sculpted out of it{/}'); return; }
         // (an object makes no save -- SRD 5.1 Shatter: "A nonmagical object that isn't being worn or carried also takes the damage"; its card read "d20 3 NaN = NaN": 10-05 night, the show's find)
