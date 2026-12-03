@@ -38976,6 +38976,23 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var lg4 = logR(B4, n4), kept4 = f4.turn.armPlay; D.rules.startTurn(f4); var next4 = f4.turn.armPlay;
       okR('4 TAKE THE LEGS readied: "' + lg4 + '"; readied this turn ' + kept4 + ', the next turn ' + (next4 || 'none') + ' (want the card to say the miss keeps it for this turn\'s next swing; takelegs, none)',
         /readies TAKE THE LEGS/.test(lg4) && /on your next hit this turn/.test(lg4) && /for this turn's next swing/.test(lg4) && kept4 === 'takelegs' && !next4);
+      // G. THE GULCH'S CAMP BY THE WAY IN (his 12-02 evening: "did we lose the notes about how the drummer boy and friends are spawning too far south if you come into the gulch
+      // from the south?"): the drummer boy, the silk-cutter, the camp's guard and the crew boss where they stand, in by the north mouth and by the south, and onto the road at a
+      // row of the cut (a step off a road hex mid-span: Gu.entrySq's row), at night, by day and at noon -- the same squares every way in, the hour's own (Gu.PEOPLE)
+      var GuG = D.gulch, MG = D.mines, ppG = function (B) { var o = {}; B.units.forEach(function (u) { if (/^(drummer|silkcutter|gulchguard|gulchboss)$/.test(u.npc)) o[u.npc] = u.x + ',' + u.y; }); return o; };
+      var flG = function (q) { var B = D.roam.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); return B; };
+      var badG = [], seenG = [];
+      [[22, 'night'], [9, 'day'], [12, 'noon']].forEach(function (hp) {
+        var want = {}; GuG.PEOPLE.forEach(function (p) { want[p.id] = p[hp[1]][0] + ',' + p[hp[1]][1]; });
+        ['north', 'south', 'east', 'west'].concat(['row60']).forEach(function (way) {
+          var B = flG('?roam=webgulch&hour=' + hp[0] + (way === 'row60' ? '&gate=south&at=22,60' : '&gate=' + way)), got = ppG(B), t = B.roam.token;
+          var diff = Object.keys(want).filter(function (id) { return got[id] !== want[id]; });
+          seenG.push(hp[1] + ' by ' + way + ' (party ' + t.x + ',' + t.y + '): ' + Object.keys(got).map(function (k) { return k + ' ' + got[k]; }).join(' '));
+          if (diff.length) badG.push(hp[1] + ' by ' + way + ': ' + diff.map(function (id) { return id + ' ' + got[id] + ' (want ' + want[id] + ')'; }).join(', '));
+        });
+      });
+      okR('G the gulch camp in by the north mouth, the south mouth, the two side gates and a mid-span row of the road, at 22h, 9h and 12h: ' + (badG.length ? badG.join(' | ') : 'the same squares every way in, the hour\'s own') + ' (want the same)', !badG.length);
+      D.scenes.length = 0;
     } catch (eR) { repR.errors.push(String(eR && eR.stack || eR).slice(0, 900)); }
     UIr.opts = Object.assign(UIr.opts, opts0R); D.d = d0R;
     if (errs.length) repR.errors = repR.errors.concat(errs);
