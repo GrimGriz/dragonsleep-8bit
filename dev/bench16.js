@@ -39509,7 +39509,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // of every ground kind on a pinned seed -- the grid's field (W.deep, the gap 8), and the simple fight's ISO and ACROSS -- checked: 1. its rows as main made them (the hashes
   // taken on main 96028c7a with the old world.js) and one D.rand() a square; 2. the art flags by what it holds; 3. the sheets asked for its fight (C.propSheets), no cave
   // stock under the sky; 4. the rules square for square the same with the art off (&props=code) as on; 5. drawn: the ground's tiles (the road by its shape, bare earth on
-  // the mountains, a gulch, the Rift), every tree the art's, every rail a fence, every woodpile the yard's, the water its loops, the rock in the caves' walls and no stalactite.
+  // the mountains, a gulch, the Rift), every tree the art's, every rail a fence, every woodpile the yard's, the water its loops, the rock in the caves' walls and no stalactite;
+  // 6. the door for his eye, deep16/?world&simple=<foes>&ground=<terrain> (js/simple.js), a field of that ground on the party's hex, simple or ON THE GRID.
   if (get('mode', '') === 'field1204') {
     var repFd = { checks: [], errors: [] }, SRFd = D.spr, Wfd = D.world, isoFd = D.iso;
     var okFd = function (c, s) { repFd.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
@@ -39612,6 +39613,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           var sqG = mP.sq.filter(function (s) { return s.ch === '.' && s.x > 2 && s.y > 2 && s.x < mP.w - 3 && s.y < mP.h - 3; })[0], sqR = mP.sq.filter(function (s) { return s.ch === ',' && s.x > 2 && s.x < mP.w - 3; })[0];
           var pG = sqG ? pxFd(mP, sqG, OR.tile(OR.groundAt(mP.def, sqG.x, sqG.y))) : -1, pR = sqR ? pxFd(mP, sqR, OR.tile(OR.groundAt(mP.def, sqR.x, sqR.y))) : -1;
           okFd(pG >= 36 && pR >= 36, '5 the plains field\'s floor baked in the tiles: a grass square ' + (sqG ? sqG.x + ',' + sqG.y : '-') + ' ' + pG + '/40 px its tile\'s, the road ' + (sqR ? sqR.x + ',' + sqR.y : '-') + ' ' + pR + '/40');
+          // 6. the door for his eye: deep16/?world&simple=<foes>&ground=<terrain> -- the card up on the party's hex, its FIGHT (and ON THE GRID) on a field of that ground
+          var doorFd = function (gr, grid) {
+            var W6 = Wfd.make('?world&fresh&noenc&simple=goblin,goblin,wolf&ground=' + gr); D.scenes.length = 0; D.push(W6); W6.enter();
+            var cd = (W6.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0], k = cd && cd.keys[grid ? 1 : 0]; if (!k) return null;
+            var st6 = Wfd.state(), real = Wfd.M().hex[Wfd.K(st6.at[0], st6.at[1])].t; k[1](); var d6 = D.MAPS['world-field'], top = D.scenes[D.scenes.length - 1];
+            return { real: real, name: d6.name, line: cd.lines[0], trees: d6.rows.join('').split('T').length - 1, plants: !!d6.plants, battle: top instanceof D.Battle, grid: d6.gap != null }; // (gap: the grid's W.GAP, null on the simple fight's field -- World.fight)
+          };
+          var dW = doorFd('woods', false), dG = doorFd('gulch', true);
+          okFd(!!dW && dW.name === 'Woods' && dW.trees > 10 && dW.plants && dW.battle && !dW.grid && !!dG && dG.battle && /^Gulch/.test(dG.name) && dG.grid && Wfd.state() && dW.real === dG.real,
+            '6 the door ?world&simple=goblin,goblin,wolf&ground=<terrain>: woods -- the card "' + (dW ? dW.line.replace(/\{[a-z\/]*\}/g, '') : '-') + '", its FIGHT a simple fight on "' + (dW && dW.name) + '" (' + (dW && dW.trees) + ' trees, plants ' + (dW && dW.plants) + '); gulch, ON THE GRID, on "' + (dG && dG.name) + '" (grid ' + (dG && dG.grid) + '); the party\'s own hex still ' + (dW && dW.real));
         } catch (eFd) { repFd.errors.push(String(eFd && eFd.stack || eFd).slice(0, 900)); }
         endFd();
       }, failFd);
