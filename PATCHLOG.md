@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-04
 
+- 2026-12-04 · `ddd3ad44` · the eyes · The card seat before the chaser ship: three cards for the road fields in the drawn art (woods, bog, farms); the mountains' edge rock left to his answer in the maps lane · *"then the same with the map seat's work as a chaser"*
+- 2026-12-04 · `3f7db913` · shipped · main to live: THE ASKING, THE MOMENT, the card set cast, the format, LOAD MODULE's REMOVE; the full gate GREEN (490) on `6c9bb0ee`; the live files byte-equal to the commit · *"get what we did from main to live"*
 - 2026-12-04 · `9569238d` · the maps · The road fight's test door takes `&ground=<terrain>`: a field of that ground on the party's hex, to look at the fields ground by ground; by the field seat · *"that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation even though we have the art to do so now, correct?"*
 - 2026-12-04 · `44a1578c` · the maps · THE WORLD's road and camp fields wear the outdoor maps' drawn art by their ground (trees, reeds, water, fences, woodpiles, ravine rock); every square as before (field1204); by the field seat · *"that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation even though we have the art to do so now, correct?"*
 - 2026-12-04 · `6c9bb0ee` · the Pocket DM · REMOVE on a folder module deletes its file after the question, where the browser allows; the card seat carded the eyes list (one card, `eyes-module-remove-1204`; six entries the card system itself) · *"1 - it should after confirmation if it can"*; *"2 - remove is good"*
