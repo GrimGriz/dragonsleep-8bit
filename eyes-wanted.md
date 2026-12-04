@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-04 -- the module-1204 seat -- REMOVE on LOAD MODULE, the game's own in a colour of their own
+- built: THE MODULES (THE CAMP's LOAD MODULE / CHANGE MODULE): REMOVE at the picked module's top right takes one added FROM A FILE (or the table's own, DM mode on) out of the list after the press-again question, the one LOADED at THE CAMP unloaded with it; CLEAR ADDED at the folder row's end clears every one added from a file, after the same question. THE WAGON ROAD, THE FARE HOME and THE FEAST drawn teal, their REMOVE greyed ("comes with the game: it cannot be removed"); a folder's module refused too (its file is the folder's). (deep16/js/pocket.js PK.removeModule, drawModules; mode=modules1204)
+- see it: deep16/?pocket -- THE PARTY, NEXT: THE CAMP, LOAD MODULE; FROM A FILE any module file, pick it, REMOVE, REMOVE again.
+- judge: his *"special color and remove block on the modules that 'come with the game'"* -- the teal beside the rest; REMOVE's place; CLEAR ADDED as his *"clear the roster"*; the questions' words.
+- commits: branch module-1204
+
 ### 2026-12-04 -- a Code tab he opened on the eyes rows and her card -- the card set cast, and place cards asking at their spots
 - built: all 113 moves cards cast (two shared battles -- pikes-and-bones now also answers the skeleton crypt card; harpies, rust monster and aboleths -- 25 shows of their own with the dice pinned, 41 on the reel, 40 at their story doors; `deep16/js/show.js` A SHOW OF ITS OWN takes `&want=` and `&seed=` with no side; `mode=castall1204` holds every show door to its asked moves); 51 place cards: 68 questions tied to a step, steps added to 9 from the map data, 11 `walk` cards for what shows only with the party there; THE GLIDE asks a step's questions at its hold and R glides back; a walk card asks as the party reaches the step (`deep16/js/eyeswalk.js`).
 - see it: any moves card in her deck now opens its battle; any place card glides or walks.

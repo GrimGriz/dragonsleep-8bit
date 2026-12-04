@@ -597,6 +597,136 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preBW);
     return;
   }
+  // REMOVE ON THE MODULES, 12-04 (mode=modules1204; Griz: "i need to add a 'remove' from 'load module' - i can load from a file but not clear the roster, special color and
+  // remove block on the modules that 'come with the game' i.e. fare home and wagon road."): THE CAMP's LOAD MODULE screen (js/pocket.js drawModules, PK.removeModule). The game's
+  // own (data/modules.js) drawn in a colour of their own and their REMOVE refused by every path; a module added from a file, or the table's own, REMOVED after the question and
+  // only after it -- out of the stored list and off the screen; the loaded one unloaded with it, a run under way playing on; CLEAR ADDED; the arrows reach REMOVE and E fires it;
+  // nothing drawn over REMOVE or CLEAR ADDED. On a stand-in store
+  if (get('mode', '') === 'modules1204') {
+    var repMD = { checks: [], errors: [] }, okMD = function (what, v) { repMD.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var memMD = {}, stGMD = D.store.get, stSMD = D.store.set, text0MD = D.text, rj0MD = D.pocket && D.pocket.readJSON;
+    D.store.get = function (k) { return memMD[k] ? JSON.parse(memMD[k]) : null; }; D.store.set = function (k, v) { memMD[k] = JSON.stringify(v); return true; };
+    try {
+      var PKd = D.pocket, PDd = D.pocketdm, Id = D.input, fnMD = function (f) { return typeof f === 'function'; };
+      var cvMD = document.createElement('canvas'); cvMD.width = D.W; cvMD.height = D.H; var cxMD = cvMD.getContext('2d', { willReadFrequently: true });
+      var textsMD = [];
+      D.text = function (ctx, s, x, y, color, align) { var w = text0MD.apply(this, arguments), x0 = align === 'center' ? x - Math.round(w / 2) : align === 'right' ? x - w : x; if (ctx === cxMD && ctx.getTransform().a === 1) textsMD.push({ s: String(s), x0: x0, x1: x0 + w, y0: y, y1: y + 8 }); return w; };
+      var drawMD = function (pk) { textsMD = []; pk.btns = []; pk.lists = []; pk.draw(cxMD); return pk.btns; };
+      var btnMD = function (pk, re) { return pk.btns.filter(function (b) { return re.test(b.label); })[0] || null; };
+      var rowsMD = function (pk) { return pk.btns.filter(function (b) { return b.x === 14 && b.w === 140 && b.y >= 36 && b.y < 36 + 170; }); };
+      var rowMD = function (pk, name) { return rowsMD(pk).filter(function (b) { return b.label === name; })[0] || null; };
+      var keyOf = function (pk, name) { return PKd.modules(pk.st).concat((pk.fold && pk.fold.mods) || []).filter(function (m) { return m.name === name; }).map(function (m) { return m.key; })[0] || null; };
+      var storedMD = function () { var s = memMD[PKd.storeKey()]; return s ? JSON.parse(s) : {}; };
+      var pressMD = function (pk, k) { Id.clear(); Id.held[k] = false; Id.edge[k] = true; pk.update(); Id.clear(); };
+      var pxMD = function (b) { var d = cxMD.getImageData(b.x + 3, b.y + 3, 1, 1).data; return [d[0], d[1], d[2]]; };
+      var teal = function (c) { return c[1] > c[0] + 15 && c[2] > c[0] + 15; };
+      var Pm = new D.Pocket(); Pm.enter(); var idsMD = Pm.mapIds();
+      var fileMD = function (name) { return { game: 'DRAGONSLEEP', kind: PKd.MODULE_KIND, name: name, about: 'a bench module', slots: [{ map: idsMD[0], foes: ['goblin', 'goblin'] }, { map: idsMD[1], foes: ['wolf'] }] }; };
+      var fromFileMD = function (name) { PKd.readJSON = function (cb) { cb(JSON.stringify(fileMD(name)), 'pocket-module-x.json'); }; drawMD(Pm); var b = btnMD(Pm, /^FROM A FILE$/); if (b) Pm.fire(b); PKd.readJSON = rj0MD; return !!b; };
+      var asksMD = [], answerMD = true; Pm.ask = function (q) { asksMD.push(q); return answerMD; };
+      var GAME = (D.MODULES || []).map(function (m) { return m.name; });
+      Pm.go('modules'); Pm.fold = { state: 'none', mods: [] }; drawMD(Pm);
+      // 1. the game's own: found, coloured, refused
+      var gRows = GAME.map(function (n) { return rowMD(Pm, n); });
+      okMD('1a the modules that come with the game are data/modules.js\'s ' + GAME.length + ': ' + GAME.join(', ') + ' -- THE WAGON ROAD and THE FARE HOME among them, each a row on THE MODULES',
+        GAME.length >= 2 && GAME.indexOf('THE WAGON ROAD') >= 0 && GAME.indexOf('THE FARE HOME') >= 0 && gRows.every(Boolean));
+      var gPx = gRows.map(function (b) { return b ? pxMD(b) : [0, 0, 0]; });
+      okMD('1b each drawn in a colour of its own (PK.GAME_TINT: the teal of the screen\'s {c}): ' + gPx.map(function (c) { return 'rgb(' + c.join(',') + ')'; }).join(' '),
+        !!PKd.GAME_TINT && gRows.every(function (b) { return b && b.tint === PKd.GAME_TINT; }) && gPx.every(teal));
+      var refusedMD = GAME.map(function (n) {
+        Pm.modSel = keyOf(Pm, n); drawMD(Pm); var rm = btnMD(Pm, /^REMOVE$/), a0 = asksMD.length; Pm.msg = null; if (rm) Pm.fire(rm);
+        return { n: n, ok: !!rm && rm.dis && /comes with the game/.test(rm.why || '') && asksMD.length === a0 && !!Pm.msg && /comes with the game/.test(Pm.msg.text), shown: textsMD.some(function (t) { return /comes with the game/.test(t.s); }) };
+      });
+      var shotMD = function () { if (get('shot', '')) (repMD.shots = repMD.shots || []).push(cvMD.toDataURL('image/png')); }; // (shot=1: the screen as drawn, for a seat's own eyes -- the built-in's refusal, the question, the folder's row)
+      Pm.modSel = keyOf(Pm, 'THE FARE HOME'); drawMD(Pm); Pm.msg = null; var rmF = btnMD(Pm, /^REMOVE$/); if (rmF) Pm.fire(rmF); drawMD(Pm); shotMD();
+      okMD('1c their REMOVE greyed; pressed, it asks nothing and says why ("' + (Pm.msg && Pm.msg.text) + '"); the panel says "comes with the game"', refusedMD.every(function (r) { return r.ok && r.shown; }));
+      var byPath = fnMD(PKd.removeModule) && GAME.every(function (n) { var k = keyOf(Pm, n); return PKd.removeModule(Pm.st, k) === null; }) && fnMD(Pm.removeModule) && GAME.every(function (n) { var m = PKd.modules(Pm.st).filter(function (x) { return x.name === n; })[0], a0 = asksMD.length; return Pm.removeModule(m) === null && asksMD.length === a0; });
+      okMD('1d no other path removes them: PK.removeModule by key and Pocket.removeModule refuse each, unasked; data/modules.js and the list keep all ' + GAME.length, byPath && (D.MODULES || []).length === GAME.length && GAME.every(function (n) { return !!keyOf(Pm, n); }));
+      // 2. added from a file: plain rows; REMOVE lit; asked first, and only after it
+      var addOK = ['ROAD ONE', 'ROAD TWO', 'ROAD THREE'].every(function (n) { return fromFileMD(n); }); drawMD(Pm);
+      var addRows = ['ROAD ONE', 'ROAD TWO', 'ROAD THREE'].map(function (n) { return rowMD(Pm, n); });
+      okMD('2a three FROM A FILE: kept (' + (Pm.st.modules || []).length + '), each a row in the plain colour', addOK && (Pm.st.modules || []).length === 3 && addRows.every(function (b) { return b && !b.tint && !teal(pxMD(b)); }));
+      Pm.modSel = keyOf(Pm, 'ROAD TWO'); drawMD(Pm); var rm2 = btnMD(Pm, /^REMOVE$/); answerMD = false; var a2 = asksMD.length; if (rm2) Pm.fire(rm2);
+      okMD('2b ROAD TWO picked: REMOVE lit; answered no, it stays ("' + asksMD.slice(a2).join(' | ') + '")', !!rm2 && !rm2.dis && asksMD.length === a2 + 1 && /^Remove ROAD TWO from this list\?/.test(asksMD[a2]) && !!keyOf(Pm, 'ROAD TWO') && Pm.st.modules.length === 3);
+      Pm.ask = null; Pm.msg = null; drawMD(Pm); rm2 = btnMD(Pm, /^REMOVE$/); if (rm2) Pm.fire(rm2); var said1 = Pm.msg && Pm.msg.text, still1 = !!keyOf(Pm, 'ROAD TWO');
+      drawMD(Pm); shotMD(); rm2 = btnMD(Pm, /^REMOVE$/); if (rm2) Pm.fire(rm2); drawMD(Pm);
+      var stTwo = storedMD().modules || [];
+      okMD('2c the game\'s own question: the first press asks ("' + said1 + '") and removes nothing; the second removes it -- gone from the list kept in this browser, the stored save and the screen; ROAD ONE, ROAD THREE and the game\'s own still there ("' + (Pm.msg && Pm.msg.text) + '")',
+        still1 && /PRESS IT AGAIN TO CONFIRM/.test(said1 || '') && !keyOf(Pm, 'ROAD TWO') && !Pm.st.modules.some(function (m) { return m.name === 'ROAD TWO'; }) && !stTwo.some(function (m) { return m.name === 'ROAD TWO'; }) && stTwo.length === 2 &&
+        !rowMD(Pm, 'ROAD TWO') && !!rowMD(Pm, 'ROAD ONE') && !!rowMD(Pm, 'ROAD THREE') && GAME.every(function (n) { return !!rowMD(Pm, n); }) && /ROAD TWO removed from the list/.test(Pm.msg && Pm.msg.text || ''));
+      // 3. by the keys: the arrows to ROAD THREE, E picks it, the arrows to REMOVE, E asks, E again removes
+      Pm.ksel = 0; drawMD(Pm); var downs = 0; while (downs < 12 && !(Pm.btns[Pm.ksel] && Pm.btns[Pm.ksel].label === 'ROAD THREE')) { pressMD(Pm, 'down'); drawMD(Pm); downs++; }
+      pressMD(Pm, 'a'); drawMD(Pm); var pickedK = Pm.modSel === keyOf(Pm, 'ROAD THREE');
+      var tgtMD = -1; Pm.btns.forEach(function (b, i) { if (b.label === 'REMOVE') tgtMD = i; });
+      var fromMD = Pm.ksel, seenMD = {}, qMD = [[fromMD, []]], pathMD = null; seenMD[fromMD] = true;
+      while (qMD.length && tgtMD >= 0) { var cur = qMD.shift(); if (cur[0] === tgtMD) { pathMD = cur[1]; break; } ['up', 'down', 'left', 'right'].forEach(function (w) { Pm.ksel = cur[0]; drawMD(Pm); pressMD(Pm, w); if (!seenMD[Pm.ksel]) { seenMD[Pm.ksel] = true; qMD.push([Pm.ksel, cur[1].concat([w])]); } }); }
+      Pm.ksel = fromMD; drawMD(Pm); (pathMD || []).forEach(function (w) { pressMD(Pm, w); drawMD(Pm); });
+      var onRm = Pm.btns[Pm.ksel] && Pm.btns[Pm.ksel].label === 'REMOVE';
+      pressMD(Pm, 'a'); drawMD(Pm); var k1 = !!keyOf(Pm, 'ROAD THREE'), saidK = Pm.msg && Pm.msg.text; pressMD(Pm, 'a'); drawMD(Pm);
+      okMD('3 by the keys: down ' + downs + ' to ROAD THREE and E picks it; ' + (pathMD ? pathMD.join(', ') : 'NO PATH') + ' to REMOVE; E asks ("' + saidK + '"), E again removes it; the cursor back on the list\'s head',
+        pickedK && !!pathMD && onRm && k1 && /PRESS IT AGAIN/.test(saidK || '') && !keyOf(Pm, 'ROAD THREE') && Pm.st.modules.length === 1 && Pm.ksel === 0);
+      // 4. the loaded one: unloaded with it, to no module; a run under way plays on
+      Pm.ask = function (q) { asksMD.push(q); return answerMD; }; answerMD = true;
+      fromFileMD('ROAD FOUR'); Pm.modSel = keyOf(Pm, 'ROAD FOUR'); drawMD(Pm); var ldB = btnMD(Pm, /^LOAD THIS MODULE$/); if (ldB) Pm.fire(ldB); drawMD(Pm);
+      var lit4 = Pm.screen === 'hub' && !!btnMD(Pm, /^PLAY ROAD FOUR$/) && /^kept:/.test(Pm.st.moduleKey || '');
+      var chB = btnMD(Pm, /^CHANGE MODULE$/); if (chB) Pm.fire(chB); Pm.fold = { state: 'none', mods: [] }; Pm.modSel = keyOf(Pm, 'ROAD FOUR'); drawMD(Pm);
+      var a4 = asksMD.length, rm4 = btnMD(Pm, /^REMOVE$/); if (rm4) Pm.fire(rm4); var q4 = asksMD[a4] || '', msg4 = Pm.msg && Pm.msg.text;
+      Pm.go('hub'); drawMD(Pm); var lm4 = btnMD(Pm, /^LOAD MODULE$/), pl4 = btnMD(Pm, /^PLAY MODULE$/);
+      okMD('4a the loaded one: the question says so ("' + q4 + '"); removed, THE CAMP has none loaded -- LOAD MODULE, and PLAY MODULE greyed ("' + (pl4 && pl4.why) + '")',
+        lit4 && /^Remove ROAD FOUR from this list, and unload it from THE CAMP\?/.test(q4) && Pm.st.moduleKey == null && !keyOf(Pm, 'ROAD FOUR') && /THE CAMP has no module loaded now/.test(msg4 || '') && !!lm4 && !!pl4 && pl4.dis && /no module loaded/.test(pl4.why || ''));
+      Pm.go('modules'); Pm.fold = { state: 'none', mods: [] }; fromFileMD('ROAD FIVE'); var k5 = keyOf(Pm, 'ROAD FIVE'), m5 = PKd.modules(Pm.st).filter(function (m) { return m.key === k5; })[0]; Pm.st.moduleKey = k5;
+      var run5 = Pm.startModule(m5); Pm.go('modules'); Pm.fold = { state: 'none', mods: [] }; Pm.modSel = k5; drawMD(Pm);
+      var a5 = asksMD.length, rm5 = btnMD(Pm, /^REMOVE$/); if (rm5) Pm.fire(rm5); var q5 = asksMD[a5] || '';
+      Pm.go('hub'); var errHub = ''; try { drawMD(Pm); } catch (eH) { errHub = String(eH); }
+      okMD('4b a run under way from it: the question says the fights play on ("' + q5 + '"); removed, the run keeps its ' + (Pm.st.run && Pm.st.run.plan.length) + ' fights and THE CAMP draws GO ON' + (errHub ? ' -- ' + errHub : ''),
+        !!run5 && / The fights under way play on\.$/.test(q5) && !keyOf(Pm, 'ROAD FIVE') && Pm.st.moduleKey == null && !!Pm.st.run && Pm.st.run === run5 && run5.plan.length === 2 && run5.module.name === 'ROAD FIVE' && !errHub && !!btnMD(Pm, /^GO ON/));
+      Pm.st.run = null;
+      // 5. one kept before `kid` (10-17's first files) keyed by its place: the list closes up and the loaded one stays the loaded one
+      Pm.st.modules = ['OLD ONE', 'OLD TWO'].map(function (n) { return { id: null, name: n, by: null, party: null, about: '', at: null, slots: fileMD(n).slots }; }); Pm.st.moduleKey = 'kept:1';
+      var lm0Old = Pm.loadedModule();
+      var r5 = fnMD(PKd.removeModule) ? PKd.removeModule(Pm.st, 'kept:0') : null, lmOld = Pm.loadedModule();
+      okMD('5 two kept with no key of their own, OLD TWO loaded as kept:1: OLD ONE removed, OLD TWO is still the one loaded (' + Pm.st.moduleKey + ')', !!lm0Old && lm0Old.name === 'OLD TWO' && !!r5 && !r5.unloaded && !!lmOld && lmOld.name === 'OLD TWO' && Pm.st.modules.length === 1);
+      // 6. the table's own (DM mode): REMOVE takes it out of the campaign, after the question
+      var mapT = idsMD.indexOf('hexfloor') >= 0 ? 'hexfloor' : idsMD[0];
+      Pm.st.modules = []; Pm.st.moduleKey = null; Pm.st.dm = true; var cpMD = PDd.camp(Pm.st), mT = PDd.newModule(Pm.st, 'TABLE ROAD'), sT = PDd.addSlot(Pm, mT, mapT, 8);
+      if (sT) { sT.foes = ['goblin', 'goblin']; sT.cr8 = PKd.sum8(sT.foes); }
+      Pm.go('modules'); Pm.fold = { state: 'none', mods: [] }; Pm.modSel = 'table:' + mT.id; drawMD(Pm);
+      var tRow = !!rowMD(Pm, 'TABLE ROAD'), a6 = asksMD.length, rm6 = btnMD(Pm, /^REMOVE$/); if (rm6) Pm.fire(rm6); drawMD(Pm);
+      okMD('6 the table\'s own (YOUR MODULES\'): REMOVE lit, asked ("' + (asksMD[a6] || '') + '"); gone from the campaign, BUILD\'s edit let go, off the screen',
+        tRow && !!rm6 && !rm6.dis && /^Remove TABLE ROAD from your campaign\?/.test(asksMD[a6] || '') && !cpMD.modules.some(function (m) { return m.id === mT.id; }) && cpMD.edit == null && !rowMD(Pm, 'TABLE ROAD'));
+      // 7. the folder's: a file there, refused with the reason
+      var dirM = PKd.moduleOf(fileMD('IN THE FOLDER')); dirM.file = 'pocket-module-in-the-folder.json'; dirM.key = 'dir:' + dirM.file; dirM.inFolder = true;
+      Pm.fold = { state: 'ok', name: 'BENCH FOLDER', mods: [dirM] }; Pm.modSel = dirM.key; drawMD(Pm); var rm7 = btnMD(Pm, /^REMOVE$/), a7 = asksMD.length; if (rm7) Pm.fire(rm7);
+      okMD('7 one read from the modules folder: REMOVE greyed, the reason said ("' + (rm7 && rm7.why) + '"), nothing asked, still listed', !!rm7 && rm7.dis && /take the file out of the folder/.test(rm7.why || '') && asksMD.length === a7 && !!rowMD(Pm, 'IN THE FOLDER'));
+      // 8. CLEAR ADDED: every one added from a file, after the question; the game's own, the table's own and the folder's stay
+      var mT2 = PDd.newModule(Pm.st, 'TABLE KEEP'), sT2 = PDd.addSlot(Pm, mT2, mapT, 8); if (sT2) { sT2.foes = ['goblin', 'goblin']; sT2.cr8 = PKd.sum8(sT2.foes); }
+      ['ADDED A', 'ADDED B', 'ADDED C'].forEach(function (n) { fromFileMD(n); }); Pm.st.moduleKey = keyOf(Pm, 'ADDED B');
+      Pm.fold = { state: 'ok', name: 'BENCH FOLDER', mods: [dirM] }; Pm.modSel = keyOf(Pm, 'ADDED A'); Pm.msg = null; drawMD(Pm); shotMD(); var clB = btnMD(Pm, /^CLEAR ADDED$/); answerMD = false; var a8 = asksMD.length; if (clB) Pm.fire(clB);
+      var kept8 = (Pm.st.modules || []).length;
+      Pm.ask = null; Pm.msg = null; drawMD(Pm); clB = btnMD(Pm, /^CLEAR ADDED$/); if (clB) Pm.fire(clB); var said8 = Pm.msg && Pm.msg.text, kept8b = (Pm.st.modules || []).length;
+      drawMD(Pm); clB = btnMD(Pm, /^CLEAR ADDED$/); if (clB) Pm.fire(clB); drawMD(Pm); var clB2 = btnMD(Pm, /^CLEAR ADDED$/);
+      okMD('8 CLEAR ADDED: answered no, all three stay; the question ("' + (asksMD[a8] || '') + '"); first press asks, the second clears -- ' + kept8 + ' > ' + kept8b + ' > ' + (Pm.st.modules || []).length + '; the loaded one unloaded; the game\'s own, TABLE KEEP and the folder\'s still listed; then greyed ("' + (clB2 && clB2.why) + '")',
+        kept8 === 3 && /^Clear the 3 modules you added from files, and unload ADDED B from THE CAMP\?/.test(asksMD[a8] || '') && kept8b === 3 && /PRESS IT AGAIN/.test(said8 || '') && (Pm.st.modules || []).length === 0 && (storedMD().modules || []).length === 0 && Pm.st.moduleKey == null &&
+        GAME.every(function (n) { return !!rowMD(Pm, n); }) && !!rowMD(Pm, 'TABLE KEEP') && !!rowMD(Pm, 'IN THE FOLDER') && !!clB2 && clB2.dis && !!clB2.why);
+      // 9. nothing drawn over REMOVE or CLEAR ADDED, in each of the folder's states, a long name picked
+      Pm.st.dm = false; fromFileMD('A VERY LONG NAME FOR A ROAD HOME'); var lapsMD = [];
+      [{ state: 'none', mods: [] }, { state: 'ask', name: 'BENCH FOLDER', mods: [] }, { state: 'ok', name: 'A FOLDER WITH A LONG NAME TOO', mods: [dirM, dirM, dirM, dirM, dirM, dirM, dirM, dirM, dirM, dirM, dirM, dirM] }, { state: 'unsupported', mods: [] }].forEach(function (fd) {
+        ['A VERY LONG NAME FOR A ROAD HOME', 'THE FARE HOME'].forEach(function (nm) {
+          Pm.fold = fd; Pm.modSel = keyOf(Pm, nm); Pm.msg = null; drawMD(Pm);
+          ['REMOVE', 'CLEAR ADDED'].forEach(function (lb) {
+            var b = btnMD(Pm, new RegExp('^' + lb + '$')); if (!b) { lapsMD.push(fd.state + '/' + nm + ': no ' + lb); return; }
+            textsMD.forEach(function (t) { if (t.s === lb) { if (t.x0 < b.x + 2 || t.x1 > b.x + b.w - 2) lapsMD.push(fd.state + '/' + nm + ': ' + lb + '\'s words (' + t.x0 + '-' + t.x1 + ') past its box'); return; } if (t.x0 < b.x + b.w && t.x1 > b.x && t.y0 < b.y + b.h && t.y1 > b.y) lapsMD.push(fd.state + '/' + nm + ': "' + t.s.slice(0, 30) + '" (' + t.x0 + '-' + t.x1 + ') over ' + lb); });
+            Pm.btns.forEach(function (o) { if (o !== b && o.x < b.x + b.w && o.x + o.w > b.x && o.y < b.y + b.h && o.y + o.h > b.y) lapsMD.push(fd.state + '/' + nm + ': ' + o.label + ' over ' + lb); });
+          });
+        });
+      });
+      okMD('9 nothing drawn over REMOVE or CLEAR ADDED, the folder none, asking, read (12 there, a long name) and unsupported, a long name picked and one of the game\'s own' + (lapsMD.length ? ': ' + lapsMD.slice(0, 4).join(' | ') : ''), !lapsMD.length);
+    } catch (eMD) { repMD.errors.push(String(eMD && eMD.stack || eMD).slice(0, 900)); }
+    D.store.get = stGMD; D.store.set = stSMD; D.text = text0MD; if (D.pocket) D.pocket.readJSON = rj0MD;
+    var preMD = document.createElement('pre'); preMD.id = 'out'; preMD.textContent = 'BENCH16 ' + JSON.stringify(repMD);
+    document.body.appendChild(preMD);
+    return;
+  }
   // THE POCKET DM'S CAMPAIGN SIDE, THE REWORK (mode=pdmrework1202; the seat pdm-rework-1202; the plan cloud-notes/pocket-dm-campaign-rework-plan-2026-11-27.md and his answers of
   // 11-28 in the Pocket DM lane). A the roll laid with W: THE ROLL ahead of the CR bands, a kind a rune, laying part keeps the rest, at play the laid stand on their rune and the
   // loose seat themselves, ADD THIS UNIT TO YOUR STABLE free the first time then the shop's price and refused on a short purse, a unit keeps its last formation, a save from

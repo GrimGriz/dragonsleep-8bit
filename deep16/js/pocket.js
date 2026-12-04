@@ -585,18 +585,20 @@
   function hit(b) { var m = I.mouse; return m.inside && m.x >= b.x && m.x < b.x + b.w && m.y >= b.y && m.y < b.y + b.h; }
   Pocket.prototype.btn = function (ctx, label, x, y, w, h, fn, o) {
     o = o || {};
-    var b = { label: label, x: x, y: y, w: w, h: h, fn: fn, dis: !!o.dis, why: o.why || null, pri: !!o.pri, on: !!o.on, small: !!o.small, key: o.key, nokey: !!o.nokey }, i = this.btns.length;
+    var b = { label: label, x: x, y: y, w: w, h: h, fn: fn, dis: !!o.dis, why: o.why || null, pri: !!o.pri, on: !!o.on, small: !!o.small, key: o.key, nokey: !!o.nokey, tint: o.tint || null }, i = this.btns.length;
     this.btns.push(b);
     var sel = this.ksel === i && !o.nokey;
     if (o.ghost) { // (a list row's own pick, its text the row's: no box till it is chosen, a faint one while it is the pick -- js/pocketdm.js PD.pickRows, 11-05)
       if (sel || o.on) { ctx.fillStyle = sel ? 'rgba(60,38,8,.45)' : 'rgba(248,214,122,.08)'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = sel ? P('gold', 4) : 'rgba(248,214,122,.35)'; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1); }
       return b;
     }
-    ctx.fillStyle = o.on ? P('gold', 1) : o.pri && !o.dis ? 'rgba(60,38,8,.95)' : 'rgba(20,16,30,.92)';
+    // (tint: a row in a colour of its own, its fill, its edge and its words, picked or not -- the modules that come with the game on THE MODULES, PK.GAME_TINT, 12-04)
+    var tn = o.tint;
+    ctx.fillStyle = o.on ? (tn ? tn.on : P('gold', 1)) : o.pri && !o.dis ? 'rgba(60,38,8,.95)' : tn ? tn.fill : 'rgba(20,16,30,.92)';
     ctx.fillRect(x, y, w, h);
-    ctx.strokeStyle = o.dis ? (sel ? P('stone', 5) : P('stone', 2)) : sel ? P('gold', 4) : o.on ? P('gold', 3) : o.pri ? P('gold', 2) : P('stone', 3);
+    ctx.strokeStyle = o.dis ? (sel ? P('stone', 5) : P('stone', 2)) : sel ? P('gold', 4) : o.on ? P('gold', 3) : o.pri ? P('gold', 2) : tn ? tn.edge : P('stone', 3);
     ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
-    var col = o.dis ? P('stone', 4) : o.on || o.pri ? P('gold', 4) : sel ? P('bone', 2) : P('bone', 1);
+    var col = o.dis ? P('stone', 4) : tn ? tn.text : o.on || o.pri ? P('gold', 4) : sel ? P('bone', 2) : P('bone', 1);
     D.text(ctx, label, x + w / 2, y + Math.floor((h - 8) / 2), col, 'center');
     return b;
   };
@@ -1169,6 +1171,52 @@
     st.modules = [rec].concat((st.modules || []).filter(function (m) { return !same(m); })).slice(0, PK.MODULES_KEPT);
     return 'kept:' + rec.kid;
   };
+  // REMOVE ON THE MODULES (12-04, Griz: "i need to add a 'remove' from 'load module' - i can load from a file but not clear the roster, special color and remove block on the
+  // modules that 'come with the game' i.e. fare home and wagon road."): one he added -- kept from a file (st.modules) or his table's own (st.camp.modules, as YOUR MODULES'
+  // LET GO takes it: js/pocketdm.js PD.dropModule) -- comes out of its list after a question; the game's own (data/modules.js: THE WAGON ROAD, THE FARE HOME, THE FEAST) never
+  // do, by any path, and are drawn in a colour of their own (PK.GAME_TINT, the {c} of the screen's words); one read from the modules folder is the folder's file and stays
+  // (take the file out of the folder). The one LOADED at THE CAMP goes unloaded with it, to no module: a module under way plays on, its fights copied into the run at its
+  // start (startModule's plan), so nothing in a campaign under way reads the list
+  PK.GAME_TINT = { fill: 'rgba(8,40,44,.94)', on: 'rgba(24,88,86,.96)', edge: '#2a7a70', text: '#7cf8e8' };
+  PK.whyKeep = function (m, fold) {
+    if (!m) return 'no module picked';
+    if (m.builtin) return m.name + ' comes with the game: it cannot be removed';
+    if (m.inFolder) return m.name + ' is a file in the folder' + (fold && fold.name ? ' ' + fold.name : '') + ': take the file out of the folder to remove it';
+    return null;
+  };
+  // (one kept before `kid` -- the first files of 10-17 -- is keyed by its place in the list: each is given a kid of its own before the list closes up, so no key shifts
+  // under THE CAMP's loaded one)
+  function keptKids(st) {
+    (st.modules || []).forEach(function (m, i) {
+      if (!m || m.kid) return; m.kid = 'm' + Date.now().toString(36) + 'n' + i;
+      if (st.moduleKey === 'kept:' + i) st.moduleKey = 'kept:' + m.kid;
+      if (st.run && st.run.module && st.run.module.key === 'kept:' + i) st.run.module.key = 'kept:' + m.kid;
+    });
+  }
+  PK.removeModule = function (st, key) {
+    var k = String(key || ''), gone = null, from = null;
+    if (/^kept:/.test(k)) {
+      var list = st.modules || []; gone = list.filter(function (m, i) { return m && 'kept:' + (m.kid || i) === k; })[0] || null; if (!gone) return null;
+      keptKids(st); k = 'kept:' + gone.kid; st.modules = list.filter(function (m) { return m !== gone; }); from = 'kept';
+    } else if (/^table:/.test(k)) {
+      var cp = st.camp, id = k.slice(6); gone = cp && Array.isArray(cp.modules) ? cp.modules.filter(function (m) { return m && String(m.id) === id; })[0] || null : null; if (!gone) return null;
+      cp.modules = cp.modules.filter(function (m) { return m !== gone; }); if (cp.edit === gone.id) cp.edit = null; from = 'table';
+    } else return null; // (the game's own, a folder's file: never -- PK.whyKeep says why)
+    var unloaded = st.moduleKey === k; if (unloaded) st.moduleKey = null;
+    return { name: String(gone.name || 'A MODULE').toUpperCase(), from: from, unloaded: unloaded };
+  };
+  // CLEAR ADDED: every one kept from a file at once; the game's own stay, and so do the table's own (the DM's builds, YOUR MODULES': REMOVE takes one at a time) and the folder's
+  PK.addedOf = function (st) { return PK.modules(st).filter(function (m) { return /^kept:/.test(m.key); }); };
+  PK.clearModules = function (st) {
+    var n = PK.addedOf(st).length, unloaded = /^kept:/.test(st.moduleKey || '');
+    st.modules = []; if (unloaded) st.moduleKey = null;
+    return { n: n, unloaded: unloaded };
+  };
+  PK.removeAsk = function (st, m) {
+    var loaded = st.moduleKey === m.key, going = !!(st.run && st.run.module && st.run.module.key === m.key);
+    return 'Remove ' + m.name + (m.mine ? ' from your campaign' : ' from this list') + (loaded ? ', and unload it from THE CAMP' : '') + '? ' +
+      (m.mine ? 'It leaves YOUR MODULES too, and cannot be had back (but a file of it can).' : 'The file it came from still has it: FROM A FILE brings it back.') + (going ? ' The fights under way play on.' : '');
+  };
   // the stock cards to the module's level (the made characters keep theirs: their level is the maker's)
   PK.levelAll = function (st, L) {
     var moved = 0, kept = 0;
@@ -1232,6 +1280,26 @@
   };
   // FROM A FILE on THE MODULES: kept in the list and picked, not begun
   Pocket.prototype.loadModule = function () { var self = this; PK.readJSON(function (text) { var m = self.readModule(text); if (!m) return; self.modSel = PK.keepModule(self.st, m); self.keep(); self.say(m.name + ': ' + m.slots.length + ' fights, kept in this browser', 300); }); };
+  // REMOVE and CLEAR ADDED on THE MODULES (12-04: PK.removeModule): each asks first, as CLEAR RECORD does -- the first press says what it will do on the screen's line, the
+  // same pressed again within eight seconds does it (D.askTwice; a bench's `ask` answers for itself)
+  Pocket.prototype.removeModule = function (m) {
+    var why = PK.whyKeep(m, this.fold); if (why) { D.sfx('error'); this.say(why, 300); return null; }
+    var ask = this.ask || D.askTwice.bind(null, this);
+    if (!ask(PK.removeAsk(this.st, m))) return null;
+    var r = PK.removeModule(this.st, m.key); if (!r) { D.sfx('error'); this.say(m.name + ' is not in the list now', 240); return null; }
+    if (this.modSel === m.key) this.modSel = null;
+    this.ksel = 0; this.cache = {}; this.keep(); D.sfx('confirm'); // (the cursor to the list's head: the list closed up under it, and a third press of E would take whatever stands where REMOVE stood)
+    this.say(r.name + (r.from === 'table' ? ' removed from your campaign' : ' removed from the list') + (r.unloaded ? ': THE CAMP has no module loaded now' : ''), 300);
+    return r;
+  };
+  Pocket.prototype.clearModules = function () {
+    var st = this.st, n = PK.addedOf(st).length; if (!n) { D.sfx('error'); this.say('none added from a file: the game\'s own stay, always', 300); return null; }
+    var lm = /^kept:/.test(st.moduleKey || '') ? this.loadedModule() : null, nt = PK.modules(st).filter(function (m) { return m.mine; }).length, ask = this.ask || D.askTwice.bind(null, this);
+    if (!ask('Clear the ' + n + ' module' + (n === 1 ? '' : 's') + ' you added from files' + (lm ? ', and unload ' + lm.name + ' from THE CAMP' : '') + '? Their files still have them; the game\'s own stay' + (nt ? ', and your table\'s own (REMOVE takes one of those at a time)' : '') + '.')) return null;
+    var r = PK.clearModules(st); this.modSel = null; this.ksel = 0; this.cache = {}; this.keep(); D.sfx('confirm');
+    this.say(r.n + ' module' + (r.n === 1 ? '' : 's') + ' cleared from the list' + (r.unloaded ? ': THE CAMP has no module loaded now' : '') + '; the game\'s own stay', 300);
+    return r;
+  };
   Pocket.prototype.startModule = function (m) {
     if (!m || !m.slots || !m.slots.length) return null;
     if (!this.ready()) { this.go('party'); this.say('every seat wants a character first: then the module again', 300); return null; }
@@ -2939,11 +3007,11 @@
   Pocket.prototype.drawModules = function (ctx) {
     if (!this.fold) this.folderRead(false); // (the folder read once a visit: js/pocket.js go clears it)
     var self = this, st = this.st, fold = this.fold || { mods: [] }, list = PK.modules(st).concat(fold.mods), per = 10;
-    head(ctx, 'THE MODULES', 'a DM\'s fights, played as built: the game\'s own, your folder\'s, and any you load from a file');
+    head(ctx, 'THE MODULES', 'a DM\'s fights, played as built: {c}the game\'s own{/}, your folder\'s, and any you load from a file');
     if (!list.some(function (m) { return m.key === self.modSel; })) this.modSel = list.length ? list[0].key : null;
     var from = Math.min(this.scroll, Math.max(0, list.length - per)); this.scroll = from;
     var b0 = this.btns.length;
-    list.slice(from, from + per).forEach(function (m, i) { self.btn(ctx, fitText(m.name, 128), 14, 36 + i * 17, 140, 15, function () { self.modSel = m.key; }, { on: self.modSel === m.key, small: true }); });
+    list.slice(from, from + per).forEach(function (m, i) { self.btn(ctx, fitText(m.name, 128), 14, 36 + i * 17, 140, 15, function () { self.modSel = m.key; }, { on: self.modSel === m.key, small: true, tint: m.builtin ? PK.GAME_TINT : null }); }); // (the game's own in a colour of their own, 12-04)
     this.listRows(b0, 36, 17, list.length, per, from); // (the arrows scroll it, 10-27)
     this.pager(ctx, 14, 36 + per * 17, list.length, per, from);
     var m = list.filter(function (x) { return x.key === self.modSel; })[0], px = 162, py = 34, pw = D.W - px - 10, ph = 196;
@@ -2951,7 +3019,7 @@
     var levels = this.levels(), off = false;
     if (m) {
       var yy = py + 5;
-      D.text(ctx, fitText('{y}' + m.name + '{/}' + (m.builtin ? '  {g}comes with the game{/}' : m.inFolder ? '  {g}' + m.file + '{/}' : m.mine ? '  {g}this table\'s{/}' : ''), pw - 12), px + 6, yy, P('gold', 4)); yy += 10;
+      D.text(ctx, fitText('{y}' + m.name + '{/}' + (m.builtin ? '  {c}comes with the game{/}' : m.inFolder ? '  {g}' + m.file + '{/}' : m.mine ? '  {g}this table\'s{/}' : ''), pw - 72), px + 6, yy, P('gold', 4)); yy += 10; // (held clear of REMOVE, 12-04)
       if (m.party) { off = levels.length !== m.party.n || levels.some(function (L) { return L !== m.party.lvl; }); D.text(ctx, 'made for ' + m.party.n + ' at level ' + m.party.lvl + (off ? '  {o}yours: ' + levels.length + ' at ' + levels.join('/') + '{/}' : '  {n}yours fit{/}'), px + 6, yy, P('silver', 5)); yy += 10; }
       D.wrap(m.about || '', pw - 12).slice(0, 3).forEach(function (t) { D.text(ctx, t, px + 6, yy, P('bone', 1)); yy += 9; });
       yy += 3;
@@ -2965,7 +3033,13 @@
         D.text(ctx, fitText(PK.foesText(s.foes) + ', ' + ((D.MAPS[s.map] || {}).name || s.map) + (i < m.slots.length - 1 ? '  ·  then ' + PK.restText(s.rest) : ''), pw - 20), px + 14, yy, P('stone', 5)); yy += 10;
       });
       this.pager(ctx, px + pw - 112, foot - 13, nS, per2, from2, 'scroll2', true, true);
+      // REMOVE (12-04): on the one picked, its question first (Pocket.removeModule); greyed on the game's own and the folder's, the reason said when it is pressed
+      var whyK = PK.whyKeep(m, fold);
+      this.btn(ctx, 'REMOVE', px + pw - 58, py + 3, 52, 12, function () { self.removeModule(m); }, { small: true, dis: !!whyK, why: whyK });
     } else D.text(ctx, 'no modules yet: FROM A FILE loads one', px + pw / 2, py + 80, P('stone', 5), 'center');
+    // CLEAR ADDED (12-04, his "not clear the roster"): every one added from a file at once, after a question; the game's own, the table's own and the folder's stay
+    var nAdd = PK.addedOf(st).length;
+    this.btn(ctx, 'CLEAR ADDED', D.W - 86, 218, 66, 13, function () { self.clearModules(); }, { small: true, dis: !nAdd, why: 'none added from a file: the game\'s own stay, always' });
     this.btn(ctx, 'BACK', 20, 236, 60, 15, function () { self.back(); });
     this.btn(ctx, 'FROM A FILE', 86, 236, 90, 15, function () { self.loadModule(); });
     // the folder (10-17): choose one once; after a restart, one allow; read again for a module saved since
@@ -2974,7 +3048,7 @@
       this.btn(ctx, fold.state === 'none' ? 'CHOOSE A FOLDER' : fitText('FOLDER: ' + (fold.name || ''), 140), 20, 218, 156, 13, function () { self.folderChoose(); }, { small: true });
       if (fold.state === 'ask') this.btn(ctx, 'ALLOW IT', 182, 218, 80, 13, function () { self.folderRead(true); }, { pri: true, small: true });
       else if (fold.state === 'ok') { this.btn(ctx, 'READ IT AGAIN', 182, 218, 90, 13, function () { self.folderRead(false); }, { small: true }); D.text(ctx, fold.mods.length + ' module' + (fold.mods.length === 1 ? '' : 's') + ' there', 278, 222, P('stone', 5)); }
-      else if (fold.state === 'none') D.text(ctx, 'a folder where SAVE AS A MODULE writes, read here', 182, 222, P('stone', 5));
+      else if (fold.state === 'none') D.text(ctx, 'where SAVE AS A MODULE writes, read here', 182, 222, P('stone', 5)); // ("a folder " off its head since 12-04: CLEAR ADDED stands at the row's end)
     }
     if (m && m.party && off) this.btn(ctx, 'THE PARTY TO LEVEL ' + m.party.lvl, 182, 236, 130, 15, function () { var r = PK.levelAll(st, m.party.lvl); self.cache = {}; self.keep(); self.say(r.moved + ' to level ' + m.party.lvl + (r.kept ? '; ' + r.kept + ' made by hand keep their own (EDIT on THE PARTY)' : '') + (levels.length !== m.party.n ? '; the module wants ' + m.party.n + ' seats (THE PARTY)' : ''), 360); });
     this.btn(ctx, this.st.moduleKey === (m && m.key) ? 'LOADED' : 'LOAD THIS MODULE', D.W - 150, 236, 130, 15, function () { self.st.moduleKey = m.inFolder ? PK.keepModule(st, m) : m.key; self.keep(); self.go('hub'); self.say(m.name + ' loaded: PLAY it from THE CAMP', 240); }, { pri: true, dis: !m, why: 'no module picked' }); // (THE CAMP's PLAY MODULE plays it, 10-17)
