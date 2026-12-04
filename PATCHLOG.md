@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-04
 
+- 2026-12-04 · `9569238d` · the maps · The road fight's test door takes `&ground=<terrain>`: a field of that ground on the party's hex, to look at the fields ground by ground; by the field seat · *"that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation even though we have the art to do so now, correct?"*
+- 2026-12-04 · `44a1578c` · the maps · THE WORLD's road and camp fields wear the outdoor maps' drawn art by their ground (trees, reeds, water, fences, woodpiles, ravine rock); every square as before (field1204); by the field seat · *"that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation even though we have the art to do so now, correct?"*
 - 2026-12-04 · `6c9bb0ee` · the Pocket DM · REMOVE on a folder module deletes its file after the question, where the browser allows; the card seat carded the eyes list (one card, `eyes-module-remove-1204`; six entries the card system itself) · *"1 - it should after confirmation if it can"*; *"2 - remove is good"*
 - 2026-12-04 · `c5693d1d` · the Pocket DM · LOAD MODULE: REMOVE asks first, CLEAR ADDED, the game's own teal and kept · *"i need to add a 'remove' from 'load module' - i can load from a file but not clear the roster, special color and remove block on the modules that 'come with the game' i.e. fare home and wagon road."*
 - 2026-12-04 · `ca9c125e` · the eyes · HOW A CARD IS MADE at the eyes list's head, the card seat's format by kind · *"we're setting the format for the seat that's going to build them from future eye rows - this is pivotal session window"*
