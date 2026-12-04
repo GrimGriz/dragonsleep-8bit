@@ -2098,6 +2098,51 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preS);
     return;
   }
+  // THE CAST (mode=cast1204; 12-04, the eyes seat's runner -- Griz, of Sylvia's cards: "With the pike and skeleton example, the battle plays then a pop-up (Does X (keep back)
+  // look right? (Yes, No, Replay) ... Then scene replays for the next question"; js/show.js THE CAST): the door ?show=skeleton&side=dragger,guardpike&want=... run whole,
+  // headless, at each of &seeds= (1,2,3) -- the pikes' KEEPBACK, SHOVE, PIKE RANK and thrust twice on each of dragger_p2 and guardpike_p2; both of the skeleton's looks on the
+  // floor, each with its thrust, its bow and its knockdown twice, one destroyed standing and one destroyed lying; each asked row named on a card as it plays; the KEEP BACK
+  // the rule's own (js/features.js F.keepBack's line in the log); and the show ends itself. The plain show still passes the wall's rows by
+  if (get('mode', '') === 'cast1204') {
+    var repC = { checks: [], errors: [] };
+    var CASTQ = '?show=skeleton&side=dragger,guardpike&want=keepback,shove,pikerank,attack&ask=shortsword,shortbow,hurt,deathcollapse&lvl=3';
+    try {
+      (get('seeds', '') || '1,2,3').split(',').map(Number).forEach(function (sdC) {
+        var tagC = ' (seed ' + sdC + ')', okC = function (what, v) { repC.checks.push((v ? 'ok   ' : 'FAIL ') + what + tagC); };
+        D.seed = sdC * 7919;
+        var BC = D.show.fight(CASTQ, { bench: true }); D.battle = BC; BC.enter();
+        var onFloor = {}; BC.units.forEach(function (u) { onFloor[u.sheet] = (onFloor[u.sheet] || 0) + 1; });
+        var resC = drive(BC), T = BC.showTally || {}, C = BC.showCast || { collapse: {}, forced: {} }, logC = (BC.logEntries || []).map(function (e) { return e.text; });
+        var n = function (sh, r) { return (T[sh] || {})[r] || 0; }, cap = function (re) { return logC.filter(function (l) { return re.test(l); }).length; };
+        okC('the floor: ' + Object.keys(onFloor).map(function (k) { return onFloor[k] + ' ' + k; }).join(', '), onFloor.dragger_p2 === 2 && onFloor.guardpike_p2 === 2 && onFloor.skeleton_helmed_p2 === 2 && onFloor.skeleton_bare_p2 === 2);
+        ['dragger_p2', 'guardpike_p2'].forEach(function (sh) {
+          ['keepback', 'shove', 'pikerank', 'attack'].forEach(function (r) { okC(sh + ' ' + r + ' ' + n(sh, r), n(sh, r) >= 2); });
+        });
+        ['skeleton_helmed_p2', 'skeleton_bare_p2'].forEach(function (sh) {
+          ['shortsword', 'shortbow', 'hurt', 'deathcollapse'].forEach(function (r) { okC(sh + ' ' + r + ' ' + n(sh, r) + (r === 'hurt' ? ' (the knockdown)' : ''), n(sh, r) >= 2); });
+          var cc = C.collapse[sh] || { standing: 0, lying: 0 };
+          okC(sh + ' destroyed standing ' + cc.standing + ', destroyed lying ' + cc.lying, cc.standing >= 1 && cc.lying >= 1);
+        });
+        var forced = Object.keys(C.forced || {});
+        okC('every asked row came by an action of the game (played as a bare beat: ' + (forced.length ? forced.map(function (k) { return k + ' x' + C.forced[k]; }).join(', ') : 'none') + ')', !forced.length);
+        var kbRule = cap(/ keeps .* back with the /), kbCap = cap(/THE SHOW: KEEPBACK -- /), shCap = cap(/THE SHOW: SHOVE -- /), prCap = cap(/THE SHOW: PIKERANK -- /), atCap = cap(/THE SHOW: ATTACK -- /), shRule = cap(/ SHOVE$/);
+        okC('the KEEP BACK is the rule\'s own: ' + kbRule + ' of F.keepBack\'s lines in the log, ' + kbCap + ' captions', kbRule >= 4 && kbCap >= 4 && kbCap === n('dragger_p2', 'keepback') + n('guardpike_p2', 'keepback'));
+        okC('the SHOVE is the SRD\'s contest: ' + shRule + ' contests in the log, ' + shCap + ' captions', shRule >= 4 && shCap >= 4);
+        okC('the captions: PIKERANK ' + prCap + ', ATTACK ' + atCap + ', SHORTSWORD ' + cap(/THE SHOW: SHORTSWORD -- /) + ', SHORTBOW ' + cap(/THE SHOW: SHORTBOW -- /) + ', the knockdown ' + cap(/THE SHOW: HURT \(the knockdown/) + ', destroyed standing ' + cap(/THE SHOW: DEATHCOLLAPSE, destroyed standing -- /) + ', destroyed lying ' + cap(/THE SHOW: DEATHCOLLAPSE, destroyed lying -- /),
+          prCap >= 4 && atCap >= 4 && cap(/THE SHOW: SHORTSWORD -- the (helmed|bare) Skeleton/) >= 4 && cap(/THE SHOW: SHORTBOW -- the (helmed|bare) Skeleton/) >= 4 && cap(/THE SHOW: HURT \(the knockdown/) >= 4 && cap(/THE SHOW: DEATHCOLLAPSE, destroyed standing -- /) >= 2 && cap(/THE SHOW: DEATHCOLLAPSE, destroyed lying -- /) >= 2);
+        var pikesUp = BC.units.filter(function (u) { return u.cast && u.hp > 0 && !u.dead; }).length;
+        okC('the show ends itself: ' + resC + ' in ' + BC.round + ' rounds, ' + pikesUp + ' of 4 pikes standing, the last card read (' + ((BC.showReport || []).length) + ' lines)', resC === 'won' && pikesUp === 4 && (BC.showReport || []).length > 4);
+        if (wantLog) repC.log = (repC.log || []).concat(['--- seed ' + sdC]).concat(logC);
+        if (!repC.report) repC.report = (BC.showReport || []).map(function (x) { return x.replace(/\{\/?[a-z]*\}/g, ''); });
+      });
+      var wD = D.show.wanted('dragger_p2', 'dragger');
+      repC.checks.push((wD.indexOf('keepback') < 0 && wD.indexOf('shove') < 0 && wD.indexOf('pikerank') < 0 ? 'ok   ' : 'FAIL ') + 'the plain show (?show=dragger) still passes keepback, shove and pikerank by: only a cast asks for them');
+    } catch (eC) { repC.errors.push(String(eC && eC.stack || eC).slice(0, 900)); }
+    if (errs.length) repC.errors = repC.errors.concat(errs);
+    var preC = document.createElement('pre'); preC.id = 'out'; preC.textContent = 'BENCH16 ' + JSON.stringify(repC);
+    document.body.appendChild(preC);
+    return;
+  }
   // FIVE SHOW DOORS, EVERY ROW TWICE (mode=shows1125; 11-25, the seat module-1125 -- RULED, Griz: "good on the leans", and the desk's "fix them"): the mender's mace (one,
   // an opportunity attack by chance: a creature built by its class carries its blow as u.weapon, and the director's catch-all blow read only u.attacks), Willem's and Torvald's
   // the same, GreyFang's shortsword (his u.alt, his weapon the bow), Amara's and Willem's run (the chase's alone: the director's run beat), Willem's traces and Torvald's
@@ -33431,6 +33476,107 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (ePq) { repPq.errors.push(String(ePq && ePq.stack || ePq).slice(0, 800)); }
     var prePq = document.createElement('pre'); prePq.id = 'out'; prePq.textContent = 'BENCH16 ' + JSON.stringify(repPq);
     document.body.appendChild(prePq);
+    return;
+  }
+  // THE ASKING, 12-04 (mode=asking1204; js/tour.js THE ASKING, deep16/js/onegallery.js THE REEL, deep16/js/battle.js Battle.prototype.finish -> T.played -- a Code tab
+  // he opened on the eyes rows and her card; Griz: "the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) - with a notes box that pops up on
+  // "No". Then scene replays for the next question. All questions answered finishes the card and flips the next one."; then "That's the build."): a card whose row
+  // asks arrives down on a door that plays itself and up on one his hands work; the scene's end brings the question up, once a page; Y, N with his line, R; a scene's
+  // next question plays it again (the page reloaded), a hand's comes at once; the last answer marks each row of the card by its own asks; P passes them all; a scene's
+  // rows are one card in her deal, its door the scene's; the reel plays a gallery card's asked rows in the five drawn views; the real list's kinds and asks in shape
+  if (get('mode', '') === 'asking1204') {
+    var repA = { checks: [], errors: [] }, okA = function (c, s) { repA.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var TA = window.DS && window.DS.TOUR, keepA = ['dsl-situations-feedback:v1', 'dsl-swann-deck:v1', 'dsl-swann-asking:v1'], lsA = {}, eyes0A = window.DS && window.DS.EYES, sc0A = window.DS && window.DS.EYES_SCENES, nav0A = TA && TA.nav, dl0A = TA && TA.navDelay;
+    keepA.forEach(function (k) { try { lsA[k] = localStorage.getItem(k); } catch (e) { lsA[k] = null; } });
+    try {
+      okA(!!TA && !!TA.asking && !!TA.played && !!TA.askState, 'the asking is on the page (../js/tour.js T.asking, T.played, T.askState)');
+      if (!TA || !TA.asking) throw new Error('no T.asking on the page: nothing to bench');
+      // the real list (js/eyes.js as it stands): each row that asks has a kind of the twelve, one to four questions, its cues one a question where it has any
+      var KA = ['moves', 'faces', 'places', 'words', 'foes', 'rules', 'controls', 'pocket', 'sound', 'balance', 'snoot', 'plumbing'], realA = eyes0A || {}, idsA = Object.keys(realA);
+      var withA = idsA.filter(function (id) { return Array.isArray(realA[id].asks); });
+      var badA = withA.filter(function (id) { var r = realA[id]; return KA.indexOf(r.kind) < 0 || r.asks.length < 1 || r.asks.length > 4 || r.asks.some(function (q) { return typeof q !== 'string' || !q.trim(); }) || (r.cues && r.cues.length !== r.asks.length); });
+      okA(withA.length > 0 && !badA.length, 'js/eyes.js: ' + withA.length + ' of ' + idsA.length + ' rows ask; each a kind of the twelve, one to four questions, its cues one a question' + (badA.length ? ': ' + badA.slice(0, 6).join(', ') : ''));
+      var EA = {
+        'eyes-scene-a-1204': { pri: 1, title: 'a', pt: 'p', look: 'a watched fight', url: 'deep16/?npc=goblin&watch&lvl=3', obj: 'Watch it.', kind: 'moves', asks: ['Does A look right?', 'Does B look right?'], cues: ['attack', 'hurt'] },
+        'eyes-hands-b-1204': { pri: 1, title: 'b', pt: 'p', look: 'a menu', url: 'deep16/?npc=goblin&lvl=3', obj: 'Open the menu.', kind: 'controls', asks: ['Does the menu open?', 'Is its text plain?'] },
+        'eyes-cast-c-1204': { pri: 2, title: 'c', pt: 'p', look: 'one', url: 'deep16/?rows=goblin', kind: 'moves', asks: ['Does C read?', 'Is it the same man?'], cues: ['attack', null], scene: 'two-1204' },
+        'eyes-cast-d-1204': { pri: 2, title: 'd', pt: 'p', look: 'two', url: 'deep16/?rows=goblin', kind: 'moves', asks: ['Does D read?', 'Is it the same man?'], cues: ['shove', null], scene: 'two-1204' },
+        'eyes-old-e-1101': { pri: 3, title: 'e', pt: 'p', look: 'an old card', url: 'deep16/?npc=ogre&lvl=3' }
+      };
+      window.DS.EYES = EA; window.DS.EYES_SCENES = { 'two-1204': { url: 'deep16/?show=goblin&side=fighter&lvl=3' } };
+      localStorage.removeItem('dsl-situations-feedback:v1'); localStorage.removeItem('dsl-swann-asking:v1');
+      var FBA = function () { return JSON.parse(localStorage.getItem('dsl-situations-feedback:v1') || '{}'); }, AKA = function () { return JSON.parse(localStorage.getItem('dsl-swann-asking:v1') || 'null'); };
+      // THE DEAL: a scene's rows one card (the first of them by her order), its door the scene's
+      var ordA = TA.order(), scIn = ordA.filter(function (id) { return EA[id].scene === 'two-1204'; });
+      okA(ordA.length === 4 && scIn.length === 1 && TA.door(EA['eyes-cast-c-1204']) === 'deep16/?show=goblin&side=fighter&lvl=3' && TA.dealable(EA['eyes-cast-c-1204']) && /\?show=goblin&side=fighter&lvl=3&tour=3$/.test(TA.cardHref(EA['eyes-cast-d-1204'], 2)),
+        'her deal: four cards, the scene\'s two rows one card (' + ordA.join(', ') + '); its door the scene\'s');
+      var dA = { no: 1, at: '2026-12-04T00:00:00.000Z', ids: ['eyes-scene-a-1204', 'eyes-hands-b-1204', 'eyes-cast-d-1204', 'eyes-old-e-1101'], shown: [] };
+      localStorage.setItem('dsl-swann-deck:v1', JSON.stringify(dA));
+      var navA = [], IA = D.input; TA.nav = function (h) { navA.push(h); }; TA.navDelay = 0;
+      var keyA = function (code, k) { document.body.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: k, bubbles: true })); document.body.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: k, bubbles: true })); IA.clear(); };
+      var barT = function () { var e = document.querySelector('#swann-bar .t'); return e ? e.textContent : ''; }, cardC = function () { var e = document.getElementById('swann-card'); return e ? e.className : '-'; };
+      var noteA = function (txt) { var el = document.getElementById('swann-note'); if (!el) return false; el.value = txt; el.dispatchEvent(new Event('input')); el.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter', bubbles: true })); return true; };
+      // A SCENE THAT PLAYS ITSELF: down on arrival, the question up at its end, once
+      var BA = TA.mount(0, { deck: dA });
+      okA(BA.asking && BA.asking.asks.length === 2 && !BA.up && cardC() === 'down' && /watch for: Does A look right\? \(1 of 2\)/.test(barT()), 'a watched fight\'s card arrives down, the bar saying what to watch for: "' + barT() + '"');
+      TA.played('scene'); var up1 = BA.up && cardC() === 'ask' && BA.ask.self && AKA() && AKA().self;
+      keyA('Enter', 'Enter'); var down1 = !BA.up; TA.played('scene'); var once1 = !BA.up;
+      okA(up1 && down1 && once1, 'its end brings the question up in the box (' + up1 + '); laid down, a second end leaves it down (' + once1 + ')');
+      keyA('KeyH', 'h'); keyA('KeyY', 'y');
+      okA(navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 1 && AKA().ans[0].a === 'yes' && !FBA()['eyes-scene-a-1204'], 'Y: yes kept, and the scene again for the next question (the page reloaded: ' + (navA[0] === window.location.href) + '), the row not yet marked');
+      navA.length = 0; BA = TA.mount(0, { deck: dA });
+      var held = BA.ask.i === 1 && !BA.up && /Does B look right\? \(2 of 2\)/.test(barT());
+      keyA('KeyH', 'h'); keyA('KeyN', 'n'); var lineA = !!document.getElementById('swann-note') && !!BA.noting; noteA('the blade clips');
+      var fA = FBA()['eyes-scene-a-1204'] || {};
+      okA(held && lineA && fA.v === 'broken' && fA.note === 'Does B look right? No: the blade clips' && fA.asks && fA.asks.length === 2 && fA.asks[0].a === 'yes' && !AKA() && navA.length === 1 && /\?npc=goblin&lvl=3&tour=2$/.test(navA[0]),
+        'after the replay: the second question held (' + held + '), N opens his line (' + lineA + '), Enter answers: broken, "' + fA.note + '", the answers kept, on to the next card');
+      // A DOOR HIS HANDS WORK: up on arrival, the next question at once, no replay
+      navA.length = 0; BA = TA.mount(1, { deck: dA });
+      var upB = BA.up && cardC() === 'ask' && /Does the menu open\?/.test(document.getElementById('swann-card').textContent);
+      keyA('KeyY', 'y'); var nextB = !navA.length && BA.ask.i === 1 && /Is its text plain\?/.test(document.getElementById('swann-card').textContent);
+      keyA('Digit1', '1'); var fB = FBA()['eyes-hands-b-1204'] || {};
+      okA(upB && nextB && fB.v === 'works' && !fB.note && navA.length === 1 && /\?show=goblin&side=fighter&lvl=3&tour=3$/.test(navA[0]), 'a menu\'s card arrives up (' + upB + '); Y asks the next at once (' + nextB + '); 1 is yes too: works, no note, on to the scene\'s card');
+      // A SCENE'S CARD: every row's asks, a question two rows share asked once; a question about the whole figure asked at once after the play, a move's after the
+      // scene again; each row marked by its own
+      navA.length = 0; BA = TA.mount(2, { deck: dA });
+      var asksC = BA.asking.asks.map(function (q) { return q.ids.map(function (i) { return i.slice(10, 11); }).join('+') + ':' + q.q; }).join(' | ');
+      var shapeC = BA.asking.ids.length === 2 && BA.asking.asks.length === 3 && BA.asking.asks[1].ids.length === 2 && !BA.up;
+      TA.played('scene'); keyA('KeyY', 'y'); var atOnce = !navA.length && BA.ask.i === 1 && /Is it the same man\?/.test(document.getElementById('swann-card').textContent);
+      keyA('KeyN', 'n'); noteA('too stiff'); var againC = navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 2;
+      navA.length = 0; BA = TA.mount(2, { deck: dA }); keyA('KeyH', 'h'); keyA('KeyY', 'y');
+      var fD = FBA()['eyes-cast-d-1204'] || {}, fC = FBA()['eyes-cast-c-1204'] || {};
+      okA(shapeC && atOnce && againC && fD.v === 'broken' && fD.note === 'Is it the same man? No: too stiff' && fC.v === 'broken' && fC.note === 'Is it the same man? No: too stiff' && fC.asks.length === 2 && navA.length === 1,
+        'the scene\'s card: both rows, the shared question once (' + asksC + '); the figure\'s question at once after the play (' + atOnce + '), the next move\'s after the scene again (' + againC + '); each marked by its own: d "' + fD.note + '", c ' + fC.v);
+      // P: every row of the card passed
+      var FB2 = FBA(); delete FB2['eyes-cast-c-1204']; delete FB2['eyes-cast-d-1204']; localStorage.setItem('dsl-situations-feedback:v1', JSON.stringify(FB2));
+      navA.length = 0; BA = TA.mount(2, { deck: dA }); keyA('KeyH', 'h'); keyA('KeyP', 'p');
+      okA((FBA()['eyes-cast-c-1204'] || {}).note === 'passed' && (FBA()['eyes-cast-d-1204'] || {}).note === 'passed' && !AKA() && navA.length === 1, 'P passes every row of the card and goes on');
+      // R: the scene again, the question where it was
+      localStorage.removeItem('dsl-situations-feedback:v1'); navA.length = 0; BA = TA.mount(0, { deck: dA }); TA.played('scene'); keyA('KeyR', 'r');
+      okA(navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 0 && !FBA()['eyes-scene-a-1204'], 'R: the scene again, nothing answered');
+      // an old card with no asks: as before, 1 works
+      localStorage.removeItem('dsl-swann-asking:v1'); navA.length = 0; BA = TA.mount(3, { deck: dA });
+      okA(!BA.asking && BA.up && cardC() === '' && (keyA('Digit1', '1'), (FBA()['eyes-old-e-1101'] || {}).v === 'works'), 'a row with no asks: her card as before (1 works)');
+      TA.unmount();
+      // THE REEL: a gallery card's asked rows, each in the five drawn views
+      var EP = { 'eyes-reel-p-1204': { pri: 1, title: 'p', pt: 'p', look: 'pikes', url: 'deep16/?gallery&shelf=creatures&rows=dragger_p2,guardpike_p2&beside&lvl=3', kind: 'moves', asks: ['Does the KEEPBACK look right?', 'Does the SHOVE look right?', 'Is each the same man?'], cues: ['keepback', 'shove', null] } };
+      window.DS.EYES = EP; var dP = { no: 1, ids: ['eyes-reel-p-1204'], shown: [] }; TA.mount(0, { deck: dP });
+      var GB = { rowGallery: { list: ['idle', 'walk', 'attack', 'keepback', 'shove', 'hurt'].map(function (r) { return { row: r, u: { sheet: 'dragger_p2' } }; }) } }, plP = D.oneGallery && D.oneGallery.reelPlan ? D.oneGallery.reelPlan(GB) : null; // (the shelf's list as the gallery builds it: its rows, its figure)
+      var rowsP = plP ? plP.plan.map(function (s) { return s.row + ' ' + s.f; }) : [];
+      okA(plP && plP.plan.length === 10 && rowsP.slice(0, 5).join() === 'keepback S,keepback SE,keepback E,keepback NE,keepback N' && rowsP.slice(5).every(function (s) { return /^shove /.test(s); }),
+        'the reel: the asked rows in the five drawn views (' + rowsP.join(', ') + ')');
+      TA.unmount();
+      // a fight's end (js/battle.js Battle.prototype.finish -> Battle.tellCard): a show or a watched fight a `scene`, a fight his hands won `done`
+      var tellA = [], pl0A = TA.played, td0A = D.Battle.tellDelay; D.Battle.tellDelay = 0; TA.mount(0, { deck: dP }); TA.played = function (w) { tellA.push(w); };
+      try { D.Battle.tellCard({ show: true }); D.Battle.tellCard({ o: { watch: true } }); D.Battle.tellCard({ o: {} }); } finally { TA.played = pl0A; D.Battle.tellDelay = td0A; TA.unmount(); }
+      D.Battle.tellCard({ show: true }); // (no bar on the page: nothing told, nothing thrown)
+      okA(tellA.join() === 'scene,scene,done', 'a fight\'s end tells her bar: a show and a watched fight a scene, a fight his hands won done (' + tellA.join() + ')');
+    } catch (eA) { repA.errors.push(String(eA && eA.stack || eA).slice(0, 800)); }
+    try { if (TA) { if (TA.bar) TA.unmount(); TA.nav = nav0A; TA.navDelay = dl0A; } } catch (e) { }
+    if (window.DS) { window.DS.EYES = eyes0A; window.DS.EYES_SCENES = sc0A; }
+    keepA.forEach(function (k) { try { if (lsA[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, lsA[k]); } catch (e) { } });
+    var preA = document.createElement('pre'); preA.id = 'out'; preA.textContent = 'BENCH16 ' + JSON.stringify(repA);
+    document.body.appendChild(preA);
     return;
   }
   // SWANN'S READING (mode=swann1111; 11-11, the Swann tour seat -- Griz, 11-10: "I think I'm going to need the coordinating seat to try to string together a walkthrough

@@ -391,6 +391,30 @@
   }
 
   // ------------------------------------------------------------------ over a shelf's battle
+  // THE REEL (2026-12-04, THE ASKING -- js/tour.js; Griz: "the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) ... Then scene replays for the
+  // next question"): on a card's page whose row asks, the creatures shelf plays the asked moves by itself -- each row its asks name (the row's `cues`; none named: the idle
+  // and the walk) in the five drawn views, S, SE, E, NE and N (the other three their mirrors), held a beat past its length and named over the floor -- then tells her bar
+  // the scene has played (T.played) and goes round again. A row or a turn of his own stops it: the shelf is his from there.
+  var REEL_VIEWS = ['S', 'SE', 'E', 'NE', 'N'];
+  function reelPlan(B) {
+    var T = OG.card(), A = T && T.bar && T.bar.asking, R = B.rowGallery, F = (D.spr && D.spr.FACINGS) || [];
+    if (!A || !R || !R.list || !R.list.length) return null;
+    var cues = []; A.asks.forEach(function (a) { var c = a.cue && String(a.cue).toLowerCase(); if (c && cues.indexOf(c) < 0) cues.push(c); });
+    var plan = [], add = function (c) { var i = -1; R.list.forEach(function (it, k) { if (i < 0 && it.row === c) i = k; }); if (i >= 0) REEL_VIEWS.forEach(function (f) { var fi = F.indexOf(f); if (fi >= 0) plan.push({ i: i, face: fi, row: c, f: f }); }); };
+    cues.forEach(add); if (!plan.length) ['idle', 'walk'].forEach(add);
+    return plan.length ? { plan: plan, k: -1, until: 0, laps: 0 } : null;
+  }
+  OG.reelPlan = reelPlan; // (the bench: dev/bench16.js mode=asking1204)
+  function reelTick(B) {
+    var o = B.one, R = B.rowGallery; if (o.reel === false) return;
+    if (!o.reel) { if (!OG.card() || !R || !R.list || !R.list.length) return; o.reel = reelPlan(B) || false; if (!o.reel) return; }
+    var r = o.reel, cur = r.plan[r.k];
+    if (cur && (R.i !== cur.i || R.face !== cur.face)) { o.reel = false; return; } // (he stepped or turned it himself)
+    if (cur && B.t < r.until) return;
+    if (++r.k >= r.plan.length) { r.k = 0; if (++r.laps === 1) { var T = OG.card(); if (T && T.played) T.played('scene'); } }
+    var nx = r.plan[r.k], it = R.list[nx.i], sh = it && it.u && it.u.sheet, dur = (sh && D.spr.duration && D.spr.duration(sh, nx.row)) || 40;
+    R.i = nx.i; R.face = nx.face; restart(B); r.until = B.t + Math.max(80, dur + 36);
+  }
   OG.wrap = function (B, id, q) {
     var o = B.one = { shelf: id, req: OG.SHELVES.filter(function (s) { return s.id === id; })[0].req, q: q, wrapAt: COL - 12, list: false, paused: false,
       from: /[?&]from=pocket\b/.test(q) ? 'pocket' : null, panel: { lines: [], scroll: 0 }, listP: { lines: [], scroll: 0 }, head: null };
@@ -409,12 +433,15 @@
       cardsRight(ctx, this, rest);
       if (head !== o.head || (head && head.lines !== o.panel.lines)) { if (head !== o.head) o.panel.scroll = 0; o.head = head; o.panel.lines = head ? head.lines : []; }
       column(ctx, this, o.panel);
+      var rl = o.reel && o.reel.plan[o.reel.k]; // (THE REEL's line over the floor: the move, the view, how far round)
+      if (rl) D.text(ctx, '{y}' + rl.row.toUpperCase() + '{/}  facing ' + rl.f + '   {g}' + (o.reel.k + 1) + ' of ' + o.reel.plan.length + '{/}', COL + 8, 4, D.PAL.ramps.bone[1]);
     };
     B.update = function () {
       if (this.baking) return update0.apply(this, arguments);
       if (OG.pending) { var q2 = OG.pending; OG.pending = null; OG.go(q2); return; }
       if (!this.menu && (!this.req || this.req[o.req])) handle(this);
       if (OG.pending) return;
+      if (o.shelf === 'creatures' && !o.paused) reelTick(this); // (THE REEL: a card's asked moves, played by themselves)
       if (o.paused) { D.ui.camera(this); return; } // (frozen: B.t holds, so every row holds its frame)
       return update0.apply(this, arguments);
     };

@@ -1758,10 +1758,46 @@
   // js/inn.js, is hers to wire; here only shown)
   C.anyPt = function (k) { var pt = 'pt_' + k, s = D.SHEETS && D.SHEETS[pt]; return s && s.portrait ? pt : null; };
   C.wordsOf = function (id) { var N = ((DS.DATA || {}).npcs || {})[id] || {}, plain = (N.talk || []).filter(function (e) { return !e['if']; })[0], sh = C.greeting((C.VENDORS[id] || {}).shop || id), wd = (C.VENDORS[id] || {}).words; return plain ? plain.say.slice() : wd ? [].concat(L(wd)) : sh ? [sh] : ['(no first-game word)']; };
+  // ON A CARD THE SHOW PLAYS ITSELF (12-04, the eyes seat's runner; Griz, of the eyes cards Sylvia deals: "the battle plays then a pop-up (Does X (keep back) look
+  // right? (Yes, No, Replay) - with a notes box that pops up on "No". Then scene replays for the next question. All questions answered finishes the card and flips
+  // the next one."; for the talking portraits, the seat's plan he approved: "the portrait plays each mood with a line spoken over it, then the questions"): on a page
+  // with her bar (js/tour.js DS.TOUR.bar) each face stays up C.FACE_DWELL frames a page of its words (3 s), and at least its row as the counter plays it (C.faceLen:
+  // the idle's run, a still's hold, a row played through and its last held -- C.frameAt's own rates), then the next face, the next keeper; after the last keeper the
+  // scene has played (DS.TOUR.played('scene'): her questions up) and the show starts over from the first, never to the title. A key or a click still steps at once.
+  // Off a card nothing changes: OK for the next face
+  C.FACE_DWELL = 180;
+  C.onCard = function () { var T = window.DS && window.DS.TOUR; return !!(T && T.bar); };
+  C.faceLen = function (sc, face) {
+    var sh = sc.sheet && D.SHEETS && D.SHEETS[sc.sheet], a = sh && sh.anims, an = a && face && a[face], n;
+    if (sc.look || !a) return C.FACE_DWELL; // (an unnamed one's costume: one still the whole talk -- or no sheet yet)
+    if (an && face !== 'idle' && an.frames > 1) n = an.frames * 60 / C.WORK.fps + C.WORK.hold; // (a row of frames: played through, its last held)
+    else if (an && face !== 'idle') n = C.HOLD; // (a still, held before the idle comes back)
+    else n = ((a.idle || {}).frames || 1) * 60 / C.IDLE.fps; // (the idle's run; a face the sheet has no row for shows the idle)
+    return Math.max(C.FACE_DWELL, Math.ceil(n));
+  };
+  // (the show's counter, its own update first -- his key or click -- then, on a card, the face up long enough goes on: a page of the words, else the next face)
+  C.autoFaces = function (cu) {
+    var up0 = cu.update;
+    cu.update = function () {
+      var r = up0.apply(this, arguments), w = this.wait, a;
+      if (!C.onCard() || this.done || !w || !w.say || this.sub) return r;
+      a = this.auto; if (!a || a.w !== w) a = this.auto = { w: w, t0: this.t, page: this.page, p0: this.t, len: C.faceLen(this, w.face) };
+      if (a.page !== this.page) { a.page = this.page; a.p0 = this.t; }
+      if (this.t - a.p0 < C.FACE_DWELL) return r;
+      if (this.page < this.pages.length - 1) { this.page++; a.page = this.page; a.p0 = this.t; }
+      else if (this.t - a.t0 >= a.len) this.step();
+      return r;
+    };
+    return cu;
+  };
   PortraitShow.prototype.update = function () {
     this.t++;
     if (this.cur && !this.cur.done) return;
-    if (++this.k >= this.ids.length) { D.scenes.length = 0; if (D.house && D.house.Title) D.push(new D.house.Title()); return; }
+    if (++this.k >= this.ids.length) {
+      if (!C.onCard() || !this.ids.length) { D.scenes.length = 0; if (D.house && D.house.Title) D.push(new D.house.Title()); return; }
+      this.k = 0; this.loops = (this.loops || 0) + 1; // (on a card: the scene has played -- her questions up -- and it plays again from the first keeper)
+      var T = window.DS.TOUR; if (T.played) T.played('scene');
+    }
     var id = this.ids[this.k], n = this.ids.length, k = this.k, nm = (C.VENDORS[id] || {}).name || D.town.KEEPER['shop:' + id] || D.town.KEEPER['warp:' + id] || D.town.KEEPER['keeper:' + id] || D.town.KEEPER['inn:' + id] || (((DS.DATA || {}).npcs || {})[id] || {}).name || id, words = C.wordsOf(id);
     var g = C.GENERIC[id], faces = g ? [g[1]] : C.FACES; // (an unnamed one: their costume, the one page)
     if (!g && (C.VENDORS[id] || {}).allFaces && D.SHEETS && D.SHEETS[C.PT[id]]) faces = Object.keys(D.SHEETS[C.PT[id]].anims); // (`allFaces`: every row his sheet has -- General Grim's fifteen, 11-10)
@@ -1772,6 +1808,7 @@
       for (var i = 0; i < faces.length; i++) yield sc.say(['{y}' + (g ? 'THE ' + g[0].toUpperCase() + ' -- ' : '') + faces[i].toUpperCase() + '{/}'].concat(words), faces[i]);
     } });
     if (hp) this.cur.sheet = hp;
+    C.autoFaces(this.cur);
     D.push(this.cur);
   };
   PortraitShow.prototype.draw = function (ctx) { ctx.fillStyle = '#0a0c22'; ctx.fillRect(0, 0, D.W, D.H); };

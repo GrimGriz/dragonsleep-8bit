@@ -45,7 +45,7 @@
     if (D.spr.proneFrame(sheet) >= 0 && r.indexOf('prone') < 0) r.push('prone'); // (a `prone` row of its own counts as the fall: the tally's 'prone')
     return r;
   };
-  function see(B, u, row) {
+  function see(B, u, row, note) {
     var sk = (u.made0 && u.made0.sheet) || u.sheet, t = B.showTally[sk] = B.showTally[sk] || {}; // (a made thing that feeds in the show changes sheet mid-fight -- js/seep.js, 11-14: its rows are tallied under the sheet it was made on, the same rows on the same cell)
     t[row] = (t[row] || 0) + 1;
     (u.showSeen = u.showSeen || {})[row] = (u.showSeen[row] || 0) + 1;
@@ -55,8 +55,14 @@
     // the count over its head as the row plays (11-21, the shows-notes seat: the show plays every row twice on purpose -- two of the creature, and the director's
     // own blow where one has shown fewer than two -- and on screen that read as a row playing twice by mistake; Griz at the doors: "rows look good but play
     // multiple times"). A loop (idle, walk) and the Still from the start are not counted aloud
-    if (!LOOPS[row] && D.fx && D.fx.float && D.PAL) D.fx.float(row + ' ' + t[row] + (t[row] <= 2 ? ' of 2' : ''), u, D.PAL.ramps.bone[3]);
+    var asked = !!B.showCast && B.showCast.ask.indexOf(row) >= 0; // (THE CAST, below: a row a card asks about)
+    if (!LOOPS[row] && D.fx && D.fx.float && D.PAL && (!u.cast || asked)) D.fx.float(row + ' ' + t[row] + (t[row] <= 2 ? ' of 2' : ''), u, D.PAL.ramps.bone[3]);
+    // THE CAST's caption: the asked row named as it plays, and who -- "KEEPBACK -- the Dragger" -- so the moment the card's question is about is marked
+    // (its first two on the sheet, the two the show counts: with every pike thrust captioned, a fight held up to 25 -- the seat, 12-04)
+    if (asked && B.card && t[row] <= 2) B.card(['{c}THE SHOW{/}: {y}' + (CAST_WORD[row] && !u.showFree && D.spr.anim(u.sheet, 'deathcollapse') ? CAST_WORD[row] : row.toUpperCase() + (row === 'hurt' && u.showFree ? ' (knocked flat)' : '')) + (note ? ', ' + note : '') + '{/} -- ' + whoOf(u) + '  {g}(' + t[row] + (t[row] <= 2 ? ' of 2' : '') + ' on its sheet){/}'], 220);
   }
+  var CAST_WORD = { hurt: 'HURT (the knockdown: down, and up again)' }; // (on a sheet with a death of its own, its Fall is only the knockdown: the skeleton's, 11-26)
+  function whoOf(u) { var lk = u.kind && D.FOES[u.kind] && D.FOES[u.kind].looks, m = lk && /_([a-z]+)_p\d+$/.exec(u.sheet || ''); return 'the ' + (m ? m[1] + ' ' : '') + u.name; } // (one block in two drawn looks: "the helmed Skeleton", "the bare Skeleton")
   // every set of u.anim bumps a count; the step after reads what it was left at
   function watch(u) {
     var cur = u.anim;
@@ -65,7 +71,7 @@
   }
   function poll(B) {
     B.units.forEach(function (u) {
-      if (!u.show) return;
+      if (!u.show && !u.cast) return;
       var s = u.showState = u.showState || { seq: 0, anim: u.anim, down: false, prone: false }, down = u.hp <= 0 || !!u.dead;
       var shownA = !down && D.ui && D.ui.aloftRow ? D.ui.aloftRow(u, u.anim) : u.anim; // (the row the draw shows: aloft, its fly row in place of idle and walk -- js/ui.js, 10-28)
       if (!down && (u.showSeq !== s.seq || shownA !== s.anim)) {
@@ -74,7 +80,9 @@
         s.anim = shownA;
       }
       var dc = !!u.dead && !!D.spr.anim(u.sheet, 'deathcollapse'); // (a death of its own: the skeleton's DEATH COLLAPSE, js/ui.js -- 11-26, ART-170)
-      if (down && !s.down && (dc || D.spr.anim(u.sheet, 'hurt'))) see(B, u, dc ? 'deathcollapse' : 'hurt');
+      var lyingC = dc && (s.prone || !!u.conds.prone); // (destroyed where it lies: js/ui.js holds the pile at once)
+      if (down && !s.down && dc && B.showCast) { var ccP = B.showCast.collapse[u.sheet] = B.showCast.collapse[u.sheet] || { standing: 0, lying: 0 }; ccP[lyingC ? 'lying' : 'standing']++; }
+      if (down && !s.down && (dc || D.spr.anim(u.sheet, 'hurt'))) see(B, u, dc ? 'deathcollapse' : 'hurt', dc && B.showCast ? (lyingC ? 'destroyed lying' : 'destroyed standing') : null);
       s.down = down;
       var pr = !!u.conds.prone && !down;
       if (pr && !s.prone && D.spr.proneFrame(u.sheet) >= 0) { see(B, u, 'prone'); if (D.spr.proneRow(u.sheet) === 'hurt' && D.spr.anim(u.sheet, 'deathcollapse')) see(B, u, 'hurt'); } // (where its death is its own row, its Fall plays only as it is knocked down)
@@ -231,8 +239,17 @@
   SH.onStream = onStream;
   SH.turn = function* (B, u) { return yield* onStream(B, u, turnOnShow(B, u)); };
   function* turnOnShow(B, u) {
-    if (u.hp > 0 && !u.dead && ((shown(u, B) && !u.conds.prone) || B.round >= SH.ROUNDS)) { // (one knocked flat gets up first: the prone row played back)
+    if (u.hp > 0 && !u.dead && ((shown(u, B) && castDone(B) && !u.conds.prone) || B.round >= SH.ROUNDS)) { // (one knocked flat gets up first: the prone row played back) (castDone: THE CAST's asked rows first, below)
       u.showFree = true; B.focus(u);
+      // THE CAST: a sheet with a death of its own (the skeleton's DEATH COLLAPSE) shows it both ways -- the first of a sheet destroyed standing, the next knocked flat and
+      // destroyed where it lies (js/ui.js: the pile at once), turn about
+      var ccD = B.showCast && D.spr.anim(u.sheet, 'deathcollapse') ? (B.showCast.collapse[u.sheet] = B.showCast.collapse[u.sheet] || { standing: 0, lying: 0 }) : null;
+      if (ccD) {
+        var lieD = ccD.standing > ccD.lying && !u.conds.prone && !u.noProne && D.spr.proneFrame(u.sheet) >= 0;
+        B.card(['{c}THE SHOW{/}: ' + whoOf(u) + (shown(u, B) ? ' has shown every row it has twice.' : ' is out of time (round ' + SH.ROUNDS + ').') + (u.conds.prone ? ' Destroyed where it lies.' : lieD ? ' Knocked flat, and destroyed where it lies.' : ' Destroyed standing.')], 260);
+        if (lieD) { u.conds.prone = true; yield 70; }
+        yield 30; B.hurt(u, u.hp, 'force'); yield 90; return;
+      }
       B.card(['{c}THE SHOW{/}: the ' + u.name + (shown(u, B) ? ' has shown every row it has twice.' : ' is out of time (round ' + SH.ROUNDS + ').') + ' Down it goes.'], 260);
       yield 30; B.hurt(u, u.hp, 'force'); yield 60; return;
     }
@@ -560,6 +577,162 @@
     B.card(['{c}THE SHOW{/}: ' + w.name + ' steps up to the ' + f.name + ', into its Foretell.'], 200);
     yield* closeTo(B, w, f, D.grid.reachOf(f));
   };
+  // ==================================================================== THE CAST (2026-12-04, the eyes seat's runner -- Griz, of Sylvia's cards: "I'm loading up an eye rows
+  // card for two pike moves within 10 cards of me testing wall functions in which I had pike rows guys doing moves", then "With the pike and skeleton example, the battle plays
+  // then a pop-up (Does X (keep back) look right? (Yes, No, Replay) ... Then scene replays for the next question", "That's the build"): a show that stands one side against
+  // another, with the rows a card asks about staged till each has played twice.
+  //   deep16/?show=skeleton&side=dragger,guardpike&want=keepback,shove,pikerank,attack&ask=shortsword,shortbow,hurt,deathcollapse&lvl=3[&seed=N]
+  // &side=: bestiary blocks (or class words) on the watchers' squares, &n= of each (2), run by their own AI (js/battle.js `foe:<kind>`), in good light; a pike among them is
+  // trained for the fight (u.soldiering, as a fight's `soldiering` fields the Line Guard). A shown kind of several drawn looks (the skeleton's two) stands &n= of EACH look.
+  // &want=: the asked rows -- each named on a card as it plays ("KEEPBACK -- the Dragger"), and on the side's sheets staged by the director at the end of each one's turn,
+  // through the game's own action, till its sheet has it twice:
+  //   * shove: the SRD's Shove at the nearest of the shown in its reach (up beside it first), js/ai.js shoveOff, the contest's d20s pinned so the push is seen;
+  //   * keepback: from its second turn, a PIKE LINE set by the rule's own F.setPikes with the nearest fellow pike brought up beside it, the front toward one of the shown,
+  //     who then walks up into the squares ahead of it -- its KEEP BACK fires by js/features.js F.keepBack off that step, its reaction lent, the save as the dice fall;
+  //   * attack, pikerank: from its second turn its own blow through js/battle.js attack at one in its reach -- pikerank the same blow on the rank's row (o.pikeRank: in a
+  //     fight that row is the thrust from behind a set shield wall, and this floor has no shields);
+  //   * any other, and any of those the field never allowed by the show's last rounds: the row played as a bare beat facing the nearest foe, and said so (B.showCast.forced).
+  // The shown go down only once the side's asked rows are in (or round 8); a sheet with a death of its own goes standing first, then knocked flat and destroyed lying
+  // (turnOnShow, poll). &ask=: rows named on a card as they play and staged by no one here -- the shown's own, which the show's director brings as ever. &seed=N pins the dice as dev/bench16.js mode=cast1204 seeds them. B.showCast holds it: want, ask (the named: want and &ask), sheets (the side's), collapse, forced
+  function castDone(B) {
+    var C = B.showCast; if (!C) return true;
+    return Object.keys(C.sheets).every(function (sh) { var t = B.showTally[sh] || {}; return C.want.every(function (r) { return !D.spr.anim(sh, r) || (t[r] || 0) >= 2; }); });
+  }
+  SH.castDone = castDone;
+  // the rows a sheet is held to on the last card: the side's, the asked rows it has; the shown, as ever
+  SH.castRows = function (B, sheet) { var C = B.showCast; return C && C.sheets[sheet] ? C.want.filter(function (r) { return D.spr.anim(sheet, r); }) : SH.wanted(sheet, B.showKind[sheet]); };
+  function* keepBackBeat(B, u) {
+    var G = D.grid, F = D.features, RU = D.rules;
+    if (!F || !F.keepBack || !F.setPikes || !F.pikeArm || !F.pikeArm(u) || !F.soldiering(u)) return false;
+    var ok = function (w) { return G.standing(w) && w.hp > 0 && !w.dead && RU.canAct(w) && !w.conds.prone && !w.conds.restrained && !w.conds.grappled && !w.riding && !w.grappling; };
+    var mates = B.units.filter(function (w) { return w !== u && w.cast && w.side === u.side && ok(w) && F.pikeArm(w) && F.soldiering(w) && !F.bearsShield(w); });
+    var plan = null, at = function (x, y) { return B.units.filter(function (w) { return w !== u && G.standing(w) && w.x === x && w.y === y; })[0] || null; };
+    for (var pass = 0; pass < 2 && !plan; pass++) {
+    var movers = B.units.filter(function (w) { return w.show && G.hostile(u, w) && ok(w) && w.speed > 0 && w.hp > 1 && (w.size || 1) === 1; }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); });
+    if (pass) {
+      // no one free to walk (the draggers' own drill: the shown lie netted and flat before the pikes): the nearest such is let up for the walk -- the net off it by the
+      // engine's own B.webGone, on its feet -- the show's step, never a rule
+      var dn = B.units.filter(function (w) { var c = w.conds; return w.show && G.hostile(u, w) && G.standing(w) && w.hp > 1 && !w.dead && RU.canAct(w) && !c.grappled && !w.riding && w.speed > 0 && (w.size || 1) === 1 && (c.prone || c.restrained) && (!c.restrained || F.netted(w)); }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0];
+      if (!dn) break;
+      B.card(['{c}THE SHOW{/}: no one is free to walk up to ' + whoOf(u) + ' -- ' + whoOf(dn) + ' is let up' + (dn.conds.restrained ? ', the net off it' : '') + ', for the walk.'], 220);
+      if (dn.conds.restrained && B.webGone) B.webGone(dn, 'taken off'); delete dn.conds.restrained; delete dn.conds.prone; yield 40;
+      movers = [dn];
+    }
+    for (var si = 0; si < movers.length && !plan; si++) {
+      var s = movers[si], dx = s.x - u.x, dy = s.y - u.y;
+      var dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]].filter(function (f) { return f[0] * dx + f[1] * dy > 0; }).sort(function (a, b) { return (b[0] * dx + b[1] * dy) - (a[0] * dx + a[1] * dy); });
+      for (var di = 0; di < dirs.length && !plan; di++) {
+        var f = dirs[di], a1 = [u.x + f[0], u.y + f[1]], a2 = [u.x + 2 * f[0], u.y + 2 * f[1]];
+        if (at(a1[0], a1[1]) || at(a2[0], a2[1]) || !G.canStand(s, a1[0], a1[1]) || !G.canStand(s, a2[0], a2[1])) continue; // (the two squares ahead of it open, and the walker on neither)
+        var rmS = G.reach(s, 90), cS = rmS[a2[0] + ',' + a2[1]]; if (!cS || !cS.stand || !cS.prev) continue;
+        var sqs = [[u.x - f[1], u.y + f[0]], [u.x + f[1], u.y - f[0]]], mq = null, mm = null;
+        sqs.forEach(function (q) { // (a fellow already beside it across the front first; else the nearest who can stand there)
+          var here = mates.filter(function (w) { return w.x === q[0] && w.y === q[1]; })[0];
+          if (here) { if (!mm || mm.x !== mq[0] || mm.y !== mq[1]) { mm = here; mq = q; } return; }
+          if (mm) return;
+          var c = mates.filter(function (w) { return G.canStand(w, q[0], q[1]); }).sort(function (a, b) { return Math.hypot(a.x - q[0], a.y - q[1]) - Math.hypot(b.x - q[0], b.y - q[1]); })[0];
+          if (c) { mm = c; mq = q; }
+        });
+        if (mm) plan = { s: s, f: f, a2: a2, m: mm, mq: mq };
+      }
+    }
+    }
+    if (!plan) return false;
+    var m = plan.m, sP = plan.s, FW = { '0,-1': 'north', '1,0': 'east', '0,1': 'south', '-1,0': 'west' }[plan.f.join(',')];
+    B.focus(u);
+    B.card(['{c}THE SHOW{/}: ' + whoOf(u) + ' has not shown its KEEP BACK twice yet. A pike line with ' + whoOf(m) + ' beside, facing ' + FW + ', and ' + whoOf(sP) + ' walks up to it, to see it.'], 260);
+    yield 20;
+    if (m.x !== plan.mq[0] || m.y !== plan.mq[1]) {
+      delete m.conds.pikes;
+      var rmM = G.reach(m, 90), cM = rmM[plan.mq[0] + ',' + plan.mq[1]];
+      if (!m.turn) m.turn = { move: 0, action: 0, bonus: 0 };
+      if (cM && cM.stand && cM.prev) { yield* B.moveAlong(m, G.path(rmM, plan.mq[0], plan.mq[1]), { noOA: true, noGive: true }); m.anim = 'idle'; }
+      if (m.x !== plan.mq[0] || m.y !== plan.mq[1]) { if (!G.canStand(m, plan.mq[0], plan.mq[1])) return false; m.tween = { fx: m.x, fy: m.y, fz: G.gzAt(m, m.x, m.y), t: 0, dur: B.pace ? B.pace(12, true) : 12, mode: 'walk' }; m.x = plan.mq[0]; m.y = plan.mq[1]; yield 14; } // (no way round: the director's step, as bringUp)
+    }
+    [m, u].forEach(function (w) { // (the line set by the rule's own hand, the bonus action lent: F.setPikes on the front given)
+      delete w.conds.pikes; if (!w.turn) w.turn = { move: 0, action: 0, bonus: 0 };
+      w.turn.bonus = 1; F.setPikes(B, w, plan.f);
+    });
+    yield 30;
+    if (!F.pikeJoined(u, B)) return false;
+    // the walk: only this pike's reaction is up for it (a fellow's own KEEP BACK on the way would stop the walker short of the squares ahead of this one)
+    var held = B.units.filter(function (w) { return w !== u && w.side === u.side && w.reaction > 0; }), r0 = held.map(function (w) { return w.reaction; }), n0 = (u.showSeen || {}).keepback || 0;
+    held.forEach(function (w) { w.reaction = 0; }); u.reaction = Math.max(1, u.reaction || 0);
+    try {
+      var rm2 = G.reach(sP, 90), c2 = rm2[plan.a2[0] + ',' + plan.a2[1]];
+      if (c2 && c2.stand && c2.prev) { if (!sP.turn) sP.turn = { move: 0, action: 0, bonus: 0 }; yield* B.moveAlong(sP, G.path(rm2, plan.a2[0], plan.a2[1]), { noOA: true, noGive: true }); if (sP.hp > 0 && !sP.dead) sP.anim = 'idle'; }
+    } finally { held.forEach(function (w, i) { w.reaction = r0[i]; }); }
+    yield 20; // (a step on, so the tally has read the row)
+    return ((u.showSeen || {}).keepback || 0) > n0;
+  }
+  function* castBeats(B, u) {
+    var C = B.showCast, RU = D.rules, G = D.grid;
+    var tal = function (r) { return (B.showTally[u.sheet] || {})[r] || 0; }, has = function (r) { return C.want.indexOf(r) >= 0 && !!D.spr.anim(u.sheet, r); };
+    var free = function () { return u.hp > 0 && !u.dead && RU.canAct(u) && !u.conds.prone && !u.conds.restrained && !u.conds.grappled && !u.riding && !B.over(); };
+    var foes = function () { return B.units.filter(function (w) { return w.show && G.hostile(u, w) && G.standing(w) && w.hp > 0 && !w.dead; }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }); };
+    u.castTurns = (u.castTurns || 0) + 1;
+    if (!u.turn) u.turn = { move: 0, action: 0, bonus: 0 };
+    var act0 = B.active; B.active = u; // (the beat is its own: the waits at the AI's pace)
+    try {
+      // SHOVE: the SRD's Shove (js/ai.js shoveOff, as a hero's SHOVE pays it) at the nearest of the shown it can shove, up beside it first; the contest's d20s pinned (its own high,
+      // the other's low) so the push is seen. One not flat already: a shove moves it
+      if (has('shove') && tal('shove') < 2 && free() && D.ai && D.ai.shoveOff) {
+        var sw = foes().filter(function (w) { return !w.conds.prone && D.Battle.sizeCat(w) <= D.Battle.sizeCat(u) + 1 && !w.riding; })[0];
+        if (sw) {
+          if (G.dist(u, sw) > 5) { delete u.conds.pikes; yield* closeTo(B, u, sw, 5); }
+          if (G.dist(u, sw) <= G.reachOf(u) && free()) {
+            B.focus(u);
+            B.card(['{c}THE SHOW{/}: ' + whoOf(u) + ' has not shown its SHOVE twice yet. One at ' + whoOf(sw) + ', the d20s pinned, to see it.'], 220);
+            yield 16;
+            var dS0 = D.d, ce0 = RU.checkEdges, lastS = null;
+            RU.checkEdges = function (a) { lastS = a; return ce0.apply(this, arguments); };
+            D.d = function (n) { return n === 20 ? (lastS === u ? 17 : 4) : dS0.apply(this, arguments); };
+            try { yield* D.ai.shoveOff(B, u, sw, { paid: true }); } finally { D.d = dS0; RU.checkEdges = ce0; }
+            u.anim = 'idle'; u.animT = B.t; yield 20;
+          }
+        }
+      }
+      // KEEP BACK: from its second turn, the pike line and the walk into it
+      if (has('keepback') && tal('keepback') < 2 && u.castTurns >= 2 && free()) yield* keepBackBeat(B, u);
+      // THE THRUST and PIKE RANK (the coordinator's addition, 12-04: the cards eyes-dragger-fight-1124 and eyes-guardpike-fight-1124 in the same sitting): from its second
+      // turn, its own blow through the engine's attack at one of the shown in its reach (up into reach first) -- `attack` as its AI strikes it; `pikerank` with the rank's
+      // flag (js/battle.js attack, o.pikeRank: in the game the row plays only for a thrust from behind a set shield wall -- through it, or on its push -- and this floor
+      // has no shields, so the director calls the same blow on that row, at the pike's full reach where one stands there)
+      var FTc = D.features, armC = (FTc && FTc.pikeArm && FTc.pikeArm(u)) || Object.keys(u.attacks || {}).map(function (k) { return u.attacks[k]; }).filter(function (a) { return !a.ranged && !a.spell; })[0] || (u.weapon && !u.weapon.ranged ? u.weapon : null);
+      var blows = [['attack', null, 'thrust'], ['pikerank', { pikeRank: true }, 'PIKE RANK thrust']];
+      for (var bi = 0; bi < blows.length; bi++) {
+        var bw = blows[bi];
+        if (!armC || !has(bw[0]) || tal(bw[0]) >= 2 || u.castTurns < 2 || !free()) continue;
+        if (bw[1] && !(FTc && FTc.pikeThrough && FTc.pikeThrough(u, armC))) continue;
+        var rchC = armC.reach || u.reach || 5, inC = function () { return foes().filter(function (w) { return G.dist(u, w) <= rchC; }); };
+        if (!inC().length && foes().length) { delete u.conds.pikes; yield* closeTo(B, u, foes()[0], rchC); }
+        var tC = inC().sort(function (a, b) { return bw[1] ? G.dist(u, b) - G.dist(u, a) : G.dist(u, a) - G.dist(u, b); })[0]; // (the rank's thrust at the far one: the pike's length)
+        if (!tC) continue;
+        B.focus(u);
+        B.card(['{c}THE SHOW{/}: ' + whoOf(u) + ' has not shown its ' + bw[2] + ' twice yet. One at ' + whoOf(tC) + ', to see it.' + (bw[1] ? '  {g}(in a fight: the thrust from behind a set shield wall){/}' : '')], 220);
+        yield 16;
+        yield* B.attack(u, tC, armC, bw[1] || {}); u.anim = 'idle'; u.animT = B.t; yield 20;
+      }
+      // what nothing in the game brought (an asked row with no action of its own here; or the field never gave the shove or the walk room, and the show is on its last
+      // rounds): the row itself, a bare beat facing the nearest foe -- said on its card, and counted apart (B.showCast.forced)
+      var last = B.round >= SH.ROUNDS - 2;
+      for (var i = 0; i < C.want.length; i++) {
+        var r = C.want[i];
+        if (!has(r) || tal(r) >= 2 || u.hp <= 0 || u.dead || B.over()) continue;
+        if ((r === 'shove' || r === 'keepback' || r === 'attack' || r === 'pikerank') ? !last : u.castTurns < 2) continue;
+        var nf = foes()[0]; if (nf && B.faceTo) u.facing = B.faceTo(u, nf);
+        B.card(['{c}THE SHOW{/}: nothing on the floor brought ' + whoOf(u) + '\'s ' + r.toUpperCase() + ' -- the row alone, as a beat' + (nf ? ', facing ' + whoOf(nf) : '') + '.'], 220);
+        C.forced[u.sheet + ' ' + r] = (C.forced[u.sheet + ' ' + r] || 0) + 1;
+        u.anim = r; u.animT = B.t; yield (D.spr.duration(u.sheet, r) || 30) + 6; u.anim = 'idle'; u.animT = B.t; yield 10;
+      }
+    } finally { B.active = act0; }
+  }
+  var after1 = D.traits.afterTurn;
+  D.traits.afterTurn = function* (B, w) {
+    if (after1) yield* after1.apply(this, arguments);
+    if (!B.show || !B.showCast || !w || !w.cast || w.hp <= 0 || w.dead || B.over()) return;
+    yield* onStream(B, w, castBeats(B, w));
+  };
   // no one drops below 1 HP till the director lets it
   var hurt0 = D.Battle.prototype.hurt;
   D.Battle.prototype.hurt = function (u, n, type) {
@@ -571,11 +744,15 @@
   SH.report = function (B) {
     var lines = ['{c}THE SHOW{/}: what the engine played (two of each wanted)'];
     Object.keys(B.showTally).forEach(function (sheet) {
-      var t = B.showTally[sheet], kind = B.showKind[sheet], rows = SH.wanted(sheet, kind), bits = rows.map(function (r) { var c = t[r] || 0; return (c >= 2 ? '{n}' : '{r}') + r + ' ' + c + '{/}'; });
+      var t = B.showTally[sheet], kind = B.showKind[sheet], rows = SH.castRows(B, sheet), bits = rows.map(function (r) { var c = t[r] || 0; return (c >= 2 ? '{n}' : '{r}') + r + ' ' + c + '{/}'; });
       lines.push(sheet + ':');
       for (var i = 0; i < bits.length; i += 5) lines.push('  ' + bits.slice(i, i + 5).join('  '));
       var low = rows.filter(function (r) { return (t[r] || 0) < 2; });
       lines.push(low.length ? '  {r}under two: ' + low.join(', ') + '{/}' : '  {n}every row twice{/}');
+      var CR = B.showCast;
+      if (CR && CR.collapse[sheet]) lines.push('  ' + (CR.collapse[sheet].standing && CR.collapse[sheet].lying ? '{n}' : '{r}') + 'destroyed standing ' + CR.collapse[sheet].standing + ', destroyed lying ' + CR.collapse[sheet].lying + '{/}');
+      if (CR) Object.keys(CR.forced).filter(function (k) { return k.indexOf(sheet + ' ') === 0; }).forEach(function (k) { lines.push('  {o}' + k.slice(sheet.length + 1) + ': ' + CR.forced[k] + ' played as a bare beat (nothing on the floor brought it){/}'); });
+      if (CR && CR.sheets[sheet]) return; // (one of the side: held to the asked rows alone)
       if (SH.fallback(sheet, kind)) lines.push('  {g}(its `attack` row never plays: every blow has a row of its own){/}');
       var an = (D.SHEETS[sheet] || {}).anims || {};
       Object.keys(an).filter(function (r) { return an[r].same; }).forEach(function (r) { lines.push('  {g}(its `' + r + '` row is its `' + an[r].same + '` drawn again: seen as that one plays){/}'); });
@@ -591,20 +768,41 @@
     var get = function (k) { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(q); return m ? decodeURIComponent(m[1]) : null; };
     var L = Math.max(1, Math.min(9, +get('lvl') || 3)), kinds = (get('show') || 'grick').split(',').filter(function (k) { return D.FOES[k]; }), n = Math.max(1, +get('n') || 2);
     if (!kinds.length) kinds = ['grick'];
+    // THE CAST (12-04, above): &side= the kinds on the watchers' squares, &want= the asked rows, &seed= the dice as the bench seeds them
+    var sideQ = get('side'), wantQ = (get('want') || '').split(',').filter(Boolean), askQ = (get('ask') || '').split(',').filter(Boolean), seedQ = get('seed');
+    var sideKinds = sideQ ? (D.npc && D.npc.groupKinds ? D.npc.groupKinds(sideQ) : sideQ.split(',').filter(Boolean)) : [], cast = sideKinds.length > 0;
+    if (cast && seedQ != null && /^\d+$/.test(seedQ)) D.seed = (+seedQ | 0) * 7919;
     var stone = get('stone'), mapId = 'testground';
     if (stone && stone !== 'slate') { mapId = 'testground_' + stone; D.MAPS[mapId] = Object.assign({}, D.MAPS.testground, { stone: stone === 'brown' ? undefined : stone }); }
-    var foes = []; kinds.forEach(function (k) { for (var i = 0; i < n; i++) foes.push(k); });
+    var foes = []; kinds.forEach(function (k) { var per = cast && D.FOES[k].looks ? n * D.FOES[k].looks.length : n; for (var i = 0; i < per; i++) foes.push(k); }); // (the cast: n of each drawn look)
+    var sideParty = []; sideKinds.forEach(function (k) { var blk = !!D.FOES[k], per = blk && sideQ.indexOf('@') < 0 ? n : 1; for (var i = 0; i < per; i++) sideParty.push(blk ? 'foe:' + k : k); }); // (a block n times; a class word or a group's line-up as written)
     var F = { id: 'show', level: L, map: mapId, name: 'The Test Ground', sub: 'the show: ' + kinds.join(', ') + (stone ? ' (' + stone + ')' : ''),
       intro: 'Bright by the lamp, dim past it, dark at the far end. Four watch by their own eyes. Every row, twice: ' + (n > 1 ? n + ' of it on the floor, and ' : '') + 'each row\'s count over its head as it plays (a blow plays its row once).',
       from: 'js/show.js (10-02)', won: 'THE SHOW IS OVER.', lost: 'THE SHOW WENT WRONG.', foes: [], wave: null, noFlee: true };
-    var B = new D.Battle(Object.assign({ npc: { foes: foes, party: ['wizard:' + L, 'wizard:' + L, 'fighter:' + L + ':dwarf', 'rogue:' + L + ':human'] }, watch: true,
-      familiars: [{ kind: 'bat', by: 'p0-wizard' }, { kind: 'snake', by: 'p1-wizard' }], fightDef: F }, o || {}));
+    if (cast) { // (the cast: one side against another in good light, the asked rows named as they play)
+      F.dark = false; F.sub = 'the show: ' + kinds.join(', ') + ' against ' + sideKinds.join(', ');
+      F.intro = 'One side against the other, each by its own AI, in good light.' + (wantQ.length + askQ.length ? ' Asked about: ' + wantQ.concat(askQ).join(', ').toUpperCase() + ' -- each named on a card as it plays, twice a sheet, and the fight ends itself when all are in.' : '');
+    }
+    var B = new D.Battle(Object.assign({ npc: { foes: foes, party: cast ? sideParty : ['wizard:' + L, 'wizard:' + L, 'fighter:' + L + ':dwarf', 'rogue:' + L + ':human'] }, watch: true,
+      familiars: cast ? [] : [{ kind: 'bat', by: 'p0-wizard' }, { kind: 'snake', by: 'p1-wizard' }], fightDef: F }, o || {}));
     B.show = true; B.showTally = {}; B.showKind = {}; B.showRipple = get('ripple'); // (&ripple=body|mane: js/looks.js LK.ripple)
+    if (cast) B.showCast = { want: wantQ, ask: wantQ.concat(askQ), sheets: {}, collapse: {}, forced: {} };
     // &sheet=<name>: the creatures wear that sheet, as on ?rows= -- a sheet no foe wears yet, every row twice in a fight (10-15, the LPC
     // fighter's: `?show=trooper&sheet=npcfighter_p0`, dev/bench16.py trooper mode=show sheet=npcfighter_p0)
     var look = get('sheet'); look = look && D.SHEETS && D.SHEETS[look] ? look : null;
     var enter0 = B.enter;
-    B.enter = function () { enter0.apply(this, arguments); if (look) this.units.forEach(function (u) { if (u.side === 'foe') u.sheet = look; }); SH.setup(this); };
+    B.enter = function () {
+      enter0.apply(this, arguments); if (look) this.units.forEach(function (u) { if (u.side === 'foe') u.sheet = look; });
+      if (cast) { // (every drawn look of a shown kind on the floor, turn about -- not the fight's dice, Battle.lookOf; the side marked, its pikes trained for the fight)
+        var nth = {};
+        this.units.forEach(function (u) {
+          var lk = u.side === 'foe' && !look && u.kind && D.FOES[u.kind] && D.FOES[u.kind].looks;
+          if (lk && lk.length) { var i = nth[u.kind] = nth[u.kind] || 0; u.sheet = lk[i % lk.length]; nth[u.kind]++; }
+          if (u.side === 'party' && !u.familiar) { u.cast = true; if (D.features && D.features.pikeArm && D.features.pikeArm(u) && !D.features.bearsShield(u)) u.soldiering = true; }
+        });
+      }
+      SH.setup(this);
+    };
     B.finish = function* (res) { this.showReport = SH.report(this); this.card(this.showReport, 1e9); yield* D.Battle.prototype.finish.call(this, res); };
     B.heroTurn = function (u) { return onStream(this, u, D.Battle.prototype.heroTurn.call(this, u)); }; // (the watchers on streams of their own too: ONE STREAM A CREATURE, above)
     return B;
@@ -781,6 +979,7 @@
   SH.setup = function (B) {
     B.showSeed0 = D.seed | 0; // (the fight's seed as the floor is set: every unit's own stream is read off it -- ONE STREAM A CREATURE, above)
     B.units.forEach(function (u) {
+      if (u.cast && B.showCast) { watch(u); B.showTally[u.sheet] = B.showTally[u.sheet] || {}; B.showKind[u.sheet] = u.kind; B.showCast.sheets[u.sheet] = true; return; } // (THE CAST: the side's rows tallied too, held to the asked ones)
       if (u.side !== 'foe') return;
       u.show = true; u.maxhp = u.hp = u.hp * SH.HP; u.init = (u.init || 0) + 100; // (first in the order: its Still and Reveal before anyone wakes it)
       if (u.bound) u.bound = null; // (bound to water -- the spirit naga, `bound: '~'` -- on a dry test ground it never moved: let loose for the show, 10-08)

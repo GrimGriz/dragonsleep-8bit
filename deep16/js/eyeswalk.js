@@ -7,7 +7,14 @@
    - SEEN: one of the party on its square or beside it (the floor's members, js/counter.js C.state's), and its words on a card; her bar counts the steps (T.walk).
    - EVERY STEP SEEN: 50 XP to each one standing, banked for the long rest as the true word's is (js/house.js H.bank), once a row on this browser; her card comes up
      with E: the next card (a note "(walked every step, no note)" -- his 11-13 rule's walked-past, so the fold cuts the row) or any answer as ever.
-   Progress is per browser, as her deck is. Through her bar only: a player never meets it. */
+   Progress is per browser, as her deck is. Through her bar only: a player never meets it.
+   THE GLIDE (2026-12-04, a runner for the eyes seat; Griz: "the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) ... Then scene replays for
+   the next question", then "That's the build."; for the cards about how a place reads, the plan he approved: "the camera glides along the walk the row already lists and
+   stops at each spot with its question, instead of you walking it"): a row of `kind: 'places'` on a floor that holds some of its steps -- a roam floor or a fight's map --
+   once her card is down and the floor stands calm, the camera pans (eased, EW.GLIDE) to each of this floor's steps in the row's order, holds on it with its words in a
+   caption in her blue (the arrow over the spot), ticks it seen, and after the last calls T.played('scene') -- the question box, and the scene again for the next one. The
+   party does not walk and the play is held (Battle.wait) while it goes; only the camera moves. Steps on another floor are said, not visited. Her card up: it waits. A key
+   or a click from him stops it, and that key or click does nothing else: the floor is his, the arrows as ever. Once a page. Any other kind: the walk as before. */
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, T = DS && DS.TOUR, C = D && D.counter; if (!D || !T || !C || !C.paintPin || !T.walk) return;
@@ -73,7 +80,7 @@
     ctx.fillStyle = EW.BLUE; ctx.beginPath(); ctx.moveTo(-5, -8); ctx.lineTo(5, -8); ctx.lineTo(0, 1); ctx.closePath(); ctx.fill();
     if (!off && D.icon) { try { ctx.drawImage(D.icon('eye'), -6, -22, 12, 12); } catch (e) { /* (no glyph: the arrow alone) */ } }
     ctx.restore();
-    EW.marked = [x, y];
+    EW.marked = [x, y]; EW.markedN = EW.drawN; // (which picture drew it: THE GLIDE's caption draws the arrow where the floor's did not, EW.glideDraw)
   }
   // THE CARD IN THE JOURNAL (his "can we put it in the journal with what the next thing we're looking at visible as the current step of the mission?"): while her bar is on
   // a row with steps, SYLVIA'S CARD heads the JOURNAL's missions -- the card's headline, its current step the next thing to look at (where, and which of how many); every
@@ -95,4 +102,112 @@
     var h = EW.row(), i = h ? EW.here(h, EW.key(def)) : -1; if (i < 0) return;
     var s = h.r.steps[i]; arrow(ctx, B, s[1], s[2]);
   };
+
+  // ------------------------------------------------------------------ THE GLIDE (the head's last paragraph)
+  // hold: the frames on a spot (3 s at the loop's 60); speed: the pan's average, screen px a frame (smoothstep: half again at its middle), from `min` to `max` frames;
+  // calm: the frames the floor must stand still first (no prompt, no walk, her card down); at: where the spot sits on the screen, the height's share from the top
+  EW.GLIDE = { hold: 180, speed: 5, min: 36, max: 120, calm: 20, at: 0.55 }; // (at: what stands on the spot and the arrow over it clear of the floor's own card at the top -- a roam floor's hello is six lines for 7 s)
+  EW.glide = null; EW.glided = false; EW.calm = 0;
+  EW.floorName = function (f) { return f === 'room' ? 'inside' : 'on ' + f; };
+  EW.rest = function (away) { // ("the rest are on <floor>": the floors named as the journal's step names them, EW.where)
+    if (!away.length) return ''; var fl = []; away.forEach(function (s) { if (fl.indexOf(s[0]) < 0) fl.push(s[0]); });
+    return 'The rest ' + (away.length === 1 ? 'is ' : 'are ') + fl.map(EW.floorName).join(' and ') + '.';
+  };
+  // the floor's key as a step names it: a roam floor's own (EW.key), a fight's its map's (data/fights.js `map`: the fight map's key on the grid, CLAUDE.md's steps)
+  var floorKey = EW.floorKey = function (B) { return B.roam ? EW.key(D.roam && D.roam.def) : (B.fight && B.fight.map) || EW.key(B.map && B.map.def); };
+  // the camera that puts a step's square at the middle across and EW.GLIDE.at down the screen (iso.toScreen: y = (wy - cam.y) * zoom + H / 2)
+  function aim(B, s) { var c = D.iso.center(s[1], s[2], B.map && B.map.gz ? B.map.gz(s[1], s[2]) : 0); return { x: c.x, y: c.y + (0.5 - EW.GLIDE.at) * D.H / D.iso.zoom }; }
+  function camSet(p) { var cam = D.iso.cam; cam.x = Math.round(p.x); cam.y = Math.round(p.y); if (D.ui && D.ui.clampCam) D.ui.clampCam(); }
+  function panFrames(a, b) { var d = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) * D.iso.zoom; return Math.max(EW.GLIDE.min, Math.min(EW.GLIDE.max, Math.round(d / EW.GLIDE.speed))); }
+  // is the floor calm, its glide due? (the page's top scene; a roam floor in walk, no one walking or coming; a fight between beats or on a turn of his; no menu)
+  function calm(B) {
+    var bar = T.bar; if (!bar || bar.leaving || bar.up || D.top() !== B || B.menu || B.review || B.result) return false;
+    var R0 = B.roam, RM = D.roam; if (R0 && (R0.mode !== 'walk' || (RM.walking && RM.walking(R0)) || (RM.tracking && RM.tracking(R0).length))) return false;
+    return !B.req || !!B.req.turn;
+  }
+  // his key or click: the glide stops, and that key or click goes no further (her card up when it came is hers; a field being typed in is its own)
+  function stopper(e) {
+    var g = EW.glide, t = e.target; if (!g || !g.on) return;
+    if (g.upSeen) { if (e.type === 'mousedown' && t === D.canvas) e.stopPropagation(); return; } // (the click that lays her card down: hers alone, never a walk queued behind the held play)
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.type === 'keydown') { if (D.typing || e.ctrlKey || e.metaKey || e.altKey) return; }
+    else { if (e.type === 'pointerdown' && e.pointerType === 'mouse') return; if (t !== D.canvas && !(t && t.closest && t.closest('#pad'))) return; }
+    EW.glideEnd(g, e.type === 'keydown' ? 'key' : e.type === 'wheel' ? 'wheel' : 'click');
+    if (e.type !== 'wheel') { e.preventDefault(); e.stopPropagation(); } // (the wheel zooms as ever)
+  }
+  var STOPS = ['keydown', 'mousedown', 'pointerdown', 'wheel'];
+  EW.glideEnd = function (g, why) {
+    if (!g || !g.on) return; g.on = false; g.why = why;
+    STOPS.forEach(function (k) { window.removeEventListener(k, stopper, true); });
+  };
+  function start(B, h) {
+    var key = floorKey(B), steps = h.r.steps, list = [], away = [];
+    steps.forEach(function (s, i) { if (s[0] === key) list.push(i); else away.push(s); });
+    EW.glided = true;
+    var g = EW.glide = { B: B, id: h.id, key: key, list: list, k: 0, rest: EW.rest(away), on: !!list.length, ticked: [], holds: [] };
+    if (!list.length) { g.note = away.length ? 'The steps on this card are ' + EW.rest(away).replace(/^The rest (is|are) /, '') : ''; g.noteTill = B.t + EW.GLIDE.hold + 60; return g; } // (none here: said, nothing played)
+    g.cur = { x: D.iso.cam.x, y: D.iso.cam.y }; g.from = g.cur; g.to = aim(B, steps[list[0]]); g.dur = panFrames(g.from, g.to); g.phase = 'pan'; g.t = 0;
+    STOPS.forEach(function (k) { window.addEventListener(k, stopper, k === 'wheel' ? { capture: true, passive: true } : true); });
+    return g;
+  }
+  // a frame of the floor's own, after it ran (Battle.prototype.frame, below)
+  EW.glideTick = function (B) {
+    var g = EW.glide;
+    if (!g) {
+      var h = EW.row(); if (EW.glided || !h || !h.r || h.r.kind !== 'places') return;
+      if (!calm(B)) { EW.calm = 0; return; }
+      if (++EW.calm < EW.GLIDE.calm) return;
+      g = start(B, h); if (!g.on) return;
+    }
+    if (!g.on || g.B !== B) return;
+    var bar = T.bar; if (!bar || bar.leaving) { EW.glideEnd(g, 'left'); return; }
+    g.upSeen = !!bar.up;
+    if (!bar.up && !B.menu && !B.review) { // (her card up, or the menu: held where it is)
+      var steps = EW.row() ? EW.row().r.steps : [];
+      g.t++;
+      if (g.phase === 'pan') {
+        var q = Math.min(1, g.t / g.dur), e = q * q * (3 - 2 * q);
+        g.cur = { x: g.from.x + (g.to.x - g.from.x) * e, y: g.from.y + (g.to.y - g.from.y) * e };
+        if (g.t >= g.dur) { g.phase = 'hold'; g.t = 0; g.cur = g.to; g.holds.push({ i: g.list[g.k], at: B.t }); }
+      } else if (g.t >= EW.GLIDE.hold) { // (the hold done: the step seen, on to the next, or the scene has played)
+        var i = g.list[g.k], w = T.walk(g.id);
+        if (w.done.indexOf(i) < 0) { w.done.push(i); T.walkPut(g.id, w); }
+        g.ticked.push(i); g.k++;
+        if (g.k >= g.list.length) { EW.glideEnd(g, 'played'); if (T.played) T.played('scene'); return; }
+        g.from = { x: D.iso.cam.x, y: D.iso.cam.y }; g.to = aim(B, steps[g.list[g.k]]); g.dur = panFrames(g.from, g.to); g.phase = 'pan'; g.t = 0;
+      }
+    }
+    camSet(g.cur);
+  };
+  // its caption over the floor, in her blue: LOOK and the step's words, then which step, where the rest are, and how to stop it
+  EW.glideDraw = function (ctx, B) {
+    var g = EW.glide; if (!g || g.B !== B) return;
+    var lines = null, sub = '';
+    if (g.on) {
+      var h = EW.row(), s = h && h.r.steps[g.list[g.k]]; if (!s) return;
+      if (!(EW.marked && EW.markedN === EW.drawN && EW.marked[0] === s[1] && EW.marked[1] === s[2])) arrow(ctx, B, s[1], s[2]); // (the walk's own arrow, unless the floor drew it there in this picture: js/counter.js C.paintPin)
+      sub = (g.list.length > 1 ? 'step ' + (g.k + 1) + ' of ' + g.list.length + ' here. ' : '') + (g.rest ? g.rest + ' ' : '') + 'A key or click: the floor is yours.';
+      lines = g.phase === 'hold' ? D.wrap('{b}LOOK{/}: ' + s[3] + '.', D.W - 60) : [];
+    } else if (g.note && B.t < g.noteTill) lines = D.wrap(g.note, D.W - 60);
+    if (!lines) return;
+    var all = lines.concat(sub ? D.wrap(sub, D.W - 60) : []), w = 0; all.forEach(function (l) { w = Math.max(w, D.textWidth(l)); });
+    w = Math.min(D.W - 12, w + 30); var hh = all.length * 10 + 7, x = Math.round((D.W - w) / 2), y = 222 - hh; // (its foot over a fight's bar, js/ui.js BAR_Y)
+    ctx.save(); ctx.globalAlpha = 0.92; ctx.fillStyle = EW.DARK; ctx.fillRect(x, y, w, hh); ctx.globalAlpha = 1;
+    ctx.strokeStyle = EW.BLUE; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, hh - 1);
+    if (D.icon) { try { ctx.drawImage(D.icon('eye'), x + 5, y + 4, 12, 12); } catch (e) { /* (no glyph) */ } }
+    all.forEach(function (l, k) { D.text(ctx, l, x + 21, y + 4 + k * 10, k < lines.length ? '#f0e8d8' : '#9ab8cc'); });
+    ctx.restore();
+  };
+  // the hooks: every fight and floor is a D.Battle (js/battle.js) -- the play held while the glide goes, its tick after the frame, its caption after the picture
+  var BP = D.Battle && D.Battle.prototype;
+  if (BP && BP.frame && BP.draw) {
+    var frame0 = BP.frame, draw0 = BP.draw;
+    BP.frame = function () {
+      var g = EW.glide; if (g && g.on && g.B === this) this.wait = Math.max(this.wait || 0, 1); // (the play held: js/battle.js frame waits out this.wait before it steps)
+      var t0 = this.t, out = frame0.apply(this, arguments);
+      if (this.t !== t0) { try { EW.glideTick(this); } catch (e) { if (EW.glide) EW.glideEnd(EW.glide, 'broke'); if (window.console) console.error('DEEP16: the eyes glide broke', e); } }
+      return out;
+    };
+    BP.draw = function (ctx) { EW.drawN = (EW.drawN || 0) + 1; draw0.apply(this, arguments); if (EW.glide) { try { EW.glideDraw(ctx, this); } catch (e) { /* (no caption this frame) */ } } };
+  }
 })();

@@ -47,7 +47,9 @@
 
   // ------------------------------------------------------------------ the deck
   T.isTable = function (u) { return /^deep16\/\?cards\b/.test(String(u || '')); };
-  T.dealable = function (r) { var u = String(r && r.url || ''); return (/^deep16\/\?/.test(u) && !T.isTable(u)) || /^tools\/sheet-play\.html/.test(u); };
+  T.scenes = function () { return (window.DS && window.DS.EYES_SCENES) || {}; }; // (rows that play in one scene together: js/eyes.js DS.EYES_SCENES, a card each -- THE ASKING below)
+  T.door = function (r) { var sc = r && r.scene && T.scenes()[r.scene]; return String((sc && sc.url) || (r && r.url) || ''); }; // (a row's door: its scene's, or its own)
+  T.dealable = function (r) { var u = T.door(r); return (/^deep16\/\?/.test(u) && !T.isTable(u)) || /^tools\/sheet-play\.html/.test(u); };
   var PLACES = { npc: 'the class floor', pocket: 'the Pocket DM', portraits: 'the keepers\' portraits', keepers: 'the keepers standing', gallery: 'the one gallery', rows: 'the one gallery',
     fxgallery: 'the one gallery', mpgallery: 'the one gallery', innshow: 'the Halfway Inn', fight: 'the fights', rulesshow: 'the rules, shown', hoursshow: 'Silverton\'s hours',
     restshow: 'the rests and the waits', world: 'the world map', at: 'the second game\'s situations', houseshow: 'the house\'s keepers', company: 'the Company', wetshow: 'the Wet', cradle: 'the Cradle',
@@ -73,15 +75,16 @@
     var rows = [], n = 0, size = {};
     Object.keys(E).forEach(function (id) {
       var r = E[id]; if (!T.dealable(r)) { n++; return; }
-      var p = T.place(r.url), k = (r.pri || 3) + '|' + p.k; size[k] = (size[k] || 0) + 1;
-      if (!T.noted(FB, id)) rows.push({ id: id, pri: r.pri || 3, p: p, o: n }); n++;
+      var p = T.place(T.door(r)), k = (r.pri || 3) + '|' + p.k; size[k] = (size[k] || 0) + 1;
+      if (!T.noted(FB, id)) rows.push({ id: id, pri: r.pri || 3, p: p, o: n, sc: r.scene || null }); n++;
     });
     rows.sort(function (a, b) {
       if (a.pri !== b.pri) return a.pri - b.pri;
       if (a.p.k !== b.p.k) return size[b.pri + '|' + b.p.k] - size[a.pri + '|' + a.p.k] || (a.p.k < b.p.k ? -1 : 1);
       return dated(b.id) - dated(a.id) || b.o - a.o;
     });
-    return rows.map(function (r) { return r.id; });
+    var had = {}; // (a scene's rows are one card: the first of them dealt, the rest answered with it -- THE ASKING)
+    return rows.filter(function (r) { if (!r.sc) return true; if (had[r.sc]) return false; had[r.sc] = 1; return true; }).map(function (r) { return r.id; });
   };
   T.deck = function () { try { var d = JSON.parse(get(DKEY) || 'null'); return d && d.ids && d.ids.length ? d : null; } catch (e) { return null; } };
   T.dealt = function () { try { var d = JSON.parse(get(DKEY) || 'null'); return (d && d.no) || 0; } catch (e) { return 0; } }; // (decks dealt on this device)
@@ -133,9 +136,76 @@
   // THE ONE GALLERY OPENED FROM A CARD (the split seat, 11-18, on his 11-17 "wasn't sure what pressing 'n' inthe one gallery would do with regard to the card interface i was
   // trying to test"): the gallery's own N, V and T answer on her card, not on its own list -- N and T bring the card up with its note line open, V brings it up for 1-5
   // (deep16/js/onegallery.js); false with no card on this page
-  T.cardUp = function (note) { var B = T.bar; if (!B || B.leaving || !B.row() || !B.row().r) return false; if (note) act(B, 'note'); else raise(B); return true; };
+  T.cardUp = function (note) { var B = T.bar; if (!B || B.leaving || !B.row() || !B.row().r) return false; if (note) act(B, B.asking ? 'no' : 'note'); else raise(B); return true; };
+
+  // ------------------------------------------------------------------ THE ASKING (2026-12-04, a Code tab he opened on the eyes rows and her card; Griz, from his seat:
+  // "I'm loading up an eye rows card for two pike moves within 10 cards of me testing wall functions in which I had pike rows guys doing moves. There's 400 cards to
+  // go."; then "With the pike and skeleton example, the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) - with a notes box that pops up on
+  // "No". Then scene replays for the next question. All questions answered finishes the card and flips the next one."; then "That's the build."):
+  // a row's `asks` -- yes/no questions, Yes always right -- one at a time in a box over the game once the scene has played (T.played: a fight's end, js/battle.js
+  // Battle.prototype.finish -- a show or a watched fight is a `scene`) or on H. Y yes, N no (a line for his words, Enter goes on), R the scene again. A scene that plays
+  // itself plays again for each next question (the page reloaded, the asking held in AKEY); a door his hands work asks the next at once. The last answer marks every
+  // row of the card: works if all yes, broken if any no -- the noes in its note, his words after each question -- and the answers kept on the row's store as `asks`.
+  // A row's `scene`: rows that play in one scene together (DS.EYES_SCENES[scene] in js/eyes.js: its url, the door), one card, each row's asks and its own verdict.
+  var AKEY = T.AKEY = 'dsl-swann-asking:v1';
+  function askText(a) { return String(Array.isArray(a) ? a[0] || '' : a || '').trim(); }
+  // the card a dealt row makes: { id, key, ids (its scene's rows not yet noted, itself first), asks: [{ id, q, cue }], url }, or null for a row with no asks
+  T.asking = function (id, E, FB) {
+    E = E || DS.EYES || {}; FB = FB || T.fb(); var r = E[id]; if (!r) return null;
+    var key = r.scene || null, ids = [id];
+    if (key) Object.keys(E).forEach(function (k) { if (k !== id && E[k].scene === key && !T.noted(FB, k)) ids.push(k); });
+    // (a question two rows of a scene share -- the dragger's and the Line Guard pikeman's "Does the PIKE RANK look right?" -- asked once, its answer each one's)
+    var asks = [], byQ = {};
+    ids.forEach(function (k) { var R = E[k]; (Array.isArray(R.asks) ? R.asks : []).forEach(function (a, i) {
+      var q = askText(a), key = q.toLowerCase(); if (!q) return; if (byQ[key]) { byQ[key].ids.push(k); return; }
+      asks.push(byQ[key] = { id: k, ids: [k], q: q, cue: (Array.isArray(R.cues) && R.cues[i]) || null, kind: R.kind || '' }); }); });
+    var sc = key && T.scenes()[key]; // (a scene's own line over its questions: the rows' obj each name their old door)
+    return asks.length ? { id: id, key: key, ids: ids, asks: asks, url: T.door(r), obj: String((sc && sc.obj) || '').trim() } : null;
+  };
+  // the asking held across the scene's replays: { id, i (the question now), ans: [{ a: 'yes'|'no', note }], self (the scene played itself), draft (a note being typed) }
+  T.askState = function (id) { try { var s = JSON.parse(get(AKEY) || 'null'); return s && s.id === id && Array.isArray(s.ans) ? s : null; } catch (e) { return null; } };
+  T.askPut = function (s) { put(AKEY, s ? JSON.stringify(s) : null); };
+  // a door that plays by itself (a show, a watched fight, the one gallery's demonstrations): the card arrives down and the scene plays first. Any other arrives up: what
+  // to do, and the first question, before he goes to do it. A door that signals a `scene` is taken to play itself from then on
+  T.playsItself = function (u) { u = String(u || ''); return /[?&]watch\b/.test(u) || /^deep16\/\?(show|skyshow|parade|mpshow|gallery|rows|fxgallery|mpgallery|portraits)\b/.test(u); }; // (portraits: the faces step by themselves on a card, deep16/js/counter.js C.autoFaces)
+  // the scene has played: the card up, once a page (a demonstration that loops calls it again; he laid it down to look again) -- what: 'scene' (it played itself), 'done'
+  T.played = function (what) {
+    var B = T.bar; if (!B || B.leaving || !B.d || !B.row() || !B.row().r) return false;
+    if (what === 'scene' && B.ask && !B.ask.self) { B.ask.self = true; T.askPut(B.ask); }
+    if (B.playedOnce) return false; B.playedOnce = true;
+    if (!B.up) raise(B); return true;
+  };
+  function askAnswer(B, a, note) {
+    var s = B.ask, A = B.asking; if (!A || !s || s.i >= A.asks.length) return;
+    s.ans[s.i] = { a: a, note: a === 'no' ? String(note || '').trim() : '' }; s.i++; s.draft = ''; B.noting = null;
+    if (s.i >= A.asks.length) { askFinish(B); return; }
+    T.askPut(s);
+    // the scene again for the next question (his spec) -- but a question about the whole figure (a moves row's question with no move to watch: "Is this the Dominion's
+    // dragger?") is asked at once after the play he just saw, so a scene that answers three cards plays once a move, not once a question
+    var nq = A.asks[s.i];
+    if (s.self && !(nq && nq.kind === 'moves' && !nq.cue)) {
+      B.el.querySelector('.t').innerHTML = '<b>' + (a === 'yes' ? 'yes' : 'no') + '</b> &middot; the scene again, for question ' + (s.i + 1) + ' of ' + A.asks.length;
+      B.card.className = 'down'; B.leaving = true; go(window.location.href); return;
+    }
+    draw(B); // (a door his hands work: the next question at once)
+  }
+  function askFinish(B) {
+    var s = B.ask, A = B.asking, FB = T.fb();
+    A.ids.forEach(function (id) {
+      var mine = []; A.asks.forEach(function (q, i) { if (q.ids.indexOf(id) >= 0) mine.push({ q: q.q, a: (s.ans[i] || {}).a || '', note: (s.ans[i] || {}).note || '' }); });
+      if (!mine.length) return;
+      var noes = mine.filter(function (x) { return x.a === 'no'; }), f = FB[id] = FB[id] || {};
+      f.v = noes.length ? 'broken' : 'works';
+      f.note = noes.map(function (x) { return x.q + ' No' + (x.note ? ': ' + x.note : '.'); }).join(' | ');
+      f.asks = mine; stamp(f);
+    });
+    T.fbPut(FB); T.askPut(null);
+    answered(B, 'asked');
+  }
+  function askPass(B) { B.asking.ids.forEach(function (id) { T.pass(id); }); T.askPut(null); answered(B, 'pass'); }
+  function askReplay(B) { if (B.ask) T.askPut(B.ask); B.card.className = 'down'; B.leaving = true; B.el.querySelector('.t').innerHTML = '<b>the scene again</b>'; go(window.location.href); }
   // ------------------------------------------------------------------ the doors
-  T.cardHref = function (row, k) { var u = String(row && row.url || ''); return T.root + u + (u.indexOf('?') >= 0 ? '&' : '?') + 'tour=' + (k + 1); };
+  T.cardHref = function (row, k) { var u = T.door(row); return T.root + u + (u.indexOf('?') >= 0 ? '&' : '?') + 'tour=' + (k + 1); };
   T.tableHref = function () { return T.root + 'deep16/?cards'; };
   T.navDelay = 450; // (the answer shown in the bar a beat, then the door: 0 goes at once -- the bench)
   T.nav = function (href) { window.location.href = href; };
@@ -192,7 +262,14 @@
     '#swann-card .keys{font-size:12px;color:#b8a8d0}' +
     '#swann-card .keys kbd{font:600 11px ui-monospace,Consolas,monospace;background:#f0e8d8;color:#1c1230;border-radius:3px;padding:0 4px;margin:0 2px 0 6px}' +
     '#swann-card input{width:100%;max-width:56em;box-sizing:border-box;font:14px system-ui,sans-serif;padding:4px 7px;margin:2px 0 6px;border:1px solid #c8a040;border-radius:4px;background:#100a1c;color:#f0e8d8;outline:none}' +
-    '#swann-card.down{display:none}';
+    '#swann-card.down{display:none}' +
+    // THE ASKING's box: over the game's middle, the question big, Yes / No / Replay under it (12-04)
+    '#swann-card.ask{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:76vh;padding:12px 18px;border:1px solid #c8a040;border-radius:8px;box-shadow:0 12px 44px rgba(0,0,0,.65)}' +
+    '#swann-card .qn{display:inline-block;font:600 12px/1.6 system-ui,sans-serif;color:#1c1230;background:#c8a040;border-radius:3px;padding:0 6px;margin-right:8px;vertical-align:3px}' +
+    '#swann-card .ask-b{margin:8px 0 8px}' +
+    '#swann-card .ask-b button{font:600 15px system-ui,sans-serif;padding:6px 18px;margin-right:10px;border-radius:5px;border:1px solid #6a5488;background:#1c1230;color:#f0e8d8;cursor:pointer}' +
+    '#swann-card .ask-b button.y{border-color:#4f9fc8}#swann-card .ask-b button.n{border-color:#c8553a}#swann-card .ask-b button:hover{border-color:#f8d878}' +
+    '#swann-card .got{font-size:12px;color:#b8a8d0;margin:0 0 5px}#swann-card .got b{color:#f0e8d8;font-weight:600}';
   var ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'last'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function vName(v) { var x = T.VERDICTS.filter(function (q) { return q[0] === v; })[0]; return x ? x[1] : ''; }
@@ -209,6 +286,13 @@
     if (T.bar) T.unmount();
     var d = o.deck || T.deck(), E = DS.EYES || {}, B = { k: k, up: true, noting: null, d: d };
     T.bar = B;
+    // THE ASKING: a card whose row (or scene) has asks -- arriving down on a door that plays itself, the question held across the scene's replays
+    var id0 = d && d.ids[k]; B.asking = id0 && E[id0] ? T.asking(id0, E) : null;
+    if (B.asking) {
+      B.ask = T.askState(id0); if (!B.ask || B.ask.i >= B.asking.asks.length) B.ask = { id: id0, i: 0, ans: [], self: false, draft: '' };
+      var R0 = E[id0], glides = R0.kind === 'places' && Array.isArray(R0.steps) && R0.steps.length > 0; // (a place's walk the camera glides: deep16/js/eyeswalk.js THE GLIDE)
+      B.up = !(B.ask.self || glides || T.playsItself(B.asking.url));
+    }
     var st = document.createElement('style'); st.id = 'swann-css'; st.textContent = CSS; document.head.appendChild(st);
     var bar = B.el = document.createElement('div'); bar.id = 'swann-bar';
     var card = B.card = document.createElement('div'); card.id = 'swann-card';
@@ -239,8 +323,9 @@
     var D = window.D16; if (D) { D.barH = 0; if (D.canvas && D.fit) D.fit(); }
   };
   function draw(B) {
-    var FB = T.fb(), cs = T.cards(B.d, null, FB), here = B.row(), r = here && here.r, f = (here && FB[here.id]) || {}, p = r ? T.place(r.url) : null, n = cs.length;
+    var FB = T.fb(), cs = T.cards(B.d, null, FB), here = B.row(), r = here && here.r, f = (here && FB[here.id]) || {}, p = r ? T.place(T.door(r)) : null, n = cs.length; // (the place its door opens: a scene's, else its own)
     var deck = cs.map(function (c, i) { var col = !c.up ? '' : c.pass ? T.COLORS.pass : c.v ? T.COLORS[c.v] : T.COLORS.note; return '<i data-card="' + i + '"' + (i === B.k ? ' class="here"' : '') + ' title="' + esc((c.row ? T.head(c.row) : 'cut since the deal') + (c.up ? ' -- ' + (c.pass ? 'passed' : vName(c.v) || 'noted') : '')) + '"' + (col ? ' style="background:' + col + '"' : '') + '></i>'; }).join('');
+    if (B.asking && r) { drawAsk(B, deck, here, r, p, n); return; } // (THE ASKING: the question box)
     var title = !B.d ? esc(T.LINES.none) : !r ? 'This card was cut from the list since the deal.' : '<b>CARD ' + (B.k + 1) + '/' + n + '</b> <span class="pl">' + esc(p.name) + '</span> &middot; ' + esc(T.head(r));
     var keys = T.VERDICTS.slice(0, 3).map(function (v) { return '<button data-k="' + v[0] + '"' + (f.v === v[0] ? ' class="on"' : '') + ' title="' + v[1] + '">' + v[2] + ' ' + v[1] + '</button>'; }).join('') +
       '<button data-k="note" title="a note in your words">N note</button><button data-k="pass" title="don\'t need to see it"' + (T.passed(FB, here && here.id) ? ' class="on"' : '') + '>P pass</button>' +
@@ -267,6 +352,39 @@
     if (B.noting) noteField(B);
   }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  // THE ASKING's bar and box: down, the bar says what to watch for; up, the question, Yes / No / Replay, the answers so far, the walk where the row has one
+  function drawAsk(B, deck, here, r, p, n) {
+    var A = B.asking, s = B.ask, m = A.asks.length, i = Math.min(s.i, m - 1), q = A.asks[i], E = DS.EYES || {};
+    var title = '<b>CARD ' + (B.k + 1) + '/' + n + '</b> <span class="pl">' + esc(p.name) + '</span> &middot; ' + (B.up ? esc(A.obj || T.head(r)) : 'watch for: ' + esc(q.q) + (m > 1 ? ' <span class="pl">(' + (i + 1) + ' of ' + m + ')</span>' : '') + ' &middot; <span class="pl">H when you have seen it</span>');
+    var keys = '<button data-k="yes" title="Y: yes, it\'s right">Y yes</button><button data-k="no" title="N: no -- a line for what\'s off">N no</button><button data-k="replay" title="R: the scene again">R replay</button>' +
+      '<button data-k="pass" title="don\'t need to see it">P pass</button><button data-k="card" title="H: the question up or down">' + (B.up ? '▴' : '▾ H') + '</button><button data-k="table" title="her table">table</button>';
+    B.el.innerHTML = '<canvas width="100" height="72" title="Sylvia Swann"></canvas><span class="deck">' + deck + '</span><span class="t">' + title + '</span>' + keys;
+    face(B.el.querySelector('canvas'));
+    B.card.className = B.up ? 'ask' : 'down';
+    if (!B.up) { B.card.innerHTML = ''; return; }
+    var got = s.ans.map(function (x, j) { return '<p class="got">' + (x.a === 'yes' ? '&#10003;' : '&#10007;') + ' ' + esc(A.asks[j] ? A.asks[j].q : '') + ' <b>' + esc(x.a) + '</b>' + (x.note ? ': ' + esc(x.note) : '') + '</p>'; }).join('');
+    var many = A.ids.length > 1, open = !!B.noteOpen;
+    var notes = A.ids.map(function (id) { var R = E[id] || {}; return '<p class="look">' + (many ? '<b>' + esc(R.title || id) + '</b> ' : '') + esc(R.look || '') + '</p><p class="pt">' + esc(R.pt || '') + '</p>'; }).join('');
+    var steps = Array.isArray(r.steps) && r.steps.length ? r.steps : null, wk = steps ? T.walk(here.id) : null, walk = '';
+    if (steps) walk = '<p class="now"><b>WALK AND LOOK</b> ' + wk.done.length + '/' + steps.length + ': ' + steps.map(function (st, j) { return (wk.done.indexOf(j) >= 0 ? '&#10003; ' : '&#9675; ') + esc(st[3]) + ' <span class="pl">(' + esc(st[0]) + ' ' + st[1] + ',' + st[2] + ')</span>'; }).join(' &middot; ') + '</p>';
+    B.card.innerHTML = '<p class="her">' + esc((T.LINES.card[B.k] || ('Card ' + (B.k + 1) + '.')) + ' ' + cap(p.name) + '.') + '</p>' +
+      '<p class="ttl">' + esc(A.obj || T.head(r)) + '</p>' + walk + got +
+      '<h2>' + (m > 1 ? '<span class="qn">' + (i + 1) + ' of ' + m + '</span>' : '') + esc(q.q) + '</h2>' +
+      (B.noting ? '<input id="swann-note" type="text" maxlength="800" autocomplete="off" placeholder="what\'s off, in your words -- kept as you type; Enter goes on, Esc back to the question">' :
+        '<p class="ask-b"><button class="y" data-k="yes">Yes</button><button class="n" data-k="no">No</button><button data-k="replay">Replay</button></p>') +
+      '<button class="bn" data-k="bnote" title="B: the builders\' note, open or shut">' + (open ? '&#9662;' : '&#9656;') + ' the builders\' note</button>' + (open ? '<div class="bnote">' + notes + '</div>' : '') +
+      '<p class="keys"><kbd>Y</kbd>yes <kbd>N</kbd>no (a line for what\'s off) <kbd>R</kbd>the scene again <kbd>P</kbd>pass (don\'t need to see it) <kbd>&larr;</kbd><kbd>&rarr;</kbd>the other cards <kbd>B</kbd>the builders\' note <kbd>Enter</kbd>lay it down and look (<kbd>H</kbd>brings it back)</p>';
+    if (B.noting) askNoteField(B);
+  }
+  // No's line: his words kept in the asking as he types (a reload keeps them), Enter answers no with them and goes on, Esc back to the question
+  function askNoteField(B) {
+    var el = B.card.querySelector('#swann-note'); if (!el) return;
+    el.value = B.ask.draft || ''; B.noting.el = el;
+    el.addEventListener('input', function () { B.ask.draft = el.value; T.askPut(B.ask); });
+    el.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); askAnswer(B, 'no', el.value); } else if (e.key === 'Escape') { e.preventDefault(); B.noting = null; draw(B); } });
+    el.addEventListener('keyup', function (e) { e.stopPropagation(); });
+    setTimeout(function () { try { el.focus(); } catch (e) { /* (no focus: Enter still goes on) */ } }, 0);
+  }
   function noteField(B) {
     var el = B.card.querySelector('#swann-note'), here = B.row(); if (!el || !here) return;
     var f = T.fb()[here.id] || {}; el.value = String(f.note || '').trim() === T.PASS ? '' : f.note || ''; B.noting.el = el;
@@ -289,18 +407,28 @@
     setTimeout(function () { try { el.focus(); } catch (e) { /* (no focus: Enter still keeps it) */ } }, 0);
   }
   function raise(B) { B.up = true; var D = window.D16; if (D && D.input) { D.input.held = {}; D.input.clear(); } draw(B); }
-  function keepTyped(B) { var here = B.row(); if (B.noting && B.noting.el && here && here.r) T.note(here.id, B.noting.el.value); } // (what is in the line, into the store: laid down, the page left)
+  function keepTyped(B) {
+    if (B.asking) { if (B.noting && B.noting.el && B.ask) { B.ask.draft = B.noting.el.value; T.askPut(B.ask); } return; } // (THE ASKING: No's line into the asking, never the row's note -- a note marks the row)
+    var here = B.row(); if (B.noting && B.noting.el && here && here.r) T.note(here.id, B.noting.el.value); } // (what is in the line, into the store: laid down, the page left)
   function lower(B) { keepTyped(B); B.up = false; B.noting = null; draw(B); var D = window.D16; if (D && D.canvas) try { D.canvas.focus(); } catch (e) { /* (no focus) */ } }
   // an answer: a beat in the bar, then on to the next card face down, or her table
   function answered(B, what) {
     var FB = T.fb(), here = B.row(), f = FB[here.id] || {}, nx = T.nextCard(B.d, B.k, FB);
-    B.el.querySelector('.t').innerHTML = '<b>' + esc(what === 'pass' ? 'passed' : what === 'walked' ? 'walked' : f.v ? vName(f.v) : 'noted') + '</b> &middot; ' + (nx < 0 ? 'to her table' : 'on to the ' + ORD[Math.min(nx, 5)] + ' card');
+    B.el.querySelector('.t').innerHTML = '<b>' + esc(what === 'pass' ? 'passed' : what === 'walked' ? 'walked' : what === 'asked' ? 'answered' : f.v ? vName(f.v) : 'noted') + '</b> &middot; ' + (nx < 0 ? 'to her table' : 'on to the ' + ORD[Math.min(nx, 5)] + ' card');
     B.card.className = 'down'; B.leaving = true; // (no second answer in the beat before the door changes)
     go(T.onFrom(B.d, B.k));
   }
   function act(B, k) {
     if (B.leaving) return;
     var here = B.row(); if (!here || !here.r) { if (k === 'table') go(T.tableHref()); return; }
+    if (B.asking) { // (THE ASKING: yes, no with his line, the scene again, a pass for every row of the card; the card, the table and the other cards as ever)
+      if (k === 'yes') { askAnswer(B, 'yes'); return; }
+      if (k === 'no') { B.up = true; B.noting = { ask: true }; draw(B); return; }
+      if (k === 'replay') { askReplay(B); return; }
+      if (k === 'pass') { askPass(B); return; }
+      if (k === 'bnote') { B.noteOpen = !B.noteOpen; draw(B); return; }
+      if (k === 'walked') { raise(B); return; }
+    }
     // a note being typed is kept before a verdict or N redraws the card (11-19, Griz: "I open the note on the sylvia card and type it in, and then set the number for the card
     // and it empties the note box for me to fill it or something?" -- a note opened by 2 or 3 was not kept on blur, and the redraw filled the line from the store, empty)
     if ((k === 'works' || k === 'broken' || k === 'unclear' || k === 'hard' || k === 'easy' || k === 'note') && B.noting && B.noting.el && String(B.noting.el.value || '').trim()) T.note(here.id, B.noting.el.value);
@@ -322,6 +450,8 @@
   }
   var KEYS = { Digit1: 'works', Numpad1: 'works', Digit2: 'broken', Numpad2: 'broken', Digit3: 'unclear', Numpad3: 'unclear', Digit4: 'hard', Numpad4: 'hard', Digit5: 'easy', Numpad5: 'easy',
     KeyN: 'note', KeyP: 'pass', KeyB: 'bnote', ArrowLeft: 'prev', ArrowRight: 'next', Enter: 'card', NumpadEnter: 'card', Escape: 'card', KeyH: 'card' };
+  var AKEYS = { KeyY: 'yes', Digit1: 'yes', Numpad1: 'yes', KeyN: 'no', Digit2: 'no', Numpad2: 'no', KeyR: 'replay', Digit3: 'replay', Numpad3: 'replay', // (THE ASKING's: 1-3 as the old first three)
+    KeyP: 'pass', KeyB: 'bnote', ArrowLeft: 'prev', ArrowRight: 'next', Enter: 'card', NumpadEnter: 'card', Escape: 'card', KeyH: 'card' };
   function keydown(B, e) {
     var t = e.target, D = window.D16;
     if (B.noting && t === B.noting.el) return; // (the note's own: its keys stop there)
@@ -330,7 +460,7 @@
     if (B.leaving) { e.stopImmediatePropagation(); e.preventDefault(); return; } // (answered: the next door is opening)
     if (!B.up) { if (e.code === 'KeyH') { e.preventDefault(); e.stopImmediatePropagation(); raise(B); } return; } // (the card down: every key the game's but H)
     e.stopImmediatePropagation(); // (the card up: the game hears none of it -- immediate, as the game listens on window too: deep16/js/core.js)
-    var k = B.walked && e.code === 'KeyE' ? 'walked' : KEYS[e.code]; if (!k) return; // (every step seen: E the next card)
+    var k = B.asking ? AKEYS[e.code] : B.walked && e.code === 'KeyE' ? 'walked' : KEYS[e.code]; if (!k) return; // (every step seen: E the next card; asking, its own keys)
     e.preventDefault(); if (e.repeat) return;
     if (!B.row() || !B.row().r) { if (k === 'card') lower(B); return; }
     act(B, k);

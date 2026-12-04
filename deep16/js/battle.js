@@ -1264,8 +1264,17 @@
     var data = B.from && B.from.data; if (data) { data.flags = data.flags || {}; data.flags.allies = data.flags.allies || {}; data.flags.allies[F.id] = rec; }
     return rec;
   };
+  Battle.tellDelay = 1800; // (ms: the fight's last card read first; 0 tells at once -- the bench, mode=asking1204)
+  Battle.tellCard = function (B) {
+    var TR = window.DS && window.DS.TOUR, selfP = !!(B.show || (B.o && B.o.watch)), tell = function () { TR.played(selfP ? 'scene' : 'done'); };
+    if (!TR || !TR.bar || !TR.played) return;
+    if (Battle.tellDelay) setTimeout(tell, Battle.tellDelay); else tell();
+  };
   Battle.prototype.finish = function* (o) {
     this.result = o;
+    // an eyes card on the page (js/tour.js, Sylvia's bar): the scene has played, so its question comes up -- a show or a watched fight a `scene` that plays again for the
+    // next question, a fight his hands won `done` (THE ASKING, 12-04, his "the battle plays then a pop-up"); a beat after the end, the fight's last card read first
+    Battle.tellCard(this);
     Battle.allyRecord(this, o); // (the allies' record on the save, first: whatever comes after, the ending is known -- Battle.allyRecord)
     var gth = Battle.prototype.gatherThrown.call(this, o); if (gth) { this.card([gth], 260); yield 30; } // (the thrown weapons on a held field back in the pack: 11-10; by the prototype -- a bench's stand-in battle runs finish too)
     var RG = window.DS.R.GRIPPING; if (RG) this.units.forEach(function (u) { if (u.src) RG.delete(u.src); }); // (no grip outlives its fight: Battle.gripFor)
