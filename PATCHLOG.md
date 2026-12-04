@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-04
 
+- 2026-12-04 · `d590b6e4` · shipped · main to live, the chaser: the field seat's road fights in the drawn art (`44a1578c`, `9569238d`) and the card seat's three field cards; the full gate GREEN (491) on `ddd3ad44`; the live files byte-equal to the commit · *"then the same with the map seat's work as a chaser"*
 - 2026-12-04 · `ddd3ad44` · the eyes · The card seat before the chaser ship: three cards for the road fields in the drawn art (woods, bog, farms); the mountains' edge rock left to his answer in the maps lane · *"then the same with the map seat's work as a chaser"*
 - 2026-12-04 · `3f7db913` · shipped · main to live: THE ASKING, THE MOMENT, the card set cast, the format, LOAD MODULE's REMOVE; the full gate GREEN (490) on `6c9bb0ee`; the live files byte-equal to the commit · *"get what we did from main to live"*
 - 2026-12-04 · `9569238d` · the maps · The road fight's test door takes `&ground=<terrain>`: a field of that ground on the party's hex, to look at the fields ground by ground; by the field seat · *"that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation even though we have the art to do so now, correct?"*
