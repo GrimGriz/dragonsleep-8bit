@@ -39,10 +39,4 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
-### 2026-12-04 -- the field seat (a Code tab the lanes desk started) -- THE WORLD's road fights in the drawn art
-- built: the random road and camp fights' field wears the hand-made outdoor maps' art by its ground (js/world.js W.fieldArt): the open road's grass, bare earth on the mountains, a gulch and the Rift; the road (ruts on the grid, two verges in ISO, plain dirt on ACROSS's diagonal); the art's trees by the ground with bushes and stumps, tufts and ferns, reeds where water meets land; the moving water and the stream; the roadside's fence on the rails; the Inn Yard's woodpile; the rubble's chips on rough ground; the rock in the caves' walls as Web Gulch's (no stalactites). Every square and rule as before.
-- see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=<terrain>` -- woods, bog, farms, verge, gulch, gray, town, lake, rift, hills, plains; FIGHT for the simple fight, R (ON THE GRID) for the grid's field; `&camp` for a night's camp fight. Or any road fight on THE WORLD.
-- judge: each ground reads as its place; the road; the fences and woodpiles; the mountains' and the gulch's rock, still drawn as walls along the edges (an open question in the maps lane, 12-04).
-- commits: `44a1578c` (the art), `9569238d` (the door), on main, not on live
-
-*(Nothing waiting. The card seat of 2026-12-04, before that day's ship, carded the seven entries that stood here: one card, `eyes-module-remove-1204`; the other six were the card system itself -- THE ASKING, THE MOMENT, the reel, the portraits, the glide, the cast and the card set -- which every card he answers now shows. PATCHLOG names them.)*
+*(Nothing waiting. The second card seat of 2026-12-04, before the chaser ship, carded the field seat's entry: `eyes-field-woods-1204`, `eyes-field-bog-1204`, `eyes-field-farms-1204`. The first, before that day's ship, carded the seven entries that stood here: one card, `eyes-module-remove-1204`; the other six were the card system itself -- THE ASKING, THE MOMENT, the reel, the portraits, the glide, the cast and the card set -- which every card he answers now shows. PATCHLOG names them.)*
