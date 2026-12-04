@@ -320,7 +320,7 @@
       B.ask = T.askState(id0); if (!B.ask) B.ask = { id: id0, i: 0, ans: [], self: false, draft: '' };
       var left0 = unanswered(B); if (!left0.length) { B.ask = { id: id0, i: 0, ans: [], self: false, draft: '' }; left0 = unanswered(B); }
       B.ask.i = left0[0]; T.holding = false; T.replayer = null; // (the first question not yet answered; a page's own replayer is set by the page)
-      var R0 = E[id0], glides = R0.kind === 'places' && Array.isArray(R0.steps) && R0.steps.length > 0; // (a place's walk the camera glides: deep16/js/eyeswalk.js THE GLIDE)
+      var R0 = E[id0], glides = R0.kind === 'places' && !R0.walk && Array.isArray(R0.steps) && R0.steps.length > 0; // (a place's walk the camera glides: deep16/js/eyeswalk.js THE GLIDE; a `walk` row is his feet's -- up, what to do)
       B.up = !(B.ask.self || glides || T.playsItself(B.asking.url));
     }
     var st = document.createElement('style'); st.id = 'swann-css'; st.textContent = CSS; document.head.appendChild(st);

@@ -144,8 +144,14 @@
   // 17's owlbear and mound. Now the one still up stays till the sheet has them twice, or round 8). With no tally (no show), its own rows once, as before
   function shown(u, B) {
     var t = B && B.showTally && B.showTally[(u.made0 && u.made0.sheet) || u.sheet];
-    return SH.wanted(u.sheet, u.kind).every(function (r) { return r === 'hurt' || r === 'deathcollapse' || (t ? (t[r] || 0) >= 2 : (u.showSeen || {})[r]); });
+    return SH.wanted(u.sheet, u.kind).concat(SH.ownWant(B, u.sheet, u.kind)).every(function (r) { return r === 'hurt' || r === 'deathcollapse' || (t ? (t[r] || 0) >= 2 : (u.showSeen || {})[r]); }); // (and a show's own &want=: THE CAST below)
   }
+  // a show with no &side= (THE CAST below, 12-04): its &want= rows are the SHOWN's -- each one its sheet has and the director's list passes by (the pike trooper's `pikerank`),
+  // held to it and staged at its turn's end as the cast stages a side's
+  SH.ownWant = function (B, sheet, kind) {
+    var C = B && B.showCast; if (!C || !C.own || !C.want.length) return [];
+    var w = SH.wanted(sheet, kind); return C.want.filter(function (r) { return w.indexOf(r) < 0 && !!D.spr.anim(sheet, r); });
+  };
 
   // ------------------------------------------------------------------ the director: the creature's turns (js/battle.js run hands them here; D.ai.turn
   // itself is left as it is -- dev/bench16.js reads its source for a rule)
@@ -565,6 +571,8 @@
       yield 150;
       delete u.conds.laughing;
     }
+    // a show's own &want= (no &side=, THE CAST below): the rows the director passes by, staged now as the cast stages a side's
+    if (B.showCast && B.showCast.own && SH.ownWant(B, u.sheet, u.kind).length && u.hp > 0 && !u.dead && !B.over()) yield* castBeats(B, u);
   };
   // a watcher's turn done while a creature on show holds a Foretell it has not sprung twice (the Harbinger's Mirror Strike, 10-15): one with a
   // blade steps into its reach -- between turns, no one's own, so the readied strike springs (js/battle.js readyHook: never on the readier's
@@ -601,7 +609,7 @@
   }
   SH.castDone = castDone;
   // the rows a sheet is held to on the last card: the side's, the asked rows it has; the shown, as ever
-  SH.castRows = function (B, sheet) { var C = B.showCast; return C && C.sheets[sheet] ? C.want.filter(function (r) { return D.spr.anim(sheet, r); }) : SH.wanted(sheet, B.showKind[sheet]); };
+  SH.castRows = function (B, sheet) { var C = B.showCast; return C && C.sheets[sheet] ? C.want.filter(function (r) { return D.spr.anim(sheet, r); }) : SH.wanted(sheet, B.showKind[sheet]).concat(SH.ownWant(B, sheet, B.showKind[sheet])); }; // (a show of its own: its &want= too, SH.ownWant)
   function* keepBackBeat(B, u) {
     var G = D.grid, F = D.features, RU = D.rules;
     if (!F || !F.keepBack || !F.setPikes || !F.pikeArm || !F.pikeArm(u) || !F.soldiering(u)) return false;
@@ -668,9 +676,9 @@
   }
   function* castBeats(B, u) {
     var C = B.showCast, RU = D.rules, G = D.grid;
-    var tal = function (r) { return (B.showTally[u.sheet] || {})[r] || 0; }, has = function (r) { return C.want.indexOf(r) >= 0 && !!D.spr.anim(u.sheet, r); };
+    var tal = function (r) { return (B.showTally[u.sheet] || {})[r] || 0; }, has = function (r) { return u.cast ? C.want.indexOf(r) >= 0 && !!D.spr.anim(u.sheet, r) : SH.ownWant(B, u.sheet, u.kind).indexOf(r) >= 0; }; // (one on show: its own &want=, SH.ownWant)
     var free = function () { return u.hp > 0 && !u.dead && RU.canAct(u) && !u.conds.prone && !u.conds.restrained && !u.conds.grappled && !u.riding && !B.over(); };
-    var foes = function () { return B.units.filter(function (w) { return w.show && G.hostile(u, w) && G.standing(w) && w.hp > 0 && !w.dead; }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }); };
+    var foes = function () { return B.units.filter(function (w) { return (u.cast ? w.show : w.side === 'party' && !w.familiar) && G.hostile(u, w) && G.standing(w) && w.hp > 0 && !w.dead; }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }); }; // (one on show: the watchers)
     u.castTurns = (u.castTurns || 0) + 1;
     if (!u.turn) u.turn = { move: 0, action: 0, bonus: 0 };
     var act0 = B.active; B.active = u; // (the beat is its own: the waits at the AI's pace)
@@ -772,7 +780,10 @@
     // THE CAST (12-04, above): &side= the kinds on the watchers' squares, &want= the asked rows, &seed= the dice as the bench seeds them
     var sideQ = get('side'), wantQ = (get('want') || '').split(',').filter(Boolean), askQ = (get('ask') || '').split(',').filter(Boolean), seedQ = get('seed');
     var sideKinds = sideQ ? (D.npc && D.npc.groupKinds ? D.npc.groupKinds(sideQ) : sideQ.split(',').filter(Boolean)) : [], cast = sideKinds.length > 0;
-    if (cast && seedQ != null && /^\d+$/.test(seedQ)) D.seed = (+seedQ | 0) * 7919;
+    // A SHOW OF ITS OWN (12-04, the cast runner -- Griz: "we did that for only one battle and now have to apply the principle across the cardset, right"): &want=, &ask= and
+    // &seed= with no &side= -- the four watch as ever; the asked rows named as they play, the shown's &want= staged (SH.ownWant), the dice pinned, so a card's Replay puts it back
+    var asked = cast || wantQ.length > 0 || askQ.length > 0 || (seedQ != null && /^\d+$/.test(seedQ));
+    if (asked && seedQ != null && /^\d+$/.test(seedQ)) D.seed = (+seedQ | 0) * 7919;
     var stone = get('stone'), mapId = 'testground';
     if (stone && stone !== 'slate') { mapId = 'testground_' + stone; D.MAPS[mapId] = Object.assign({}, D.MAPS.testground, { stone: stone === 'brown' ? undefined : stone }); }
     var foes = []; kinds.forEach(function (k) { var per = cast && D.FOES[k].looks ? n * D.FOES[k].looks.length : n; for (var i = 0; i < per; i++) foes.push(k); }); // (the cast: n of each drawn look)
@@ -783,11 +794,11 @@
     if (cast) { // (the cast: one side against another in good light, the asked rows named as they play)
       F.dark = false; F.sub = 'the show: ' + kinds.join(', ') + ' against ' + sideKinds.join(', ');
       F.intro = 'One side against the other, each by its own AI, in good light.' + (wantQ.length + askQ.length ? ' Asked about: ' + wantQ.concat(askQ).join(', ').toUpperCase() + ' -- each named on a card as it plays, twice a sheet, and the fight ends itself when all are in.' : '');
-    }
+    } else if (wantQ.length + askQ.length) F.intro += ' Asked about: ' + wantQ.concat(askQ).join(', ').toUpperCase() + ' -- each named on a card as it plays.';
     var B = new D.Battle(Object.assign({ npc: { foes: foes, party: cast ? sideParty : ['wizard:' + L, 'wizard:' + L, 'fighter:' + L + ':dwarf', 'rogue:' + L + ':human'] }, watch: true,
       familiars: cast ? [] : [{ kind: 'bat', by: 'p0-wizard' }, { kind: 'snake', by: 'p1-wizard' }], fightDef: F }, o || {}));
     B.show = true; B.showTally = {}; B.showKind = {}; B.showRipple = get('ripple'); // (&ripple=body|mane: js/looks.js LK.ripple)
-    if (cast) B.showCast = { want: wantQ, ask: wantQ.concat(askQ), sheets: {}, collapse: {}, forced: {} };
+    if (asked) B.showCast = { want: wantQ, ask: wantQ.concat(askQ), sheets: {}, collapse: {}, forced: {}, own: !cast }; // (own: no &side=, the &want= rows the shown's -- SH.ownWant)
     // &sheet=<name>: the creatures wear that sheet, as on ?rows= -- a sheet no foe wears yet, every row twice in a fight (10-15, the LPC
     // fighter's: `?show=trooper&sheet=npcfighter_p0`, dev/bench16.py trooper mode=show sheet=npcfighter_p0)
     var look = get('sheet'); look = look && D.SHEETS && D.SHEETS[look] ? look : null;

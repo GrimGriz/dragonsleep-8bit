@@ -51,8 +51,11 @@
   // a frame on the floor: a step reached is seen; the last one seen pays the XP and brings her card up
   EW.tick = function (B) {
     var h = EW.row(), def = D.roam && D.roam.def; if (!h || !def || !B) return null;
-    var w = T.walk(h.id), steps = h.r.steps, hit = [];
-    var key = EW.key(def); steps.forEach(function (s, i) { if (w.done.indexOf(i) < 0 && s[0] === key && EW.near(B, s)) { w.done.push(i); hit.push(s); } });
+    var w = T.walk(h.id), steps = h.r.steps, hit = [], hitI = [];
+    var key = EW.key(def); steps.forEach(function (s, i) { if (w.done.indexOf(i) < 0 && s[0] === key && EW.near(B, s)) { w.done.push(i); hit.push(s); hitI.push(i); } });
+    // THE MOMENT AT A STEP, his feet (2026-12-04, the seat: a `walk` places row -- what the party must be there for, the see-through, an E -- or any row he walks): the
+    // question tied to a step (its cue 'step<i>') comes up as the party reaches it
+    if (hitI.length && T.moment) hitI.some(function (i) { return T.moment('step' + i); });
     if (!hit.length && !(w.done.length >= steps.length && !w.xp)) return null;
     var lines = hit.map(function (s) { return '{y}SEEN{/}: ' + s[3] + '.'; });
     if (w.done.length >= steps.length && !w.xp) {
@@ -148,13 +151,20 @@
     if (!list.length) { g.note = away.length ? 'The steps on this card are ' + EW.rest(away).replace(/^The rest (is|are) /, '') : ''; g.noteTill = B.t + EW.GLIDE.hold + 60; return g; } // (none here: said, nothing played)
     g.cur = { x: D.iso.cam.x, y: D.iso.cam.y }; g.from = g.cur; g.to = aim(B, steps[list[0]]); g.dur = panFrames(g.from, g.to); g.phase = 'pan'; g.t = 0;
     STOPS.forEach(function (k) { window.addEventListener(k, stopper, k === 'wheel' ? { capture: true, passive: true } : true); });
+    // R on a step's question: the camera glides back to that spot and holds, and the question comes up again (js/tour.js T.replayer, THE MOMENT)
+    T.replayer = function (cue) {
+      var m = /^step(\d+)$/.exec(String(cue || '')), k = m ? g.list.indexOf(+m[1]) : -1; if (k < 0 || EW.glide !== g) return false;
+      if (!g.on) { g.on = true; STOPS.forEach(function (e) { window.addEventListener(e, stopper, e === 'wheel' ? { capture: true, passive: true } : true); }); }
+      g.k = k; g.from = { x: D.iso.cam.x, y: D.iso.cam.y }; g.to = aim(B, steps[g.list[k]]); g.dur = panFrames(g.from, g.to); g.phase = 'pan'; g.t = 0; g.replayOf = cue;
+      return true;
+    };
     return g;
   }
   // a frame of the floor's own, after it ran (Battle.prototype.frame, below)
   EW.glideTick = function (B) {
     var g = EW.glide;
     if (!g) {
-      var h = EW.row(); if (EW.glided || !h || !h.r || h.r.kind !== 'places') return;
+      var h = EW.row(); if (EW.glided || !h || !h.r || h.r.kind !== 'places' || h.r.walk) return; // (a `walk` row is his feet's, not the camera's: no glide)
       if (!calm(B)) { EW.calm = 0; return; }
       if (++EW.calm < EW.GLIDE.calm) return;
       g = start(B, h); if (!g.on) return;
@@ -171,6 +181,10 @@
         if (g.t >= g.dur) { g.phase = 'hold'; g.t = 0; g.cur = g.to; g.holds.push({ i: g.list[g.k], at: B.t }); }
       } else if (g.t >= EW.GLIDE.hold) { // (the hold done: the step seen, on to the next, or the scene has played)
         var i = g.list[g.k], w = T.walk(g.id);
+        // THE MOMENT AT A STEP (2026-12-04, the seat; Griz: "do the place ones too, we're setting the format for the seat that's going to build them from future eye rows"):
+        // a question the row ties to this step (its cue 'step<i>', the step's own index) comes up here, the glide held on the spot till it is answered; once a hold
+        if (g.asked !== g.holds.length) { g.asked = g.holds.length; g.replayOf = null; if (T.moment && T.moment('step' + i)) return; }
+        if (T.holding) return;
         if (w.done.indexOf(i) < 0) { w.done.push(i); T.walkPut(g.id, w); }
         g.ticked.push(i); g.k++;
         if (g.k >= g.list.length) { EW.glideEnd(g, 'played'); if (T.played) T.played('scene'); return; }

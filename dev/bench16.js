@@ -2143,6 +2143,72 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preC);
     return;
   }
+  // EVERY CAST, RUN WHOLE FROM ITS DOOR (mode=castall1204; 12-04, the cast runner -- Griz: "we did that for only one battle and now have to apply the principle across the
+  // cardset, right", then "do the place ones too, we're setting the format for the seat that's going to build them from future eye rows"): every scene in DS.EYES_SCENES
+  // (js/eyes.js) and every `moves` row whose own door is a show and no scene's, its show built from its door as her card builds it (js/show.js SH.fight) and run to its end
+  // headless. One line a door, GREEN only if: the door pins its dice (&seed=) and stands the level 3 party (&lvl=3), so a card's Replay can put it back (deep16/js/asking.js
+  // A.can); every creature it names exists; the show ends itself (`won`); built again from the same door it plays the same rows on the same units at the same steps (the
+  // dice pinned: what Replay puts back is what was seen); and every cue its rows' questions watch is held by a sheet on the floor (A.sheetsFor -- else that question
+  // comes only at the end) and played at least twice on each such sheet (the moment's count, A.WANT). The line says what played and what was forced as a bare beat
+  // (B.showCast.forced: nothing on the floor brought it). &scene=<id> (a scene's or a row's) runs one; &seeds=a-b runs each door once at each of those seeds in place
+  // of its own and lists the seeds it reads GREEN on (the search for a door's seed: a table, never the gate's)
+  if (get('mode', '') === 'castall1204') {
+    var repA = { checks: [], errors: [] };
+    try {
+      var EYA = (window.DS && window.DS.EYES) || {}, SCA = (window.DS && window.DS.EYES_SCENES) || {}, oneA = get('scene', ''), seedsQ = get('seeds', ''), AKA = D.asking;
+      var isShow = function (u) { return /^deep16\/\?/.test(u || '') && /[?&]show=/.test(u) && !/[?&]show=secondact\b/.test(u); }; // (as deep16/js/main.js routes it: ?show=secondact is the second act's)
+      var doorsA = [];
+      Object.keys(SCA).forEach(function (id) { doorsA.push({ id: id, url: SCA[id].url, rows: Object.keys(EYA).filter(function (k) { return EYA[k].scene === id; }), scene: true }); });
+      Object.keys(EYA).forEach(function (k) { var r = EYA[k]; if (r.kind === 'moves' && !r.scene && isShow(r.url)) doorsA.push({ id: k, url: r.url, rows: [k] }); });
+      if (oneA) doorsA = doorsA.filter(function (d) { return d.id === oneA; });
+      if (!doorsA.length) throw new Error('no door to run' + (oneA ? ' named ' + oneA : ''));
+      var playsA = function (B) { return ((B.asked && B.asked.plays) || []).map(function (p) { return p.unit + ':' + p.sheet + ':' + p.row + '@' + p.step; }).join(' '); };
+      var runA = function (q) { var B = D.show.fight(q, { bench: true }); D.battle = B; B.enter(); return { B: B, res: drive(B) }; };
+      // a run read against its rows' cues: [{ cue, held: [[sheet, plays]], ok }]
+      var cuesA = function (d) { var c = []; d.rows.forEach(function (k) { (EYA[k].cues || []).forEach(function (q) { if (q && c.indexOf(q) < 0) c.push(q); }); }); return c; };
+      var readA = function (B, cues) {
+        return cues.map(function (cue) {
+          var held = Object.keys(B.showTally || {}).filter(function (sh) { return D.show.castRows(B, sh).indexOf(cue) >= 0; }).map(function (sh) { return [sh, (B.showTally[sh] || {})[cue] || 0]; });
+          return { cue: cue, held: held, ok: held.length > 0 && held.every(function (h) { return h[1] >= (AKA ? AKA.WANT : 2); }) };
+        });
+      };
+      var rangeA = function (s) { var out = []; s.split(',').forEach(function (p) { var m = /^(\d+)-(\d+)$/.exec(p); if (m) { for (var i = +m[1]; i <= +m[2]; i++) out.push(i); } else if (/^\d+$/.test(p)) out.push(+p); }); return out; };
+      doorsA.forEach(function (d) {
+        var q = String(d.url || '').replace(/^deep16\//, ''), cues = cuesA(d), head = d.id + (d.scene ? ' (scene: ' + d.rows.join(', ') + ')' : '');
+        if (!isShow(d.url)) { // (a scene that is no show: its rows ask at the end -- held only where one of them watches a move)
+          repA.checks.push((cues.length ? 'FAIL ' : 'ok   ') + head + ': not a show door' + (cues.length ? ', yet its rows watch ' + cues.join(', ') + ' -- no moment can come' : ' (its rows ask at the end)'));
+          return;
+        }
+        var kindsA = (/[?&]show=([^&]*)/.exec(q) || [])[1].split(',').filter(Boolean), noKind = kindsA.filter(function (k) { return !D.FOES[k]; });
+        if (seedsQ) { // the search: each seed once in place of the door's own
+          var green = [];
+          rangeA(seedsQ).forEach(function (s) {
+            var qs = /[?&]seed=\d+/.test(q) ? q.replace(/([?&]seed=)\d+/, '$1' + s) : q + '&seed=' + s;
+            var rS = runA(qs), cS = readA(rS.B, cues), fS = Object.keys((rS.B.showCast || {}).forced || {});
+            if (rS.res === 'won' && cS.every(function (c) { return c.ok; })) green.push(s + (fS.length ? '(forced ' + fS.join('+') + ')' : '') + ' r' + rS.B.round);
+          });
+          repA.checks.push('ok   ' + head + ': GREEN at seeds ' + (green.join(', ') || 'none') + ' of ' + seedsQ);
+          return;
+        }
+        var sd = /[?&]seed=(\d+)(&|$)/.exec(q), lv3 = /[?&]lvl=3(&|$)/.test(q);
+        var r1 = runA(q), B1 = r1.B, canR = !!(AKA && AKA.can(B1)), p1 = playsA(B1), r2 = runA(q), same = p1 === playsA(r2.B) && r2.res === r1.res;
+        var cs = readA(B1, cues), forced = (B1.showCast || {}).forced || {}, fk = Object.keys(forced);
+        var bad = [];
+        if (!sd) bad.push('NO &seed= (the dice not pinned)'); if (!lv3) bad.push('NO &lvl=3'); if (!canR) bad.push('Replay cannot put it back');
+        if (noKind.length) bad.push('no creature named ' + noKind.join(', '));
+        if (r1.res !== 'won') bad.push('it did not end itself (' + r1.res + ')');
+        if (!same) bad.push('built again from its door it played otherwise');
+        cs.forEach(function (c) { if (!c.ok) bad.push(c.cue + (c.held.length ? ' under two' : ': no sheet on the floor holds it (asked only at the end)')); });
+        repA.checks.push((bad.length ? 'FAIL ' : 'ok   ') + head + ': ' + (bad.length ? bad.join('; ') + ' -- ' : '') + r1.res + ' in ' + B1.round + ' rounds, seed ' + (sd ? sd[1] : '-') + ', ' + (B1.asked ? B1.asked.plays.length : 0) + ' plays the same twice ' + same +
+          ' · ' + (cs.length ? cs.map(function (c) { return c.cue.toUpperCase() + ' ' + (c.held.map(function (h) { return h[0] + ' ' + h[1]; }).join(' + ') || 'none'); }).join(' · ') : 'no cue (its questions at the end)') +
+          ' · forced as a bare beat: ' + (fk.length ? fk.map(function (k) { return k + ' x' + forced[k]; }).join(', ') : 'none'));
+      });
+    } catch (eA) { repA.errors.push(String(eA && eA.stack || eA).slice(0, 900)); }
+    if (errs.length) repA.errors = repA.errors.concat(errs);
+    var preA = document.createElement('pre'); preA.id = 'out'; preA.textContent = 'BENCH16 ' + JSON.stringify(repA);
+    document.body.appendChild(preA);
+    return;
+  }
   // THE MOMENT AND THE REPLAY (mode=moment1204; 12-04, a runner for the eyes seat -- Griz, watching the asking's first cut: "so, I was thinking game-engine pop-ups, for
   // example when it's shown me all the pushbacks, the pushback pop-up, show continues, shove pop-up - and all of that as one card", then "right, with replay taking back 10
   // seconds or whatever parts of the scene show that move"; deep16/js/asking.js, ../js/tour.js THE MOMENT): the cast's door at seed 1, run frame by frame (D.update, nothing
@@ -33655,6 +33721,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // R with no replayer on the page: the whole scene again from the top, nothing answered lost
       localStorage.removeItem('dsl-situations-feedback:v1'); navA.length = 0; BA = TA.mount(0, { deck: dA }); TA.moment('attack'); keyA('KeyR', 'r');
       okA(navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 0 && !FBA()['eyes-scene-a-1204'], 'R with no replayer: the scene again from the top, nothing answered');
+      // PLACES (the format's, 12-04 later): a glide card (steps, no `walk`) arrives down -- the camera plays it; a `walk` card arrives up -- what to do, his feet
+      var EPl = { 'eyes-pl-g-1204': { pri: 1, title: 'g', pt: 'p', look: 'a yard', url: 'deep16/?roam=halfway&lvl=3', kind: 'places', asks: ['Does the well read?'], cues: ['step0'], steps: [['halfway', 3, 3, 'the well']] },
+        'eyes-pl-w-1204': { pri: 1, title: 'w', pt: 'p', look: 'a roof', url: 'deep16/?roam=halfway&lvl=3', kind: 'places', asks: ['Does the roof open round you?'], cues: ['step0'], steps: [['halfway', 3, 3, 'the porch']], walk: true } };
+      window.DS.EYES = EPl; var dPl = { no: 1, ids: ['eyes-pl-g-1204', 'eyes-pl-w-1204'], shown: [] };
+      var gB = TA.mount(0, { deck: dPl }), gDown = !gB.up, wB = TA.mount(1, { deck: dPl }), wUp = wB.up; TA.unmount(); window.DS.EYES = EA;
+      okA(gDown && wUp, 'places: a glide card arrives down, the camera\'s (' + gDown + '); a walk card arrives up, his feet\'s (' + wUp + ')');
       // an old card with no asks: as before, 1 works
       localStorage.removeItem('dsl-swann-asking:v1'); navA.length = 0; BA = TA.mount(3, { deck: dA });
       okA(!BA.asking && BA.up && cardC() === '' && (keyA('Digit1', '1'), (FBA()['eyes-old-e-1101'] || {}).v === 'works'), 'a row with no asks: her card as before (1 works)');

@@ -54,6 +54,7 @@ HELPERS = r"""
   if (o.kind) DS.EYES[o.id].kind = o.kind;
   if (o.extra) DS.EYES[o.id].steps = DS.EYES[o.id].steps.concat([o.extra]);
   T.played = function (what) { P.played.push({ what: what, f: P.f, t: D.top() && D.top().t }); return true; };
+  if (!o.moments) T.moment = function () { return false; }; // (the glide's own cases: no question stops it -- the rows' step cues of 12-04 are the moment case's, drive_moment)
   if (DS.audio) DS.audio.musicVol = 0;
   P.B = function () { return D.top(); };
   P.party = function (B) { var R0 = B.roam, us = R0 ? [R0.token].concat(R0.members || []) : (B.units || []).filter(function (u) { return u.side === 'party'; }); return us.map(function (u) { return u.id + '@' + u.x + ',' + u.y; }).join(' '); };
@@ -232,6 +233,66 @@ def drive(br, port, name, rid, door, kind=None, extra=None, stop_after=None, gli
     return res
 
 
+def drive_moment(br, port, name, rid, door):
+    # THE MOMENT AT A STEP (12-04, the seat; Griz: "do the place ones too, we're setting the format for the seat that's going to build them from future eye rows"):
+    # a question tied to a step (its cue 'step<i>') comes up at that step's hold, the glide held on the spot; R glides back to it and asks again; Y lets it go on
+    from playwright.sync_api import TimeoutError as PWTimeout
+    ctx = br.new_context(viewport={'width': 960, 'height': 620})
+    ctx.add_init_script(INIT % json.dumps(rid))
+    page = ctx.new_page()
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e)[:400]))
+    res = {'case': name, 'id': rid, 'door': door, 'checks': [], 'errors': errs}
+    ok = lambda c, s: res['checks'].append(('ok   ' if c else 'FAIL ') + s)
+    try:
+        page.goto('http://127.0.0.1:%d/%s&tour=1' % (port, door))
+        page.wait_for_function('window.D16 && D16.Battle && D16.eyeswalk && window.DS && DS.TOUR && DS.TOUR.bar && D16.top && D16.top()', timeout=90000, polling=100)
+    except PWTimeout:
+        ok(False, 'the door loaded with her bar'); ctx.close(); return res
+    page.evaluate(HELPERS + '(%s)' % json.dumps({'id': rid, 'kind': 'places', 'moments': True}))
+    # the row's questions tied to its steps, her card mounted again on them (as the card seat writes them: cues 'step<i>')
+    page.evaluate("(function () { var r = DS.EYES[__P.id]; r.asks = ['Does the first spot read?', 'Does the second spot read?', 'Does the whole place read?']; r.cues = ['step0', 'step1', null]; DS.TOUR.mount(0); })()")
+    for _ in range(240):
+        st = page.evaluate('__P.ready(5)')
+        if st['battle'] and not st['held'] and st['t'] > 5:
+            break
+        time.sleep(0.05)
+    key = lambda code, k: page.evaluate("(function () { document.body.dispatchEvent(new KeyboardEvent('keydown', { code: %s, key: %s, bubbles: true })); document.body.dispatchEvent(new KeyboardEvent('keyup', { code: %s, key: %s, bubbles: true })); })()" % (json.dumps(code), json.dumps(k), json.dumps(code), json.dumps(k)))
+    state = "(function () { var g = D16.eyeswalk.glide, B = DS.TOUR.bar; return { holding: !!DS.TOUR.holding, up: !!B.up, q: B.asking && B.ask ? B.asking.asks[B.ask.i].q : null, on: !!(g && g.on), step: g && g.list ? g.list[g.k] : null, ph: g && g.on ? g.phase : null, cam: [D16.iso.cam.x, D16.iso.cam.y], replayer: typeof DS.TOUR.replayer }; })()"
+    def until_held(limit=60, answer_entry=True):
+        for _ in range(limit):
+            fr = page.evaluate('__P.step(50)')
+            if answer_entry and fr[-1]['req'] == 'entry' and fr[-1]['t'] > 300:
+                page.evaluate('D16.top().answer()')
+            s = page.evaluate(state)
+            if s['holding']:
+                return s
+        return page.evaluate(state)
+    s1 = until_held()
+    ok(s1['holding'] and s1['up'] and s1['step'] == 0 and s1['ph'] == 'hold' and s1['q'] == 'Does the first spot read?', 'step 0\'s question at its hold, the glide held there, her box up (%s)' % json.dumps(s1))
+    page.evaluate('__P.step(120)')
+    s2 = page.evaluate(state)
+    ok(s2['holding'] and s2['step'] == 0 and s2['cam'] == s1['cam'], '120 frames on: still held on step 0, the camera where it was')
+    key('KeyR', 'r')
+    s3 = page.evaluate(state)
+    ok(s3['replayer'] == 'function' and not s3['holding'] and not s3['up'] and s3['on'], 'R: her box down, the glide going again (%s)' % json.dumps(s3))
+    s4 = until_held(answer_entry=False)
+    ok(s4['holding'] and s4['step'] == 0 and s4['q'] == 'Does the first spot read?', 'R glided back to step 0 and asked again (%s)' % json.dumps(s4))
+    key('KeyY', 'y')
+    s5 = until_held(answer_entry=False)
+    ok(s5['holding'] and s5['step'] == 1 and s5['q'] == 'Does the second spot read?', 'Y: on to step 1, its question at its hold (%s)' % json.dumps(s5))
+    key('KeyY', 'y')
+    for _ in range(40):
+        fr = page.evaluate('__P.step(50)')
+        if fr[-1]['played']:
+            break
+    pl = page.evaluate('__P.played')
+    ans = page.evaluate("(function () { var s = DS.TOUR.bar.ask; return s ? s.ans.map(function (x) { return x ? x.a : null; }) : null; })()")
+    ok(len(pl) == 1 and pl[0]['what'] == 'scene' and ans[:2] == ['yes', 'yes'], 'the glide went on to its end and played once (%s); the step questions answered %s, the whole place\'s left for the end' % (pl, ans))
+    ctx.close()
+    return res
+
+
 def main(argv):
     from playwright.sync_api import sync_playwright
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
@@ -253,6 +314,11 @@ def main(argv):
         for name, rid, door, kw in cases:
             t1 = time.time()
             r = drive(br, port, name, rid, door, **kw)
+            r['seconds'] = round(time.time() - t1, 1)
+            out.append(r)
+        if not only or 'moment' in only: # (THE MOMENT AT A STEP: a question tied to a step, asked at its hold; R glides back to it)
+            t1 = time.time()
+            r = drive_moment(br, port, 'moment: a step\'s question at its hold', 'eyes-point-1203', 'deep16/?fight=chuul-ladder&lvl=3&fresh=1203p')
             r['seconds'] = round(time.time() - t1, 1)
             out.append(r)
         br.close()
