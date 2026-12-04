@@ -41,7 +41,7 @@
 - commits: branch eyes-1204
 
 ### 2026-12-04 -- a Code tab he opened on the eyes rows and her card -- THE ASKING: her card asks yes/no after the scene plays
-- built: every waiting row has a `kind` and one to four `asks`; the card plays the scene, then a box asks each question, Yes / No (a line for his words) / Replay; a scene that plays itself plays again for the next question; the last answer marks the card and flips the next; any fight's end raises the question (js/tour.js, deep16/js/battle.js finish, js/eyes.js); 27 rows the benches already answer cut (receipts/eyes-benched-2026-12-04.md).
+- built: every waiting row has a `kind` and one to four `asks`; the scene plays once, and each move's questions come up at that move's moment with the fight held -- Yes / No (a line for his words) / Replay, Replay putting back just the parts that showed the move -- the rest at the scene's end; the last answer marks the card and flips the next (js/tour.js THE ASKING and THE MOMENT, deep16/js/asking.js, deep16/js/battle.js Battle.tellCard, js/eyes.js); 27 rows the benches already answer cut (receipts/eyes-benched-2026-12-04.md).
 - see it: her next deck -- the first card is the pike wall's KEEPBACK and SHOVE.
 - judge: whether the box comes up at the right moment, the replay between questions, and whether the questions are the right ones to ask.
 - commits: branch eyes-1204
