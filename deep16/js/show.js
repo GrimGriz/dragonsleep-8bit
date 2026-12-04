@@ -49,6 +49,7 @@
     var sk = (u.made0 && u.made0.sheet) || u.sheet, t = B.showTally[sk] = B.showTally[sk] || {}; // (a made thing that feeds in the show changes sheet mid-fight -- js/seep.js, 11-14: its rows are tallied under the sheet it was made on, the same rows on the same cell)
     t[row] = (t[row] || 0) + 1;
     (u.showSeen = u.showSeen || {})[row] = (u.showSeen[row] || 0) + 1;
+    if (D.asking) D.asking.saw(B, u, sk, row); /* (THE MOMENT AND THE REPLAY, js/asking.js: each play kept -- who, which row, when) */
     // (a blow's flying row is that blow seen: the wyvern's airsting is its sting, played aloft -- js/battle.js, 11-15. Not wanted on its own; the parade flies it, js/parade.js ALOFT)
     var gr = /^air./.test(row) && D.spr.anim(u.sheet, row.slice(3)) ? row.slice(3) : null;
     if (gr) { t[gr] = (t[gr] || 0) + 1; u.showSeen[gr] = (u.showSeen[gr] || 0) + 1; }

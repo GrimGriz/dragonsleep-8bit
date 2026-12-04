@@ -2143,6 +2143,105 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preC);
     return;
   }
+  // THE MOMENT AND THE REPLAY (mode=moment1204; 12-04, a runner for the eyes seat -- Griz, watching the asking's first cut: "so, I was thinking game-engine pop-ups, for
+  // example when it's shown me all the pushbacks, the pushback pop-up, show continues, shove pop-up - and all of that as one card", then "right, with replay taking back 10
+  // seconds or whatever parts of the scene show that move"; deep16/js/asking.js, ../js/tour.js THE MOMENT): the cast's door at seed 1, run frame by frame (D.update, nothing
+  // drawn) under a card of seven questions mounted on her bar -- a moment for keepback, shove, attack and pikerank, each after the last counted play of its row has
+  // finished; held, nothing changes for 300 frames; R on the keepback puts back exactly its recorded plays and stands again on the question's own step, the floor and the
+  // dice as they were; a key skips a replay straight there; a move no sheet has gets no moment and is asked at the end; and the fight held, replayed and let go ends as
+  // one never held does
+  if (get('mode', '') === 'moment1204') {
+    var repM = { checks: [], errors: [] }, okM = function (c, s) { repM.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var TM = window.DS && window.DS.TOUR, AM = D.asking, keepM = ['dsl-situations-feedback:v1', 'dsl-swann-deck:v1', 'dsl-swann-asking:v1'], lsM = {}, eyes0M = window.DS.EYES, sc0M = window.DS.EYES_SCENES, nav0M = TM && TM.nav, dl0M = TM && TM.navDelay, td0M = D.Battle.tellDelay, played0M = TM && TM.played;
+    keepM.forEach(function (k) { try { lsM[k] = localStorage.getItem(k); } catch (e) { lsM[k] = null; } });
+    try {
+      okM(!!AM && !!AM.replayer && !!AM.saw && !!TM && !!TM.cues && !!TM.moment, 'the moment is on the page (deep16/js/asking.js D.asking; ../js/tour.js T.cues, T.moment)');
+      if (!AM || !AM.replayer || !TM || !TM.cues || !TM.moment) throw new Error('no D.asking or no T.moment on the page: nothing to bench');
+      AM.sync = true; D.Battle.tellDelay = 0;
+      var MQ = '?show=skeleton&side=dragger,guardpike&want=keepback,shove,pikerank,attack&ask=shortsword,shortbow,hurt,deathcollapse&lvl=3&seed=1';
+      var CUESM = ['keepback', 'shove', 'attack', 'attack', 'pikerank', 'jig', null];
+      var EM = { 'eyes-moment-m-1204': { pri: 1, title: 'm', pt: 'p', look: 'the pikes and the bones', url: 'deep16/' + MQ, obj: 'Watch the pikes.', kind: 'moves',
+        asks: ['Does the KEEP BACK look right?', 'Does the SHOVE look right?', 'Does the thrust look right?', 'Does the thrust land where it points?', 'Does the PIKE RANK look right?', 'Does the JIG look right?', 'Is each the same man?'], cues: CUESM } };
+      var dM = { no: 1, at: '2026-12-04T00:00:00.000Z', ids: ['eyes-moment-m-1204'], shown: [] };
+      var navM = [], IM = D.input, playedM = 0;
+      var keyM = function (code, k) { document.body.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: k, bubbles: true })); document.body.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: k, bubbles: true })); IM.clear(); };
+      var openM = function () { var B = D.show.fight(MQ, { bench: true }); D.scenes.length = 0; D.scenes.push(B); D.battle = B; B.enter(); return B; };
+      var floorM = function (B) { return JSON.stringify({ round: B.round, turn: B.units.indexOf(B.active), units: B.units.map(function (u) { return [u.hp, u.x, u.y, !!u.dead, Object.keys(u.conds || {}).sort().join('+')]; }) }); };
+      var diceM = function (B) { return JSON.stringify([D.seed | 0, B.units.map(function (u) { return u.showStream == null ? null : u.showStream | 0; })]); };
+      var playM = function (p) { return p.unit + ':' + p.sheet + ':' + p.row + '@' + p.step; };
+      // 0. THE SAME DOOR NEVER HELD: no card on the page, so no moment -- run whole by frames; what a held and replayed fight must still come to
+      window.DS.EYES = EM; window.DS.EYES_SCENES = {}; TM.unmount && TM.unmount();
+      var B0 = openM(), g0 = 0; while (B0.co && !B0.result && g0++ < 400000) D.update();
+      var end0 = floorM(B0), steps0 = B0.asked.steps, frames0 = B0.asked.clock, plays0 = B0.asked.plays.map(playM).join(' ');
+      okM(B0.result === 'won' && !B0.asked.order.length && !TM.holding, 'no card on the page: the show runs whole by frames and no moment fires (' + B0.result + ' in ' + B0.round + ' rounds, ' + steps0 + ' steps, ' + frames0 + ' frames, ' + B0.asked.plays.length + ' plays kept)');
+      // 1. THE CARD ON HER BAR, and the fight again from its door
+      localStorage.removeItem('dsl-situations-feedback:v1'); localStorage.removeItem('dsl-swann-asking:v1'); localStorage.setItem('dsl-swann-deck:v1', JSON.stringify(dM));
+      TM.nav = function (h) { navM.push(h); }; TM.navDelay = 0;
+      TM.played = function () { playedM++; return played0M.apply(this, arguments); };
+      var barM = TM.mount(0, { deck: dM });
+      okM(TM.cues().join() === 'keepback,shove,attack,pikerank,jig' && !barM.up && !TM.holding, 'her card down on the show\'s door, its cues: ' + TM.cues().join(', '));
+      var B1 = openM(), gM = 0, seenM = [], heldOK = true, afterOK = true, upOK = true, replayM = null, skipM = null, heldWhy = '';
+      while (B1.co && !B1.result && gM++ < 400000) {
+        D.update();
+        if (!TM.holding) continue;
+        var a1 = B1.asked, cue = a1.order[a1.order.length - 1], m1 = a1.moments[cue], sheetsM = AM.sheetsFor(B1, cue);
+        // each after the last counted play of its row has finished
+        var lastEnd = 0; sheetsM.forEach(function (sh) { var ps = a1.plays.filter(function (p) { return p.sheet === sh && p.row === cue; }); if (ps.length < 2) lastEnd = Infinity; else lastEnd = Math.max(lastEnd, ps[1].at + ps[1].dur); });
+        if (!(sheetsM.length && m1.clock >= lastEnd && m1.took)) afterOK = false;
+        if (!(barM.up && barM.asking.asks[barM.ask.i].cue === cue)) upOK = false;
+        seenM.push(cue + ' @' + m1.clock + ' (last play over @' + lastEnd + ', step ' + m1.steps + ', ' + sheetsM.join('+') + ')');
+        // held: 300 frames, and the floor and the dice as they stood, the pictures going on
+        var f0 = floorM(B1), d0 = diceM(B1), s0 = a1.steps, t0M = B1.t; for (var hk = 0; hk < 300; hk++) D.update();
+        if (!(floorM(B1) === f0 && diceM(B1) === d0 && a1.steps === s0 && B1.t === t0M + 300 && TM.holding)) { heldOK = false; heldWhy += ' ' + cue; }
+        if (cue === 'keepback' || cue === 'shove') {
+          // R: the move put back. keepback played through; shove skipped by a key
+          var wantP = a1.plays.filter(function (p) { return p.row === cue && p.step <= m1.steps; }).map(playM), parts = AM.parts(a1, cue), fired0 = a1.order.slice(), played1 = playedM, liveP = [], caps = [], mid = 0, oldB = B1;
+          keyM('KeyR', 'r');
+          var rpOn = !!AM.rp && !TM.holding && D.battle !== oldB, gR = 0, skipped = false;
+          while (AM.rp && gR++ < 400000) {
+            var rp = AM.rp;
+            if (rp.phase === 'ff') { AM.pump(); continue; }
+            if (cue === 'shove' && !skipped && rp.liveN >= 10) { skipped = true; AM.skip(); continue; }
+            var n0 = rp.B.asked.plays.length; D.update();
+            if (AM.rp) { rp.B.asked.plays.slice(n0).forEach(function (p) { if (p.row === cue) liveP.push(playM(p)); else mid++; }); var cp = AM.caption(); if (cp && caps.indexOf(cp[0]) < 0) caps.push(cp[0]); if (AM.rp.B.asked.order.length) rpOn = false; }
+          }
+          B1 = D.battle; var a2 = B1.asked, L = AM.last || {};
+          var res = { cue: cue, want: wantP, live: liveP, parts: parts.length, caps: caps, rpOn: rpOn, back: TM.holding && barM.up && barM.asking.asks[barM.ask.i].cue === cue, floor: floorM(B1) === f0, dice: diceM(B1) === d0, step: a2.steps === s0,
+            plays: a2.plays.map(playM).join(' ') === a1.plays.map(playM).join(' '), quiet: playedM === played1 && a2.order.join() === fired0.join(), nav: navM.length, L: L, clocks: a2.plays.map(function (p) { return p.at; }).join() === a1.plays.map(function (p) { return p.at; }).join() };
+          if (cue === 'keepback') replayM = res; else skipM = res;
+        }
+        // answered: yes to each of the move's questions, and the fight goes on
+        var gY = 0; while (TM.holding && gY++ < 4) keyM('KeyY', 'y');
+        if (TM.holding) throw new Error('the hold did not lift after Y on ' + cue);
+      }
+      var endM = B1.asked, orderM = endM.order.join(', ');
+      okM(endM.order.length === 4 && ['keepback', 'shove', 'attack', 'pikerank'].every(function (c) { return endM.order.indexOf(c) >= 0; }) && afterOK && upOK,
+        'a moment for each of the four moves, in the engine\'s order (' + orderM + '), each after the last counted play of its row was over and its question up on her card: ' + seenM.join('; '));
+      okM(heldOK && seenM.length === 4, 'held at each: 300 frames on, the round, the turn, every unit\'s HP, square and conditions, the dice and the step unchanged, the pictures\' clock gone on 300' + (heldWhy ? ' -- NOT at' + heldWhy : ''));
+      var R = replayM || { want: [], live: [], caps: [], L: {} };
+      okM(!!replayM && R.rpOn && R.want.length >= 4 && R.live.join(' ') === R.want.join(' '), 'R on the KEEP BACK: the fight built again from its door, and exactly its recorded plays played live, the same units on the same rows at the same steps (' + R.live.length + ' of ' + R.want.length + ' in ' + R.parts + ' parts: ' + R.live.join(' ') + ')');
+      var capN = R.caps.filter(function (c) { return / of /.test(c); }).map(function (c) { return c.replace(/\{\/?[a-z]*\}/g, ''); }), capW = R.want.map(function (p, i) { return 'REPLAY: KEEPBACK, ' + (i + 1) + ' of ' + R.want.length; });
+      okM(!!replayM && capN.join('|') === capW.join('|') && R.caps.every(function (c) { return /^\{b\}REPLAY\{\/\}: KEEPBACK(, \d+ of \d+| -- [a-z ]+\.\.\.)$/.test(c); }), 'its line on the floor counts them, and says when it runs on: ' + R.caps.map(function (c) { return c.replace(/\{\/?[a-z]*\}/g, ''); }).join(' | '));
+      okM(!!replayM && R.back && R.floor && R.dice && R.step && R.plays, 'and it stands again where the question came up, asked again: the question up ' + R.back + ', the floor equal ' + R.floor + ', the dice equal ' + R.dice + ', the same step ' + R.step + ', the record rebuilt the same ' + R.plays + ' (its frame clock too: ' + R.clocks + ')');
+      okM(!!replayM && R.quiet && R.nav === 0, 'under the replay: no moment fired, no `played` told, the page not reloaded');
+      okM(!!replayM && R.L.ffN > 0, 'the running on, nothing drawn: ' + R.L.ffN + ' frames in ' + R.L.ffMs + ' ms (' + (R.L.marks || []).map(function (mk) { return 'part ' + (mk.k + 1) + ' from step ' + mk.steps + ' after ' + mk.ffN + ' frames, ' + mk.ffMs + ' ms'; }).join('; ') + '), ' + R.L.liveN + ' frames played live');
+      var S = skipM || { want: [], live: [], L: {} };
+      okM(!!skipM && S.L.skipped && S.live.length < S.want.length && S.back && S.floor && S.dice && S.step && S.quiet, 'a key under the SHOVE\'s replay goes straight to the question: ' + S.live.length + ' of ' + S.want.length + ' plays seen, then the floor, the dice and the step as they stood (' + S.L.ffN + ' frames run on in ' + S.L.ffMs + ' ms)');
+      okM(endM.fired.jig !== true && !endM.moments.jig && AM.due(B1, 'jig') == null && !AM.sheetsFor(B1, 'jig').length, 'a move no sheet on the floor has (JIG): no moment');
+      var leftM = []; barM.asking.asks.forEach(function (q, i) { if (!barM.ask.ans[i]) leftM.push(q.cue || 'the figure'); });
+      okM(B1.result === 'won' && playedM >= 1 && barM.atEnd && barM.up && leftM.join() === 'jig,the figure' && barM.asking.asks[barM.ask.i].cue === 'jig', 'let go, the fight runs to its end (' + B1.result + ', round ' + B1.round + ') and tells her bar: what no moment asked comes up then (' + leftM.join(', ') + ')');
+      okM(floorM(B1) === end0 && endM.steps === steps0 && endM.plays.map(playM).join(' ') === plays0, 'held four times, replayed twice and let go, it ends as the fight never held did: the floor equal ' + (floorM(B1) === end0) + ', ' + endM.steps + ' steps against ' + steps0 + ', the plays the same ' + (endM.plays.map(playM).join(' ') === plays0));
+      // 2. NO REPLAYER WHERE THE DICE WERE NOT PINNED: the same door with no &seed=
+      var BU = D.show.fight(MQ.replace(/&seed=1$/, ''), { bench: true });
+      okM(AM.can(B1) && !AM.can(BU) && AM.replayer('jig') === false, 'a show with no &seed= cannot be put back (her bar plays the whole scene again); nor a move with no moment');
+      TM.unmount();
+    } catch (eM) { repM.errors.push(String(eM && eM.stack || eM).slice(0, 900)); }
+    try { if (AM) { AM.sync = false; AM.rp = null; } D.Battle.tellDelay = td0M; if (TM) { TM.played = played0M; TM.nav = nav0M; TM.navDelay = dl0M; if (TM.bar) TM.unmount(); } window.DS.EYES = eyes0M; window.DS.EYES_SCENES = sc0M; keepM.forEach(function (k) { if (lsM[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, lsM[k]); }); } catch (eM2) { /* (the page is the bench's own) */ }
+    if (errs.length) repM.errors = repM.errors.concat(errs);
+    var preM = document.createElement('pre'); preM.id = 'out'; preM.textContent = 'BENCH16 ' + JSON.stringify(repM);
+    document.body.appendChild(preM);
+    return;
+  }
   // FIVE SHOW DOORS, EVERY ROW TWICE (mode=shows1125; 11-25, the seat module-1125 -- RULED, Griz: "good on the leans", and the desk's "fix them"): the mender's mace (one,
   // an opportunity attack by chance: a creature built by its class carries its blow as u.weapon, and the director's catch-all blow read only u.attacks), Willem's and Torvald's
   // the same, GreyFang's shortsword (his u.alt, his weapon the bow), Amara's and Willem's run (the chase's alone: the director's run beat), Willem's traces and Torvald's
@@ -33516,44 +33615,46 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var keyA = function (code, k) { document.body.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: k, bubbles: true })); document.body.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: k, bubbles: true })); IA.clear(); };
       var barT = function () { var e = document.querySelector('#swann-bar .t'); return e ? e.textContent : ''; }, cardC = function () { var e = document.getElementById('swann-card'); return e ? e.className : '-'; };
       var noteA = function (txt) { var el = document.getElementById('swann-note'); if (!el) return false; el.value = txt; el.dispatchEvent(new Event('input')); el.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', key: 'Enter', bubbles: true })); return true; };
-      // A SCENE THAT PLAYS ITSELF: down on arrival, the question up at its end, once
+      // A SCENE THAT PLAYS ITSELF, ONE PLAY (THE MOMENT, later 12-04 -- his "the pushback pop-up, show continues, shove pop-up - and all of that as one card"): down on
+      // arrival; a move's question at its moment, the scene held while it is up and going on after; R puts the move back by the page's replayer and asks again; no reload
       var BA = TA.mount(0, { deck: dA });
-      okA(BA.asking && BA.asking.asks.length === 2 && !BA.up && cardC() === 'down' && /watch for: Does A look right\? \(1 of 2\)/.test(barT()), 'a watched fight\'s card arrives down, the bar saying what to watch for: "' + barT() + '"');
-      TA.played('scene'); var up1 = BA.up && cardC() === 'ask' && BA.ask.self && AKA() && AKA().self;
-      keyA('Enter', 'Enter'); var down1 = !BA.up; TA.played('scene'); var once1 = !BA.up;
-      okA(up1 && down1 && once1, 'its end brings the question up in the box (' + up1 + '); laid down, a second end leaves it down (' + once1 + ')');
-      keyA('KeyH', 'h'); keyA('KeyY', 'y');
-      okA(navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 1 && AKA().ans[0].a === 'yes' && !FBA()['eyes-scene-a-1204'], 'Y: yes kept, and the scene again for the next question (the page reloaded: ' + (navA[0] === window.location.href) + '), the row not yet marked');
-      navA.length = 0; BA = TA.mount(0, { deck: dA });
-      var held = BA.ask.i === 1 && !BA.up && /Does B look right\? \(2 of 2\)/.test(barT());
-      keyA('KeyH', 'h'); keyA('KeyN', 'n'); var lineA = !!document.getElementById('swann-note') && !!BA.noting; noteA('the blade clips');
+      okA(BA.asking && BA.asking.asks.length === 2 && !BA.up && cardC() === 'down' && /each question comes up as the scene shows its move/.test(barT()) && TA.cues().join() === 'attack,hurt',
+        'a watched fight\'s card arrives down, the bar saying how the questions come ("' + barT() + '"), the cues it waits on: ' + TA.cues().join());
+      var noShove = !TA.moment('shove') && !BA.up && !TA.holding;
+      var took = TA.moment('attack'), upM = took && BA.up && cardC() === 'ask' && TA.holding && /Does A look right\?/.test(document.getElementById('swann-card').textContent);
+      keyA('KeyY', 'y'); var goesOn = !BA.up && !TA.holding && !navA.length && TA.cues().join() === 'hurt' && AKA() && AKA().ans[0].a === 'yes';
+      okA(noShove && upM && goesOn, 'a move no question watches takes no moment (' + noShove + '); ATTACK\'s moment: its question up, the scene held (' + upM + '); Y: the scene goes on, nothing reloaded, HURT still waited on (' + goesOn + ')');
+      var replA = []; TA.replayer = function (c) { replA.push(c); return true; };
+      TA.moment('hurt'); keyA('KeyR', 'r'); var rep1 = replA.join() === 'hurt' && !BA.up && !TA.holding && BA.replaying === 'hurt' && /REPLAY/.test(barT()) && !navA.length;
+      TA.moment('hurt'); var back = BA.up && TA.holding && /Does B look right\?/.test(document.getElementById('swann-card').textContent);
+      keyA('KeyN', 'n'); var lineA = !!document.getElementById('swann-note') && !!BA.noting; noteA('the blade clips');
       var fA = FBA()['eyes-scene-a-1204'] || {};
-      okA(held && lineA && fA.v === 'broken' && fA.note === 'Does B look right? No: the blade clips' && fA.asks && fA.asks.length === 2 && fA.asks[0].a === 'yes' && !AKA() && navA.length === 1 && /\?npc=goblin&lvl=3&tour=2$/.test(navA[0]),
-        'after the replay: the second question held (' + held + '), N opens his line (' + lineA + '), Enter answers: broken, "' + fA.note + '", the answers kept, on to the next card');
+      okA(rep1 && back && lineA && fA.v === 'broken' && fA.note === 'Does B look right? No: the blade clips' && fA.asks && fA.asks.length === 2 && fA.asks[0].a === 'yes' && !AKA() && !TA.holding && navA.length === 1 && /\?npc=goblin&lvl=3&tour=2$/.test(navA[0]),
+        'R: the move put back by the page (' + rep1 + '), the question again after it (' + back + '); N opens his line (' + lineA + '), Enter answers: broken, "' + fA.note + '", the answers kept, on to the next card');
       // A DOOR HIS HANDS WORK: up on arrival, the next question at once, no replay
       navA.length = 0; BA = TA.mount(1, { deck: dA });
       var upB = BA.up && cardC() === 'ask' && /Does the menu open\?/.test(document.getElementById('swann-card').textContent);
       keyA('KeyY', 'y'); var nextB = !navA.length && BA.ask.i === 1 && /Is its text plain\?/.test(document.getElementById('swann-card').textContent);
       keyA('Digit1', '1'); var fB = FBA()['eyes-hands-b-1204'] || {};
       okA(upB && nextB && fB.v === 'works' && !fB.note && navA.length === 1 && /\?show=goblin&side=fighter&lvl=3&tour=3$/.test(navA[0]), 'a menu\'s card arrives up (' + upB + '); Y asks the next at once (' + nextB + '); 1 is yes too: works, no note, on to the scene\'s card');
-      // A SCENE'S CARD: every row's asks, a question two rows share asked once; a question about the whole figure asked at once after the play, a move's after the
-      // scene again; each row marked by its own
+      // A SCENE'S CARD: every row's asks, a question two rows share asked once; SHOVE at its moment; at the scene's end what is left, one after another, no reload;
+      // each row marked by its own
       navA.length = 0; BA = TA.mount(2, { deck: dA });
       var asksC = BA.asking.asks.map(function (q) { return q.ids.map(function (i) { return i.slice(10, 11); }).join('+') + ':' + q.q; }).join(' | ');
       var shapeC = BA.asking.ids.length === 2 && BA.asking.asks.length === 3 && BA.asking.asks[1].ids.length === 2 && !BA.up;
-      TA.played('scene'); keyA('KeyY', 'y'); var atOnce = !navA.length && BA.ask.i === 1 && /Is it the same man\?/.test(document.getElementById('swann-card').textContent);
-      keyA('KeyN', 'n'); noteA('too stiff'); var againC = navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 2;
-      navA.length = 0; BA = TA.mount(2, { deck: dA }); keyA('KeyH', 'h'); keyA('KeyY', 'y');
+      TA.moment('shove'); keyA('KeyY', 'y'); var momC = !BA.up && !TA.holding;
+      TA.played('scene'); var atEnd = BA.up && /Is it the same man\?/.test(document.getElementById('swann-card').textContent);
+      keyA('KeyN', 'n'); noteA('too stiff'); var nextC = !navA.length && /Does C read\?/.test(document.getElementById('swann-card').textContent); keyA('KeyY', 'y');
       var fD = FBA()['eyes-cast-d-1204'] || {}, fC = FBA()['eyes-cast-c-1204'] || {};
-      okA(shapeC && atOnce && againC && fD.v === 'broken' && fD.note === 'Is it the same man? No: too stiff' && fC.v === 'broken' && fC.note === 'Is it the same man? No: too stiff' && fC.asks.length === 2 && navA.length === 1,
-        'the scene\'s card: both rows, the shared question once (' + asksC + '); the figure\'s question at once after the play (' + atOnce + '), the next move\'s after the scene again (' + againC + '); each marked by its own: d "' + fD.note + '", c ' + fC.v);
+      okA(shapeC && momC && atEnd && nextC && fD.v === 'broken' && fD.note === 'Is it the same man? No: too stiff' && fC.v === 'broken' && fC.note === 'Is it the same man? No: too stiff' && fC.asks.length === 2 && navA.length === 1,
+        'the scene\'s card: both rows, the shared question once (' + asksC + '); SHOVE at its moment (' + momC + '); the rest at the end, one after another, no reload (' + atEnd + ', ' + nextC + '); each marked by its own: d "' + fD.note + '", c ' + fC.v);
       // P: every row of the card passed
       var FB2 = FBA(); delete FB2['eyes-cast-c-1204']; delete FB2['eyes-cast-d-1204']; localStorage.setItem('dsl-situations-feedback:v1', JSON.stringify(FB2));
       navA.length = 0; BA = TA.mount(2, { deck: dA }); keyA('KeyH', 'h'); keyA('KeyP', 'p');
       okA((FBA()['eyes-cast-c-1204'] || {}).note === 'passed' && (FBA()['eyes-cast-d-1204'] || {}).note === 'passed' && !AKA() && navA.length === 1, 'P passes every row of the card and goes on');
-      // R: the scene again, the question where it was
-      localStorage.removeItem('dsl-situations-feedback:v1'); navA.length = 0; BA = TA.mount(0, { deck: dA }); TA.played('scene'); keyA('KeyR', 'r');
-      okA(navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 0 && !FBA()['eyes-scene-a-1204'], 'R: the scene again, nothing answered');
+      // R with no replayer on the page: the whole scene again from the top, nothing answered lost
+      localStorage.removeItem('dsl-situations-feedback:v1'); navA.length = 0; BA = TA.mount(0, { deck: dA }); TA.moment('attack'); keyA('KeyR', 'r');
+      okA(navA.length === 1 && navA[0] === window.location.href && AKA() && AKA().i === 0 && !FBA()['eyes-scene-a-1204'], 'R with no replayer: the scene again from the top, nothing answered');
       // an old card with no asks: as before, 1 works
       localStorage.removeItem('dsl-swann-asking:v1'); navA.length = 0; BA = TA.mount(3, { deck: dA });
       okA(!BA.asking && BA.up && cardC() === '' && (keyA('Digit1', '1'), (FBA()['eyes-old-e-1101'] || {}).v === 'works'), 'a row with no asks: her card as before (1 works)');

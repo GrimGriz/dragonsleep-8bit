@@ -405,15 +405,34 @@
     return plan.length ? { plan: plan, k: -1, until: 0, laps: 0 } : null;
   }
   OG.reelPlan = reelPlan; // (the bench: dev/bench16.js mode=asking1204)
+  // (THE MOMENT, later that day -- his "the pushback pop-up, show continues, shove pop-up - and all of that as one card", "replay taking back 10 seconds or whatever
+  // parts of the scene show that move": a move's questions come up once its last view has played (T.moment), the reel waits on them (T.holding); R plays that
+  // move's views again and asks again (T.replayer); what is left comes at the lap's end, T.played)
+  function reelShow(B, k) {
+    var o = B.one, r = o.reel, R = B.rowGallery, nx = r.plan[k], it = R.list[nx.i], sh = it && it.u && it.u.sheet, dur = (sh && D.spr.duration && D.spr.duration(sh, nx.row)) || 40;
+    r.k = k; r.seq++; R.i = nx.i; R.face = nx.face; restart(B); r.until = B.t + Math.max(80, dur + 36);
+  }
   function reelTick(B) {
-    var o = B.one, R = B.rowGallery; if (o.reel === false) return;
-    if (!o.reel) { if (!OG.card() || !R || !R.list || !R.list.length) return; o.reel = reelPlan(B) || false; if (!o.reel) return; }
+    var o = B.one, R = B.rowGallery, T = OG.card(); if (o.reel === false) return;
+    if (!o.reel) {
+      if (!T || !R || !R.list || !R.list.length) return; o.reel = reelPlan(B) || false; if (!o.reel) return;
+      o.reel.seq = 0;
+      T.replayer = function (cue) { // (R on a move's question: its five views again, then the question)
+        var rr = B.one.reel; if (!rr || D.battle !== B) return false;
+        var at = -1; rr.plan.forEach(function (s, k) { if (at < 0 && s.row === cue) at = k; }); if (at < 0) return false;
+        reelShow(B, at); return true;
+      };
+    }
+    if (T && T.holding) return; // (a question up at a move's moment: the reel waits on it)
     var r = o.reel, cur = r.plan[r.k];
-    if (cur && (R.i !== cur.i || R.face !== cur.face)) { o.reel = false; return; } // (he stepped or turned it himself)
+    if (cur && (R.i !== cur.i || R.face !== cur.face)) { o.reel = false; if (T) T.replayer = null; return; } // (he stepped or turned it himself)
     if (cur && B.t < r.until) return;
-    if (++r.k >= r.plan.length) { r.k = 0; if (++r.laps === 1) { var T = OG.card(); if (T && T.played) T.played('scene'); } }
-    var nx = r.plan[r.k], it = R.list[nx.i], sh = it && it.u && it.u.sheet, dur = (sh && D.spr.duration && D.spr.duration(sh, nx.row)) || 40;
-    R.i = nx.i; R.face = nx.face; restart(B); r.until = B.t + Math.max(80, dur + 36);
+    if (cur && r.asked !== r.seq) { // (a move's last view done: its moment)
+      r.asked = r.seq; var nx0 = r.plan[r.k + 1];
+      if ((!nx0 || nx0.row !== cur.row) && T && T.moment && T.moment(cur.row)) return;
+    }
+    var k = r.k + 1; if (k >= r.plan.length) { k = 0; if (++r.laps === 1 && T && T.played) T.played('scene'); }
+    reelShow(B, k);
   }
   OG.wrap = function (B, id, q) {
     var o = B.one = { shelf: id, req: OG.SHELVES.filter(function (s) { return s.id === id; })[0].req, q: q, wrapAt: COL - 12, list: false, paused: false,

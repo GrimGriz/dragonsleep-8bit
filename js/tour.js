@@ -143,8 +143,8 @@
   // go."; then "With the pike and skeleton example, the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) - with a notes box that pops up on
   // "No". Then scene replays for the next question. All questions answered finishes the card and flips the next one."; then "That's the build."):
   // a row's `asks` -- yes/no questions, Yes always right -- one at a time in a box over the game once the scene has played (T.played: a fight's end, js/battle.js
-  // Battle.prototype.finish -- a show or a watched fight is a `scene`) or on H. Y yes, N no (a line for his words, Enter goes on), R the scene again. A scene that plays
-  // itself plays again for each next question (the page reloaded, the asking held in AKEY); a door his hands work asks the next at once. The last answer marks every
+  // Battle.prototype.finish -- a show or a watched fight is a `scene`) or on H. Y yes, N no (a line for his words, Enter goes on), R the scene again. (The first cut
+  // played the scene again for each next question; since his "game-engine pop-ups" later that day the scene plays once -- THE MOMENT below.) The last answer marks every
   // row of the card: works if all yes, broken if any no -- the noes in its note, his words after each question -- and the answers kept on the row's store as `asks`.
   // A row's `scene`: rows that play in one scene together (DS.EYES_SCENES[scene] in js/eyes.js: its url, the door), one card, each row's asks and its own verdict.
   var AKEY = T.AKEY = 'dsl-swann-asking:v1';
@@ -168,26 +168,43 @@
   // a door that plays by itself (a show, a watched fight, the one gallery's demonstrations): the card arrives down and the scene plays first. Any other arrives up: what
   // to do, and the first question, before he goes to do it. A door that signals a `scene` is taken to play itself from then on
   T.playsItself = function (u) { u = String(u || ''); return /[?&]watch\b/.test(u) || /^deep16\/\?(show|skyshow|parade|mpshow|gallery|rows|fxgallery|mpgallery|portraits)\b/.test(u); }; // (portraits: the faces step by themselves on a card, deep16/js/counter.js C.autoFaces)
-  // the scene has played: the card up, once a page (a demonstration that loops calls it again; he laid it down to look again) -- what: 'scene' (it played itself), 'done'
+  // THE MOMENT (2026-12-04, later; Griz, watching the first cut: "so, I was thinking game-engine pop-ups, for example when it's shown me all the pushbacks, the pushback
+  // pop-up, show continues, shove pop-up - and all of that as one card"; then "right, with replay taking back 10 seconds or whatever parts of the scene show that move"):
+  // ONE PLAY OF THE SCENE. The engine says when it has shown every play of a move the card asks about (T.moment: deep16/js/asking.js in a show, deep16/js/onegallery.js
+  // THE REEL); the fight is held (T.holding) and that move's questions come up there; answered, the scene goes on. R puts back the parts of the scene that showed
+  // that move (T.replayer, the page's own) and asks again where it stood. What no moment asked -- a question about the whole figure, a move the floor never showed --
+  // comes when the scene has played (T.played), one after another. A door his hands work: H brings the questions up, one after another. No scene played twice.
+  T.holding = false;
+  T.replayer = null; // (set by the page whose scene can put a move back: function (cue) -> true if it will, and it calls T.moment(cue) again when done)
+  function unanswered(B) { var A = B.asking, s = B.ask, out = []; if (A && s) A.asks.forEach(function (q, i) { if (!s.ans[i]) out.push(i); }); return out; }
+  T.cues = function () { var B = T.bar, out = []; if (!B || !B.asking || B.leaving) return out; unanswered(B).forEach(function (i) { var c = B.asking.asks[i].cue; c = c && String(c).toLowerCase(); if (c && out.indexOf(c) < 0) out.push(c); }); return out; };
+  T.moment = function (cue) {
+    var B = T.bar; if (!B || !B.asking || B.leaving || !B.ask) return false;
+    cue = String(cue || '').toLowerCase();
+    var mine = unanswered(B).filter(function (i) { return String(B.asking.asks[i].cue || '').toLowerCase() === cue; });
+    if (!mine.length) return false;
+    B.momentQ = mine; B.ask.i = mine[0]; B.replaying = null; T.holding = true; T.askPut(B.ask);
+    raise(B); return true;
+  };
+  // the scene has played: what is left asked now, one after another (once a page -- a demonstration that loops calls it again) -- what: 'scene' (it played itself), 'done'
   T.played = function (what) {
     var B = T.bar; if (!B || B.leaving || !B.d || !B.row() || !B.row().r) return false;
     if (what === 'scene' && B.ask && !B.ask.self) { B.ask.self = true; T.askPut(B.ask); }
-    if (B.playedOnce) return false; B.playedOnce = true;
+    if (B.playedOnce) return false; B.playedOnce = true; B.atEnd = true;
+    if (B.asking) { var left = unanswered(B); if (!left.length) return false; B.momentQ = null; B.ask.i = left[0]; }
     if (!B.up) raise(B); return true;
   };
   function askAnswer(B, a, note) {
-    var s = B.ask, A = B.asking; if (!A || !s || s.i >= A.asks.length) return;
-    s.ans[s.i] = { a: a, note: a === 'no' ? String(note || '').trim() : '' }; s.i++; s.draft = ''; B.noting = null;
-    if (s.i >= A.asks.length) { askFinish(B); return; }
-    T.askPut(s);
-    // the scene again for the next question (his spec) -- but a question about the whole figure (a moves row's question with no move to watch: "Is this the Dominion's
-    // dragger?") is asked at once after the play he just saw, so a scene that answers three cards plays once a move, not once a question
-    var nq = A.asks[s.i];
-    if (s.self && !(nq && nq.kind === 'moves' && !nq.cue)) {
-      B.el.querySelector('.t').innerHTML = '<b>' + (a === 'yes' ? 'yes' : 'no') + '</b> &middot; the scene again, for question ' + (s.i + 1) + ' of ' + A.asks.length;
-      B.card.className = 'down'; B.leaving = true; go(window.location.href); return;
+    var s = B.ask, A = B.asking; if (!A || !s || s.i < 0 || s.i >= A.asks.length || s.ans[s.i]) return;
+    s.ans[s.i] = { a: a, note: a === 'no' ? String(note || '').trim() : '' }; s.draft = ''; B.noting = null;
+    var left = unanswered(B);
+    if (!left.length) { T.holding = false; askFinish(B); return; }
+    if (B.momentQ) { // (a moment's questions: the next of them, else the scene goes on)
+      B.momentQ = B.momentQ.filter(function (i) { return !s.ans[i]; });
+      if (B.momentQ.length) { s.i = B.momentQ[0]; T.askPut(s); draw(B); return; }
+      B.momentQ = null; T.holding = false; s.i = left[0]; T.askPut(s); lower(B); return;
     }
-    draw(B); // (a door his hands work: the next question at once)
+    s.i = left[0]; T.askPut(s); draw(B); // (the scene played, or a door his hands work: the next at once)
   }
   function askFinish(B) {
     var s = B.ask, A = B.asking, FB = T.fb();
@@ -202,8 +219,19 @@
     T.fbPut(FB); T.askPut(null);
     answered(B, 'asked');
   }
-  function askPass(B) { B.asking.ids.forEach(function (id) { T.pass(id); }); T.askPut(null); answered(B, 'pass'); }
-  function askReplay(B) { if (B.ask) T.askPut(B.ask); B.card.className = 'down'; B.leaving = true; B.el.querySelector('.t').innerHTML = '<b>the scene again</b>'; go(window.location.href); }
+  function askPass(B) { T.holding = false; B.asking.ids.forEach(function (id) { T.pass(id); }); T.askPut(null); answered(B, 'pass'); }
+  // R: the parts of the scene that showed this move put back (the page's replayer), then the question again where it stood; with no replayer for it -- no move to
+  // watch, or a scene that cannot put one back -- the whole scene again from the top, the answers kept
+  function askReplay(B) {
+    var s = B.ask, q = B.asking && s && B.asking.asks[s.i], cue = q && q.cue && String(q.cue).toLowerCase();
+    if (cue && typeof T.replayer === 'function') {
+      T.holding = false; B.momentQ = null; B.replaying = cue; T.askPut(s);
+      var ok = false; try { ok = !!T.replayer(cue); } catch (e) { ok = false; }
+      if (ok) { lower(B); return; }
+      B.replaying = null;
+    }
+    if (s) T.askPut(s); B.card.className = 'down'; B.leaving = true; B.el.querySelector('.t').innerHTML = '<b>the scene again</b>'; go(window.location.href);
+  }
   // ------------------------------------------------------------------ the doors
   T.cardHref = function (row, k) { var u = T.door(row); return T.root + u + (u.indexOf('?') >= 0 ? '&' : '?') + 'tour=' + (k + 1); };
   T.tableHref = function () { return T.root + 'deep16/?cards'; };
@@ -289,7 +317,9 @@
     // THE ASKING: a card whose row (or scene) has asks -- arriving down on a door that plays itself, the question held across the scene's replays
     var id0 = d && d.ids[k]; B.asking = id0 && E[id0] ? T.asking(id0, E) : null;
     if (B.asking) {
-      B.ask = T.askState(id0); if (!B.ask || B.ask.i >= B.asking.asks.length) B.ask = { id: id0, i: 0, ans: [], self: false, draft: '' };
+      B.ask = T.askState(id0); if (!B.ask) B.ask = { id: id0, i: 0, ans: [], self: false, draft: '' };
+      var left0 = unanswered(B); if (!left0.length) { B.ask = { id: id0, i: 0, ans: [], self: false, draft: '' }; left0 = unanswered(B); }
+      B.ask.i = left0[0]; T.holding = false; T.replayer = null; // (the first question not yet answered; a page's own replayer is set by the page)
       var R0 = E[id0], glides = R0.kind === 'places' && Array.isArray(R0.steps) && R0.steps.length > 0; // (a place's walk the camera glides: deep16/js/eyeswalk.js THE GLIDE)
       B.up = !(B.ask.self || glides || T.playsItself(B.asking.url));
     }
@@ -315,7 +345,7 @@
     return B;
   };
   T.unmount = function () {
-    var B = T.bar; if (!B) return; T.bar = null;
+    var B = T.bar; if (!B) return; T.bar = null; T.holding = false; T.replayer = null;
     window.removeEventListener('keydown', B.keyH, true); window.removeEventListener('keyup', B.keyU, true); window.removeEventListener('mousedown', B.click, true);
     keepTyped(B); window.removeEventListener('pagehide', B.leave); window.removeEventListener('beforeunload', B.leave);
     [B.el, B.card, document.getElementById('swann-css')].forEach(function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); });
@@ -355,7 +385,11 @@
   // THE ASKING's bar and box: down, the bar says what to watch for; up, the question, Yes / No / Replay, the answers so far, the walk where the row has one
   function drawAsk(B, deck, here, r, p, n) {
     var A = B.asking, s = B.ask, m = A.asks.length, i = Math.min(s.i, m - 1), q = A.asks[i], E = DS.EYES || {};
-    var title = '<b>CARD ' + (B.k + 1) + '/' + n + '</b> <span class="pl">' + esc(p.name) + '</span> &middot; ' + (B.up ? esc(A.obj || T.head(r)) : 'watch for: ' + esc(q.q) + (m > 1 ? ' <span class="pl">(' + (i + 1) + ' of ' + m + ')</span>' : '') + ' &middot; <span class="pl">H when you have seen it</span>');
+    // (down: how far, and how the questions come -- at each move's moment where the scene shows moves, else when he brings them up; a replay named)
+    var done = s.ans.filter(function (x) { return !!x; }).length, cued = A.asks.some(function (x) { return !!x.cue; });
+    var title = '<b>CARD ' + (B.k + 1) + '/' + n + '</b> <span class="pl">' + esc(p.name) + '</span> &middot; ' + (B.up ? esc(A.obj || T.head(r)) :
+      B.replaying ? '<b>REPLAY</b>: ' + esc(String(B.replaying).toUpperCase()) + ' &middot; <span class="pl">its question comes back after it</span>' :
+      (m > 1 ? done + ' of ' + m + ' answered &middot; ' : '') + (cued && T.playsItself(A.url) ? 'each question comes up as the scene shows its move' : 'next: ' + esc(q.q)) + ' &middot; <span class="pl">H to answer now</span>');
     var keys = '<button data-k="yes" title="Y: yes, it\'s right">Y yes</button><button data-k="no" title="N: no -- a line for what\'s off">N no</button><button data-k="replay" title="R: the scene again">R replay</button>' +
       '<button data-k="pass" title="don\'t need to see it">P pass</button><button data-k="card" title="H: the question up or down">' + (B.up ? '▴' : '▾ H') + '</button><button data-k="table" title="her table">table</button>';
     B.el.innerHTML = '<canvas width="100" height="72" title="Sylvia Swann"></canvas><span class="deck">' + deck + '</span><span class="t">' + title + '</span>' + keys;
