@@ -685,7 +685,7 @@
     var now = Date.now(), st = D.askTwice.st || (D.askTwice.st = {});
     if (st.q === q && st.host === host && now - st.at < 8000) { D.askTwice.st = {}; return true; }
     D.askTwice.st = { q: q, host: host, at: now };
-    if (host && host.say) host.say('PRESS IT AGAIN TO CONFIRM  --  ' + String(q).split(/[?.]/)[0] + '?', 480);
+    if (host && host.say) host.say('PRESS IT AGAIN TO CONFIRM  --  ' + String(q).split(/\?|\.(?=\s|$)/)[0] + '?', 480); // (a sentence's end, since 12-04: a file's ".json" is not one -- REMOVE's "Delete pocket-module-x.json from the folder?")
     if (D.sfx) D.sfx('error');
     return false;
   };
@@ -1174,14 +1174,14 @@
   // REMOVE ON THE MODULES (12-04, Griz: "i need to add a 'remove' from 'load module' - i can load from a file but not clear the roster, special color and remove block on the
   // modules that 'come with the game' i.e. fare home and wagon road."): one he added -- kept from a file (st.modules) or his table's own (st.camp.modules, as YOUR MODULES'
   // LET GO takes it: js/pocketdm.js PD.dropModule) -- comes out of its list after a question; the game's own (data/modules.js: THE WAGON ROAD, THE FARE HOME, THE FEAST) never
-  // do, by any path, and are drawn in a colour of their own (PK.GAME_TINT, the {c} of the screen's words); one read from the modules folder is the folder's file and stays
-  // (take the file out of the folder). The one LOADED at THE CAMP goes unloaded with it, to no module: a module under way plays on, its fights copied into the run at its
-  // start (startModule's plan), so nothing in a campaign under way reads the list
+  // do, by any path, and are drawn in a colour of their own (PK.GAME_TINT, the {c} of the screen's words); one read from the modules folder is its file there, and REMOVE
+  // deletes that file after the question where the browser lets it (Pocket.deleteFromFolder; his "1 - it should after confirmation if it can", the same day). The one LOADED
+  // at THE CAMP goes unloaded with it, to no module: a module under way plays on, its fights copied into the run at its start (startModule's plan), so nothing in a campaign
+  // under way reads the list
   PK.GAME_TINT = { fill: 'rgba(8,40,44,.94)', on: 'rgba(24,88,86,.96)', edge: '#2a7a70', text: '#7cf8e8' };
-  PK.whyKeep = function (m, fold) {
+  PK.whyKeep = function (m) {
     if (!m) return 'no module picked';
     if (m.builtin) return m.name + ' comes with the game: it cannot be removed';
-    if (m.inFolder) return m.name + ' is a file in the folder' + (fold && fold.name ? ' ' + fold.name : '') + ': take the file out of the folder to remove it';
     return null;
   };
   // (one kept before `kid` -- the first files of 10-17 -- is keyed by its place in the list: each is given a kid of its own before the list closes up, so no key shifts
@@ -1214,6 +1214,9 @@
   };
   PK.removeAsk = function (st, m) {
     var loaded = st.moduleKey === m.key, going = !!(st.run && st.run.module && st.run.module.key === m.key);
+    // (the folder's own file, deleted there: Pocket.deleteFromFolder -- "from the folder", not its name, so the question fits the screen's line with a long file name)
+    if (m.inFolder) return 'Delete ' + m.file + ' from the folder' + (loaded ? ', and unload it from THE CAMP' : '') + '? It cannot be had back from the game.' +
+      (PK.addedOf(st).some(function (x) { return x.name === m.name; }) ? ' The copy kept in this browser stays.' : '');
     return 'Remove ' + m.name + (m.mine ? ' from your campaign' : ' from this list') + (loaded ? ', and unload it from THE CAMP' : '') + '? ' +
       (m.mine ? 'It leaves YOUR MODULES too, and cannot be had back (but a file of it can).' : 'The file it came from still has it: FROM A FILE brings it back.') + (going ? ' The fights under way play on.' : '');
   };
@@ -1263,6 +1266,12 @@
     return step().then(function (ms) { return ms.sort(function (a, b) { return (b.saved || 0) - (a.saved || 0) || (a.file < b.file ? -1 : 1); }); }); // (the last written first: a module's file is its name alone since 11-05, no date in it -- js/pocketdm.js PD.moduleFileName)
   };
   PK.folderWrite = function (h, name, text) { return h.getFileHandle(name, { create: true }).then(function (fh) { return fh.createWritable(); }).then(function (w) { return Promise.resolve(w.write(text)).then(function () { return w.close(); }); }); };
+  // a module's file out of the folder (12-04, REMOVE on one the folder holds): write leave asked for first when the folder was let only read -- the browser's own prompt,
+  // inside his press (a click or a key is the gesture it wants, as SAVE TO THE FOLDER's); rejected, with nothing touched, where there is no folder access or no folder kept
+  PK.folderDelete = function (h, name) {
+    if (!PK.canFolder() || !h || typeof h.removeEntry !== 'function') return Promise.reject(new Error('no folder here'));
+    return PK.folderAllowed(h, true, true).then(function (ok) { if (!ok) throw new Error('write leave refused'); return h.removeEntry(name); });
+  };
   // THE MODULES' view of the folder: none, waiting for an allow, read (its modules), or none to be had here
   Pocket.prototype.folderRead = function (ask) {
     var self = this, h = PK.folder;
@@ -1283,14 +1292,29 @@
   // REMOVE and CLEAR ADDED on THE MODULES (12-04: PK.removeModule): each asks first, as CLEAR RECORD does -- the first press says what it will do on the screen's line, the
   // same pressed again within eight seconds does it (D.askTwice; a bench's `ask` answers for itself)
   Pocket.prototype.removeModule = function (m) {
-    var why = PK.whyKeep(m, this.fold); if (why) { D.sfx('error'); this.say(why, 300); return null; }
+    var why = PK.whyKeep(m); if (why) { D.sfx('error'); this.say(why, 300); return null; }
     var ask = this.ask || D.askTwice.bind(null, this);
     if (!ask(PK.removeAsk(this.st, m))) return null;
+    if (m.inFolder) return this.deleteFromFolder(m); // (a promise: the browser answers the folder in its own time)
     var r = PK.removeModule(this.st, m.key); if (!r) { D.sfx('error'); this.say(m.name + ' is not in the list now', 240); return null; }
     if (this.modSel === m.key) this.modSel = null;
     this.ksel = 0; this.cache = {}; this.keep(); D.sfx('confirm'); // (the cursor to the list's head: the list closed up under it, and a third press of E would take whatever stands where REMOVE stood)
     this.say(r.name + (r.from === 'table' ? ' removed from your campaign' : ' removed from the list') + (r.unloaded ? ': THE CAMP has no module loaded now' : ''), 300);
     return r;
+  };
+  // REMOVE on one the modules folder holds (12-04, Griz: "1 - it should after confirmation if it can"): after the question, its file deleted from the folder this browser
+  // keeps (PK.folderDelete), then gone from the list, and unloaded if it was the loaded one; a copy LOAD THIS MODULE kept in this browser is a module of its own and stays
+  // (its own REMOVE). A browser that can't -- no folder access, no folder this session, write leave refused, the delete thrown -- deletes nothing and says so
+  Pocket.prototype.deleteFromFolder = function (m) {
+    var self = this, st = this.st, h = PK.folder;
+    return PK.folderDelete(h, m.file).then(function () {
+      var fd = self.fold; if (fd && fd.mods) fd.mods = fd.mods.filter(function (x) { return x.key !== m.key; });
+      var unloaded = st.moduleKey === m.key, copy = PK.addedOf(st).some(function (x) { return x.name === m.name; }); if (unloaded) st.moduleKey = null;
+      if (self.modSel === m.key) self.modSel = null;
+      self.ksel = 0; self.cache = {}; self.keep(); D.sfx('confirm');
+      self.say('deleted ' + m.file + ' from ' + (h && h.name || 'the folder') + (unloaded ? ': THE CAMP has no module loaded now' : '') + (copy ? '; the copy kept in this browser stays' : ''), 360);
+      return { name: m.name, from: 'folder', file: m.file, unloaded: unloaded };
+    }, function () { D.sfx('error'); self.msg = { text: 'the browser won\'t let the game delete it: take the file out of the folder', t: 420, bad: true }; return null; });
   };
   Pocket.prototype.clearModules = function () {
     var st = this.st, n = PK.addedOf(st).length; if (!n) { D.sfx('error'); this.say('none added from a file: the game\'s own stay, always', 300); return null; }
@@ -3033,8 +3057,8 @@
         D.text(ctx, fitText(PK.foesText(s.foes) + ', ' + ((D.MAPS[s.map] || {}).name || s.map) + (i < m.slots.length - 1 ? '  ·  then ' + PK.restText(s.rest) : ''), pw - 20), px + 14, yy, P('stone', 5)); yy += 10;
       });
       this.pager(ctx, px + pw - 112, foot - 13, nS, per2, from2, 'scroll2', true, true);
-      // REMOVE (12-04): on the one picked, its question first (Pocket.removeModule); greyed on the game's own and the folder's, the reason said when it is pressed
-      var whyK = PK.whyKeep(m, fold);
+      // REMOVE (12-04): on the one picked, its question first (Pocket.removeModule); greyed on the game's own, the reason said when it is pressed; on the folder's it deletes the file
+      var whyK = PK.whyKeep(m);
       this.btn(ctx, 'REMOVE', px + pw - 58, py + 3, 52, 12, function () { self.removeModule(m); }, { small: true, dis: !!whyK, why: whyK });
     } else D.text(ctx, 'no modules yet: FROM A FILE loads one', px + pw / 2, py + 80, P('stone', 5), 'center');
     // CLEAR ADDED (12-04, his "not clear the roster"): every one added from a file at once, after a question; the game's own, the table's own and the folder's stay

@@ -601,11 +601,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // remove block on the modules that 'come with the game' i.e. fare home and wagon road."): THE CAMP's LOAD MODULE screen (js/pocket.js drawModules, PK.removeModule). The game's
   // own (data/modules.js) drawn in a colour of their own and their REMOVE refused by every path; a module added from a file, or the table's own, REMOVED after the question and
   // only after it -- out of the stored list and off the screen; the loaded one unloaded with it, a run under way playing on; CLEAR ADDED; the arrows reach REMOVE and E fires it;
-  // nothing drawn over REMOVE or CLEAR ADDED. On a stand-in store
+  // nothing drawn over REMOVE or CLEAR ADDED; a module read from the modules folder deleted from the folder after the question where the browser lets it (his "1 - it should
+  // after confirmation if it can"), on a stand-in folder handle -- section 10. On a stand-in store
   if (get('mode', '') === 'modules1204') {
     var repMD = { checks: [], errors: [] }, okMD = function (what, v) { repMD.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
     var memMD = {}, stGMD = D.store.get, stSMD = D.store.set, text0MD = D.text, rj0MD = D.pocket && D.pocket.readJSON;
     D.store.get = function (k) { return memMD[k] ? JSON.parse(memMD[k]) : null; }; D.store.set = function (k, v) { memMD[k] = JSON.stringify(v); return true; };
+    var folderMD = null, folder0MD = null, spd0MD = window.showDirectoryPicker; // (section 10, the folder's file deleted: run after the rest, by promises)
     try {
       var PKd = D.pocket, PDd = D.pocketdm, Id = D.input, fnMD = function (f) { return typeof f === 'function'; };
       var cvMD = document.createElement('canvas'); cvMD.width = D.W; cvMD.height = D.H; var cxMD = cvMD.getContext('2d', { willReadFrequently: true });
@@ -694,10 +696,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var tRow = !!rowMD(Pm, 'TABLE ROAD'), a6 = asksMD.length, rm6 = btnMD(Pm, /^REMOVE$/); if (rm6) Pm.fire(rm6); drawMD(Pm);
       okMD('6 the table\'s own (YOUR MODULES\'): REMOVE lit, asked ("' + (asksMD[a6] || '') + '"); gone from the campaign, BUILD\'s edit let go, off the screen',
         tRow && !!rm6 && !rm6.dis && /^Remove TABLE ROAD from your campaign\?/.test(asksMD[a6] || '') && !cpMD.modules.some(function (m) { return m.id === mT.id; }) && cpMD.edit == null && !rowMD(Pm, 'TABLE ROAD'));
-      // 7. the folder's: a file there, refused with the reason
-      var dirM = PKd.moduleOf(fileMD('IN THE FOLDER')); dirM.file = 'pocket-module-in-the-folder.json'; dirM.key = 'dir:' + dirM.file; dirM.inFolder = true;
-      Pm.fold = { state: 'ok', name: 'BENCH FOLDER', mods: [dirM] }; Pm.modSel = dirM.key; drawMD(Pm); var rm7 = btnMD(Pm, /^REMOVE$/), a7 = asksMD.length; if (rm7) Pm.fire(rm7);
-      okMD('7 one read from the modules folder: REMOVE greyed, the reason said ("' + (rm7 && rm7.why) + '"), nothing asked, still listed', !!rm7 && rm7.dis && /take the file out of the folder/.test(rm7.why || '') && asksMD.length === a7 && !!rowMD(Pm, 'IN THE FOLDER'));
+      // 7. the folder's: REMOVE lit, its question names the file it will delete (answered no here: section 10 deletes, on a stand-in folder)
+      var dirOf = function (name, file) { var x = PKd.moduleOf(fileMD(name)); x.file = file; x.key = 'dir:' + file; x.inFolder = true; return x; };
+      var dirM = dirOf('IN THE FOLDER', 'pocket-module-in-the-folder.json');
+      Pm.fold = { state: 'ok', name: 'BENCH FOLDER', mods: [dirM] }; Pm.modSel = dirM.key; drawMD(Pm); var rm7 = btnMD(Pm, /^REMOVE$/), a7 = asksMD.length; answerMD = false; if (rm7) Pm.fire(rm7);
+      okMD('7 one read from the modules folder: REMOVE lit, the question names its file ("' + (asksMD[a7] || '') + '"); answered no, still listed', !!rm7 && !rm7.dis && /^Delete pocket-module-in-the-folder\.json from the folder\? It cannot be had back from the game\.$/.test(asksMD[a7] || '') && !!rowMD(Pm, 'IN THE FOLDER'));
       // 8. CLEAR ADDED: every one added from a file, after the question; the game's own, the table's own and the folder's stay
       var mT2 = PDd.newModule(Pm.st, 'TABLE KEEP'), sT2 = PDd.addSlot(Pm, mT2, mapT, 8); if (sT2) { sT2.foes = ['goblin', 'goblin']; sT2.cr8 = PKd.sum8(sT2.foes); }
       ['ADDED A', 'ADDED B', 'ADDED C'].forEach(function (n) { fromFileMD(n); }); Pm.st.moduleKey = keyOf(Pm, 'ADDED B');
@@ -721,10 +724,80 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         });
       });
       okMD('9 nothing drawn over REMOVE or CLEAR ADDED, the folder none, asking, read (12 there, a long name) and unsupported, a long name picked and one of the game\'s own' + (lapsMD.length ? ': ' + lapsMD.slice(0, 4).join(' | ') : ''), !lapsMD.length);
+      // 10. DELETE FROM THE FOLDER (12-04, his "1 - it should after confirmation if it can"), on a stand-in folder handle (its permission and removeEntry logged): let only
+      // read, write leave is asked for inside the second press and the file deleted -- the second press only; let write already, no prompt; refused four ways (leave
+      // denied, the delete thrown, no folder this session, no folder access): the file still there, the module listed, the line says why; answered no, the folder never
+      // touched; the question fits the screen's line with the longest name SAVE TO THE FOLDER writes. The folder answers by promises: the report waits for them
+      folder0MD = PKd.folder; spd0MD = window.showDirectoryPicker;
+      var spdOn = function () { window.showDirectoryPicker = function () { return Promise.reject(new Error('the bench picks no folder')); }; };
+      var mkDir = function (o) {
+        var h = { kind: 'directory', name: 'BENCH FOLDER', files: {}, log: [] };
+        h.queryPermission = function (p) { h.log.push('query ' + p.mode); return Promise.resolve(p.mode === 'read' ? 'granted' : o.write); };
+        h.requestPermission = function (p) { h.log.push('request ' + p.mode); return Promise.resolve(o.grant || 'denied'); };
+        h.removeEntry = function (n) { h.log.push('remove ' + n); if (o.boom) return Promise.reject(new Error('NotAllowedError')); if (!h.files[n]) return Promise.reject(new Error('NotFoundError')); delete h.files[n]; return Promise.resolve(); };
+        return h;
+      };
+      var lastPMD = null; Pm.removeModule = function (m) { lastPMD = D.Pocket.prototype.removeModule.call(this, m); return lastPMD; };
+      var setDir = function (h, m) { if (h) h.files[m.file] = true; PKd.folder = h; Pm.go('modules'); Pm.fold = { state: 'ok', name: h ? h.name : 'BENCH FOLDER', mods: [m] }; Pm.modSel = m.key; Pm.msg = null; drawMD(Pm); };
+      var CANT = /^the browser won't let the game delete it: take the file out of the folder$/;
+      folderMD = function () {
+        spdOn(); Pm.st.dm = false; Pm.st.modules = []; Pm.st.moduleKey = null;
+        // 10a let only read: the first press asks and touches nothing; the second asks write leave, then deletes
+        var hA = mkDir({ write: 'prompt', grant: 'granted' }), mA = dirOf('IN THE FOLDER', 'pocket-module-in-the-folder.json');
+        PKd.keepModule(Pm.st, mA); setDir(hA, mA); Pm.st.moduleKey = mA.key; Pm.ask = null; drawMD(Pm);
+        var rA = btnMD(Pm, /^REMOVE$/); lastPMD = 'none'; if (rA) Pm.fire(rA); var saidA = Pm.msg && Pm.msg.text, logA1 = hA.log.join(', '), p1A = lastPMD;
+        drawMD(Pm); rA = btnMD(Pm, /^REMOVE$/); lastPMD = null; if (rA) Pm.fire(rA);
+        return Promise.resolve(lastPMD).then(function (r) {
+          drawMD(Pm);
+          var dirRows = rowsMD(Pm).filter(function (b) { return b.label === 'IN THE FOLDER'; }).length;
+          okMD('10a REMOVE on a folder\'s module, the folder let only read: the first press asks ("' + saidA + '") and touches nothing (' + (logA1 || 'no call') + '); the second asks write leave, then deletes (' + hA.log.join(', ') + '): gone from the folder and the list, unloaded; the copy kept in this browser stays ("' + (Pm.msg && Pm.msg.text) + '")',
+            !!rA && !rA.dis && /PRESS IT AGAIN TO CONFIRM  --  Delete pocket-module-in-the-folder\.json from the folder, and unload it from THE CAMP\?$/.test(saidA || '') && logA1 === '' && p1A === null &&
+            !!r && hA.log.join() === 'query readwrite,request readwrite,remove pocket-module-in-the-folder.json' && !hA.files['pocket-module-in-the-folder.json'] &&
+            !Pm.fold.mods.some(function (x) { return x.key === mA.key; }) && Pm.st.moduleKey == null && dirRows === 1 && PKd.addedOf(Pm.st).length === 1 &&
+            /^deleted pocket-module-in-the-folder\.json from BENCH FOLDER: THE CAMP has no module loaded now; the copy kept in this browser stays$/.test(Pm.msg && Pm.msg.text || ''));
+          // 10b the folder let write already: no prompt, straight to the delete
+          Pm.st.modules = []; var hB = mkDir({ write: 'granted' }), mB = dirOf('ROAD IN THE FOLDER', 'pocket-module-road-in-the-folder.json'); setDir(hB, mB); Pm.ask = function () { return true; };
+          return Promise.resolve(Pm.removeModule(mB)).then(function (rB) {
+            okMD('10b the folder let write already: no prompt (' + hB.log.join(', ') + '), the file deleted', !!rB && hB.log.join() === 'query readwrite,remove pocket-module-road-in-the-folder.json' && !hB.files[mB.file] && !Pm.fold.mods.length);
+          });
+        }).then(function () {
+          // 10c refused, four ways: nothing deleted, the module listed, the line says why
+          var ways = [
+            ['write leave refused', function () { return mkDir({ write: 'prompt', grant: 'denied' }); }, function (h) { return h.log.join() === 'query readwrite,request readwrite'; }],
+            ['the delete thrown', function () { return mkDir({ write: 'granted', boom: true }); }, function (h) { return h.log.join() === 'query readwrite,remove pocket-module-kept-in-the-folder.json'; }],
+            ['no folder this session', function () { return null; }, function () { return true; }],
+            ['no folder access in this browser', function () { window.showDirectoryPicker = undefined; return mkDir({ write: 'granted' }); }, function (h) { return h.log.length === 0; }]
+          ], out = [];
+          var one = function (i) {
+            if (i >= ways.length) return Promise.resolve();
+            var w = ways[i], h = w[1](), m = dirOf('KEPT IN THE FOLDER', 'pocket-module-kept-in-the-folder.json'); setDir(h, m); Pm.ask = function () { return true; };
+            return Promise.resolve(Pm.removeModule(m)).then(function (r) {
+              drawMD(Pm);
+              out.push({ way: w[0], ok: r === null && (!h || h.files[m.file] === true) && w[2](h) && Pm.fold.mods.length === 1 && !!rowMD(Pm, 'KEPT IN THE FOLDER') && CANT.test(Pm.msg && Pm.msg.text || '') && !!(Pm.msg && Pm.msg.bad), log: h ? h.log.join(', ') || 'no call' : 'no handle' });
+              spdOn(); return one(i + 1);
+            });
+          };
+          return one(0).then(function () {
+            okMD('10c refused -- ' + out.map(function (o) { return o.way + (o.ok ? '' : ' FAILED') + ' (' + o.log + ')'; }).join('; ') + ': nothing deleted, still listed, the line says "' + (Pm.msg && Pm.msg.text) + '"', out.length === 4 && out.every(function (o) { return o.ok; }));
+          });
+        }).then(function () {
+          // 10d answered no: the folder never asked or touched; and the question fits the screen's line with the longest name a save writes
+          var hD = mkDir({ write: 'granted' }), mD = dirOf('NO TOUCH', 'pocket-module-no-touch.json'); setDir(hD, mD); Pm.ask = function () { return false; };
+          var rD = Pm.removeModule(mD);
+          var longF = PDd.moduleFileName({ name: 'THE LONGEST ROAD HOME TO' }), mL = dirOf('THE LONGEST ROAD HOME TO', longF); setDir(mkDir({ write: 'granted' }), mL); Pm.ask = null; Pm.removeModule(mL);
+          var tw = D.textWidth(Pm.msg && Pm.msg.text || '') + 16;
+          okMD('10d answered no: the folder untouched (' + (hD.log.join(', ') || 'no call') + '); the question for ' + longF + ' fits the screen\'s line (' + tw + ' of ' + D.W + ' px)', rD === null && hD.log.length === 0 && hD.files[mD.file] === true && tw <= D.W && /from the folder\?$/.test(Pm.msg && Pm.msg.text || ''));
+        });
+      };
     } catch (eMD) { repMD.errors.push(String(eMD && eMD.stack || eMD).slice(0, 900)); }
-    D.store.get = stGMD; D.store.set = stSMD; D.text = text0MD; if (D.pocket) D.pocket.readJSON = rj0MD;
-    var preMD = document.createElement('pre'); preMD.id = 'out'; preMD.textContent = 'BENCH16 ' + JSON.stringify(repMD);
-    document.body.appendChild(preMD);
+    var endMD = function () {
+      D.store.get = stGMD; D.store.set = stSMD; D.text = text0MD; if (D.pocket) D.pocket.readJSON = rj0MD;
+      if (folderMD) { if (D.pocket) D.pocket.folder = folder0MD; window.showDirectoryPicker = spd0MD; }
+      var preMD = document.createElement('pre'); preMD.id = 'out'; preMD.textContent = 'BENCH16 ' + JSON.stringify(repMD);
+      document.body.appendChild(preMD);
+    };
+    if (folderMD) Promise.resolve().then(folderMD).catch(function (eF) { repMD.errors.push('the folder: ' + String(eF && eF.stack || eF).slice(0, 900)); }).then(endMD);
+    else endMD();
     return;
   }
   // THE POCKET DM'S CAMPAIGN SIDE, THE REWORK (mode=pdmrework1202; the seat pdm-rework-1202; the plan cloud-notes/pocket-dm-campaign-rework-plan-2026-11-27.md and his answers of
