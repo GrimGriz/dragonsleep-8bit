@@ -28,15 +28,25 @@
   OR.kept = function (o, x, y) { return (o.keep || []).some(function (k) { return x >= k[0] && y >= k[1] && x < k[0] + k[2] && y < k[1] + k[3]; }); };
   OR.dressed = function (def, x, y) { var r = def.rows[y]; return !!r && r.charAt(x) === '#' && !OR.kept(def.openRoad, x, y); };
   // the ground tile a square takes, by its glyph
+  // (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt: `along: 'x'`, a road running along the grid's x, its rows' edges the verges, one square wide
+  // its ruts; `along: 'xy'`, a road on the diagonal, the road's plain dirt; `grass`, the glyphs that stand on grass, '.TP' unless it says; `earth`, rows as the map's, an 'e'
+  // where the ground is bare earth, not grass -- its rough grass ('g') kept)
   OR.groundAt = function (def, x, y) {
     var o = def.openRoad, row = def.rows[y] || '', c = row.charAt(x), road = o.road || '', on = function (ch) { return !!ch && (road.indexOf(ch) >= 0 || 'WV'.indexOf(ch) >= 0); };
     if (o.ground === false && c !== '#') return null; // (`ground: false`: the bounds only, the map's own floor kept -- the Glowseep's bog, 12-03 later; grass under the bank)
+    if (road && on(c) && o.along) {
+      var cy = function (dy) { return on((def.rows[y + dy] || '').charAt(x)); }, up = cy(-1), dn = cy(1);
+      var nx = o.along === 'xy' ? 'dirt_road_x' : !up && !dn ? 'ruts_x' : !up ? 'verge_edge_ur' : !dn ? 'verge_edge_ll' : cy(-2) ? 'dirt_road_x' : 'ruts_x';
+      return nx + '_' + v4(x, y, nx);
+    }
     if (road && on(c)) {
       var west = !on(row.charAt(x - 1)), east = !on(row.charAt(x + 1));
       var nm = west && !east ? 'verge_edge_ul' : east && !west ? 'verge_edge_lr' : on(row.charAt(x - 2)) ? 'dirt_road_y' : 'ruts_y';
       return nm + '_' + v4(x, y, nm);
     }
-    if (c === '.' || c === 'T' || c === 'P') return 'grass_' + v4(x, y, 'g');
+    var bare = !!(o.earth && (o.earth[y] || '').charAt(x) === 'e');
+    if (c && c !== '#' && (o.grass || '.TP').indexOf(c) >= 0) return bare ? 'bare_earth_' + v4(x, y, 'e') : 'grass_' + v4(x, y, 'g');
+    if (c === 'r' && bare) return 'bare_earth_' + v4(x, y, 'e');
     if (c === 'g' || c === 'r') return 'rough_grass_' + v4(x, y, 'r');
     if (c === '#' && OR.dressed(def, x, y)) return 'grass_' + v4(x, y, 'g');
     return null;
@@ -49,6 +59,22 @@
       if (op(1, 1)) { e['-x'] = 1; e['-y'] = 1; } if (op(-1, -1)) { e['+x'] = 1; e['+y'] = 1; }
       if (op(-1, 1)) { e['-y'] = 1; e['+x'] = 1; } if (op(1, -1)) { e['+y'] = 1; e['-x'] = 1; }
     }
+    return OR.piecesFor(e, side);
+  };
+  // THE FIELD'S RAILS AS THE ROADSIDE'S FENCE (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt): `openRoad: { fence: 'f' }` -- each rail square ('f',
+  // "the rail": it stands in the way, as ever) the roadside's fence in place of the code's rail, along the line it makes: on the field's far edges FULL, on its near edges LOW
+  // (so it never hides a figure), a corner where two edges meet; off the edges, along its run of rails, FULL where the ground lies toward the camera, LOW where it lies away
+  OR.fencePieces = function (m, x, y, ch) {
+    var at = function (dx, dy) { var s = m.at(x + dx, y + dy); return s ? s.ch : null; }, e = {}, W1 = m.w - 1, H1 = m.h - 1, open = function (dx, dy) { var s = m.at(x + dx, y + dy); return !!(s && s.walk); };
+    if (y === 0) e['-y'] = 1; if (y === H1) e['+y'] = 1; if (x === 0) e['-x'] = 1; if (x === W1) e['+x'] = 1;
+    if (!Object.keys(e).length) {
+      if (at(1, 0) === ch || at(-1, 0) === ch) e[open(0, 1) || !open(0, -1) ? '-y' : '+y'] = 1;
+      if (at(0, 1) === ch || at(0, -1) === ch) e[open(1, 0) || !open(-1, 0) ? '-x' : '+x'] = 1;
+      if (!Object.keys(e).length) e['-y'] = 1; // (a rail alone: a length of fence along x)
+    }
+    return OR.piecesFor(e, 'fence');
+  };
+  OR.piecesFor = function (e, side) {
     var out = [], bank = side === 'bank';
     if (e['-x'] && e['-y']) { out.push(bank ? 'bank_inner_corner_x' : side + '_corner_y'); delete e['-x']; delete e['-y']; }   // (BACK: the line turns at the square's far vertex)
     if (e['+x'] && e['+y']) { out.push(bank ? 'bank_outer_corner_x_low' : side + '_corner_x_low'); delete e['+x']; delete e['+y']; } // (FRONT, low: at its near vertex)
@@ -103,6 +129,12 @@
     if (o) {
       m.props = m.props.filter(function (p) { return !(p.kind === 'rock' && p.sq && OR.dressed(def, p.sq.x, p.sq.y)); });
       if (o.side) m.sq.forEach(function (s) { if (OR.dressed(def, s.x, s.y)) OR.sidePieces(m, s.x, s.y, o.side).forEach(function (nm) { m.props.push(sideProp(s, nm)); }); });
+      if (o.fence) { // (the rails: the code's rail block goes, the fence stands -- until its sheet comes the code's rail is drawn)
+        var rail = {};
+        m.props.forEach(function (p) { if (p.kind === 'block' && p.sq && o.fence.indexOf(p.sq.ch) >= 0) rail[p.sq.x + ',' + p.sq.y] = p; });
+        m.sq.forEach(function (s) { if (o.fence.indexOf(s.ch) < 0) return; OR.fencePieces(m, s.x, s.y, s.ch).forEach(function (nm, i) { var fp = sideProp(s, nm), was = rail[s.x + ',' + s.y], d0 = fp.draw; fp.kind = 'fence'; fp.draw = function (ctx) { if (sheet(SIDE)) d0(ctx); else if (was && i === 0) codePost(ctx, was); else d0(ctx); }; m.props.push(fp); }); });
+        m.props = m.props.filter(function (p) { return !(p.kind === 'block' && p.sq && rail[p.sq.x + ',' + p.sq.y] === p); });
+      }
       if (o.lamp) { m.props.forEach(function (p) { if (p.kind === 'pillar' && p.sq && OR.lampAt(def, p.sq.x, p.sq.y)) { p.lampPost = true; p.draw = lampDraw(p); } }); if (D.SHEETS && D.SHEETS[LAMP] && D.spr && D.spr.load && !D.spr.offline) D.spr.load(D.SHEETS[LAMP].image); }
       m.sorted = null;
     }

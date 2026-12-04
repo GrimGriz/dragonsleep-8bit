@@ -215,7 +215,7 @@
     } };
   }
   function flatProp(sq, sheet, row) {                      // on the ground: drawn before anyone standing on the square or beside it
-    return { kind: 'roadprop', sq: sq, depth: sq.x + sq.y, layer: -1, gz: sq.gz, draw: function (ctx) { sheetAt(ctx, sheet, row, 0, sq.x, sq.y, sq.gz); } };
+    return { kind: 'roadprop', row: row, sq: sq, depth: sq.x + sq.y, layer: -1, gz: sq.gz, draw: function (ctx) { sheetAt(ctx, sheet, row, 0, sq.x, sq.y, sq.gz); } };
   }
   function roadProps(m, def) {
     if (!(def.tents || def.heaps || def.rubble || def.fire || def.bones || def.wagon)) return;
@@ -232,12 +232,12 @@
       var sq = m.at(h[0], h[1]); if (!sq) return;
       stand(sq, 'a heap of fallen stone'); m.props.push(standProp(sq, RUBBLE, 'heap' + String(h[2] || 'a').toUpperCase(), h[0], h[1], sq));
     });
-    if (def.rubble) {
-      var named = def.rubble === true ? null : def.rubble.map(function (q) { return key(q[0], q[1]); });
+    if (def.rubble) { // (`rubble: 'chips'`: Scatter A alone, the chips and cobbles -- a field's own rough ground, no wall broken through: THE WORLD's road fields, js/world.js W.fieldArt, 12-04)
+      var named = Array.isArray(def.rubble) ? def.rubble.map(function (q) { return key(q[0], q[1]); }) : null, chips = def.rubble === 'chips';
       m.sq.forEach(function (s) {
         if (s.ch !== 'r' || (named && named.indexOf(key(s.x, s.y)) < 0)) return;
         drop[key(s.x, s.y)] = 1;
-        m.props.push(flatProp(s, RUBBLE, D.hash('scatter' + s.x + ',' + s.y) % 2 ? 'scatterB' : 'scatterA'));
+        m.props.push(flatProp(s, RUBBLE, !chips && D.hash('scatter' + s.x + ',' + s.y) % 2 ? 'scatterB' : 'scatterA'));
       });
     }
     if (def.fire) { var fs = m.at(def.fire[0], def.fire[1]); if (fs) { fs.difficult = true; fs.campfire = true; m.campfires = [[fs.x, fs.y]]; m.props.push(standProp(fs, CAMP, 'fire', def.fire[0], def.fire[1], fs)); } }   // (its rules: js/oil.js, the campfire)

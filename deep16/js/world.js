@@ -1193,6 +1193,7 @@
   // fence and woodpile, a gulch's rock walls -- and read finer where the map knows more: the hex's second ground in patches by its share (a plains hex with
   // some wood has its trees), a river through the hex as a stream across the field (the road fords it), and the road as the grid's rutted dirt road (it
   // was drawn as dressed stone). New props (reeds, crops, bushes, boulders) wait for his word on the art. One D.rand() a square as before (the seeds hold).
+  // (12-04: the art desk's drawn outdoor art laid on it as on the hand-made outdoor maps -- W.fieldArt below; the squares as ever)
   var FIELD = { // a ground's squares: [the edge's chances, the inside's] as [char, under this roll] in turn, else '.'
     mtn: [[['#', 0.6], ['r', 1]], [['#', 0.12], ['r', 0.3]]], woods: [[['T', 0.55], ['g', 0.7]], [['T', 0.25], ['g', 0.4]]],
     hills: [[['r', 0.3], ['g', 0.45]], [['r', 0.15], ['g', 0.25]]], gulch: [[['#', 0.85], ['r', 1]], [['r', 0.2]]],
@@ -1208,8 +1209,9 @@
     var k1 = fieldKind(t, wet), k2 = e.t2 && e.sh2 >= 0.1 && e.t2 !== t ? fieldKind(e.t2, false) : null, sh2 = k2 ? Math.min(0.5, e.sh2) : 0, salt = Math.floor(S ? S.t * 7 : 0);
     var river = M.paths.some(function (P) { return P.kind === 'river' && P.hexes && P.hexes.some(function (x) { return x[0] === e.q && x[1] === e.r; }); }), rx = -1;
     if (river) { var cols = []; for (var cx = w - 3; cx > w / 2; cx--) cols.push(cx); cols.push(w - 2, w - 1); for (var ci = 0; ci < cols.length && rx < 0; ci++) { var free = true; for (var cy = 0; cy < h; cy++) if (inLane(cols[ci], cy)) free = false; if (free) rx = cols[ci]; } } // (the stream: a column the lineup leaves free, toward the far side, else the field's edge)
+    var earth = []; // (the squares whose ground is bare earth, not grass: the mountains', a gulch's and the Rift's -- W.fieldArt)
     for (var y = 0; y < h; y++) {
-      var row = '';
+      var row = '', er = '';
       for (var x = 0; x < w; x++) {
         var lane = inLane(x, y), r0 = D.rand(), ch = '.', edge = y === 0 || y === h - 1 || (o && !o.grid && (x === 0 || x === w - 1)); // (o.grid: the grid's lineup, W.lineup -- its ends open as ever)
         var kind = k2 && hh(e.q * 64 + (x >> 2), e.r * 64 + (y >> 1), salt) < sh2 ? k2 : k1; // (the second ground in patches, four squares by two)
@@ -1217,12 +1219,51 @@
         else if (x === rx) ch = r0 < 0.75 ? '~' : 'D';
         else if (edge || !lane) { var P = FIELD[kind][edge ? 0 : 1]; for (var pi = 0; pi < P.length; pi++) if (r0 < P[pi][1]) { ch = P[pi][0]; break; } }
         else ch = wet && r0 < 0.12 ? '~' : '.';
-        row += ch;
+        row += ch; er += FIELD_EARTH[kind] ? 'e' : ' ';
       }
-      rows.push(row);
+      rows.push(row); earth.push(er);
     }
     var def = D.MAPS['world-field'] = { name: M.terr[t].name.replace(/^the /, 'The ').replace(/^./, function (c) { return c.toUpperCase(); }), sub: 'the road, ' + W.timeOfDay(), step: 10, ground: 'earth', rows: rows,
       entry: (o && o.entry) || [[8, 3], [8, 2], [8, 4], [9, 3], [9, 1], [9, 5], [8, 1], [8, 5]], foes: [], wave: null };
+    return W.fieldArt(def, k1, earth);
+  };
+  // THE FIELD IN THE DRAWN ART (2026-12-04, the field seat; Griz: "that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation
+  // even though we have the art to do so now, correct?" -- it had not): the field wears what the hand-made outdoor maps wear since 12-02 and 12-03, each a flag on its def that
+  // its layer reads as the map loads --
+  //   the ground: the open road's (js/openroad.js `openRoad`): grass, rough grass on 'g' and 'r', the road along the field's x as the art's road (one square wide its ruts,
+  //     the simple fight's two its verges; ACROSS's road runs on the diagonal, plain road dirt), bare earth where the ground is the mountains', a gulch's or the Rift's
+  //     (`earth`); the '#' kept rock (`keep`: no bank or wall stood on it, and no ring -- the maps header's rule since 12-03); the field's rails ('f') the roadside's fence;
+  //   the plants (js/plants.js `plants`): every tree ('T') the art's, by the ground, bushes and stumps among them, low plants on the rough grass, reeds where water meets land;
+  //   the water (js/waterart.js `waterArt`): the drawn water that moves on '~' and 'D', a stream its own loop, to the square's edge (no shore: the field's water lies in ones and twos);
+  //   the rough ground's stones, the rubble's chips and cobbles alone (js/circles.js `rubble: 'chips'` -- its broken cut slabs are "for when walls get broken through
+  //   mainly", Griz 10-14, and a field's rough ground is the land's own); the rock in the caves' art as Web Gulch's ravine wears it, its walls and stubs only (js/caveart.js `caveArt`,
+  //   `outdoor`: no stalactites, trickles or cave mushrooms under the sky); the woodpiles ('k') the Inn Yard's drawn one (js/innprops.js `woodpiles`).
+  // THE LOOK ONLY: the rows are made as before (one D.rand() a square) and no square's rules change -- `&props=code` draws the code's look (mode=field1204)
+  var FIELD_EARTH = { mtn: 1, gulch: 1, rift: 1 };
+  W.FIELD_ART = { // the plants by the field's ground (its first): the trees, a stump's share of them, the bushes at their feet, the low plants on the rough grass ('g') and their share
+    woods: { trees: ['oak', 'pine', 'young_oak', 'dead_tree'], stumps: 0.15, bushes: 0.5, low: ['grass_tuft_a', 'grass_tuft_b', 'ferns', 'ferns'], share: 0.5 },
+    verge: { trees: ['oak', 'young_oak'], stumps: 0.05, bushes: 0.4, low: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.45 },
+    plains: { trees: ['young_oak', 'oak'], stumps: 0.1, bushes: 0.3, low: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.4 },
+    hills: { trees: ['pine', 'young_oak', 'oak'], stumps: 0.1, bushes: 0.4, low: ['grass_tuft_a', 'grass_tuft_c', 'ferns'], share: 0.4 },
+    farms: { trees: ['oak', 'young_oak'], stumps: 0.1, bushes: 0.3, low: ['grass_tuft_b', 'grass_tuft_c'], share: 0.3 },
+    town: { trees: ['oak', 'young_oak'], stumps: 0.1, bushes: 0.3, low: ['grass_tuft_a', 'grass_tuft_b'], share: 0.2 },
+    wet: { trees: ['dead_tree', 'young_oak'], stumps: 0.2, bushes: 0.2, low: ['grass_tuft_a', 'grass_tuft_b', 'ferns'], share: 0.4 },
+    water: { trees: ['young_oak', 'oak'], stumps: 0.05, bushes: 0.3, low: ['grass_tuft_a', 'grass_tuft_b'], share: 0.3 },
+    mtn: { trees: ['pine', 'dead_tree'], stumps: 0.2, bushes: 0.2, low: ['grass_tuft_c', 'ferns'], share: 0.3 },
+    gulch: { trees: ['pine', 'dead_tree'], stumps: 0.2, bushes: 0.2, low: ['grass_tuft_c', 'ferns'], share: 0.3 },
+    rift: { trees: ['dead_tree', 'pine'], stumps: 0.3, bushes: 0.1, low: ['grass_tuft_c'], share: 0.2 }
+  };
+  W.fieldArt = function (def, kind, earth) {
+    var rows = def.rows, has = function (c) { return rows.some(function (r) { return r.indexOf(c) >= 0; }); }, A = W.FIELD_ART[kind] || W.FIELD_ART.plains, wet = has('~') || has('D');
+    // (the road along x: every row all road or none -- the grid's field and the simple fight's ISO; ACROSS's runs on the diagonal)
+    def.openRoad = { road: ',', along: rows.every(function (r) { return r.indexOf(',') < 0 || /^,+$/.test(r); }) ? 'x' : 'xy', keep: [[0, 0, rows[0].length, rows.length]], grass: '.TPfk' };
+    if (earth && earth.some(function (r) { return r.indexOf('e') >= 0; })) def.openRoad.earth = earth;
+    if (has('f')) def.openRoad.fence = 'f';
+    if (has('T') || has('g') || wet) def.plants = { trees: A.trees, stumps: A.stumps, bushes: A.bushes, low: { on: 'g', kinds: A.low, share: A.share } };
+    if (wet) { def.plants.shore = 0.5; def.plants.shoreOn = '.rg'; def.waterArt = { water: 'shallow', shore: 'none' }; }
+    if (has('r')) def.rubble = 'chips';
+    if (has('#')) def.caveArt = { floor: 'none', outdoor: true };
+    if (has('k')) def.woodpiles = true;
     return def;
   };
   // THE GAP ON THE FIELD (RULED 11-05, Griz, his Glowseep note: "Grid fights on random encounters still start the two sides right next to each other - check encounter distances

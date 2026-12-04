@@ -545,8 +545,26 @@
     if (def && (def.key === In.KEY || def.key === In.UP) && IP.on) IP.prefetch(); // (the inn's sheets asked for as its floor is first laid: walls, roofs and props come with it)
     if (def && def.key === In.KEY && IP.on) def.groundArt = function (x, y, m) { var nm = IP.groundAt(x, y); return nm ? IP.groundTile(nm, m) : null; };
     if (def && def.key === In.KEY) def.wadeAt = function (x, y) { return IP.band(x, y) ? IP.WADE : 3; }; // (how far up a figure the water stands: to the knee on all four -- js/ui.js UI.wading)
-    var m = load0.apply(this, arguments); if (def && (def.key === In.KEY || def.key === In.UP)) IP.dress(m); if (def && def.innYard) IP.dressYard(m); return m; // (the yard, the barn and the shore too since 11-05)
+    var m = load0.apply(this, arguments); if (def && (def.key === In.KEY || def.key === In.UP)) IP.dress(m); if (def && def.innYard) IP.dressYard(m); if (def && def.woodpiles && IP.on) IP.woodpiles(m); return m; // (the yard, the barn and the shore too since 11-05)
   };
+  // THE YARD'S WOODPILE ELSEWHERE (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt): a map that carries `woodpiles: true` has each of its 'k' ("the
+  // woodpile": it stands in the way, as ever) the Inn Yard's drawn woodpile (yard_woodpile) in place of the code's stack of logs; until its sheet comes the code's is drawn
+  IP.WOODPILE = 'yard_woodpile';
+  IP.woodpiles = function (m) {
+    m.props.forEach(function (p) {
+      if (p.kind !== 'block' || !p.sq || p.sq.ch !== 'k') return;
+      p.woodpile = true;
+      p.draw = function (ctx) {
+        var sl = IP.slices(IP.WOODPILE, 0, 1, 1, false), pc = sl && sl['0,0'], c = iso.center(p.sq.x, p.sq.y, 0), s = iso.toScreen(c.x, c.y);
+        if (pc) { ctx.drawImage(pc.canvas, Math.round(s.x - pc.ax), Math.round(s.y - pc.ay)); return; }
+        var im = p.img || (p.make && (p.img = p.make())); if (im) ctx.drawImage(im.canvas, s.x - im.ax, s.y - im.ay); // (the code's, its sheet not come yet: IP.slices asked for it)
+      };
+    });
+    m.sorted = null;
+  };
+  // the fight's own sheet (as js/openroad.js and the rest, mode=lazy1003): a map with woodpiles names the woodpile's sheet to the fight (js/circles.js C.propSheets)
+  var C0 = D.circles;
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && IP.on && def.woodpiles) SHEETS.forEach(function (k) { var sh = D.SHEETS && D.SHEETS[k]; if (sh && sh.tiles[IP.WOODPILE] && out.indexOf(k) < 0) out.push(k); }); return out; }; }
   var occ0 = D.roam && D.roam.occlude; // (the see-through's look each frame, beside the floor's own wall cut: js/roam.js R.occlude -- 11-11)
   if (occ0) D.roam.occlude = function (B) { var r = occ0.apply(this, arguments); IP.tick(B); return r; };
   // ELSBETH AT HOME (11-04, Griz to this seat: "please wire in elsbeth and her tub"): at the inn she wears the art desk's figure of her at home (elsbethhome_p1, art-wanted

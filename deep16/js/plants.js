@@ -10,7 +10,8 @@
        map that rises (js/ui.js fadeFaces), here on any map;
      low: { on: 'g', kinds: ['grass_tuft_a', ...], share: 0.5 } -- that share of the squares of those glyphs (by the square) a low plant, under anyone standing in it;
      reeds: 'r' -- each of those squares reeds (the cattail, or the plume where water is beside it), in place of the code's loose stones there;
-     shore: 0.6 -- that share of the dry squares ('.', 'r') with water beside them a stand of reeds at the water's edge (the Point, 12-03 evening).
+     shore: 0.6 -- that share of the dry squares ('.', 'r') with water beside them a stand of reeds at the water's edge (the Point, 12-03 evening);
+       shoreOn: '.rg' -- the dry squares' glyphs the shore's reeds stand on, if not those two (THE WORLD's road fields, js/world.js W.fieldArt, 12-04: a stream through rough grass).
    Each plays its own four frames at its own rate (the cell map's playback_ms), its phase by the square, so a stand of them does not sway as one. Until the sheets have
    come the code's trees stand. `&props=code` keeps the code's. */
 'use strict';
@@ -55,7 +56,7 @@
       var wet = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { var r = def.rows[y + d[1]] || ''; return '~D'.indexOf(r.charAt(x + d[0]) || '#') >= 0; });
       return wet ? 'reeds_plume' : 'reeds_cattail';
     }
-    if (p.shore && '.r'.indexOf(ch) >= 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { var r = def.rows[y + d[1]] || ''; return '~D'.indexOf(r.charAt(x + d[0]) || '#') >= 0; }) && pick(x, y, 'sh', 1000) < p.shore * 1000)
+    if (p.shore && ch && (p.shoreOn || '.r').indexOf(ch) >= 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { var r = def.rows[y + d[1]] || ''; return '~D'.indexOf(r.charAt(x + d[0]) || '#') >= 0; }) && pick(x, y, 'sh', 1000) < p.shore * 1000)
       return pick(x, y, 'sk', 3) === 0 ? 'reeds_cattail' : 'reeds_plume'; // (`shore`: the share of the dry squares at the water's edge a stand of reeds -- the Point's, 12-03 evening)
     if (lo && (lo.on || 'g').indexOf(ch) >= 0 && p.bushes && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { return (def.rows[y + d[1]] || '').charAt(x + d[0]) === 'T'; }) && pick(x, y, 'bu', 1000) < p.bushes * 1000)
       return pick(x, y, 'bb', 4) === 0 ? 'berry_bush' : 'bush'; // (a bush, one in four a berry bush, at a tree's foot: `bushes` the share of the low squares beside a tree -- 12-03 later)

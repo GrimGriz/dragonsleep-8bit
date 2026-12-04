@@ -29,7 +29,10 @@
   // whose rows carry the made road ('=') wants the highway's floor too (hwfloor_p1, the art desk's §108 page 1, the carved road), and only such a map asks for it
   var HWF = 'hwfloor_p1';
   CA.hasRoad = function (def) { return !!(def && def.rows && def.rows.some(function (r) { return r.indexOf('=') >= 0; })); };
-  CA.sheetsFor = function (def) { return CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  CA.sheetsFor = function (def) { return CA.outdoor(def) ? [WALL].concat(CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  // UNDER THE SKY (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt): `caveArt: { floor: 'none', outdoor: true }` -- the rock's walls and stubs only, as a
+  // ravine's: no stalactites, trickles or cave mushrooms (CA.more), and of the sheets only the walls' asked for
+  CA.outdoor = function (def) { return !!(def && def.caveArt && def.caveArt.outdoor); };
   CA.ready = function (def) { return CA.on && CA.sheetsFor(def).every(function (k) { return !!sheet(k); }); };
   var GT = {};
   CA.tile = function (name, k) { // a floor diamond's pixels, { data, w, h }, or null while its sheet has not come (k: the sheet, else the cave floor's)
@@ -126,23 +129,24 @@
     // the code still draws in the stone (a face no module fits, a rough square's stones) are the stone round them; with the art off (&props=code) the map's own, brown
     if (on && !def.stone) def.stone = 'limestone';
     if (on) {
+      var ready = function () { return CA.outdoor(def) ? CA.ready(def) : CA.ready(); }; // (under the sky: the walls' sheet alone -- CA.outdoor)
       def.groundArtZ = true;
       def.groundArt = function (x, y, m) {
-        if (!CA.ready()) { CA.fetch(m); return null; } // (its sheets not come yet: the code's floor this time, baked again when they come)
+        if (!ready()) { CA.fetch(m); return null; } // (its sheets not come yet: the code's floor this time, baked again when they come)
         var nm = CA.groundAt(def, x, y); if (nm) return CA.tile(nm);
         var rd = CA.roadAt(def, x, y); if (!rd) return null; // (the king's road, 12-03 evening)
         if (!sheet(HWF)) { CA.fetchRoad(m); return null; } // (the highway's sheet not come yet: the code's slabs this time, the floor baked again when it comes)
         return CA.tile(rd, HWF);
       };
       def.ledgeArt = function (cx, m, s, o) { // (a raised square's faces: js/iso.js bake)
-        if (!CA.ready()) { CA.fetch(m); return; }
+        if (!ready()) { CA.fetch(m); return; }
         var S = sheet(WALL);
         CA.ledges(m, s).forEach(function (p) {
           var q = box(WALL, p[0]); if (q) cx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(o.ox + p[1] - q[4]), Math.round(o.oy + p[2] - q[5]), q[2], q[3]);
         });
       };
       def.rockArt = function (cx, m, s, o) {
-        if (!CA.ready()) { CA.fetch(m); return; }
+        if (!ready()) { CA.fetch(m); return; }
         var S = sheet(WALL);
         CA.pieces(m, s, o).forEach(function (p) {
           var q = box(WALL, p[0]); if (!q) return;
@@ -191,7 +195,7 @@
       var s = m.at(q[0], q[1]); if (!s || !s.open) return;
       m.props.push({ kind: 'webfloor', sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz, draw: function (ctx) { if (CA.webHolds(s)) putScene(ctx, 'web_floor', s); } }); // (after the square's own tile)
     });
-    CA.more(m, def);
+    if (!CA.outdoor(def)) CA.more(m, def); // (under the sky none of the cave's stock: CA.outdoor)
     m.sorted = null;
     if (!CA.ready(def)) CA.fetch(m);
   };
