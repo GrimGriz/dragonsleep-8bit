@@ -1,0 +1,83 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-04T04:05:43.202Z",
+ "previous_save": "2026-12-03T18:59:37.871Z",
+ "items": [
+  {
+   "id": "eyes-log-tab-1203",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE COMBAT LOG OPENS ONLY BY ITS TAB: a click on the scrolling lines goes to the floor under them (12-03)",
+   "pt": "the menus lane, 2026-12-03 (the lanes desk; deep16/js/clog.js CL.over)",
+   "url": "deep16/?npc=goblin,goblin,goblin,wolf&lvl=3&fresh=1203lt",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-04T03:45:51.872Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-sphere-squares-1201",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE FLAMING SPHERE ROLLS BY ITS GOLD SQUARES: the wheel closed, MOVE up at once, X for RAM and END ROLL (12-01)",
+   "pt": "the grid's rules, 2026-12-01 (deep16/js/grimoire.js the sphere's roll; mode=grid1125c, notes1201) -- fresh for eyes-sphere-ring-1125, broken",
+   "url": "deep16/?npc=ogre,goblin,goblin&vs=wizard:3:human,fighter:3:human&spells=flamingsphere&lvl=3&fresh=1201ss",
+   "verdict": "unclear",
+   "note": "it doesn't do the pathing so you can't tell how it's going to roll, and it does that diagonal efficiency stuff",
+   "at": "2026-12-04T04:05:36.749Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-soldier-groups-1202",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE TWO SOLDIERING GROUPS MEET: the Dwarf Line against the Dominion Line, both on the AI (12-02)",
+   "pt": "the grid's rules, 2026-12-02 (the soldiering seat; deep16/js/classes.js NPC.GROUPS, the door's &side=; js/features.js F.WALL_AI; js/soldier-dwarves.js, js/soldier-dominion.js; deep16-soldier-bench.md)",
+   "url": "deep16/?npc=@dwarfline&side=@dominionline&lvl=3&watch&seed=22&fresh=1202sg",
+   "verdict": "works",
+   "note": "corning splitting off into different walls instead of being corner of main wall?",
+   "at": "2026-12-04T03:57:17.186Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-wall-calls-1202",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE WALL'S NEW CALLS IN YOUR HANDS: FORM UP, DRESS, MARCH how far, CORNER, SET AS CORNER, SPLIT (12-02)",
+   "pt": "the grid's rules, 2026-12-02 (the soldiering seat; deep16/js/features.js F.formUp, F.wallDress, F.marchAsk, F.setCorner, F.setAsCorner, F.wallSplit; modes soldierai1202, wall1126)",
+   "url": "deep16/?npc=ogre,ogre&formation=4,4&lvl=3&fresh=1202wc",
+   "verdict": "works",
+   "note": "set shield by himself second turn 'not in a wall' can move and join other wall? review fight and opine",
+   "at": "2026-12-04T03:55:37.080Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-wall-marks-1201",
+   "eyes": true,
+   "pri": 1,
+   "title": "A WALL'S MARK ON THE FLOOR, AND THE PIKES TURNING WITH A PIVOT: each wall its own colour, an arrowhead at its front (12-01)",
+   "pt": "the grid's rules, 2026-12-01 evening (deep16/js/features.js F.wallMarks, F.pivotOptions `ride`; js/ui.js overlay; mode=pike1201, wall1126)",
+   "url": "deep16/?npc=ogre,ogre&formation=4,4&lvl=3&fresh=1201wm",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-04T04:03:05.320Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-pike-line-1201",
+   "eyes": true,
+   "pri": 1,
+   "title": "A PIKE LINE WITH NO SHIELDS: three Pike Troopers set a line and call THE THRUST (12-01)",
+   "pt": "the grid's rules, 2026-12-01 evening (deep16/js/features.js F.pikeLineOf, F.pikeThrust, F.aiWall; mode=pike1201)",
+   "url": "deep16/?npc=trooperpike,trooperpike,trooperpike&vs=fighter:3:human,wizard:3:human&lvl=3&watch&seed=4&fresh=1201pk",
+   "verdict": "unclear",
+   "note": "no, just a massacre really",
+   "at": "2026-12-04T03:58:05.871Z",
+   "new_since_last_save": true
+  }
+ ]
+}
