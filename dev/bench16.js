@@ -39515,7 +39515,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // 1. a mountain field (gray and black, the grid's and the simple fight's ISO and ACROSS, four seeds each): its far side the mountain (rock on most of it), its near side and
   // the simple fight's ends no rock; 2. a gulch and the Rift in the simple fight: walls on the far and near sides as ever, the ends no rock; 3. one D.rand() a square, so the
   // seeds line up; 4. a mountain fight ON THE GRID has ways out on its near side and its ends, the far side the mountain; 5. Web Gulch's strung end hangs no stalactite, its
-  // stalagmites and floor webs still the art's (the scenery's sheet asked under the sky), its rules the same with the art off, the caves still hang theirs.
+  // stalagmites and floor webs still the art's (the scenery's sheet asked under the sky), its rules the same with the art off, the caves still hang theirs; 6. (his "B looks
+  // good", the same day) the mountain's side climbs: the lines' band level, the rows beyond it a step a row, the near side a step down, stairs a body walks, ACROSS and the
+  // other grounds flat; 7. a Huge and a Large foe seated on the band, simple and on the grid.
   if (get('mode', '') === 'sides1205') {
     var repSd = { checks: [], errors: [] }, Wsd = D.world, isoSd = D.iso, CAsd = D.caveart;
     var okSd = function (c, s) { repSd.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
@@ -39559,6 +39561,37 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var d4 = D.MAPS['world-field'], H4 = d4.rows.length, W4w = d4.rows[0].length, ex = (B4 && B4.exits) || [];
       var exN = ex.filter(function (q) { return q[1] === H4 - 1; }).length, exE = ex.filter(function (q) { return q[0] === 0 || q[0] === W4w - 1; }).length, nearOpen = d4.rows[H4 - 1].split('').filter(function (c) { return c !== '#'; }).length;
       okSd(!!cd4 && B4 instanceof D.Battle && d4.gap != null && exN >= nearOpen - 2 && exN > 10 && exE > 4, '4 a mountain fight ON THE GRID ("' + (d4 && d4.name) + '"): ways out on the near side ' + exN + ' (of ' + nearOpen + ' open squares there) and at the ends ' + exE + '; the far side the mountain');
+      // 6. THE MOUNTAIN'S SIDE CLIMBS (RULED 12-05, his "B looks good"): heights on the grid's and ISO's mountain fields, by position -- the band the lines stand on level
+      // (one step up), the rows beyond it toward the mountain one step a row to W.MTN_STEPS, the near side a step down; stairs a body walks (no two neighbours more than a
+      // step apart but water's own gully); ACROSS and every other ground flat
+      var hBad = [], hN = 0, stairBad = 0;
+      ['gray', 'black'].forEach(function (t) { ['grid', 'iso', 'across'].forEach(function (how) { [1, 2].forEach(function (s) {
+        var o6 = optsS(how); D.seed = 1405 + s; var d6 = Wsd.field({ q: e0s.q, r: e0s.r, t: t }, o6), id = t + '-' + how + '-' + s;
+        if (how === 'across') { if (d6.heights) hBad.push(id + ' has heights'); return; }
+        if (!d6.heights || !d6.level) { hBad.push(id + ' no heights'); return; } hN++;
+        var L6 = d6.level, H6 = d6.rows.length, W6 = d6.rows[0].length, hAt = function (x, y) { return +d6.heights[y].charAt(x); }, wet = function (x, y) { return '~D'.indexOf(d6.rows[y].charAt(x)) >= 0; };
+        for (var y = 0; y < H6; y++) for (var x = 0; x < W6; x++) {
+          var want = y < L6.top ? Math.min(Wsd.MTN_STEPS, 1 + L6.top - y) : y > L6.bottom ? 0 : 1; if (wet(x, y)) want = Math.min(want, 1);
+          if (hAt(x, y) !== want) { hBad.push(id + ' ' + x + ',' + y + ' ' + hAt(x, y) + ' want ' + want); y = H6; break; }
+          if (y > 0 && !wet(x, y) && !wet(x, y - 1) && Math.abs(hAt(x, y) - hAt(x, y - 1)) > 1) stairBad++;
+        }
+        if (L6.bottom - L6.top < 6) hBad.push(id + ' band ' + L6.top + '-' + L6.bottom);
+      }); }); });
+      var flat = ['plains', 'woods', 'gulch', 'rift', 'bog', 'farms'].filter(function (t) { D.seed = 1500; return !!Wsd.field({ q: e0s.q, r: e0s.r, t: t }, optsS('grid')).heights; });
+      okSd(!hBad.length && !stairBad && hN === 8 && !flat.length, '6 the mountain\'s side climbs on ' + hN + ' mountain fields (grid and ISO): the lines\' band level a step up, the rows beyond it a step a row to ' + Wsd.MTN_STEPS + ', the near side a step down, every step one (stairs) ' + (stairBad ? stairBad + ' too steep' : 'ok') + '; ACROSS and ' + 6 + ' other grounds flat' + (flat.length ? ' -- raised: ' + flat.join(' ') : '') + (hBad.length ? ' -- ' + hBad.slice(0, 5).join('; ') : ''));
+      // 7. every figure on the band: a mountain fight with a Huge stone giant and a Large ogre, simple (ISO) and ON THE GRID -- each foe seated, every square it covers level
+      var seatBad = [], seatN = [];
+      [false, true].forEach(function (grid) {
+        D.simple.setView('iso');
+        var W7 = Wsd.make('?world&fresh&noenc&simple=stonegiant,ogre,goblin,goblin,wolf&ground=gray'); D.scenes.length = 0; D.push(W7); W7.enter();
+        var cd7 = (W7.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0]; if (!cd7) { seatBad.push('no card'); return; } cd7.keys[grid ? 1 : 0][1]();
+        var B7 = D.scenes[D.scenes.length - 1], d7 = D.MAPS['world-field'], fs = (B7 && B7.o && B7.o.fightDef && B7.o.fightDef.foes) || (B7 && B7.fight && B7.fight.foes) || [];
+        if (!d7.heights) { seatBad.push((grid ? 'grid' : 'simple') + ' no heights'); return; }
+        seatN.push((grid ? 'grid ' : 'simple ') + fs.length);
+        fs.forEach(function (f) { var s = Math.max(1, Math.min(3, (D.FOES[f.kind] && D.FOES[f.kind].size) || 1)); for (var j = 0; j < s; j++) for (var i = 0; i < s; i++) { var y = f.at[1] + j, x = f.at[0] + i; if (+d7.heights[y].charAt(x) !== 1) seatBad.push((grid ? 'grid ' : 'simple ') + f.kind + ' ' + x + ',' + y); } });
+        if (fs.length !== 5) seatBad.push((grid ? 'grid' : 'simple') + ' seated ' + fs.length + ' of 5');
+      });
+      okSd(!seatBad.length && seatN.length === 2, '7 a mountain fight with a Huge stone giant, a Large ogre and three more: every foe seated on the level band, simple (ISO) and ON THE GRID (' + seatN.join(', ') + ')' + (seatBad.length ? ' -- ' + seatBad.slice(0, 5).join('; ') : ''));
       // 5. Web Gulch's strung end
       var SRsd = D.spr; SRsd.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
       SRsd.ensure(['cavewall_p1', 'cavescenery_p1', 'waterfall_p1', 'hwcavern_p1', 'plantlow_p1', 'cavefloor_p1']).then(function () {

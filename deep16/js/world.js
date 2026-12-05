@@ -1236,7 +1236,30 @@
     }
     var def = D.MAPS['world-field'] = { name: M.terr[t].name.replace(/^the /, 'The ').replace(/^./, function (c) { return c.toUpperCase(); }), sub: 'the road, ' + W.timeOfDay(), step: 10, ground: 'earth', rows: rows,
       entry: (o && o.entry) || [[8, 3], [8, 2], [8, 4], [9, 3], [9, 1], [9, 5], [8, 1], [8, 5]], foes: [], wave: null };
+    if (k1 === 'mtn') W.mountainSide(def, o, inLane);
     return W.fieldArt(def, k1, earth);
+  };
+  // THE MOUNTAIN'S SIDE CLIMBS (RULED 12-05, Griz, on the field seat's three mocks for his "should the mountain roads ascend/descend instead of being flat?": "B looks
+  // good" -- B, the slope across the road, not the road climbing along it): on a mountain field the rows between the lineup and the mountain's rock rise one step (2.5 ft)
+  // a row, as stairs a body walks without a climb (js/grid.js: a step of one), to four steps; the rows the two lines stand on, and one either side of them, are level, a
+  // step up; the near side a step down to the map's edge, where the ways out are. The heights by position -- no dice, so the seeds hold. Where the lines stand: the grid's
+  // lineup (its lane's rows) or the simple fight's ISO (the four's rows; the foes are seated on the same band: def.level, js/simple.js S.seat). ACROSS stands its lines
+  // on the diagonal, across every row, and stays flat. Water never rises above the band's level (a stream cuts its gully through the terraces)
+  W.MTN_STEPS = 4;
+  W.mountainSide = function (def, o, inLane) {
+    if (!o) return def;
+    var rows = def.rows, H = rows.length, Wd = rows[0].length, ys = [];
+    if (o.grid) { for (var y = 0; y < H; y++) for (var x = 0; x < Wd; x++) if (inLane(x, y)) { ys.push(y); break; } }
+    else if (D.simple && D.simple.layout === 'iso') (o.entry || []).forEach(function (q) { ys.push(q[1]); });
+    if (!ys.length) return def;
+    var top = Math.max(1, Math.min.apply(null, ys) - 1), bot = Math.min(H - 2, Math.max.apply(null, ys) + 1);
+    def.heights = rows.map(function (r, y) {
+      var hy = y < top ? Math.min(W.MTN_STEPS, 1 + top - y) : y > bot ? 0 : 1, s = '';
+      for (var x = 0; x < Wd; x++) { var c = r.charAt(x); s += String(c === '~' || c === 'D' ? Math.min(hy, 1) : hy); }
+      return s;
+    });
+    def.level = { top: top, bottom: bot, h: 1 }; // (the band the two lines stand on: js/simple.js S.seat seats the foes on it)
+    return def;
   };
   // THE FIELD IN THE DRAWN ART (2026-12-04, the field seat; Griz: "that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation
   // even though we have the art to do so now, correct?" -- it had not): the field wears what the hand-made outdoor maps wear since 12-02 and 12-03, each a flag on its def that
@@ -1316,7 +1339,7 @@
     var fire = camp ? (simple ? D.simple.CAMP : LU.camp).slice() : null;
     var F = { id: 'worldfield', map: 'world-field', level: W.LEVEL, name: camp ? 'The camp' : 'On the road', sub: (p.mirror ? 'mirror-made: ' : '') + p.zone, dark: night, camp: fire, lights: fire ? [[fire[0], fire[1], 20, 'fire']] : null,
       intro: (o && o.intro) || ((p.mirror ? 'Mirror-made' + (p.made && p.made.state === 'withered' ? ', and withered' : '') + ': ' : '') + 'They come at the party on the ' + (M.road[K(e.q, e.r)] ? 'road' : W.groundName(e.t)) + '.'), won: camp ? 'THE CAMP HOLDS.' : 'THE ROAD IS CLEAR.', lost: 'THE ROAD TAKES THEM.',
-      foes: simple ? D.simple.seat(p.list) : LU.foes, wave: null, fliers: !simple }; // (fliers: the SRD's fly on the grid, not in the simple fight's lineup -- js/flight-ai.js FA.on, 10-21 night)
+      foes: simple ? D.simple.seat(p.list, D.MAPS['world-field'].level) : LU.foes, wave: null, fliers: !simple }; // (fliers: the SRD's fly on the grid, not in the simple fight's lineup -- js/flight-ai.js FA.on, 10-21 night)
     // (the fight's play record closes with its result where the fight ends -- 11-03, the desk's read of his records: the road and camp fights read 'restarted' though won, since this onDone
     // has a door of its own and js/record.js P.finish leaves such a fight's record to it; the menu's BACK TO THE ROAD calls onDone(null): 'left'. As js/roam.js and js/hex.js close theirs)
     // STRAIGHT BACK TO THE WORLD (11-15, Griz: "4 closing victory pop-up back to world", as the floors' since c911cb9b): a won road or camp fight closes its VICTORY panel

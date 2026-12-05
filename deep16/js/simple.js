@@ -108,12 +108,12 @@
     if (v === 'iso') { S.W = 12 + d; S.H = sz.h; S.C = [6 + hf, sz.C[1]]; } else { S.W = sz.w + 2 * g2; S.H = sz.h + 2 * g2; S.C = [sz.C[0] + g2, sz.C[1] + g2]; }
     S.use(v, d); return { w: S.W, h: S.H, lane: S.lane, road: S.road, entry: S.PARTY, gap: d };
   };
-  S.seat = function (list) {
+  S.seat = function (list, band) { // (band: { top, bottom } -- the rows the field keeps level for the lines, a mountain's road field since 12-05: js/world.js W.mountainSide; no foe seated off it)
     var L = S.L, taken = {}, out = [], smalls = [];
     S.PARTY.concat([S.CAMP]).forEach(function (q) { taken[q[0] + ',' + q[1]] = 1; });
     [0, 1, 2, 3].forEach(function (j) { var cl = L.col(-1, j); [cl[1], cl[2], cl[0], cl[3]].forEach(function (q) { if (q) smalls.push(q); }); }); // (the middle rows first)
     var sy = function (x, y) { return (x + y) * 16; }, four = S.PARTY.slice(0, 4), top = Math.min.apply(null, four.map(function (q) { return sy(q[0], q[1]); })) - S.TALL[1], bot = Math.max.apply(null, four.map(function (q) { return sy(q[0], q[1]); })) + 24;
-    function fits(a, s) { for (var j = 0; j < s; j++) for (var i = 0; i < s; i++) { var x = a[0] + i, y = a[1] + j; if (taken[x + ',' + y] || !S.lane(x, y) || L.front(x - S.C[0], y - S.C[1]) > L.frontMax) return false; } return true; }
+    function fits(a, s) { for (var j = 0; j < s; j++) for (var i = 0; i < s; i++) { var x = a[0] + i, y = a[1] + j; if (taken[x + ',' + y] || !S.lane(x, y) || (band && (y < band.top || y > band.bottom)) || L.front(x - S.C[0], y - S.C[1]) > L.frontMax) return false; } return true; }
     list.map(function (k, i) { var f = D.FOES && D.FOES[k]; return { k: k, i: i, s: Math.max(1, Math.min(3, (f && f.size) || 1)) }; })
       .sort(function (a, b) { return (a.s > 1) - (b.s > 1) || b.s - a.s || a.i - b.i; }) // (the small first: they hold the front; then the Huge before the Large, for a front place)
       .forEach(function (o) {
