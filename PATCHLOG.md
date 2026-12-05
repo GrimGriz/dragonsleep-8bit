@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-05
 
+- 2026-12-05 · `a9261d10` · the maps · Art-wanted 115 in the outbox: the earth bank and the rock step at 60 and 80 px, the heights 114 page 3 does not reach (the mountain fields' high terraces, the Point's south edge), found by a probe of every square under the sky; the 114 return's "six far walls" corrected (no face shows); by the field seat · *"Ask the art desk"*
 - 2026-12-05 · `fbb480a2` · shipped · main to live: the webbing's own card, his six ear files folded, Sylvia's slot in every ear file, the fixes seat's eleven and Pyro's heels, and his field tab's road fields; the full gate GREEN (496) on `fbb480a2`, the live page byte-equal; no card seat first, the weekly at 99% · *"Ship now"*
 - 2026-12-05 · `85cee927` · the maps · Art-wanted 114 paste 2 cut and laid: under the sky (the road fields, Web Gulch, the Pit road's and the Gnoll Hills' heights, the Point) the rock is the ravine's, lit evenly with a turf cap, a raised square's faces an earth bank or a rock step (ravine1205); by the field seat · *"didn't realize I didn't get you everything, check Fresh"*
 - 2026-12-05 · `85cee927` · the maps · Art-wanted 114 paste 3 cut and laid: a farm field's rough grass furrows with grain, cabbage and stubble; a lake field's dry edge shingle; a road over a stream a moving ford (farm1205); by the field seat · *"didn't realize I didn't get you everything, check Fresh"*
