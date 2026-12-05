@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-05
 
+- 2026-12-05 · `b23b2f78` · the maps · Web Gulch's strung end (the single-fight map, not the roam) under the sky: no cave stalactites, its stalagmites and floor webs the art's; by the field seat · *"those stalag-from the top things look bad, was the question to remove them?"*
+- 2026-12-05 · `b23b2f78` · the maps · The road fields' walls: a mountain field's far side the mountain, its near side and the simple fight's ends open; a gulch and the Rift walls on two sides, their ends open (sides1205); by the field seat · *"The mountain road is better with one side of the map being the mountain the road is going up - with gulch or rift having walls on two sides"*
 - 2026-12-05 · `8a8a5857` · the maps · Art-wanted 114 in the outbox: boulders and scree, a ravine's rock in daylight with raised ground's faces, farms, a ford and a shore -- the road fields' outdoor rock; by the field seat · *"formulate an art ask for the boulders and what else would be useful and put it in the outbox"*
 - 2026-12-05 · `8cdee5eb` · the maps · On bare earth (the mountains, a gulch, the Rift) the simple fight's road drops the grass-edged verges for the ruts and plain road dirt (field1204 section 5); found in the shots he asked for; by the field seat · *"screenshot the maps in question and references so that I can best understand the question (1)"*
 - 2026-12-05 · `5e8183e9` · the grid's rules · Fire Bolt aimed over a webbed friend no longer breaks the fight: the webbing (a net, a roper's tendril) gets its own inspect card, HP, AC, immune, vulnerable and the DC to break free (web1116) · *"Does fire burn the webbing away? No: undefined reading of join - fight broke"*

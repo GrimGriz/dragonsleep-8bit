@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-05 -- the field seat (a Code tab, with him direct) -- the mountain one side, the ravines two walls, Web Gulch without stalactites
+- built: THE WORLD's road fields by his word: a mountain field's far side is the mountain (rock 85 in 100), its near side and the simple fight's ends open rough ground; a gulch and the Rift keep walls on two sides, their ends open in the simple fight (js/world.js FIELD_SIDE). Web Gulch's strung end (the single-fight map) hangs no cave stalactites (data/maps.js gulch `caveArt.outdoor`; js/caveart.js CA.sceneOf keeps its stalagmites and floor webs drawn).
+- see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` (and `&ground=black`, `&ground=rift`, `&ground=gulch`), FIGHT for the simple fight, R for the grid; `deep16/?fight=ettercap&lvl=3` for Web Gulch. He has seen headless shots of all of these on the reading page (`the-lab/road-fields-2026-12-05/`), not the game.
+- judge: the mountain reads as one side of the road; the ravines' two walls; the strung end's back wall without the hanging stones.
+- commits: `b23b2f78`, on main, not on live (the mountain's slope comes with the next entry)
+
 ### 2026-12-05 -- the lanes desk -- fire at the ettercap's webbing, after the crash
 - built: Fire Bolt aimed over a webbed friend no longer breaks the fight; the webbing's own card (HP, AC, immune, vulnerable, the friend's DC to break free) shows while aiming or on a right-click (deep16/js/ui.js inspect, thingLines; mode web1116 check 6)
 - see it: the ettercap's door, `deep16/?npc=ettercap,giantspider&vs=fighter,cleric,wizard,rogue&lvl=3` -- a friend webbed, then FIRE BOLT over them
