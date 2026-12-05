@@ -29,9 +29,12 @@
   // whose rows carry the made road ('=') wants the highway's floor too (hwfloor_p1, the art desk's §108 page 1, the carved road), and only such a map asks for it
   var HWF = 'hwfloor_p1';
   CA.hasRoad = function (def) { return !!(def && def.rows && def.rows.some(function (r) { return r.indexOf('=') >= 0; })); };
-  CA.sheetsFor = function (def) { return CA.outdoor(def) ? [WALL].concat(CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  CA.sheetsFor = function (def) { return CA.outdoor(def) ? [WALL].concat(CA.sceneOf(def) ? [SCENE] : [], CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  // (under the sky the scenery's sheet only where the map has its pieces -- a stalagmite, a cocoon, strung webs: Web Gulch's strung end, 12-05)
+  CA.sceneOf = function (def) { return !!(def && ((def.webs && def.webs.length) || (def.rows || []).some(function (r) { return /[Pc]/.test(r); }))); };
   // UNDER THE SKY (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt): `caveArt: { floor: 'none', outdoor: true }` -- the rock's walls and stubs only, as a
-  // ravine's: no stalactites, trickles or cave mushrooms (CA.more), and of the sheets only the walls' asked for
+  // ravine's: no stalactites, trickles or cave mushrooms (CA.more), and of the sheets only the walls' asked for (and the scenery's where the map has its pieces, CA.sceneOf).
+  // Web Gulch's strung end since 12-05 (Griz, of its stalactites: "those stalag-from the top things look bad, was the question to remove them?")
   CA.outdoor = function (def) { return !!(def && def.caveArt && def.caveArt.outdoor); };
   CA.ready = function (def) { return CA.on && CA.sheetsFor(def).every(function (k) { return !!sheet(k); }); };
   var GT = {};

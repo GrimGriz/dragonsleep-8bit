@@ -39510,6 +39510,75 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     endO();
     return;
   }
+  // WHICH EDGES ARE WALLS (mode=sides1205; the field seat, 12-05 -- RULED, Griz: "The mountain road is better with one side of the map being the mountain the road is going up
+  // - with gulch or rift having walls on two sides"; and of Web Gulch's stalactites, "those stalag-from the top things look bad, was the question to remove them?"):
+  // 1. a mountain field (gray and black, the grid's and the simple fight's ISO and ACROSS, four seeds each): its far side the mountain (rock on most of it), its near side and
+  // the simple fight's ends no rock; 2. a gulch and the Rift in the simple fight: walls on the far and near sides as ever, the ends no rock; 3. one D.rand() a square, so the
+  // seeds line up; 4. a mountain fight ON THE GRID has ways out on its near side and its ends, the far side the mountain; 5. Web Gulch's strung end hangs no stalactite, its
+  // stalagmites and floor webs still the art's (the scenery's sheet asked under the sky), its rules the same with the art off, the caves still hang theirs.
+  if (get('mode', '') === 'sides1205') {
+    var repSd = { checks: [], errors: [] }, Wsd = D.world, isoSd = D.iso, CAsd = D.caveart;
+    var okSd = function (c, s) { repSd.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endSd = function () { if (errs.length) repSd.errors = repSd.errors.concat(errs); var fS = repSd.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repSd.ok = !fS && !repSd.errors.length; repSd.summary = (repSd.checks.length - fS) + '/' + repSd.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repSd); document.body.appendChild(pz); };
+    var failSd = function (e) { repSd.errors.push(String(e && e.stack || e).slice(0, 900)); endSd(); };
+    try {
+      var WSs = Wsd.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(WSs); WSs.enter(); Wsd.state().t = 300;
+      var Ms = Wsd.M(), e0s = Ms.hex[Object.keys(Ms.road).sort()[0]];
+      var optsS = function (how) { if (how === 'grid') return Wsd.deep(Wsd.lineup(['goblin', 'goblin', 'wolf', 'ogre'], 8)); D.simple.setView(how); return D.simple.fieldOpts(); };
+      var makeS = function (t, how, seed) { var o = optsS(how); D.seed = seed; var d = Wsd.field({ q: e0s.q, r: e0s.r, t: t }, o), after = D.seed; D.seed = seed; for (var i = 0; i < d.rows.length * d.rows[0].length; i++) D.rand(); return { rows: d.rows.slice(), draws: after === D.seed, how: how, t: t }; };
+      var tally = function (f) { // the far side, the near side, the ends: [rock, of the squares that are neither road nor stream]
+        var R = f.rows, H = R.length, Wd = R[0].length, c = { far: [0, 0], near: [0, 0], end: [0, 0] };
+        var put = function (k, ch) { if (ch === ',' || ch === '~' || ch === 'D') return; c[k][1]++; if (ch === '#') c[k][0]++; };
+        for (var x = 0; x < Wd; x++) { put('far', R[0].charAt(x)); put('near', R[H - 1].charAt(x)); }
+        if (f.how !== 'grid') for (var y = 1; y < H - 1; y++) { put('end', R[y].charAt(0)); put('end', R[y].charAt(Wd - 1)); }
+        return c;
+      };
+      // 1. the mountains
+      var mBad = [], mSum = { far: [0, 0], near: [0, 0], end: [0, 0] }, draws = true;
+      ['gray', 'black'].forEach(function (t) { ['grid', 'iso', 'across'].forEach(function (how) { [1, 2, 3, 4].forEach(function (s) {
+        var f = makeS(t, how, 1205 + s), c = tally(f); draws = draws && f.draws;
+        ['far', 'near', 'end'].forEach(function (k) { mSum[k][0] += c[k][0]; mSum[k][1] += c[k][1]; });
+        if (c.near[0] || c.end[0]) mBad.push(t + '-' + how + '-' + s + ' near ' + c.near[0] + ' ends ' + c.end[0]);
+      }); }); });
+      var share = function (a) { return a[1] ? a[0] / a[1] : 0; };
+      okSd(!mBad.length && share(mSum.far) > 0.75 && share(mSum.far) < 0.95, '1 the mountains (gray and black, grid, ISO, ACROSS, four seeds each): the far side the mountain, rock on ' + Math.round(100 * share(mSum.far)) + ' squares in 100 (want about 85); the near side ' + mSum.near[0] + ' rock of ' + mSum.near[1] + ', the simple fight\'s ends ' + mSum.end[0] + ' of ' + mSum.end[1] + ' (want none)' + (mBad.length ? ' -- ' + mBad.slice(0, 5).join('; ') : ''));
+      // 2. a gulch and the Rift in the simple fight
+      var rBad = [], rSum = {};
+      ['gulch', 'rift'].forEach(function (t) { var S2 = rSum[t] = { far: [0, 0], near: [0, 0], end: [0, 0] }; ['iso', 'across'].forEach(function (how) { [1, 2, 3, 4].forEach(function (s) {
+        var f = makeS(t, how, 1305 + s), c = tally(f); draws = draws && f.draws;
+        ['far', 'near', 'end'].forEach(function (k) { S2[k][0] += c[k][0]; S2[k][1] += c[k][1]; });
+        if (c.end[0]) rBad.push(t + '-' + how + '-' + s + ' ends ' + c.end[0]);
+      }); }); });
+      okSd(!rBad.length && share(rSum.gulch.far) > 0.7 && share(rSum.gulch.near) > 0.7 && share(rSum.rift.far) === 1 && share(rSum.rift.near) === 1,
+        '2 a gulch and the Rift in the simple fight: walls on two sides -- the gulch\'s far ' + Math.round(100 * share(rSum.gulch.far)) + ' and near ' + Math.round(100 * share(rSum.gulch.near)) + ' in 100, the Rift\'s ' + Math.round(100 * share(rSum.rift.far)) + ' and ' + Math.round(100 * share(rSum.rift.near)) + '; their ends ' + (rSum.gulch.end[0] + rSum.rift.end[0]) + ' rock of ' + (rSum.gulch.end[1] + rSum.rift.end[1]) + ' (want none)' + (rBad.length ? ' -- ' + rBad.slice(0, 5).join('; ') : ''));
+      okSd(draws, '3 one D.rand() a square on every field made here (' + (24 + 16) + ' fields), so a seed lines up as before');
+      // 4. a mountain fight ON THE GRID: its ways out
+      var W4 = Wsd.make('?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray'); D.scenes.length = 0; D.push(W4); W4.enter();
+      var cd4 = (W4.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0]; if (cd4) cd4.keys[1][1]();
+      var B4 = D.scenes[D.scenes.length - 1], n4 = 0; while (B4 && B4.co && !(B4.order && B4.order.length) && n4++ < 400) B4.co.next();
+      var d4 = D.MAPS['world-field'], H4 = d4.rows.length, W4w = d4.rows[0].length, ex = (B4 && B4.exits) || [];
+      var exN = ex.filter(function (q) { return q[1] === H4 - 1; }).length, exE = ex.filter(function (q) { return q[0] === 0 || q[0] === W4w - 1; }).length, nearOpen = d4.rows[H4 - 1].split('').filter(function (c) { return c !== '#'; }).length;
+      okSd(!!cd4 && B4 instanceof D.Battle && d4.gap != null && exN >= nearOpen - 2 && exN > 10 && exE > 4, '4 a mountain fight ON THE GRID ("' + (d4 && d4.name) + '"): ways out on the near side ' + exN + ' (of ' + nearOpen + ' open squares there) and at the ends ' + exE + '; the far side the mountain');
+      // 5. Web Gulch's strung end
+      var SRsd = D.spr; SRsd.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRsd.ensure(['cavewall_p1', 'cavescenery_p1', 'waterfall_p1', 'hwcavern_p1', 'plantlow_p1', 'cavefloor_p1']).then(function () {
+        try {
+          var cpS = function (def) { return JSON.parse(JSON.stringify(def)); };
+          var ruleSd = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || '', !!s.pillar].join(':'); }).join('|'); };
+          CAsd.on = false; var r0 = ruleSd(isoSd.load(cpS(D.MAPS.gulch))); CAsd.on = true;
+          var mG = isoSd.load(cpS(D.MAPS.gulch)), cave = mG.props.filter(function (p) { return /^(stalactite|trickle|drip)$/.test(p.kind) || p.caveName === 'cave_mushrooms'; }).length;
+          var stg = mG.props.filter(function (p) { return p.kind === 'pillar' && p.sq && p.sq.ch === 'P'; }), stgArt = stg.filter(function (p) { return !!p.caveName; }).length;
+          var webF = mG.props.filter(function (p) { return p.kind === 'webfloor'; }).length, sh = CAsd.sheetsFor(D.MAPS.gulch).join(','), ps = D.circles.propSheets(cpS(D.MAPS.gulch));
+          var others = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt && !D.MAPS[k].caveArt.outdoor; }), hung = 0;
+          others.forEach(function (k) { hung += isoSd.load(cpS(D.MAPS[k])).props.filter(function (p) { return p.kind === 'stalactite'; }).length; });
+          okSd(!!(D.MAPS.gulch.caveArt && D.MAPS.gulch.caveArt.outdoor) && cave === 0 && stg.length > 0 && stgArt === stg.length && webF > 10 && sh === 'cavewall_p1,cavescenery_p1' && ps.indexOf('cavescenery_p1') >= 0 && ruleSd(mG) === r0 && hung > 30,
+            '5 Web Gulch\'s strung end under the sky: ' + cave + ' stalactites, trickles or cave mushrooms (want none); its ' + stg.length + ' stalagmites the art\'s (' + stgArt + '), ' + webF + ' floor webs; its sheets ' + sh + '; the rules the same with the art off ' + (ruleSd(mG) === r0) + '; the ' + others.length + ' caves still hang ' + hung + ' stalactites');
+        } catch (e5) { repSd.errors.push(String(e5 && e5.stack || e5).slice(0, 900)); }
+        endSd();
+      }, failSd);
+    } catch (e0) { failSd(e0); }
+    return;
+  }
   // THE FIELD IN THE DRAWN ART (mode=field1204; the field seat, 12-04 -- Griz: "that recent 'signature mapping' with the art hasn't been applied to the random encounter map
   // generation even though we have the art to do so now, correct?"): THE WORLD's road fields (js/world.js W.field, W.fieldArt) wear the hand-made outdoor maps' art. A field
   // of every ground kind on a pinned seed -- the grid's field (W.deep, the gap 8), and the simple fight's ISO and ACROSS -- checked: 1. its rows as main made them (the hashes
@@ -39537,7 +39606,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var made = function (c) { var o = optsOf(c.how); D.seed = c.seed; var def = Wfd.field(c.e, o), after = D.seed; D.seed = c.seed; for (var i = 0; i < def.rows.length * def.rows[0].length; i++) D.rand(); return { def: def, draws: after === D.seed, w: def.rows[0].length, h: def.rows.length }; };
       CASES.forEach(function (c) { var r = made(c); c.def = r.def; c.draws = r.draws; c.hash = D.hash(r.def.rows.join('|')); c.copy = JSON.parse(JSON.stringify(r.def)); });
       // 1. the rows as main made them, one D.rand() a square
-      var MAIN = { 'plains-grid': 3205393956, 'verge-grid': 1172209103, 'farms-grid': 234887476, 'hills-grid': 3677561995, 'woods-grid': 239336388, 'wet-grid': 146067051, 'town-grid': 2998678413, 'water-grid': 3998395715, 'mtn-grid': 139251332, 'gulch-grid': 1990783002, 'rift-grid': 864881029, 'stream-grid': 2240048310, 'patches-grid': 568514290, 'plains-iso': 2315931379, 'plains-across': 2584185412, 'farms-iso': 3867807556, 'farms-across': 166360934, 'woods-iso': 4087536158, 'woods-across': 3029874533, 'gray-iso': 417266662, 'gray-across': 3095316362 }; // (the hashes on main 96028c7a, the old js/world.js: its run of this mode, 12-04)
+      var MAIN = { 'plains-grid': 3205393956, 'verge-grid': 1172209103, 'farms-grid': 234887476, 'hills-grid': 3677561995, 'woods-grid': 239336388, 'wet-grid': 146067051, 'town-grid': 2998678413, 'water-grid': 3998395715, 'mtn-grid': 1460762372, 'gulch-grid': 1990783002, 'rift-grid': 864881029, 'stream-grid': 2240048310, 'patches-grid': 568514290, 'plains-iso': 2315931379, 'plains-across': 2584185412, 'farms-iso': 3867807556, 'farms-across': 166360934, 'woods-iso': 4087536158, 'woods-across': 3029874533, 'gray-iso': 603414963, 'gray-across': 3571175932 }; // (the hashes on main 96028c7a, the old js/world.js: its run of this mode, 12-04; the three mountain fields' since 12-05, his "one side of the map being the mountain": mode=sides1205)
       var rowBad = CASES.filter(function (c) { return MAIN[c.id] !== c.hash || !c.draws; }).map(function (c) { return c.id + ' ' + c.hash + (c.draws ? '' : ' (draws)'); });
       okFd(!rowBad.length, '1 the rows of ' + CASES.length + ' fields (every ground, the grid\'s, the simple fight\'s ISO and ACROSS, a stream, patches) as main made them, one D.rand() a square' + (rowBad.length ? ' -- ' + rowBad.join('; ') : ''));
       // what each field holds

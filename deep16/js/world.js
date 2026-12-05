@@ -1201,6 +1201,13 @@
     verge: [[['g', 0.5], ['T', 0.58], ['~', 0.64]], [['g', 0.35], ['T', 0.38]]], plains: [[['r', 0.15], ['g', 0.45]], [['r', 0.06], ['g', 0.2]]],
     town: [[['k', 0.3], ['f', 0.5]], [['k', 0.05]]], water: [[['D', 0.8], ['~', 1]], [['~', 0.6]]], rift: [[['#', 1]], [['r', 0.3], ['#', 0.4]]]
   };
+  // WHICH EDGES ARE WALLS (RULED 12-05, Griz, on the field seat's question 1 -- the mountains' edge rock read as the ring of walls he ruled off the outdoor maps on 12-03:
+  // "The mountain road is better with one side of the map being the mountain the road is going up - with gulch or rift having walls on two sides"): an edge is the field's
+  // far side (its first row), its near side (its last) or, in the simple fight, an end (its first and last columns -- the grid's ends were open ever). On the MOUNTAINS
+  // the far side is the mountain, rock on 85 squares in 100 (it stood 60, broken pillars), and the near side and the ends are open: their rock is rough ground. A GULCH
+  // and THE RIFT keep their walls on the far and near sides, and their ends open: the simple fight had walled them on all four. The same roll a square as before, so the
+  // seeds still line up (mode=sides1205)
+  var FIELD_SIDE = { mtn: { far: [['#', 0.85], ['r', 1]], open: ['near', 'end'] }, gulch: { open: ['end'] }, rift: { open: ['end'] } };
   function fieldKind(t, wet) { return /^(black|gray|coastal)$/.test(t) ? 'mtn' : t === 'woods' ? 'woods' : t === 'hills' || t === 'foothills' ? 'hills' : t === 'gulch' ? 'gulch' : wet || t === 'bog' ? 'wet' : t === 'farms' ? 'farms' : t === 'verge' ? 'verge' : t === 'town' ? 'town' : t === 'lake' || t === 'sea' ? 'water' : t === 'rift' ? 'rift' : 'plains'; }
   W.groundName = function (t) { return M.terr[t].name.replace(/^the /i, '').replace(/ \(.*\)$/, ''); }; // ("on the Verge", not "on the the Verge (grass)")
   W.field = function (e, o) {
@@ -1213,11 +1220,15 @@
     for (var y = 0; y < h; y++) {
       var row = '', er = '';
       for (var x = 0; x < w; x++) {
-        var lane = inLane(x, y), r0 = D.rand(), ch = '.', edge = y === 0 || y === h - 1 || (o && !o.grid && (x === 0 || x === w - 1)); // (o.grid: the grid's lineup, W.lineup -- its ends open as ever)
+        var side = y === 0 ? 'far' : y === h - 1 ? 'near' : o && !o.grid && (x === 0 || x === w - 1) ? 'end' : null; // (o.grid: the grid's lineup, W.lineup -- its ends open as ever)
+        var lane = inLane(x, y), r0 = D.rand(), ch = '.', edge = !!side;
         var kind = k2 && hh(e.q * 64 + (x >> 2), e.r * 64 + (y >> 1), salt) < sh2 ? k2 : k1; // (the second ground in patches, four squares by two)
         if (road && onRoad(x, y)) ch = ',';
         else if (x === rx) ch = r0 < 0.75 ? '~' : 'D';
-        else if (edge || !lane) { var P = FIELD[kind][edge ? 0 : 1]; for (var pi = 0; pi < P.length; pi++) if (r0 < P[pi][1]) { ch = P[pi][0]; break; } }
+        else if (edge || !lane) {
+          var FS = FIELD_SIDE[kind], P = side === 'far' && FS && FS.far || FIELD[kind][edge ? 0 : 1]; for (var pi = 0; pi < P.length; pi++) if (r0 < P[pi][1]) { ch = P[pi][0]; break; }
+          if (ch === '#' && side && FS && FS.open && FS.open.indexOf(side) >= 0) ch = 'r'; // (an open edge: no wall, rough ground -- FIELD_SIDE)
+        }
         else ch = wet && r0 < 0.12 ? '~' : '.';
         row += ch; er += FIELD_EARTH[kind] ? 'e' : ' ';
       }

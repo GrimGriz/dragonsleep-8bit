@@ -33,7 +33,7 @@
 // above it the ettercap sits braiding. The slab at (3, 10-11) is the only way up.
 // TURNED A QUARTER (10-31, Griz: "quarter turn now"; the iso roam of this gully, js/gulch.js, closes to the NW and opens east, and this map's back wall had faced NE): every square below is the first draft's (x, y) as (y, 17 - x), the map now 14 wide and 18 tall -- the back wall the NW edge, the party's way in the SE; data/fights.js turns the foes' squares (the ettercap, the ettercap ladder, the snared lad) with it
 window.D16.MAPS.gulch = {
-  caveArt: { floor: 'none' }, // (2026-12-03, the maps seat: a ravine's rock in the caves' art -- its walls, stubs and ledges, the stone, the scenery -- its earth floor its own: js/caveart.js; his "2 - leans")
+  caveArt: { floor: 'none', outdoor: true }, // (2026-12-03, the maps seat: a ravine's rock in the caves' art -- its walls, stubs and ledges, the stone, the scenery -- its earth floor its own: js/caveart.js; his "2 - leans") (12-05, the field seat: `outdoor`, under the sky -- no cave stalactites hung by its walls; Griz: "those stalag-from the top things look bad, was the question to remove them?")
   name: 'Web Gulch',
   rubble: true, // (2026-12-02, the mouse-and-maps seat: rubble_p1's scatter on every r here, as the camp and the Breach have it -- the map review of 12-02)
   sub: 'the strung end',
