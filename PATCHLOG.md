@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-05
 
+- 2026-12-05 · `c8c7ff09` · the eyes · Every ear file (Sylvia's table, the gallery, situations.html) carries his game: her moment's slot and the NOTES box's unsaved draft (keys1028) · *"I need a way to bring sylvia's slot to you to parse when I save the other stuff, she'll be out of the game when it's done"*
 - 2026-12-05 · `b11413d6` · the maps · A mountain field's side climbs: terraces a step a row to its rock, the lines' ground level, the near side a step down; flat against sloped the same on the same seeds (sides1205); by the field seat · *"should the mountain roads ascend/descend instead of being flat?"*; *"B looks good"*
 - 2026-12-05 · `b23b2f78` · the maps · Web Gulch's strung end (the single-fight map, not the roam) under the sky: no cave stalactites, its stalagmites and floor webs the art's; by the field seat · *"those stalag-from the top things look bad, was the question to remove them?"*
 - 2026-12-05 · `b23b2f78` · the maps · The road fields' walls: a mountain field's far side the mountain, its near side and the simple fight's ends open; a gulch and the Rift walls on two sides, their ends open (sides1205); by the field seat · *"The mountain road is better with one side of the map being the mountain the road is going up - with gulch or rift having walls on two sides"*
