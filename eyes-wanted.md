@@ -56,6 +56,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` (and `&ground=black`, `&ground=rift`, `&ground=gulch`), FIGHT for the simple fight, R for the grid; `deep16/?fight=ettercap&lvl=3` for Web Gulch. He has seen headless shots of all of these on the reading page (`the-lab/road-fields-2026-12-05/`), not the game.
 - judge: the mountain reads as one side of the road; the ravines' two walls; the strung end's back wall without the hanging stones.
 - commits: `b23b2f78`, on main, not on live (the mountain's slope comes with the next entry)
+### 2026-12-05 -- the fixes seat fixes-1205 -- a hero who runs for its life stays away, or fights
+- built: a hero the AI pulls out of reach for its life stays out of reach (runs again if one comes up beside it, its own potion, a shot or a spell from where it stands, the Dodge) till healed above the line; with nothing to mend it, or the last one up, it fights (deep16/js/tactics.js TX.awayTurn, TX.mendFor)
+- see it: a watched Pocket DM fight with a hero low and a healer standing -- the Fare Home's ninth (the Shambling Mound) at the run's end
+- judge: his FIGHT 9 -- Bruin ran, then dashed back in, by turns: does the one who runs now stay away till healed, and the one with no healer fight
+- commits: branch `fixes-1205`, `4ed50842`
+
 ### 2026-12-05 -- the fixes seat fixes-1205 -- the dancing lights drift
 - built: moving the dancing lights (the bonus action) glides the four square by square to the new point, the light with them, with no cast pose or cast sound (deep16/js/magic.js)
 - see it: Aurdin's Dancing Lights in the Guano Galleries' dens, or `deep16/?npc=goblin&vs=wizard:4:human&lvl=4` -- cast it, then move it next turn
