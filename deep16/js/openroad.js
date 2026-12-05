@@ -35,8 +35,9 @@
     var o = def.openRoad, row = def.rows[y] || '', c = row.charAt(x), road = o.road || '', on = function (ch) { return !!ch && (road.indexOf(ch) >= 0 || 'WV'.indexOf(ch) >= 0); };
     if (o.ground === false && c !== '#') return null; // (`ground: false`: the bounds only, the map's own floor kept -- the Glowseep's bog, 12-03 later; grass under the bank)
     if (road && on(c) && o.along) {
-      var cy = function (dy) { return on((def.rows[y + dy] || '').charAt(x)); }, up = cy(-1), dn = cy(1);
-      var nx = o.along === 'xy' ? 'dirt_road_x' : !up && !dn ? 'ruts_x' : !up ? 'verge_edge_ur' : !dn ? 'verge_edge_ll' : cy(-2) ? 'dirt_road_x' : 'ruts_x';
+      var cy = function (dy) { return on((def.rows[y + dy] || '').charAt(x)); }, up = cy(-1), dn = cy(1), bareR = !!(o.earth && (o.earth[y] || '').charAt(x) === 'e');
+      // (on bare earth no verge: the verges' edges are grass, a green stripe down a mountain road -- 12-05, seen in the field seat's shots; its first row the ruts, the rest plain road)
+      var nx = o.along === 'xy' ? 'dirt_road_x' : !up && !dn ? 'ruts_x' : bareR ? (!up ? 'ruts_x' : 'dirt_road_x') : !up ? 'verge_edge_ur' : !dn ? 'verge_edge_ll' : cy(-2) ? 'dirt_road_x' : 'ruts_x';
       return nx + '_' + v4(x, y, nx);
     }
     if (road && on(c)) {

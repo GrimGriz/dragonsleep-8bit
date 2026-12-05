@@ -39587,12 +39587,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
               var nm = OR.groundAt(d, s.x, s.y), want = '.grT,fk'.indexOf(s.ch) >= 0;
               if (want && (!nm || !FL[nm] || !d.groundArt(s.x, s.y, m))) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' ' + s.ch + ' ' + nm);
               if (!want && nm) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' ' + s.ch + ' takes ' + nm);
-              if (s.ch === ',') { var fam = nm.replace(/_\d$/, ''); (roadNames[c.how] = roadNames[c.how] || {})[fam] = 1; }
+              if (s.ch === ',') { var fam = nm.replace(/_\d$/, ''), onE = !!(d.openRoad.earth && (d.openRoad.earth[s.y] || '').charAt(s.x) === 'e'); (roadNames[c.how + (onE ? '-earth' : '')] = roadNames[c.how + (onE ? '-earth' : '')] || {})[fam] = 1; if (onE && /^verge/.test(fam)) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' a grass verge on bare earth ' + nm); } // (12-05: no verge on earth)
               if (nm && /^bare_earth/.test(nm)) earthN++; if (nm && /^grass/.test(nm)) grassN++;
             });
           });
           var rn = function (h) { return Object.keys(roadNames[h] || {}).sort().join(','); };
-          okFd(!gBad.length && rn('grid') === 'ruts_x' && rn('iso') === 'verge_edge_ll,verge_edge_ur' && rn('across') === 'dirt_road_x' && earthN > 50 && grassN > 200, '5 the ground: every open square of the field the open road\'s tile on its sheet (grass ' + grassN + ', bare earth ' + earthN + '), rock and water none; the road the grid\'s ruts (' + rn('grid') + '), ISO\'s two verges (' + rn('iso') + '), ACROSS\'s diagonal plain dirt (' + rn('across') + ')' + (gBad.length ? ' -- ' + gBad.slice(0, 6).join('; ') : ''));
+          okFd(!gBad.length && rn('grid') === 'ruts_x' && rn('grid-earth') === 'ruts_x' && rn('iso') === 'verge_edge_ll,verge_edge_ur' && rn('iso-earth') === 'dirt_road_x,ruts_x' && rn('across') === 'dirt_road_x' && rn('across-earth') === 'dirt_road_x' && earthN > 50 && grassN > 200, '5 the ground: every open square of the field the open road\'s tile on its sheet (grass ' + grassN + ', bare earth ' + earthN + '), rock and water none; the road the grid\'s ruts (' + rn('grid') + '; on earth ' + rn('grid-earth') + '), ISO\'s two verges (' + rn('iso') + '; on earth no grass verge, 12-05: ' + rn('iso-earth') + '), ACROSS\'s diagonal plain dirt (' + rn('across') + '; ' + rn('across-earth') + ')' + (gBad.length ? ' -- ' + gBad.slice(0, 6).join('; ') : ''));
           var pBad = [], tally = { trees: 0, fences: 0, rails: 0, piles: 0, water: 0, reeds: 0, low: 0, cave: 0, rockArt: 0, chips: 0, rough: 0 };
           CASES.forEach(function (c) {
             var m = M2[c.id], d = m.def;
