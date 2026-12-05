@@ -4638,6 +4638,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.rules.startTurn(c4); c4.facing = east; runF(D.magic.cast(B4, c4, 'sacredflame', 0, g4));
       okF('2 Sacred Flame at the goblin to the north: she turns to it (' + c4.facing + ', N ' + north + ')', c4.facing === north);
       okF('2 faceTo at one\'s own square keeps the facing: ' + B4.faceTo(c4, c4), B4.faceTo(c4, c4) === c4.facing);
+      // 3 SCORCHING RAY'S LOST RAY (his watched fight of 12-04 03:57Z, seed 4: "SCORCHING RAY (L2) -- 3 rays", the first kills a Pike Trooper, the second hits another, no
+      // third logged -- it was aimed at the one already down and skipped in silence): the card says so (no spare ray on the grid, RULED 10-22)
+      var B5 = mkF('?npc=goblin,goblin&lvl=3&vs=wizard:3:human'), w5 = sideF(B5, 'party')[0], gA = sideF(B5, 'foe')[0], gB = sideF(B5, 'foe')[1];
+      w5.x = 8; w5.y = 8; gA.x = 8; gA.y = 4; gB.x = 10; gB.y = 4; gA.hp = 1; D.rules.startTurn(w5); B5.active = w5;
+      D.d = function (n) { return n === 20 ? 15 : d0F.apply(this, arguments); };
+      var n5 = (B5.log || []).length; runF(D.magic.cast(B5, w5, 'scorchingray', 2, { units: [gA, gB, gA] })); D.d = d0F;
+      var l5 = logF(B5, n5), rays5 = (l5.match(/> Goblin  Scorching Ray/g) || []).length;
+      okF('3 three rays at A, B, A with A at 1 hp: two loosed (' + rays5 + '), the third said (' + (l5.match(/The third ray[^|]*/) || [''])[0] + ')', rays5 === 2 && /The third ray was for the Goblin, down already: it flies on, spent/.test(l5));
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);
