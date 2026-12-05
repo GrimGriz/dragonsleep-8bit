@@ -2942,9 +2942,10 @@
     // the +5 turns the blow; one run by the AI never asks)
     if (hit && nat !== 20 && tgt.reaction > 0 && !tgt.conds.shield && RU.canAct(tgt) && (tgt.known || []).indexOf('shield') >= 0 && slotFor(tgt, 1) && total < ac + 5 && (!tgt.guest || tgt.classAI)) {
       this.card([head, line + why], 300, cid);
-      var yes = byAI(tgt) ? true : yield { prompt: { who: tgt, title: tgt.name + ': SHIELD?', lines: ['The ' + total + ' would hit AC ' + ac + '.', '+5 AC makes it ' + (ac + 5) + ': a miss. (a level-' + slotFor(tgt, 1) + ' slot, the reaction)'], opts: [{ label: 'CAST SHIELD', value: true }, { label: 'TAKE IT', value: false }] } };
+      var yes = byAI(tgt) ? true : yield { prompt: { who: tgt, title: tgt.name + ': SHIELD?', lines: ['The ' + total + ' would hit AC ' + ac + '.', '+5 AC makes it ' + (ac + 5) + ': a miss. (a level-' + slotFor(tgt, 1) + ' slot, the reaction' + (tgt.ready ? ': ' + Battle.readyGone(tgt.ready) : '') + ')'], opts: [{ label: 'CAST SHIELD', value: true }, { label: 'TAKE IT', value: false }] } }; // (a ready held: it waits on that reaction -- 12-05, readyLetGo)
       if (yes) {
         var sl = slotFor(tgt, 1); tgt.slots[sl - 1]--; tgt.reaction = 0; tgt.conds.shield = true;
+        if (tgt.ready) this.readyLetGo(tgt, 'the reaction went to Shield');
         FX.ring(tgt, 'glow', 50); D.sfx('buff');
         if (D.spr.anim(tgt.sheet, 'defend')) { tgt.anim = 'defend'; tgt.animT = this.t; } // (a sheet's Defend row as the barrier goes up: Aurdin's ART-72, 10-18)
         else if (D.spr.anim(tgt.sheet, 'castup')) { tgt.anim = 'castup'; tgt.animT = this.t; } // (or its gesture for a spell aimed at no one creature: the General's Hand Weave, 11-10)
@@ -3438,6 +3439,17 @@
     });
   };
   Battle.prototype.readyHad = function (u, rd) { var h = {}; this.readyTargets(u, rd).forEach(function (w) { h[w.id] = 1; }); return h; };
+  // A READY WITH NO REACTION TO RELEASE IT (12-05, Griz's card eyes-ready-once-1201: "After HOLD, is it asked only once for that goblin's walk? No: yes, but the second goblin
+  // didn't trigger the held ready?" -- his record of 12-05 01:55Z: the wizard held his readied Burning Hands for the first goblin, cast SHIELD on that goblin's blow, and the
+  // second goblin walked up unasked: Shield had spent the one reaction the ready waits on, and nothing said so. SRD 5.1, Ready: "When the trigger occurs, you can either take
+  // your reaction right after the trigger finishes or ignore the trigger"; Shield is "1 reaction"): the readied thing is let go and the card says why -- at once where the
+  // reaction goes to Shield (the SHIELD? ask says so first), and at its next trigger where something else took it (an opportunity attack, a Protection, a Shocking Grasp)
+  Battle.prototype.readyLetGo = function (w, why) {
+    var rd = w && w.ready; if (!rd) return;
+    delete w.ready; if (rd.what === 'spell' && w.conc && w.conc.id === 'ready') delete w.conc; // (the held magic goes, and the slot with it: rules.js startTurn's dissipating)
+    this.card(['{o}' + w.name + '\'s readied ' + (rd.what === 'move' ? 'move' : rd.what === 'cmd' ? rd.name.toUpperCase() : rd.name) + ' is let go{/}: ' + why + '.'], 200);
+  };
+  Battle.readyGone = function (rd) { return 'the readied ' + (rd.what === 'move' ? 'move' : rd.what === 'cmd' ? rd.name.toUpperCase() : rd.name) + ' goes with it'; }; // (the SHIELD? ask's warning)
   // asked of every event that could bring a foe to a readier: a step (moveAlong), a burrower up (ai.js rise), a phase spider out, a spell's end (exec cast), a blow from hiding
   // (attack). Each readier with its reaction looks at who it could strike now against who it could before: a new one springs it -- a player's hero asked, the AI's at once --
   // and the list is kept either way. `about`: the one whose doing it was, struck first when it is among the new
@@ -3446,15 +3458,16 @@
   // "you can either take your reaction right after the trigger finishes or ignore the trigger", till the start of the readier's turn)
   // (never the readier's own turn: RULED 10-05, "the action stored as reaction goes off if triggered on someone else's turn" -- exec 'ready')
   Battle.prototype.readyHook = function* (about, how) {
-    var self = this, rs = this.units.filter(function (w) { return w.ready && (w.ready.trigger || 'near') === 'near' && w.reaction > 0 && RU.canAct(w) && G.standing(w) && w !== self.active; });
+    var self = this, rs = this.units.filter(function (w) { return w.ready && (w.ready.trigger || 'near') === 'near' && RU.canAct(w) && G.standing(w) && w !== self.active; }); // (one with no reaction left too: its trigger lets the ready go, readyLetGo -- 12-05)
     for (var i = 0; i < rs.length; i++) {
-      var w = rs[i], rd = w.ready; if (!rd || w.reaction <= 0 || !RU.canAct(w)) continue; // (sprung already from inside another's strike -- a readied spell's own attack asks the hook again)
+      var w = rs[i], rd = w.ready; if (!rd || !RU.canAct(w)) continue; // (sprung already from inside another's strike -- a readied spell's own attack asks the hook again: the ready is gone)
       var now = this.readyTargets(w, rd), fresh = now.filter(function (t) { return !(rd.had || {})[t.id]; });
       rd.had = {}; now.forEach(function (t) { rd.had[t.id] = 1; });
       var sight = rd.what === 'spell' || (rd.wp && rd.wp.ranged) || !!rd.see, mvKey = about ? about.id + '@' + this.round + ':' + (this.active ? this.active.id : '') : null;
       var mover = !fresh.length && how === 'move' && sight && about && now.indexOf(about) >= 0 && rd.heldFor !== mvKey ? about : null;
       if (!fresh.length && !mover) continue;
       var foe = mover || (about && fresh.indexOf(about) >= 0 ? about : fresh[0]);
+      if (w.reaction <= 0) { this.readyLetGo(w, Battle.nm(foe, true) + (mover ? ' moves' : ' comes ' + (sight ? 'into sight' : 'within reach')) + ', and no reaction is left to release it'); continue; } // (12-05: spent since the readying -- readyLetGo)
       var sprung = yield* this.readySpring(w, rd, { foe: foe, why: Battle.nm(foe, true) + (mover ? ' moves.' : ' comes ' + (sight ? 'into sight' : 'within reach') + '.') });
       if (!sprung && w.ready && mvKey && foe === about) w.ready.heldFor = mvKey; // (HOLD on "comes into sight" holds for the rest of that walk too -- 11-24, the desk's B5, his 11-23 hyenas: a readied Burning Hands asked "comes into sight" and then "moves" for one hyena's one walk)
       if (about && (about.dead || about.hp <= 0)) return;
@@ -3538,9 +3551,9 @@
     for (var i = 0; i < got.length; i++) yield* this.readyOn('harry', { foe: got[i].w, ally: actor, why: Battle.nm(actor, true) + (got[i].k ? ' has ' + Battle.nm(got[i].w) + ' ' + Battle.HARRY[got[i].k] : ' shoves ' + Battle.nm(got[i].w)) + '.' });
   };
   Battle.prototype.readyOn = function* (kind, ctx, own) {
-    var self = this, rs = this.units.filter(function (w) { return w.ready && w.ready.trigger === kind && w.reaction > 0 && RU.canAct(w) && G.standing(w) && w !== (own || self.active); });
+    var self = this, rs = this.units.filter(function (w) { return w.ready && w.ready.trigger === kind && RU.canAct(w) && G.standing(w) && w !== (own || self.active); }); // (one with no reaction left too: readyLetGo, below -- 12-05)
     for (var i = 0; i < rs.length; i++) {
-      var w = rs[i]; if (!w.ready || w.ready.trigger !== kind || w.reaction <= 0 || !RU.canAct(w) || this.over()) continue;
+      var w = rs[i]; if (!w.ready || w.ready.trigger !== kind || !RU.canAct(w) || this.over()) continue;
       if (kind === 'ally' && (!G.hostile(w, ctx.foe) || G.hostile(w, ctx.ally) || !(ctx.ally === w || D.magic.sees(self, w, ctx.ally)))) continue; // (one of us: you too)
       if (kind === 'down' && (ctx.ally === w || G.hostile(w, ctx.ally))) continue; // (heard, if not seen: a cry, a fall)
       // (you see it cast: the caster in sight, or what it does -- a creature it lands on (you too), a square of what it lays. 10-02, Griz: "could we 'you see a spell cast'
@@ -3559,6 +3572,7 @@
         if (near) cx = Object.assign({}, ctx, { foe: near });
       }
       if (!this.readyCan(w, w.ready, cx, kind)) continue; // (out of its reach: not asked, and it waits for the next -- readyCan)
+      if (w.reaction <= 0) { this.readyLetGo(w, (cx.why ? String(cx.why).replace(/[.\s]+$/, '') + ', and ' : '') + 'no reaction is left to release it'); continue; } // (12-05: spent since the readying -- readyLetGo)
       yield* this.readySpring(w, w.ready, cx);
     }
   };

@@ -4580,6 +4580,59 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     return;
   }
   function GN_setup(Bx) { if (window.DS.G && window.DS.G.setup && window.DS.G.map) window.DS.G.setup(window.DS.G.map, Bx.units); }
+  // THE SEAT FIXES OF 12-05 (mode=fixes1205; the lanes desk's seat fixes-1205, on his "2 - fix the stuff that's not pikes and shields/soldiering"): his cards and records of
+  // 12-04 and 12-05, one numbered part an item (the grid's rules lane, its 12-05 section)
+  if (get('mode', '') === 'fixes1205') {
+    var repF = { checks: [], errors: [] }, d0F = D.d;
+    function okF(what, v) { repF.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkF(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function sideF(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    // drives a generator: a prompt answered by o.ans (else its first option), an aim by o.aim (else HOLD, null); gives back the asks it met
+    function runF(g, o) { o = o || {}; var v, k = 0, st, asks = []; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) { asks.push(st.value.prompt.title + ' / ' + (st.value.prompt.lines || []).join(' / ')); v = o.ans ? o.ans(st.value.prompt) : st.value.prompt.opts[0].value; } else if (st.value && st.value.aim) { asks.push('AIM ' + st.value.aim.who.name + ' / ' + st.value.aim.ctx.why); v = o.aim ? o.aim(st.value.aim) : null; } } return asks; }
+    function logF(Bx, n) { return (Bx.log || []).slice(n).join(' | '); }
+    try {
+      // 1 READY HELD: THE NEXT FOE ASKS (his card eyes-ready-once-1201, 12-05: "the second goblin didn't trigger the held ready?"; his record 12-05 01:55Z). A wizard readies
+      // Burning Hands; goblin 1 comes into sight and he HOLDs; goblin 2's walk is a new trigger and asks. With Shield cast on goblin 1's blow in between, the ready is let go at
+      // once and the card says so (the SHIELD? ask says it first); one whose reaction something else took is let go at its next trigger, said
+      function stage1(shield) {
+        var Bx = mkF('?npc=goblin,goblin&lvl=3&vs=wizard:3:human'), wz = sideF(Bx, 'party')[0], gs = sideF(Bx, 'foe');
+        if (wz.known.indexOf('burninghands') < 0) wz.known.push('burninghands'); wz.x = 8; wz.y = 8; gs[0].x = 10; gs[0].y = 1; gs[1].x = 8; gs[1].y = 1; D.rules.startTurn(wz); Bx.active = wz;
+        runF(Bx.exec(wz, { do: 'ready', trigger: 'near', what: 'spell', id: 'burninghands', slot: 1 }));
+        return { B: Bx, wz: wz, g1: gs[0], g2: gs[1] };
+      }
+      var s1 = stage1(), B1 = s1.B;
+      okF('1 the wizard readies Burning Hands: ' + JSON.stringify(s1.wz.ready && { name: s1.wz.ready.name, trigger: s1.wz.ready.trigger }) + ' (knows ' + (s1.wz.known || []).join(',') + '; level ' + s1.wz.lvl + ')', !!s1.wz.ready && s1.wz.ready.id === 'burninghands');
+      B1.active = s1.g1; D.rules.startTurn(s1.g1); s1.g1.x = 9; s1.g1.y = 7;
+      var a1 = runF(B1.readyHook(s1.g1, 'move'));
+      okF('1 goblin 1 comes into sight: asked once, HELD (' + a1.join(' ; ') + '), ready ' + !!s1.wz.ready + ', reaction ' + s1.wz.reaction, a1.length === 1 && /AIM/.test(a1[0]) && !!s1.wz.ready && s1.wz.reaction === 1);
+      var a1b = runF(B1.readyHook(s1.g1, 'move'));
+      okF('1 goblin 1 steps again in the same walk: not asked again (' + a1b.length + ')', a1b.length === 0);
+      B1.active = s1.g2; D.rules.startTurn(s1.g2); s1.g2.x = 8; s1.g2.y = 7;
+      var a1c = runF(B1.readyHook(s1.g2, 'move'));
+      okF('1 goblin 2 walks up after the hold: asked (' + a1c.join(' ; ') + ')', a1c.length === 1 && /Goblin/.test(a1c[0]));
+      // with Shield on goblin 1's blow (the record's order): the ask warns, the ready goes, and goblin 2's walk is told why nothing springs
+      var s2 = stage1(), B2 = s2.B; B2.active = s2.g1; D.rules.startTurn(s2.g1); s2.g1.x = 9; s2.g1.y = 7;
+      runF(B2.readyHook(s2.g1, 'move'));
+      var acW = D.rules.ac(s2.wz, s2.g1), gAtk = s2.g1.attacks.scimitar || s2.g1.attacks[Object.keys(s2.g1.attacks)[0]];
+      D.d = function (n) { return n === 20 ? Math.max(2, Math.min(19, acW - gAtk.atk)) : d0F.apply(this, arguments); };
+      var n2 = (B2.log || []).length, a2 = runF(B2.attack(s2.g1, s2.wz, gAtk)); D.d = d0F;
+      var sh2 = a2.filter(function (x) { return /SHIELD\?/.test(x); })[0] || '';
+      okF('1 the SHIELD? ask names the ready it spends (' + sh2 + ')', /readied Burning Hands goes with it/.test(sh2));
+      okF('1 Shield cast: the ready let go, said (' + logF(B2, n2).slice(0, 260) + '), concentration ' + JSON.stringify(s2.wz.conc && s2.wz.conc.id), !s2.wz.ready && s2.wz.conds.shield && /readied Burning Hands is let go: the reaction went to Shield/.test(logF(B2, n2)) && !(s2.wz.conc && s2.wz.conc.id === 'ready'));
+      B2.active = s2.g2; D.rules.startTurn(s2.g2); s2.g2.x = 8; s2.g2.y = 7;
+      var a2c = runF(B2.readyHook(s2.g2, 'move'));
+      okF('1 then goblin 2 walks up: nothing asked (' + a2c.length + ')', a2c.length === 0);
+      // the reaction spent by something else (an opportunity attack): at the next trigger, let go and said
+      var s3 = stage1(), B3 = s3.B; s3.wz.reaction = 0; B3.active = s3.g2; D.rules.startTurn(s3.g2); s3.g2.x = 8; s3.g2.y = 7;
+      var n3 = (B3.log || []).length, a3 = runF(B3.readyHook(s3.g2, 'move'));
+      okF('1 a ready whose reaction went elsewhere: not asked, let go at its trigger (' + logF(B3, n3).slice(0, 200) + ')', a3.length === 0 && !s3.wz.ready && /let go: The Goblin comes into sight, and no reaction is left to release it/.test(logF(B3, n3)));
+    } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
+    D.d = d0F;
+    if (errs.length) repF.errors = repF.errors.concat(errs);
+    var preF = document.createElement('pre'); preF.id = 'out'; preF.textContent = 'BENCH16 ' + JSON.stringify(repF);
+    document.body.appendChild(preF);
+    return;
+  }
   if (get('mode', '') === 'ready1005') {
     var repR = { checks: [], errors: [] };
     function okR(what, v) { repR.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
