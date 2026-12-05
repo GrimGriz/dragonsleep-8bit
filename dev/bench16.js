@@ -4665,6 +4665,29 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var t4 = stage4(true), u4 = stage4(false);
       okF('4 turned on the paladin: the card (' + t4.said.slice(0, 160) + '), its turn ' + JSON.stringify(t4.at), t4.held && /does not let go of Fighter 3\. It turns on Paladin 3/.test(t4.said) && t4.turnedOn != null && t4.at[0] === t4.fi + ' Pincer' && t4.at[1] === t4.pa + ' Pincer');
       okF('4 not turned: the free pincer at the weakest, as before ' + JSON.stringify(u4.at), u4.held && u4.at[0] === u4.fi + ' Pincer' && u4.at[1] === u4.ro + ' Pincer');
+      // 5 THE FLAMING SPHERE'S ROLL SHOWS ITS WAY (his card note, 12-05: "it doesn't do the pathing so you can't tell how it's going to roll, and it does that diagonal efficiency
+      // stuff"): MOVE THE SPHERE's gold squares each carry the way there (js/ui.js dots it under the cursor), square by square from the sphere, 5 ft a square and a diagonal 5 ft
+      // too, as its ROLL N FT says, and the card says so; RAM's creatures carry theirs
+      var B6 = mkF('?npc=goblin&lvl=5&vs=wizard:5:human'), w6 = sideF(B6, 'party')[0], g6 = sideF(B6, 'foe')[0];
+      if (w6.known.indexOf('flamingsphere') < 0) w6.known.push('flamingsphere');
+      g6.hp = g6.maxhp = 200; D.rules.startTurn(w6); B6.active = w6; runF(D.magic.cast(B6, w6, 'flamingsphere', 2, { x: w6.x + 1, y: w6.y }));
+      var z6 = (B6.zones || []).filter(function (z) { return z.id === 'flamingsphere'; })[0], mp6 = null, rp6 = null;
+      if (z6) { g6.x = z6.x + 4; g6.y = z6.y - 3; D.grid.setup(D.grid.map, B6.units.filter(function (w) { return !w.dead; })); }
+      D.rules.startTurn(w6); B6.active = w6;
+      runF(D.magic.cast(B6, w6, 'flamingsphere', 2, w6), { ans: function (p) { if (/MOVE THE SPHERE/.test(p.title) && !mp6) { mp6 = p; return 0; } if (p.ring) return rp6 || !p.opts.some(function (o) { return o.value === 'ram' && o.ok; }) ? 0 : 'ram'; if (/RAM WITH/.test(p.title) && !rp6) { rp6 = p; return 0; } return 0; } });
+      var bad6 = [], diag6 = 0, n6 = 0;
+      if (mp6) mp6.pick.forEach(function (q, i) {
+        var pth = (mp6.paths || {})[q.x + ',' + q.y], lab = mp6.opts[i].label, ft = +(lab.match(/ROLL (\d+) FT/) || [0, -1])[1]; n6++;
+        if (!pth || !pth.length) { bad6.push(q.x + ',' + q.y + ' no way'); return; }
+        var last = pth[pth.length - 1], from = [z6.x, z6.y], okW = last[0] === q.x && last[1] === q.y;
+        pth.forEach(function (s) { var d = Math.max(Math.abs(s[0] - from[0]), Math.abs(s[1] - from[1])); if (d < 1 || (d > 1 && !/JUMP/.test(lab))) okW = false; if (s[0] !== from[0] && s[1] !== from[1]) diag6++; from = s; });
+        if (!/JUMP/.test(lab) && pth.length * 5 !== ft) okW = false;
+        if (!okW) bad6.push(q.x + ',' + q.y + ' ' + lab + ' ' + JSON.stringify(pth));
+      });
+      okF('5 MOVE THE SPHERE: ' + n6 + ' gold squares, each with its way from the sphere at ' + (z6 && z6.x + ',' + z6.y) + ' (' + diag6 + ' diagonal steps among them), 5 ft a square as its ROLL says; wrong: ' + JSON.stringify(bad6.slice(0, 3)), !!mp6 && n6 > 8 && !bad6.length && diag6 > 0);
+      okF('5 the card says the diagonal: ' + JSON.stringify(mp6 && mp6.lines), !!mp6 && mp6.lines.some(function (l) { return /a diagonal 5 ft too/.test(l); }) && mp6.lines.some(function (l) { return /gold dots/.test(l); }));
+      var rw6 = rp6 && rp6.paths && rp6.paths['@' + g6.id];
+      okF('5 RAM WITH THE SPHERE: the goblin\'s way in ' + JSON.stringify(rw6), !!rw6 && rw6.length > 0 && rw6[rw6.length - 1][0] === g6.x && rw6[rw6.length - 1][1] === g6.y);
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);

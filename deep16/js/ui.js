@@ -2710,6 +2710,9 @@
       var on = pickAt(B, B.req.prompt);
       pk.forEach(function (w) { var fc = w.fall ? 'red' : 'gold'; G.foot(w).forEach(function (q) { fillSq(ctx, q[0], q[1], R(fc, 3), w === on ? 0.34 : 0.13, 2); lineSq(ctx, q[0], q[1], R(fc, 4), w === on ? 1 : 0.65, 2); }); }); // (a square over an edge in red: Rootdrag's, a fall -- 10-30)
       if (!on) lineSq(ctx, B.cursor.x, B.cursor.y, R('bone', 1), 0.8, 1);
+      // a pick that knows each one's way there -- the Flaming Sphere's roll, its ram (js/grimoire.js sqPrompt `paths`, 12-05, his "it doesn't do the pathing so you can't tell how
+      // it's going to roll"): the squares it goes through to the one under the cursor, in gold dots, as a hero's MOVE dots its path
+      var rpth = B.req.prompt.paths; if (rpth && on) (rpth[on.id != null ? '@' + on.id : on.x + ',' + on.y] || []).forEach(function (q) { dotSq(q[0], q[1], R('gold', 4)); });
     }
     if (!u) return;
     var T = u.turn, tool = B.tool, cx = B.cursor.x, cy = B.cursor.y;

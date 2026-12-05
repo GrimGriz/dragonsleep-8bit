@@ -1847,7 +1847,10 @@
         var rolls = keys.filter(function (k) { return !reach[k].ram; }), rams = [];
         keys.forEach(function (k) { var r0 = reach[k]; if (!r0.ram) return; var have = rams.filter(function (q) { return q.w === r0.ram; })[0]; if (!have) rams.push({ w: r0.ram, k: k }); else if (r0.cost < reach[have.k].cost) have.k = k; }); // (a big one's nearest square)
         var ramNames = rams.map(function (q) { return nm(B, q.w); }).join(', ');
-        var sqPrompt = function () { return { prompt: { who: u, title: u.name + ': MOVE THE SPHERE -- ' + mv.left + ' FT LEFT', lines: ['A gold square rolls it there.', "X: the sphere's ring -- RAM, END ROLL."], pick: rolls.map(function (k) { return { x: reach[k].x, y: reach[k].y }; }), squares: true,
+        // THE WAY IT ROLLS, SHOWN (12-05, his card note: "it doesn't do the pathing so you can't tell how it's going to roll, and it does that diagonal efficiency stuff"): each
+        // gold square's way there, square by square (`paths`: js/ui.js overlay dots it in gold under the cursor, as a hero's MOVE dots its path); a diagonal the grid's 5 ft, said
+        var wayTo = function (k) { var out = [], c = reach[k]; while (c && c.prev) { out.unshift([c.x, c.y]); c = reach[c.prev]; } return out; };
+        var sqPrompt = function () { var ps = {}; rolls.forEach(function (k) { ps[k] = wayTo(k); }); return { prompt: { who: u, title: u.name + ': MOVE THE SPHERE -- ' + mv.left + ' FT LEFT', lines: ['A gold square rolls it there, along the gold dots:', '5 ft a square, and a diagonal 5 ft too.', "X: the sphere's ring -- RAM, END ROLL."], pick: rolls.map(function (k) { return { x: reach[k].x, y: reach[k].y }; }), squares: true, paths: ps,
             opts: rolls.map(function (k) { var r0 = reach[k]; return { label: 'ROLL ' + r0.cost + ' FT' + (r0.jump ? ', A JUMP' : ''), value: { x: r0.x, y: r0.y } }; }).concat([{ label: 'BACK', value: 0, no: true }]) } }; };
         var to = null;
         var backToRing = B.sphereBackToRing === u; B.sphereBackToRing = null; // (BACK from the squares or the ram the ring opened: the ring again, not the squares a second time)
@@ -1861,7 +1864,8 @@
         if (ask === 'move') {
           to = yield sqPrompt();
         } else if (ask === 'ram') {
-          to = yield { prompt: { who: u, title: u.name + ': RAM WITH THE SPHERE', lines: ['A creature in its reach: it saves, and the sphere stops for this turn.'], pick: rams.map(function (q) { return q.w; }),
+          var rps = {}; rams.forEach(function (q) { rps['@' + q.w.id] = wayTo(q.k); }); // (its way in, dotted under the cursor as the rolls' are)
+          to = yield { prompt: { who: u, title: u.name + ': RAM WITH THE SPHERE', lines: ['A creature in its reach: it saves, and the sphere stops for this turn.'], pick: rams.map(function (q) { return q.w; }), paths: rps,
             opts: rams.map(function (q) { var r0 = reach[q.k]; return { label: 'RAM ' + nm(B, q.w).toUpperCase() + ' (' + r0.cost + ' FT)', value: { x: r0.x, y: r0.y } }; }).concat([{ label: 'BACK', value: 0, no: true }]) } };
         }
         if (!to) { B.sphereBackToRing = u; continue; } // (BACK: the sphere's ring again)
