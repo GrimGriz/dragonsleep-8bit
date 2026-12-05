@@ -26,7 +26,9 @@
   };
   var v4 = function (x, y, salt) { return 1 + (D.hash(salt + ':' + x + ',' + y) % 4); };
   OR.kept = function (o, x, y) { return (o.keep || []).some(function (k) { return x >= k[0] && y >= k[1] && x < k[0] + k[2] && y < k[1] + k[3]; }); };
-  OR.dressed = function (def, x, y) { var r = def.rows[y]; return !!r && r.charAt(x) === '#' && !OR.kept(def.openRoad, x, y); };
+  OR.dressed = function (def, x, y) { var r = def.rows[y], o = def.openRoad; return !!r && r.charAt(x) === '#' && (!OR.kept(o, x, y) || !!(o.dress && o.dress.some(function (q) { return q[0] === x && q[1] === y; }))); };
+  // (`dress: [[x, y], ...]`: those rock squares dressed though `keep` holds them -- their ground painted under them, their rock taken off -- for a drawn thing to stand
+  // on: the road fields' boulders, js/outdoorrock.js, 12-05)
   // the ground tile a square takes, by its glyph
   // (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt: `along: 'x'`, a road running along the grid's x, its rows' edges the verges, one square wide
   // its ruts; `along: 'xy'`, a road on the diagonal, the road's plain dirt; `grass`, the glyphs that stand on grass, '.TP' unless it says; `earth`, rows as the map's, an 'e'
@@ -49,7 +51,7 @@
     if (c && c !== '#' && (o.grass || '.TP').indexOf(c) >= 0) return bare ? 'bare_earth_' + v4(x, y, 'e') : 'grass_' + v4(x, y, 'g');
     if (c === 'r' && bare) return 'bare_earth_' + v4(x, y, 'e');
     if (c === 'g' || c === 'r') return 'rough_grass_' + v4(x, y, 'r');
-    if (c === '#' && OR.dressed(def, x, y)) return 'grass_' + v4(x, y, 'g');
+    if (c === '#' && OR.dressed(def, x, y)) return bare ? 'bare_earth_' + v4(x, y, 'e') : 'grass_' + v4(x, y, 'g');
     return null;
   };
   // the roadside pieces on a dressed # square: its open neighbours say which of its edges the line runs along

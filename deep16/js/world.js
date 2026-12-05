@@ -1237,7 +1237,7 @@
     var def = D.MAPS['world-field'] = { name: M.terr[t].name.replace(/^the /, 'The ').replace(/^./, function (c) { return c.toUpperCase(); }), sub: 'the road, ' + W.timeOfDay(), step: 10, ground: 'earth', rows: rows,
       entry: (o && o.entry) || [[8, 3], [8, 2], [8, 4], [9, 3], [9, 1], [9, 5], [8, 1], [8, 5]], foes: [], wave: null };
     if (k1 === 'mtn') W.mountainSide(def, o, inLane);
-    return W.fieldArt(def, k1, earth);
+    return W.fieldArt(def, k1, earth, t);
   };
   // THE MOUNTAIN'S SIDE CLIMBS (RULED 12-05, Griz, on the field seat's three mocks for his "should the mountain roads ascend/descend instead of being flat?": "B looks
   // good" -- B, the slope across the road, not the road climbing along it): on a mountain field the rows between the lineup and the mountain's rock rise one step (2.5 ft)
@@ -1287,7 +1287,7 @@
     gulch: { trees: ['pine', 'dead_tree'], stumps: 0.2, bushes: 0.2, low: ['grass_tuft_c', 'ferns'], share: 0.3 },
     rift: { trees: ['dead_tree', 'pine'], stumps: 0.3, bushes: 0.1, low: ['grass_tuft_c'], share: 0.2 }
   };
-  W.fieldArt = function (def, kind, earth) {
+  W.fieldArt = function (def, kind, earth, t) {
     var rows = def.rows, has = function (c) { return rows.some(function (r) { return r.indexOf(c) >= 0; }); }, A = W.FIELD_ART[kind] || W.FIELD_ART.plains, wet = has('~') || has('D');
     // (the road along x: every row all road or none -- the grid's field and the simple fight's ISO; ACROSS's runs on the diagonal)
     def.openRoad = { road: ',', along: rows.every(function (r) { return r.indexOf(',') < 0 || /^,+$/.test(r); }) ? 'x' : 'xy', keep: [[0, 0, rows[0].length, rows.length]], grass: '.TPfk' };
@@ -1295,8 +1295,13 @@
     if (has('f')) def.openRoad.fence = 'f';
     if (has('T') || has('g') || wet) def.plants = { trees: A.trees, stumps: A.stumps, bushes: A.bushes, low: { on: 'g', kinds: A.low, share: A.share } };
     if (wet) { def.plants.shore = 0.5; def.plants.shoreOn = '.rg'; def.waterArt = { water: 'shallow', shore: 'none' }; }
-    if (has('r')) def.rubble = 'chips';
+    if (has('r')) def.scree = true; // (12-05: the art desk's scree, art-wanted 114 paste 1 -- js/outdoorrock.js; it was the rubble's chips, `rubble: 'chips'`)
     if (has('#')) def.caveArt = { floor: 'none', outdoor: true };
+    // THE LONE ROCKS AS BOULDERS (12-05, art-wanted 114 paste 1 back, Griz: "Your art request has landed in Fresh"): every rock square off the field's far and near rows --
+    // those rows are the mountain's side and the ravines' walls, still the caves' rock -- a boulder or a two-square shelf (js/outdoorrock.js), its ground painted under it
+    // (js/openroad.js `dress`); the stone by the ground: the black mountains and the Rift slate, else granite (the meadow's moss on grass). Still rock by the rules
+    var lone = []; rows.forEach(function (r, y) { if (y === 0 || y === rows.length - 1) return; for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#') lone.push([x, y]); });
+    if (lone.length) { def.openRoad.dress = lone; def.boulders = { stone: t === 'black' || t === 'rift' ? 'slate' : 'granite' }; }
     if (has('k')) def.woodpiles = true;
     return def;
   };

@@ -1,0 +1,731 @@
+{
+ "_note": "Boulders and rock shelves in the open (tools/outdoorrock-sheet.py, the art desk's OUTDOOR-ROCK-114-CUTTER-HANDOFF page 1, art-wanted 114 paste 1, 2026-12-05): 176 x 224, anchor (88,171) the top vertex of the footprint's back square. granite_1..3, slate_1..2, mossy_1..2, split_1 (1 x 1), shelf_granite_x/y, shelf_slate_x/y (2 x 1, 1 x 2), each _whole, _base, _top (the base then the top, the top faded when one stands behind), _low (a near-side hump).",
+ "image": "art/outdoorrock_p1.png",
+ "fw": 176,
+ "fh": 224,
+ "ax": 88,
+ "ay": 171,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "granite_1_base": "0,0,176,224,88,171",
+  "granite_1_low": "177,0,176,224,88,171",
+  "granite_1_top": "354,0,176,224,88,171",
+  "granite_1_whole": "531,0,176,224,88,171",
+  "granite_2_base": "708,0,176,224,88,171",
+  "granite_2_low": "885,0,176,224,88,171",
+  "granite_2_top": "1062,0,176,224,88,171",
+  "granite_2_whole": "1239,0,176,224,88,171",
+  "granite_3_base": "1416,0,176,224,88,171",
+  "granite_3_low": "1593,0,176,224,88,171",
+  "granite_3_top": "1770,0,176,224,88,171",
+  "granite_3_whole": "0,225,176,224,88,171",
+  "mossy_1_base": "177,225,176,224,88,171",
+  "mossy_1_low": "354,225,176,224,88,171",
+  "mossy_1_top": "531,225,176,224,88,171",
+  "mossy_1_whole": "708,225,176,224,88,171",
+  "mossy_2_base": "885,225,176,224,88,171",
+  "mossy_2_low": "1062,225,176,224,88,171",
+  "mossy_2_top": "1239,225,176,224,88,171",
+  "mossy_2_whole": "1416,225,176,224,88,171",
+  "shelf_granite_x_base": "1593,225,176,224,88,171",
+  "shelf_granite_x_low": "1770,225,176,224,88,171",
+  "shelf_granite_x_top": "0,450,176,224,88,171",
+  "shelf_granite_x_whole": "177,450,176,224,88,171",
+  "shelf_granite_y_base": "354,450,176,224,88,171",
+  "shelf_granite_y_low": "531,450,176,224,88,171",
+  "shelf_granite_y_top": "708,450,176,224,88,171",
+  "shelf_granite_y_whole": "885,450,176,224,88,171",
+  "shelf_slate_x_base": "1062,450,176,224,88,171",
+  "shelf_slate_x_low": "1239,450,176,224,88,171",
+  "shelf_slate_x_top": "1416,450,176,224,88,171",
+  "shelf_slate_x_whole": "1593,450,176,224,88,171",
+  "shelf_slate_y_base": "1770,450,176,224,88,171",
+  "shelf_slate_y_low": "0,675,176,224,88,171",
+  "shelf_slate_y_top": "177,675,176,224,88,171",
+  "shelf_slate_y_whole": "354,675,176,224,88,171",
+  "slate_1_base": "531,675,176,224,88,171",
+  "slate_1_low": "708,675,176,224,88,171",
+  "slate_1_top": "885,675,176,224,88,171",
+  "slate_1_whole": "1062,675,176,224,88,171",
+  "slate_2_base": "1239,675,176,224,88,171",
+  "slate_2_low": "1416,675,176,224,88,171",
+  "slate_2_top": "1593,675,176,224,88,171",
+  "slate_2_whole": "1770,675,176,224,88,171",
+  "split_1_base": "0,900,176,224,88,171",
+  "split_1_low": "177,900,176,224,88,171",
+  "split_1_top": "354,900,176,224,88,171",
+  "split_1_whole": "531,900,176,224,88,171"
+ },
+ "cells": {
+  "granite_1_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "GRANITE-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-1-BASE"
+  },
+  "granite_1_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "GRANITE-1",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-1-LOW"
+  },
+  "granite_1_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "GRANITE-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-1-TOP"
+  },
+  "granite_1_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "GRANITE-1",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-1-WHOLE"
+  },
+  "granite_2_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "GRANITE-2",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-2-BASE"
+  },
+  "granite_2_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "GRANITE-2",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-2-LOW"
+  },
+  "granite_2_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "GRANITE-2",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-2-TOP"
+  },
+  "granite_2_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "GRANITE-2",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-2-WHOLE"
+  },
+  "granite_3_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "GRANITE-3",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-3-BASE"
+  },
+  "granite_3_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "GRANITE-3",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-3-LOW"
+  },
+  "granite_3_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "GRANITE-3",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-3-TOP"
+  },
+  "granite_3_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "GRANITE-3",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "GRANITE-3-WHOLE"
+  },
+  "mossy_1_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "MOSSY-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-1-BASE"
+  },
+  "mossy_1_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "MOSSY-1",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-1-LOW"
+  },
+  "mossy_1_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "MOSSY-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-1-TOP"
+  },
+  "mossy_1_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "MOSSY-1",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-1-WHOLE"
+  },
+  "mossy_2_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "MOSSY-2",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-2-BASE"
+  },
+  "mossy_2_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "MOSSY-2",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-2-LOW"
+  },
+  "mossy_2_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "MOSSY-2",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-2-TOP"
+  },
+  "mossy_2_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "MOSSY-2",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "MOSSY-2-WHOLE"
+  },
+  "shelf_granite_x_base": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "base",
+   "group": "SHELF-GRANITE-X",
+   "world_axis": "X",
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-GRANITE-X-BASE"
+  },
+  "shelf_granite_x_low": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "low",
+   "group": "SHELF-GRANITE-X",
+   "world_axis": "X",
+   "max_measured_rise_px": 8.735,
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-GRANITE-X-LOW"
+  },
+  "shelf_granite_x_top": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "top",
+   "group": "SHELF-GRANITE-X",
+   "world_axis": "X",
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-GRANITE-X-TOP"
+  },
+  "shelf_granite_x_whole": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "whole",
+   "group": "SHELF-GRANITE-X",
+   "world_axis": "X",
+   "nominal_rise_px": 40,
+   "max_measured_rise_px": 39.415,
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-GRANITE-X-WHOLE"
+  },
+  "shelf_granite_y_base": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "base",
+   "group": "SHELF-GRANITE-Y",
+   "world_axis": "Y",
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-GRANITE-Y-BASE"
+  },
+  "shelf_granite_y_low": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "low",
+   "group": "SHELF-GRANITE-Y",
+   "world_axis": "Y",
+   "max_measured_rise_px": 8.705,
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-GRANITE-Y-LOW"
+  },
+  "shelf_granite_y_top": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "top",
+   "group": "SHELF-GRANITE-Y",
+   "world_axis": "Y",
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-GRANITE-Y-TOP"
+  },
+  "shelf_granite_y_whole": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "whole",
+   "group": "SHELF-GRANITE-Y",
+   "world_axis": "Y",
+   "nominal_rise_px": 40,
+   "max_measured_rise_px": 39.375,
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-GRANITE-Y-WHOLE"
+  },
+  "shelf_slate_x_base": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "base",
+   "group": "SHELF-SLATE-X",
+   "world_axis": "X",
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-SLATE-X-BASE"
+  },
+  "shelf_slate_x_low": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "low",
+   "group": "SHELF-SLATE-X",
+   "world_axis": "X",
+   "max_measured_rise_px": 8.755,
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-SLATE-X-LOW"
+  },
+  "shelf_slate_x_top": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "top",
+   "group": "SHELF-SLATE-X",
+   "world_axis": "X",
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-SLATE-X-TOP"
+  },
+  "shelf_slate_x_whole": {
+   "footprint_squares": [
+    2,
+    1
+   ],
+   "layer": "whole",
+   "group": "SHELF-SLATE-X",
+   "world_axis": "X",
+   "nominal_rise_px": 40,
+   "max_measured_rise_px": 39.405,
+   "ground_contact": [
+    104,
+    195
+   ],
+   "id": "SHELF-SLATE-X-WHOLE"
+  },
+  "shelf_slate_y_base": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "base",
+   "group": "SHELF-SLATE-Y",
+   "world_axis": "Y",
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-SLATE-Y-BASE"
+  },
+  "shelf_slate_y_low": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "low",
+   "group": "SHELF-SLATE-Y",
+   "world_axis": "Y",
+   "max_measured_rise_px": 8.755,
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-SLATE-Y-LOW"
+  },
+  "shelf_slate_y_top": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "top",
+   "group": "SHELF-SLATE-Y",
+   "world_axis": "Y",
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-SLATE-Y-TOP"
+  },
+  "shelf_slate_y_whole": {
+   "footprint_squares": [
+    1,
+    2
+   ],
+   "layer": "whole",
+   "group": "SHELF-SLATE-Y",
+   "world_axis": "Y",
+   "nominal_rise_px": 40,
+   "max_measured_rise_px": 39.765,
+   "ground_contact": [
+    72,
+    195
+   ],
+   "id": "SHELF-SLATE-Y-WHOLE"
+  },
+  "slate_1_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "SLATE-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-1-BASE"
+  },
+  "slate_1_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "SLATE-1",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-1-LOW"
+  },
+  "slate_1_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "SLATE-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-1-TOP"
+  },
+  "slate_1_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "SLATE-1",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-1-WHOLE"
+  },
+  "slate_2_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "SLATE-2",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-2-BASE"
+  },
+  "slate_2_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "SLATE-2",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-2-LOW"
+  },
+  "slate_2_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "SLATE-2",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-2-TOP"
+  },
+  "slate_2_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "SLATE-2",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SLATE-2-WHOLE"
+  },
+  "split_1_base": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "base",
+   "group": "SPLIT-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SPLIT-1-BASE"
+  },
+  "split_1_low": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "low",
+   "group": "SPLIT-1",
+   "max_measured_rise_px": 9.0,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SPLIT-1-LOW"
+  },
+  "split_1_top": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "top",
+   "group": "SPLIT-1",
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SPLIT-1-TOP"
+  },
+  "split_1_whole": {
+   "footprint_squares": [
+    1,
+    1
+   ],
+   "layer": "whole",
+   "group": "SPLIT-1",
+   "nominal_rise_px": 56,
+   "ground_contact": [
+    88,
+    187
+   ],
+   "id": "SPLIT-1-WHOLE"
+  }
+ },
+ "source": "generated by the art desk (2026-12-05, OUTDOOR-ROCK-114-CUTTER-HANDOFF: deep16/_src/outdoor-rock-114/paste1-1205/handoff), cut by tools/outdoorrock-sheet.py"
+}
