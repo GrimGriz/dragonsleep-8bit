@@ -39,4 +39,10 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
-*(Nothing waiting. The second card seat of 2026-12-04, before the chaser ship, carded the field seat's entry: `eyes-field-woods-1204`, `eyes-field-bog-1204`, `eyes-field-farms-1204`. The first, before that day's ship, carded the seven entries that stood here: one card, `eyes-module-remove-1204`; the other six were the card system itself -- THE ASKING, THE MOMENT, the reel, the portraits, the glide, the cast and the card set -- which every card he answers now shows. PATCHLOG names them.)*
+### 2026-12-05 -- the lanes desk -- fire at the ettercap's webbing, after the crash
+- built: Fire Bolt aimed over a webbed friend no longer breaks the fight; the webbing's own card (HP, AC, immune, vulnerable, the friend's DC to break free) shows while aiming or on a right-click (deep16/js/ui.js inspect, thingLines; mode web1116 check 6)
+- see it: the ettercap's door, `deep16/?npc=ettercap,giantspider&vs=fighter,cleric,wizard,rogue&lvl=3` -- a friend webbed, then FIRE BOLT over them
+- judge: his third question there went unanswered, *"Does fire burn the webbing away? No: undefined reading of join - fight broke"*: does the bolt burn it away and free them
+- commits: (desk-1205)
+
+*(Nothing waiting before this entry. The second card seat of 2026-12-04, before the chaser ship, carded the field seat's entry: `eyes-field-woods-1204`, `eyes-field-bog-1204`, `eyes-field-farms-1204`. The first, before that day's ship, carded the seven entries that stood here: one card, `eyes-module-remove-1204`; the other six were the card system itself -- THE ASKING, THE MOMENT, the reel, the portraits, the glide, the cast and the card set -- which every card he answers now shows. PATCHLOG names them.)*

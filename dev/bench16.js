@@ -8199,6 +8199,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       f5.conds.invisible = { by: f5.id, rounds: 10 }; B5.webs = []; var off = D.magic.sees(B5, et5, f5);
       B5.webs = [{ by: 'field', ground: true, sq: [[et5.x, et5.y], [f5.x, f5.y]], dc: 12 }]; var on = D.magic.sees(B5, et5, f5);
       okW('WEB SENSE: the fighter invisible, off the web the ettercap ' + (off ? 'SEES him' : 'does not see him') + '; both on the web it ' + (on ? 'knows where he is' : 'DOES NOT know'), !off && on);
+      // 6. THE WEBBING INSPECTED (12-05, his card: Fire Bolt aimed over the webbed fighter, "undefined reading of join - fight broke" -- the stub's `web` flag read as the
+      // Web attack's range): the card of the webbing on a friend draws, and says what it is
+      webOn(fi, et2); var st6 = BAW.tendrilOn(pa, fi, B2.units), cv6 = document.createElement('canvas'); cv6.width = D.W; cv6.height = D.H; var said6 = [], tx06 = D.text, er6 = '';
+      D.text = function (c, s) { said6.push(String(s).replace(/\{[a-z\/]*\}/g, '')); return tx06.apply(this, arguments); };
+      try { D.ui.inspect(cv6.getContext('2d'), st6, { right: 6 }); } catch (e6) { er6 = String(e6 && e6.message || e6); } finally { D.text = tx06; }
+      okW('THE WEBBING INSPECTED: ' + (er6 ? 'THREW ' + er6 : said6.join(' / ')), !er6 && said6.some(function (s) { return /the webbing on/.test(s); }) && said6.some(function (s) { return /vulnerable to fire/.test(s); }));
     } catch (eW) { repW.errors.push(String(eW && eW.stack || eW).slice(0, 900)); }
     D.d = d0W;
     var preW = document.createElement('pre'); preW.id = 'out'; preW.textContent = 'BENCH16 ' + JSON.stringify(repW);
