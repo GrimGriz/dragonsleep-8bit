@@ -850,6 +850,9 @@
     var g = B.tool === 'spell' && B.spell && B.spell.g, it = B.tool === 'item' && window.DS.DATA.items[B.itemId];
     var foe = B.tool === 'attack' || !!(it && it.use && it.use.effect === 'damage') || !!(g && (g.side === 'foe' || /^(attack|rays|darts|splash)$/.test(g.shape))), aimed = !!(g && AIMED.test(g.shape));
     if (B.tool === 'lay') return function (w) { return !G.hostile(u, w) && !w.dead ? 1 : 0; }; // (11-16, the bug seat, his record's "Lay on Hands refused twice at the Ochre Jelly's square": a Large foe's cube over the ally's tile outranked the ally -- the touch wants one of ours)
+    // (an item for a friend -- a Simples, a Bat-Wing Pie -- wants the ones it takes, as Lay on Hands does: 12-05, his NOTES of 11-30 in the Guano Galleries, "friendly item targeting
+    // behind bats" -- Vivian's pie at Aurdin, beside her, went to the Large Giant Bat drawn in front of him, "Not a target for that")
+    if (it && !foe) return function (w) { return B.itemTargetOK(u, B.itemId, w) ? 2 : 0; };
     if (!foe && !aimed) return null;
     return function (w) { if (aimed && D.magic.targetOK(B, u, g, w)) return 2; return foe && G.hostile(u, w) && G.standing(w) ? 1 : 0; };
   }

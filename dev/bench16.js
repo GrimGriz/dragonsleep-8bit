@@ -4716,6 +4716,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var B8 = mkF('?npc=goblin,goblin,goblin,goblin&lvl=3&vs=fighter:3:human'), g8 = sideF(B8, 'foe'), say8 = function (n) { g8.forEach(function (g, i) { delete g.postBroke; if (i < n) g.post = { kind: 'stand', at: '1,1' }; else delete g.post; }); var k = (B8.log || []).length; D.postures.breakOf(B8, g8[0], 'struck'); return logF(B8, k); };
       var l8a = say8(2), l8b = say8(4), l8c = say8(1);
       okF('7 a pair breaks: "' + l8a + '"; four: "' + l8b + '"; one alone: "' + l8c + '"', /stands no longer \(struck\), and one more with it$/.test(l8a) && /, and its 3 others with it$/.test(l8b) && /stands no longer \(struck\)$/.test(l8c));
+      // 8 HIS NOTES OF 11-30, THE GUANO GALLERIES (relayed by the desk 12-05). (a) "friendly item targeting behind bats": Vivian's Bat-Wing Pie at Aurdin beside her went to the
+      // Large Giant Bat drawn in front of him ("Not a target for that"). With an item for a friend in hand, the mouse on him where the bat's figure covers him picks him
+      var B9 = mkF('?npc=giantbat&lvl=4&vs=rogue:4:human,wizard:4:human'), v9 = sideF(B9, 'party').filter(function (w) { return w.cls === 'rogue'; })[0], a9 = sideF(B9, 'party').filter(function (w) { return w.cls === 'wizard'; })[0], b9 = sideF(B9, 'foe')[0];
+      v9.x = 12; v9.y = 8; a9.x = 13; a9.y = 7; a9.hp = a9.maxhp - 5; b9.x = 14; b9.y = 8; D.grid.setup(B9.map, B9.units); D.rules.startTurn(v9); B9.active = v9; B9.tool = 'item'; B9.itemId = 'simples';
+      var pa9 = D.ui.unitPos(B9, a9), pt9 = null;
+      for (var dy9 = -30; dy9 <= 2 && !pt9; dy9 += 2) for (var dx9 = -8; dx9 <= 8 && !pt9; dx9 += 2) { var q9 = D.ui.pickUnit(B9, pa9.x + dx9, pa9.y + dy9, null); if (q9 === b9 && D.ui.pickUnit(B9, pa9.x + dx9, pa9.y + dy9, function (w) { return w === a9 ? 1 : 0; }) === a9) pt9 = [pa9.x + dx9, pa9.y + dy9]; }
+      var h9 = pt9 ? D.ui.hoverPick(B9, v9, pt9[0], pt9[1]) : null, ok9 = B9.itemTargetOK(v9, 'simples', a9);
+      okF('8a a Simples in hand, the mouse on Aurdin where the bat covers him (' + JSON.stringify(pt9) + '): picked ' + (h9 && h9.unit ? h9.unit.name : 'none') + ' (he takes it: ' + ok9 + ')', !!pt9 && ok9 && !!h9 && h9.unit === a9);
+      B9.itemId = 'oil'; var h9o = pt9 ? D.ui.hoverPick(B9, v9, pt9[0], pt9[1]) : null;
+      okF('8a an oil flask in hand at the same point: the bat, as before (' + (h9o && h9o.unit ? h9o.unit.name : 'none') + ')', !!h9o && h9o.unit === b9);
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);
