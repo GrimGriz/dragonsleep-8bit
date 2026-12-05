@@ -4726,6 +4726,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okF('8a a Simples in hand, the mouse on Aurdin where the bat covers him (' + JSON.stringify(pt9) + '): picked ' + (h9 && h9.unit ? h9.unit.name : 'none') + ' (he takes it: ' + ok9 + ')', !!pt9 && ok9 && !!h9 && h9.unit === a9);
       B9.itemId = 'oil'; var h9o = pt9 ? D.ui.hoverPick(B9, v9, pt9[0], pt9[1]) : null;
       okF('8a an oil flask in hand at the same point: the bat, as before (' + (h9o && h9o.unit ? h9o.unit.name : 'none') + ')', !!h9o && h9o.unit === b9);
+      // (b) "dancing light 'drift' looks like a new cast in a new spot": moving the lights (the bonus action) glides them square by square to the new point, no cast pose and no
+      // cast sound; the first cast as before
+      var B10 = mkF('?npc=goblin&lvl=4&vs=wizard:4:human'), w10 = sideF(B10, 'party')[0], snd10 = [], sfx0 = D.sfx; if (w10.known.indexOf('dancinglights') < 0) w10.known.push('dancinglights');
+      D.rules.startTurn(w10); B10.active = w10; w10.facing = 3; D.sfx = function (k) { snd10.push(k); return sfx0.apply(this, arguments); };
+      var a10 = []; runF(D.magic.cast(B10, w10, 'dancinglights', 0, { x: w10.x + 1, y: w10.y })); var first10 = snd10.slice(); snd10 = [];
+      var dl10 = function () { return (B10.lights || []).filter(function (l) { return l.kind === 'dance' && l.by === w10.id; }); }, at0 = dl10().map(function (l) { return [l.x, l.y]; });
+      D.rules.startTurn(w10); var gen10 = D.magic.cast(B10, w10, 'dancinglights', 0, { x: w10.x + 1, y: w10.y + 6 }), st10, k10 = 0, seen10 = {}, anims10 = {};
+      while (k10++ < 500) { st10 = gen10.next(); if (st10.done) break; var l0 = dl10()[0]; if (l0) seen10[l0.x + ',' + l0.y] = 1; anims10[w10.anim] = 1; if (st10.value && st10.value.prompt) break; }
+      D.sfx = sfx0; var l10 = dl10()[0], log10 = (B10.log || []).join(' | ');
+      okF('8b the drift: the first light from ' + JSON.stringify(at0[0]) + ' through ' + Object.keys(seen10).length + ' squares to ' + (l10 && l10.x + ',' + l10.y) + '; the caster\'s rows ' + JSON.stringify(Object.keys(anims10)) + '; sounds ' + JSON.stringify(snd10) + ' (the cast\'s: ' + JSON.stringify(first10) + ')',
+        Object.keys(seen10).length >= 5 && !!l10 && l10.x === w10.x + 1 && l10.y === w10.y + 6 && !anims10.cast && !anims10.castup && snd10.indexOf('buff') < 0 && first10.indexOf('buff') >= 0 && /the lights drift to a new place/.test(log10));
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);

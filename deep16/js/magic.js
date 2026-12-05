@@ -454,10 +454,15 @@
     var dc = ic ? ic.dc : u.spellDC, n = up(sp, slot);
     if (u.famPerk && !ic) dc += (id === 'web' ? u.famPerk('webDC') : 0) + (window.DS.R.CHARM_SPELLS.indexOf(id) >= 0 ? u.famPerk('charmDC') : 0); // (the spider's and the snake's, js/familiar.js)
     if (g.shape !== 'self' && g.shape !== 'touch' && g.shape !== 'around') { var at = t && t.x != null ? { x: t.x, y: t.y, size: 1 } : t && t.units ? t.units[0] : t; if (at && at !== u && t !== u) u.facing = B.faceTo(u, at); } // (at oneself: the facing kept -- 12-05, Katarina; battle.js faceTo keeps it at one's own square too)
+    // THE LIGHTS DRIFT, NOT A CAST (12-05, his NOTES of 11-30 in the Guano Galleries: "dancing light 'drift' looks like a new cast in a new spot"): moving the dancing lights is
+    // the bonus action that steers them (SRD 5.1), no casting -- no cast pose, no cast sound; they glide there below (the dancinglights branch)
+    var drift = id === 'dancinglights' && g.move && (B.lights || []).some(function (l) { return l.kind === 'dance' && l.by === u.id; });
+    if (!drift) {
     u.anim = D.spr.anim(u.sheet, 'cast') ? 'cast' : 'attack'; u.animT = B.t; // (a caster's own pose where the sheet has one: the spell animation pass, 09-28h)
     if (D.spr.anim(u.sheet, 'castup') && /^(self|allies|sphere|cube|wall|teleport|around|none)$/.test(g.shape)) u.anim = 'castup'; // (a sheet's second casting gesture, the hand lifted, for a spell aimed at no one creature -- himself, the party, an area: Aurdin's ART-72 CastOverhead, 10-18; the aimed ones keep the cast row's hand along the facing)
     D.sfx(M.sound(sp));
     yield Math.max(10, Math.round((D.spr.duration(u.sheet, u.anim) || 18) * 0.55)); // (the release at the height of the cast pose)
+    }
     if (carry && !(yield* D.familiar.carry(B, u, t))) { u.anim = 'idle'; return; } // (it goes with the spell; one lost on the way loses it)
     if (M.counterAsk && (yield* M.counterAsk(B, u, id, slot, g))) { u.anim = 'idle'; return; } // (Counterspell, as it is released: countered, it fails -- the slot and the action spent; js/grimoire.js, 10-02)
     // a concentration spell let go: the one held before ends now, whether this one takes anyone or not (SRD 5.1: "casting another spell that requires
@@ -769,11 +774,17 @@
       // hover over the point and its three neighbours (a patch of dim light 20 ft across); casting again while they burn moves them
       var spots = [[cx, cy], [cx + 1, cy], [cx, cy + 1], [cx + 1, cy + 1]].filter(function (q) { var s = G.map.at(q[0], q[1]); return s && s.open; });
       if (!spots.length) spots = [[cx, cy]];
+      var drift = !!g.move && (B.lights || []).some(function (l) { return l.kind === 'dance' && l.by === u.id; }); // (as M.cast reads it: lights burning, moved)
+      if (drift) { // (the four glide square by square to the new point, the light with them, as the flaming sphere rolls -- not a pop at the new spot: 12-05, above)
+        var old = (B.lights || []).filter(function (l) { return l.kind === 'dance' && l.by === u.id; }), toQ = function (i) { return spots[Math.min(i, spots.length - 1)]; };
+        var far = Math.max.apply(null, old.map(function (l, i) { var q = toQ(i); return Math.max(Math.abs(q[0] - l.x), Math.abs(q[1] - l.y)); }));
+        for (var dS = 0; dS < far; dS++) { old.forEach(function (l, i) { var q = toQ(i); l.x += Math.sign(q[0] - l.x); l.y += Math.sign(q[1] - l.y); }); if (B.lightMap) B.lightMap = null; yield 3; }
+      }
       B.lights = (B.lights || []).filter(function (l) { return !(l.kind === 'dance' && l.by === u.id); });
       spots.forEach(function (q, i) { B.lights.push({ id: 'dance' + u.id + i, kind: 'dance', x: q[0], y: q[1], bright: 0, dim: 10, color: 'glow', by: u.id }); });
       if (!(u.conc && u.conc.id === 'dancinglights')) M.concentrate(B, u, id, sp.name, function () { B.lights = (B.lights || []).filter(function (l) { return !(l.kind === 'dance' && l.by === u.id); }); B.card(['{g}The dancing lights wink out.{/}'], 300); });
       lines.push(head + (g.move ? ': the lights drift to a new place.' : '  four lights, no bigger than torches, hover and shed {c}dim light{/} 10 ft round each (concentration; a bonus action moves them).'));
-      D.sfx('buff');
+      if (!drift) D.sfx('buff');
     } else if (id === 'fogcloud' || id === 'stinkingcloud' || id === 'sleetstorm') {
       // heavily obscured (SRD): nothing sees into, out of or across it -- the same geometry as Darkness (sees), darkvision no help.
       // Stinking Cloud: CON or the action is lost, each turn inside (startTurn). Sleet Storm: ice underfoot (difficult, DEX or
