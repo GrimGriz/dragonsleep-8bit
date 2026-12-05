@@ -4747,6 +4747,32 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.sfx = sfx0; var l10 = dl10()[0], log10 = (B10.log || []).join(' | ');
       okF('8b the drift: the first light from ' + JSON.stringify(at0[0]) + ' through ' + Object.keys(seen10).length + ' squares to ' + (l10 && l10.x + ',' + l10.y) + '; the caster\'s rows ' + JSON.stringify(Object.keys(anims10)) + '; sounds ' + JSON.stringify(snd10) + ' (the cast\'s: ' + JSON.stringify(first10) + ')',
         Object.keys(seen10).length >= 5 && !!l10 && l10.x === w10.x + 1 && l10.y === w10.y + 6 && !anims10.cast && !anims10.castup && snd10.indexOf('buff') < 0 && first10.indexOf('buff') >= 0 && /the lights drift to a new place/.test(log10));
+      // 9 RUNNING FOR ITS LIFE BUYS SOMETHING, OR IT FIGHTS (his "2 the AI is yours", the desk's call, 12-05; his Fare Home record of 12-04, FIGHT 9: Bruin at 6 of 48 disengaged from
+      // the Shambling Mound and dashed back into its reach the turn after, by turns). Staged: Bruin (fighter 4) at 6 hp beside the mound, a cleric with slots 30 ft back. 1 he runs;
+      // 2 the turn after he stays out of its reach (no dash back); 3 healed above the line he closes again; 4 the cleric with no slot left and no potion: he does not run; 5 the
+      // cleric down, the last of his side: he does not run
+      var stage9 = function (o) {
+        var Bx = mkF('?npc=shamblingmound&lvl=4&vs=fighter:4:human,cleric:4:human'), br = sideF(Bx, 'party').filter(function (w) { return w.cls === 'fighter'; })[0], cl = sideF(Bx, 'party').filter(function (w) { return w.cls === 'cleric'; })[0], mo = sideF(Bx, 'foe')[0], Gx = D.grid;
+        Gx.setup(Bx.map, []); var sp = null, W = Bx.map.w || 40, H = Bx.map.h || 30;
+        for (var y = 2; y < H - 8 && !sp; y++) for (var x = 2; x < W - 14 && !sp; x++) { var all = true; for (var yy = y; yy < y + 6 && all; yy++) for (var xx = x; xx < x + 14 && all; xx++) all = Gx.canStand(br, xx, yy) && Math.abs(Gx.gzAt(br, xx, yy) - Gx.gzAt(br, x, y)) < 1; if (all) sp = [x, y]; }
+        mo.x = sp[0]; mo.y = sp[1] + 2; br.x = sp[0] + 2; br.y = sp[1] + 2; cl.x = sp[0] + 8; cl.y = sp[1] + 2; br.hp = 6; br.maxhp = 48;
+        Bx.inv = []; if (o.noSlots) cl.slots = cl.slots.map(function () { return 0; }); if (o.clDown) { cl.hp = 0; }
+        if (cl.feats) { cl.feats.channel = 0; cl.feats.lay = 0; } if (br.feats) br.feats.secondWind = 0; // (his Second Wind spent, as in the Fare Home's ninth: the line is the bench's, not the d10's)
+        Gx.setup(Bx.map, Bx.units); Bx.cache = null; return { B: Bx, br: br, cl: cl, mo: mo };
+      };
+      var turn9 = function (s) { D.rules.startTurn(s.br); s.B.active = s.br; var n = (s.B.log || []).length; runF(D.tactics.turn(s.B, s.br)); return logF(s.B, n); };
+      var s9 = stage9({}), t9a = turn9(s9), d9a = D.grid.dist(s9.br, s9.mo), away9 = s9.br.away && s9.br.away.line;
+      okF('9 Bruin at 6 of 48 beside the mound, a cleric with slots behind: he runs (' + t9a.slice(0, 120) + '), ' + d9a + ' ft off, away till above ' + away9, /disengages/.test(t9a) && d9a > 5 && away9 > 6);
+      var t9b = turn9(s9), d9b = D.grid.dist(s9.br, s9.mo);
+      okF('9 the turn after: he keeps out of its reach, ' + d9b + ' ft off (' + t9b.slice(0, 160) + ')', d9b > 5 && !/dashes/.test(t9b) && !!s9.br.away);
+      s9.mo.x = s9.br.x - 2; s9.mo.y = s9.br.y; D.grid.setup(s9.B.map, s9.B.units); s9.B.cache = null; var t9m = turn9(s9), d9m = D.grid.dist(s9.br, s9.mo);
+      okF('9 the mound walks up beside him while he is away: he runs again, ' + d9m + ' ft off (' + t9m.slice(0, 140) + ')', /disengages/.test(t9m) && d9m > 5 && !!s9.br.away);
+      s9.br.hp = s9.br.away.line + 1; var t9c = turn9(s9), d9c = D.grid.dist(s9.br, s9.mo);
+      okF('9 healed above the line (' + s9.br.hp + '): he fights again, ' + d9c + ' ft off (' + t9c.slice(0, 140) + ')', !s9.br.away && (d9c <= 5 || /Bruin|Fighter 4 >|dashes/.test(t9c)));
+      var s9d = stage9({ noSlots: true }), t9d = turn9(s9d);
+      okF('9 the cleric with no slot left, no potion in the pack: he does not run (' + t9d.slice(0, 140) + ')', !/disengages/.test(t9d) && !s9d.br.away);
+      var s9e = stage9({ clDown: true }), t9e = turn9(s9e);
+      okF('9 the cleric down, the last of his side up: he does not run (' + t9e.slice(0, 140) + ')', !/disengages/.test(t9e) && !s9e.br.away);
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);
@@ -8409,7 +8435,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // points beside one hobgoblin -- not offered. (Since 11-25 the Disengage is priced by whether the foe can follow -- RULED 11-22, Griz: "3 - yes to both"; js/tactics.js
       // TX.follows: the oozes' 10 ft a turn cannot; two hobgoblins, a stride of 30 and a longbow, can, and it was offered between them till then: now it is not, mode ambush1125 3)
       var turnOf = function (B, u) { var v; for (var k = 0; k < 4000; k++) { var r = B.co.next(v); v = undefined; if (r.done) return false; var y = r.value; if (typeof y === 'number' || !y) continue; if (y.prompt) { v = y.prompt.opts[y.prompt.opts.length - 1].value; continue; } if (y.turn) { if (y.turn === u) return true; v = { do: 'end' }; } } return false; };
-      var B3 = mkP('?npc=grayooze,grayooze&lvl=3&vs=wizard:3'), w3 = B3.units.filter(function (u) { return u.side === 'party'; })[0], o3 = B3.units.filter(function (u) { return u.side === 'foe'; });
+      var B3 = mkP('?npc=grayooze,grayooze&lvl=3&vs=wizard:3,cleric:3'), w3 = B3.units.filter(function (u) { return u.side === 'party' && u.cls === 'wizard'; })[0], /* (a cleric with her slots beside him since 12-05: one who runs for its life runs only where something can mend it, and never the last of its side up -- js/tactics.js TX.mendFor, mode fixes1205 part 9) */ o3 = B3.units.filter(function (u) { return u.side === 'foe'; });
       var got3 = turnOf(B3, w3);
       o3[0].x = w3.x + 1; o3[0].y = w3.y; o3[1].x = w3.x; o3[1].y = w3.y + 1; o3.forEach(function (o) { o.tween = null; }); D.grid.setup(B3.map, B3.units); w3.hp = 4;
       var pl3 = got3 ? TXP.plans(B3, w3) : [], dg3 = pl3.filter(function (p) { return p.kind === 'disengage'; })[0];
@@ -24130,8 +24156,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okAB('3a a fighter at 9 hp beside the Sect Blade: the pick "' + (p3[0] && p3[0].why) + '" ' + (p3[0] ? p3[0].score.toFixed(1) : '') + '; a Disengage plan ' + (dg3 ? '"' + dg3.why + '" ' + dg3.score.toFixed(1) : 'none') + ' (want no Disengage: the Blade follows)', !dg3 && p3[0] && p3[0].kind !== 'disengage');
         B3.active = null;
       }
-      var B3b = mkAB('?npc=ochrejelly&vs=fighter:3&lvl=3'), f3b = B3b.units.filter(function (u) { return u.side === 'party'; })[0], v3 = B3b.units.filter(function (u) { return u.side === 'foe'; })[0];
-      if (!layAB(B3b, [[f3b, 3, 3], [v3, 4, 3]])) okAB('3b the fight laid', false);
+      var B3b = mkAB('?npc=ochrejelly&vs=fighter:3,cleric:3&lvl=3'), f3b = B3b.units.filter(function (u) { return u.side === 'party' && u.cls === 'fighter'; })[0], /* (a cleric with her slots in the fight since 12-05: TX.mendFor, mode fixes1205 part 9) */ v3 = B3b.units.filter(function (u) { return u.side === 'foe'; })[0];
+      if (!layAB(B3b, [[f3b, 3, 3], [v3, 4, 3], [B3b.units.filter(function (u) { return u.cls === 'cleric'; })[0], 0, 0]])) okAB('3b the fight laid', false);
       else {
         f3b.hp = 4; D.rules.startTurn(f3b); B3b.active = f3b; var p3b = D.tactics.plans(B3b, f3b), dg3b = p3b.filter(function (p) { return p.kind === 'disengage'; })[0];
         okAB('3b a fighter at 4 hp beside an ochre jelly (speed ' + v3.speed + ', reach ' + D.grid.reachOf(v3) + '): a Disengage plan ' + (dg3b ? '"' + dg3b.why + '" ' + dg3b.score.toFixed(1) : 'none') + '; the pick "' + (p3b[0] && p3b[0].why) + '" (want a Disengage priced: it cannot follow)', !!dg3b);

@@ -317,7 +317,7 @@
           if (!best || sc > best.score) best = { score: sc, t: t, e: e, wp: wp, why: (wp.ranged ? 'shoots ' : 'strikes ') + t.name };
         });
       });
-      if (best) out.push({ kind: 'weapon', score: best.score, why: best.why, go: function* () { yield* walk(B, u, best.e); yield* swingAll(B, u, best.wp, best.t); } });
+      if (best) out.push({ kind: 'weapon', score: best.score, why: best.why, at: best.e || null, go: function* () { yield* walk(B, u, best.e); yield* swingAll(B, u, best.wp, best.t); } });
     });
     return out;
   }
@@ -389,7 +389,7 @@
       // a slot is dear: a leveled spell must beat what a cantrip or a swing would do by its level's cost (a spell already paid for is free)
       if (e.level > 0 && !e.g.free) best.score -= slot * 1.2 + TX.paceCost(B, u, slot); // (TX.paceCost: the day's fights still to come, 11-26)
       if (best.score <= 0) return;
-      out.push({ kind: 'spell', id: e.id, level: e.level, score: best.score, why: e.name + (best.t && best.t.name ? ' on ' + best.t.name : '') + (best.meta ? ' (' + best.meta.name + ')' : ''), bonus: e.g.time === 'B', meta: best.meta || null, go: castGo(B, u, e, slot, best) });
+      out.push({ kind: 'spell', id: e.id, level: e.level, score: best.score, why: e.name + (best.t && best.t.name ? ' on ' + best.t.name : '') + (best.meta ? ' (' + best.meta.name + ')' : ''), bonus: e.g.time === 'B', meta: best.meta || null, at: best.from || null, go: castGo(B, u, e, slot, best) }); // (at: the square it walks to first -- TX.awayTurn, 12-05)
     });
     return out;
   }
@@ -835,7 +835,7 @@
       if (u.dead || u.hp <= 0 || B.over()) return;
     }
     // Action Surge (the fighter): the action again, once, while there is someone to hit
-    if (u.cls === 'fighter' && u.lvl >= 2 && u.feats && u.feats.actionSurge > 0 && !T.action && !T.attacksLeft && foesOf(B, u).some(function (t) { return (u.weapon.ranged ? G.range : G.dist)(u, t) <= (u.weapon.ranged ? u.weapon.range[1] : 5 + T.move); }) && (!u.src || !u.src.wounded)) {
+    if (u.cls === 'fighter' && !u.away && u.lvl >= 2 && u.feats && u.feats.actionSurge > 0 && !T.action && !T.attacksLeft && foesOf(B, u).some(function (t) { return (u.weapon.ranged ? G.range : G.dist)(u, t) <= (u.weapon.ranged ? u.weapon.range[1] : 5 + T.move); }) && (!u.src || !u.src.wounded)) {
       u.feats.actionSurge = 0; T.action = 1; D.sfx('buff'); B.card(['{y}' + u.name + '{/} surges!  {g}(Action Surge: a second action){/}']); yield 16;
       yield* act(B, u);
       if (u.dead || u.hp <= 0 || B.over()) return;
@@ -857,6 +857,7 @@
     var T = u.turn;
     if (!T.action && !T.attacksLeft) return;
     var fs = foesOf(B, u), plans = TX.plans(B, u);
+    if (TX.awayFor(B, u)) { yield* TX.awayTurn(B, u, plans, fs); return; } // (ran for its life: out of reach till healed -- 12-05)
     var pick = plans[0];
     if (B.o && B.o.bench) (B.benchLog = B.benchLog || []).push(u.name + ' R' + B.round + ': ' + plans.slice(0, 3).map(function (p) { return p.why + ' ' + p.score.toFixed(1); }).join(' | '));
     if (pick && pick.score > 0.5) { yield* pick.go(); return; }
@@ -1074,6 +1075,36 @@
   // on the new square by its next turn -- a stride of its speed and a swing of its reach, or a shot from where it stands (TX.follows) -- strikes within the round all the same, so its
   // swings are spared by nothing; only those that cannot follow are counted, and the square taken is the one the fewest can follow to. In his BUGBEAR AMBUSH fight 2 (11-22) Drill
   // and wut Disengaged five times from the Sect Blade (speed 30) and were followed and struck four times; the Blade, never struck, made 8 of the 10 downs
+  // RUNNING FOR ITS LIFE BUYS SOMETHING, OR IT FIGHTS (2026-12-05, Griz: "2 the AI is yours, dunno what good running for lives does in the AI's mind", the call handed to the
+  // lanes desk; the desk's call, standing for his overrule: "running for your life is worth it only if something changes while you're away"): his Fare Home record of 12-04,
+  // FIGHT 9 -- Bruin at 6 of 48 disengaged from the Shambling Mound (R3, R5) and, with nothing it rated, dashed back into its reach (R4, R6); down at R7. A hero the AI pulls
+  // out of reach for its life (the DISENGAGE below) stays out of reach -- Dodging if a foe can still reach it, a shot or a spell from where it stands, a potion of its own on
+  // the way -- till it is healed above the line that sent it away (twice the swings it ran from: they are no longer half of what it has). With nothing to mend it (no potion in
+  // the pack, no healing of its own, no friend standing with a heal left) it does not run: it fights; nor the last of its side standing
+  TX.mendFor = function (B, u) {
+    var heals = function (w) { if (!w || w.dead || !(w.hp > 0)) return false; if (w.feats && w.feats.lay > 0) return true; return (w.known || []).some(function (id) { var sp = M.data(id); return !!sp && sp.kind === 'heal' && sp.level > 0 && (w.slots || []).some(function (n, k) { return n > 0 && k + 1 >= sp.level; }); }); };
+    if (u.side === 'party' && !u.guest && B.itemList && (B.inv || []).length && B.itemList(u).some(function (x) { return x.n > 0 && x.use && x.use.effect === 'heal' && x.use.dice; })) return 'a potion';
+    if (heals(u)) return u.name;
+    var f = B.units.filter(function (w) { return w !== u && w.side === u.side && !w.summon && !w.familiar && !w.object && !w.left && heals(w); })[0];
+    return f ? f.name : null;
+  };
+  TX.lastStanding = function (B, u) { return !B.units.some(function (w) { return w !== u && w.side === u.side && !w.dead && w.hp > 0 && !w.summon && !w.familiar && !w.object && !w.left; }); };
+  TX.awayFor = function (B, u) {
+    var a = u.away; if (!a) return null;
+    if (u.hp > a.line || TX.lastStanding(B, u) || !TX.mendFor(B, u) || !foesOf(B, u).length) { delete u.away; return null; } // (healed above the line, the last up, nothing left to mend it: it fights again)
+    return a;
+  };
+  TX.awayTurn = function* (B, u, plans, fs) {
+    var put = function (p) { return !p.at || (p.at.x === u.x && p.at.y === u.y); };
+    var pressed = G.foesNear(u, u.x, u.y, 5).some(function (w) { return RU.canAct(w); }), run = plans.filter(function (p) { return p.kind === 'disengage'; })[0];
+    if (pressed && run) { yield* run.go(); return; } // (one walked up beside it: it runs again, the line set anew)
+    var drink = plans.filter(function (p) { return p.kind === 'item' && /^drinks /.test(p.why) && p.score > 0; })[0]; if (drink) { yield* drink.go(); return; } // (its own potion, on the way)
+    var keep = pressed ? null : plans.filter(function (p) { return p.score > 0.5 && p.kind !== 'disengage' && p.kind !== 'item' && put(p); })[0]; // (a shot or a spell from where it stands; nothing that walks it back)
+    if (keep) { yield* keep.go(); return; }
+    var reach = fs.some(function (w) { return G.standing(w) && RU.canAct(w) && TX.follows(u, w, u.x, u.y); });
+    if (reach && u.turn.action) { yield* B.exec(u, { do: 'dodge' }); return; } // (a foe can still be on it: the Dodge)
+    B.card(['{g}' + u.name + ' keeps back, out of reach, till healed.{/}'], 160); yield 16;
+  };
   TX.follows = function (u, w, x, y) {
     if ((w.weapon && w.weapon.ranged) || (w.alt && w.alt.ranged && !w.conds.disarmed) || TX.caster(w)) return true;
     if (w.attacks && typeof w.attacks === 'object' && Object.keys(w.attacks).some(function (k) { var a = w.attacks[k]; return a && a.ranged && a.dice && !a.holdOnly; })) return true;
@@ -1083,6 +1114,7 @@
   TX.ACTIONS.push(function (B, u, fs) {
     var T = u.turn; if (u.side !== 'party' || !T || !T.action || T.attacksLeft || T.disengaged || !T.move || u.conds.restrained || (u.cls === 'rogue' && u.lvl >= 2)) return null; // (the party's AI: his word was about ours)
     var press = G.foesNear(u, u.x, u.y, 5).filter(function (w) { return RU.canAct(w) && w.reaction !== 0; }); if (!press.length) return null;
+    if (TX.lastStanding(B, u) || !TX.mendFor(B, u)) return null; // (running buys nothing: no potion, no healing of its own, no friend standing to heal it -- or the last of its side up: it fights. TX.awayTurn, 12-05)
     var all = press.reduce(function (s, w) { return s + TX.dpr(w) * 0.5; }, 0); if (all < u.hp * 0.5) return null;
     var rm = G.reach(u, T.move), best = null, live = fs.filter(function (w) { return G.standing(w); });
     Object.keys(rm).forEach(function (k) {
@@ -1092,7 +1124,7 @@
     });
     if (!best) return null;
     var risk = best.spared; if (risk < u.hp * 0.5) return null; // (every one beside it can follow: nothing is spared -- it stands and fights)
-    return { kind: 'disengage', why: 'disengages from ' + press.length + ' and steps out of reach, ' + best.free + ' of them unable to follow (the swings spared ' + risk.toFixed(1) + ' of ' + u.hp + ' hp)', score: risk * (risk >= u.hp ? 1.5 : 1), go: function* () { yield* B.exec(u, { do: 'disengage' }); if (u.turn.disengaged) yield* walk(B, u, best); } };
+    return { kind: 'disengage', why: 'disengages from ' + press.length + ' and steps out of reach, ' + best.free + ' of them unable to follow (the swings spared ' + risk.toFixed(1) + ' of ' + u.hp + ' hp)', score: risk * (risk >= u.hp ? 1.5 : 1), go: function* () { yield* B.exec(u, { do: 'disengage' }); if (u.turn.disengaged) { yield* walk(B, u, best); u.away = { line: Math.ceil(risk * 2), round: B.round }; } } }; // (away: out of reach till healed above the line -- risk the half of its hp that sent it, TX.awayTurn, 12-05)
   });
   TX.AFTER = [];   // function* (B, u)
   TX.IDLE = [];    // function* (B, u, fs) -> true when it spent the turn (nothing worth doing: before the class turn's Ready and its Dash to close)
