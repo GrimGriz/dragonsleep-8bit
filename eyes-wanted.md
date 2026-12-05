@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-05 -- the field seat (a Code tab, with him direct) -- the ravine's rock in daylight; farms, a ford and a shore (art-wanted 114 pastes 2 and 3)
+- built: under the sky the rock is the ravine's -- sunlit walls and stubs with a turf cap, no darkened tiers -- on THE WORLD's mountain, gulch and Rift fields and Web Gulch's strung end; a raised square's faces a rock step (rocky or bare ground) or an earth bank (grass): the mountain's terraces, the Pit road's and the Gnoll Hills' heights, the Point (js/caveart.js CA.daylit). A farms field's rough grass is plots of furrows with grain, cabbage and stubble; a lake field's dry edge by the water shingle; where the road crosses a stream along x, a moving ford (js/openroad.js, js/outdoorrock.js).
+- see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=farms` (and `&ground=lake`, `&ground=gray`, `&ground=gulch`), R for the grid; `deep16/?fight=ettercap&lvl=3` (Web Gulch), `deep16/?fight=southroad&lvl=3` (the Pit road's hills), `deep16/?fight=chuul-ladder&lvl=3` (the Point); the ford on a road fight where the road crosses a river. He has seen none of it; the field seat looked at farms, lake and Web Gulch in a browser.
+- judge: the ravine's rock and its turf caps read as daylight rock; the banks and steps as the ground's own edges; the crops and stubble as farmland; the shingle as a shore; the ford moving across the road.
+- commits: `85cee927`, on main, not on live
+
 ### 2026-12-05 -- the field seat (a Code tab, with him direct) -- boulders and scree on the road fields (art-wanted 114 paste 1)
 - built: the art desk's boulders, shelves and scree cut (`outdoorrock_p1`, `scree_p1`) and laid on THE WORLD's road fields: every rock square inside a field a boulder (two side by side at one height a shelf), slate on the black mountains and the Rift, granite elsewhere, its top fading while one stands behind it; every rough square the scree of its ground (js/outdoorrock.js).
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,ogre&ground=gray` (and `&ground=black`, `&ground=rift`; `&ground=hills` for grass scree), FIGHT for the simple fight, R for the grid. He has seen headless shots on the reading page (`the-lab/road-fields-2026-12-05/`, section 4), not the game.
