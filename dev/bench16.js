@@ -4626,6 +4626,18 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var s3 = stage1(), B3 = s3.B; s3.wz.reaction = 0; B3.active = s3.g2; D.rules.startTurn(s3.g2); s3.g2.x = 8; s3.g2.y = 7;
       var n3 = (B3.log || []).length, a3 = runF(B3.readyHook(s3.g2, 'move'));
       okF('1 a ready whose reaction went elsewhere: not asked, let go at its trigger (' + logF(B3, n3).slice(0, 200) + ')', a3.length === 0 && !s3.wz.ready && /let go: The Goblin comes into sight, and no reaction is left to release it/.test(logF(B3, n3)));
+      // 2 A SELF-CAST KEEPS THE CASTER'S FACING (12-05, Griz: "Katarina - does she face south when self casting (vs whatever she was facing at start of turn)?"): Shield of
+      // Faith and Healing Word on herself leave her facing as it was; Sacred Flame at a goblin to the north still turns her to it
+      var B4 = mkF('?npc=goblin&lvl=3&vs=cleric:3:human'), c4 = sideF(B4, 'party')[0], g4 = sideF(B4, 'foe')[0];
+      ['shieldoffaith', 'healingword', 'sacredflame'].forEach(function (id) { if (c4.known.indexOf(id) < 0) c4.known.push(id); });
+      c4.x = 8; c4.y = 8; g4.x = 8; g4.y = 3; c4.hp = c4.maxhp - 4; var east = D.spr.facingFor(1, 0), north = D.spr.facingFor(0, -1);
+      D.rules.startTurn(c4); B4.active = c4; c4.facing = east; runF(D.magic.cast(B4, c4, 'shieldoffaith', 1, c4));
+      okF('2 Shield of Faith on herself: facing ' + c4.facing + ' (was ' + east + ', S is ' + D.spr.facingFor(0, 1) + '), the shield ' + !!c4.conds.shieldOfFaith + JSON.stringify(Object.keys(c4.conds)), c4.facing === east);
+      D.rules.startTurn(c4); c4.facing = east; runF(D.magic.cast(B4, c4, 'healingword', 1, c4));
+      okF('2 Healing Word on herself: facing ' + c4.facing, c4.facing === east);
+      D.rules.startTurn(c4); c4.facing = east; runF(D.magic.cast(B4, c4, 'sacredflame', 0, g4));
+      okF('2 Sacred Flame at the goblin to the north: she turns to it (' + c4.facing + ', N ' + north + ')', c4.facing === north);
+      okF('2 faceTo at one\'s own square keeps the facing: ' + B4.faceTo(c4, c4), B4.faceTo(c4, c4) === c4.facing);
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);

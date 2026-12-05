@@ -3799,6 +3799,7 @@
   function faceTo(a, b) {
     var ax = a.x + ((a.size || 1) - 1) / 2, ay = a.y + ((a.size || 1) - 1) / 2, bx = b.x + ((b.size || 1) - 1) / 2, by = b.y + ((b.size || 1) - 1) / 2;
     var dx = bx - ax, dy = by - ay, m = Math.max(Math.abs(dx), Math.abs(dy)) || 1;
+    if (!dx && !dy && typeof a.facing === 'number') return a.facing; // (at one's own square -- a spell cast on oneself, Shield of Faith, Healing Word: the facing kept; it read as S. 12-05, Griz: "Katarina - does she face south when self casting (vs whatever she was facing at start of turn)?")
     return D.spr.facingFor(Math.round(dx / m), Math.round(dy / m));
   }
   Battle.prototype.faceTo = faceTo;

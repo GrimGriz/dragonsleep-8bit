@@ -453,7 +453,7 @@
     var head = '{y}' + u.name + '{/}: ' + sp.name.toUpperCase() + (ic ? ' (' + ic.name + ')' : sp.level ? ' (L' + slot + ')' : '');
     var dc = ic ? ic.dc : u.spellDC, n = up(sp, slot);
     if (u.famPerk && !ic) dc += (id === 'web' ? u.famPerk('webDC') : 0) + (window.DS.R.CHARM_SPELLS.indexOf(id) >= 0 ? u.famPerk('charmDC') : 0); // (the spider's and the snake's, js/familiar.js)
-    if (g.shape !== 'self' && g.shape !== 'touch' && g.shape !== 'around') { var at = t && t.x != null ? { x: t.x, y: t.y, size: 1 } : t && t.units ? t.units[0] : t; if (at) u.facing = B.faceTo(u, at); }
+    if (g.shape !== 'self' && g.shape !== 'touch' && g.shape !== 'around') { var at = t && t.x != null ? { x: t.x, y: t.y, size: 1 } : t && t.units ? t.units[0] : t; if (at && at !== u && t !== u) u.facing = B.faceTo(u, at); } // (at oneself: the facing kept -- 12-05, Katarina; battle.js faceTo keeps it at one's own square too)
     u.anim = D.spr.anim(u.sheet, 'cast') ? 'cast' : 'attack'; u.animT = B.t; // (a caster's own pose where the sheet has one: the spell animation pass, 09-28h)
     if (D.spr.anim(u.sheet, 'castup') && /^(self|allies|sphere|cube|wall|teleport|around|none)$/.test(g.shape)) u.anim = 'castup'; // (a sheet's second casting gesture, the hand lifted, for a spell aimed at no one creature -- himself, the party, an area: Aurdin's ART-72 CastOverhead, 10-18; the aimed ones keep the cast row's hand along the facing)
     D.sfx(M.sound(sp));
