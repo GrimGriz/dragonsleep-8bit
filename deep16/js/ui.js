@@ -1153,6 +1153,7 @@
     // the attack cued: a darkmantle riding a friend -- or riding you -- is struck at through that square (10-01, Griz: "attack cued looking for target, ally
     // square you normally can't attack"; battle.js mount)
     if (!foe && tool === 'attack') foe = D.Battle.riderOn(u, w, B.units) || D.Battle.tendrilOn(u, w, B.units); // (... or the roper's tendril on a friend, or on you -- 10-02)
+    if (!foe && (tool === 'move' || tool === 'menu')) foe = bindOn(B, u, w); // (and under MOVE, what binds a friend in reach -- bindOn, 12-05)
     // ... and the mouse on it (its red outline: underCursor) is the click on it, as on any foe -- no ATTACK from the ring first (10-01, Griz: "Have to go into the
     // ring to do it for the first attack on the darkmantle"): hv above, for any foe the mouse is on -- a rider, a flier aloft, a big body (11-03)
     if (!s || !s.open) return 'no';
@@ -1352,10 +1353,17 @@
     if ((tool === 'move' || tool === 'menu') && w && w.side !== u.side && !w.bystander && G.standing(w)) tool = 'attack'; // (a click on a foe at rest is the swing, as actAt reads it: his 11-30 23:22:36 "REFUSED: No attack left this turn ... -- move at 5,8 (Giant Bat)", 12-02 evening)
     return D.rec.tried(B, u, { x: x, y: y, who: w ? w.id : null, name: w ? (w.side === 'foe' && B.shortName ? B.shortName(w) : w.name) : null, tool: tool || null }, run);
   }
+  // WHAT BINDS A FRIEND, BY THE MOUSE (12-05, his card of the ettercap's web: "Does a blade cut the webbing away and free them? No: yes, but you can't mouse-over the web to
+  // select as target and have to go to the attack from the wheel to target it"): the webbing, a dragger's net or a roper's tendril on a friend (not yourself: your own square's
+  // click is the ring) within this hero's reach -- under MOVE, as under ATTACK, a click on that friend strikes it; the friend's tooltip names it and the red outline marks it,
+  // as a foe in reach is marked. A click on a friend did nothing under MOVE before (UI.valid: the square is taken)
+  function bindOn(B, u, w) { if (!u || !w || w === u || w.dead || G.hostile(u, w)) return null; var st = D.Battle.tendrilOn(u, w, B.units); return st && B.canHit(u, st) ? st : null; }
+  UI.bindOn = bindOn; // (dev/bench16.js fixes1205)
   function actAt(B, u, x, y, byKey) { return tried(B, u, x, y, function () { return actAt0(B, u, x, y, byKey); }); }
   function actAt0(B, u, x, y, byKey) {
     var T = u.turn, tool = B.tool, w = occ(x, y), hv = hoveredAt(B, x, y), foe = liveFoe(u, hv) || liveFoe(u, w), v = UI.valid(B, u, x, y); // (hv: the figure the mouse is on -- the click is on it, a foe first: UI.valid)
     if (!foe && tool === 'attack') foe = D.Battle.riderOn(u, w, B.units) || D.Battle.tendrilOn(u, w, B.units); // (a darkmantle riding a friend, or you: struck at through the square -- UI.valid; the roper's tendril the same, 10-02)
+    var bnd = !foe && (tool === 'move' || tool === 'menu') ? bindOn(B, u, w) : null; if (bnd) foe = bnd; // (the webbing, a net or a tendril on a friend in reach: the click strikes it -- bindOn, 12-05)
     if (tool === 'detach') { if (v === 'ok') return UI.command(B, u, { do: 'detach', target: hv && D.Battle.ridersOn(u, w, B.units).indexOf(hv) >= 0 ? hv : D.Battle.riderOn(u, w, B.units) }); /* (the rider stepped to or under the mouse, else the first -- keyRider, 12-02) */ return B.card(['{o}Pull it off: a friend beside you with a darkmantle on.{/}'], 120); }
     if (tool === 'pullout') { if (v === 'ok') return UI.command(B, u, { do: 'pullout', target: pullPick(B, u, w) }); return B.card(['{o}Pull out: a friend the water elemental or the gelatinous cube holds, it beside you.{/}'], 120); } // (the cube's: js/engulf.js, 11-25)
     if (tool === 'freenet') { if (v === 'ok') return UI.command(B, u, { do: 'freenet', target: w }); return B.card(['{o}Free from the net: a friend netted within your reach.{/}'], 120); }
@@ -1376,18 +1384,18 @@
       // shields set (Soldiering's wall: its square held) and a click on a square to go to: asked first -- LEAVE THE WALL? (11-20, Griz: "I expect you built it so that clicking
       // (without opening the wheel which is normally a default move) stops and asks player 'leave the <wall/pike line(?)>'"; js/features.js exec 'wallmove')
       if (!foe && !(x === u.x && y === u.y) && tool !== 'attack' && D.features && D.features.heldLine && D.features.heldLine(u) && v !== 'cut' && v !== 'rope') return UI.command(B, u, { do: 'wallmove', x: x, y: y });
-      if (foe && v === 'ok') return UI.command(B, u, { do: (tool === 'attack' ? B.twin : true) && D.Battle.twinOpen(u) ? 'twinstrike' : 'attack', target: foe }); // (TWIN STRIKE the default click for its pair while it is open; ATTACK picked off the ring swings one -- 11-03 night)
+      if (foe && v === 'ok') return UI.command(B, u, { do: !bnd && (tool === 'attack' ? B.twin : true) && D.Battle.twinOpen(u) ? 'twinstrike' : 'attack', target: foe }); // (bnd: one blow at what binds the friend, as ATTACK gives it) // (TWIN STRIKE the default click for its pair while it is open; ATTACK picked off the ring swings one -- 11-03 night)
       if (foe) {
         // the click on a foe in reach with the action spent is the off hand's swing, the bonus action (Griz, 10-31: "the second 'you don't have an action to attack' click should
         // just eat the bonus action offhand attack rather than say 'no action to attack'"; his "yes" to the lean: in reach only, never the throw, a card that says so)
-        if (!D.rules.charmedBy(u, foe) && G.dist(u, foe) <= G.reachOf(u)) {
+        if (!bnd && !D.rules.charmedBy(u, foe) && G.dist(u, foe) <= G.reachOf(u)) {
           var ohC = B.commands(u).filter(function (k) { return k.id === 'offhand'; })[0];
           var bhC = D.Battle.bonusHand ? D.Battle.bonusHand(u) : null; // (the OTHER hand's, 11-21: the main hand's when the Attack action threw from the off hand)
           if (ohC && ohC.ok && bhC) return UI.command(B, u, { do: 'offhand', target: foe }, ['{y}' + (bhC.hand === 'main' ? 'BONUS ATTACK' : 'OFF HAND') + ':{/} the action is spent, so the ' + bhC.w.name.toLowerCase() + ' in the ' + (bhC.hand === 'main' ? 'main' : 'off') + ' hand swings at the ' + B.shortName(foe) + ' on the bonus action.']);
         }
         // (a foe out of reach, a throw remembered this fight (battle.js u.throwPick): the throw offered, asked in the DASH THERE? shape -- his "makes that click offering"; none
         // remembered yet, the refusal names the way to one -- the throw, 11-11)
-        var thR = !(u.weapon && u.weapon.ranged) && u.throwPick ? D.Battle.throwSrc(B, u, u.throwPick) : null;
+        var thR = !bnd && !(u.weapon && u.weapon.ranged) && u.throwPick ? D.Battle.throwSrc(B, u, u.throwPick) : null;
         if (thR && thR.ok && !D.rules.charmedBy(u, foe) && !B.canHit(u, foe) && (T.attacksLeft > 0 || T.action > 0 || T.hasteAction > 0) && G.range(u, foe) <= thR.atk.range[1] && G.los(u, foe).clear) { D.sfx('popup'); return UI.command(B, u, { do: 'throw', target: foe, src: thR.key, ask: true }); }
         // E on a foe in reach with no attack left (12-02, the fixes seat's second turn; his "3 - yes" on the lean from the 11-30 Guano Galleries record): the ring comes up,
         // as E on yourself brings it, with the card saying why -- the turn's other things (a bonus, a dash, END) are a key away. A click keeps the card alone
@@ -2734,7 +2742,7 @@
       (B.exits || []).forEach(function (q) { lineSq(ctx, q[0], q[1], R('moss', 2), 0.7); }); // (plainer, 10-04: Griz's "Keeper Fight lacks fight escape" and the Wet's "not on wheel")
       if (u.cls === 'rogue') { var hs = hideSpots(B, u); Object.keys(hs).forEach(function (k) { if (!hs[k]) return; var q = k.split(','); fillSq(ctx, +q[0], +q[1], R('violet', 3), 0.42, 5); }); }
       if (T.attacksLeft || T.action) B.units.forEach(function (w) {
-        if (!G.hostile(u, w) || !G.standing(w) || !B.canHit(u, w)) return;
+        if (!(G.hostile(u, w) && G.standing(w) && B.canHit(u, w)) && !bindOn(B, u, w)) return; // (or a friend bound by the webbing, a net or a tendril within reach: it, struck by the click -- bindOn, 12-05)
         G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], R('red', 4), 0.9); });
       });
       // flanking: a gold gem on each square (her own included) where she'd flank a foe with an ally across it (Griz, 09-27)
@@ -2877,6 +2885,8 @@
       } else if (u && w !== u && !w.dead) { // (a friend's distance too, and whether the spell aimed reaches: Griz, 10-08, "trying to target flying ally with haste and bottom right card does not report distance like when i target the goblin?")
         var gA = B.tool === 'spell' && B.spell && B.spell.g, rgA = gA && gA.shape === 'touch' ? 5 : gA && gA.range, dA = rgA && rgA > 5 ? G.range(u, w) : G.dist(u, w);
         lines.push(dA + ' ft' + (rgA ? (dA <= rgA ? '  {n}in range{/}' : '  {o}out of range: ' + (gA.shape === 'touch' ? 'touch' : rgA + ' ft') + '{/}') : ''));
+        var bdT = (B.tool === 'move' || B.tool === 'menu') && bindOn(B, u, w); // (what binds the friend, in reach: the click strikes it -- bindOn, 12-05)
+        if (bdT) lines.push('{r}' + bdT.name + '{/}  HP ' + bdT.hp + '/' + bdT.maxhp + '  AC ' + bdT.ac + '  {n}in reach{/}' + (u.turn && (u.turn.attacksLeft || u.turn.action) ? ': a click strikes it' : '  {o}no attack left{/}'));
       }
       if (G.aloft(w)) lines.push('{c}aloft{/}: ' + Math.round((w.fz - G.groundAt(w, w.x, w.y)) / G.map.def.step * 2.5) + ' ft up'); // (flight at a height, 10-08)
     } else if (u && B.tool === 'rope') { // (the Rope & Grapple's pick under the cursor: the throw and its DC -- 10-05, Griz: "go with +2 DC per 5 beyond 30")

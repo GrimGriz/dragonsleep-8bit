@@ -4688,6 +4688,30 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okF('5 the card says the diagonal: ' + JSON.stringify(mp6 && mp6.lines), !!mp6 && mp6.lines.some(function (l) { return /a diagonal 5 ft too/.test(l); }) && mp6.lines.some(function (l) { return /gold dots/.test(l); }));
       var rw6 = rp6 && rp6.paths && rp6.paths['@' + g6.id];
       okF('5 RAM WITH THE SPHERE: the goblin\'s way in ' + JSON.stringify(rw6), !!rw6 && rw6.length > 0 && rw6[rw6.length - 1][0] === g6.x && rw6[rw6.length - 1][1] === g6.y);
+      // 6 THE WEBBING BY THE MOUSE (his card of the ettercap's web, 12-05 16:15Z: "you can't mouse-over the web to select as target and have to go to the attack from the wheel to
+      // target it"): under MOVE, a click on a webbed friend in reach strikes the webbing (a blade cuts it away: free); a net and a roper's tendril the same; a friend out of reach
+      // and your own square as before
+      var B7 = mkF('?npc=goblin,goblin&lvl=3&vs=fighter:3:human,wizard:3:human'), f7 = sideF(B7, 'party').filter(function (w) { return w.cls === 'fighter'; })[0], z7 = sideF(B7, 'party').filter(function (w) { return w.cls === 'wizard'; })[0], g7 = sideF(B7, 'foe'), GF = D.grid, UF = D.ui;
+      GF.setup(B7.map, []); var sp7 = null, W7 = B7.map.w || 40, H7 = B7.map.h || 30;
+      for (var y7 = 1; y7 < H7 - 1 && !sp7; y7++) for (var x7 = 1; x7 < W7 - 8 && !sp7; x7++) { var all7 = true; for (var xx7 = x7; xx7 < x7 + 8 && all7; xx7++) all7 = GF.canStand(f7, xx7, y7) && Math.abs(GF.gzAt(f7, xx7, y7) - GF.gzAt(f7, x7, y7)) < 1; if (all7) sp7 = [x7, y7]; }
+      f7.x = sp7[0]; f7.y = sp7[1]; z7.x = sp7[0] + 1; z7.y = sp7[1]; g7[0].x = sp7[0] + 7; g7[0].y = sp7[1]; g7[1].x = sp7[0] + 6; g7[1].y = sp7[1]; GF.setup(B7.map, B7.units); B7.cache = null;
+      var web7 = function () { z7.conds.restrained = { dc: 11, by: g7[0].id, webbing: { ac: 10, hp: 5, max: 5, immune: ['bludgeoning', 'poison', 'psychic'], vuln: ['fire'] } }; };
+      var turn7 = function () { D.rules.startTurn(f7); B7.active = f7; B7.tool = 'move'; B7.cards = []; B7.cache = null; };
+      var click7 = function (x, y, byKey) { var got = null, c0 = UF.command; UF.command = function (Bc, uc, cmd) { got = cmd; }; try { UF.actAt(B7, f7, x, y, !!byKey); } finally { UF.command = c0; } return got; };
+      web7(); turn7(); var v7 = UF.valid(B7, f7, z7.x, z7.y), c7 = click7(z7.x, z7.y);
+      okF('6 MOVE, the wizard webbed beside the fighter: the square ' + v7 + ', the click asks ' + (c7 ? c7.do + ' at ' + (c7.target && c7.target.name) : 'nothing'), v7 === 'ok' && !!c7 && c7.do === 'attack' && !!c7.target && c7.target.web && c7.target.held === z7);
+      if (c7) { D.d = function (n) { return n === 20 ? 18 : d0F.apply(this, arguments); }; var n7 = (B7.log || []).length; runF(B7.exec(f7, c7)); D.d = d0F; }
+      okF('6 the blade cuts it away: the wizard ' + (z7.conds.restrained ? 'still held' : 'free') + ' (' + logF(B7, n7 || 0).slice(0, 200) + ')', !z7.conds.restrained);
+      web7(); turn7(); B7.tool = 'menu'; var c7m = click7(z7.x, z7.y);
+      okF('6 with the ring up (MENU), the same click: ' + (c7m ? c7m.do + ' at ' + (c7m.target && c7m.target.name) : 'nothing'), !!c7m && c7m.do === 'attack' && c7m.target.web);
+      delete z7.conds.restrained; D.features.netOn(B7, g7[0], z7); turn7(); var c7n = click7(z7.x, z7.y);
+      okF('6 a dragger\'s net on him: ' + (c7n ? c7n.do + ' at ' + (c7n.target && c7n.target.name) : 'nothing'), !!c7n && c7n.do === 'attack' && c7n.target.net);
+      z7.conds.restrained = { by: g7[0].id, grapple: true, tendril: { hp: 10, max: 10, ac: 20, immune: ['poison', 'psychic'] } }; turn7(); var c7t = click7(z7.x, z7.y);
+      okF('6 a roper\'s tendril on him: ' + (c7t ? c7t.do + ' at ' + (c7t.target && c7t.target.name) : 'nothing'), !!c7t && c7t.do === 'attack' && c7t.target.tendril && !c7t.target.web);
+      web7(); z7.x = sp7[0] + 4; GF.setup(B7.map, B7.units); turn7(); var v7f = UF.valid(B7, f7, z7.x, z7.y), c7f = click7(z7.x, z7.y);
+      okF('6 webbed 20 ft off, out of the blade\'s reach: the square ' + v7f + ', the click asks ' + (c7f ? c7f.do : 'nothing') + ', bindOn ' + !!UF.bindOn(B7, f7, z7), v7f !== 'ok' && !(c7f && c7f.target && c7f.target.web) && !UF.bindOn(B7, f7, z7));
+      delete z7.conds.restrained; f7.conds.restrained = { dc: 11, by: g7[0].id, webbing: { ac: 10, hp: 5, max: 5, immune: ['bludgeoning', 'poison', 'psychic'], vuln: ['fire'] } }; turn7(); var c7s = click7(f7.x, f7.y);
+      okF('6 webbed himself, the click on his own square: the ring as before (tool ' + B7.tool + ', asks ' + (c7s ? c7s.do : 'nothing') + ')', B7.tool === 'menu' && !c7s);
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);
