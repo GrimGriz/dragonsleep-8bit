@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-05 -- the field seat (a Code tab, with him direct) -- the mountain's side climbs (his "B")
+- built: on a mountain road field the rows between the two lines and the mountain's rock climb a step (2.5 ft) a row, to four, stairs anyone can walk; the lines' band level a step up; the near side a step down to the ways out; the grid and the simple fight's ISO; ACROSS and every other ground flat; the simple fight seats every foe on the level band (js/world.js W.mountainSide, js/simple.js S.seat).
+- see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` (or `&ground=black`), FIGHT for the simple fight, R for the grid; a stone giant: `&simple=stonegiant,goblin,goblin`. He has seen headless shots and three mocks on the reading page (`the-lab/road-fields-2026-12-05/`, section 3), not the game.
+- judge: the terraces read as the mountainside the road climbs along; the step down on the near side; the step faces (the caves' stone until art-wanted 114 page 3).
+- commits: `b11413d6`, on main, not on live
+
 ### 2026-12-05 -- the field seat (a Code tab, with him direct) -- the mountain one side, the ravines two walls, Web Gulch without stalactites
 - built: THE WORLD's road fields by his word: a mountain field's far side is the mountain (rock 85 in 100), its near side and the simple fight's ends open rough ground; a gulch and the Rift keep walls on two sides, their ends open in the simple fight (js/world.js FIELD_SIDE). Web Gulch's strung end (the single-fight map) hangs no cave stalactites (data/maps.js gulch `caveArt.outdoor`; js/caveart.js CA.sceneOf keeps its stalagmites and floor webs drawn).
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` (and `&ground=black`, `&ground=rift`, `&ground=gulch`), FIGHT for the simple fight, R for the grid; `deep16/?fight=ettercap&lvl=3` for Web Gulch. He has seen headless shots of all of these on the reading page (`the-lab/road-fields-2026-12-05/`), not the game.
