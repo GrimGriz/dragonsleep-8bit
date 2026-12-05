@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-05
 
+- 2026-12-05 · `8a8a5857` · the maps · Art-wanted 114 in the outbox: boulders and scree, a ravine's rock in daylight with raised ground's faces, farms, a ford and a shore -- the road fields' outdoor rock; by the field seat · *"formulate an art ask for the boulders and what else would be useful and put it in the outbox"*
+- 2026-12-05 · `8cdee5eb` · the maps · On bare earth (the mountains, a gulch, the Rift) the simple fight's road drops the grass-edged verges for the ruts and plain road dirt (field1204 section 5); found in the shots he asked for; by the field seat · *"screenshot the maps in question and references so that I can best understand the question (1)"*
 - 2026-12-05 · `5e8183e9` · the grid's rules · Fire Bolt aimed over a webbed friend no longer breaks the fight: the webbing (a net, a roper's tendril) gets its own inspect card, HP, AC, immune, vulnerable and the DC to break free (web1116) · *"Does fire burn the webbing away? No: undefined reading of join - fight broke"*
 
 ## 2026-12-04
