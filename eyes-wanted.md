@@ -50,6 +50,47 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` (and `&ground=black`, `&ground=rift`, `&ground=gulch`), FIGHT for the simple fight, R for the grid; `deep16/?fight=ettercap&lvl=3` for Web Gulch. He has seen headless shots of all of these on the reading page (`the-lab/road-fields-2026-12-05/`), not the game.
 - judge: the mountain reads as one side of the road; the ravines' two walls; the strung end's back wall without the hanging stones.
 - commits: `b23b2f78`, on main, not on live (the mountain's slope comes with the next entry)
+### 2026-12-05 -- the fixes seat fixes-1205 -- the dancing lights drift
+- built: moving the dancing lights (the bonus action) glides the four square by square to the new point, the light with them, with no cast pose or cast sound (deep16/js/magic.js)
+- see it: Aurdin's Dancing Lights in the Guano Galleries' dens, or `deep16/?npc=goblin&vs=wizard:4:human&lvl=4` -- cast it, then move it next turn
+- judge: his *"dancing light 'drift' looks like a new cast in a new spot"*: does it read as a drift now
+- commits: branch `fixes-1205`, `c2a9244e`
+
+### 2026-12-05 -- the fixes seat fixes-1205 -- a friend's item behind a big foe
+- built: an item for a friend (a Simples, a Bat-Wing Pie) picks the friend the mouse is on where a big foe's figure is drawn over them, as Lay on Hands does (deep16/js/ui.js foeWanted)
+- see it: the Guano Galleries' dens, a giant bat beside the party -- an item at a friend behind the bat's figure
+- judge: his *"friendly item targeting behind bats"*: does the click take the friend
+- commits: branch `fixes-1205`, `8b07ca28`
+
+### 2026-12-05 -- the fixes seat fixes-1205 -- the webbing on a friend, by the mouse
+- built: under MOVE, a click on a friend held by the webbing, a dragger's net or a roper's tendril, within the hero's reach, strikes it; the friend's tooltip names it ("the webbing on ... in reach: a click strikes it") and the square is outlined red (deep16/js/ui.js bindOn)
+- see it: the ettercap's door, `deep16/?npc=ettercap,giantspider&vs=fighter,cleric,wizard,rogue&lvl=3` -- a friend webbed, the fighter beside them, the mouse on the friend
+- judge: his *"you can't mouse-over the web to select as target and have to go to the attack from the wheel to target it"*: does hovering show it, and does the click cut it away
+- commits: branch `fixes-1205`, `a8ac2815`
+
+### 2026-12-05 -- the fixes seat fixes-1205 -- the Flaming Sphere's way, dotted
+- built: MOVE THE SPHERE dots the way to the gold square under the cursor in gold, as a hero's MOVE; RAM's way in too; the card says a diagonal is 5 ft (deep16/js/grimoire.js sqPrompt, ui.js overlay)
+- see it: a wizard with Flaming Sphere up, `deep16/?npc=goblin,goblin&vs=wizard:5:human&lvl=5` -- the bonus action, then the mouse over the gold squares
+- judge: his *"it doesn't do the pathing so you can't tell how it's going to roll"*: can he tell how it will roll
+- commits: branch `fixes-1205`, `f897b436`
+
+### 2026-12-05 -- the fixes seat fixes-1205 -- the lake's thing turns on the one who struck it
+- built: struck while it holds Gennet, the thing in the lake keeps her and its free pincer goes at the one who struck it, as its card says (deep16/js/secondact.js A.turned, ai.js the claws' `turnedOn`)
+- see it: the Halfway Inn's lake at night, its take -- strike it once it has her in its claw; its next turn
+- judge: his record's R3, *"It turns on Lymen."* then never Lymen: does the pincer go where the line says
+- commits: branch `fixes-1205`, `f5574b17`
+
+### 2026-12-05 -- the fixes seat fixes-1205 -- a self-cast keeps the facing
+- built: a spell cast on oneself (Shield of Faith, Healing Word) leaves the caster facing as she was; it turned her south (deep16/js/battle.js faceTo, magic.js cast)
+- see it: Katarina casting Shield of Faith on herself, facing anything but south
+- judge: his *"does she face south when self casting (vs whatever she was facing at start of turn)?"*
+- commits: branch `fixes-1205`, `ec826a1f`
+
+### 2026-12-05 -- the fixes seat fixes-1205 -- a held ready and Shield
+- built: the SHIELD? ask says "the readied Burning Hands goes with it"; cast, the ready is let go with a card; a ready whose reaction went elsewhere is let go at its next trigger, said (deep16/js/battle.js readyLetGo). A held ready still asks for the next foe's walk (benched)
+- see it: his card's door (`eyes-ready-once-1201`), two goblins against a wizard with Burning Hands readied -- HOLD for the first, CAST SHIELD on its blow, then the second walks up
+- judge: his *"the second goblin didn't trigger the held ready?"*: does the game say why now
+- commits: branch `fixes-1205`, `6b32aaa2`
 
 ### 2026-12-05 -- the lanes desk -- fire at the ettercap's webbing, after the crash
 - built: Fire Bolt aimed over a webbed friend no longer breaks the fight; the webbing's own card (HP, AC, immune, vulnerable, the friend's DC to break free) shows while aiming or on a right-click (deep16/js/ui.js inspect, thingLines; mode web1116 check 6)
