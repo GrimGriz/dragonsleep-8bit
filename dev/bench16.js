@@ -34156,6 +34156,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okY(fy.items.length === 2 && itA && itB && Object.keys(itA).join() === keysY && fy.previous_save === '2026-10-27T12:00:00.000Z' && fy.saved_at === '2026-10-28T02:03:00.000Z' && itA.new_since_last_save === true && itB.new_since_last_save === false && itB.note === 'the fall' && itB.verdict === 'broken' && itA.url === 'deep16/?gallery&shelf=creatures&rows=aboleth' && /fold/i.test(fy._readme.fold_back),
         'the gallery\'s ear file is situations.html\'s: the noted rows still in the lists (' + fy.items.map(function (i) { return i.id; }).join(', ') + '; a cut row and an empty note left out), its fields ' + (itA ? Object.keys(itA).join(',') : '-') + ', the save before it, what is new since');
       okY(OGy.earName('2026-10-28T02:03:00.000Z') === 'situations-ear-file-2026-10-28-0203Z.json', 'its name is situations.html\'s: ' + OGy.earName('2026-10-28T02:03:00.000Z'));
+      // HIS GAME RIDES WITH THE FILE (12-05, his "I need a way to bring sylvia's slot to you to parse when I save the other stuff"): her slot and the NOTES draft in the file
+      var g0 = OGy.earFile('2026-10-28T02:04:00.000Z').game;
+      localStorage.setItem('deep16.game.sylvia', JSON.stringify({ v: 1, lead: 'aurdin', party: [{ id: 'aurdin', lvl: 2 }], at: { town: 'silverton' } })); localStorage.setItem('deep16.game.notes', JSON.stringify({ draft: '-- day 18 -- a note never saved' }));
+      var g1 = OGy.earFile('2026-10-28T02:05:00.000Z').game; localStorage.removeItem('deep16.game.sylvia'); localStorage.removeItem('deep16.game.notes');
+      okY(g0 && g0.sylvia === null && g0.notes_draft === null && g1 && g1.sylvia && g1.sylvia.lead === 'aurdin' && g1.sylvia.at.town === 'silverton' && g1.notes_draft === '-- day 18 -- a note never saved',
+        'the file carries her slot and the NOTES draft: none kept ' + JSON.stringify(g0) + '; kept, her lead ' + (g1 && g1.sylvia && g1.sylvia.lead) + ' at ' + (g1 && g1.sylvia && g1.sylvia.at.town) + ', the draft ' + JSON.stringify(g1 && g1.notes_draft));
       // SAVE: the download, the last save moved, the line says so; with nothing marked, it says that instead
       HTMLAnchorElement.prototype.click = function () { dlY.push(this.download); };
       var By = { one: {}, t: 50 }; OGy.save(By);

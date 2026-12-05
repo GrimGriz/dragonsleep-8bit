@@ -75,7 +75,7 @@
   Table.prototype.save = function () {
     var OG = D.oneGallery, now = new Date().toISOString(); if (!OG || !OG.earFile) { D.sfx('error'); return; }
     var out = OG.earFile(now); out._readme.saved_from = 'Sylvia Swann\'s table (deep16/?cards), its SAVE';
-    if (!out.items.length) { D.sfx('error'); this.saved = { t: this.t, text: '{r}nothing noted yet{/}' }; return; }
+    if (!out.items.length && !out.game.sylvia) { D.sfx('error'); this.saved = { t: this.t, text: '{r}nothing noted yet{/}' }; return; } // (her slot alone is worth a file: js/onegallery.js OG.gameOf, 12-05)
     try {
       var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
       a.href = url; a.download = OG.earName(now); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);

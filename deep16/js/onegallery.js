@@ -227,12 +227,21 @@
     Object.keys(E).forEach(function (id) { if (noted(id)) rows.push({ id: id, s: E[id], pri: E[id].pri || 3, eyes: true }); });
     Object.keys(S).forEach(function (id) { if (noted(id)) rows.push({ id: id, s: S[id], pri: S[id].pri || 4, eyes: false }); });
     return { _readme: { what: 'Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).', fold_back: 'Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester\'s words, verbatim.', saved_from: 'the one gallery (deep16/?gallery), its SAVE' },
-      saved_at: now, previous_save: prev, items: rows.map(function (r) { var f = FB[r.id]; return { id: r.id, eyes: r.eyes, pri: r.pri, title: r.s.title, pt: r.s.pt, url: r.s.url || ('?at=' + r.id), verdict: f.v || '', note: f.note || '', at: f.at || '', new_since_last_save: !prev || (f.at || '') > prev }; }) };
+      saved_at: now, previous_save: prev, items: rows.map(function (r) { var f = FB[r.id]; return { id: r.id, eyes: r.eyes, pri: r.pri, title: r.s.title, pt: r.s.pt, url: r.s.url || ('?at=' + r.id), verdict: f.v || '', note: f.note || '', at: f.at || '', new_since_last_save: !prev || (f.at || '') > prev }; }), game: OG.gameOf() };
+  };
+  // HIS GAME RIDES WITH THE FILE (12-05, Griz: "I need a way to bring sylvia's slot to you to parse when I save the other stuff, she'll be out of the game when it's done"):
+  // the ear file carries the Sylvia's-moment slot (js/house.js H.saveSylvia, deep16.game.sylvia: the game as it stood at her booth) and the NOTES box's unsaved draft
+  // (deep16.game.notes: 12-05 it held two notes of 11-30 that no save had carried), as this browser holds them -- for the desk to read, never folded. situations.html's
+  // Save writes the same (its own copy of this, the page loading none of the game)
+  OG.gameOf = function () {
+    var get = function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+    var n = get('deep16.game.notes');
+    return { sylvia: get('deep16.game.sylvia'), notes_draft: n && n.draft ? n.draft : null };
   };
   OG.earName = function (now) { var d = new Date(now), p = function (n) { return (n < 10 ? '0' : '') + n; }; return 'situations-ear-file-' + now.slice(0, 10) + '-' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + 'Z.json'; }; // (situations.html's stampT)
   function saveEar(B) {
     var o = B.one, now = new Date().toISOString(), out = OG.earFile(now);
-    if (!out.items.length) { D.sfx('error'); o.saved = { t: B.t, text: '{r}nothing marked yet{/}: V marks' }; return; }
+    if (!out.items.length && !out.game.sylvia) { D.sfx('error'); o.saved = { t: B.t, text: '{r}nothing marked yet{/}: V marks' }; return; } // (her slot alone is worth a file: OG.gameOf)
     try {
       var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
       a.href = url; a.download = OG.earName(now); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
