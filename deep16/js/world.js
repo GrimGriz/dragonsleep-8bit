@@ -1230,14 +1230,14 @@
           if (ch === '#' && side && FS && FS.open && FS.open.indexOf(side) >= 0) ch = 'r'; // (an open edge: no wall, rough ground -- FIELD_SIDE)
         }
         else ch = wet && r0 < 0.12 ? '~' : '.';
-        row += ch; er += FIELD_EARTH[kind] ? 'e' : ' ';
+        row += ch; er += FIELD_EARTH[kind] ? 'e' : kind === 'farms' ? 'f' : kind === 'water' ? 'w' : ' '; // (and the farms' and the lakes' squares, for their crops and their shore: W.fieldArt, 12-05 later)
       }
       rows.push(row); earth.push(er);
     }
     var def = D.MAPS['world-field'] = { name: M.terr[t].name.replace(/^the /, 'The ').replace(/^./, function (c) { return c.toUpperCase(); }), sub: 'the road, ' + W.timeOfDay(), step: 10, ground: 'earth', rows: rows,
       entry: (o && o.entry) || [[8, 3], [8, 2], [8, 4], [9, 3], [9, 1], [9, 5], [8, 1], [8, 5]], foes: [], wave: null };
     if (k1 === 'mtn') W.mountainSide(def, o, inLane);
-    return W.fieldArt(def, k1, earth, t);
+    return W.fieldArt(def, k1, earth, t, e.q * 1009 + e.r);
   };
   // THE MOUNTAIN'S SIDE CLIMBS (RULED 12-05, Griz, on the field seat's three mocks for his "should the mountain roads ascend/descend instead of being flat?": "B looks
   // good" -- B, the slope across the road, not the road climbing along it): on a mountain field the rows between the lineup and the mountain's rock rise one step (2.5 ft)
@@ -1287,7 +1287,7 @@
     gulch: { trees: ['pine', 'dead_tree'], stumps: 0.2, bushes: 0.2, low: ['grass_tuft_c', 'ferns'], share: 0.3 },
     rift: { trees: ['dead_tree', 'pine'], stumps: 0.3, bushes: 0.1, low: ['grass_tuft_c'], share: 0.2 }
   };
-  W.fieldArt = function (def, kind, earth, t) {
+  W.fieldArt = function (def, kind, earth, t, salt) {
     var rows = def.rows, has = function (c) { return rows.some(function (r) { return r.indexOf(c) >= 0; }); }, A = W.FIELD_ART[kind] || W.FIELD_ART.plains, wet = has('~') || has('D');
     // (the road along x: every row all road or none -- the grid's field and the simple fight's ISO; ACROSS's runs on the diagonal)
     def.openRoad = { road: ',', along: rows.every(function (r) { return r.indexOf(',') < 0 || /^,+$/.test(r); }) ? 'x' : 'xy', keep: [[0, 0, rows[0].length, rows.length]], grass: '.TPfk' };
@@ -1297,12 +1297,46 @@
     if (wet) { def.plants.shore = 0.5; def.plants.shoreOn = '.rg'; def.waterArt = { water: 'shallow', shore: 'none' }; }
     if (has('r')) def.scree = true; // (12-05: the art desk's scree, art-wanted 114 paste 1 -- js/outdoorrock.js; it was the rubble's chips, `rubble: 'chips'`)
     if (has('#')) def.caveArt = { floor: 'none', outdoor: true };
-    // THE LONE ROCKS AS BOULDERS (12-05, art-wanted 114 paste 1 back, Griz: "Your art request has landed in Fresh"): every rock square off the field's far and near rows --
-    // those rows are the mountain's side and the ravines' walls, still the caves' rock -- a boulder or a two-square shelf (js/outdoorrock.js), its ground painted under it
+    // THE LONE ROCKS AS BOULDERS (12-05, art-wanted 114 paste 1 back, Griz: "Your art request has landed in Fresh"): every rock square standing alone -- not the field's far and
+    // near rows nor joined to them: those are the mountain's side and the ravines' walls, the ravine's rock (js/caveart.js CA.daylit) -- a boulder or a two-square shelf
+    // (js/outdoorrock.js), its ground painted under it
     // (js/openroad.js `dress`); the stone by the ground: the black mountains and the Rift slate, else granite (the meadow's moss on grass). Still rock by the rules
-    var lone = []; rows.forEach(function (r, y) { if (y === 0 || y === rows.length - 1) return; for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#') lone.push([x, y]); });
+    // (a rock joined to a wall -- side by side, square to square -- is the wall's, not a boulder: a boulder at the wall's foot left the wall with no face, 12-05 later)
+    var wallRock = {}, stack = [], H = rows.length, rk = function (x, y) { return (rows[y] || '').charAt(x) === '#'; };
+    rows.forEach(function (r, y) { if (y === 0 || y === H - 1) for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#') { wallRock[x + ',' + y] = 1; stack.push([x, y]); } });
+    while (stack.length) { var q = stack.pop(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = q[0] + d[0], ny = q[1] + d[1]; if (rk(nx, ny) && !wallRock[nx + ',' + ny]) { wallRock[nx + ',' + ny] = 1; stack.push([nx, ny]); } }); }
+    var lone = []; rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#' && !wallRock[x + ',' + y]) lone.push([x, y]); });
     if (lone.length) { def.openRoad.dress = lone; def.boulders = { stone: t === 'black' || t === 'rift' ? 'slate' : 'granite' }; }
     if (has('k')) def.woodpiles = true;
+    // FARMS, A FORD AND A SHORE (12-05 later, art-wanted 114 paste 3 back, Griz: "didn't realize I didn't get you everything, check Fresh"): the look only, every square's
+    // rules its own --
+    //   the farms' rough grass ('g' on a farm square) planted in patches of four squares by two, by the hex: grain on furrows (swaying), cabbages on furrows, or stubble,
+    //     the rows along the road (js/openroad.js `over`, its crops js/outdoorrock.js), no grass tufts on them (js/plants.js `skip`);
+    //   a lake's or the sea's dry ground beside its water shingle, the meadow round it its edge pieces (`over` 'H', `shore`);
+    //   where the road crosses a stream (the grid's and ISO's, the road along x), the art's ford over the road's three squares there: the bank going in, the crossing, the
+    //     bank coming out, their water moving (`ford`, js/outdoorrock.js)
+    var marks = earth || [], wetAt = function (x, y) { var c = (rows[y] || '').charAt(x); return c === '~' || c === 'D'; }, any = false;
+    var over = rows.map(function (r, y) {
+      var s = '';
+      for (var x = 0; x < r.length; x++) {
+        var c = r.charAt(x), mk = (marks[y] || '').charAt(x), ch = ' ';
+        if (mk === 'f' && c === 'g') { var hp = D.hash('crop:' + salt + ':' + (x >> 2) + ',' + (y >> 1)) % 20; ch = hp < 9 ? 'G' : hp < 15 ? 'C' : 'S'; }
+        else if (mk === 'w' && c && '.gr'.indexOf(c) >= 0 && (wetAt(x + 1, y) || wetAt(x - 1, y) || wetAt(x, y + 1) || wetAt(x, y - 1))) ch = 'H';
+        if (ch !== ' ') any = true; s += ch;
+      }
+      return s;
+    });
+    if (any) {
+      def.openRoad.over = over;
+      if (over.some(function (r) { return r.indexOf('H') >= 0; })) def.openRoad.shore = true;
+      if (def.plants) def.plants.skip = over.map(function (r) { return r.replace(/[^GCS]/g, ' '); });
+    }
+    if (def.openRoad.along === 'x') {
+      var roadRows = [], Wd = rows[0].length, rx = -1;
+      rows.forEach(function (r, y) { if (/^,+$/.test(r)) roadRows.push(y); });
+      for (var x = 0; x < Wd && rx < 0 && roadRows.length; x++) { var all = true; for (var y = 0; y < rows.length && all; y++) if (roadRows.indexOf(y) < 0 && !wetAt(x, y)) all = false; if (all) rx = x; }
+      if (rx >= 0) { def.ford = { axis: 'x', squares: [] }; roadRows.forEach(function (y) { [[rx - 1, 'entry'], [rx, 'crossing'], [rx + 1, 'exit']].forEach(function (p) { if (p[0] >= 0 && p[0] < Wd) def.ford.squares.push([p[0], y, p[1]]); }); }); }
+    }
     return def;
   };
   // THE GAP ON THE FIELD (RULED 11-05, Griz, his Glowseep note: "Grid fights on random encounters still start the two sides right next to each other - check encounter distances

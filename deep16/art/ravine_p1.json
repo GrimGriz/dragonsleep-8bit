@@ -1,0 +1,583 @@
+{
+ "_note": "A ravine's rock in daylight (tools/outdoorrock-sheet.py paste2, the art desk's RAVINE-114-PASTE-2-CUTTER-HANDOFF, art-wanted 114 paste 2, 2026-12-05): 72 x 132, anchor (36,94), under the cave kit's names (cavewall_p1's) -- walls, stubs; caps cap_* laid 168 px over a wall's foot; rockfall_x/y; the faces of raised ground bank_ledge_* (an earth bank) and step_ledge_* (a rock step), the earth ramp bank_ledge_20_*_ramp.",
+ "image": "art/ravine_p1.png",
+ "fw": 72,
+ "fh": 132,
+ "ax": 36,
+ "ay": 94,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "wall_84_x_plain_1": "0,0,72,132,36,94",
+  "wall_84_y_plain_1": "73,0,72,132,36,94",
+  "wall_84_x_plain_2": "146,0,72,132,36,94",
+  "wall_84_y_plain_2": "219,0,72,132,36,94",
+  "wall_84_x_plain_3": "292,0,72,132,36,94",
+  "wall_84_y_plain_3": "365,0,72,132,36,94",
+  "wall_84_x_outer_corner": "438,0,72,132,36,94",
+  "wall_84_y_outer_corner": "511,0,72,132,36,94",
+  "wall_84_x_inner_corner": "584,0,72,132,36,94",
+  "wall_84_y_inner_corner": "657,0,72,132,36,94",
+  "stub_09_x_plain_1": "730,0,72,132,36,94",
+  "stub_09_y_plain_1": "803,0,72,132,36,94",
+  "stub_09_x_plain_2": "876,0,72,132,36,94",
+  "stub_09_y_plain_2": "949,0,72,132,36,94",
+  "stub_09_x_plain_3": "0,133,72,132,36,94",
+  "stub_09_y_plain_3": "73,133,72,132,36,94",
+  "stub_09_x_outer_corner": "146,133,72,132,36,94",
+  "stub_09_y_outer_corner": "219,133,72,132,36,94",
+  "stub_09_x_inner_corner": "292,133,72,132,36,94",
+  "stub_09_y_inner_corner": "365,133,72,132,36,94",
+  "cap_x_plain_1": "438,133,72,132,36,94",
+  "cap_y_plain_1": "511,133,72,132,36,94",
+  "cap_x_plain_2": "584,133,72,132,36,94",
+  "cap_y_plain_2": "657,133,72,132,36,94",
+  "cap_x_plain_3": "730,133,72,132,36,94",
+  "cap_y_plain_3": "803,133,72,132,36,94",
+  "cap_x_outer_corner": "876,133,72,132,36,94",
+  "cap_y_outer_corner": "949,133,72,132,36,94",
+  "cap_x_inner_corner": "0,266,72,132,36,94",
+  "cap_y_inner_corner": "73,266,72,132,36,94",
+  "rockfall_x": "146,266,72,132,36,94",
+  "rockfall_y": "219,266,72,132,36,94",
+  "bank_ledge_20_x_plain_1": "292,266,72,132,36,94",
+  "bank_ledge_20_x_plain_2": "365,266,72,132,36,94",
+  "bank_ledge_20_x_plain_3": "438,266,72,132,36,94",
+  "bank_ledge_20_x_outer_corner": "511,266,72,132,36,94",
+  "bank_ledge_20_x_inner_corner": "584,266,72,132,36,94",
+  "bank_ledge_20_y_plain_1": "657,266,72,132,36,94",
+  "bank_ledge_20_y_plain_2": "730,266,72,132,36,94",
+  "bank_ledge_20_y_plain_3": "803,266,72,132,36,94",
+  "bank_ledge_20_y_outer_corner": "876,266,72,132,36,94",
+  "bank_ledge_20_y_inner_corner": "949,266,72,132,36,94",
+  "bank_ledge_40_x_plain_1": "0,399,72,132,36,94",
+  "bank_ledge_40_x_plain_2": "73,399,72,132,36,94",
+  "bank_ledge_40_x_plain_3": "146,399,72,132,36,94",
+  "bank_ledge_40_x_outer_corner": "219,399,72,132,36,94",
+  "bank_ledge_40_x_inner_corner": "292,399,72,132,36,94",
+  "bank_ledge_40_y_plain_1": "365,399,72,132,36,94",
+  "bank_ledge_40_y_plain_2": "438,399,72,132,36,94",
+  "bank_ledge_40_y_plain_3": "511,399,72,132,36,94",
+  "bank_ledge_40_y_outer_corner": "584,399,72,132,36,94",
+  "bank_ledge_40_y_inner_corner": "657,399,72,132,36,94",
+  "step_ledge_20_x_plain_1": "730,399,72,132,36,94",
+  "step_ledge_20_x_plain_2": "803,399,72,132,36,94",
+  "step_ledge_20_x_plain_3": "876,399,72,132,36,94",
+  "step_ledge_20_x_outer_corner": "949,399,72,132,36,94",
+  "step_ledge_20_x_inner_corner": "0,532,72,132,36,94",
+  "step_ledge_20_y_plain_1": "73,532,72,132,36,94",
+  "step_ledge_20_y_plain_2": "146,532,72,132,36,94",
+  "step_ledge_20_y_plain_3": "219,532,72,132,36,94",
+  "step_ledge_20_y_outer_corner": "292,532,72,132,36,94",
+  "step_ledge_20_y_inner_corner": "365,532,72,132,36,94",
+  "step_ledge_40_x_plain_1": "438,532,72,132,36,94",
+  "step_ledge_40_x_plain_2": "511,532,72,132,36,94",
+  "step_ledge_40_x_plain_3": "584,532,72,132,36,94",
+  "step_ledge_40_x_outer_corner": "657,532,72,132,36,94",
+  "step_ledge_40_x_inner_corner": "730,532,72,132,36,94",
+  "step_ledge_40_y_plain_1": "803,532,72,132,36,94",
+  "step_ledge_40_y_plain_2": "876,532,72,132,36,94",
+  "step_ledge_40_y_plain_3": "949,532,72,132,36,94",
+  "step_ledge_40_y_outer_corner": "0,665,72,132,36,94",
+  "step_ledge_40_y_inner_corner": "73,665,72,132,36,94",
+  "bank_ledge_20_x_ramp": "146,665,72,132,36,94",
+  "bank_ledge_20_y_ramp": "219,665,72,132,36,94"
+ },
+ "cells": {
+  "wall_84_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 84,
+   "id": "wall-84-x-plain-1"
+  },
+  "wall_84_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 84,
+   "id": "wall-84-y-plain-1"
+  },
+  "wall_84_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 84,
+   "id": "wall-84-x-plain-2"
+  },
+  "wall_84_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 84,
+   "id": "wall-84-y-plain-2"
+  },
+  "wall_84_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 84,
+   "id": "wall-84-x-plain-3"
+  },
+  "wall_84_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 84,
+   "id": "wall-84-y-plain-3"
+  },
+  "wall_84_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 84,
+   "id": "wall-84-x-outer"
+  },
+  "wall_84_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 84,
+   "id": "wall-84-y-outer"
+  },
+  "wall_84_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 84,
+   "id": "wall-84-x-inner"
+  },
+  "wall_84_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 84,
+   "id": "wall-84-y-inner"
+  },
+  "stub_09_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 9,
+   "id": "stub-09-x-plain-1"
+  },
+  "stub_09_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 9,
+   "id": "stub-09-y-plain-1"
+  },
+  "stub_09_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 9,
+   "id": "stub-09-x-plain-2"
+  },
+  "stub_09_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 9,
+   "id": "stub-09-y-plain-2"
+  },
+  "stub_09_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 9,
+   "id": "stub-09-x-plain-3"
+  },
+  "stub_09_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 9,
+   "id": "stub-09-y-plain-3"
+  },
+  "stub_09_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 9,
+   "id": "stub-09-x-outer"
+  },
+  "stub_09_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 9,
+   "id": "stub-09-y-outer"
+  },
+  "stub_09_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 9,
+   "id": "stub-09-x-inner"
+  },
+  "stub_09_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 9,
+   "id": "stub-09-y-inner"
+  },
+  "cap_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-x-plain-1"
+  },
+  "cap_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-y-plain-1"
+  },
+  "cap_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-x-plain-2"
+  },
+  "cap_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-y-plain-2"
+  },
+  "cap_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-x-plain-3"
+  },
+  "cap_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-y-plain-3"
+  },
+  "cap_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-x-outer"
+  },
+  "cap_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-y-outer"
+  },
+  "cap_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-x-inner"
+  },
+  "cap_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 0,
+   "height_over_wall_foot_px": 168,
+   "placement_offset_from_wall_foot": [
+    0,
+    -168
+   ],
+   "id": "cap-y-inner"
+  },
+  "rockfall_x": {
+   "axis": "X",
+   "profile": "pile",
+   "rise": 38,
+   "id": "rockfall-x"
+  },
+  "rockfall_y": {
+   "axis": "Y",
+   "profile": "pile",
+   "rise": 38,
+   "id": "rockfall-y"
+  },
+  "bank_ledge_20_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 20,
+   "id": "earthbank-20-x-plain-1"
+  },
+  "bank_ledge_20_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 20,
+   "id": "earthbank-20-x-plain-2"
+  },
+  "bank_ledge_20_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 20,
+   "id": "earthbank-20-x-plain-3"
+  },
+  "bank_ledge_20_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 20,
+   "id": "earthbank-20-x-outer"
+  },
+  "bank_ledge_20_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 20,
+   "id": "earthbank-20-x-inner"
+  },
+  "bank_ledge_20_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 20,
+   "id": "earthbank-20-y-plain-1"
+  },
+  "bank_ledge_20_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 20,
+   "id": "earthbank-20-y-plain-2"
+  },
+  "bank_ledge_20_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 20,
+   "id": "earthbank-20-y-plain-3"
+  },
+  "bank_ledge_20_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 20,
+   "id": "earthbank-20-y-outer"
+  },
+  "bank_ledge_20_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 20,
+   "id": "earthbank-20-y-inner"
+  },
+  "bank_ledge_40_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 40,
+   "id": "earthbank-40-x-plain-1"
+  },
+  "bank_ledge_40_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 40,
+   "id": "earthbank-40-x-plain-2"
+  },
+  "bank_ledge_40_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 40,
+   "id": "earthbank-40-x-plain-3"
+  },
+  "bank_ledge_40_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 40,
+   "id": "earthbank-40-x-outer"
+  },
+  "bank_ledge_40_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 40,
+   "id": "earthbank-40-x-inner"
+  },
+  "bank_ledge_40_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 40,
+   "id": "earthbank-40-y-plain-1"
+  },
+  "bank_ledge_40_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 40,
+   "id": "earthbank-40-y-plain-2"
+  },
+  "bank_ledge_40_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 40,
+   "id": "earthbank-40-y-plain-3"
+  },
+  "bank_ledge_40_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 40,
+   "id": "earthbank-40-y-outer"
+  },
+  "bank_ledge_40_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 40,
+   "id": "earthbank-40-y-inner"
+  },
+  "step_ledge_20_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 20,
+   "id": "rockstep-20-x-plain-1"
+  },
+  "step_ledge_20_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 20,
+   "id": "rockstep-20-x-plain-2"
+  },
+  "step_ledge_20_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 20,
+   "id": "rockstep-20-x-plain-3"
+  },
+  "step_ledge_20_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 20,
+   "id": "rockstep-20-x-outer"
+  },
+  "step_ledge_20_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 20,
+   "id": "rockstep-20-x-inner"
+  },
+  "step_ledge_20_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 20,
+   "id": "rockstep-20-y-plain-1"
+  },
+  "step_ledge_20_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 20,
+   "id": "rockstep-20-y-plain-2"
+  },
+  "step_ledge_20_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 20,
+   "id": "rockstep-20-y-plain-3"
+  },
+  "step_ledge_20_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 20,
+   "id": "rockstep-20-y-outer"
+  },
+  "step_ledge_20_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 20,
+   "id": "rockstep-20-y-inner"
+  },
+  "step_ledge_40_x_plain_1": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 40,
+   "id": "rockstep-40-x-plain-1"
+  },
+  "step_ledge_40_x_plain_2": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 40,
+   "id": "rockstep-40-x-plain-2"
+  },
+  "step_ledge_40_x_plain_3": {
+   "axis": "X",
+   "profile": "plain",
+   "rise": 40,
+   "id": "rockstep-40-x-plain-3"
+  },
+  "step_ledge_40_x_outer_corner": {
+   "axis": "X",
+   "profile": "outer",
+   "rise": 40,
+   "id": "rockstep-40-x-outer"
+  },
+  "step_ledge_40_x_inner_corner": {
+   "axis": "X",
+   "profile": "inner",
+   "rise": 40,
+   "id": "rockstep-40-x-inner"
+  },
+  "step_ledge_40_y_plain_1": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 40,
+   "id": "rockstep-40-y-plain-1"
+  },
+  "step_ledge_40_y_plain_2": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 40,
+   "id": "rockstep-40-y-plain-2"
+  },
+  "step_ledge_40_y_plain_3": {
+   "axis": "Y",
+   "profile": "plain",
+   "rise": 40,
+   "id": "rockstep-40-y-plain-3"
+  },
+  "step_ledge_40_y_outer_corner": {
+   "axis": "Y",
+   "profile": "outer",
+   "rise": 40,
+   "id": "rockstep-40-y-outer"
+  },
+  "step_ledge_40_y_inner_corner": {
+   "axis": "Y",
+   "profile": "inner",
+   "rise": 40,
+   "id": "rockstep-40-y-inner"
+  },
+  "bank_ledge_20_x_ramp": {
+   "axis": "X",
+   "profile": "ramp",
+   "rise": 20,
+   "id": "ramp-20-x"
+  },
+  "bank_ledge_20_y_ramp": {
+   "axis": "Y",
+   "profile": "ramp",
+   "rise": 20,
+   "id": "ramp-20-y"
+  }
+ },
+ "source": "generated by the art desk (2026-12-05, RAVINE-114-PASTE-2-CUTTER-HANDOFF: deep16/_src/outdoor-rock-114/paste2-1205/handoff), cut by tools/outdoorrock-sheet.py"
+}

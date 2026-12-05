@@ -28,6 +28,21 @@
     ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(s.x - b[4]), Math.round(s.y - b[5]), b[2], b[3]);
     if (alpha != null && alpha < 1) ctx.globalAlpha = 1;
   }
+  // a loop's frame box at this moment (`tiles` holds its frames in play order; `cells` its playback_ms): phased by the square, or on one clock for a family (the ford)
+  var FARM = 'farm_p1', FORD = 'fordshore_p1';
+  OK.SHEETS = OK.SHEETS.concat([FARM, FORD]);
+  OK.frame = function (k, name, x, y, oneClock, t) {
+    var sh = D.SHEETS && D.SHEETS[k], tl = sh && sh.tiles[name]; if (!tl) return null;
+    var fs = tl.split(' '), c = sh.cells && sh.cells[name], ms = (c && c.playback_ms) || 200, now = t == null ? (typeof performance !== 'undefined' ? performance.now() : Date.now()) : t;
+    var i = fs.length > 1 ? Math.floor(now / ms + (oneClock ? 0 : pick(x, y, 'ph', 97) / 13)) % fs.length : 0;
+    return fs[i].split(',').map(Number);
+  };
+  // a cell anchored on the square's middle (the farm's and the ford's: their anchor the square's centre)
+  OK.atCentre = function (ctx, k, name, sq, b) {
+    var S = sheet(k); if (!S || !b) { if (D.SHEETS && D.SHEETS[k] && D.spr && D.spr.load && !D.spr.offline) D.spr.load(D.SHEETS[k].image); return; }
+    var c = iso.center(sq.x, sq.y, sq.gz), s = iso.toScreen(c.x, c.y);
+    ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(s.x - b[4]), Math.round(s.y - b[5]), b[2], b[3]);
+  };
   // the boulders and shelves on the dressed rock: [{ name, x, y, w, h }] -- a shelf where the next square along x (else along y) is a dressed rock at the same height
   OK.layout = function (m, def) {
     var B = def.boulders, list = (def.openRoad && def.openRoad.dress) || [], on = {}, used = {}, out = [];
@@ -64,6 +79,21 @@
         else put(ctx, ROCK, b.name + '_whole', sq);
       } });
     });
+    // THE CROPS (12-05 later, art-wanted 114 paste 3): on a furrow under grain ('G') or cabbages ('C') -- js/openroad.js `over` paints the furrow -- the crop, its rows along x,
+    // low enough that one standing in it shows above it (drawn under them, as the low plants); the grain swaying, four frames, its phase by the square
+    var ovr = def.openRoad && def.openRoad.over;
+    if (ovr) m.sq.forEach(function (s) {
+      var ov = (ovr[s.y] || '').charAt(s.x); if (ov !== 'G' && ov !== 'C') return;
+      var nm = (ov === 'G' ? 'grain_x_' : 'cabbage_x_') + (1 + pick(s.x, s.y, 'cr', 2));
+      m.props.push({ kind: 'crop', crop: nm, sq: s, depth: s.x + s.y + 0.5, layer: -0.5, gz: s.gz || 0, draw: function (ctx) { OK.atCentre(ctx, FARM, nm, s, OK.frame(FARM, nm, s.x, s.y)); } });
+    });
+    // THE FORD (12-05 later): over the road's three squares where it crosses a stream (W.fieldArt `ford`), the bank going in, the crossing and the bank coming out, four frames
+    // on one clock, over the baked floor (as the water's loops, js/waterart.js: the map's floorAnim, after the water's own)
+    if (def.ford && def.ford.squares.length) {
+      var fl = def.ford.squares.map(function (q) { return { sq: m.at(q[0], q[1]), name: 'ford_' + def.ford.axis + '_' + q[2] }; }).filter(function (f) { return !!f.sq; });
+      m.fordList = fl;
+      var fa0 = m.floorAnim; m.floorAnim = function (ctx) { if (fa0) fa0(ctx); fl.forEach(function (f) { OK.atCentre(ctx, FORD, f.name, f.sq, OK.frame(FORD, f.name, 0, 0, true)); }); };
+    }
     if (def.scree) {
       var scr = {};
       m.sq.forEach(function (s) {
@@ -76,13 +106,18 @@
     m.sorted = null;
   };
   // the fight's own sheets (as the open road's, the plants' and the water's, mode=lazy1003): named to the fight with its figures (js/circles.js C.propSheets)
-  OK.wants = function (def) { var out = []; if (!def || !OK.on) return out; if (def.boulders && def.openRoad && def.openRoad.dress && def.openRoad.dress.length) out.push(ROCK); if (def.scree) out.push(SCREE); return out; };
+  OK.wants = function (def) {
+    var out = []; if (!def || !OK.on) return out; var o = def.openRoad || {}, ov = (o.over || []).join('');
+    if (def.boulders && o.dress && o.dress.length) out.push(ROCK); if (def.scree) out.push(SCREE);
+    if (/[GCS]/.test(ov)) out.push(FARM); if (/H/.test(ov) || (def.ford && def.ford.squares.length)) out.push(FORD); // (the farm's and the shore's floors are painted by js/openroad.js; asked here with the crops and the ford)
+    return out;
+  };
   var C0 = D.circles;
   if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); OK.wants(def).forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   var load0 = iso.load;
   iso.load = function (def) {
     var m = load0.apply(this, arguments);
-    if (def && OK.on && (def.boulders || def.scree)) {
+    if (def && OK.on && (def.boulders || def.scree || (def.openRoad && def.openRoad.over) || def.ford)) {
       OK.dress(m, def);
       if (D.spr && D.spr.load && !D.spr.offline) OK.wants(def).forEach(function (k) { if (D.SHEETS && D.SHEETS[k]) D.spr.load(D.SHEETS[k].image); });
     }

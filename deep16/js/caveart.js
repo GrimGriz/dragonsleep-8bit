@@ -29,7 +29,15 @@
   // whose rows carry the made road ('=') wants the highway's floor too (hwfloor_p1, the art desk's §108 page 1, the carved road), and only such a map asks for it
   var HWF = 'hwfloor_p1';
   CA.hasRoad = function (def) { return !!(def && def.rows && def.rows.some(function (r) { return r.indexOf('=') >= 0; })); };
-  CA.sheetsFor = function (def) { return CA.outdoor(def) ? [WALL].concat(CA.sceneOf(def) ? [SCENE] : [], CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  CA.sheetsFor = function (def) { return CA.daylit(def) ? [RAVINE].concat(CA.sceneOf(def) ? [SCENE] : [], CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  // A RAVINE'S ROCK IN DAYLIGHT (12-05 later, art-wanted 114 paste 2 back, Griz: "didn't realize I didn't get you everything, check Fresh"): ravine_p1, cut under the cave
+  // kit's own names (tools/outdoorrock-sheet.py paste2) -- under the sky (CA.daylit) a map's walls and stubs are the ravine's, lit evenly up the face (no fade into the dark),
+  // each far face its turf cap on top; and a raised square's faces (the ledges' places, CA.ledges) an earth bank (`bank_`) or a rock step (`step_`) by its ground
+  // (CA.faceOf). `raisedFaces: true` gives a map with no rock of its own the faces alone (the Pit road's hills, the Gnoll Hills: their heights stood in the code's stone)
+  var RAVINE = 'ravine_p1';
+  CA.RAVINE = RAVINE;
+  CA.daylit = function (def) { return !!(def && ((def.caveArt && def.caveArt.outdoor) || (!def.caveArt && def.raisedFaces))); };
+  CA.faceOf = function (def, s) { var e = def.openRoad && def.openRoad.earth; return e ? ((e[s.y] || '').charAt(s.x) === 'e' ? 'step_' : 'bank_') : def.caveArt ? 'step_' : 'bank_'; }; // (bare earth or a rocky map a rock step, grass an earth bank)
   // (under the sky the scenery's sheet only where the map has its pieces -- a stalagmite, a cocoon, strung webs: Web Gulch's strung end, 12-05)
   CA.sceneOf = function (def) { return !!(def && ((def.webs && def.webs.length) || (def.rows || []).some(function (r) { return /[Pc]/.test(r); }))); };
   // UNDER THE SKY (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt): `caveArt: { floor: 'none', outdoor: true }` -- the rock's walls and stubs only, as a
@@ -126,13 +134,24 @@
   };
   var load0 = iso.load;
   iso.load = function (def) {
-    var on = !!(def && CA.on && def.caveArt);
+    var on = !!(def && CA.on && def.caveArt), faces = !on && !!(def && CA.on && def.raisedFaces);
     // THE STONE THE CAVE IS DRAWN IN (12-03 later, his "didn't we code the gricks to be adjustable to terrain cause they have some camouflage ability?"): a map the art
     // dresses names the art's own stone, 'limestone' (js/iso.js STONES), unless it names one -- so the grick's and the roper's hides (js/sprites.js S.STONE) and whatever
     // the code still draws in the stone (a face no module fits, a rough square's stones) are the stone round them; with the art off (&props=code) the map's own, brown
     if (on && !def.stone) def.stone = 'limestone';
+    if (on || faces) {
+      var day = CA.daylit(def), WS = day ? RAVINE : WALL; // (under the sky the ravine's rock in daylight -- CA.daylit)
+      var ready = function () { return day ? CA.ready(def) : CA.ready(); };
+      var named = function (n, s) { return day && /^ledge_/.test(n) ? CA.faceOf(def, s) + n : n; }; // (a raised square's face outdoors: an earth bank or a rock step by its ground)
+      def.ledgeArt = function (cx, m, s, o) { // (a raised square's faces: js/iso.js bake)
+        if (!ready()) { CA.fetch(m); return; }
+        var S = sheet(WS);
+        CA.ledges(m, s).forEach(function (p) {
+          var q = box(WS, named(p[0], s)); if (q) cx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(o.ox + p[1] - q[4]), Math.round(o.oy + p[2] - q[5]), q[2], q[3]);
+        });
+      };
+    }
     if (on) {
-      var ready = function () { return CA.outdoor(def) ? CA.ready(def) : CA.ready(); }; // (under the sky: the walls' sheet alone -- CA.outdoor)
       def.groundArtZ = true;
       def.groundArt = function (x, y, m) {
         if (!ready()) { CA.fetch(m); return null; } // (its sheets not come yet: the code's floor this time, baked again when they come)
@@ -141,25 +160,21 @@
         if (!sheet(HWF)) { CA.fetchRoad(m); return null; } // (the highway's sheet not come yet: the code's slabs this time, the floor baked again when it comes)
         return CA.tile(rd, HWF);
       };
-      def.ledgeArt = function (cx, m, s, o) { // (a raised square's faces: js/iso.js bake)
-        if (!ready()) { CA.fetch(m); return; }
-        var S = sheet(WALL);
-        CA.ledges(m, s).forEach(function (p) {
-          var q = box(WALL, p[0]); if (q) cx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(o.ox + p[1] - q[4]), Math.round(o.oy + p[2] - q[5]), q[2], q[3]);
-        });
-      };
       def.rockArt = function (cx, m, s, o) {
         if (!ready()) { CA.fetch(m); return; }
-        var S = sheet(WALL);
+        var S = sheet(WS);
         CA.pieces(m, s, o).forEach(function (p) {
-          var q = box(WALL, p[0]); if (!q) return;
+          var nm = named(p[0], s), q = box(WS, nm); if (!q) return;
           var x0 = Math.round(o.ox + p[1] - q[4]), y0 = Math.round(o.oy + p[2] - q[5] - p[3]);
           if (!o.far) { cx.drawImage(S.im, q[0], q[1], q[2], q[3], x0, y0, q[2], q[3]); return; }
           var span = Math.max(CA.RISE, o.top - p[3]), n = Math.ceil(span / CA.RISE - 0.01);
-          for (var k = n - 1; k >= 0; k--) { // (the highest first: each lower module's ragged top over the one above it)
-            var dk = n > 1 ? CA.dark(p[0], CA.fade(k * CA.RISE / span), CA.fade((k + 1) * CA.RISE / span)) : null;
+          for (var k = n - 1; k >= 0; k--) { // (the highest first: each lower module's ragged top over the one above it; under the sky lit evenly up the face, no dark)
+            var dk = !day && n > 1 ? CA.dark(p[0], CA.fade(k * CA.RISE / span), CA.fade((k + 1) * CA.RISE / span)) : null;
             if (dk) cx.drawImage(dk, x0, y0 - k * CA.RISE); else cx.drawImage(S.im, q[0], q[1], q[2], q[3], x0, y0 - k * CA.RISE, q[2], q[3]);
           }
+          // the turf cap on the face's top, the ravine's (the art desk's notes: "the separate turf cap at (gx, gy - 168)", its rim over the top line, its roots down the rock)
+          var cq = day && /^wall_84_/.test(nm) ? box(WS, nm.replace('wall_84_', 'cap_')) : null;
+          if (cq) cx.drawImage(S.im, cq[0], cq[1], cq[2], cq[3], Math.round(o.ox + p[1] - cq[4]), Math.round(o.oy + p[2] - p[3] - span - cq[5]), cq[2], cq[3]);
         });
       };
     }
@@ -206,7 +221,7 @@
   // camp's and the rubble's props do (js/circles.js C.propSheets) -- so a fight is held for them with its figures (js/sprites.js S.gate) and its first frame is drawn in
   // the art, not the code's floor baked again a moment later; CA.fetch stays for a floor laid outside a fight
   var C0 = D.circles;
-  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && CA.on && (def.caveArt || def.caveScenery)) CA.sheetsFor(def).forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && CA.on && (def.caveArt || def.caveScenery || def.raisedFaces)) CA.sheetsFor(def).forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   // THE REST OF THE STOCK (12-03 later, his "are you saying we got props from the art department and are keeping the code ones despite doing this map review?"), each where
   // the map has the place for it, by the square (so a map looks the same every time):
   //   STALACTITES by the walls -- on an open square with a far wall on a back side, one in three: cavescenery_p1's long one or its cluster, hwcavern_p1's single, triple or

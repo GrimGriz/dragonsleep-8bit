@@ -39716,6 +39716,158 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     endO();
     return;
   }
+  // A RAVINE'S ROCK IN DAYLIGHT (mode=ravine1205; the field seat, 12-05 later -- art-wanted 114 paste 2 back, Griz: "didn't realize I didn't get you everything, check
+  // Fresh"): ravine_p1 under the cave kit's names; under the sky (js/caveart.js CA.daylit: THE WORLD's road fields' rock, Web Gulch's strung end, and the raised ground of the
+  // Pit road's hills, the Gnoll Hills and the Point) the walls and stubs are the ravine's, lit evenly with a turf cap on each far face, and a raised square's faces an earth
+  // bank or a rock step by its ground. 1. the sheet; 2. which maps are under the sky, and their sheets; 3. the rules the same with the art off; 4. every far wall laid in
+  // the ravine's modules with its cap, no darkened tier; 5. the faces: a rock step on a mountain field's terraces, an earth bank on the hills.
+  if (get('mode', '') === 'ravine1205') {
+    var repRv = { checks: [], errors: [] }, CAv = D.caveart, isoV = D.iso, Wv = D.world;
+    if (D.hscale !== 2) { D.hscale = 2; if (isoV.setWall) isoV.setWall(Math.round(isoV.WALL * 2)); } // (the game's heights: a step 20 px, the wall 168 -- js/main.js; the bench page runs at 1)
+    var okRv = function (c, s) { repRv.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endRv = function () { if (errs.length) repRv.errors = repRv.errors.concat(errs); var fR = repRv.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repRv.ok = !fR && !repRv.errors.length; repRv.summary = (repRv.checks.length - fR) + '/' + repRv.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repRv); document.body.appendChild(pz); };
+    var failRv = function (e) { repRv.errors.push(String(e && e.stack || e).slice(0, 900)); endRv(); };
+    try {
+      var RT = (D.SHEETS.ravine_p1 || {}).tiles || {}, CT = D.SHEETS.cavewall_p1.tiles, miss = [];
+      Object.keys(CT).filter(function (n) { return /^(wall_84|stub_09)_/.test(n); }).forEach(function (n) { if (!RT[n]) miss.push(n); });
+      ['x', 'y'].forEach(function (a) { ['plain_1', 'plain_2', 'plain_3', 'outer_corner', 'inner_corner'].forEach(function (v) { if (!RT['cap_' + a + '_' + v]) miss.push('cap_' + a + '_' + v); [20, 40].forEach(function (h) { ['bank_', 'step_'].forEach(function (f) { if (!RT[f + 'ledge_' + h + '_' + a + '_' + v]) miss.push(f + 'ledge_' + h + '_' + a + '_' + v); }); }); }); if (!RT['rockfall_' + a]) miss.push('rockfall_' + a); if (!RT['bank_ledge_20_' + a + '_ramp']) miss.push('bank_ledge_20_' + a + '_ramp'); });
+      okRv(!miss.length && Object.keys(RT).length === 74, '1 ravine_p1 cut, ' + Object.keys(RT).length + ' cells: every wall and stub of the cave kit\'s names, the caps, the rockfalls, the earth banks and rock steps at 20 and 40 px, the ramps' + (miss.length ? ' -- missing ' + miss.slice(0, 6).join(' ') : ''));
+      var WSv = Wv.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(WSv); WSv.enter(); Wv.state().t = 300;
+      var Mv = Wv.M(), e0v = Mv.hex[Object.keys(Mv.road).sort()[0]];
+      var fieldV = function (t, seed) { D.seed = seed; return JSON.parse(JSON.stringify(Wv.field({ q: e0v.q, r: e0v.r, t: t }, Wv.deep(Wv.lineup(['goblin', 'goblin', 'wolf'], 8))))); };
+      var mtnD = fieldV('gray', 1811), gulD = fieldV('gulch', 1812), cp = function (d) { return JSON.parse(JSON.stringify(d)); };
+      var DAY = [['a mountain field', mtnD], ['a gulch field', gulD], ['Web Gulch', D.MAPS.gulch], ['the Pit road', D.MAPS.pithills], ['the Gnoll Hills', D.MAPS.gnollhills], ['the Point', D.MAPS.point]];
+      var dayBad = DAY.filter(function (p) { var sh = CAv.sheetsFor(p[1]); return !CAv.daylit(p[1]) || sh[0] !== 'ravine_p1' || sh.indexOf('cavewall_p1') >= 0 || D.circles.propSheets(cp(p[1])).indexOf('ravine_p1') < 0; }).map(function (p) { return p[0]; });
+      var caves = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt && !D.MAPS[k].caveArt.outdoor; }), caveBad = caves.filter(function (k) { return CAv.daylit(D.MAPS[k]) || CAv.sheetsFor(D.MAPS[k]).indexOf('cavewall_p1') < 0; });
+      okRv(!dayBad.length && !caveBad.length && caves.length > 15, '2 under the sky, the ravine\'s sheet asked: ' + DAY.map(function (p) { return p[0]; }).join(', ') + '; the ' + caves.length + ' caves still the cave kit' + (dayBad.length ? ' -- not: ' + dayBad.join(', ') : '') + (caveBad.length ? ' -- caves: ' + caveBad.join(' ') : ''));
+      var SRv = D.spr; SRv.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRv.ensure(['ravine_p1', 'cavewall_p1', 'cavefloor_p1', 'cavescenery_p1', 'waterfall_p1', 'hwcavern_p1', 'plantlow_p1', 'roadfloor_p1', 'roadside_p1', 'outdoorrock_p1', 'scree_p1', 'planttree_p1']).then(function () {
+        try {
+          var LAYv = ['caveart', 'openroad', 'plants', 'waterart', 'outdoorrock'], artV = function (v) { LAYv.forEach(function (k) { if (D[k]) D[k].on = v; }); };
+          var ruleV = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || ''].join(':'); }).join('|'); };
+          var ruleBad = DAY.filter(function (p) { artV(false); var r0 = ruleV(isoV.load(cp(p[1]))); artV(true); return ruleV(isoV.load(cp(p[1]))) !== r0; }).map(function (p) { return p[0]; });
+          okRv(!ruleBad.length, '3 the rules square for square the same with the art off as on, on the six' + (ruleBad.length ? ' -- changed: ' + ruleBad.join(', ') : ''));
+          // 4. every far wall: its picture made as iso.draw makes it, the drawImage calls caught -- the ravine's image every tier, a cap over each face
+          var RIM = D.images[D.SHEETS.ravine_p1.image], capBoxes = Object.keys(RT).filter(function (n) { return /^cap_/.test(n); }).map(function (n) { return RT[n].split(',').slice(0, 2).join(','); });
+          var tl = { far: 0, capped: 0, dark: 0, faces: 0, kept: 0 }, wBad = [];
+          [['mtn', mtnD], ['gulch field', gulD], ['Web Gulch', D.MAPS.gulch]].forEach(function (pr) {
+            var m = isoV.load(cp(pr[1])); m.rockImgs = {}; var bake0 = m.bake, tiny = document.createElement('canvas'); tiny.width = tiny.height = 1; m.bake = { canvas: tiny, x: bake0.x, y: bake0.y };
+            var keepP = m.props, d0 = m.def.rockArt, cvs = document.createElement('canvas'); cvs.width = 64; cvs.height = 64; isoV.map = m; isoV.inWorld = false; var calls = null;
+            m.def.rockArt = function (cx, mm, ss, o) { var di = cx.drawImage; calls = []; cx.drawImage = function (img) { calls.push([img].concat([].slice.call(arguments, 1, 3))); return di.apply(cx, arguments); }; try { d0(cx, mm, ss, o); } finally { cx.drawImage = di; } if (o.far) { tl.far++; if (!calls.length) tl.kept++; } };
+            keepP.filter(function (p) { return p.kind === 'rock' && p.sq.rock === 'far'; }).forEach(function (prop) {
+              var s = prop.sq; calls = null; m.props = [prop]; m.sorted = null; var c0 = isoV.center(s.x, s.y, 0); isoV.cam.x = c0.x; isoV.cam.y = c0.y; isoV.draw(cvs.getContext('2d'), [], null);
+              if (!calls) return;
+              if (calls.some(function (c) { return c[0] !== RIM; })) { tl.dark++; wBad.push(pr[0] + ' ' + s.x + ',' + s.y + ' a tier not the ravine\'s image'); }
+              var faces = calls.filter(function (c) { return c[0] === RIM && capBoxes.indexOf(c[1] + ',' + c[2]) < 0; }).length, caps = calls.filter(function (c) { return capBoxes.indexOf(c[1] + ',' + c[2]) >= 0; }).length;
+              tl.faces += faces; if (faces && caps) tl.capped++; else if (faces) wBad.push(pr[0] + ' ' + s.x + ',' + s.y + ' a face with no cap');
+            });
+            m.props = keepP; m.sorted = null; m.def.rockArt = d0; m.bake = bake0;
+          });
+          okRv(!wBad.length && tl.far > 20 && tl.capped > 20 && !tl.dark, '4 every far wall in the ravine\'s modules, lit evenly (no darkened tier: ' + tl.dark + '), a turf cap on each: ' + tl.capped + ' capped walls of ' + tl.far + ' far rocks (a mountain field, a gulch field, Web Gulch; ' + tl.kept + ' no module fits, the code\'s face kept as in the cave kit)' + (wBad.length ? ' -- ' + wBad.slice(0, 5).join('; ') : ''));
+          // 5. the faces of raised ground: a rock step on the mountain's terraces, an earth bank on the hills, every name on the sheet, drawn from the ravine's image
+          var fBad = [], ft = { step: 0, bank: 0 };
+          [['mtn', mtnD, 'step_'], ['the Pit road', D.MAPS.pithills, 'bank_'], ['the Gnoll Hills', D.MAPS.gnollhills, 'bank_']].forEach(function (pr) {
+            var m = isoV.load(cp(pr[1])), d = m.def;
+            m.sq.forEach(function (s) {
+              if (!s.open || !s.gz) return;
+              CAv.ledges(m, s).forEach(function (p) { var nm = CAv.faceOf(d, s) + p[0]; if (nm.indexOf(pr[2]) !== 0) fBad.push(pr[0] + ' ' + s.x + ',' + s.y + ' ' + nm); else if (!RT[nm]) fBad.push(pr[0] + ' no ' + nm); else ft[pr[2] === 'step_' ? 'step' : 'bank']++; });
+            });
+            var hit = 0, rec = { drawImage: function (img) { if (img === RIM) hit++; } }, s1 = m.sq.filter(function (s) { return s.open && s.gz && CAv.ledges(m, s).length; })[0];
+            if (s1 && typeof d.ledgeArt === 'function') d.ledgeArt(rec, m, s1, { ox: 0, oy: 0 }); if (!hit) fBad.push(pr[0] + ' ledgeArt drew nothing from the ravine');
+          });
+          okRv(!fBad.length && ft.step > 20 && ft.bank > 20, '5 the faces of raised ground: ' + ft.step + ' rock steps on a mountain field\'s terraces, ' + ft.bank + ' earth banks on the Pit road\'s and the Gnoll Hills\' rises, each drawn from the ravine' + (fBad.length ? ' -- ' + fBad.slice(0, 5).join('; ') : ''));
+        } catch (e2) { repRv.errors.push(String(e2 && e2.stack || e2).slice(0, 900)); }
+        endRv();
+      }, failRv);
+    } catch (e0) { failRv(e0); }
+    return;
+  }
+  // FARMS, A FORD AND A SHORE (mode=farm1205; the field seat, 12-05 later -- art-wanted 114 paste 3 back, Griz: "didn't realize I didn't get you everything, check Fresh"):
+  // on THE WORLD's road fields (js/world.js W.fieldArt, js/openroad.js `over`, js/outdoorrock.js). 1. the two sheets cut; 2. a farm field's rough grass planted -- grain
+  // or cabbages on furrows, or stubble, by patches -- every crop's prop on its sheet, no grass tuft on a crop; 3. a lake field's dry ground beside its water shingle, the
+  // meadow round it its edge pieces; 4. where the road crosses a stream, the ford over its three squares, its frames moving on one clock; 5. the rules the same with the art
+  // off; 6. the sheets asked for the fight where they are laid, and not where they are not.
+  if (get('mode', '') === 'farm1205') {
+    var repFm = { checks: [], errors: [] }, Wf = D.world, isoF = D.iso, ORf = D.openroad, OKf = D.outdoorrock;
+    var okFm = function (c, s) { repFm.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endFm = function () { if (errs.length) repFm.errors = repFm.errors.concat(errs); var fR = repFm.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repFm.ok = !fR && !repFm.errors.length; repFm.summary = (repFm.checks.length - fR) + '/' + repFm.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repFm); document.body.appendChild(pz); };
+    var failFm = function (e) { repFm.errors.push(String(e && e.stack || e).slice(0, 900)); endFm(); };
+    try {
+      var FT = (D.SHEETS.farm_p1 || {}).tiles || {}, ST = (D.SHEETS.fordshore_p1 || {}).tiles || {}, miss = [], nfr = function (t, n) { return t[n] ? t[n].split(' ').length : 0; };
+      ['x', 'y'].forEach(function (a) { [1, 2, 3, 4].forEach(function (v) { ['furrow_', 'stubble_'].forEach(function (f) { if (nfr(FT, f + a + '_' + v) !== 1) miss.push(f + a + '_' + v); }); }); [1, 2].forEach(function (v) { if (nfr(FT, 'grain_' + a + '_' + v) !== 4) miss.push('grain_' + a + '_' + v); if (nfr(FT, 'cabbage_' + a + '_' + v) !== 1) miss.push('cabbage_' + a + '_' + v); }); ['entry', 'crossing', 'exit'].forEach(function (p) { if (nfr(ST, 'ford_' + a + '_' + p) !== 4) miss.push('ford_' + a + '_' + p); }); });
+      [1, 2, 3, 4].forEach(function (v) { if (!ST['shingle_' + v]) miss.push('shingle_' + v); }); ['ur', 'lr', 'll', 'ul'].forEach(function (e) { if (!ST['shingle_side_' + e]) miss.push('side ' + e); }); ['t', 'r', 'b', 'l'].forEach(function (e) { if (!ST['shingle_out_' + e] || !ST['shingle_in_' + e]) miss.push('corner ' + e); });
+      okFm(!miss.length && Object.keys(FT).length === 24 && Object.keys(ST).length === 22, '1 the sheets cut: farm_p1 ' + Object.keys(FT).length + ' (furrows, stubble, grain in four frames, cabbages), fordshore_p1 ' + Object.keys(ST).length + ' (the fords in four frames, shingle and its twelve edges)' + (miss.length ? ' -- ' + miss.slice(0, 6).join(' ') : ''));
+      var WSf = Wf.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(WSf); WSf.enter(); Wf.state().t = 300;
+      var Mf = Wf.M(), e0f = Mf.hex[Object.keys(Mf.road).sort()[0]], riv = null; Mf.paths.some(function (P) { if (P.kind === 'river' && P.hexes && P.hexes.length) { riv = P.hexes[0]; return true; } return false; });
+      var optF = function (how) { if (how === 'grid') return Wf.deep(Wf.lineup(['goblin', 'goblin', 'wolf'], 8)); D.simple.setView(how); return D.simple.fieldOpts(); };
+      var mk = function (e, how, seed) { D.seed = seed; return JSON.parse(JSON.stringify(Wf.field(e, optF(how)))); };
+      var FARMS = [1, 2, 3].map(function (i) { return mk({ q: e0f.q + i, r: e0f.r, t: 'farms' }, i === 2 ? 'iso' : 'grid', 1900 + i); });
+      var LAKES = [1, 2].map(function (i) { return mk({ q: e0f.q, r: e0f.r + i, t: 'lake' }, i === 2 ? 'iso' : 'grid', 1950 + i); });
+      var FORDS = riv ? [['grid', 1980], ['iso', 1981]].map(function (h) { return mk({ q: riv[0], r: riv[1], t: 'verge' }, h[0], h[1]); }) : [];
+      var PLAIN = mk({ q: e0f.q, r: e0f.r, t: 'plains' }, 'grid', 1990);
+      var askBad = [], has = function (ps, k) { return ps.indexOf(k) >= 0; };
+      FARMS.forEach(function (d, i) { if (!has(D.circles.propSheets(JSON.parse(JSON.stringify(d))), 'farm_p1')) askBad.push('farm ' + i); });
+      LAKES.concat(FORDS).forEach(function (d, i) { if (!has(D.circles.propSheets(JSON.parse(JSON.stringify(d))), 'fordshore_p1')) askBad.push('shore/ford ' + i); });
+      var psP = D.circles.propSheets(JSON.parse(JSON.stringify(PLAIN)));
+      okFm(!askBad.length && FORDS.length === 2 && !has(psP, 'farm_p1') && !has(psP, 'fordshore_p1'), '6 the sheets asked: the farm\'s on ' + FARMS.length + ' farm fields, the ford-and-shore\'s on ' + LAKES.length + ' lake fields and ' + FORDS.length + ' at a river\'s crossing; a plains field neither' + (askBad.length ? ' -- ' + askBad.join('; ') : ''));
+      var SRf = D.spr; SRf.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRf.ensure(['farm_p1', 'fordshore_p1', 'roadfloor_p1', 'roadside_p1', 'planttree_p1', 'plantlow_p1', 'waterfloor_p1', 'scree_p1', 'outdoorrock_p1', 'ravine_p1', 'innprops_p2']).then(function () {
+        try {
+          var cp = function (d) { return JSON.parse(JSON.stringify(d)); }, LAYf = ['openroad', 'caveart', 'plants', 'waterart', 'innprops', 'outdoorrock'], artF = function (v) { LAYf.forEach(function (k) { if (D[k]) D[k].on = v; }); };
+          var ruleF = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || '', !!s.pillar, !!s.tree, s.block || ''].join(':'); }).join('|'); };
+          var ALL = FARMS.concat(LAKES, FORDS), ruleBad = [];
+          ALL.forEach(function (d, i) { artF(false); var r0 = ruleF(isoF.load(cp(d))); artF(true); if (ruleF(isoF.load(cp(d))) !== r0) ruleBad.push(i); });
+          okFm(!ruleBad.length, '5 the rules square for square the same with the art off as on, on ' + ALL.length + ' fields' + (ruleBad.length ? ' -- changed: ' + ruleBad.join(' ') : ''));
+          // 2. the farms
+          var fb = [], fc = { G: 0, C: 0, S: 0, crops: 0, tufts: 0 };
+          FARMS.forEach(function (d, i) {
+            var m = isoF.load(cp(d)), ov = d.openRoad.over || [], marks = (d.openRoad.earth || []);
+            m.sq.forEach(function (s) {
+              var o = (ov[s.y] || '').charAt(s.x), nm = ORf.groundAt(m.def, s.x, s.y);
+              if (s.ch === 'g' && 'GCS'.indexOf(o || '?') < 0) fb.push(i + ' ' + s.x + ',' + s.y + ' rough grass unplanted');
+              if (o === 'G' || o === 'C') { fc[o]++; if (!/^farm_p1:furrow_x_\d$/.test(nm || '')) fb.push(i + ' ' + s.x + ',' + s.y + ' ' + nm); }
+              if (o === 'S') { fc.S++; if (!/^farm_p1:stubble_x_\d$/.test(nm || '')) fb.push(i + ' ' + s.x + ',' + s.y + ' ' + nm); }
+              if (o && o !== ' ' && s.ch !== 'g') fb.push(i + ' ' + s.x + ',' + s.y + ' planted on ' + s.ch);
+            });
+            m.props.forEach(function (p) {
+              var o = p.sq && (ov[p.sq.y] || '').charAt(p.sq.x);
+              if (p.kind === 'crop') { fc.crops++; if (!(o === 'G' && /^grain_x_[12]$/.test(p.crop)) && !(o === 'C' && /^cabbage_x_[12]$/.test(p.crop))) fb.push(i + ' crop ' + p.crop + ' on ' + o); }
+              if (p.kind === 'plant' && !p.sq.tree && 'GCS'.indexOf(o || '?') >= 0) fc.tufts++;
+            });
+          });
+          okFm(!fb.length && fc.crops === fc.G + fc.C && fc.G > 5 && fc.C > 3 && fc.S > 2 && !fc.tufts, '2 the farm fields\' rough grass planted: ' + fc.G + ' grain, ' + fc.C + ' cabbages (each on furrows, ' + fc.crops + ' crops drawn), ' + fc.S + ' stubble; no grass tuft on a crop (' + fc.tufts + ')' + (fb.length ? ' -- ' + fb.slice(0, 5).join('; ') : ''));
+          // 3. the shore
+          var sb = [], sc = { H: 0, side: 0, inn: 0, out: 0 }, wet = function (d, x, y) { var c = (d.rows[y] || '').charAt(x); return c === '~' || c === 'D'; };
+          LAKES.forEach(function (d, i) {
+            var m = isoF.load(cp(d)), ov = d.openRoad.over || [];
+            m.sq.forEach(function (s) {
+              var o = (ov[s.y] || '').charAt(s.x), dry = '.gr'.indexOf(s.ch) >= 0, by = wet(d, s.x + 1, s.y) || wet(d, s.x - 1, s.y) || wet(d, s.x, s.y + 1) || wet(d, s.x, s.y - 1), nm = ORf.groundAt(m.def, s.x, s.y) || '';
+              if (dry && by !== (o === 'H')) sb.push(i + ' ' + s.x + ',' + s.y + ' ' + s.ch + ' by water ' + by + ' shingle ' + (o === 'H'));
+              if (o === 'H') { sc.H++; if (!/^fordshore_p1:shingle_\d$/.test(nm)) sb.push(i + ' ' + s.x + ',' + s.y + ' ' + nm); }
+              else if (/^fordshore_p1:/.test(nm)) { var t = nm.slice(13); if (!ST[t]) sb.push('no ' + t); if (/side/.test(t)) sc.side++; else if (/_in_/.test(t)) sc.inn++; else if (/_out_/.test(t)) sc.out++; }
+            });
+          });
+          okFm(!sb.length && sc.H > 30 && sc.side > 3 && sc.inn + sc.out > 1, '3 the lake fields\' dry ground beside the water shingle (' + sc.H + '), the meadow round it its edges: ' + sc.side + ' sides, ' + sc.inn + ' notches, ' + sc.out + ' tips' + (sb.length ? ' -- ' + sb.slice(0, 5).join('; ') : ''));
+          // 4. the ford
+          var fdb = [], fdn = 0;
+          FORDS.forEach(function (d, i) {
+            var m = isoF.load(cp(d)), F = d.ford; if (!F || !F.squares.length) { fdb.push(i + ' no ford'); return; }
+            F.squares.forEach(function (q) { if ((d.rows[q[1]] || '').charAt(q[0]) !== ',') fdb.push(i + ' ' + q.join(',') + ' not the road'); });
+            var rows = F.squares.map(function (q) { return q[1]; }).filter(function (y, j, a) { return a.indexOf(y) === j; });
+            rows.forEach(function (y) { var xs = F.squares.filter(function (q) { return q[1] === y; }); var cx = xs.filter(function (q) { return q[2] === 'crossing'; })[0]; if (!cx) { fdb.push(i + ' row ' + y + ' no crossing'); return; } for (var yy = 0; yy < d.rows.length; yy++) if (rows.indexOf(yy) < 0 && !wet(d, cx[0], yy)) { fdb.push(i + ' the crossing\'s column not the stream at ' + yy); break; } });
+            var drawn = [], rec = { drawImage: function (img, sx, sy) { drawn.push(sx + ',' + sy); }, globalAlpha: 1 };
+            m.floorAnim(rec); fdn += F.squares.length;
+            var f0 = OKf.frame('fordshore_p1', 'ford_x_crossing', 0, 0, true, 0), f1 = OKf.frame('fordshore_p1', 'ford_x_crossing', 0, 0, true, 180);
+            if (!f0 || !f1 || f0.join() === f1.join()) fdb.push('the crossing\'s frames do not move');
+            if (drawn.length < F.squares.length) fdb.push(i + ' drew ' + drawn.length + ' of ' + F.squares.length);
+          });
+          okFm(!fdb.length && fdn >= 6, '4 where the road crosses the stream (the grid\'s and ISO\'s): the ford over the road\'s ' + fdn + ' squares there, the bank in, the crossing on the stream\'s column, the bank out; drawn each frame over the floor, its frames moving' + (fdb.length ? ' -- ' + fdb.slice(0, 5).join('; ') : ''));
+        } catch (e2) { repFm.errors.push(String(e2 && e2.stack || e2).slice(0, 900)); }
+        endFm();
+      }, failFm);
+    } catch (e0) { failFm(e0); }
+    return;
+  }
   // BOULDERS AND SCREE ON THE ROAD FIELDS (mode=rock1205; the field seat, 12-05 -- art-wanted 114 paste 1, asked on Griz's "formulate an art ask for the boulders and what
   // else would be useful and put it in the outbox", back: "Your art request has landed in Fresh"): js/outdoorrock.js lays outdoorrock_p1 and scree_p1 on THE WORLD's road
   // fields. 1. the two sheets cut, every name the layer draws on them; 2. on fields of the rocky grounds (the gray and black mountains, a gulch, the Rift, hills, a plains
@@ -39744,12 +39896,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       CASR.forEach(function (c) { var o = optsR(c.how); D.seed = c.seed; c.copy = JSON.parse(JSON.stringify(Wrk.field(c.e, o))); });
       // 6. the sheets asked
       var askBad = [];
-      CASR.forEach(function (c) { var d = c.copy, ps = D.circles.propSheets(JSON.parse(JSON.stringify(d))), hasR = d.rows.slice(1, -1).some(function (r) { return r.indexOf('#') >= 0; }), hasr = d.rows.some(function (r) { return r.indexOf('r') >= 0; });
+      CASR.forEach(function (c) { var d = c.copy, ps = D.circles.propSheets(JSON.parse(JSON.stringify(d))), hasR = (function () { var H = d.rows.length, w = {}, st = []; d.rows.forEach(function (r, y) { if (y === 0 || y === H - 1) for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#') { w[x + ',' + y] = 1; st.push([x, y]); } }); while (st.length) { var q = st.pop(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (dd) { var nx = q[0] + dd[0], ny = q[1] + dd[1]; if ((d.rows[ny] || '').charAt(nx) === '#' && !w[nx + ',' + ny]) { w[nx + ',' + ny] = 1; st.push([nx, ny]); } }); } return d.rows.some(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#' && !w[x + ',' + y]) return true; return false; }); })(), hasr = d.rows.some(function (r) { return r.indexOf('r') >= 0; });
         if ((ps.indexOf('outdoorrock_p1') >= 0) !== hasR || (ps.indexOf('scree_p1') >= 0) !== hasr || ps.indexOf('rubble_p1') >= 0) askBad.push(c.id + ' ' + ps.filter(function (k) { return /rock|scree|rubble/.test(k); }).join(',')); });
       D.seed = 1700; var plainD = Wrk.field({ q: e0r.q, r: e0r.r, t: 'plains' }, optsR('grid')), psP = D.circles.propSheets(JSON.parse(JSON.stringify(plainD)));
       okRk(!askBad.length && psP.indexOf('outdoorrock_p1') < 0, '6 the sheets asked for each fight: the boulders\' where a lone rock stands, the scree\'s where rough ground lies, the rubble\'s nowhere; a plains field none of the boulders\'' + (askBad.length ? ' -- ' + askBad.slice(0, 5).join('; ') : ''));
       var SRr = D.spr; SRr.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
-      SRr.ensure(['roadfloor_p1', 'roadside_p1', 'planttree_p1', 'plantlow_p1', 'waterfloor_p1', 'scree_p1', 'outdoorrock_p1', 'cavewall_p1', 'innprops_p2']).then(function () {
+      SRr.ensure(['roadfloor_p1', 'roadside_p1', 'planttree_p1', 'plantlow_p1', 'waterfloor_p1', 'scree_p1', 'outdoorrock_p1', 'cavewall_p1', 'ravine_p1', 'farm_p1', 'fordshore_p1', 'innprops_p2']).then(function () {
         try {
           var LAYr = ['openroad', 'caveart', 'plants', 'waterart', 'innprops', 'outdoorrock'], artOnR = function (v) { LAYr.forEach(function (k) { if (D[k]) D[k].on = v; }); };
           var ruleR = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || '', !!s.pillar, !!s.tree, s.block || ''].join(':'); }).join('|'); };
@@ -39757,6 +39909,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           CASR.forEach(function (c) {
             artOnR(false); var r0 = ruleR(isoRk.load(JSON.parse(JSON.stringify(c.copy)))); artOnR(true);
             var m = MR[c.id] = isoRk.load(JSON.parse(JSON.stringify(c.copy))), d = m.def, H = d.rows.length;
+            // (the walls: the far and near rows' rock and every rock joined to it, square to square -- 12-05 later: a rock at the wall's foot is the wall's)
+            var wall = {}, st = []; d.rows.forEach(function (r, y) { if (y === 0 || y === H - 1) for (var x = 0; x < r.length; x++) if (r.charAt(x) === '#') { wall[x + ',' + y] = 1; st.push([x, y]); } });
+            while (st.length) { var q0 = st.pop(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (dd) { var nx = q0[0] + dd[0], ny = q0[1] + dd[1]; if ((d.rows[ny] || '').charAt(nx) === '#' && !wall[nx + ',' + ny]) { wall[nx + ',' + ny] = 1; st.push([nx, ny]); } }); }
             if (ruleR(m) !== r0) ruleBad.push(c.id);
             var cover = {};
             m.props.forEach(function (p) {
@@ -39768,14 +39923,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
                 if (!stoneOk) bBad.push(c.id + ' ' + p.rock + ' on ' + (earth ? 'earth' : 'grass') + ' (' + d.boulders.stone + ')');
                 if (!OKr.has('outdoorrock_p1', p.rock + '_whole')) bBad.push(c.id + ' no ' + p.rock);
               }
-              if (p.kind === 'rock' && p.sq && p.sq.y > 0 && p.sq.y < H - 1) bBad.push(c.id + ' the code\'s rock left on a lone rock ' + p.sq.x + ',' + p.sq.y);
-              if (p.kind === 'rock' && p.sq && (p.sq.y === 0 || p.sq.y === H - 1)) tl.walls++;
+              if (p.kind === 'rock' && p.sq && !wall[p.sq.x + ',' + p.sq.y]) bBad.push(c.id + ' the code\'s rock left on a lone rock ' + p.sq.x + ',' + p.sq.y);
+              if (p.kind === 'rock' && p.sq && wall[p.sq.x + ',' + p.sq.y]) tl.walls++;
               if (p.kind === 'scree') { tl.scree++; var want = (OKr.earthAt(d, p.sq.x, p.sq.y) ? 'scree_earth_' : 'scree_grass_'); if (p.scree.indexOf(want) !== 0 || !OKr.has('scree_p1', p.scree)) sBad.push(c.id + ' ' + p.scree + ' ' + p.sq.x + ',' + p.sq.y); }
               if ((p.kind === 'stone' || p.kind === 'roadprop') && p.sq && p.sq.ch === 'r') sBad.push(c.id + ' a ' + p.kind + ' on rough ground ' + p.sq.x + ',' + p.sq.y);
             });
             m.sq.forEach(function (s) {
-              if (s.ch === '#' && s.y > 0 && s.y < H - 1 && !cover[s.x + ',' + s.y]) bBad.push(c.id + ' a lone rock with no boulder ' + s.x + ',' + s.y);
-              if (s.ch === '#' && (s.y === 0 || s.y === H - 1) && ORr.dressed(d, s.x, s.y)) bBad.push(c.id + ' the wall dressed ' + s.x + ',' + s.y);
+              if (s.ch === '#' && !wall[s.x + ',' + s.y] && !cover[s.x + ',' + s.y]) bBad.push(c.id + ' a lone rock with no boulder ' + s.x + ',' + s.y);
+              if (s.ch === '#' && wall[s.x + ',' + s.y] && ORr.dressed(d, s.x, s.y)) bBad.push(c.id + ' the wall dressed ' + s.x + ',' + s.y);
               if (s.ch === 'r' && s.open) tl.rough++;
               if (s.ch === '#' && ORr.dressed(d, s.x, s.y) && !(d.groundArt && d.groundArt(s.x, s.y, m))) bBad.push(c.id + ' no ground under ' + s.x + ',' + s.y);
             });
@@ -39881,7 +40036,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okSd(!seatBad.length && seatN.length === 2, '7 a mountain fight with a Huge stone giant, a Large ogre and three more: every foe seated on the level band, simple (ISO) and ON THE GRID (' + seatN.join(', ') + ')' + (seatBad.length ? ' -- ' + seatBad.slice(0, 5).join('; ') : ''));
       // 5. Web Gulch's strung end
       var SRsd = D.spr; SRsd.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
-      SRsd.ensure(['cavewall_p1', 'cavescenery_p1', 'waterfall_p1', 'hwcavern_p1', 'plantlow_p1', 'cavefloor_p1']).then(function () {
+      SRsd.ensure(['cavewall_p1', 'cavescenery_p1', 'waterfall_p1', 'hwcavern_p1', 'plantlow_p1', 'cavefloor_p1', 'ravine_p1']).then(function () {
         try {
           var cpS = function (def) { return JSON.parse(JSON.stringify(def)); };
           var ruleSd = function (m) { return m.sq.map(function (s) { return [s.ch, s.open, s.walk, s.difficult, s.deep, s.gz, s.rock || '', s.stands || '', !!s.pillar].join(':'); }).join('|'); };
@@ -39891,7 +40046,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           var webF = mG.props.filter(function (p) { return p.kind === 'webfloor'; }).length, sh = CAsd.sheetsFor(D.MAPS.gulch).join(','), ps = D.circles.propSheets(cpS(D.MAPS.gulch));
           var others = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt && !D.MAPS[k].caveArt.outdoor; }), hung = 0;
           others.forEach(function (k) { hung += isoSd.load(cpS(D.MAPS[k])).props.filter(function (p) { return p.kind === 'stalactite'; }).length; });
-          okSd(!!(D.MAPS.gulch.caveArt && D.MAPS.gulch.caveArt.outdoor) && cave === 0 && stg.length > 0 && stgArt === stg.length && webF > 10 && sh === 'cavewall_p1,cavescenery_p1' && ps.indexOf('cavescenery_p1') >= 0 && ruleSd(mG) === r0 && hung > 30,
+          okSd(!!(D.MAPS.gulch.caveArt && D.MAPS.gulch.caveArt.outdoor) && cave === 0 && stg.length > 0 && stgArt === stg.length && webF > 10 && sh === 'ravine_p1,cavescenery_p1' && ps.indexOf('cavescenery_p1') >= 0 && ruleSd(mG) === r0 && hung > 30,
             '5 Web Gulch\'s strung end under the sky: ' + cave + ' stalactites, trickles or cave mushrooms (want none); its ' + stg.length + ' stalagmites the art\'s (' + stgArt + '), ' + webF + ' floor webs; its sheets ' + sh + '; the rules the same with the art off ' + (ruleSd(mG) === r0) + '; the ' + others.length + ' caves still hang ' + hung + ' stalactites');
         } catch (e5) { repSd.errors.push(String(e5 && e5.stack || e5).slice(0, 900)); }
         endSd();
@@ -39952,14 +40107,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var askBad = [];
       CASES.forEach(function (c) {
         var d = c.copy, ps = D.circles.propSheets(JSON.parse(JSON.stringify(d))), want = ['roadfloor_p1', 'roadside_p1'];
-        if (d.plants) want.push('planttree_p1', 'plantlow_p1'); if (d.waterArt) want.push('waterfloor_p1'); if (d.scree) want.push('scree_p1'); if (d.boulders) want.push('outdoorrock_p1'); if (d.caveArt) want.push('cavewall_p1'); if (d.woodpiles) want.push('innprops_p2');
-        var miss = want.filter(function (k) { return ps.indexOf(k) < 0; }), extra = ['cavefloor_p1', 'cavescenery_p1', 'hwcavern_p1', 'waterfall_p1', 'hwfloor_p1', 'rubble_p1'].filter(function (k) { return ps.indexOf(k) >= 0; });
+        if (d.plants) want.push('planttree_p1', 'plantlow_p1'); if (d.waterArt) want.push('waterfloor_p1'); if (d.scree) want.push('scree_p1'); if (d.boulders) want.push('outdoorrock_p1'); if (d.caveArt) want.push('ravine_p1'); if (d.woodpiles) want.push('innprops_p2');
+        var miss = want.filter(function (k) { return ps.indexOf(k) < 0; }), extra = ['cavefloor_p1', 'cavescenery_p1', 'hwcavern_p1', 'waterfall_p1', 'hwfloor_p1', 'rubble_p1', 'cavewall_p1'].filter(function (k) { return ps.indexOf(k) >= 0; });
         if (miss.length || extra.length) askBad.push(c.id + (miss.length ? ' missing ' + miss.join(',') : '') + (extra.length ? ' cave stock ' + extra.join(',') : ''));
       });
       okFd(!askBad.length, '3 the sheets asked for each field\'s fight (C.propSheets): the road\'s floor and roadside, the plants\', the water\'s, the scree, the boulders, the caves\' walls, the yard\'s woodpile, each where it is laid; none of the caves\' floor, scenery or stock, nor the rubble' + (askBad.length ? ' -- ' + askBad.slice(0, 6).join('; ') : ''));
       SRFd.offline = false;
       Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
-      SRFd.ensure(['roadfloor_p1', 'roadside_p1', 'planttree_p1', 'plantlow_p1', 'waterfloor_p1', 'scree_p1', 'outdoorrock_p1', 'cavewall_p1', 'innprops_p2']).then(function () {
+      SRFd.ensure(['roadfloor_p1', 'roadside_p1', 'planttree_p1', 'plantlow_p1', 'waterfloor_p1', 'scree_p1', 'outdoorrock_p1', 'cavewall_p1', 'ravine_p1', 'farm_p1', 'fordshore_p1', 'innprops_p2']).then(function () {
         try {
           var LAY = ['openroad', 'caveart', 'plants', 'waterart', 'innprops', 'outdoorrock'];
           var artOn = function (v) { LAY.forEach(function (k) { if (D[k]) D[k].on = v; }); };
@@ -39974,7 +40129,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             var m = M2[c.id], d = m.def;
             m.sq.forEach(function (s) {
               var nm = OR.groundAt(d, s.x, s.y), want = '.grT,fk'.indexOf(s.ch) >= 0 || (s.ch === '#' && OR.dressed(d, s.x, s.y)); // (a boulder's square its ground, 12-05)
-              if (want && (!nm || !FL[nm] || !d.groundArt(s.x, s.y, m))) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' ' + s.ch + ' ' + nm);
+              var onSheet = function (n) { var k = OR.sheetOf(n); return k === 'roadfloor_p1' ? !!FL[n] : !!(D.SHEETS[k] && D.SHEETS[k].tiles[n.slice(k.length + 1)]); }; // (12-05 later: the farm's and the shore's floors)
+              if (want && (!nm || !onSheet(nm) || !d.groundArt(s.x, s.y, m))) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' ' + s.ch + ' ' + nm);
               if (!want && nm) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' ' + s.ch + ' takes ' + nm);
               if (s.ch === ',') { var fam = nm.replace(/_\d$/, ''), onE = !!(d.openRoad.earth && (d.openRoad.earth[s.y] || '').charAt(s.x) === 'e'); (roadNames[c.how + (onE ? '-earth' : '')] = roadNames[c.how + (onE ? '-earth' : '')] || {})[fam] = 1; if (onE && /^verge/.test(fam)) gBad.push(c.id + ' ' + s.x + ',' + s.y + ' a grass verge on bare earth ' + nm); } // (12-05: no verge on earth)
               if (nm && /^bare_earth/.test(nm)) earthN++; if (nm && /^grass/.test(nm)) grassN++;
@@ -39997,7 +40153,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             });
             m.sq.forEach(function (s) { if (s.ch === 'r') tally.rough++; if (s.ch === 'f') tally.rails++; if (s.tree && !m.props.some(function (p) { return p.kind === 'plant' && p.sq === s; })) pBad.push(c.id + ' tree undrawn ' + s.x + ',' + s.y); });
             tally.water += (m.waterList || []).length;
-            if (holds(d, '#')) { if (typeof d.rockArt === 'function' && D.caveart.sheetsFor(d).join() === 'cavewall_p1') tally.rockArt++; else pBad.push(c.id + ' rock not in the caves\' walls'); }
+            if (holds(d, '#')) { if (typeof d.rockArt === 'function' && D.caveart.sheetsFor(d).join() === 'ravine_p1') tally.rockArt++; else pBad.push(c.id + ' rock not in the caves\' walls'); }
           });
           var pile = D.innprops && D.innprops.slices(D.innprops.WOODPILE, 0, 1, 1, false);
           okFd(!pBad.length && tally.trees > 20 && tally.fences >= tally.rails && tally.rails > 0 && tally.piles > 0 && !!(pile && pile['0,0']) && tally.water > 10 && tally.reeds > 0 && tally.low > 20 && !tally.cave && tally.rockArt > 0 && tally.chips === tally.rough && tally.rough > 20,

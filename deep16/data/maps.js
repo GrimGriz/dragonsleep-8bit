@@ -580,6 +580,7 @@ window.D16.MAPS.dominionroad = {
 // going (r), meadow (g). Its squares are snootroad's own -- the road's four columns, the entry, every foe's square open -- so data/fights.js snoot and southroad stand where they
 // stood; the walled Road South above stays for the north road's bandits, the ladder's glory-seekers and the module's first fight
 window.D16.MAPS.pithills = {
+  raisedFaces: true, // (2026-12-05, the field seat: its raised ground's faces the art desk's earth banks, art-wanted 114 paste 2 page 3 -- js/caveart.js CA.daylit; they stood in the code's stone under the open road's grass)
   plants: { trees: ['oak', 'young_oak'], bushes: 0.6, low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.6 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Pit Road',
   openRoad: { road: ',' }, // (2026-12-02, the mouse-and-maps seat: the open road's art -- js/openroad.js)
@@ -663,6 +664,7 @@ window.D16.MAPS.southroad = {
 // north-east, a lesser rise to the west, a shoulder south-east; every slope one step a square, so all of it is walked, none climbed (two steps would be a
 // cliff). Scrub and stones are rough going (r), lone trees on the crown and the west rise (T; the stones were the cave legend's stalagmites -- his "why are there stalagmites coming out of the hills?"). The Harbinger's ground: he waits on the crown.
 window.D16.MAPS.gnollhills = {
+  raisedFaces: true, // (2026-12-05, the field seat: its raised ground's faces the art desk's earth banks, art-wanted 114 paste 2 page 3 -- js/caveart.js CA.daylit; they stood in the code's stone under the open road's grass)
   openRoad: { road: '' }, // (2026-12-03, the maps seat: the open road's grass, as the Pit road's hills have it -- js/openroad.js; it got none on 12-02)
   plants: { trees: ['dead_tree', 'young_oak', 'oak'], stumps: 0.25, bushes: 0.4, low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.1 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Gnoll Hills',
@@ -1231,6 +1233,7 @@ window.D16.MAPS['floodstair-old'] = {
 // The point (the 8-bit game's `lake`, at night): a flat oval stone, a stack of stones on its landward edge, the lantern
 // post (the stalagmite stands in), the rowboat pulled up; forty paces out the water goes dark. The chuul comes up out of it.
 window.D16.MAPS.point = {
+  raisedFaces: true, // (2026-12-05, the field seat: its raised ground's faces the art desk's earth banks, art-wanted 114 paste 2 page 3 -- js/caveart.js CA.daylit; they stood in the code's stone under the open road's grass)
   openRoad: { road: '', lamp: [[10, 7]] }, // (2026-12-03 evening, the maps seat maps-1203e, the signature list's item 4: the point's ground the open road's grass, its lantern post the Wet's drawn lamp -- js/openroad.js; the lake keeps its sheet, js/keeper.js)
   plants: { low: { on: '.', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c', 'ferns'], share: 0.3 }, shore: 0.6 }, // (the same: tufts and ferns in the grass, reeds at the water's edge -- js/plants.js)
   name: 'The Point',

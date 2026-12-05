@@ -52,6 +52,7 @@
   PL.treeOf = function (def, x, y) { var t = (def.plants && def.plants.trees) || PL.TREES; return t[pick(x, y, 'tree', t.length)]; };
   PL.lowOf = function (def, x, y) {
     var p = def.plants || {}, ch = (def.rows[y] || '').charAt(x), lo = p.low;
+    if (p.skip && ((p.skip[y] || '').charAt(x) || ' ') !== ' ') return null; // (`skip`, rows as the map's: no low plant where a crop stands -- THE WORLD's farm fields, 12-05 later)
     if (p.reeds && p.reeds.indexOf(ch) >= 0) {
       var wet = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) { var r = def.rows[y + d[1]] || ''; return '~D'.indexOf(r.charAt(x + d[0]) || '#') >= 0; });
       return wet ? 'reeds_plume' : 'reeds_cattail';

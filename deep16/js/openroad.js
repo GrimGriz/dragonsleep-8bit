@@ -18,9 +18,10 @@
   function sheet(k) { var sh = D.SHEETS && D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; }
   function box(k, name) { var sh = D.SHEETS && D.SHEETS[k], t = sh && sh.tiles[name]; return t ? t.split(',').map(Number) : null; }
   var GT = {};
+  OR.sheetOf = function (name) { var i = name.indexOf(':'); return i > 0 ? name.slice(0, i) : FLOOR; }; // ('farm_p1:furrow_x_1' -- a tile of another sheet, 12-05 later)
   OR.tile = function (name) { // a ground diamond's pixels, { data, w, h }, or null while its sheet has not come
     if (GT[name] !== undefined) return GT[name];
-    var S = sheet(FLOOR), q = box(FLOOR, name); if (!S || !q) return null;
+    var k = OR.sheetOf(name), nm = k === FLOOR ? name : name.slice(k.length + 1), S = sheet(k), q = box(k, nm); if (!S || !q) return null;
     var cv = document.createElement('canvas'); cv.width = q[2]; cv.height = q[3]; var cx = cv.getContext('2d'); cx.drawImage(S.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
     try { return (GT[name] = { data: cx.getImageData(0, 0, q[2], q[3]).data, w: q[2], h: q[3] }); } catch (e) { return (GT[name] = null); } // (a page that may not read its pixels: the code's floor)
   };
@@ -47,12 +48,30 @@
       var nm = west && !east ? 'verge_edge_ul' : east && !west ? 'verge_edge_lr' : on(row.charAt(x - 2)) ? 'dirt_road_y' : 'ruts_y';
       return nm + '_' + v4(x, y, nm);
     }
+    // FARMS AND A SHORE (12-05 later, art-wanted 114 paste 3, Griz: "didn't realize I didn't get you everything, check Fresh"): `over`, rows as the map's -- 'G' a furrow
+    // under grain, 'C' a furrow under cabbages (their crops js/outdoorrock.js's), 'S' stubble, 'H' shingle; with `shore`, the meadow beside shingle its edge pieces (OR.shoreAt)
+    var ov = o.over ? (o.over[y] || '').charAt(x) : '';
+    if (ov === 'G' || ov === 'C') return 'farm_p1:furrow_x_' + v4(x, y, 'fu');
+    if (ov === 'S') return 'farm_p1:stubble_x_' + v4(x, y, 'st');
+    if (ov === 'H') return 'fordshore_p1:shingle_' + v4(x, y, 'sh');
+    if (o.over && o.shore && c && '~D#,'.indexOf(c) < 0) { var se = OR.shoreAt(o.over, x, y); if (se) return 'fordshore_p1:' + se; }
     var bare = !!(o.earth && (o.earth[y] || '').charAt(x) === 'e');
     if (c && c !== '#' && (o.grass || '.TP').indexOf(c) >= 0) return bare ? 'bare_earth_' + v4(x, y, 'e') : 'grass_' + v4(x, y, 'g');
     if (c === 'r' && bare) return 'bare_earth_' + v4(x, y, 'e');
     if (c === 'g' || c === 'r') return 'rough_grass_' + v4(x, y, 'r');
     if (c === '#' && OR.dressed(def, x, y)) return bare ? 'bare_earth_' + v4(x, y, 'e') : 'grass_' + v4(x, y, 'g');
     return null;
+  };
+  // the meadow's edge against shingle (the art desk's names: a SIDE where the pebbles lie along that edge, an OUT corner the shingle's tip at that vertex, an IN corner the
+  // meadow's notch at that vertex): shingle across one edge its side; across two edges that meet, the notch at the far vertex; across two facing or three, shingle; only at a
+  // corner (the diagonal), that tip. Edges: UR the square (x, y-1), LR (x+1, y), LL (x, y+1), UL (x-1, y)
+  OR.shoreAt = function (over, x, y) {
+    var H = function (dx, dy) { return (over[y + dy] || '').charAt(x + dx) === 'H'; };
+    var ur = H(0, -1), lr = H(1, 0), ll = H(0, 1), ul = H(-1, 0), n = ur + lr + ll + ul;
+    if (n === 1) return 'shingle_side_' + (ur ? 'ur' : lr ? 'lr' : ll ? 'll' : 'ul');
+    if (n === 2) return ur && ul ? 'shingle_in_b' : ur && lr ? 'shingle_in_l' : lr && ll ? 'shingle_in_t' : ll && ul ? 'shingle_in_r' : 'shingle_' + v4(x, y, 'sh');
+    if (n > 2) return 'shingle_' + v4(x, y, 'sh');
+    return H(-1, -1) ? 'shingle_out_t' : H(1, -1) ? 'shingle_out_r' : H(1, 1) ? 'shingle_out_b' : H(-1, 1) ? 'shingle_out_l' : null;
   };
   // the roadside pieces on a dressed # square: its open neighbours say which of its edges the line runs along
   OR.sidePieces = function (m, x, y, side) {
@@ -124,7 +143,11 @@
           if (m && src && D.spr && D.spr.load && !m.roadAsked) { m.roadAsked = true; D.spr.load(src).then(function () { if (iso.map === m && sheet(FLOOR)) iso.rebake(m); }); }
           return null;
         }
-        var nm = OR.groundAt(def, x, y); return nm ? OR.tile(nm) : null;
+        var nm = OR.groundAt(def, x, y); if (!nm) return null;
+        var t = OR.tile(nm); if (t) return t;
+        var k = OR.sheetOf(nm); // (a tile of another sheet not come yet: the code's floor this time, baked again when it comes -- asked once a floor a sheet)
+        if (k !== FLOOR && m && !sheet(k) && D.SHEETS && D.SHEETS[k] && D.spr && D.spr.load) { m.orAsked = m.orAsked || {}; if (!m.orAsked[k]) { m.orAsked[k] = 1; D.spr.load(D.SHEETS[k].image).then(function () { if (iso.map === m && sheet(k)) iso.rebake(m); }); } }
+        return null;
       };
       if (D.SHEETS && D.SHEETS[SIDE] && D.spr && D.spr.load) D.spr.load(D.SHEETS[SIDE].image);
     }
