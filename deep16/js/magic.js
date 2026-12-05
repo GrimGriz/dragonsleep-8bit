@@ -437,7 +437,21 @@
   // a ray (Scorching Ray, Eldritch Blast's beams) whose one has fallen before it flies: none here -- the hand aimed each; the simple fight's one pick gives it the nearest (js/simple.js, 10-22).
   // RULED 10-22, Griz, rolling back a day's full-grid spare rays (06945eb): "have grid rules roll back it's grid scorching ray - it's okay if they spend them wrong on the grid,
   // they're getting to choose, simple gives only 1 choice so we split the scorch for them"
-  M.spareRay = function (B, u, gone) { return null; };
+  // THE AI'S RAY GOES ON (RULED 2026-12-05, Griz: "1 yes", on the fixes seat's lean -- "the AI's ray goes on to its next target, and a player's ray stays spent with its card"):
+  // one run by the AI (a foe, a guest of the party, a watched hero) aimed every ray at the cast and has no hand to re-aim, so a ray left for one already down goes on to the
+  // next one standing in its own aim (a later one first, then an earlier), else the nearest foe the spell can take. A player's ray stays spent (the 10-22 ruling above)
+  M.spareRay = function (B, u, gone, shots, i, g) {
+    if (!B || !u || (u.side === 'party' && !u.guest) || !g) return null;
+    var up = function (w) { return !!w && w !== gone && !w.dead && w.hp > 0 && G.standing(w) && G.hostile(u, w) && !!M.targetOK(B, u, g, w); };
+    var list = shots || [], later = list.slice(i + 1).filter(up)[0], earlier = list.slice(0, i).filter(up).reverse()[0];
+    return later || earlier || B.units.filter(up).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0] || null;
+  };
+  // the card for a ray (a beam) whose one fell before it flew: where it went, or that it was spent (12-05)
+  M.rayGone = function (B, u, sp, i, gone, nx) {
+    if (!B || B.simple) return; // (the simple fight's one pick: its spare beam goes unsaid, as before -- js/simple.js)
+    var w = /eldritch/i.test((sp && sp.name) || '') ? 'beam' : 'ray', ord = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][i] || (i + 1) + 'th';
+    B.card(['{g}The ' + ord + ' ' + w + ' was for ' + D.Battle.nm(gone) + ', down already: ' + (nx ? 'it goes on to ' + D.Battle.nm(nx) + '.' : 'it flies on, spent.') + '{/}'], 200);
+  };
   M.cast = function* (B, u, id, slot, t) {
     if (u.conc && u.conc.id === 'calledtoaccount' && id !== 'calledtoaccount' && t && t.id && G.hostile(u, t) && M.accountedBy) { var acT = M.accountedBy(B, u); if (acT && acT !== t) M.endConc(B, u, 'a spell at another'); } // (Called to Account ends: grimoire.js, 10-30)
     var sp = M.data(id), g = M.geo(id), T = u.turn, self = this;
@@ -513,7 +527,7 @@
         // (the caster dropped between rays -- a Hellish Rebuke at the first that landed: the rest are not loosed. 12-02, the grid seat, his record of 11-29 21:09:23Z: "R1 Aurdin goes
         // down." and then his second and third rays at the Patrol Lady)
         if (i > 0 && (u.dead || !(u.hp > 0) || !RU.canAct(u))) { B.card(['{g}' + u.name + ' is down: the ' + (shots.length - i === 1 ? 'last ray goes' : 'other ' + (shots.length - i) + ' rays go') + ' unloosed.{/}'], 220); break; }
-        if (shots[i].dead || (shots[i].hp <= 0 && !shots[i].regenDown)) { var nx = g.shape === 'rays' ? M.spareRay(B, u, shots[i]) : null; if (!nx) { if (g.shape === 'rays') B.card(['{g}The ' + (['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][i] || (i + 1) + 'th') + ' ' + (/eldritch/i.test(sp.name) ? 'beam' : 'ray') + ' was for ' + D.Battle.nm(shots[i]) + ', down already: it flies on, spent.{/}'], 200); continue; } shots[i] = nx; } // (a ray aimed at one who fell to an earlier one: said, not silent -- 12-05, his watched fight of 12-04 03:57Z, "SCORCHING RAY (L2) -- 3 rays" and two logged; no spare, RULED 10-22 above) // (a troll down and knitting takes the ray: fire on it where it lies -- 10-05, Griz: "is scorching ray supposed to stop regen? Aurdin was shooting him when they were down and there was no real card")
+        if (shots[i].dead || (shots[i].hp <= 0 && !shots[i].regenDown)) { var nx = g.shape === 'rays' ? M.spareRay(B, u, shots[i], shots, i, g) : null; if (g.shape === 'rays') M.rayGone(B, u, sp, i, shots[i], nx); if (!nx) continue; shots[i] = nx; } // (a ray aimed at one who fell to an earlier one: said, not silent -- 12-05, his watched fight of 12-04 03:57Z, "SCORCHING RAY (L2) -- 3 rays" and two logged; a player's spent, the AI's on to its next, M.spareRay: RULED 12-05) // (a troll down and knitting takes the ray: fire on it where it lies -- 10-05, Griz: "is scorching ray supposed to stop regen? Aurdin was shooting him when they were down and there was no real card")
         var spAtk = { name: sp.name, atk: u.spellAtk, dice: dice, mod: affA, type: sp.el, spell: true, ranged: true, range: [g.range, g.range], fx: 'fire' }, hpA = shots[i].hp;
         if (shots[i].tendril) { yield* B.strikeTendril(u, shots[i], spAtk); continue; } // (a roper's tendril, the spell's object -- js/ui.js spellTarget, 10-06: the grid's rules §2.4)
         yield* B.attack(u, shots[i], spAtk);

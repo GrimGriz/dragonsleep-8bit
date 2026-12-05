@@ -4646,6 +4646,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var n5 = (B5.log || []).length; runF(D.magic.cast(B5, w5, 'scorchingray', 2, { units: [gA, gB, gA] })); D.d = d0F;
       var l5 = logF(B5, n5), rays5 = (l5.match(/> Goblin  Scorching Ray/g) || []).length;
       okF('3 three rays at A, B, A with A at 1 hp: two loosed (' + rays5 + '), the third said (' + (l5.match(/The third ray[^|]*/) || [''])[0] + ')', rays5 === 2 && /The third ray was for the Goblin, down already: it flies on, spent/.test(l5));
+      // (RULED 12-05, his "1 yes": the AI's ray goes on to its next target, a player's stays spent -- magic.js M.spareRay) the same wizard run by the AI (a guest): the third goes on
+      // to B; two rays at A alone and a third goblin C in range: the second goes on to C
+      var B5b = mkF('?npc=goblin,goblin,goblin&lvl=3&vs=wizard:3:human'), w5b = sideF(B5b, 'party')[0], gs5b = sideF(B5b, 'foe');
+      w5b.guest = true; w5b.x = 8; w5b.y = 8; gs5b[0].x = 8; gs5b[0].y = 4; gs5b[1].x = 10; gs5b[1].y = 4; gs5b[2].x = 6; gs5b[2].y = 5; gs5b[0].hp = 1; gs5b[1].hp = gs5b[1].maxhp = 200; gs5b[2].hp = gs5b[2].maxhp = 200; D.grid.setup(B5b.map, B5b.units);
+      D.rules.startTurn(w5b); B5b.active = w5b; D.d = function (n) { return n === 20 ? 15 : d0F.apply(this, arguments); };
+      var hpB = gs5b[1].hp, n5b = (B5b.log || []).length; runF(D.magic.cast(B5b, w5b, 'scorchingray', 2, { units: [gs5b[0], gs5b[1], gs5b[0]] })); var l5b = logF(B5b, n5b), raysB = (l5b.match(/> Goblin  Scorching Ray/g) || []).length;
+      okF('3 run by the AI, rays at A, B, A with A at 1 hp: three loosed (' + raysB + '), B struck twice (' + hpB + ' -> ' + gs5b[1].hp + '), said (' + (l5b.match(/The third ray[^|]*/) || [''])[0] + ')', raysB === 3 && /The third ray was for the Goblin, down already: it goes on to the Goblin\./.test(l5b) && hpB - gs5b[1].hp > 0);
+      gs5b[0].hp = 1; gs5b[0].dead = false; gs5b[1].hp = 200; var hpC = gs5b[2].hp, n5c = (B5b.log || []).length; D.rules.startTurn(w5b); runF(D.magic.cast(B5b, w5b, 'scorchingray', 2, { units: [gs5b[0], gs5b[0], gs5b[0]] })); D.d = d0F;
+      var l5c = logF(B5b, n5c);
+      okF('3 run by the AI, three rays at A alone (1 hp): the others go on to the nearest one standing, C at 15 ft (' + hpC + ' -> ' + gs5b[2].hp + '; B at 20 ft ' + gs5b[1].hp + ')', /The second ray was for the Goblin, down already: it goes on to the Goblin\./.test(l5c) && gs5b[2].hp < hpC && gs5b[1].hp === 200);
       // 4 THE LAKE'S THING TURNS ON THE ONE WHO STRUCK IT (his record of 12-04 05:06Z, R3: "The thing in the lake does not let go of Gennet Waterby. It turns on Lymen." -- then
       // a pincer at Gennet, a pincer at Vivian, the tentacles at Gennet). A chuul holding the fighter in a claw, the paladin and a hurt rogue beside it: turned on the paladin
       // (secondact.js A.turned), its free pincer goes at him; the held pincer still at the fighter (RULED 11-12); not turned, the free pincer at the weakest as before
