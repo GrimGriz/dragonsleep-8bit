@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-05 -- the field seat (a Code tab, with him direct) -- boulders and scree on the road fields (art-wanted 114 paste 1)
+- built: the art desk's boulders, shelves and scree cut (`outdoorrock_p1`, `scree_p1`) and laid on THE WORLD's road fields: every rock square inside a field a boulder (two side by side at one height a shelf), slate on the black mountains and the Rift, granite elsewhere, its top fading while one stands behind it; every rough square the scree of its ground (js/outdoorrock.js).
+- see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,ogre&ground=gray` (and `&ground=black`, `&ground=rift`; `&ground=hills` for grass scree), FIGHT for the simple fight, R for the grid. He has seen headless shots on the reading page (`the-lab/road-fields-2026-12-05/`, section 4), not the game.
+- judge: the boulders sit on their squares and read as rock in the way; the top's fade when someone walks behind one; the scree reads as rough footing.
+- commits: `4300b4b8`, on main, not on live
+
 ### 2026-12-05 -- the field seat (a Code tab, with him direct) -- the mountain's side climbs (his "B")
 - built: on a mountain road field the rows between the two lines and the mountain's rock climb a step (2.5 ft) a row, to four, stairs anyone can walk; the lines' band level a step up; the near side a step down to the ways out; the grid and the simple fight's ISO; ACROSS and every other ground flat; the simple fight seats every foe on the level band (js/world.js W.mountainSide, js/simple.js S.seat).
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` (or `&ground=black`), FIGHT for the simple fight, R for the grid; a stone giant: `&simple=stonegiant,goblin,goblin`. He has seen headless shots and three mocks on the reading page (`the-lab/road-fields-2026-12-05/`, section 3), not the game.

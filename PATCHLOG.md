@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-05
 
+- 2026-12-05 · `4300b4b8` · the maps · Art-wanted 114 paste 1 cut and laid: the road fields' lone rocks boulders and shelves (slate, granite; the top fading for one behind), their rough ground the art's scree (rock1205); by the field seat · *"Your art request has landed in Fresh"*
 - 2026-12-05 · `0bde878b` · the grid's rules · A held ready whose reaction went to SHIELD is let go with a card, and SHIELD?'s ask says the ready goes with it (the hold was right: the next goblin's walk does ask); by the fixes seat · *"After HOLD, is it asked only once for that goblin's walk? No: yes, but the second goblin didn't trigger the held ready?"*
 - 2026-12-05 · `85f6fceb` · the grid's rules · A spell cast on oneself keeps the caster's facing; it had turned her south; by the fixes seat · *"Katarina - does she face south when self casting (vs whatever she was facing at start of turn)?"*
 - 2026-12-05 · `5943402f` · the grid's rules · A Scorching Ray aimed at one the first ray dropped says so on its card instead of going silent (no spare ray, as ruled 10-22); by the fixes seat, from his 12-04 record
