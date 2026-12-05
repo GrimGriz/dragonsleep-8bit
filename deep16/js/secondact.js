@@ -845,6 +845,9 @@
     else if (held) { delete g.offering; g.bystander = false; g.side = 'party'; g.ally = true; g.heldOffering = true; }
     A.trail('the thing in the lake disturbed on the way' + (held ? ', Gennet in its claws: it keeps her, and fights' : ': it fights'));
     B.card(['{r}The thing in the lake{/} ' + (held ? 'does not let go of {y}' + g.name + '{/}. It' : 'turns from the offering and') + (by && by.name && by !== g ? ' turns on {y}' + (by.side === 'foe' ? D.Battle.nm(by, true) : by.name) + '{/}.' : ' turns on you.')], 320);
+    // ...AND DOES (12-05, his record of 12-04 05:06Z, R3: "It turns on Lymen." -- then a pincer at Gennet, a pincer at Vivian, the tentacles at Gennet, never Lymen): the one
+    // it turned on takes the pincer it has free, while in reach (js/ai.js, the claws' `turnedOn`); the pincer that holds her still strikes only her (RULED 11-12)
+    if (by && by !== g && G.hostile(c, by)) c.turnedOn = by.id;
   };
   // in the deep with her, never struck at: the offering taken -- the card and the splash, and the two go down together, faded out where they went (js/ui.js unitObj: `fled` with its hit
   // points, never drawn lying), she still in its claws

@@ -1777,6 +1777,7 @@
         var hp0 = null;
         while (heldQ.length && !hp0) { var hq = heldQ.shift(); if (pool.indexOf(hq) >= 0 && (u.holding || []).indexOf(hq) >= 0 && G.standing(hq) && G.dist(u, hq) <= G.reachOf(u, atk.reach)) hp0 = hq; }
         if (hp0) t = hp0;
+        else if (u.turnedOn) { var tOn = pool.filter(function (w) { return w.id === u.turnedOn && G.standing(w) && (u.holding || []).indexOf(w) < 0 && G.dist(u, w) <= G.reachOf(u, atk.reach); })[0]; if (tOn) t = tOn; } // (the pincer left free goes at the one it turned on, in reach -- the lake's thing, js/secondact.js A.turned: "It turns on Lymen.", 12-05)
       }
       if (!t) continue;
       // a hit that only seizes (the roper's tendril, which does no harm) is not thrown at one it holds already, nor with every

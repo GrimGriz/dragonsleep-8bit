@@ -4646,6 +4646,25 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var n5 = (B5.log || []).length; runF(D.magic.cast(B5, w5, 'scorchingray', 2, { units: [gA, gB, gA] })); D.d = d0F;
       var l5 = logF(B5, n5), rays5 = (l5.match(/> Goblin  Scorching Ray/g) || []).length;
       okF('3 three rays at A, B, A with A at 1 hp: two loosed (' + rays5 + '), the third said (' + (l5.match(/The third ray[^|]*/) || [''])[0] + ')', rays5 === 2 && /The third ray was for the Goblin, down already: it flies on, spent/.test(l5));
+      // 4 THE LAKE'S THING TURNS ON THE ONE WHO STRUCK IT (his record of 12-04 05:06Z, R3: "The thing in the lake does not let go of Gennet Waterby. It turns on Lymen." -- then
+      // a pincer at Gennet, a pincer at Vivian, the tentacles at Gennet). A chuul holding the fighter in a claw, the paladin and a hurt rogue beside it: turned on the paladin
+      // (secondact.js A.turned), its free pincer goes at him; the held pincer still at the fighter (RULED 11-12); not turned, the free pincer at the weakest as before
+      function stage4(turned) {
+        var Bx = mkF('?npc=chuul&lvl=3&vs=fighter:3:human,paladin:3:human,rogue:3:human'), ch = sideF(Bx, 'foe')[0], hs = sideF(Bx, 'party');
+        var by = function (c) { return hs.filter(function (w) { return w.cls === c; })[0]; }, fi = by('fighter'), pa = by('paladin'), ro = by('rogue');
+        ch.x = 8; ch.y = 4; fi.x = 8; fi.y = 6; pa.x = 10; pa.y = 5; ro.x = 7; ro.y = 4; ro.hp = 8; pa.hp = pa.maxhp; fi.hp = fi.maxhp = 200;
+        D.d = function (n) { return n === 20 ? 18 : d0F.apply(this, arguments); };
+        Bx.active = ch; D.rules.startTurn(ch); runF(Bx.attack(ch, fi, ch.attacks.pincer));
+        var held = (ch.holding || []).indexOf(fi) >= 0, n0 = (Bx.log || []).length;
+        if (turned) { ch.take = { g: fi }; D.secondact.turned(Bx, { chuul: ch, gennet: fi }, pa); }
+        var lt = logF(Bx, n0), n1 = (Bx.log || []).length;
+        Bx.active = ch; D.rules.startTurn(ch); runF(D.ai.turn(Bx, ch)); D.d = d0F;
+        var l = logF(Bx, n1), at = (l.match(/Chuul > [^|]*?  (Pincer|Tentacles)/g) || []).map(function (s) { return s.replace(/^Chuul > /, '').replace(/\s+/g, ' '); });
+        return { held: held, said: lt, at: at, turnedOn: ch.turnedOn, pa: pa.name, ro: ro.name, fi: fi.name };
+      }
+      var t4 = stage4(true), u4 = stage4(false);
+      okF('4 turned on the paladin: the card (' + t4.said.slice(0, 160) + '), its turn ' + JSON.stringify(t4.at), t4.held && /does not let go of Fighter 3\. It turns on Paladin 3/.test(t4.said) && t4.turnedOn != null && t4.at[0] === t4.fi + ' Pincer' && t4.at[1] === t4.pa + ' Pincer');
+      okF('4 not turned: the free pincer at the weakest, as before ' + JSON.stringify(u4.at), u4.held && u4.at[0] === u4.fi + ' Pincer' && u4.at[1] === u4.ro + ' Pincer');
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);
