@@ -4712,6 +4712,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okF('6 webbed 20 ft off, out of the blade\'s reach: the square ' + v7f + ', the click asks ' + (c7f ? c7f.do : 'nothing') + ', bindOn ' + !!UF.bindOn(B7, f7, z7), v7f !== 'ok' && !(c7f && c7f.target && c7f.target.web) && !UF.bindOn(B7, f7, z7));
       delete z7.conds.restrained; f7.conds.restrained = { dc: 11, by: g7[0].id, webbing: { ac: 10, hp: 5, max: 5, immune: ['bludgeoning', 'poison', 'psychic'], vuln: ['fire'] } }; turn7(); var c7s = click7(f7.x, f7.y);
       okF('6 webbed himself, the click on his own square: the ring as before (tool ' + B7.tool + ', asks ' + (c7s ? c7s.do : 'nothing') + ')', B7.tool === 'menu' && !c7s);
+      // 7 THE BREAK'S WORDS (js/postures.js P.breakOf: "and its 1 with it"): the rest of its unit, in words
+      var B8 = mkF('?npc=goblin,goblin,goblin,goblin&lvl=3&vs=fighter:3:human'), g8 = sideF(B8, 'foe'), say8 = function (n) { g8.forEach(function (g, i) { delete g.postBroke; if (i < n) g.post = { kind: 'stand', at: '1,1' }; else delete g.post; }); var k = (B8.log || []).length; D.postures.breakOf(B8, g8[0], 'struck'); return logF(B8, k); };
+      var l8a = say8(2), l8b = say8(4), l8c = say8(1);
+      okF('7 a pair breaks: "' + l8a + '"; four: "' + l8b + '"; one alone: "' + l8c + '"', /stands no longer \(struck\), and one more with it$/.test(l8a) && /, and its 3 others with it$/.test(l8b) && /stands no longer \(struck\)$/.test(l8c));
     } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
     D.d = d0F;
     if (errs.length) repF.errors = repF.errors.concat(errs);

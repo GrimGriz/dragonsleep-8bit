@@ -90,12 +90,14 @@
   };
 
   // ---- the break: u and every one of its unit, out of the posture for the fight; one line in the log
+  // (the rest of its unit, in words: "and one more with it", "and its 3 others with it" -- it read "and its 1 with it", 12-05, the lanes desk's brief from his records)
+  P.breakRest = function (n) { return n === 1 ? ', and one more with it' : n > 1 ? ', and its ' + n + ' others with it' : ''; };
   P.breakOf = function (B, u, why) {
     var p = u.post; if (!p || u.postBroke) return;
     var s = P.sig(p), all = B.units.filter(function (w) { return w.post && w.side === u.side && !w.postBroke && P.sig(w.post) === s; });
     all.forEach(function (w) { w.postBroke = why || 'broken'; delete w.postPool; });
     var word = { stand: 'stands no longer', ambush: 'springs the ambush', patrol: 'breaks off its patrol', defend: 'leaves its post' }[p.kind];
-    if (B.logOnly) B.logOnly([(B.shortName ? B.shortName(u) : u.name) + ' ' + word + ' (' + (why || 'broken') + ')' + (all.length > 1 ? ', and its ' + (all.length - 1) + ' with it' : '')]);
+    if (B.logOnly) B.logOnly([(B.shortName ? B.shortName(u) : u.name) + ' ' + word + ' (' + (why || 'broken') + ')' + P.breakRest(all.length - 1)]);
   };
   // a blow, hit or miss (battle.js attack, at its head): the striker, and the one struck at, are in the fight -- except a defender, which holds its ground whatever comes
   P.blow = function (B, att, tgt) {
