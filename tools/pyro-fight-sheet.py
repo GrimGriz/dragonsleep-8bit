@@ -112,9 +112,19 @@ FIT['prone'] = {v: FIT['fall'][v] * WWC[('fall', 5, v)] / float(WWC[('prone', 0,
 HEEL = {'N': (0.6, 300, 6)}    # (12-03, his heels: in the N view the heel is a brown block drawn a hair under the greave, which was itself a kept piece -- 37 px from the body, 650 px against the 3%
                                # keep-rule's ~900 -- and fell out of the twin strike's six frames, the walk's seven, the attack's first and the flinch's second; a piece of 300 px, in the figure's
                                # lower 40%, within 6 px of ANY kept piece now stays: tools/doran-sheet.py figure(heel=); the other views were passed by him and are cut as they were)
-SOURCES = {'c': dict(folder=os.path.join(_P, 'COMBAT'), windows=WC, letters=False, heel=HEEL),
+TOL = 10                       # (12-05, his card on the 12-03 cut: "there's invisible feet (pieces missing) on the walks, at least N and SE - he's floating in the air on north
+                               # prone if not others". The cause was the navy, not the keep-rule alone: his greaves and the far leg are drawn in dark blue-greys 15 to 30 off the page's
+                               # navy, inside the cutter's BG_TOL of 30, so the flood from the window's edges ate them -- the SE walk's far boot gone whole, the S walk's back boot, a
+                               # leg in pieces in every view (a walk frame came out in 30 to 60 pieces; at 10, in 2 to 6). The page's navy is flat: the windows' borders sit within
+                               # 5 of their median, so 10 keeps no grain. Named for the walk, the fall and the prone only -- the rows he sent back; the idle, attack, twin strike and
+                               # flinch he passed are cut as they were. Not E's and N's Fall 1 and 2: the art desk drew a dark ground shadow under the boots there, which 10 keeps
+                               # as a blot between his feet and 30 floods away -- and at 30 those four stood whole, N's by the 12-03 heels)
+SHADOWED = {('fall', 0, 'E'), ('fall', 1, 'E'), ('fall', 0, 'N'), ('fall', 1, 'N')}
+TOLS = {'t': {k: TOL for k in WW if k[0] == 'walk'}, 'c': {k: TOL for k in WC if k[0] in ('fall', 'prone') and k not in SHADOWED}}
+SOURCES = {'c': dict(folder=os.path.join(_P, 'COMBAT'), windows=WC, letters=False, heel=HEEL, tols=TOLS['c']),
            'w': dict(folder=os.path.join(_P, 'TWIN-STRIKE'), windows=WT, letters=False, heel=HEEL),
-           't': dict(folder=os.path.join(_P, 'TOWN'), windows=WW, letters=False, heel=HEEL)}
+           't': dict(folder=os.path.join(_P, 'TOWN'), windows=WW, letters=False, heel=HEEL, tols=TOLS['t'])}
+BODY = {('c', 'fall', i) for i in range(2, 6)} | {('c', 'prone', 0)}   # (12-05: Fall 3 to 6 and the Prone lie on his body, not on the maces he let go -- see tools/doran-sheet.py BODY)
 GROUPS = {('c', 'ref'): (['ref'], [('idle', i) for i in range(4)])}
 TIE = {('c', a): ('c', 'ref', FIT[a]) for a in ['idle', 'attack', 'flinch', 'fall', 'prone']}
 TIE[('w', 'twin')] = ('c', 'ref', FIT['twin'])
@@ -127,7 +137,7 @@ LOOKS = {
                           ('flinch', 10, [('c', 'flinch', i) for i in range(4)]), ('hurt', 8, [('c', 'fall', i) for i in range(6)]),
                           ('prone', 8, [('c', 'fall', 4), ('c', 'fall', 5), ('c', 'prone', 0)]),
                           ('getup', 8, [('c', 'fall', 5), ('c', 'fall', 4), ('c', 'fall', 3)])],
-                    release={'attack': 2, 'twinstrike': 3},
+                    release={'attack': 2, 'twinstrike': 3}, fh={'hurt': 104, 'prone': 104, 'getup': 104},   # (12-05: the lying rows' cell 4 taller, the anchor where it was -- stood on his body, the maces lie up to 10 px under it)
                     hold=['attack: one right-hand mace, the left kept in guard -- a mild blow, kept as drawn on his word ("the regular attack is weak-sauce but fits his time with the party in the story so it\'s kind of funny")',
                           'twinstrike: SE frame 4 projects the near mace a little flatter than the mannequin; E\'s near guard mace sits lower than the mannequin\'s (the art desk\'s own notes)',
                           'walk: his town walk (ART-141-PYRO-TOWN) cut at the fight\'s size; the town figure carries the maces belted, as every walk of his does',
@@ -135,7 +145,7 @@ LOOKS = {
                     source='drawn by the art desk (ART-141-PYRO-COMBAT-COMPLETE and ART-141-PYRO-TWIN-STRIKE-COMPLETE, 11-12, the twin strike over the dwarf mannequin; the walk from ART-141-PYRO-TOWN), '
                            'cut by tools/pyro-fight-sheet.py; SW W NW mirrored -- worn in his fights (js/classes.js NPC.NAMED pyro look)'),
 }
-PYRO = dict(SOURCES=SOURCES, GROUPS=GROUPS, TIE=TIE, GROUND=GROUND, TALL=TALL, AVOID=AVOID, LOOKS=LOOKS, NAME='Pyro', SRCDIR='ART-141-PYRO')
+PYRO = dict(SOURCES=SOURCES, GROUPS=GROUPS, TIE=TIE, GROUND=GROUND, BODY=BODY, TALL=TALL, AVOID=AVOID, LOOKS=LOOKS, NAME='Pyro', SRCDIR='ART-141-PYRO')
 
 if __name__ == '__main__':
     for act, H in (('idle', HC), ('attack', HC), ('flinch', HC), ('twin', HT), ('walk', HW)):

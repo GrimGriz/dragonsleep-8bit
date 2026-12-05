@@ -91,6 +91,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: his card's door (`eyes-ready-once-1201`), two goblins against a wizard with Burning Hands readied -- HOLD for the first, CAST SHIELD on its blow, then the second walks up
 - judge: his *"the second goblin didn't trigger the held ready?"*: does the game say why now
 - commits: branch `fixes-1205`, `6b32aaa2`
+### 2026-12-05 -- the heels cutter (heels-1205) -- Pyro's walks whole, and his fall and prone on the ground
+- built: Pyro's fight sheet `pyro_p2` re-cut: the walk in all eight facings with both legs and both boots whole (the dark greaves had been flooded away as page navy); the fall's lying frames and the prone stood on his body, not on the dropped maces, which now lie in front of him under the ground line (tools/pyro-fight-sheet.py, tools/doran-sheet.py; checkpoint dev/pyro-heels-1205-check.py)
+- see it: his card's door, `deep16/?rows=pyro_p2` (L or R to the WALK, HURT, PRONE or GETUP row, `,` `.` to turn him, E to play) -- or a show of him walking up and going down, `want=walk,hurt,prone,getup`, `&lvl=3`
+- judge: his words on the 12-03 cut, *"there's invisible feet (pieces missing) on the walks, at least N and SE - he's floating in the air on north prone if not others"*: are both feet whole on every walk (N and SE first), and does he lie on the ground in the fall and prone, every facing
+- commits: branch `heels-1205` (the desk lands them)
 
 ### 2026-12-05 -- the lanes desk -- fire at the ettercap's webbing, after the crash
 - built: Fire Bolt aimed over a webbed friend no longer breaks the fight; the webbing's own card (HP, AC, immune, vulnerable, the friend's DC to break free) shows while aiming or on a right-click (deep16/js/ui.js inspect, thingLines; mode web1116 check 6)

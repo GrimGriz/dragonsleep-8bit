@@ -204,9 +204,16 @@ def cut(L, look):
                 pages[(src, fn)] = (pg, letters(pg, fl_, S.get('tol')) if S.get('letters', True) else np.zeros(pg.shape[:2], bool))   # (`letters` False: no lettering in its windows)
             pg, lt = pages[(src, fn)]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(pg.shape[1], x1), min(pg.shape[0], y1)
             a = pg[y0:y1, x0:x1]; hv = (S.get('heel') or {}).get(view); hk = {'heel': hv} if hv else {}
-            m = figure(a, S.get('shadow', False), lt[y0:y1, x0:x1], S.get('below', False), S.get('tol'), **hk); ys, xs = np.where(m)   # (`heel`: a view -> (top, minpx, near), see figure(); passed only where a source names one -- generalgrim-sheet.py wraps figure() with five arguments; and not called `foot`, a name Willem's and Gennet's sources and figure()'s own `below` branch already use)
+            tl = (S.get('tols') or {}).get((act, i, view), S.get('tol'))   # (`tols`: a window's own navy tolerance, (act, i, view) -> tol, over the source's `tol` -- 12-05, Pyro's dark greaves, below)
+            m = figure(a, S.get('shadow', False), lt[y0:y1, x0:x1], S.get('below', False), tl, **hk); ys, xs = np.where(m)   # (`heel`: a view -> (top, minpx, near), see figure(); passed only where a source names one -- generalgrim-sheet.py wraps figure() with five arguments; and not called `foot`, a name Willem's and Gennet's sources and figure()'s own `below` branch already use)
             sl = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
             crops[(src, act, i, view)] = (a[sl], m[sl], (floor - (y0 + sl[0].stop)) if floor is not None else 0)   # (how far its lowest row stands above its band's floor)
+            if (src, act, i) in L.get('BODY', ()):                 # (`BODY`, 12-05: a frame that lies on its body, not on what it let go -- Pyro's fall and prone, his maces lying in front of him
+                mc = m[sl]                                           # and lower on the page than he is, stood him 8 to 10 px in the air; the art desk's own note: "keep the dropped weapons out of
+                er = ndimage.binary_erosion(mc, structure=np.ones((3, 3)), iterations=4)   # the body-centered anchor calculation". The body: the figure eroded 4 px -- which parts a mace that
+                el, en = ndimage.label(er, structure=np.ones((3, 3)))                     # touches his hand -- its largest piece grown back inside the figure)
+                bd = ndimage.binary_dilation(el == int(np.argmax(ndimage.sum(er, el, range(1, en + 1)))) + 1, iterations=4) & mc
+                crops[(src, act, i, view)] += (bd,)
     # one scale a group: (source, group) -> its actions and the frames it is measured by
     scale = {}
     for (src, grp), (acts, meas) in L['GROUPS'].items():
@@ -220,17 +227,20 @@ def cut(L, look):
             if (rsrc, ract, view) in scale:
                 scale[(src, act, view)] = scale[(rsrc, ract, view)] * fit[view]
     cells, tops = {}, {}
-    for (src, act, i, view), (rgb, m, above) in crops.items():
+    for (src, act, i, view), (rgb, m, above, *body) in crops.items():
         k = scale[(src, act, view)]
         o = to1x(rgb, m, k, L['AVOID'], L['SOURCES'][src].get('fire_ok', L.get('FIRE_OK', False)))   # (a source's own `fire_ok`: Gennet's fight walk has no lantern)
-        al = o[..., 3] > 0; ys = np.where(al.any(1))[0]
+        al = o[..., 3] > 0; ys = np.where(al.any(1))[0]; fy = ys[-1]
+        if body:                                           # (`BODY`: its foot the body's lowest solid row at 1x and the outline under it, as a standing frame's is its sole's; its x as ever)
+            ba = np.asarray(Image.fromarray((body[0] * 255).astype(np.uint8)).resize((o.shape[1] - 2, o.shape[0] - 2), Image.BOX)).astype(np.float32) / 255
+            fy = np.where((ba >= 0.5).any(1))[0][-1] + 2
         if (src, act, i) in L['GROUND']:
             cx = ndimage.center_of_mass(al)[1]
         else:
             top = al.copy(); top[ys[0] + int((ys[-1] - ys[0]) * 0.55):] = False
             cx = ndimage.center_of_mass(top)[1]
         lift = int(round(above * k)) if act in L.get('LIFT', ()) else 0   # (`LIFT`: a row that keeps its lift -- Willem's run stands on its band's floor, not its own lowest row)
-        cells[(FACE[view], src, act, i)] = (o, cx, ys[-1] + lift)
+        cells[(FACE[view], src, act, i)] = (o, cx, fy + lift)
         tops[(FACE[view], src, act, i)] = (ys[0], ys[-1] - ys[0])
     for (src, act) in L.get('CROWN', ()):                 # (`CROWN`: a walk the art desk drew with the head level and the lifted sole sometimes lowest -- each frame
         for f in set(FACE.values()):                      # stood by its crown, the loop's median height on the ground line: Gennet's fight walk, 11-06)
@@ -248,21 +258,22 @@ def cut(L, look):
     for name, fps, keys in lk['rows']:
         reach = max(max(cx, o.shape[1] - cx) for f in range(8) for k in keys for (o, cx, foot) in [cells[(f,) + tuple(k)]])
         fw = int(2 * np.ceil(reach + 2)); ax = fw // 2
-        blk = np.zeros((8 * FH, len(keys) * fw, 4), np.uint8)
+        rh = lk.get('fh', {}).get(name, FH)                # (a look's `fh`: a row's own cell height, the anchor kept at AY -- 12-05, Pyro's lying rows: stood on his body, his maces lie
+        blk = np.zeros((8 * rh, len(keys) * fw, 4), np.uint8)   # up to 11 px under it, and FH's 7 rows under AY cut them off; js/sprites.js reads a row's own fh)
         for f in range(8):
             for j, k in enumerate(keys):
                 o, cx, foot = cells[(f,) + tuple(k)]
                 dx, dy = int(round(ax - cx)), AY - foot
                 h, w = o.shape[:2]
-                cy0, cx0 = f * FH + max(0, dy), j * fw + max(0, dx)
+                cy0, cx0 = f * rh + max(0, dy), j * fw + max(0, dx)
                 sy, sx = max(0, -dy), max(0, -dx)
-                hh, ww = min(h - sy, FH - max(0, dy)), min(w - sx, fw - max(0, dx))
+                hh, ww = min(h - sy, rh - max(0, dy)), min(w - sx, fw - max(0, dx))
                 sub = o[sy:sy + hh, sx:sx + ww]; dst = blk[cy0:cy0 + hh, cx0:cx0 + ww]
                 put = sub[..., 3] > 0; dst[put] = sub[put]
-        a = dict(y=y, fw=fw, fh=FH, ax=ax, ay=AY, frames=len(keys), fps=fps)
+        a = dict(y=y, fw=fw, fh=rh, ax=ax, ay=AY, frames=len(keys), fps=fps)
         if name in lk.get('release', {}):
             a['release'] = lk['release'][name]
-        anims[name] = a; blocks.append(blk); y += 8 * FH
+        anims[name] = a; blocks.append(blk); y += 8 * rh
     W = max(b.shape[1] for b in blocks)
     sheet = np.zeros((y, W, 4), np.uint8); yy = 0
     for b in blocks:
@@ -281,10 +292,10 @@ def cut(L, look):
         for name, fps, keys in lk['rows']:
             a = anims[name]
             for f in [0, 7, 6, 5, 4, 1, 2, 3]:
-                tiles.append(sheet[a['y'] + f * FH:a['y'] + (f + 1) * FH, :a['fw'] * a['frames']])
-        rv = Image.new('RGBA', (W * Z, len(tiles) * FH * Z), (12, 20, 40, 255))
+                tiles.append(sheet[a['y'] + f * a['fh']:a['y'] + (f + 1) * a['fh'], :a['fw'] * a['frames']])
+        rv = Image.new('RGBA', (W * Z, sum(t.shape[0] for t in tiles) * Z), (12, 20, 40, 255)); ty = 0
         for j, t in enumerate(tiles):
-            rv.alpha_composite(Image.fromarray(t, 'RGBA').resize((t.shape[1] * Z, FH * Z), Image.NEAREST), (0, j * FH * Z))
+            rv.alpha_composite(Image.fromarray(t, 'RGBA').resize((t.shape[1] * Z, t.shape[0] * Z), Image.NEAREST), (0, ty)); ty += t.shape[0] * Z
         rv.save(os.path.join(out, look + '-review.png'), optimize=True)
         print('review:', os.path.join(out, look + '-review.png'))
     return sheet, anims

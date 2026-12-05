@@ -40725,7 +40725,7 @@ true
 "source": "drawn by the art desk (ART-141-PYRO-TOWN, 11-12: art-wanted section 54, his town figure in five views), cut by tools/pyro-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "pyro_p2": {
-"image": "art/pyro_p2.png?v=aac57dcf71",
+"image": "art/pyro_p2.png?v=2c672b753c",
 "fw": 48,
 "fh": 100,
 "ax": 24,
@@ -40782,25 +40782,25 @@ true
 "hurt": {
 "y": 4000,
 "fw": 84,
-"fh": 100,
+"fh": 104,
 "ax": 42,
 "ay": 92,
 "frames": 6,
 "fps": 8
 },
 "prone": {
-"y": 4800,
+"y": 4832,
 "fw": 84,
-"fh": 100,
+"fh": 104,
 "ax": 42,
 "ay": 92,
 "frames": 3,
 "fps": 8
 },
 "getup": {
-"y": 5600,
+"y": 5664,
 "fw": 84,
-"fh": 100,
+"fh": 104,
 "ax": 42,
 "ay": 92,
 "frames": 3,
