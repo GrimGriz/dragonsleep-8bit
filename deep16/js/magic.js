@@ -130,7 +130,7 @@
   // ------------------------------------------------------------------ shapes
   // (a teleport's 30 ft is a distance, up and down as well as across -- height as a diagonal, as G.dist has it: from the roof's edge the street 45 ft below is out of Misty Step's
   // reach, where the flat count had let it jump down; 10-05, Griz: "1 agreed")
-  M.inRange = function (u, g, x, y, z) { var dzT = (g.shape === 'teleport' || z != null) && G.tall() ? Math.floor(Math.abs((z != null ? z : G.map.gz(x, y)) - G.gzAt(u, u.x, u.y)) / G.map.def.step / 2) : 0; return G.hyp(Math.max(Math.abs(x - u.x), Math.abs(y - u.y)), dzT) <= (g.range || 0) && G.losPoint(u.x, u.y, x, y) && !(g.see && g.shape !== 'darts' && D.battle && !M.seesSq(D.battle, u, x, y)); }; // (a point you can see -- Call Lightning, Black Tentacles, Guardian of Faith, the Conjures: data/spells.js `see`, 10-02)
+  M.inRange = function (u, g, x, y, z) { var dzT = (z != null && z > G.map.gz(x, y) + 0.5) || ((g.shape === 'teleport' || z != null) && G.tall()) ?Math.floor(Math.abs((z != null ? z : G.map.gz(x, y)) - G.gzAt(u, u.x, u.y)) / G.map.def.step / 2) : 0; return G.hyp(Math.max(Math.abs(x - u.x), Math.abs(y - u.y)), dzT) <= (g.range || 0) && G.losPoint(u.x, u.y, x, y) && !(g.see && g.shape !== 'darts' && D.battle && !M.seesSq(D.battle, u, x, y)); }; // (a point you can see -- Call Lightning, Black Tentacles, Guardian of Faith, the Conjures: data/spells.js `see`, 10-02)
   M.seesSq = function (B, u, x, y) { return M.seeWhy(B, u, { x: x, y: y, size: 1, conds: {} }).ok; };
   // a foe's square aimed at in the dark by a spell that names one creature and asks no sight of it (10-02, Griz: "allow unseen foes only by guessing the square"): whoever
   // stands there takes it -- an empty square takes nothing but the slot (js/magic.js M.cast). Not a friend's spell: a friend is found where you know them (M.targetOK)
@@ -224,7 +224,10 @@
     return sq;
   }
   M.area = function (u, g, cx, cy, cz) {
-    var z = G.tall() && /^(sphere|cube|cone|line)$/.test(g.shape) ? (cz != null ? Math.max(cz, G.map.gz(cx, cy)) : M.aimZ(g, cx, cy)) : null;
+    // (a point aimed up into the air counts by height on any floor -- 2026-12-08, Griz, on the SRD's "a point of origin is a point in space": "and when we detonate in air,
+    // highlight the squares included in the fireball" -- the height keys lift it anywhere under the ceiling now, js/ui.js UI.aimer; a point on the ground on a flat floor reads as ever)
+    var lifted = cz != null && cz > G.map.gz(cx, cy) + 0.5;
+    var z = (G.tall() || lifted) && /^(sphere|cube|cone|line)$/.test(g.shape) ? (cz != null ? Math.max(cz, G.map.gz(cx, cy)) : M.aimZ(g, cx, cy)) : null;
     if (g.shape === 'sphere') return M.inRange(u, g, cx, cy, z) ? byHeight(G.sphere(cx, cy, g.r), g, cx, cy, z) : [];
     if (g.shape === 'cube') { var n = g.size / 5, x0 = cx - Math.floor((n - 1) / 2), y0 = cy - Math.floor((n - 1) / 2); return M.inRange(u, g, cx, cy, z) ? byHeight(G.cube(x0, y0, n), g, cx, cy, z) : []; }
     if (g.shape === 'wave') return waveHeight(u, g, M.wave(u, g, cx, cy));

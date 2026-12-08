@@ -115,11 +115,11 @@
   // AN AREA AIMED AT A HEIGHT (the grid's rules §2.19, areas by height, 10-15): while a sphere, a cube, a cone or a line is aimed where height can matter (G.tall), the same keys
   // as a flier's layer -- Shift+wheel, PgUp/PgDn, [ ] -- lift the point it is aimed at 5 ft a step, from the ground under the cursor to the ceiling there (SRD 5.1: "a point
   // you choose"). B.aimZ, absolute px, kept for the spell aimed (B.aimFor); null: the point M.aimZ picks -- the one aloft over the square, else the ground (js/magic.js)
-  UI.aimer = function (B) { var u = B.req && B.req.turn, S = B.spell; return u && B.tool === 'spell' && S && S.g && /^(sphere|cube|cone|line)$/.test(S.g.shape) && !S.g.ground && G.tall() ? u : null; };
+  UI.aimer = function (B) { var u = B.req && B.req.turn, S = B.spell; return u && B.tool === 'spell' && S && S.g && /^(sphere|cube|cone|line)$/.test(S.g.shape) && !S.g.ground ? u : null; }; // (on any floor since 12-08, his "and when we detonate in air ...": the SRD's point in space)
   UI.aimZ = function (B, x, y) { return B.aimFor === B.spell && B.aimZ != null ? Math.max(B.aimZ, G.map.gz(x, y)) : undefined; };
   // ... and the same area aimed where height cannot matter (no one aloft, the floor flat): the height keys say why the point stays on the ground (the fold's 2(a), 10-21 night,
   // his 10-17 "setting target altitude only works when flying" -- by design, the lean kept: a hint card)
-  UI.aimFlat = function (B) { var u = B.req && B.req.turn, S = B.spell; return u && B.tool === 'spell' && S && S.g && /^(sphere|cube|cone|line)$/.test(S.g.shape) && !S.g.ground && !G.tall() ? u : null; };
+  UI.aimFlat = function (B) { var u = B.req && B.req.turn, S = B.spell; return u && B.tool === 'spell' && S && S.g && /^(sphere|cube|cone|line)$/.test(S.g.shape) && !S.g.ground && false ? u : null; }; // (never since 12-08: the keys lift the point on any floor, UI.aimer -- his "it feels like it's making excuses")
   // AN AREA'S PREVIEW BY HEIGHT (the fold's 2(c), 10-21 night, his 10-17 "show all effected squares when targeting altitude?"): the tint lies on the squares where one standing
   // there would be caught -- not every column the area passes through at any height (a Cone of Cold tilted down from 20 ft up tinted the nearest goblin's square and passed over
   // him); whoever it catches is outlined, and one caught in the air (aloft, or clinging up a face) is ringed where it is. Flat and no one aloft: every square, as ever
@@ -128,6 +128,19 @@
     if (sqA.inZ) tint = sqA.filter(function (q) { var lo = G.map.gz(q[0], q[1]); return sqA.inZ(q[0], q[1], lo, lo + G.bodyH({ size: 1 }) * st); });
     var caught = sqA.inZ ? B.units.filter(function (w) { return G.present(w) && !w.object && G.inArea(w, sqA); }) : [];
     return { sq: sqA, tint: tint, caught: caught, air: caught.filter(function (w) { return G.aloft(w) || !!(w.hang && G.hanging(w)); }) };
+  };
+  // the layers an area fills, for its preview: [{ x, y, z }] -- z the top of each 5-ft layer of the square's column the area takes, in drawing px. By height where it reads by
+  // height (sq.inZ); on a flat floor a sphere, a cube or a cylinder from the ground at its point (js/magic.js M.byHeight, for the drawing only: a flat floor's rules are as ever);
+  // a cone or a line on a flat floor, none (12-08)
+  UI.areaLayers = function (g, sq, cx, cy) {
+    var inZ = sq.inZ, LY = G.LAYER(), out = [];
+    if (!inZ && /^(sphere|cube)$/.test(g.shape) && !g.ground && D.magic.byHeight) inZ = D.magic.byHeight(sq.slice(), g, cx, cy, G.map.gz(cx, cy)).inZ;
+    if (!inZ || g.ground) return out;
+    sq.forEach(function (q) {
+      var g0 = G.map.gz(q[0], q[1]), top = G.ceilAt({ x: q[0], y: q[1], size: 1 }, q[0], q[1]);
+      for (var L = 0; L < 24; L++) { var z0 = g0 + L * LY; if (z0 + LY > top + 0.5) break; if (inZ(q[0], q[1], z0 + 0.5, z0 + LY - 0.5)) out.push({ x: q[0], y: q[1], z: z0 + LY }); }
+    });
+    return out;
   };
   UI.flatHint = function (B) { D.sfx('error'); B.card(['{c}AIM{/} on the ground  {g}(the height keys aim up only while someone is aloft, or on a floor that rises 10 ft){/}'], 200, 'aim-layer'); };
   UI.stepAim = function (B, d) {
@@ -1202,7 +1215,7 @@
     if (tool === 'torch') return UI.throwSq(u, x, y) ? 'ok' : 'no';
     if (tool === 'spell') {
       var g = B.spell.g, M = D.magic;
-      if (g.shape === 'sphere' || g.shape === 'cube') return M.inRange(u, g, x, y, G.tall() ? (UI.aimZ(B, x, y) != null ? UI.aimZ(B, x, y) : M.aimZ(g, x, y)) : undefined) ? 'ok' : 'no'; // (the range up to the point too: areas by height, 10-15)
+      if (g.shape === 'sphere' || g.shape === 'cube') return M.inRange(u, g, x, y, G.tall() || UI.aimZ(B, x, y) != null ? (UI.aimZ(B, x, y) != null ? UI.aimZ(B, x, y) : M.aimZ(g, x, y)) : undefined) ? 'ok' : 'no'; // (the range up to the point too: areas by height, 10-15)
       if (g.shape === 'wall') return M.area(u, g, x, y).length ? 'ok' : 'no';
       if (g.shape === 'cone' || g.shape === 'line' || g.shape === 'wave') return M.area(u, g, x, y).length ? 'ok' : 'no';
       if (g.shape === 'around') return G.foot(u).concat(M.area(u, g, x, y)).some(function (q) { return q[0] === x && q[1] === y; }) ? 'ok' : 'no'; // (round the caster: himself or a square of it -- Searing Scourge, 10-14)
@@ -2809,12 +2822,13 @@
         var shA = UI.areaShow(B, u, g, cx, cy), sqA = shA.sq; shA.tint.forEach(function (q) { if (globes && M.globed(B, org, { x: q[0], y: q[1] }, S.sp.level)) return; fillSq(ctx, q[0], q[1], col, 0.38); });
         if (sqA.oz != null && sqA.oz > G.map.gz(cx, cy) + G.map.def.step + 0.5) {
           airColumn(cx, cy, sqA.oz, null, 0, 'ok'); // (a point in the air: the column up to it and its height, as a flier's layer -- areas by height, 10-15)
-          // ... and the area itself at that height: its squares edged there, in the air, where the ground under them is not caught (12-08, the grid seat, his card
-          // eyes-aimtint-air-1021c: "looks like it hits the ground - no air squares highlighted" -- lifted clear of the ground, nothing showed where the sphere was)
-          var tk = {}; shA.tint.forEach(function (q) { tk[q[0] + ',' + q[1]] = 1; }); LAYERZ = sqA.oz;
-          sqA.forEach(function (q) { if (!tk[q[0] + ',' + q[1]] && sqA.oz > G.map.gz(q[0], q[1]) + 0.5) lineSq(ctx, q[0], q[1], col, 0.55, 2); });
-          LAYERZ = null; B.airShown = sqA.length - shA.tint.length; // (dev/bench16.js mode=grid1208)
-        } else B.airShown = 0;
+        } // (and the area itself in the air, below: 12-08, his card eyes-aimtint-air-1021c, "looks like it hits the ground - no air squares highlighted")
+        // THE AREA BY ITS HEIGHTS (2026-12-08, Griz: "when we detonate in air, highlight the squares included in the fireball or whatever the way on the floor but in the air, and
+        // when we don't detonate in air too? - so a normal fireball will be a half-sphere made of squares"): every 5-ft layer the area fills, each square edged at the top of its
+        // layer -- on the ground a half-sphere of squares, in the air the whole of it; the floor's tint is where one standing is caught, as before (UI.areaLayers)
+        var vxA = UI.areaLayers(g, sqA, cx, cy);
+        vxA.forEach(function (v) { LAYERZ = v.z; lineSq(ctx, v.x, v.y, col, 0.5, 2); });
+        LAYERZ = null; B.airShown = vxA.length; // (dev/bench16.js mode=grid1208b)
         shA.caught.forEach(function (w) { G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], G.hostile(u, w) ? R('red', 4) : R('gold', 4), 0.8, 1); }); }); // (by height, who it catches is outlined: one in the air over its squares, not)
         // (Sleep's sphere on the party said in words beside the aim: the tint alone before (the gold outline only where height matters), and by the SRD its pool takes the weakest first, friend or foe -- 11-06, the desk's read of
         // his 17:42:29Z fight, Aurdin's Sleep on himself at R1, and two of the four in the 17:49 loss)
