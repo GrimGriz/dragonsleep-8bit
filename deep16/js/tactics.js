@@ -188,7 +188,8 @@
     if (u.conds.disarmed) return out; // (dropped: Command's DROP, Fear, Heat Metal)
     if (u.weapon && u.weapon.name) out.push(u.weapon);
     // (a piker holding the rank behind its shield wall throws nothing: its pike is the rank's -- RULED 2026-11-20 "for test AI", Griz: "4 - good for test AI"; js/features.js F.aiWall)
-    if (u.alt && u.alt.name && !(carriedThrow(u, u.alt) && !canDraw(u)) && !(u.turn && u.turn.rankHeld && u.alt.ranged)) out.push(u.alt);
+    // (EVERYONE'S SINCE 12-08 -- Griz: "veto that rule for everyone like for the dwarves": set in the rank with no foe in its pike's reach, it throws, as the garrison's blocks have since 12-02 -- js/features.js F.rankThrow; with one in reach, or on its way to the rank, nothing, as before)
+    if (u.alt && u.alt.name && !(carriedThrow(u, u.alt) && !canDraw(u)) && !(u.turn && u.turn.rankHeld && u.alt.ranged && !(D.features && D.features.RANK_THROW_ALL !== false && D.features.rankThrow && D.features.rankThrow(u)))) out.push(u.alt);
     return out;
   }
   // a carried weapon thrown (the ALT: the kit's handaxes, a card's dagger) is drawn first -- a hand free for it and the turn's one free object interaction (the throw, RULED 11-11,
@@ -330,7 +331,7 @@
     var T = u.turn;
     if (u.dead || u.hp <= 0) return;
     if (!T.attacksLeft) { if (!T.action) return; T.action = 0; T.attackAction = true; T.attacksLeft = attacksWith(u, wp); T.hasteAction = 0; T.atkN = (T.atkN || 0) + 1; } // (the AI takes Haste's one with its Attack: attacksWith counts it)
-    var keep = u.weapon; u.weapon = wp; T.swung = wp; // (T.swung: the weapon of the Attack action -- the off hand's swing wants the main one, melee: TX.offhandAfter)
+    var keep = u.weapon; u.weapon = wp; T.swung = wp; if (wp !== keep) u.heldArm = keep; // (heldArm: what stays in its hand while it swings another -- a set pike's throw from the rank does not let the pike go: js/features.js F.pikeArm, 12-08) // (T.swung: the weapon of the Attack action -- the off hand's swing wants the main one, melee: TX.offhandAfter)
     var rng = wp.ranged ? wp.range[1] : G.reachOf(u, wp.reach), first = true, caller = u.conds.accounted && u.conds.accounted.by; // (caller: Called to Account -- the blows after the first go at the one that called it, in reach)
     // Reckless Attack (the barbarian, 2): advantage on its STR swings this turn, and at it till its next (js/features.js decides)
     if (!wp.ranged && D.features && D.features.reckless(u) && !u.conds.reckless) { u.conds.reckless = { till: { who: u.id, at: 'start', n: 1 } }; B.card(['{r}' + (u.side === 'foe' ? AI.the(B, u) : u.name) + ' swings recklessly.{/}'], 160); }
@@ -349,7 +350,7 @@
       if (u.conds.hidden) delete u.conds.hidden;
     }
     T.attacksLeft = 0;
-    u.weapon = keep;
+    u.weapon = keep; delete u.heldArm;
   }
   TX.swingAll = swingAll;
 
