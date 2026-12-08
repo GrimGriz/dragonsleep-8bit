@@ -177,7 +177,12 @@
     return true;
   };
   // ------------------------------------------------------------------ a creature dropped: the gnoll's Rampage is ready (its turn, a melee blow)
-  TR.onDown = function (B, by, u) { if (by && by.rampage && by.turn && B.active === by && !by.turn.rampaged) by.turn.rampage = true; };
+  TR.onDown = function (B, by, u) {
+    if (by && by.rampage && by.turn && B.active === by && !by.turn.rampaged) by.turn.rampage = true;
+    // the mirror double felled breaks like glass, as it does when he falls (TR.afterTurn) -- it no longer lies on the floor in his shape (12-08, the grid seat, his card
+    // eyes-mirror-double-1008c: "dunno, double died first and lay there")
+    if (u && u.mirrorDouble && !u.left) { u.left = true; FX.sparkle(u, 'violet', 30); D.sfx('crit'); B.card(['{p}The Mirror Harbinger breaks like glass and is gone.{/}'], 240); }
+  };
 
   // ------------------------------------------------------------------ before its turn: the broodmother's jaunt (bloodied, once: into the rock
   // for four of her turns, then out beside the weakest, and the bite)
