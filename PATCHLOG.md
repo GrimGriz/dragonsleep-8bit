@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-08
 
+- 2026-12-08 · `4a27650e` · the art desk · Art-wanted's background rule in its head and every block's tail: a transparent PNG, else flat hot pink, no figure colour near it; a note for the art desk in the outbox; by the cutter recut-1208 · *"yes, put it in the art-wanted head and a note in the outbox for me to take directly"*
 - 2026-12-08 · `ea641c41` · the grid's rules · The corner is of its wall: its colour and number, MARCH, DRESS, PIVOT and THE PUSH carry it, the pike behind it stays set (bench soldier1208b, `a1012fb3`); by the soldiering seat soldiering-1208 · *"go on all leans"*
 - 2026-12-08 · `ea641c41` · the grid's rules · FORM UP gathers a shield set alone within 30 ft; a shield set alone leaves free; every set pike throws from the rank with no foe within 10 ft · *"go on all leans"*, *"veto that rule for everyone like for the dwarves"*
 - 2026-12-08 · ruled · the grid's rules · FORM UP's line stays where the caller's plan lays it; a shield set alone ahead is called back to it · *"1 - fine as is"*
