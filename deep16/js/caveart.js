@@ -29,12 +29,17 @@
   // whose rows carry the made road ('=') wants the highway's floor too (hwfloor_p1, the art desk's §108 page 1, the carved road), and only such a map asks for it
   var HWF = 'hwfloor_p1';
   CA.hasRoad = function (def) { return !!(def && def.rows && def.rows.some(function (r) { return r.indexOf('=') >= 0; })); };
-  CA.sheetsFor = function (def) { return CA.daylit(def) ? [RAVINE].concat(CA.sceneOf(def) ? [SCENE] : [], CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
+  CA.sheetsFor = function (def) { return CA.daylit(def) ? [RAVINE, FACES].concat(CA.sceneOf(def) ? [SCENE] : [], CA.hasRoad(def) ? [HWF] : []) : CA.hasRoad(def) ? CA.SHEETS.concat([HWF]) : CA.SHEETS; };
   // A RAVINE'S ROCK IN DAYLIGHT (12-05 later, art-wanted 114 paste 2 back, Griz: "didn't realize I didn't get you everything, check Fresh"): ravine_p1, cut under the cave
   // kit's own names (tools/outdoorrock-sheet.py paste2) -- under the sky (CA.daylit) a map's walls and stubs are the ravine's, lit evenly up the face (no fade into the dark),
   // each far face its turf cap on top; and a raised square's faces (the ledges' places, CA.ledges) an earth bank (`bank_`) or a rock step (`step_`) by its ground
   // (CA.faceOf). `raisedFaces: true` gives a map with no rock of its own the faces alone (the Pit road's hills, the Gnoll Hills: their heights stood in the code's stone)
   var RAVINE = 'ravine_p1';
+  // THE TALL FACES (12-08, art-wanted 115, tools/outdoorrock-sheet.py paste115): faces115_p1, the raised ground's faces at 60 and 80 px (a mountain field's high terraces, the Point's
+  // south edge) under the ledges' names -- bank_ledge_<60|80>_..., step_ledge_<60|80>_...; under the sky only (the cave kit has no such heights, its raised ground keeps the code's face)
+  var FACES = 'faces115_p1', TALL = /^(bank|step)_ledge_(60|80)_/;
+  CA.FACES = FACES; CA.tallOk = function (def, d) { return d === 60 || d === 80 ? CA.daylit(def) : false; };
+  var skey = function (day, nm, WS) { return day && TALL.test(nm) ? FACES : WS; }; // (the sheet a face's name lives on)
   CA.RAVINE = RAVINE;
   CA.daylit = function (def) { return !!(def && ((def.caveArt && def.caveArt.outdoor) || (!def.caveArt && def.raisedFaces))); };
   CA.faceOf = function (def, s) { var e = def.openRoad && def.openRoad.earth; return e ? ((e[s.y] || '').charAt(s.x) === 'e' ? 'step_' : 'bank_') : def.caveArt ? 'step_' : 'bank_'; }; // (bare earth or a rocky map a rock step, grass an earth bank)
@@ -100,7 +105,7 @@
     if (m.def.nearFoot) return [];
     if (o.top === STUB) return [[CA.stub(m, s), 0, -HH, 0]];
     var h = o.top - STUB; // (a stub beside a ledge is cut a stub's height over the ledge: its face from the ground is the ledge's outer corner, the stub lifted onto it)
-    return h === 20 || h === 40 ? [['ledge_' + h + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH, 0], [CA.stub(m, s), 0, -HH, h]] : [];
+    return h === 20 || h === 40 || CA.tallOk(m.def, h) ? [['ledge_' + h + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH, 0], [CA.stub(m, s), 0, -HH, h]] : [];
   };
   // A RAISED SQUARE'S FACES (the ledges 'L' and slabs '/', and a map's heights): where a face drops 20 or 40 px -- one or two 2.5 ft steps at the game's D.hscale 2, the art
   // desk's LEDGE-20 and LEDGE-40 -- the module stands on the lower square in front (anchor: its top vertex at its own floor), as a wall's does; both faces the same drop,
@@ -108,7 +113,7 @@
   // code's face. The ramps (LEDGE-*-RAMP) are not laid: a slab's rules are a raised square's and its top is the floor's art.
   CA.ledges = function (m, s) {
     var dropTo = function (x, y) { var n = m.at(x, y); return s.gz - (n && n.open ? n.gz : 0); };
-    var dL = dropTo(s.x, s.y + 1), dR = dropTo(s.x + 1, s.y), ok = function (d) { return d === 20 || d === 40; }, out = [];
+    var dL = dropTo(s.x, s.y + 1), dR = dropTo(s.x + 1, s.y), ok = function (d) { return d === 20 || d === 40 || CA.tallOk(m.def, d); }, out = [];
     var inner = function (ox, oy) { var o2 = m.at(ox, oy); return !!(o2 && o2.open && o2.gz === s.gz); }; // (the lower square's other back side raised as high: its face drops as far)
     if (ok(dL) && dL === dR) return [['ledge_' + dL + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH + dL]];
     if (ok(dL)) out.push([inner(s.x - 1, s.y + 1) ? 'ledge_' + dL + '_' + (pick(s.x, s.y + 1, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + dL + '_x_plain_' + pick(s.x, s.y, 'lx', 3), -HW, dL]);
@@ -147,7 +152,7 @@
         if (!ready()) { CA.fetch(m); return; }
         var S = sheet(WS);
         CA.ledges(m, s).forEach(function (p) {
-          var q = box(WS, named(p[0], s)); if (q) cx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(o.ox + p[1] - q[4]), Math.round(o.oy + p[2] - q[5]), q[2], q[3]);
+          var nm = named(p[0], s), K = skey(day, nm, WS), q = box(K, nm), S2 = sheet(K); if (q && S2) cx.drawImage(S2.im, q[0], q[1], q[2], q[3], Math.round(o.ox + p[1] - q[4]), Math.round(o.oy + p[2] - q[5]), q[2], q[3]);
         });
       };
     }
@@ -164,7 +169,7 @@
         if (!ready()) { CA.fetch(m); return; }
         var S = sheet(WS);
         CA.pieces(m, s, o).forEach(function (p) {
-          var nm = named(p[0], s), q = box(WS, nm); if (!q) return;
+          var nm = named(p[0], s), q = box(skey(day, nm, WS), nm); if (!q) return; if (!o.far) S = sheet(skey(day, nm, WS)) || S;
           var x0 = Math.round(o.ox + p[1] - q[4]), y0 = Math.round(o.oy + p[2] - q[5] - p[3]);
           if (!o.far) { cx.drawImage(S.im, q[0], q[1], q[2], q[3], x0, y0, q[2], q[3]); return; }
           var span = Math.max(CA.RISE, o.top - p[3]), n = Math.ceil(span / CA.RISE - 0.01);

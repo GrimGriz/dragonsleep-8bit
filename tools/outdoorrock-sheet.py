@@ -194,8 +194,35 @@ def paste3(src):
         for f in fails: print('  FAIL', f)
 
 
+# ART-WANTED 115 (back 2026-12-08, the art desk's OUTDOOR-FACES-115-CUTTER-HANDOFF, sorted to deep16/_src/outdoor-faces-115/delivery-1208/): the raised ground's faces at 60 and 80 px,
+# the heights the ravine's 20 and 40 do not reach (the mountain fields' high terraces, the Point's south edge):
+#     python -I tools/outdoorrock-sheet.py paste115 [path]      (writes deep16/art/faces115_p1 .png/.json)
+#   faces115_p1   one page, 40 cells 72 x 132, anchor (36,94) the top vertex of the lower square's floor, UNDER THE LEDGES' NAMES (name2): bank_ledge_<60|80>_<x|y>_plain_1..3,
+#                 _outer_corner, _inner_corner (the earth bank) and step_ledge_<60|80>_... (the rock step). Laid by js/caveart.js (CA.ledges, CA.pieces).
+def paste115(src):
+    cmap = json.load(open(os.path.join(src, 'OUTDOOR-FACES-115-CELL-MAP.json'), encoding='utf-8'))
+    pg = np.array(Image.open(os.path.join(src, cmap['atlas'])).convert('RGBA'))
+    items, cells, fails, off, moved, seen = [], {}, [], 0, 0, set()
+    for c in cmap['cells']:
+        x, y, w, h = c['rect']; img = pg[y:y + h, x:x + w].copy(); bad = []
+        g, o, mv = check(img, (72, 132), bad); off += o; moved += mv
+        if list(c['ground_anchor']) != [36, 94]: bad.append('anchor %s' % c['ground_anchor'])
+        nm = name2(c['id'])
+        if nm in seen: bad.append('name twice')
+        seen.add(nm)
+        if bad: fails.append('%s: %s' % (c['id'], '; '.join(bad)))
+        items.append((nm, dict(g=g, ax=36, ay=94, foot=[1, 1])))
+        cells[nm] = {k: c[k] for k in ('axis', 'profile', 'rise') if k in c}; cells[nm]['id'] = c['id']
+    if len(items) != 40: fails.append('%d cells, not 40' % len(items))
+    sheet = write('faces115_p1', items, cells, 'The raised ground\'s faces at 60 and 80 px (tools/outdoorrock-sheet.py paste115, the art desk\'s OUTDOOR-FACES-115-CUTTER-HANDOFF, art-wanted 115, '
+                  '2026-12-08): 72 x 132, anchor (36,94), under the ledges\' names -- bank_ledge_<60|80>_<x|y>_plain_1..3, _outer_corner, _inner_corner (an earth bank) and step_ledge_... (a rock step).',
+                  'OUTDOOR-FACES-115-CUTTER-HANDOFF: deep16/_src/outdoor-faces-115/delivery-1208')
+    print('faces115_p1: %d cells, %d VERIFIED, %d px off the palette, %d moved by the snap; %d x %d' % (len(items), len(items) - len(fails), off, moved, sheet.shape[1], sheet.shape[0]))
+    for f in fails: print('  FAIL', f)
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'paste2': paste2(a[1] if len(a) > 1 else os.path.join(pix.SRC, 'outdoor-rock-114', 'paste2-1205', 'handoff'))
+    elif a and a[0] == 'paste115': paste115(a[1] if len(a) > 1 else os.path.join(pix.SRC, 'outdoor-faces-115', 'delivery-1208'))
     elif a and a[0] == 'paste3': paste3(a[1] if len(a) > 1 else os.path.join(pix.SRC, 'outdoor-rock-114', 'paste3-1205', 'handoff'))
     else: main()
