@@ -97,9 +97,31 @@ def windows(look):
     return out
 
 
-def figure(a, trim=False, box=None, tol=None):
+NAVY_1208 = {   # THE NAVY KEY, 12-08 -- each look here cut at a navy tolerance of 10 and its drawn ground shadow flooded away (`shadow`, tools/doran-sheet.py's rule),
+    # over its own `bgtol` and the house's 30. Griz on 12-07: Halldor "transparent pieces, like Pyro's heels", Hedda "missing pieces ala torvald", the sect's blade
+    # "sprites lost to transparency, too close to navy?", Ragna "see through pieces": their dark cloth is drawn within 30 of the page's navy, and the flood from the
+    # window's edges ate it (the sect's blade lost a quarter of himself at game size). dev/navy-key-1208-check.py found the same, at game size, in every look below;
+    # the pages' navy is flat (borders within 5), so 10 keeps no grain. Pyro's greaves, 12-05 (b25c469e), were the first. The cutter seat recut-1208
+    l: 10 for l in ('vivian_p2', 'vivian_p3', 'asdis_p1', 'dragger_p2', 'folkdwarf_lampkeeper_p1', 'folkdwarf_cook_p1', 'folkdwarf_survivor_p1', 'gatewatch_p2',
+                    'katarina_p1', 'katarina_p2', 'ulf_p1', 'thyra_p1', 'geir_p1', 'dagny_p1', 'ragna_p1', 'ketil_p1', 'halldor_p1', 'hedda_p1', 'torvald_p1',
+                    'sectblade_p1', 'brann_p1', 'gudrun_p1', 'nellvey_p2', 'pyro_p1', 'roadpatrol_p2', 'halldor_p2', 'brann_p2', 'hedda_p2', 'sectblade_p2',
+                    'trooperpike_p2', 'torvald_p2', 'trooper_p2', 'trooper_p1', 'drillsergeant_p1', 'trooperxbow_p2', 'ingrith_p1')}   # (ingrith_p1: her pages' navy is less flat
+    # (borders within 10), so the check names her NOT JUDGED; at 10 she was seen whole with no grain at her edges, before and after rendered, and kept)
+
+
+def shadowed(a):
+    """a drawn ground shadow: the navy darkened -- under 38, blue over red by 6 to 28 (tools/doran-sheet.py figure()'s `shadow`, Gennet's walk); the outline's black has no blue"""
+    br = a[..., 2] - a[..., 0]
+    return (a.max(-1) < 38) & (br >= 6) & (br <= 28) & (a[..., 1] <= a[..., 2])
+
+
+def figure(a, trim=False, box=None, tol=None, shadow=False):
     bg = np.median(np.concatenate([a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3), a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3)]), axis=0)
     near = np.linalg.norm(a - bg, axis=2) < (tol or BG_TOL)   # (`tol`, a look's `bgtol`: Tobin's trousers, 11-21, drawn within 30 of the navy -- at 20 his legs stay)
+    if shadow:                                        # (`shadow`: the drawn ground shadow flooded with the navy from the edges, never a hole inside -- NAVY_1208)
+        fl0, _ = ndimage.label(near | shadowed(a))
+        e0 = set(np.unique(np.concatenate([fl0[0], fl0[-1], fl0[:, 0], fl0[:, -1]]))) - {0}
+        near = near | (np.isin(fl0, list(e0)) & shadowed(a))
     lab, n = ndimage.label(near)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     sizes = ndimage.sum(near, lab, range(1, n + 1))
@@ -171,7 +193,7 @@ def cut(look):
             pages[(batch, fn)] = np.asarray(Image.open(os.path.join(src, batch, fn)).convert('RGB')).astype(np.float32)
         a = pages[(batch, fn)][y0:y1, x0:x1]
         nb = (w[6][0] - x0, w[6][1] - y0, w[6][2] - x0, w[6][3] - y0) if len(w) > 6 and w[6] else None   # (a window's 7th: the drawing's own box on the page, katarina_p2)
-        m = figure(a, L.get('trim', False), nb, L.get('bgtol')); ys, xs = np.where(m)
+        m = figure(a, L.get('trim', False), nb, NAVY_1208.get(look, L.get('bgtol')), **({'shadow': True} if look in NAVY_1208 else {})); ys, xs = np.where(m)   # (NAVY_1208, above; `shadow` passed only there -- tools/crewman-sheet.py and fresh1201.py wrap figure() with four arguments)
         sl = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
         if len(w) > 7 and w[7] is not None:   # (a window's 8th: the ground line's y on the page -- brann_p2's jumping chop, 11-20: a frame off the floor stands above it, not on its lowest pixel)
             gnd[(FACE[view], row, i)] = w[7] - y0 - sl[0].start

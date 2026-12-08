@@ -47,6 +47,9 @@ FH, AY = 64, 61
 FACE = {'S': 0, 'SE': 7, 'E': 6, 'NE': 5, 'N': 4}
 MIRROR = {1: 7, 2: 6, 3: 5}
 BG_TOL, HOLE = 30, 400
+NAVY_1208 = {l: 10 for l in ('gennet_p1', 'gennet_p2', 'knellback_p1', 'owlbear_p1', 'pyro_p2', 'werewolf_p1')}   # (THE NAVY KEY, 12-08: these looks cut at a navy
+                               # tolerance of 10 with the drawn ground shadow flooded (`shadow`), over every source's `tol` and `tols` -- tools/vivian-sheet.py NAVY_1208 has
+                               # his words; dev/navy-key-1208-check.py found their dark cloth keyed out with the navy at game size, as Pyro's greaves were on 12-05)
 NEAR, BIG = 4, 0.03            # (a piece kept: within NEAR px of the main body -- a hand's dagger, a lantern's bail -- or BIG of its size -- the axe let go)
 
 
@@ -205,7 +208,10 @@ def cut(L, look):
             pg, lt = pages[(src, fn)]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(pg.shape[1], x1), min(pg.shape[0], y1)
             a = pg[y0:y1, x0:x1]; hv = (S.get('heel') or {}).get(view); hk = {'heel': hv} if hv else {}
             tl = (S.get('tols') or {}).get((act, i, view), S.get('tol'))   # (`tols`: a window's own navy tolerance, (act, i, view) -> tol, over the source's `tol` -- 12-05, Pyro's dark greaves, below)
-            m = figure(a, S.get('shadow', False), lt[y0:y1, x0:x1], S.get('below', False), tl, **hk); ys, xs = np.where(m)   # (`heel`: a view -> (top, minpx, near), see figure(); passed only where a source names one -- generalgrim-sheet.py wraps figure() with five arguments; and not called `foot`, a name Willem's and Gennet's sources and figure()'s own `below` branch already use)
+            sd = S.get('shadow', False)
+            if look in NAVY_1208:                                # (NAVY_1208: 10 and the drawn shadow flooded, over every `tol` and `tols`)
+                tl, sd = NAVY_1208[look], True
+            m = figure(a, sd, lt[y0:y1, x0:x1], S.get('below', False), tl, **hk); ys, xs = np.where(m)   # (`heel`: a view -> (top, minpx, near), see figure(); passed only where a source names one -- generalgrim-sheet.py wraps figure() with five arguments; and not called `foot`, a name Willem's and Gennet's sources and figure()'s own `below` branch already use)
             sl = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
             crops[(src, act, i, view)] = (a[sl], m[sl], (floor - (y0 + sl[0].stop)) if floor is not None else 0)   # (how far its lowest row stands above its band's floor)
             if (src, act, i) in L.get('BODY', ()):                 # (`BODY`, 12-05: a frame that lies on its body, not on what it let go -- Pyro's fall and prone, his maces lying in front of him

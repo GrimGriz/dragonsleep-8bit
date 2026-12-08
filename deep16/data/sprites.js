@@ -472,7 +472,7 @@
 "source": "drawn by the art desk (ART-10 SE and NE, 10-10; ART-53 S, E and N, 10-19), cut by tools/ankheg-sheet.py through tools/artdesk.py (10-22)"
 },
 "asdis_p1": {
-"image": "art/asdis_p1.png?v=c46d9344dd",
+"image": "art/asdis_p1.png?v=24251e07e1",
 "fw": 28,
 "fh": 64,
 "ax": 14,
@@ -2302,7 +2302,7 @@
 }
 },
 "brann_p1": {
-"image": "art/brann_p1.png?v=ea2bba83f2",
+"image": "art/brann_p1.png?v=ec158f6ad3",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -2336,18 +2336,18 @@
 "source": "drawn by the art desk (ART-145-BRANN-SILVERSANDS-TOWN-CUTTER-HANDOFF, 11-19: art-wanted section 88, his town figure in five views), cut by tools/road-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by no one yet: the muster yard and the halls are not on the grid; he fights in brann_p2"
 },
 "brann_p2": {
-"image": "art/brann_p2.png?v=592699ed91",
-"fw": 52,
+"image": "art/brann_p2.png?v=ca595c1a09",
+"fw": 54,
 "fh": 80,
-"ax": 26,
+"ax": 27,
 "ay": 74,
 "top": 42,
 "anims": {
 "idle": {
 "y": 0,
-"fw": 52,
+"fw": 54,
 "fh": 80,
-"ax": 26,
+"ax": 27,
 "ay": 74,
 "frames": 4,
 "fps": 4
@@ -2363,9 +2363,9 @@
 },
 "attack": {
 "y": 1280,
-"fw": 72,
+"fw": 70,
 "fh": 80,
-"ax": 36,
+"ax": 35,
 "ay": 74,
 "frames": 8,
 "fps": 12,
@@ -5372,7 +5372,7 @@
 "door": "npc:dace (the cloak worn as the magic item)"
 },
 "dagny_p1": {
-"image": "art/dagny_p1.png?v=a6e4d09a30",
+"image": "art/dagny_p1.png?v=9a884240c9",
 "fw": 28,
 "fh": 64,
 "ax": 14,
@@ -6701,7 +6701,7 @@
 "source": "drawn by the art desk (HALFWAY-INN-DORAN-COMBAT, 11-05: art-wanted section 35), cut by tools/doran-sheet.py; SW W NW mirrored -- the idle from the art desk's five-view axe idle page (11-06), the walk from its axe walk page (11-10); every fight he is in (deep16/data/foes.js doran)"
 },
 "dragger_p2": {
-"image": "art/dragger_p2.png?v=275f24ecc5",
+"image": "art/dragger_p2.png?v=18e76903a6",
 "fw": 102,
 "fh": 96,
 "ax": 51,
@@ -7060,7 +7060,7 @@
 "source": "drawn by the art desk (DRILLSERGEANT-P0, 11-28: the Drill-sergeant, bronze-rimmed helmet, splint armour, red chevrons, longsword and shortsword -- idle, walk, slash, hurt-to-prone, and in SE the double slash and the shortsword poke), cut by tools/drillsergeant-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "drillsergeant_p1": {
-"image": "art/drillsergeant_p1.png?v=0f3dea877d",
+"image": "art/drillsergeant_p1.png?v=6d9f7ec2a7",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -9447,7 +9447,7 @@
 "source": "drawn by the art desk (ART-09 FINAL SE and NE, 10-10; ART-52 REVIEW S, E and N, 10-18; ART-52 RUN REVIEW S and N walks, 10-27), cut by tools/townsfolk-sheet.py through tools/artdesk.py (10-27)"
 },
 "folkdwarf_cook_p1": {
-"image": "art/folkdwarf_cook_p1.png?v=38a183b20b",
+"image": "art/folkdwarf_cook_p1.png?v=ebd8261e46",
 "fw": 36,
 "fh": 64,
 "ax": 18,
@@ -9481,7 +9481,7 @@
 "source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the station cook -- one wooden spoon), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
 },
 "folkdwarf_lampkeeper_p1": {
-"image": "art/folkdwarf_lampkeeper_p1.png?v=af71593424",
+"image": "art/folkdwarf_lampkeeper_p1.png?v=d2a170ca0a",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -9548,7 +9548,7 @@
 "source": "drawn by the art desk (ART-141-DWARF-TOWN, 11-12: art-wanted section 54, the generic dwarf's town figure in five views), cut by tools/folkdwarf-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "folkdwarf_survivor_p1": {
-"image": "art/folkdwarf_survivor_p1.png?v=088414e5d0",
+"image": "art/folkdwarf_survivor_p1.png?v=59ebced68e",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -11259,7 +11259,7 @@
 "source": "drawn by the art desk (ART-18 FINAL, all five views, 10-21; its ART-117 repairs for E fly, E reveal, E walk, NE attack, NE fly, NE walk, 10-28), cut by tools/gargoyle-sheet.py through tools/artdesk.py (10-22)"
 },
 "gatewatch_p2": {
-"image": "art/gatewatch_p2.png?v=71350a5a82",
+"image": "art/gatewatch_p2.png?v=dc66733f31",
 "fw": 54,
 "fh": 80,
 "ax": 27,
@@ -11331,7 +11331,7 @@
 "source": "drawn by the art desk (ART-141-GATE-WATCH-COMBAT, 11-12: the generic dwarf's gate watch in five views), cut by tools/gatewatch-fight-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "geir_p1": {
-"image": "art/geir_p1.png?v=5dc1eedbd5",
+"image": "art/geir_p1.png?v=d18dabc7a6",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -11349,9 +11349,9 @@
 },
 "walk": {
 "y": 512,
-"fw": 38,
+"fw": 36,
 "fh": 64,
-"ax": 19,
+"ax": 18,
 "ay": 61,
 "frames": 8,
 "fps": 8
@@ -11487,7 +11487,7 @@
 "source": "drawn by the art desk (GENERAL-GRIM-WORLD-B1-SE, -B2, -B3, -ACTIONS-SE and -ACTIONS-OTHER-FACINGS, 11-10), cut by tools/generalgrim-sheet.py; SW W NW mirrored -- General Grimlock Grim, of the road's redraft (no foe wears it yet)"
 },
 "gennet_p1": {
-"image": "art/gennet_p1.png?v=4e0a012377",
+"image": "art/gennet_p1.png?v=aa459a4465",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -11521,7 +11521,7 @@
 "source": "drawn by the art desk (HALFWAY-INN-GENNET-TOWN, 11-05: art-wanted section 35), cut by tools/gennet-sheet.py over tools/doran-sheet.py; SW W NW mirrored; the inn's floor (js/counter.js C.FIG gennet, gennetGrief, gennetYard, dueLady)"
 },
 "gennet_p2": {
-"image": "art/gennet_p2.png?v=c86573dfb7",
+"image": "art/gennet_p2.png?v=0994552ca8",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -11548,9 +11548,9 @@
 },
 "cast": {
 "y": 1024,
-"fw": 48,
+"fw": 50,
 "fh": 64,
-"ax": 24,
+"ax": 25,
 "ay": 61,
 "frames": 6,
 "fps": 10,
@@ -11558,9 +11558,9 @@
 },
 "attack": {
 "y": 1536,
-"fw": 62,
+"fw": 60,
 "fh": 64,
-"ax": 31,
+"ax": 30,
 "ay": 61,
 "frames": 4,
 "fps": 10,
@@ -11577,27 +11577,27 @@
 },
 "hurt": {
 "y": 2560,
-"fw": 72,
+"fw": 70,
 "fh": 64,
-"ax": 36,
+"ax": 35,
 "ay": 61,
 "frames": 5,
 "fps": 8
 },
 "prone": {
 "y": 3072,
-"fw": 72,
+"fw": 70,
 "fh": 64,
-"ax": 36,
+"ax": 35,
 "ay": 61,
 "frames": 4,
 "fps": 8
 },
 "sit": {
 "y": 3584,
-"fw": 54,
+"fw": 52,
 "fh": 64,
-"ax": 27,
+"ax": 26,
 "ay": 61,
 "frames": 1,
 "fps": 2
@@ -13730,7 +13730,7 @@
 "source": "drawn by the art desk (ART-WANTED-77 GUARD COMBAT ILLUSTRATED, 11-18: five views, Ready Idle 4, Walk 8, Spear 6, Flinch 4, Fall 6, Prone 1, image-generated, its native cut 1x on its 96 x 96 cell), cut by tools/folk-costume-sheet.py (11-15)"
 },
 "gudrun_p1": {
-"image": "art/gudrun_p1.png?v=0b63c7edf6",
+"image": "art/gudrun_p1.png?v=158389f969",
 "fw": 28,
 "fh": 64,
 "ax": 14,
@@ -13864,7 +13864,7 @@
 }
 },
 "halldor_p1": {
-"image": "art/halldor_p1.png?v=67d8caeab0",
+"image": "art/halldor_p1.png?v=1872836c68",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -13897,7 +13897,7 @@
 "source": "drawn by the art desk (ART-144-HALLDOR-TOWN-CUTTER-HANDOFF with its SOUTH-IDLE-REDRAW, 11-19: art-wanted section 91, his town figure in five views), cut by tools/road-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by no one yet: the muster yard and the halls are not on the grid"
 },
 "halldor_p2": {
-"image": "art/halldor_p2.png?v=438e6dc6df",
+"image": "art/halldor_p2.png?v=54e2a5bc5f",
 "fw": 40,
 "fh": 80,
 "ax": 20,
@@ -13915,9 +13915,9 @@
 },
 "walk": {
 "y": 640,
-"fw": 50,
+"fw": 48,
 "fh": 80,
-"ax": 25,
+"ax": 24,
 "ay": 74,
 "frames": 8,
 "fps": 9
@@ -14332,7 +14332,7 @@
 }
 },
 "hedda_p1": {
-"image": "art/hedda_p1.png?v=f037037235",
+"image": "art/hedda_p1.png?v=ccad42b9a8",
 "fw": 30,
 "fh": 64,
 "ax": 15,
@@ -14350,9 +14350,9 @@
 },
 "walk": {
 "y": 512,
-"fw": 36,
+"fw": 34,
 "fh": 64,
-"ax": 18,
+"ax": 17,
 "ay": 61,
 "frames": 8,
 "fps": 8
@@ -14367,7 +14367,7 @@
 "source": "drawn by the art desk (ART-146-HEDDA-GREYSEAM-TOWN-CUTTER-HANDOFF, 11-19: art-wanted section 91, his town figure in five views), cut by tools/road-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by no one yet: the muster yard and the halls are not on the grid"
 },
 "hedda_p2": {
-"image": "art/hedda_p2.png?v=ba3282155b",
+"image": "art/hedda_p2.png?v=7dd1d2e725",
 "fw": 42,
 "fh": 80,
 "ax": 21,
@@ -14414,27 +14414,27 @@
 },
 "flinch": {
 "y": 2560,
-"fw": 44,
+"fw": 46,
 "fh": 80,
-"ax": 22,
+"ax": 23,
 "ay": 74,
 "frames": 4,
 "fps": 12
 },
 "hurt": {
 "y": 3200,
-"fw": 68,
+"fw": 66,
 "fh": 80,
-"ax": 34,
+"ax": 33,
 "ay": 74,
 "frames": 6,
 "fps": 8
 },
 "prone": {
 "y": 3840,
-"fw": 68,
+"fw": 66,
 "fh": 80,
-"ax": 34,
+"ax": 33,
 "ay": 74,
 "frames": 1,
 "fps": 1
@@ -21317,7 +21317,7 @@
 }
 },
 "ingrith_p1": {
-"image": "art/ingrith_p1.png?v=eb7cf8ec1e",
+"image": "art/ingrith_p1.png?v=f29cb3f11d",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -22379,7 +22379,7 @@
 "door": "shop:kasten"
 },
 "katarina_p1": {
-"image": "art/katarina_p1.png?v=e24150a047",
+"image": "art/katarina_p1.png?v=43d43ebacc",
 "fw": 30,
 "fh": 64,
 "ax": 15,
@@ -22406,9 +22406,9 @@
 },
 "sit": {
 "y": 1024,
-"fw": 44,
+"fw": 46,
 "fh": 64,
-"ax": 22,
+"ax": 23,
 "ay": 61,
 "frames": 4,
 "fps": 2
@@ -22422,7 +22422,7 @@
 "source": "drawn by the art desk (HALFWAY-INN-KATARINA-TOWN, 11-05: art-wanted section 35, her town figure in five views), cut by tools/katarina-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "katarina_p2": {
-"image": "art/katarina_p2.png?v=5790846ccd",
+"image": "art/katarina_p2.png?v=f84fc028a9",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -22479,9 +22479,9 @@
 },
 "flinch": {
 "y": 1536,
-"fw": 36,
+"fw": 38,
 "fh": 64,
-"ax": 18,
+"ax": 19,
 "ay": 61,
 "frames": 4,
 "fps": 12
@@ -22878,7 +22878,7 @@
 "door": "shop:kessler"
 },
 "ketil_p1": {
-"image": "art/ketil_p1.png?v=2bdf412964",
+"image": "art/ketil_p1.png?v=ba0be1f5a0",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -23004,7 +23004,7 @@
 }
 },
 "knellback_p1": {
-"image": "art/knellback_p1.png?v=6758dfdd3a",
+"image": "art/knellback_p1.png?v=cc951b163c",
 "fw": 56,
 "fh": 64,
 "ax": 28,
@@ -23022,9 +23022,9 @@
 },
 "walk": {
 "y": 512,
-"fw": 54,
+"fw": 56,
 "fh": 64,
-"ax": 27,
+"ax": 28,
 "ay": 61,
 "frames": 8,
 "fps": 8
@@ -23041,9 +23041,9 @@
 },
 "ring": {
 "y": 1536,
-"fw": 58,
+"fw": 60,
 "fh": 64,
-"ax": 29,
+"ax": 30,
 "ay": 61,
 "frames": 8,
 "fps": 8,
@@ -23051,9 +23051,9 @@
 },
 "flinch": {
 "y": 2048,
-"fw": 54,
+"fw": 56,
 "fh": 64,
-"ax": 27,
+"ax": 28,
 "ay": 61,
 "frames": 4,
 "fps": 12
@@ -23069,18 +23069,18 @@
 },
 "prone": {
 "y": 3072,
-"fw": 58,
+"fw": 60,
 "fh": 64,
-"ax": 29,
+"ax": 30,
 "ay": 61,
 "frames": 3,
 "fps": 8
 },
 "getup": {
 "y": 3584,
-"fw": 58,
+"fw": 56,
 "fh": 64,
-"ax": 29,
+"ax": 28,
 "ay": 61,
 "frames": 2,
 "fps": 6
@@ -25512,7 +25512,7 @@
 "door": "warp:percy"
 },
 "nellvey_p2": {
-"image": "art/nellvey_p2.png?v=8e7fc90632",
+"image": "art/nellvey_p2.png?v=915b3d2618",
 "fw": 38,
 "fh": 64,
 "ax": 19,
@@ -28957,7 +28957,7 @@
 "source": "generated by Griz (2026-09-29, two sheets), cut and snapped by tools/owl-sheet.py"
 },
 "owlbear_p1": {
-"image": "art/owlbear_p1.png?v=3baffde4f6",
+"image": "art/owlbear_p1.png?v=fdbb7bd224",
 "fw": 80,
 "fh": 100,
 "ax": 40,
@@ -29013,27 +29013,27 @@
 },
 "hurt": {
 "y": 4000,
-"fw": 98,
+"fw": 100,
 "fh": 100,
-"ax": 49,
+"ax": 50,
 "ay": 90,
 "frames": 6,
 "fps": 8
 },
 "prone": {
 "y": 4800,
-"fw": 98,
+"fw": 100,
 "fh": 100,
-"ax": 49,
+"ax": 50,
 "ay": 90,
 "frames": 3,
 "fps": 8
 },
 "getup": {
 "y": 5600,
-"fw": 90,
+"fw": 92,
 "fh": 100,
-"ax": 45,
+"ax": 46,
 "ay": 90,
 "frames": 3,
 "fps": 8
@@ -42047,7 +42047,7 @@ true
 }
 },
 "pyro_p1": {
-"image": "art/pyro_p1.png?v=02368f2be6",
+"image": "art/pyro_p1.png?v=e12bff563b",
 "fw": 38,
 "fh": 64,
 "ax": 19,
@@ -42065,9 +42065,9 @@ true
 },
 "walk": {
 "y": 512,
-"fw": 42,
+"fw": 56,
 "fh": 64,
-"ax": 21,
+"ax": 28,
 "ay": 61,
 "frames": 8,
 "fps": 9
@@ -42081,7 +42081,7 @@ true
 "source": "drawn by the art desk (ART-141-PYRO-TOWN, 11-12: art-wanted section 54, his town figure in five views), cut by tools/pyro-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "pyro_p2": {
-"image": "art/pyro_p2.png?v=2c672b753c",
+"image": "art/pyro_p2.png?v=534d25bffc",
 "fw": 48,
 "fh": 100,
 "ax": 24,
@@ -42108,9 +42108,9 @@ true
 },
 "attack": {
 "y": 1600,
-"fw": 74,
+"fw": 72,
 "fh": 100,
-"ax": 37,
+"ax": 36,
 "ay": 92,
 "frames": 6,
 "fps": 10,
@@ -42137,27 +42137,27 @@ true
 },
 "hurt": {
 "y": 4000,
-"fw": 84,
+"fw": 82,
 "fh": 104,
-"ax": 42,
+"ax": 41,
 "ay": 92,
 "frames": 6,
 "fps": 8
 },
 "prone": {
 "y": 4832,
-"fw": 84,
+"fw": 82,
 "fh": 104,
-"ax": 42,
+"ax": 41,
 "ay": 92,
 "frames": 3,
 "fps": 8
 },
 "getup": {
 "y": 5664,
-"fw": 84,
+"fw": 82,
 "fh": 104,
-"ax": 42,
+"ax": 41,
 "ay": 92,
 "frames": 3,
 "fps": 8
@@ -42173,7 +42173,7 @@ true
 "source": "drawn by the art desk (ART-141-PYRO-COMBAT-COMPLETE and ART-141-PYRO-TWIN-STRIKE-COMPLETE, 11-12, the twin strike over the dwarf mannequin; the walk from ART-141-PYRO-TOWN), cut by tools/pyro-fight-sheet.py; SW W NW mirrored -- worn in his fights (js/classes.js NPC.NAMED pyro look)"
 },
 "ragna_p1": {
-"image": "art/ragna_p1.png?v=a08b38c34f",
+"image": "art/ragna_p1.png?v=c9555aac4a",
 "fw": 28,
 "fh": 64,
 "ax": 14,
@@ -43953,7 +43953,7 @@ true
 "source": "generated by the art desk (2026-12-02, OPEN-ROAD-110-CUTTER-HANDOFF: deep16/_src/open-road-110), cut by tools/openroad-sheet.py"
 },
 "roadpatrol_p2": {
-"image": "art/roadpatrol_p2.png?v=c495b24cde",
+"image": "art/roadpatrol_p2.png?v=3584ff2923",
 "fw": 48,
 "fh": 80,
 "ax": 24,
@@ -45882,7 +45882,7 @@ true
 "source": "generated by the art desk (2026-12-05, OUTDOOR-ROCK-114-CUTTER-HANDOFF: deep16/_src/outdoor-rock-114/paste1-1205/handoff), cut by tools/outdoorrock-sheet.py"
 },
 "sectblade_p1": {
-"image": "art/sectblade_p1.png?v=401ce5b077",
+"image": "art/sectblade_p1.png?v=9b99dee1bb",
 "fw": 30,
 "fh": 64,
 "ax": 15,
@@ -45900,9 +45900,9 @@ true
 },
 "walk": {
 "y": 512,
-"fw": 36,
+"fw": 34,
 "fh": 64,
-"ax": 18,
+"ax": 17,
 "ay": 61,
 "frames": 8,
 "fps": 8
@@ -45916,7 +45916,7 @@ true
 "source": "drawn by the art desk (ART-148-SECT-BLADE-TOWN-CUTTER-HANDOFF, 11-19: art-wanted section 91, his town figure in five views), cut by tools/road-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by no one yet: the made road is not on the grid; their fights keep assassin_p1"
 },
 "sectblade_p2": {
-"image": "art/sectblade_p2.png?v=89ac9ec8d4",
+"image": "art/sectblade_p2.png?v=4d44db8af0",
 "fw": 48,
 "fh": 80,
 "ax": 24,
@@ -52795,7 +52795,7 @@ true
 "door": "keeper:tam"
 },
 "thyra_p1": {
-"image": "art/thyra_p1.png?v=58c3849cb3",
+"image": "art/thyra_p1.png?v=282e247992",
 "fw": 30,
 "fh": 64,
 "ax": 15,
@@ -53124,7 +53124,7 @@ true
 }
 },
 "torvald_p1": {
-"image": "art/torvald_p1.png?v=5cc3f3082f",
+"image": "art/torvald_p1.png?v=cafe5c57f8",
 "fw": 34,
 "fh": 64,
 "ax": 17,
@@ -53158,7 +53158,7 @@ true
 "source": "drawn by the art desk (ART-147-ART-155-TORVALD-DAGNY-TOWN-CUTTER-HANDOFF (his ART-147 pages), 11-19: art-wanted section 91, his town figure in five views), cut by tools/road-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by no one yet: the made road is not on the grid; his fights wear torvald_p2 (ART-147-COMBAT, 11-21)"
 },
 "torvald_p2": {
-"image": "art/torvald_p2.png?v=a370badc61",
+"image": "art/torvald_p2.png?v=0c8c60039b",
 "fw": 48,
 "fh": 80,
 "ax": 24,
@@ -53185,9 +53185,9 @@ true
 },
 "attack": {
 "y": 1280,
-"fw": 64,
+"fw": 62,
 "fh": 80,
-"ax": 32,
+"ax": 31,
 "ay": 74,
 "frames": 8,
 "fps": 12,
@@ -53214,18 +53214,18 @@ true
 },
 "hurt": {
 "y": 3200,
-"fw": 68,
+"fw": 66,
 "fh": 80,
-"ax": 34,
+"ax": 33,
 "ay": 74,
 "frames": 6,
 "fps": 8
 },
 "prone": {
 "y": 3840,
-"fw": 68,
+"fw": 66,
 "fh": 80,
-"ax": 34,
+"ax": 33,
 "ay": 74,
 "frames": 1,
 "fps": 1
@@ -53416,7 +53416,7 @@ true
 }
 },
 "trooper_p1": {
-"image": "art/trooper_p1.png?v=43d3e32f7f",
+"image": "art/trooper_p1.png?v=1b03b3dd2d",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -53449,7 +53449,7 @@ true
 "source": "drawn by the art desk (ART-142-GARRISON-PORTRAITS-AND-TOWN, 11-12: art-wanted section 55 block 4, the garrison trooper's town figure in five views), cut by tools/trooper-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "trooper_p2": {
-"image": "art/trooper_p2.png?v=239efcbd94",
+"image": "art/trooper_p2.png?v=86d2684e07",
 "fw": 46,
 "fh": 80,
 "ax": 23,
@@ -53476,9 +53476,9 @@ true
 },
 "attack": {
 "y": 1280,
-"fw": 50,
+"fw": 52,
 "fh": 80,
-"ax": 25,
+"ax": 26,
 "ay": 74,
 "frames": 8,
 "fps": 12,
@@ -53486,9 +53486,9 @@ true
 },
 "throw": {
 "y": 1920,
-"fw": 48,
+"fw": 46,
 "fh": 80,
-"ax": 24,
+"ax": 23,
 "ay": 74,
 "frames": 6,
 "fps": 10,
@@ -53540,7 +53540,7 @@ true
 "source": "drawn by the art desk (ART-142-TROOPER-COMBAT, 11-12: art-wanted section 55 block 2, the garrison trooper with battleaxe and shield in five views, the Attack and Throw over the mannequin's guides), cut by tools/trooper-fight-sheet.py over tools/vivian-sheet.py; SW W NW mirrored -- rows added by tools/pike-wall-sheet.py (push), drawn by the art desk (ART-167, 11-25)"
 },
 "trooperpike_p2": {
-"image": "art/trooperpike_p2.png?v=6eda2f2610",
+"image": "art/trooperpike_p2.png?v=8f51673eab",
 "fw": 104,
 "fh": 80,
 "ax": 52,
@@ -53577,9 +53577,9 @@ true
 },
 "pikerank": {
 "y": 1920,
-"fw": 128,
+"fw": 126,
 "fh": 80,
-"ax": 64,
+"ax": 63,
 "ay": 74,
 "frames": 6,
 "fps": 10,
@@ -53596,9 +53596,9 @@ true
 },
 "hurt": {
 "y": 3200,
-"fw": 116,
+"fw": 118,
 "fh": 80,
-"ax": 58,
+"ax": 59,
 "ay": 74,
 "frames": 6,
 "fps": 8
@@ -53622,7 +53622,7 @@ true
 "source": "drawn by the art desk (PIKE-TROOPER-CUTTER-HANDOFF, 11-20: art-wanted section 93, the garrison's pike trooper in five views, the thrust and the rank over the mannequin's guides), cut by tools/silversands-fight-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "trooperxbow_p2": {
-"image": "art/trooperxbow_p2.png?v=99a778ed48",
+"image": "art/trooperxbow_p2.png?v=a900840895",
 "fw": 46,
 "fh": 80,
 "ax": 23,
@@ -53668,9 +53668,9 @@ true
 },
 "attack": {
 "y": 2560,
-"fw": 50,
+"fw": 52,
 "fh": 80,
-"ax": 25,
+"ax": 26,
 "ay": 74,
 "frames": 8,
 "fps": 12,
@@ -53713,7 +53713,7 @@ true
 "source": "drawn by the art desk (ART-142-CROSSBOW-COMBAT, 11-12: art-wanted section 55 block 3, the garrison crossbowman in five views, the Shoot over the mannequin's guide; flinch, fall and prone from ART-142-TROOPER-COMBAT), cut by tools/trooperxbow-fight-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "ulf_p1": {
-"image": "art/ulf_p1.png?v=59cd55bf5d",
+"image": "art/ulf_p1.png?v=ee00e1e49a",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -54052,7 +54052,7 @@ true
 }
 },
 "vivian_p2": {
-"image": "art/vivian_p2.png?v=9e97086baf",
+"image": "art/vivian_p2.png?v=5ffa356211",
 "fw": 32,
 "fh": 64,
 "ax": 16,
@@ -54089,9 +54089,9 @@ true
 },
 "hurt": {
 "y": 1536,
-"fw": 72,
+"fw": 74,
 "fh": 64,
-"ax": 36,
+"ax": 37,
 "ay": 61,
 "frames": 6,
 "fps": 10
@@ -54124,7 +54124,7 @@ true
 "source": "drawn by the art desk (VIVIAN-ORIGINAL-OUTFIT-COMBAT-BATCH-A, 11-05, all five views -- it consolidates the 11-04 SE checkpoint, kept in _src/vivian/COMBAT-A-1104 -- and ART-MC-VIVIAN-COMBAT batch B, 11-04: her art-wanted section 37 identity), cut by tools/vivian-sheet.py; SW W NW mirrored; worn in leather (js/save.js SV.LOOK.vivian.armor)"
 },
 "vivian_p3": {
-"image": "art/vivian_p3.png?v=a90aa7557c",
+"image": "art/vivian_p3.png?v=5ffbf1f458",
 "fw": 40,
 "fh": 64,
 "ax": 20,
@@ -54161,9 +54161,9 @@ true
 },
 "hurt": {
 "y": 1536,
-"fw": 72,
+"fw": 74,
 "fh": 64,
-"ax": 36,
+"ax": 37,
 "ay": 61,
 "frames": 6,
 "fps": 10
@@ -54179,9 +54179,9 @@ true
 },
 "shortbow": {
 "y": 2560,
-"fw": 62,
+"fw": 64,
 "fh": 64,
-"ax": 31,
+"ax": 32,
 "ay": 61,
 "frames": 6,
 "fps": 12,
@@ -55884,7 +55884,7 @@ true
 "source": "generated by the art desk (2026-12-02, DEEP16-WATER-CUTTER-HANDOFF: deep16/_src/water/handoff), cut by tools/water-sheet.py"
 },
 "werewolf_p1": {
-"image": "art/werewolf_p1.png?v=49f179b3d9",
+"image": "art/werewolf_p1.png?v=04d9608a05",
 "fw": 50,
 "fh": 76,
 "ax": 25,
@@ -55911,9 +55911,9 @@ true
 },
 "bite": {
 "y": 1216,
-"fw": 72,
+"fw": 70,
 "fh": 76,
-"ax": 36,
+"ax": 35,
 "ay": 70,
 "frames": 6,
 "fps": 10,
@@ -55976,9 +55976,9 @@ true
 },
 "towolf": {
 "y": 5472,
-"fw": 54,
+"fw": 56,
 "fh": 76,
-"ax": 27,
+"ax": 28,
 "ay": 70,
 "frames": 8,
 "fps": 8
