@@ -4,6 +4,19 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-08
 
+- 2026-12-08 · `98c32257` · the grid's rules · A creature bigger than Medium under the mouse wears its cube's outline, red when ATTACK would hit it; by the grid seat grid-1208 (bench grid1208, `f1370529`) · *"on valid attack all the floor tiles associated with the giant highlight"*
+- 2026-12-08 · `0d01de2f` · the grid's rules · On a climb, Shift+wheel down lowers the stop and up raises it · *"sort of, downwheel seems to make it go up"*
+- 2026-12-08 · `445ad975`, `29b8c9e0` · the grid's rules · The SRD's fliers begin their fights 5 ft up; one whose sheet has its own take-off (the pegasus) starts on the ground · *"probably, but they start on the ground"*
+- 2026-12-08 · `c7c07c34` · the grid's rules · THROW's near ring is red (a ramp step past the palette's end was no colour); the HELP and FREE NET greens the same · *"close ones looked white?"*
+- 2026-12-08 · `7bdee199` · the grid's rules · Fly cast again on one already flying by the caster's own Fly keeps it in the air · *"but cleric had fly overwritten, you getting these combat logs?"*
+- 2026-12-08 · `377c9182` · the grid's rules · Magic Missile's wheel line says foes, as its aim card does · *"says creature in the wheel, foe on the card"*
+- 2026-12-08 · `a9002ea9` · the bestiary · The Harbinger's mirror double, felled, breaks like glass · *"dunno, double died first and lay there"*
+- 2026-12-08 · `a67e95b3` · the grid's rules · An area lifted into the air draws its squares at the point's height · *"looks like it hits the ground - no air squares highlighted"*
+- 2026-12-08 · `c77aebe5` · the story build · The navy key: 42 figures re-cut whole, their dark cloth no longer keyed out with the page's navy (`dev/navy-key-1208-check.py`: 41 of 64 looks RED before, none after); by the cutter recut-1208 · *"transparent pieces, like Pyro's heels"*, *"missing pieces ala torvald"*, *"sprites lost to transparency, too close to navy?"*, *"see through pieces"*
+- 2026-12-08 · `4835a574` · the one gallery · The row gallery puts a looping or held row on at once: no idle flash between views · *"keeps flashing to a standing idle, walk did too"*, *"the lamia form is flashing in what i'm seeing..."*
+- 2026-12-08 · `4cf4c989` · the bestiary · The basilisk's E and W stand 2 px into the floor · *"looks like he's hovering inches above the floor though"*
+- 2026-12-08 · `c642fa11` · the bestiary · The drive spear woman's east hand a row smaller, the forearm shaded; her forearm, Hask's knife and Lymen's diagonal prone on the dream list (`2aebbda4`) · *"ladies hand is freakishly large on east facing"*
+- 2026-12-08 · `12e3fca9` · the maps · Art-wanted 115 cut and laid: the earth bank and rock step at 60 and 80 px (`faces115_p1`, 40 cells) on the raised ground under the sky (bench faces1208); by the cutter seat cutter-1208 · *"4 sonnet should do"*
 - 2026-12-08 · `ebc5868e` · the Halfway Inn and the lake · The guest floor on the house: one storey up by the painted house, the house clipped to it, its outer stubs at the edge (bench inn1208, `d5c85124`); by the inn seat inn-1208 · *"the wall stubs are way off"*, *"bottom floor is a tile wider all the way around"*, *"roof tiles look wrong compared to floor stub edge"*
 - 2026-12-08 · `ebc5868e` · the Halfway Inn and the lake · Gennet and the child walk to the stone together, the child in front · *"they almost do, but do a weird hopscotch around each other"*, *"kid out the door, gennet behind her"*
 - 2026-12-08 · `ebc5868e` · the Halfway Inn and the lake · The supper's dishes drawn on the table's left half; the horses behind their stalls' front rails; the stone drawn under the child on it · *"the dinner isn't rendering on top of the table (on the left side)"*, *"Horses overlapping barn sprites needs looked at as well"*, *"kid on stone is wrongfully transparent bottom left corner"*
