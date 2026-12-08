@@ -2826,6 +2826,19 @@
     var lzC = tool === 'move' && UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (lzC != null) LAYERZ = lzC; // (a flier's move at a layer: the cursor at the layer, red where it cannot go -- Griz, 10-08, "when out of autodash move square becomes red to explain why clicking fails to move you")
     if (s0 && s0.open) { var v = UI.valid(B, u, cx, cy); lineSq(ctx, cx, cy, v === 'no' ? ((tool === 'move' || tool === 'menu' || tool === 'attack') && fearSquares(B, u)[cx + ',' + cy] ? FEAR_COL : R('red', 4)) : v === 'cut' ? R('fire', 2) : v === 'far' || v === 'rope' || v === 'rung' || v === 'take' || v === 'takelight' ? R('gold', 2) : v === 'self' ? R('gold', 4) : R('bone', 2), 1, 1); }
     LAYERZ = null;
+    // A BIG ONE UNDER THE MOUSE, OUTLINED (12-08, the grid seat, his card eyes-cube-pick-1013: "on valid attack all the floor tiles associated with the giant highlight" -- the
+    // card asked whether the stone giant outlines when its head or sides are hovered, and only its nine floor squares lit): the cube it is picked by (UI.cubeHull), its edge drawn
+    // over the figures, red when the tool in hand would strike it, else the cursor's bone. A Medium one keeps its square
+    var hvB = B.hoverUnit;
+    if (hvB && tool !== 'move' && (hvB.size || 1) > 1 && !hvB.riding && !hvB.dead && G.present(hvB)) {
+      var hull = UI.cubeHull(B, hvB), hcol = G.hostile(u, hvB) && (tool === 'attack' || tool === 'menu') && B.canHit(u, hvB) ? R('red', 4) : R('bone', 2);
+      if (hull.length >= 3) DEFER.push({ depth: 1e6, gz: 0, draw: function (c) {
+        c.save(); c.strokeStyle = hcol; c.globalAlpha = 0.9; c.lineWidth = 1; c.beginPath(); c.moveTo(hull[0].x, hull[0].y);
+        for (var hi = 1; hi < hull.length; hi++) c.lineTo(hull[hi].x, hull[hi].y);
+        c.closePath(); c.stroke(); c.restore();
+      } });
+      B.hullShown = hvB.id; // (dev/bench16.js mode=grid1208: the outline drawn for this one)
+    } else B.hullShown = null;
   }
 
   // ------------------------------------------------------------------ the initiative strip, the cards, the tooltip
