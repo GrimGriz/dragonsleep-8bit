@@ -160,9 +160,18 @@
     var u = UI.climber(B); if (!u || !B.cursor) return false;
     var f = UI.climbFace(B, u, B.cursor.x, B.cursor.y), L = G.LAYER();
     if (!f) { D.sfx('error'); B.card(['{c}CLIMB{/}  {g}point at a square up or down a face, or at yourself on one, to pick the height (Shift+wheel){/}'], 160, 'climb-layer'); return false; }
-    var z0 = UI.climbPick(B, u, B.cursor.x, B.cursor.y), cur = z0 != null ? z0 : f.cling ? u.hang.z : f.up ? f.zF : f.zT, z = f.zF + Math.round((cur - f.zF) / L) * L + d * L;
-    if (z <= f.zF + 0.5) z = null; // (back to the ground: the whole face)
-    if (z != null && (z >= f.zT - 0.5 || z < f.zF - 0.5)) { D.sfx('error'); return false; }
+    var z0 = UI.climbPick(B, u, B.cursor.x, B.cursor.y), cur = z0 != null ? z0 : f.cling ? u.hang.z : f.zT, z =f.zF + Math.round((cur - f.zF) / L) * L + d * L;
+    // (the wheel's way is the climb's way, 12-08, his card eyes-climb-layer-1015: "downwheel seems to make it go up". Up a face, nothing picked is the whole face -- to the
+    // top -- and a step down from 5 ft up, or from the foot, went back to it: the card said "to the top" on a turn of the wheel down. Up a face the wheel now starts at the
+    // top: down lowers the stop 5 ft a step, up raises it, and past the last step up is the whole climb again; below the first step, nothing. Down a face, as before)
+    if (f.up && !f.cling) {
+      if (z0 == null && d > 0) { D.sfx('error'); return false; } // (the whole face picked already: nothing higher)
+      if (z >= f.zT - 0.5) z = null; // (past the last step up: the whole face, to the top)
+      else if (z <= f.zF + 0.5) { D.sfx('error'); return false; } // (below the first step: the foot -- stay as picked)
+    } else {
+      if (z <= f.zF + 0.5) z = null; // (back to the ground: the whole face)
+      if (z != null && (z >= f.zT - 0.5 || z < f.zF - 0.5)) { D.sfx('error'); return false; }
+    }
     B.climbZ = z; B.climbFor = u.id; B.climbAt = f.key; B.cache = null; D.sfx('cursor');
     B.card(['{c}CLIMB{/} ' + (z == null ? (f.cling ? 'where it clings' : f.up ? 'to the top' : 'to the ground') : Math.round((z - f.zF) / G.map.def.step * 2.5) + ' ft up the face, and cling there') + '  {g}(Shift+wheel, PgUp/PgDn or [ ]: 5 ft a step){/}'], 160, 'climb-layer');
     return true;
