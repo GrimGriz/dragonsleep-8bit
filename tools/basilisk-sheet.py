@@ -123,6 +123,9 @@ FPS = {'idle': 6, 'walk': 10, 'attack': 10, 'hurt': 8, 'flinch': 10, 'gaze': 8, 
 # against 1023). Every E page together by sqrt(1023 / 2223): the side view covers what the diagonal it turns into covers; the other facings
 # byte for byte as they were
 E_SCALE = 0.68
+SINK = 2       # (12-08, Griz on the E and W views at that size: "yeah, looks like he's hovering inches above the floor though". Side-on all four feet stand on one row,
+               # the anchor's, where every other view spreads them near and far down the screen, so from the camera's height he reads as on a ledge over his square;
+               # E and W stand SINK px lower, into the floor, their feet at AY + SINK -- the cell has 3 px under AY. The cutter seat recut-1208's reasonable try)
 _scales0, _SHRINK = AD.scales, [False]
 def _scales(cuts, views, *a, **k):
     K = _scales0(cuts, views, *a, **k)
@@ -168,6 +171,8 @@ def build():
         frames[an] = [d['S'][an], mirror(d['SE'][an]), mirror(d['E'][an]), mirror(d['NE'][an]), d['N'][an], d['NE'][an], d['E'][an], d['SE'][an]]
         if len({len(fs) for fs in frames[an]}) > 1:
             raise SystemExit('%s: frame counts differ by facing %s' % (an, [len(fs) for fs in frames[an]]))
+        for f in (2, 6):                 # (W and E sunk SINK px: see SINK)
+            frames[an][f] = [np.roll(fr, SINK, axis=0).copy() for fr in frames[an][f]]
     return frames
 
 

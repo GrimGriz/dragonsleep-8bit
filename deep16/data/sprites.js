@@ -1878,7 +1878,7 @@
 }
 },
 "basilisk_p1": {
-"image": "art/basilisk_p1.png?v=ca477983b7",
+"image": "art/basilisk_p1.png?v=254dbd675b",
 "fw": 112,
 "fh": 54,
 "ax": 56,
