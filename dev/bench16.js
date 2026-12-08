@@ -7793,7 +7793,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // A10. THE ROOM BEHIND THE WINDOW: the sleepers on the road-end room's two beds, prone, heads NE, at the mattress's height; the second watch's other up and stood
       var B10 = stageZ4(12, 23, {}, [2, 2], false); InZ4.play({ key: InZ4.UP, at: [2, 2], hour: 23, day: 12, flags: { reachedInn: 1 } }); B10 = topZ4();
       var ms10 = B10.roam.members, ab10 = InZ4.abed(B10, [ms10[1], ms10[2]], [ms10[3]]), lay10 = ab10.map(function (u) { return u.name + '@' + u.x + ',' + u.y + (u.conds.prone ? ' prone' : ' up') + (u.liftZ ? ' z' + u.liftZ : ''); });
-      okZ4('A10 the room behind the window: ' + lay10.join('; '), ab10.length === 3 && ab10[0].conds.prone && ab10[0].liftZ === InZ4.BEDLIFT && InZ4.UPROWS[ab10[0].y].charAt(ab10[0].x) === 'z' && ab10[1].conds.prone && InZ4.UPROWS[ab10[1].y].charAt(ab10[1].x) === 'z' && ab10[0].facing === D.spr.facingFor(0, -1) && !ab10[2].conds.prone && !ab10[2].conds.asleep && ab10[2].awake);
+      // (heads NE by each one's own sheet since 12-08, his "barley and viv head is west, lymen is east - check sprites": the facing that puts THAT sheet's head NE -- Barley's
+      // and Aurdin's prone frames facing SW, Lymen's NE, the nearest; a sheet with no prone frame turned onto its back, u.lieTurn -- js/inn.js In.headNE. It was facing NE for all)
+      var ne10 = function (u) { var n = (u.name || '').toLowerCase(); if (D.spr.proneFrame(u.sheet) < 0) return u.lieTurn != null && u.lieTurn > 0 && u.lieTurn < Math.PI / 2; return u.facing === (/^(barley|aurdin)/.test(n) ? 1 : D.spr.facingFor(0, -1)); };
+      lay10 = lay10.map(function (s, i) { return s + ' f' + ab10[i].facing + (ab10[i].lieTurn != null ? ' turn' : ''); });
+      okZ4('A10 the room behind the window: ' + lay10.join('; '), ab10.length === 3 && ab10[0].conds.prone && ab10[0].liftZ === InZ4.BEDLIFT && InZ4.UPROWS[ab10[0].y].charAt(ab10[0].x) === 'z' && ab10[1].conds.prone && InZ4.UPROWS[ab10[1].y].charAt(ab10[1].x) === 'z' && ne10(ab10[0]) && ne10(ab10[1]) && !ab10[2].conds.prone && !ab10[2].conds.asleep && ab10[2].awake);
       HZ4.playing = false; HZ4.cur = null;
       // A11. THE BAYS IN THE BARN: two in their stalls, one while Doran is away on the Pit road; the road's brought wagon puts the bay in its cut traces
       var B11 = stageZ4(10, 10, {}, [10, 6], 'barn'), h11 = (B11.riders || []).filter(function (r) { return r.stall; }).map(function (r) { return r.sheet + '@' + r.x + ',' + r.y; });
