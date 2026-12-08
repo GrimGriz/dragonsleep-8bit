@@ -4717,6 +4717,44 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     return;
   }
   function GN_setup(Bx) { if (window.DS.G && window.DS.G.setup && window.DS.G.map) window.DS.G.setup(window.DS.G.map, Bx.units); }
+  // HIS ANSWERS OF 12-08 TO THE GRID SEAT (mode=grid1208b): 9 "lean" (Haste's end keeps the bonus action), 11 the area by its heights and a point lifted on any floor,
+  // 12 "lose the toying, they can reload"
+  if (get('mode', '') === 'grid1208b') {
+    var repGb = { checks: [], errors: [] }, Gb = D.grid, UIb = D.ui;
+    function okGb(what, v) { repGb.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkGb(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function sideGb(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function runGb(g) { var v, k = 0, st; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    try {
+      // 9 HASTE'S END (SRD 5.1: "can't move or take actions until after its next turn"): the fighter dragged down -- no move, no action; the bonus action his
+      var B9 = mkGb('?npc=goblin&vs=fighter:5,wizard:5&lvl=5'), f9 = sideGb(B9, 'party').filter(function (u) { return u.cls === 'fighter'; })[0];
+      f9.conds.lethargic = true; D.rules.startTurn(f9); var T9 = f9.turn;
+      okGb('9 lethargic at his turn: move ' + T9.move + ', action ' + T9.action + ', bonus ' + T9.bonus + ', reaction ' + f9.reaction, T9.move === 0 && T9.action === 0 && T9.bonus === 1 && !f9.conds.lethargic);
+      // 12 NO TOYING: GreyFang and Lymen against him, the party read -- he hunts on his first turn (no "means to play")
+      var B12 = mkGb('?npc=harbinger&vs=greyfang:11,lymen:7&lvl=7&callN=read'), hb12 = B12.units.filter(function (u) { return u.kind === 'harbinger'; })[0], n12 = (B12.log || []).length;
+      B12.active = hb12; D.rules.startTurn(hb12); try { runGb(D.traits.turn(B12, hb12)); } catch (e12) { repGb.errors.push('12: ' + e12); }
+      var l12 = (B12.log || []).slice(n12).join(' | ').replace(/\{\/?[a-z]*\}/g, '');
+      okGb('12 the Harbinger against the two: his sheet\'s toy ' + JSON.stringify(D.FOES.harbinger.toy) + ', toying ' + !!hb12.toyNow + ' (' + l12.slice(0, 160) + ')', !D.FOES.harbinger.toy && !hb12.toyNow && !/play with them/.test(l12));
+      // 11 THE POINT IN THE AIR ON A FLAT FLOOR, AND THE AREA BY ITS HEIGHTS: no one aloft, the floor flat; the height keys lift a Fireball's point; lifted 30 ft over a goblin
+      // it does not catch him; on the ground, a half-sphere of squares drawn (its middle four layers high), in the air the whole of it
+      var B11 = mkGb('?npc=goblin,goblin&vs=wizard:5&lvl=5'), wz11 = sideGb(B11, 'party')[0], g11 = sideGb(B11, 'foe')[0];
+      wz11.x = 8; wz11.y = 12; g11.x = 8; g11.y = 6; sideGb(B11, 'foe')[1].x = 2; sideGb(B11, 'foe')[1].y = 2; Gb.setup(Gb.map, B11.units);
+      D.rules.startTurn(wz11); B11.active = wz11; B11.req = { turn: wz11 }; B11.tool = 'spell'; B11.menu = null; B11.spell = { id: 'fireball', slot: 3, g: D.magic.geo('fireball'), sp: D.magic.data('fireball'), n: 1, name: 'Fireball' };
+      B11.cursor = { x: 8, y: 6 }; B11.aimZ = null; B11.aimFor = null;
+      var tall11 = Gb.tall(), aimer11 = !!UIb.aimer(B11), gz11 = Gb.map.gz(8, 6);
+      var cv11 = document.createElement('canvas'); cv11.width = D.W; cv11.height = D.H; B11.t++; B11.draw(cv11.getContext('2d'));
+      var lay0 = UIb.areaLayers(B11.spell.g, D.magic.area(wz11, B11.spell.g, 8, 6), 8, 6), mid0 = lay0.filter(function (v) { return v.x === 8 && v.y === 6; }).length;
+      okGb('11 on the ground, the flat floor (tall ' + tall11 + '): ' + lay0.length + ' squares in layers, its middle ' + mid0 + ' high (want 4), drawn ' + B11.airShown, !tall11 && mid0 === 4 && B11.airShown === lay0.length && lay0.length > 30);
+      for (var s11 = 0; s11 < 6; s11++) UIb.stepAim(B11, 1);
+      var up11 = Math.round((B11.aimZ - gz11) / Gb.map.def.step * 2.5), sq11 = D.magic.area(wz11, B11.spell.g, 8, 6, UIb.aimZ(B11, 8, 6)), in11 = Gb.inArea(g11, sq11), lay1 = UIb.areaLayers(B11.spell.g, sq11, 8, 6);
+      var mid1 = lay1.filter(function (v) { return v.x === 8 && v.y === 6; }), low1 = mid1.length ? Math.round((Math.min.apply(null, mid1.map(function (v) { return v.z; })) - gz11) / Gb.map.def.step * 2.5) : -1;
+      okGb('11 the height keys on the flat floor (aimer ' + aimer11 + '): the point ' + up11 + ' ft up; the goblin under it caught ' + in11 + '; ' + lay1.length + ' squares in layers, its middle ' + mid1.length + ' high, the lowest layer\'s top ' + low1 + ' ft (want 4 high, 15 ft: 10 to 30 ft, the floor\'s 30 ft ceiling)', aimer11 && up11 === 30 && !in11 && mid1.length === 4 && low1 === 15);
+      var n11 = (B11.log || []).length, hp11 = g11.hp; runGb(D.magic.cast(B11, wz11, 'fireball', 3, { x: 8, y: 6, z: B11.aimZ }));
+      okGb('11 cast there: the goblin under it untouched (' + hp11 + ' -> ' + g11.hp + ')', g11.hp === hp11);
+    } catch (eGb) { repGb.errors.push(String(eGb && eGb.stack || eGb).slice(0, 900)); }
+    var preGb = document.createElement('pre'); preGb.id = 'out'; preGb.textContent = 'BENCH16 ' + JSON.stringify(repGb); document.body.appendChild(preGb);
+    return;
+  }
   // THE GRID SEAT OF 12-08 (mode=grid1208; the lanes desk's grid-1208, on his cards of 12-06 to 12-08, the ear fold `the-lab\ear-fold-2026-12-08-noted.md`): the fight-floor
   // things his cards found, one numbered part an item (the grid's rules lane, its 12-08 section)
   if (get('mode', '') === 'grid1208') {
@@ -31621,8 +31659,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       while (B3s.co && k3s++ < 400000) { var r3s = B3s.co.next(v3s); v3s = undefined; if (r3s.done) break; var y3s = r3s.value; if (y3s && y3s.prompt) v3s = y3s.prompt.opts[0].value; }
       (B3s.rulesReport || []).forEach(function (b) { okC('3 the show: ' + b.name + ' -- ' + b.why + (b.ok && !get('logs', '') ? '' : ' || LOG: ' + String(b.log || '').replace(/\{\/?[a-z]*\}/g, '').slice(0, 2400)), b.ok); });
       if ((B3s.rulesReport || []).length !== 1) okC('3 the show ran ' + (B3s.rulesReport || []).length + ' beats of gust (want 1)', false);
-      // 4. THE FOLD'S 2(a) (his 10-17 "setting target altitude only works when flying"; the lean kept, by design: an area's height only while someone is aloft or the floor rises): on
-      // the flat class floor, Shift+wheel on Fireball's aim says so in a card and the point stays on the ground; one aloft, the same keys lift the point
+      // 4. THE FOLD'S 2(a) (his 10-17 "setting target altitude only works when flying"; the lean kept 10-21 -- an area's height only while someone is aloft or the floor rises --
+      // and RE-CUT 12-08 on his word to the grid seat, "and when we detonate in air, highlight the squares included in the fireball": the keys lift the point on any floor): on
+      // the flat class floor, Shift+wheel on Fireball's aim lifts the point 5 ft and says so; one aloft, the same
       var B4 = mkC('?npc=goblin,goblin&vs=wizard:5,fighter:5&lvl=5'), wz4 = clsC(B4, 'wizard'), gb4 = sideC(B4, 'foe'), G4 = D.grid, mo4 = D.input.mouse;
       learnC(wz4, 'fireball'); D.rules.startTurn(wz4); B4.active = wz4; B4.req = { turn: wz4 }; B4.list = null; B4.inspect = null; B4.cursor = { x: gb4[0].x, y: gb4[0].y };
       var e4 = (MC.list(B4, wz4) || []).filter(function (e) { return e.id === 'fireball'; })[0];
@@ -31631,7 +31670,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       if (!e4) okC('4 Fireball on the wizard\'s list', false);
       else {
         e4.kind = 'spell'; UIc.spellAim(B4, wz4, e4); var tall4 = G4.tall(); shift4(); var c4 = card4(), z4 = B4.aimZ;
-        okC('4 the flat floor (tall ' + tall4 + '), Fireball aimed, Shift+wheel: the card "' + c4 + '", the point ' + (z4 == null ? 'on the ground' : 'lifted') + ' (want false; the height only while someone is aloft; on the ground)', !tall4 && /only while someone is aloft/.test(c4) && z4 == null);
+        // (RE-READ 12-08 to his word on the grid seat's 11 -- "and when we detonate in air, highlight the squares included in the fireball": the point lifts on any floor now,
+        // the hint card no longer comes; the flat floor still reads flat, and the lift still says its height)
+        okC('4 the flat floor (tall ' + tall4 + '), Fireball aimed, Shift+wheel: the card "' + c4 + '", the point ' + (z4 == null ? 'on the ground' : 'lifted ' + Math.round((z4 - G4.map.gz(B4.cursor.x, B4.cursor.y)) / G4.map.def.step * 2.5) + ' ft') + ' (want false; AIM 5 ft up, no "only while someone is aloft"; lifted 5 ft -- the 12-08 rule)', !tall4 && /AIM 5 ft up/.test(c4) && !/only while someone is aloft/.test(c4) && z4 != null && Math.round((z4 - G4.map.gz(B4.cursor.x, B4.cursor.y)) / G4.map.def.step * 2.5) === 5);
         gb4[1].flies = true; gb4[1].fz = G4.groundAt(gb4[1], gb4[1].x, gb4[1].y) + 4 * G4.LAYER(); B4.aimZ = null; B4.aimFor = null; UIc.spellAim(B4, wz4, e4); shift4(); var c4b = card4();
         okC('4 and the goblin aloft (tall ' + G4.tall() + '), Shift+wheel: the card "' + c4b + '", the point ' + (B4.aimZ != null ? 'lifted' : 'on the ground') + ' (want true; AIM 5 ft up; lifted)', G4.tall() && /AIM 5 ft up/.test(c4b) && B4.aimZ != null);
       }

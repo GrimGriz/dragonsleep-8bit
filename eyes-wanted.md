@@ -62,6 +62,24 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: his *"barley and viv head is west, lymen is east - check sprites, we might not have a correct option"* -- heads NE now, Lymen east; and whether NE across the bed is right or the head belongs at the headboard (up-left).
 - commits: `fd0db5b2` on branch `claude/inn-1208-944bdf`, for the desk to land
 
+### 2026-12-08 (his answers) -- the grid seat grid-1208 -- an area by its heights; the point in the air on any floor
+- built: an area's preview edges every 5-ft layer it fills -- a ground Fireball a half-sphere of squares, a lifted one the whole of it; Shift+wheel lifts the point on any floor (deep16/js/ui.js UI.areaLayers, UI.aimer; deep16/js/magic.js M.area)
+- see it: `deep16/?npc=goblin,goblin&vs=wizard:5&lvl=5` -- SPELLS, Fireball on a goblin, then Shift+wheel up
+- judge: his *"so a normal fireball will be a half-sphere made of squares"* and *"when we detonate in air, highlight the squares included"*: does the stack read as the sphere; is the goblin under a lifted one left out
+- commits: branch `grid-1208` (this section's hashes in the lane)
+
+### 2026-12-08 (his answers) -- the grid seat grid-1208 -- Haste's end leaves the bonus action
+- built: the haste's end takes the move and the action, not the bonus action (deep16/js/grimoire.js)
+- see it: `deep16/?npc=goblin,goblin,goblin&lvl=5&vs=wizard:5,fighter:5&spells=haste` -- Haste the fighter, let a goblin break the wizard's concentration
+- judge: his *"9 - lean"*: the card says the bonus action is still theirs, and the ring offers it
+- commits: branch `grid-1208`
+
+### 2026-12-08 (his answers) -- the grid seat grid-1208 -- the Harbinger without his toying
+- built: his toying cut; against a small party he hunts from the first turn (deep16/data/foes.js)
+- see it: `deep16/?npc=harbinger&vs=greyfang:11,lymen:7&lvl=7&watch&seed=1&callN=read&fresh=1`
+- judge: his *"lose the toying, they can reload"*: does he come off the wall and fight
+- commits: branch `grid-1208`
+
 ### 2026-12-08 -- the grid seat grid-1208 -- a big one's outline under the mouse
 - built: a creature bigger than Medium under the mouse wears its cube's outline over the figures (the box it is picked by), red when ATTACK would strike it (deep16/js/ui.js overlay)
 - see it: `deep16/?npc=stonegiant,giantbat&lvl=9` -- your turn, ATTACK, the mouse on the giant's head or sides, then on the bat's wings
