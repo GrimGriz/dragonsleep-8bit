@@ -109,7 +109,9 @@
     if (c.frozen) T.move = Math.max(0, T.move - 20); // Freeze (the water elemental, SRD 5.1): -20 ft till the end of its next turn (battle.js hurt)
     if (c.slowed) { T.move = Math.floor(T.move / 2); u.reaction = 0; T.slowed = true; } // Slow: half speed, no reactions, one attack, the action or the bonus
     if (c.hasted) { T.move *= 2; T.hasteAction = 1; } // Haste: double speed, one more action (one attack, Dash, Disengage, Hide, an object)
-    if (c.lethargic) { T.move = 0; T.action = 0; T.bonus = 0; delete c.lethargic; B.card(['{g}' + Nm(B, u) + ' is dragged down by the haste\'s end: no move, no action.{/}'], 240); }
+    // (SRD 5.1 Haste: "the target can't move or take actions until after its next turn" -- the move and the action; the bonus action and the reaction are not named and stay.
+    // 2026-12-08, Griz: "9 - lean", on the grid seat's lean to give back the bonus action -- it had been taken too)
+    if (c.lethargic) { T.move = 0; T.action = 0; T.hasteAction = 0; delete c.lethargic; B.card(['{g}' + Nm(B, u) + ' is dragged down by the haste\'s end: no move, no action (the bonus action is still theirs).{/}'], 240); }
     if (c.retreat) T.bonusDash = true;
     // Aurdin's joke (the easter egg, 10-02): the gnolls' two full rounds run out as the turn they end at comes round (M.jokeClock); a hyena
     // still laughing has another fit of it as its turn comes round, a gnoll howls
