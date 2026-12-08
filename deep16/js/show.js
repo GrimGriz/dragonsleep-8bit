@@ -829,6 +829,7 @@
   // A name in rows= that is a sheet and no creature (`?rows=aurdin_p4`) is worn by a stand-in (SH.STANDIN: a plain man's block, his club the blow its
   // attack row is staged as); &beside stands every figure asked side by side, each row played on all of them at once and turned together -- a look set
   // beside the one it was made from (10-28, the code-drawn mantle: `?rows=aurdin_p4,aurdin_p3&beside`, Aurdin's star mantle by his Red Mantle)
+  SH.HELD_ROWS = /^(idle|walk|run|sit|still|roost|braid|slither|fly|stillwalk)$/; // (rows that loop or hold: put on at once in the row gallery, no idle beat first -- play() below, 12-08)
   SH.STANDIN = 'commoner'; SH.FAINT = 0.35; // (FAINT: the staged fighter where it stands between the eye and the creature -- standIn)
   SH.rows = function (q) {
     var get = function (k) { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(q); return m ? decodeURIComponent(m[1]) : null; };
@@ -959,6 +960,10 @@
       var sg = B.one && !S.bare ? stageFor(u, r) : null; S.bare = false; // (the one gallery stages a row with what it is the look of: SHIFT+E plays it bare)
       card(it, sg ? sg.say + (S.real ? ' (the dice as they fall: F pins them)' : '') : B.one ? 'The row alone.' : null);
       if (sg) { yield 12; yield* sg.go(); return; }
+      // (a row that loops or holds -- her walk, her sit, the lamia's Still -- is on the figure from the first tick: the beat of rest below stood it in its idle between
+      // each of the card's five views, 12-08, Griz on Katarina: "keeps flashing to a standing idle, walk did too (keeps showing standing with her book)", and on the
+      // lamia: "the lamia form is flashing in what i'm seeing..." -- off() above stands every figure in its idle, the lamia's lion; the cutter seat recut-1208)
+      if (SH.HELD_ROWS.test(r) && !it.lying) { if (r === 'still' || r === 'roost' || r === 'braid') { u.woken = false; u.acted = false; } else { u.anim = r; u.animT = B.t; } }
       yield 12;
       if (it.lying) { u.conds.prone = true; yield Math.ceil(D.spr.duration(u.sheet, D.spr.proneRow(u.sheet)) * 1.2); u.hp = 0; u.dead = true; u.deadT = B.t; u.animT = B.t; } // (knocked flat, and destroyed where it lies: js/ui.js holds the pile at once)
       else if (r === 'hurt' && D.spr.anim(u.sheet, 'deathcollapse')) { u.conds.prone = true; S.upAt = B.t + 100; } // (its Fall is its knockdown alone, its death its own row: down and up again, the prone's way -- the skeleton's, 11-26)
@@ -967,7 +972,7 @@
       else if (r === 'still' || r === 'roost' || r === 'braid') { u.woken = false; u.acted = false; }
       else if (r === 'burrow') { u.under = true; u.anim = 'burrow'; u.animT = B.t; }
       else if (r === 'clamp' || r === 'latched') { S.mate.conds.attached = { by: u.id, dc: 13, head: r === 'clamp' }; B.mount(u, S.mate); }
-      else { u.anim = r; u.animT = B.t; }
+      else if (u.anim !== r) { u.anim = r; u.animT = B.t; } // (a held row already on since the first tick runs on from there, not from its frame 1 again)
     }
     function* loop() {
       while (true) {
