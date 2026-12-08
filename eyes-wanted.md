@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the inn seat inn-1208 (on the lanes desk's relay) -- the sleepers' heads NE
+- built: each sleeper's head NE by its own sheet -- Barley and Aurdin facing SW, Lymen NE (head east, the nearest his sheet has), Vivian turned onto her back, head NE, on her bed (js/inn.js In.headNE; js/ui.js, js/sprites.js u.lieTurn).
+- see it: the wagon night's watch from upstairs, `deep16/?innshow&beat=wagon&lvl=3` (the sleepers on the road-end room's beds, and drawn over the house from the yard); a staged still of the beds in `dev/shots/inn-beds-after.png`.
+- judge: his *"barley and viv head is west, lymen is east - check sprites, we might not have a correct option"* -- heads NE now, Lymen east; and whether NE across the bed is right or the head belongs at the headboard (up-left).
+- commits: `fd0db5b2` on branch `claude/inn-1208-944bdf`, for the desk to land
+
 ### 2026-12-08 -- the grid seat grid-1208 -- a big one's outline under the mouse
 - built: a creature bigger than Medium under the mouse wears its cube's outline over the figures (the box it is picked by), red when ATTACK would strike it (deep16/js/ui.js overlay)
 - see it: `deep16/?npc=stonegiant,giantbat&lvl=9` -- your turn, ATTACK, the mouse on the giant's head or sides, then on the bat's wings
@@ -107,6 +113,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: the art desk's 40 cells (`faces115_p1`: an earth bank and a rock step at 60 and 80 px, three plain, outer and inner corners, X and Y) laid where a raised square drops 60 or 80 px under the sky -- the Point's south edge a bank, a mountain field's high terraces a step -- and a stub on such a terrace now the rock step's outer corner with the stub lifted onto it, where the code's grey block stood (js/caveart.js CA.ledges, CA.pieces).
 - see it: `deep16/?fight=chuul-ladder&lvl=3` (the Point; look at the south edge, squares 3-14 along y 13) and `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` then R for the grid (the mountain field's terraces; the right end is the tall edge; `&fseed` is not on that door -- headless shots used `field=gray&fseed=1204` through dev/maps-shot.py).
 - judge: the tall banks and steps read as the same ground as the 20 and 40 px faces beside them, the corners meet, and no grey block of the code's stone is left at those heights.
+- commits: on the branch `claude/cutter-1208-6ea8d9`, not landed (the desk's hashes in PATCHLOG)
 - commits: `12e3fca9`, on main, not on live
 
 ### 2026-12-08 -- the inn seat inn-1208 (started by the lanes desk) -- the guest floor on the house, the two walking together, the supper, the bays, the child on the stone
