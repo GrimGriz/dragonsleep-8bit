@@ -39,6 +39,23 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the soldiering seat (soldiering-1208, its second turn) -- the corner is of its wall
+- built: a member who turns the CORNER (or sets AS CORNER) keeps its wall's colour and number, only its arrow pointing out the flank; it steps with the line's MARCH and DRESS (a DRESS toward it is open now), lends its reaction to THE PUSH (+1 on the DC), swings with a PIVOT, and may call any of them; the pike behind the one that turned stays set (deep16/js/features.js F.lineHead, F.cornersOf, F.wallMarks).
+- see it: his hands, `deep16/?npc=ogre,ogre&formation=4,4&lvl=3&fresh=1208cn` (kind `controls`): FORM UP, then the end shield's CORNER, then DRESS toward the corner and MARCH. Watched, the corners of his own fight: `deep16/?npc=@dwarfline&side=@dominionline&lvl=3&watch&seed=22` (round 2 the west end, round 3 the east; the push of round 2 reads "the wall of 3").
+- judge: his *"Cornering changes the color of the wall indicator from the wall it's cornering from. that detaches it from wall commands - and say a corner on the east would stop the rest of the wall from dressing east?"* -- one colour; the corner goes with the wall's calls; the DRESS toward the corner goes.
+- commits: the branch `soldiering-1208b`, `43be22cf`, not landed
+
+### 2026-12-08 -- the soldiering seat (soldiering-1208, its second turn) -- a shield set alone: FORM UP gathers it, and it leaves free
+- built: FORM UP also calls a shield that is set alone (joined to nobody) within 30 ft into its line; LEAVE THE WALL costs nothing for one set alone (the ring shows it free; the move click's ask says "set alone: no cost"), so LEAVE, walk and SET beside a wall is one turn (deep16/js/features.js F.formUpAble, F.aloneSet, F.leaveWall).
+- see it: his hands, `deep16/?npc=ogre,ogre&formation=4,4&lvl=3&fresh=1208ln` (kind `controls`), his own fight of 12-04 again: walk one shield forward and SET SHIELDS alone; another's FORM UP takes him into the line. Or with him set alone: LEAVE THE WALL, walk beside a set mate, SET SHIELDS, all in his one turn.
+- judge: his *"set shield by himself second turn 'not in a wall' can move and join other wall?"* -- does the lone one join in one turn, either way. (The line forms where the caller's plan lays it, so the lone one may be called BACK to it: say if it should form on him instead.)
+- commits: the branch `soldiering-1208b`, `43be22cf`, not landed
+
+### 2026-12-08 -- the soldiering seat (soldiering-1208, its second turn) -- every set pike throws from the rank
+- built: the class fighters' pikes (the formation door's) throw their handaxe from the rank as the garrison's Pike Troopers do: set, and no foe within the pike's 10 ft; the pike stays set (deep16/js/tactics.js weapons; js/features.js F.pikeArm).
+- see it: his watched door, `deep16/?npc=ogre,ogre,ogre,ogre&formation=4,4&lvl=3&watch&seed=2` (kind `foes`): round 1, Pike 1 calls FORM UP and throws a Handaxe from the rank; round 4, Pike 2 sets and throws.
+- judge: his *"yes, but they have hand axes for long range?"* and *"veto that rule for everyone like for the dwarves"* -- do the pikes throw only when nothing is in the pike's reach, and stay in the rank.
+- commits: the branch `soldiering-1208b`, `43be22cf`, not landed
 ### 2026-12-08 -- the inn seat inn-1208 (on the lanes desk's relay) -- the sleepers' heads NE
 - built: each sleeper's head NE by its own sheet -- Barley and Aurdin facing SW, Lymen NE (head east, the nearest his sheet has), Vivian turned onto her back, head NE, on her bed (js/inn.js In.headNE; js/ui.js, js/sprites.js u.lieTurn).
 - see it: the wagon night's watch from upstairs, `deep16/?innshow&beat=wagon&lvl=3` (the sleepers on the road-end room's beds, and drawn over the house from the yard); a staged still of the beds in `dev/shots/inn-beds-after.png`.
