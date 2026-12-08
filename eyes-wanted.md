@@ -125,25 +125,25 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: the navy key -- the shared cutters cut these at a navy tolerance of 10 with the drawn ground shadow flooded, not 30 (tools/vivian-sheet.py and tools/doran-sheet.py NAVY_1208; dev/navy-key-1208-check.py finds the fault at game size, 41 of 64 looks RED before, 0 after). Re-cut: Halldor (halldor_p1, halldor_p2), Hedda (hedda_p1, hedda_p2), the sect's blade (sectblade_p1, sectblade_p2), Ragna, Torvald (torvald_p1, torvald_p2), Brann (brann_p1, brann_p2), Ulf, Thyra, Geir, Dagny, Ketil, Gudrun, Asdis, Nellvey's hold pose, Katarina (katarina_p1, katarina_p2), Gennet (gennet_p1, gennet_p2), Ingrith's town figure, Vivian (vivian_p2, vivian_p3), Pyro (pyro_p1, pyro_p2), the trooper (trooper_p1, trooper_p2), the pike trooper, the crossbow trooper, the drill-sergeant's town figure, the dragger, the gate watch, the road patrol, the three dwarf costumes (lamp-keeper, cook, survivor), the knellback, the owlbear, the werewolf.
 - see it: `deep16/?gallery&shelf=creatures&rows=sectblade_p2,halldor_p2,hedda_p2,torvald_p2&beside&lvl=3` and `...&rows=ragna_p1,torvald_p1,sectblade_p1,hedda_p1&beside&lvl=3`; turn them round, the N views most (his "particularly noticeable in northern facings"). The rest on their own shelves.
 - judge: no see-through pieces in any facing, walks and falls included (his "transparent pieces, like Pyro's heels", "missing pieces ala torvald", "see through pieces"); no dark blot of ground shadow under the feet.
-- commits: `b5c5c129`, in the seat's worktree, not on main
+- commits: `c77aebe5`, on main, not on live
 
 ### 2026-12-08 -- the cutter seat recut-1208 -- her card's rows no longer flash to standing between views (Katarina's walk and sit, the lamia's robed woman)
 - built: the row gallery puts a looping or held row (idle, walk, run, sit, still, ...) on the figure from its first tick; it stood each figure in its idle for a beat between the five views her card plays (deep16/js/show.js SH.HELD_ROWS). Measured: 15 idle frames among each before, none after.
 - see it: `deep16/?gallery&shelf=creatures&rows=katarina_p1&lvl=3` (her WALK and SIT); `deep16/?gallery&shelf=creatures&rows=lamia&lvl=3` (her STILL, the robed woman).
 - judge: Katarina's walk and sit play through with no flash of her standing with her book (his "keeps flashing to a standing idle, walk did too"); the lamia's robed woman never flashes to the lion form (his "the lamia form is flashing").
-- commits: `a46bed48`, in the seat's worktree, not on main
+- commits: `4835a574`, on main, not on live
 
 ### 2026-12-08 -- the cutter seat recut-1208 -- the basilisk's E and W on the floor
 - built: its E and W views stand 2 px lower, into the floor (tools/basilisk-sheet.py SINK); the other six facings byte-equal.
 - see it: `deep16/?gallery&shelf=creatures&rows=basilisk&lvl=3`, turned to E and W.
 - judge: does he still hover side-on (his "looks like he's hovering inches above the floor though")? Say if 2 px is too little or too much.
-- commits: `66b7b5b2`, in the seat's worktree, not on main
+- commits: `4cf4c989`, on main, not on live
 
 ### 2026-12-08 -- the cutter seat recut-1208 -- the drive spear woman's east hand
 - built: her E Idle's fist a row shorter round the shaft and the forearm's lower row shaded (tools/folk-costume-sheet.py PATCH); W the mirror. The long forearm is the drawing's: on the dream list.
 - see it: `deep16/?gallery&shelf=creatures&rows=folkwoman_drivespear_p1&lvl=3`, turned to E and W, the IDLE.
 - judge: does her hand still read freakishly large (his words)?
-- commits: `556ae816`, in the seat's worktree, not on main
+- commits: `c642fa11`, on main, not on live
 ### 2026-12-08 -- the cutter seat cutter-1208 (started by the lanes desk) -- the raised ground's faces at 60 and 80 px (art-wanted 115)
 - built: the art desk's 40 cells (`faces115_p1`: an earth bank and a rock step at 60 and 80 px, three plain, outer and inner corners, X and Y) laid where a raised square drops 60 or 80 px under the sky -- the Point's south edge a bank, a mountain field's high terraces a step -- and a stub on such a terrace now the rock step's outer corner with the stub lifted onto it, where the code's grey block stood (js/caveart.js CA.ledges, CA.pieces).
 - see it: `deep16/?fight=chuul-ladder&lvl=3` (the Point; look at the south edge, squares 3-14 along y 13) and `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray` then R for the grid (the mountain field's terraces; the right end is the tall edge; `&fseed` is not on that door -- headless shots used `field=gray&fseed=1204` through dev/maps-shot.py).
