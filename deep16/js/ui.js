@@ -2807,7 +2807,14 @@
         // (g.free: Moonbeam moved, the sphere rolled), where it was first cast, M.castOrigin -- as magic.js M.globeShuts does. 10-01, the fog-and-dark runner's find: the preview tinted them)
         var org = g.free && M.castOrigin ? M.castOrigin(B, u, g) : u, globes = (B.globes || []).length && M.globed;
         var shA = UI.areaShow(B, u, g, cx, cy), sqA = shA.sq; shA.tint.forEach(function (q) { if (globes && M.globed(B, org, { x: q[0], y: q[1] }, S.sp.level)) return; fillSq(ctx, q[0], q[1], col, 0.38); });
-        if (sqA.oz != null && sqA.oz > G.map.gz(cx, cy) + G.map.def.step + 0.5) airColumn(cx, cy, sqA.oz, null, 0, 'ok'); // (a point in the air: the column up to it and its height, as a flier's layer -- areas by height, 10-15)
+        if (sqA.oz != null && sqA.oz > G.map.gz(cx, cy) + G.map.def.step + 0.5) {
+          airColumn(cx, cy, sqA.oz, null, 0, 'ok'); // (a point in the air: the column up to it and its height, as a flier's layer -- areas by height, 10-15)
+          // ... and the area itself at that height: its squares edged there, in the air, where the ground under them is not caught (12-08, the grid seat, his card
+          // eyes-aimtint-air-1021c: "looks like it hits the ground - no air squares highlighted" -- lifted clear of the ground, nothing showed where the sphere was)
+          var tk = {}; shA.tint.forEach(function (q) { tk[q[0] + ',' + q[1]] = 1; }); LAYERZ = sqA.oz;
+          sqA.forEach(function (q) { if (!tk[q[0] + ',' + q[1]] && sqA.oz > G.map.gz(q[0], q[1]) + 0.5) lineSq(ctx, q[0], q[1], col, 0.55, 2); });
+          LAYERZ = null; B.airShown = sqA.length - shA.tint.length; // (dev/bench16.js mode=grid1208)
+        } else B.airShown = 0;
         shA.caught.forEach(function (w) { G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], G.hostile(u, w) ? R('red', 4) : R('gold', 4), 0.8, 1); }); }); // (by height, who it catches is outlined: one in the air over its squares, not)
         // (Sleep's sphere on the party said in words beside the aim: the tint alone before (the gold outline only where height matters), and by the SRD its pool takes the weakest first, friend or foe -- 11-06, the desk's read of
         // his 17:42:29Z fight, Aurdin's Sleep on himself at R1, and two of the four in the 17:49 loss)
