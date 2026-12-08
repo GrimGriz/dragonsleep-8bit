@@ -3,7 +3,7 @@
    that link are magic."): the rules his eye wants played where the engine plays them, on the class floor, one beat after another, the dice pinned where a beat needs
    them to fall one way (its card says so). At the end of each beat the show waits: ENTER (or E, or a click) plays it again, → the next, ← the one before.
 
-     deep16/?rulesshow             every beat, in order · &only=antitoxin,pudding,leather,heatmetal,metal,gust,gridfixes1106,gridfix1107,gridfix1110,postures,ailights1113,aileads1114 keeps to those (a beat's id or its group),
+     deep16/?rulesshow             every beat, in order · &only=antitoxin,pudding,leather,heatmetal,metal,gust,gridfixes1106,gridfix1107,gridfix1110,postures,ailights1113,aileads1114,pikeline1208 keeps to those (a beat's id or its group),
                                    IN THE ORDER THE ADDRESS NAMES THEM (11-24, the seat eyes-1124: the file's order before -- his "doesn't seem to be the right card for what's on the screen", the
                                    card naming the chuul's claw first and the show opening on Gennet's yield) · &beat=N starts at the Nth · &fast no pauses, no waits (the bench)
                                    · &cast=story the story's four in the roles (11-24, his "seeing a gallery with goblins and generic NPCs..." on a card that named Aurdin): Aurdin the wizard,
@@ -24,7 +24,7 @@
     var get = function (k) { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(q); return m ? decodeURIComponent(m[1]) : null; };
     var FAST = /[?&]fast\b/.test(q), lv = +(get('lvl') || 0), L = lv >= 1 && lv <= 20 ? lv : 5, STORY = get('cast') === 'story';
     // (&cast=story: no class band -- the Battle walks in the fixture's four at L, the story's own sheets: js/battle.js, an npc fight with no party)
-    var B = new D.Battle({ npc: { foes: ['giantspider', 'pudding', 'hobgoblin', 'grayooze', 'goblin', 'gennet', 'wolf', 'wolf', 'bandit', 'chuul', 'harpy', 'bugbear', 'bandit', 'robber', 'thug', 'giantbat', 'giantbat', 'giantbat', 'giantbat', 'giantbat', 'patrollady'], party: STORY ? null : ['cleric:' + L + ':human', 'bard:' + L + ':human', 'wizard:' + L + ':human', 'rogue:' + L + ':human', 'paladin:' + L + ':human'] },
+    var B = new D.Battle({ npc: { foes: ['giantspider', 'pudding', 'hobgoblin', 'grayooze', 'goblin', 'gennet', 'wolf', 'wolf', 'bandit', 'chuul', 'harpy', 'bugbear', 'bandit', 'robber', 'thug', 'giantbat', 'giantbat', 'giantbat', 'giantbat', 'giantbat', 'patrollady', 'trooperpike', 'trooperpike', 'trooperpike'], party: STORY ? null : ['cleric:' + L + ':human', 'bard:' + L + ':human', 'wizard:' + L + ':human', 'rogue:' + L + ':human', 'paladin:' + L + ':human'] },
       fightDef: D.classFight(L, { what: STORY ? 'The grid\'s rules, shown with the four' : 'The grid\'s rules, shown', intro: 'A beat at a time. ENTER plays a beat again.' }) });
     B.rulesshow = true; B.storyCast = STORY;
     var enter0 = B.enter;
@@ -704,6 +704,44 @@
       var l = since(n), clear = G.foesNear(la, la.x, la.y, 5).length === 0, hit = /Patrol Lady > (Paladin|Bard) 5  ([A-Za-z ]+?)  /.exec(l), cast = !!hit, dis = /in melee/.test(l);
       return [clear && cast && !dis, (clear ? 'she stepped clear' : 'she stayed beside a foe') + '; ' + (cast ? 'struck from there (' + hit[2] + ' at the ' + hit[1].toLowerCase() + ')' : 'struck NO ONE') + (dis ? ', one "in melee": ' + l.slice(Math.max(0, l.indexOf('in melee') - 260), l.indexOf('in melee') + 9) : ', none "in melee"') + (clear && cast && !dis ? '' : ' -- her turn: ' + l.slice(0, 500))];
     }
+    // ---- THE PIKE LINE WITH NO SHIELDS, STAGED (2026-12-08, the soldiering seat; the group pikeline1208, deep16/?rulesshow&only=pikeline1208&lvl=3). His card of
+    // 12-04 on eyes-pike-line-1201: "no, just a massacre really" -- the watched fight (03:57:17Z, seed 4) had the three Pike Troopers dead in two rounds to a fighter's
+    // greatsword and a wizard's rays, THE THRUST never called, and the card could not show what it asked. Here the line is set by the engine's own SET PIKES and the
+    // paladin walks into it, the dice pinned: KEEP BACK holds him off; then, his save pinned to pass, he comes 20 ft straight on, the pikes are SET AGAINST THE CHARGE,
+    // and the line's caller calls THE THRUST -- the caller's bonus action, each mate's reaction, three thrusts pinned to land (js/features.js F.setPikes, F.keepBack,
+    // F.chargeStep, F.pikeThrust). The paladin's hit points are deep for the show
+    var pikemen = foes.filter(function (w) { return w.kind === 'trooperpike'; }), Fp = D.features;
+    function setLine() { // (the three in a row across the floor, the paladin south of them; each sets by the ring's own SET PIKES, the middle one last so it joins both)
+      var cards = mark();
+      [pikemen[0], pikemen[2], pikemen[1]].forEach(function (p) { turn(p); if (Fp.canSetPikes(B, p)) Fp.setPikes(B, p); B.active = null; });
+      pikemen.forEach(function (p) { p.reaction = 1; });
+      return pikemen.every(function (p) { return Fp.pikeSet(p, B) && p.conds.pikes.line && p.conds.pikes.face[0] === 0 && p.conds.pikes.face[1] === 1; }) && Fp.pikeLineOf(B, pikemen[1]).length === 3 && /in a pike line/.test(since(cards));
+    }
+    function* pikeKeep() {
+      stage([paladin].concat(pikemen), [[0, 4], [-1, 0], [0, 0], [1, 0]]); paladin.maxhp = paladin.hp = 200;
+      say(['Three Pike Troopers, no shield among them, and the paladin 20 ft off. Each SETS PIKES beside the next: a pike line, facing the paladin.']); yield W(50);
+      var line = setLine(); yield W(70);
+      say(['The paladin walks at the middle of the line. KEEP BACK: a Strength save, pinned to fail (a 3), or pushed 5 ft back with the move ended.']); yield W(60);
+      setPin(null, [3]); var n = mark(), y0 = pikemen[1].y;
+      yield* walkUp(paladin, pikemen[1].x, y0 + 1); yield W(80);
+      var l = since(n), kept = /keeps [^|]* back with the pike/.test(l) && /HELD OFF/.test(l), off = paladin.y - y0;
+      return [line && kept && off >= 3, (line ? 'the three set, a pike line of 3 facing south' : 'the line NOT set') + '; ' + (kept ? 'KEEP BACK held the paladin off' : 'no KEEP BACK') + ': the paladin stands ' + off * 5 + ' ft from the line, out of the pikes\' reach'];
+    }
+    function* pikeThrustBeat() {
+      stage([paladin].concat(pikemen), [[0, 6], [-1, 0], [0, 0], [1, 0]]); paladin.maxhp = paladin.hp = 200;
+      say(['The same line, the paladin 30 ft off this time.']); yield W(40);
+      var line = setLine(); yield W(50);
+      say(['The paladin comes 20 ft straight at it. The KEEP BACK save is pinned to pass (an 18): the paladin presses in, and the pikes are SET AGAINST THE CHARGE.']); yield W(60);
+      setPin(17, [18]); var n = mark(), y0 = pikemen[1].y, hp0 = paladin.hp;
+      yield* walkUp(paladin, pikemen[1].x, y0 + 2); yield W(80);
+      var l1 = since(n), pressed = /PRESSES IN/.test(l1), setN = (l1.match(/sets the pike against the charge/g) || []).length;
+      say(['The middle Pike Trooper\'s turn: THE THRUST, the line\'s own call (its bonus action, each mate\'s reaction). Every thrust is pinned to land.']); yield W(60);
+      var n2 = mark(), caller = pikemen[1]; B.round = 2; turn(caller); var could = Fp.canThrust(B, caller);
+      yield* fire(Fp.pikeThrust(B, caller)); B.active = null; yield W(90);
+      var l2 = since(n2), called = /calls the thrust: the pike line of 3 thrusts as one/.test(l2), thr = (l2.match(/thrusts with the line/g) || []).length, die = /set against the charge \+\d+/.test(l2), spent = pikemen[0].reaction === 0 && pikemen[2].reaction === 0 && caller.turn.bonus === 0;
+      return [line && pressed && setN >= 1 && could && called && thr === 3 && die && spent && paladin.hp < hp0,
+        (pressed ? 'the paladin pressed in' : 'the paladin was NOT let in') + '; set against the charge by ' + setN + ' of the line; ' + (called ? 'THE THRUST called, ' + thr + ' thrusts' : 'THE THRUST not called') + (die ? ', the charge\'s extra die on a hit' : ', NO extra die') + '; ' + (spent ? 'the caller\'s bonus action and both mates\' reactions spent' : 'the costs NOT as the card says') + '; the paladin lost ' + (hp0 - paladin.hp)];
+    }
     var BEATS = [
       { id: 'antitoxin', group: 'antitoxin', name: 'The antitoxin', what: 'A giant spider\'s bite is a CON save against poison (DC 11; 2d8 poison, half on a save). Without the antitoxin the cleric rolls one die; with it, two, and keeps the better -- the SRD\'s advantage on saves against poison. The bar reads antitoxin while it lasts (the fight).', run: antitoxin },
       { id: 'puddingweapon', group: 'pudding', name: 'The pudding and a plain weapon', what: 'The cleric\'s mace is plain (nothing magic in this party): each blow that lands on the black pudding burns the cleric (its Corrosive Form, 1d8 acid) and eats the mace, -1 and -2 to its damage, and the third eats it through -- gone, fists after.', run: puddingWeapon },
@@ -742,6 +780,8 @@
       { id: 'aidarkout', group: 'ailights1113', name: 'Going dark', what: 'Your "definitely" (the AI knows when to go without light). One that sees in the dark, with nobody on its side needing the light and someone on yours blinded without it, puts out a light it holds and stamps out one burning on the floor beside it (the turn\'s free hand on an object). One that needs the light leaves it be.', run: aiDarkOut },
       { id: 'ailantern', group: 'ailights1113', name: 'The lantern, the roost, and both hands', what: 'A hooded lantern in the AI\'s hands is lit hood down under a roost (dim 5 ft, and the roof sleeps) and hood up anywhere else. A light costs the AI the hand it costs you: none with a shield or a second weapon, and a crossbow, a bow or a two-handed weapon lets it fall.', run: aiLantern },
       { id: 'realsurprise', group: 'postures', name: 'Real surprise, any fight', what: 'Your "we should have \'real\' surprise": any fight where someone starts hidden -- a lurker, a rune\'s ambush, a story\'s hidden foes, one of ours who hid -- rolls the SRD\'s surprise, each hider\'s Stealth against each passive Perception on the other side; whoever notices no threat takes no turn in round 1. A spider lurking against the cleric and the wizard; then the rogue, hidden, against a goblin.', run: realSurprise },
+      { id: 'pikekeep', group: 'pikeline1208', name: 'A pike line, no shields: KEEP BACK', what: 'Your card of 12-04 on the pike line: "no, just a massacre really" -- the watched fight never showed it. Staged: three Pike Troopers with no shield among them set a PIKE LINE, and the paladin walks at it. KEEP BACK on the two squares ahead of the line: a Strength save or pushed 5 ft back, the move ended.', run: pikeKeep },
+      { id: 'pikethrust', group: 'pikeline1208', name: 'A pike line: SET AGAINST THE CHARGE, THE THRUST', what: 'The same line. The paladin comes 20 ft straight at it and is let in: the pikes are SET AGAINST THE CHARGE (the next hit one more weapon die). Then the line\'s own call, THE THRUST: the caller\'s bonus action and each mate\'s reaction, every pike with the paladin in reach ahead thrusts at once. Once a round for a line.', run: pikeThrustBeat },
     ];
 
     // &only= in the address's own order (11-24): each name's beats (a group keeps its file order inside it), a beat named twice shown once
