@@ -39,6 +39,47 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the grid seat grid-1208 -- a big one's outline under the mouse
+- built: a creature bigger than Medium under the mouse wears its cube's outline over the figures (the box it is picked by), red when ATTACK would strike it (deep16/js/ui.js overlay)
+- see it: `deep16/?npc=stonegiant,giantbat&lvl=9` -- your turn, ATTACK, the mouse on the giant's head or sides, then on the bat's wings
+- judge: his *"on valid attack all the floor tiles associated with the giant highlight"*: does the giant itself outline now
+- commits: branch `grid-1208`, `eac26ee5`
+
+### 2026-12-08 -- the grid seat grid-1208 -- the climb's wheel the climb's way
+- built: up a face the wheel starts at the top: Shift+wheel down lowers where it stops 5 ft a step, up raises it, past the top the whole climb again (deep16/js/ui.js UI.stepClimb)
+- see it: `deep16/?npc=goblin,goblin&vs=druid:5&lvl=5&map=climbfloor&fresh=1` -- WILD SHAPE, WOLF SPIDER, the foot of the north-east face, MOVE, the cursor on the top square, Shift+wheel
+- judge: his *"downwheel seems to make it go up"*: does down go down now (the sprite on the wall is a question to him, not built)
+- commits: branch `grid-1208`, `ecd21144`
+
+### 2026-12-08 -- the grid seat grid-1208 -- fliers begin in the air
+- built: a foe with a fly speed starts its fight 5 ft over its ground, where the fight flies them (deep16/js/flight-ai.js)
+- see it: `deep16/?npc=darkmantle,darkmantle,stirge,giantbat&vs=fighter:3,cleric:3&lvl=3&watch&seed=1`
+- judge: his *"probably, but they start on the ground"*: up from the first frame, and do they keep the air
+- commits: branch `grid-1208`, `95447696`
+
+### 2026-12-08 -- the grid seat grid-1208 -- THROW's rings, and Fly cast on two again
+- built: THROW's near ring red (a colour past the palette's end had drawn as whatever came before; the HELP/FREE NET greens the same); Fly again on one the caster's own Fly holds keeps it up (deep16/js/ui.js R; deep16/js/grimoire.js E.fly)
+- see it: `deep16/?npc=goblin,goblin,goblin&vs=fighter:5,wizard:7,cleric:5&lvl=7&spells=fly&fresh=1` -- the fighter's THROW HANDAXE; the wizard's Fly on the cleric, then Fly at 4th on the fighter and the cleric
+- judge: his *"close ones looked white?"* and *"but cleric had fly overwritten"*: red within 20 ft, gold past; both fly, both come down when it ends
+- commits: branch `grid-1208`, `a1b9ca79`, `12e3eebe`
+
+### 2026-12-08 -- the grid seat grid-1208 -- Magic Missile says foes on the wheel too
+- built: the wheel's line "at foes you can see", as the aim card says (deep16/js/magic.js)
+- see it: `deep16/?npc=goblin,goblin,goblin&vs=aurdin:5,lymen:5&lvl=5` -- Aurdin's SPELLS, Magic Missile, then its aim
+- judge: his *"says creature in the wheel, foe on the card"*: the two agree (a dark test is the card seat's door)
+- commits: branch `grid-1208`, `bec84711`
+
+### 2026-12-08 -- the grid seat grid-1208 -- the mirror double breaks when felled
+- built: the Harbinger's mirror double at 0 breaks like glass and is gone, as when he falls first (deep16/js/traits.js TR.onDown)
+- see it: `deep16/?npc=harbinger&vs=aurdin:9,vivian:9,barley:9,lymen:9&lvl=9&watch&seed=1&callN=read&rise&fresh=1` (Aurdin's Cone of Cold fells it in round 1)
+- judge: his *"double died first and lay there"*: is it gone like glass now
+- commits: branch `grid-1208`, `a94fc927`
+
+### 2026-12-08 -- the grid seat grid-1208 -- an area in the air drawn there
+- built: an area's point lifted clear of the ground draws its squares edged at that height, in the spell's colour (deep16/js/ui.js overlay)
+- see it: `deep16/?npc=goblin,goblin,giantbat&vs=wizard:5,fighter:5&lvl=5&fly&fresh=21c` -- fly the fighter 30 ft up, then the wizard's Fireball, Shift+wheel its point up to him
+- judge: his *"looks like it hits the ground - no air squares highlighted"*: does the sphere show up there, the fighter ringed
+- commits: branch `grid-1208`, `d7f8e729`
 ### 2026-12-08 -- the cutter seat recut-1208 (the lanes desk's) -- the see-through pass: 42 figures whose dark cloth went to the navy, re-cut whole
 - built: the navy key -- the shared cutters cut these at a navy tolerance of 10 with the drawn ground shadow flooded, not 30 (tools/vivian-sheet.py and tools/doran-sheet.py NAVY_1208; dev/navy-key-1208-check.py finds the fault at game size, 41 of 64 looks RED before, 0 after). Re-cut: Halldor (halldor_p1, halldor_p2), Hedda (hedda_p1, hedda_p2), the sect's blade (sectblade_p1, sectblade_p2), Ragna, Torvald (torvald_p1, torvald_p2), Brann (brann_p1, brann_p2), Ulf, Thyra, Geir, Dagny, Ketil, Gudrun, Asdis, Nellvey's hold pose, Katarina (katarina_p1, katarina_p2), Gennet (gennet_p1, gennet_p2), Ingrith's town figure, Vivian (vivian_p2, vivian_p3), Pyro (pyro_p1, pyro_p2), the trooper (trooper_p1, trooper_p2), the pike trooper, the crossbow trooper, the drill-sergeant's town figure, the dragger, the gate watch, the road patrol, the three dwarf costumes (lamp-keeper, cook, survivor), the knellback, the owlbear, the werewolf.
 - see it: `deep16/?gallery&shelf=creatures&rows=sectblade_p2,halldor_p2,hedda_p2,torvald_p2&beside&lvl=3` and `...&rows=ragna_p1,torvald_p1,sectblade_p1,hedda_p1&beside&lvl=3`; turn them round, the N views most (his "particularly noticeable in northern facings"). The rest on their own shelves.

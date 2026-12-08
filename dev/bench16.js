@@ -4652,6 +4652,96 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     return;
   }
   function GN_setup(Bx) { if (window.DS.G && window.DS.G.setup && window.DS.G.map) window.DS.G.setup(window.DS.G.map, Bx.units); }
+  // THE GRID SEAT OF 12-08 (mode=grid1208; the lanes desk's grid-1208, on his cards of 12-06 to 12-08, the ear fold `the-lab\ear-fold-2026-12-08-noted.md`): the fight-floor
+  // things his cards found, one numbered part an item (the grid's rules lane, its 12-08 section)
+  if (get('mode', '') === 'grid1208') {
+    var repG8 = { checks: [], errors: [] }, d0G8 = D.d, UIg8 = D.ui, Gg8 = D.grid;
+    function okG8(what, v) { repG8.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkG8(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function sideG8(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function kindG8(Bx, k) { return Bx.units.filter(function (u) { return u.kind === k; })[0]; }
+    function runG8(g) { var v, k = 0, st; while (g && k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function logG8(Bx, n) { return (Bx.log || []).slice(n).join(' | ').replace(/\{\/?[a-z]*\}/g, ''); }
+    function drawG8(Bx) { var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; Bx.t += 1; Bx.draw(cv.getContext('2d')); }
+    try {
+      // 1 THE BIG ONE OUTLINED (eyes-cube-pick-1013, his "on valid attack all the floor tiles associated with the giant highlight"): the stone giant under the mouse on a
+      // hero's turn, ATTACK in hand -- its cube's outline is drawn (B.hullShown); a Medium goblin under it is not
+      var B1 = mkG8('?npc=stonegiant,goblin&lvl=9&vs=fighter:9'), f1 = sideG8(B1, 'party')[0], sg1 = kindG8(B1, 'stonegiant'), gb1 = kindG8(B1, 'goblin');
+      D.rules.startTurn(f1); B1.active = f1; B1.req = { turn: f1 }; B1.tool = 'attack'; B1.menu = null; B1.cursor = { x: sg1.x, y: sg1.y }; B1.hoverUnit = sg1; drawG8(B1);
+      var hs1 = B1.hullShown; B1.hoverUnit = gb1; B1.cursor = { x: gb1.x, y: gb1.y }; drawG8(B1);
+      okG8('1 the stone giant (size ' + sg1.size + ') under the mouse with ATTACK: its cube outlined (' + hs1 + '); the goblin under it: none (' + B1.hullShown + ')', hs1 === sg1.id && B1.hullShown === null);
+      // 2 THE CLIMB'S WHEEL (eyes-climb-layer-1015, his "downwheel seems to make it go up"): a climber at the foot of a face, the cursor on its top -- nothing picked is the whole
+      // face; a step down picks a height part way up (not "to the top"); a step up from there back to the whole face; a step up with the whole face picked: refused
+      var B2 = mkG8('?npc=goblin&lvl=5&vs=druid:5&map=climbfloor'), d2 = sideG8(B2, 'party')[0], m2 = Gg8.map, st2 = m2.def.step, face2 = null;
+      d2.climbs = 40; sideG8(B2, 'foe').forEach(function (g) { g.x = 1; g.y = 1; });
+      for (var y2 = 1; y2 < m2.h - 1 && !face2; y2++) for (var x2 = 1; x2 < m2.w - 1 && !face2; x2++) {
+        var s2 = m2.at(x2, y2); if (!s2 || !s2.walk) continue;
+        [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(function (dd) { if (face2) return; var t2 = m2.at(x2 + dd[0], y2 + dd[1]); if (!t2 || !t2.walk) return; var dz = m2.gz(x2 + dd[0], y2 + dd[1]) - m2.gz(x2, y2); if (dz > st2 * 4 && dz < st2 * 12) face2 = { foot: [x2, y2], top: [x2 + dd[0], y2 + dd[1]] }; });
+      }
+      if (!face2) okG8('2 a face on the climbing floor', false);
+      else {
+        d2.x = face2.foot[0]; d2.y = face2.foot[1]; Gg8.setup(m2, B2.units); D.rules.startTurn(d2); B2.active = d2; B2.req = { turn: d2 }; B2.tool = 'move'; B2.menu = null; B2.cache = null;
+        B2.cursor = { x: face2.top[0], y: face2.top[1] }; B2.climbZ = null; B2.climbFor = null;
+        var f2 = UIg8.climbFace(B2, d2, face2.top[0], face2.top[1]), zT2 = f2 && f2.zT, zF2 = f2 && f2.zF;
+        var up0 = UIg8.stepClimb(B2, 1), z0 = B2.climbZ;
+        var dn1 = UIg8.stepClimb(B2, -1), z1 = B2.climbZ, card1 = (B2.cards || []).map(function (c) { return c.lines.join(' '); }).join(' / ').replace(/\{\/?[a-z]*\}/g, '');
+        var dn2 = UIg8.stepClimb(B2, -1), z2b = B2.climbZ;
+        var up3 = UIg8.stepClimb(B2, 1), up4 = UIg8.stepClimb(B2, 1), z4 = B2.climbZ;
+        okG8('2 the face ' + JSON.stringify(face2) + ' (' + (f2 && f2.up ? 'up' : 'none') + ', ' + Math.round((zT2 - zF2) / st2 * 2.5) + ' ft): up with the whole face picked refused (' + up0 + ', ' + z0 + '); down picks part way (' + dn1 + ', ' + (z1 == null ? 'the whole face' : Math.round((z1 - zF2) / st2 * 2.5) + ' ft up') + ': "' + card1.slice(-90) + '"); down again lower (' + (z2b == null ? '-' : Math.round((z2b - zF2) / st2 * 2.5)) + ' ft); up twice back to the whole face (' + up3 + ', ' + up4 + ', ' + z4 + ')',
+          !!f2 && f2.up && up0 === false && dn1 === true && z1 != null && z1 < zT2 && z1 > zF2 && !/to the top/.test(card1.slice(-120)) && z2b != null && z2b < z1 && up3 && up4 && z4 == null);
+      }
+      // 3 THE FLIERS BEGIN ALOFT (eyes-fliers-every-1021c, his "probably, but they start on the ground"): the darkmantles, the stirge and the giant bat 5 ft up as the fight opens
+      var B3 = mkG8('?npc=darkmantle,darkmantle,stirge,giantbat&vs=fighter:3,cleric:3&lvl=3'), fl3 = sideG8(B3, 'foe').filter(function (u) { return u.flies; });
+      okG8('3 the fliers as the fight opens: ' + fl3.map(function (u) { return u.kind + ' ' + (Gg8.aloft(u) ? Math.round((u.fz - Gg8.groundAt(u, u.x, u.y)) / Gg8.map.def.step * 2.5) + ' ft up' : 'on the ground'); }).join(', '), fl3.length === 4 && fl3.every(function (u) { return Gg8.aloft(u); }));
+      // 4a THE THROW'S RING (eyes-throw-fly-1015, his "close ones looked white?"): a ramp's step past its end was undefined and the canvas kept the colour before; the near ring red
+      // (the ring's colour is drawn, not read back: js/ui.js R now clamps a step past a ramp's end to its last; this reads the ramp the old line asked past)
+      okG8('4a a ramp step past its end: fire has ' + D.PAL.ramps.fire.length + ' steps, so the old R(fire, 3) was undefined; the throw ring asks red 4 now (' + D.PAL.ramps.red[4] + ')', D.PAL.ramps.fire.length === 3 && !!D.PAL.ramps.red[4]);
+      // 4b FLY AGAIN ON ONE ALREADY FLYING BY IT (his record of 12-06 17:26Z, "but cleric had fly overwritten"): the wizard's readied Fly on the cleric, then the 4th-level Fly on
+      // the fighter and the cleric -- the first's end leaves the cleric flying, and the new spell's end brings both down
+      var B4 = mkG8('?npc=goblin,goblin,goblin&vs=fighter:5,wizard:7,cleric:5&lvl=7&spells=fly'), pr4 = sideG8(B4, 'party'), fi4 = pr4.filter(function (u) { return u.cls === 'fighter'; })[0], wz4 = pr4.filter(function (u) { return u.cls === 'wizard'; })[0], cl4 = pr4.filter(function (u) { return u.cls === 'cleric'; })[0];
+      fi4.x = 8; fi4.y = 8; wz4.x = 9; wz4.y = 8; cl4.x = 10; cl4.y = 8; Gg8.setup(Gg8.map, B4.units); D.rules.startTurn(wz4); B4.active = wz4;
+      runG8(D.magic.cast(B4, wz4, 'fly', 3, cl4)); var c4a = !!cl4.conds.flying;
+      cl4.fz = Gg8.groundAt(cl4, cl4.x, cl4.y) + 2 * Gg8.LAYER();
+      var n4 = (B4.log || []).length; runG8(D.magic.cast(B4, wz4, 'fly', 4, { units: [fi4, cl4] })); var l4 = logG8(B4, n4);
+      okG8('4b the 4th-level Fly on the fighter and the cleric (Fly from the 3rd on the cleric, 10 ft up): both fly (' + !!fi4.conds.flying + ', ' + !!cl4.conds.flying + '), the cleric still up (' + Gg8.aloft(cl4) + '), the concentration ' + (wz4.conc && wz4.conc.id) + ' (' + l4.slice(0, 200) + ')', c4a && !!fi4.conds.flying && !!cl4.conds.flying && cl4.flies && Gg8.aloft(cl4) && !/already/.test(l4));
+      D.magic.endConc(B4, wz4, 'test'); B4.flyCheck();
+      okG8('4b the wizard\'s concentration ends: both come down (' + !fi4.conds.flying + ', ' + !cl4.conds.flying + ', the cleric aloft ' + Gg8.aloft(cl4) + ')', !fi4.conds.flying && !cl4.conds.flying && !Gg8.aloft(cl4));
+      // 5 MAGIC MISSILE'S WORDS (eyes-seewords-1031, his "says creature in the wheel, foe on the card"): the wheel's line and the aim card both say a foe
+      var B5 = mkG8('?npc=goblin&vs=wizard:5&lvl=5'), wz5 = sideG8(B5, 'party')[0], e5 = { id: 'magicmissile', g: D.magic.geo('magicmissile'), sp: D.magic.data('magicmissile'), slot: 1, level: 1 };
+      var wl5 = D.magic.summary ? D.magic.summary(e5, wz5) : '', ac5 = UIg8.aimWords(e5.g, 3);
+      okG8('5 Magic Missile: the wheel "' + wl5 + '", the card "' + ac5 + '"', /foes you can see/.test(wl5) && /a foe you can see/.test(ac5) && !/creature/.test(wl5));
+      // 6 THE BULETTE AT THE BREACH (eyes-breach-road-1029, his "he seems to just sit on the road and fight"): where it starts, and whether that square lets it go under
+      // -- the card's door (?npc=bulette&map=breach) put it up, half on the road at the far end, where it can never go under: the door's, not the rule's. The story fight
+      // starts it under the torn slabs; there it may go under, and nowhere on the road may it come up
+      var B6 = mkG8('?npc=bulette&lvl=5&map=breach'), bu6 = kindG8(B6, 'bulette'), road6 = Gg8.foot(bu6).filter(function (q) { return Gg8.solidFloor(q[0], q[1]); }).length;
+      var B6s = new D.Battle({ fight: 'bulette' }); D.battle = B6s; B6s.enter(); var k6 = 0; while (!B6s.order.length && k6++ < 4000) B6s.co.next(); var bs6 = kindG8(B6s, 'bulette'), roadS6 = Gg8.foot(bs6).filter(function (q) { return Gg8.solidFloor(q[0], q[1]); }).length;
+      var upRoad6 = 0, upOff6 = 0; bs6.under = true; for (var y6 = 0; y6 < Gg8.map.h; y6++) for (var x6 = 0; x6 < Gg8.map.w; x6++) { if (!Gg8.canStand(bs6, x6, y6)) continue; if (Gg8.foot(bs6, x6, y6).some(function (q) { return Gg8.solidFloor(q[0], q[1]); })) upRoad6++; else upOff6++; }
+      okG8('6 the card\'s door: the bulette up at ' + bu6.x + ',' + bu6.y + ', ' + road6 + ' of its squares on the road (the door\'s, the card seat\'s); the story fight: under ' + !!bs6.under + ' at ' + bs6.x + ',' + bs6.y + ', ' + roadS6 + ' on the road; under the ground it may be at ' + upOff6 + ' places off the road, ' + upRoad6 + ' on it', roadS6 === 0 && upRoad6 === 0 && upOff6 > 0);
+      // 7 THE HARBINGER'S PACK BY THE PARTY READ (eyes-harbinger-toys-1008c, his "his hyena didn't spawn?"): GreyFang 11 and Lymen 7 read 18 -- none called, by the table
+      // ruled 10-08; and the mirror double felled on its own breaks like glass (eyes-mirror-double-1008c, his "double died first and lay there")
+      var B7 = mkG8('?npc=harbinger&vs=greyfang:11,lymen:7&lvl=7&callN=read'), hb7 = kindG8(B7, 'harbinger');
+      okG8('7 the party read for GreyFang and Lymen: strength ' + D.traits.strength(B7) + ', hyenas ' + D.traits.packFor(B7, hb7) + ' (the table: ' + JSON.stringify(D.traits.PACK_TABLE.slice(0, 3)) + ')', D.traits.packFor(B7, hb7) === 0);
+      var B7b = mkG8('?npc=harbinger&vs=aurdin:9,vivian:9,barley:9,lymen:9&lvl=9&callN=read'), hb7b = kindG8(B7b, 'harbinger'); D.DOUBLE_FRAC = 0.25;
+      B7b.active = hb7b; hb7b.hp = Math.floor(hb7b.maxhp / 2); hb7b.risen = false; var n7 = (B7b.log || []).length;
+      D.rules.startTurn(hb7b); try { runG8(D.traits.turn(B7b, hb7b)); } catch (e7) { repG8.errors.push('7 his turn: ' + e7); }
+      var db7 = B7b.units.filter(function (u) { return u.mirrorDouble; })[0];
+      if (!db7) okG8('7 the mirror double stood up at his rise (' + logG8(B7b, n7).slice(0, 200) + ')', false);
+      else { var n7b = (B7b.log || []).length; B7b.hurt(db7, db7.hp + 5, 'cold'); var l7 = logG8(B7b, n7b); okG8('7 the double felled while he stands: gone like glass (left ' + db7.left + ', dead ' + db7.dead + ': ' + l7.slice(0, 160) + ')', db7.left === true && db7.dead === true && /breaks like glass/.test(l7)); }
+      D.DOUBLE_FRAC = null;
+      // 8 AN AREA LIFTED TO A FLIER (eyes-aimtint-air-1021c, his "looks like it hits the ground - no air squares highlighted"): the fighter 30 ft up, the Fireball's point lifted
+      // to it -- no ground square tinted, the fighter caught in the air
+      var B8 = mkG8('?npc=goblin,goblin,giantbat&vs=wizard:5,fighter:5&lvl=5&fly'), wz8 = sideG8(B8, 'party').filter(function (u) { return u.cls === 'wizard'; })[0], fi8 = sideG8(B8, 'party').filter(function (u) { return u.cls === 'fighter'; })[0];
+      fi8.fz = Gg8.groundAt(fi8, fi8.x, fi8.y) + 6 * Gg8.LAYER(); D.rules.startTurn(wz8); B8.active = wz8; B8.req = { turn: wz8 }; B8.tool = 'spell'; B8.menu = null;
+      B8.spell = { id: 'fireball', slot: 3, g: D.magic.geo('fireball'), sp: D.magic.data('fireball'), n: 1, name: 'Fireball' }; B8.cursor = { x: fi8.x, y: fi8.y }; B8.aimFor = B8.spell; B8.aimZ = fi8.fz;
+      var sh8 = UIg8.areaShow(B8, wz8, B8.spell.g, fi8.x, fi8.y); B8.airShown = null; drawG8(B8);
+      okG8('8 ... and its squares drawn up there, in the air: ' + B8.airShown, B8.airShown > 0);
+      okG8('8 Fireball lifted 30 ft to the fighter: ' + sh8.tint.length + ' ground squares tinted (of ' + sh8.sq.length + '), caught ' + sh8.caught.map(function (w) { return w.name; }).join(',') + ', in the air ' + sh8.air.map(function (w) { return w.name; }).join(','), Gg8.tall() && sh8.tint.length === 0 && sh8.air.indexOf(fi8) >= 0);
+    } catch (eG8) { repG8.errors.push(String(eG8 && eG8.stack || eG8).slice(0, 900)); }
+    D.d = d0G8;
+    var failG8 = repG8.checks.filter(function (c) { return /^FAIL/.test(c); }).length;
+    var preG8 = document.createElement('pre'); preG8.id = 'out'; preG8.textContent = 'BENCH16 ' + JSON.stringify(repG8); document.body.appendChild(preG8);
+    return;
+  }
   // THE SEAT FIXES OF 12-05 (mode=fixes1205; the lanes desk's seat fixes-1205, on his "2 - fix the stuff that's not pikes and shields/soldiering"): his cards and records of
   // 12-04 and 12-05, one numbered part an item (the grid's rules lane, its 12-05 section)
   if (get('mode', '') === 'fixes1205') {
