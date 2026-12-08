@@ -1793,8 +1793,38 @@
     var pk = B.units.filter(function (w) { return w !== c && formFit(B, c, w) && F.pikeReady(w) && !F.bearsShield(w) && !F.pikeSet(w, B); });
     var kf = knownFoes(B, c), near = function (w) { return kf.length ? Math.min.apply(null, kf.map(function (f) { return G.dist(w, f); })) : 0; };
     var lead = sh.indexOf(c) >= 0 ? c : sh.slice().sort(function (a, b) { return near(a) - near(b); })[0];
+    // A PIKE THAT CALLS IT TAKES ITS OWN PLACE IN THE RANK (2026-12-08, the soldiering seat, on his card of 12-05, eyes-pikes-rank-1120: "Round one: do the pikes walk to
+    // the rank behind the shields? No: mostly, seemed one fella got left out" -- his watched fight of 12-05 01:57:06Z, four ogres, seed 2: Pike 1 called FORM UP, its
+    // bonus action; the call set four shields and the three other pikes; Pike 1 walked to the rank's fourth square with no bonus action left to set there, and the MARCH
+    // that followed went 10 ft without it. It stood two rows behind its line till round two). The caller, where it bears a pike and no shield, is the last of the
+    // plan's pikes: it steps to a rank square by the same step and is set by its own call, as a caller that bears a shield takes its place in the line -- its
+    // reaction kept, its move held as a set pike's is. The plan is laid for the others first: where no rank square is left that the caller can come to, it is as it
+    // was (the caller not set). Not a readied call's caller (the reaction's: its own turn is still to come)
     var plan = F.formPlan(B, lead, { pace: halfPace, only: sh, pikes: pk });
-    if (plan) plan.pikes = pk;
+    // THE LINE IT CALLS FACES A FOE (2026-12-08, the soldiering seat, from the same watched fight, round 3: Pike 2 called FORM UP for two shields standing either side
+    // of an ogre; F.frontFor weighed the front from where the two stood, not from where the line would stand, and took south on a tie -- "the line stands: 2 shields
+    // set facing south", the ogre beside it and nothing before it, Pike 3 set on its north side, "ahead of the shields' line" as the desk read it; the next shield to
+    // act spent its move on a PIVOT to turn it). Where the line the plan lays has no foe it knows of SQUARELY before it -- past its front and between its two ends,
+    // not out in the cone off an end (F.inFront's) -- the other three fronts are laid too, and the one whose own line has the most foes squarely before it is the
+    // call's (a tie, the one whose nearest of them is nearest: a line is not laid with its back to the foe beside it to face one across the floor); none with any, the plan as it was
+    if (plan && F.FORMUP_FRONT !== false) {
+      var kfF = knownFoes(B, c).filter(function (w) { return G.dist(c, w) <= 60; });
+      var nearF = Infinity;
+      var sqF = function (pl) {
+        var f = pl.face, pp = [-f[1], f[0]], at = pl.line.map(function (q) { return q[0] * pp[0] + q[1] * pp[1]; }), lo = Math.min.apply(null, at), hi = Math.max.apply(null, at), fr = pl.line[0][0] * f[0] + pl.line[0][1] * f[1];
+        nearF = Infinity; return kfF.filter(function (w) { return G.foot(w).some(function (q) { var a = q[0] * pp[0] + q[1] * pp[1], fw = q[0] * f[0] + q[1] * f[1] - fr; if (!(fw > 0 && a >= lo && a <= hi)) return false; nearF = Math.min(nearF, fw); return true; }); }).length;
+      };
+      if (kfF.length && !sqF(plan)) {
+        var bestF = null;
+        [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(function (f) {
+          if (f[0] === plan.face[0] && f[1] === plan.face[1]) return;
+          var pl = F.formPlan(B, lead, { pace: halfPace, only: sh, pikes: pk, face: f }), n = pl ? sqF(pl) : 0, m = nearF;
+          if (n && (!bestF || n > bestF.n || (n === bestF.n && m < bestF.m))) bestF = { n: n, m: m, pl: pl };
+        });
+        if (bestF) plan = bestF.pl;
+      }
+    }
+    if (plan) plan.pikes = pk.concat(F.FORMUP_CALLER !== false && F.pikeReady(c) && !F.bearsShield(c) && !F.pikeSet(c, B) && !c.conds.prone && !c.conds.restrained ? [c] : []);
     return plan;
   };
   F.canFormUp = function (B, u) { return !!(u && u.turn && u.turn.bonus > 0 && F.soldiering(u) && !(B.formedUp && B.formedUp[u.side] === B.round) && F.formUpAble(B, u).length >= 2); };
@@ -1836,8 +1866,10 @@
     }
     var rankSq = set.map(function (m) { return [m.x - face[0], m.y - face[1]]; });
     for (var j = 0; j < plan.pikes.length; j++) {
-      var q = plan.pikes[j]; if (!(yield* seat(q, rankSq))) continue;
-      q.conds.pikes = { x: q.x, y: q.y, face: face.slice() }; q.reaction = 0; F.faceFront(B, q); rank.push(q);
+      var q = plan.pikes[j]; if (q === c && rdy) continue; // (the caller's own place: F.formUpPlan, 12-08 -- not on a readied call)
+      if (!(yield* seat(q, rankSq))) continue;
+      q.conds.pikes = { x: q.x, y: q.y, face: face.slice() }; F.faceFront(B, q); rank.push(q);
+      if (q === c) { if (c.turn) { c.turn.pikeMove = c.turn.move; c.turn.move = 0; c.turn.rankHeld = true; } } else q.reaction = 0; // (the caller: its call's own step, its move held from here as SET PIKES holds it)
     }
     plan.round = B.round; (B.wallForm = B.wallForm || {})[c.side] = plan;
     var fw = FACE_WORD[face.join(',')] || '';
@@ -1916,7 +1948,7 @@
   }
   F.formPlan = function (B, u, o) { // (o: FORM UP's, 12-02 -- `pace` each one's feet, `only` the shields called, `pikes` the pikes called)
     var grp = F.formGroup(B, u); if (o && o.only) grp = grp.filter(function (w) { return o.only.indexOf(w) >= 0; }); if (grp.length < 2) return null;
-    var face = F.frontFor(B, u, grp), p = [-face[1], face[0]], mates = grp.filter(function (w) { return w !== u; }), pikes = o && o.pikes ? o.pikes.filter(function (w) { return grp.indexOf(w) < 0; }) : formPikes(B, grp);
+    var face = o && o.face ? o.face.slice() : F.frontFor(B, u, grp), p = [-face[1], face[0]], mates = grp.filter(function (w) { return w !== u; }), pikes = o && o.pikes ? o.pikes.filter(function (w) { return grp.indexOf(w) < 0; }) : formPikes(B, grp);
     var spF = (o && o.pace) || speedOf, mine0 = o && o.pace ? spF(u) : B.active === u && u.turn ? u.turn.move : speedOf(u);
     var postF = D.postures && D.postures.of ? D.postures.of(u) : null; if (postF && postF.kind === 'stand') mine0 = 0; // (one laid to STAND holds its square: js/postures.js; DEFEND's leash is G.reach's own)
     // (A STORY FIGHT'S LINE IS LAID WHERE IT IS MEANT: the Line's four on their bridge, the garrison in the story -- the caller takes the front and sets on its square, as it
