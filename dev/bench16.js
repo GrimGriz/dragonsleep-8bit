@@ -7850,6 +7850,55 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preN);
     return;
   }
+  // THE INN'S CARDS OF 12-08 (mode=inn1208; the inn seat of 12-08, on his notes at Sylvia's table of 12-06 to 12-08): (1) the guest floor drawn over the house one storey
+  // up by the painted house (half its 72 px walls, not half the code's 36 px roof), the house clipped to it while it is drawn, the clip gone after; (2) Gennet and the child
+  // walk together, the child in front, Gennet a step behind in the square she has left -- no hopscotch; (3) the long table's dishes drawn a column at a time after the
+  // table's own slices; (4) the bays after their stalls and before the stalls' near rails drawn again; (5) the stone sorted under the child stood on its north square
+  if (get('mode', '') === 'inn1208') {
+    var rep8 = { checks: [], errors: [], notes: [] }, mem8 = {}, st8g = D.store.get, st8s = D.store.set, mu8 = D.music, sfx8 = D.sfx, In8 = D.inn, IP8 = D.innprops, A8 = D.secondact, H8 = D.house;
+    function ok8(what, v) { rep8.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function top8() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
+    function play8(id) { var bt = In8.BEATS.filter(function (b) { return b.id === id; })[0]; if (!bt) return null; In8.play(bt); var s = top8(); for (var k = 0; k < 4 && s && s.roam && s.co; k++) { var st = s.co.next(); if (st.done) break; } return top8(); }
+    function reset8() { H8.playing = false; H8.cur = null; In8.watching = null; In8.bedding = null; In8.invest = null; In8.pinned = null; In8.zoom0 = null; D.sfx = sfx8; }
+    D.store.get = function (k) { return mem8[k] ? JSON.parse(mem8[k]) : null; }; D.store.set = function (k, v) { mem8[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    try {
+      D.seed = 1208;
+      // 1. the guest floor one storey up, the house clipped under it
+      var B1 = play8('rite'), sp1 = IP8.houseSpec ? IP8.houseSpec('house', In8.HOUSE, false) : null, z1 = In8.upZ();
+      if (sp1) ok8('THE GUEST FLOOR ONE STOREY UP: upZ ' + z1 + ' of the painted house\'s ' + sp1.H + ' px walls', z1 === Math.round(sp1.H / 2) && z1 > 18);
+      else rep8.notes.push('the walls\' sheet not come in the bench: upZ ' + z1 + ' (the code\'s roof\'s half)');
+      var V1 = null; if (B1 && B1.roam) { V1 = In8.upView(B1, { at: In8.WATCH.window, face: [1, 0] }); }
+      ok8('WHILE THE FLOOR IS DRAWN ON IT, THE HOUSE CLIPPED TO IT: ' + JSON.stringify(IP8.upCut), !!V1 && !!IP8.upCut && IP8.upCut.z === V1.z && IP8.upCut.r === In8.HOUSE);
+      var pts1 = []; IP8.upClip({ beginPath: function () { }, moveTo: function (x, y) { pts1.push([x, y]); }, lineTo: function (x, y) { pts1.push([x, y]); }, closePath: function () { } }, IP8.upCut || { z: 36, r: In8.HOUSE });
+      ok8('THE CLIP\'S TOP AT THE FLOOR\'S HEIGHT, NOT THE ROOF\'S: six corners, the north corner at the floor ' + JSON.stringify(pts1[0]), pts1.length === 6 && Math.abs(pts1[0][1] - D.iso.toScreen(0, D.iso.center(In8.HOUSE[0] - 0.5, In8.HOUSE[1] - 0.5, (IP8.upCut || { z: 36 }).z).y).y) < 0.5);
+      if (B1 && B1.roam) In8.upViewOff(B1);
+      ok8('THE CLIP GONE WITH THE VIEW: ' + IP8.upCut, IP8.upCut === null);
+      // 2. Gennet and the child together, the child in front
+      var f2 = B1.roam.flags, lk = In8.DOORS.lake, Y2 = A8.cast(B1, f2, [lk[0] + 1, lk[1]]), to2 = A8.PATH.half, tr2 = [], bad2 = [];
+      var g2 = A8.walkAll(B1, Y2, to2), gx = 0; for (; gx < 400; gx++) { var s2 = g2.next(); var G2 = Y2.gennet, K2 = Y2.kid; tr2.push(G2.x + ',' + G2.y + '/' + K2.x + ',' + K2.y); if (Math.max(Math.abs(G2.x - K2.x), Math.abs(G2.y - K2.y)) !== 1) bad2.push(tr2[tr2.length - 1]); if (s2.done) break; }
+      ok8('GENNET A STEP BEHIND THE CHILD THE WHOLE WAY, ENDING ' + to2 + ' and the child beside her: ' + tr2.join(' '), !bad2.length && Y2.gennet.x === to2[0] && Y2.gennet.y === to2[1] && Y2.kid.x === to2[0] + 1 && Y2.kid.y === to2[1] && tr2.length > 2);
+      A8.clear(B1, Y2); reset8();
+      // 5. the stone under whoever stands on its north square
+      var m5 = D.iso.map, st5 = (m5.props || []).filter(function (p) { return p.piece === 'shore_stone'; }), S5 = A8.STONE;
+      ok8('THE STONE SORTED UNDER THE CHILD ON IT: its slices ' + st5.map(function (p) { return p.depth; }).join(',') + ' < ' + (S5[0] + S5[1] + 0.6), st5.length === 2 && st5.every(function (p) { return p.depth < S5[0] + S5[1] + 0.6; }));
+      // 3. the dishes a column at a time
+      var B3 = play8('sacfaint'), m3 = D.iso.map, ds3 = (m3.props || []).filter(function (p) { return p.kind === 'innsupper'; }), dep3 = {}; ds3.forEach(function (p) { dep3[Math.floor(p.depth)] = (dep3[Math.floor(p.depth)] || 0) + 1; });
+      var lng3 = (m3.props || []).filter(function (p) { return p.piece === 'inn_longtable'; }), fr3 = lng3.map(function (p) { return Math.floor(p.depth); }), mx3 = Math.max.apply(null, fr3);
+      ok8('THE LONG TABLE\'S DISHES DRAWN WITH ITS FRONT COLUMNS, UP TO ITS FRONT CORNER ' + mx3 + ': by depth ' + JSON.stringify(dep3), ds3.length > 4 && !!dep3[mx3] && Object.keys(dep3).length >= 4);
+      reset8();
+      // 4. the bays between their stalls and the stalls' near rails
+      var B4 = play8('barn'), m4 = D.iso.map, rs4 = (B4 && B4.riders || []).filter(function (r) { return r.stall; }), fr4 = (m4.props || []).filter(function (p) { return p.kind === 'innstallfront'; }), rows4 = [];
+      var good4 = rs4.length === 2 && rs4.every(function (r) { var x1 = r.x, y1 = r.y + 1, rail = fr4.filter(function (p) { return Math.abs(p.depth - (x1 + y1 + 0.57)) < 1e-6; })[0]; rows4.push(r.x + ',' + r.y + ' ' + r.depth + (rail ? ' rail ' + rail.depth : ' no rail')); return !!rail && r.depth > x1 + y1 + 0.5 && r.depth < rail.depth && rail.depth < x1 + y1 + 0.6; });
+      ok8('THE BAYS AFTER THEIR STALLS, THE STALLS\' NEAR RAILS OVER THEM, BEFORE THE AISLE: ' + rows4.join('; '), good4);
+      reset8();
+    } catch (e8) { rep8.errors.push(String(e8 && e8.stack || e8).slice(0, 900)); }
+    reset8(); if (In8) { In8.stay = false; In8.bedHere = null; In8.duePlay = null; }
+    D.store.get = st8g; D.store.set = st8s; D.music = mu8;
+    var pre8 = document.createElement('pre'); pre8.id = 'out'; pre8.textContent = 'BENCH16 ' + JSON.stringify(rep8);
+    document.body.appendChild(pre8);
+    return;
+  }
   // THE WAGON NIGHT'S NOTES, 11-18 (mode=inn1118; the inn-night seat of 11-18, on his playthrough NOTES of 11-16 night and his notes at Sylvia's table of 11-17/18): the
   // window to the yard with no stair's sound and the camera drawn back, not panned; one Katarina while the wagon is in; Doran on his own face; INVESTIGATE's one alone in the
   // yard fight, the rest out of the front door on round two, and Lymen's word said on his face with him on the field; the bribe on the speakers' own faces, Katarina staying
