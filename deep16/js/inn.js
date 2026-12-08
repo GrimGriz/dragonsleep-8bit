@@ -1905,6 +1905,18 @@
   // their heads NE, at the mattress's height (u.liftZ, In.BEDLIFT: as Willem stands on the wagon's box), and any more on the floor beside them; the rest of the second watch
   // (`awake`) up and stood in the room, by the one at the window, facing it. THE SEAT'S CALL, his to overrule: the greeting's reads stay the watcher's alone (RULED 11-13)
   In.BEDLIFT = 7;
+  // THEIR HEADS NE, BY EACH ONE'S OWN SHEET (12-08, the inn seat of 12-08; his note on eyes-watch-beds-1124, "barley and viv head is west, lymen is east - check sprites, we
+  // might not have a correct option"; the cutter recut-1208's read of the sheets, then this seat's own render of every prone frame): a lying figure's head is where its sheet
+  // drew it, not where its facing points. Barley's and Aurdin's prone frames have the head NE when they face SW (1); Lymen's lies nearly flat in every diagonal and his NE (5)
+  // puts the head east, the nearest there is (his diagonal prone is on the dream list); a sheet with no prone frame (Vivian's) is drawn standing turned onto its side, the
+  // head west by the old quarter turn -- it is turned instead so the head points along the grid's NE (u.lieTurn, js/sprites.js S.draw o.lieTurn)
+  In.HEADNE = { barley: 1, aurdin: 1, lymen: 5 };
+  In.headNE = function (u) {
+    var sh = u.sheet || '', k = Object.keys(In.HEADNE).filter(function (n) { return sh.indexOf(n) === 0; })[0];
+    u.facing = k ? In.HEADNE[k] : D.spr.facingFor(0, -1);
+    if (D.spr.proneFrame && D.spr.proneFrame(sh) < 0) { u.lieTurn = Math.PI / 2 - Math.atan2(1, 2); u.facing = 0; } else delete u.lieTurn; // (up turned to the screen's NE: 63 degrees clockwise; drawn from the front, face up)
+    return u;
+  };
   In.abed = function (B, heroes, awake) {
     var G = D.grid, t = B.roam.token, at = In.WATCH.at, win = In.WATCH.window, out = [], spots = [], beds = [], dist = function (a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); };
     var upF = !!(D.roam.def && D.roam.def.key === In.UP); // (the beds are the guest floor's: its 'z')
@@ -1916,7 +1928,7 @@
       var u = In.unit(B, { id: 'abed' + i, kind: 'commoner', at: [t.x, t.y], name: h.name, face: [0, -1] });
       var bed = beds.filter(function (q0) { return !B.units.some(function (w) { return w !== u && w.x === q0[0] && w.y === q0[1]; }); })[0], q = bed || spots.filter(function (q0) { return free(u, q0); })[0];
       if (!q) { In.gone(B, u); return; }
-      u.x = q[0]; u.y = q[1]; u.abed = true; u.bystander = true; if (h.sheet) u.sheet = h.sheet; u.conds.asleep = { by: 'night' }; u.conds.prone = true; u.facing = D.spr.facingFor(0, -1); if (bed) u.liftZ = In.BEDLIFT; out.push(u);
+      u.x = q[0]; u.y = q[1]; u.abed = true; u.bystander = true; if (h.sheet) u.sheet = h.sheet; u.conds.asleep = { by: 'night' }; u.conds.prone = true; In.headNE(u); if (bed) u.liftZ = In.BEDLIFT; out.push(u);
     });
     (awake || []).forEach(function (h, i) {
       var u = In.unit(B, { id: 'awake' + i, kind: 'commoner', at: [t.x, t.y], name: h.name, face: [-1, 0] });
@@ -1963,7 +1975,7 @@
     In.upViewOff(B);
     if (B.units.indexOf(t) < 0) In.offFloor(B, false);
     var at = o.at || In.WATCH.window; t.x = A0[0] + at[0]; t.y = A0[1] + at[1]; t.tween = null; t.upZ = Z; t.anim = 'idle'; if (o.face) t.facing = D.spr.facingFor(o.face[0], o.face[1]); R0.path = null;
-    (o.abed || []).forEach(function (a, i) { var u = In.unit(B, { id: 'abedUp' + i, kind: 'commoner', at: [A0[0] + a.x, A0[1] + a.y], name: a.name, face: [0, 1] }); u.abed = true; u.bystander = true; u.upZ = Z; if (a.sheet) u.sheet = a.sheet; if (a.facing != null) u.facing = a.facing; if (a.awake) { u.awake = true; return; } u.conds.asleep = { by: 'night' }; u.conds.prone = true; if (a.lift) u.liftZ = a.lift; }); // (the second watch's others up and stood, the sleepers on the beds: In.abed, 11-24)
+    (o.abed || []).forEach(function (a, i) { var u = In.unit(B, { id: 'abedUp' + i, kind: 'commoner', at: [A0[0] + a.x, A0[1] + a.y], name: a.name, face: [0, 1] }); u.abed = true; u.bystander = true; u.upZ = Z; if (a.sheet) u.sheet = a.sheet; if (a.facing != null) u.facing = a.facing; if (a.awake) { u.awake = true; return; } u.conds.asleep = { by: 'night' }; u.conds.prone = true; In.headNE(u); if (a.lift) u.liftZ = a.lift; }); // (the second watch's others up and stood, the sleepers on the beds: In.abed, 11-24)
     // THE HOUSE AS HIGH AS THE FLOOR ON IT (12-08, the inn seat of 12-08; his note on eyes-scene-walks-1113g, "roof tiles look wrong compared to floor stub edge"): the
     // house's painted walls and roof stood whole under the floor, so the roof showed past the floor's far edge. While the floor is drawn on it the house is drawn only up to
     // the floor (js/innprops.js IP.upCut), its walls meeting the floor's edge

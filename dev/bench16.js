@@ -7982,6 +7982,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var good4 = rs4.length === 2 && rs4.every(function (r) { var x1 = r.x, y1 = r.y + 1, rail = fr4.filter(function (p) { return Math.abs(p.depth - (x1 + y1 + 0.57)) < 1e-6; })[0]; rows4.push(r.x + ',' + r.y + ' ' + r.depth + (rail ? ' rail ' + rail.depth : ' no rail')); return !!rail && r.depth > x1 + y1 + 0.5 && r.depth < rail.depth && rail.depth < x1 + y1 + 0.6; });
       ok8('THE BAYS AFTER THEIR STALLS, THE STALLS\' NEAR RAILS OVER THEM, BEFORE THE AISLE: ' + rows4.join('; '), good4);
       reset8();
+      // 6. the sleepers' heads NE by each one's own sheet (his note on eyes-watch-beds-1124, "barley and viv head is west, lymen is east"): Barley and Aurdin facing SW (their
+      // prone frames' head NE), Lymen NE (head east, the nearest his sheet has), a sheet with no prone frame turned onto its back head NE and centred on its square; and the
+      // same carried to the guest floor drawn over the house
+      var B6 = play8('bigroom'), hs6 = (B6.roam.members || []).filter(function (u) { return /^(barley|vivian|aurdin|lymen)/i.test(u.name || ''); }).map(function (u) { return { name: u.name, sheet: u.sheet }; });
+      var sl6 = In8.abed(B6, hs6, []), rw6 = sl6.map(function (u) { return u.name + ' ' + u.sheet + ' f' + u.facing + (u.lieTurn != null ? ' turn ' + u.lieTurn.toFixed(2) : ''); });
+      var want6 = function (u) { var n = (u.name || '').toLowerCase(), pf = D.spr.proneFrame(u.sheet); if (pf < 0) return u.lieTurn != null && Math.abs(u.lieTurn - (Math.PI / 2 - Math.atan2(1, 2))) < 1e-6; return u.lieTurn == null && u.facing === (/^lymen/.test(n) ? 5 : /^(barley|aurdin)/.test(n) ? 1 : D.spr.facingFor(0, -1)); };
+      var up6 = In8.upView(B6, { at: In8.WATCH.window, face: [-1, 0], abed: sl6.map(function (u) { return { name: u.name, sheet: u.sheet, x: u.x, y: u.y, facing: 0, lift: u.liftZ || 0 }; }) }), su6 = B6.units.filter(function (u) { return /^abedUp/.test(u.id || ''); });
+      ok8('THE SLEEPERS\' HEADS NE BY THEIR OWN SHEETS, ON THE BEDS AND OVER THE HOUSE: ' + rw6.join('; ') + ' / up: ' + su6.map(function (u) { return u.name + ' f' + u.facing; }).join(', '), sl6.length >= 3 && sl6.every(want6) && su6.length === sl6.length && su6.every(want6));
+      In8.upViewOff(B6); reset8();
     } catch (e8) { rep8.errors.push(String(e8 && e8.stack || e8).slice(0, 900)); }
     reset8(); if (In8) { In8.stay = false; In8.bedHere = null; In8.duePlay = null; }
     D.store.get = st8g; D.store.set = st8s; D.music = mu8;

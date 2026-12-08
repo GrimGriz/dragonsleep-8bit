@@ -235,7 +235,7 @@
     ctx.save();
     if (o && o.alpha != null) ctx.globalAlpha = o.alpha;
     if (o && o.stone) ctx.filter = 'grayscale(1) brightness(1.08) contrast(0.92)'; // (a statue: its own shading in grey -- petrified, js/ui.js, 10-08)
-    if (o && o.lie) { ctx.translate(x, y); ctx.rotate(-Math.PI / 2 + (o.rock || 0)); ctx.translate(-x, -y + 6); } // (o.rock: one down laughing shakes with it -- js/ui.js, 10-02)
+    if (o && o.lie) { ctx.translate(x, y); ctx.rotate((o.lieTurn != null ? o.lieTurn : -Math.PI / 2) + (o.rock || 0)); ctx.translate(-x, -y + (o.lieShift != null ? o.lieShift : 6)); } // (o.lieShift: the body's middle on the square, not its feet -- a sleeper on a bed) (o.lieTurn: a sleeper turned so the head points where the scene lays it -- js/inn.js In.headNE, 12-08) // (o.rock: one down laughing shakes with it -- js/ui.js, 10-02)
     if (wg && wg.under) S.wield(ctx, wg, Math.round(x), Math.round(y));
     ctx.drawImage(img, fr * fw, sy, fw, fh, dx, dy, fw, fh);
     if (wg && !wg.under) { // over him, his fists drawn again on top so the hands close on the shaft
