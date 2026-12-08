@@ -278,6 +278,71 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(pre8);
     return;
   }
+  // THE SOLDIERING SEAT OF 12-08, ITS SECOND TURN, CHECKED (mode=soldier1208b; his "go on all leans" and "veto that rule for everyone like for the dwarves"), each staged
+  // on the formation door's own fighters and run by the engine:
+  //   1 THE CORNER IS OF ITS WALL: three shields set and a pike behind the east one; the east one turns the CORNER -- one colour for all four marks; the pike still
+  //     set; a DRESS east (toward the corner) goes, the corner and its pike with it; a MARCH called by the corner itself moves all three; the corner's reaction is +1
+  //     on the push's DC; a PIVOT swings it, still the line's corner
+  //   2 FORM UP GATHERS A SHIELD SET ALONE: one set alone 15 ft ahead, three behind not set -- the call makes one wall of four
+  //   3 A SHIELD SET ALONE LEAVES AT NO COST: its bonus action kept, its move back, SET SHIELDS still open; a joined one pays the bonus action
+  //   4 A CLASS FIGHTER'S SET PIKE THROWS FROM THE RANK: no foe within its pike's 10 ft, one within a handaxe's range -- the class AI throws, and the pike is still set
+  if (get('mode', '') === 'soldier1208b') {
+    var repC = { checks: [], errors: errs }, Fc = D.features, Gc = D.grid, RUc = D.rules;
+    function okC(what, v) { repC.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runC(g) { var v, k = 0, st; while (g && k++ < 20000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function mkC(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); while (!Bx.order.length) Bx.co.next(); Bx.dark = false; return Bx; }
+    function layC(Bx, at) { Bx.units.forEach(function (w) { var p = at[w.name] || at[w.side === 'foe' ? 'foe' + Bx.units.filter(function (x) { return x.side === 'foe'; }).indexOf(w) : '']; if (p) { w.x = p[0]; w.y = p[1]; } else { w.dead = true; w.hp = 0; w.x = 0; w.y = 0; } }); Bx.units = Bx.units.filter(function (w) { return !w.dead; }); Bx.order = Bx.units.slice(); Bx.cache = null; Gc.setup(Bx.map, Bx.units); Bx.units.forEach(function (w) { RUc.startTurn(w); w.reaction = 1; }); }
+    function byC(Bx, n) { return Bx.units.filter(function (w) { return w.name === n; })[0]; }
+    function setC(w, f) { w.conds.wall = { x: w.x, y: w.y, face: f.slice() }; }
+    function turnC(Bx, w) { RUc.startTurn(w); Bx.active = w; }
+    try {
+      // 1
+      var B1 = mkC('?npc=ogre,ogre&formation=3,1&lvl=3&seed=5'); layC(B1, { 'Shield 1': [6, 7], 'Shield 2': [7, 7], 'Shield 3': [8, 7], 'Pike 1': [8, 8], foe0: [6, 1] });
+      var s1 = byC(B1, 'Shield 1'), s2 = byC(B1, 'Shield 2'), s3 = byC(B1, 'Shield 3'), p1 = byC(B1, 'Pike 1'), og1 = B1.units.filter(function (w) { return w.side === 'foe'; })[0], N = [0, -1];
+      [s1, s2, s3].forEach(function (w) { setC(w, N); }); p1.conds.pikes = { x: p1.x, y: p1.y, face: N.slice() };
+      B1.round = 2; turnC(B1, s3); var cornered = Fc.setCorner(B1, s3), marks = Fc.wallMarks(B1), nsC = marks.map(function (m) { return m.n; }), oneCol = marks.length === 4 && nsC.every(function (n) { return n === nsC[0]; });
+      var cm = marks.filter(function (m) { return m.u === s3; })[0];
+      okC('1 the east end turns the CORNER (' + cornered + '): the marks\' numbers ' + nsC.join(',') + ' -- one colour for the three shields and the pike; the corner\'s own arrow points ' + (cm ? cm.face : '?') + ' (want one number, 1,0)', cornered && oneCol && !!cm && cm.face[0] === 1 && cm.face[1] === 0);
+      okC('1 the pike behind the one that turned is still set: ' + Fc.pikeSet(p1, B1) + '; the line the corner stands in: ' + Fc.wallOf(B1, s3).map(function (w) { return w.name; }).join(', ') + ' (want true; Shield 1, Shield 2)', Fc.pikeSet(p1, B1) && Fc.wallOf(B1, s3).length === 2 && Fc.wallOf(B1, s3).indexOf(s3) < 0);
+      B1.round = 3; turnC(B1, s1); var canD = Fc.canDress(B1, s1, 1); runC(Fc.wallDress(B1, s1, 1, 1));
+      okC('1 DRESS east, toward the corner: open ' + canD + '; after 5 ft the three at ' + [s1, s2, s3].map(function (w) { return w.x + ',' + w.y; }).join(' ') + ', the corner still facing ' + s3.conds.wall.face + ' and joined ' + (Fc.cornerMates(B1, s3).length > 0) + ', its pike at ' + p1.x + ',' + p1.y + ' set ' + Fc.pikeSet(p1, B1) + ' (want true; 7,7 8,7 9,7; 1,0 true; 9,8 true)',
+        canD && s1.x === 7 && s2.x === 8 && s3.x === 9 && s3.y === 7 && s3.conds.wall.face[0] === 1 && Fc.cornerMates(B1, s3).length > 0 && p1.x === 9 && p1.y === 8 && Fc.pikeSet(p1, B1));
+      B1.round = 4; turnC(B1, s3); var canM = Fc.canMarch(B1, s3); runC(Fc.wallMarch(B1, s3, 1));
+      okC('1 MARCH called by the corner itself: open ' + canM + '; after 5 ft the three at ' + [s1, s2, s3].map(function (w) { return w.x + ',' + w.y; }).join(' ') + ', the corner facing ' + s3.conds.wall.face + ', its pike at ' + p1.x + ',' + p1.y + ' (want true; 7,6 8,6 9,6; 1,0; 9,7)',
+        canM && s1.y === 6 && s2.y === 6 && s3.y === 6 && s3.x === 9 && s3.conds.wall.face[0] === 1 && p1.y === 7);
+      og1.x = 7; og1.y = 4; B1.cache = null; Gc.setup(B1.map, B1.units); B1.round = 5; turnC(B1, s1); s2.reaction = 1; s3.reaction = 1;
+      var dcOn = Fc.pushDC(B1, s1, []), canP = Fc.canPush(B1, s1); Fc.CORNER_OF = false; var dcOff = Fc.pushDC(B1, s1, []); delete Fc.CORNER_OF;
+      okC('1 THE PUSH with an ogre before the line: open ' + canP + ', its DC ' + dcOn + ' with the corner\'s reaction, ' + dcOff + ' by the rule as it was (want true, one more)', canP && dcOn === dcOff + 1);
+      og1.x = 6; og1.y = 1; B1.cache = null; Gc.setup(B1.map, B1.units); B1.round = 6; turnC(B1, s1);
+      var pos = Fc.pivotOptions(B1, s1).filter(function (o) { return !o.about && o.moves.some(function (mv) { return mv.u === s3 && mv.face; }); }), po = pos[0]; if (po) runC(Fc.wallPivot(B1, s1, po));
+      okC('1 PIVOT: ' + pos.length + ' quarter turns carry the corner; after one (about ' + (po ? po.pivot.name : '-') + ', to face ' + (po ? po.face : '-') + ') the line faces ' + s1.conds.wall.face + ', the corner ' + s3.conds.wall.face + ', still its corner ' + (Fc.cornerMates(B1, s3).length > 0 && !!s3.conds.wall.corner) + ', one colour ' + (function () { var m = Fc.wallMarks(B1).filter(function (x) { return !x.pike; }); return m.length === 3 && m.every(function (x) { return x.n === m[0].n; }); })(),
+        pos.length > 0 && !!po && s1.conds.wall.face[0] === po.face[0] && s1.conds.wall.face[1] === po.face[1] && Fc.cornerMates(B1, s3).length > 0 && !!s3.conds.wall.corner && Fc.wallMarks(B1).filter(function (x) { return !x.pike; }).every(function (x, i, a) { return x.n === a[0].n; }));
+      // 2
+      var B2 = mkC('?npc=ogre,ogre&formation=4,0&lvl=3&seed=5'); layC(B2, { 'Shield 1': [7, 11], 'Shield 2': [8, 12], 'Shield 3': [9, 12], 'Shield 4': [7, 8], foe0: [8, 1] });
+      var c1 = byC(B2, 'Shield 1'), c4 = byC(B2, 'Shield 4'); setC(c4, N); B2.round = 1; turnC(B2, c1);
+      var able2 = Fc.formUpAble(B2, c1).length, did2 = runC(Fc.formUp(B2, c1)), w2 = Fc.wallOf(B2, c1);
+      okC('2 one set alone 15 ft ahead, three not set: FORM UP can call ' + able2 + ', called ' + did2 + ' -- the wall of ' + w2.length + ' at ' + w2.map(function (w) { return w.name.replace('Shield ', 'S') + '@' + w.x + ',' + w.y; }).join(' ') + ', Shield 4 in it ' + (w2.indexOf(c4) >= 0) + ' (want 4, true, 4, true)', able2 === 4 && did2 === true && w2.length === 4 && w2.indexOf(c4) >= 0);
+      // 3
+      var B3 = mkC('?npc=ogre,ogre&formation=3,0&lvl=3&seed=5'); layC(B3, { 'Shield 1': [7, 9], 'Shield 2': [10, 9], 'Shield 3': [11, 9], foe0: [8, 1] });
+      var a1 = byC(B3, 'Shield 1'), a2 = byC(B3, 'Shield 2'), a3 = byC(B3, 'Shield 3'); [a1, a2, a3].forEach(function (w) { setC(w, N); });
+      B3.round = 2; turnC(B3, a1); var cmd3 = B3.commands(a1).filter(function (c) { return c.id === 'leavewall'; })[0], mv0 = a1.turn.move;
+      runC(B3.exec(a1, { do: 'leavewall' })); var free3 = !a1.conds.wall && a1.turn.bonus === 1 && a1.turn.move > 0, reset3 = Fc.canSet(a1);
+      turnC(B3, a2); var cmd3b = B3.commands(a2).filter(function (c) { return c.id === 'leavewall'; })[0]; runC(B3.exec(a2, { do: 'leavewall' }));
+      okC('3 set alone: LEAVE THE WALL costs ' + (cmd3 && cmd3.cost) + ', the bonus action left ' + a1.turn.bonus + ', the move ' + mv0 + ' -> ' + a1.turn.move + ', SET SHIELDS open ' + reset3 + '; joined: it costs ' + (cmd3b && cmd3b.cost) + ', the bonus action left ' + a2.turn.bonus + ' (want F, 1, back, true; B, 0)',
+        !!cmd3 && cmd3.cost === 'F' && free3 && reset3 && !!cmd3b && cmd3b.cost === 'B' && !a2.conds.wall && a2.turn.bonus === 0);
+      // 4
+      var B4 = mkC('?npc=ogre,ogre&formation=2,1&lvl=3&seed=5'); layC(B4, { 'Shield 1': [7, 8], 'Shield 2': [8, 8], 'Pike 1': [7, 9], foe0: [7, 2] });
+      var t1 = byC(B4, 'Shield 1'), t2 = byC(B4, 'Shield 2'), k1 = byC(B4, 'Pike 1'); setC(t1, N); setC(t2, N); k1.conds.pikes = { x: k1.x, y: k1.y, face: N.slice() };
+      B4.round = 2; var n4 = (B4.log || []).length, cA = k1.classAI; k1.classAI = true; turnC(B4, k1);
+      var may4 = Fc.rankThrow(k1, B4), held4 = !!k1.turn.rankHeld; runC(D.ai.turn(B4, k1)); k1.classAI = cA; B4.active = null;
+      var l4 = (B4.log || []).slice(n4).join(' | ').replace(/\{\/?[a-z]*\}/g, ''), threw4 = /Pike 1 > Ogre\s+Handaxe/.test(l4);
+      okC('4 a class fighter\'s pike set in the rank, the ogre 25 ft off: the rank\'s throw open ' + may4 + ' (holding the rank ' + held4 + '); the class AI throws its Handaxe ' + threw4 + ', the pike still set after ' + Fc.pikeSet(k1, B4) + ', the pike its weapon again ' + (k1.weapon && k1.weapon.name) + ' (want true true; true, true, Pike)' + (threw4 ? '' : ' || ' + l4.slice(0, 500)),
+        may4 && held4 && threw4 && Fc.pikeSet(k1, B4) && !!k1.weapon && k1.weapon.name === 'Pike' && !k1.heldArm);
+    } catch (eC) { repC.errors.push(String(eC && eC.stack || eC).slice(0, 900)); }
+    var preC = document.createElement('pre'); preC.id = 'out'; preC.textContent = 'BENCH16 ' + JSON.stringify(repC);
+    document.body.appendChild(preC);
+    return;
+  }
   if (get('mode', '') === 'watchwall1120') {
     var repWw = { checks: [], fights: [], errors: [] }, Fw = D.features;
     function okWw(what, v) { repWw.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
@@ -23603,18 +23668,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var h9b = mkSw(); wallSw(h9b); h9b.m.conds.prone = true; var j9b = FSw.joined(h9b.f);
       okSw('out at no cost: the mate pushed to ' + at(h9.m) + ', set ' + set9 + ', the caller joined ' + j9 + ', AC ' + ac9 + ' -> ' + ac9b + '; the mate prone, the caller joined ' + j9b, !set9 && !j9 && ac9b === ac9 - 2 && !j9b);
       // 10. LEAVE: the bonus action alone (the seat's call with re-cut 3; the reaction till then), the move back
-      var h10 = mkSw(); setSw(h10, h10.f); RUSw.startTurn(h10.f); var mv10 = h10.f.turn.move; runSw(h10.B.exec(h10.f, { do: 'leavewall' }));
+      // (staged JOINED since 12-08, here and in 12: a shield set alone leaves at no cost now -- his "go on all leans", the soldiering seat's 7; mode=soldier1208b check 3 has the lone one)
+      var h10 = mkSw(); wallSw(h10); RUSw.startTurn(h10.f); var mv10 = h10.f.turn.move; runSw(h10.B.exec(h10.f, { do: 'leavewall' }));
       okSw('LEAVE: set ' + FSw.wallSet(h10.f) + ', the move ' + mv10 + ' -> ' + h10.f.turn.move + ', bonus ' + h10.f.turn.bonus + ', reaction ' + h10.f.reaction + ' (kept)', !FSw.wallSet(h10.f) && mv10 === 0 && h10.f.turn.move > 0 && h10.f.turn.bonus === 0 && h10.f.reaction === 1);
       // 12. a move click with shields set (11-20, his "clicking ... stops and asks player 'leave the <wall...>'"): the click becomes LEAVE THE WALL?; yes leaves (the bonus action)
       // and walks there; HOLD stays; with the bonus action spent it holds and says why
-      var h12 = mkSw(); setSw(h12, h12.f); RUSw.startTurn(h12.f); h12.B.active = h12.f; var got12 = null, ans0 = h12.B.answer; h12.B.answer = function (c) { got12 = c; };
+      var h12 = mkSw(); wallSw(h12); RUSw.startTurn(h12.f); h12.B.active = h12.f; var got12 = null, ans0 = h12.B.answer; h12.B.answer = function (c) { got12 = c; };
       h12.B.tool = 'move'; D.ui.actAt(h12.B, h12.f, h12.X, h12.Y + 1); h12.B.answer = ans0;
       var seen12 = [], g12 = h12.B.exec(h12.f, got12 || { do: 'none' }), v12, k12 = 0, st12;
       while (k12++ < 4000) { st12 = g12.next(v12); v12 = undefined; if (st12.done) break; if (st12.value && st12.value.prompt) { seen12.push(st12.value.prompt.title); v12 = st12.value.prompt.opts[0].value; } }
       okSw('a move click while set: the click is ' + JSON.stringify(got12 && got12.do) + ', asked ' + JSON.stringify(seen12) + '; then set ' + FSw.wallSet(h12.f) + ', at ' + at(h12.f) + ' (from ' + h12.X + ',' + h12.Y + '), bonus ' + h12.f.turn.bonus + ', reaction ' + h12.f.reaction,
         got12 && got12.do === 'wallmove' && seen12.some(function (t) { return /LEAVE THE WALL/.test(t); }) && !FSw.wallSet(h12.f) && at(h12.f) === h12.X + ',' + (h12.Y + 1) && h12.f.turn.bonus === 0 && h12.f.reaction === 1);
-      var h12b = mkSw(); setSw(h12b, h12b.f); RUSw.startTurn(h12b.f); h12b.B.active = h12b.f; runSw(h12b.B.exec(h12b.f, { do: 'wallmove', x: h12b.X, y: h12b.Y + 1 }));
-      var h12c = mkSw(); setSw(h12c, h12c.f); RUSw.startTurn(h12c.f); h12c.B.active = h12c.f; h12c.f.turn.bonus = 0; var n12c = (h12c.B.log || []).length; runSw(h12c.B.exec(h12c.f, { do: 'wallmove', x: h12c.X, y: h12c.Y + 1 }));
+      var h12b = mkSw(); wallSw(h12b); RUSw.startTurn(h12b.f); h12b.B.active = h12b.f; runSw(h12b.B.exec(h12b.f, { do: 'wallmove', x: h12b.X, y: h12b.Y + 1 }));
+      var h12c = mkSw(); wallSw(h12c); RUSw.startTurn(h12c.f); h12c.B.active = h12c.f; h12c.f.turn.bonus = 0; var n12c = (h12c.B.log || []).length; runSw(h12c.B.exec(h12c.f, { do: 'wallmove', x: h12c.X, y: h12c.Y + 1 }));
       var l12c = (h12c.B.log || []).slice(n12c).join(' ').replace(/\{\/?[a-z]*\}/g, '');
       okSw('HOLD THE WALL: set ' + FSw.wallSet(h12b.f) + ', at ' + at(h12b.f) + '; the bonus action spent: set ' + FSw.wallSet(h12c.f) + ', at ' + at(h12c.f) + ', "' + l12c.slice(0, 90) + '"',
         FSw.wallSet(h12b.f) && at(h12b.f) === h12b.X + ',' + h12b.Y && FSw.wallSet(h12c.f) && at(h12c.f) === h12c.X + ',' + h12c.Y && /holds the wall/.test(l12c));
@@ -24511,7 +24577,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 8. A NEIGHBOUR'S DOOR STILL SHOWS WHAT ITS ROW ASKS (js/eyes.js eyes-garrison-saves-1125, seed 3, watched): the Crossbow Trooper now shoots from where it stands and the
       // clerics weigh the bonus action -- the seeded fight runs another way: seed 3 stages no Sacred Flame on a trooper in round one now, so the row is written fresh on a seed that
       // does (reads=scan lists them)
-      var SEED8 = 2; // (the scan on these files, 12-02 -- the wall AI's changes of that day moved the dice: 2, 3, 6 to 16 -- the first; 4 till then)
+      var SEED8 = 1; // (the scan on these files, 12-08 -- the corner of its wall and the lone shield's rules moved the dice: 1, 3, 6 to 12, 15 -- the first; 2 from 12-02, 4 till then)
       var sfAt8 = function (seed) {
         D.scenes.length = 0; var B8 = D.npcFight('?npc=trooper,trooper,trooperxbow,trooperpike&vs=cleric:3,wizard:3,cleric:3&lvl=3&watch&seed=' + seed, {}); D.push(B8); D.battle = B8; B8.enter();
         var tm8 = D.features.WALL_TEAMS; if (D.features.WALL_TEAMS_SET) D.features.WALL_TEAMS = D.features.WALL_TEAMS_SET; // (the door as he opens it: the dwarves' own play on, js/soldier-dwarves.js -- 12-02)
@@ -35760,10 +35826,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     // each fight's beats: [name, the line that shows it]
     var LADY = function (who, spells) { return new RegExp('Patrol Lady \\(' + who + '\\)[^:]*: (' + spells + ')\\b'); };
     var BEATS = [
-      [['the NET', /\bNET\b.*Wagon Drill: thrown/], ['the HOOK', /HOOK.*Wagon Drill/], ['shields set', /sets shields, facing/]],
-      [['a Drillyard play', /TAKE THE LEGS|SPOOK|STRIKE BACK/], ['shields set', /sets shields, facing/], ['the NET', /\bNET\b.*Wagon Drill: thrown/], ['the HOOK', /HOOK.*Wagon Drill/]],
+      [['the NET', /\bNET\b.*Wagon Drill: thrown/], ['the HOOK', /HOOK.*Wagon Drill/], ['shields set', /sets shields, facing|the line stands: .*shields? set/]],
+      [['a Drillyard play', /TAKE THE LEGS|SPOOK|STRIKE BACK/], ['shields set', /sets shields, facing|the line stands: .*shields? set/], ['the NET', /\bNET\b.*Wagon Drill: thrown/], ['the HOOK', /HOOK.*Wagon Drill/]],
       [['the Fiend\'s own spells', LADY('the Fiend', 'BURNING HANDS|COMMAND|SCORCHING RAY|FIREBALL|STINKING CLOUD|HELLISH REBUKE')]],
-      [['shields set', /sets shields, facing/], ['pikes set', /sets (the [a-z ]+|pikes) behind/], ['a crossbow shot', /Crossbow Trooper > .*Crossbow/], ['the wall broken or turned (flanked, or missiles)', /breaks from the wall|calls PIVOT|calls ABOUT FACE/]],
+      [['shields set', /sets shields, facing|the line stands: .*shields? set/], ['pikes set', /sets (the [a-z ]+|pikes) behind|pikes? set behind/], ['a crossbow shot', /Crossbow Trooper > .*Crossbow/], ['the wall broken or turned (flanked, or missiles)', /breaks from the wall|calls PIVOT|calls ABOUT FACE/]],
       [['the ambush seen coming', /SEEN COMING: the ambush is off/], ['the ambush unseen', null]], // (unseen: the AMBUSH roll with no SEEN COMING after it -- js/postures.js P.seenComing)
       [['the Mirror\'s own spells', LADY('the Mirror', 'GLASS WHISPER|COMMAND|MIRROR IMAGE|HOLD PERSON|HYPNOTIC PATTERN|FEAR')], ['the Doubling or the Hand on the Neck', /THE DOUBLING|THE HAND ON THE NECK/], ['Hold Person or a Healing Word', /Mender: (HOLD PERSON|HEALING WORD)/]],
       [['the Fae King\'s own spells', LADY('the Fae King', 'SLEEP|CHARM PERSON|MIRROR IMAGE|INVISIBILITY|HOLD PERSON|HYPNOTIC PATTERN')], ['the Doubling or the Hand on the Neck', /THE DOUBLING|THE HAND ON THE NECK/], ['Hold Person or a Healing Word', /Mender: (HOLD PERSON|HEALING WORD)/]],
@@ -35850,11 +35916,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // the beats two fights share, read across both: the draggers in fights 1 and 2 (both squads carry two), the mender in 6 and 7 (she rides with those ladies) -- each seen in one
         // (11-26: the hold is a rate now, with the haul -- it goes on only where a rank can strike the netted one before its turn, js/features.js THE HOOK'S HOLD; the report's line)
         var JOINT = [{ names: ['the NET', 'the HOOK'], fights: [0, 1], label: 'the draggers, fights 1 and 2', why: ' -- his "27 - we\'re building a module with those guys in it?"' },
-                     { names: ['the Doubling or the Hand on the Neck', 'Hold Person or a Healing Word'], fights: [5, 6], label: 'the mender, fights 6 and 7', why: '' }];
+                     { names: ['the Doubling or the Hand on the Neck', 'Hold Person or a Healing Word'], fights: [5, 6], label: 'the mender, fights 6 and 7', why: '', rate: [0, 1] }]; // (rate: the mender's Hold Person or Healing Word is A RATE since 12-08, the soldiering seat -- measured `only=6 runs=12` and `only=7 runs=12` on the corner's build, 6 of 12 and 4 of 12: three runs of the two fights miss it about one gate in twenty-five whatever the code, and the corner's change to the walls of fights 1, 2 and 4 moved the dice to such a run; neither fight has a wall in it. It prints with its count and gates nothing, as RATE_F below)
         var jointOf = function (i, nmJ) { return JOINT.some(function (J) { return J.fights.indexOf(i) >= 0 && J.names.indexOf(nmJ) >= 0; }); };
         JOINT.forEach(function (J) {
           var sums = J.names.map(function (nmJ) { var n = 0; J.fights.forEach(function (i) { BEATS[i].forEach(function (b, j) { if (b[0] === nmJ) n += seenF[i][j]; }); }); return n; });
-          okF(sums.every(function (n) { return n > 0; }), J.label + ' (' + J.fights.reduce(function (a, i) { return a + reachedF[i]; }, 0) + ' fought): ' + J.names.map(function (nmJ, k) { return nmJ + ' ' + sums[k]; }).join(', ') + J.why);
+          okF(sums.every(function (n, k) { return n > 0 || !!(J.rate && J.rate[k]); }), J.label + ' (' + J.fights.reduce(function (a, i) { return a + reachedF[i]; }, 0) + ' fought): ' + J.names.map(function (nmJ, k) { return nmJ + ' ' + sums[k]; }).join(', ') + J.why);
         });
         okF(rowsF.net > 0 && rowsF.hook > 0, 'the dragger\'s own rows played: NET ' + rowsF.net + 'x, HOOK ' + rowsF.hook + 'x (deep16/art/dragger_p2 net and hook, the art desk\'s ART-168)');
         // (A RATE, NOT A CHECK -- 2026-11-26, the window, on the full gate's RED with ABOUT FACE: two beats come in fewer than half of a fight's plays, so three runs miss
