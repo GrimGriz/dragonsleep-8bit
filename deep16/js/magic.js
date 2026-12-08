@@ -101,7 +101,7 @@
     switch (g.shape) {
       case 'attack': return 'spell attack, ' + g.range + ' ft · ' + d + ' ' + sp.el;
       case 'rays': return n + ' rays, ' + g.range + ' ft · ' + sp.dmg + ' ' + sp.el + ' each';
-      case 'darts': return n + ' darts, ' + g.range + ' ft, at creatures you can see · 1d4+1 force each, never miss';
+      case 'darts': return n + ' darts, ' + g.range + ' ft, at foes you can see · 1d4+1 force each, never miss'; // (foes, as its aim card says and its click takes -- 12-08, his card eyes-seewords-1031: "says creature in the wheel, foe on the card")
       case 'splash': return 'a foe within ' + g.range + ' ft (and one beside it) · DEX · ' + d + ' acid';
       case 'cone': return g.len + '-ft cone · ' + save + ' · ' + d + ' ' + sp.el;
       case 'line': return g.len + '-ft line · ' + save + ' · ' + d + ' ' + sp.el;
