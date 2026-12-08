@@ -34,7 +34,14 @@
       this.packed = true; inv = this.inv = this.inv || [];
       F.pack.forEach(function (p) { var h = inv.filter(function (x) { return x.id === p.id; })[0]; if (h) h.n = (h.n || 0) + p.n; else inv.push({ id: p.id, n: p.n }); });
     }
-    if (FA.on(F)) this.units.forEach(function (u) { var d = u.side === 'foe' && u.kind && D.FOES[u.kind]; if (d && d.fly) { u.flies = true; u.speed = Math.max(u.speed || 0, d.fly); } });
+    // ... and they begin in the air, 5 ft over their ground (12-08, the grid seat, his card eyes-fliers-every-1021c: "probably, but they start on the ground" -- each took off on
+    // its first turn): one on a face, a rope or a host, under the ground, or with no room under the ceiling stays where the fight put it
+    if (FA.on(F)) this.units.forEach(function (u) {
+      var d = u.side === 'foe' && u.kind && D.FOES[u.kind]; if (!(d && d.fly)) return;
+      u.flies = true; u.speed = Math.max(u.speed || 0, d.fly);
+      if (u.fz != null || u.hang || u.riding || u.master || u.under || u.dead || u.object || !G.winged(u)) return;
+      var g0 = G.groundAt(u, u.x, u.y), z1 = Math.min(g0 + G.LAYER(), G.flyTop(u)); if (z1 > g0 + 0.5) { u.fz = z1; u.startAloft = true; }
+    });
     // a Ring of Flying already worn -- on a ring finger by the camp's EQUIP or the save's -- has its wings from the first round (10-13, the menus §2.3; Griz: "should use
     // standard equip ring interface (but make the not the binding type i think)": a ring slot like any ring, and no bond, as content/items.json has it)
     this.units.forEach(function (u) { if (u.side !== 'party' || u.flies || !u.src || !u.src.equip) return; var id = [u.src.equip.ring, u.src.equip.ring2].filter(function (x) { var it = x && item(x); return !!(it && it.ring && it.ring.fly); })[0]; if (id) { u.flies = true; u.ringFly = id; } });
