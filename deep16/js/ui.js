@@ -14,7 +14,7 @@
 (function () {
   var D = window.D16, I = D.input, G = D.grid, RU = D.rules, FX = D.fx;
   var UI = D.ui = {};
-  var R = function (r, i) { return D.PAL.ramps[r][i]; };
+  var R = function (r, i) { var a = D.PAL.ramps[r]; return a[Math.min(i, a.length - 1)]; }; // (a step past a ramp's end is its last: R('moss', 3) and R('fire', 3) were undefined and the canvas kept the colour before -- the throw's near ring drawn white, 12-08, his "close ones looked white?")
   var BAR_Y = 226, DEFER = null, WCTX = null, WC = null;
   function worldCanvas(w, h) {
     if (!WC) WC = document.createElement('canvas');
@@ -2788,7 +2788,7 @@
         }
       }
     }
-    if (tool === 'throw') { var thDs = D.Battle.throwSrc(B, u, B.toolSrc || u.throwPick), thD = thDs && thDs.atk; if (thD) B.units.forEach(function (w) { if (G.hostile(u, w) && G.standing(w) && !w.ethereal && G.range(u, w) <= thD.range[1] && G.los(u, w).clear) G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], G.range(u, w) <= thD.range[0] ? R('fire', 3) : R('gold', 2), 0.9); }); }); } // (a foe in its reach: red, gold at long range)
+    if (tool === 'throw') { var thDs = D.Battle.throwSrc(B, u, B.toolSrc || u.throwPick), thD = thDs && thDs.atk; if (thD) B.units.forEach(function (w) { if (G.hostile(u, w) && G.standing(w) && !w.ethereal && G.range(u, w) <= thD.range[1] && G.los(u, w).clear) G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], G.range(u, w) <= thD.range[0] ? R('red', 4) : R('gold', 3), 0.9); }); }); } // (a foe in its reach: red, gold at long range)
     if (tool === 'grapple') B.units.forEach(function (w) { if (D.Battle.grabbable(u, w)) G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], R('bone', 2), 0.9); }); }); // (the foes a grapple may seize: 10-15)
     if (tool === 'offhand') B.units.forEach(function (w) { if (UI.valid(B, u, w.x, w.y) === 'ok') G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], R('bone', 2), 0.9); }); }); // (the foes the off hand may reach: 10-15)
     if (tool === 'shove') B.units.forEach(function (w) { if (G.hostile(u, w) && G.standing(w) && !w.object && G.dist(u, w) <= G.reachOf(u) && D.Battle.sizeCat(w) <= D.Battle.sizeCat(u) + 1) G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], D.Battle.knockSq(u, w) ? R('fire', 3) : R('bone', 2), 0.9); }); }); // (one at an edge: fire-orange)
