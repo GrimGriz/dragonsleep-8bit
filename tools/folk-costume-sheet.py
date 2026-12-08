@@ -378,8 +378,27 @@ def cut(costume):
                                 raise SystemExit('%s %s %s %d: cut off by the stand' % (name, v, an, i + 1))
                             rows[an][i] = np.roll(fr, dy, axis=0)
                     print('  %s %s: stood %+d px (its Idle 1 on row %d)' % (name, v, dy, ay))
+        if name in PATCH:
+            PATCH[name](views)
         out[name] = {an: [[mirror(fr) for fr in views[MIRROR[f]][an]] if f in MIRROR else views[f][an] for f in ORDER] for an in counts}
     return out
+
+
+def _drive_hand(views):
+    """the drive spear woman's E Idle (W its mirror): the fist round the shaft a row shorter -- its bottom row the shaft again, closed under in the dark edge --
+    and the forearm's lower row in the shade, not the flesh (12-08, Griz on eyes-folk-drivespear-1118: "ladies hand is freakishly large on east facing"; as
+    drawn the fist was 4 rows by 5 over the shaft at the end of a 3-row flesh bar; the cutter seat recut-1208's reasonable try, the rest on the dream list)"""
+    FL, SH, DK, S1, S2 = (212, 154, 114), (170, 108, 74), (122, 70, 48), (98, 64, 30), (74, 42, 30)
+    for fr in views['E']['idle']:
+        for x, c in ((46, DK), (47, DK), (48, S1), (49, S2)):
+            fr[42, x, :3] = c; fr[42, x, 3] = 255
+        fr[42, 50] = 0
+        for x in range(40, 46):
+            if tuple(fr[41, x, :3]) == FL:
+                fr[41, x, :3] = SH
+
+
+PATCH = {'folkwoman_drivespear_p1': _drive_hand}
 
 
 if __name__ == '__main__':
