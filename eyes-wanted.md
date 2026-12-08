@@ -39,6 +39,18 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the soldiering seat (soldiering-1208, started by the lanes desk) -- the pike line with no shields, staged
+- built: a show of two beats, the dice pinned (deep16/js/rulesshow.js, the group `pikeline1208`): three Pike Troopers with no shield among them SET PIKES into a line; the paladin walks at it and KEEP BACK holds him off (his save pinned to fail); then he comes 20 ft straight on, his save pinned to pass, the pikes are SET AGAINST THE CHARGE, and the middle trooper calls THE THRUST -- three thrusts, pinned to land. Nothing in the rules changed for it.
+- see it: `deep16/?rulesshow&only=pikeline1208&lvl=3` (a show door, kind `rules`; add `&cast=story` and the paladin is Lymen). ENTER plays a beat again, RIGHT the next. His card `eyes-pike-line-1201` was cut as seen 12-05 on his *"no, just a massacre really"* -- the watched fight could not show it; this is the fresh card's door.
+- judge: does KEEP BACK read as the line holding him off; does THE THRUST read as the whole line striking at once on one call; are the line's marks on the floor right under the three (his 12-01 *"a pike line should be able to form without any shield guys around and do pike line things"*).
+- commits: the branch `claude/soldiering-1208-960113`, not landed
+
+### 2026-12-08 -- the soldiering seat (soldiering-1208, started by the lanes desk) -- a pike that calls FORM UP is in the rank; the call's line faces the foe beside it
+- built: a pike who calls FORM UP steps to a rank square and is set by his own call (he was left two rows behind his line when it marched); and where the line a call lays has no foe squarely before it, the front is taken that has one, the nearest first (deep16/js/features.js F.formUpPlan, F.formUp).
+- see it: his watched door by its seed, `deep16/?npc=ogre,ogre,ogre,ogre&formation=4,4&lvl=3&watch&seed=2` (kind `foes`): round 1, Pike 1 calls FORM UP and all four pikes stand set behind the four shields, and march with them; round 3, Pike 2's FORM UP faces west, at the ogre beside it.
+- judge: his *"mostly, seemed one fella got left out"* -- is every pike in the rank after the first call, and still in it after the MARCH.
+- commits: the branch `claude/soldiering-1208-960113`, not landed
+
 ### 2026-12-05 -- the field seat (a Code tab, with him direct) -- the ravine's rock in daylight; farms, a ford and a shore (art-wanted 114 pastes 2 and 3)
 - built: under the sky the rock is the ravine's -- sunlit walls and stubs with a turf cap, no darkened tiers -- on THE WORLD's mountain, gulch and Rift fields and Web Gulch's strung end; a raised square's faces a rock step (rocky or bare ground) or an earth bank (grass): the mountain's terraces, the Pit road's and the Gnoll Hills' heights, the Point (js/caveart.js CA.daylit). A farms field's rough grass is plots of furrows with grain, cabbage and stubble; a lake field's dry edge by the water shingle; where the road crosses a stream along x, a moving ford (js/openroad.js, js/outdoorrock.js).
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=farms` (and `&ground=lake`, `&ground=gray`, `&ground=gulch`), R for the grid; `deep16/?fight=ettercap&lvl=3` (Web Gulch), `deep16/?fight=southroad&lvl=3` (the Pit road's hills), `deep16/?fight=chuul-ladder&lvl=3` (the Point); the ford on a road fight where the road crosses a river. He has seen none of it; the field seat looked at farms, lake and Web Gulch in a browser.
