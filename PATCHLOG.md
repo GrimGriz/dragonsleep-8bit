@@ -4,6 +4,14 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-08
 
+- 2026-12-08 · `ea641c41` · the grid's rules · The corner is of its wall: its colour and number, MARCH, DRESS, PIVOT and THE PUSH carry it, the pike behind it stays set (bench soldier1208b, `a1012fb3`); by the soldiering seat soldiering-1208 · *"go on all leans"*
+- 2026-12-08 · `ea641c41` · the grid's rules · FORM UP gathers a shield set alone within 30 ft; a shield set alone leaves free; every set pike throws from the rank with no foe within 10 ft · *"go on all leans"*, *"veto that rule for everyone like for the dwarves"*
+- 2026-12-08 · ruled · the grid's rules · FORM UP's line stays where the caller's plan lays it; a shield set alone ahead is called back to it · *"1 - fine as is"*
+- 2026-12-08 · ruled · the grid's rules · The AI's corner member does not call the wall's moves · *"2 - fine corners not calling"*
+- 2026-12-08 · `39ecb9a3` · the Halfway Inn and the lake · The sleepers' heads NE by each one's own sheet: Barley and Aurdin face SW, Lymen east, Vivian on her back on her bed (`inn1124` A10 re-read, `7f955dbe`); by the inn seat inn-1208 · *"barley and viv head is west, lymen is east - check sprites, we might not have a correct option"*
+- 2026-12-08 · `fa00b441` · the Halfway Inn and the lake · Art-wanted 116 in the outbox: the four asleep in bed, head to the headboard · *"1 - yes, we must need an art request for heads to headboards to not have been done yet - put in outbox"*
+- 2026-12-08 · ruled · the Halfway Inn and the lake · The guest floor stays one storey up over the main block · *"half-the house two stories means the part not above the rooms of the kitchen. The kitchen rooms have nothing above them, the other half of the house two full storeys"*
+- 2026-12-08 · ruled · the story build · The navy key's re-cut of 42 figures stands, the ones he had passed among them · *"yes to the recuts, or recoloring - or whatever makes pieces of people transparent"*
 - 2026-12-08 · `98c32257` · the grid's rules · A creature bigger than Medium under the mouse wears its cube's outline, red when ATTACK would hit it; by the grid seat grid-1208 (bench grid1208, `f1370529`) · *"on valid attack all the floor tiles associated with the giant highlight"*
 - 2026-12-08 · `0d01de2f` · the grid's rules · On a climb, Shift+wheel down lowers the stop and up raises it · *"sort of, downwheel seems to make it go up"*
 - 2026-12-08 · `445ad975`, `29b8c9e0` · the grid's rules · The SRD's fliers begin their fights 5 ft up; one whose sheet has its own take-off (the pegasus) starts on the ground · *"probably, but they start on the ground"*
