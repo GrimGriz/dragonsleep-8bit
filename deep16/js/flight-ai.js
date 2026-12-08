@@ -40,6 +40,7 @@
       var d = u.side === 'foe' && u.kind && D.FOES[u.kind]; if (!(d && d.fly)) return;
       u.flies = true; u.speed = Math.max(u.speed || 0, d.fly);
       if (u.fz != null || u.hang || u.riding || u.master || u.under || u.dead || u.object || !G.winged(u)) return;
+      if (D.spr && (D.spr.anim(u.sheet, 'rearback') || D.spr.anim(u.sheet, 'takeflight'))) return; // (one whose sheet has its own going-up -- the pegasus rears back, then takes flight: ai.js -- begins on the ground for it)
       var g0 = G.groundAt(u, u.x, u.y), z1 = Math.min(g0 + G.LAYER(), G.flyTop(u)); if (z1 > g0 + 0.5) { u.fz = z1; u.startAloft = true; }
     });
     // a Ring of Flying already worn -- on a ring finger by the camp's EQUIP or the save's -- has its wings from the first round (10-13, the menus §2.3; Griz: "should use
