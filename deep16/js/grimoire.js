@@ -1591,8 +1591,13 @@
     cast: function* (B, u, t, slot, head) {
       var who = (t && t.units ? t.units : [t]).filter(function (w, i, a) { return w && a.indexOf(w) === i; }), recs = [], had = [];
       who.forEach(function (w) {
-        if (w.conds.flying) { had.push(w.name); return; }
-        var rec = w.conds.flying = { by: u.id, flies0: !!w.flies, speed0: w.speed };
+        // (one flying by this caster's own Fly, which this casting ends -- a new concentration lets the old go -- takes the new one: its record copied, so the old spell's end
+        // finds it gone and leaves it in the air. 12-08, the grid seat, his card eyes-throw-fly-1015: "but cleric had fly overwritten" -- his record of 12-06 17:26Z: the readied
+        // Fly put the cleric up, the 4th-level Fly on the fighter and the cleric said "Cleric 5 already", and the first's end took the cleric's wings)
+        var fl = w.conds.flying;
+        if (fl && fl.by === u.id && u.conc && u.conc.id === 'fly') { var rc2 = w.conds.flying = Object.assign({}, fl); recs.push({ w: w, rec: rc2 }); return; }
+        if (fl) { had.push(w.name); return; }
+        var rec = w.conds.flying ={ by: u.id, flies0: !!w.flies, speed0: w.speed };
         w.flies = true; if (w.speed < 60) { if (w.turn && B.active === w) w.turn.move += 60 - w.speed; rec.walk0 = w.walkSpeed; w.walkSpeed = w.speed; w.speed = 60; } // (walkSpeed: on the ground, prone, it crawls at its own -- rules.js RU.speedNow)
         FX.ring(w, 'glow', 32); recs.push({ w: w, rec: rec });
       });
