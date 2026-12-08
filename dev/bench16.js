@@ -206,6 +206,78 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // set ALONE and then dashed away, no wall joined, no push, the pikes waiting and throwing handaxes, the AI's wheel trading set members out): the same door, the eight on the
   // PARTY side run by the class AI, six seeds -- per fight the round its first joined wall stood, the biggest wall, the pushes, the pikes standing in the rank, any Dash or
   // WHEEL by a set member, and the play record the watched fight now leaves. A gate: every seed must join a wall by round 2, and no set member dashes or wheels
+  // A DOOR'S FIGHT BY ITS SEED, READ BACK (mode=soldierdoor1208, a tool and no gate; 12-08, the soldiering seat): door=<the class floor's query, its & written as ;> run on
+  // the AI as his watch runs it, the teams' own profiles on (the mode's name begins `soldier`) -- the fight's log with, at each turn's start, where everyone of the
+  // acting one's side stands and what is set. python dev/bench16.py x mode=soldierdoor1208 "door=npc=ogre,ogre,ogre,ogre;formation=4,4;lvl=3;watch;seed=2" json=1
+  if (get('mode', '') === 'soldierdoor1208') {
+    var qSd = '?' + get('door', '').replace(/;/g, '&'), Fsd = D.features, outSd = { door: qSd, lines: [], errors: errs }, st0 = D.rules.startTurn, Bsd = null, seenSd = 0;
+    var flushSd = function () { if (!Bsd) return; var lg = Bsd.log || []; for (; seenSd < lg.length; seenSd++) outSd.lines.push('      ' + lg[seenSd]); };
+    D.rules.startTurn = function (u) {
+      var r = st0.apply(this, arguments);
+      if (Bsd && u && Bsd.units.indexOf(u) >= 0) {
+        flushSd();
+        outSd.lines.push('== R' + Bsd.round + ' ' + u.name + ' ' + u.x + ',' + u.y + ' hp ' + u.hp + ' | ' + Bsd.units.filter(function (w) { return !w.dead && w.hp > 0 && !w.object; }).map(function (w) {
+          var c = w.conds || {}; return w.name.replace(/^(\w)\w* ?/, '$1') + '@' + w.x + ',' + w.y + (c.wall ? ' W' + c.wall.face + (c.wall.corner ? 'c' : '') : '') + (c.pikes ? ' P' + c.pikes.face + (c.pikes.line ? 'L' : '') : '');
+        }).join('  '));
+      }
+      return r;
+    };
+    try { Bsd = D.npcFight(qSd, Object.assign({ bench: true }, D.npcRecord(qSd))); D.battle = Bsd; Bsd.enter(); outSd.kit = Bsd.units.map(function (w) { return w.name + ': ' + (w.weapon && w.weapon.name) + ' / alt ' + (w.alt && w.alt.name) + ' / attacks ' + (w.attacks && typeof w.attacks === 'object' ? Object.keys(w.attacks).join(',') : w.attacks) + (w.thrown ? ' / thrown ' + JSON.stringify(w.thrown) : ''); }); outSd.result = drive(Bsd); outSd.rounds = Bsd.round; flushSd(); } catch (e) { errs.push(String(e && e.stack || e)); }
+    D.rules.startTurn = st0;
+    var preSd = document.createElement('pre'); preSd.id = 'out'; preSd.textContent = 'BENCH16 ' + JSON.stringify(outSd);
+    document.body.appendChild(preSd);
+    return;
+  }
+  // THE SOLDIERING SEAT OF 12-08, CHECKED (mode=soldier1208; the grid's rules lane, his cards of 12-04 and 12-05, the hold lifted 12-08 -- "5 let's get to this part"):
+  //   1 A PIKE THAT CALLS FORM UP TAKES ITS OWN PLACE IN THE RANK (his "mostly, seemed one fella got left out"): his watched door by its seed,
+  //     deep16/?npc=ogre,ogre,ogre,ogre&formation=4,4&lvl=3&watch&seed=2 -- Pike 1's call sets four pikes, itself among them, and after the MARCH that follows it stands
+  //     in the square behind a shield of the line (on the old file: three set, and Pike 1 two rows behind its line)
+  //   2 THE LINE A CALL LAYS FACES A FOE (the same fight's round 3, staged): two shields either side of an ogre, a second ogre across the floor, a pike calls -- the
+  //     plan's front is the ogre beside them, which stands straight before the line it lays (on the old file: south, the ogre beside the line and nothing before it)
+  //   3 THE PIKE LINE'S SHOW (deep16/?rulesshow&only=pikeline1208&lvl=3, headless with &fast): its two beats SHOWN
+  if (get('mode', '') === 'soldier1208') {
+    var rep8 = { checks: [], errors: errs }, F8 = D.features, G8 = D.grid;
+    function ok8(what, v) { rep8.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      // 1
+      var q8 = '?npc=ogre,ogre,ogre,ogre&formation=4,4&lvl=3&watch&seed=2', fu0 = F8.formUp, wm0 = F8.wallMarch, got8 = { calls: 0 };
+      F8.formUp = function* (B, c, o) {
+        var r = yield* fu0.apply(this, arguments);
+        if (r && !got8.calls++) { got8.caller = c.name; got8.callerSet = F8.pikeSet(c, B); got8.pikes = B.units.filter(function (w) { return w.side === c.side && F8.pikeSet(w, B); }).length; got8.shields = B.units.filter(function (w) { return w.side === c.side && F8.wallSet(w); }).length; got8.held = !!(c.turn && c.turn.rankHeld && c.turn.move === 0); got8.reaction = c.reaction; got8.c = c; }
+        return r;
+      };
+      F8.wallMarch = function* (B, u) {
+        var r = yield* wm0.apply(this, arguments);
+        if (got8.c && got8.behind == null) { var c = got8.c; got8.marchLine = (B.log || []).filter(function (s) { return /calls MARCH/.test(s); }).pop(); got8.behind = B.units.some(function (m) { return m.side === c.side && F8.wallSet(m) && c.x === m.x - m.conds.wall.face[0] && c.y === m.y - m.conds.wall.face[1]; }); got8.at = c.x + ',' + c.y; }
+        return r;
+      };
+      var B8 = D.npcFight(q8, Object.assign({ bench: true }, D.npcRecord(q8))); D.battle = B8; B8.enter(); var res8 = drive(B8);
+      F8.formUp = fu0; F8.wallMarch = wm0;
+      ok8('1 his watched door, seed 2: ' + got8.caller + ' calls FORM UP -- ' + got8.shields + ' shields and ' + got8.pikes + ' pikes set, the caller set ' + got8.callerSet + ' (its move held ' + got8.held + ', its reaction kept ' + got8.reaction + ') (want 4, 4, true, true, 1)',
+        /^Pike/.test(got8.caller || '') && got8.shields === 4 && got8.pikes === 4 && got8.callerSet === true && got8.held && got8.reaction === 1);
+      ok8('1 and after the MARCH that follows, the caller at ' + got8.at + ' stands behind a shield of the line: ' + got8.behind + ' (the fight ' + res8 + ' in ' + B8.round + ' rounds)', got8.behind === true && /moves (5|10|15|20) ft/.test(got8.marchLine || ''));
+      // 2
+      var q8b = '?npc=ogre,ogre&formation=2,1&lvl=3&seed=5', B8b = D.npcFight(q8b, {}); D.battle = B8b; B8b.enter(); while (!B8b.order.length) B8b.co.next(); B8b.dark = false;
+      var sh8 = B8b.units.filter(function (w) { return /^Shield/.test(w.name); }), pk8 = B8b.units.filter(function (w) { return /^Pike/.test(w.name); })[0], og8 = B8b.units.filter(function (w) { return w.side === 'foe'; });
+      var put8 = function (w, x, y) { w.x = x; w.y = y; };
+      put8(sh8[0], 7, 6); put8(sh8[1], 4, 6); put8(pk8, 7, 7); put8(og8[0], 5, 6); put8(og8[1], 11, 4); B8b.cache = null; G8.setup(B8b.map, B8b.units);
+      B8b.units.forEach(function (w) { D.rules.startTurn(w); w.reaction = 1; }); B8b.active = pk8; B8b.round = 3;
+      var pl8 = F8.formUpPlan(B8b, pk8);
+      var near8 = pl8 ? G8.foot(og8[0]).some(function (q) { return pl8.line.some(function (s) { return q[0] === s[0] + pl8.face[0] && q[1] === s[1] + pl8.face[1]; }); }) : false;
+      ok8('2 two shields either side of an ogre, a second across the floor: the call\'s line ' + (pl8 ? JSON.stringify(pl8.line) + ' facing ' + pl8.face : 'NONE') + ' -- the ogre beside them straight before it ' + near8 + ' (want true)', !!pl8 && near8);
+      F8.FORMUP_FRONT = false; var pl8o = F8.formUpPlan(B8b, pk8); delete F8.FORMUP_FRONT;
+      rep8.note = 'with F.FORMUP_FRONT off the same call faces ' + (pl8o ? pl8o.face : 'nothing');
+      // 3
+      D.scenes.length = 0; var B8c = D.rulesshow.make('?rulesshow&fast&only=pikeline1208&lvl=3'); D.battle = B8c; B8c.enter();
+      var v8, k8 = 0; while (B8c.co && k8++ < 400000) { var r8 = B8c.co.next(v8); v8 = undefined; if (r8.done) break; var y8 = r8.value; if (y8 && y8.prompt) v8 = y8.prompt.opts[0].value; }
+      var strip8 = function (s) { return String(s).replace(/\{\/?[a-z]*\}/g, ''); };
+      (B8c.rulesReport || []).forEach(function (b) { ok8('3 the show: ' + b.name + ' -- ' + b.why + (b.ok ? '' : ' || LOG: ' + strip8(b.log).slice(0, 1200)), b.ok); });
+      ok8('3 the show ran ' + (B8c.rulesReport || []).length + ' beats (want 2)', (B8c.rulesReport || []).length === 2);
+    } catch (e8) { rep8.errors.push(String(e8 && e8.stack || e8).slice(0, 900)); }
+    var pre8 = document.createElement('pre'); pre8.id = 'out'; pre8.textContent = 'BENCH16 ' + JSON.stringify(rep8);
+    document.body.appendChild(pre8);
+    return;
+  }
   if (get('mode', '') === 'watchwall1120') {
     var repWw = { checks: [], fights: [], errors: [] }, Fw = D.features;
     function okWw(what, v) { repWw.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
