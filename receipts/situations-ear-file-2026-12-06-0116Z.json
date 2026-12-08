@@ -1,0 +1,616 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-06T01:16:45.737Z",
+ "previous_save": "2026-12-05T23:44:06.998Z",
+ "items": [
+  {
+   "id": "eyes-key-riders-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE KEYBOARD AND A HOST'S RIDERS: , and . step through the stirges on one hero (12-02)",
+   "pt": "the menus lane, 2026-12-02 (the fixes seat; deep16/js/ui.js keyRider, deep16/js/battle.js Battle.ridersOn)",
+   "url": "deep16/?npc=stirge,stirge,stirge&vs=fighter:3,fighter:3&lvl=3&fresh=1202kr",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-05T01:54:35.248Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-rogue-hedge-1116",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE ROGUE'S COVER HEDGE: beside a foe whose crit could drop her, she slips away instead of walking out through its blow (11-16)",
+   "pt": "the AI and the dark, 2026-11-16 evening (the book-hedge seat; deep16/js/tactics.js TX.coverOA, TX.critDown, TX.worstRound, rogueCoverTurn; bench hedge1116) · eyes",
+   "url": "deep16/?npc=bugbear&vs=rogue:5&lvl=5&watch&seed=5008089",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:31:48.469Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-mirror-hyena-fear-1114",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE MIRROR HYENAS FEED ON FEAR: they knock you down and laugh, and bite once they are lit (11-14)",
+   "pt": "the clock lane, 2026-11-14 (the made-states seat, second piece; deep16/js/seep.js THE MIRROR HYENA FEEDS ON FEAR; deep16/js/traits.js packLaugh)",
+   "url": "deep16/?npc=mirrorhyena,mirrorhyena,mirrorhyena,mirrorhyena&vs=fighter:3,cleric:3,wizard:3,rogue:3&lvl=3&fresh=1114h",
+   "verdict": "broken",
+   "note": "Is it a fight before they light up? No: doesn't seem they get what they need to light up in this setting | Is the turn they light up fair on a party lying down? No: might be, need a party lying down to check i guess",
+   "at": "2026-12-05T23:38:09.493Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-freedraw-1114",
+   "eyes": true,
+   "pri": 2,
+   "title": "EQUIP IN A FIGHT: a weapon drawn into an EMPTY hand is free, once a turn; a swap is still the action (11-14)",
+   "pt": "the Pocket DM and the races, 2026-11-14 (deep16/js/battle.js gearOptions, swapGear) -- your \"Check how we did away with ALT to make sure it's still true, then fix.\"",
+   "url": "deep16/?npc=goblin,goblin&vs=~fighter.4.halforc.18-12-15-8-12-10.scimitar_scalemail_______.Harley..twf&lvl=4&items=scimitar:1,longsword:1&fresh=1114c",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:33:29.398Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-rosterlooks-1110",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE POCKET DM'S NAMED IN THEIR OWN FIGURES: Gennet, Amara and Katarina (11-10)",
+   "pt": "the Pocket DM and the races, the cutter of 11-10 (js/classes.js NPC.NAMED gennet, amara, katarina; mode=rosterlooks1110) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=gennet:4,amara:5,katarina:3,willem:5&lvl=4&watch&seed=1110",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:38:43.369Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-tuesgrid-pick-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE PICK PREFERS THE SPELL'S OWN: Light aimed at Barley behind another's figure takes Barley, by the mouse (11-05)",
+   "pt": "the grid's rules, Tuesday 19: his \"That thing we did to make it easier to target squares you want to move to still applies on attack targeting (I think) and shouldn't. I had to steer 'light' cast on barley by keyboard+enter\" (deep16/js/ui.js foeWanted, UI.pickUnit; mode=tuesgrid1105)",
+   "url": "deep16/?npc=goblin,goblin&vs=aurdin:5,barley:5,vivian:5,lymen:5&lvl=5&fresh=1105tp",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:39:59.825Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-seewords-1031",
+   "eyes": true,
+   "pri": 2,
+   "title": "A spell that wants one you can see says so when you aim it: Enlarge/Reduce \"a creature or object you can see within 30 ft\" (10-31)",
+   "pt": "the grid's rules, the Halloween desk, his \"they need to be able to tell that's why it's not working\" (deep16/js/ui.js UI.aimWords; deep16/js/grimoire.js summaries; deep16/js/magic.js; mode=seewords1031) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=aurdin:5,lymen:5&lvl=5&fresh=1031s",
+   "verdict": "broken",
+   "note": "Does Magic Missile's card say a foe you can see? No: says creature in the wheel, foe on the card | In the dark, does the refusal match the card? No: what about these setup lets me test that?",
+   "at": "2026-12-05T23:41:39.660Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-spider-poison-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "The spiders' poison that drops one: poisoned an hour, paralyzed while it lasts, even healed (10-29)",
+   "pt": "the grid's rules lane 10-29, his \"notes has leans - approved\" (deep16/js/battle.js atk.save.zero; deep16/data/foes.js; js/roam.js R.lasting; js/house.js H.lightsOut) · eyes",
+   "url": "deep16/?npc=wolfspider,wolfspider&lvl=2&vs=wizard,rogue&watch&fresh=29g",
+   "verdict": "broken",
+   "note": "Does healing leave the poisoned hero still held? No: healing by whom? there wasn't a poisoned and held hero that didn't die | Does Lesser Restoration free them? No: who in this scene casts lesser restoration?",
+   "at": "2026-12-05T23:59:14.814Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-fearflier-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "A frightened flier: no nearer what it fears, on the wing either (10-29)",
+   "pt": "the menus lane 10-29, the grid-UI seat's find RULED on his \"go with Grid's leans\" (deep16/js/grid.js G.stepCost; deep16/js/ui.js fearSquares) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=vivian:5&lvl=5&fly&afraid=1&fresh=29h",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:57:59.057Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-breach-road-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Breach: the made road solid stone, the bulette up only off it (10-29)",
+   "pt": "the maps lane 10-29, his ear-file note (deep16/data/maps.js breach noBurrow) · eyes",
+   "url": "deep16/?npc=bulette&lvl=5&map=breach&fresh=29a",
+   "verdict": "broken",
+   "note": "Does the bulette surface only off the road? No: he seems to just sit on the road and fight",
+   "at": "2026-12-05T23:44:00.662Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-seam-road-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Seam: the dwarven road solid stone, the xorns glide only through the rest (10-29)",
+   "pt": "the maps lane 10-29, his ear-file note (deep16/data/maps.js seamwall noBurrow) · eyes",
+   "url": "deep16/?npc=xorn,xorn&lvl=8&map=seamwall&fresh=29a",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:43:00.995Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-fliers-every-1021c",
+   "eyes": true,
+   "pri": 2,
+   "title": "The SRD’s fliers fly in every fight now: darkmantles, stirges, giant bats and the cloaker take to the air (10-21 night, later)",
+   "pt": "the grid’s rules §2.21 (deep16/js/flight-ai.js FA.on; js/ai.js, js/battle.js; js/world.js the simple fight’s fliers: false) · eyes",
+   "url": "deep16/?npc=darkmantle,darkmantle,stirge,giantbat&vs=fighter:3,cleric:3&lvl=3&watch&seed=1&fresh=21c",
+   "verdict": "broken",
+   "note": "Do the fliers keep to the air? No: probably, but they start on the ground",
+   "at": "2026-12-06T01:07:54.343Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-aimheight-flat-1021c",
+   "eyes": true,
+   "pri": 2,
+   "title": "An area’s height on a flat floor: the height keys say why the point stays on the ground (10-21 night, later)",
+   "pt": "the grid’s rules, the fold’s 2(a) (deep16/js/ui.js UI.aimFlat, UI.flatHint) · eyes",
+   "url": "deep16/?npc=goblin,goblin,giantbat&vs=wizard:5,fighter:5&lvl=5&fly&fresh=21c",
+   "verdict": "broken",
+   "note": "Does a card say why the aim stays on the ground? No: yeah, but it feels like it's making excuses. SRD doesn't allow air detonation?",
+   "at": "2026-12-06T01:07:21.281Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-aimtint-air-1021c",
+   "eyes": true,
+   "pri": 2,
+   "title": "An area aimed at a height tints only the squares where one standing is caught, and rings the fliers it catches (10-21 night, later)",
+   "pt": "the grid’s rules, the fold’s 2(c) (deep16/js/ui.js UI.areaShow and the spell aim’s tint) · eyes",
+   "url": "deep16/?npc=goblin,goblin,giantbat&vs=wizard:5,fighter:5&lvl=5&fly&fresh=21c",
+   "verdict": "broken",
+   "note": "Lifted to the fighter, is no ground square tinted? No: looks like it hits the ground - no air squares highlighted | Is the caught flier ringed where it flies? No: what caught flier?",
+   "at": "2026-12-06T01:05:39.707Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-rise-range-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Flying: a rise out of reach provokes, and ranges by the true distance (10-21)",
+   "pt": "the grid’s rules, the fold 2(b) and 2(f), the 10-19 #7 (deep16/js/battle.js provoke, flyLeave; grid.js G.range; ui.js the hover card) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=wizard:9&lvl=9&fly&fresh=21",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T01:16:41.054Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-stone-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Turning to stone: no BREAK FREE (10-21)",
+   "pt": "the grid’s rules, the fold 1 (deep16/js/battle.js commands; magic.js breakFree; ai.js, tactics.js) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=fighter:5,cleric:5&lvl=5&gaze&fresh=21",
+   "verdict": "broken",
+   "note": "Does a web or a grip still offer BREAK FREE? No: and i can test a web or grip still offering break free while in this card by...?",
+   "at": "2026-12-06T01:14:57.388Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-menutabs-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "The menu’s tabs by the mouse, on the grid (10-21)",
+   "pt": "the menus, 10-20 1 (js/menu.js drawTabs, tabStep, Menu.update) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=aurdin:5,barley:5,lymen:5&lvl=5&fresh=21",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T01:13:20.020Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-sorcerer-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "The sorcerer: QUICKENED with only the bonus action left, and the wheel’s levels by her slots (10-21)",
+   "pt": "the Pocket DM and the races, the 10-20 notes 2 (deep16/js/magic.js M.list; deep16/js/classes.js NPC.sheet) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=sorcerer:3,fighter:3&lvl=3&fresh=21",
+   "verdict": "broken",
+   "note": "After a leveled spell on the action, does QUICKENED cast nothing more? No: Yes, but shouldn't that spell next round have only cost a bonus action (scorch ray) - if not should we gray out quickened when it becomes useless?",
+   "at": "2026-12-06T01:11:58.463Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-ankheg-spray-1022",
+   "eyes": true,
+   "pri": 2,
+   "title": "The ankheg spits its Acid Spray: a line 30 ft from its mouth (10-22)",
+   "pt": "the bestiary §36 (deep16/data/foes.js ankheg breath; deep16/js/traits.js M.breathe, M.breathHeld) · eyes",
+   "url": "deep16/?npc=ankheg&vs=fighter,wizard&lvl=3&watch&seed=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T00:01:42.687Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-harpy-song-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The harpy's Luring Song: the party charmed, walking to her, saving their way out; the second harpy sings again (10-28)",
+   "pt": "the grid's rules 10-28 (deep16/js/monsterrules.js; deep16/data/foes.js; dev/bench16.js mode=monsters1028) · eyes",
+   "url": "deep16/?npc=harpy,harpy&vs=fighter,cleric,wizard&lvl=3&watch&seed=1&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T00:01:21.453Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-aboleth-enslave-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The aboleth's Enslave: the fighter goes over to it, and its Psychic Drain drinks from him (10-28)",
+   "pt": "the grid's rules 10-28 (deep16/js/monsterrules.js; deep16/data/foes.js; dev/bench16.js mode=monsters1028) · eyes",
+   "url": "deep16/?npc=aboleth&vs=fighter,cleric,wizard,rogue&lvl=9&watch&seed=3&fresh=1",
+   "verdict": "broken",
+   "note": "Does the enslaved fighter go for the healer or the one concentrating? No: how to answer an or question with yes or no? looks like concentrating",
+   "at": "2026-12-06T00:00:33.431Z",
+   "new_since_last_save": true
+  }
+ ],
+ "game": {
+  "sylvia": {
+   "v": 1,
+   "lead": "lymen",
+   "hired": [
+    "lymen"
+   ],
+   "party": [
+    {
+     "id": "lymen",
+     "name": "Lymen",
+     "cls": "paladin",
+     "lvl": 2,
+     "xp": 300,
+     "base": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "abil": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "maxhp": 24,
+     "hp": 24,
+     "equip": {
+      "weapon": "longsword",
+      "armor": "chainmail",
+      "shield": "shield",
+      "ring": null
+     },
+     "known": [
+      "bless",
+      "curewounds",
+      "shieldoffaith"
+     ],
+     "feats": {
+      "channel": 0,
+      "lay": 10,
+      "relentless": 1
+     },
+     "conds": {},
+     "ko": false,
+     "subclass": null,
+     "look": "lymen",
+     "weapon": "sword",
+     "skills": {
+      "Athletics": 5,
+      "Insight": 3,
+      "Religion": 1,
+      "Intimidation": 4
+     },
+     "saveProf": [
+      "wis",
+      "cha"
+     ],
+     "attuned": [],
+     "slotsMax": [
+      2
+     ],
+     "slots": [
+      2
+     ],
+     "prepared": [
+      "bless",
+      "curewounds",
+      "shieldoffaith"
+     ],
+     "style": "defense",
+     "chose": {
+      "2": {
+       "style": "defense"
+      }
+     }
+    }
+   ],
+   "guests": [],
+   "inv": [
+    {
+     "id": "simples",
+     "n": 3
+    },
+    {
+     "id": "kit",
+     "n": 1
+    }
+   ],
+   "silver": 10,
+   "renown": 0,
+   "steps": 29,
+   "flags": {
+    "qSeen": 1,
+    "papaLymen": 1,
+    "heardWork": 1,
+    "q:company": 1,
+    "q:work": 1,
+    "journalTaught": 1,
+    "pin": "work",
+    "kSeen": 1
+   },
+   "kills": {},
+   "world": {
+    "at": [
+     68,
+     21
+    ],
+    "from": null,
+    "t": 7,
+    "today": 0,
+    "seed": 1218630137,
+    "map": "near",
+    "pos": [
+     117.567,
+     27.918
+    ],
+    "svAt": {
+     "site": "silverton",
+     "since": 7
+    }
+   },
+   "at": {
+    "town": "silverton",
+    "gate": "west",
+    "sq": [
+     31,
+     47
+    ],
+    "dir": "up"
+   },
+   "made": 1796514959863,
+   "saved": 1796518941419,
+   "staged": false,
+   "snootRoad": {
+    "day": 1,
+    "boardDay": 14,
+    "bands": [
+     {
+      "id": "gk1",
+      "tribe": "gray",
+      "hex": [
+       7,
+       17
+      ],
+      "offset": [
+       15,
+       17
+      ],
+      "of": 18,
+      "left": {
+       "gloryseekergray": 3,
+       "gnollgray": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     }
+    ],
+    "burned": [],
+    "atBoard": {
+     "day": 14,
+     "boardDay": 14,
+     "bands": [
+      {
+       "id": "gk1",
+       "tribe": "gray",
+       "hex": [
+        13,
+        23
+       ],
+       "offset": [
+        24,
+        23
+       ],
+       "of": 18,
+       "left": {
+        "gloryseekergray": 3,
+        "gnollgray": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 18
+      },
+      {
+       "id": "sg1",
+       "tribe": "skull",
+       "hex": [
+        16,
+        19
+       ],
+       "offset": [
+        25,
+        19
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 12
+      },
+      {
+       "id": "sg2",
+       "tribe": "skull",
+       "hex": [
+        13,
+        21
+       ],
+       "offset": [
+        23,
+        21
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 5
+      },
+      {
+       "id": "wl2",
+       "tribe": "wall",
+       "hex": [
+        11,
+        20
+       ],
+       "offset": [
+        21,
+        20
+       ],
+       "of": 12,
+       "left": {
+        "gnoll": 8,
+        "hyena": 4
+       },
+       "gone": false,
+       "busy": false,
+       "burned": 0
+      }
+     ],
+     "burned": [
+      "s137",
+      "s170",
+      "s193",
+      "s126",
+      "s136",
+      "s192",
+      "s138",
+      "s122",
+      "s169",
+      "s182",
+      "s184",
+      "s202",
+      "s203",
+      "s168",
+      "s333",
+      "s123",
+      "s139",
+      "s140",
+      "s201",
+      "s353",
+      "s373",
+      "s106",
+      "s289",
+      "s272",
+      "s288",
+      "s307",
+      "s315",
+      "s335",
+      "s129",
+      "s163",
+      "s376",
+      "s387",
+      "s414",
+      "s421",
+      "s224"
+     ]
+    }
+   },
+   "trail": [
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 7,
+     "at": "2026-12-05T23:55:59.867Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 7,
+     "at": "2026-12-05T23:56:21.279Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 7,
+     "at": "2026-12-05T23:56:27.413Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 7,
+     "at": "2026-12-05T23:56:28.263Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 7,
+     "at": "2026-12-06T00:01:51.388Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 7,
+     "at": "2026-12-06T00:01:56.433Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 7,
+     "at": "2026-12-06T01:02:16.045Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 7,
+     "at": "2026-12-06T01:02:20.419Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 7,
+     "at": "2026-12-06T01:02:21.419Z"
+    }
+   ],
+   "sylFrom": 1
+  },
+  "notes_draft": "-- day 18 · 04:00 night · The Guano Galleries (the dens) 25,5 · in the fight The Guano Galleries: the dens (started 2026-11-30T18:13:31.177Z) --\nfriendly item targeting behind bats\nf\n\n-- day 18 · 04:15 night · The Guano Galleries (the dens) 15,10 · in the fight The Guano Galleries: the dens (started 2026-11-30T18:18:07.114Z) --\ndancing light 'drift' looks like a new cast in a new spot"
+ }
+}

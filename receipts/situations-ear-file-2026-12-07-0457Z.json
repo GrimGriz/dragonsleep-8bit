@@ -1,0 +1,1715 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-07T04:57:28.897Z",
+ "previous_save": "2026-12-07T03:42:21.768Z",
+ "items": [
+  {
+   "id": "eyes-key-riders-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE KEYBOARD AND A HOST'S RIDERS: , and . step through the stirges on one hero (12-02)",
+   "pt": "the menus lane, 2026-12-02 (the fixes seat; deep16/js/ui.js keyRider, deep16/js/battle.js Battle.ridersOn)",
+   "url": "deep16/?npc=stirge,stirge,stirge&vs=fighter:3,fighter:3&lvl=3&fresh=1202kr",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-05T01:54:35.248Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-willem-pages-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "WILLEM'S BOOK INTO ITS PAGES: a sheet a spell, copied or sold (11-24)",
+   "pt": "the Halfway Inn lane, 2026-11-24 (inn-1124; deep16/js/inn.js In.willemPages, In.WPRICES; content/items.json the five new sheets)",
+   "url": "deep16/?innshow&beat=willempages&lvl=3&fresh=1124p",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:53:23.000Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-floor-tune-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE FIGHT'S TUNE ON THE FLOOR: the boss tune stops after the yard's and the lake's fights; floor fights start one (11-24)",
+   "pt": "the Halfway Inn lane, 2026-11-24 (inn-1124, A2; deep16/js/roam.js R.fightTune, R.after) and the gulch lane's 11-22 music find",
+   "url": "deep16/?innshow&beat=wagonseen&lvl=3&fresh=1124t",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:44:16.493Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-watch-beds-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE SECOND WATCH AWAKE, THE SLEEPERS ON THE BEDS (11-24)",
+   "pt": "the Halfway Inn lane, 2026-11-24 (inn-1124, A10; deep16/js/inn.js In.abed, In.BEDLIFT) -- replaces eyes-watch-sleepers-1112k",
+   "url": "deep16/?innshow&beat=wagonseen&lvl=3&fresh=1124w",
+   "verdict": "broken",
+   "note": "Do the sleepers face the right way, heads NE? No: barley and viv head is west, lymen is east - check sprites, we might not have a correct option",
+   "at": "2026-12-07T04:40:09.742Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-buckle-coin-1124",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE BUCKLE'S COIN: Amara or Willem at the greys' heads; that one runs when the other falls (11-24)",
+   "pt": "the Halfway Inn lane, 2026-11-24 (inn-1124, A9; deep16/js/inn.js In.buckleBy, In.toTraces; js/ai.js the mate's fall; js/battle.js startRun)",
+   "url": "deep16/?innshow&beat=wagonseen&lvl=3&fresh=1124c",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:38:25.105Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-barn-elsbeth-1121n",
+   "eyes": true,
+   "pri": 2,
+   "title": "ELSBETH IN HER OWN FIGURE IN THE BARN'S SCENE (11-21)",
+   "pt": "the Halfway Inn lane, 2026-11-21 (the notes seat; deep16/js/inn.js In.barnScene)",
+   "url": "deep16/?innshow&beat=barnunseen&lvl=3&fresh=1121n5",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:57:24.903Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-road-ragna-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "RAGNA COPPERBOTTOM'S TOWN FIGURE: Solskaft's water captain, arms folded, the apron, no weapon, art-wanted 91 (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120; tools/road-town-sheet.py; deep16/art/ragna_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=ragna_p1,asdis_p1&beside&lvl=3&fresh=1120r",
+   "verdict": "broken",
+   "note": "Does her idle, arms folded, look right? No: see through | Does her walk look right round the compass? No: see through pieces",
+   "at": "2026-12-07T01:48:23.362Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-road-dagny-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "DAGNY SCALEBEAM'S TOWN FIGURE: the ledger in her arm and Rekknar's brooch, no weapon, art-wanted 91 (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120; tools/road-town-sheet.py; deep16/art/dagny_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=dagny_p1,asdis_p1&beside&lvl=3&fresh=1120d",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:47:47.912Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-road-geir-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "GEIR SILVERSANDS'S TOWN FIGURE: Third Lamp's, the pale pointed beard, the hammer at his hip, art-wanted 91 (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120; tools/road-town-sheet.py; deep16/art/geir_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=geir_p1,trooper_p1&beside&lvl=3&fresh=1120g",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:27:26.707Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-road-thyra-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "THYRA SILVERSANDS'S TOWN FIGURE: Second Lamp's, the hammer at her hip, the braid and the shield on her back, art-wanted 91 (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120; tools/road-town-sheet.py; deep16/art/thyra_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=thyra_p1,trooper_p1&beside&lvl=3&fresh=1120t",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:27:03.645Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-road-ulf-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "ULF SILVERSANDS'S TOWN FIGURE: First Lamp's, the axe at his hip and the red shield on his back, art-wanted 91 (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120; tools/road-town-sheet.py; deep16/art/ulf_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=ulf_p1,trooper_p1&beside&lvl=3&fresh=1120u",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:26:46.740Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-road-ketil-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "KETIL SILVERSANDS'S TOWN FIGURE: second at Sólskaft's vault door, the axe at his hip and the red shield on his back, art-wanted 91 (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120b; tools/road-town-sheet.py; deep16/art/ketil_p1; deep16/js/solskaft.js SK.FOLK ketil)",
+   "url": "deep16/?gallery&shelf=creatures&rows=ketil_p1,pyro_p1&beside&lvl=3&fresh=1120k",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:26:05.306Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-halldor-fight-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "CAPTAIN HALLDOR'S DRAWN FIGHT FIGURE: warhammer and shield, the blow, the shield push, the fall, all eight facings (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120b; tools/silversands-fight-sheet.py; deep16/art/halldor_p2; deep16/js/save.js SV.LOOK halldor)",
+   "url": "deep16/?rows=halldor_p2&lvl=3&fresh=1120hp",
+   "verdict": "broken",
+   "note": "Is this Captain Halldor? No: transparent pieces, like Pyro's heels | Does his fall look right? No: several pieces have gone transparent, ala torvald",
+   "at": "2026-12-07T01:25:40.701Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-hedda-fight-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "HEDDA GREYSEAM WHOLE: her drawn fight figure, warhammer and shield, the blow and the shield push, beside her town figure (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120b; tools/silversands-fight-sheet.py; deep16/art/hedda_p2, hedda_p1; deep16/js/save.js SV.LOOK hedda)",
+   "url": "deep16/?gallery&shelf=creatures&rows=hedda_p2,hedda_p1&beside&lvl=3&fresh=1120hd",
+   "verdict": "broken",
+   "note": "Is this Hedda in her fight figure? No: missing pieces ala torvald | Does the hammer come down right over the rim? No: hammer's fine, sprite missing pieces like torvald",
+   "at": "2026-12-07T01:24:13.746Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-sectblade-fight-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE SECT'S BLADE WHOLE: two shortswords, the right-hand and left-hand thrusts, beside its town figure (11-20)",
+   "pt": "the story build lane, 2026-11-20 (the cutter, cutter-1120b; tools/silversands-fight-sheet.py; deep16/art/sectblade_p2, sectblade_p1; deep16/data/foes.js assassin)",
+   "url": "deep16/?gallery&shelf=creatures&rows=sectblade_p2,sectblade_p1&beside&lvl=3&fresh=1120sb",
+   "verdict": "broken",
+   "note": "Do both figures read as the sect's blade? No: sprites lost to transparency, too close to navy? | Does the right-hand thrust look right? No: half of his body sprite has gone transparent, particularly noticeable in northern facings | Does the left-hand thrust look right? No: same as previous | Does the fall, blades dropped, look right? No: same as others",
+   "at": "2026-12-07T01:23:05.230Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-torvald-fight-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "TORVALD'S DRAWN FIGHT FIGURE: the mace, Dvalgarda's disc raised to cast, and his yield sat down, all eight facings (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/silversands-fight-sheet.py; deep16/art/torvald_p2; data/foes.js torvald, js/classes.js NPC.NAMED torvald)",
+   "url": "deep16/?gallery&shelf=creatures&rows=torvald_p2,torvald_p1&beside&lvl=3&fresh=1121tv",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:20:05.537Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-brann-whole-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "BRANN SILVERSANDS WHOLE: his drawn fight figure with the JUMPING CHOP, beside his new town figure, the axe on his shoulder (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/road-town-sheet.py brann_p1; tools/silversands-fight-sheet.py brann_p2; deep16/js/save.js SV.LOOK brann)",
+   "url": "deep16/?gallery&shelf=creatures&rows=brann_p2,brann_p1&beside&lvl=3&fresh=1121bw",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:19:27.224Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-road-gudrun-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "GUDRUN TALLOWMARK'S TOWN FIGURE: the Lamp Stores' cook, kerchief and bib apron, no weapon, art-wanted 91 (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/road-town-sheet.py; deep16/art/gudrun_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=gudrun_p1,asdis_p1&beside&lvl=3&fresh=1121gd",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:18:46.391Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-hask-whole-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "HASK WHOLE: his drawn fight figure, the pry-bar swung, the knife in his left hand, the parry, beside his town figure (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-hask2; tools/silversands-fight-sheet.py hask_p2; tools/road-town-sheet.py hask_p1; deep16/data/foes.js hask)",
+   "url": "deep16/?gallery&shelf=creatures&rows=hask_p2,hask_p1&beside&lvl=3&fresh=1121h2",
+   "verdict": "broken",
+   "note": "Does the left-hand knife stab read? No: reads as stab-stab",
+   "at": "2026-12-06T20:18:29.308Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-tobin-town-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "TOBIN THORNE'S TOWN FIGURE: Marko's son, the sack on his shoulder, a quick restless walk, art-wanted 92 (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/road-town-sheet.py; deep16/art/tobin_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=tobin_p1,folkman_p1&beside&lvl=3&fresh=1121tt",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T20:17:36.701Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-solskaft-drillsergeant-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "SÓLSKAFT'S DRILL-SERGEANT IN HIS OWN DRAWN FIGURE: the chevron band and the drill staff, art-wanted 66 (11-18)",
+   "pt": "the story build lane, 2026-11-18 (the cutter, cutter-1118b; tools/trooper-town-sheet.py; deep16/art/drillsergeant_p1; deep16/js/solskaft.js SK.CFOLK drillmaster)",
+   "url": "deep16/?gallery&shelf=creatures&rows=drillsergeant_p1,trooper_p1&beside&fresh=1118z",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:52:58.204Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-folk-agent-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE FACTOR'S AGENT: the factor's man in the art desk's illustrated figure, a dark coat and a sealed letter, and a woman beside him (11-18)",
+   "pt": "the bestiary lane, 2026-11-18 (the cutter, cutter-1118b; tools/folk-costume-sheet.py; deep16/art/folk{man,woman}_agent_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=folkman_agent_p1,folkwoman_agent_p1&beside&fresh=1118x",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:52:27.129Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-folk-crawlerhand-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CRAWLER HAND: the Warrens' pen workers in the art desk's illustrated figures, gloves to the elbow and a milking thimble (11-18)",
+   "pt": "the bestiary lane, 2026-11-18 (the cutter, cutter-1118b; tools/folk-costume-sheet.py; deep16/art/folk{man,woman}_crawlerhand_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=folkman_crawlerhand_p1,folkwoman_crawlerhand_p1&beside&fresh=1118y",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:51:56.633Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-folk-drivespear-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE DRIVE SPEAR: the Galleries' bat-drive hands in the art desk's illustrated figures, a short spear upright (11-18)",
+   "pt": "the bestiary lane, 2026-11-18 (the cutter, cutter-1118; tools/folk-costume-sheet.py; deep16/art/folk{man,woman}_drivespear_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=folkman_drivespear_p1,folkwoman_drivespear_p1&beside&fresh=1118d",
+   "verdict": "broken",
+   "note": "Do they read as the Galleries' bat-drive hands? No: ladies hand is freakishly large on east facing",
+   "at": "2026-12-07T01:51:24.940Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-folk-clerk-redraw-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CLERK REDRAWN: Silverton's street clerk and the man in the art desk's illustrated figures, a wax tablet and a pen (11-18)",
+   "pt": "the bestiary lane, 2026-11-18 (the cutter, cutter-1118; tools/folk-costume-sheet.py; deep16/art/folk{man,woman}_clerk_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=folkman_clerk_p1,folkwoman_clerk_p1&beside&fresh=1118e",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:50:35.753Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-crewboss-redraw-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CREW BOSS REDRAWN: the Galleries' scrapeboss and the man in the art desk's illustrated figures, and his fight figure with the mace (11-18)",
+   "pt": "the bestiary lane, 2026-11-18 (the cutter, cutter-1118; tools/folk-costume-sheet.py; deep16/art/folk{man,woman}_crewboss_p1, crewboss_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=folkman_crewboss_p1,folkwoman_crewboss_p1,crewboss_p1&beside&fresh=1118c",
+   "verdict": "broken",
+   "note": "Does the MACE blow land? No: i'm sure it does, but it wasn't shown",
+   "at": "2026-12-07T01:50:16.306Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-guard-redraw-1118",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE GUARD REDRAWN, AND IN A FIGHT: the gate hand and the Line's woman in the art desk's illustrated figures, the Line Guard in his own (11-18)",
+   "pt": "the bestiary lane, 2026-11-18 (the cutter, cutter-1118; tools/folk-costume-sheet.py; deep16/art/folk{man,woman}_guard_p1, guard_p2, guardwoman_p1; data/foes.js guard)",
+   "url": "deep16/?gallery&shelf=creatures&rows=folkman_guard_p1,folkwoman_guard_p1,guard_p2,guardwoman_p1&beside&fresh=1118g",
+   "verdict": "broken",
+   "note": "Does the SPEAR thrust land? No: i'm sure it does, but it's not included in visualizations",
+   "at": "2026-12-07T01:49:36.459Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-rogue-hedge-1116",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE ROGUE'S COVER HEDGE: beside a foe whose crit could drop her, she slips away instead of walking out through its blow (11-16)",
+   "pt": "the AI and the dark, 2026-11-16 evening (the book-hedge seat; deep16/js/tactics.js TX.coverOA, TX.critDown, TX.worstRound, rogueCoverTurn; bench hedge1116) · eyes",
+   "url": "deep16/?npc=bugbear&vs=rogue:5&lvl=5&watch&seed=5008089",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:31:48.469Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-kat-left-seat-1201",
+   "eyes": true,
+   "pri": 2,
+   "title": "KATARINA ON DORAN'S LEFT: drawn on her own seat, the cover's end over part of her (12-01)",
+   "pt": "the Halfway Inn lane, 2026-12-01 (deep16/js/inn.js In.KATBOX) -- fresh for eyes-kat-doran-box-1124, broken",
+   "url": "deep16/?innshow&beat=wagonseen&lvl=3&fresh=1201kl",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:35:44.088Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-gallery-staged-1113",
+   "eyes": true,
+   "pri": 2,
+   "title": "The one gallery, CREATURES: a staged blow you can see -- the fighter faint where he stood over it (11-13)",
+   "pt": "the one gallery, 2026-11-13 §3.1 (the small-ready seat; deep16/js/show.js SH.rows standIn, blowFor, SH.FAINT; deep16/js/ui.js a unit's faint)",
+   "url": "deep16/?gallery&shelf=creatures&rows=grick&fresh=1113g",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:54:57.288Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-mirror-stirge-drawn-1113s",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE MIRROR STIRGE, drawn: glass and silver, every row in eight facings (11-13)",
+   "pt": "the bestiary lane, 2026-11-13 (the cutter of the wolves; tools/mirrorstirge-sheet.py, tools/stirgepages.py; deep16/art/mirrorstirge_p1; art-wanted 61)",
+   "url": "deep16/?gallery&shelf=creatures&rows=mirrorstirge&fresh=1113s",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:53:52.810Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-wolf-drawn-1113x",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE WOLF, drawn: the art desk's pages in place of the grey render (11-13)",
+   "pt": "the bestiary lane, 2026-11-13 (the cutter of the wolves; tools/wolf-sheet.py, tools/wolfpages.py; deep16/art/wolf_p1)",
+   "url": "deep16/?gallery&shelf=creatures&rows=wolf_p1,mirrorwolf_p1&beside&fresh=1113x",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:53:31.464Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-mirror-hyena-fear-1114",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE MIRROR HYENAS FEED ON FEAR: they knock you down and laugh, and bite once they are lit (11-14)",
+   "pt": "the clock lane, 2026-11-14 (the made-states seat, second piece; deep16/js/seep.js THE MIRROR HYENA FEEDS ON FEAR; deep16/js/traits.js packLaugh)",
+   "url": "deep16/?npc=mirrorhyena,mirrorhyena,mirrorhyena,mirrorhyena&vs=fighter:3,cleric:3,wizard:3,rogue:3&lvl=3&fresh=1114h",
+   "verdict": "broken",
+   "note": "Is it a fight before they light up? No: doesn't seem they get what they need to light up in this setting | Is the turn they light up fair on a party lying down? No: might be, need a party lying down to check i guess",
+   "at": "2026-12-05T23:38:09.493Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-freedraw-1114",
+   "eyes": true,
+   "pri": 2,
+   "title": "EQUIP IN A FIGHT: a weapon drawn into an EMPTY hand is free, once a turn; a swap is still the action (11-14)",
+   "pt": "the Pocket DM and the races, 2026-11-14 (deep16/js/battle.js gearOptions, swapGear) -- your \"Check how we did away with ALT to make sure it's still true, then fix.\"",
+   "url": "deep16/?npc=goblin,goblin&vs=~fighter.4.halforc.18-12-15-8-12-10.scimitar_scalemail_______.Harley..twf&lvl=4&items=scimitar:1,longsword:1&fresh=1114c",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:33:29.398Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-doran-axewalk-1110",
+   "eyes": true,
+   "pri": 2,
+   "title": "DORAN WALKS WITH THE AXE: his fight walk carries the woodaxe, not the bucket (11-10)",
+   "pt": "the Halfway Inn and the lake, the cutter of his axe walk 11-10 (tools/doran-sheet.py doran_p2 walk; mode=waterby1106, dev/waterby-probe.py) · eyes",
+   "url": "deep16/?rows=doran_p2&fresh=1110aw",
+   "verdict": "broken",
+   "note": "Does the axe change hands right in the mirrored facings? No: he's fine but the mirrored facings aren't show, he cycles through south, east and north",
+   "at": "2026-12-07T01:58:19.650Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-generalgrim-world-1110",
+   "eyes": true,
+   "pri": 2,
+   "title": "GENERAL GRIMLOCK GRIM IN HIS OWN FIGURE: every row the art desk drew, all eight facings (11-10)",
+   "pt": "the story build, the General's cut (M), the longbow cutter 11-10 (tools/generalgrim-sheet.py generalgrim_p1; mode=generalgrimworld1110) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=generalgrim_p1&fresh=1110gg",
+   "verdict": "broken",
+   "note": "Do the General's moves look right, one by one? No: Yes, but the show only ran through the first 2, the rest I had to manual",
+   "at": "2026-12-07T01:56:53.050Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-rosterlooks-1110",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE POCKET DM'S NAMED IN THEIR OWN FIGURES: Gennet, Amara and Katarina (11-10)",
+   "pt": "the Pocket DM and the races, the cutter of 11-10 (js/classes.js NPC.NAMED gennet, amara, katarina; mode=rosterlooks1110) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=gennet:4,amara:5,katarina:3,willem:5&lvl=4&watch&seed=1110",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:38:43.369Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-glamourgoblin-1107",
+   "eyes": true,
+   "pri": 2,
+   "title": "The child under the glamour: a goblin her size, in her own clothes, empty-handed, in all eight facings (11-07)",
+   "pt": "the Halfway Inn and the lake, the desk of 11-07 (tools/goblinchild-sheet.py goblinchild_p1; deep16/data/foes.js glamourgoblin; js/inn.js In.KINDS, the wagon's and the due's kid; js/secondact.js) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=glamourgoblin&fresh=1107gg",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T01:58:42.096Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-tuesgrid-pick-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE PICK PREFERS THE SPELL'S OWN: Light aimed at Barley behind another's figure takes Barley, by the mouse (11-05)",
+   "pt": "the grid's rules, Tuesday 19: his \"That thing we did to make it easier to target squares you want to move to still applies on attack targeting (I think) and shouldn't. I had to steer 'light' cast on barley by keyboard+enter\" (deep16/js/ui.js foeWanted, UI.pickUnit; mode=tuesgrid1105)",
+   "url": "deep16/?npc=goblin,goblin&vs=aurdin:5,barley:5,vivian:5,lymen:5&lvl=5&fresh=1105tp",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:39:59.825Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-openingnight-1103",
+   "eyes": true,
+   "pri": 2,
+   "title": "Cutthroat's 9th, Opening Night: initiative at advantage, and no opportunity attack from a foe yet to act (11-03)",
+   "pt": "the leveling, the last before the inn, his \"build cutthroat's 9\" -- the seat's design, yours to overrule (deep16/js/features.js F.openingNight; battle.js moveAlong and provoke; save.js unitOf initAdv; mode=finish1103) · eyes",
+   "url": "deep16/?gallery&shelf=features&feature=stabdebut&only=stabdebut,openingnight&fresh=1103g",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T03:31:45.736Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-standinlean-1031",
+   "eyes": true,
+   "pri": 2,
+   "title": "Stand In without the swap: the hero leans in, takes the blow meant for the friend, and is back in its own square (10-31)",
+   "pt": "the leveling, his \"Mechanically similar without swapping character locations (leans in, takes hit, returns to square) should be fine\" (deep16/js/features.js F.standIn; mode=firstfeats1030) · eyes",
+   "url": "deep16/?gallery&shelf=features&feature=standin&only=standin&fresh=1031s",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T03:39:09.723Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-subtleempowered-1031",
+   "eyes": true,
+   "pri": 2,
+   "title": "Subtle Spell and Empowered Spell, the sorcerer's metamagic (the SRD's): no Counterspell; low damage dice rolled again (10-31)",
+   "pt": "the leveling §8 item 10, the leveling seat, his \"do the next two things\" (deep16/js/features.js M.cast's metamagic, F.metaCost/metaWhy; deep16/js/grimoire.js M.counterAsk; deep16/js/classes.js NPC.OPTIONS.sorcerer; mode=metamagic1031) · eyes",
+   "url": "deep16/?gallery&shelf=features&feature=subtlespell&only=subtlespell,empoweredspell&fresh=1031m",
+   "verdict": "broken",
+   "note": "Does the Subtle card read \"no words, no gestures\"? No: Yes, but the gestures animate :) | Is a Subtle spell never countered? No: well it's not countered by these fighters I see...",
+   "at": "2026-12-07T03:37:43.291Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-seewords-1031",
+   "eyes": true,
+   "pri": 2,
+   "title": "A spell that wants one you can see says so when you aim it: Enlarge/Reduce \"a creature or object you can see within 30 ft\" (10-31)",
+   "pt": "the grid's rules, the Halloween desk, his \"they need to be able to tell that's why it's not working\" (deep16/js/ui.js UI.aimWords; deep16/js/grimoire.js summaries; deep16/js/magic.js; mode=seewords1031) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=aurdin:5,lymen:5&lvl=5&fresh=1031s",
+   "verdict": "broken",
+   "note": "Does Magic Missile's card say a foe you can see? No: says creature in the wheel, foe on the card | In the dark, does the refusal match the card? No: what about these setup lets me test that?",
+   "at": "2026-12-05T23:41:39.660Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-spider-poison-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "The spiders' poison that drops one: poisoned an hour, paralyzed while it lasts, even healed (10-29)",
+   "pt": "the grid's rules lane 10-29, his \"notes has leans - approved\" (deep16/js/battle.js atk.save.zero; deep16/data/foes.js; js/roam.js R.lasting; js/house.js H.lightsOut) · eyes",
+   "url": "deep16/?npc=wolfspider,wolfspider&lvl=2&vs=wizard,rogue&watch&fresh=29g",
+   "verdict": "broken",
+   "note": "Does healing leave the poisoned hero still held? No: healing by whom? there wasn't a poisoned and held hero that didn't die | Does Lesser Restoration free them? No: who in this scene casts lesser restoration?",
+   "at": "2026-12-05T23:59:14.814Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-fearflier-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "A frightened flier: no nearer what it fears, on the wing either (10-29)",
+   "pt": "the menus lane 10-29, the grid-UI seat's find RULED on his \"go with Grid's leans\" (deep16/js/grid.js G.stepCost; deep16/js/ui.js fearSquares) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=vivian:5&lvl=5&fly&afraid=1&fresh=29h",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:57:59.057Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-breach-road-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Breach: the made road solid stone, the bulette up only off it (10-29)",
+   "pt": "the maps lane 10-29, his ear-file note (deep16/data/maps.js breach noBurrow) · eyes",
+   "url": "deep16/?npc=bulette&lvl=5&map=breach&fresh=29a",
+   "verdict": "broken",
+   "note": "Does the bulette surface only off the road? No: he seems to just sit on the road and fight",
+   "at": "2026-12-05T23:44:00.662Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-seam-road-1029",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Seam: the dwarven road solid stone, the xorns glide only through the rest (10-29)",
+   "pt": "the maps lane 10-29, his ear-file note (deep16/data/maps.js seamwall noBurrow) · eyes",
+   "url": "deep16/?npc=xorn,xorn&lvl=8&map=seamwall&fresh=29a",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-05T23:43:00.995Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-fliers-every-1021c",
+   "eyes": true,
+   "pri": 2,
+   "title": "The SRD’s fliers fly in every fight now: darkmantles, stirges, giant bats and the cloaker take to the air (10-21 night, later)",
+   "pt": "the grid’s rules §2.21 (deep16/js/flight-ai.js FA.on; js/ai.js, js/battle.js; js/world.js the simple fight’s fliers: false) · eyes",
+   "url": "deep16/?npc=darkmantle,darkmantle,stirge,giantbat&vs=fighter:3,cleric:3&lvl=3&watch&seed=1&fresh=21c",
+   "verdict": "broken",
+   "note": "Do the fliers keep to the air? No: probably, but they start on the ground",
+   "at": "2026-12-06T01:07:54.343Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-aimheight-flat-1021c",
+   "eyes": true,
+   "pri": 2,
+   "title": "An area’s height on a flat floor: the height keys say why the point stays on the ground (10-21 night, later)",
+   "pt": "the grid’s rules, the fold’s 2(a) (deep16/js/ui.js UI.aimFlat, UI.flatHint) · eyes",
+   "url": "deep16/?npc=goblin,goblin,giantbat&vs=wizard:5,fighter:5&lvl=5&fly&fresh=21c",
+   "verdict": "broken",
+   "note": "Does a card say why the aim stays on the ground? No: yeah, but it feels like it's making excuses. SRD doesn't allow air detonation?",
+   "at": "2026-12-06T01:07:21.281Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-aimtint-air-1021c",
+   "eyes": true,
+   "pri": 2,
+   "title": "An area aimed at a height tints only the squares where one standing is caught, and rings the fliers it catches (10-21 night, later)",
+   "pt": "the grid’s rules, the fold’s 2(c) (deep16/js/ui.js UI.areaShow and the spell aim’s tint) · eyes",
+   "url": "deep16/?npc=goblin,goblin,giantbat&vs=wizard:5,fighter:5&lvl=5&fly&fresh=21c",
+   "verdict": "broken",
+   "note": "Lifted to the fighter, is no ground square tinted? No: looks like it hits the ground - no air squares highlighted | Is the caught flier ringed where it flies? No: what caught flier?",
+   "at": "2026-12-06T01:05:39.707Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-devotion-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Aura of Devotion frees one already charmed (10-21)",
+   "pt": "the grid’s rules, the 10-21 question 2 (deep16/js/magic.js M.devotionFrees) · eyes",
+   "url": "deep16/?npc=wizard:5,goblin,goblin&vs=lymen:7,fighter:7,wizard:7&lvl=7&fresh=21",
+   "verdict": "broken",
+   "note": "Does Aura of Devotion free the charmed one at their turn's start? No: what 'charmed one'?",
+   "at": "2026-12-06T02:40:55.632Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-ailooks-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "An AI that sees no one goes to look where it last saw a foe (10-21)",
+   "pt": "the AI and the dark §5 (deep16/js/battle.js noteSeen, lastSeenOf; tactics.js TX.turn; ai.js) · eyes",
+   "url": "deep16/?npc=rascal:4&vs=vivian:4&lvl=4&watch&seed=1220&fresh=21",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T02:40:09.301Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-grip-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Shoved out of the chuul’s reach, its grip lets go at once (10-21)",
+   "pt": "the grid’s rules, the 10-19 #4 (deep16/js/battle.js sweep, Battle.gripReach) · eyes",
+   "url": "deep16/?npc=chuul&vs=fighter:5,fighter:5&lvl=5&fresh=21",
+   "verdict": "broken",
+   "note": "Shoved 10 ft off, does the chuul still hold its grip? No: doesn't a mechanical test show? I can't arrange the circumstances given this interface - chuul grabbed both fighters | Shoved past 10 ft, does the grip let go at once? No: how is a fighter 5 foot shove gonna pass 10 ft, it's 10 ft exactly with 2 attacks",
+   "at": "2026-12-06T02:39:36.247Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-refused-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "A refused spell says why (10-21)",
+   "pt": "the grid’s rules, the 10-19 #6 (deep16/js/magic.js M.whyNot; grimoire.js Enlarge’s AI) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=wizard:5,fighter:5&lvl=5&map=cut&fresh=21",
+   "verdict": "broken",
+   "note": "Past 60 ft, does the click say how far off it is? No: this map doesn't have the goblins 60 ft away - I'm not sure if it can",
+   "at": "2026-12-06T02:37:00.808Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-heroism-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Heroism ends the fear already on (10-21)",
+   "pt": "the grid’s rules, the 10-19 #5 (deep16/js/magic.js Heroism; rules.js RU.immuneTo) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=paladin:5,fighter:5&lvl=5&shaken&fresh=21",
+   "verdict": "broken",
+   "note": "Does Heroism end the fear on Barley? No: no heroism on this paladin and no barley, is this the wrong gallery/card? | Does no fear take Barley while Heroism lasts? No: no heroism available on this card",
+   "at": "2026-12-06T01:20:25.826Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-movehover-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "MOVE takes the tile, not a foe’s sprite (10-21)",
+   "pt": "the grid’s rules, the 10-19 #1 (deep16/js/ui.js UI.hoverPick) · eyes",
+   "url": "deep16/?npc=goblin,goblin,ogre&vs=fighter:5,wizard:5&lvl=5&fresh=21",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T01:19:05.567Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-rise-range-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Flying: a rise out of reach provokes, and ranges by the true distance (10-21)",
+   "pt": "the grid’s rules, the fold 2(b) and 2(f), the 10-19 #7 (deep16/js/battle.js provoke, flyLeave; grid.js G.range; ui.js the hover card) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=wizard:9&lvl=9&fly&fresh=21",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T01:16:41.054Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-stone-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "Turning to stone: no BREAK FREE (10-21)",
+   "pt": "the grid’s rules, the fold 1 (deep16/js/battle.js commands; magic.js breakFree; ai.js, tactics.js) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=fighter:5,cleric:5&lvl=5&gaze&fresh=21",
+   "verdict": "broken",
+   "note": "Does a web or a grip still offer BREAK FREE? No: and i can test a web or grip still offering break free while in this card by...?",
+   "at": "2026-12-06T01:14:57.388Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-menutabs-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "The menu’s tabs by the mouse, on the grid (10-21)",
+   "pt": "the menus, 10-20 1 (js/menu.js drawTabs, tabStep, Menu.update) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=aurdin:5,barley:5,lymen:5&lvl=5&fresh=21",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T01:13:20.020Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-sorcerer-1021",
+   "eyes": true,
+   "pri": 2,
+   "title": "The sorcerer: QUICKENED with only the bonus action left, and the wheel’s levels by her slots (10-21)",
+   "pt": "the Pocket DM and the races, the 10-20 notes 2 (deep16/js/magic.js M.list; deep16/js/classes.js NPC.sheet) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=sorcerer:3,fighter:3&lvl=3&fresh=21",
+   "verdict": "broken",
+   "note": "After a leveled spell on the action, does QUICKENED cast nothing more? No: Yes, but shouldn't that spell next round have only cost a bonus action (scorch ray) - if not should we gray out quickened when it becomes useless?",
+   "at": "2026-12-06T01:11:58.463Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-throw-fly-1015",
+   "eyes": true,
+   "pri": 2,
+   "title": "THROW on the ring, and Fly on two friends from a 4th-level slot (10-15)",
+   "pt": "the grid’s rules §2.21 (deep16/js/battle.js THROW, Battle.throwable; ui.js the throw tool; grimoire.js E.fly; data/spells.js fly) · eyes",
+   "url": "deep16/?npc=goblin,goblin,goblin&vs=fighter:5,wizard:7,cleric:5&lvl=7&spells=fly&fresh=1",
+   "verdict": "broken",
+   "note": "Are foes ringed red within 20 ft, gold out to 60? No: close ones looked white? | Does Fly from a 4th-level slot lift both friends? No: but cleric had fly overwritten, you getting these combat logs? | When the wizard's concentration ends, do both come down? No: probably, only one flew this test",
+   "at": "2026-12-06T17:32:51.365Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-climb-layer-1015",
+   "eyes": true,
+   "pri": 2,
+   "title": "The wall climb by the layer: a climber picks the height on a face with Shift+wheel, as a flier its layer (10-15)",
+   "pt": "the grid’s rules §2.18 (deep16/js/ui.js UI.stepClimb, UI.climbFace; battle.js moveAlong climbZ, clingTo; features.js Wild Shape’s climb speed) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=druid:5&lvl=5&map=climbfloor&fresh=1",
+   "verdict": "broken",
+   "note": "Does Shift+wheel pick the height up the face? No: sort of, downwheel seems to make it go up - but the sprite doesn't rotate and treat the wall as a floor | Clinging, does Shift+wheel on the spider move it up or down? No: it's clunky AF",
+   "at": "2026-12-06T17:26:27.383Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-mirror-double-1008c",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Harbinger’s mirror double: purple eyes, a quarter of him (10-08)",
+   "pt": "the bestiary §11 (deep16/js/traits.js mirrorDouble; js/sprites.js S.eyed) · eyes",
+   "url": "deep16/?npc=harbinger&vs=aurdin:9,vivian:9,barley:9,lymen:9&lvl=9&watch&seed=1&callN=read&rise&fresh=1",
+   "verdict": "broken",
+   "note": "Does the double break like glass if the Harbinger falls first? No: dunno, double died first and lay there. When did the hyena turn purple?",
+   "at": "2026-12-06T18:56:45.766Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-harbinger-toys-1008c",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Harbinger toys with a small party (10-08)",
+   "pt": "the bestiary §11 (deep16/js/traits.js toy) · eyes",
+   "url": "deep16/?npc=harbinger&vs=greyfang:11,lymen:7&lvl=7&watch&seed=1&callN=read&fresh=1",
+   "verdict": "broken",
+   "note": "Does he circle the kneeling one without a blow? No: He was pinned against the wall both fights - dunno if this 'toy with them' AI was a good idea.. | Risen at half his hit points, is he done playing? No: his hyena didn't spawn?",
+   "at": "2026-12-06T18:55:31.158Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-goose-ready-hug-1008",
+   "eyes": true,
+   "pri": 2,
+   "title": "Goose readies GROUP HUG, and READY wears an hourglass, not the spell star (10-08)",
+   "pt": "MPMon §6k (deep16/js/mpmon.js MP.KIT group, fountain `ready: { self }`; deep16/js/battle.js readySpring; deep16/js/icons.js ready) · eyes",
+   "url": "deep16/?npc=goblin,goblin,hobgoblin&vs=goose:5,denny:5&lvl=5&mascots&fresh=9",
+   "verdict": "broken",
+   "note": "Does a miss on a friend keep it held? No: choosing to hold it after the miss did.. | Does the first blow that lands spring the hug? No: goose choosing to springs it",
+   "at": "2026-12-06T20:15:43.082Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-ready-specials-1008",
+   "eyes": true,
+   "pri": 2,
+   "title": "READY holds a special: CANNONBALL and the other action skills on the wheel with no foe in range yet (10-08)",
+   "pt": "MPMon lane §6j (deep16/js/mpmon.js MP.KIT ready, js/battle.js readyTargets) · eyes",
+   "url": "deep16/?npc=goblin,goblin,hobgoblin&vs=denny:5,beholda:5&lvl=5&mascots&fresh=8",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-06T20:12:32.003Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-ai-hold-1008",
+   "eyes": true,
+   "pri": 2,
+   "title": "The AI four hold at a distance: no READY or Dodge till a foe could reach them; a fallen Denny lets his taunts go (10-08)",
+   "pt": "MPMon lane §6j (deep16/js/mpmon.js TX.IDLE, MP.fell) · eyes",
+   "url": "deep16/?npc=denny:4,beholda:4,rascal:4,goose:4&vs=denny:4,beholda:4,rascal:4,goose:4&map=lampcircle&lvl=4&mascots&fresh=8",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-06T20:09:56.725Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-mascot-play-1006",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Mascots by your hands: aimed like spells, no popups (10-06 night)",
+   "pt": "MPMon lane §6 · eyes",
+   "url": "deep16/?npc=goblin,goblin,hobgoblin,hobgoblin,ogre&vs=denny:7,beholda:7,rascal:7&lvl=7",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-06T20:17:08.324Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-firebolt-tendril-1006",
+   "eyes": true,
+   "pri": 2,
+   "title": "Fire Bolt at a roper's tendril (10-06)",
+   "pt": "the grid's rules §2.4 · eyes",
+   "url": "deep16/?npc=roper&vs=fighter:5,wizard:5&lvl=5",
+   "verdict": "",
+   "note": "passed",
+   "at": "2026-12-06T20:16:55.417Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-shove-1013",
+   "eyes": true,
+   "pri": 2,
+   "title": "SHOVE on the ring, for anyone (10-13)",
+   "pt": "the grid’s rules §2h (deep16/js/battle.js exec shove, js/ai.js shoveOff)",
+   "url": "deep16/?npc=goblin,goblin&lvl=3",
+   "verdict": "broken",
+   "note": "Won, is the goblin knocked flat? No: note to builder:  you didn't include a ledge when you built this card - I shoved him not knock prone so the answer to this question is no",
+   "at": "2026-12-06T18:53:15.007Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-attack-left-1013",
+   "eyes": true,
+   "pri": 2,
+   "title": "The attack left: SKIP ATTACK, a downed troll a target, the empty quiver (10-13)",
+   "pt": "the grid’s rules §2h (deep16/js/battle.js skipattack, emptyQuiver; js/ui.js)",
+   "url": "deep16/?npc=goblin,troll&lvl=5&vs=lymen:5,vivian:5",
+   "verdict": "broken",
+   "note": "Does SKIP ATTACK let the second blow go? No: didn't see it - looks like we fixed it a different way since this was asked as an eye row? | Does THE QUIVER IS EMPTY offer Vivian's other weapons? No: she doesn't even have a bow in this setup my guy...",
+   "at": "2026-12-06T18:49:52.201Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-haste-1013",
+   "eyes": true,
+   "pri": 2,
+   "title": "Haste by the SRD: an action of its own (10-13)",
+   "pt": "the grid’s rules §2h (deep16/js/battle.js openAttack, acts, payAction)",
+   "url": "deep16/?npc=goblin,goblin,goblin&lvl=5&vs=wizard:5,fighter:5&spells=haste",
+   "verdict": "broken",
+   "note": "After two swings, is ATTACK (HASTE) still lit for a third? No: wizard losing haste robbed him of his turn",
+   "at": "2026-12-06T18:45:48.048Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-cube-pick-1013",
+   "eyes": true,
+   "pri": 2,
+   "title": "A big one takes a click anywhere in its cube (10-13)",
+   "pt": "eyes §2d (deep16/js/ui.js UI.cubeHull, pickUnit)",
+   "url": "deep16/?npc=stonegiant,giantbat&lvl=9",
+   "verdict": "broken",
+   "note": "Hovering its head or sides, does the stone giant outline? No: on valid attack all the floor tiles associated with the giant highlight",
+   "at": "2026-12-06T18:41:58.101Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-portrait-crop-1014",
+   "eyes": true,
+   "pri": 2,
+   "title": "The portraits: a big one’s head on its turn, GreyFang’s on STATUS (10-14)",
+   "pt": "eyes on the screen §2d (deep16/js/sprites.js S.portraitY)",
+   "url": "deep16/?npc=troll&vs=greyfang:11,lymen:7&lvl=7&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T17:33:26.052Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-q-camera-1015",
+   "eyes": true,
+   "pri": 2,
+   "title": "Q brings the menu up with the camera on it (10-15)",
+   "pt": "the menus §2.7 (deep16/js/ui.js turnInput) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=fighter:5,rogue:5&lvl=5&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T17:20:10.649Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-ring2-spells-1015",
+   "eyes": true,
+   "pri": 2,
+   "title": "RING2: SPELLS on ACTIONS and on BONUSES, each by level (10-15)",
+   "pt": "the menus §2.6 (deep16/js/ui.js cmds2, levelRing) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=cleric:5,fighter:5&lvl=5&menu=ring2&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T17:19:46.321Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-grappler-1015",
+   "eyes": true,
+   "pri": 2,
+   "title": "Grappler, the SRD’s feat: advantage on the one held, and PIN (10-15)",
+   "pt": "the menus §2.5 (js/rules.js R.FEATS grappler; deep16/js/battle.js pin, Battle.grapplerOn; rules.js RU.edges) · eyes",
+   "url": "deep16/?npc=goblin,goblin&vs=~fighter.5.human.16-12-14-10-10-10.longsword_chainmail.Wrestler%2B%5E4a:fgrappler,cleric:5&lvl=5&fresh=1",
+   "verdict": "broken",
+   "note": "Does an attack at the one held roll with advantage? No: 1 - Goblin made the save when I tried to grapple. This is mechanical? I'm looking to see if the menu options appear on the right circle? doesn't the log say if 'the attack at the held one rolls with advantage'? | Does the level-up pick offer GRAPPLER beside SYMMETRIC FIGHTING? No: iirc it does, but this card didn't show it",
+   "at": "2026-12-06T17:18:10.306Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-huntersprey-1120",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Hunter's Prey, the SRD's choice of three at 3: Giant Killer and Horde Breaker beside Colossus Slayer (11-20)",
+   "pt": "the leveling lane §8 item 10, the feats seat, his \"pick two of the SRD unbuilt to add tonight\" (deep16/js/features.js F.giantKiller, F.hordeBreaker; deep16/js/classes.js NPC.OPTIONS.ranger; mode=prey1120) · eyes",
+   "url": "deep16/?gallery&shelf=features&feature=hordebreaker&only=hordebreaker,giantkiller&fresh=1120p",
+   "verdict": "broken",
+   "note": "Does GIANT KILLER strike back at once when the ogre misses? No: what ogre?",
+   "at": "2026-12-07T01:21:25.111Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-ankheg-spray-1022",
+   "eyes": true,
+   "pri": 2,
+   "title": "The ankheg spits its Acid Spray: a line 30 ft from its mouth (10-22)",
+   "pt": "the bestiary §36 (deep16/data/foes.js ankheg breath; deep16/js/traits.js M.breathe, M.breathHeld) · eyes",
+   "url": "deep16/?npc=ankheg&vs=fighter,wizard&lvl=3&watch&seed=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T00:01:42.687Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-lamia-eight-1027",
+   "eyes": true,
+   "pri": 2,
+   "title": "The lamia on the grid, new: its own sheet in all eight facings and a foe by the SRD, a robed woman till it acts, its Intoxicating Touch (10-27); her human form (10-28)",
+   "pt": "the bestiary §37 (tools/lamia-sheet.py, tools/artdesk.py; deep16/art/lamia_p1; deep16/data/foes.js lamia; deep16/js/battle.js intoxicate) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=lamia&fresh=1028h",
+   "verdict": "broken",
+   "note": "Does her robed woman STILL look right from every side? No: the lamia form is flashing in what i'm seeing...",
+   "at": "2026-12-07T04:29:45.961Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-harpy-song-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The harpy's Luring Song: the party charmed, walking to her, saving their way out; the second harpy sings again (10-28)",
+   "pt": "the grid's rules 10-28 (deep16/js/monsterrules.js; deep16/data/foes.js; dev/bench16.js mode=monsters1028) · eyes",
+   "url": "deep16/?npc=harpy,harpy&vs=fighter,cleric,wizard&lvl=3&watch&seed=1&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-06T00:01:21.453Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-aboleth-enslave-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The aboleth's Enslave: the fighter goes over to it, and its Psychic Drain drinks from him (10-28)",
+   "pt": "the grid's rules 10-28 (deep16/js/monsterrules.js; deep16/data/foes.js; dev/bench16.js mode=monsters1028) · eyes",
+   "url": "deep16/?npc=aboleth&vs=fighter,cleric,wizard,rogue&lvl=9&watch&seed=3&fresh=1",
+   "verdict": "broken",
+   "note": "Does the enslaved fighter go for the healer or the one concentrating? No: how to answer an or question with yes or no? looks like concentrating",
+   "at": "2026-12-06T00:00:33.431Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-basilisk-ew-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The basilisk from E and W at the size of its other facings (10-28)",
+   "pt": "the bestiary §37 (tools/basilisk-sheet.py E_SCALE; deep16/art/basilisk_p1) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=basilisk&fresh=1",
+   "verdict": "broken",
+   "note": "Are its east and west views the right size now? No: yeah, looks like he's hovering inches above the floor though",
+   "at": "2026-12-07T04:28:53.249Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-lamia-spark-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The lamia casts: her spell’s light drawn by the code at her hand, in front of her (10-28)",
+   "pt": "the bestiary 10-28 (tools/castspark.py; deep16/art/lamia_p1 cast `spark`; deep16/js/looks.js LK.spark; js/ui.js) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=lamia&fresh=1028s",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:28:02.492Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-keepers-eight-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "Six more keepers in all eight facings: Aldwin, Davos Kren, Lucia, Ned Halloway, Vilar and Korvin (10-28)",
+   "pt": "the bestiary, the third cutter seat (tools/keeper-town-sheet.py; deep16/art/<name>_p1; js/counter.js C.dress; js/hex.js) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=aldwin_p1,davos_p1,lucia_p1,ned_p1,vilar_p1,korvin_p1&beside&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:27:35.351Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-keepers-ten-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "Ten more keepers in all eight facings from the art desk's packages, and Vilar's finals: Marta, Gull, Tam, Ondine, Percy, Brennock, Vera, Kess, Kael, Sylvia (10-28)",
+   "pt": "the bestiary, the third cutter seat (tools/keeper-town-sheet.py; deep16/art/<name>_p1; js/counter.js C.dress) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=vilar_p1,marta_p1,gull_p1,tam_p1,ondine_p1,percy_p1,brennock_p1,vera_p1,kess_p1,kael_p1,sylvia_p1&beside&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:27:10.602Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-keepers-eleven-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "Eleven more keepers in all eight facings from the art desk's ART-121a and c: Casper, Androit, Hessle, Aldric, Kessler, Calla, Mical, Lisbet, Merrick, Marko, Venn Hale (10-28)",
+   "pt": "the bestiary, the third cutter seat (tools/keeper-town-sheet.py; deep16/art/<name>_p1; js/counter.js C.dress) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=casper_p1,androit_p1,hessle_p1,aldric_p1,kessler_p1,calla_p1,mical_p1,lisbet_p1,merrick_p1,marko_p1,venhale_p1&beside&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T04:25:47.922Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-keepers-last-six-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The last six keepers in all eight facings from the art desk's ART-121b: Venn the barber, Marin Voss, Brennan, Kasten Wheal, Cassia, Mela Sorris (10-28)",
+   "pt": "the bestiary, the fourth cutter seat (tools/keeper-town-sheet.py; deep16/art/<name>_p1; js/counter.js C.dress) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=barber_p1,marin_p1,brennan_p1,kasten_p1,cassia_p1,mela_p1&beside&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T03:42:17.541Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-gargoyle-repairs-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The gargoyle's repaired rows from the art desk's ART-117: NE Walk, Bite and Fly, E Wake, Walk and Fly (10-28)",
+   "pt": "the bestiary, the fourth cutter seat (tools/gargoyle-sheet.py ADOPT; deep16/art/gargoyle_p1) · eyes",
+   "url": "deep16/?gallery&shelf=creatures&rows=gargoyle&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T03:40:45.752Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-talmok-walk-1030b",
+   "eyes": true,
+   "pri": 2,
+   "title": "Talmok's walk built from his other poses' legs, both feet stepping in all eight facings (10-30)",
+   "pt": "the bestiary, the cutter of 10-29 night (tools/talmok-sheet.py WALKS, talmok_p2 walk) · eyes",
+   "url": "deep16/?rows=talmok&fresh=1030w",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-07T03:39:33.599Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-katarina-figure-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "Katarina in her own figure all round: by the inn's fire and in the yard on the wagon night (11-05)",
+   "pt": "the Halfway Inn and the lake, cutter-1105 (tools/katarina-sheet.py katarina_p1; deep16/js/counter.js C.FIG katarina, katYard) · eyes",
+   "url": "deep16/?rows=katarina_p1&fresh=1105k",
+   "verdict": "broken",
+   "note": "Does her SIT read, writing on her bench? No: keeps flashing to a standing idle, walk did too (keeps showing standing with her book)",
+   "at": "2026-12-07T02:02:11.580Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-waterby-shelf-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "Doran and Gennet Waterby in their own figures all round: the town pair and the fight pair on the shelf (11-05)",
+   "pt": "the Halfway Inn and the lake, the Waterby cutter (tools/doran-sheet.py doran_p1, doran_p2; tools/gennet-sheet.py gennet_p1, gennet_p2) · eyes",
+   "url": "deep16/?rows=doran_p1,doran_p2,gennet_p1,gennet_p2&fresh=1105w",
+   "verdict": "broken",
+   "note": "Do Doran and Gennet read right all round, town and fight? No: is this just the same card? I'm only seeing 2 poses of doran | Does Doran's ATTACK, overhead to the low chop, read? No: as per posing question when I guess it was supposed to be showing me gennet... | Is Gennet's lantern fine changing hands in the mirrored views? No: yes, as previous - still being shown doran",
+   "at": "2026-12-07T02:03:29.188Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-willem-shelf-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "Willem Glass in the art desk's figure all round, and on a grey (11-05)",
+   "pt": "the Halfway Inn and the lake, the Waterby cutter (tools/willem-sheet.py willemglass_p2, willemmounted_p1) · eyes",
+   "url": "deep16/?rows=willemglass_p2,willemmounted_p1&fresh=1105wl",
+   "verdict": "broken",
+   "note": "Mounted on the grey, is Willem at Amara's size? No: how would I know from this card?",
+   "at": "2026-12-07T01:59:09.118Z",
+   "new_since_last_save": false
+  }
+ ],
+ "game": {
+  "sylvia": {
+   "v": 1,
+   "lead": "lymen",
+   "hired": [
+    "lymen"
+   ],
+   "party": [
+    {
+     "id": "lymen",
+     "name": "Lymen",
+     "cls": "paladin",
+     "lvl": 2,
+     "xp": 800,
+     "base": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "abil": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "maxhp": 24,
+     "hp": 24,
+     "equip": {
+      "weapon": "longsword",
+      "armor": "chainmail",
+      "shield": "shield",
+      "ring": null
+     },
+     "known": [
+      "bless",
+      "curewounds",
+      "shieldoffaith"
+     ],
+     "feats": {
+      "channel": 0,
+      "lay": 10,
+      "relentless": 1
+     },
+     "conds": {},
+     "ko": false,
+     "subclass": null,
+     "look": "lymen",
+     "weapon": "sword",
+     "skills": {
+      "Athletics": 5,
+      "Insight": 3,
+      "Religion": 1,
+      "Intimidation": 4
+     },
+     "saveProf": [
+      "wis",
+      "cha"
+     ],
+     "attuned": [],
+     "slotsMax": [
+      2
+     ],
+     "slots": [
+      2
+     ],
+     "prepared": [
+      "bless",
+      "curewounds",
+      "calledtoaccount"
+     ],
+     "style": "defense",
+     "chose": {
+      "2": {
+       "style": "defense"
+      }
+     },
+     "hdLeft": 2
+    }
+   ],
+   "guests": [],
+   "inv": [
+    {
+     "id": "simples",
+     "n": 23
+    },
+    {
+     "id": "kit",
+     "n": 1
+    },
+    {
+     "id": "missionbread",
+     "n": 1
+    }
+   ],
+   "silver": 3,
+   "renown": 0,
+   "steps": 804,
+   "flags": {
+    "qSeen": 1,
+    "papaLymen": 1,
+    "heardWork": 1,
+    "q:company": 1,
+    "q:work": 1,
+    "journalTaught": 1,
+    "pin": "work",
+    "kSeen": 1,
+    "cullHired": 1,
+    "paidBats": 3,
+    "paidMantles": 2,
+    "q:cull": 1,
+    "daceLight": 1,
+    "rumorIdx:scraper2": 1,
+    "heard:r-roost": 1,
+    "heardGalleries": 1,
+    "heard:r-boxes": 1,
+    "heardHex": 1,
+    "q:hex": 1,
+    "work:board": 1,
+    "workOrder": "board,winters",
+    "heard:r-cloakerNumber": 1,
+    "heardCloaker": 1,
+    "q:tail": 1,
+    "bread:2": 1,
+    "work:winters": 1,
+    "councilNotice": 1
+   },
+   "kills": {
+    "giantbat": 3,
+    "g3:giantbat": 3,
+    "darkmantle": 2,
+    "g3:darkmantle": 2
+   },
+   "world": {
+    "at": [
+     68,
+     21
+    ],
+    "from": [
+     67,
+     22
+    ],
+    "t": 46.5,
+    "today": 0,
+    "seed": 1218630137,
+    "map": "near",
+    "pos": [
+     117.6667222036678,
+     28.010474223952603
+    ],
+    "stars": {
+     "last": [
+      46.5,
+      117.75,
+      27.279800219209818
+     ]
+    },
+    "rv": [
+     "feedtrack",
+     0
+    ],
+    "todayHex": 0,
+    "zone": "north",
+    "snootSign": {},
+    "pushing": false,
+    "clear": 0,
+    "svAt": {
+     "site": "silverton",
+     "since": 30.5
+    }
+   },
+   "at": {
+    "town": "silverton",
+    "gate": "west",
+    "sq": [
+     31,
+     47
+    ],
+    "dir": "up"
+   },
+   "made": 1796514959863,
+   "saved": 1796617477111,
+   "staged": false,
+   "snootRoad": {
+    "day": 2,
+    "boardDay": 14,
+    "bands": [
+     {
+      "id": "gk1",
+      "tribe": "gray",
+      "hex": [
+       11,
+       18
+      ],
+      "offset": [
+       20,
+       18
+      ],
+      "of": 18,
+      "left": {
+       "gloryseekergray": 3,
+       "gnollgray": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     }
+    ],
+    "burned": [],
+    "atBoard": {
+     "day": 14,
+     "boardDay": 14,
+     "bands": [
+      {
+       "id": "gk1",
+       "tribe": "gray",
+       "hex": [
+        13,
+        23
+       ],
+       "offset": [
+        24,
+        23
+       ],
+       "of": 18,
+       "left": {
+        "gloryseekergray": 3,
+        "gnollgray": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 18
+      },
+      {
+       "id": "sg1",
+       "tribe": "skull",
+       "hex": [
+        16,
+        19
+       ],
+       "offset": [
+        25,
+        19
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 12
+      },
+      {
+       "id": "sg2",
+       "tribe": "skull",
+       "hex": [
+        13,
+        21
+       ],
+       "offset": [
+        23,
+        21
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 5
+      },
+      {
+       "id": "wl2",
+       "tribe": "wall",
+       "hex": [
+        11,
+        20
+       ],
+       "offset": [
+        21,
+        20
+       ],
+       "of": 12,
+       "left": {
+        "gnoll": 8,
+        "hyena": 4
+       },
+       "gone": false,
+       "busy": false,
+       "burned": 0
+      }
+     ],
+     "burned": [
+      "s137",
+      "s170",
+      "s193",
+      "s126",
+      "s136",
+      "s192",
+      "s138",
+      "s122",
+      "s169",
+      "s182",
+      "s184",
+      "s202",
+      "s203",
+      "s168",
+      "s333",
+      "s123",
+      "s139",
+      "s140",
+      "s201",
+      "s353",
+      "s373",
+      "s106",
+      "s289",
+      "s272",
+      "s288",
+      "s307",
+      "s315",
+      "s335",
+      "s129",
+      "s163",
+      "s376",
+      "s387",
+      "s414",
+      "s421",
+      "s224"
+     ]
+    }
+   },
+   "trail": [
+    {
+     "k": "talk",
+     "s": "calla",
+     "t": 30.5,
+     "at": "2026-12-06T02:54:44.954Z"
+    },
+    {
+     "k": "clock",
+     "s": "15 min",
+     "t": 30.75,
+     "at": "2026-12-06T02:54:56.638Z"
+    },
+    {
+     "k": "talk",
+     "s": "bartenderS",
+     "t": 30.75,
+     "at": "2026-12-06T02:55:15.454Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 31.75,
+     "at": "2026-12-06T02:55:16.772Z"
+    },
+    {
+     "k": "rest",
+     "s": "the Hex's bar: a gallon, a short rest",
+     "t": 31.75,
+     "at": "2026-12-06T02:55:16.772Z"
+    },
+    {
+     "k": "talk",
+     "s": "marta",
+     "t": 31.75,
+     "at": "2026-12-06T02:55:31.204Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 31.916666666666668,
+     "at": "2026-12-06T02:55:34.255Z"
+    },
+    {
+     "k": "talk",
+     "s": "aldwin",
+     "t": 31.916666666666668,
+     "at": "2026-12-06T02:55:45.638Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 38.5,
+     "at": "2026-12-06T02:55:49.840Z"
+    },
+    {
+     "k": "rest",
+     "s": "WAIT TILL A LONG REST at Aldwin: 6.58 h, a short rest",
+     "t": 38.5,
+     "at": "2026-12-06T02:55:49.840Z"
+    },
+    {
+     "k": "rest",
+     "s": "long rest",
+     "t": 46.5,
+     "at": "2026-12-06T02:55:53.022Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-06T02:57:03.172Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-06T17:09:44.361Z"
+    },
+    {
+     "k": "story",
+     "s": "THE PIT'S WORD at its hour (on the street)",
+     "t": 46.5,
+     "at": "2026-12-06T17:09:44.886Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-06T17:10:25.318Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 46.5,
+     "at": "2026-12-06T17:10:30.918Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 46.5,
+     "at": "2026-12-06T17:10:31.651Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-06T17:33:41.271Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-06T17:33:50.132Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-06T18:39:00.428Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 46.5,
+     "at": "2026-12-06T18:39:05.151Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 46.5,
+     "at": "2026-12-06T18:39:06.085Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-06T18:56:55.574Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-06T18:57:00.511Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-06T20:09:14.309Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 46.5,
+     "at": "2026-12-06T20:09:17.649Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 46.5,
+     "at": "2026-12-06T20:09:18.466Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-06T20:18:45.326Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-06T20:18:50.321Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 46.5,
+     "at": "2026-12-07T01:18:02.165Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 46.5,
+     "at": "2026-12-07T01:18:04.965Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-07T01:27:41.459Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-07T01:27:50.303Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 46.5,
+     "at": "2026-12-07T01:46:54.147Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 46.5,
+     "at": "2026-12-07T01:46:54.898Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-07T02:03:38.192Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 46.5,
+     "at": "2026-12-07T02:03:55.972Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 46.5,
+     "at": "2026-12-07T04:24:30.620Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 46.5,
+     "at": "2026-12-07T04:24:35.877Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 46.5,
+     "at": "2026-12-07T04:24:37.111Z"
+    }
+   ],
+   "sylFrom": 1,
+   "restEnd": 46.5
+  },
+  "notes_draft": "-- day 18 · 04:00 night · The Guano Galleries (the dens) 25,5 · in the fight The Guano Galleries: the dens (started 2026-11-30T18:13:31.177Z) --\nfriendly item targeting behind bats\nf\n\n-- day 18 · 04:15 night · The Guano Galleries (the dens) 15,10 · in the fight The Guano Galleries: the dens (started 2026-11-30T18:18:07.114Z) --\ndancing light 'drift' looks like a new cast in a new spot"
+ }
+}
