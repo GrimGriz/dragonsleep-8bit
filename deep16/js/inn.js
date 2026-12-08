@@ -1809,13 +1809,13 @@
   // the lanes desk's lean RULED 11-24): two bays in the barn's two stalls by its door, the north row's and the south row's, heads to their mangers -- drawn as riders
   // (js/ui.js; horse_p1, the bay), stood when the party is in the barn (its roof over them otherwise), their squares held. While Doran is away on the Pit road the south
   // stall stands empty (f.doranAway): he took the bay -- into the traces the pair cut, or to ride home on
-  In.BAY = { sheet: 'horse_p1', stalls: [[13, 4, 0, -1], [13, 7, 0, 1]] };
+  In.BAY = { sheet: 'horse_p1', stalls: [[13, 4, 0, -1], [13, 7, 0, 1]] }; In.STALL_D = 0.55;
   In.barnHorses = function (B, f, def) {
     B.riders = (B.riders || []).filter(function (r) { return !r.stall; });
     if (!def || def.key !== In.KEY || def.inside !== 'barn' || !D.spr || !B.map) return;
     In.BAY.stalls.forEach(function (s, i) {
       if (i === 1 && f && f.doranAway) return;
-      B.riders.push({ x: s[0], y: s[1], dx: -0.5, sheet: In.BAY.sheet, facing: D.spr.facingFor(s[2], s[3]), gz: 0, foot: [1, 2], stall: true, anim: 'idle', animT: 0 }); // (dx: in the middle of its two-square stall, not against the barn's wall -- seen in a pane, 11-24)
+      B.riders.push({ x: s[0], y: s[1], dx: -0.5, sheet: In.BAY.sheet, facing: D.spr.facingFor(s[2], s[3]), gz: 0, foot: [1, 2], stall: true, anim: 'idle', animT: 0, depth: s[0] + s[1] + 1 + In.STALL_D }); // (depth: after its stall, before the stall's near rails drawn again over it -- js/innprops.js THE STALL'S NEAR RAILS, 12-08) // (dx: in the middle of its two-square stall, not against the barn's wall -- seen in a pane, 11-24)
       for (var j = 0; j < 2; j++) { var sq = B.map.at(s[0], s[1] + j); if (sq) sq.walk = false; }
     });
   };
@@ -1934,7 +1934,10 @@
   // one at the window the token itself, the others lying where they slept, each drawn a storey up and after the roof (u.upZ: js/ui.js unitPos). A drawing: no rule reads
   // it. NOT DRAWN YET: the guest floor's beds, its wall stubs and its chimney (the floor's props are laid by another map's dressing; the boards and the figures only)
   In.UPAT = [19, 13]; In.UPPAD = 96;
-  In.upZ =function () { var m = D.iso.map, px = m && D.iso.roofPx ? D.iso.roofPx(m, 'I') : 0; return px ? Math.round(px / 2) : 44; };
+  // ONE STOREY UP, BY THE PAINTED HOUSE (12-08, the inn seat of 12-08; his "it looks like there bottom floor is a tile wider all the way around"): the half was taken of
+  // the code's roof (36 px, so 18), but the house as drawn is page 7's walls, 72 px, two storeys of 36 (the wing, one storey, 36) -- the floor stood a quarter of the way
+  // up the walls, which rose past it. Half the painted house's walls: the top of its ground floor (the code's roof's half only where the walls' sheet has not come)
+  In.upZ = function () { var IP = D.innprops, sp = IP && IP.houseSpec ? IP.houseSpec('house', In.HOUSE, false) : null; if (sp && sp.H) return Math.round(sp.H / 2); var m = D.iso.map, px = m && D.iso.roofPx ? D.iso.roofPx(m, 'I') : 0; return px ? Math.round(px / 2) : 44; };
   In.upShot = function () {
     var m = D.iso.map, bk = m && m.bake; In.upPic = null;
     if (!m || !m.def || m.def.key !== In.UP || !bk || bk.paged || !bk.canvas || !bk.canvas.getContext) return null;
@@ -1942,12 +1945,15 @@
     // rooms", built on the desk's brief): the picture is the guest floor as the game draws it with nobody on it -- its baked boards and every prop of the map (the knee-high
     // stubs, the beds, the tables, the stack; js/iso.js iso.draw with no figures) -- drawn once into a canvas of its own, the camera set so the boards land where the bare
     // copy had them and In.UPPAD of room left above for what stands up off the floor. A still: the stack's fire does not move in it
-    var iso = D.iso, pad = In.UPPAD, W0 = D.W, H0 = D.H, z0 = iso.zoom, w0 = iso.inWorld, cx0 = iso.cam.x, cy0 = iso.cam.y, whole = false;
+    // ITS OUTER WALLS AT THE TILE'S EDGE (12-08, the inn seat of 12-08; his notes on eyes-upstairs-rooms-1113c, "the wall stubs are way off" and "it looks like there bottom
+    // floor is a tile wider all the way around"): the stubs drawn from inside run along each wall square's middle, so the outer ring's boards showed half a square past them
+    // and the house's own wall a square out. In the picture the outer walls' stubs stand at the outer edge (js/innprops.js IP.upEdge, as seen through a roof since 11-13)
+    var iso = D.iso, IP = D.innprops, pad = In.UPPAD, W0 = D.W, H0 = D.H, z0 = iso.zoom, w0 = iso.inWorld, cx0 = iso.cam.x, cy0 = iso.cam.y, whole = false;
     try {
       var cv = document.createElement('canvas'); cv.width = bk.canvas.width; cv.height = bk.canvas.height + pad; var cx = cv.getContext('2d');
-      try { D.W = cv.width; D.H = cv.height; iso.zoom = 1; iso.inWorld = false; iso.cam.x = bk.x + cv.width / 2; iso.cam.y = bk.y - pad + cv.height / 2; iso.draw(cx, [], null); whole = true; }
+      try { if (IP) IP.upEdge = [0, 0, In.UPROWS[0].length - 1, In.UPROWS.length - 1]; D.W = cv.width; D.H = cv.height; iso.zoom = 1; iso.inWorld = false; iso.cam.x = bk.x + cv.width / 2; iso.cam.y = bk.y - pad + cv.height / 2; iso.draw(cx, [], null); whole = true; }
       catch (e2) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(bk.canvas, 0, pad); } // (the boards alone, as it was)
-      finally { D.W = W0; D.H = H0; iso.zoom = z0; iso.inWorld = w0; iso.cam.x = cx0; iso.cam.y = cy0; }
+      finally { if (IP) IP.upEdge = null; D.W = W0; D.H = H0; iso.zoom = z0; iso.inWorld = w0; iso.cam.x = cx0; iso.cam.y = cy0; }
       In.upPic = { canvas: cv, x: bk.x, y: bk.y - pad, whole: whole, props: (m.props || []).filter(function (p) { return p.innProp || p.kind === 'rock'; }).length };
     } catch (e) { In.upPic = null; }
     return In.upPic;
@@ -1958,9 +1964,13 @@
     if (B.units.indexOf(t) < 0) In.offFloor(B, false);
     var at = o.at || In.WATCH.window; t.x = A0[0] + at[0]; t.y = A0[1] + at[1]; t.tween = null; t.upZ = Z; t.anim = 'idle'; if (o.face) t.facing = D.spr.facingFor(o.face[0], o.face[1]); R0.path = null;
     (o.abed || []).forEach(function (a, i) { var u = In.unit(B, { id: 'abedUp' + i, kind: 'commoner', at: [A0[0] + a.x, A0[1] + a.y], name: a.name, face: [0, 1] }); u.abed = true; u.bystander = true; u.upZ = Z; if (a.sheet) u.sheet = a.sheet; if (a.facing != null) u.facing = a.facing; if (a.awake) { u.awake = true; return; } u.conds.asleep = { by: 'night' }; u.conds.prone = true; if (a.lift) u.liftZ = a.lift; }); // (the second watch's others up and stood, the sleepers on the beds: In.abed, 11-24)
+    // THE HOUSE AS HIGH AS THE FLOOR ON IT (12-08, the inn seat of 12-08; his note on eyes-scene-walks-1113g, "roof tiles look wrong compared to floor stub edge"): the
+    // house's painted walls and roof stood whole under the floor, so the roof showed past the floor's far edge. While the floor is drawn on it the house is drawn only up to
+    // the floor (js/innprops.js IP.upCut), its walls meeting the floor's edge
+    if (D.innprops) D.innprops.upCut = { z: Z, r: In.HOUSE };
     R0.upView = { z: Z, pic: In.upPic || null, n: (o.abed || []).length }; G.setup(B.map, B.units); B.cache = null; return R0.upView;
   };
-  In.upViewOff = function (B) { var R0 = B.roam; if (!R0) return; if (R0.token) delete R0.token.upZ; B.units.filter(function (u) { return u.abed && u.upZ; }).forEach(function (u) { In.gone(B, u); }); R0.upView = null; B.cache = null; };
+  In.upViewOff = function (B) { var R0 = B.roam; if (!R0) return; if (D.innprops) D.innprops.upCut = null; if (R0.token) delete R0.token.upZ; B.units.filter(function (u) { return u.abed && u.upZ; }).forEach(function (u) { In.gone(B, u); }); R0.upView = null; B.cache = null; };
   (function () {
     var props0 = D.walls && D.walls.props; if (!props0) return;
     D.walls.props = function (B) {

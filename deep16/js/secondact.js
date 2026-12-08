@@ -151,9 +151,21 @@
   A.DOWN_HP = 40; // (the show's 'gennetdown' alone: the thing in the lake at 40 hit points, so the fight can end with her reached -- A.lakeFight, 11-24)
   A.lakeThing = function (u) { if (!u || u.lakeThing) return u; var base = (window.D16 && window.D16.FOES && window.D16.FOES.chuul && window.D16.FOES.chuul.hp) || u.maxhp; u.maxhp = u.hp = base + A.LAKE_HP; u.lakeThing = true; return u; }; // (whole as it is stood: js/inn.js In.unit)
   A.clear = function (B, Y) { ['gennet', 'orrin', 'pell', 'kid', 'doran', 'elsbeth', 'chuul', 'frog'].forEach(function (k) { if (Y[k] && B.units.indexOf(Y[k]) >= 0) In.gone(B, Y[k]); Y[k] = null; }); };
+  // THE CHILD IN FRONT, GENNET A STEP BEHIND (12-08, the inn seat of 12-08; his notes on eyes-scene-walks-1113g, "they almost do, but do a weird hopscotch around each other"
+  // and "kid out the door, gennet behind her 'moving together or 'pushing' the kid in front of her to the stone'"): Gennet walked her whole way first and the child then went
+  // round her to the square beyond. Now they go together, a step to a beat: the child by her own way to the square in front, Gennet into the square the child has just
+  // left; at the end Gennet the last step to hers behind the child, if she is not on it. With no child, Gennet alone
   A.walkAll = function* (B, Y, to) { // (the two of them down the path to a square, the lantern with them)
-    yield* In.walk(B, Y.gennet, [to[0], to[1]], [1, 0]);
-    yield* In.walk(B, Y.kid, [to[0] + 1, to[1]], [1, 0]);
+    var g = Y.gennet, k = Y.kid, kt = [to[0] + 1, to[1]], on = function (u) { return u && B.units.indexOf(u) >= 0; };
+    var p = on(g) && on(k) ? (k.x === kt[0] && k.y === kt[1] ? [] : In.walkWay(k, kt)) : null;
+    if (!p) { yield* In.walk(B, g, [to[0], to[1]], [1, 0]); if (on(k)) yield* In.walk(B, k, kt, [1, 0]); return; }
+    while (p.length) {
+      var was = [k.x, k.y], nx = p.shift(); In.hop(B, k, nx);
+      if (g.x !== was[0] || g.y !== was[1]) In.hop(B, g, was);
+      G.setup(B.map, B.units); yield In.PACE;
+    }
+    k.anim = 'idle'; k.animT = B.t; k.facing = D.spr.facingFor(1, 0);
+    yield* In.walk(B, g, [to[0], to[1]], [1, 0]);
   };
   A.elsbethState = function (f) { return f.wandOut ? 'wand' : f.elsbethTier >= 3 ? 'earned' : 'neutral'; };
   A.RING_WHY = 'it goes for the ring'; // (the card as it turns on the ring's wearer: the seat's words, invented.json winters-ring-waterwalking-1116)

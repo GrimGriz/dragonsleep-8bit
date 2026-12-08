@@ -96,7 +96,7 @@
       if (c === 'k') out.push(['yard_woodpile', x, y, 1, 1]);
       if (c === 'p') out.push(['shore_boat', x, y, 1, 2]);
       if (c === 'l') out.push([opt && opt.lit ? 'yard_postlit' : 'yard_post', x, y, 1, 1]);                 // (the lantern post on the point: lit at dusk and by night)
-      if (c === 'i' && at(x, y - 1) !== 'i' && at(x, y + 1) === 'i') out.push(['shore_stone', x, y, 1, 2]);   // (the flat stone, its cairn to the north)
+      if (c === 'i' && at(x, y - 1) !== 'i' && at(x, y + 1) === 'i') out.push(['shore_stone', x, y, 1, 2, undefined, undefined, -1]);   // (the flat stone, its cairn to the north) (-1: sorted a square back, under whoever stands on its north square -- 12-08, his note on eyes-scene-walks-1113g: "kid on stone is wrongfully transparent bottom left corner, stone overwriting her sprite?": the stone's south square's column took her lower left)
       if (c === 'j') out.push([at(x, y + 1) === 'h' ? 'kitchen_tools' : 'kitchen_kettle', x, y, 1, 1]);      // (beside the kitchen mouth: the tools above it, the kettle below)
       if (c === 's') out.push(['yard_sign', x, y, 1, 1]);
     }
@@ -114,7 +114,7 @@
   IP.spread = function (tables) { // [name, frame, px, py, gz]: a dish at a point on the floor (square x spans px x..x+1), its height
     var S = D.SHEETS && D.SHEETS.innprops_p2, lay = S && S.spread || [], out = []; // (the layout from the sheet's own words: laid before its picture has come)
     tables.forEach(function (t) {
-      if (t[0] === 'long') lay.forEach(function (d, f) { out.push(['supper_dish', f, t[1] + 0.3 + d[0] * (t[3] - 0.6), t[2] + 0.5 + d[1] * 0.2, IP.TABLE_TOP.long]); });
+      if (t[0] === 'long') lay.forEach(function (d, f) { var px = t[1] + 0.3 + d[0] * (t[3] - 0.6), s0 = t[1] + Math.min(1, Math.floor((px - t[1]) / 3)) * 3; out.push(['supper_dish', f, px, t[2] + 0.5 + d[1] * 0.2, IP.TABLE_TOP.long, [s0, t[2], s0 + 2, t[2] + 1]]); }); // ([5]: the 3 x 2 section of the table it lies on)
       else out.push(['supper_two', 0, t[1] + 0.5, t[2] + 0.5, IP.TABLE_TOP.two]);
     });
     return out;
@@ -247,6 +247,21 @@
         } });
       })(i, j);
     });
+    // THE STALL'S NEAR RAILS OVER ITS BAY (12-08, the inn seat of 12-08; his note on eyes-poison-supper-three-1113k, "Horses overlapping barn sprites needs looked at as
+    // well"): a stall is one picture cut a column at a time, its back rails and its near ones in the same slices, and the bay stood in it (js/inn.js In.barnHorses) was drawn
+    // after all of them -- over the rails in front of its legs. The bay is drawn now just after the stall (its rider's own depth, In.STALL_D), and the stall's near rails --
+    // its south and east sides, up to IP.RAIL_H -- are drawn again over it, before anyone standing in the aisle
+    IP.RAIL_H = 52; // (the rails and their posts, px over the floor)
+    got.pieces.filter(function (pc) { return pc[0] === 'barn_stallN' || pc[0] === 'barn_stallS'; }).forEach(function (pc) {
+      var x0 = pc[1], y0 = pc[2], x1 = pc[1] + pc[3] - 1, y1 = pc[2] + pc[4] - 1;
+      m.props.push({ innProp: true, kind: 'innstallfront', depth: x1 + y1 + 0.57, gz: 0, draw: function (ctx) {
+        var P = function (gx, gy, gz) { var c = iso.center(gx - 0.5, gy - 0.5, gz); return iso.toScreen(c.x, c.y); }, H = IP.RAIL_H, d = 3;
+        var a = P(x0, y1 + 1, 0), b = P(x1 + 1, y1 + 1, 0), c0 = P(x1 + 1, y0, 0), c1 = P(x1 + 1, y0, H), b1 = P(x1 + 1, y1 + 1, H), a1 = P(x0, y1 + 1, H);
+        ctx.save(); ctx.beginPath(); ctx.moveTo(a.x, a.y + d); ctx.lineTo(b.x, b.y + d); ctx.lineTo(c0.x + d, c0.y); ctx.lineTo(c1.x + d, c1.y); ctx.lineTo(b1.x, b1.y); ctx.lineTo(a1.x, a1.y); ctx.closePath(); ctx.clip();
+        for (var i = 0; i < pc[3]; i++) for (var j = 0; j < pc[4]; j++) { var sl = IP.slices(pc[0], 0, pc[3], pc[4], pc[5]), p = sl && sl[i + ',' + j]; if (!p) continue; var c = iso.center(x0 + i, y0 + j, 0), s = iso.toScreen(c.x, c.y); ctx.drawImage(p.canvas, Math.round(s.x - p.ax), Math.round(s.y - p.ay)); }
+        ctx.restore();
+      } });
+    });
     got.flames.forEach(function (fl) { // (over the hearth's front square on its kitchen face, after its cut and before anyone standing there)
       var big = fl[0] === 'inn_flameC', fx = fl[1] + (big ? 1 : 0), fy = fl[2] + (big ? 3 : 0), S = D.SHEETS[SHEET], fps = (S.fps && S.fps[fl[0]]) || 8;
       [[fl[1] + (big ? 2 : 1), fl[2], big ? 2 : 1]].forEach(function (apr) { for (var k = 0; k < apr[2]; k++) mine[apr[0] + ',' + (apr[1] + 1 + k)] = 1; }); // (the hearthstone before the big mouth: its code fire gives way)
@@ -254,11 +269,19 @@
     });
     IP.spread(got.tables.filter(function (t) { return seen(t[1], t[2]); })).forEach(function (d, k) { // (the supper: drawn only while they sit -- IP.supper)
       var fx = Math.floor(d[2]), fy = Math.floor(d[3]);
-      m.props.push({ innProp: true, kind: 'innsupper', depth: fx + fy + 0.51 + (d[3] - fy) * 0.01 + k * 1e-4, gz: 0, draw: function (ctx) {
-        if (!IP.supper) return; var bx = boxes(d[0]), S = sheet(d[0]); if (!bx || !S) return;
-        var q = bx[d[1] % bx.length], c = iso.center(d[2] - 0.5, d[3] - 0.5, d[4]), s = iso.toScreen(c.x, c.y);
-        ctx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(s.x - q[4]), Math.round(s.y - q[5]), q[2], q[3]);
-      } });
+      var dish = function (ctx) { var bx = boxes(d[0]), S = sheet(d[0]); if (!bx || !S) return; var q = bx[d[1] % bx.length], c = iso.center(d[2] - 0.5, d[3] - 0.5, d[4]), s = iso.toScreen(c.x, c.y); ctx.drawImage(S.im, q[0], q[1], q[2], q[3], Math.round(s.x - q[4]), Math.round(s.y - q[5]), q[2], q[3]); };
+      // ON THE TABLE'S TOP, THE LEFT SIDE TOO (12-08, the inn seat of 12-08; his note on eyes-poison-supper-three-1113k, "the dinner isn't rendering on top of the table (on the
+      // left side)"): a table is cut for the sort a column at a time (js/iso.js iso.slices), its top over the far squares drawn with the near row's squares -- a dish on a far
+      // square went under the near row's columns, the table's left half on the screen. A dish on the long table is drawn a column at a time too, each part straight after
+      // the table's own slice in that column, so it lies on the top and whoever sits in front of that column stands over it as over the table
+      if (d[5]) { var r = d[5]; for (var X = r[0]; X <= r[2]; X++) for (var Yq = r[1]; Yq <= r[3]; Yq++) { if (X < r[2] && Yq < r[3]) continue; (function (X, Yq) {
+        var lft = X === r[0] && Yq === r[3], rgt = X === r[2] && Yq === r[1]; // (the outer columns take what overhangs past the sides, as the table's own)
+        m.props.push({ innProp: true, kind: 'innsupper', depth: X + Yq + 0.51 + (d[3] - fy) * 0.01 + k * 1e-4, gz: 0, draw: function (ctx) {
+          if (!IP.supper) return; var c = iso.center(X, Yq, 0), s = iso.toScreen(c.x, c.y), x0 = lft ? -99999 : s.x - HW, x1 = rgt ? 99999 : s.x + HW;
+          ctx.save(); ctx.beginPath(); ctx.rect(x0, -99999, x1 - x0, 199999); ctx.clip(); dish(ctx); ctx.restore();
+        } });
+      })(X, Yq); } return; }
+      m.props.push({ innProp: true, kind: 'innsupper', depth: fx + fy + 0.51 + (d[3] - fy) * 0.01 + k * 1e-4, gz: 0, draw: function (ctx) { if (IP.supper) dish(ctx); } });
     });
     IP.walls(m, mine, up, ins);
     m.props = m.props.filter(function (p) { return p.innProp || !(p.sq && mine[p.sq.x + ',' + p.sq.y] && (p.kind === 'block' || p.kind === 'rock')); });
@@ -310,6 +333,15 @@
     var pic = iso.house(sp);
     return (HC[key] = { pic: pic, slices: iso.slices(pic, r[2] - r[0] + 1, r[3] - r[1] + 1) });
   };
+  // THE HOUSE UP TO THE GUEST FLOOR (12-08, the inn seat of 12-08; js/inn.js In.upView sets IP.upCut { z, r } while the guest floor is drawn over the house): the house's
+  // picture is clipped to its walls' box up to z -- the roof and the upper storey's walls are where the guest floor's picture lies, and past its far edge they showed
+  IP.upCut = null;
+  IP.upClip = function (ctx, cut) {
+    var r = cut.r, z = cut.z, P = function (gx, gy, gz) { var c = iso.center(gx - 0.5, gy - 0.5, gz); return iso.toScreen(c.x, c.y); }, E = r[2] + 1, S = r[3] + 1, M = 12; // (M: the lamps' arms out over the yard, below the floor's edge)
+    var pts = [P(r[0], r[1], z), P(E, r[1], z), P(E, r[1], 0), P(E, S, 0), P(r[0], S, 0), P(r[0], S, z)];
+    pts[2].x += M; pts[2].y += M; pts[3].y += M; pts[4].x -= M; pts[4].y += M;
+    ctx.beginPath(); pts.forEach(function (p, k) { if (k) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }); ctx.closePath();
+  };
   IP.wallsWait = false;
   // THE WALLS' SHEET COME (11-12, the inn seat; Griz on what "missing textures" was: "the one a code-drawn roof was there and no walls (inn), second was same but code
   // walls and roof on barn"): a door that opens INSIDE a building lays the floor twice before the walls' sheet has loaded (the floor, then the building opened under
@@ -330,7 +362,9 @@
       Object.keys(h.slices).forEach(function (k) {
         var ij = k.split(',').map(Number), sq = m.at(r[0] + ij[0], r[1] + ij[1]), sl = h.slices[k]; if (!sq) return;
         m.props.push({ innProp: true, kind: 'innhouse', mat: mat, sq: sq, sl: sl, depth: sq.x + sq.y + 0.5, gz: 0, draw: function (ctx) {
-          var o = IP.at(sq, sl); IP.drawSee(ctx, sl.canvas, o.x, o.y, this.depth, mat === 'house'); // (its windows: the party behind it, the front door's cutaway -- 11-11)
+          var o = IP.at(sq, sl), cut = mat === 'house' && IP.upCut; if (cut) { ctx.save(); IP.upClip(ctx, cut); ctx.clip(); }
+          IP.drawSee(ctx, sl.canvas, o.x, o.y, this.depth, mat === 'house'); // (its windows: the party behind it, the front door's cutaway -- 11-11)
+          if (cut) ctx.restore();
         } });
       });
     });
@@ -367,9 +401,9 @@
       var sq = m.at(x, y); if (!sq) continue;
       var mat = c === 'A' ? 'barn' : 'wing', runs = IP.stubRuns(rows, x, y);
       mine[x + ',' + y] = 1;
-      (function (sq, mat, runs) {
-        m.props.push({ innProp: true, kind: 'innstub', sq: sq, depth: sq.x + sq.y + 0.5, gz: 0, draw: function (ctx) { IP.drawStub(ctx, sq, mat, runs); } });
-      })(sq, mat, runs);
+      (function (sq, mat, runs, x, y) { // (IP.upEdge: the guest floor drawn as a picture over the house from outside, its outer walls' stubs at the tile's outer edge, over the house's own walls -- js/inn.js In.upShot, 12-08)
+        m.props.push({ innProp: true, kind: 'innstub', sq: sq, depth: sq.x + sq.y + 0.5, gz: 0, draw: function (ctx) { IP.drawStub(ctx, sq, mat, runs, up && IP.upEdge ? IP.stubOff(IP.upEdge, x, y) : undefined); } });
+      })(sq, mat, runs, x, y);
     }
   };
   // AT THE TILE'S OUTER EDGE, seen through a roof (11-13, his 0515Z note on eyes-seethrough-north-1112: "much better - though it looks like the stubs are in the middle of
