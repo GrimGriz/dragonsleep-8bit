@@ -25,7 +25,7 @@ QUICK_FIGHTS = [
     {'foes': 'harbinger', 'vs': 'greyfang:11,fighter:7,cleric:7,wizard:7', 'lvl': '7', 'n': '2', 'seed': '3'},   # (GreyFang and the Grey Road against him, 10-08: Turn It Aside, Give Ground, Sweep the Ring run without an error)
     {'foes': 'gnoll,gnoll,gnoll,gnoll', 'vs': 'greyfang:11,fighter:7', 'lvl': '7', 'n': '2', 'seed': '5'},   # (his Covering Volley round the fighter)
     {'foes': 'x', 'fight': 'greyfang', 'lvl': '7', 'n': '2', 'seed': '2'},   # (GreyFang's pit, 10-08: the hunt, his fall, and the ending -- js/trophy.js -- run without an error)
-    {'foes': 'harbinger', 'vs': 'greyfang:11,lymen:7', 'lvl': '7', 'n': '2', 'seed': '1', 'callN': 'read'},   # (the party read, 10-08 evening: his toying -- js/traits.js toy)
+    {'foes': 'harbinger', 'vs': 'greyfang:11,lymen:7', 'lvl': '7', 'n': '2', 'seed': '1', 'callN': 'read'},   # (the party read, 10-08 evening; his toying cut 12-08, his "lose the toying" -- the two against him with no pack)
     {'foes': 'harbinger', 'vs': 'aurdin:9,vivian:9,barley:9,lymen:9', 'lvl': '9', 'n': '2', 'seed': '1', 'callN': 'read'},   # (his mirror double, the pack's laugh and the fear scale -- js/traits.js mirrorDouble, packLaugh; rules.js RU.FEAR)
     {'foes': 'gnollmatriarcheldest,gnollmatriarchguard,gnollmatriarchguard,gnollmatriarchguard,gnollmatriarch,gnollmatriarch,gnollmatriarch', 'lvl': '8', 'n': '2', 'seed': '1'},   # (the Snoot's death-watch on the grid, 10-16: the Eldest's legendary actions -- js/traits.js `cast`, `call` -- and her Legendary Resistance run without an error)
 ]
