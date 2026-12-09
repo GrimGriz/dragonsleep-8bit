@@ -6110,6 +6110,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okC9('2 a goblin set by the same door (no climb speed) stands at ' + gb9.x + ',' + gb9.y + ': ' + h9(gb9), !gb9.hang && gb9.x === 9 && gb9.y === 6);
       var B9b = mkC9('?npc=giantspider&vs=fighter:3&lvl=3&map=climbfloor&foeat=17,6&partyat=20,8'), sp9b = B9b.units.filter(function (u) { return u.kind === 'giantspider'; })[0];
       okC9('3 no &hang: the giant spider at ' + sp9b.x + ',' + sp9b.y + ' hangs ' + h9(sp9b), !sp9b.hang && sp9b.x === 17 && sp9b.y === 6);
+      // 4 the road's random beat (?isoshow&beat=hwrandom, the card eyes-hw-random-1209): on the mouth north of the apron, the next fight's count pinned to 3, once, on a road floor only
+      var bt9 = (D.mines.ISO_BEATS || []).filter(function (b) { return b.id === 'hwrandom'; })[0], df9 = D.roam.def, n9 = [];
+      try { if (bt9) { bt9.pin(); D.roam.def = { key: 'webgulch' }; n9.push(D.roam.resetEnc({})); D.roam.def = { key: 'hw_mouth' }; n9.push(D.roam.resetEnc({})); n9.push(D.roam.resetEnc({})); } } finally { D.roam.def = df9; D.highway.encSoon = 0; }
+      okC9('4 the road\'s random beat: ' + (bt9 ? bt9.key + ' at ' + bt9.at : 'NONE') + '; the count off the road ' + n9[0] + ', on the mouth ' + n9[1] + ', then ' + n9[2] + ' (want hw_mouth north of y 54; not 3 off the road, 3 on it, then the table\'s own)',
+        !!bt9 && bt9.key === 'hw_mouth' && bt9.at[1] < 54 && n9[0] !== 3 && n9[1] === 3 && n9[2] !== 3);
     } catch (eC9) { repC9.errors.push(String(eC9 && eC9.stack || eC9).slice(0, 900)); }
     var preC9 = document.createElement('pre'); preC9.id = 'out'; preC9.textContent = 'BENCH16 ' + JSON.stringify(repC9); document.body.appendChild(preC9);
     return;

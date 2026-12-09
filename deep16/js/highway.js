@@ -195,6 +195,12 @@
     if (!set && def && HW.isFloor(def.key)) { yield* M.inPlace(B, why, set); return; }
     yield* encHW0.apply(this, arguments);
   };
+  // a random fight on the road, shown (?isoshow&beat=hwrandom&lvl=6 -- the card seat cards-1209, for the card on the road's randoms in place, as js/gulch.js's gulchrandom): on the
+  // mouth's made road north of the apron by day, the next fight a few steps off (the count pinned short, HW.encSoon, once); the group seen and walking in, fought where you meet
+  var resetHW0 = D.roam.resetEnc;
+  if (resetHW0) D.roam.resetEnc = function (R0) { var def = D.roam.def; if (HW.encSoon && def && HW.isFloor(def.key)) { var n = HW.encSoon; HW.encSoon = 0; return n; } return resetHW0.apply(this, arguments); };
+  if (M.ISO_BEATS) M.ISO_BEATS.push({ id: 'hwrandom', label: 'A RANDOM FIGHT ON THE ROAD, in place (12-09)', note: 'On the made road north of the gate\'s apron by day. Walk north a few steps: one of the road\'s groups is seen down the road and walks in, and the fight is where you meet them -- on the floor\'s own squares, out by the road\'s ends.', key: HW.MOUTH, at: [12, 50], hour: 12,
+    pin: function () { HW.encSoon = 3; } });
   HW.zones = function (key, w, h) { var z = HW.ZONE[key]; return z ? [{ zone: z, rect: key === HW.MOUTH ? [0, 0, w, 54] : [0, 0, w, h] }] : []; };
 
   // ---------------------------------------------------------------- THE BREACH: the cut seal, the goblins' camp, the back cave and its rug (the story build lane's B)
