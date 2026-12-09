@@ -29,7 +29,7 @@ NOTE = 'cling (art-wanted 118, 12-08)'
 def add(sheet, quiet=False):
     png, js = [os.path.join(ROOT, 'deep16', 'art', sheet + e) for e in ('.png', '.json')]
     im = np.asarray(Image.open(png).convert('RGBA')); meta = json.load(open(js, encoding='utf-8'))
-    old = meta['anims'].pop('cling', None)
+    old = meta['anims'].pop('cling', None); biteBefore = meta['anims'].pop('clingbite', None)   # (a clingbite row lies under the cling: cut with it, laid again below -- tools/clingbite.py)
     if old:                                        # (laid before: the sheet cut back to what was above it)
         im = im[:old['y']]
     strip = np.asarray(Image.open(os.path.join(SRC, sheet + '_cling.png')).convert('RGBA'))
@@ -53,6 +53,9 @@ def add(sheet, quiet=False):
         json.dump(meta, f_, indent=1)
     if not quiet:
         print('%s cling: %dx%d cell, anchor %d,%d, laid at y %d' % (sheet, fw, fh, ax, ay, y))
+    if biteBefore:
+        _cb = importlib.util.spec_from_file_location('clingbite', os.path.join(ROOT, 'tools', 'clingbite.py')); CB = importlib.util.module_from_spec(_cb); _cb.loader.exec_module(CB)
+        CB.add(sheet, quiet)
     return meta['anims']['cling']
 
 

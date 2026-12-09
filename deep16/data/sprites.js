@@ -11965,7 +11965,7 @@
 }
 },
 "giantspider_p1": {
-"image": "art/giantspider_p1.png?v=de253361ca",
+"image": "art/giantspider_p1.png?v=8c918b5910",
 "fw": 120,
 "fh": 108,
 "ax": 60,
@@ -12011,10 +12011,25 @@
 3,
 5
 ]
+},
+"clingbite": {
+"y": 3456,
+"fw": 120,
+"fh": 108,
+"ax": 60,
+"ay": 104,
+"frames": 8,
+"fps": 12,
+"release": 3,
+"drawn": [
+3,
+5
+]
 }
 },
 "hold": [
-"cling (art-wanted 118, 12-08): 8 frames on the face, a crawl loop in the walk's rhythm, frame 0 the still hold; NE as drawn (a lower-left face) and NW its mirror (a lower-right); laid as delivered at the game size; anchored across at the cell's middle and down under the lowest pixel -- tools/clingrow.py"
+"cling (art-wanted 118, 12-08): 8 frames on the face, a crawl loop in the walk's rhythm, frame 0 the still hold; NE as drawn (a lower-left face) and NW its mirror (a lower-right); laid as delivered at the game size; anchored across at the cell's middle and down under the lowest pixel -- tools/clingrow.py",
+"clingbite (art-wanted 118, 12-09): the Bite on the wall, 8 frames played once (hold, windup, launch, CONTACT on frame 3 = release, recoil, regrip, settle, hold); NE as drawn (a lower-left face) and NW the art desk's mirror file (a lower-right); laid as delivered at the cling's own anchor -- tools/clingbite.py"
 ]
 },
 "gloryseeker_p1": {

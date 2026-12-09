@@ -2157,7 +2157,8 @@
         // degree difference, I guess outbox the art request"): a sheet with a `cling` row is drawn in it while it hangs on a face, on the face and turned to it (UI.clingAt) --
         // its loop while it climbs the face from one height to another, frame 0 held while it clings still; stepping off, over the top or to the ground, it is the walk again
         var clingA = !down ? UI.clingAt(B, u) : null;
-        if (clingA) { anim = 'cling'; o.once = false; if (!u.tween) o.frame = 0; if (!p.cling) p = { x: p.x + clingA.dx, y: p.y + clingA.dy, depth: p.depth, gz: p.gz, cling: true }; } // (p.cling: moved to the face once, however often this draws)
+        // (its blow while it clings -- battle.js picks `clingbite` for a melee blow struck on a face: the row plays once on the face, below, and the still hold comes back after it: art 118, 12-09)
+        if (clingA) { anim = u.anim === 'clingbite' && has('clingbite') ? 'clingbite' : 'cling'; o.once = false; if (!u.tween && anim === 'cling') o.frame = 0; if (!p.cling) p = { x: p.x + clingA.dx, y: p.y + clingA.dy, depth: p.depth, gz: p.gz, cling: true }; } // (p.cling: moved to the face once, however often this draws)
         // prone (10-01b; the frame is sprites.js S.proneFrame): a figure with a frame for it falls to it when it goes prone, lies there while
         // prone -- crawling, striking, whatever it does -- and gets up through the same frames backwards when the prone ends. Going down
         // from prone, the fall goes on from where it lies
@@ -2183,6 +2184,7 @@
           else if (u.dead) { anim = 'idle'; o.alpha = Math.max(0, 1 - (B.t - u.deadT) / 50); o.tint = R('violet', 4); o.tintAlpha = 0.5; }
           else { anim = 'idle'; o.lie = true; }
         } else if ((u.blowRow && anim === u.blowRow && !/^(idle|walk|slither|roost|braid|run|still|climb|fly)$/.test(anim)) || anim === 'attack' || anim === 'cast' || anim === 'flinch' || anim === 'clack' || anim === 'burrow' || anim === 'reveal' || anim === 'stillflinch' || anim === 'reel' || /^(claw|bite|tendril|tentacles|beak|greatclub|rock|taunt|denimdamage|gaze|cannonball|socialsharing|socialflame|socialdistancing|honk|hottake|goingviral|spot|spotlight|guard|lobstahhug|grouphug|lifeline|scimitar|shortbow|nimble|hide|morningstar|javelin|ambush|catch|engulf|digest|slam|battleaxe|crush|darkness|backhand|pounce|drain|mirrorstrike|kneel|overfill|ascend|longbow|slash|volley|whirlwind|parry|backstep|pseudopod|bites|spittle|spikedboneclub|whelm|castup|defend|useitem|victory|attack|interact|secondwind|actionsurge|layonhands|divinesmite|greenagain|whatfallsfeeds|relentless|oilfire|breath|tailspike|tail|touch|antennae|song|enslave|sale|charged)\d?$/.test(anim)) { o.once = true; if (!has(anim) || t > D.spr.duration(u.sheet, anim) + 6) { anim = 'idle'; o.once = false; } } // (back to idle, and idle loops: the flinch's once held its last frame on anyone struck who then did not act -- the landlord, 09-30g) (breath, tailspike, tail: the winter wolf's Cold Breath, the manticore's volley, the aboleth's tail, 10-22) (u.blowRow: whatever row js/battle.js picked for the blow it is striking, so a blow's row no name here lists plays once too -- 11-21, Talmok's greataxe and the troopers' shoot and throw had looped)
+        if (clingA && !down && anim === 'idle' && u.anim === 'clingbite') { anim = 'cling'; o.once = false; o.frame = 0; } // (the wall bite played out: back to the cling's still hold, never the floor idle on the face)
         // hiding (10-07, the goblin's Hide: its sheet's `hide` row, a crouch behind its shield): the row plays at the Hide (battle.js hide sets it, the once-rows above), and while it stays
         // hidden and would stand idle it keeps the row's last frame -- the crouch held; one that walks or strikes shows that, and one found stands up
         if (!down && u.inClaws && p.claw && has('flinch')) { anim = 'flinch'; o.frame = D.spr.anim(u.sheet, 'flinch').frames - 1; o.once = false; } // (in its claws: caught, the flinch's last frame held -- battle.js clawIn, 11-06)
@@ -2272,7 +2274,7 @@
           ctx.save(); ctx.beginPath(); ctx.rect(p.x - 80, p.y - 240, 160, p.base - (p.y - 240)); ctx.clip(); D.spr.draw(ctx, u.sheet, an0, u.facing || 0, t, p.x, p.y, body); ctx.restore();
           var eK = u.conds.engulfed && u.conds.engulfed.kind; // (the Jacket Bruiser's: its jacket's flaps over the one inside, not vines -- Griz, 11-26: "if the visuals on the potato engulf were more like the gelatinous cube/shambling mound we just did - where you can see the fella inside"; js/feast.js)
           if (eK === 'jacket' && D.feast && D.feast.drawJacket) D.feast.drawJacket(ctx, B, u, p, 1); else if (D.engulf) D.engulf.drawVines(ctx, B, u, p, 1);
-        } else D.spr.draw(ctx, u.sheet, an0, an0 === 'cling' && clingA ? clingA.f : u.facing || 0, t, p.x + (lift && u.liftX ? u.liftX : 0), p.y - lift, body); // (clinging: turned to its face, UI.clingAt) // (u.liftX: one carried rides to the side, at the shoulder -- the inn's kept child, js/inn.js BY.shoulder, 11-18)
+        } else D.spr.draw(ctx, u.sheet, an0, (an0 === 'cling' || an0 === 'clingbite') && clingA ? clingA.f : u.facing || 0, t, p.x + (lift && u.liftX ? u.liftX : 0), p.y - lift, body); // (clinging: turned to its face, UI.clingAt) // (u.liftX: one carried rides to the side, at the shoulder -- the inn's kept child, js/inn.js BY.shoulder, 11-18)
         // ?footprint: the Keeper's mechanical squares (what the grid, the ice and the area spells ask), their centre, and its water line, over the drawing (Griz 10-03: check the 2x2 against the ring)
         if (D.footprintDebug && u.kind === 'keeper' && !u.dead) {
           ctx.save(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,60,60,0.9)';
@@ -2280,7 +2282,7 @@
           ctx.strokeStyle = 'rgba(60,255,60,0.9)'; ctx.beginPath(); ctx.moveTo(p.x - 6, p.y); ctx.lineTo(p.x + 6, p.y); ctx.moveTo(p.x, p.y - 6); ctx.lineTo(p.x, p.y + 6); ctx.stroke(); ctx.restore();
         }
         // what was drawn, for the x-ray after the world (a standing figure only: the fallen lie low)
-        var hw = 10 * (u.size || 1) * sk, tall = clingA && an0 === 'cling' ? D.spr.anim(u.sheet, 'cling').ay * sk : D.spr.unitTop(u); // (clinging: its bar over the cling row's cell, the body up the face above the anchor -- UI.clingAt)
+        var hw = 10 * (u.size || 1) * sk, tall = clingA && (an0 === 'cling' || an0 === 'clingbite') ? D.spr.anim(u.sheet, 'cling').ay * sk : D.spr.unitTop(u); // (clinging: its bar over the cling row's cell, the body up the face above the anchor -- UI.clingAt)
         obj.shown = down || u.ethereal ? null : { anim: an0, t: t, once: !!o.once, frame: o.frame, x: p.x, y: p.y, k: sk, box: [p.x - hw, p.y - tall, p.x + hw, p.y] };
         if (u.rider && !down) D.spr.drawRider(ctx, u, anim, t, p.x, p.y, o);
         if (u.knit && !down && D.looks && D.looks.knit) D.looks.knit(ctx, B, u, p); // (a troll's wounds closing as it lies knitting: js/looks.js)

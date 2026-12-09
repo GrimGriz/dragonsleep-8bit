@@ -2813,6 +2813,9 @@
       // (aloft, a blow's flying row where the sheet has one -- the wyvern's `airattack`, `airsting`: its ground rows with the legs cut off, 11-15, Griz at the parade:
       //  "see if the wyvern cutter needs attacks while in flight and if it can cut off the legs on the attacks and use those")
       if (G.aloft(att) && D.spr.anim(att.sheet, 'air' + att.anim)) att.anim = 'air' + att.anim;
+      // (clinging to a face, a melee blow plays the sheet's `clingbite` row where it has one -- the giant spider's Bite on the wall, art-wanted 118, 12-09: the row is drawn on the face,
+      //  turned to it, as the cling row is, js/ui.js UI.clingAt; a Web or a spell keeps the attack row's, and a sheet with no such row plays the attack as before)
+      if (melee && att.hang && att.hang.face && att.hang.foot && G.hanging(att) && att.anim === 'attack' && D.spr.anim(att.sheet, 'clingbite')) att.anim = 'clingbite';
       // (Martial Advantage's blow: the drilled lunge where the sheet has one, a melee blow while an ally who can act stands by the target and the
       // turn's Martial Advantage is unspent -- hit or miss, the drill shows either way; its dice are the hit's, below. The hobgoblins' sheets, 10-07)
       if (att.martial && melee && !(att.turn && att.turn.martialUsed) && D.spr.anim(att.sheet, 'martial') && this.units.some(function (w) { return w !== att && w.side === att.side && G.standing(w) && RU.canAct(w) && G.dist(w, tgt) <= 5; })) att.anim = 'martial';

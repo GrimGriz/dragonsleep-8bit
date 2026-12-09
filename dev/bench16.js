@@ -5556,6 +5556,79 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eCL) { repCL.errors.push(String(eCL && eCL.stack || eCL).slice(0, 900)); }
     }
   }
+  // THE WALL BITE (mode=clingbite1209; art-wanted 118's second delivery, the cutter seat cut119-1209 -- the giant spider's Bite while it clings to a wall face, `clingbite` on giantspider_p1,
+  // tools/clingbite.py): a giant spider hanging on a face that bites plays the row, once, on the face and turned to it (NE on a lower-left face, NW on a lower-right), the contact the
+  // row's release (frame 3); played out, the cling's still hold again; on the floor, or a clinger whose sheet has no such row, the attack row as before. shots=1: the screens
+  if (get('mode', '') === 'clingbite1209') {
+    var repCB = { checks: [], errors: [], shots: {} }, UIcb = D.ui, Gcb = D.grid, SRcb = D.spr;
+    function okCB(what, v) { repCB.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkCB(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function kindCB(Bx, k) { return Bx.units.filter(function (u) { return u.kind === k; })[0]; }
+    function shotCB(Bx, u) { // (one draw of u: the row, facing, spot and frame S.draw was handed)
+      var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var got = null, d0 = SRcb.draw;
+      SRcb.draw = function (ctx, name, anim, facing, t, x, y, o) { if (name === u.sheet && !got) got = { anim: anim, facing: facing, x: Math.round(x), y: Math.round(y), frame: o && o.frame }; return d0.apply(this, arguments); };
+      try { var ob = UIcb.unitObj(Bx, u); if (ob) ob.draw(cv.getContext('2d')); } finally { SRcb.draw = d0; }
+      return got || {};
+    }
+    function screenCB(Bx, u, tag) {
+      if (!get('shots', '')) return;
+      var w = D.iso.center(u.x + ((u.size || 1) - 1) / 2, u.y + ((u.size || 1) - 1) / 2, Gcb.gzAt(u, u.x, u.y)), cam0 = [D.iso.cam.x, D.iso.cam.y, D.iso.zoom]; D.iso.cam.x = w.x; D.iso.cam.y = w.y - 30; D.iso.zoom = 1;
+      var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; Bx.draw(cv.getContext('2d')); repCB.shots[tag] = cv.toDataURL('image/png');
+      D.iso.cam.x = cam0[0]; D.iso.cam.y = cam0[1]; D.iso.zoom = cam0[2];
+    }
+    var qCB = '?npc=giantspider,goblin&lvl=5&vs=fighter:5&map=climbfloor';
+    function endCB() { if (!get('shots', '')) delete repCB.shots; var preCB = document.createElement('pre'); preCB.id = 'out'; preCB.textContent = 'BENCH16 ' + JSON.stringify(repCB); document.body.appendChild(preCB); }
+    if (get('shots', '')) {
+      SRcb.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      var nmCB = []; mkCB(qCB).units.forEach(function (u) { [u.sheet].forEach(function (n) { if (n && nmCB.indexOf(n) < 0) nmCB.push(n); }); });
+      SRcb.ensure(nmCB).then(function () { bodyCB(); endCB(); }, function (e) { repCB.errors.push('fetch: ' + e); endCB(); });
+      return;
+    }
+    bodyCB(); endCB();
+    return;
+    function bodyCB() {
+    try {
+      // 1 the sheet: a clingbite row of 8 frames at the cling's cell and anchor, drawn NE and NW, the contact (frame 3) its release, under the cling inside the image
+      var aC = SRcb.anim('giantspider_p1', 'clingbite'), cC = SRcb.anim('giantspider_p1', 'cling'), shC = D.SHEETS.giantspider_p1;
+      okCB('1 giantspider_p1 carries a clingbite row: 8 frames of ' + (aC && aC.fw) + 'x' + (aC && aC.fh) + ', anchor ' + (aC && aC.ax) + ',' + (aC && aC.ay) + ', release ' + (aC && aC.release) + ', drawn ' + JSON.stringify(aC && aC.drawn) + ', at y ' + (aC && aC.y) + ' (want 8 of 120x108, the cling\'s anchor, release 3, [3,5], under the cling at ' + (cC && cC.y + 8 * cC.fh) + ')',
+        !!aC && !!cC && aC.frames === 8 && aC.fw === cC.fw && aC.fh === cC.fh && aC.ax === cC.ax && aC.ay === cC.ay && aC.release === 3 && JSON.stringify(aC.drawn) === '[3,5]' && aC.y === cC.y + 8 * cC.fh);
+      // 2 no other sheet has one (the bite is the one delivery); the rows above it are where they were
+      var othCB = Object.keys(D.SHEETS).filter(function (n) { return n !== 'giantspider_p1' && SRcb.anim(n, 'clingbite'); });
+      okCB('2 no other sheet carries a clingbite row' + (othCB.length ? ': ' + othCB.join(', ') : '') + '; the giant spider\'s idle ' + shC.anims.idle.y + ' walk ' + shC.anims.walk.y + ' attack ' + shC.anims.attack.y + ' cling ' + shC.anims.cling.y + ' (want 0, 864, 1728, 2592)', !othCB.length && shC.anims.idle.y === 0 && shC.anims.walk.y === 864 && shC.anims.attack.y === 1728 && shC.anims.cling.y === 2592);
+      // the Climbing Floor's lower-left face, and a lower-right (made up beside it where the floor has none, as cling1208 does)
+      var Bc = mkCB(qCB), Mc = Gcb.map, stC = Mc.def.step, spC = kindCB(Bc, 'giantspider'), gbC = kindCB(Bc, 'goblin'), fgC = Bc.units.filter(function (u) { return u.side === 'party'; })[0];
+      function faceCB(dx, dy) { for (var y = 1; y < Mc.h - 2; y++) for (var x = 1; x < Mc.w - 2; x++) { var s = Mc.at(x, y), t = Mc.at(x + dx, y + dy), dz = t ? Mc.gz(x + dx, y + dy) - Mc.gz(x, y) : 0; if (s && s.walk && t && dz >= stC * 8 && Mc.at(x + 1, y) && Mc.at(x, y + 1) && Mc.at(x + 1, y + 1) && Mc.at(x + 1, y).walk && Mc.at(x, y + 1).walk && Mc.at(x + 1, y + 1).walk) return { foot: [x, y], face: [x + dx, y + dy] }; } return null; }
+      var llC = faceCB(0, -1), lrC = faceCB(-1, 0), lrMade = !lrC && !!llC;
+      if (lrMade) lrC = { foot: llC.foot.slice(), face: [llC.foot[0] - 1, llC.foot[1]] };
+      okCB('a lower-left face ' + JSON.stringify(llC) + ' and a lower-right ' + JSON.stringify(lrC) + (lrMade ? ' (made up)' : ''), !!llC && !!lrC);
+      function hangCB(u, f, steps) { u.x = f.foot[0]; u.y = f.foot[1]; u.hang = { face: f.face.slice(), foot: f.foot.slice(), z: Mc.gz(f.foot[0], f.foot[1]) + steps * stC }; delete u.tween; u.anim = 'idle'; u.animT = 0; u.conds = {}; }
+      function biteCB(u, tgt) { D.rules.startTurn(u); Bc.active = u; u.turn = {}; var it = Bc.attack(u, tgt, u.attacks.bite, {}); it.next(); Bc.active = null; return u.anim; }
+      fgC.x = 2; fgC.y = 12; if (gbC) { gbC.x = 20; gbC.y = 12; }
+      // 3 on the floor: the Bite is the attack row, as it was
+      spC.x = llC.foot[0]; spC.y = llC.foot[1] + 1; delete spC.hang; fgC.x = spC.x + 2; fgC.y = spC.y; var aF = biteCB(spC, fgC);
+      okCB('3 a giant spider on the floor bites: its row is ' + aF + ' (want attack)', aF === 'attack');
+      // 4 clinging 10 ft up the lower-left face, it bites: the clingbite row, drawn on the face turned NE, frame by the clock, the row's own release
+      hangCB(spC, llC, 4); var aH = biteCB(spC, fgC); Bc.t = spC.animT = 100; Bc.t = 100 + 16; var s4 = shotCB(Bc, spC); screenCB(Bc, spC, 'bite-ll');
+      okCB('4 clinging on a lower-left face it bites: row ' + aH + ', drawn ' + s4.anim + ' facing ' + s4.facing + ' frame ' + s4.frame + ' (want clingbite twice, NE 5, a frame past the windup: at 12 fps 16 ticks is frame 3)', aH === 'clingbite' && s4.anim === 'clingbite' && s4.facing === 5 && s4.frame !== 0);
+      // the same square and the same drawn spot as the cling hold: the bite does not jump
+      Bc.t = 100 + 130; spC.anim = 'idle'; var s4h = shotCB(Bc, spC), s4b = (spC.anim = 'clingbite', Bc.t = 100 + 16, shotCB(Bc, spC)); spC.anim = 'idle';
+      okCB('4 the bite and the hold stand on the same spot: ' + s4b.x + ',' + s4b.y + ' against ' + s4h.x + ',' + s4h.y, s4b.x === s4h.x && s4b.y === s4h.y && s4h.anim === 'cling');
+      // 5 on a lower-right face: NW (3)
+      hangCB(spC, lrC, 4); spC.anim = 'clingbite'; spC.animT = 100; Bc.t = 116; var s5 = shotCB(Bc, spC); if (!lrMade) screenCB(Bc, spC, 'bite-lr');
+      okCB('5 on a lower-right face the bite is drawn ' + s5.anim + ' facing ' + s5.facing + ' (want clingbite, 3)', s5.anim === 'clingbite' && s5.facing === 3);
+      // 6 played out: the row's duration gone while u.anim still holds it, the cling's still hold (frame 0), never the floor idle on the face
+      hangCB(spC, llC, 4); spC.anim = 'clingbite'; spC.animT = 100; Bc.t = 100 + SRcb.duration('giantspider_p1', 'clingbite') + 20; var s6 = shotCB(Bc, spC);
+      okCB('6 the bite played out, the blow not yet over: drawn ' + s6.anim + ' frame ' + s6.frame + ' (want cling, 0)', s6.anim === 'cling' && s6.frame === 0);
+      // 7 the Web is no bite: a ranged blow keeps the attack row (the engine's projectile), and a clinging goblin, no row of its own, is as before
+      hangCB(spC, llC, 4); D.rules.startTurn(spC); Bc.active = spC; spC.turn = {}; var it7 = Bc.attack(spC, fgC, { name: 'Web', atk: 5, ranged: true, range: [30, 60] }, {}); it7.next(); Bc.active = null; var a7 = spC.anim;
+      okCB('7 a ranged blow (the Web) from the face keeps its row: ' + a7 + ' (want attack)', a7 === 'attack');
+      if (gbC) { hangCB(gbC, llC, 4); D.rules.startTurn(gbC); Bc.active = gbC; gbC.turn = {}; var wp = gbC.weapon || (gbC.attacks && gbC.attacks[Object.keys(gbC.attacks)[0]]); var it8 = Bc.attack(gbC, fgC, wp, {}); it8.next(); Bc.active = null;
+        okCB('8 a goblin clinging has no clingbite: its blow is ' + gbC.anim + ' (want not clingbite)', gbC.anim !== 'clingbite'); }
+      // 9 the show of the spider does not wait on a row it cannot stage (a show has no wall)
+      okCB('9 a show wants no clingbite row: ' + JSON.stringify(D.show && D.show.wanted ? D.show.wanted('giantspider_p1', 'giantspider') : 'no show'), !(D.show && D.show.wanted) || D.show.wanted('giantspider_p1', 'giantspider').indexOf('clingbite') < 0);
+    } catch (eCB) { repCB.errors.push(String(eCB && eCB.stack || eCB).slice(0, 900)); }
+    }
+  }
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
   // and fight"): it stays under and follows footfalls, picks the tightest clump, comes up and leaps on it, bites one flat beside it, goes under again, works the road from the
   // verge, and leaves hurt badly (js/ai.js burrower). &door=<?npc=...> or &fight=<id> with &trace=1: one fight played by the class AI, each of the bulette's turns a line
