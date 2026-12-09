@@ -441,6 +441,23 @@
       if (B && B.roam && HW.tinyHutDue(flags)) { var nm = HW.tinyHutGive(B); yield sc.say([HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.'], 'glad'); }
     };
   }
+  // THE GAME AS THE TALK'S BACKGROUND (12-09, his note walking main in the pane, sent to both tandem seats: "1 - default to game-as-dialog-background format, with exception for
+  // shops I guess?"): the house's OPEN screen (js/counter.js THE OPEN SCREEN, `open: true` with `bg`: the company's scene, the inn's suppers and nights, Ásdís's table, the
+  // General's screen) -- the one speaking stands over the floor as the camera has it, live under the words and dimmed, in place of the counter's solid screen. Ulf's talk was
+  // the road's one on that solid screen (C.talk, e2597e5d); it is on the open screen now. A shop keeps its counter (the road has none)
+  HW.shot = function (B) { // (First Lamp as the camera has it, live under the words and dimmed -- js/asdis.js A.roomShot's way)
+    return function (ctx, x, y, w, h, behind) {
+      if (behind || !D.ui || !D.ui.drawBattle) return false;
+      var cards0 = B.cards; B.cards = [];
+      ctx.save(); try { D.ui.drawBattle(ctx, B); } catch (e) { ctx.restore(); B.cards = cards0; return false; } ctx.restore(); B.cards = cards0;
+      ctx.fillStyle = (D.hours && D.hours.SHOT && D.hours.SHOT.dim) || 'rgba(8,10,28,0.2)'; ctx.fillRect(0, 0, D.W, D.H); return true;
+    };
+  };
+  HW.ulfTalk = function* (B) {
+    var C = D.counter; if (D.house && D.house.trail) D.house.trail('talk', 'ulf');
+    var sc = new C.Counter(B, { id: 'ulf', name: 'Ulf, the warden', place: 'First Lamp', what: 'in the bay', room: true, open: true, bg: HW.shot(B), script: function (s) { return C.SCRIPTS.hwulf(s, B); } });
+    HW.ulfLast = sc; D.push(sc); while (!sc.done) yield 1;
+  };
   HW.ingrithDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.breachSealed); };
   HW.morning = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.ingrithDue(flags) || flags.ingrithMorning) return;
@@ -678,7 +695,7 @@
       // (the warden of an evening, the first night not yet talked through: his word is the hearth's -- the shield talk and the sleep, as E on the hearth gives them)
       if (trig.npc === 'ulf' && !B.roam.flags[HW.NIGHT1.flag] && M.night(M.hourNow(D.roam.q, B))) { yield* HW.hearth(B); return; }
       if (trig.npc === 'ingrith' && HW.ingrithDue(B.roam.flags) && !B.roam.flags.ingrithWalks) { yield* HW.ingrithAsk(B); return; } // (her ask again, at the bay)
-      if (trig.npc === 'ulf' && D.counter && D.counter.takes('ulf') && D.SHEETS && D.SHEETS.pt_ulf) { yield* D.counter.talk(B, 'ulf'); return; } // (his word on his face: HW.ulfTalk below)
+      if (trig.npc === 'ulf' && D.counter && D.counter.Counter && D.SHEETS && D.SHEETS.pt_ulf) { yield* HW.ulfTalk(B); return; } // (his word on his face over the bay: HW.ulfTalk below)
       if (trig.npc === 'ulf' && HW.tinyHutDue(B.roam.flags)) { B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf('ulf', B.roam.flags))), 420); D.sfx('popup'); yield 20; yield* HW.tinyHut(B); return; }
       B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
     }
