@@ -23,7 +23,7 @@
     attacks: {
       bite: { name: 'Bite', atk: 4, dice: '1d10', mod: 2, type: 'piercing', reach: 5, save: { ab: 'con', dc: 11, dice: '4d8', type: 'poison', half: true, zero: true } }
     },
-    multi: 1, jaunt: true,
+    multi: 1, jaunt: true, spiderClimb: true, // (SRD 5.1 Phase Spider, Spider Climb -- flagged 12-08, art 118: the hold no blow shakes off a face, the giant spider's)
     src: 'SRD 5.1 Phase Spider (Ethereal Jaunt as a bonus action; bite with a DC 11 CON poison save)'
   },
   // the second wave (Griz, 09-27: "adding a new monster to appear when these ones go down (your choice monster!)"):
@@ -77,7 +77,7 @@
       bite: { name: 'Bite', atk: 4, dice: '1d8', mod: 2, type: 'piercing', extra: '1d8', extraType: 'poison', reach: 5, poison: { dc: 11, repeat: true } },
       claws: { name: 'Claws', atk: 4, dice: '2d4', mod: 2, type: 'slashing', reach: 5 }
     },
-    multi: ['bite', 'claws'], web: { atk: 4, range: [30, 60], dc: 11, recharge: 5 }, webWalker: true, webSense: true,
+    multi: ['bite', 'claws'], web: { atk: 4, range: [30, 60], dc: 11, recharge: 5 }, webWalker: true, webSense: true, spiderClimb: true, // (SRD 5.1 Ettercap, Spider Climb -- flagged 12-08, art 118)
     src: 'SRD 5.1 Ettercap (CR 2); content/monsters.json ettercap (wiki/web-gulch.md, the braiding ettercap). Spider Climb read as its climb speed (`climbs`): up and down any cliff on a map that lets them be climbed, at no extra cost and with no check -- 10-04'
   },
   // The landlord of the Warrens' deepest pool (events.js: "It rises from its pool... It will not leave the water").
@@ -254,7 +254,7 @@
     abil: { str: 16, dex: 5, con: 16, int: 1, wis: 6, cha: 1 }, init: -3, perception: 8,
     saves: { str: 3, dex: -3, con: 3, int: -5, wis: -2, cha: -5 },
     attacks: { pseudopod: { name: 'Pseudopod', atk: 5, dice: '1d6', mod: 3, type: 'bludgeoning', extra: '4d8', extraType: 'acid', reach: 5 } },
-    multi: 1, immune: ['acid', 'cold', 'lightning', 'slashing'], split: true, corrosive: 'form', condImmune: ['blinded', 'charmed', 'deafened', 'exhaustion', 'frightened', 'prone', 'asleep'], // (SRD 5.1 blinded, charmed, deafened, exhaustion, frightened, prone, which this entry now carries itself -- the 8-bit sheet had blinded, frightened, prone, asleep; asleep kept, 10-02 runner)
+    multi: 1, immune: ['acid', 'cold', 'lightning', 'slashing'], split: true, corrosive: 'form', spiderClimb: true, /* (SRD 5.1 Black Pudding, Spider Climb -- flagged 12-08, art 118) */ condImmune: ['blinded', 'charmed', 'deafened', 'exhaustion', 'frightened', 'prone', 'asleep'], // (SRD 5.1 blinded, charmed, deafened, exhaustion, frightened, prone, which this entry now carries itself -- the 8-bit sheet had blinded, frightened, prone, asleep; asleep kept, 10-02 runner)
     src: 'SRD 5.1 Black Pudding (CR 4, Large): pseudopod + 4d8 acid; immune acid, cold, lightning, slashing; Split (read: battle.js split); Corrosive Form: 1d8 acid to a melee striker, -1 to a nonmagical weapon that hits it, -1 AC to armour its pseudopod hits (js/traits.js, 09-28)', todo: 'the SRD\'s wear is permanent: the grid keeps it to the fight till the 8-bit\'s gear can wear (his word)'
   },
   // ------------------------------------------------------------------ people (09-27): KayKit Adventurers greyed or turned (tools/deep16-figures.json)
@@ -799,7 +799,7 @@
     abil: { str: 12, dex: 16, con: 13, int: 3, wis: 12, cha: 4 }, init: 3, perception: 13, stealth: 7,
     saves: { str: 1, dex: 3, con: 1, int: -4, wis: 1, cha: -3 },
     attacks: { bite: { name: 'Bite', atk: 3, dice: '1d6', mod: 1, type: 'piercing', reach: 5, save: { ab: 'con', dc: 11, dice: '2d6', type: 'poison', half: true, zero: true } } },
-    multi: 1, webWalker: true, webSense: true, src: 'SRD 5.1 Giant Wolf Spider (CR 1/4); content/monsters.json wolfspider'
+    multi: 1, webWalker: true, webSense: true, spiderClimb: true, src: 'SRD 5.1 Giant Wolf Spider (CR 1/4); content/monsters.json wolfspider' // (Spider Climb flagged 12-08, art 118)
   },
   grick: {
     name: 'Grick', type: 'monstrosity', sheet: 'grick_p1', cr: '2', ac: 14, hp: 27, speed: 30, climbs: 30, size: 1, reach: 5, darkvision: 60,
@@ -1376,7 +1376,7 @@
       tendril: { name: 'Tendril', atk: 7, dice: '1d1', mod: -1, type: 'bludgeoning', reach: 50, grapple: { dc: 15, max: 6 }, holdOnly: true, weakens: true, tendril: { ac: 20, hp: 10, immune: ['poison', 'psychic'], breakDC: 15 } }, // (tendril: a thing on the grid, riding the grip -- struck at through the held one's square or broken with a STR check, and the grip ends with it: js/battle.js tendrilOn, strikeTendril, exec breaktendril; 10-02)
       bite: { name: 'Bite', atk: 7, dice: '4d8', mod: 4, type: 'piercing', reach: 5 }
     },
-    multi: ['tendril', 'tendril', 'tendril', 'tendril', 'bite'], reel: 25, condImmune: [], // (SRD 5.1 gives the roper no condition immunity; the 8-bit sheet's prone is overridden by this empty list -- battle.js reads d.condImmune before content/monsters.json, 10-02 runner)
+    multi: ['tendril', 'tendril', 'tendril', 'tendril', 'bite'], reel: 25, condImmune: [], spiderClimb: true, /* (SRD 5.1 Roper, Spider Climb -- flagged 12-08, art 118) */ // (SRD 5.1 gives the roper no condition immunity; the 8-bit sheet's prone is overridden by this empty list -- battle.js reads d.condImmune before content/monsters.json, 10-02 runner)
     src: 'SRD 5.1 Roper (CR 5, Large): four tendrils at 50 ft (grappled, restrained, escape DC 15; up to six held, one a tendril), then Reel (each one held pulled up to 25 ft straight toward it: js/ai.js reel), then the bite (10-01e, Griz: "we\'ve often been too lenient, 4 please" -- it had two, and each hit dragged its one all the way in); content/monsters.json roper; the tendril\'s grip weakens (disadvantage on STR checks and saves while held: js/traits.js, 09-28); each tendril a thing to strike (AC 20, 10 HP, immune to poison and psychic) or break (an action, a DC 15 STR check), and a tendril lost is one fewer to grab with till its next turn (10-02, handoff-2026-10-01-the-tendrils-and-ready: js/battle.js strikeTendril, exec breaktendril, tendrilGone; js/rules.js startTurn); no condition immunity (SRD 5.1: the 8-bit sheet\'s prone taken off, 10-02 runner)'
   },
   darkmantle: {
@@ -1392,7 +1392,7 @@
     abil: { str: 15, dex: 6, con: 14, int: 2, wis: 6, cha: 1 }, init: -2, perception: 8,
     saves: { str: 2, dex: -2, con: 2, int: -4, wis: -2, cha: -5 },
     attacks: { pseudopod: { name: 'Pseudopod', atk: 4, dice: '2d6', mod: 2, type: 'bludgeoning', extra: '1d6', extraType: 'acid', reach: 5 } },
-    multi: 1, resist: ['acid'], immune: ['lightning', 'slashing'], split: true, condImmune: ['blinded', 'charmed', 'deafened', 'exhaustion', 'frightened', 'prone', 'asleep'],
+    multi: 1, resist: ['acid'], immune: ['lightning', 'slashing'], split: true, spiderClimb: true, /* (SRD 5.1 Ochre Jelly, Spider Climb -- flagged 12-08, art 118) */ condImmune: ['blinded', 'charmed', 'deafened', 'exhaustion', 'frightened', 'prone', 'asleep'],
     src: 'SRD 5.1 Ochre Jelly (CR 2, Large): Split on slashing or lightning, like the pudding; content/monsters.json ochrejelly; condition immunities blinded, charmed, deafened, exhaustion, frightened, prone (SRD 5.1; the 8-bit sheet had blinded, frightened, prone, asleep -- asleep kept; 10-02 runner)'
   },
   grayooze: {

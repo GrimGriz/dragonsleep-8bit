@@ -157,6 +157,19 @@
   // face's foot; the walk climbs to it and clings there (battle.js moveAlong's climbZ). Clinging, the same keys pick a height on its own face, and a click on itself climbs
   // there (battle.js clingTo). B.climbZ, absolute px, for that face only (B.climbFor, B.climbAt); null: the whole face, as before
   UI.climber = function (B) { var u = B.req && B.req.turn; return u && B.tool === 'move' && u.turn && u.climbs && !G.winged(u) && G.map && G.map.def && G.map.def.climb ? u : null; };
+  // a clinger on its face (art 118, 12-08, tools/clingrow.py): one hanging on a face (u.hang.face, G.hanging) whose sheet has a `cling` row -- still, or climbing its column
+  // of the face from one height to another (battle.js clingTo's tween, on its own square) -- is drawn on the face's edge, not out on its foot square, turned to the face:
+  // { f, dx, dy }, f the facing toward the face (NE on a cliff's lower-left face, the row as drawn; NW on the lower-right, its mirror; another the nearer of the two,
+  // sprites.js `drawn`), dx dy the screen step from its footprint's centre to the edge. Not walking along the face at a height: that is the grid's rules lane's
+  UI.clingAt = function (B, u) {
+    var h = u && u.hang;
+    if (!h || !h.face || !h.foot || !G.hanging(u) || !D.spr.anim(u.sheet, 'cling')) return null;
+    if (u.tween && (u.tween.fx !== u.x || u.tween.fy !== u.y)) return null; // (stepping onto the face from another square: its walk, till it hangs)
+    var s = u.size || 1, cx = u.x + (s - 1) / 2, cy = u.y + (s - 1) / 2, ddx = Math.sign(h.face[0] - h.foot[0]), ddy = Math.sign(h.face[1] - h.foot[1]);
+    if (!ddx && !ddy) return null;
+    var c0 = D.iso.center(cx, cy, 0), c1 = D.iso.center(ddx ? cx + ddx * s / 2 : cx, ddy ? cy + ddy * s / 2 : cy, 0), s0 = D.iso.toScreen(c0.x, c0.y), s1 = D.iso.toScreen(c1.x, c1.y);
+    return { f: D.spr.facingFor(ddx, ddy), dx: s1.x - s0.x, dy: s1.y - s0.y };
+  };
   // the face a walk to (x, y) ends on -- its foot square, its ground and its top -- or, at the climber's own square, the face it clings to; null: no face there
   UI.climbFace = function (B, u, x, y) {
     var st = G.map.def.step;
@@ -2140,6 +2153,11 @@
         // a sheet with a climb row plays it (battle.js moveAlong's tween modes); one hanging still holds its first frame
         var climbing = !down && has('climb') && ((u.tween && (u.tween.mode === 'climb' || u.tween.mode === 'ropedown')) || (u.hang && G.hanging(u)));
         if (climbing) { anim = 'climb'; o.once = false; if (!u.tween) o.frame = 0; }
+        // clinging to a face (art 118, 12-08 -- Griz, of a spider's floor walk turned onto the wall by code: "weird, i thought we could just recut the floor walking spiders at 90
+        // degree difference, I guess outbox the art request"): a sheet with a `cling` row is drawn in it while it hangs on a face, on the face and turned to it (UI.clingAt) --
+        // its loop while it climbs the face from one height to another, frame 0 held while it clings still; stepping off, over the top or to the ground, it is the walk again
+        var clingA = !down ? UI.clingAt(B, u) : null;
+        if (clingA) { anim = 'cling'; o.once = false; if (!u.tween) o.frame = 0; if (!p.cling) p = { x: p.x + clingA.dx, y: p.y + clingA.dy, depth: p.depth, gz: p.gz, cling: true }; } // (p.cling: moved to the face once, however often this draws)
         // prone (10-01b; the frame is sprites.js S.proneFrame): a figure with a frame for it falls to it when it goes prone, lies there while
         // prone -- crawling, striking, whatever it does -- and gets up through the same frames backwards when the prone ends. Going down
         // from prone, the fall goes on from where it lies
@@ -2172,7 +2190,7 @@
         if (!down && u.conds.hidden && anim === 'idle' && has('hide')) { anim = 'hide'; o.frame = D.spr.anim(u.sheet, 'hide').frames - 1; o.once = false; }
         // the water elemental holding what it whelmed (SRD 5.1 Whelm, js/ai.js whelm): swollen round them, its Whelm row's last frame held, the hide's way (10-14)
         if (!down && anim === 'idle' && u.whelm && (u.holding || []).some(function (w) { return G.standing(w); }) && has('whelm')) { anim = 'whelm'; o.frame = D.spr.anim(u.sheet, 'whelm').frames - 1; o.once = false; }
-        if (anim === 'idle' || anim === 'walk' || anim === 'slither' || anim === 'roost' || anim === 'braid' || anim === 'run' || anim === 'still' || anim === 'climb' || anim === 'fly') t =u.conds.paralyzed || u.conds.asleep ? 0 : B.t + (u.id ? u.id.length * 7 : 0);
+        if (anim === 'idle' || anim === 'walk' || anim === 'slither' || anim === 'roost' || anim === 'braid' || anim === 'run' || anim === 'still' || anim === 'climb' || anim === 'cling' || anim === 'fly') t =u.conds.paralyzed || u.conds.asleep ? 0 : B.t + (u.id ? u.id.length * 7 : 0);
         // (the Harbinger risen, 10-08: once he has stood to his full height -- js/traits.js, his `ascend` row -- he stands upright between blows, on his `uprightidle` row)
         if (!down && u.upright && anim === 'idle' && has('uprightidle')) anim = 'uprightidle';
         // (the werewolf as the priest, 11-14: no man rows were drawn, so one not yet shifted stands, walks and waits on its `shift` row's frame 1; the Shapechanger
@@ -2223,7 +2241,7 @@
         else if (u.conds.poisoned && !down) { var tP = UI.condTint(u, B.t); o.tint = tP[0]; o.tintAlpha = tP[1]; } // (poisoned, a tint of its own: UI.condTint, 11-24)
         else if (u.conds.restrained) { o.tint = R('bone', 1); o.tintAlpha = 0.3; } // (webbed, its web over the figure too: js/looks.js LK.web)
         if (!down && p.inside && !u.flash) { o.alpha = Math.min(o.alpha == null ? 1 : o.alpha, p.inside === 'cube' ? 0.62 : 0.6); o.tint = p.inside === 'cube' ? '#3f9c8c' : R('moss', 2); o.tintAlpha = 0.45; } // (inside it: faint, in its holder's colour -- js/engulf.js, 11-25)
-        if (!u.ethereal && !(u.dead && !has('hurt')) && !p.inside && !(u.riding && (u.perch === 'shoulder' || u.perch === 'head' || u.perch === 'over'))) {
+        if (!u.ethereal && !clingA && !(u.dead && !has('hurt')) && !p.inside && !(u.riding && (u.perch === 'shoulder' || u.perch === 'head' || u.perch === 'over'))) {
           var s = u.size || 1, gp = p;
           if (G.aloft(u) && !u.tween) { var gc = D.iso.center(u.x + (s - 1) / 2, u.y + (s - 1) / 2, G.groundAt(u, u.x, u.y)); gp = D.iso.toScreen(gc.x, gc.y); ctx.strokeStyle = 'rgba(214,220,232,.5)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(gp.x, gp.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]); } // (aloft: its shadow on the ground under it, a faint line up to it -- flight at a height, 10-08)
           ctx.fillStyle = gp !== p ? 'rgba(6,5,10,.6)' : 'rgba(10,8,16,.38)'; ctx.beginPath(); ctx.ellipse(gp.x, gp.y, 10 * s * sk + 1, 4 * s * sk + 1, 0, 0, 7); ctx.fill();
@@ -2254,7 +2272,7 @@
           ctx.save(); ctx.beginPath(); ctx.rect(p.x - 80, p.y - 240, 160, p.base - (p.y - 240)); ctx.clip(); D.spr.draw(ctx, u.sheet, an0, u.facing || 0, t, p.x, p.y, body); ctx.restore();
           var eK = u.conds.engulfed && u.conds.engulfed.kind; // (the Jacket Bruiser's: its jacket's flaps over the one inside, not vines -- Griz, 11-26: "if the visuals on the potato engulf were more like the gelatinous cube/shambling mound we just did - where you can see the fella inside"; js/feast.js)
           if (eK === 'jacket' && D.feast && D.feast.drawJacket) D.feast.drawJacket(ctx, B, u, p, 1); else if (D.engulf) D.engulf.drawVines(ctx, B, u, p, 1);
-        } else D.spr.draw(ctx, u.sheet, an0, u.facing || 0, t, p.x + (lift && u.liftX ? u.liftX : 0), p.y - lift, body); // (u.liftX: one carried rides to the side, at the shoulder -- the inn's kept child, js/inn.js BY.shoulder, 11-18)
+        } else D.spr.draw(ctx, u.sheet, an0, an0 === 'cling' && clingA ? clingA.f : u.facing || 0, t, p.x + (lift && u.liftX ? u.liftX : 0), p.y - lift, body); // (clinging: turned to its face, UI.clingAt) // (u.liftX: one carried rides to the side, at the shoulder -- the inn's kept child, js/inn.js BY.shoulder, 11-18)
         // ?footprint: the Keeper's mechanical squares (what the grid, the ice and the area spells ask), their centre, and its water line, over the drawing (Griz 10-03: check the 2x2 against the ring)
         if (D.footprintDebug && u.kind === 'keeper' && !u.dead) {
           ctx.save(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,60,60,0.9)';
@@ -2262,7 +2280,7 @@
           ctx.strokeStyle = 'rgba(60,255,60,0.9)'; ctx.beginPath(); ctx.moveTo(p.x - 6, p.y); ctx.lineTo(p.x + 6, p.y); ctx.moveTo(p.x, p.y - 6); ctx.lineTo(p.x, p.y + 6); ctx.stroke(); ctx.restore();
         }
         // what was drawn, for the x-ray after the world (a standing figure only: the fallen lie low)
-        var hw = 10 * (u.size || 1) * sk, tall = D.spr.unitTop(u);
+        var hw = 10 * (u.size || 1) * sk, tall = clingA && an0 === 'cling' ? D.spr.anim(u.sheet, 'cling').ay * sk : D.spr.unitTop(u); // (clinging: its bar over the cling row's cell, the body up the face above the anchor -- UI.clingAt)
         obj.shown = down || u.ethereal ? null : { anim: an0, t: t, once: !!o.once, frame: o.frame, x: p.x, y: p.y, k: sk, box: [p.x - hw, p.y - tall, p.x + hw, p.y] };
         if (u.rider && !down) D.spr.drawRider(ctx, u, anim, t, p.x, p.y, o);
         if (u.knit && !down && D.looks && D.looks.knit) D.looks.knit(ctx, B, u, p); // (a troll's wounds closing as it lies knitting: js/looks.js)

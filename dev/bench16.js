@@ -5476,6 +5476,85 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preGb = document.createElement('pre'); preGb.id = 'out'; preGb.textContent = 'BENCH16 ' + JSON.stringify(repGb); document.body.appendChild(preGb);
     return;
   }
+  // THE CLING ROW (mode=cling1208; art-wanted 118, the cutter seat cut118-1208 -- Griz, 12-08, of a spider's floor walk turned onto the wall by code: "weird, i thought we could just
+  // recut the floor walking spiders at 90 degree difference, I guess outbox the art request", then "do the request for all of them"): the eight sheets carry a `cling` row (tools/
+  // clingrow.py) in NE and NW only; the SRD's Spider Climb on the six that have it and not on the drider; on the Climbing Floor a giant spider and a black pudding clinging to a
+  // lower-left face are drawn in it turned NE, on a lower-right face NW, at the face's edge, frame 0 held; climbing their column of the face, its loop; climbing down off the face
+  // to the ground, the walk (the giant spider) or its own climb row (the pudding) again; a goblin clinging, with no such row, upright as before. shots=1: the screens, for the stills
+  if (get('mode', '') === 'cling1208') {
+    var repCL = { checks: [], errors: [], shots: {} }, UIcl = D.ui, Gcl = D.grid, SRcl = D.spr;
+    function okCL(what, v) { repCL.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkCL(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function caCL(Bx, u) { return UIcl.clingAt ? UIcl.clingAt(Bx, u) : null; } // (the old ui.js has none: its checks FAIL, its stills still drawn)
+    function kindCL(Bx, k) { return Bx.units.filter(function (u) { return u.kind === k; })[0]; }
+    // one draw of u: the row, the facing and the spot S.draw was handed, and the spot it would stand at on its foot square (unitPos, read off a goblin-free draw: the hp bar's x)
+    function shotCL(Bx, u) {
+      var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var got = null, d0 = SRcl.draw;
+      SRcl.draw = function (ctx, name, anim, facing, t, x, y, o) { if (name === u.sheet && !got) got = { anim: anim, facing: facing, x: Math.round(x), y: Math.round(y), frame: o && o.frame }; return d0.apply(this, arguments); };
+      try { var ob = UIcl.unitObj(Bx, u); if (ob) ob.draw(cv.getContext('2d')); } finally { SRcl.draw = d0; }
+      return got || {};
+    }
+    function screenCL(Bx, u, tag) { // (the whole fight drawn, the camera on u; shots=1 only)
+      if (!get('shots', '')) return;
+      var w = D.iso.center(u.x + ((u.size || 1) - 1) / 2, u.y + ((u.size || 1) - 1) / 2, Gcl.gzAt(u, u.x, u.y)), cam0 = [D.iso.cam.x, D.iso.cam.y, D.iso.zoom]; D.iso.cam.x = w.x; D.iso.cam.y = w.y - 30; D.iso.zoom = 1;
+      var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; Bx.draw(cv.getContext('2d')); repCL.shots[tag] = cv.toDataURL('image/png');
+      D.iso.cam.x = cam0[0]; D.iso.cam.y = cam0[1]; D.iso.zoom = cam0[2];
+    }
+    var qCL = '?npc=giantspider,pudding,goblin&lvl=5&vs=fighter:5&map=climbfloor';
+    function endCL() { if (!get('shots', '')) delete repCL.shots; var preCL = document.createElement('pre'); preCL.id = 'out'; preCL.textContent = 'BENCH16 ' + JSON.stringify(repCL); document.body.appendChild(preCL); }
+    if (get('shots', '')) { // (the stills: the sheets fetched for real first, as faces1208 does -- a bench draws none by default)
+      SRcl.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      var nmCL = []; mkCL(qCL).units.forEach(function (u) { [u.sheet, u.rider && u.rider.sheet].forEach(function (n) { if (n && nmCL.indexOf(n) < 0) nmCL.push(n); }); });
+      SRcl.ensure(nmCL).then(function () { bodyCL(); endCL(); }, function (e) { repCL.errors.push('fetch: ' + e); endCL(); });
+      return;
+    }
+    bodyCL(); endCL();
+    return;
+    function bodyCL() {
+    try {
+      // 1 the eight sheets: a cling row of 8 frames at the sheet's own cell, drawn NE and NW
+      var shCL = ['giantspider_p1', 'wolfspider_p1', 'phasespider_p1', 'drider_p1', 'ettercap_p2', 'pudding_p2', 'ochrejelly_p2', 'roper_p1'], badCL = [];
+      shCL.forEach(function (n) { var a = SRcl.anim(n, 'cling'), w = SRcl.anim(n, 'walk'); if (!a || a.frames !== 8 || JSON.stringify(a.drawn) !== '[3,5]' || D.SHEETS[n].fw !== a.fw || D.SHEETS[n].fh !== a.fh || !w) badCL.push(n + ':' + (a ? a.frames + 'f ' + JSON.stringify(a.drawn) + ' ' + a.fw + 'x' + a.fh : 'none')); });
+      okCL('1 the eight sheets each carry a cling row, 8 frames, drawn NE and NW (3, 5) -- ' + (badCL.length ? 'WRONG ' + badCL.join(', ') : 'all eight'), !badCL.length);
+      // 2 Spider Climb (SRD 5.1): the giant spider, the giant wolf spider, the phase spider, the ettercap, the black pudding, the ochre jelly, the roper; the drider has a climb speed and none
+      var scCL = ['giantspider', 'wolfspider', 'phasespider', 'ettercap', 'pudding', 'ochrejelly', 'roper'].filter(function (k) { return !(D.FOES[k] && D.FOES[k].spiderClimb); });
+      okCL('2 Spider Climb on the seven the SRD gives it' + (scCL.length ? ': MISSING ' + scCL.join(', ') : '') + '; not on the drider (' + !!D.FOES.drider.spiderClimb + '), which climbs ' + D.FOES.drider.climbs, !scCL.length && !D.FOES.drider.spiderClimb && D.FOES.drider.climbs === 30);
+      // the Climbing Floor's towers: a lower-left face (the top one square up y from the foot) and a lower-right (one square up x), 6 to 12 steps high, the foot square open for a 2x2
+      var Bc = mkCL(qCL), Mc = Gcl.map, stC = Mc.def.step, spC = kindCL(Bc, 'giantspider'), puC = kindCL(Bc, 'pudding'), gbC = kindCL(Bc, 'goblin');
+      Bc.units.forEach(function (u) { if (u.side === 'party') { u.x = 2; u.y = 12; } });
+      function faceCL(dx, dy) { for (var y = 1; y < Mc.h - 2; y++) for (var x = 1; x < Mc.w - 2; x++) { var s = Mc.at(x, y), t = Mc.at(x + dx, y + dy), dz = t ? Mc.gz(x + dx, y + dy) - Mc.gz(x, y) : 0; if (s && s.walk && t && dz >= stC * 8 && dz <= stC * 12 && Mc.gz(x + 1, y + 1) === Mc.gz(x, y) && Mc.gz(x + 1, y) === Mc.gz(x, y) && Mc.gz(x, y + 1) === Mc.gz(x, y)) return { foot: [x, y], face: [x + dx, y + dy] }; } return null; }
+      var llC = faceCL(0, -1), lrC = faceCL(-1, 0), lrMade = !lrC && !!llC; // (the floor's towers back on to walls east and west: no lower-right face a 2x2 stands under -- one made up beside the lower-left's foot, for the drawing's turn and step alone)
+      if (lrMade) lrC = { foot: llC.foot.slice(), face: [llC.foot[0] - 1, llC.foot[1]] };
+      okCL('a lower-left face ' + JSON.stringify(llC) + ' and a lower-right ' + JSON.stringify(lrC) + (lrMade ? ' (made up)' : '') + ' on the Climbing Floor', !!llC && !!lrC);
+      function hangCL(u, f, steps) { u.x = f.foot[0]; u.y = f.foot[1]; u.hang = { face: f.face.slice(), foot: f.foot.slice(), z: Mc.gz(f.foot[0], f.foot[1]) + steps * stC }; delete u.tween; u.anim = 'idle'; u.animT = 0; u.conds = {}; }
+      [spC, puC, gbC].forEach(function (u, i) { u.x = 20 - i * 3; u.y = 12; delete u.hang; });
+      // 3 on the floor first: the spider stands in its idle, the camera's before
+      spC.x = llC.foot[0]; spC.y = llC.foot[1] + 1; var s3 = shotCL(Bc, spC); screenCL(Bc, spC, 'spider-floor');
+      okCL('3 the giant spider on the floor: ' + s3.anim + ' facing ' + s3.facing, s3.anim === 'idle');
+      // 4 clinging 10 ft up the lower-left face: its cling row, turned NE (5), frame 0, drawn at the face's edge (from its 2x2's middle one square toward the face: +32,-16)
+      hangCL(spC, llC, 4); Bc.t = 100; var p4 = caCL(Bc, spC), s4 = shotCL(Bc, spC); spC.anim = 'idle'; var c0x = s4.x - (p4 ? p4.dx : 0), c0y = s4.y - (p4 ? p4.dy : 0); screenCL(Bc, spC, 'spider-cling-ll');
+      okCL('4 the giant spider clinging 10 ft up a lower-left face: ' + s4.anim + ' facing ' + s4.facing + ' frame ' + s4.frame + ', moved to the face by ' + (p4 ? p4.dx + ',' + p4.dy : 'nothing') + ' (want cling, 5, frame 0, +32,-16)', s4.anim === 'cling' && s4.facing === 5 && s4.frame === 0 && !!p4 && p4.dx === 32 && p4.dy === -16);
+      // 5 on a lower-right face: NW (3), moved -32,-16
+      hangCL(spC, lrC, 4); var p5 = caCL(Bc, spC), s5 = shotCL(Bc, spC); if (!lrMade) screenCL(Bc, spC, 'spider-cling-lr');
+      okCL('5 on a lower-right face: ' + s5.anim + ' facing ' + s5.facing + ', moved ' + (p5 ? p5.dx + ',' + p5.dy : 'nothing') + ' (want cling, 3, -32,-16)', s5.anim === 'cling' && s5.facing === 3 && !!p5 && p5.dx === -32 && p5.dy === -16);
+      // 6 climbing its column of the face 5 ft higher (battle.js clingTo): the cling row's loop while it goes, still on the face
+      hangCL(spC, llC, 4); D.rules.startTurn(spC); Bc.active = spC; var g6 = Bc.clingTo(spC, spC.hang.z + 2 * stC); g6.next(); Bc.t = spC.animT = 0; Bc.t = 7; var s6 = shotCL(Bc, spC);
+      okCL('6 climbing the face 5 ft higher: ' + s6.anim + ' facing ' + s6.facing + ', frame held ' + (s6.frame != null) + ', on the face still ' + Gcl.hanging(spC) + ' (want cling, its loop)', s6.anim === 'cling' && s6.facing === 5 && s6.frame == null && Gcl.hanging(spC));
+      // 7 climbing down off the face to the ground: the walk again, not the cling (it has no climb row), at its own square's spot, not the face's
+      hangCL(spC, llC, 4); D.rules.startTurn(spC); Bc.active = spC; var g7 = Bc.clingTo(spC, Gcl.groundAt(spC, spC.x, spC.y)); g7.next(); Bc.t = 8; var s7 = shotCL(Bc, spC), w7 = D.iso.center(spC.x + 0.5, spC.y + 0.5, 0), c7x = Math.round(D.iso.toScreen(w7.x, w7.y).x); // (the camera as it is now: clingTo keeps it in view)
+      okCL('7 climbing down off the face to the ground: ' + s7.anim + ' (want walk), hanging ' + Gcl.hanging(spC) + ', drawn at x ' + s7.x + ' (its 2x2\'s middle ' + c7x + ', not the face\'s edge)', s7.anim === 'walk' && !Gcl.hanging(spC) && s7.x === c7x);
+      spC.x = 20; spC.y = 12; delete spC.hang; delete spC.tween;
+      // 8 the black pudding clinging on the lower-left face: the cling row (not its own climb row), NE, at the edge; climbing down off it, its climb row again
+      hangCL(puC, llC, 4); var s8 = shotCL(Bc, puC); screenCL(Bc, puC, 'pudding-cling-ll');
+      okCL('8 the black pudding clinging 10 ft up a lower-left face: ' + s8.anim + ' facing ' + s8.facing + ' frame ' + s8.frame + ' (want cling, 5, 0)', s8.anim === 'cling' && s8.facing === 5 && s8.frame === 0);
+      D.rules.startTurn(puC); Bc.active = puC; var g8 = Bc.clingTo(puC, Gcl.groundAt(puC, puC.x, puC.y)); g8.next(); Bc.t = 9; var s8b = shotCL(Bc, puC);
+      okCL('8 and climbing down off it: ' + s8b.anim + ' (want climb, its own row)', s8b.anim === 'climb');
+      puC.x = 17; puC.y = 12; delete puC.hang; delete puC.tween;
+      // 9 a goblin clinging (no cling row): upright on its own square, as before
+      hangCL(gbC, llC, 4); var s9 = shotCL(Bc, gbC);
+      okCL('9 a goblin clinging (no cling row): ' + s9.anim + ' facing ' + s9.facing + ', moved by clingAt ' + JSON.stringify(caCL(Bc, gbC)) + ' (want not cling, null)', s9.anim !== 'cling' && caCL(Bc, gbC) === null);
+    } catch (eCL) { repCL.errors.push(String(eCL && eCL.stack || eCL).slice(0, 900)); }
+    }
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
   // and fight"): it stays under and follows footfalls, picks the tightest clump, comes up and leaps on it, bites one flat beside it, goes under again, works the road from the
   // verge, and leaves hurt badly (js/ai.js burrower). &door=<?npc=...> or &fight=<id> with &trace=1: one fight played by the class AI, each of the bulette's turns a line
