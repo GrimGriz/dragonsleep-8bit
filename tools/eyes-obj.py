@@ -145,6 +145,10 @@ def problems(rs):
         if not isinstance(o, str) or not o.strip(): bad.append('%s: no obj' % r['id']); continue
         if words(o) > CAP_WORDS or len(o) > CAP_CHARS: bad.append('%s: obj is %d words, %d chars (cap %d, %d)' % (r['id'], words(o), len(o), CAP_WORDS, CAP_CHARS))
         if FILEISH.search(o): bad.append('%s: obj names a file or a switch (%s)' % (r['id'], FILEISH.search(o).group(0)))
+        # A CARD'S DOOR IS ON LIVE (2026-12-08, Griz, of six cards whose door was a picture in the-lab: "why were they there, the card seat wouldn't do that with new
+        # ones?"): never a path out of the site (../), never another host. Stock art with no place in the game yet is not a card: the desk shows him the picture
+        u = str(r['f'].get('url') or '')
+        if u.startswith('..') or '/../' in u or re.match(r'[a-z]+:', u) or u.startswith('/'): bad.append('%s: its door is off the live site (%s)' % (r['id'], u[:60]))
     return bad
 
 def load_map(p):
