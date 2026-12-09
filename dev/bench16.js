@@ -42321,7 +42321,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             return same;
           };
           // 1. THE KING'S ROAD on every cave map that has it
-          var CAVE = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt; }).sort(), ROADED = CAVE.filter(function (k) { return CAs.hasRoad(D.MAPS[k]); });
+          var CAVE = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt && !/^hw_/.test(k); }).sort(), ROADED /* (the highway's own places, 12-09 on: counted by their own modes -- hwmouth1209) */ = CAVE.filter(function (k) { return CAs.hasRoad(D.MAPS[k]); });
           var tR = { road: 0, block: 0 }, badR = [], ruleBad = [], pxBad = [], sheetBad = [];
           ROADED.forEach(function (k) {
             CAs.on = false; var r0 = ruleS(isoS.load(cps(D.MAPS[k]))); CAs.on = true;
