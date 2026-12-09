@@ -4,6 +4,9 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-09
 
+- 2026-12-09 · ruled · the story build · The Skylights map stays as it is: the catwalk is on its own floor and is not added to the held fight's map · *"we can leave the skylights map"*
+- 2026-12-09 · ruled · the story build · Art-wanted 123, the orchard pool's back lip, withdrawn unsent: its block to art in hand, its zip out of the outbox · *"withdraw 123"*
+- 2026-12-09 · ruled · the Warrens and the Galleries on the tiles · The guano mine's random fights stay on their field · *"not doing roam fights on a 2d map guano mine can sit"*
 - 2026-12-09 · `40cc6cd3` · the story build · First Lamp: the trooper, the cook and the lamp-keeper keep their costumes through a talk, and the station's rooms are seen into on stepping in; the see-through installed when First Lamp is first laid, the inn's own chain as it was (`5b6088d7`); the eyes entry (`daafa696`) (road-1209) · *"talk to trooper, his idle changes to a different character"*; *"cook has same idle problem - when stepping into a room, making the blocking walls on the outside of the room transparent"*; *"lampkeeper also loses costume during animation"*
 - 2026-12-09 · `7b93b1b4` · eyes on the screen · seen · His two ear files of 12-09 folded (`receipts/situations-ear-file-2026-12-09-2004Z`, `-2010Z`): three rows cut, 320 to 317; by the lanes desk
 - 2026-12-09 · seen · the story build · `eyes-hw-openscreen-1209` (broken), noted 2026-12-09 in `situations-ear-file-2026-12-09-2010Z.json`; cut · *"Do the cook and the lamp-keeper speak over the floor, each on their own face? No: they lose costume at some point in their animation"*
