@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-09 -- the cutter seat cut119-1209 -- the giant spider bites while it clings to a face (art 118's wall bite)
+- built: the art desk's wall-bite strip cut onto `giantspider_p1` as a `clingbite` row under the `cling` (`tools/clingbite.py`), NE as drawn and NW its mirror; a giant spider that makes a melee Bite while hanging on a face plays it on the face, turned to it, once, and goes back to the cling's still hold (`deep16/js/battle.js` the row pick, `deep16/js/ui.js` the draw)
+- see it: a giant spider 10 ft up the Climbing Floor's lower-left face, a fighter on the square under it: `deep16/?npc=giantspider,goblin&vs=fighter:3&lvl=3&map=climbfloor` and a spider that climbs and bites -- no show door stages a wall yet: the card seat's to stage one, as `mode=clingbite1209` stages it
+- judge: does the bite read as on the wall, back to us, the jaws closing at the contact and the feet staying gripped? Does it start and end on the same spot as the cling's hold (no jump)? Does the contact land on the hit (frame 3 = the blow's release)? The lower-right face plays the mirror -- the floor has none a spider can stand under, benched on a made-up one only
+- commits: the branch `claude/cut119-1208-5b17a4`, on top of cut118's `58abb829`, not landed
+
 ### 2026-12-08 -- the cutter seat cut118-1208 -- a spider clinging to a face in its own cling row (art 118)
 - built: the art desk's 118 cut onto the eight Spider Climb sheets (giant spider, wolf spider, phase spider, drider, ettercap, black pudding, ochre jelly, roper: `tools/clingrow.py`); one clinging part way up a face is drawn in it on the face's edge, turned to the wall, its loop while it climbs up or down the face, the walk (or the oozes' climb row) when it comes off (`deep16/js/ui.js` UI.clingAt). Spider Climb (the hold no blow shakes) on the wolf spider, phase spider, ettercap, pudding, ochre jelly and roper too.
 - see it: a show, kind `foes` -- no show door stages a cling yet: the card seat's to stage one (a giant spider and a black pudding 10 ft up the Climbing Floor's lower-left face, (17,6) under (17,5), `&lvl=3`), as `mode=cling1208` stages it. Till then the live door `deep16/?npc=giantspider,pudding&vs=rogue:3&lvl=3&map=climbfloor` and a spider that climbs. Stills: `the-lab\spiderwall-2026-12-08\cling118-giantspider-before-after.png`, `cling118-pudding-before-after.png`.
