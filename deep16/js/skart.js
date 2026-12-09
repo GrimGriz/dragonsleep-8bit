@@ -17,7 +17,7 @@
   var D = window.D16, iso = D.iso, SK = D.solskaft, M = D.mines; if (!iso || !SK || !M) return;
   var A = SK.art = {}, HW = 32, HH = 16;
   A.on = !/[?&]props=code\b/.test(typeof location !== 'undefined' ? location.search || '' : '');
-  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1']; // (skassay_p1: ART-140, the assay house's props, 11-12)
+  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1']; // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
   A.USED = {}; // (every tile a floor names, by floor -- the bench's check that each has a cell on a sheet: dev/bench16.js mode=solskaft1111)
   var use = function (key, names) { A.USED[key] = (A.USED[key] || []).concat(names); return names; };
   function where(name) { for (var i = 0; i < A.SHEETS.length; i++) { var sh = D.SHEETS && D.SHEETS[A.SHEETS[i]]; if (sh && sh.tiles[name]) return A.SHEETS[i]; } return null; }
@@ -242,6 +242,93 @@
     var st = m.at(1, 3); if (st) m.props.push({ skArt: true, kind: 'decal', sq: st, depth: st.x + st.y, gz: st.gz, layer: -1, make: function () { return A.cell('stair_head_y', { first: true }) || A.blank(); } });
   };
 
+  // ================================================================ THE WATERWORKS (art-wanted 117, 12-08, the cutter quickened-1208 on the lanes desk's brief, Griz's "we got some in Fresh in
+  // the interim, if the solskaft needing the props isn't up yet we can put the props in"): the art desk's three pages, cut by tools/skwater-sheet.py into skwheels_p1, skweir_p1 and
+  // skrace_p1, laid where js/solskaft.js's grey-box stood its stand-ins (SK.FROWS, SK.OROWS, SK.CIROWS) -- DRESS ONLY: every square, door and sign as the Sólskaft seat built them,
+  // the stand-ins' code blocks let go under the pieces that take their place, the floors' ground the grid's own. Raw squares (y down the rows), as the floors are.
+  // A piece: [name or frames, x, y, opt] -- frames turn at opt.fps (a wheel's buckets, the water) from the first square, `foot` its footprint along x and y (its depth the far
+  // end's, as ST.THINGS lays a run), `flip` mirrored on the diamond (an x-run made a y-run), `floor` a flat piece under all that stands (the races, the pools, the runnels, the wet stone)
+  var WA = {};
+  var frames = function (base, n) { var o = []; for (var i = 1; i <= n; i++) o.push(base + '_0' + i); return o; };
+  WA.FPS = { wheel: 8, water: 6, slow: 4 };
+  // a module drawn square to the eye (the show fall: "the curtain source is nearly frontal, so check its X alignment and the seam in a multi-cell test") sheared down the x-run's
+  // slope, each column 1 px lower for each 2 across from its anchor, so a run of them joins as one sheet; laid one a square they had stood as eight pillars stepped down the screen
+  var SHEAR = {};
+  WA.sheared = function (name) {
+    if (SHEAR[name]) return SHEAR[name]; var c = A.cell(name, { first: true }); if (!c) return null;
+    var w = c.canvas.width, h = c.canvas.height, lo = Math.floor((0 - c.ax) / 2), hi = Math.floor((w - 1 - c.ax) / 2);
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h + hi - lo; var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = false;
+    for (var x = 0; x < w; x++) cx.drawImage(c.canvas, x, 0, 1, h, x, Math.floor((x - c.ax) / 2) - lo, 1, h);
+    return (SHEAR[name] = { canvas: cv, ax: c.ax, ay: c.ay - lo });
+  };
+  WA.lay = function (m, list) {
+    list.forEach(function (p) {
+      var s = m.at(p[1], p[2]), o = p[3] || {}; if (!s) return; var f = o.foot || [1, 1], d = o.floor ? 0 : (f[0] - 1) + (f[1] - 1) + (o.d == null ? 0.5 : o.d);
+      for (var i = 0; i < f[0]; i++) for (var j = 0; j < f[1]; j++) off(m, m.at(p[1] + i, p[2] + j)); // (the stand-ins' code blocks under the piece)
+      var opt = { first: true, flip: !!o.flip }, base = { skArt: true, kind: o.floor ? 'decal' : 'sk', skName: typeof p[0] === 'string' ? p[0] : p[0][0], skWater: true, sq: s, depth: s.x + s.y + d, gz: s.gz, layer: o.floor ? -1 : 0 };
+      if (typeof p[0] === 'string') { base.make = function () { return A.cell(p[0], opt) || A.blank(); }; m.props.push(base); return; }
+      var fr = p[0], fps = o.fps || WA.FPS.water, ph = o.phase == null ? s.x * 0.7 + s.y * 0.3 : o.phase;
+      base.draw = function (ctx) {
+        if (!A.ready()) return; var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000, nm = fr[Math.floor(t * fps + ph) % fr.length], c = o.shear ? WA.sheared(nm) : A.cell(nm, opt);
+        if (!c) return; var q = iso.center(s.x + (o.ox || 0), s.y, s.gz), sc = iso.toScreen(q.x, q.y); ctx.drawImage(c.canvas, Math.round(sc.x - c.ax), Math.round(sc.y - c.ay)); };
+      m.props.push(base);
+    });
+  };
+  WA.floor = function (list) { return { dress: function (m) { WA.lay(m, typeof list === 'function' ? list(m) : list); } }; };
+  // THE FLOOR BEHIND THE FALLS: the garrison's show fall and its way behind the water (SK.GROWS), the falls-works (SK.FROWS, x + SK.FX)
+  WA.FALLSLIST = function () {
+    var X = SK.FX, L = [], k, y, pool = function (v) { return frames('intake_pool_v' + v, 4); };
+    for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 1, { fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); // (the show fall, a curtain of fifteen modules a half-square apart, sheared to the run so their rims overlap and it reads as one sheet, their phases staggered: the map's "four phase orders")
+    for (k = 8; k <= 15; k++) L.push([pool(1 + (k % 4)), k, 2, { floor: true }]);                                              // (the fall's pool at the hall's end)
+    for (k = 16; k <= X + 4; k++) L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), k, 1, { floor: true }]);                       // (the way behind the falls, wet with the spray)
+    L.push([frames('sluice_open', 4), X + 5, 1, { foot: [2, 1] }], [frames('sluice_open', 4), X + 15, 1, { foot: [2, 1] }]);    // (the two sluice gates, open: both wheels turn)
+    [7, 8, 9, 10, 11, 12, 13, 14].forEach(function (x) { L.push([frames('head_trough_straight_x', 4), X + x, 1]); });            // (the head trough, gate to gate, under the drop)
+    L.push([frames('spill_x', 4), X + 10, 1, { foot: [2, 1], d: 0.7 }]);                                                       // (the launder's drop, down through the ceiling into it)
+    L.push([frames('overshot_wheel', 8), X + 5, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                       // (the west wheel, overshot)
+    L.push([frames('hoist_wheel', 8), X + 15, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                         // (the east wheel, the two-way hoist: hoisting)
+    L.push([frames('winding_drum', 4), X + 3, 2, { fps: WA.FPS.slow }], [frames('winding_drum', 4), X + 18, 2, { fps: WA.FPS.slow }]); // (the winding drums)
+    L.push(['counterweight_stone', X + 1, 2, { foot: [2, 1], flip: true }], ['counterweight_iron', X + 19, 2, { foot: [2, 1], flip: true }]); // (the counterweights in their guides, the art's y-run laid along x)
+    L.push(['lift_platform', X + 1, 3, { foot: [2, 2], d: 0.2 }], ['lift_platform', X + 19, 3, { foot: [2, 2], d: 0.2 }]);      // (the lifts, their platforms here)
+    [5, 6, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
+    for (y = 2; y <= 15; y++) [10, 11].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
+    for (y = 5; y <= 15; y++) L.push([frames('race_y_v2', 4), X + 13, y, { floor: true }]);                                     // (the covenant's channel, the old stamp-mill race)
+    [10, 11, 13].forEach(function (x) { L.push(['footbridge_x', X + x, 7, { d: 0.3 }]); });                                     // (the footbridge across both)
+    L.push([frames('conduit_mouth_y', 4), X + 13, 4]);                                                                         // (the covenant's conduit, coming in down the channel)
+    L.push([frames('ragna_wheel', 8), X + 14, 8, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel on the old race, the stamps idle behind it)
+    L.push([frames('covenant_gate_lifted', 4), X + 13, 10, { fps: WA.FPS.slow }]);                                              // (the covenant's gate, the cam lifting it its measure)
+    return L;
+  };
+  WA.FALLS = WA.floor(WA.FALLSLIST);
+  // THE ORCHARD (SK.OROWS): the intake pool and its lip, the stream in, the weir, the covenant's notch, the launder along the north wall with its offtakes and drop, the runnels, the lift's head
+  WA.ORCHARDLIST = function () {
+    var L = [], x, y;
+    for (x = 24; x <= 26; x++) for (y = 1; y <= 3; y++) L.push([frames('intake_pool_v' + (1 + ((x + y) % 4)), 4), x, y, { floor: true }]);
+    for (y = 1; y <= 3; y++) L.push([frames('race_x_v1', 4), 27, y, { floor: true }]);                                         // (the stream in off the mountain's face)
+    for (x = 24; x <= 26; x++) L.push([frames('pool_lip_x', 4), x, 0]);                                                         // (the north lip, the show fall going over it)
+    for (y = 1; y <= 3; y++) L.push([frames('weir_y', 4), 23, y]);                                                               // (the weir, its notches)
+    L.push(['covenant_notch_head', 25, 4]);                                                                                      // (the covenant's notch and its conduit down)
+    for (x = 13; x <= 22; x++) if (x !== 18) L.push(['launder_straight_x', x, 1]);                                               // (the covered launder)
+    L.push([frames('launder_offtake', 4), 12, 1], [frames('launder_offtake', 4), 18, 1]);                                       // (its two offtakes)
+    L.push(['launder_straight_x', 11, 1], [frames('launder_drop_x', 4), 10, 1]);                                               // (its drop, down to the head trough)
+    for (x = 3; x <= 9; x++) L.push([frames('runnel_x', 4), x, 1, { floor: true }]);                                            // (the runnels: west along the apples, south between the pears and the cherries)
+    for (y = 2; y <= 12; y++) L.push([frames('runnel_y', 4), 18, y, { floor: true }]);
+    L.push(['lift_platform', 1, 6, { foot: [2, 2], d: 0.2 }]);                                                                   // (the orchard lift's head)
+    return L;
+  };
+  WA.ORCHARD = WA.floor(WA.ORCHARDLIST);
+  // THE CISTERN ROOM (SK.CIROWS): the header tank, the conduit's mouth in the west wall, the lead pipes down, the bricked cut in the north wall, the stair's head
+  WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_x', 4), 0, 1], ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
+    ['bricked_cut_x', 3, 0], ['cistern_stair_head_x', 8, 1, { floor: true }]];
+  WA.CISTERN = WA.floor(WA.CISTERNLIST);
+  // (the street's end of the cistern stair: the stair's front cut into the rock behind the stable's trough, 34, r7 -- js/solskaft.js's door 'cistern')
+  ST.THINGS.push(['cistern_stair_wall_x', 34, 7]);
+  WA.NAMES = function () { var o = {}, add = function (L) { L.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); }; add(WA.FALLSLIST()); add(WA.ORCHARDLIST()); add(WA.CISTERNLIST); return Object.keys(o); };
+  use('solskaft_garrison', (function () { var o = {}; WA.FALLSLIST().forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
+  use('solskaft_orchard', (function () { var o = {}; WA.ORCHARDLIST().forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
+  use('solskaft_cistern', (function () { var o = {}; WA.CISTERNLIST.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
+  use('solskaft', ['cistern_stair_wall_x']);
+  A.WA = WA;
+
   // ---------------------------------------------------------------- THE STREET'S WALLS AND THE SEE-THROUGH (11-12, his walk: "The way we're doing transparency (i.e. around 24, 22)
   // is weird - wall stub method instead? when standing at 8, 20 transparency should but off for everything but what makes the temple interior visible"; "looks like external wall got
   // moved and put on the floor ... near stables"; "looks like i'm walking through walls 16, 14 to 18, 14"): the grid cut every wall with open floor behind it to a knee stub, and on
@@ -322,7 +409,7 @@
   };
   };
 
-  A.FLOOR = { solskaft: ST, solskaft_cart: CA, solskaft_below: BE, solskaft_asdis: LO };
+  A.FLOOR = { solskaft: ST, solskaft_cart: CA, solskaft_below: BE, solskaft_asdis: LO, solskaft_garrison: WA.FALLS, solskaft_orchard: WA.ORCHARD, solskaft_cistern: WA.CISTERN };
 
   // ---------------------------------------------------------------- the code's pieces give way: SK.pic's makers return the cell when it has come (made again when it does)
   var cur = function () { return iso.map && iso.map.def && iso.map.def.key; };
@@ -351,8 +438,7 @@
     if (def && SK.isFloor(def.key)) def.nearFoot = true; // (a stub's face from the floor in front of it, not the ground -- js/iso.js rockCanvas; 11-12, his "walls running up and down most of 6 that i just walk through", the code's look and the art's alike)
     if (fl) {
       if (fl.roofs) Object.keys(fl.roofs).forEach(function (k) { if (def.roofs && def.roofs[k]) def.roofs[k] = Object.assign({}, def.roofs[k], fl.roofs[k]); });
-      def.groundArtZ = true;
-      def.groundArt = function (x, y, m) { if (!A.ready()) return null; var g = fl.ground(x, y, m); return g ? A.px(g[0], g[1]) : null; };
+      if (fl.ground) { def.groundArtZ = true; def.groundArt = function (x, y, m) { if (!A.ready()) return null; var g = fl.ground(x, y, m); return g ? A.px(g[0], g[1]) : null; }; } // (the waterworks' floors dress their pieces only: their ground the grid's own, WA)
       def.rockArt = function (cx, m, s, o) {
         if (!A.ready() || !fl.wall) return;
         ['L', 'R'].forEach(function (side) {

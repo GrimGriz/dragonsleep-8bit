@@ -8540,6 +8540,54 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preQ);
     return;
   }
+  // SÓLSKAFT'S WATERWORKS DRAWN (mode=skwater1208; the cutter quickened-1208, art-wanted 117, his "we got some in Fresh in the interim, if the solskaft needing the props isn't up yet
+  // we can put the props in"): on each of the three water floors -- behind the falls, the orchard, the cistern room -- (1) every piece js/skart.js WA lays is drawn from the new sheets
+  // (skwheels_p1, skweir_p1, skrace_p1: each name's cell found there and made as a picture), and the pieces stand where the grey-box stood its stand-ins: the wheels on the wheels'
+  // squares, the tank on the tank's, Ragna's wheel on his, the weir on the weir's; (2) no stand-in's code block left under a piece; (3) DRESS ONLY: the floor's rows, doors and signs
+  // as js/solskaft.js builds them, and every square the party could stand on with the code's look still one it can stand on; (4) the street's end of the cistern stair laid from
+  // skrace_p1 (RED on the old file: no WA, no pieces, the code's blocks standing)
+  if (get('mode', '') === 'skwater1208') {
+    var repQ = { checks: [], errors: [] }, memQ = {}, stGQ = D.store.get, stSQ = D.store.set, muQ = D.music, RQ = D.roam, SKq = D.solskaft;
+    function okQ(what, v) { repQ.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveQ(g, cap) { var v, k = 0, st; while (k++ < (cap || 4)) { st = g.next(v); v = undefined; if (st.done) return; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function floorQ(q) { var B = RQ.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveQ(s.co, 2); return s; }
+    D.store.get = function (k) { return memQ[k]; }; D.store.set = function (k, v) { memQ[k] = v; }; D.music = function () {};
+    try {
+      var SAq = SKq.art, WAq = SAq && SAq.WA, NEW = { skwheels_p1: 1, skweir_p1: 1, skrace_p1: 1 }, FXq = SKq.FX || 24;
+      okQ('the waterworks\' dress in js/skart.js: ' + !!WAq + '; the three sheets in the art\'s list ' + (SAq ? Object.keys(NEW).filter(function (k) { return SAq.SHEETS.indexOf(k) >= 0; }).length : 0) + ', registered ' + Object.keys(NEW).filter(function (k) { return D.SHEETS && D.SHEETS[k]; }).length,
+        !!WAq && Object.keys(NEW).every(function (k) { return SAq.SHEETS.indexOf(k) >= 0 && D.SHEETS && D.SHEETS[k]; }));
+      // (the benches fetch no images: each Sólskaft sheet stands in as a blank canvas its own size, as waterby1106's do, so the cells are made as pictures from their boxes)
+      SAq.SHEETS.forEach(function (k) { var sh = D.SHEETS[k]; if (!sh || (D.images[sh.image] && D.images[sh.image].naturalWidth)) return; var W = 1, H = 1; Object.keys(sh.tiles).forEach(function (n) { var b = sh.tiles[n].split(' ')[0].split(',').map(Number); W = Math.max(W, b[0] + b[2]); H = Math.max(H, b[1] + b[3]); });
+        var cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.defineProperty(cv, 'naturalWidth', { value: W }); D.images[sh.image] = cv; });
+      var imgsQ = Object.keys(NEW).map(function (k) { var sh = D.SHEETS[k], i = sh && D.images && D.images[sh.image]; return i && i.naturalWidth ? 1 : 0; }).reduce(function (a, b) { return a + b; }, 0);
+      // the floors, each against the code's own look (&props=code: SAq.on off) -- every open square still open, the rows, doors and signs the same
+      var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 5, 2, 'overshot_wheel'], wheelE: [FXq + 15, 2, 'hoist_wheel'], ragna: [FXq + 14, 8, 'ragna_wheel'], gate: [FXq + 13, 10, 'covenant_gate_lifted'], drop: [FXq + 10, 1, 'spill_x'], fall: [8, 1, 'show_fall_behind_x'] }],
+        ['solskaft_orchard', 12, { weir: [23, 2, 'weir_y'], notch: [25, 4, 'covenant_notch_head'], drop: [10, 1, 'launder_drop_x'], offtake: [18, 1, 'launder_offtake'], lift: [1, 6, 'lift_platform'] }],
+        ['solskaft_cistern', 10, { tank: [3, 1, 'header_cistern'], brick: [3, 0, 'bricked_cut_x'], conduit: [0, 1, 'conduit_mouth_x'], pipe: [3, 3, 'lead_pipe_down'] }]];
+      FL.forEach(function (f) {
+        var key = f[0], q = '?roam=' + key + '&hour=' + f[1] + '&lvl=3';
+        var was = SAq.on; SAq.on = false; var Bc = floorQ(q), mc = Bc.map, openC = mc.sq.filter(function (s) { return s.open; }).map(function (s) { return s.x + ',' + s.y; }), trC = ((RQ.def.src8 || {}).triggers || []).map(function (t) { return t.id; }).join('|'), rowsC = (RQ.def.rows || []).join('/');
+        var blocksC = mc.props.filter(function (p) { return p.kind === 'block'; }).length; SAq.on = was;
+        var Ba = floorQ(q), ma = Ba.map, openA = ma.sq.filter(function (s) { return s.open; }).map(function (s) { return s.x + ',' + s.y; }), trA = ((RQ.def.src8 || {}).triggers || []).map(function (t) { return t.id; }).join('|'), rowsA = (RQ.def.rows || []).join('/');
+        var pcs = ma.props.filter(function (p) { return p.skWater; }), names = {}, offSheet = [], unmade = [];
+        pcs.forEach(function (p) { names[p.skName] = 1; });
+        Object.keys(names).forEach(function (n) { var b = SAq.box(n); if (!b || !NEW[b.k]) offSheet.push(n); else if (imgsQ === 3 && !SAq.cell(n, { first: true })) unmade.push(n); });
+        var under = pcs.filter(function (p) { return ma.props.some(function (b) { return b.kind === 'block' && b.sq === p.sq; }); }).length;
+        var at = Object.keys(f[2]).map(function (k) { var w = f[2][k], hit = pcs.filter(function (p) { return p.sq.x === w[0] && p.sq.y === w[1] && p.skName.indexOf(w[2]) === 0; }).length; return k + ' ' + hit; });
+        var walkable = openC.every(function (k) { return openA.indexOf(k) >= 0; }) && openA.length === openC.length;
+        okQ(key + ': ' + pcs.length + ' pieces, ' + Object.keys(names).length + ' cells, off the new sheets ' + JSON.stringify(offSheet) + ', not made ' + JSON.stringify(unmade) + ' (the sheets\' pictures in ' + imgsQ + '/3); at their stand-ins\' squares: ' + at.join(', ') + '; a code block under a piece ' + under + ' (the code\'s look ' + blocksC + ' blocks, the art\'s ' + ma.props.filter(function (p) { return p.kind === 'block'; }).length + ')',
+          pcs.length > 3 && !offSheet.length && !unmade.length && at.every(function (s) { return !/ 0$/.test(s); }) && under === 0);
+        okQ(key + ': dress only -- the rows the same ' + (rowsA === rowsC) + ', the doors and signs the same ' + (trA === trC) + ' (' + trA.split('|').length + '), every open square still open ' + walkable + ' (' + openA.length + ')', rowsA === rowsC && trA === trC && walkable);
+      });
+      // the street's end of the cistern stair, 34 r7
+      var Bs = floorQ('?roam=solskaft&hour=10&lvl=3'), stw = Bs.map.props.filter(function (p) { return p.skName === 'cistern_stair_wall_x'; })[0], stb = SAq.box('cistern_stair_wall_x');
+      okQ('the street\'s end of the cistern stair: laid ' + !!stw + (stw ? ' at ' + stw.sq.x + ',' + (SKq.H - 1 - stw.sq.y) : '') + ' from ' + (stb && stb.k), !!stw && stw.sq.x === 34 && SKq.H - 1 - stw.sq.y === 7 && !!stb && stb.k === 'skrace_p1');
+    } catch (eQ) { repQ.errors.push(String(eQ && eQ.stack || eQ).slice(0, 900)); }
+    D.store.get = stGQ; D.store.set = stSQ; D.music = muQ;
+    var preQ = document.createElement('pre'); preQ.id = 'out'; preQ.textContent = 'BENCH16 ' + JSON.stringify(repQ);
+    document.body.appendChild(preQ);
+    return;
+  }
   // SÓLSKAFT'S WATER, RE-CUT (mode=solskaft1208; the Sólskaft seat solskaft-1208, on the lanes desk's scheme he answered "I like it better than what we have for Solskaft at present",
   // then "go ahead and start it now"): (1) the garrison and the falls-works ONE floor (solskaft_garrison, the works east of the garrison): walked from the stair's head to the works'
   // east wheel by the way behind the falls, its two ends' words; no solskaft_falls floor; (2) every door of the changed floors ridden both ways -- the guardroom's stair, the orchard
@@ -11353,7 +11401,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // look changed nothing the rules read: the street's rows and heights as the build laid them
       var SA = SKk.art, usedA = SA ? Object.keys(SA.USED) : [], missA = [], nA = 0, hooksA = [];
       usedA.forEach(function (k) { SA.USED[k].forEach(function (nm) { nA++; if (!SA.has(nm) && missA.indexOf(nm) < 0) missA.push(nm); }); });
-      usedA.forEach(function (k) { testSk(SKk.isLodge(k) ? '?roam=' + k : '?roam=' + k + '&hour=10'); var d26 = RSk.def, f26 = MSk.floor(k, null, {}, 10); hooksA.push(k + ':' + !!(d26.groundArt && d26.rockArt) + ':' + (d26.rows.join('') === f26.rows.join('') && JSON.stringify(d26.heights || null) === JSON.stringify(f26.heights || null))); });
+      usedA.forEach(function (k) { testSk(SKk.isLodge(k) ? '?roam=' + k : '?roam=' + k + '&hour=10'); var d26 = RSk.def, f26 = MSk.floor(k, null, {}, 10); hooksA.push(k + ':' + !!((d26.groundArt && d26.rockArt) || (SA.FLOOR && SA.FLOOR[k] && !SA.FLOOR[k].ground)) + ':' + /* (re-read 12-08, the cutter quickened-1208: the waterworks' three floors, art-wanted 117, dress their pieces only, the ground and walls the grid's own -- js/skart.js WA, mode=skwater1208) */ (d26.rows.join('') === f26.rows.join('') && JSON.stringify(d26.heights || null) === JSON.stringify(f26.heights || null))); });
       okSk('the art on the floors: ' + usedA.length + ' floors drawn (' + usedA.join(', ') + '), ' + nA + ' tiles named, missing from the sheets: ' + (missA.join(' ') || 'none') + '; hooks and rows as built: ' + hooksA.join(' '),
         !!SA && usedA.indexOf('solskaft') >= 0 && nA > 0 && !missA.length && hooksA.every(function (h) { return /:true:true$/.test(h); }));
       // 27. HIS WALK OF THE DRAWN FLOORS (11-12, his notes through the lanes desk; the Sólskaft cutter): (1) the cart level's ramp level with the holding and the lane beside it,
