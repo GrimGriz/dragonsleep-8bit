@@ -146,8 +146,8 @@
     "intake_pool_front"
    ],
    "fall_contact_px": [
-    70,
-    55
+    93,
+    50
    ]
   },
   "intake_pool_foam": {
@@ -170,8 +170,8 @@
     "intake_pool_front"
    ],
    "fall_contact_px": [
-    70,
-    55
+    93,
+    50
    ]
   },
   "intake_pool_front": {
@@ -194,8 +194,8 @@
     "intake_pool_front"
    ],
    "fall_contact_px": [
-    70,
-    55
+    93,
+    50
    ]
   },
   "mountain_fall": {

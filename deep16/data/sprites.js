@@ -8299,7 +8299,7 @@
 },
 "edificeroof_p1": {
 "_note": "The Edifice's roof, the edge and the water (tools/edifice-sheet.py, DEEP16-EDIFICE-CUTTER-HANDOFF page 2, 2026-12-03): a tile is a loop (or a still), its frames' boxes in play order, `fps` the loop's rate, `cells` its role, footprint, anchor and contact. 72 x 132, anchor (36,94) the top vertex of the 1 x 1 ground square: MERLON-X, MERLON-Y, MERLON-CORNER (the full far or normal roof edge), VAULT-DOOR-SHUT (an X face, planks, braces and a gold ring), MERLON-STUB-X/Y/CORNER (the NEAR side: a 9 px rise, cap vertex (36,85), the face adds 9 px to the cap's occupied columns), MOUNTAIN-FALL (140 ms, an X face, 32 screen columns of 84 px rise, base contact (52,102)), FRONT-LIP-SPILL (170 ms, a Y-facing front lip, a flat granite coping, the water falls below the roof edge). INTAKE-POOL is 144 x 116, anchor (72,35) the rear vertex of its 2 x 2 footprint (160 ms; its nominal waterfall impact (72,49) in the cell): place the fall behind it so the fall's base contact meets the impact. One shared clock a family. Depth sort, playback and placement are the map's.",
-"image": "art/edificeroof_p1.png?v=7f39606155",
+"image": "art/edificeroof_p1.png?v=a27aa34bc7",
 "fw": 72,
 "fh": 132,
 "ax": 36,
@@ -8445,8 +8445,8 @@
 "intake_pool_front"
 ],
 "fall_contact_px": [
-70,
-55
+93,
+50
 ]
 },
 "intake_pool_foam": {
@@ -8469,8 +8469,8 @@
 "intake_pool_front"
 ],
 "fall_contact_px": [
-70,
-55
+93,
+50
 ]
 },
 "intake_pool_front": {
@@ -8493,8 +8493,8 @@
 "intake_pool_front"
 ],
 "fall_contact_px": [
-70,
-55
+93,
+50
 ]
 },
 "mountain_fall": {

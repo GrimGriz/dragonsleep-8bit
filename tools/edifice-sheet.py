@@ -49,21 +49,48 @@ NOTES = {
 # inner wall 31..35, the water from 36 to the near coping's inner edge (71,88), the near coping's inner edge (16,60) -> (71,88) -> (126,60)):
 POOL_YS, POOL_XS = np.mgrid[0:116, 0:144]
 POOL_FRONT = POOL_YS >= 88 - np.abs(POOL_XS - 71) / 2.0                              # the near coping and its outer face
-POOL_FOAM_BOX = (np.abs(POOL_XS - 72) < 22) & (POOL_YS > 30) & (POOL_YS < 62)        # round the impact (72,49)
-FALL_CONTACT = (70, 55)      # where MOUNTAIN-FALL's base contact (52,102) goes on the basin's cell: under the splash's middle, far enough into the water from the
-                             # nominal impact (72,49) that all 32 columns of the fall's foot stand on water, none on the far coping's inner wall (at (70,51) the four
-                             # leftmost did: mode=mapart1208 check 2; laid in the lab, 12-08)
+POOL_WATER = (POOL_YS >= 37 + np.abs(POOL_XS - 71) / 2.0) & ~POOL_FRONT               # the water's open surface, inside the far walls and the near coping
+POOL_FOAM_BOX = (np.abs(POOL_XS - 72) < 22) & (POOL_YS > 30) & (POOL_YS < 62)        # round the delivered impact (72,49)
+FALL_CONTACT = (93, 50)      # where MOUNTAIN-FALL's base contact (52,102) goes on the basin's cell: AGAINST THE RIGHT LEDGE (12-08 later, Griz on the first try:
+                             # "moving the drip is good in the basin, but it seems 'left justified' instead of 'right justified' or right-ledge justified"): the fall
+                             # is an X face, its foot parallel to the back-right coping, so it stands three pixels in front of that ledge's foot with its right end by
+                             # the right corner, every one of its 32 columns on water (mode=mapart1208 check 2). (The first try, (70,55), stood it at the left.)
+SPLASH_SHIFT = (FALL_CONTACT[0] - 72 + 2, FALL_CONTACT[1] - 49 + 2)                 # the splash and its rings go with the fall: the delivered water's pattern
+                             # moved by this much, the water it leaves the plain surface colour
 POOL_ROLES = {'back': 'the basin behind the fall: the far coping, its inner walls and the water (draw first)',
               'foam': 'the splash round the impact, drawn over the fall\'s foot (draw after the fall)',
               'front': 'the near coping and its outer face (draw last, over the fall and anyone standing in the basin\'s back half)'}
 
 
+WATER_RGB = (26, 92, 128)      # the delivered basin's plain surface colour (its commonest water pixel)
+
+
+RING_RGB = {(99, 110, 130), (138, 150, 170), (184, 195, 212), (238, 234, 220), (216, 212, 196), (90, 130, 204), (168, 232, 255)}   # the splash's and its rings' colours
+RING_NEAR = np.hypot((POOL_XS - 72) / 2.0, POOL_YS - 49) <= 24                       # (measured: those colours sit within this of the impact; the water's own specks farther)
+
+
+def moved_water(g):
+    """the basin's frame with the splash and its rings moved by SPLASH_SHIFT to the fall's new foot: their pixels lifted (the plain surface colour left), then laid
+    again moved, where they land on water; the water's own specks stay where they were drawn"""
+    o = g.copy(); dx, dy = SPLASH_SHIFT
+    ring = POOL_WATER & RING_NEAR & np.array([[tuple(int(v) for v in p[:3]) in RING_RGB for p in r] for r in g])
+    o[ring] = list(WATER_RGB) + [255]
+    ys, xs = np.where(ring); ty, tx = ys + dy, xs + dx
+    ok = (ty >= 0) & (tx >= 0) & (ty < 116) & (tx < 144)
+    ys, xs, ty, tx = ys[ok], xs[ok], ty[ok], tx[ok]
+    on = POOL_WATER[ty, tx]
+    o[ty[on], tx[on]] = g[ys[on], xs[on]]
+    return o
+
+
 def pool_layer(g, part):
-    o = g.copy()
+    if part == 'front':
+        o = g.copy(); o[~POOL_FRONT] = 0; return o
+    o = moved_water(g)
     if part == 'back': o[POOL_FRONT] = 0
-    elif part == 'front': o[~POOL_FRONT] = 0
     else:
-        m = POOL_FOAM_BOX & ~POOL_FRONT & (g[..., 3] > 0) & (g[..., :3].astype(int).sum(-1) >= 600)
+        box = np.roll(np.roll(POOL_FOAM_BOX, SPLASH_SHIFT[1], 0), SPLASH_SHIFT[0], 1)
+        m = box & POOL_WATER & (o[..., 3] > 0) & (o[..., :3].astype(int).sum(-1) >= 600)
         o[~m] = 0
     return o
 

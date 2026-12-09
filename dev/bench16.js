@@ -40218,15 +40218,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             var W0 = pxM('edificeroof_p1', 'intake_pool', f), Bk = pxM('edificeroof_p1', 'intake_pool_back', f), Fr = pxM('edificeroof_p1', 'intake_pool_front', f), Fo = pxM('edificeroof_p1', 'intake_pool_foam', f);
             if (!Bk || !Fr || !Fo) { bBad.push('frame ' + (f + 1) + ': no ' + (!Bk ? 'back' : !Fr ? 'front' : 'foam')); break; }
             if (Bk.n !== 4 || Fr.n !== 4 || Fo.n !== 4 || Bk.ax !== W0.ax || Bk.ay !== W0.ay || Bk.w !== W0.w) { bBad.push('frames or anchor differ from intake_pool'); break; }
-            var mis = 0, both = 0, foamOff = 0, frontN = 0;
+            var mis = 0, both = 0, foamOff = 0, frontN = 0, cov = 0, wet = 0;
             for (var i = 0; i < W0.d.length; i += 4) {
+              var px = (i / 4) % W0.w, py = Math.floor(i / 4 / W0.w), water = py >= 37 + Math.abs(px - 71) / 2 && py < 88 - Math.abs(px - 71) / 2; // (the open water: its splash and rings moved to the fall, 12-08 later)
               var b = Bk.d[i + 3] > 0, r = Fr.d[i + 3] > 0; if (b && r) both++; if (r) frontN++;
-              if (!same(b ? Bk : Fr, W0, i) && (b || r || W0.d[i + 3])) mis++;
-              if (Fo.d[i + 3] && !same(Fo, W0, i)) foamOff++;
+              if ((b || r) !== (W0.d[i + 3] > 0)) cov++;
+              else if ((b || r) && !water && !same(b ? Bk : Fr, W0, i)) mis++;
+              if (water && b && !same(Bk, W0, i)) wet++;
+              if (Fo.d[i + 3] && !same(Fo, Bk, i)) foamOff++;
             }
-            if (mis || both || foamOff || frontN < 300) bBad.push('frame ' + (f + 1) + ': ' + mis + ' px not the basin\'s, ' + both + ' in both, ' + foamOff + ' foam px not the basin\'s, front ' + frontN + ' px');
+            if (mis || both || cov || foamOff || frontN < 300 || wet < 50) bBad.push('frame ' + (f + 1) + ': ' + mis + ' px off the water not the basin\'s, ' + both + ' in both, ' + cov + ' covered differently, ' + foamOff + ' foam px not the back\'s, front ' + frontN + ' px, ' + wet + ' water px moved');
           }
-          okMa(!bBad.length, '1 the basin in three layers (back, foam, front), four frames each: back and front together the delivered basin pixel for pixel, no pixel in both' + (bBad.length ? ' -- ' + bBad.join('; ') : ''));
+          okMa(!bBad.length, '1 the basin in three layers (back, foam, front), four frames each: together the delivered basin\'s shape, no pixel in both, every pixel off the open water the delivered one, the splash and rings moved in the water' + (bBad.length ? ' -- ' + bBad.join('; ') : ''));
+          // 1b. THE FALL BY THE RIGHT LEDGE (12-08 later, his "right-ledge justified"): its base contact well right of the basin's middle (x 85 or more of 144; the left-standing first try was 70), check 2 keeping its foot on water
+          var rC = ((ER.cells || {}).intake_pool_back || {}).fall_contact_px, rBad = [];
+          if (!rC || rC[0] < 85) rBad.push('contact ' + JSON.stringify(rC) + ' not right of the middle');
+          okMa(!rBad.length, '1b the fall stands by the basin\'s right ledge, contact ' + JSON.stringify(rC) + (rBad.length ? ' -- ' + rBad.join('; ') : ''));
           // 2. THE FALL LANDS IN IT: drawn back, fall, foam, front, the fall's base contact at the cell's fall_contact_px -- every one of its 32 columns' lowest pixel on the basin's
           // water (below the far coping's inner edge, y > 36 + |x - 71| / 2) and not under the near coping (the front layer clear there)
           var cl = (ER.cells || {}).intake_pool_back || {}, fc = cl.fall_contact_px, mc = ((ER.cells || {}).mountain_fall || {}).contact_px || [52, 102], fl = pxM('edificeroof_p1', 'mountain_fall', 0), Fr0 = pxM('edificeroof_p1', 'intake_pool_front', 0), Bk0 = pxM('edificeroof_p1', 'intake_pool_back', 0), fBad = [], cols = 0;
