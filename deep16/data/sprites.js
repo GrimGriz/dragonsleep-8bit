@@ -54849,6 +54849,77 @@ true
 "name": "Spider",
 "source": "drawn by the art desk (SPIDER-P1-119, 2026-12-08: the spider, five views and a wall cling), its native 1x cells snapped to the 64 by tools/spider-sheet.py; SW W NW mirrored; the cling one view (NE, its mirror NW) -- the SRD 5.1 Spider: deep16/data/foes.js spider"
 },
+"spiderswarm_p1": {
+"image": "art/spiderswarm_p1.png?v=3c8953f644",
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 40,
+"top": 33,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 40,
+"frames": 6,
+"fps": 6
+},
+"walk": {
+"y": 512,
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 40,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"y": 1024,
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 40,
+"frames": 6,
+"fps": 10,
+"release": 3
+},
+"flinch": {
+"y": 1536,
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 40,
+"frames": 4,
+"fps": 12
+},
+"hurt": {
+"y": 2048,
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 40,
+"frames": 6,
+"fps": 8
+},
+"cling": {
+"y": 2560,
+"fw": 80,
+"fh": 64,
+"ax": 40,
+"ay": 54,
+"frames": 8,
+"fps": 10,
+"drawn": [
+3,
+5
+]
+}
+},
+"name": "Swarm of Spiders",
+"source": "drawn by the art desk (SPIDERSWARM-P1-120, 2026-12-08: the swarm of spiders, five views and a wall cling), its native 1x cells by tools/spiderswarm-sheet.py; SW W NW mirrored; the cling one view (NE, its mirror NW) -- the SRD 5.1 Swarm of Insects, its spiders: deep16/data/foes.js spiderswarm"
+},
 "stirge_p1": {
 "image": "art/stirge_p1.png?v=4ec27e83d0",
 "fw": 96,

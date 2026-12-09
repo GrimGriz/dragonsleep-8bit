@@ -30151,6 +30151,57 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preF);
     return;
   }
+  // THE SWARM OF SPIDERS, 12-08 (mode=spiderswarm1208; the cutter seat cut119-1208, on the same word -- art-wanted 120): the SRD 5.1 Swarm of Insects' spiders
+  // (data/foes.js spiderswarm, tools/spiderswarm-sheet.py spiderswarm_p1) -- the insect swarm's block with the variant's three traits, played as the insect swarm is:
+  // its sheet and one-view cling; on the grid a swarm (no prone, resists blades, Spider Climb, web traits); its Bites 4d4, 2d4 at half its hit points or fewer;
+  // the gallery and the show; the BEASTS shelf at 50 sp; in no story fight; and one swarm fought watched against two level 1 heroes
+  if (get('mode', '') === 'spiderswarm1208') {
+    var repK = { checks: [], errors: [], notes: [] }, d0K = D.d;
+    function okK(what, v) { repK.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    var drainK = function (g) { var r, n = 0, v; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; } while (!r.done && n++ < 5000); return r.value; };
+    var pinK = function (d20, d4) { D.d = function (n) { return n === 20 && d20 != null ? d20 : n === 4 && d4 != null ? d4 : d0K.apply(this, arguments); }; };
+    try {
+      var SW = D.FOES.spiderswarm, IS = D.FOES.insectswarm, SH = SW && D.SHEETS[SW.sheet], aW = SH && SH.anims, bW = SW && SW.attacks.bites;
+      var same = ['ac', 'hp', 'speed', 'climbs', 'size', 'blindsight', 'cr', 'init', 'perception', 'swarm', 'noProne'].filter(function (k) { return SW[k] !== IS[k]; });
+      okK('W1 the SRD 5.1 Swarm of Insects, its spiders (' + (SW ? 'AC ' + SW.ac + ', ' + SW.hp + ' HP, CR ' + SW.cr + ', speed ' + SW.speed + ', climb ' + SW.climbs + '; Bites +' + bW.atk + ' ' + bW.dice + ', ' + bW.halfHP + ' at half; the insect swarm\'s numbers' + (same.length ? ' but ' + same.join(', ') : '') + '; Spider Climb ' + !!SW.spiderClimb + ', Web Sense ' + !!SW.webSense + ', Web Walker ' + !!SW.webWalker : 'NONE') + ')',
+        !!SW && !same.length && JSON.stringify(SW.abil) === JSON.stringify(IS.abil) && JSON.stringify(SW.saves) === JSON.stringify(IS.saves) && JSON.stringify(SW.attacks) === JSON.stringify(IS.attacks) &&
+        SW.resist.join() === IS.resist.join() && SW.condImmune.join() === IS.condImmune.join() && SW.type === 'beast' && SW.spiderClimb && SW.webSense && SW.webWalker && !IS.spiderClimb && /Swarm of Spiders/.test(SW.src));
+      var wantW = { idle: 6, walk: 8, attack: 6, flinch: 4, hurt: 6, cling: 8 }, offW = Object.keys(wantW).filter(function (k) { return !aW || !aW[k] || aW[k].frames !== wantW[k]; });
+      okK('W2 its sheet (' + (SW && SW.sheet) + '): ' + Object.keys(wantW).length + ' rows at their counts, the Bites on frame 4, the cling in NE and NW (' + JSON.stringify(aW && aW.cling.drawn) + '), the Fall\'s last frame empty, the cell the insect swarm\'s 80 x 64' + (offW.length ? ' -- off: ' + offW.join(', ') : ''),
+        !!SH && !offW.length && aW.attack.release === 3 && JSON.stringify(aW.cling.drawn) === '[3,5]' && SH.fw === 80 && SH.fh === 64);
+      var BW = D.npcFight('?npc=spiderswarm&vs=fighter:1&lvl=1', {}); D.battle = BW; BW.enter(); var kW = 0; while (!BW.order.length && kW++ < 400) BW.co.next(); BW.dark = false;
+      var WU = BW.units.filter(function (u) { return u.kind === 'spiderswarm'; })[0], FW = BW.units.filter(function (u) { return u.side === 'party' && !u.familiar; })[0];
+      okK('W3 on the grid by ?npc=spiderswarm: a swarm ' + !!WU.swarm + ', never prone ' + !!WU.noProne + ', climb ' + WU.climbs + ', Spider Climb ' + !!WU.spiderClimb + ', Web Sense ' + !!WU.webSense + ', Web Walker ' + !!WU.webWalker,
+        !!WU && WU.swarm && WU.noProne && WU.climbs === 20 && !!WU.spiderClimb && !!WU.webSense && !!WU.webWalker);
+      // the Bites at full and at half its hit points (pinned 2s: 8, then 4); a sword's 10 slashing halved
+      WU.x = FW.x + 1; WU.y = FW.y; D.grid.setup(D.grid.map, BW.units); FW.hp = FW.maxhp = 60;
+      pinK(18, 2); BW.active = WU; D.rules.startTurn(WU); var f0 = FW.hp; drainK(BW.attack(WU, FW, WU.attacks.bites)); var f1 = FW.hp;
+      WU.hp = 11; D.rules.startTurn(WU); drainK(BW.attack(WU, FW, WU.attacks.bites)); var f2 = FW.hp; D.d = d0K;
+      WU.hp = 22; BW.hurt(WU, 10, 'slashing', {}); var wl = 22 - WU.hp;
+      okK('W4 its Bites: 4d4 at full (pinned 2s: ' + f0 + ' to ' + f1 + '), 2d4 at half (' + f1 + ' to ' + f2 + '); 10 slashing at it takes ' + wl, f0 - f1 === 8 && f1 - f2 === 4 && wl === 5);
+      var kindsW = D.oneGallery && D.oneGallery.kinds ? (delete D.oneGallery._kinds, D.oneGallery.kinds()) : [], wW = D.show.wanted(SW.sheet, 'spiderswarm');
+      okK('W5 on the gallery\'s CREATURES list (' + (kindsW.indexOf('spiderswarm') >= 0) + '); the show plays ' + wW.join(', '),
+        kindsW.indexOf('spiderswarm') >= 0 && ['idle', 'walk', 'attack', 'flinch'].every(function (r) { return wW.indexOf(r) >= 0; }) && wW.indexOf('cling') < 0);
+      var PDw = D.pocketdm, shopW = PDw.SHOPS.filter(function (s) { return s.id === 'beasts'; })[0], othersW = PDw.SHOPS.filter(function (s) { return s.id !== 'beasts' && PDw.shelf(s).indexOf('spiderswarm') >= 0; });
+      var inFightsW = Object.keys(D.FIGHTS || {}).filter(function (id) { return JSON.stringify(D.FIGHTS[id]).indexOf('"spiderswarm"') >= 0; });
+      okK('W6 on the ' + shopW.name + ' shelf (' + (PDw.shelf(shopW).indexOf('spiderswarm') >= 0) + '), on no other (' + othersW.map(function (s) { return s.id; }).join(',') + '), at ' + PDw.fmt(PDw.price('spiderswarm')) + '; in no story fight (' + (inFightsW.join(', ') || 'none') + ')',
+        PDw.shelf(shopW).indexOf('spiderswarm') >= 0 && !othersW.length && PDw.price('spiderswarm') === 4 * PDw.CP8 && !inFightsW.length);
+      // one swarm against a level 1 fighter and cleric, watched, four seeds: each ends, the swarm bites
+      var tabW = [], endW = true, biteW = 0;
+      for (var s4 = 0; s4 < 4; s4++) {
+        D.seed = 1208 * 7919 + 7 + s4 * 101; var BX = D.npcFight('?npc=spiderswarm&vs=fighter:1,cleric:1&lvl=1&watch', {}); D.battle = BX; BX.enter();
+        var resX = drive(BX), lgX = (BX.log || []).join(' | '), bX = (lgX.match(/Bites/g) || []).length;
+        tabW.push(resX + ' R' + BX.round + ' ' + bX + ' Bites'); biteW += bX; if (resX !== 'won' && resX !== 'lost') endW = false;
+      }
+      okK('W7 one swarm against a level 1 fighter and cleric, watched, four seeds: ' + tabW.join(', ') + ' -- every one ended ' + endW + ', Bites ' + biteW, endW && biteW > 0);
+    } catch (eK) { repK.errors.push(String(eK && eK.stack || eK).slice(0, 900)); }
+    D.d = d0K;
+    if (errs.length) repK.errors = repK.errors.concat(errs);
+    var fW = repK.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repK.ok = !fW && !repK.errors.length; repK.summary = (repK.checks.length - fW) + '/' + repK.checks.length + ' checks';
+    var preK = document.createElement('pre'); preK.id = 'out'; preK.textContent = 'BENCH16 ' + JSON.stringify(repK);
+    document.body.appendChild(preK);
+    return;
+  }
   // THE SPIDER, 12-08 (mode=spiders1208; the cutter seat cut119-1208, on the lanes desk's brief and Griz's "do the request for all of them, as well as the requests for
   // the ones not in the game" -- art-wanted 119): the SRD 5.1 Spider (data/foes.js spider, tools/spider-sheet.py spider_p1) -- its block, its sheet's rows and its one-view
   // cling, Tiny by Battle.sizeCat, its Bite's 1 piercing and the DC 9 CON save for 1d4 poison (failed and saved), its climb and web traits on the unit; the gallery's

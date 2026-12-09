@@ -1692,6 +1692,19 @@
     multi: 1, swarm: true, noProne: true, resist: ['bludgeoning', 'piercing', 'slashing'], condImmune: ['charmed', 'frightened', 'grappled', 'paralyzed', 'petrified', 'prone', 'restrained', 'stunned'],
     src: 'SRD 5.1 Swarm of Insects (CR 1/2), its Variant: Insect Swarms, Swarm of Wasps (walking 5 ft, flying 30 ft, no climb); the sheet the art desk\'s (2026-11-10, tools/swarm-sheet.py waspswarm_p1)', todo: 'sharing a creature\'s space is not read'
   },
+  // THE SWARM OF SPIDERS (2026-12-08, the cutter seat cut119-1208, on the lanes desk's brief and Griz's "do the request for all of them, as well as the requests for the
+  // ones not in the game" -- art-wanted 120): the SRD 5.1 Swarm of Insects' own variant, "A swarm of spiders has the following additional traits": Spider Climb, Web
+  // Sense, Web Walker -- the rest the Swarm of Insects' block, played as the insect swarm is (the swarms' flags above). Its sheet tools/spiderswarm-sheet.py (the art
+  // desk's SPIDERSWARM-P1-120), its `cling` row the wall face's. A Pocket DM addition, unmet in the story (his 11-15 word): IN NO FIGHT, ON NO TABLE -- the BEASTS shelf
+  spiderswarm: {
+    name: 'Swarm of Spiders', type: 'beast', sheet: 'spiderswarm_p1', cr: '1/2', ac: 12, hp: 22, speed: 20, climbs: 20, size: 1, reach: 5, blindsight: 10,
+    abil: { str: 3, dex: 13, con: 10, int: 1, wis: 7, cha: 1 }, init: 1, perception: 8,
+    saves: { str: -4, dex: 1, con: 0, int: -5, wis: -2, cha: -5 },
+    attacks: { bites: { name: 'Bites', atk: 3, dice: '4d4', halfHP: '2d4', mod: 0, type: 'piercing', reach: 5 } },
+    multi: 1, swarm: true, noProne: true, resist: ['bludgeoning', 'piercing', 'slashing'], condImmune: ['charmed', 'frightened', 'grappled', 'paralyzed', 'petrified', 'prone', 'restrained', 'stunned'],
+    webWalker: true, webSense: true, spiderClimb: true,
+    src: 'SRD 5.1 Swarm of Insects (CR 1/2, Medium swarm of Tiny beasts; AC 12 natural armor, 22 HP (5d8), speed 20, climb 20; STR 3 DEX 13 CON 10 INT 1 WIS 7 CHA 1; resists bludgeoning, piercing, slashing; immune to charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned; blindsight 10, passive Perception 8): Bites +3, 4d4 piercing, 2d4 at half its hit points or fewer; its Variant: Insect Swarms, Swarm of Spiders -- Spider Climb (its climb speed, and no blow shakes it off a face, as the giant spider), Web Sense, Web Walker. The sheet the art desk\'s (2026-12-08, tools/spiderswarm-sheet.py spiderswarm_p1)', todo: 'sharing a creature\'s space is not read'
+  },
   // the clacker (10-01): the realm's hook horror, the colony crowning the crook (TarlynsPit/wiki/the-warrens.md, the clacker cavern;
   // the landlord's fourth picture). Not an SRD creature, so the block is ours, drafted from SRD pieces at a Large monstrosity's CR 3:
   // two long hooks (reach 10), sight by echo (blindsight 60, no eyes worth the name in the dark), a hide like cobbles. Griz's sheet
