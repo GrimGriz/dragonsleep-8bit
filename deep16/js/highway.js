@@ -133,9 +133,9 @@
   };
   HW.DEAD = { hw_breach: { flag: 'lairBackFound', sq: (function () { var o = []; for (var y = 3; y <= 8; y++) for (var x = 1; x <= 6; x++) o.push([x, y]); return o.concat([[7, 6], [8, 6]]); })() } };
   HW.rowsOf = function (key, flags) { // (a floor's rows by its flags: the breach's dead end laid open once the hole under the rug is found; the cut seal's neck shut once sealed)
-    var rows = HW.ROWS[key].slice(), dd = HW.DEAD[key], f = flags || {}, put = function (q, ch) { var r = rows[q[1]]; rows[q[1]] = r.slice(0, q[0]) + ch + r.slice(q[0] + 1); };
-    if (dd && f[dd.flag]) dd.sq.forEach(function (q) { put(q, '.'); });
-    if (key === 'hw_breach' && f.breachSealed) for (var y = 19; y <= 20; y++) for (var x = 21; x <= 24; x++) put([x, y], '#');
+    var rows = HW.ROWS[key].slice(), dd = HW.DEAD[key], flags = flags || {}, put = function (q, ch) { var r = rows[q[1]]; rows[q[1]] = r.slice(0, q[0]) + ch + r.slice(q[0] + 1); };
+    if (dd && flags[dd.flag]) dd.sq.forEach(function (q) { put(q, '.'); });
+    if (key === 'hw_breach' && flags.breachSealed) for (var y = 19; y <= 20; y++) for (var x = 21; x <= 24; x++) put([x, y], '#');
     return rows;
   };
   // the seals by the flags: the breach's cut halves until Ingrith seals it, then the one seal whole in the shut wall where the hole was
@@ -239,27 +239,27 @@
   HW.LINES.scouts = 'The camp is not empty. Hobgoblins stand among the goblins\' dead, turning them over with their boots -- a scouting party, come through to see why the camp went quiet. Their sergeant sees you first.';
   HW.LINES.scoutsWon = 'The scouts are down among the goblins they came to count.';
   HW.LINES.sealing = ['Ingrith kneels at the cut with her chalk and her chisels and does not hurry. The broken plug goes back in the hole in pieces, and the pieces take the runes she cuts across them.', '"Whole," she says, and writes it in the ledger. "White again. The slate at the lamp can be chalked tonight."'];
-  HW.scoutsDue = function (f) { return !!(f[HW.CUT.flag] && f.ingrithWalks && !f.breachSealed); };
+  HW.scoutsDue = function (flags) { return !!(flags[HW.CUT.flag] && flags.ingrithWalks && !flags.breachSealed); };
   HW.scouts = function* (B) {
-    var R0 = B.roam, R = D.roam, Gu = D.gulch, f = R0.flags; if (!HW.scoutsDue(f) || !M.hasGuest(B, 'ingrith')) return;
-    if (!f[HW.SCOUTS.flag]) {
+    var R0 = B.roam, R = D.roam, Gu = D.gulch, flags = R0.flags; if (!HW.scoutsDue(flags) || !M.hasGuest(B, 'ingrith')) return;
+    if (!flags[HW.SCOUTS.flag]) {
       var set = { list: HW.SCOUTS.foes.map(function (q) { return q[0]; }), at: [13, 22], how: 'among the goblins\' dead', flag: HW.SCOUTS.flag, trig: ['hwScouts'], music: 'boss', line: HW.LINES.scouts,
         place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, HW.SCOUTS.foes, HW.SCOUTS.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
         onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, HW.SCOUTS.foes, HW.SCOUTS.minGap); } };
       HW.scoutsLast = set;
       yield* M.inPlace(B, 'hwscouts', set);
-      if (!f[HW.SCOUTS.flag]) return;
+      if (!flags[HW.SCOUTS.flag]) return;
       B.card(R.wrap([HW.LINES.scoutsWon]), 260); yield 30;
     }
-    f.breachSealed = 1; D.sfx('confirm'); B.card(R.wrap(HW.LINES.sealing), 420); yield 40;
+    flags.breachSealed = 1; D.sfx('confirm'); B.card(R.wrap(HW.LINES.sealing), 420); yield 40;
     yield* M.go(B, HW.BREACH, [26, 20], [1, 0], [], null, { quiet: true }); // (the floor laid again: the neck shut, the seal whole; the party on the road's shoulder outside it)
   };
   // the truesilver in the cut (the first game's S.vein: not with goblins at your back; once, a lump the size of a fist)
   HW.vein = function* (B) {
-    var R0 = B.roam, R = D.roam, f = R0.flags, say;
-    if (!f[HW.CUT.flag]) say = [R.say8('deep.veinBusy')];
-    else if (f.lumpTaken) say = [R.say8('deep.veinDone')];
-    else { f.lumpTaken = 1; R.give(B, 'truesilver', 1, 'the seam'); D.sfx('chest'); say = [R.say8('deep.vein'), '{y}' + ((DS.DATA.items.truesilver || {}).name || 'Truesilver') + '{/} to the pack.']; }
+    var R0 = B.roam, R = D.roam, flags = R0.flags, say;
+    if (!flags[HW.CUT.flag]) say = [R.say8('deep.veinBusy')];
+    else if (flags.lumpTaken) say = [R.say8('deep.veinDone')];
+    else { flags.lumpTaken = 1; R.give(B, 'truesilver', 1, 'the seam'); D.sfx('chest'); say = [R.say8('deep.vein'), '{y}' + ((DS.DATA.items.truesilver || {}).name || 'Truesilver') + '{/} to the pack.']; }
     D.sfx('popup'); B.card(R.wrap(say), 360); yield 20;
   };
   // the rug: an ACTIVE search, the party's best Investigation rolled silently (as Ásdís's supper rolls: js/asdis.js), once a visit; found, the floor laid again with the crawl
@@ -269,12 +269,12 @@
     return best;
   };
   HW.rug = function* (B) {
-    var R0 = B.roam, R = D.roam, f = R0.flags, fl = HW.DEAD.hw_breach.flag;
-    if (f[fl]) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugHole]), 300); yield 20; return; }
+    var R0 = B.roam, R = D.roam, flags = R0.flags, fl = HW.DEAD.hw_breach.flag;
+    if (flags[fl]) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugHole]), 300); yield 20; return; }
     if (R0.rugTried) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugNone]), 300); yield 20; return; }
     R0.rugTried = true; var b = HW.rugRoll(B); HW.rugLast = b;
     if (!b || b.t < HW.RUG.dc) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugNone]), 300); yield 20; return; }
-    f[fl] = 1; D.sfx('confirm'); B.card(R.wrap([HW.LINES.rugFound]), 360); yield 30;
+    flags[fl] = 1; D.sfx('confirm'); B.card(R.wrap([HW.LINES.rugFound]), 360); yield 30;
     var t = R0.token; yield* M.go(B, HW.BREACH, [t.x, t.y], R0.fw ? [R0.fw[0], R0.fw[1]] : [-1, 0], [], null, { quiet: true }); // (the floor laid again with the crawl open, where they stand)
   };
 
@@ -335,7 +335,7 @@
     { id: 'lampkeeper1', at: [16, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_lampkeeper_p1', job: 'The lamp-keeper' },
     { id: 'cook1', at: [5, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_cook_p1', job: 'The cook' },
     // (Ingrith by the slate, the morning she came and they said NOT YET: HW.INGRITH, the lean that she waits here)
-    { id: 'ingrith', at: [15, 11], dir: 'right', kind: 'trooper', sheet: 'ingrith_p1', job: 'Ingrith Scalebeam', when: function (f) { return !!(f.ingrithMorning && !f.ingrithWalks && !f.breachSealed); } }
+    { id: 'ingrith', at: [15, 11], dir: 'right', kind: 'trooper', sheet: 'ingrith_p1', job: 'Ingrith Scalebeam', when: function (flags) { return !!(flags.ingrithMorning && !flags.ingrithWalks && !flags.breachSealed); } }
   ];
   // THEIR WORDS (drafted by the seat, RULED 09-24 the drafts stand; invented.json hw-lamp1-words-1209). The lamp-keeper and the cook: his 12-02 "3 - use them for faint
   // foreshadowing, i.e. been some grimlocks on the road this season, that's new (properly scripted don't quote)" -- his example is not a line to use; what the road past
@@ -389,25 +389,43 @@
     spin: ['Ingrith goes down the two steps into the rune-room and kneels at the wheel with her silvered chalk. Sign by sign the stone wakes under her hand, until the whole wheel is lit.', 'The light stands up off the floor like water. A dwarf steps out of it with a mace in each hand and looks round the bay as if he owned it, which he does.'],
     pyro: '"Meet me at the first lamp, I said. And here you are, and the breach shut behind you. Good."'
   };
-  HW.circleDue = function (f) { return !!(f.breachSealed && f.ingrithWalks && !f.lamp1circle); };
+  HW.circleDue = function (flags) { return !!(flags.breachSealed && flags.ingrithWalks && !flags.lamp1circle); };
   HW.circleSpin = function* (B) {
-    var f = B.roam.flags, R = D.roam; if (!HW.circleDue(f) || !M.hasGuest(B, 'ingrith')) return;
-    f.lamp1circle = 1; D.sfx('confirm'); B.card(R.wrap(HW.CIRCLE.spin), 420); yield 40;
-    f.pyroArrived = 1; f.pyroLeads = 1; M.guestIn(B, 'pyro');
+    var flags = B.roam.flags, R = D.roam; if (!HW.circleDue(flags) || !M.hasGuest(B, 'ingrith')) return;
+    flags.lamp1circle = 1; D.sfx('confirm'); B.card(R.wrap(HW.CIRCLE.spin), 420); yield 40;
+    flags.pyroArrived = 1; flags.pyroLeads = 1; M.guestIn(B, 'pyro');
     B.card(R.wrap(['{y}Pyro{/} ' + R.say8('deep.lamp1Pyro'), '{y}Pyro{/} ' + HW.CIRCLE.pyro, R.say8('deep.pyroJoins')]), 420); D.sfx('popup'); yield 40;
+    yield* HW.lampGive(B);
     var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); // (the floor laid again: the circle lit)
   };
-  HW.ingrithDue = function (f) { return !!(f[HW.CUT.flag] && !f.breachSealed); };
+  // THE LEDGER-LAMP IN INGRITH'S HANDS, AND HER GOING HOME (the story build lane's C and H: "then she hands the Ledger-Lamp (g.give('ledgerlamp') with 3 charges, H) with the
+  // 'white's whole, red's cut' line, and 'Under warranty'"; piece A moved the line from Pyro at the gate to Ingrith here; H, RULED 10-14, "Approve runework circles and no
+  // free ride. A Ledger Lamp holds 3 charges - lamp warden can use ingredients without ledger lamp, lamp needs ingredients to recharge (50gp for 3 charges)"). Its charges
+  // the flag ledgerCharges (3; the item's card says them: content/items.json ledgerlamp); the recharge an item, `lampcharge` (50 gp), whose sale (the quartermaster's
+  // counter, Gudrun's stores) and use (+3, cap 3) and the circles' road between the lamps (TO <LAMP>, a charge a spin) come with leg two. The seat's call, standing for his
+  // overrule: Ingrith goes home through the circle Pyro came out of -- she keeps the ledger in Sólskaft, and the king walks the road with them now
+  HW.LAMPGIVE = {
+    give: ['Ingrith takes a lamp out of her pack, hooded, the ledger\'s balance beam stamped on its cap. "The ledger\'s own. Under warranty."', '"It lights further than a torch, and it shows the seals in the dark. Mind them: white\'s whole, red\'s cut, and cut means company."', '"Three charges in it. One sets a lamp\'s circle going. When it\'s spent, chalk and ink -- fifty gold for three -- and any warden will show you how."'],
+    home: 'Then she steps down into the lit wheel, the ledger under her arm, and the light takes her up the road to Sólskaft.'
+  };
+  HW.lampGive = function* (B) {
+    var flags = B.roam.flags, R = D.roam; if (flags.lampGiven) return;
+    flags.lampGiven = 1; flags.ledgerCharges = 3; R.give(B, 'ledgerlamp', 1, 'Ingrith'); D.sfx('chest');
+    B.card(R.wrap(HW.LAMPGIVE.give.concat(['{y}' + ((DS.DATA.items.ledgerlamp || {}).name || 'Ledger-Lamp') + '{/} to the pack: three charges.'])), 480); yield 40;
+    if (M.hasGuest(B, 'ingrith')) M.guestOut(B, 'ingrith');
+    B.card(R.wrap([HW.LAMPGIVE.home]), 300); D.sfx('popup'); yield 30;
+  };
+  HW.ingrithDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.breachSealed); };
   HW.morning = function* (B) {
-    var f = B.roam.flags, R = D.roam; if (!HW.ingrithDue(f) || f.ingrithMorning) return;
-    f.ingrithMorning = 1; D.sfx('popup'); B.card(R.wrap([HW.INGRITH.come]), 400); yield 30;
+    var flags = B.roam.flags, R = D.roam; if (!HW.ingrithDue(flags) || flags.ingrithMorning) return;
+    flags.ingrithMorning = 1; D.sfx('popup'); B.card(R.wrap([HW.INGRITH.come]), 400); yield 30;
     yield* HW.ingrithAsk(B);
   };
   HW.ingrithAsk = function* (B) {
-    var f = B.roam.flags, R = D.roam, u = B.units.filter(function (x) { return x.npc === 'ingrith'; })[0];
+    var flags = B.roam.flags, R = D.roam, u = B.units.filter(function (x) { return x.npc === 'ingrith'; })[0];
     var a = yield { prompt: { who: u || B.roam.token, title: 'INGRITH SCALEBEAM', lines: R.wrap(HW.INGRITH.ask), opts: [{ label: 'WALK WITH HER', value: 0 }, { label: 'NOT YET', value: 1 }] } };
     if (a !== 0) { D.sfx('popup'); B.card(R.wrap([HW.INGRITH.waits]), 300); yield 20; if (!u) { var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); } return; } // (she stands at the bay: the floor laid again)
-    f.ingrithWalks = 1; if (u) { B.units = B.units.filter(function (x) { return x !== u; }); D.grid.setup(B.map, B.units); }
+    flags.ingrithWalks = 1; if (u) { B.units = B.units.filter(function (x) { return x !== u; }); D.grid.setup(B.map, B.units); }
     M.guestIn(B, 'ingrith'); D.sfx('confirm'); B.card(R.wrap([HW.INGRITH.joins]), 300); yield 30;
   };
   // FIRST LAMP'S NIGHT -- THE SHIELD TALK (the story build lane's I and C: "the first rest at First Lamp plays S.lampNight(1) before lampRest: the shield talk -- Ulf and
@@ -431,8 +449,8 @@
   };
   HW.hasShield = function (B) { var H = D.house, hc = H && H.cur; return (B.inv || []).concat((hc && hc.inv) || []).some(function (x) { return x.id === 'doorshield' && x.n > 0; }) || (B.roam.members || []).some(function (u) { return u.src && u.src.equip && u.src.equip.shield === 'doorshield'; }); }; // (in the pack or on an arm: js/roam.js reads a hero's src.equip)
   HW.night1 = function* (B) {
-    var R = D.roam, f = B.roam.flags, N = HW.NIGHT1, u = B.units.filter(function (x) { return x.npc === 'ulf'; })[0]; if (f[N.flag]) return;
-    f[N.flag] = 1; HW.night1Last = { shield: HW.hasShield(B), asked: null };
+    var R = D.roam, flags = B.roam.flags, N = HW.NIGHT1, u = B.units.filter(function (x) { return x.npc === 'ulf'; })[0]; if (flags[N.flag]) return;
+    flags[N.flag] = 1; HW.night1Last = { shield: HW.hasShield(B), asked: null };
     if (!HW.night1Last.shield) { D.sfx('popup'); B.card(R.wrap(['{y}Ulf, the warden{/}'].concat(N.plain)), 400); yield 30; return; }
     var a = yield { prompt: { who: u || B.roam.token, title: 'ULF, AT THE HEARTH', lines: R.wrap(N.shield), opts: [{ label: 'ASK HIM WHY', value: 0 }, { label: 'SAY NOTHING', value: 1 }] } };
     HW.night1Last.asked = a === 0;

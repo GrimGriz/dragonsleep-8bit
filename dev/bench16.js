@@ -4912,8 +4912,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var r9 = runHT(B9, HWT.circleSpin(B9)), B9b = D.top(), said9 = r9.cards.join(' ');
       okHT('sealed and back: the spin\'s square ' + (tr9 && tr9.rect.join(',')) + ', the circle ' + st9 + ' -> ' + RHT.def.circle.state + '; lamp1circle ' + !!B9b.roam.flags.lamp1circle + ', pyroArrived ' + !!B9b.roam.flags.pyroArrived + ', pyroLeads ' + !!B9b.roam.flags.pyroLeads,
         !!tr9 && st9 === 'flush' && RHT.def.circle.state === 'risen' && !!B9b.roam.flags.lamp1circle && !!B9b.roam.flags.pyroArrived && !!B9b.roam.flags.pyroLeads);
-      okHT('Pyro through it, walking with them (' + !!D.mines.guestUnit(B9b, 'pyro') + '), Ingrith still (' + !!D.mines.guestUnit(B9b, 'ingrith') + '); the first game\'s line to Ulf (' + /never sweep/.test(said9) + '), "meet me at the first lamp" kept (' + /first lamp/.test(said9) + ')',
-        !!D.mines.guestUnit(B9b, 'pyro') && !!D.mines.guestUnit(B9b, 'ingrith') && /never sweep/.test(said9) && /first lamp/.test(said9));
+      okHT('Pyro through it, walking with them (' + !!D.mines.guestUnit(B9b, 'pyro') + '); the first game\'s line to Ulf (' + /never sweep/.test(said9) + '), "meet me at the first lamp" kept (' + /first lamp/.test(said9) + ')',
+        !!D.mines.guestUnit(B9b, 'pyro') && /never sweep/.test(said9) && /first lamp/.test(said9));
+      // 5. THE LEDGER-LAMP, AND INGRITH HOME
+      var ll9 = (B9b.inv || []).filter(function (x) { return x.id === 'ledgerlamp'; })[0], it9 = DS.DATA.items.ledgerlamp, lc9 = DS.DATA.items.lampcharge;
+      okHT('the Ledger-Lamp from her hands: in the pack (' + (ll9 && ll9.n) + '), lampGiven ' + !!B9b.roam.flags.lampGiven + ', ' + B9b.roam.flags.ledgerCharges + ' charges (the item\'s ' + (it9 && it9.charges) + ', its card "' + (it9 && /Three charges/.test(it9.desc)) + '"); "white\'s whole, red\'s cut" (' + /white's whole, red's cut/.test(said9) + '), "Under warranty" (' + /Under warranty/.test(said9) + ')',
+        !!ll9 && ll9.n >= 1 && !!B9b.roam.flags.lampGiven && B9b.roam.flags.ledgerCharges === 3 && it9.charges === 3 && /Three charges/.test(it9.desc) && /white's whole, red's cut/.test(said9) && /Under warranty/.test(said9));
+      okHT('Ingrith home through the circle (' + !D.mines.guestUnit(B9b, 'ingrith') + ', "' + (r9.cards.filter(function (c) { return /takes her up the road/.test(c); })[0] || '').slice(0, 40) + '..."); the recharge an item, ' + (lc9 && lc9.name + ' at ' + lc9.price + ' sp'),
+        !D.mines.guestUnit(B9b, 'ingrith') && r9.cards.some(function (c) { return /takes her up the road/.test(c); }) && !!lc9 && lc9.price === 500);
+      var r9c = runHT(B9b, HWT.lampGive(B9b)); okHT('given once (' + (r9c.cards.length === 0) + ')', r9c.cards.length === 0);
       okHT('talked to at the bay, her ask again: ' + r6b.asked.join(' / ') + ' -- now she walks (' + !!g6 + '), off the bay (' + !B6b.units.some(function (u) { return u.npc === 'ingrith'; }) + ')', /INGRITH SCALEBEAM/.test(r6b.asked[0] || '') && !!g6 && !B6b.units.some(function (u) { return u.npc === 'ingrith'; }));
     } catch (eHT) { repHT.errors.push(String(eHT && eHT.stack || eHT).slice(0, 900)); }
     D.store.get = stGHT; D.store.set = stSHT; D.music = muHT; window.DS.autoPicks = apHT;
