@@ -9959,6 +9959,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var gw3 = B3b ? (SKe9.WORDS.gatewatch(B3b) || []).join(' ') : '';
       okE9('the bar lifted: barred ' + (4 - g3a) + ' of 4 before; up the lane: "' + s3.slice(0, 260) + '"; gateBarUp ' + f3.gateBarUp + ', the floor laid again ' + (B3b !== B3) + ' with ' + g3b + ' of 4 open; through to the road\'s end ' + thru3 + ': "' + end3.slice(0, 120) + '"; the watch then "' + gw3 + '"',
         g3a === 0 && s3.indexOf(E.lift) >= 0 && /goes up into the rock/.test(s3) && f3.gateBarUp === 1 && B3b !== B3 && g3b === 4 && thru3 && /COMING SOON/.test(end3) && gw3 === E.up);
+      // 4. THE MUSTER AT THE GATE (his "hold for road build"): the word from below come, up the lane -- Ingrith's ask, Pyro sends Brann and Hedda, both into the party; the ledger
+      // doubting them (noEscort), the road alone and no guests; Pyro's word on the street sends them to the gate (RED: no muster on the grid)
+      var TX = window.DS.DATA.text, tx = function (k) { return [].concat(TX[k].t).join(' '); };
+      var mus = function (fl) { var B = floorE9('?roam=solskaft_cart&hour=10&lvl=3&flags=' + fl), s = stepE9(B, [32, Y(22)], [32, Y(23)]), Bn = topE9(), f = (Bn && Bn.roam && Bn.roam.flags) || {};
+        var gs = Bn && Bn.roam ? Bn.roam.members.filter(function (u) { return u.src && u.src.guest; }).map(function (u) { return u.src.key || u.src.id; }).sort().join(',') : '-'; return { s: s, f: f, gs: gs, lane: !!(B.map && (RE9.def.src8.triggers || []).some(function (t) { return t.id === 'skLane'; })) }; };
+      var m4 = mus('pyroSends1,gateBarUp,wordBelow'), m4b = mus('pyroSends1,gateBarUp,wordBelow,noEscort'), m4c = mus('pyroSends1,gateBarUp');
+      var B4p = floorE9('?roam=solskaft&hour=10&lvl=3&flags=pyroSends1,gateBarUp,wordBelow'), u4 = B4p.units.filter(function (x) { return x.npc === 'pyro'; })[0], p4 = u4 ? useE9(B4p, [u4.x, u4.y - 1], [u4.x, u4.y]) : '';
+      okE9('the muster at the gate: "' + m4.s.slice(0, 300) + '" -- mustered ' + m4.f.mustered + ', escortsOut ' + m4.f.escortsOut + ', the guests ' + m4.gs + '; noEscort: guests ' + (m4b.gs || 'none') + ', "' + (m4b.s.indexOf(tx('deep.musterAlone')) >= 0 ? 'the road alone' : 'NOT ALONE') + '"; with no word from below the lane laid ' + m4c.lane + '; Pyro on the street: "' + p4.slice(0, 90) + '"',
+        ['deep.musterCome', 'deep.ingrithAsk', 'deep.pyroSends', 'deep.heddaOrders', 'deep.brannGo', 'deep.guestsJoin'].every(function (k) { return m4.s.indexOf(tx(k).slice(0, 40)) >= 0; }) && /Ingrith Scalebeam:/.test(m4.s) && /Brann Silversands:/.test(m4.s)
+          && m4.f.mustered === 1 && m4.f.escortsOut === 1 && m4.gs === 'brann,hedda' && m4b.f.mustered === 1 && !m4b.f.escortsOut && m4b.gs === '' && m4b.s.indexOf(tx('deep.musterAlone')) >= 0 && m4b.s.indexOf(tx('deep.brannGo').slice(0, 30)) < 0
+          && m4c.lane === false && p4.indexOf(tx('deep.pyroToGate')) >= 0);
     } catch (eE9) { repE9.errors.push(String(eE9 && eE9.stack || eE9).slice(0, 900)); }
     D.store.get = stGE9; D.store.set = stSE9; D.music = muE9;
     var preE9 = document.createElement('pre'); preE9.id = 'out'; preE9.textContent = 'BENCH16 ' + JSON.stringify(repE9);

@@ -1366,7 +1366,14 @@
   // the gate's state, by the flags: open once the watch has lifted the bar on the king's word
   SK.gateOpen = function (f) { f = f || {}; return !!f.gateBarUp; };
   SK.liftDue = function (f) { f = f || {}; return !!f.pyroSends1 && !f.gateBarUp; };
-  SK.laneDue = function (f) { return SK.liftDue(f); };
+  // THE MUSTER AT THE GATE (the first game's S.muster AS BUILT, its words verbatim -- the story review lane §6.11 "THE MUSTER AS BUILT"; his 11-18 "hold for road build", held for
+  // the road till this tandem): the word from below come (wordBelow, the road's to set), the party at the lane -- the season mustered, Ingrith's ask, Pyro sends Brann and Hedda
+  // with them as far as Third Lamp (into the token as guests: js/mines.js M.guestIn), or the road alone when the ledger doubts them (noEscort); the bar up with it
+  SK.musterDue = function (f) { f = f || {}; return !!f.wordBelow && !f.mustered; };
+  SK.MUSTER = { ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' }, pyro: { name: 'Pyronimus', sheet: 'pt_pyro', side: 'left' },
+    hedda: { name: 'Hedda Greyseam', sheet: 'pt_hedda', side: 'right' }, brann: { name: 'Brann Silversands', sheet: 'pt_brann', side: 'left' } };
+  SK.escortsIn = function (B) { var f = B.roam.flags; if (!f.escortsOut || f.raidWon) return; ['brann', 'hedda'].forEach(function (id) { if (!M.hasGuest(B, id) && ((DS.DATA || {}).heroes || {})[id]) M.guestIn(B, id); }); };
+  SK.laneDue = function (f) { return SK.liftDue(f) || SK.musterDue(f); };
   // the cart level laid by them: the gate's row barred ('G') or open ('g'), its door the shut gate's (E: its card) or the open road's step at the lane's far end
   (function () {
     var gi = SK.CDOORS.map(function (d) { return d.id; }).indexOf('cGate'), shut = SK.CDOORS[gi];
@@ -1397,6 +1404,7 @@
     // PYRO AT THE VAULT DOORS: the meeting, once; then his word that he will be at First Lamp
     C.SCRIPTS.pyro = function* (sc, B) {
       var st = sc.st, f = st.flags;
+      if (SK.musterDue(f)) { yield sc.say(Lx('deep.pyroToGate'), 'grave'); return; } // (the word from below come: to the gate, the first game's)
       if (f.pyroSends1) { yield sc.say([SK.END.after], 'attentive'); return; }
       yield sc.narr(Lx('deep.pyroSees'));
       yield sc.say(Lx('deep.pyroFirst'), 'welcoming');
@@ -1412,21 +1420,36 @@
     if (C.VENDORS.gatewatch) C.VENDORS.gatewatch.script = 'skGatewatch';
     C.SCRIPTS.skGatewatch = function* (sc, B) {
       var f = sc.st.flags, was = SK.gateOpen(f);
-      if (SK.liftDue(f)) { yield sc.say([SK.END.lift]); f.gateBarUp = 1; D.sfx('door'); yield sc.narr(Lx('deep.gateOpens')); }
+      if (SK.musterDue(f)) yield* SK.muster(sc, B);
+      else if (SK.liftDue(f)) { yield sc.say([SK.END.lift]); f.gateBarUp = 1; D.sfx('door'); yield sc.narr(Lx('deep.gateOpens')); }
       else { yield sc.say(SK.WORDS.gatewatch(B)); return; }
-      sc.next = function* (B2) { if (!was && SK.gateOpen(SK.flagsOf(B2)) && D.roam.def && D.roam.def.key === SK.CART) yield* SK.relay(B2); };
+      sc.next = function* (B2) { SK.escortsIn(B2); if (!was && SK.gateOpen(SK.flagsOf(B2)) && D.roam.def && D.roam.def.key === SK.CART) yield* SK.relay(B2); };
+    };
+    // the muster, on the gate watch's screen: the season's line, then each who speaks stands top left or right on their own face (js/counter.js sc.by)
+    SK.muster = function* (sc, B) {
+      var f = sc.st.flags, W = SK.MUSTER;
+      f.mustered = 1; f.gateBarUp = 1;
+      yield sc.narr(Lx('deep.musterCome'));
+      yield sc.by(W.ingrith, Lx('deep.ingrithAsk'), 'grave');
+      yield sc.by(W.pyro, Lx('deep.pyroSends'), 'grave');
+      if (f.noEscort) { yield sc.by(W.pyro, Lx('deep.musterAlone'), 'stern'); return; }
+      yield sc.by(W.hedda, Lx('deep.heddaOrders'), 'command');
+      yield sc.by(W.brann, Lx('deep.brannGo'), 'determined');
+      f.escortsOut = 1; D.sfx('levelup');
+      yield sc.narr(Lx('deep.guestsJoin'));
     };
   })();
   // the squares: the lane's step (the watch's word, when there is one to say), E on the barred gate with the king's word come (the same), the open road's far end
   var trigEnd0 = M.trigger;
   M.trigger = function* (B, trig, at) {
     var f = B.roam.flags, s = trig.script;
-    if (s === 'sk:lane') { if (SK.liftDue(f)) yield* D.counter.talk(B, 'gatewatch'); return; }
-    if (s === 'sk:door' && trig.door === 'cGate' && !SK.GATEOPEN && SK.liftDue(f)) { yield* D.counter.talk(B, 'gatewatch'); return; }
+    if (s === 'sk:lane') { if (SK.laneDue(f)) yield* D.counter.talk(B, 'gatewatch'); return; }
+    if (s === 'sk:door' && trig.door === 'cGate' && !SK.GATEOPEN && SK.laneDue(f)) { yield* D.counter.talk(B, 'gatewatch'); return; }
     yield* trigEnd0.apply(this, arguments);
   };
   SK.BEATS.push(
     { id: 'pyrosends', key: 'solskaft', label: 'PYRO AT THE VAULT DOORS: "meet me at the first lamp"', note: 'A step inside the vault doors at ten in the morning, Pyro on the left. E on him: he turns, reads you (LOOK HIM IN THE EYE or TAKE HIS HAND), and sends the four down the road alone -- "Meet me at the first lamp." Then the cart level: the highway gate is barred till the gate watch has his word.', at: [18, 1], hour: 10 },
-    { id: 'gatebar', key: 'solskaft_cart', label: 'THE BAR LIFTED: the gate watch, on the king\'s word', note: 'On the cart level\'s lane to the highway, Pyro\'s word given. Walk north up the lane: three squares short of the gate the gate watch has the king\'s word, puts his shoulder under the bar, and the gate goes up into the rock. Walk on through it to the road\'s dark end.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } }
+    { id: 'gatebar', key: 'solskaft_cart', label: 'THE BAR LIFTED: the gate watch, on the king\'s word', note: 'On the cart level\'s lane to the highway, Pyro\'s word given. Walk north up the lane: three squares short of the gate the gate watch has the king\'s word, puts his shoulder under the bar, and the gate goes up into the rock. Walk on through it to the road\'s dark end.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } },
+    { id: 'muster', key: 'solskaft_cart', label: 'THE MUSTER AT THE GATE: Ingrith\'s ask, Pyro sends Brann and Hedda', note: 'The word from below come (Third Lamp gone dark). Walk north up the lane to the gate: the season mustered, Ingrith\'s ask, Pyro sends Brann and Hedda with you as far as Third Lamp -- they walk in the party after.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1, gateBarUp: 1, wordBelow: 1 } }
   );
 })();

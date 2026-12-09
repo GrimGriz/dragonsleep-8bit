@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-09 -- the tandem seat (solskaft-end-1209) -- the muster at the gate
+- built: `deep16/js/solskaft.js` SK.muster: with the word from below come (`wordBelow`, which the road will set), up the cart level's lane the gate watch's screen plays the first game's muster as built, its words verbatim -- the season mustered, Ingrith's ask, Pyro sends Brann and Hedda; they walk in the party after (`mustered`, `escortsOut`), or the road alone on `noEscort`. Pyro on the street sends them to the gate. Bench `solskaftend1209` check 4.
+- see it: the words, `deep16/scenes.html#r-muster-1209`; in the game, the show `deep16/?solskaft&beat=muster&lvl=3` -- walk north up the lane from cart 32,12; at 32,8 the muster plays, then Brann and Hedda follow the four.
+- judge: his *"hold for road build"* -- does the muster read right at the gate, each speaker on their own face? Do Brann and Hedda follow in the party after?
+- commits: the branch `claude/solskaft-end-1209-f7b28f` (the desk lands)
+
 ### 2026-12-09 -- the tandem seat (solskaft-end-1209) -- Pyro sends them, and the gate watch lifts the bar
 - built: `deep16/js/solskaft.js` (its end, SK.END): Pyro at the vault doors reads the four and sends them to First Lamp alone -- *"Meet me at the first lamp."* -- no guest, no Ledger-Lamp (`pyroSends1`, `provingWalk`); the highway gate BARRED again till then (it stood drawn open since 12-03); up the lane with his word the gate watch lifts the bar (`gateBarUp`) and the cart level is laid again with the gate open. Bench `solskaftend1209` checks 1-3.
 - see it: the words on the simulator -- `deep16/scenes.html#r-pyro-sends-1209` (Pyro) and `deep16/scenes.html#r-gate-bar-1209` (the watch). The bar going up: the show `deep16/?solskaft&beat=gatebar&lvl=3` -- walk north up the lane from cart 32,12; at 32,8 the watch speaks, then the gate stands raised.
