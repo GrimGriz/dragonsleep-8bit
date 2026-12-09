@@ -4894,6 +4894,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         /Snuffed/.test(said3.lampkeeper1) && /scraps pit/.test(said3.cook1) && !/grimlock/i.test(said3.lampkeeper1 + said3.cook1));
       B2.roam.flags.sealCleared = 1; var ru = runHL(B2, T16fire(B2, 'ulf')).cards.join(' ');
       okHL('Ulf after the breach is broken: "' + ru.slice(0, 80) + '..."', /camp is broken/.test(ru));
+      // 3b. THE SAVE (RULED 12-09, "yes to those two leans"): First Lamp saves, the road's floors do not; its door THE WORLD's, the bay its gate
+      var sv = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1'].map(function (k) { return k + ':' + !!MHL.FLOORS[k].save; }), wd = D.world.DOORS.hw_lamp1;
+      okHL('the saves: ' + sv.join(' ') + '; its door ' + JSON.stringify(wd) + ', the gate ' + (wd && MHL.FLOORS.hw_lamp1.gates[Object.keys(wd.gates)[0]]), sv.join(' ') === 'hw_mouth:false hw_breach:false hw_grickden:false hw_cavern:false hw_lamp1:true' && wd && wd.roam === 'hw_lamp1' && !!MHL.FLOORS.hw_lamp1.gates[Object.keys(wd.gates)[0]]);
+      // (the round trip, as Ásdís's room's in solskaft1203: the house playing at the bay, a save names First Lamp, a load stands the party where it saved)
+      var HL3 = D.house, topL3 = function () { var B = D.top(); for (var k = 0; k < 60; k++) D.update(); return D.top() || B; };
+      D.scenes.length = 0; D.solskaft.play({ key: 'hw_lamp1', at: [21, 14], hour: 17 }); var BaL = topL3(), canL = RHL.canSave(BaL), recL = HL3.atOf(BaL), dsL = RHL.def.save;
+      D.scenes.length = 0; HL3.toTown(recL.town, recL.gate, recL.sq, recL.dir); var BlL = topL3(), tlL = BlL && BlL.roam && BlL.roam.token, lkL = RHL.def.key; HL3.playing = false; HL3.cur = null;
+      okHL('First Lamp saves: the floor ' + dsL + ', can save ' + canL + ', saved as ' + recL.town + ' at ' + recL.sq + ', loaded ' + lkL + ' at ' + (tlL ? tlL.x + ',' + tlL.y : '-'),
+        dsL === true && canL === true && recL.town === 'hw_lamp1' && lkL === 'hw_lamp1' && tlL && recL.sq && tlL.x === recL.sq[0] && tlL.y === recL.sq[1] && tlL.y >= 7 && tlL.y <= 22);
       // 4. THE HEARTH
       var B4 = floorHL('?roam=hw_lamp1&at=4,9&face=-1,0&hour=17'), sl0 = 0, s0 = D.house.sleepOnFloor; D.house.sleepOnFloor = function* (B, o) { sl0 = o.hours; };
       try { var r4 = runHL(B4, MHL.trigger(B4, trigOfL('hwHearth'), [3, 9])); } finally { D.house.sleepOnFloor = s0; }

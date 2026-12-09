@@ -381,9 +381,14 @@
   M.FLOORS[HW.CAVERN] = { src: HW.CAVERN, own: true, map: HW.map(HW.CAVERN), door: HW.CAVERN, place: 'The Highway', sub: 'the lip of the great cavern', save: false, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [7, 34, [0, -1]], north: [7, 1, [0, 1]] } };
-  M.FLOORS[HW.LAMP1] = { src: HW.LAMP1, own: true, map: HW.map(HW.LAMP1), door: HW.LAMP1, place: 'First Lamp', sub: 'the forward post and the seal-works', save: false, clock: true, iso: true,
+  // (THE ROAD'S SAVE, RULED 12-09, Griz: "yes to those two leans" -- the road's floors do not save; a save at First Lamp, where the station's beds are. Its door is
+  // THE WORLD's as Sólskaft's are, with no site of its own: js/world.js W.DOORS, below; a load stands the party in the bay)
+  M.FLOORS[HW.LAMP1] = { src: HW.LAMP1, own: true, map: HW.map(HW.LAMP1), door: HW.LAMP1, place: 'First Lamp', sub: 'the forward post and the seal-works', save: true, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [21, 28, [0, -1]], north: [21, 1, [0, 1]], bay: [21, 14, [0, -1]] } };
+
+  var W = D.world;
+  if (W && W.DOORS) { W.DOORS[HW.LAMP1] = { roam: HW.LAMP1, gates: { bay: [0, 1] } }; if (W.APPROACH) W.APPROACH[HW.LAMP1] = { mi: 4, z: Infinity }; } // (as Sólskaft's site-less doors: js/solskaft.js)
 
   // the floor laid: the grid's own letters back over the first game's names (stalagmites 'P', rubble 'r'), the cave's art and the made road's (js/caveart.js), the words
   var floor0 = M.floor;
