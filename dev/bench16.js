@@ -4881,6 +4881,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var r3 = runHT(B3, HWT.hearth(B3), ['SLEEP HERE', 'SAY NOTHING']), said3 = r3.cards.join(' ');
       okHT('SAY NOTHING: no law said (' + !/heir/.test(said3) + '), only "borrowed" (' + /borrowed/.test(said3) + '); nothing of the vigil in his mouth (' + !/vigil/i.test(JSON.stringify(HWT.NIGHT1)) + '), at most four to six lines (' + (HWT.NIGHT1.shield.length + 2) + ')',
         !/heir/.test(said3) && /borrowed/.test(said3) && !/vigil/i.test(JSON.stringify(HWT.NIGHT1)) && HWT.NIGHT1.shield.length + 2 <= 6);
+      // 2. INGRITH'S MORNING (the lean built: she comes only to First Lamp, and waits there)
+      var B4 = floorHT('?roam=hw_lamp1&at=4,9&face=-1,0&hour=20'), r4 = runHT(B4, HWT.hearth(B4), ['SLEEP HERE']);
+      okHT('the camp not broken: no morning (' + !r4.cards.some(function (c) { return /Ingrith/.test(c); }) + ', ' + !B4.roam.flags.ingrithMorning + ')', !r4.cards.some(function (c) { return /Ingrith/.test(c); }) && !B4.roam.flags.ingrithMorning);
+      var B5 = floorHT('?roam=hw_lamp1&at=4,9&face=-1,0&hour=20&flags=sealCleared'), r5 = runHT(B5, HWT.hearth(B5), ['SLEEP HERE', 'WALK WITH HER']), g5 = D.mines.guestUnit(D.top(), 'ingrith');
+      okHT('the camp broken, the first rest at First Lamp: ' + r5.asked.join(' / ') + ' -- "' + (r5.cards.filter(function (c) { return /first light/.test(c); })[0] || '').slice(0, 50) + '...", she walks with them (' + !!g5 + ', ' + (g5 && g5.name) + ', ingrithWalks ' + !!B5.roam.flags.ingrithWalks + ')',
+        /INGRITH SCALEBEAM: WALK WITH HER\|NOT YET > WALK WITH HER/.test(r5.asked[1] || '') && r5.cards.some(function (c) { return /first light/.test(c); }) && !!g5 && !!B5.roam.flags.ingrithWalks && !!B5.roam.flags.ingrithMorning);
+      var B6 = floorHT('?roam=hw_lamp1&at=4,9&face=-1,0&hour=20&flags=sealCleared'), r6 = runHT(B6, HWT.hearth(B6), ['SLEEP HERE', 'NOT YET']), B6b = D.top(), ing6 = B6b.units.filter(function (u) { return u.npc === 'ingrith'; })[0];
+      okHT('NOT YET: "' + (r6.cards.filter(function (c) { return /ledger will wait/.test(c); })[0] || '').slice(0, 40) + '..."; she stands at the bay (' + (ing6 && ing6.x + ',' + ing6.y + ' ' + ing6.sheet) + '), no guest (' + !D.mines.guestUnit(B6b, 'ingrith') + ')',
+        r6.cards.some(function (c) { return /ledger will wait/.test(c); }) && !!ing6 && ing6.x === 15 && ing6.y === 11 && ing6.sheet === 'ingrith_p1' && !D.mines.guestUnit(B6b, 'ingrith'));
+      var r6b = runHT(B6b, D.town.fire(B6b, { town: 'talk', npc: 'ingrith', id: 'talk:ingrith' }), ['WALK WITH HER']), g6 = D.mines.guestUnit(B6b, 'ingrith');
+      okHT('talked to at the bay, her ask again: ' + r6b.asked.join(' / ') + ' -- now she walks (' + !!g6 + '), off the bay (' + !B6b.units.some(function (u) { return u.npc === 'ingrith'; }) + ')', /INGRITH SCALEBEAM/.test(r6b.asked[0] || '') && !!g6 && !B6b.units.some(function (u) { return u.npc === 'ingrith'; }));
     } catch (eHT) { repHT.errors.push(String(eHT && eHT.stack || eHT).slice(0, 900)); }
     D.store.get = stGHT; D.store.set = stSHT; D.music = muHT; window.DS.autoPicks = apHT;
     if (errs.length) repHT.errors = repHT.errors.concat(errs);

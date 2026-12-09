@@ -295,7 +295,9 @@
     { id: 'hwtrooper2', at: [26, 10], dir: 'left', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
     { id: 'hwtrooper3', at: [24, 19], dir: 'up', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
     { id: 'lampkeeper1', at: [16, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_lampkeeper_p1', job: 'The lamp-keeper' },
-    { id: 'cook1', at: [5, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_cook_p1', job: 'The cook' }
+    { id: 'cook1', at: [5, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_cook_p1', job: 'The cook' },
+    // (Ingrith by the slate, the morning she came and they said NOT YET: HW.INGRITH, the lean that she waits here)
+    { id: 'ingrith', at: [15, 11], dir: 'right', kind: 'trooper', sheet: 'ingrith_p1', job: 'Ingrith Scalebeam', when: function (f) { return !!(f.ingrithMorning && !f.ingrithWalks && !f.breachSealed); } }
   ];
   // THEIR WORDS (drafted by the seat, RULED 09-24 the drafts stand; invented.json hw-lamp1-words-1209). The lamp-keeper and the cook: his 12-02 "3 - use them for faint
   // foreshadowing, i.e. been some grimlocks on the road this season, that's new (properly scripted don't quote)" -- his example is not a line to use; what the road past
@@ -325,6 +327,32 @@
     if (a !== 0) return;
     yield* HW.night1(B);
     yield* M.sleep(B);
+    yield* HW.morning(B);
+  };
+  // INGRITH'S MORNING (the story build lane's C: "The morning: EV.morning at First Lamp with sealCleared & !breachSealed -> S.ingrithMorning: Ingrith arrives ..., asks
+  // the party to walk her to the breach (she joins as a guest ...)"; his 10-14 "Ingrith shows up in the morning - the clear it deep and return, she seals and runes it").
+  // LEAN BUILT, NOT RULED (the 12-02 desk's lean; his later word that it is answered in this seat's brief): she comes only to First Lamp and never hunts the party -- a
+  // morning at the lamp after the camp is broken brings her; NOT YET and she waits at the bay by the slate till they will walk her (talk to her). Her words the seat's
+  // drafts in her first-game voice (deep.ingrith*: "the ledger"), invented.json hw-ingrith-morning-1209
+  HW.INGRITH = {
+    at: [15, 11],
+    come: 'At first light a hooded lamp comes up the road from the south, and under it Ingrith Scalebeam: the ledger under her arm, a pack of chalk and chisels on her back.',
+    ask: ['"The ledger felt the seal at the breach go. Then it felt the camp behind it break. It has been waiting for me to come down and write it shut."', '"Walk me back to it. I will seal it and rune it. Then I will spin this lamp\'s circle, and the king will come through it to see what you are."'],
+    waits: '"The ledger will wait. So will I." She sits down by the slate with the book open on her knees.',
+    joins: '{y}INGRITH WALKS WITH YOU.{/} She fights behind the four of you, and she heals.'
+  };
+  HW.ingrithDue = function (f) { return !!(f[HW.CUT.flag] && !f.breachSealed); };
+  HW.morning = function* (B) {
+    var f = B.roam.flags, R = D.roam; if (!HW.ingrithDue(f) || f.ingrithMorning) return;
+    f.ingrithMorning = 1; D.sfx('popup'); B.card(R.wrap([HW.INGRITH.come]), 400); yield 30;
+    yield* HW.ingrithAsk(B);
+  };
+  HW.ingrithAsk = function* (B) {
+    var f = B.roam.flags, R = D.roam, u = B.units.filter(function (x) { return x.npc === 'ingrith'; })[0];
+    var a = yield { prompt: { who: u || B.roam.token, title: 'INGRITH SCALEBEAM', lines: R.wrap(HW.INGRITH.ask), opts: [{ label: 'WALK WITH HER', value: 0 }, { label: 'NOT YET', value: 1 }] } };
+    if (a !== 0) { D.sfx('popup'); B.card(R.wrap([HW.INGRITH.waits]), 300); yield 20; if (!u) { var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); } return; } // (she stands at the bay: the floor laid again)
+    f.ingrithWalks = 1; if (u) { B.units = B.units.filter(function (x) { return x !== u; }); D.grid.setup(B.map, B.units); }
+    M.guestIn(B, 'ingrith'); D.sfx('confirm'); B.card(R.wrap([HW.INGRITH.joins]), 300); yield 30;
   };
   // FIRST LAMP'S NIGHT -- THE SHIELD TALK (the story build lane's I and C: "the first rest at First Lamp plays S.lampNight(1) before lampRest: the shield talk -- Ulf and
   // the party at the hearth; if the Door-Shield is in the pack, the Burial's law of the line in Ulf's mouth (Audun's line ended at Third Lamp; the ledger released it; Asmund
@@ -390,7 +418,7 @@
         trig.push({ id: 'hwCircle', rect: [S.circle.at[0] - 1, S.circle.at[1] - 1, 3, 3], on: 'step', script: 'hw:sign', text: HW.LINES.circle, once: true });
         lights.push({ id: 'lamptower1', kind: 'map', x: S.tower[0], y: S.tower[1], bright: 30, dim: 30, color: 'fire', flame: true }, // (the realm: "the tower's lamp is the open kind, bright 30 ft")
           { id: 'hearth1', kind: 'map', x: S.hearth[0], y: S.hearth[1], bright: 10, dim: 10, color: 'fire', flame: true });
-        npcs = HW.FOLK.map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
+        npcs = HW.FOLK.filter(function (p) { return !p.when || p.when(flags || {}); }).map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
       }
       if (key === HW.CAVERN) trig.push({ id: 'hwLip', rect: [10, 14, 1, 8], on: 'step', script: 'hw:sign', text: HW.LINES.lip, once: true });
       var UN = D.roam && D.roam.USE_NAME; // (the foot line's "E: <what>", as Sólskaft names its squares -- not the trigger's id)
@@ -506,6 +534,7 @@
       if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y);
       // (the warden of an evening, the first night not yet talked through: his word is the hearth's -- the shield talk and the sleep, as E on the hearth gives them)
       if (trig.npc === 'ulf' && !B.roam.flags[HW.NIGHT1.flag] && M.night(M.hourNow(D.roam.q, B))) { yield* HW.hearth(B); return; }
+      if (trig.npc === 'ingrith' && HW.ingrithDue(B.roam.flags) && !B.roam.flags.ingrithWalks) { yield* HW.ingrithAsk(B); return; } // (her ask again, at the bay)
       B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
     }
     yield* fire0.apply(this, arguments);
