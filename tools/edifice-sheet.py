@@ -44,6 +44,30 @@ NOTES = {
     'roof': 'The Edifice\'s roof, the edge and the water (tools/edifice-sheet.py, DEEP16-EDIFICE-CUTTER-HANDOFF page 2, 2026-12-03): a tile is a loop (or a still), its frames\' boxes in play order, `fps` the loop\'s rate, `cells` its role, footprint, anchor and contact. 72 x 132, anchor (36,94) the top vertex of the 1 x 1 ground square: MERLON-X, MERLON-Y, MERLON-CORNER (the full far or normal roof edge), VAULT-DOOR-SHUT (an X face, planks, braces and a gold ring), MERLON-STUB-X/Y/CORNER (the NEAR side: a 9 px rise, cap vertex (36,85), the face adds 9 px to the cap\'s occupied columns), MOUNTAIN-FALL (140 ms, an X face, 32 screen columns of 84 px rise, base contact (52,102)), FRONT-LIP-SPILL (170 ms, a Y-facing front lip, a flat granite coping, the water falls below the roof edge). INTAKE-POOL is 144 x 116, anchor (72,35) the rear vertex of its 2 x 2 footprint (160 ms; its nominal waterfall impact (72,49) in the cell): place the fall behind it so the fall\'s base contact meets the impact. One shared clock a family. Depth sort, playback and placement are the map\'s.'}
 
 
+# THE BASIN'S LAYERS (2026-12-08): INTAKE-POOL is one piece, so a fall drawn behind it vanishes behind its far coping and its water (the 12-03 lay), and drawn over it
+# stands in front of its near coping. Cut in three by the cell's own geometry (read off the pixels: the outer top vertex (71,25), the far coping rows 25..30 and its
+# inner wall 31..35, the water from 36 to the near coping's inner edge (71,88), the near coping's inner edge (16,60) -> (71,88) -> (126,60)):
+POOL_YS, POOL_XS = np.mgrid[0:116, 0:144]
+POOL_FRONT = POOL_YS >= 88 - np.abs(POOL_XS - 71) / 2.0                              # the near coping and its outer face
+POOL_FOAM_BOX = (np.abs(POOL_XS - 72) < 22) & (POOL_YS > 30) & (POOL_YS < 62)        # round the impact (72,49)
+FALL_CONTACT = (70, 55)      # where MOUNTAIN-FALL's base contact (52,102) goes on the basin's cell: under the splash's middle, far enough into the water from the
+                             # nominal impact (72,49) that all 32 columns of the fall's foot stand on water, none on the far coping's inner wall (at (70,51) the four
+                             # leftmost did: mode=mapart1208 check 2; laid in the lab, 12-08)
+POOL_ROLES = {'back': 'the basin behind the fall: the far coping, its inner walls and the water (draw first)',
+              'foam': 'the splash round the impact, drawn over the fall\'s foot (draw after the fall)',
+              'front': 'the near coping and its outer face (draw last, over the fall and anyone standing in the basin\'s back half)'}
+
+
+def pool_layer(g, part):
+    o = g.copy()
+    if part == 'back': o[POOL_FRONT] = 0
+    elif part == 'front': o[~POOL_FRONT] = 0
+    else:
+        m = POOL_FOAM_BOX & ~POOL_FRONT & (g[..., 3] > 0) & (g[..., :3].astype(int).sum(-1) >= 600)
+        o[~m] = 0
+    return o
+
+
 def tname(cid):
     return cid.lower().replace('-', '_')
 
@@ -93,6 +117,7 @@ def cut(src, page, png, kind):
         else:
             graphs.setdefault('frames', {}).setdefault(c['group'], {})[c['frame_index']] = (g, c)
     if kind == 'roof':
+        extra = []      # (the basin's layers, packed after every delivered cel so the delivered tiles keep their boxes)
         for gid, fr in graphs.pop('frames').items():
             L = cmap['rows'][gid]; order = L['frame_order']
             if sorted(fr) != list(range(len(order))): fails.append('%s: frames %s' % (gid, sorted(fr)))
@@ -103,6 +128,16 @@ def cut(src, page, png, kind):
                 if k in L and L[k] is not None: meta[k] = L[k]
             cells[nm] = meta
             if L['frame_ms']: fps[nm] = round(1000.0 / L['frame_ms'], 3)
+            if gid == 'INTAKE-POOL':      # the basin in three layers, so the fall lands IN it (2026-12-08, Griz on the 12-03 lay: "the waterfall into that basin
+                # would need a layer or something, I shouldn't see that lip, makes it look like the fall lands behind it not into it"): BACK (the far coping, its inner
+                # walls and the water), the fall, FOAM (the splash's light pixels round the impact, over the fall's foot), FRONT (the near coping and its outer face)
+                for part in ('back', 'foam', 'front'):
+                    pn = nm + '_' + part
+                    for i in order: extra.append((pn, dict(g=pool_layer(fr[i - 1][0], part), ax=int(ax), ay=int(ay), foot=list(L['footprint_squares']))))
+                    cells[pn] = dict(meta, id=gid + '-' + part.upper(), role=POOL_ROLES[part], layer_order=['intake_pool_back', 'mountain_fall', 'intake_pool_foam', 'intake_pool_front'],
+                                     fall_contact_px=list(FALL_CONTACT))
+                    fps[pn] = fps[nm]
+        items.extend(extra)
         for g_, v in graphs.items():
             if g_ == 'MOUNTAIN-FALL':
                 for k, (ncol, lo, hi) in enumerate(v):
@@ -255,11 +290,12 @@ def lay(out, src):
             im, ax, ay = R(nm, f); x, y = scr(i, j); cv.alpha_composite(im, (x - ax, y - ay))
         # the basin, its fall registered to the impact, the spill on its own lip
         px, py = 40, 32 * N + 40
-        pool, pax, pay = R('intake_pool', f); fall, fax, fay = R('mountain_fall', f)
-        cv.alpha_composite(fall, (px + 35, py - 45)); cv.alpha_composite(pool, (px, py))
-        # (the fall is drawn behind the basin, registered as the art desk's EDIFICE-FALL-AND-INTAKE-1X.gif has it -- found by matching each cut sprite to the gif's pixels:
-        # the basin's cell at (20,89), the fall's at (55,44), so the fall's ground square (anchor 36,94) sits on the basin's impact point (72,49) to within a pixel; the
-        # fall's base contact (52,102) then lands 15 px right and 8 below the impact, half a square along x, the rim of the basin in front)
+        fall, fax, fay = R('mountain_fall', f); fc = rm['cells']['mountain_fall'].get('contact_px') or [52, 102]
+        cv.alpha_composite(R('intake_pool_back', f)[0], (px, py))
+        cv.alpha_composite(fall, (px + FALL_CONTACT[0] - fc[0], py + FALL_CONTACT[1] - fc[1]))
+        cv.alpha_composite(R('intake_pool_foam', f)[0], (px, py)); cv.alpha_composite(R('intake_pool_front', f)[0], (px, py))
+        # (12-03 drew the fall behind the whole basin, as the art desk's EDIFICE-FALL-AND-INTAKE-1X.gif has it: the basin's far coping and water covered the fall's
+        # foot and it read as landing behind the lip. 12-08: the basin's back, the fall with its base contact on the splash (FALL_CONTACT), the foam, the near coping)
         sx, sy = px + 190, py + 50
         for k in range(3):
             x, y = sx + k * 32, sy + k * 16

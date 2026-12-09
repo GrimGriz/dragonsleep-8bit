@@ -9,6 +9,9 @@
  "anims": {},
  "fps": {
   "intake_pool": 6.25,
+  "intake_pool_back": 6.25,
+  "intake_pool_foam": 6.25,
+  "intake_pool_front": 6.25,
   "mountain_fall": 7.143,
   "front_lip_spill": 5.882
  },
@@ -22,7 +25,10 @@
   "merlon_stub_corner": "438,0,72,132,36,94",
   "intake_pool": "511,0,144,116,72,35 656,0,144,116,72,35 801,0,144,116,72,35 0,133,144,116,72,35",
   "mountain_fall": "145,133,72,132,36,94 218,133,72,132,36,94 291,133,72,132,36,94 364,133,72,132,36,94",
-  "front_lip_spill": "437,133,72,132,36,94 510,133,72,132,36,94 583,133,72,132,36,94 656,133,72,132,36,94"
+  "front_lip_spill": "437,133,72,132,36,94 510,133,72,132,36,94 583,133,72,132,36,94 656,133,72,132,36,94",
+  "intake_pool_back": "729,133,144,116,72,35 874,133,144,116,72,35 0,266,144,116,72,35 145,266,144,116,72,35",
+  "intake_pool_foam": "290,266,144,116,72,35 435,266,144,116,72,35 580,266,144,116,72,35 725,266,144,116,72,35",
+  "intake_pool_front": "870,266,144,116,72,35 0,383,144,116,72,35 145,383,144,116,72,35 290,383,144,116,72,35"
  },
  "cells": {
   "merlon_x": {
@@ -118,6 +124,78 @@
    "preview_impact_px": [
     72,
     49
+   ]
+  },
+  "intake_pool_back": {
+   "id": "INTAKE-POOL-BACK",
+   "frames": 4,
+   "playback_ms": 160,
+   "footprint_squares": [
+    2,
+    2
+   ],
+   "preview_impact_px": [
+    72,
+    49
+   ],
+   "role": "the basin behind the fall: the far coping, its inner walls and the water (draw first)",
+   "layer_order": [
+    "intake_pool_back",
+    "mountain_fall",
+    "intake_pool_foam",
+    "intake_pool_front"
+   ],
+   "fall_contact_px": [
+    70,
+    55
+   ]
+  },
+  "intake_pool_foam": {
+   "id": "INTAKE-POOL-FOAM",
+   "frames": 4,
+   "playback_ms": 160,
+   "footprint_squares": [
+    2,
+    2
+   ],
+   "preview_impact_px": [
+    72,
+    49
+   ],
+   "role": "the splash round the impact, drawn over the fall's foot (draw after the fall)",
+   "layer_order": [
+    "intake_pool_back",
+    "mountain_fall",
+    "intake_pool_foam",
+    "intake_pool_front"
+   ],
+   "fall_contact_px": [
+    70,
+    55
+   ]
+  },
+  "intake_pool_front": {
+   "id": "INTAKE-POOL-FRONT",
+   "frames": 4,
+   "playback_ms": 160,
+   "footprint_squares": [
+    2,
+    2
+   ],
+   "preview_impact_px": [
+    72,
+    49
+   ],
+   "role": "the near coping and its outer face (draw last, over the fall and anyone standing in the basin's back half)",
+   "layer_order": [
+    "intake_pool_back",
+    "mountain_fall",
+    "intake_pool_foam",
+    "intake_pool_front"
+   ],
+   "fall_contact_px": [
+    70,
+    55
    ]
   },
   "mountain_fall": {
