@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-09
 
+- 2026-12-09 · `ac5f7dcc` · the house · ruled · His six rulings of 12-08 landed in CLAUDE.md: a card's door on live, the card seat decides bench or card, his notes whole in PATCHLOG, Monster Party on hold, an art ask zipped, the bulette to the death; by the lanes desk · *"sure"*
 - 2026-12-09 · `687879f0` · shipped · main to live, 81 commits from `fbb480a2`: the day's fold and fixes, Soldiering un-held, Sólskaft's water and its drawn props, QUICKENED, the sleepers in their beds, the bulette, the card seat's 291 rows; the full gate GREEN (510 checks) on `687879f0`, the live files md5-equal; the cling rows, the spider and the swarm left unlanded for the next desk · *"try to get these to live"*, *"once it makes live, archive the seats and do the session close please"*
 
 ## 2026-12-08
