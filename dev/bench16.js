@@ -5146,10 +5146,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var kinds = {}; Z.groups.forEach(function (g) { g.e.forEach(function (e) { kinds[e[0]] = 1; }); });
       var B2 = floorHR('?roam=hw_mouth&at=12,30&face=0,-1'); B2.roam.flags.hwSquad = 1; B2.roam.encIn = 1;
       var g2 = RHR.arrive(B2), v2, st2, k2 = 0, ev2 = null; while (k2++ < 5000) { if (D.top() !== B2) break; st2 = g2.next(v2); v2 = undefined; if (st2.done) { ev2 = st2.value; break; } var y2 = st2.value; if (typeof y2 === 'number') { B2.t += y2; continue; } if (y2 && y2.prompt) { v2 = y2.prompt.opts[0].value; continue; } if (y2 && y2.turn) { B2.units.forEach(function (u) { if (u.side === 'foe') { u.hp = 0; u.dead = true; } }); v2 = { do: 'end' }; } }
-      // (fought as Web Gulch's table is: on a field cut from the floor round where they meet -- js/mines.js M.cut, M.fieldDef -- the floor's own squares there)
-      var L2 = B2.roam.last || {}, F2 = D.top(), md2 = F2 && F2 !== B2 && F2.map && F2.map.def, fs2 = F2 && F2 !== B2 ? F2.units.filter(function (u) { return u.side === 'foe'; }).map(function (u) { return u.kind; }).sort() : [];
-      okHR('a count run out on the road: ' + (L2.why || '-') + ', ' + (L2.kinds || []).join(',') + ' -- all from hw1 (' + (L2.kinds || []).every(function (k) { return kinds[k]; }) + '); fought on the field cut from the floor (' + (md2 && (md2.name || md2.key)) + ', its foes ' + fs2.join(',') + ')',
-        L2.why === 'steps' && (L2.kinds || []).length > 0 && L2.kinds.every(function (k) { return kinds[k]; }) && F2 !== B2 && fs2.join() === L2.kinds.slice().sort().join());
+      // (in place, as the Wet's, since 12-09 later -- his "The road is supposed to be like the wet": no field pushed; a group of hw1 seen and walking in on the floor itself)
+      var L2 = B2.roam.last || {}, grp2 = (B2.roam.groups || [])[0], onFloor2 = D.top() === B2 && !(B2.roam.last || {}).field;
+      okHR('a count run out on the road: ' + (L2.why || '-') + ', ' + (L2.kinds || []).join(',') + ' -- all from hw1 (' + (L2.kinds || []).every(function (k) { return kinds[k]; }) + '); on the floor itself, no field (' + onFloor2 + '), ' + (grp2 ? 'walking in (' + grp2.mode + ', ' + L2.distFt + ' ft)' : 'met at once') + ', the road\'s ends its only exits (' + (RHR.def.exitsOnly === true) + ')',
+        L2.why === 'steps' && (L2.kinds || []).length > 0 && L2.kinds.every(function (k) { return kinds[k]; }) && onFloor2 && RHR.def.exitsOnly === true);
       D.scenes.length = 0;
       var B3 = floorHR('?roam=hw_mouth&at=12,57&face=0,-1'); B3.roam.encIn = 1; var g3 = RHR.arrive(B3), st3, k3 = 0, ev3; while (k3++ < 2000) { st3 = g3.next(); if (st3.done) { ev3 = st3.value; break; } }
       okHR('on the gate\'s apron no count: ' + ev3 + ', the count still ' + B3.roam.encIn, ev3 == null && B3.roam.encIn === 1);

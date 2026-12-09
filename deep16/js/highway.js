@@ -185,6 +185,16 @@
   // sergeant, bugbears, an ogre with goblins, worgs, the bugbear chief), counted by the steps as Web Gulch's and the Wet's are (js/roam.js R.arrive, its rate [14, 26] x
   // R.RATE) and fought where they meet. Not on the gate's apron (y 54 on, in sight of Sólskaft's gate and its watch). The marches spend hours, not steps: no roll there
   HW.ZONE = { hw_mouth: 'hw1', hw_breach: 'hw1', hw_grickden: 'hw1', hw_cavern: 'hw1' };
+  // IN PLACE, AS THE WET'S (12-09, Griz in this seat's window: "the guano mine is still using a 2D map not a roam, The road is supposed to be like the wet", "The gulch randoms are
+  // wet-like now as far as I remember..."): the road's floors are mine floors, and a mine floor's random fight went onto a field cut from the floor (js/mines.js M.fieldFight,
+  // the guano mine's way). As the gulch has done since 11-20 (js/gulch.js THE GULLY'S RANDOM FIGHTS IN PLACE), the road's own are the Wet's -- js/roam.js R.encounter through
+  // M.inPlace: a group seen at the edge of sight, walking in, the fight where they meet, on the floor's own squares, leaving by the road's ends (HW.endRows). Set fights as before
+  var encHW0 = D.roam.encounter;
+  D.roam.encounter = function* (B, why, set) {
+    var def = D.roam.def;
+    if (!set && def && HW.isFloor(def.key)) { yield* M.inPlace(B, why, set); return; }
+    yield* encHW0.apply(this, arguments);
+  };
   HW.zones = function (key, w, h) { var z = HW.ZONE[key]; return z ? [{ zone: z, rect: key === HW.MOUTH ? [0, 0, w, 54] : [0, 0, w, h] }] : []; };
 
   // ---------------------------------------------------------------- THE BREACH: the cut seal, the goblins' camp, the back cave and its rug (the story build lane's B)
