@@ -650,7 +650,7 @@
   SK.SOON = 'COMING SOON: the road to Deepholm.';
   SK.CLINES.gateUp = 'The highway gate stands open, its bar up.';
   SK.CLINES.road = 'The road goes on into the dark past the gate, cut and dressed, the way the lamps go.';
-  SK.cdoorSay = function (d) { return d.id === 'cGate' ? ['{y}' + d.title + '{/}', SK.GATEOPEN ? SK.CLINES.road : SK.CLINES.gate, '{g}Where it goes: ' + d.to + '{/}'].concat(SK.GATEOPEN ? ['{y}' + SK.SOON + '{/}'] : []) : d.id === 'cTrade' ? ['{y}' + d.title + '{/}', SK.CS8.trade, '{g}Where it goes: ' + d.to + '{/}'] : null; };
+  SK.cdoorSay = function (d) { return d.id === 'cGate' ? ['{y}' + d.title + '{/}', SK.GATEOPEN ? SK.CLINES.road : SK.CLINES.gate, '{g}Where it goes: ' + d.to + '{/}'].concat(SK.GATEOPEN && !(SK.roadGo && SK.roadGo()) ? ['{y}' + SK.SOON + '{/}'] : []) : d.id === 'cTrade' ? ['{y}' + d.title + '{/}', SK.CS8.trade, '{g}Where it goes: ' + d.to + '{/}'] : null; };
   SK.DRUM = function () { var out = []; SK.CROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === 'Q') out.push([x, y]); }); return out; };
   SK.clights = function () {
     var out = [], Y = SK.Y, lamp = function (id, x, r, b, d, c) { out.push({ id: id, kind: 'map', x: x, y: Y(r), bright: b == null ? 10 : b, dim: d || 10, color: c || 'fire', flame: true, seep: true }); };
@@ -1363,6 +1363,11 @@
     up: 'Bar\'s up, on the king\'s word. First Lamp\'s a long day down. Ulf keeps it.'
   };
   SK.flagsOf = function (B) { var b = B && B.roam ? B : D.battle; return (b && b.roam && b.roam.flags) || {}; };
+  // THE GATE'S GO -- THE ONE CONSTANT: the road's first floor and the square the open gate's far end sets the party on ([floor key, x, y, face, 'raw']: raw grid squares).
+  // The road seat road-1209 named it (its plan in the tandem's notes, 12-09: "Place one's floor key is `hw_mouth`; its entry square is x 12, y 58, facing north"). Until that
+  // floor is on the page (M.FLOORS has it: deep16/js/highway.js, the road seat's) the far end says COMING SOON as since 12-03; change this line if the road moves its door
+  SK.ROAD_GO = ['hw_mouth', 12, 58, [0, -1], 'raw'];
+  SK.roadGo = function () { var g = SK.ROAD_GO; return g && M.FLOORS[g[0]] ? g : null; };
   // THE TWO HARD GATES THAT CLOSE SÓLSKAFT (the story review lane §4, his notes of 10-14 on the plot explorer, laned as "4a" and built on his 12-03 "D - right, tuesday scripting"):
   // the sack -- "if we let them keep it, they can equip the weapons but Solskaft never opens to them"; Asmund's gear -- "fight with the dwarves, if they live solskaft closed".
   // Built the smaller reading (the Sólskaft seat's 12-03 reading of both: "a hard branch ... the front door never opens"; "taking the dead's gear is a fight with the dwarves, not a
@@ -1462,6 +1467,7 @@
     var f = B.roam.flags, s = trig.script;
     if (s === 'sk:lane') { if (SK.laneDue(f)) yield* D.counter.talk(B, 'gatewatch'); return; }
     if (s === 'sk:door' && trig.door === 'cGate' && !SK.GATEOPEN && SK.laneDue(f)) { yield* D.counter.talk(B, 'gatewatch'); return; }
+    if (s === 'sk:door' && trig.door === 'cGate' && SK.GATEOPEN && SK.roadGo()) { var g = SK.roadGo(); SK.lastSaid = 'THE HIGHWAY'; yield* M.go(B, g[0], [g[1], g[2]], g[3] || null); return; } // (the open gate's far end: down the road, SK.ROAD_GO)
     if (s === 'sk:niche' && SK.isAsmund(SK.NICHE[trig.niche])) { yield* SK.takeAsmund(B, trig); return; }
     yield* trigEnd0.apply(this, arguments);
   };

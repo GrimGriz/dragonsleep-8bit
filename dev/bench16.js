@@ -9987,6 +9987,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         + '; taken, the cart level with the king\'s word: ' + g5 + ' of 4 open, the lane laid ' + lane5 + ', the watch "' + gw5 + '", the king "' + p5.slice(0, 80) + '"; the vault doors from the plaza -- the sack kept: ' + v5s.key + ' "' + v5s.s.slice(0, 120) + '"; the hammer taken: ' + v5g.key + '; neither: ' + v5o.key,
         !n5l.f.asmundTaken && !n5l.ham && /PROMPT ASMUND, of the Silversands\. Season 3\. Fell at the Second Lamp\./.test(n5t.s) && n5t.s.indexOf(tx('deep.asmundGear').slice(0, 30)) >= 0 && /> TAKE IT/.test(n5t.s) && n5t.f.asmundTaken === 1 && n5t.ham && n5t.kinds === 'drillsergeant,trooper,trooper,trooper,trooper'
           && g5 === 0 && !lane5 && gw5 === E.shutWatch && p5.indexOf(E.shutPyro) >= 0 && v5s.key === 'silverton' && /doesn't open to you/.test(v5s.s) && /Geirmund/.test(v5s.s) && v5g.key === 'silverton' && /Asmund/.test(v5g.s) && v5o.key === 'solskaft');
+      // 6. THE GATE'S GO (SK.ROAD_GO, the one constant): the road seat's first floor named (hw_mouth, x 12, y 58, north); with that floor not on the page, the far end says COMING SOON
+      // (check 3); with a floor there -- a stand-in, Ásdís's room on its raw square -- the open gate's far end goes down to it (RED: no constant, the far end a card always)
+      var go0 = SKe9.ROAD_GO, have0 = !!(SKe9.roadGo && SKe9.roadGo()), to6 = null;
+      try { SKe9.ROAD_GO = ['solskaft_asdis', 2, 3, [1, 0], 'raw']; var B6 = floorE9('?roam=solskaft_cart&hour=10&lvl=3&flags=pyroSends1,gateBarUp'), c6 = stepE9(B6, [32, Y(29)], [32, Y(30)]), B6b = topE9(); to6 = { key: RE9.def.key, at: B6b && B6b.roam ? [B6b.roam.token.x, B6b.roam.token.y].join() : '-', soon: /COMING SOON/.test(c6) }; } finally { SKe9.ROAD_GO = go0; }
+      okE9('the gate\'s go: SK.ROAD_GO ' + JSON.stringify(go0) + ', its floor on the page ' + have0 + '; with a floor there (a stand-in): the far end to ' + (to6 && to6.key) + ' at ' + (to6 && to6.at) + ', COMING SOON said ' + (to6 && to6.soon),
+        !!go0 && go0[0] === 'hw_mouth' && go0[1] === 12 && go0[2] === 58 && (go0[3] || []).join() === '0,-1' && !!to6 && to6.key === 'solskaft_asdis' && to6.at === '2,3' && !to6.soon);
     } catch (eE9) { repE9.errors.push(String(eE9 && eE9.stack || eE9).slice(0, 900)); }
     D.store.get = stGE9; D.store.set = stSE9; D.music = muE9;
     var preE9 = document.createElement('pre'); preE9.id = 'out'; preE9.textContent = 'BENCH16 ' + JSON.stringify(repE9);
