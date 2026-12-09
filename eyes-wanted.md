@@ -45,6 +45,13 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-09 -- the road seat (road-1209) -- the highway's third and fourth floors: the Grick Den, the great cavern
+- built: `deep16/js/highway.js` `hw_grickden` (36 x 40: a cleft off the road into a broken cave of standing stone, five gricks hidden in it, HARD at 6, optional) and `hw_cavern` (44 x 36: the road on a shelf 20 ft above a cavern too wide to seal, a ramp down, a forest of stone; the road's table its fights). Two hours' march between each. Bench `hwgrick1209`; class bench `fight=hwgricks`.
+- see it: steps `['hw_grickden', 18, 20, 'the cleft into the den']`, `['hw_grickden', 8, 20, 'the den\'s stone: the gricks\' hide']`, `['hw_cavern', 10, 16, 'the lip and the drop']`, `['hw_cavern', 11, 17, 'the ramp down']`, `['hw_cavern', 25, 18, 'the cavern floor']`. The den's fight watched: `deep16/?fight=hwgricks&watch&seed=1&lvl=6` (level 6, the road's pace).
+- judge: does the den read as a place things hide in the stone; does the shelf read as 20 ft above the cavern (the seat moved the shelf west after its first cut hid the drop's face); the made road on the raised shelf draws darker than on the flat floors -- right or wrong.
+- his words: *"'Fights happen on the floor's own squares,' - and that should be in mind when we design the road and caves and caverns it cuts near and through"*.
+- commits: branch `claude/road-1209-a84621` (the desk lands)
+
 ### 2026-12-09 -- the tandem seat (solskaft-end-1209) -- the two hard gates that close Sólskaft
 - built: `deep16/js/solskaft.js` SK.shutBy, SK.takeAsmund: E on Asmund's niche in the funerary asks LEAVE IT / TAKE IT; taken, the hammer goes in the pack and the garrison (the drill-sergeant and his four) comes down Rekknar's stair -- a fight on the floor. From then Sólskaft is shut: the highway's bar stays down, the gate watch and Pyro say why, the vault doors stay shut from the plaza (Ketil's word behind them). The sack's gate reads `sackKept`, which nothing on the grid sets yet (the night crew is not built here). Bench `solskaftend1209` check 5.
 - see it: the take and the fight, the show `deep16/?solskaft&beat=asmund&lvl=3` -- E on the niche west of you (funerary 14,29), TAKE IT. The shut words, `deep16/scenes.html#r-shut-1209`.

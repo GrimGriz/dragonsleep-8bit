@@ -66,6 +66,47 @@
     '##########################..====...#####', '#########################.P.====...#####', '#########################...====..######', '########################....====...#####',
     '#########################...====....####', '##########################r.====...#####', '#########################...====...#####', '#########################...====..######',
     '########################....====...#####', '##########################..====..######', '##########################..====..######', '##########################..====..######'
+    ],
+    // THE GRICK DEN (36 x 40): the made road x 24-27 north; a cleft in its west wall (x 15-21, y 20-21) to a broken cavern (x 1-16, y 4-34) thick with
+    // stalagmites and rubble -- the grick's hide is the stone round it (js/sprites.js S.STONE)
+    hw_grickden: [
+    '######################..====..######', '######################..====..######', '#####################...====..######', '#####################...====...#####',
+    '####################....====....####', '#######....##########...====...#####', '######......#########...====...#####', '#####..P.....#########..====..######',
+    '####..........#######.P.====...#####', '####P.........#######...====....####', '###........P...#####....====...#####', '###............######...====...#####',
+    '##....rr........######..====..######', '##............P.#####...====...#####', '##.P............#####...====r...####', '##.......P......####....====...#####',
+    '##...........P..######..====...#####', '##..............######..====..######', '#................#####..====...#####', '#.P..P....P......#####..====....####',
+    '#............r..........====...#####', '#.............r.........====...#####', '##..........P...######..====..######', '##.....P........######..====...#####',
+    '##.P............######..====....####', '##........rr....######..====...#####', '##......P.......####....====...#####', '##..............#####...====..######',
+    '###.r..........######...====...#####', '###........P...#######..====....####', '####..........#######...====.P.#####', '####..P.......#######...====...#####',
+    '#####....r...#######....====..######', '######......#########...====...#####', '#######....###########..====....####', '#####################...====...#####',
+    '#####################...====...#####', '######################..====..######', '######################..====..######', '######################..====..######'
+    ],
+    // THE GREAT CAVERN (44 x 36): the made road x 6-9 on a shelf 20 ft up along its west side (HW.HEIGHTS: 2); east of it, down a lip, the cavern too wide
+    // to seal (x 12-42, y 2-33, height 0), its floor a forest of stone; the one way down off the shelf a ramp at y 17-18 (x 11, 1). The shelf to the west so its face is
+    // toward the eye (a raised square shows its east and south faces on the diamonds) -- the seat's first cut had it east and the drop did not read
+    hw_cavern: [
+    '###...====.#################################', '###...====.#################################', '####..====..###########.........############', '###...====..#########.............##########',
+    '##....====..#######.................########', '###...====..######...................#######', '###...====..#####................P....######', '####..====..####.......P...............#####',
+    '###...====..###......................P..####', '##..r.====..##..............P............###', '###...====..##....................rr.....###', '###...====..#.....P.......................##',
+    '####..====..#.............r...............##', '###...====..#.....................P.......##', '##....====..............P..................#', '###...====.........rr..................P...#',
+    '###...====...................P.............#', '####..====......P..........................#', '###...====......................r..........#', '##....====............P.......P............#',
+    '###...====.................................#', '###...====....P.....................P......#', '####..====..#............P................##', '###...====..#......P......................##',
+    '##....====..#..................P.....r....##', '###...====..##.r.........................###', '###...====..##........rr.................###', '####..====r.###..P....................P.####',
+    '###...====..####...........P...........#####', '##....====..#####................P....######', '###...====..######...P...............#######', '###...====..#######..........r......########',
+    '####..====..#########.............##########', '###...====..###########.........############', '###...====.#################################', '###...====.#################################'
+    ]
+  };
+  HW.HEIGHTS = {
+    hw_cavern: [ // (a digit a square, in the floor's 10 ft steps: js/iso.js `heights`)
+    '22222222222222222222222222222222222222222222', '22222222222222222222222222222222222222222222', '22222222222222222222222000000000222222222222', '22222222222222222222200000000000002222222222',
+    '22222222222222222220000000000000000022222222', '22222222222222222200000000000000000002222222', '22222222222222222000000000000000000000222222', '22222222222222220000000000000000000000022222',
+    '22222222222222200000000000000000000000002222', '22222222222222000000000000000000000000000222', '22222222222222000000000000000000000000000222', '22222222222220000000000000000000000000000022',
+    '22222222222220000000000000000000000000000022', '22222222222220000000000000000000000000000022', '22222222222200000000000000000000000000000002', '22222222222200000000000000000000000000000002',
+    '22222222222200000000000000000000000000000002', '22222222222100000000000000000000000000000002', '22222222222100000000000000000000000000000002', '22222222222200000000000000000000000000000002',
+    '22222222222200000000000000000000000000000002', '22222222222200000000000000000000000000000002', '22222222222220000000000000000000000000000022', '22222222222220000000000000000000000000000022',
+    '22222222222220000000000000000000000000000022', '22222222222222000000000000000000000000000222', '22222222222222000000000000000000000000000222', '22222222222222200000000000000000000000002222',
+    '22222222222222220000000000000000000000022222', '22222222222222222000000000000000000000222222', '22222222222222222200000000000000000002222222', '22222222222222222220000000000000000022222222',
+    '22222222222222222222200000000000002222222222', '22222222222222222222222000000000222222222222', '22222222222222222222222222222222222222222222', '22222222222222222222222222222222222222222222'
     ]
   };
   HW.DEAD = { hw_breach: { flag: 'lairBackFound', sq: (function () { var o = []; for (var y = 3; y <= 8; y++) for (var x = 1; x <= 6; x++) o.push([x, y]); return o.concat([[7, 6], [8, 6]]); })() } };
@@ -79,7 +120,8 @@
   // (the breach's: the cut seal's two halves stained red either side of the neck its cutters made, the truesilver seam they drove it through beside them -- the first
   // game's "they drove the seal right through the seam" -- and two whole down the road. Leg one's ten: four at the mouth, three here, three past)
   HW.SEALS = { hw_mouth: [[7, 49, 'whole'], [7, 41, 'whole'], [2, 24, 'whole'], [7, 8, 'whole']],
-    hw_breach: [[25, 18, 'cut'], [25, 21, 'cut'], [25, 17, 'seam'], [25, 22, 'seam'], [25, 33, 'whole'], [25, 38, 'whole']] };
+    hw_breach: [[25, 18, 'cut'], [25, 21, 'cut'], [25, 17, 'seam'], [25, 22, 'seam'], [25, 33, 'whole'], [25, 38, 'whole']],
+    hw_grickden: [[21, 6, 'whole'], [21, 30, 'whole']], hw_cavern: [[3, 25, 'whole']] }; // (the last three of leg one's ten; the great cavern itself "too wide to seal")
   HW.isFloor = function (key) { return !!HW.ROWS[key]; };
 
   // ---------------------------------------------------------------- THE SQUAD ON THE ROAD: the mouth's set fight
@@ -114,7 +156,7 @@
   // roam and should random like gulch and the wet"): each floor's squares are a zone of the road's table, content/encounters.json `hw1` (leg one: hobgoblin squads with a
   // sergeant, bugbears, an ogre with goblins, worgs, the bugbear chief), counted by the steps as Web Gulch's and the Wet's are (js/roam.js R.arrive, its rate [14, 26] x
   // R.RATE) and fought where they meet. Not on the gate's apron (y 54 on, in sight of Sólskaft's gate and its watch). The marches spend hours, not steps: no roll there
-  HW.ZONE = { hw_mouth: 'hw1', hw_breach: 'hw1' };
+  HW.ZONE = { hw_mouth: 'hw1', hw_breach: 'hw1', hw_grickden: 'hw1', hw_cavern: 'hw1' };
   HW.zones = function (key, w, h) { var z = HW.ZONE[key]; return z ? [{ zone: z, rect: key === HW.MOUTH ? [0, 0, w, 54] : [0, 0, w, h] }] : []; };
 
   // ---------------------------------------------------------------- THE BREACH: the cut seal, the goblins' camp, the back cave and its rug (the story build lane's B)
@@ -176,6 +218,35 @@
     var t = R0.token; yield* M.go(B, HW.BREACH, [t.x, t.y], R0.fw ? [R0.fw[0], R0.fw[1]] : [-1, 0], [], null, { quiet: true }); // (the floor laid again with the crawl open, where they stand)
   };
 
+  // ---------------------------------------------------------------- THE GRICK DEN: a broken side cave off the road, its stone the gricks' hide (the first game's S.grickDen)
+  // The first game's three gricks ("five with the king"), sized for four at 6 (his 12-02): five gricks, 2,250 XP x 2 = 4,500 adjusted, HARD (bench hwgrick1209). They lie
+  // hidden in the stone (js/roam.js R.LURK, the grick's own camouflage) and come out of it as the party is in among them. Optional: the road goes by the cleft; the story
+  // build lane's C puts it "on the way back if not done" with Ingrith. Won, the first game's flag grickDone and its words (data/fights.js gricks's won)
+  HW.DEN = 'hw_grickden';
+  HW.GRICKS = {
+    rect: [13, 19, 2, 4],    // (a step out of the cleft into the cavern)
+    flag: 'grickDone',
+    foes: [['grick', 8, 9], ['grick', 6, 15], ['grick', 4, 21], ['grick', 10, 23], ['grick', 7, 28]],
+    minGap: 4
+  };
+  HW.LINES.gricks = 'Something moves in the stone of the cave, low and fast, and then there are more of them than there were rocks. (Plain steel does half; magic does not care.)';
+  HW.LINES.gricksWon = 'The dark is only dark again.';
+  HW.LINES.cleft = 'A cleft in the road\'s west wall, unsealed and too broad to have been missed: past it, a broken cave of standing stone. Nothing in it moves. Yet.';
+  HW.gricks = function* (B) {
+    var R0 = B.roam, Gu = D.gulch; if (R0.flags[HW.GRICKS.flag]) return;
+    var set = { list: HW.GRICKS.foes.map(function (f) { return f[0]; }), at: [7, 20], how: 'out of the stone', flag: HW.GRICKS.flag, trig: ['hwGricks'], music: 'boss', line: HW.LINES.gricks,
+      place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, HW.GRICKS.foes, HW.GRICKS.minGap); placed.forEach(function (u) { u.conds = u.conds || {}; u.conds.hidden = true; u.hidden0 = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
+      onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, HW.GRICKS.foes, HW.GRICKS.minGap); } };
+    HW.grickLast = set;
+    yield* M.inPlace(B, 'hwgricks', set);
+    if (R0.flags[HW.GRICKS.flag]) { B.card(D.roam.wrap([HW.LINES.gricksWon]), 300); yield 30; }
+  };
+  // THE GREAT CAVERN (the realm's leg one: "a big open cavern to the south, too wide to seal"; the road's page: "open caverns off the road where it was not -- the dark in
+  // them is where things come from"): no set fight -- the road's table on its squares, as on every road floor (his "2 the road is a roam and should random like gulch and
+  // the wet"); the floor built for those fights: the shelf the road runs on, the lip and the one ramp down, the stone forest below
+  HW.CAVERN = 'hw_cavern';
+  HW.LINES.lip = 'East of the made road the floor drops away twenty feet into a cavern your light does not cross: no wall to seal it, no seal to set. Stone stands up out of it in a forest.';
+
   // ---------------------------------------------------------------- the floor's own map (js/mines.js M.FLOORS `own`)
   HW.map = function (key) {
     return function (hour, flags) {
@@ -198,6 +269,11 @@
         trig.push({ id: 'hwBackCave', rect: [13, 11, 2, 1], on: 'step', script: 'hw:sign', text: HW.LINES.backCave, once: true });
         if (!(flags && flags[HW.CUT.flag])) lights.push({ id: 'goblinfire', kind: 'map', x: HW.CUT.fire[0], y: HW.CUT.fire[1], bright: 20, dim: 20, color: 'fire', flame: true }); // (the goblins' fire, its light while it burns)
       }
+      if (key === HW.DEN) {
+        trig.push({ id: 'hwGricks', rect: HW.GRICKS.rect.slice(), on: 'step', script: 'hw:gricks', cond: '!flag:' + HW.GRICKS.flag });
+        trig.push({ id: 'hwCleft', rect: [20, 20, 1, 2], on: 'step', script: 'hw:sign', text: HW.LINES.cleft, once: true });
+      }
+      if (key === HW.CAVERN) trig.push({ id: 'hwLip', rect: [10, 14, 1, 8], on: 'step', script: 'hw:sign', text: HW.LINES.lip, once: true });
       var UN = D.roam && D.roam.USE_NAME; // (the foot line's "E: <what>", as Sólskaft names its squares -- not the trigger's id)
       if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : UN[t.id]; });
       return { id: key, name: 'The Highway', rows: rows, legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: [], triggers: trig, chests: [], zones: HW.zones(key, w, h) };
@@ -209,6 +285,12 @@
   M.FLOORS[HW.BREACH] = { src: HW.BREACH, own: true, map: HW.map(HW.BREACH), door: HW.BREACH, place: 'The Highway', sub: 'the breach\'s mile', save: false, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [29, 42, [0, -1]], north: [29, 1, [0, 1]] } };
+  M.FLOORS[HW.DEN] = { src: HW.DEN, own: true, map: HW.map(HW.DEN), door: HW.DEN, place: 'The Highway', sub: 'the turn-off to the Grick Den', save: false, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
+    gates: { south: [25, 38, [0, -1]], north: [25, 1, [0, 1]] } };
+  M.FLOORS[HW.CAVERN] = { src: HW.CAVERN, own: true, map: HW.map(HW.CAVERN), door: HW.CAVERN, place: 'The Highway', sub: 'the lip of the great cavern', save: false, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
+    gates: { south: [7, 34, [0, -1]], north: [7, 1, [0, 1]] } };
 
   // the floor laid: the grid's own letters back over the first game's names (stalagmites 'P', rubble 'r'), the cave's art and the made road's (js/caveart.js), the words
   var floor0 = M.floor;
@@ -216,6 +298,7 @@
     var def = floor0.apply(this, arguments); if (!HW.isFloor(key)) return def;
     flags = flags || {};
     def.rows = HW.rowsOf(key, flags);
+    if (HW.HEIGHTS[key]) def.heights = HW.HEIGHTS[key].slice(); // (the great cavern's shelf and lip: js/iso.js `heights`)
     if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
     def.hwSeals = (HW.SEALS[key] || []).slice();
@@ -228,6 +311,8 @@
   HW.where = function (key) {
     var t = D.roam && D.battle && D.battle.roam && D.battle.roam.token; if (!t) return M.FLOORS[key].sub;
     if (key === HW.MOUTH) return t.y >= 54 ? 'the gate\'s apron' : t.y >= 18 && t.y <= 35 ? 'the pull-off' : 'the sealed stretch';
+    if (key === HW.DEN) return t.x <= 16 ? 'the Grick Den' : t.x <= 21 ? 'the cleft' : 'the made road by the cleft';
+    if (key === HW.CAVERN) return t.x >= 12 ? 'the great cavern' : 'the lip of the great cavern';
     if (key === HW.BREACH) return t.x <= 6 ? 'the dead end' : t.y <= 11 && t.x <= 21 ? 'the back cave' : t.y <= 15 && t.x <= 21 ? 'the passage behind the camp' : t.x <= 21 ? 'the goblins\' camp' : t.x <= 24 ? 'the cut seal' : 'the breach\'s mile';
     return M.FLOORS[key].sub;
   };
@@ -277,6 +362,7 @@
     if (s === 'hw:cut') { yield* HW.cutSeal(B, true); return; }
     if (s === 'hw:vein') { yield* HW.vein(B); return; }
     if (s === 'hw:rug') { yield* HW.rug(B); return; }
+    if (s === 'hw:gricks') { yield* HW.gricks(B); return; }
     if (s === 'hw:back') {
       var SK = D.solskaft, key = D.roam.def.key;
       if (key !== HW.MOUTH) { yield* HW.march(B, key, 'south'); return; } // (back down the road: the march the other way)
@@ -289,11 +375,16 @@
   // (the desk's 12-02 estimate, standing as a lean: about two hours a march; the walk on a floor spends nothing, its fights fifteen minutes each)
   HW.LINES.marchN = 'Two hours on the made road, north: the seals go by in the wall one after another, pale, and nothing comes out of the dark either side.';
   HW.LINES.marchS = 'Two hours back down the made road, south, toward the gate.';
-  HW.NORTH = { hw_breach: 'The made road runs on north into the dark, past the turn-off to the caves south of it, toward First Lamp.' };
-  HW.ARRIVE = { hw_breach: 'Here the west wall is broken: a seal cut out of it, and firelight beyond the hole where it stood.' };
+  HW.NORTH = { hw_breach: 'The made road runs on north into the dark, past the turn-off to the caves south of it, toward First Lamp.',
+    hw_cavern: 'The made road runs on north off the cavern\'s lip, and somewhere ahead of it a light: First Lamp.' };
+  HW.ARRIVE = { hw_breach: 'Here the west wall is broken: a seal cut out of it, and firelight beyond the hole where it stood.',
+    hw_grickden: 'A cleft opens in the west wall, broad and unsealed. Past it the stone stands in teeth.',
+    hw_cavern: 'The east wall falls away. The made road runs on along the lip of a cavern too wide to seal.' };
   HW.NEXT = {
     hw_mouth: { north: { key: 'hw_breach', at: [29, 42, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
-    hw_breach: { south: { key: 'hw_mouth', at: [12, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: null } // (the Grick Den's turn-off next)
+    hw_breach: { south: { key: 'hw_mouth', at: [12, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: { key: 'hw_grickden', at: [25, 38, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
+    hw_grickden: { south: { key: 'hw_breach', at: [29, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: { key: 'hw_cavern', at: [7, 34, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
+    hw_cavern: { south: { key: 'hw_grickden', at: [25, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: null } // (First Lamp's bay next)
   };
   HW.march = function* (B, key, side) {
     var nx = (HW.NEXT[key] || {})[side];
@@ -304,7 +395,7 @@
 
   // ---------------------------------------------------------------- the same squares as a grid map (the benches play the set fight on them: data/fights.js's shape)
   // The pull-off and the stretch either side of it, y 12-41 of the floor (HW.CROP), the party where the squad's trigger finds them and the squad where it comes from
-  HW.CROP = { hw_mouth: 12, hw_breach: 12 };
+  HW.CROP = { hw_mouth: 12, hw_breach: 12, hw_grickden: 3 };
   HW.fightMap = function (key, y0, y1, entry) {
     var rows = HW.ROWS[key].slice(y0, y1 + 1);
     // (storyOnly: the Pocket DM's table does not deal it -- js/pocket.js mapIds; the road's places are the story's)
@@ -321,4 +412,9 @@
     intro: 'A warranted wall, breached from the far side. Beyond it, a camp: hide tents, bones, a fire, and the smell of goblins. The camp comes up off its blankets, blades first.',
     from: 'the story build lane\'s B: "6-8 goblins and a bugbear chief as their pecking-order top, the hobgoblins OUT of the first clear", sized for four at 6 (his 12-02) with two bugbears under the chief',
     won: 'THE CAMP IS BROKEN.', foes: HW.CUT.foes.map(function (f, i) { return { id: 'cs' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_breach] }; }), wave: null });
+  // the Grick Den, y 3-36: the cave whole, the party out of the cleft, the gricks hidden in the stone as the floor's are
+  if (D.MAPS) D.MAPS.hw_grickden_fight = HW.fightMap(HW.DEN, HW.CROP.hw_grickden, 36, [[15, 20], [16, 20], [15, 21], [16, 21], [17, 20], [17, 21]]);
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwgricks', story: true, level: 6, map: 'hw_grickden_fight', name: 'The Grick Den', sub: 'the highway, leg one: off the road', music: 'boss',
+    intro: HW.LINES.gricks, from: 'the first game\'s S.grickDen (three gricks; five with the king), sized for four at 6 (his 12-02): five', won: 'THE DARK IS ONLY DARK AGAIN.',
+    foes: HW.GRICKS.foes.map(function (f, i) { return { id: 'gr' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_grickden], hidden: true }; }), wave: null });
 })();

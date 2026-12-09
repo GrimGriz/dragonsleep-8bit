@@ -4852,6 +4852,70 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preHB);
     return;
   }
+  // THE GRICK DEN AND THE GREAT CAVERN (mode=hwgrick1209; js/highway.js, places three and four): the marches on from the breach and back; the den's floor, its cleft and
+  // seals; the gricks hidden in its stone, fought in place, grickDone; sized HARD at 6 on the floor's own squares; the great cavern's shelf, lip and ramp by its heights,
+  // its seal, its zone, and its north end saying the road goes on (First Lamp's floor next)
+  if (get('mode', '') === 'hwgrick1209') {
+    var repHG = { checks: [], errors: [], notes: [] }, memHG = {}, stGHG = D.store.get, stSHG = D.store.set, muHG = D.music, apHG = window.DS.autoPicks, HWG = D.highway, RHG = D.roam, MHG = D.mines;
+    function okHG(what, v) { repHG.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHG[k] ? JSON.parse(memHG[k]) : null; }; D.store.set = function (k, v) { memHG[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHG(q) { var B = RHG.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    function runHG(B, g) {
+      var v, out = { fight: null, cards: [] }, k = 0, card0 = B.card; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return card0.apply(this, arguments); };
+      try {
+        while (k++ < 200000) {
+          if (D.top() !== B) break;
+          var st = g.next(v); v = undefined; if (st.done) break; var y = st.value;
+          if (typeof y === 'number') { B.t += Math.max(1, y); continue; }
+          if (!y) continue;
+          if (y.prompt) { v = y.prompt.opts[0].value; continue; }
+          if (y.turn) {
+            if (!out.fight) { var fs = B.units.filter(function (u) { return u.side === 'foe' && !u.dead && u.hp > 0 && !u.roamAside; }); out.fight = { kinds: fs.map(function (u) { return u.kind; }).sort(), onFloor: D.battle === B && D.grid.map === B.map }; }
+            B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v = { do: 'end' }; continue;
+          }
+        }
+      } finally { B.card = card0; }
+      return out;
+    }
+    var trigOfG = function (id) { return ((RHG.def.src8 && RHG.def.src8.triggers) || []).filter(function (t) { return t.id === id; })[0]; };
+    var walkG = function (q, id, sq) { var B = floorHG(q); runHG(B, MHG.trigger(B, trigOfG(id), sq)); var T = D.top(); return { B: T, key: RHG.def.key, at: T.roam.token.x + ',' + T.roam.token.y, hour: RHG.def.hour }; };
+    try {
+      // 1. THE MARCHES
+      var a1 = walkG('?roam=hw_breach&at=29,0&face=0,-1&hour=11', 'hwnorth29', [29, 0]), a2 = walkG('?roam=hw_grickden&at=25,0&face=0,-1&hour=13', 'hwnorth25', [25, 0]);
+      var a3 = walkG('?roam=hw_cavern&at=7,35&face=0,1&hour=15', 'hwback7', [7, 35]), a4 = walkG('?roam=hw_grickden&at=25,39&face=0,1&hour=17', 'hwback25', [25, 39]);
+      okHG('the marches: breach north -> ' + a1.key + ' ' + a1.at + ' ' + a1.hour + ':00; den north -> ' + a2.key + ' ' + a2.at + ' ' + a2.hour + ':00; cavern south -> ' + a3.key + ' ' + a3.at + ' ' + a3.hour + ':00; den south -> ' + a4.key + ' ' + a4.at + ' ' + a4.hour + ':00',
+        a1.key === 'hw_grickden' && a1.at === '25,38' && a1.hour === 13 && a2.key === 'hw_cavern' && a2.at === '7,34' && a2.hour === 15 && a3.key === 'hw_grickden' && a3.at === '25,1' && a3.hour === 17 && a4.key === 'hw_breach' && a4.at === '29,1' && a4.hour === 19);
+      // 2. THE DEN'S FLOOR
+      var B2 = floorHG('?roam=hw_grickden&at=18,20&face=-1,0'), d2 = RHG.def, m2 = B2.map, sl2 = d2.hwSeals || [];
+      okHG('the den: ' + d2.w + ' x ' + d2.h + ', the cave\'s art ' + d2.caveArt + ', zone ' + d2.zone8 + ', the cleft open x 15-21 at y 20-21 (' + [15, 18, 21].every(function (x) { return m2.at(x, 20).open && m2.at(x, 21).open; }) + '), seals ' + sl2.map(function (s) { return s.join(','); }).join('; '),
+        d2.w === 36 && d2.h === 40 && d2.caveArt === true && d2.zone8 === 'hw1' && [15, 18, 21].every(function (x) { return m2.at(x, 20).open && m2.at(x, 21).open; }) && sl2.length === 2 && sl2.every(function (s) { var a = m2.at(s[0], s[1]), w = m2.at(s[0] - 1, s[1]); return a.open && !(w && w.open); }));
+      // 3. THE GRICKS
+      var B3 = floorHG('?roam=hw_grickden&at=14,20&face=-1,0'), r3 = runHG(B3, HWG.gricks(B3)), gl3 = HWG.grickLast || {};
+      okHG('the gricks in place (' + (r3.fight && r3.fight.onFloor) + '): ' + (r3.fight && r3.fight.kinds.join(',')) + ', seated ' + (gl3.placed || []).join(' '), r3.fight && r3.fight.onFloor === true && r3.fight.kinds.join() === 'grick,grick,grick,grick,grick' && (gl3.placed || []).slice().sort().join(' ') === HWG.GRICKS.foes.map(function (f) { return f[0] + '@' + f[1] + ',' + f[2]; }).sort().join(' '));
+      var hid3 = B3.units.filter(function (u) { return u.kind === 'grick'; }).every(function (u) { return u.hidden0 === true; });
+      okHG('they lay hidden in the stone (' + hid3 + '); won, grickDone ' + !!B3.roam.flags.grickDone + ', the square spent ' + !!(B3.roam.spent && B3.roam.spent.hwGricks) + ', "' + (r3.cards.filter(function (c) { return /only dark again/.test(c); })[0] || '') + '"',
+        hid3 && !!B3.roam.flags.grickDone && !!(B3.roam.spent && B3.roam.spent.hwGricks) && r3.cards.some(function (c) { return /only dark again/.test(c); }));
+      var F3 = D.fight('hwgricks'), df3 = D.pocket.diff([6, 6, 6, 6], F3.foes.map(function (f) { return f.kind; })), M3 = D.MAPS[F3.map], c3 = HWG.CROP.hw_grickden;
+      okHG('sized for four at 6: ' + df3.xp + ' x ' + df3.mult + ' = ' + df3.adj + ', ' + df3.label + '; the grid map the floor\'s own squares (' + M3.rows.every(function (r, i) { return r === HWG.ROWS.hw_grickden[i + c3]; }) + '), off the table (' + !!M3.storyOnly + ')',
+        F3.level === 6 && df3.label === 'HARD' && M3.rows.every(function (r, i) { return r === HWG.ROWS.hw_grickden[i + c3]; }) && M3.storyOnly === true && F3.foes.every(function (f) { return f.hidden && M3.rows[f.at[1]].charAt(f.at[0]) === '.'; }));
+      // 4. THE GREAT CAVERN
+      var B4 = floorHG('?roam=hw_cavern&at=8,20&face=0,-1'), m4 = B4.map, d4 = RHG.def, gz = function (x, y) { var s = m4.at(x, y); return s ? s.gz : null; };
+      okHG('the cavern: ' + d4.w + ' x ' + d4.h + ', the road on its shelf (' + gz(8, 20) + ' ft), the shoulder by the lip ' + gz(11, 15) + ', the ramp ' + gz(11, 17) + ', the floor below ' + gz(12, 17) + ' and ' + gz(27, 17) + ', zone ' + d4.zone8,
+        d4.w === 44 && d4.h === 36 && gz(8, 20) === 20 && gz(11, 15) === 20 && gz(11, 17) === 10 && gz(12, 17) === 0 && gz(27, 17) === 0 && d4.zone8 === 'hw1');
+      var lip4 = trigOfG('hwLip'), sl4 = d4.hwSeals || [];
+      okHG('the lip\'s word on the shoulder (' + (lip4 && lip4.rect.join(',')) + '), its seal ' + sl4.map(function (s) { return s.join(','); }).join('; '), !!lip4 && sl4.length === 1 && m4.at(sl4[0][0], sl4[0][1]).open && !m4.at(sl4[0][0] - 1, sl4[0][1]).open);
+      var B4n = floorHG('?roam=hw_cavern&at=7,0&face=0,-1'), r4n = runHG(B4n, MHG.trigger(B4n, trigOfG('hwnorth7'), [7, 0]));
+      okHG('its north end with First Lamp\'s floor not built: still here (' + (D.top() === B4n) + '), "' + (r4n.cards[0] || '').slice(0, 60) + '"', D.top() === B4n && /First Lamp/.test(r4n.cards[0] || ''));
+      var all10 = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern'].reduce(function (n, k) { return n + (HWG.SEALS[k] || []).filter(function (s) { return s[2] !== 'seam'; }).length; }, 0) - 1;
+      okHG('leg one\'s ten seals (the realm\'s "ten seals", the cut one drawn as its two halves): ' + all10, all10 === 10);
+    } catch (eHG) { repHG.errors.push(String(eHG && eHG.stack || eHG).slice(0, 900)); }
+    D.store.get = stGHG; D.store.set = stSHG; D.music = muHG; window.DS.autoPicks = apHG;
+    if (errs.length) repHG.errors = repHG.errors.concat(errs);
+    var preHG = document.createElement('pre'); preHG.id = 'out'; preHG.textContent = 'BENCH16 ' + JSON.stringify(repHG);
+    document.body.appendChild(preHG);
+    return;
+  }
   // THE ROAD RANDOMS LIKE THE GULCH AND THE WET (mode=hwrandom1209; js/highway.js THE ROAD'S RANDOM FIGHTS, his "2 the road is a roam and should random like gulch and the
   // wet"): the floor a zone of hw1 but for the gate's apron, the count its rate, a count run out on the road an encounter from hw1's groups, met on the floor
   if (get('mode', '') === 'hwrandom1209') {
