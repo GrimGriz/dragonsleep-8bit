@@ -73,6 +73,19 @@
    "frames": 8,
    "fps": 10,
    "release": 4
+  },
+  "cling": {
+   "y": 8064,
+   "fw": 126,
+   "fh": 144,
+   "ax": 63,
+   "ay": 121,
+   "frames": 8,
+   "fps": 10,
+   "drawn": [
+    3,
+    5
+   ]
   }
  },
  "name": "Drider",
@@ -80,7 +93,8 @@
   "walk: the far-side overlaps in E and rear NE make a per-leg trace uncertain, SE keeps a far toe merging in parts of the cycle; S changes the leading front foot at 1 and 5 (the art desk's notes)",
   "registration: every frame's lowest toe on one line (row 130 of the 144 cell, the anchor 116 as installed); the installed sheet let that line move with the facing by 7 to 22 rows",
   "longbow: the S upper bow tip (frames 2-5) and the N longsword tip (frame 3) sit close to the source window edges (the art desk's note); longbow release printed 5 (zero-based 4)",
-  "the `attack` row is the Longsword page cut a second time, the engine's fallback; Faerie Fire plays `attack` until wiring points it at `cast`, the bloom on printed 5 (zero-based 4)"
+  "the `attack` row is the Longsword page cut a second time, the engine's fallback; Faerie Fire plays `attack` until wiring points it at `cast`, the bloom on printed 5 (zero-based 4)",
+  "cling (art-wanted 118, 12-08): 8 frames on the face, a crawl loop in the walk's rhythm, frame 0 the still hold; NE as drawn (a lower-left face) and NW its mirror (a lower-right); laid as delivered at the game size; anchored across at the cell's middle and down under the lowest pixel -- tools/clingrow.py"
  ],
  "source": "drawn by the art desk (DRIDER-P1, 11-28: the Drider, drow upper body and graphite-chitin spider body -- idle, walk, longsword, bite, longbow, Faerie Fire), cut by tools/drider-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 }

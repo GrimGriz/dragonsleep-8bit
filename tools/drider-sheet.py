@@ -50,6 +50,9 @@ VS.LOOKS['drider_p1'] = dict(
            'tools/drider-sheet.py over tools/vivian-sheet.py; SW W NW mirrored')
 
 if __name__ == '__main__':
+    _cl = importlib.util.spec_from_file_location('clingrow', os.path.join(F.ROOT, 'tools', 'clingrow.py')); CLING = importlib.util.module_from_spec(_cl); _cl.loader.exec_module(CLING)  # (`cling`: the cling row alone, laid on the sheet as it stands -- tools/clingrow.py, art-wanted 118, 12-08; a sheet cut again gets it laid again)
+    if sys.argv[1:] == ['cling']:
+        CLING.add('drider_p1'); sys.exit()
     VS.cut('drider_p1')
     p = os.path.join(F.ROOT, 'deep16', 'art', 'drider_p1.json')       # (the json's anchor is the footprint centre, the cell's row 116, not the feet line the cutter used)
     meta = json.load(open(p, encoding='utf-8')); meta['ay'] = ANCHOR_Y; meta['ax'] = ANCHOR_X

@@ -122,6 +122,22 @@
    "ay": 150,
    "frames": 4,
    "fps": 8
+  },
+  "cling": {
+   "y": 14560,
+   "fw": 108,
+   "fh": 124,
+   "ax": 54,
+   "ay": 113,
+   "frames": 8,
+   "fps": 10,
+   "drawn": [
+    3,
+    5
+   ]
   }
- }
+ },
+ "hold": [
+  "cling (art-wanted 118, 12-08): 8 frames on the face, a crawl loop in the walk's rhythm, frame 0 the still hold; NE as drawn (a lower-left face) and NW its mirror (a lower-right); laid as delivered at the game size; anchored across at the cell's middle and down under the lowest pixel -- tools/clingrow.py"
+ ]
 }

@@ -495,4 +495,8 @@ if __name__ == '__main__':
     if 'probe' in sys.argv[1:]:
         probe()
     else:
-        main(check='check' in sys.argv[1:])
+        _cl = importlib.util.spec_from_file_location('clingrow', os.path.join(ROOT, 'tools', 'clingrow.py')); CLING = importlib.util.module_from_spec(_cl); _cl.loader.exec_module(CLING)  # (`cling`: the cling row alone, laid on the sheet as it stands -- tools/clingrow.py, art-wanted 118, 12-08; a sheet cut again gets it laid again)
+        if 'cling' not in sys.argv[1:]:
+            main(check='check' in sys.argv[1:])
+        if 'check' not in sys.argv[1:]:
+            CLING.add('pudding_p2')
