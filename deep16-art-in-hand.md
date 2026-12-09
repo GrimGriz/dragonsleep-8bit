@@ -8,6 +8,7 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-08 · Section 120, the swarm of spiders, WHOLE (the art desk's SPIDERSWARM-P1-120-CUTTER-HANDOFF: five views of Idle 6, Walk 8, Bites 6, Flinch 4, Fall 6 and the Wall Cling 8, the SE Idle from its approved checkpoint, the Flinch from its redraw; the 1x sheets on the 64, FRAME-MAP.csv, CUTTER-NOTES.md, SHA256SUMS) · `deep16/_src/swarmofspiders/` (the zip beside it) · `tools/spiderswarm-sheet.py` -> `spiderswarm_p1`, worn by `deep16/data/foes.js` spiderswarm, a Pocket DM beast at CR 1/2 · `70c2d1dc` (cut119-1208)
 - 2026-12-08 · Section 119, the spider, WHOLE (the art desk's SPIDER-P1-119-CUTTER-HANDOFF: five views of Idle 4, Walk 8, Bite 6, Flinch 4, Fall 6 and the Wall Cling 8, the E Fall from its replacement page, the native 1x cells, FRAME-MAP.csv and CUTTER-NOTES.md) · `deep16/_src/spider/` (the zip beside it) · `tools/spider-sheet.py` -> `spider_p1`, worn by `deep16/data/foes.js` spider, a Pocket DM beast at CR 0 · `20c36569` (cut119-1208)
 - 2026-12-08 · Section 119, the spider, WHOLE (the art desk's SPIDER-P1-119-CUTTER-HANDOFF: five views of Idle 4, Walk 8, Bite 6, Flinch 4, Fall 6 and the Wall Cling 8, the E Fall from its replacement page, the native 1x cells, FRAME-MAP.csv and CUTTER-NOTES.md) · `deep16/_src/spider/` (the zip beside it) · `tools/spider-sheet.py` -> `spider_p1`, worn by `deep16/data/foes.js` spider, a Pocket DM beast at CR 0 · `e0cd65ef` (cut119-1208)
 - 2026-12-09 · Section 118's wall bite for the giant spider (the art desk's GIANTSPIDER-P1-WALL-BITE-118-CUTTER-HANDOFF: one 8-frame strip at the sheet's cell, the lower-left face, and its mirror; no ART number) · `deep16/_src/section-118-spider-cling/` (the zip beside `giantspider-wallbite/`) · laid by `tools/clingbite.py` as a `clingbite` row under the `cling` of `giantspider_p1`, NE as drawn and NW the mirror file, `release` 3, the cling's anchor, no piece transparent on a screen not seen · WIRED: a melee blow struck on a face plays it (`js/battle.js`, `js/ui.js`); `mode=clingbite1209` (RED on the old files) · by the cutter seat cut119-1209, not yet on main · return `deep16/_src/outbox/ENGINE-RETURN-2026-12-09-giantspider-wallbite-118.md`
@@ -5076,6 +5077,31 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a fight sheet `spider_p1` in all eight facings (SW W NW mirrored), the rows `idle walk bite flinch hurt`, and `cling` (one view, mirrored); a Tiny figure, small on its square. Worn by a foe block not yet built (`data/foes.js` has no `spider`).
+
+## 120. The swarm of spiders (SRD 5.1 Swarm of Insects, its spiders variant: a Medium swarm of Tiny beasts): a fight sheet in all five views and its cling row (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX -- IN HAND 2026-12-08, `70c2d1dc` (spiderswarm_p1, cut119-1208)
+
+His word, 12-08, to the lanes desk: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The SRD: `srd/19-misc-creatures.md` Swarm of Insects, the Swarm of Spiders variant: Medium swarm of Tiny beasts, speed 20 ft., climb 20 ft.; Spider Climb, Web Sense, Web Walker; Bites (reach 0 ft., one target in the swarm's space, 4d4 piercing, 2d4 at half hit points); immune to prone. No page of the realm wiki names it. The package is `deep16/_src/outbox/ASK-2026-12-08-swarm-of-spiders/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-swarm-of-spiders.md` (the block below), `attach/` (`wolfspider_p1`, `insectswarm_p2`). Nothing plays it till its foe is built.
+
+### The Swarm of Spiders
+
+ATTACH, in this order: `attach/wolfspider_p1.png`, `attach/insectswarm_p2.png`.
+
+```text
+THE SWARM OF SPIDERS -- a foe for a tactics game, drawn on six sheets. Attached: 1 the wolf spider's sheet from our game (the spiders' style), 2 the swarm of insects' sheet from our game (how a swarm is drawn as one creature in its square). The look: a Medium swarm of Tiny spiders filling one square: a seething carpet of hundreds of hand-sized dark brown and grey spiders, crawling over one another in a low mound, legs everywhere, glints of many small eyes, a few strands of web trailing from it. Drawn as one creature in its square, as the attached swarm of insects is (sheet 2), in the style of the attached wolf spider (sheet 1).
+
+HEAD 1 -- THE SWARM OF SPIDERS from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (6: the carpet seethes in place, spiders crawling over one another); Walk (8: the whole carpet streams forward together); Bites (6: the swarm boils up into a heap as it pours over a foe standing in its square, then sinks back); Flinch (4: struck, the carpet scatters outward a little and draws back together); Fall (6: the swarm breaks apart, the spiders running off every way until none are left; the last frame is empty). No Prone row: a swarm cannot be knocked prone.
+
+HEAD 2 -- THE SWARM OF SPIDERS from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (6: the carpet seethes in place, spiders crawling over one another); Walk (8: the whole carpet streams forward together); Bites (6: the swarm boils up into a heap as it pours over a foe standing in its square, then sinks back); Flinch (4: struck, the carpet scatters outward a little and draws back together); Fall (6: the swarm breaks apart, the spiders running off every way until none are left; the last frame is empty). No Prone row: a swarm cannot be knocked prone.
+
+HEAD 3 -- THE SWARM OF SPIDERS straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE SWARM OF SPIDERS from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE SWARM OF SPIDERS straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 6 -- THE SWARM OF SPIDERS, CLING (Spider Climb): one row, one view, the creature ON A WALL seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), the carpet of spiders spread flat up a vertical wall face, thickest in its middle, its leading edge reaching UP the face, single spiders running ahead of it. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane. Rows: Cling (8: a crawl loop up the face in the rhythm of its Walk; frame 1 is also the still pose, clinging and holding).
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
 ### The wolf spider -- CLING (`wolfspider_p1`)
 
 ATTACH, in this order: `attach/wolfspider_p1.png` (its sheet), then `attach/CONTEXT-1-wolf-spider-the-floor-walk-turned-onto-the-wall.png`.
@@ -5092,6 +5118,7 @@ Send previews for Griz's OK first; full sheets only after it.
 Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
 ```
 
+Cut as: a fight sheet `spiderswarm_p1` in all eight facings by `tools/swarm-sheet.py` (as the bats, insects and wasps), the rows `idle walk attack flinch hurt` and `cling` (one view, mirrored). Worn by a foe block not yet built.
 ### The phase spider -- CLING (`phasespider_p1`)
 
 ATTACH, in this order: `attach/phasespider_p1.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.

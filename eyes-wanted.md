@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the cutter seat cut119-1208 -- the swarm of spiders (art-wanted 120): its sheet on the gallery
+- built: `spiderswarm_p1` (tools/spiderswarm-sheet.py, the art desk's SPIDERSWARM-P1-120), worn by `deep16/data/foes.js` spiderswarm, the SRD 5.1 Swarm of Insects' spiders: the insect swarm's block with Spider Climb, Web Sense and Web Walker, a Pocket DM beast at CR 1/2 on the BEASTS shelf, in no story fight. Rows idle, walk, attack (the Bites), flinch (it scatters and closes), hurt (the Fall, gone by its last frame), and `cling` in one view, as the spider's.
+- see it: the gallery, `deep16/?gallery&shelf=creatures&rows=spiderswarm_p1&lvl=3` (kind `moves`); its fight, `deep16/?show=spiderswarm&lvl=3`; beside the insect swarm, `?rows=insectswarm`.
+- judge: does it read as a carpet of spiders on its square, apart from the beetles; do the Bites' rising mound, the Flinch's scatter and the Fall's thinning read; is the cling the right way up?
+- commits: the branch `claude/cut119-1208-5b17a4`, `70c2d1dc` (the cut) and its records commit -- built and NOT LANDED: the next lanes desk lands it after he has looked
+
 ### 2026-12-08 -- the cutter seat cut119-1208 -- the spider (art-wanted 119): its sheet on the gallery
 - built: `spider_p1` (tools/spider-sheet.py, the art desk's SPIDER-P1-119), worn by `deep16/data/foes.js` spider, the SRD 5.1 Spider: a Tiny beast at CR 0 on the Pocket DM's BEASTS shelf, in no story fight. Rows idle, walk, attack (the Bite), flinch, hurt (the Fall), and `cling` drawn in one view (the wall's lower-left face, mirrored for the lower-right) -- the cling plays on a wall only once the cling seat (art-wanted 118) wires it.
 - see it: the gallery, `deep16/?gallery&shelf=creatures&rows=spider_p1&lvl=3` (kind `moves`, a figure the story does not fight yet); its fight, `deep16/?show=spider&lvl=3`.
