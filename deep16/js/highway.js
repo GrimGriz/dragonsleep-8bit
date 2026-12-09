@@ -468,6 +468,29 @@
     D.sfx('popup'); B.card(R.wrap(['{y}Ulf, the warden{/}'].concat(a === 0 ? [N.ask, N.after] : [N.after])), 420); yield 30;
   };
 
+  // ---------------------------------------------------------------- THE JOURNAL'S TWO MISSIONS (LEAN BUILT, NOT RULED: the 12-02 desk's lean, "two missions, 'Meet Pyro
+  // at First Lamp' and 'Walk Ingrith to the breach'"; his later word that the road's three leans are answered in this seat's brief). The second game's own (js/counter.js
+  // C.OWN_QUESTS, C.QUESTS; as js/trueword.js adds its own): Pyro's sending at the vault doors opens the first (pyroSends1, the tandem's js/solskaft.js), his coming through
+  // First Lamp's circle closes it; Ingrith's morning opens the second, the seal made whole closes it. Steps in words alone (no door of the town to mark)
+  var C = D.counter;
+  if (C && C.OWN_QUESTS && C.QUESTS) {
+    HW.MISSIONS = [
+      { id: 'meetpyro', name: 'Meet Pyro at First Lamp', show: 'flag:pyroSends1', done: 'flag:pyroArrived',
+        text: 'The king sent you down the highway alone, the four of you and nobody else: meet him at First Lamp, a day\'s walk past the highway gate.',
+        doneText: 'The king came through First Lamp\'s circle, and walks his road with you.',
+        steps: [{ 'if': '!flag:lamp1', where: 'Through the highway gate at the back of Sólskaft\'s cart level, and down the made road to First Lamp: the breach\'s mile, the turn-off to the Grick Den, the great cavern\'s lip.' },
+          { 'if': '!flag:breachSealed', where: 'First Lamp. Rest at the hearth; in the morning there may be word of the breach.' },
+          { where: 'First Lamp\'s bay: the circle wants spinning before the king can come through it.' }] },
+      { id: 'walkingrith', name: 'Walk Ingrith to the Breach', show: 'flag:ingrithMorning', done: 'flag:breachSealed',
+        text: 'Ingrith Scalebeam came down to First Lamp to seal the cut seal at the breach behind you. She wants walking back to it.',
+        doneText: 'The cut seal is whole again, and the ledger says so.',
+        steps: [{ 'if': '!flag:ingrithWalks', where: 'Ingrith, by the slate in First Lamp\'s bay.' },
+          { where: 'Back down the made road to the cut seal, with Ingrith: three marches south of First Lamp, past the great cavern and the Grick Den\'s turn-off.' }] }
+    ];
+    C.OWN_QUESTS = C.OWN_QUESTS.filter(function (q) { return q.id !== 'meetpyro' && q.id !== 'walkingrith'; }).concat(HW.MISSIONS);
+    ['meetpyro', 'walkingrith'].forEach(function (id) { if (C.QUESTS.indexOf(id) < 0) C.QUESTS.push(id); });
+  }
+
   // ---------------------------------------------------------------- the floor's own map (js/mines.js M.FLOORS `own`)
   HW.map = function (key) {
     return function (hour, flags) {
