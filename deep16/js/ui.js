@@ -164,7 +164,7 @@
   UI.clingAt = function (B, u) {
     var h = u && u.hang;
     if (!h || !h.face || !h.foot || !G.hanging(u) || !D.spr.anim(u.sheet, 'cling')) return null;
-    if (u.tween && (u.tween.fx !== u.x || u.tween.fy !== u.y)) return null; // (stepping onto the face from another square: its walk, till it hangs)
+    if (u.tween && (u.tween.fx !== u.x || u.tween.fy !== u.y) && u.tween.mode !== 'face') return null; // (stepping onto the face from another square: its walk, till it hangs; along the face at its height -- 'face', battle.js faceWalk, 12-09 -- the cling's loop, on the face)
     var s = u.size || 1, cx = u.x + (s - 1) / 2, cy = u.y + (s - 1) / 2, ddx = Math.sign(h.face[0] - h.foot[0]), ddy = Math.sign(h.face[1] - h.foot[1]);
     if (!ddx && !ddy) return null;
     var c0 = D.iso.center(cx, cy, 0), c1 = D.iso.center(ddx ? cx + ddx * s / 2 : cx, ddy ? cy + ddy * s / 2 : cy, 0), s0 = D.iso.toScreen(c0.x, c0.y), s1 = D.iso.toScreen(c1.x, c1.y);
@@ -173,12 +173,58 @@
   // the face a walk to (x, y) ends on -- its foot square, its ground and its top -- or, at the climber's own square, the face it clings to; null: no face there
   UI.climbFace = function (B, u, x, y) {
     var st = G.map.def.step;
-    if (x === u.x && y === u.y) { var h = u.hang; return h && h.face && G.hanging(u) ? { foot: h.foot, zF: G.groundAt(u, u.x, u.y), zT: G.map.gz(h.face[0], h.face[1]), cling: true, key: 'c' + h.face } : null; }
-    var e = reachCache(B, u).move[x + ',' + y]; if (!e || !e.stand || !e.prev) return null;
+    if (x === u.x && y === u.y) { var h = u.hang; if (h && h.face && G.hanging(u) && !(B.faceAim && B.faceAim.foot[0] === x && B.faceAim.foot[1] === y && (B.faceAim.face[0] !== h.face[0] || B.faceAim.face[1] !== h.face[1]))) return { foot: h.foot, zF: G.groundAt(u, u.x, u.y), zT: G.map.gz(h.face[0], h.face[1]), cling: true, key: 'c' + h.face }; return UI.footFace(B, u, x, y); }
+    var rcF = reachCache(B, u), e = rcF.move[x + ',' + y]; if (!e || !e.stand || !e.prev || (rcF.face && rcF.face[x + ',' + y])) return UI.footFace(B, u, x, y);
     var pp = e.prev.split(',').map(Number), zP = G.groundAt(u, pp[0], pp[1]), zC = G.groundAt(u, x, y);
     if (zC - zP > st) return { foot: pp, zF: zP, zT: zC, up: true, key: x + ',' + y };
     if (zP - zC > st) return { foot: [x, y], zF: zC, zT: zP, up: false, key: x + ',' + y };
+    return UI.footFace(B, u, x, y);
+  };
+  // A FACE PICKED AT ITS FOOT (12-09, Griz: "the climbing up the wall only works if you can target a 'top' of that wall"): a square with a face beside it, 10 ft or more of it, is a
+  // place to start a climb from -- the face the mouse is on (B.faceAim, UI.facePick), else the first of the faces the camera shows (the lower-left, then the lower-right), else any;
+  // Shift+wheel there picks the height, and the click walks to the foot and climbs (battle.js faceClimb). The top need not be a square it could stand on
+  UI.footFace = function (B, u, x, y) {
+    var s = G.map.at(x, y); if (!s || !s.open) return null;
+    var zF = G.groundAt(u, x, y), L = G.LAYER(), aim = B.faceAim && B.faceAim.foot[0] === x && B.faceAim.foot[1] === y ? B.faceAim : null;
+    var ways = aim ? [[Math.sign(aim.face[0] - x), Math.sign(aim.face[1] - y)]] : G.FACE_DIRS;
+    for (var i = 0; i < ways.length; i++) {
+      var fa = G.faceAt(u, x, y, zF + L, ways[i], false); if (!fa) continue;
+      var zT = Infinity; G.foot(u, x, y).forEach(function (p) { var q = [p[0] + ways[i][0], p[1] + ways[i][1]]; if (G.foot(u, x, y).some(function (r) { return r[0] === q[0] && r[1] === q[1]; })) return; zT = Math.min(zT, G.map.gz(q[0], q[1])); });
+      if (zT - zF < 2 * L) continue; // (10 ft of face at the least: room for a cling 5 ft up and 5 ft under the top)
+      return { foot: [x, y], zF: zF, zT: zT, up: true, atFoot: true, face: fa.face, key: 'f' + x + ',' + y + ':' + fa.face };
+    }
     return null;
+  };
+  // the mouse on a face (12-09; the lean of 12-08's item 13, "the cursor on the face, its height read off where the mouse is up the face's column"): of the faces the camera shows
+  // -- a lower-left (its foot one square on in y) or a lower-right (in x) -- the front-most whose drawn side holds the point: { foot, face, z }, z the height under the mouse on a
+  // 5 ft mark over the foot's ground, 5 ft up at the least and 5 ft under the top at the most; null when the mouse is on no face
+  UI.facePick = function (B, u, mx, my) {
+    var m = G.map, iso = D.iso, L = G.LAYER(), best = null, bk = -1;
+    for (var i = 0; i < m.sq.length; i++) {
+      var s = m.sq[i]; if (!s.open) continue;
+      for (var j = 0; j < 2; j++) {
+        var fx = s.x + (j ? 1 : 0), fy = s.y + (j ? 0 : 1), fs = m.at(fx, fy); if (!fs || !fs.open) continue;
+        var zF = m.gz(fx, fy), zT = s.gz; if (zT - zF < 2 * L || fx + fy <= bk) continue;
+        var ex = j ? s.x + 0.5 : s.x, ey = j ? s.y : s.y + 0.5, ax = j ? 0 : 0.5, ay = j ? 0.5 : 0; // (the shared edge's middle, and half of it along)
+        var c0 = iso.center(ex - ax, ey - ay, zF), c1 = iso.center(ex + ax, ey + ay, zF), cH = iso.center(ex - ax, ey - ay, zF + 10), p0 = iso.toScreen(c0.x, c0.y), p1 = iso.toScreen(c1.x, c1.y), pH = iso.toScreen(cH.x, cH.y);
+        if (p1.x === p0.x) continue; var t = (mx - p0.x) / (p1.x - p0.x); if (t < 0 || t > 1) continue;
+        var yG = p0.y + (p1.y - p0.y) * t, per = (p0.y - pH.y) / 10; if (per <= 0) continue;
+        var zM = zF + (yG - my) / per; if (zM <= zF || zM >= zT) continue;
+        var foot = (u.size || 1) > 1 && j === 0 && !G.faceAt(u, fx, fy, zF + L, [0, -1], false) ? [fx - 1, fy] : (u.size || 1) > 1 && j === 1 && !G.faceAt(u, fx, fy, zF + L, [-1, 0], false) ? [fx, fy - 1] : [fx, fy];
+        var z = zF + Math.round((zM - zF) / L) * L; z = Math.max(zF + L, Math.min(zT - L, z));
+        bk = fx + fy; best = { foot: foot, face: [s.x, s.y], z: z };
+      }
+    }
+    return best;
+  };
+  // the mouse's face (UI.facePick) made the climb's pick: the foot the cursor, the height under the mouse the height picked (B.climbZ, as Shift+wheel sets it), the face kept in
+  // B.faceAim so the foot's face is the one under the mouse; off every face, a pick the mouse made is let go (one Shift+wheel made stays)
+  UI.aimFace = function (B, u, fp) {
+    if (!fp || UI.climber(B) !== u) { if (B.faceAim && B.faceAim.mouse) { B.faceAim = null; if (B.climbFor === u.id && B.climbZ != null) { B.climbZ = null; B.cache = null; } } return; }
+    B.faceAim = { foot: fp.foot, face: fp.face, mouse: true };
+    var f = UI.climbFace(B, u, fp.foot[0], fp.foot[1]), L = G.LAYER(); if (!f || !(f.atFoot || f.cling)) { B.faceAim = null; return; }
+    var z = Math.max(f.zF + L, Math.min(f.zT - L, f.zF + Math.round((fp.z - f.zF) / L) * L));
+    if (B.climbZ !== z || B.climbAt !== f.key) { B.climbZ = z; B.climbFor = u.id; B.climbAt = f.key; B.cache = null; }
   };
   // the height picked, if it is for this face and part way up it
   UI.climbPick = function (B, u, x, y) { if (B.climbFor !== u.id || B.climbZ == null) return null; var f = UI.climbFace(B, u, x, y); return f && f.key === B.climbAt && B.climbZ > f.zF + 0.5 && B.climbZ < f.zT - 0.5 ? B.climbZ : null; };
@@ -190,7 +236,10 @@
     // (the wheel's way is the climb's way, 12-08, his card eyes-climb-layer-1015: "downwheel seems to make it go up". Up a face, nothing picked is the whole face -- to the
     // top -- and a step down from 5 ft up, or from the foot, went back to it: the card said "to the top" on a turn of the wheel down. Up a face the wheel now starts at the
     // top: down lowers the stop 5 ft a step, up raises it, and past the last step up is the whole climb again; below the first step, nothing. Down a face, as before)
-    if (f.up && !f.cling) {
+    if (f.atFoot) { // (a face picked at its foot, 12-09: up from the ground 5 ft a step, to 5 ft under its top; down past the first step, nothing picked -- the walk to the foot)
+      z = f.zF + Math.round(((z0 != null ? z0 : f.zF) - f.zF) / L) * L + d * L;
+      if (z <= f.zF + 0.5) z = null; else if (z > f.zT - L + 0.5) { D.sfx('error'); return false; }
+    } else if (f.up && !f.cling) {
       if (z0 == null && d > 0) { D.sfx('error'); return false; } // (the whole face picked already: nothing higher)
       if (z >= f.zT - 0.5) z = null; // (past the last step up: the whole face, to the top)
       else if (z <= f.zF + 0.5) { D.sfx('error'); return false; } // (below the first step: the foot -- stay as picked)
@@ -199,7 +248,7 @@
       if (z != null && (z >= f.zT - 0.5 || z < f.zF - 0.5)) { D.sfx('error'); return false; }
     }
     B.climbZ = z; B.climbFor = u.id; B.climbAt = f.key; B.cache = null; D.sfx('cursor');
-    B.card(['{c}CLIMB{/} ' + (z == null ? (f.cling ? 'where it clings' : f.up ? 'to the top' : 'to the ground') : Math.round((z - f.zF) / G.map.def.step * 2.5) + ' ft up the face, and cling there') + '  {g}(Shift+wheel, PgUp/PgDn or [ ]: 5 ft a step){/}'], 160, 'climb-layer');
+    B.card(['{c}CLIMB{/} ' + (z == null ? (f.cling ? 'where it clings' : f.atFoot ? 'not: the walk to its foot' : f.up ? 'to the top' : 'to the ground') : Math.round((z - f.zF) / G.map.def.step * 2.5) + ' ft up the face, and cling there') + '  {g}(Shift+wheel, PgUp/PgDn or [ ]: 5 ft a step){/}'], 160, 'climb-layer');
     return true;
   };
   function reachCache(B, u) {
@@ -207,7 +256,7 @@
     if (B.cache && B.cache.key === key) return B.cache;
     var lz = UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (lz != null) { key += ',fly' + lz; if (B.cache && B.cache.key === key) return B.cache; var dashL = u.conds.restrained ? 0 : D.Battle.dashFeet(u) * D.Battle.dashes(u).length; B.cache = { key: key, move: G.flyReach(u, lz, T.move), dash: dashL ? G.flyReach(u, lz, T.move + dashL) : null, hide: null, layer: lz }; return B.cache; } // (flight at a height, 10-08: the move at the layer, and the dash's ring at it -- SRD 5.1 Dash, "extra movement ... equals your speed", flying as walking)
     var held = !!u.conds.restrained, dash = held ? 0 : D.Battle.dashFeet(u) * D.Battle.dashes(u).length; // (both dashes, where it has both: 10-04 -- the action's and a Cunning Action's)
-    B.cache = { key: key + (held ? ',held' : ''), move: G.reach(u, held ? 0 : T.move), dash: dash ? G.reach(u, T.move + dash) : null, hide: null };
+    B.cache = { key: key + (held ? ',held' : ''), move: G.reach(u, held ? 0 : T.move), dash: dash ? G.reach(u, T.move + dash) : null, hide: null, face: !held && u.climbs && u.hang && u.hang.face && G.hanging(u) ? G.faceReach(u, T.move) : null }; // (face: along the face it clings to, at its height -- G.faceReach, 12-09)
     return B.cache;
   }
   // FRIGHTENED (SRD 5.1: "can't willingly move closer to the source of its fear" -- grid.js G.stepCost): the squares this turn's move, or its dash, would reach but for the
@@ -832,7 +881,10 @@
       if (!onIt(tile()) && !(G.aloft(pu) && onIt(D.iso.pickAt(mx, my, G.gzAt(pu, pu.x, pu.y))))) pu = null;
     }
     var rg = pu ? null : ropeRung(B, u, mx, my);
-    return { unit: pu, rung: rg, sq: pu ? { x: pu.x, y: pu.y } : rg ? { x: rg.rope.foot[0], y: rg.rope.foot[1] } : tile() };
+    // (a climber's move, the mouse on a face the camera shows and nothing in front of it: the face's foot, and the height under the mouse -- UI.facePick, 12-09)
+    var fp = !pu && !rg && UI.climber(B) === u ? UI.facePick(B, u, mx, my) : null, tl = fp ? tile() : null;
+    if (fp && tl && tl.x + tl.y > fp.face[0] + fp.face[1]) fp = null;
+    return { unit: pu, rung: rg, face: fp, sq: pu ? { x: pu.x, y: pu.y } : rg ? { x: rg.rope.foot[0], y: rg.rope.foot[1] } : fp ? { x: fp.foot[0], y: fp.foot[1] } : tile() };
   };
   UI.pickUnit = function (B, mx, my, want) {
     var best = null, bd = -1e9, pick = null, pd = -1e9, pv = 0, z = D.iso.zoom;
@@ -911,7 +963,7 @@
     }
     // the mouse: over the menus, or on the grid
     B.hoverBtn = -1;
-    if (I.mouse.inside && !overUI(B) && I.mouse.moved) { var hp = UI.hoverPick(B, u, I.mouse.x, I.mouse.y), pu = hp.unit, rg = hp.rung, s = hp.sq; B.hoverUnit = pu; B.ropePick = rg; if (s) { B.cursor.x = s.x; B.cursor.y = s.y; } } // (hoverUnit: a rider on a head the mouse is on -- underCursor; ropePick: a rung of a rope the mouse is on, the cursor at the rope's foot -- ropeRung, 10-04)
+    if (I.mouse.inside && !overUI(B) && I.mouse.moved) { var hp = UI.hoverPick(B, u, I.mouse.x, I.mouse.y), pu = hp.unit, rg = hp.rung, s = hp.sq; B.hoverUnit = pu; B.ropePick = rg; if (s) { B.cursor.x = s.x; B.cursor.y = s.y; } UI.aimFace(B, u, hp.face); } // (hoverUnit: a rider on a head the mouse is on -- underCursor; ropePick: a rung of a rope the mouse is on, the cursor at the rope's foot -- ropeRung, 10-04)
     if (I.mouse.inside) (B.buttons || []).forEach(function (b, i) { if (hit(b)) B.hoverBtn = i; });
     // hovering picks an icon only when the mouse moves onto it: a ring turning under a resting mouse, or a twitch
     // on the same icon, leaves the arrows' choice alone (Griz, 09-27: the arrows stopped working over the wheel)
@@ -1208,7 +1260,9 @@
       var ltA = !foe && !(x === u.x && y === u.y) && !G.occupant(x, y) && D.light.torchAt(B, x, y); // (a light on the floor beside the hero, nobody on it: the click takes it up, or steps there, asked -- as the grapple, 10-05)
       if (ltA && D.light.canTake(B, u, ltA).ok) return 'takelight';
       if (B.ropePick && x === B.ropePick.rope.foot[0] && y === B.ropePick.rope.foot[1] && !foe) return B.ropePick.ok ? 'rung' : 'no'; // (a rung of a rope the mouse is on: ropeRung, 10-04 night)
-      if (x === u.x && y === u.y && !foe && !(UI.flyer(B) === u && UI.layerZ(B, u) != null && UI.layerZ(B, u) !== G.gzAt(u, u.x, u.y)) && !(UI.climber(B) === u && B.climbFor === u.id && B.climbZ != null && u.hang && G.hanging(u) && B.climbZ !== u.hang.z && UI.climbPick(B, u, x, y) != null)) return 'self'; // (clinging, another height picked on its face: a climb -- §2.18, 10-15) // (at another layer: up or down in place, flight at a height)
+      if (x === u.x && y === u.y && !foe && !(UI.flyer(B) === u && UI.layerZ(B, u) != null && UI.layerZ(B, u) !== G.gzAt(u, u.x, u.y)) && !(UI.climber(B) === u && B.climbFor === u.id && B.climbZ != null && UI.climbPick(B, u, x, y) != null && (!(u.hang && G.hanging(u)) || B.climbZ !== u.hang.z || (UI.climbFace(B, u, x, y) || {}).atFoot))) return 'self'; // (a face at its foot picked from where it stands, 12-09: a climb) // (clinging, another height picked on its face: a climb -- §2.18, 10-15)
+      if (x === u.x && y === u.y && !foe && UI.climber(B) === u && UI.climbPick(B, u, x, y) != null) return 'ok';
+      var rcA = !foe && UI.climber(B) === u ? reachCache(B, u) : null; if (rcA && rcA.face && rcA.face[x + ',' + y]) return 'ok'; // (along the face it clings to, at its height: G.faceReach, 12-09) // (at another layer: up or down in place, flight at a height)
       if (foe) return B.canHit(u, foe) && (T.attacksLeft || T.action || T.hasteAction || T.slamsLeft > 0) ? 'ok' : 'no'; // a crossbow reaches out to its long range (T.slamsLeft: the Keeper's second Slam out of the one action -- js/keeperplay.js)
       var rc = reachCache(B, u), k = x + ',' + y; // (the attack tool walks too: a step between swings is fair)
       if (rc.move[k] && rc.move[k].stand) return 'ok';
@@ -1411,7 +1465,7 @@
       if (v === 'take') return UI.command(B, u, { do: 'takerope', x: x, y: y }); // (a rope's grapple, nobody on it: taken up, or the square stepped onto -- asked)
       if (v === 'takelight') return UI.command(B, u, { do: 'pickuptorch', x: x, y: y }); // (a torch on the floor beside: the same -- 10-05)
       if (v === 'rung') return UI.command(B, u, { do: 'ropeclimb', x: B.ropePick.to[0], y: B.ropePick.to[1], z: B.ropePick.z }); // (the rung picked: to exactly there, and hang -- before the self-click, since a hanger's square is the rope's foot)
-      if (x === u.x && y === u.y && !foe && v === 'ok' && UI.climber(B) === u && UI.climbPick(B, u, x, y) != null) { var czS = UI.climbPick(B, u, x, y); B.climbZ = null; return UI.command(B, u, { do: 'move', x: x, y: y, cz: czS }); } // (clinging: up or down its face to the height picked -- §2.18, 10-15)
+      if (x === u.x && y === u.y && !foe && v === 'ok' && UI.climber(B) === u && UI.climbPick(B, u, x, y) != null) { var czS = UI.climbPick(B, u, x, y), cfS = UI.climbFace(B, u, x, y); B.climbZ = null; return UI.command(B, u, cfS && cfS.atFoot ? { do: 'move', x: x, y: y, cz: czS, face: cfS.face } : { do: 'move', x: x, y: y, cz: czS }); } // (clinging: up or down its face to the height picked -- §2.18, 10-15)
       if (x === u.x && y === u.y && !foe && v === 'ok' && UI.flyer(B) === u) { var fzS = UI.layerZ(B, u); B.flyZ = null; return UI.command(B, u, { do: 'move', x: x, y: y, fz: fzS }); } // (your own square at another layer: up or down in place -- Griz, 10-08: "trouble landing in the square I'm above")
       if (x === u.x && y === u.y && !foe) { // (the self-click: the ring -- or, standing on a rope's grapple, the question first: Griz, 10-04 night: "standing on it makes me select character?")
         if (u.conds.prone && RU.canRise(u) && T.move >= Math.floor(u.speed / 2)) return UI.command(B, u, { do: 'stand' }); // (prone, the half to stand: the click on yourself stands you -- 10-04 night, Griz)
@@ -1446,7 +1500,7 @@
       }
       if (v === 'no' && (u.size || 1) > 1 && D.keeperPlay && D.keeperPlay.human(B, u)) { D.sfx('error'); return B.card(['{o}MOVE: ' + (D.keeperPlay.moveWhy(B, u, x, y) || 'not there') + '.{/}'], 160); } // (a big creature's refused pick says why)
       if (v === 'no' && fearSquares(B, u)[x + ',' + y]) { var fsA = fearOf(B, u); D.sfx('error'); return B.card(['{p}' + u.name + ' is frightened of ' + (fsA.side === u.side ? fsA.name : D.Battle.nm(fsA)) + ': not one step nearer it.{/}'], 140); } // (a square the fear refuses says so: fearSquares)
-      if (v === 'ok') { var fzC = UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (fzC != null) { B.flyZ = null; return UI.command(B, u, { do: 'move', x: x, y: y, fz: fzC }); } var czC = UI.climber(B) === u ? UI.climbPick(B, u, x, y) : null; if (czC != null) { B.climbZ = null; return UI.command(B, u, { do: 'move', x: x, y: y, cz: czC }); } return UI.command(B, u, { do: 'move', x: x, y: y }); } // (cz: a climber's height on the face, §2.18) // (fz: the layer, flight at a height)
+      if (v === 'ok') { var fzC = UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (fzC != null) { B.flyZ = null; return UI.command(B, u, { do: 'move', x: x, y: y, fz: fzC }); } var czC = UI.climber(B) === u ? UI.climbPick(B, u, x, y) : null; if (czC != null) { var cfC = UI.climbFace(B, u, x, y); B.climbZ = null; return UI.command(B, u, cfC && cfC.atFoot ? { do: 'move', x: x, y: y, cz: czC, face: cfC.face } : { do: 'move', x: x, y: y, cz: czC }); } return UI.command(B, u, { do: 'move', x: x, y: y }); } // (face: a face picked at its foot -- battle.js faceClimb, 12-09) // (cz: a climber's height on the face, §2.18) // (fz: the layer, flight at a height)
       if (v === 'far') { var fzD = UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (fzD != null) { B.flyZ = null; return UI.command(B, u, { do: 'dashmove', x: x, y: y, fz: fzD }); } return UI.command(B, u, { do: 'dashmove', x: x, y: y }); } // (a dash at a layer: flight at a height, 10-08)
       if (v === 'rope') return UI.command(B, u, { do: 'ropeclimb', x: x, y: y });
       return;
@@ -2151,7 +2205,7 @@
         var crC = D.constructs && D.constructs.row(B, u, anim, down); if (crC) { anim = crC.anim; if (crC.frame != null) { o.frame = crC.frame; o.once = false; } }
         // climbing (10-04, Griz: "climbing poses - might use them as stand in for the edifice fight"): up a face, along a rope, or hanging on one part way,
         // a sheet with a climb row plays it (battle.js moveAlong's tween modes); one hanging still holds its first frame
-        var climbing = !down && has('climb') && ((u.tween && (u.tween.mode === 'climb' || u.tween.mode === 'ropedown')) || (u.hang && G.hanging(u)));
+        var climbing = !down && has('climb') && ((u.tween && (u.tween.mode === 'climb' || u.tween.mode === 'ropedown' || u.tween.mode === 'face')) || (u.hang && G.hanging(u)));
         if (climbing) { anim = 'climb'; o.once = false; if (!u.tween) o.frame = 0; }
         // clinging to a face (art 118, 12-08 -- Griz, of a spider's floor walk turned onto the wall by code: "weird, i thought we could just recut the floor walking spiders at 90
         // degree difference, I guess outbox the art request"): a sheet with a `cling` row is drawn in it while it hangs on a face, on the face and turned to it (UI.clingAt) --
@@ -2875,7 +2929,8 @@
     // the cursor: red where the current thing can't go
     var s0 = G.map.at(cx, cy);
     var czP = tool === 'move' && UI.climber(B) === u ? UI.climbPick(B, u, cx, cy) : null; if (czP != null) { var cfP = UI.climbFace(B, u, cx, cy); if (cfP) airColumn(cfP.foot[0], cfP.foot[1], czP, null, 0, 'ok'); } // (a climber's height picked: the column at the face's foot to it, 'N ft up' -- §2.18, 10-15)
-    var lzC = tool === 'move' && UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (lzC != null) LAYERZ = lzC; // (a flier's move at a layer: the cursor at the layer, red where it cannot go -- Griz, 10-08, "when out of autodash move square becomes red to explain why clicking fails to move you")
+    var lzC = tool === 'move' && UI.flyer(B) === u ? UI.layerZ(B, u) : null; if (lzC != null) LAYERZ = lzC;
+    var rcW = tool === 'move' && UI.climber(B) === u && czP == null ? reachCache(B, u) : null, feW = rcW && rcW.face && rcW.face[cx + ',' + cy]; if (feW) { LAYERZ = u.hang.z; airColumn(cx, cy, u.hang.z, feW, u.turn.move, 'ok'); } // (along the face at its height: the cursor there, 'N ft up', its cost -- G.faceReach, 12-09) // (a flier's move at a layer: the cursor at the layer, red where it cannot go -- Griz, 10-08, "when out of autodash move square becomes red to explain why clicking fails to move you")
     if (s0 && s0.open) { var v = UI.valid(B, u, cx, cy); lineSq(ctx, cx, cy, v === 'no' ? ((tool === 'move' || tool === 'menu' || tool === 'attack') && fearSquares(B, u)[cx + ',' + cy] ? FEAR_COL : R('red', 4)) : v === 'cut' ? R('fire', 2) : v === 'far' || v === 'rope' || v === 'rung' || v === 'take' || v === 'takelight' ? R('gold', 2) : v === 'self' ? R('gold', 4) : R('bone', 2), 1, 1); }
     LAYERZ = null;
     // A BIG ONE UNDER THE MOUSE, OUTLINED (12-08, the grid seat, his card eyes-cube-pick-1013: "on valid attack all the floor tiles associated with the giant highlight" -- the

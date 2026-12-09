@@ -1847,7 +1847,9 @@
     switch (c.do) {
       case 'move': {
         if (c.fz != null && G.winged(u)) { yield* this.flyMove(u, c.x, c.y, c.fz); return; } // (at a layer: flight at a height, 10-08)
-        if (c.cz != null && u.climbs && u.hang && u.hang.face && G.hanging(u) && c.x === u.x && c.y === u.y) { yield* this.clingTo(u, c.cz); return; } // (clinging: up or down its face to the height picked -- the grid's rules §2.18, 10-15)
+        if (c.cz != null && u.climbs && u.hang && u.hang.face && G.hanging(u) && c.x === u.x && c.y === u.y && !(c.face && (c.face[0] !== u.hang.face[0] || c.face[1] !== u.hang.face[1]))) { yield* this.clingTo(u, c.cz); return; } // (clinging: up or down its face to the height picked -- the grid's rules §2.18, 10-15)
+        if (c.face && u.climbs) { yield* this.faceClimb(u, c.x, c.y, c.face, c.cz); return; } // (a face picked, not its top: to its foot and up it to the height picked -- 12-09)
+        if (c.cz == null && u.climbs && u.hang && u.hang.face && G.hanging(u) && !byAI(u)) { var frM = G.faceReach(u, T.move); if (frM[c.x + ',' + c.y]) { yield* this.faceWalk(u, frM, c.x, c.y); return; } } // (clinging: along the face at its height -- 12-09)
         var rm = G.reach(u, T.move), path = G.path(rm, c.x, c.y);
         if (!path || !path.length || !rm[c.x + ',' + c.y].stand) return;
         if (!byAI(u)) { // (a hand's click that would fall, or risk it: asked first -- fallLines; and a climb that takes a check, a Rope & Grapple in the pack: USE GRAPPLE -- 10-04, Griz)
@@ -2399,6 +2401,30 @@
     this.keepInView(u); yield STEP_FRAMES + 2 * can; u.anim = 'idle';
     if (this.readyArmed()) yield* this.readyHook(u, 'move');
   };
+  // ALONG THE FACE, AND UP IT FROM ITS FOOT (12-09, Griz: "the climbing up the wall only works if you can target a 'top' of that wall and you can seem to move horizontally once
+  // you're on the wall"; the grid's rules item 13). faceWalk: a clinger moves along its face at its height to a square of G.faceReach, step by step through moveAlong (each step
+  // 5 ft off its move and its turn's climb; opportunity attacks reckoned at the cling's height -- G.onSlide), its hang carried square to square, turned round a corner where the walk
+  // turns one. faceClimb: a face picked at its foot (ui.js: the mouse on the face, or Shift+wheel with the cursor on its foot), not its top -- to the foot (along the face if it
+  // clings already, else walking), then up the face to the height picked and it clings there (clingTo); the top need not be a square it could stand on
+  Battle.prototype.faceWalk = function* (u, fr, x, y) {
+    var path = G.facePath(fr, x, y), h = u.hang; if (!path.length || !h) return;
+    var sl = {}; path.forEach(function (p) { sl[p[0] + ',' + p[1]] = fr[p[0] + ',' + p[1]]; }); h.slide = sl;
+    var n0 = path.length;
+    try { yield* this.moveAlong(u, path, { spend: true, face: true }); }
+    finally { delete h.slide; if (u.hang) delete u.hang.slide; }
+    if (u.hang && u.hang.face && G.hanging(u) && u.hp > 0 && !u.dead) this.card(['{y}' + nameOf(u) + '{/} climbs ' + n0 * 5 + ' ft along the face and clings there, ' + Math.round((u.hang.z - G.groundAt(u, u.x, u.y)) / G.map.def.step) * 2.5 + ' ft above the ground.'], 240);
+  };
+  Battle.prototype.faceClimb = function* (u, x, y, face, cz) {
+    var T = u.turn, L = G.LAYER(), d = [Math.sign(face[0] - x), Math.sign(face[1] - y)];
+    if (!(u.x === x && u.y === y)) { yield* this.exec(u, { do: 'move', x: x, y: y }); if (u.x !== x || u.y !== y || u.hp <= 0 || u.dead || this.overStop(u)) return; }
+    if (cz == null) return;
+    var hung = !!(u.hang && u.hang.face && G.hanging(u)), z0 = hung ? u.hang.z : G.groundAt(u, x, y);
+    var fa = G.faceAt(u, x, y, Math.max(z0, G.groundAt(u, x, y) + L), d, false);
+    if (!fa) { D.sfx('error'); this.card(['{o}' + nameOf(u) + ' has no face to climb there.{/}'], 160); return; }
+    if (!hung) u.hang = { face: fa.face, foot: [x, y], z: z0 }; else { u.hang.face = fa.face; delete u.hang.down; }
+    yield* this.clingTo(u, cz);
+    if (u.hang && !hung && u.hang.z <= G.groundAt(u, u.x, u.y) + 0.5) delete u.hang; // (no climb made: still on the floor)
+  };
   // the drag (SRD 5.1, "When you move, you can drag or carry the grappled creature with you"; 10-15): after the grappler's walk, the one it holds is pulled into the last square
   // behind it -- along the way it came -- or, with nowhere to stand, let go
   Battle.prototype.moveAlong = function* (u, path, o) {
@@ -2467,10 +2493,11 @@
             if (u.conds.restrained || u.conds.paralyzed || u.conds.stunned || u.conds.asleep) { u.anim = 'idle'; if (o && o.spend) T.move = 0; return; }
             // knocked flat by it (the Keeper's Slam; 10-03, Griz after the stream: "prone too long?"): it stands for half its speed if the walk has that
             // much left (SRD 5.1), else it crawls on; the walk runs out where it runs out
-            if (u.conds.prone && o && o.spend && !u.ethereal) { RU.rise(this, u); fell = true; cost = G.stepCost(u, u.x, u.y, nx, ny, { ghost: u.ethereal }); if (T.move < cost) { u.anim = 'idle'; return; } }
+            if (u.conds.prone && o && o.spend && !u.ethereal && !(o.face && !(u.hang && G.hanging(u)))) { RU.rise(this, u); fell = true; cost = G.stepCost(u, u.x, u.y, nx, ny, { ghost: u.ethereal }); if (T.move < cost) { u.anim = 'idle'; return; } } // (not one fallen off a face it walked along: that walk is over -- faceWalk, 12-09)
           }
         }
       }
+      if (o && o.face && !(u.hang && u.hang.slide && G.hanging(u))) { u.anim = 'idle'; return; } // (along a face and off it on the way -- a blow's fall, a shove: the walk along it ends there, 12-09)
       if (!(o && o.keepFacing)) u.facing = D.spr.facingFor(nx - u.x, ny - u.y); // (o.keepFacing: a step back that keeps its face to the foe -- Give Ground, 10-08)
       var wasIn = D.magic.webAt(this, u), stepFrom = { x: u.x, y: u.y }; // (stepFrom: the square it left -- the Keeper's readied wall asks which way it stepped along the stair; the tween is gone by then in the page's frame loop)
       var csN = G.climbsUp(u, u.x, u.y, nx, ny), kindN = G.faceKind(nx, ny), cDC = G.climbDC(csN, u, kindN), z0 = G.gzAt(u, u.x, u.y), z1 = G.gzAt(u, nx, ny), stZ = G.map.def.step;
@@ -2479,7 +2506,7 @@
       if (G.winged(u) && (u.fz != null || u.flies) && !u.floats) { stF = Math.max(3, Math.round(stF / 2)); cliffM = null; } // (a flier's step twice a walker's pace, over any ledge without a climb: Griz, 10-08, "so flight looks faster than walking")
       // a rope (grid.js G.ropeOn): along it, no check and no fall, up the face or out over the edge and down it; off one part way up, down it first and then the step
       var rpS = G.ropeOn(u, u.x, u.y, nx, ny), hung0 = !!(u.hang && G.hanging(u));
-      if (rpS) cliffM = z1 > z0 ? 'climb' : 'ropedown'; else if (hung0) cliffM = 'climb';
+      if (rpS) cliffM = z1 > z0 ? 'climb' : 'ropedown'; else if (hung0) cliffM = o && o.face && G.onSlide(u, nx, ny) ? 'face' : 'climb'; // ('face': along the face at its height, level -- faceWalk, 12-09)
       // part way along it, as far as the move goes, and it hangs there (10-04, Griz: "a roped face is gonna be a movement stopping point"; exec 'ropeclimb' asks it)
       // ... or to the rung the hand picked (o.stopZ: exec 'ropeclimb' with z, 10-04 night), whether or not the move could have taken it the whole way
       // ... and 5 ft short of the next climber on it, a hang there (Battle.ropeCap, 10-14: "stay 5 feet below the other on the rope"); already that close, no climb
@@ -2579,6 +2606,7 @@
       if (u.engulfing && D.engulf) D.engulf.sync(this, u); // (and the ones it has engulfed, inside it: js/engulf.js, 11-25)
       var dropFt = G.map.def.climb && !u.flies && !u.climbs && !rpS && !hung0 ? (z0 - z1) / stZ * 2.5 : 0; // (a drop down a cliff: SRD 5.1 Falling -- 1d6 bludgeoning for every 10 feet, and it lands prone; one with a climb speed climbs down, as one on a rope does)
       if (csD && !csDmiss) dropFt = 0; // (climbed down: no fall)
+      var slE = cliffM === 'face' && u.hang && u.hang.slide && u.hang.slide[nx + ',' + ny]; if (slE) { u.hang.face = slE.face.slice(); u.hang.foot = [nx, ny]; if (o && o.spend && T.climbLeft != null) T.climbLeft = Math.max(0, T.climbLeft - cost); } // (along the face: the hang goes with it, onto the face beside this square -- faceWalk, 12-09)
       if (u.hang && !G.hanging(u)) delete u.hang; // (off the rope: at its top, or stepped away from its foot)
       if (o && o.spend) { T.move -= cost; T.moved = (T.moved || 0) + cost; } // (moved: what it has walked this turn -- the Thief's Supreme Sneak asks)
       this.keepInView(u);

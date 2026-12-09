@@ -38,11 +38,12 @@
   // a body's height in steps: 5 ft a size (SRD 5.1: a creature's space is a cube -- Medium 5 ft, Large 10, Huge 15); and where it would be at (x, y), for G.occupant -- its ground
   // there, or its hang (G.gzAt), and whether it hangs
   G.bodyH = function (u) { return 2 * ((u && u.size) || 1); };
-  G.bodyAt = function (u, x, y) { return { z: G.gzAt(u, x, y), h: G.bodyH(u), hangs: !!(u.hang && G.hanging(u) && x === u.x && y === u.y) }; };
+  G.bodyAt = function (u, x, y) { return { z: G.gzAt(u, x, y), h: G.bodyH(u), hangs: !!(u.hang && G.hanging(u) && ((x === u.x && y === u.y) || G.onSlide(u, x, y))) }; };
   // do u's body and the asker's (o) meet in height, at a square they share?
   G.sharesZ = function (u, o) { var st = G.map.def.step, lo = G.gzAt(u, u.x, u.y), hi = lo + G.bodyH(u) * st; return lo < o.z + o.h * st && o.z < hi; };
   G.hostile = function (a, b) { return a.side !== b.side; };
-  G.gzAt = function (u, x, y) { if (u && u.hang && x === u.x && y === u.y && G.hanging(u)) return u.hang.z; var z = G.groundAt(u, x, y); return u && u.fz != null ? Math.max(z, u.fz) : z; };
+  G.gzAt = function (u, x, y) { if (u && u.hang && ((x === u.x && y === u.y) || G.onSlide(u, x, y)) && G.hanging(u)) return u.hang.z; // (G.onSlide: a square of a walk along the face it clings to, at the cling's height -- 12-09)
+ var z = G.groundAt(u, x, y); return u && u.fz != null ? Math.max(z, u.fz) : z; };
   G.groundAt = function (u, x, y) { var z = 0; G.foot(u, x, y).forEach(function (p) { z = Math.max(z, G.map.gz(p[0], p[1])); }); return z; };
   // FLIGHT AT A HEIGHT (the grid's rules §2.17; RULED 10-08 on the lane's lean, Griz: "Where the mousewheel becomes the vertical selection - yes"): a flier's own height, `u.fz`,
   // absolute, in the map's drawing px (gz) -- null on the surface, where it goes over the tops as it always has; else the layer it holds, 5 ft a layer (two steps of 2.5 ft).
@@ -281,11 +282,12 @@
   var stepCost0 = G.stepCost, reach0 = G.reach;
   G.prone = function (u, o) { return !!(u && u.conds && u.conds.prone && u.hp > 0 && !(o && (o.ghost || o.upright))); };
   G.stepCost = function (u, x0, y0, x1, y1, o) {
+    if (u.hang && x0 === u.x && y0 === u.y && G.onSlide(u, x1, y1) && G.hanging(u)) return 5; // (along the face it clings to, at its height: a climb speed's 5 ft a square -- G.faceReach, 12-09)
     var rp = !(o && o.noRope) && G.ropeOn(u, x0, y0, x1, y1), c = stepCost0.call(this, u, x0, y0, x1, y1, rp ? Object.assign({}, o, { roped: true }) : o);
     if (c !== Infinity && G.prone(u, o)) c += 5;
     if (c === Infinity) return c;
     if (rp) { var nR = Math.round(Math.abs(G.gzAt(u, x1, y1) - G.gzAt(u, x0, y0)) / G.map.def.step); return c + Math.max(0, (D.Battle && D.Battle.ropeCost ? D.Battle.ropeCost(rp, nR) : nR * 5) - 5); } // (along a rope, up or down: 5 ft of movement a step, the square's own 5 in it; half on a knotted Rope of Climbing -- battle.js Battle.ropeFt, 11-16)
-    if (u.hang && x0 === u.x && y0 === u.y && G.hanging(u) && !G.climbOn(u, x1, y1)) return c + (function (nH) { return D.Battle && D.Battle.ropeCost ? D.Battle.ropeCost(u.hang.rope, nH) : nH * 5; })(Math.round((u.hang.z - G.map.gz(u.x, u.y)) / G.map.def.step)); // (off a rope part way up, anywhere but its top: down it first, 5 ft a step -- half on a knotted Rope of Climbing; a clinger's own face, or the lip beside it, is the climb on, below)
+    if (u.hang && x0 === u.x && y0 === u.y && G.hanging(u) && !G.climbOn(u, x1, y1)) return c + (function (nH) { return u.hang.face && u.climbs ? Math.ceil(nH * 2.5 / 5) * 5 : D.Battle && D.Battle.ropeCost ? D.Battle.ropeCost(u.hang.rope, nH) : nH * 5; })(Math.round((u.hang.z - G.map.gz(u.x, u.y)) / G.map.def.step)); // (off a rope part way up, anywhere but its top: down it first, 5 ft a step -- half on a knotted Rope of Climbing; a clinger's own face, or the lip beside it, is the climb on, below)
     // (monsters' climb spots three apart along a face -- 10-05, Griz: "can we make the monsters valid wall climb spots 3 rows apart from each other?": a foe's step up a face, onto a face
     // square or the climb on from a cling, is no step where another foe clings within two squares of that square; its own face stays its own)
     if (u.side === 'foe' && G.map.def.climb && G.gzAt(u, x1, y1) - G.gzAt(u, x0, y0) > G.map.def.step && !(u.hang && u.hang.face && x1 === u.hang.face[0] && y1 === u.hang.face[1]) && G.units.some(function (w) { return w !== u && w.side === 'foe' && w.hang && w.hang.face && G.hanging(w) && Math.max(Math.abs(w.hang.face[0] - x1), Math.abs(w.hang.face[1] - y1)) < 3; })) return Infinity;
@@ -304,6 +306,55 @@
   // climbing) and when it finishes its climb it walks into the fountain street without apparent fall damage" -- with its top square taken, the only path its reach map had was down the
   // face and round by the street; now it clambers over the lip beside the one who blocks it, as anyone would). The ground rule is unchanged: down the face costs the whole height
   G.climbOn = function (u, x1, y1) { var f = u.hang && u.hang.face; if (!f) return false; if (x1 === f[0] && y1 === f[1]) return true; var st = G.map.def.step; return Math.max(Math.abs(x1 - f[0]), Math.abs(y1 - f[1])) <= 1 && Math.abs(G.map.gz(x1, y1) - G.map.gz(f[0], f[1])) <= st && Math.max(Math.abs(x1 - u.x), Math.abs(y1 - u.y)) <= 1; };
+  // A CLINGER'S WALK ALONG ITS FACE (12-09, Griz, on his door ?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor: "the climbing up the wall only works if you can target a
+  // 'top' of that wall and you can seem to move horizontally once you're on the wall"; his 12-08 "a spider up 2 squares should be able to walk along that wall at that height"; the
+  // grid's rules item 13). SRD 5.1: a climb speed climbs at that speed with no extra movement; Spider Climb "can climb difficult surfaces ... without needing to make an ability check".
+  // One clinging to a face (u.hang.face) moves square by square along it at the cling's height, 5 ft a square off its move and its turn's climb -- on along the same wall, or round
+  // its corner onto the next face (outer or inner) -- where every square its footprint's edge looks onto that way stands at least 5 ft over the cling and the ground under the
+  // footprint at least 5 ft under it, and no other body is in that band. Before, a step off a cling climbed down at the rope's double cost and stood on the floor. `d`, the way
+  // from the foot to the face: [dx, dy], one of the four. { face, d, zB } or null
+  G.FACE_DIRS = [[0, -1], [-1, 0], [0, 1], [1, 0]];
+  G.faceAt = function (u, x, y, z, d, others) {
+    var L = G.LAYER(), m = G.map, f = G.foot(u, x, y), inF = {}, zB = 0, face = null;
+    for (var i = 0; i < f.length; i++) { var s = m.at(f[i][0], f[i][1]); if (!s || !s.open) return null; inF[f[i][0] + ',' + f[i][1]] = 1; zB = Math.max(zB, m.gz(f[i][0], f[i][1])); }
+    if (zB > z - L) return null; // (5 ft over the ground at the least: lower, it stands)
+    for (var j = 0; j < f.length; j++) {
+      var qx = f[j][0] + d[0], qy = f[j][1] + d[1]; if (inF[qx + ',' + qy]) continue;
+      var q = m.at(qx, qy); if (!q || !q.open || m.gz(qx, qy) < z + L) return null; // (the face at least 5 ft over the cling: clingTo's own cap)
+      if (!face || qx + qy < face[0] + face[1]) face = [qx, qy];
+    }
+    if (!face) return null;
+    if (others !== false) { var body = { z: z, h: G.bodyH(u) }, fk = inF; if (G.units.some(function (w) { return w !== u && G.present(w) && !w.object && G.foot(w).some(function (p) { return fk[p[0] + ',' + p[1]]; }) && G.sharesZ(w, body); })) return null; }
+    return { face: face, d: d, zB: zB };
+  };
+  // the squares along the faces u's cling reaches this turn: { 'x,y': { x, y, cost, prev, face, d } }, its own square left out; a walk keeps the way it faces where it can, else turns a
+  // corner onto a face that touches the one it is on (never the face behind it); a diagonal step needs one of the squares it cuts between open under the cling (no squeeze through a crack)
+  G.faceReach = function (u, budget) {
+    var h = u && u.hang, out = {}; if (!h || !h.face || !h.foot || !G.hanging(u) || !u.climbs || !u.spiderClimb) return out; // (Spider Climb's alone -- his 12-08 "not all climbers, but spiders for sure"; a climb speed without it still climbs up and down its column)
+    var T = u.turn, cap = Math.floor(Math.min(budget, T && T.climbLeft != null ? T.climbLeft : u.climbs) / 5) * 5, z = h.z, m = G.map, L = G.LAYER();
+    var d0 = [Math.sign(h.face[0] - h.foot[0]), Math.sign(h.face[1] - h.foot[1])]; if (!d0[0] && !d0[1]) return out;
+    function edge(x, y, d) { var f = G.foot(u, x, y), inF = {}, e = []; f.forEach(function (p) { inF[p[0] + ',' + p[1]] = 1; }); f.forEach(function (p) { var k = (p[0] + d[0]) + ',' + (p[1] + d[1]); if (!inF[k]) e.push([p[0] + d[0], p[1] + d[1]]); }); return e; }
+    function touches(a, b) { return a.some(function (p) { return b.some(function (q) { return Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])) <= 1; }); }); }
+    var start = { x: u.x, y: u.y, cost: 0, prev: null, d: d0, face: h.face }, seen = {}, open = [start]; seen[u.x + ',' + u.y] = start;
+    var N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    while (open.length) {
+      var c = open.shift(); if (c.cost + 5 > cap) continue;
+      var eC = edge(c.x, c.y, c.d);
+      for (var n = 0; n < N8.length; n++) {
+        var nx = c.x + N8[n][0], ny = c.y + N8[n][1], k = nx + ',' + ny; if (seen[k]) continue;
+        if (N8[n][0] && N8[n][1] && !(m.gz(c.x + N8[n][0], c.y) <= z - L && m.at(c.x + N8[n][0], c.y)) && !(m.gz(c.x, c.y + N8[n][1]) <= z - L && m.at(c.x, c.y + N8[n][1]))) continue;
+        var ways = [c.d].concat(G.FACE_DIRS.filter(function (d) { return !(d[0] === c.d[0] && d[1] === c.d[1]) && !(d[0] === -c.d[0] && d[1] === -c.d[1]); })), got = null;
+        for (var w = 0; w < ways.length && !got; w++) { var fa = G.faceAt(u, nx, ny, z, ways[w]); if (fa && touches(edge(nx, ny, ways[w]), eC)) got = fa; }
+        if (!got) continue;
+        var e = { x: nx, y: ny, cost: c.cost + 5, prev: c.x + ',' + c.y, face: got.face, d: got.d, stand: true, along: true }; seen[k] = e; out[k] = e; open.push(e);
+      }
+    }
+    return out;
+  };
+  G.facePath = function (fr, x, y) { var p = [], e = fr[x + ',' + y]; while (e && e.prev) { p.unshift([e.x, e.y]); e = fr[e.prev]; } return p; };
+  // a square of the face walk u is on now (battle.js faceWalk sets u.hang.slide for the walk's length): its body is at the cling's height there -- G.gzAt, G.bodyAt, the opportunity
+  // attacks' reckoning of where it steps to
+  G.onSlide = function (u, x, y) { var sl = u && u.hang && u.hang.slide; return !!(sl && sl[x + ',' + y]); };
   // a step DOWN a cliff taken by climbing (10-04, the Edifice handoff: "a drop of 10 ft or more offers CLIMB DOWN beside DROP"; SRD 5.1 Climbing: a climb down costs what a climb up does): the number of
   // steps, else 0. Read only for a unit with `cdown` set (battle.js exec 'move', for the hand that chose it); anyone else steps off a face as a drop, as before
   G.climbsDown = function (u, x0, y0, x1, y1) { var d = G.map && G.map.def; if (!(d && d.climb) || u.climbs || G.ropeOn(u, x0, y0, x1, y1) || G.winged(u)) return 0; var n = Math.round((G.gzAt(u, x0, y0) - G.gzAt(u, x1, y1)) / d.step); return n > 1 ? n : 0; };

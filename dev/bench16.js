@@ -5629,6 +5629,96 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eCB) { repCB.errors.push(String(eCB && eCB.stack || eCB).slice(0, 900)); }
     }
   }
+  // THE WALL WALK (mode=wallwalk1209; the seat wallwalk-1209, the grid's rules item 13 -- Griz, 12-09, on ?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor: "the climbing up the
+  // wall only works if you can target a 'top' of that wall and you can seem to move horizontally once you're on the wall"): a druid as a wolf spider picks the FACE at its foot and climbs
+  // part way with the top taken; clings there; walks along the face at its height, 5 ft a square off its move and its climb; round an outer corner; an opportunity attack at the cling's
+  // height; the giant spider's wall bite from the new square; the cling row's loop while it goes, turned to the face; off the face at a climb speed's cost; Spider Climb in the shape;
+  // the mouse on a face picks its foot and the height; the AI's spiders in a fight played through, no error
+  if (get('mode', '') === 'wallwalk1209') {
+    var repWW = { checks: [], errors: [] }, GW = D.grid, UIw = D.ui;
+    function okWW(what, v) { repWW.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkWW(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function runWW(it) { var r, v, n = 0, ps = []; while (n++ < 20000) { r = it.next(v); v = undefined; if (r.done) break; var y = r.value; if (y && y.prompt) { ps.push(y.prompt.title); v = y.prompt.opts[0].value; } } return ps; }
+    function linesWW(Bx, n0) { return (Bx.log || []).slice(n0).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); }); }
+    try {
+      var qW = '?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor', Bw = mkWW(qW), Mw = GW.map, stW = Mw.def.step, Lw = 2 * stW;
+      var drW = Bw.units.filter(function (u) { return u.side === 'party'; })[0], spW = Bw.units.filter(function (u) { return u.kind === 'giantspider'; })[0], puW = Bw.units.filter(function (u) { return u.kind === 'pudding'; })[0];
+      D.rules.startTurn(drW); Bw.active = drW; runWW(D.features.wildShape(Bw, drW, 'wolfspider'));
+      spW.x = 1; spW.y = 8; puW.x = 4; puW.y = 8; drW.x = 18; drW.y = 7; D.rules.startTurn(drW); drW.turn.action = 0;
+      // 1 Spider Climb comes with the shape (SRD 5.1 Wild Shape: the beast's statistics), and goes with it
+      okWW('1 the druid as a wolf spider: climbs ' + drW.climbs + ', Spider Climb ' + !!drW.spiderClimb + ' (want 40, true)', drW.climbs === 40 && drW.spiderClimb === true);
+      // 2 the top of the 22.5 ft face taken (a goblin-sized body stood on it: the puddings' square), the face picked at its foot, 10 ft: it walks there and climbs, and clings
+      puW.x = 18; puW.y = 4; // (the 2x2 pudding on 18..19,4..5: the face's top squares are taken)
+      var topFree = GW.reach(drW, drW.turn.move)['18,5'];
+      var n2 = (Bw.log || []).length; runWW(Bw.exec(drW, { do: 'move', x: 18, y: 6, face: [18, 5], cz: GW.map.gz(18, 6) + 2 * Lw }));
+      okWW('2 the top taken (' + (topFree && topFree.stand ? 'standable' : 'not standable') + '), the face picked at its foot 10 ft up: at ' + drW.x + ',' + drW.y + ', clinging ' + !!(drW.hang && GW.hanging(drW)) + ' at ' + (drW.hang ? (drW.hang.z - GW.map.gz(18, 6)) / stW * 2.5 : '-') + ' ft, move ' + drW.turn.move + ', climb ' + drW.turn.climbLeft + ' (want 18,6, true, 10, 25, 30) -- ' + linesWW(Bw, n2).join(' / '),
+        !(topFree && topFree.stand) && drW.x === 18 && drW.y === 6 && !!drW.hang && GW.hanging(drW) && drW.hang.z === GW.map.gz(18, 6) + 2 * Lw && drW.turn.move === 25 && drW.turn.climbLeft === 30);
+      puW.x = 4; puW.y = 8;
+      // 3 along the face at that height: the squares beside it on the same face, 5 ft each
+      var fr3 = GW.faceReach ? GW.faceReach(drW, drW.turn.move) : {}, k3 = Object.keys(fr3).sort();
+      okWW('3 the face walk from 18,6 at 10 ft reaches ' + k3.map(function (k) { return k + ' ' + fr3[k].cost + 'ft'; }).join(', ') + ' (want 17,6 and 19,6 at 5 ft, nothing else -- the towers either side are rock)', k3.join(';') === '17,6;19,6' && fr3['17,6'].cost === 5 && fr3['19,6'].cost === 5);
+      // 4 the click on the next square along: it stays on the face at 10 ft, its hang on the face beside its new square, 5 ft off the move and the climb
+      var n4 = (Bw.log || []).length; runWW(Bw.exec(drW, { do: 'move', x: 19, y: 6 }));
+      okWW('4 a step along the face: at ' + drW.x + ',' + drW.y + ' clinging ' + !!(drW.hang && GW.hanging(drW)) + ' to ' + (drW.hang ? drW.hang.face : '-') + ' at ' + (drW.hang ? (drW.hang.z - GW.map.gz(19, 6)) / stW * 2.5 : 0) + ' ft, move ' + drW.turn.move + ', climb ' + drW.turn.climbLeft + ' (want 19,6, true, 19,5, 10, 20, 25) -- ' + linesWW(Bw, n4).join(' / '),
+        drW.x === 19 && drW.y === 6 && !!drW.hang && GW.hanging(drW) && String(drW.hang.face) === '19,5' && drW.hang.z === GW.map.gz(19, 6) + 2 * Lw && drW.turn.move === 20 && drW.turn.climbLeft === 25);
+      // 5 hold and go up from there: 15 ft on the new column
+      runWW(Bw.exec(drW, { do: 'move', x: 19, y: 6, cz: GW.map.gz(19, 6) + 3 * Lw }));
+      okWW('5 up the new column to 15 ft: ' + (drW.hang ? (drW.hang.z - GW.map.gz(19, 6)) / stW * 2.5 : 0) + ' ft, move ' + drW.turn.move + ' (want 15, 15)', !!drW.hang && drW.hang.z === GW.map.gz(19, 6) + 3 * Lw && drW.turn.move === 15);
+      // 6 off the face to a square with no face (19,7): a climb speed's cost, 2.5 ft a step down -- 15 ft is 15, and the square's 5 (the rope's double was 30 and 5)
+      var c6 = GW.stepCost(drW, 19, 6, 19, 7);
+      okWW('6 off the face from 15 ft to the square in front: ' + c6 + ' ft of movement (want 20: 15 down at the climb speed, 5 the square)', c6 === 20);
+      // 7 an opportunity attack at the cling's height: the giant spider on the floor beside 19,6 bites as it walks back along the face out of reach (both at 10 ft now)
+      drW.x = 19; drW.y = 6; drW.hang = { face: [19, 5], foot: [19, 6], z: GW.map.gz(19, 6) + 2 * Lw }; D.rules.startTurn(drW); drW.turn.action = 0; spW.x = 20; spW.y = 6; spW.reaction = 1; spW.conds = {}; drW.hp = drW.maxhp; if (drW.beast) drW.beast.hp = drW.beast.maxhp;
+      var d7a = GW.dist(spW, drW), sv7 = D.seed; D.seed = 3;
+      var n7 = (Bw.log || []).length; var ps7 = runWW(Bw.exec(drW, { do: 'move', x: 17, y: 6 })); var l7 = linesWW(Bw, n7);
+      okWW('7 along the face out of the giant spider\'s reach (' + d7a + ' ft at the start): an opportunity attack ' + l7.some(function (l) { return /opportunity attack on Druid/.test(l); }) + ' -- ' + l7.slice(0, 3).join(' / '), d7a === 5 && l7.some(function (l) { return /opportunity attack on Druid/.test(l); }));
+      D.seed = sv7;
+      // 8 within its reach the whole way (from 19,6 to 18,6 at 10 ft, the spider at 19..20,7..8 below): no attack; the druid reaches the spider from the new square, and the spider it
+      function reshapeWW() { delete drW.hang; if (!drW.beast) { drW.feats.wildShape = 2; D.rules.startTurn(drW); runWW(D.features.wildShape(Bw, drW, 'wolfspider')); } if (drW.beast) drW.beast.hp = drW.beast.maxhp; drW.hp = drW.maxhp; drW.conds = {}; }
+      reshapeWW(); drW.x = 19; drW.y = 6; drW.hp = drW.maxhp; drW.conds = {}; drW.hang = { face: [19, 5], foot: [19, 6], z: GW.map.gz(19, 6) + 2 * Lw }; D.rules.startTurn(drW); drW.turn.action = 1; spW.x = 18; spW.y = 7; spW.reaction = 1;
+      var n8 = (Bw.log || []).length; runWW(Bw.exec(drW, { do: 'move', x: 18, y: 6 })); var l8 = linesWW(Bw, n8);
+      okWW('8 along the face inside its reach: no opportunity attack ' + !l8.some(function (l) { return /opportunity attack/.test(l); }) + '; at ' + drW.x + ',' + drW.y + ' it can bite the spider ' + Bw.canHit(drW, spW) + ' and the spider it ' + Bw.canHit(spW, drW), !l8.some(function (l) { return /opportunity attack/.test(l); }) && drW.x === 18 && Bw.canHit(drW, spW) && Bw.canHit(spW, drW));
+      // 9 the cling row while it goes along the face: UI.clingAt gives the face's spot mid-step, the cling row's loop (no held frame), turned NE to the lower-left face
+      reshapeWW(); drW.x = 18; drW.y = 6; drW.hang = { face: [18, 5], foot: [18, 6], z: GW.map.gz(18, 6) + 2 * Lw }; delete drW.tween; D.rules.startTurn(drW); Bw.active = drW;
+      var frW = GW.faceReach ? GW.faceReach(drW, drW.turn.move) : {}, g9 = frW['19,6'] && Bw.faceWalk ? Bw.faceWalk(drW, frW, 19, 6) : null, got9 = null;
+      if (g9) { g9.next(); Bw.t = 40; drW.tween && (drW.tween.t = Math.round(drW.tween.dur / 2)); var cv9 = document.createElement('canvas'); cv9.width = D.W; cv9.height = D.H; var d09 = D.spr.draw; D.spr.draw = function (ctx, name, anim, facing, t, x, y, o) { if (name === drW.sheet && !got9) got9 = { anim: anim, facing: facing, frame: o && o.frame }; return d09.apply(this, arguments); }; try { var ob9 = UIw.unitObj(Bw, drW); if (ob9) ob9.draw(cv9.getContext('2d')); } finally { D.spr.draw = d09; } runWW(g9); }
+      okWW('9 mid-step along the face: tween ' + (drW.tween ? drW.tween.mode : got9 ? 'played' : 'none') + ', drawn ' + (got9 ? got9.anim + ' facing ' + got9.facing + ' frame ' + got9.frame : 'nothing') + ' (want cling, 5, its loop: no frame held)', !!got9 && got9.anim === 'cling' && got9.facing === 5 && got9.frame == null);
+      // 10 the giant spider's wall bite from a square it walked to along the face (the AI's spider moved by the same walk): its clingbite row
+      spW.x = 17; spW.y = 6; spW.hang = { face: [17, 5], foot: [17, 6], z: GW.map.gz(17, 6) + 2 * Lw }; spW.conds = {}; delete spW.tween; drW.x = 20; drW.y = 9; delete drW.hang; D.rules.startTurn(spW); Bw.active = spW;
+      var fr10 = GW.faceReach ? GW.faceReach(spW, spW.turn.move) : {}; if (fr10['18,6'] && Bw.faceWalk) runWW(Bw.faceWalk(spW, fr10, 18, 6));
+      drW.x = 19; drW.y = 8; spW.turn = {}; Bw.active = spW; var it10 = Bw.attack(spW, drW, spW.attacks.bite, {}); it10.next(); Bw.active = null;
+      okWW('10 the giant spider walked along the face to ' + spW.x + ',' + spW.y + ' (clinging ' + !!(spW.hang && GW.hanging(spW)) + '), bites from there: ' + spW.anim + ' (want 18,6, true, clingbite)', spW.x === 18 && spW.y === 6 && !!spW.hang && GW.hanging(spW) && spW.anim === 'clingbite');
+      spW.x = 1; spW.y = 8; delete spW.hang; delete spW.tween; spW.anim = 'idle';
+      // 11 round an outer corner: the rock beside the tower opened for the check, the face walk from 17,6 goes on round onto the tower's west face at 16,5
+      var r16 = Mw.at(16, 5), o16 = { open: r16.open, walk: r16.walk }; r16.open = true; r16.walk = true;
+      drW.x = 17; drW.y = 6; drW.hang = { face: [17, 5], foot: [17, 6], z: GW.map.gz(17, 6) + 2 * Lw }; D.rules.startTurn(drW);
+      var fr11 = GW.faceReach ? GW.faceReach(drW, drW.turn.move) : {}, e11 = fr11['16,5'];
+      okWW('11 round the outer corner: 16,5 ' + (e11 ? 'reached at ' + e11.cost + ' ft, its face ' + e11.face : 'not reached') + ' (want 5 ft, 17,5)', !!e11 && e11.cost === 5 && String(e11.face) === '17,5');
+      r16.open = o16.open; r16.walk = o16.walk;
+      // 11b a climber without Spider Climb (his 12-08 "not all climbers, but spiders for sure"): the same cling, no walk along the face
+      drW.spiderClimb = false; var fr11b = GW.faceReach ? GW.faceReach(drW, drW.turn.move) : {}; drW.spiderClimb = true;
+      okWW('11b the same cling without Spider Climb walks the face to ' + (Object.keys(fr11b).join(', ') || 'nowhere') + ' (want nowhere); with it, to ' + Object.keys(fr11).join(', '), !Object.keys(fr11b).length && Object.keys(fr11).length > 0);
+      // 12 the mouse on the face: UI.facePick at the screen spot of the face 10 ft over 18,6 gives that foot, the face behind it and 10 ft; the foot then a place to start a climb
+      reshapeWW(); drW.x = 18; drW.y = 8; delete drW.hang; D.rules.startTurn(drW); Bw.req = { turn: drW }; Bw.tool = 'move'; Bw.cache = null;
+      var c12 = D.iso.center(18, 5.5, GW.map.gz(18, 6) + 2 * Lw + 4), s12 = D.iso.toScreen(c12.x, c12.y), fp12 = UIw.facePick ? UIw.facePick(Bw, drW, s12.x, s12.y) : null;
+      if (UIw.aimFace) UIw.aimFace(Bw, drW, fp12); var cf12 = UIw.climbFace(Bw, drW, 18, 6);
+      okWW('12 the mouse on the face 10 ft over 18,6: ' + JSON.stringify(fp12) + '; the foot\'s face ' + (cf12 ? (cf12.atFoot ? 'at the foot, ' + cf12.face : cf12.key) : 'none') + ', picked ' + (Bw.climbZ != null ? (Bw.climbZ - GW.map.gz(18, 6)) / stW * 2.5 : '-') + ' ft, the click ' + UIw.valid(Bw, drW, 18, 6) + ' (want foot 18,6, face 18,5, 10 ft; ok)',
+        !!fp12 && String(fp12.foot) === '18,6' && String(fp12.face) === '18,5' && fp12.z === GW.map.gz(18, 6) + 2 * Lw && !!cf12 && cf12.atFoot && Bw.climbZ === fp12.z && UIw.valid(Bw, drW, 18, 6) === 'ok');
+      // 13 clinging, a square along the face is a square the click takes (UI.valid ok), and the hand's own click there walks the face (exec); the AI's exec does not (its spiders as they were)
+      drW.x = 18; drW.y = 6; drW.hang = { face: [18, 5], foot: [18, 6], z: GW.map.gz(18, 6) + 2 * Lw }; D.rules.startTurn(drW); Bw.cache = null; Bw.climbZ = null; Bw.faceAim = null;
+      var v13 = UIw.valid(Bw, drW, 19, 6);
+      spW.x = 17; spW.y = 6; spW.hang = { face: [17, 5], foot: [17, 6], z: GW.map.gz(17, 6) + 2 * Lw }; drW.x = 20; drW.y = 10; delete drW.hang; D.rules.startTurn(spW); spW.conds = {};
+      runWW(Bw.exec(spW, { do: 'move', x: 18, y: 6 }));
+      okWW('13 the click along the face reads ' + v13 + ' (want ok); the AI\'s spider told to 18,6 from its cling at 17,6 ends at ' + spW.x + ',' + spW.y + ' clinging ' + !!(spW.hang && GW.hanging(spW)) + ' (want on the floor, as before)', v13 === 'ok' && !(spW.hang && GW.hanging(spW)));
+      // 14 the fight itself, the AI's spider and pudding and the druid's class AI, eight rounds, a face on the floor: no error
+      D.lastError = null; var B14 = mkWW(qW), e14 = 0, k14 = 0, v14; B14.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
+      var sp14 = B14.units.filter(function (u) { return u.kind === 'giantspider'; })[0]; sp14.x = 18; sp14.y = 6; sp14.hang = { face: [18, 5], foot: [18, 6], z: B14 && GW.map.gz(18, 6) + 2 * Lw };
+      while (B14.co && k14++ < 200000 && (B14.round || 0) <= 8) { var r14; try { r14 = B14.co.next(v14); } catch (eF) { e14++; repWW.errors.push(String(eF && eF.stack || eF).slice(0, 600)); break; } v14 = undefined; if (r14.done) break; var y14 = r14.value; if (y14 && y14.prompt) v14 = y14.prompt.opts[0].value; else if (y14 && y14.turn) v14 = { do: 'end' }; }
+      okWW('14 the fight played to its end or eight rounds with the giant spider on the face: ' + e14 + ' errors, round ' + B14.round + (D.lastError ? ', lastError ' + String(D.lastError).slice(0, 120) : ''), !e14 && !D.lastError);
+    } catch (eWW) { repWW.errors.push(String(eWW && eWW.stack || eWW).slice(0, 900)); }
+    var preWW = document.createElement('pre'); preWW.id = 'out'; preWW.textContent = 'BENCH16 ' + JSON.stringify(repWW); document.body.appendChild(preWW);
+    return;
+  }
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
   // and fight"): it stays under and follows footfalls, picks the tightest clump, comes up and leaps on it, bites one flat beside it, goes under again, works the road from the
   // verge, and leaves hurt badly (js/ai.js burrower). &door=<?npc=...> or &fight=<id> with &trace=1: one fight played by the class AI, each of the bulette's turns a line
