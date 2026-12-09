@@ -550,10 +550,14 @@ def facings(look):
 if __name__ == '__main__':
     args = sys.argv[1:]
     looks = [x for x in args if x in LOOKS] or list(LOOKS)
+    _sl = importlib.util.spec_from_file_location('sleeprow', os.path.join(ROOT, 'tools', 'sleeprow.py')); SLEEP = importlib.util.module_from_spec(_sl); _sl.loader.exec_module(SLEEP)
     for lk in looks:
         if 'measure' in args:
             measure(lk)
+        elif 'sleep' in args:   # (the sleep row alone, laid on the sheet as it stands: tools/sleeprow.py, art-wanted 116, 12-08)
+            if LOOKS[lk]['sheet'] in SLEEP.HERO: SLEEP.add(LOOKS[lk]['sheet'])
         else:
             build(lk, check='check' in args)
+            if LOOKS[lk]['sheet'] in SLEEP.HERO: SLEEP.add(LOOKS[lk]['sheet'])   # (a sheet cut again gets its sleep row laid again)
             if 'check' in args:
                 facings(lk)

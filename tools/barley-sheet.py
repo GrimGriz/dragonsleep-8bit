@@ -927,6 +927,7 @@ def facings():
 
 
 if __name__ == '__main__':
+    _sl = importlib.util.spec_from_file_location('sleeprow', os.path.join(ROOT, 'tools', 'sleeprow.py')); SLEEP = importlib.util.module_from_spec(_sl); _sl.loader.exec_module(SLEEP)
     args = sys.argv[1:]
     outfits = [o for o in OUTFITS if o in args] or list(OUTFITS)
     for o in outfits:
@@ -936,7 +937,10 @@ if __name__ == '__main__':
             measure(check='check' in args, say=True)
         elif 'legs' in args:
             walk_report()
+        elif 'sleep' in args:   # (the sleep row alone, laid on the sheet as it stands: tools/sleeprow.py, art-wanted 116, 12-08)
+            if O['name'] in SLEEP.HERO: SLEEP.add(O['name'])
         else:
             build(check='check' in args)
+            if O['name'] in SLEEP.HERO: SLEEP.add(O['name'])   # (a sheet cut again gets its sleep row laid again)
             if 'check' in args:
                 facings()

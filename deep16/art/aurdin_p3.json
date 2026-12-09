@@ -200,8 +200,24 @@
    "frames": 6,
    "fps": 10,
    "release": 3
+  },
+  "sleep": {
+   "y": 18816,
+   "fw": 54,
+   "fh": 34,
+   "ax": 27,
+   "ay": 17,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    3,
+    5
+   ]
   }
  },
  "source": "drawn by the art desk (ART-73, the Red Mantle and its supplements: every row in all five views), cut and snapped by tools/aurdin-sheet.py",
- "name": "Aurdin in the Red Mantle"
+ "name": "Aurdin in the Red Mantle",
+ "hold": [
+  "sleep (art-wanted 116, 12-08): one frame on the back, NW as drawn (the head at a headboard upper left) and NE its mirror; as long lying as the idle S stands; anchored at the body's middle -- tools/sleeprow.py"
+ ]
 }

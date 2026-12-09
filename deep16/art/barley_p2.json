@@ -142,7 +142,23 @@
    "ay": 60,
    "frames": 6,
    "fps": 10
+  },
+  "sleep": {
+   "y": 8640,
+   "fw": 48,
+   "fh": 32,
+   "ax": 24,
+   "ay": 16,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    3,
+    5
+   ]
   }
  },
- "source": "drawn by the art desk (Barley barefoot in his battered brown coat, the threshing flail drawn in his hands), cut and snapped by tools/barley-sheet.py coat; 70 pages, 3 of them attempts the desk marked broken or did not select"
+ "source": "drawn by the art desk (Barley barefoot in his battered brown coat, the threshing flail drawn in his hands), cut and snapped by tools/barley-sheet.py coat; 70 pages, 3 of them attempts the desk marked broken or did not select",
+ "hold": [
+  "sleep (art-wanted 116, 12-08): one frame on the back, NW as drawn (the head at a headboard upper left) and NE its mirror; as long lying as the idle S stands; anchored at the body's middle -- tools/sleeprow.py"
+ ]
 }

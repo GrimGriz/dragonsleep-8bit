@@ -63,6 +63,10 @@ PIECES = {
     'inn_bedside':  dict(page='P04', box=(1162, 120, 1394, 370), foot=(1, 1), h=22),
     'inn_chest':    dict(page='P04', box=(325, 530, 687, 824), foot=(1, 1), h=20),                    # (cut, not laid: no square names one yet)
     'inn_cupboard': dict(page='P04', box=(1085, 414, 1492, 863), foot=(2, 1), h=48),                  # (cut, not laid)
+    # the bed half again as long (12-08, the sleep-1208 cutter, on art-wanted 116's note: its sleepers "overhang the stock beds and fit only a 150% bed mock-up"): the same
+    # drawing at 1.5 x on two squares along x, its head at the back of the first and its foot half way onto the second (dx, dy: a quarter square back toward the head
+    # from the two's middle) -- laid only while js/innprops.js IP.BED15 is set, his word to give
+    'inn_bed15':    dict(page='P04', box=(325, 36, 716, 437), foot=(2, 1), h=54, dx=8, dy=4),
 }
 HELD = {'inn_counter': 'P02 lower centre: drawn near frontal (its top 0.13 a px across, not the grid\'s 0.5) and its rail on the customers\' side, which on the floor is '
                        'the side away from the camera -- held (the code\'s counter stands)',

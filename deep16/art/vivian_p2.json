@@ -61,12 +61,26 @@
    "frames": 6,
    "fps": 12,
    "release": 3
+  },
+  "sleep": {
+   "y": 3072,
+   "fw": 58,
+   "fh": 34,
+   "ax": 29,
+   "ay": 17,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    3,
+    5
+   ]
   }
  },
  "name": "Vivian",
  "hold": [
   "walk: the contacts still alike in some views, the lead boot repeating in S (the art desk's own notes; the fix asked, attempt 1 of 2)",
-  "S and N attack: check the blade reads toward the target at game size (the art desk's own note)"
+  "S and N attack: check the blade reads toward the target at game size (the art desk's own note)",
+  "sleep (art-wanted 116, 12-08): one frame on the back, NW as drawn (the head at a headboard upper left) and NE its mirror; as long lying as the idle S stands; anchored at the body's middle -- tools/sleeprow.py"
  ],
  "source": "drawn by the art desk (VIVIAN-ORIGINAL-OUTFIT-COMBAT-BATCH-A, 11-05, all five views -- it consolidates the 11-04 SE checkpoint, kept in _src/vivian/COMBAT-A-1104 -- and ART-MC-VIVIAN-COMBAT batch B, 11-04: her art-wanted section 37 identity), cut by tools/vivian-sheet.py; SW W NW mirrored; worn in leather (js/save.js SV.LOOK.vivian.armor)"
 }

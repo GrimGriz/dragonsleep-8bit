@@ -322,5 +322,8 @@ def cut(look):
 
 
 if __name__ == '__main__':                            # (tools/katarina-sheet.py loads this file for its cutter, and runs its own look)
+    _sl = importlib.util.spec_from_file_location('sleeprow', os.path.join(ROOT, 'tools', 'sleeprow.py')); SLEEP = importlib.util.module_from_spec(_sl); _sl.loader.exec_module(SLEEP)
     for lk in [a for a in sys.argv[1:] if a in LOOKS] or list(LOOKS):
-        cut(lk)
+        if 'sleep' not in sys.argv:   # (`sleep`: the sleep row alone, laid on the sheet as it stands -- tools/sleeprow.py, art-wanted 116, 12-08)
+            cut(lk)
+        if lk in SLEEP.HERO: SLEEP.add(lk)   # (a sheet cut again gets its sleep row laid again)

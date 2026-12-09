@@ -292,4 +292,7 @@ def cut():
 
 
 if __name__ == '__main__':
-    cut()
+    _sl = importlib.util.spec_from_file_location('sleeprow', os.path.join(ROOT, 'tools', 'sleeprow.py')); SLEEP = importlib.util.module_from_spec(_sl); _sl.loader.exec_module(SLEEP)
+    if 'sleep' not in sys.argv:   # (`sleep`: the sleep row alone, laid on the sheet as it stands -- tools/sleeprow.py, art-wanted 116, 12-08)
+        cut()
+    SLEEP.add(LOOK)   # (a sheet cut again gets its sleep row laid again)
