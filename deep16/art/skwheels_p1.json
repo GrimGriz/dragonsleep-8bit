@@ -1,0 +1,614 @@
+{
+ "_note": "S\u00f3lskaft's waterworks (tools/skwater-sheet.py, the art desk's answer to art-wanted 117, page 1, 2026-12-08): each cell a box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint's first square on the ground; `cells` names each tile's page, footprint (x, y) and the map's datum; `loops` the animations as the map orders them.",
+ "image": "art/skwheels_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "overshot_wheel_01": "0,0,160,163,96,86",
+  "overshot_wheel_02": "161,0,160,163,96,86",
+  "overshot_wheel_03": "322,0,159,163,95,86",
+  "overshot_wheel_04": "482,0,160,165,96,88",
+  "overshot_wheel_05": "643,0,160,163,96,87",
+  "overshot_wheel_06": "804,0,159,164,95,88",
+  "overshot_wheel_07": "0,166,160,163,96,86",
+  "overshot_wheel_08": "161,166,159,163,95,86",
+  "overshot_wheel_stopped": "321,166,159,163,95,86",
+  "hoist_wheel_01": "481,166,160,168,96,88",
+  "hoist_wheel_02": "642,166,160,168,96,88",
+  "hoist_wheel_03": "803,166,160,168,96,88",
+  "hoist_wheel_04": "0,335,160,168,96,88",
+  "hoist_wheel_05": "161,335,160,168,96,88",
+  "hoist_wheel_06": "322,335,160,168,96,88",
+  "hoist_wheel_07": "483,335,160,168,96,88",
+  "hoist_wheel_08": "644,335,160,168,96,88",
+  "hoist_wheel_stopped": "805,335,160,168,96,88",
+  "sluice_shut": "0,504,96,77,32,29",
+  "sluice_open_01": "97,504,96,77,32,29",
+  "sluice_open_02": "194,504,96,77,32,29",
+  "sluice_open_03": "291,504,96,77,32,29",
+  "sluice_open_04": "388,504,96,77,32,29",
+  "winding_drum_01": "485,504,59,79,29,47",
+  "winding_drum_02": "545,504,59,79,29,47",
+  "winding_drum_03": "605,504,59,79,29,47",
+  "winding_drum_04": "665,504,59,79,29,47",
+  "winding_drum_still": "725,504,59,79,29,47",
+  "lift_platform": "785,504,105,105,52,41",
+  "lift_shaft_mouth": "891,504,103,65,51,1",
+  "counterweight_stone": "0,610,96,152,64,104",
+  "counterweight_iron": "97,610,96,152,64,104",
+  "head_trough_straight_x_01": "194,610,63,45,31,13",
+  "head_trough_straight_x_02": "258,610,63,45,31,13",
+  "head_trough_straight_x_03": "322,610,63,45,31,13",
+  "head_trough_straight_x_04": "386,610,63,45,31,13",
+  "head_trough_end_x_01": "450,610,64,45,32,13",
+  "head_trough_end_x_02": "515,610,64,45,32,13",
+  "head_trough_end_x_03": "580,610,64,45,32,13",
+  "head_trough_end_x_04": "645,610,64,45,32,13",
+  "spill_x_01": "710,610,64,240,16,192",
+  "spill_x_02": "775,610,64,240,16,192",
+  "spill_x_03": "840,610,64,240,16,192",
+  "spill_x_04": "905,610,64,240,16,192"
+ },
+ "cells": {
+  "overshot_wheel_01": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-01",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_02": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-02",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_03": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-03",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_04": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-04",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_05": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-05",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_06": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-06",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_07": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-07",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_08": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-08",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "overshot_wheel_stopped": {
+   "page": 1,
+   "id": "OVERSHOT-WHEEL-STOPPED",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": "Approved checkpoint crop retained at 1\u00d7."
+  },
+  "hoist_wheel_01": {
+   "page": 1,
+   "id": "HOIST-WHEEL-01",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_02": {
+   "page": 1,
+   "id": "HOIST-WHEEL-02",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_03": {
+   "page": 1,
+   "id": "HOIST-WHEEL-03",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_04": {
+   "page": 1,
+   "id": "HOIST-WHEEL-04",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_05": {
+   "page": 1,
+   "id": "HOIST-WHEEL-05",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_06": {
+   "page": 1,
+   "id": "HOIST-WHEEL-06",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_07": {
+   "page": 1,
+   "id": "HOIST-WHEEL-07",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_08": {
+   "page": 1,
+   "id": "HOIST-WHEEL-08",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "hoist_wheel_stopped": {
+   "page": 1,
+   "id": "HOIST-WHEEL-STOPPED",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 130,
+   "notes": ""
+  },
+  "sluice_shut": {
+   "page": 1,
+   "id": "SLUICE-SHUT",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": ""
+  },
+  "sluice_open_01": {
+   "page": 1,
+   "id": "SLUICE-OPEN-01",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Include the spill in the visible envelope."
+  },
+  "sluice_open_02": {
+   "page": 1,
+   "id": "SLUICE-OPEN-02",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Include the spill in the visible envelope."
+  },
+  "sluice_open_03": {
+   "page": 1,
+   "id": "SLUICE-OPEN-03",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Include the spill in the visible envelope."
+  },
+  "sluice_open_04": {
+   "page": 1,
+   "id": "SLUICE-OPEN-04",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Include the spill in the visible envelope."
+  },
+  "winding_drum_01": {
+   "page": 1,
+   "id": "WINDING-DRUM-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 50,
+   "notes": ""
+  },
+  "winding_drum_02": {
+   "page": 1,
+   "id": "WINDING-DRUM-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 50,
+   "notes": ""
+  },
+  "winding_drum_03": {
+   "page": 1,
+   "id": "WINDING-DRUM-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 50,
+   "notes": ""
+  },
+  "winding_drum_04": {
+   "page": 1,
+   "id": "WINDING-DRUM-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 50,
+   "notes": ""
+  },
+  "winding_drum_still": {
+   "page": 1,
+   "id": "WINDING-DRUM-STILL",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 50,
+   "notes": ""
+  },
+  "lift_platform": {
+   "page": 1,
+   "id": "LIFT-PLATFORM",
+   "foot": [
+    2,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "lift_shaft_mouth": {
+   "page": 1,
+   "id": "LIFT-SHAFT-MOUTH",
+   "foot": [
+    2,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "counterweight_stone": {
+   "page": 1,
+   "id": "COUNTERWEIGHT-STONE",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 120,
+   "notes": ""
+  },
+  "counterweight_iron": {
+   "page": 1,
+   "id": "COUNTERWEIGHT-IRON",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 120,
+   "notes": ""
+  },
+  "head_trough_straight_x_01": {
+   "page": 1,
+   "id": "HEAD-TROUGH-STRAIGHT-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_straight_x_02": {
+   "page": 1,
+   "id": "HEAD-TROUGH-STRAIGHT-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_straight_x_03": {
+   "page": 1,
+   "id": "HEAD-TROUGH-STRAIGHT-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_straight_x_04": {
+   "page": 1,
+   "id": "HEAD-TROUGH-STRAIGHT-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_end_x_01": {
+   "page": 1,
+   "id": "HEAD-TROUGH-END-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_end_x_02": {
+   "page": 1,
+   "id": "HEAD-TROUGH-END-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_end_x_03": {
+   "page": 1,
+   "id": "HEAD-TROUGH-END-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "head_trough_end_x_04": {
+   "page": 1,
+   "id": "HEAD-TROUGH-END-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "spill_x_01": {
+   "page": 1,
+   "id": "SPILL-X-01",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  },
+  "spill_x_02": {
+   "page": 1,
+   "id": "SPILL-X-02",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  },
+  "spill_x_03": {
+   "page": 1,
+   "id": "SPILL-X-03",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  },
+  "spill_x_04": {
+   "page": 1,
+   "id": "SPILL-X-04",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  }
+ },
+ "loops": {
+  "overshot_wheel": {
+   "loop": [
+    "overshot_wheel_01",
+    "overshot_wheel_02",
+    "overshot_wheel_03",
+    "overshot_wheel_04",
+    "overshot_wheel_05",
+    "overshot_wheel_06",
+    "overshot_wheel_07",
+    "overshot_wheel_08"
+   ],
+   "stopped_state": "overshot_wheel_stopped"
+  },
+  "hoist_wheel": {
+   "loop": [
+    "hoist_wheel_01",
+    "hoist_wheel_02",
+    "hoist_wheel_03",
+    "hoist_wheel_04",
+    "hoist_wheel_05",
+    "hoist_wheel_06",
+    "hoist_wheel_07",
+    "hoist_wheel_08"
+   ],
+   "stopped_state": "hoist_wheel_stopped",
+   "reverse": "Play the same list in reverse for the return direction."
+  },
+  "sluice_open": {
+   "loop": [
+    "sluice_open_01",
+    "sluice_open_02",
+    "sluice_open_03",
+    "sluice_open_04"
+   ],
+   "stopped_state": "sluice_shut"
+  },
+  "winding_drum": {
+   "loop": [
+    "winding_drum_01",
+    "winding_drum_02",
+    "winding_drum_03",
+    "winding_drum_04"
+   ],
+   "stopped_state": "winding_drum_still"
+  },
+  "head_trough_straight_x": {
+   "loop": [
+    "head_trough_straight_x_01",
+    "head_trough_straight_x_02",
+    "head_trough_straight_x_03",
+    "head_trough_straight_x_04"
+   ]
+  },
+  "head_trough_end_x": {
+   "loop": [
+    "head_trough_end_x_01",
+    "head_trough_end_x_02",
+    "head_trough_end_x_03",
+    "head_trough_end_x_04"
+   ]
+  },
+  "spill_x": {
+   "loop": [
+    "spill_x_01",
+    "spill_x_02",
+    "spill_x_03",
+    "spill_x_04"
+   ]
+  }
+ },
+ "source": "generated by the art desk (2026-12-08, art-wanted 117: deep16/_src/ART-117-SOLSKAFT-WATERWORKS), cut by tools/skwater-sheet.py"
+}

@@ -1,0 +1,823 @@
+{
+ "_note": "S\u00f3lskaft's waterworks (tools/skwater-sheet.py, the art desk's answer to art-wanted 117, page 3, 2026-12-08): each cell a box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint's first square on the ground; `cells` names each tile's page, footprint (x, y) and the map's datum; `loops` the animations as the map orders them.",
+ "image": "art/skrace_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "ragna_wheel_01": "0,0,96,164,64,116",
+  "ragna_wheel_02": "97,0,96,164,64,116",
+  "ragna_wheel_03": "194,0,96,164,64,116",
+  "ragna_wheel_04": "291,0,96,164,64,116",
+  "ragna_wheel_05": "388,0,96,164,64,116",
+  "ragna_wheel_06": "485,0,96,164,64,116",
+  "ragna_wheel_07": "582,0,96,164,64,116",
+  "ragna_wheel_08": "679,0,96,164,64,116",
+  "ragna_wheel_stopped": "776,0,96,164,64,116",
+  "race_y_v1_01": "873,0,62,32,31,0",
+  "race_y_v1_02": "936,0,62,32,31,0",
+  "race_y_v1_03": "0,165,62,32,31,0",
+  "race_y_v1_04": "63,165,62,32,31,0",
+  "race_y_v2_01": "126,165,62,32,31,0",
+  "race_y_v2_02": "189,165,62,32,31,0",
+  "race_y_v2_03": "252,165,62,32,31,0",
+  "race_y_v2_04": "315,165,62,32,31,0",
+  "race_x_v1_01": "378,165,62,32,31,0",
+  "race_x_v1_02": "441,165,62,32,31,0",
+  "race_x_v1_03": "504,165,62,32,31,0",
+  "race_x_v1_04": "567,165,62,32,31,0",
+  "race_x_v2_01": "630,165,62,32,31,0",
+  "race_x_v2_02": "693,165,62,32,31,0",
+  "race_x_v2_03": "756,165,62,32,31,0",
+  "race_x_v2_04": "819,165,62,32,31,0",
+  "tail_pit_01": "882,165,62,32,31,0",
+  "tail_pit_02": "945,165,62,32,31,0",
+  "tail_pit_03": "0,198,62,32,31,0",
+  "tail_pit_04": "63,198,62,32,31,0",
+  "covenant_gate_lifted_01": "126,198,57,53,28,21",
+  "covenant_gate_lifted_02": "184,198,57,53,28,21",
+  "covenant_gate_lifted_03": "242,198,57,53,28,21",
+  "covenant_gate_lifted_04": "300,198,57,53,28,21",
+  "covenant_gate_down": "358,198,59,53,29,21",
+  "footbridge_x": "418,198,64,49,32,17",
+  "conduit_mouth_x_01": "483,198,64,62,32,30",
+  "conduit_mouth_x_02": "548,198,64,62,32,30",
+  "conduit_mouth_x_03": "613,198,64,62,32,30",
+  "conduit_mouth_x_04": "678,198,64,62,32,30",
+  "conduit_mouth_y_01": "743,198,64,72,32,40",
+  "conduit_mouth_y_02": "808,198,64,72,32,40",
+  "conduit_mouth_y_03": "873,198,64,72,32,40",
+  "conduit_mouth_y_04": "938,198,64,72,32,40",
+  "header_cistern_01": "0,271,160,109,64,30",
+  "header_cistern_02": "161,271,160,110,64,30",
+  "header_cistern_03": "322,271,160,110,64,30",
+  "header_cistern_04": "483,271,160,110,64,30",
+  "lead_pipe_y": "644,271,64,42,32,10",
+  "lead_pipe_x": "709,271,64,46,32,14",
+  "lead_pipe_elbow": "774,271,64,30,32,-2",
+  "lead_pipe_tee": "839,271,64,44,32,12",
+  "lead_pipe_down": "904,271,50,55,25,23",
+  "cistern_stair_wall_y": "955,271,64,58,32,26",
+  "cistern_stair_wall_x": "0,382,64,62,32,30",
+  "bricked_cut_x": "65,382,61,105,30,73",
+  "bricked_cut_y": "127,382,61,105,30,73",
+  "bricked_cut_stub_x": "189,382,51,33,25,1",
+  "bricked_cut_stub_y": "241,382,50,33,25,1",
+  "cistern_stair_head_x": "292,382,62,32,31,0",
+  "cistern_stair_head_y": "355,382,62,32,31,0"
+ },
+ "cells": {
+  "ragna_wheel_01": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-01",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_02": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-02",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_03": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-03",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_04": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-04",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_05": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-05",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_06": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-06",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_07": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-07",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_08": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-08",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "ragna_wheel_stopped": {
+   "page": 3,
+   "id": "RAGNA-WHEEL-STOPPED",
+   "foot": [
+    1,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 80,
+   "notes": ""
+  },
+  "race_y_v1_01": {
+   "page": 3,
+   "id": "RACE-Y-V1-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v1_02": {
+   "page": 3,
+   "id": "RACE-Y-V1-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v1_03": {
+   "page": 3,
+   "id": "RACE-Y-V1-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v1_04": {
+   "page": 3,
+   "id": "RACE-Y-V1-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v2_01": {
+   "page": 3,
+   "id": "RACE-Y-V2-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v2_02": {
+   "page": 3,
+   "id": "RACE-Y-V2-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v2_03": {
+   "page": 3,
+   "id": "RACE-Y-V2-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_y_v2_04": {
+   "page": 3,
+   "id": "RACE-Y-V2-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v1_01": {
+   "page": 3,
+   "id": "RACE-X-V1-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v1_02": {
+   "page": 3,
+   "id": "RACE-X-V1-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v1_03": {
+   "page": 3,
+   "id": "RACE-X-V1-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v1_04": {
+   "page": 3,
+   "id": "RACE-X-V1-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v2_01": {
+   "page": 3,
+   "id": "RACE-X-V2-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v2_02": {
+   "page": 3,
+   "id": "RACE-X-V2-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v2_03": {
+   "page": 3,
+   "id": "RACE-X-V2-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "race_x_v2_04": {
+   "page": 3,
+   "id": "RACE-X-V2-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "tail_pit_01": {
+   "page": 3,
+   "id": "TAIL-PIT-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "tail_pit_02": {
+   "page": 3,
+   "id": "TAIL-PIT-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "tail_pit_03": {
+   "page": 3,
+   "id": "TAIL-PIT-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "tail_pit_04": {
+   "page": 3,
+   "id": "TAIL-PIT-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "covenant_gate_lifted_01": {
+   "page": 3,
+   "id": "COVENANT-GATE-LIFTED-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 32,
+   "notes": ""
+  },
+  "covenant_gate_lifted_02": {
+   "page": 3,
+   "id": "COVENANT-GATE-LIFTED-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 32,
+   "notes": ""
+  },
+  "covenant_gate_lifted_03": {
+   "page": 3,
+   "id": "COVENANT-GATE-LIFTED-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 32,
+   "notes": ""
+  },
+  "covenant_gate_lifted_04": {
+   "page": 3,
+   "id": "COVENANT-GATE-LIFTED-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 32,
+   "notes": ""
+  },
+  "covenant_gate_down": {
+   "page": 3,
+   "id": "COVENANT-GATE-DOWN",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 32,
+   "notes": ""
+  },
+  "footbridge_x": {
+   "page": 3,
+   "id": "FOOTBRIDGE-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "conduit_mouth_x_01": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "conduit_mouth_x_02": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "conduit_mouth_x_03": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "conduit_mouth_x_04": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "conduit_mouth_y_01": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-Y-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "conduit_mouth_y_02": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-Y-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "conduit_mouth_y_03": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-Y-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "conduit_mouth_y_04": {
+   "page": 3,
+   "id": "CONDUIT-MOUTH-Y-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "header_cistern_01": {
+   "page": 3,
+   "id": "HEADER-CISTERN-01",
+   "foot": [
+    3,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "header_cistern_02": {
+   "page": 3,
+   "id": "HEADER-CISTERN-02",
+   "foot": [
+    3,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "header_cistern_03": {
+   "page": 3,
+   "id": "HEADER-CISTERN-03",
+   "foot": [
+    3,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "header_cistern_04": {
+   "page": 3,
+   "id": "HEADER-CISTERN-04",
+   "foot": [
+    3,
+    2
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 40,
+   "notes": "Reflected to align the long axis with X."
+  },
+  "lead_pipe_y": {
+   "page": 3,
+   "id": "LEAD-PIPE-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "lead_pipe_x": {
+   "page": 3,
+   "id": "LEAD-PIPE-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "lead_pipe_elbow": {
+   "page": 3,
+   "id": "LEAD-PIPE-ELBOW",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "lead_pipe_tee": {
+   "page": 3,
+   "id": "LEAD-PIPE-TEE",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "lead_pipe_down": {
+   "page": 3,
+   "id": "LEAD-PIPE-DOWN",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "cistern_stair_wall_y": {
+   "page": 3,
+   "id": "CISTERN-STAIR-WALL-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "cistern_stair_wall_x": {
+   "page": 3,
+   "id": "CISTERN-STAIR-WALL-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "bricked_cut_x": {
+   "page": 3,
+   "id": "BRICKED-CUT-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "bricked_cut_y": {
+   "page": 3,
+   "id": "BRICKED-CUT-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": null,
+   "notes": ""
+  },
+  "bricked_cut_stub_x": {
+   "page": 3,
+   "id": "BRICKED-CUT-STUB-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": ""
+  },
+  "bricked_cut_stub_y": {
+   "page": 3,
+   "id": "BRICKED-CUT-STUB-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": ""
+  },
+  "cistern_stair_head_x": {
+   "page": 3,
+   "id": "CISTERN-STAIR-HEAD-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "cistern_stair_head_y": {
+   "page": 3,
+   "id": "CISTERN-STAIR-HEAD-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  }
+ },
+ "loops": {
+  "ragna_wheel": {
+   "loop": [
+    "ragna_wheel_01",
+    "ragna_wheel_02",
+    "ragna_wheel_03",
+    "ragna_wheel_04",
+    "ragna_wheel_05",
+    "ragna_wheel_06",
+    "ragna_wheel_07",
+    "ragna_wheel_08"
+   ],
+   "stopped_state": "ragna_wheel_stopped"
+  },
+  "race_y_v1": {
+   "loop": [
+    "race_y_v1_01",
+    "race_y_v1_02",
+    "race_y_v1_03",
+    "race_y_v1_04"
+   ]
+  },
+  "race_y_v2": {
+   "loop": [
+    "race_y_v2_01",
+    "race_y_v2_02",
+    "race_y_v2_03",
+    "race_y_v2_04"
+   ]
+  },
+  "race_x_v1": {
+   "loop": [
+    "race_x_v1_01",
+    "race_x_v1_02",
+    "race_x_v1_03",
+    "race_x_v1_04"
+   ]
+  },
+  "race_x_v2": {
+   "loop": [
+    "race_x_v2_01",
+    "race_x_v2_02",
+    "race_x_v2_03",
+    "race_x_v2_04"
+   ]
+  },
+  "tail_pit": {
+   "loop": [
+    "tail_pit_01",
+    "tail_pit_02",
+    "tail_pit_03",
+    "tail_pit_04"
+   ]
+  },
+  "covenant_gate_lifted": {
+   "loop": [
+    "covenant_gate_lifted_01",
+    "covenant_gate_lifted_02",
+    "covenant_gate_lifted_03",
+    "covenant_gate_lifted_04"
+   ],
+   "stopped_state": "covenant_gate_down"
+  },
+  "conduit_mouth_x": {
+   "loop": [
+    "conduit_mouth_x_01",
+    "conduit_mouth_x_02",
+    "conduit_mouth_x_03",
+    "conduit_mouth_x_04"
+   ]
+  },
+  "conduit_mouth_y": {
+   "loop": [
+    "conduit_mouth_y_01",
+    "conduit_mouth_y_02",
+    "conduit_mouth_y_03",
+    "conduit_mouth_y_04"
+   ]
+  },
+  "header_cistern": {
+   "loop": [
+    "header_cistern_01",
+    "header_cistern_02",
+    "header_cistern_03",
+    "header_cistern_04"
+   ]
+  }
+ },
+ "source": "generated by the art desk (2026-12-08, art-wanted 117: deep16/_src/ART-117-SOLSKAFT-WATERWORKS), cut by tools/skwater-sheet.py"
+}

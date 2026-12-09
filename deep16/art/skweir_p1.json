@@ -1,0 +1,845 @@
+{
+ "_note": "S\u00f3lskaft's waterworks (tools/skwater-sheet.py, the art desk's answer to art-wanted 117, page 2, 2026-12-08): each cell a box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint's first square on the ground; `cells` names each tile's page, footprint (x, y) and the map's datum; `loops` the animations as the map orders them.",
+ "image": "art/skweir_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "intake_pool_v1_01": "0,0,62,32,31,0",
+  "intake_pool_v1_02": "63,0,62,32,31,0",
+  "intake_pool_v1_03": "126,0,62,32,31,0",
+  "intake_pool_v1_04": "189,0,62,32,31,0",
+  "intake_pool_v2_01": "252,0,62,32,31,0",
+  "intake_pool_v2_02": "315,0,62,32,31,0",
+  "intake_pool_v2_03": "378,0,62,32,31,0",
+  "intake_pool_v2_04": "441,0,62,32,31,0",
+  "intake_pool_v3_01": "504,0,62,32,31,0",
+  "intake_pool_v3_02": "567,0,62,32,31,0",
+  "intake_pool_v3_03": "630,0,62,32,31,0",
+  "intake_pool_v3_04": "693,0,62,32,31,0",
+  "intake_pool_v4_01": "756,0,62,32,31,0",
+  "intake_pool_v4_02": "819,0,62,32,31,0",
+  "intake_pool_v4_03": "882,0,62,32,31,0",
+  "intake_pool_v4_04": "945,0,62,32,31,0",
+  "wet_stone_v1": "0,33,62,32,31,0",
+  "wet_stone_v2": "63,33,62,32,31,0",
+  "wet_stone_v3": "126,33,62,32,31,0",
+  "wet_stone_v4": "189,33,62,32,31,0",
+  "coping_x": "252,33,52,33,26,1",
+  "coping_y": "305,33,52,33,26,1",
+  "coping_outer": "358,33,64,26,32,-6",
+  "coping_inner": "423,33,64,27,32,-5",
+  "weir_y_01": "488,33,63,51,31,19",
+  "weir_y_02": "552,33,63,51,31,19",
+  "weir_y_03": "616,33,63,51,31,19",
+  "weir_y_04": "680,33,63,51,31,19",
+  "covenant_notch_head": "744,33,32,56,16,24",
+  "launder_straight_x": "777,33,58,41,29,9",
+  "launder_straight_y": "836,33,53,41,26,9",
+  "launder_corner_left": "890,33,64,35,32,3",
+  "launder_corner_right": "955,33,45,41,22,9",
+  "launder_offtake_01": "0,90,56,41,28,9",
+  "launder_offtake_02": "57,90,56,41,28,9",
+  "launder_offtake_03": "114,90,56,40,28,9",
+  "launder_offtake_04": "171,90,56,41,28,9",
+  "launder_drop_x_01": "228,90,51,49,25,17",
+  "launder_drop_x_02": "280,90,51,49,25,17",
+  "launder_drop_x_03": "332,90,51,49,25,17",
+  "launder_drop_x_04": "384,90,51,49,25,17",
+  "runnel_x_01": "436,90,62,32,31,0",
+  "runnel_x_02": "499,90,62,32,31,0",
+  "runnel_x_03": "562,90,62,32,31,0",
+  "runnel_x_04": "625,90,62,32,31,0",
+  "runnel_y_01": "688,90,62,32,31,0",
+  "runnel_y_02": "751,90,62,32,31,0",
+  "runnel_y_03": "814,90,62,32,31,0",
+  "runnel_y_04": "877,90,62,32,31,0",
+  "runnel_bend_01": "940,90,62,32,31,0",
+  "runnel_bend_02": "0,140,62,32,31,0",
+  "runnel_bend_03": "63,140,62,32,31,0",
+  "runnel_bend_04": "126,140,62,32,31,0",
+  "pool_lip_x_01": "189,140,64,38,32,6",
+  "pool_lip_x_02": "254,140,64,38,32,6",
+  "pool_lip_x_03": "319,140,64,38,32,6",
+  "pool_lip_x_04": "384,140,64,38,32,6",
+  "show_fall_behind_x_01": "449,140,32,239,16,208",
+  "show_fall_behind_x_02": "482,140,32,240,16,208",
+  "show_fall_behind_x_03": "515,140,32,240,16,208",
+  "show_fall_behind_x_04": "548,140,32,240,16,208"
+ },
+ "cells": {
+  "intake_pool_v1_01": {
+   "page": 2,
+   "id": "INTAKE-POOL-V1-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v1_02": {
+   "page": 2,
+   "id": "INTAKE-POOL-V1-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v1_03": {
+   "page": 2,
+   "id": "INTAKE-POOL-V1-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v1_04": {
+   "page": 2,
+   "id": "INTAKE-POOL-V1-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v2_01": {
+   "page": 2,
+   "id": "INTAKE-POOL-V2-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v2_02": {
+   "page": 2,
+   "id": "INTAKE-POOL-V2-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v2_03": {
+   "page": 2,
+   "id": "INTAKE-POOL-V2-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v2_04": {
+   "page": 2,
+   "id": "INTAKE-POOL-V2-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v3_01": {
+   "page": 2,
+   "id": "INTAKE-POOL-V3-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v3_02": {
+   "page": 2,
+   "id": "INTAKE-POOL-V3-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v3_03": {
+   "page": 2,
+   "id": "INTAKE-POOL-V3-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v3_04": {
+   "page": 2,
+   "id": "INTAKE-POOL-V3-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v4_01": {
+   "page": 2,
+   "id": "INTAKE-POOL-V4-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v4_02": {
+   "page": 2,
+   "id": "INTAKE-POOL-V4-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v4_03": {
+   "page": 2,
+   "id": "INTAKE-POOL-V4-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "intake_pool_v4_04": {
+   "page": 2,
+   "id": "INTAKE-POOL-V4-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "wet_stone_v1": {
+   "page": 2,
+   "id": "WET-STONE-V1",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "wet_stone_v2": {
+   "page": 2,
+   "id": "WET-STONE-V2",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "wet_stone_v3": {
+   "page": 2,
+   "id": "WET-STONE-V3",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "wet_stone_v4": {
+   "page": 2,
+   "id": "WET-STONE-V4",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "coping_x": {
+   "page": 2,
+   "id": "COPING-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": ""
+  },
+  "coping_y": {
+   "page": 2,
+   "id": "COPING-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": ""
+  },
+  "coping_outer": {
+   "page": 2,
+   "id": "COPING-OUTER",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": ""
+  },
+  "coping_inner": {
+   "page": 2,
+   "id": "COPING-INNER",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": ""
+  },
+  "weir_y_01": {
+   "page": 2,
+   "id": "WEIR-Y-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 30,
+   "notes": ""
+  },
+  "weir_y_02": {
+   "page": 2,
+   "id": "WEIR-Y-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 30,
+   "notes": ""
+  },
+  "weir_y_03": {
+   "page": 2,
+   "id": "WEIR-Y-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 30,
+   "notes": ""
+  },
+  "weir_y_04": {
+   "page": 2,
+   "id": "WEIR-Y-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 30,
+   "notes": ""
+  },
+  "covenant_notch_head": {
+   "page": 2,
+   "id": "COVENANT-NOTCH-HEAD",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 24,
+   "notes": ""
+  },
+  "launder_straight_x": {
+   "page": 2,
+   "id": "LAUNDER-STRAIGHT-X",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_straight_y": {
+   "page": 2,
+   "id": "LAUNDER-STRAIGHT-Y",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_corner_left": {
+   "page": 2,
+   "id": "LAUNDER-CORNER-LEFT",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_corner_right": {
+   "page": 2,
+   "id": "LAUNDER-CORNER-RIGHT",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_offtake_01": {
+   "page": 2,
+   "id": "LAUNDER-OFFTAKE-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_offtake_02": {
+   "page": 2,
+   "id": "LAUNDER-OFFTAKE-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_offtake_03": {
+   "page": 2,
+   "id": "LAUNDER-OFFTAKE-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_offtake_04": {
+   "page": 2,
+   "id": "LAUNDER-OFFTAKE-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_drop_x_01": {
+   "page": 2,
+   "id": "LAUNDER-DROP-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_drop_x_02": {
+   "page": 2,
+   "id": "LAUNDER-DROP-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_drop_x_03": {
+   "page": 2,
+   "id": "LAUNDER-DROP-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "launder_drop_x_04": {
+   "page": 2,
+   "id": "LAUNDER-DROP-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 20,
+   "notes": ""
+  },
+  "runnel_x_01": {
+   "page": 2,
+   "id": "RUNNEL-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_x_02": {
+   "page": 2,
+   "id": "RUNNEL-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_x_03": {
+   "page": 2,
+   "id": "RUNNEL-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_x_04": {
+   "page": 2,
+   "id": "RUNNEL-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_y_01": {
+   "page": 2,
+   "id": "RUNNEL-Y-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_y_02": {
+   "page": 2,
+   "id": "RUNNEL-Y-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_y_03": {
+   "page": 2,
+   "id": "RUNNEL-Y-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_y_04": {
+   "page": 2,
+   "id": "RUNNEL-Y-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_bend_01": {
+   "page": 2,
+   "id": "RUNNEL-BEND-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_bend_02": {
+   "page": 2,
+   "id": "RUNNEL-BEND-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_bend_03": {
+   "page": 2,
+   "id": "RUNNEL-BEND-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "runnel_bend_04": {
+   "page": 2,
+   "id": "RUNNEL-BEND-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "upper diamond vertex",
+   "rise": null,
+   "notes": ""
+  },
+  "pool_lip_x_01": {
+   "page": 2,
+   "id": "POOL-LIP-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": "Use ground anchor at lip; fall extends below."
+  },
+  "pool_lip_x_02": {
+   "page": 2,
+   "id": "POOL-LIP-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": "Use ground anchor at lip; fall extends below."
+  },
+  "pool_lip_x_03": {
+   "page": 2,
+   "id": "POOL-LIP-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": "Use ground anchor at lip; fall extends below."
+  },
+  "pool_lip_x_04": {
+   "page": 2,
+   "id": "POOL-LIP-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 12,
+   "notes": "Use ground anchor at lip; fall extends below."
+  },
+  "show_fall_behind_x_01": {
+   "page": 2,
+   "id": "SHOW-FALL-BEHIND-X-01",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  },
+  "show_fall_behind_x_02": {
+   "page": 2,
+   "id": "SHOW-FALL-BEHIND-X-02",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  },
+  "show_fall_behind_x_03": {
+   "page": 2,
+   "id": "SHOW-FALL-BEHIND-X-03",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  },
+  "show_fall_behind_x_04": {
+   "page": 2,
+   "id": "SHOW-FALL-BEHIND-X-04",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "preview lower center; align to live footprint",
+   "rise": 240,
+   "notes": ""
+  }
+ },
+ "loops": {
+  "intake_pool_v1": {
+   "loop": [
+    "intake_pool_v1_01",
+    "intake_pool_v1_02",
+    "intake_pool_v1_03",
+    "intake_pool_v1_04"
+   ]
+  },
+  "intake_pool_v2": {
+   "loop": [
+    "intake_pool_v2_01",
+    "intake_pool_v2_02",
+    "intake_pool_v2_03",
+    "intake_pool_v2_04"
+   ]
+  },
+  "intake_pool_v3": {
+   "loop": [
+    "intake_pool_v3_01",
+    "intake_pool_v3_02",
+    "intake_pool_v3_03",
+    "intake_pool_v3_04"
+   ]
+  },
+  "intake_pool_v4": {
+   "loop": [
+    "intake_pool_v4_01",
+    "intake_pool_v4_02",
+    "intake_pool_v4_03",
+    "intake_pool_v4_04"
+   ]
+  },
+  "weir_y": {
+   "loop": [
+    "weir_y_01",
+    "weir_y_02",
+    "weir_y_03",
+    "weir_y_04"
+   ]
+  },
+  "launder_offtake": {
+   "loop": [
+    "launder_offtake_01",
+    "launder_offtake_02",
+    "launder_offtake_03",
+    "launder_offtake_04"
+   ]
+  },
+  "launder_drop_x": {
+   "loop": [
+    "launder_drop_x_01",
+    "launder_drop_x_02",
+    "launder_drop_x_03",
+    "launder_drop_x_04"
+   ]
+  },
+  "runnel_x": {
+   "loop": [
+    "runnel_x_01",
+    "runnel_x_02",
+    "runnel_x_03",
+    "runnel_x_04"
+   ]
+  },
+  "runnel_y": {
+   "loop": [
+    "runnel_y_01",
+    "runnel_y_02",
+    "runnel_y_03",
+    "runnel_y_04"
+   ]
+  },
+  "runnel_bend": {
+   "loop": [
+    "runnel_bend_01",
+    "runnel_bend_02",
+    "runnel_bend_03",
+    "runnel_bend_04"
+   ]
+  },
+  "pool_lip_x": {
+   "loop": [
+    "pool_lip_x_01",
+    "pool_lip_x_02",
+    "pool_lip_x_03",
+    "pool_lip_x_04"
+   ]
+  },
+  "show_fall_behind_x": {
+   "loop": [
+    "show_fall_behind_x_01",
+    "show_fall_behind_x_02",
+    "show_fall_behind_x_03",
+    "show_fall_behind_x_04"
+   ]
+  }
+ },
+ "source": "generated by the art desk (2026-12-08, art-wanted 117: deep16/_src/ART-117-SOLSKAFT-WATERWORKS), cut by tools/skwater-sheet.py"
+}
