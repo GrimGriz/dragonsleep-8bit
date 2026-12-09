@@ -599,3 +599,258 @@ Send previews for Griz's OK first; full sheets only after it.
 Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
 Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the props near it -- nothing else behind them, no drawn ground shadow, no gradient; frame numbers and labels outside each frame's space.
 ```
+## 118. The cling row for every Spider Climb creature with a sheet: the giant spider, the wolf spider, the phase spider, the drider, the ettercap, the black pudding, the ochre jelly, the roper (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX
+
+His word, 12-08, to the lanes desk, on the quickened seat's stills of a spider's floor walk turned onto a wall face by code: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The lanes desk's reading, his to overrule: the cling row for every Spider Climb creature with a sheet, each in the form its body takes; the SRD's Spider Climb creatures the game lacks as whole new-creature asks (119 to 122). What the stills showed: the floor walk turned onto the face does not read -- laid flat on the face, or with its feet on the face and its body out, it shows the side pressed to the wall, not the back. Before it he asked, on the climb: *"not all climbers, but spiders for sure.. and can't it just work like fly from the player side (and only work against a wall?) a spider up 2 squares should be able to walk along that wall at that height"*.
+
+The package is `deep16/_src/outbox/ASK-2026-12-08-spider-cling/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-the-cling-row-every-spider-climber.md` (the eight blocks below), `attach/` (the eight sheets; CONTEXT 1 and 2, the wolf spider's and the giant spider's four panels on the Climbing Floor's 30 ft face: on the floor, clinging as now, turned flat, turned out). One image a creature: a `cling` row, 8 frames, one view -- the lower-left wall face -- mirrored by the cutter. Four blocks (the phase spider, the drider, the ettercap, the black pudding) ask transparent first and lime green #00FF00 in place of the hot pink, their colours being near it (the seat's call, his to overrule). Laying the row is the grid's rules lane, not built.
+
+### The giant spider -- CLING (`giantspider_p1`)
+
+ATTACH, in this order: `attach/giantspider_p1.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the giant spider's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the giant spider, the same creature as its sheet -- the same pixel style, the same colours, the same red eyes, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body flat against a vertical wall face, the head pointing UP the face, the eight legs spread on the face and gripping it, the abdomen below the head, the near legs toward the viewer, the far legs reaching round the body on the face. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- GIANT SPIDER, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (120 x 108 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the creature near it -- its darkest darks warm brown or grey, never pink, purple or blue -- and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The wolf spider -- CLING (`wolfspider_p1`)
+
+ATTACH, in this order: `attach/wolfspider_p1.png` (its sheet), then `attach/CONTEXT-1-wolf-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the wolf spider's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the wolf spider (a giant wolf spider, the size of a dog), the same creature as its sheet -- the same pixel style, the same colours, the same amber eyes, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body flat against a vertical wall face, the head pointing UP the face, the eight legs spread on the face and gripping it, the abdomen below the head, the near legs toward the viewer, the far legs reaching round the body on the face. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- WOLF SPIDER, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (96 x 96 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the creature near it -- its darkest darks warm brown or grey, never pink, purple or blue -- and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The phase spider -- CLING (`phasespider_p1`)
+
+ATTACH, in this order: `attach/phasespider_p1.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the phase spider's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the phase spider, the same creature as its sheet -- the same pixel style, the same violet colours, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body flat against a vertical wall face, the head pointing UP the face, the eight legs spread on the face and gripping it, the abdomen below the head, the near legs toward the viewer, the far legs reaching round the body on the face. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- PHASE SPIDER, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (126 x 108 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha) -- this creature is violet, too near hot pink, or if not, one flat lime green #00FF00 with no colour of the creature near it, and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The drider -- CLING (`drider_p1`)
+
+ATTACH, in this order: `attach/drider_p1.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the drider's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today, with a spider of the same game: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the drider, the same creature as its sheet -- the same pixel style, the same colours, the same rider's look and weapon, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its great spider body flat against a vertical wall face, the head end pointing UP the face, the eight legs spread on the face and gripping it; the upper body rising from the front of the spider body leans out from the face, turned to look back over its shoulder toward the viewer, its weapon in hand. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- DRIDER, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (126 x 144 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha) -- its darks lean blue, too near hot pink, or if not, one flat lime green #00FF00 with no colour of the creature near it, and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The ettercap -- CLING (`ettercap_p2`)
+
+ATTACH, in this order: `attach/ettercap_p2.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the ettercap's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today, with a spider of the same game: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the ettercap, the same creature as its sheet -- the same pixel style, the same colours, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body pressed against a vertical wall face, the head pointing UP the face, its clawed hands and feet hooked into the face and spread wide like a spider's, the near limbs toward the viewer. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- ETTERCAP, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (136 x 96 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha) -- its colours lean purple, too near hot pink, or if not, one flat lime green #00FF00 with no colour of the creature near it, and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The black pudding -- CLING (`pudding_p2`)
+
+ATTACH, in this order: `attach/pudding_p2.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the black pudding's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today, with a spider of the same game: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the black pudding, the same creature as its sheet -- the same pixel style, the same glossy black colours, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), spread flat across a vertical wall face like tar running uphill: a sheet of ooze pressed to the face, its leading edge reaching UP the face in rounded lobes, thinner at the edges, a few drips hanging from its lower rim (its sheet's Climb row is a crawl seen from behind, not this). The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- BLACK PUDDING, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (96 x 120 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha) -- its blacks lean violet, too near hot pink, or if not, one flat lime green #00FF00 with no colour of the creature near it, and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The ochre jelly -- CLING (`ochrejelly_p2`)
+
+ATTACH, in this order: `attach/ochrejelly_p2.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the ochre jelly's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today, with a spider of the same game: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the ochre jelly, the same creature as its sheet -- the same pixel style, the same ochre-gold colours, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), spread flat across a vertical wall face like honey running uphill: a sheet of jelly pressed to the face, its leading edge reaching UP the face in rounded lobes, thinner at the edges, a few drips hanging from its lower rim (its sheet's Climb row is a crawl seen from behind, not this). The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- OCHRE JELLY, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (120 x 146 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the creature near it -- its darkest darks warm brown or grey, never pink, purple or blue -- and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### The roper -- CLING (`roper_p1`)
+
+ATTACH, in this order: `attach/roper_p1.png` (its sheet), then `attach/CONTEXT-2-giant-spider-the-floor-walk-turned-onto-the-wall.png`.
+
+```text
+Attached: 1 the roper's sprite sheet from our isometric game (its rows in eight facings), and 2 a CONTEXT shot of the game today, with a spider of the same game: panel 1 the spider on the floor, panel 2 how a climber clings to a cliff face now (drawn upright, only lifted), panels 3 and 4 the spider's floor walk turned onto the wall face by code (laid flat on the face; feet on the face, body out). Turning the floor rows onto the face by code does not read -- that is why this is asked. The CONTEXT shot is to show the problem only: do not copy it.
+
+In the game a creature with Spider Climb goes up a cliff face and clings there at a height. Draw this creature ON A WALL: the roper, the same creature as its sheet -- the same pixel style, the same stone colours, the same single eye, the same size as its frames -- seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), anchored to a vertical wall face: its base gripping the face, its long stony body lying along the face with its tip pointing UP the face like a stalagmite laid against the wall, the eye turned toward the viewer, the tendrils hanging loose below it; it climbs by its base, inching the body up the face. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane.
+
+HEAD 1 -- ROPER, CLING: a crawl loop of 8 frames up the face, its limbs (or its body) moving in the rhythm of its walk row (8 frames), the body staying on the face; frame 1 is also the still pose, clinging and holding.
+
+Draw HEAD 1 as one image: the 8 frames in one row, left to right, each frame the same size as the attached sheet's frames (108 x 124 px), the creature at the same place in every frame. 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size, hard edges, no anti-aliasing against the background. Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the creature near it -- its darkest darks warm brown or grey, never pink, purple or blue -- and nothing else behind it, no drawn wall, no ground shadow, no gradient, glow, vignette or texture; frame numbers and labels outside each frame's space.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a `cling` row on each of the eight sheets, 8 frames, one view -- the lower-left wall face -- mirrored by the cutter for the lower-right face. Laid by the climb code (u.hang on a face, `deep16/js/battle.js` and `ui.js`) -- the grid's rules lane, not built yet.
+
+## 119. The spider (SRD 5.1 Spider, a Tiny beast, CR 0): a fight sheet in all five views and its cling row (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX
+
+His word, 12-08, to the lanes desk: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The SRD: `srd/19-misc-creatures.md` Spider: Tiny beast, speed 20 ft., climb 20 ft.; Spider Climb, Web Sense, Web Walker; Bite (+4, 1 piercing, DC 9 CON or 1d4 poison). No page of the realm wiki names it. The package is `deep16/_src/outbox/ASK-2026-12-08-spider/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-spider.md` (the block below), `attach/` (`wolfspider_p1`). Nothing plays it till its foe is built.
+
+### The Spider
+
+ATTACH, in this order: `attach/wolfspider_p1.png`.
+
+```text
+THE SPIDER -- a foe for a tactics game, drawn on six sheets. Attached: 1 the wolf spider's sheet from our game, for the style and shading only (this creature is far smaller). The look: a spider the size of a man's hand, Tiny -- a quarter of the game's square across, its legs spread: a dark brown-grey body, a round abdomen and a smaller head, eight jointed legs, a cluster of small glinting eyes, two short fangs. Drawn in the same style and shading as the attached wolf spider (sheet 1), much smaller: a common cellar spider, not a monster.
+
+HEAD 1 -- THE SPIDER from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: still, the legs shifting); Walk (8: a quick skittering run, the legs rippling); Bite (6: it darts forward and sinks its fangs, a bead of venom, then pulls back); Flinch (4: struck, it draws its legs in, then steadies); Fall (6: it flips onto its back, the legs curling in; the last frame lies still).
+
+HEAD 2 -- THE SPIDER from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: still, the legs shifting); Walk (8: a quick skittering run, the legs rippling); Bite (6: it darts forward and sinks its fangs, a bead of venom, then pulls back); Flinch (4: struck, it draws its legs in, then steadies); Fall (6: it flips onto its back, the legs curling in; the last frame lies still).
+
+HEAD 3 -- THE SPIDER straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE SPIDER from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE SPIDER straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 6 -- THE SPIDER, CLING (Spider Climb): one row, one view, the creature ON A WALL seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body flat against a vertical wall face, the head pointing UP the face, the eight legs spread on the face and gripping it. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane. Rows: Cling (8: a crawl loop up the face in the rhythm of its Walk; frame 1 is also the still pose, clinging and holding).
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `spider_p1` in all eight facings (SW W NW mirrored), the rows `idle walk bite flinch hurt`, and `cling` (one view, mirrored); a Tiny figure, small on its square. Worn by a foe block not yet built (`data/foes.js` has no `spider`).
+
+## 120. The swarm of spiders (SRD 5.1 Swarm of Insects, its spiders variant: a Medium swarm of Tiny beasts): a fight sheet in all five views and its cling row (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX
+
+His word, 12-08, to the lanes desk: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The SRD: `srd/19-misc-creatures.md` Swarm of Insects, the Swarm of Spiders variant: Medium swarm of Tiny beasts, speed 20 ft., climb 20 ft.; Spider Climb, Web Sense, Web Walker; Bites (reach 0 ft., one target in the swarm's space, 4d4 piercing, 2d4 at half hit points); immune to prone. No page of the realm wiki names it. The package is `deep16/_src/outbox/ASK-2026-12-08-swarm-of-spiders/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-swarm-of-spiders.md` (the block below), `attach/` (`wolfspider_p1`, `insectswarm_p2`). Nothing plays it till its foe is built.
+
+### The Swarm of Spiders
+
+ATTACH, in this order: `attach/wolfspider_p1.png`, `attach/insectswarm_p2.png`.
+
+```text
+THE SWARM OF SPIDERS -- a foe for a tactics game, drawn on six sheets. Attached: 1 the wolf spider's sheet from our game (the spiders' style), 2 the swarm of insects' sheet from our game (how a swarm is drawn as one creature in its square). The look: a Medium swarm of Tiny spiders filling one square: a seething carpet of hundreds of hand-sized dark brown and grey spiders, crawling over one another in a low mound, legs everywhere, glints of many small eyes, a few strands of web trailing from it. Drawn as one creature in its square, as the attached swarm of insects is (sheet 2), in the style of the attached wolf spider (sheet 1).
+
+HEAD 1 -- THE SWARM OF SPIDERS from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (6: the carpet seethes in place, spiders crawling over one another); Walk (8: the whole carpet streams forward together); Bites (6: the swarm boils up into a heap as it pours over a foe standing in its square, then sinks back); Flinch (4: struck, the carpet scatters outward a little and draws back together); Fall (6: the swarm breaks apart, the spiders running off every way until none are left; the last frame is empty). No Prone row: a swarm cannot be knocked prone.
+
+HEAD 2 -- THE SWARM OF SPIDERS from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (6: the carpet seethes in place, spiders crawling over one another); Walk (8: the whole carpet streams forward together); Bites (6: the swarm boils up into a heap as it pours over a foe standing in its square, then sinks back); Flinch (4: struck, the carpet scatters outward a little and draws back together); Fall (6: the swarm breaks apart, the spiders running off every way until none are left; the last frame is empty). No Prone row: a swarm cannot be knocked prone.
+
+HEAD 3 -- THE SWARM OF SPIDERS straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE SWARM OF SPIDERS from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE SWARM OF SPIDERS straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 6 -- THE SWARM OF SPIDERS, CLING (Spider Climb): one row, one view, the creature ON A WALL seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), the carpet of spiders spread flat up a vertical wall face, thickest in its middle, its leading edge reaching UP the face, single spiders running ahead of it. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane. Rows: Cling (8: a crawl loop up the face in the rhythm of its Walk; frame 1 is also the still pose, clinging and holding).
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `spiderswarm_p1` in all eight facings by `tools/swarm-sheet.py` (as the bats, insects and wasps), the rows `idle walk attack flinch hurt` and `cling` (one view, mirrored). Worn by a foe block not yet built.
+
+## 121. The vampire (SRD 5.1 Vampire, CR 13): a fight sheet in all five views, its bat and mist forms, and its cling row (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX
+
+His word, 12-08, to the lanes desk: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The SRD: `srd/monsters/v.md` Vampire: Medium undead (shapechanger), Shapechanger (a Tiny bat or a Medium cloud of mist), Misty Escape, Regeneration, Spider Climb, Vampire Weaknesses (Sunlight Hypersensitivity); Unarmed Strike (or grapple), Bite, Charm, Children of the Night; legendary Move, Unarmed Strike, Bite. The look is the seat's draft from the SRD's traits: no page of the realm wiki names it; his to overrule. The package is `deep16/_src/outbox/ASK-2026-12-08-vampire/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-vampire.md` (the block below), `attach/` (`ingrith_p2`, `giantbat_p1`). Nothing plays it till its foe is built.
+
+### The Vampire
+
+ATTACH, in this order: `attach/ingrith_p2.png`, `attach/giantbat_p1.png`.
+
+```text
+THE VAMPIRE -- a foe for a tactics game, drawn on six sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure), 2 the giant bat's sheet from our game (the style of a bat; the vampire's bat is far smaller). The look: a vampire, Medium undead, a shapechanger: a tall, lean figure with grey-white skin drawn tight over the bones, sunken dark eyes with red points of light in them, long pointed canine teeth, long nails; dark hair swept back; dressed in a fine dark coat with a high collar over a pale shirt, dark trousers and boots -- the clothes of a noble, old-fashioned and well kept; no weapon. Its bat form is a single Tiny bat, dark brown-grey, red-eyed; its mist form a cloud of grey-white mist the size of a person, red points of light in it. The look is a draft from the SRD's traits: no page of our realm names a vampire.
+
+HEAD 1 -- THE VAMPIRE from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: standing still, a slight sway, the eyes glinting); Walk (8: an unhurried, gliding walk); Strike (6: a backhand blow with the open hand); Grab (6: it seizes a foe at arm's length and holds on); Bite (6: holding on, it lunges for the neck, fangs bared, then draws back, a dark smear on its mouth); Charm (6: it fixes its gaze on a foe, the red in its eyes flaring, one hand held out palm up); Call (6: it lifts both arms and calls out, its coat lifting, summoning beasts); To Bat (6: it folds in on itself and shrinks into a bat; the last frame is the bat alone); Bat (4: the bat flying in place); To Mist (6: it thins into grey mist from the feet up; the last frame is the cloud alone); Mist (6: the cloud drifting in place); Burn (4: in sunlight, smoke rising from its skin, it shields its face and recoils); Flinch (4: struck, it snarls and recoils, then steadies); Fall (6: struck down, it sinks to its knees and comes apart into mist; the last frame is a thin cloud).
+
+HEAD 2 -- THE VAMPIRE from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: standing still, a slight sway, the eyes glinting); Walk (8: an unhurried, gliding walk); Strike (6: a backhand blow with the open hand); Grab (6: it seizes a foe at arm's length and holds on); Bite (6: holding on, it lunges for the neck, fangs bared, then draws back, a dark smear on its mouth); Charm (6: it fixes its gaze on a foe, the red in its eyes flaring, one hand held out palm up); Call (6: it lifts both arms and calls out, its coat lifting, summoning beasts); To Bat (6: it folds in on itself and shrinks into a bat; the last frame is the bat alone); Bat (4: the bat flying in place); To Mist (6: it thins into grey mist from the feet up; the last frame is the cloud alone); Mist (6: the cloud drifting in place); Burn (4: in sunlight, smoke rising from its skin, it shields its face and recoils); Flinch (4: struck, it snarls and recoils, then steadies); Fall (6: struck down, it sinks to its knees and comes apart into mist; the last frame is a thin cloud).
+
+HEAD 3 -- THE VAMPIRE straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE VAMPIRE from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE VAMPIRE straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 6 -- THE VAMPIRE, CLING (Spider Climb): one row, one view, the creature ON A WALL seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body pressed flat against a vertical wall face, the head pointing UP the face, both hands and both feet flat on the face, fingers spread like a spider's legs, the coat hanging against the face, the head turned to look toward the viewer. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane. Rows: Cling (8: a crawl loop up the face in the rhythm of its Walk; frame 1 is also the still pose, clinging and holding).
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `vampire_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack grab bite charm call tobat bat tomist mist burn flinch hurt`, and `cling` (one view, mirrored). Worn by a foe block not yet built (`data/foes.js` has no `vampire`).
+
+## 122. The vampire spawn (SRD 5.1 Vampire Spawn, CR 5): a fight sheet in all five views and its cling row (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX
+
+His word, 12-08, to the lanes desk: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The SRD: `srd/monsters/v.md` Vampire Spawn: Medium undead, Regeneration, Spider Climb, Vampire Weaknesses (Sunlight Hypersensitivity); Multiattack, Claws (or grapple), Bite. The look is the seat's draft from the SRD's traits: no page of the realm wiki names it; his to overrule. The package is `deep16/_src/outbox/ASK-2026-12-08-vampire-spawn/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-vampire-spawn.md` (the block below), `attach/` (`ingrith_p2`). Nothing plays it till its foe is built.
+
+### The Vampire Spawn
+
+ATTACH, in this order: `attach/ingrith_p2.png`.
+
+```text
+THE VAMPIRE SPAWN -- a foe for a tactics game, drawn on six sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a vampire spawn, Medium undead: once an ordinary person, risen as a vampire's thrall -- grey-white skin, hollow cheeks, sunken dark eyes with red points of light, long pointed canine teeth, the fingers ending in long hooked claws; dressed in plain, worn clothes of a labourer or a traveller, a shirt torn at the collar, dirt on the knees; no weapon; hunched and hungry where the vampire is upright. The look is a draft from the SRD's traits: no page of our realm names a vampire spawn.
+
+HEAD 1 -- THE VAMPIRE SPAWN from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: hunched, swaying, claws flexing); Walk (8: a fast, stooped prowl); Claws (6: a raking swipe with one clawed hand); Grab (6: it seizes a foe and holds on); Bite (6: holding on, it lunges for the neck, fangs bared, then draws back); Burn (4: in sunlight, smoke rising from its skin, it shields its face and recoils); Flinch (4: struck, it hisses and recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE VAMPIRE SPAWN from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: hunched, swaying, claws flexing); Walk (8: a fast, stooped prowl); Claws (6: a raking swipe with one clawed hand); Grab (6: it seizes a foe and holds on); Bite (6: holding on, it lunges for the neck, fangs bared, then draws back); Burn (4: in sunlight, smoke rising from its skin, it shields its face and recoils); Flinch (4: struck, it hisses and recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE VAMPIRE SPAWN straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE VAMPIRE SPAWN from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE VAMPIRE SPAWN straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 6 -- THE VAMPIRE SPAWN, CLING (Spider Climb): one row, one view, the creature ON A WALL seen in the game's isometric camera (2:1, the floor's squares 64 x 32 px), its body pressed flat against a vertical wall face, the head pointing UP the face, its clawed hands and feet hooked into the face, limbs splayed like a spider's, the head turned to look toward the viewer. The wall face it clings to is the one the camera sees on a cliff's lower-left side: a vertical plane running from upper-left down to lower-right, facing the viewer and a little to the left (the cutter mirrors the image for the wall on the lower-right side). Do not draw the wall: the creature alone, as if pressed to an invisible vertical plane. Rows: Cling (8: a crawl loop up the face in the rhythm of its Walk; frame 1 is also the still pose, clinging and holding).
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `vampirespawn_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack grab bite burn flinch hurt prone`, and `cling` (one view, mirrored). Worn by a foe block not yet built.
