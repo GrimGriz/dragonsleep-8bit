@@ -5902,6 +5902,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       spW.x = 17; spW.y = 6; spW.hang = { face: [17, 5], foot: [17, 6], z: GW.map.gz(17, 6) + 2 * Lw }; drW.x = 20; drW.y = 10; delete drW.hang; D.rules.startTurn(spW); spW.conds = {};
       runWW(Bw.exec(spW, { do: 'move', x: 18, y: 6 }));
       okWW('13 the click along the face reads ' + v13 + ' (want ok); the AI\'s spider told to 18,6 from its cling at 17,6 ends at ' + spW.x + ',' + spW.y + ' clinging ' + !!(spW.hang && GW.hanging(spW)) + ' (want on the floor, as before)', v13 === 'ok' && !(spW.hang && GW.hanging(spW)));
+      // 15 the AI's spider walks along the face to bite (his relayed 12-09 "yes to the 1-3 spider leans"): the giant spider clinging 5 ft up at 17,6, the druid on the floor at 20,8
+      // (10 ft off from where it hangs, 5 ft from 18,6), its web spent -- its turn walks it along the face to 18,6 and it bites from the wall; four seeds
+      var r15 = [];
+      for (var s15 = 0; s15 < 4; s15++) {
+        D.seed = 101 + s15; var B15 = mkWW(qW), d15 = B15.units.filter(function (u) { return u.side === 'party'; })[0], g15 = B15.units.filter(function (u) { return u.kind === 'giantspider'; })[0], p15 = B15.units.filter(function (u) { return u.kind === 'pudding'; })[0];
+        p15.x = 2; p15.y = 10; d15.x = 20; d15.y = 8; g15.x = 17; g15.y = 6; g15.hang = { face: [17, 5], foot: [17, 6], z: GW.map.gz(17, 6) + Lw }; if (g15.web) g15.web.ready = false;
+        D.rules.startTurn(g15); B15.active = g15; var n15 = (B15.log || []).length; runWW(D.ai.turn(B15, g15)); var l15 = linesWW(B15, n15);
+        r15.push({ at: g15.x + ',' + g15.y, hang: !!(g15.hang && GW.hanging(g15)), along: l15.some(function (l) { return /along the face/.test(l); }), bite: l15.some(function (l) { return /Giant Spider > Druid 3\s+Bite/.test(l); }) });
+      }
+      okWW('15 the AI\'s giant spider on the face, the druid 10 ft off on the floor: ' + r15.map(function (r) { return r.at + (r.hang ? ' on the face' : ' off') + (r.along ? ' walked' : '') + (r.bite ? ' bit' : ''); }).join('; ') + ' (want 18,6 on the face, walked, bit, each time)', r15.every(function (r) { return r.at === '18,6' && r.hang && r.along && r.bite; }));
+      // 15b the same with the druid already in its reach where it hangs: no walk (it bites from where it is)
+      D.seed = 201; var B15b = mkWW(qW), d15b = B15b.units.filter(function (u) { return u.side === 'party'; })[0], g15b = B15b.units.filter(function (u) { return u.kind === 'giantspider'; })[0], p15b = B15b.units.filter(function (u) { return u.kind === 'pudding'; })[0];
+      p15b.x = 2; p15b.y = 10; d15b.x = 17; d15b.y = 8; g15b.x = 17; g15b.y = 6; g15b.hang = { face: [17, 5], foot: [17, 6], z: GW.map.gz(17, 6) + Lw }; if (g15b.web) g15b.web.ready = false;
+      D.rules.startTurn(g15b); B15b.active = g15b; var n15b = (B15b.log || []).length; runWW(D.ai.turn(B15b, g15b)); var l15b = linesWW(B15b, n15b);
+      var bit15b = l15b.some(function (l) { return /Giant Spider > Druid 3\s+Bite/.test(l); }), hang15b = !!(g15b.hang && GW.hanging(g15b));
+      okWW('15b the druid already in its reach: at ' + g15b.x + ',' + g15b.y + ' on the face ' + hang15b + ', walked ' + l15b.some(function (l) { return /along the face/.test(l); }) + ', bit ' + bit15b + ' -- ' + l15b.slice(0, 2).join(' / ') + ' (want 17,6, true, false, true: it stays on the wall and bites)', g15b.x === 17 && g15b.y === 6 && hang15b && bit15b && !l15b.some(function (l) { return /along the face/.test(l); }));
       // 14 the fight itself, the AI's spider and pudding and the druid's class AI, eight rounds, a face on the floor: no error
       D.lastError = null; var B14 = mkWW(qW), e14 = 0, k14 = 0, v14; B14.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
       var sp14 = B14.units.filter(function (u) { return u.kind === 'giantspider'; })[0]; sp14.x = 18; sp14.y = 6; sp14.hang = { face: [18, 5], foot: [18, 6], z: B14 && GW.map.gz(18, 6) + 2 * Lw };

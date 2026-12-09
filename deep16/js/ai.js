@@ -194,7 +194,9 @@
     // ... unless it hunts climbers and one of ours still hangs within a column of it (the Skylights' spiders; 10-05 night, Griz: "get the spiders wall-crawling climbers (particularly
     // webbed ones)"): it holds the face and moves along it to their height instead (alongFace), and the turn goes on from there -- the bite
     var preyH = u.hang && u.hang.face && G.hanging(u) && u.huntsClimbers && u.climbs ? prey(B, u, true) : null;
+    var wallS = !preyH ? wallBiteSq(B, u) : null; // (a spider on a face with no one in its reach: along the face to bite, before it climbs on -- 12-09, his "yes to the 1-3 spider leans")
     if (preyH) { yield* alongFace(B, u, preyH); if (u.dead || u.hp <= 0) return; }
+    else if (wallS) { if (!wallS.stay) yield* B.faceWalk(u, wallS.fr, wallS.x, wallS.y); if (u.dead || u.hp <= 0) return; }
     // (the climb on only where its body may stand: its face square, else one beside it at the lip it can stand on -- else it hangs where it is, the turn spent. 10-05 night, his play: Barley on
     // the lip square over Steinarr's climb, and Steinarr stepped onto it anyway, his body over Barley's -- moveAlong takes the square it is handed. Griz: "i think the people on the ledge
     // successfully block Steinerrs climb"; SRD 5.1: you may move through a hostile creature's space two sizes from yours, but not end your move in it)
@@ -1339,6 +1341,25 @@
   // face and moves along it after them (alongFace, from AI.turn). The webbed first (climbersOf: restrained, then the nearest). The SRD's Spider Climb is the no-check climb and (ours)
   // the hold no blow shakes (battle.js hurt); Web Walker is grid.js stepCost; the SRD gives it no faster climb on a web -- his "faster on web per SRD" read as those two, the seat's
   // read. Not through moveAlong: the descent provokes no opportunity attack from the lip, and the three-apart rule for foes' climb spots is not asked of it (the prey is its spot)
+  // THE SPIDER'S WALK ALONG THE FACE TO BITE (12-09, the seat wallwalk-1209's lean, Griz: "yes to the 1-3 spider leans"): a foe with Spider Climb clinging to a face, its action still
+  // to come and no one of the other side in its reach where it hangs, walks along the face at its height (G.faceReach, battle.js faceWalk) to the nearest square of it from which one
+  // is in reach -- and bites from the wall (the turn goes on from there, as a cling's does); one in its reach already, it stays and bites ({ stay }). None such: as before (on up,
+  // or down). { fr, x, y }, { stay } or null
+  function wallBiteSq(B, u) {
+    var T = u.turn; if (!(u.hang && u.hang.face && G.hanging(u) && u.spiderClimb && T && T.action && T.move >= 5 && G.faceReach && B.faceWalk)) return null;
+    var foes = B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander; }), arm = G.reachOf(u);
+    if (!foes.length) return null;
+    if (foes.some(function (w) { return G.dist(u, w) <= arm; })) return { stay: true }; // (one in its reach already: it holds the face and bites from where it hangs)
+    var fr = G.faceReach(u, T.move), best = null, x0 = u.x, y0 = u.y, h0 = u.hang;
+    try {
+      Object.keys(fr).forEach(function (k) {
+        var e = fr[k]; if (best && best.cost <= e.cost) return;
+        u.x = e.x; u.y = e.y; u.hang = { face: e.face, foot: [e.x, e.y], z: h0.z };
+        if (foes.some(function (w) { return G.dist(u, w) <= arm; })) best = e;
+      });
+    } finally { u.x = x0; u.y = y0; u.hang = h0; }
+    return best ? { fr: fr, x: best.x, y: best.y } : null;
+  }
   function climbersOf(B, u) {
     return B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && w.hang && G.hanging(w); })
       .sort(function (a, b) { return (b.conds.restrained ? 1 : 0) - (a.conds.restrained ? 1 : 0) || G.dist(u, a) - G.dist(u, b); });
