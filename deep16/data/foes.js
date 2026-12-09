@@ -1189,6 +1189,30 @@
     guardian: { regen: 10 },
     src: 'SRD 5.1 Shield Guardian (CR 7, 2,900 XP, Large construct; AC 17 natural armor, 142 HP (15d10+60), speed 30; STR 18 DEX 8 CON 18 INT 7 WIS 10 CHA 3; blindsight 10, darkvision 60, passive Perception 10): Multiattack, two Fists +7 2d6+4 bludgeoning; immune to poison, and charmed, exhaustion, frightened, paralyzed, poisoned; Regeneration (10 at the start of its turn from 1 HP up, js/constructs.js). A brute on his word (11-26): so with no master; with one, its amulet -- Bound, the Shield reaction, Spell Storing, the amulet dropped where the master falls and taken up -- js/constructs.js (the grid seat, 12-02); nor its language (understands commands, cannot speak)'
   },
+  // THE VAMPIRE (2026-12-09, the cutter seat cut-vampire-1209; art-wanted 121, one of the Spider Climb creatures asked 12-08 -- his "do the request for all of them, as well
+  // as the requests for the ones not in the game", then "go ahead and cut the vampires"): the SRD 5.1 Vampire (srd/monsters/v.md) from the mechanics the grid has, its sheet
+  // tools/vampire-sheet.py (the art desk's section 121: five views of fourteen rows, and the wall cling). A Pocket DM addition, unmet in the story, IN NO FIGHT, ON NO TABLE --
+  // on the ABERRATIONS, OOZES, ETC. shelf (an undead) at CR 13. BUILT: AC 16, 144 HP, the saves and skills, darkvision 120; resistance to necrotic and to nonmagical blows
+  // (`mundane`); Legendary Resistance (3/Day); Spider Climb (`spiderClimb`, climbing at its walking pace); Multiattack as the grapple and the drink (`multi`: its Grapple, which
+  // seizes instead of striking, and its Bite on the one it holds -- needsHeld, the SRD's "grappled by the vampire"); the legendary actions Unarmed Strike (1) and Bite (2).
+  // NOT BUILT (the lane's list, deep16/ handoff-2026-10-05, the 12-09 section): Regeneration (the troll's reads fire and acid, the SRD's radiant and holy water; and a vampire at 0
+  // does not knit but turns to mist), Shapechanger and the bat and mist forms (their rows are on the sheet: tobat bat tomist mist), Misty Escape, Charm, Children of the Night,
+  // the Bite's hit point maximum cut and the vampire's gain of the same, the Bite on a willing, incapacitated or restrained (not grappled) creature, the legendary Move,
+  // Vampire Weaknesses (Forbiddance, running water, the stake, Sunlight Hypersensitivity). Its `showSkip` rows are the ones nothing here plays (js/show.js).
+  vampire: {
+    name: 'Vampire', type: 'undead', sheet: 'vampire_p1', cr: '13', ac: 16, armor: 'natural armor', hp: 144, speed: 30, climbs: 30, size: 1, reach: 5, darkvision: 120,
+    abil: { str: 18, dex: 18, con: 18, int: 17, wis: 15, cha: 18 }, init: 4, perception: 17, stealth: 9,
+    saves: { str: 4, dex: 9, con: 4, int: 3, wis: 7, cha: 9 },
+    attacks: {
+      strike: { name: 'Unarmed Strike', atk: 9, dice: '1d8', mod: 4, type: 'bludgeoning', reach: 5, row: 'attack' },
+      grab: { name: 'Grapple', atk: 9, dice: '1d1', mod: -1, type: 'bludgeoning', reach: 5, row: 'grab', holdOnly: true, grapple: { dc: 18, max: 1, size: 'L', only: true } }, // (the Unarmed Strike's grapple "instead of dealing damage": 1d1 - 1 = 0, as the roper's tendril; grappled and no more -- the chuul's `only`)
+      bite: { name: 'Bite', atk: 9, dice: '1d6', mod: 4, type: 'piercing', extra: '3d6', extraType: 'necrotic', reach: 5, needsHeld: true }
+    },
+    multi: ['grab', 'bite'], resist: ['necrotic', 'mundane'], spiderClimb: true, legendaryResist: 3,
+    legendary: { n: 3, acts: [{ name: 'Unarmed Strike', cost: 1, atk: 'strike' }, { name: 'Bite', cost: 2, atk: 'bite' }] },
+    showSkip: ['charm', 'call', 'tobat', 'bat', 'tomist', 'mist', 'burn', 'cling'],
+    src: 'SRD 5.1 Vampire (CR 13, 10,000 XP; Medium undead (shapechanger), lawful evil): AC 16 (natural armor), 144 HP (17d8 + 68), speed 30; STR 18 DEX 18 CON 18 INT 17 WIS 15 CHA 18; saves Dex +9, Wis +7, Cha +9; Perception +7, Stealth +9, passive Perception 17; darkvision 120; resistant to necrotic and to bludgeoning, piercing and slashing from nonmagical attacks; Legendary Resistance (3/Day); Spider Climb; Multiattack (vampire form), two attacks, only one a Bite -- here its Unarmed Strike seizing instead of striking (+9, reach 5, escape DC 18) and then its Bite on the one it holds (+9, 1d6 + 4 piercing plus 3d6 necrotic); legendary actions (three): Unarmed Strike (1, +9, 1d8 + 4 bludgeoning) and Bite (2). Not built: see the comment above'
+  },
   // THE FEAST (11-26, the Thanksgiving seat; Griz: "Special Thanksgiving LobstaMonkee Fight (as they exist in the gameshow)", then "if we can get them as 'abberations' and into
   // the pocket DM with your map on the pocket DM, I should be able to build the module"): the art desk's three, ours and not the SRD's -- each block its STATBLOCK.md as the
   // art desk wrote it (deep16/_src/<id>/2026-11-26-<NAME>-COMBAT/), every one an ABERRATION on his word (the art desk had a plant, a monstrosity and a construct: the type is

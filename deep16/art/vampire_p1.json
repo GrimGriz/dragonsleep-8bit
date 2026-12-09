@@ -1,0 +1,154 @@
+{
+ "image": "art/vampire_p1.png",
+ "fw": 32,
+ "fh": 60,
+ "ax": 16,
+ "ay": 57,
+ "top": 51,
+ "name": "Vampire",
+ "source": "drawn by the art desk (section 121, VAMPIRE-P1-121-CUTTER-HANDOFF, 12-08: five views of fourteen actions and the wall cling; the identity approved by Griz), cut by tools/vampire-sheet.py (12-09, cut-vampire-1209): the desk's own 72 x 64 native cells as delivered, each frame's registration kept; SW W NW mirrored; cling one view, NE as drawn and NW its mirror",
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 32,
+   "fh": 60,
+   "ax": 16,
+   "ay": 57,
+   "frames": 4,
+   "fps": 6
+  },
+  "walk": {
+   "y": 480,
+   "fw": 36,
+   "fh": 60,
+   "ax": 18,
+   "ay": 57,
+   "frames": 8,
+   "fps": 8
+  },
+  "attack": {
+   "y": 960,
+   "fw": 60,
+   "fh": 60,
+   "ax": 30,
+   "ay": 57,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "grab": {
+   "y": 1440,
+   "fw": 42,
+   "fh": 60,
+   "ax": 21,
+   "ay": 57,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "bite": {
+   "y": 1920,
+   "fw": 42,
+   "fh": 60,
+   "ax": 21,
+   "ay": 57,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "charm": {
+   "y": 2400,
+   "fw": 50,
+   "fh": 60,
+   "ax": 25,
+   "ay": 57,
+   "frames": 6,
+   "fps": 8
+  },
+  "call": {
+   "y": 2880,
+   "fw": 52,
+   "fh": 60,
+   "ax": 26,
+   "ay": 57,
+   "frames": 6,
+   "fps": 8
+  },
+  "tobat": {
+   "y": 3360,
+   "fw": 44,
+   "fh": 60,
+   "ax": 22,
+   "ay": 57,
+   "frames": 6,
+   "fps": 10
+  },
+  "bat": {
+   "y": 3840,
+   "fw": 42,
+   "fh": 60,
+   "ax": 21,
+   "ay": 57,
+   "frames": 4,
+   "fps": 10
+  },
+  "tomist": {
+   "y": 4320,
+   "fw": 40,
+   "fh": 60,
+   "ax": 20,
+   "ay": 57,
+   "frames": 6,
+   "fps": 10
+  },
+  "mist": {
+   "y": 4800,
+   "fw": 40,
+   "fh": 60,
+   "ax": 20,
+   "ay": 57,
+   "frames": 6,
+   "fps": 6
+  },
+  "burn": {
+   "y": 5280,
+   "fw": 58,
+   "fh": 60,
+   "ax": 29,
+   "ay": 57,
+   "frames": 4,
+   "fps": 8
+  },
+  "flinch": {
+   "y": 5760,
+   "fw": 56,
+   "fh": 60,
+   "ax": 28,
+   "ay": 57,
+   "frames": 4,
+   "fps": 12
+  },
+  "hurt": {
+   "y": 6240,
+   "fw": 74,
+   "fh": 60,
+   "ax": 37,
+   "ay": 57,
+   "frames": 6,
+   "fps": 8
+  },
+  "cling": {
+   "y": 6720,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 56,
+   "frames": 8,
+   "fps": 8,
+   "drawn": [
+    3,
+    5
+   ]
+  }
+ }
+}

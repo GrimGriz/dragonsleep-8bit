@@ -17784,6 +17784,75 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preVF);
     return;
   }
+  // THE VAMPIRE, 12-09 (mode=vampire1209; the cutter seat cut-vampire-1209): the SRD 5.1 Vampire on the art desk's section 121, vampire_p1 (tools/vampire-sheet.py) -- 1. its block
+  // and what the block leaves unbuilt; 2. its sheet: every row, the five drawn views and their mirrors, the cling one view; 3. the Grapple seizes instead of striking, on its
+  // `grab` row, and the Bite plays only on the one it holds, on its `bite` row, piercing and necrotic; 4. necrotic halved, and nonmagical blows turned (`mundane`); 5. a legendary
+  // Unarmed Strike and a legendary Bite, and Legendary Resistance; 6. Spider Climb; 7. on the ABERRATIONS, OOZES, ETC. shelf at CR 13 and in no story fight, on no table;
+  // 8. fought at a level 5 party of four at four seeds, every one ends and the vampire is fielded; 9. its show leaves only what nothing here plays
+  if (get('mode', '') === 'vampire1209') {
+    var repV9 = { checks: [], errors: [], notes: [] }, d0V9 = D.d;
+    function okV9(what, v) { repV9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var FV9 = D.FOES.vampire, AV9 = FV9 && FV9.attacks;
+      okV9('1 the block: ' + (FV9 ? FV9.name + ', ' + FV9.type + ', CR ' + FV9.cr + ', AC ' + FV9.ac + ', ' + FV9.hp + ' HP, speed ' + FV9.speed + ', size ' + FV9.size + '; Strike +' + AV9.strike.atk + ' ' + AV9.strike.dice + '+' + AV9.strike.mod + ', Bite +' + AV9.bite.atk + ' ' + AV9.bite.dice + '+' + AV9.bite.mod + ' and ' + AV9.bite.extra + ' ' + AV9.bite.extraType : 'none'),
+        !!FV9 && FV9.type === 'undead' && FV9.cr === '13' && FV9.ac === 16 && FV9.hp === 144 && FV9.speed === 30 && FV9.size === 1 && FV9.darkvision === 120 && FV9.perception === 17 && FV9.stealth === 9 &&
+        FV9.abil.str === 18 && FV9.abil.int === 17 && FV9.saves.dex === 9 && FV9.saves.wis === 7 && FV9.saves.cha === 9 && AV9.strike.atk === 9 && AV9.strike.dice === '1d8' && AV9.strike.mod === 4 && AV9.grab.grapple.dc === 18 && AV9.grab.dice === '1d1' && AV9.grab.mod === -1 && AV9.grab.grapple.only && AV9.grab.holdOnly &&
+        AV9.bite.atk === 9 && AV9.bite.dice === '1d6' && AV9.bite.mod === 4 && AV9.bite.extra === '3d6' && AV9.bite.extraType === 'necrotic' && AV9.bite.needsHeld && JSON.stringify(FV9.multi) === '["grab","bite"]' &&
+        FV9.legendaryResist === 3 && FV9.legendary.n === 3 && FV9.spiderClimb && JSON.stringify(FV9.resist) === '["necrotic","mundane"]');
+      var SV9 = D.SHEETS.vampire_p1 && D.SHEETS.vampire_p1.anims, wantV9 = { idle: 4, walk: 8, attack: 6, grab: 6, bite: 6, charm: 6, call: 6, tobat: 6, bat: 4, tomist: 6, mist: 6, burn: 4, flinch: 4, hurt: 6, cling: 8 };
+      var rowsV9 = SV9 ? Object.keys(wantV9).filter(function (r) { return !SV9[r] || SV9[r].frames !== wantV9[r]; }) : ['no sheet'];
+      okV9('2 its sheet: ' + (SV9 ? Object.keys(wantV9).map(function (r) { return r + ' ' + (SV9[r] ? SV9[r].frames : 0); }).join(', ') : 'none') + (rowsV9.length ? ' -- WRONG ' + rowsV9.join() : '') + '; contact attack/grab/bite ' + (SV9 && [SV9.attack.release, SV9.grab.release, SV9.bite.release].join('/')) + ' (want 3/3/3); cling drawn ' + JSON.stringify(SV9 && SV9.cling.drawn),
+        !!SV9 && !rowsV9.length && SV9.attack.release === 3 && SV9.grab.release === 3 && SV9.bite.release === 3 && JSON.stringify(SV9.cling.drawn) === '[3,5]');
+      var oneV9 = D.spr && D.spr.top && D.spr.top('vampire_p1');
+      okV9('2b its top ' + oneV9 + ' px (a Medium hero 47 to 54)', oneV9 >= 47 && oneV9 <= 56);
+      var BV9 = D.npcFight('?npc=vampire&vs=fighter:5&lvl=5', {}); D.battle = BV9; BV9.enter(); var kV9 = 0; while (!BV9.order.length && kV9++ < 400) BV9.co.next();
+      var VV9 = BV9.units.filter(function (u) { return u.kind === 'vampire'; })[0], FIV9 = BV9.units.filter(function (u) { return u.side === 'party'; })[0];
+      BV9.units.forEach(function (w) { if (w !== VV9 && w !== FIV9) w.left = true; });
+      FIV9.x = VV9.x + 1; FIV9.y = VV9.y; FIV9.hp = FIV9.maxhp = 400; FIV9.ac = 5; D.grid.setup(D.grid.map, BV9.units);
+      var rowsOf9 = function (g) { var seen = [], r, n = 0, v; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; if (VV9.anim && seen.indexOf(VV9.anim) < 0) seen.push(VV9.anim); } while (!r.done && n++ < 20000); return seen; };
+      var typesV9 = [], hurtV90 = BV9.hurt; BV9.hurt = function (u, n, type) { if (u === FIV9) typesV9.push(type); return hurtV90.apply(this, arguments); };
+      D.d = function (n) { return n === 20 ? 19 : d0V9.apply(this, arguments); };
+      BV9.active = VV9; D.rules.startTurn(VV9);
+      var gHP0 = FIV9.hp; typesV9.length = 0; var rowGV9 = rowsOf9(BV9.attack(VV9, FIV9, AV9.grab));
+      okV9('3a the Grapple plays ' + rowGV9.join('/') + ', does no harm (' + gHP0 + ' to ' + FIV9.hp + ') and holds the fighter, grappled and not restrained-more: ' + (VV9.holding || []).map(function (w) { return w.name; }).join() + '; escape DC ' + (FIV9.conds.restrained && FIV9.conds.restrained.dc),
+        rowGV9.indexOf('grab') >= 0 && FIV9.hp === gHP0 && (VV9.holding || []).indexOf(FIV9) >= 0 && !!FIV9.conds.restrained && FIV9.conds.restrained.dc === 18 && FIV9.conds.restrained.only === true);
+      typesV9.length = 0; var hB0 = FIV9.hp, rowB2V9 = rowsOf9(BV9.attack(VV9, FIV9, AV9.bite));
+      okV9('3b the Bite on the one it holds plays ' + rowB2V9.join('/') + ', its hurts ' + typesV9.join('+') + ': the fighter ' + hB0 + ' to ' + FIV9.hp, rowB2V9.indexOf('bite') >= 0 && typesV9.indexOf('piercing') >= 0 && typesV9.indexOf('necrotic') >= 0 && FIV9.hp < hB0);
+      BV9.hurt = hurtV90; D.d = d0V9;
+      var hpN = VV9.hp; BV9.hurt(VV9, 20, 'necrotic'); var tookN = hpN - VV9.hp; VV9.hp = VV9.maxhp;
+      var hpF = VV9.hp; BV9.hurt(VV9, 20, 'fire'); var tookF = hpF - VV9.hp; VV9.hp = VV9.maxhp;
+      D.d = function (n) { return n === 20 ? 19 : d0V9.apply(this, arguments); }; VV9.ac = 1;
+      var blowV9 = function (extra) { var a = Object.assign({ name: 'Sword', atk: 50, dice: '1d1', mod: 19, type: 'slashing', reach: 5 }, extra || {}), h0 = VV9.hp; rowsOf9(BV9.attack(FIV9, VV9, a)); var took = h0 - VV9.hp; VV9.hp = VV9.maxhp; return took; };
+      var tookS = blowV9(), tookM = blowV9({ magic: true }), tookB = blowV9({ type: 'bludgeoning' }); VV9.ac = FV9.ac; D.d = d0V9;
+      okV9('4 20 necrotic takes ' + tookN + ' (halved), 20 fire takes ' + tookF + ' (whole); a nonmagical sword of 20 takes ' + tookS + ', a nonmagical club ' + tookB + ' (halved: `mundane`), a magic sword ' + tookM + ' (whole, a point over)', tookN === 10 && tookF === 20 && tookS === 10 && tookB === 10 && tookM >= 20);
+      var lgV9 = D.traits && D.traits.legendary; VV9.acted = true; VV9.legLeft = 3; FIV9.hp = FIV9.maxhp; var tlg = [], hurtV91 = BV9.hurt; BV9.hurt = function (u, n, type) { if (u === FIV9) tlg.push(type); return hurtV91.apply(this, arguments); };
+      D.d = function (n) { return n === 20 ? 19 : d0V9.apply(this, arguments); };
+      var gLg = lgV9(BV9, FIV9), nLg = 0, rLg, vLg; do { rLg = gLg.next(vLg); vLg = undefined; if (!rLg.done && rLg.value && rLg.value.prompt) vLg = rLg.value.prompt.opts[0].value; } while (!rLg.done && nLg++ < 20000);
+      BV9.hurt = hurtV91; D.d = d0V9;
+      okV9('5a a legendary action after a hero\'s turn: it struck (' + tlg.join('+') + '), ' + VV9.legLeft + ' of 3 left', tlg.length > 0 && VV9.legLeft < 3);
+      var ruV9 = FV9.legendaryResist;
+      okV9('5b Legendary Resistance ' + ruV9 + '/Day is on the unit: ' + VV9.legendaryResist, VV9.legendaryResist === 3);
+      okV9('6 Spider Climb: spiderClimb ' + VV9.spiderClimb + ', climbs ' + VV9.climbs, VV9.spiderClimb === true && VV9.climbs === 30);
+      var PDv9 = D.pocketdm, shopV9 = PDv9.SHOPS.filter(function (s) { return s.id === 'etc'; })[0], etcV9 = PDv9.shelf(shopV9).indexOf('vampire') >= 0;
+      var tabsV9 = window.DS.DATA.encounters || {}, onTabV9 = Object.keys(tabsV9).filter(function (z) { return (tabsV9[z].groups || []).some(function (g) { return (g.e || []).some(function (e) { return e[0] === 'vampire'; }); }); });
+      okV9('7 priced ' + (PDv9.price ? PDv9.price('vampire') : '?') + ' (CR 13), on the ' + shopV9.name + ' shelf: ' + etcV9 + ', on no table: ' + (onTabV9.join(', ') || 'none'), PDv9.price('vampire') === 13000 && etcV9 && !onTabV9.length);
+      var tabV9 = [], fieldV9 = true, endV9 = true, biteN9 = 0, biteBad9 = 0, grabN9 = 0, atk90 = D.Battle.prototype.attack;
+      D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'vampire' && atk) { if (atk.needsHeld) { biteN9++; if ((att.holding || []).indexOf(tgt) < 0) biteBad9++; } else if (atk.grapple) grabN9++; } return atk90.apply(this, arguments); };
+      for (var sV9 = 0; sV9 < 4; sV9++) {
+        D.seed = 1209 * 7919 + sV9 * 101; var BLV9 = D.npcFight('?npc=vampire&vs=fighter:5,cleric:5,rogue:5,wizard:5&lvl=5&map=hexfloor&watch', {}); D.battle = BLV9; BLV9.enter();
+        var resV9 = drive(BLV9), vL = BLV9.units.filter(function (u) { return u.kind === 'vampire'; })[0];
+        tabV9.push(resV9 + ' R' + BLV9.round + (vL ? ' (' + Math.max(0, vL.hp) + ' HP left)' : '')); if (!vL) fieldV9 = false; if (resV9 !== 'won' && resV9 !== 'lost') endV9 = false;
+      }
+      D.Battle.prototype.attack = atk90;
+      okV9('8 fought at level 5 by four (the class AI on both sides), four seeds: ' + tabV9.join(', ') + ' -- fielded ' + fieldV9 + ', every one ended ' + endV9 + '; its Grapples ' + grabN9 + ', its Bites ' + biteN9 + ', of them on one it did not hold ' + biteBad9, fieldV9 && endV9 && grabN9 > 0 && biteN9 > 0 && biteBad9 === 0);
+      var wV9 = D.show && D.show.wanted ? D.show.wanted('vampire_p1', 'vampire') : [];
+      okV9('9 the show wants ' + wV9.join('/') + ' (not its forms, charm, call, burn or cling: nothing here plays them)', ['idle', 'walk', 'attack', 'grab', 'bite', 'flinch', 'hurt'].every(function (r) { return wV9.indexOf(r) >= 0; }) && ['charm', 'call', 'tobat', 'bat', 'tomist', 'mist', 'burn', 'cling'].every(function (r) { return wV9.indexOf(r) < 0; }));
+    } catch (eV9) { repV9.errors.push(String(eV9 && eV9.stack || eV9).slice(0, 900)); }
+    D.d = d0V9;
+    var preV9 = document.createElement('pre'); preV9.id = 'out'; preV9.textContent = 'BENCH16 ' + JSON.stringify(repV9);
+    document.body.appendChild(preV9);
+    return;
+  }
   // THE HELL HOUND, 11-15 (mode=hellhound1115; the cutter-fresh-1115 seat): the SRD 5.1 Hell Hound on the art desk's ART-WANTED-64, hellhound_p1 (tools/hellhound-sheet.py),
   // its drawn smoke and fire off (Griz, 11-15: "should be done with the engine like we're doing other things") -- 1. its block; 2. the Bite on its `bite` row, 2d6 fire on
   // the hit; fire does nothing to it; 3. its Fire Breath on its `breath` row, the cone catching the fighter; 4. its sheet, every row; 5. its smoke on the air (js/looks.js
