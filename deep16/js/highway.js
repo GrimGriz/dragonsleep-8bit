@@ -379,6 +379,24 @@
     waits: '"The ledger will wait. So will I." She sits down by the slate with the book open on her knees.',
     joins: '{y}INGRITH WALKS WITH YOU.{/} She fights behind the four of you, and she heals.'
   };
+  // THE CIRCLE SPUN, AND PYRO THROUGH IT (the story build lane's C: "back at First Lamp she spins the circle (lamp1circle ...) and Pyro comes through it (pyroArrived;
+  // EV.addGuest('pyro'), pyroLeads)"; his 10-14 "She spins up the first lamp circle and pyro arrives to measure them from 1 to 2"; H: "Ingrith's spin (C) and Pyro's arrival
+  // cost the party nothing"). Back in the bay with the breach sealed and Ingrith walking: she goes down into the rune-room and wakes the wheel (the circle risen and lit:
+  // js/circles.js `state`), and the king steps out of it -- the first game's own line to Ulf (deep.lamp1Pyro) and its words as he joins (deep.pyroJoins). The Ledger-Lamp
+  // in her hands and her going home are the next beat. The seat's drafts, invented.json hw-circle-pyro-1209
+  HW.CIRCLE = {
+    rect: [18, 22, 8, 1],   // (across the road where it comes up into the bay from the south)
+    spin: ['Ingrith goes down the two steps into the rune-room and kneels at the wheel with her silvered chalk. Sign by sign the stone wakes under her hand, until the whole wheel is lit.', 'The light stands up off the floor like water. A dwarf steps out of it with a mace in each hand and looks round the bay as if he owned it, which he does.'],
+    pyro: '"Meet me at the first lamp, I said. And here you are, and the breach shut behind you. Good."'
+  };
+  HW.circleDue = function (f) { return !!(f.breachSealed && f.ingrithWalks && !f.lamp1circle); };
+  HW.circleSpin = function* (B) {
+    var f = B.roam.flags, R = D.roam; if (!HW.circleDue(f) || !M.hasGuest(B, 'ingrith')) return;
+    f.lamp1circle = 1; D.sfx('confirm'); B.card(R.wrap(HW.CIRCLE.spin), 420); yield 40;
+    f.pyroArrived = 1; f.pyroLeads = 1; M.guestIn(B, 'pyro');
+    B.card(R.wrap(['{y}Pyro{/} ' + R.say8('deep.lamp1Pyro'), '{y}Pyro{/} ' + HW.CIRCLE.pyro, R.say8('deep.pyroJoins')]), 420); D.sfx('popup'); yield 40;
+    var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); // (the floor laid again: the circle lit)
+  };
   HW.ingrithDue = function (f) { return !!(f[HW.CUT.flag] && !f.breachSealed); };
   HW.morning = function* (B) {
     var f = B.roam.flags, R = D.roam; if (!HW.ingrithDue(f) || f.ingrithMorning) return;
@@ -454,6 +472,7 @@
         trig.push(sign(S.slate[0], S.slate[1], HW.LINES.slate, 'hwSlate'), sign(15, 10, HW.LINES.tower, 'hwTower'), sign(S.names[0], S.names[1], HW.LINES.names, 'hwNames'), sign(S.litters[0], S.litters[1], HW.LINES.litters, 'hwLitters'),
           sign(S.runeBench[0], S.runeBench[1], HW.LINES.runeBench, 'hwRuneBench'), sign(17, 21, HW.LINES.trough, 'hwTrough'));
         trig.push({ id: 'hwHearth', rect: S.hearth.concat([1, 1]), on: 'use', script: 'hw:hearth' });
+        if (HW.circleDue(flags || {})) trig.push({ id: 'hwCircleSpin', rect: HW.CIRCLE.rect.slice(), on: 'step', script: 'hw:circle' }); // (back with the breach sealed: Ingrith spins it)
         trig.push({ id: 'hwCircle', rect: [S.circle.at[0] - 1, S.circle.at[1] - 1, 3, 3], on: 'step', script: 'hw:sign', text: HW.LINES.circle, once: true });
         lights.push({ id: 'lamptower1', kind: 'map', x: S.tower[0], y: S.tower[1], bright: 30, dim: 30, color: 'fire', flame: true }, // (the realm: "the tower's lamp is the open kind, bright 30 ft")
           { id: 'hearth1', kind: 'map', x: S.hearth[0], y: S.hearth[1], bright: 10, dim: 10, color: 'fire', flame: true });
@@ -494,7 +513,7 @@
     def.rows = HW.rowsOf(key, flags);
     if (HW.HEIGHTS[key]) def.heights = HW.HEIGHTS[key].slice(); // (the great cavern's shelf and lip, First Lamp's sunk rune-room: js/iso.js `heights`)
     if (key === HW.LAMP1) { // (the station's things by js/circles.js: the tower lit, the circle flush and dormant, the cots; the people by their jobs and looks)
-      def.tower = HW.STATION.tower.slice(); def.circle = { at: HW.STATION.circle.at.slice(), sheet: HW.STATION.circle.sheet, state: HW.STATION.circle.state }; def.cots = {};
+      def.tower = HW.STATION.tower.slice(); def.circle = { at: HW.STATION.circle.at.slice(), sheet: HW.STATION.circle.sheet, state: flags.lamp1circle ? 'risen' : HW.STATION.circle.state }; def.cots = {}; // (the circle lit once Ingrith has spun it)
       def.hud = 'First Lamp';
       (def.people || []).forEach(function (p) { var f = HW.folkOf(p.id); if (f) p.kind = f.kind; });
     }
@@ -588,6 +607,7 @@
     if (s === 'hw:rug') { yield* HW.rug(B); return; }
     if (s === 'hw:gricks') { yield* HW.gricks(B); return; }
     if (s === 'hw:scouts') { yield* HW.scouts(B); return; }
+    if (s === 'hw:circle') { yield* HW.circleSpin(B); return; }
     if (s === 'hw:hearth') { yield* HW.hearth(B); return; }
     if (s === 'hw:back') {
       var SK = D.solskaft, key = D.roam.def.key;

@@ -4905,6 +4905,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         !!B8b.roam.flags.breachSealed && B8b !== B8 && d8.rows[19].slice(21, 25) + d8.rows[20].slice(21, 25) === '########' && sl8.indexOf('25,19,whole') >= 0 && !sl8.some(function (q) { return /cut/.test(q); }) && t8.x === 26 && t8.y === 20 && !!D.mines.guestUnit(B8b, 'ingrith'));
       var F8 = D.fight('hwscouts'), df8 = D.pocket.diff([6, 6, 6, 6], F8.foes.map(function (f) { return f.kind; }));
       okHT('the scouts sized: ' + df8.xp + ' x ' + df8.mult + ' = ' + df8.adj + ', ' + df8.label + ' for four at 6 (Ingrith beside them besides); the second clear\'s two more (' + (F8.foes.filter(function (f) { return f.kind === 'hobgoblin'; }).length) + ' hobgoblins)', F8.level === 6 && df8.label === 'MEDIUM' && F8.foes.filter(function (f) { return f.kind === 'hobgoblin'; }).length === 6);
+      // 4. THE CIRCLE SPUN, PYRO THROUGH IT
+      var B9a = floorHT('?roam=hw_lamp1&at=21,24&face=0,-1&guest=ingrith&flags=sealCleared,ingrithWalks,ingrithMorning'), tr9a = ((RHT.def.src8 && RHT.def.src8.triggers) || []).filter(function (t) { return t.id === 'hwCircleSpin'; })[0];
+      okHT('the breach not yet sealed: no spin at the bay (' + !tr9a + ')', !tr9a);
+      var B9 = floorHT('?roam=hw_lamp1&at=21,24&face=0,-1&guest=ingrith&flags=sealCleared,ingrithWalks,ingrithMorning,breachSealed'), tr9 = ((RHT.def.src8 && RHT.def.src8.triggers) || []).filter(function (t) { return t.id === 'hwCircleSpin'; })[0], st9 = RHT.def.circle.state;
+      var r9 = runHT(B9, HWT.circleSpin(B9)), B9b = D.top(), said9 = r9.cards.join(' ');
+      okHT('sealed and back: the spin\'s square ' + (tr9 && tr9.rect.join(',')) + ', the circle ' + st9 + ' -> ' + RHT.def.circle.state + '; lamp1circle ' + !!B9b.roam.flags.lamp1circle + ', pyroArrived ' + !!B9b.roam.flags.pyroArrived + ', pyroLeads ' + !!B9b.roam.flags.pyroLeads,
+        !!tr9 && st9 === 'flush' && RHT.def.circle.state === 'risen' && !!B9b.roam.flags.lamp1circle && !!B9b.roam.flags.pyroArrived && !!B9b.roam.flags.pyroLeads);
+      okHT('Pyro through it, walking with them (' + !!D.mines.guestUnit(B9b, 'pyro') + '), Ingrith still (' + !!D.mines.guestUnit(B9b, 'ingrith') + '); the first game\'s line to Ulf (' + /never sweep/.test(said9) + '), "meet me at the first lamp" kept (' + /first lamp/.test(said9) + ')',
+        !!D.mines.guestUnit(B9b, 'pyro') && !!D.mines.guestUnit(B9b, 'ingrith') && /never sweep/.test(said9) && /first lamp/.test(said9));
       okHT('talked to at the bay, her ask again: ' + r6b.asked.join(' / ') + ' -- now she walks (' + !!g6 + '), off the bay (' + !B6b.units.some(function (u) { return u.npc === 'ingrith'; }) + ')', /INGRITH SCALEBEAM/.test(r6b.asked[0] || '') && !!g6 && !B6b.units.some(function (u) { return u.npc === 'ingrith'; }));
     } catch (eHT) { repHT.errors.push(String(eHT && eHT.stack || eHT).slice(0, 900)); }
     D.store.get = stGHT; D.store.set = stSHT; D.music = muHT; window.DS.autoPicks = apHT;
