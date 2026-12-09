@@ -22131,7 +22131,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         !!w4e && w4e.leg === 'south' && p4e > w4e.s && !!nb4e && t4e % 24 === 16 && top4e instanceof D.counter.Counter && top4e.o.name === 'Amara' && /south of the Halfway Inn/.test(top4e.o.what));
       HE.playing = false; HE.cur = null; D.scenes.length = 0;
       var row5e = (window.DS.EYES || {})['eyes-wagon-mark-debug-1124'];
-      okE4('D5 the mark\'s card asks for the debug mark: ' + (row5e && row5e.url) + ' (Wg.mark reads &wagonmark)', !!row5e && /[?&]wagonmark\b/.test(row5e.url) && /beat=mark/.test(row5e.url));
+      // (the card seat of 12-08 cut the row: a position a bench reads, mode=wagon1104, and a seat's debug view by his 11-14 word. A row gone is the card seat's, not a fault)
+      okE4('D5 the mark\'s card asks for the debug mark: ' + (row5e ? row5e.url : 'the row cut 12-08, a bench\'s') + ' (Wg.mark reads &wagonmark)', !row5e || (/[?&]wagonmark\b/.test(row5e.url) && /beat=mark/.test(row5e.url)));
       // D6: the replay the card opens ships with the game (walk-replays/ is the benches', kept off the live site)
       var f6e = null; try { var x6 = new XMLHttpRequest(); x6.open('GET', '../deep16/replays/questwalk-five-seed3-1115.json', false); x6.send(); f6e = JSON.parse(x6.responseText); } catch (e6) { f6e = null; }
       var row6e = (window.DS.EYES || {})['eyes-markers-replay-live-1124'];
