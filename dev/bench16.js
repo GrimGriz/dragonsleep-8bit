@@ -34102,10 +34102,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var gotBa = shBa ? Object.keys(shBa.anims) : [];
       okBa('barley_p2 rows: ' + gotBa.join(' ') + ' (the blows land on ' + (shBa && shBa.anims.attack.release) + ' and ' + (shBa && shBa.anims.attack2.release) + ')',
         shBa && wantBa.every(function (r) { return gotBa.indexOf(r) >= 0; }) && shBa.anims.attack.release === 3 && shBa.anims.attack2.release === 3);
-      var openBa = gotBa.filter(function (r) { return shBa.anims[r].drawn; }).map(function (r) { return r + ' ' + shBa.anims[r].drawn.join(''); });
+      // (12-08, the sleep-1208 cutter: a row js/sprites.js S.ONEVIEW names -- `sleep`, a body in a bed, NW and NE -- is drawn in exactly its own views, not all eight)
+      var ovBa = D.spr.ONEVIEW || {}, openBa = gotBa.filter(function (r) { var d = shBa.anims[r].drawn; return ovBa[r] ? !d || d.join() !== ovBa[r].join() : d; }).map(function (r) { return r + ' ' + (shBa.anims[r].drawn || ['all']).join(''); });
       // (10-20, the chain seat: ART-77 and ART-76's third pass fill the views the desk had left OPEN, and the SE NE E walks play the least bad of the attempts that
       // repeat a leg -- every row in all eight facings, no row under barley_p0)
-      okBa('every row drawn in all eight facings, none under barley_p0 (rows left out: ' + (openBa.join(', ') || 'none') + ')',
+      okBa('every row drawn in all eight facings (a js/sprites.js S.ONEVIEW row in its own: ' + gotBa.filter(function (r) { return ovBa[r]; }).join(', ') + '), none under barley_p0 (rows left out: ' + (openBa.join(', ') || 'none') + ')',
         shBa && !openBa.length && !gotBa.some(function (r) { return shBa.anims[r].under; }));
       var nf = D.spr.nearFacing, nfBa = [nf([1, 2, 3, 4, 5, 6, 7], 0), nf([2, 3, 5, 6], 0), nf([2, 3, 5, 6], 4), nf([2, 3, 5, 6], 1), nf([2, 3, 5, 6], 7), nf([0, 1, 2, 4, 6, 7], 5), nf([0, 1, 2, 4, 6, 7], 3)];
       okBa('the nearest drawn facing: hurt S plays SE, getup S plays E, N NE, SW W, SE E; secondwind NE plays E, NW W -- ' + nfBa.join(' '), nfBa.join() === '7,6,5,2,6,6,2');

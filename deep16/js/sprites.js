@@ -456,6 +456,10 @@
   };
   S.regrow = function (u, from) { if (from !== S.scaleTarget(u)) u.scaleEase = { from: from, t: D.battle ? D.battle.t : 0 }; };
   // how tall a unit stands above its foot (HP bars, labels, picking): the figure as drawn, so a grown one's bar sits on its head
+  // ROWS DRAWN IN THEIR OWN VIEWS ONLY (12-08, the sleep-1208 cutter): a pose that is never turned round the compass, named with the facings it is drawn in -- `sleep`,
+  // a body on its back in a bed (art 116, tools/sleeprow.py): NW where a bed runs along x, NE along y (js/inn.js In.bedFace). A bench that asks every row in all eight
+  // facings asks these in exactly their own
+  S.ONEVIEW = { sleep: [3, 5] };
   S.unitTop = function (u) { var sl = u.bedSleep && S.anim(u.sheet, 'sleep'); if (sl) return (sl.ay + 2) * S.scaleOf(u); return(u.rider ? S.RIDE.lift - S.RIDE.cut + S.top(u.rider) : S.top(u.sheet)) * S.scaleOf(u) * (u.proneLook && u.hp > 0 && S.proneFrame(u.sheet) >= 0 ? 0.6 : 1); }; // (lying prone, on hands and knees: about 0.6 of its height -- its bar, its marks, where the mouse finds it)
 
   // until a sheet exists: a capsule in the unit's colour, so the grid can be built before the art lands
