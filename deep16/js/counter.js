@@ -1706,7 +1706,7 @@
   C.SHOW_PAGE = 12;
   function KeepersShow(q) {
     this.kind = 'keepersshow'; this.opaque = true; this.t = 0; q = String(q || '');
-    var who = /[?&]who=([a-z0-9_,]+)/.exec(q), ids = Object.keys(C.FIG).filter(function (k) { return !who || who[1].split(',').indexOf(k) >= 0; }), ks = ids.map(function (k) { return C.FIG[k]; });
+    var who = /[?&]who=([A-Za-z0-9_,]+)/.exec(q), ids = Object.keys(C.FIG).filter(function (k) { return !who || who[1].split(',').indexOf(k) >= 0; }), ks = ids.map(function (k) { return C.FIG[k]; });
     var np = Math.max(1, Math.ceil(ks.length / C.SHOW_PAGE)), per = Math.ceil(ks.length / np);
     this.pages = [];
     for (var p = 0; p < np; p++) { var pk = ks.slice(p * per, (p + 1) * per), half = Math.ceil(pk.length / 2); this.pages.push([['barley_p2'].concat(pk.slice(0, half)), ['aurdin_p2'].concat(pk.slice(half))]); }
@@ -1744,7 +1744,7 @@
   C.FACES = ['idle', 'attentive', 'welcoming', 'skeptical', 'concerned', 'work'];
   function PortraitShow(q) {
     this.kind = 'portraitshow'; this.opaque = true; this.t = 0; this.k = -1; this.cur = null;
-    var who = /[?&]who=([a-z0-9_,]+)/.exec(String(q || '')); this.ids = who ? who[1].split(',').filter(function (k) { return !!C.PT[k] || !!C.heroPt(k) || !!C.anyPt(k); }) : Object.keys(C.PT).filter(function (k) { return !C.GENERIC[k]; }); // (in the order asked; the unnamed by name only)
+    var who = /[?&]who=([A-Za-z0-9_,]+)/.exec(String(q || '')); this.ids = who ? who[1].split(',').filter(function (k) { return !!C.PT[k] || !!C.heroPt(k) || !!C.anyPt(k); }) : Object.keys(C.PT).filter(function (k) { return !C.GENERIC[k]; }); // (in the order asked; the unnamed by name only)
   }
   // (a hero's talking portrait on the same screen, by its sheet's name less pt_ -- who=vivian, aurdin_red, barley_coat, lymen -- every row the sheet has, Vivian's coin and Lymen's
   // earnest among them: 11-05, cutter-1105, the art desk's hero portraits; in the game they stand in the hero box, C.HERO_PT)

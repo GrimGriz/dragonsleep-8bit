@@ -73,6 +73,7 @@
         w.baseAC = s.baseAC; w.armored = s.armored; w.metalArmor = s.metalArmor; w.weapon = s.weapon;
         if (s.equip) w.src.equip = Object.assign({}, s.equip); if (s.slots) w.slots = s.slots.slice(); if (s.known) w.known = s.known.slice();
       });
+      D.iso.zoom = Math.max(D.iso.zoom || 1, 2.4); // (a beat that drew back -- the pike line's, 12-08 -- gives the zoom back)
       B.units = list.slice();
       list.forEach(function (w, i) { w.x = cx + at[i][0]; w.y = cy + at[i][1]; });
       list.forEach(function (w) { var o = list.filter(function (x) { return x !== w; })[0]; if (o) w.facing = B.faceTo(w, o); });
@@ -711,6 +712,9 @@
     // and the line's caller calls THE THRUST -- the caller's bonus action, each mate's reaction, three thrusts pinned to land (js/features.js F.setPikes, F.keepBack,
     // F.chargeStep, F.pikeThrust). The paladin's hit points are deep for the show
     var pikemen = foes.filter(function (w) { return w.kind === 'trooperpike'; }), Fp = D.features;
+    // the line and the paladin both on the screen (12-08, the card seat: at the show's 2.4 the camera stood on the paladin and the three were cut off at the frame's
+    // top right through KEEP BACK and THE THRUST -- his "i'm sure it does, but it wasn't shown" of other cards): the zoom drawn back, the look between the two
+    function bothIn() { D.iso.zoom = 1.7; D.iso.lookAt(pikemen[1].x, (pikemen[1].y + paladin.y) / 2, G.map.gz(cx, cy)); }
     function setLine() { // (the three in a row across the floor, the paladin south of them; each sets by the ring's own SET PIKES, the middle one last so it joins both)
       var cards = mark();
       [pikemen[0], pikemen[2], pikemen[1]].forEach(function (p) { turn(p); if (Fp.canSetPikes(B, p)) Fp.setPikes(B, p); B.active = null; });
@@ -718,26 +722,26 @@
       return pikemen.every(function (p) { return Fp.pikeSet(p, B) && p.conds.pikes.line && p.conds.pikes.face[0] === 0 && p.conds.pikes.face[1] === 1; }) && Fp.pikeLineOf(B, pikemen[1]).length === 3 && /in a pike line/.test(since(cards));
     }
     function* pikeKeep() {
-      stage([paladin].concat(pikemen), [[0, 4], [-1, 0], [0, 0], [1, 0]]); paladin.maxhp = paladin.hp = 200;
+      stage([paladin].concat(pikemen), [[0, 4], [-1, 0], [0, 0], [1, 0]]); paladin.maxhp = paladin.hp = 200; bothIn();
       say(['Three Pike Troopers, no shield among them, and the paladin 20 ft off. Each SETS PIKES beside the next: a pike line, facing the paladin.']); yield W(50);
       var line = setLine(); yield W(70);
       say(['The paladin walks at the middle of the line. KEEP BACK: a Strength save, pinned to fail (a 3), or pushed 5 ft back with the move ended.']); yield W(60);
       setPin(null, [3]); var n = mark(), y0 = pikemen[1].y;
-      yield* walkUp(paladin, pikemen[1].x, y0 + 1); yield W(80);
+      yield* walkUp(paladin, pikemen[1].x, y0 + 1); bothIn(); yield W(80);
       var l = since(n), kept = /keeps [^|]* back with the pike/.test(l) && /HELD OFF/.test(l), off = paladin.y - y0;
       return [line && kept && off >= 3, (line ? 'the three set, a pike line of 3 facing south' : 'the line NOT set') + '; ' + (kept ? 'KEEP BACK held the paladin off' : 'no KEEP BACK') + ': the paladin stands ' + off * 5 + ' ft from the line, out of the pikes\' reach'];
     }
     function* pikeThrustBeat() {
-      stage([paladin].concat(pikemen), [[0, 6], [-1, 0], [0, 0], [1, 0]]); paladin.maxhp = paladin.hp = 200;
+      stage([paladin].concat(pikemen), [[0, 6], [-1, 0], [0, 0], [1, 0]]); paladin.maxhp = paladin.hp = 200; bothIn();
       say(['The same line, the paladin 30 ft off this time.']); yield W(40);
       var line = setLine(); yield W(50);
       say(['The paladin comes 20 ft straight at it. The KEEP BACK save is pinned to pass (an 18): the paladin presses in, and the pikes are SET AGAINST THE CHARGE.']); yield W(60);
       setPin(17, [18]); var n = mark(), y0 = pikemen[1].y, hp0 = paladin.hp;
-      yield* walkUp(paladin, pikemen[1].x, y0 + 2); yield W(80);
+      yield* walkUp(paladin, pikemen[1].x, y0 + 2); bothIn(); yield W(80);
       var l1 = since(n), pressed = /PRESSES IN/.test(l1), setN = (l1.match(/sets the pike against the charge/g) || []).length;
       say(['The middle Pike Trooper\'s turn: THE THRUST, the line\'s own call (its bonus action, each mate\'s reaction). Every thrust is pinned to land.']); yield W(60);
-      var n2 = mark(), caller = pikemen[1]; B.round = 2; turn(caller); var could = Fp.canThrust(B, caller);
-      yield* fire(Fp.pikeThrust(B, caller)); B.active = null; yield W(90);
+      var n2 = mark(), caller = pikemen[1]; B.round = 2; turn(caller); bothIn(); var could = Fp.canThrust(B, caller);
+      yield* fire(Fp.pikeThrust(B, caller)); B.active = null; bothIn(); yield W(90);
       var l2 = since(n2), called = /calls the thrust: the pike line of 3 thrusts as one/.test(l2), thr = (l2.match(/thrusts with the line/g) || []).length, die = /set against the charge \+\d+/.test(l2), spent = pikemen[0].reaction === 0 && pikemen[2].reaction === 0 && caller.turn.bonus === 0;
       return [line && pressed && setN >= 1 && could && called && thr === 3 && die && spent && paladin.hp < hp0,
         (pressed ? 'the paladin pressed in' : 'the paladin was NOT let in') + '; set against the charge by ' + setN + ' of the line; ' + (called ? 'THE THRUST called, ' + thr + ' thrusts' : 'THE THRUST not called') + (die ? ', the charge\'s extra die on a hit' : ', NO extra die') + '; ' + (spent ? 'the caller\'s bonus action and both mates\' reactions spent' : 'the costs NOT as the card says') + '; the paladin lost ' + (hp0 - paladin.hp)];
