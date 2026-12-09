@@ -4695,6 +4695,79 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preGC);
     return;
   }
+  // THE HIGHWAY'S MOUTH (mode=hwmouth1209; the road seat road-1209, js/highway.js -- his 12-02 "'Fights happen on the floor's own squares,' - and that should be in mind when
+  // we design the road and caves and caverns it cuts near and through", "pace it for them being 6 when they start"): 1. the floor laid from its door (the key, 26 x 60, iso,
+  // dark, the cave's art and the made road, the entry on the road facing north); 2. the four seals whole, each on an open square with the wall on its upper-left edge;
+  // 3. the ways: the south edge back to the cart level inside the gate, the north edge the march (the breach's floor not built: the road's line and a step back);
+  // 4. the squad on the road fought in place on the floor's squares, seated where it is set, the flag at the win and the trigger gone; 5. sized for four at 6 by the DMG
+  // (PK.diff HARD) and the grid map the benches play is the same squares as the floor
+  if (get('mode', '') === 'hwmouth1209') {
+    var repHM = { checks: [], errors: [], notes: [] }, memHM = {}, stGHM = D.store.get, stSHM = D.store.set, muHM = D.music, apHM = window.DS.autoPicks, HWHM = D.highway, RHM = D.roam, MHM = D.mines;
+    function okHM(what, v) { repHM.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHM[k] ? JSON.parse(memHM[k]) : null; }; D.store.set = function (k, v) { memHM[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHM(q) { var B = RHM.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    function runHM(B, g) {
+      var v, out = { fight: null, pushed: false, cards: [], went: null }, k = 0, card0 = B.card; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return card0.apply(this, arguments); };
+      try {
+        while (k++ < 200000) {
+          if (D.top() !== B) { out.pushed = true; out.went = D.top() && D.top().roam ? RHM.def.key : null; break; }
+          var st = g.next(v); v = undefined; if (st.done) break; var y = st.value;
+          if (typeof y === 'number') { B.t += Math.max(1, y); continue; }
+          if (!y) continue;
+          if (y.prompt) { v = y.prompt.opts[0].value; continue; }
+          if (y.turn) {
+            if (!out.fight) { var fs = B.units.filter(function (u) { return u.side === 'foe' && !u.dead && u.hp > 0 && !u.roamAside; }); out.fight = { kinds: fs.map(function (u) { return u.kind; }).sort(), onFloor: D.battle === B && D.grid.map === B.map, key: RHM.def.key }; }
+            B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v = { do: 'end' }; continue;
+          }
+        }
+      } finally { B.card = card0; }
+      return out;
+    }
+    try {
+      // 1. THE FLOOR
+      var E1 = HWHM.ENTRY, B1 = floorHM('?roam=hw_mouth&at=' + E1[0] + ',' + E1[1] + '&face=0,-1'), d1 = RHM.def, t1 = B1.roam.token;
+      okHM('the floor from its door: ' + d1.key + ' ' + d1.w + ' x ' + d1.h + ', iso ' + !!d1.iso + ', dark ' + !!d1.dark + ', the cave\'s art ' + !!d1.caveArt + ', the token at ' + t1.x + ',' + t1.y + ' on "' + d1.rows[t1.y].charAt(t1.x) + '"',
+        d1.key === 'hw_mouth' && d1.w === 26 && d1.h === 60 && !!d1.iso && !!d1.dark && d1.caveArt === true && t1.x === 12 && t1.y === 58 && d1.rows[t1.y].charAt(t1.x) === '=');
+      var road1 = d1.rows.every(function (r) { return r.slice(11, 15) === '===='; });
+      okHM('the made road x 11-14 end to end, 4 wide (' + road1 + '); the floor\'s place card "' + MHM.FLOORS.hw_mouth.place + ' -- ' + MHM.FLOORS.hw_mouth.sub + '"', road1);
+      // 2. THE SEALS
+      var sl2 = d1.hwSeals || [], m2 = B1.map, bad2 = sl2.filter(function (s) { var a = m2.at(s[0], s[1]), w = m2.at(s[0] - 1, s[1]); return !a || !a.open || (w && w.open); });
+      var pr2 = (m2.props || []).filter(function (p) { return p.kind === 'seal'; });
+      okHM('the seals: ' + sl2.map(function (s) { return s.join(','); }).join('; ') + ' -- each open with the wall on its upper-left (' + (bad2.length === 0) + '), ' + pr2.length + ' drawn as props, ' + pr2.map(function (p) { return p.caveName; }).join(','),
+        sl2.length === 4 && bad2.length === 0 && pr2.length === 4 && pr2.every(function (p) { return p.caveName === 'seal_whole_y'; }) && sl2.every(function (s) { return s[2] === 'whole'; }));
+      okHM('the seal sheet has the cells (seal_whole_y ' + !!(D.SHEETS.hwseal_p1 && D.SHEETS.hwseal_p1.tiles.seal_whole_y) + ')', !!(D.SHEETS.hwseal_p1 && D.SHEETS.hwseal_p1.tiles.seal_whole_y));
+      // 3. THE WAYS
+      var trs = (d1.src8 && d1.src8.triggers) || [], back3 = trs.filter(function (t) { return t.script === 'hw:back'; }), north3 = trs.filter(function (t) { return t.script === 'hw:north'; });
+      okHM('the ways off: ' + back3.length + ' squares back on the south edge, ' + north3.length + ' on the north', back3.length === 8 && north3.length === 8 && back3.every(function (t) { return t.rect[1] === 59; }) && north3.every(function (t) { return t.rect[1] === 0; }));
+      var B3 = floorHM('?roam=hw_mouth&at=12,59&face=0,1'), r3 = runHM(B3, MHM.trigger(B3, back3[1], [12, 59])), SK3 = D.solskaft, tk3 = D.battle && D.battle.roam && D.battle.roam.token;
+      var top3 = D.top(), tok3 = top3 && top3.roam && top3.roam.token;
+      okHM('the south edge: back into Sólskaft -- now ' + (RHM.def && RHM.def.key) + ' at ' + (tok3 && tok3.x + ',' + tok3.y) + ' (the cart level inside the gate: x 32, r 29 = y ' + SK3.Y(29) + ')',
+        top3 !== B3 && RHM.def.key === 'solskaft_cart' && tok3 && tok3.x === 32 && tok3.y === SK3.Y(29));
+      var B3n = floorHM('?roam=hw_mouth&at=12,0&face=0,-1'), r3n = runHM(B3n, MHM.trigger(B3n, north3[1], [12, 0]));
+      okHM('the north edge with the breach\'s floor not built: no floor pushed (' + !r3n.pushed + '), the road\'s line said ("' + (r3n.cards[0] || '').slice(0, 60) + '...")', !r3n.pushed && /runs on north/.test(r3n.cards.join(' ')));
+      // 4. THE SQUAD
+      var B4 = floorHM('?roam=hw_mouth&at=12,38&face=0,-1'), tr4 = ((RHM.def.src8 && RHM.def.src8.triggers) || []).filter(function (t) { return t.id === 'hwSquad'; })[0];
+      okHM('the squad\'s square: ' + (tr4 && tr4.on + ' ' + tr4.rect.join(',') + ' ' + tr4.cond), !!tr4 && tr4.on === 'step' && tr4.rect.join() === '8,36,11,1' && tr4.cond === '!flag:hwSquad');
+      var t4 = B4.roam.token; t4.y = 36; var r4 = runHM(B4, HWHM.squad(B4, true)), sq4 = HWHM.squadLast || {}, want4 = HWHM.SQUAD.foes.map(function (f) { return f[0]; }).sort();
+      okHM('fought where they stand: no scene pushed (' + !r4.pushed + '), the floor\'s battle (' + (r4.fight && r4.fight.onFloor) + '), its foes ' + (r4.fight && r4.fight.kinds.join(',')), !r4.pushed && r4.fight && r4.fight.onFloor === true && r4.fight.kinds.join() === want4.join());
+      var pl4 = (sq4.placed || []).slice().sort(), set4 = HWHM.SQUAD.foes.map(function (f) { return f[0] + '@' + f[1] + ',' + f[2]; }).sort();
+      okHM('seated where they are set, spread across the pull-off (' + pl4.join(' ') + ')', pl4.join(' ') === set4.join(' '));
+      var sp4 = !!(B4.roam.spent && B4.roam.spent.hwSquad);
+      okHM('won: the flag hwSquad ' + !!B4.roam.flags.hwSquad + ', its square spent (' + sp4 + '), the line "' + (r4.cards.filter(function (c) { return /broken/.test(c); })[0] || '').slice(0, 40) + '..."', !!B4.roam.flags.hwSquad && sp4 && r4.cards.some(function (c) { return /squad is broken/.test(c); }));
+      // 5. THE SIZE AND THE MAP
+      var F5 = D.fight('hwsquad'), df5 = D.pocket && D.pocket.diff ? D.pocket.diff([6, 6, 6, 6], F5.foes.map(function (f) { return f.kind; })) : null;
+      okHM('sized for four at 6: ' + (df5 && df5.xp + ' XP x ' + df5.mult + ' = ' + df5.adj + ', ' + df5.label + ' (thresholds ' + df5.thresh.join('/') + ')') + '; the fight\'s level ' + F5.level, F5.id === 'hwsquad' && F5.level === 6 && df5 && df5.label === 'HARD');
+      var M5 = D.MAPS[F5.map], c5 = HWHM.CROP.hw_mouth, same5 = M5 && M5.rows.every(function (r, i) { return r === HWHM.ROWS.hw_mouth[i + c5]; });
+      okHM('the benches\' grid map ' + F5.map + ' is the floor\'s own squares, rows ' + c5 + ' to ' + (c5 + (M5 ? M5.rows.length : 0) - 1) + ' (' + same5 + '); its foes on open squares (' + F5.foes.every(function (f) { return M5.rows[f.at[1]].charAt(f.at[0]) !== '#'; }) + ')',
+        !!same5 && F5.foes.every(function (f) { return M5.rows[f.at[1]].charAt(f.at[0]) !== '#'; }) && M5.entry.every(function (e) { return M5.rows[e[1]].charAt(e[0]) !== '#'; }));
+    } catch (eHM) { repHM.errors.push(String(eHM && eHM.stack || eHM).slice(0, 900)); }
+    D.store.get = stGHM; D.store.set = stSHM; D.music = muHM; window.DS.autoPicks = apHM;
+    if (errs.length) repHM.errors = repHM.errors.concat(errs);
+    var preHM = document.createElement('pre'); preHM.id = 'out'; preHM.textContent = 'BENCH16 ' + JSON.stringify(repHM);
+    document.body.appendChild(preHM);
+    return;
+  }
   // THE LAD LIKE THE WET, AND THE FOG OF WAR (mode=gulchlad1120; the gulch seat's try, on Griz's 11-20 "try the encounters like the Wet with fog of war, including reworking
   // the gulch floor around the trapped lad, such that a wet-like encounter that matches the current grid fight is triggered"; js/gulch.js THE LAD LIKE THE WET, THE FOG OF
   // WAR): 1. the fog: the gully black past what the token has seen, the far end's figures not drawn, seen kept as the party walks, by night by the party's eyes; 2. the hollow
@@ -42521,7 +42594,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       okC(!!CAc, 'js/caveart.js loaded (D.caveart)');
       if (!CAc) { endC(); return; }
-      var KEYS = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt; }).sort();
+      var KEYS = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].caveArt && !/^hw_/.test(k); }).sort(); // (the highway's own places, 12-09 on, js/highway.js: built in the cave's art from the first, counted by their own modes -- hwmouth1209)
       var WANT = ['barricade', 'breach', 'camp', 'causeway', 'cavern', 'cut', 'cutwalls', 'deep', 'drain', 'giantcamp', 'grickden', 'gulch', 'lamp', 'nest', 'pool', 'restcamp', 'roost', 'roperfork', 'seamwall', 'settling', 'siphon', 'trollcave'];
       okC(KEYS.join(',') === WANT.join(','), 'the 21 natural cave maps and Web Gulch\'s rock (12-03 later) carry caveArt (' + KEYS.length + ': ' + KEYS.join(' ') + ')');
       okC(['floodstair', 'threshold', 'burial', 'cistern'].every(function (k) { return D.MAPS[k] && !D.MAPS[k].caveArt; }), 'the four worked-stone floors left out, held for his word: floodstair, threshold, burial, cistern');
