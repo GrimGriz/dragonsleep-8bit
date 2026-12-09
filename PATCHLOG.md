@@ -2,6 +2,10 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-09
+
+- 2026-12-09 · `687879f0` · shipped · main to live, 81 commits from `fbb480a2`: the day's fold and fixes, Soldiering un-held, Sólskaft's water and its drawn props, QUICKENED, the sleepers in their beds, the bulette, the card seat's 291 rows; the full gate GREEN (510 checks) on `687879f0`, the live files md5-equal; the cling rows, the spider and the swarm left unlanded for the next desk · *"try to get these to live"*, *"once it makes live, archive the seats and do the session close please"*
+
 ## 2026-12-08
 
 - 2026-12-08 · `02e81c68` · eyes on the screen · THE CARD SEAT: the eyes list's 36 entries carded (32 cards; 15 left to benches), the card's-fault rows of his ear files re-made (five fresh cards, the rest to benches), the five he passed struck, and the strike pass over 358 rows (122 cut, 102 re-made); every row and its reason in `the-lab/card-seat-2026-12-08/`; by the card seat cards-1208 · *"start the card seat"*
