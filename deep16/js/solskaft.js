@@ -331,7 +331,7 @@
       var u = B.units.filter(function (x) { return x.npc === trig.npc; })[0], t = B.roam.token;
       if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y);
       if (trig.npc === 'pyro' && D.counter && D.counter.takes('pyro') && D.SHEETS && D.SHEETS.pt_pyro) { yield* D.counter.talk(B, 'pyro'); return; } // (11-12, the inn seat on the lanes desk's relay: the king's word on his talking portrait, pt_pyro -- js/counter.js C.VENDORS.pyro)
-      B.card(D.roam.wrap(['{y}' + (u ? u.name : trig.npc) + '{/}'].concat(SK.WORDS[trig.npc]())), 420); D.sfx('popup'); yield 20; return;
+      B.card(D.roam.wrap(['{y}' + (u ? u.name : trig.npc) + '{/}'].concat(SK.WORDS[trig.npc](B))), 420); D.sfx('popup'); yield 20; return;
     }
     yield* fire0.apply(this, arguments);
   };
@@ -517,7 +517,9 @@
   // THE GATE DRAWN OPEN (12-03, the Sólskaft seat solskaft-1203, his "7 - can we build the gate open until we script the pyro part, and push scripting that to the tuesday tandem"):
   // the highway gate stands open, its bar up (the art desk's highway_gate_x_raised), the lane through it walked to the road's dark end, where a step says the road is coming soon
   // and steps back. Pyro's sending and the bar lifted on it (piece A, `pyroSends1`) are Tuesday's; SK.GATEOPEN false: the gate shut as it was
-  SK.GATEOPEN = true;
+  // (12-09, the tandem seat solskaft-end-1209: the gate BARRED again till Pyro's sending and the gate watch's lifting have played -- SK.gateOpen(flags), set each time the
+  // cart level is laid by SK.gateLay at this file's end; SK.GATEOPEN is what the floor laid last shows, read by its art -- js/skart.js)
+  SK.GATEOPEN = false;
   SK.cbuild = function () {
     var g = [], x, Y = SK.Y;
     for (var y = 0; y < SK.H; y++) { g.push([]); for (x = 0; x < SK.W; x++) g[y].push('#'); }
@@ -597,7 +599,7 @@
     C.VENDORS.smith.shop = 'copperbottom'; // (the Copperbottom at the forge, the garrison's smith, his shelves: 11-18, Griz: "It's not the shop-smith it's the garrison smith", then "one to make the copperbottom at the forge the vendor" -- the first game's shop, its stock and its buying; the store front by the ramp, storeW, stays shut)
     if (C.FACES_LEFT) C.FACES_LEFT.pt_dwarf = 1;
     var words0 = C.words; // (a dwarf with a standing line of the floor's own says it on the counter's screen, as on his card)
-    C.words = function (B, id) { return SK.DWARF[id] && SK.WORDS[id] ? SK.WORDS[id]() : words0.apply(this, arguments); };
+    C.words = function (B, id) { return SK.DWARF[id] && SK.WORDS[id] ? SK.WORDS[id](B) : words0.apply(this, arguments); }; // (B: the gate watch's word goes by the floor's flags since 12-09 -- SK.WORDS.gatewatch at this file's end)
   })();
   SK.CS8 = { // (the first game's words, verbatim: first/content/maps/solskaft_deep.json, solskaft.json)
     smelters: 'The smelters. Cold a long time. The slag-tip beside them has grown a skin of moss.',
@@ -648,7 +650,7 @@
   SK.SOON = 'COMING SOON: the road to Deepholm.';
   SK.CLINES.gateUp = 'The highway gate stands open, its bar up.';
   SK.CLINES.road = 'The road goes on into the dark past the gate, cut and dressed, the way the lamps go.';
-  SK.cdoorSay = function (d) { return d.id === 'cGate' ? ['{y}' + d.title + '{/}', SK.GATEOPEN ? SK.CLINES.road : SK.CLINES.gate, '{g}Where it goes: ' + d.to + '{/}', '{y}' + SK.SOON + '{/}'] : d.id === 'cTrade' ? ['{y}' + d.title + '{/}', SK.CS8.trade, '{g}Where it goes: ' + d.to + '{/}'] : null; };
+  SK.cdoorSay = function (d) { return d.id === 'cGate' ? ['{y}' + d.title + '{/}', SK.GATEOPEN ? SK.CLINES.road : SK.CLINES.gate, '{g}Where it goes: ' + d.to + '{/}'].concat(SK.GATEOPEN ? ['{y}' + SK.SOON + '{/}'] : []) : d.id === 'cTrade' ? ['{y}' + d.title + '{/}', SK.CS8.trade, '{g}Where it goes: ' + d.to + '{/}'] : null; };
   SK.DRUM = function () { var out = []; SK.CROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === 'Q') out.push([x, y]); }); return out; };
   SK.clights = function () {
     var out = [], Y = SK.Y, lamp = function (id, x, r, b, d, c) { out.push({ id: id, kind: 'map', x: x, y: Y(r), bright: b == null ? 10 : b, dim: d || 10, color: c || 'fire', flame: true, seep: true }); };
@@ -1341,4 +1343,90 @@
     D.push(R.make('?roam=' + (bt.key || SK.KEY) + '&hour=' + bt.hour, { save: H.living(H.cur), opts: { at8: (SK.isLodge && SK.isLodge(bt.key)) || (SK.UP && SK.UP[bt.key]) ? bt.at.slice() : [bt.at[0], SK.Y(bt.at[1])] }, house: true })); // (the garrison's floor in raw squares, as the lodging's: 12-03)
   };
   SK.show = function (q) { return new D.roam.WetShow(q, { kind: 'solskaft', beats: SK.BEATS, play: SK.play, title: '{y}SÓLSKAFT, 11-11{/} -- the street level and the cart level on the diamonds (a show)' }); };
+
+  // ================================================================ SÓLSKAFT'S END OF THE ROAD (2026-12-09, the tandem seat solskaft-end-1209, started by the lanes desk beside the
+  // road seat road-1209 -- his "the rest can hold til Tuesday, probably in tandem rather than after road", "7 - can we build the gate open until we script the pyro part, and push
+  // scripting that to the tuesday tandem", "D - right, tuesday scripting", and "Yar"): the scenes that send the party out of the highway gate, and the two hard gates that close
+  // Sólskaft to them. The story build lane's piece A (..\handoff-2026-10-14-the-story-build.md §2 A) re-cut: Pyro no longer takes the road -- his 10-14 "pyro says 'meet me at the
+  // first lamp' - if they don't stick around there until he shows up (they get to lamp 2 first - he won't be happy)" -- he sends the four down it alone (pyroSends1, provingWalk),
+  // with no guest and no Ledger-Lamp (Ingrith hands it at First Lamp, piece C); the gate watch lifts the bar on his word (gateBarUp). His first-game words where they still stand
+  // (deep.pyroSees, deep.pyroFirst, deep.pyroReads and its four answers, deep.gateOpens); the sending and the watch's words the seat's (invented.json solskaft-end-pyro-sends-1209)
+  SK.END = {
+    sends: ['The halls are her ledger\'s to show you. The road is mine, and I don\'t walk strangers down it. I send them.',
+      'Four days to Deepholm\'s door, three lamps on it. Walk to the first on your own feet, and I\'ll know what you are by how you got there.'],
+    meet: 'Meet me at the first lamp.',
+    wait: 'Wait for me there. Go on past it without me, and we\'ll have words.',
+    gateWord: 'The gate watch will have my word before you reach him.',
+    after: 'First Lamp. The gate watch has my word, and I\'ll be there.',
+    barred: 'The road\'s the king\'s. The bar comes up when he sends you down it, not before.',
+    lift: 'The king\'s word came down ahead of you. Four of you, on your own feet. Right.',
+    up: 'Bar\'s up, on the king\'s word. First Lamp\'s a long day down. Ulf keeps it.'
+  };
+  SK.flagsOf = function (B) { var b = B && B.roam ? B : D.battle; return (b && b.roam && b.roam.flags) || {}; };
+  // the gate's state, by the flags: open once the watch has lifted the bar on the king's word
+  SK.gateOpen = function (f) { f = f || {}; return !!f.gateBarUp; };
+  SK.liftDue = function (f) { f = f || {}; return !!f.pyroSends1 && !f.gateBarUp; };
+  SK.laneDue = function (f) { return SK.liftDue(f); };
+  // the cart level laid by them: the gate's row barred ('G') or open ('g'), its door the shut gate's (E: its card) or the open road's step at the lane's far end
+  (function () {
+    var gi = SK.CDOORS.map(function (d) { return d.id; }).indexOf('cGate'), shut = SK.CDOORS[gi];
+    SK.GATEDOOR = { shut: shut, open: { id: 'cGate', at: [[31, 30], [32, 30], [33, 30], [34, 30]], step: true, title: 'THE HIGHWAY', say: [null], to: shut.to } };
+    SK.gateLay = function (f) { var open = SK.gateOpen(f); SK.GATEOPEN = open; SK.CDOORS[gi] = open ? SK.GATEDOOR.open : SK.GATEDOOR.shut; return open; };
+    var cmap0 = SK.cmap;
+    SK.cmap = M.FLOORS[SK.CART].map = function (hour, flags) {
+      var open = SK.gateLay(flags), m = cmap0.apply(this, arguments), y = SK.Y(26), row = m.rows[y];
+      m.rows[y] = row.slice(0, 31) + (open ? 'gggg' : 'GGGG') + row.slice(35);
+      if (SK.laneDue(flags)) m.triggers.push({ id: 'skLane', rect: [31, SK.Y(23), 4, 1], on: 'step', script: 'sk:lane' }); // (across the lane three squares short of the gate: the watch's word as the party comes up it -- laid only when he has one to say, so a walk up the lane is never stopped for nothing)
+      return m;
+    };
+    SK.gateLay({});
+  })();
+  SK.WORDS.gatewatch = function (B) { var f = SK.flagsOf(B); return [SK.gateOpen(f) ? SK.END.up : f.pyroSends1 ? SK.END.lift : SK.END.barred]; };
+  // the floor laid again where the party stands, quietly (the bar up: the gate's squares open, its art raised) -- a scene's own cut, as the inn's wagon night's (M.go o.quiet)
+  SK.relay = function* (B) { var t = B.roam.token; yield* M.go(B, D.roam.def.key, [t.x, t.y], B.roam.fw || [0, 1], null, null, { quiet: true }); };
+  // Pyro's read of them: the lead's check, silent (the first game's EV.check, DC 10, flavour) -- a bench pins the die (SK.END_D20)
+  SK.END_D20 = [];
+  SK.endCheck = function (st, skill, ab, dc) {
+    var C = D.counter, h = C && C.leadOf ? C.leadOf(st) : null, r = SK.END_D20.length ? SK.END_D20.shift() : D.roll('1d20').total, v = h && DS.R && DS.R.skill ? DS.R.skill(h, skill, ab) : 0, ok = r + v >= dc;
+    if (D.house && D.house.trail) D.house.trail('check', 'PYRO AT THE VAULT DOORS: ' + (h ? h.name : 'the lead') + ' ' + skill + ' ' + r + '+' + v + ' vs ' + dc + (ok ? ', made' : ', missed'));
+    return ok;
+  };
+  (function () {
+    var C = D.counter; if (!C || !C.SCRIPTS) return;
+    var Lx = function (k) { return [].concat(SK.L(k)); };
+    // PYRO AT THE VAULT DOORS: the meeting, once; then his word that he will be at First Lamp
+    C.SCRIPTS.pyro = function* (sc, B) {
+      var st = sc.st, f = st.flags;
+      if (f.pyroSends1) { yield sc.say([SK.END.after], 'attentive'); return; }
+      yield sc.narr(Lx('deep.pyroSees'));
+      yield sc.say(Lx('deep.pyroFirst'), 'welcoming');
+      var a = yield sc.ask(Lx('deep.pyroReads'), ['LOOK HIM IN THE EYE', 'TAKE HIS HAND'], 'attentive');
+      var ok = SK.endCheck(st, a === 0 ? 'Persuasion' : 'Athletics', a === 0 ? 'cha' : 'str', 10);
+      yield sc.say(Lx(a === 0 ? (ok ? 'deep.pyroEyeYes' : 'deep.pyroEyeNo') : (ok ? 'deep.pyroGripYes' : 'deep.pyroGripNo')), ok ? 'welcoming' : 'grave');
+      yield sc.say(SK.END.sends, 'grave');
+      f.pyroSends1 = 1; f.provingWalk = 1; D.sfx('confirm');
+      yield sc.say([SK.END.meet, SK.END.wait], 'stern');
+      yield sc.say([SK.END.gateWord], 'attentive');
+    };
+    // THE GATE WATCH: his word by the flags; with the king's word come down, he lifts the bar, and the floor is laid again with the gate open
+    if (C.VENDORS.gatewatch) C.VENDORS.gatewatch.script = 'skGatewatch';
+    C.SCRIPTS.skGatewatch = function* (sc, B) {
+      var f = sc.st.flags, was = SK.gateOpen(f);
+      if (SK.liftDue(f)) { yield sc.say([SK.END.lift]); f.gateBarUp = 1; D.sfx('door'); yield sc.narr(Lx('deep.gateOpens')); }
+      else { yield sc.say(SK.WORDS.gatewatch(B)); return; }
+      sc.next = function* (B2) { if (!was && SK.gateOpen(SK.flagsOf(B2)) && D.roam.def && D.roam.def.key === SK.CART) yield* SK.relay(B2); };
+    };
+  })();
+  // the squares: the lane's step (the watch's word, when there is one to say), E on the barred gate with the king's word come (the same), the open road's far end
+  var trigEnd0 = M.trigger;
+  M.trigger = function* (B, trig, at) {
+    var f = B.roam.flags, s = trig.script;
+    if (s === 'sk:lane') { if (SK.liftDue(f)) yield* D.counter.talk(B, 'gatewatch'); return; }
+    if (s === 'sk:door' && trig.door === 'cGate' && !SK.GATEOPEN && SK.liftDue(f)) { yield* D.counter.talk(B, 'gatewatch'); return; }
+    yield* trigEnd0.apply(this, arguments);
+  };
+  SK.BEATS.push(
+    { id: 'pyrosends', key: 'solskaft', label: 'PYRO AT THE VAULT DOORS: "meet me at the first lamp"', note: 'A step inside the vault doors at ten in the morning, Pyro on the left. E on him: he turns, reads you (LOOK HIM IN THE EYE or TAKE HIS HAND), and sends the four down the road alone -- "Meet me at the first lamp." Then the cart level: the highway gate is barred till the gate watch has his word.', at: [18, 1], hour: 10 },
+    { id: 'gatebar', key: 'solskaft_cart', label: 'THE BAR LIFTED: the gate watch, on the king\'s word', note: 'On the cart level\'s lane to the highway, Pyro\'s word given. Walk north up the lane: three squares short of the gate the gate watch has the king\'s word, puts his shoulder under the bar, and the gate goes up into the rock. Walk on through it to the road\'s dark end.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } }
+  );
 })();

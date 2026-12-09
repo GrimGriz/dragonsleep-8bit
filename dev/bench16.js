@@ -9904,6 +9904,67 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preW);
     return;
   }
+  // SÓLSKAFT'S END OF THE ROAD, 12-09 (mode=solskaftend1209; the tandem seat solskaft-end-1209, on his "the rest can hold til Tuesday, probably in tandem rather than after road",
+  // "7 - can we build the gate open until we script the pyro part, and push scripting that to the tuesday tandem", "D - right, tuesday scripting"): (1) the highway gate BARRED
+  // till Pyro has sent them, the gate watch's word "the bar comes up when he sends you" (RED: drawn open since 12-03); (2) PYRO AT THE VAULT DOORS -- his read of them, then "Meet
+  // me at the first lamp": pyroSends1 and provingWalk set, no Ledger-Lamp and no guest; a second word is his First Lamp line, not the meeting again (RED: his first-game line
+  // alone, no flag); (3) THE BAR LIFTED -- up the lane with the king's word, the watch's word and the gate up, the floor laid again open, walked through to the road's end
+  // (RED: no lane trigger, the gate as it was)
+  if (get('mode', '') === 'solskaftend1209') {
+    var repE9 = { checks: [], errors: [] }, memE9 = {}, stGE9 = D.store.get, stSE9 = D.store.set, muE9 = D.music, CE9 = D.counter, RE9 = D.roam, SKe9 = D.solskaft, ME9 = D.mines;
+    function okE9(what, v) { repE9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function topE9() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
+    function floorE9(q) { var B = RE9.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = topE9(); var k = 0; while (k++ < 3 && s && s.co) { var st = s.co.next(); if (st.done) break; } return s; }
+    // a generator driven as a player answers: a counter screen's words paged on and its asks answered by `ans` (a RegExp source on the label, in turn; none, the first); a floor's
+    // prompt the same; the cards and the words said, returned
+    function driveE9(g, o) {
+      o = o || {}; var said = [], v, k = 0, st, ans = (o.ans || []).slice();
+      while (k++ < (o.cap || 8000)) {
+        var top = D.top();
+        if (top && CE9 && top instanceof CE9.Counter) {
+          var w = top.wait || {}, bs = top.buttons();
+          if (w.ask) { said.push('ASK ' + [].concat(w.ask).join(' ')); var want = ans.length ? ans.shift() : null, ops = bs.filter(function (x) { return x.go === 'opt'; }), b = ops.filter(function (x) { return want == null || new RegExp(want).test(x.label); })[0] || ops[0] || bs[0]; said.push('> ' + (b && b.label)); top.press(b); continue; }
+          if (w.say) { said.push(((w.who && w.who.name) || (top.o && top.o.name) || '') + ': ' + [].concat(w.say).join(' ')); top.press(bs[0]); continue; }
+          if (top.update) top.update(); if (top.done && D.top() === top) D.pop(); continue;
+        }
+        if (!g) break;
+        st = g.next(v); v = undefined; if (st.done) break;
+        if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value);
+        if (st.value && st.value.prompt) { var p = st.value.prompt; said.push('PROMPT ' + [].concat(p.lines || []).join(' ')); var w2 = ans.length ? ans.shift() : null, oi = p.opts.filter(function (x) { return w2 == null || new RegExp(w2).test(x.label); })[0] || p.opts[0]; said.push('> ' + oi.label); v = oi.value; }
+      }
+      var B = D.top(); if (B && B.cards) said.push('CARDS ' + B.cards.map(function (c) { return c.lines.join(' '); }).join(' / '));
+      return window.DS.stripCodes(said.join(' / '));
+    }
+    function useE9(B, from, at, o) { var t = B.roam.token; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [at[0] - from[0], at[1] - from[1]]; B.roam.path = null; D.grid.setup(B.map, B.units); B.cards = []; B.roam.keys.push('use'); return driveE9(B.co, o); }
+    function stepE9(B, from, to, o) { var t = B.roam.token; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [to[0] - from[0], to[1] - from[1]]; t.x = to[0]; t.y = to[1]; B.cards = []; return driveE9(RE9.arrive(B), o); }
+    D.store.get = function (k) { return memE9[k]; }; D.store.set = function (k, v) { memE9[k] = v; }; D.music = function () {};
+    try {
+      var Y = function (r) { return SKe9.H - 1 - r; }, E = SKe9.END || {}, gateSq = function (B) { return [31, 32, 33, 34].filter(function (x) { var s = B.map.at(x, Y(26)); return s && s.open && s.walk !== false; }).length; };
+      // 1. THE GATE BARRED till he sends them
+      var B1 = floorE9('?roam=solskaft_cart&hour=10&lvl=3'), g1 = gateSq(B1), gw1 = (SKe9.WORDS.gatewatch(B1) || []).join(' '), c1 = useE9(B1, [32, Y(25)], [32, Y(26)]);
+      okE9('the highway gate barred with no word from the king: ' + g1 + ' of its 4 squares open; the gate watch "' + gw1 + '"; E on the gate: "' + c1.slice(0, 160) + '"',
+        g1 === 0 && SKe9.GATEOPEN === false && gw1 === E.barred && /bar down/.test(c1) && !/COMING SOON/.test(c1));
+      // 2. PYRO AT THE VAULT DOORS: the meeting, then his First Lamp line
+      SKe9.END_D20 = [20];
+      var B2 = floorE9('?roam=solskaft&hour=10&lvl=3'), up = B2.units.filter(function (x) { return x.npc === 'pyro'; })[0], s2 = up ? useE9(B2, [up.x, up.y - 1], [up.x, up.y], { ans: ['EYE'] }) : 'no Pyro', f2 = B2.roam.flags;
+      var lamp2 = (B2.inv || []).some(function (x) { return x.id === 'ledgerlamp' && x.n > 0; }), guest2 = B2.roam.members.some(function (u) { return u.src && u.src.guest; });
+      var s2b = up ? useE9(B2, [up.x, up.y - 1], [up.x, up.y]) : '';
+      var eyeYes = [].concat(window.DS.DATA.text['deep.pyroEyeYes'].t).join(' ');
+      okE9('Pyro at the vault doors: "' + s2.slice(0, 420) + '"; pyroSends1 ' + f2.pyroSends1 + ', provingWalk ' + f2.provingWalk + ', a Ledger-Lamp ' + lamp2 + ', a guest ' + guest2 + '; again: "' + s2b.slice(0, 120) + '"',
+        /Meet me at the first lamp\./.test(s2) && s2.indexOf(eyeYes.slice(0, 30)) >= 0 && /LOOK HIM IN THE EYE/.test(s2) && f2.pyroSends1 === 1 && f2.provingWalk === 1 && !lamp2 && !guest2 && s2b.indexOf(E.after) >= 0 && !/Meet me/.test(s2b));
+      // 3. THE BAR LIFTED: up the lane with the king's word
+      var B3 = floorE9('?roam=solskaft_cart&hour=10&lvl=3&flags=pyroSends1,provingWalk'), g3a = gateSq(B3), s3 = stepE9(B3, [32, Y(22)], [32, Y(23)]), B3b = topE9(), f3 = (B3b && B3b.roam && B3b.roam.flags) || {}, g3b = B3b && B3b.map ? gateSq(B3b) : -1;
+      var thru3 = false, end3 = '';
+      if (B3b && B3b.roam) { var t3 = B3b.roam.token; t3.x = 32; t3.y = Y(24); t3.tween = null; thru3 = !!RE9.walkRoute(t3, [32, Y(29)]); end3 = stepE9(B3b, [32, Y(29)], [32, Y(30)]); }
+      var gw3 = B3b ? (SKe9.WORDS.gatewatch(B3b) || []).join(' ') : '';
+      okE9('the bar lifted: barred ' + (4 - g3a) + ' of 4 before; up the lane: "' + s3.slice(0, 260) + '"; gateBarUp ' + f3.gateBarUp + ', the floor laid again ' + (B3b !== B3) + ' with ' + g3b + ' of 4 open; through to the road\'s end ' + thru3 + ': "' + end3.slice(0, 120) + '"; the watch then "' + gw3 + '"',
+        g3a === 0 && s3.indexOf(E.lift) >= 0 && /goes up into the rock/.test(s3) && f3.gateBarUp === 1 && B3b !== B3 && g3b === 4 && thru3 && /COMING SOON/.test(end3) && gw3 === E.up);
+    } catch (eE9) { repE9.errors.push(String(eE9 && eE9.stack || eE9).slice(0, 900)); }
+    D.store.get = stGE9; D.store.set = stSE9; D.music = muE9;
+    var preE9 = document.createElement('pre'); preE9.id = 'out'; preE9.textContent = 'BENCH16 ' + JSON.stringify(repE9);
+    document.body.appendChild(preE9);
+    return;
+  }
   // SÓLSKAFT, A BATTLESTATION: HIS PICKS OF 12-03 (mode=solskaft1203; the Sólskaft seat solskaft-1203, on his "4 - Solskaft should be a fully functional battlestation before we
   // send them down the road" and his answers to its survey): (1) the east walls see-through by default -- "I think we'd do better with most of the east walls usually transparent,
   // save maybe the back wall of the stables" (11-20), his "lean" -- the court's, the stable's and the hallway's east walls stubs, the stable's back wall and the halls' south walls
@@ -9951,7 +10012,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         want3.every(function (id) { return QM.items.indexOf(id) >= 0 && IT[id] && IT[id].price > 0; }) && QM.buys === false && ['Arrows 1 sp', 'Crossbow Bolts 1 sp', 'Hooded Lantern 50 sp', 'Greater Potion 1500 sp'].every(function (s) { return rowsQ.indexOf(s) >= 0; }));
       // 5. THE GATE DRAWN OPEN, COMING SOON (his "7 - can we build the gate open until we script the pyro part"): the gate's squares walked, the lane walked through it to the
       // road's dark end, where a step says the road is coming soon and steps back; the gate watch's word does not say it is shut (RED: the gate shut, E on it the card)
-      var Bg = floorS3('?roam=solskaft_cart&hour=10&lvl=3'), mg = Bg.map, gsq = [31, 32, 33, 34].filter(function (x) { var s = mg.at(x, Y(26)); return s && s.open && s.walk !== false; }).length;
+      var Bg = floorS3('?roam=solskaft_cart&hour=10&lvl=3&flags=pyroSends1,gateBarUp'), mg = Bg.map, gsq /* (12-09: the gate barred till the king sends them and the watch lifts the bar -- mode=solskaftend1209; open here on those two) */ = [31, 32, 33, 34].filter(function (x) { var s = mg.at(x, Y(26)); return s && s.open && s.walk !== false; }).length;
       var t0 = Bg.roam.token; t0.x = 32; t0.y = Y(23); t0.tween = null; var thru = RS3.walkRoute(t0, [32, Y(29)]);
       var t5 = Bg.roam.token; t5.x = 32; t5.y = Y(29); t5.tween = null; Bg.roam.fw = [0, -1]; t5.x = 32; t5.y = Y(30); Bg.cards = []; driveS3(RS3.arrive(Bg), null, 400);
       var rg = window.DS.stripCodes(((Bg.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')), back5 = [t5.x, SKs3.H - 1 - t5.y], gwW = SKs3.WORDS.gatewatch().join(' ');
@@ -12459,7 +12520,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var side = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(function (o) { return [u.x + o[0], u.y + o[1]]; }).filter(function (q) { return D.grid.canStand(Bp.roam.token, q[0], q[1]) && !Bp.units.some(function (v) { return v !== Bp.roam.token && v.x === q[0] && v.y === q[1]; }); })[0];
         if (!side) { bad.push(p.id + ' unreachable'); return; }
         var w = useSk(Bp, side, [u.x, u.y]); if (p.id === 'pyro') pyFaceSk = (/\[(pt_[a-z_]+):/.exec(w) || [])[1] || ''; /* (Pyro's word on his counter screen since 11-12, the inn seat: his sheet read from useSk's line) */
-        var want = p.id === 'pyro' ? window.DS.DATA.text['deep.pyro1'].t : p.id === 'quartermaster' ? window.DS.DATA.shops.qm.greeting : (((N8[p.id].talk || []).filter(function (e) { return !e['if']; })[0]) || {}).say; // (the line with no condition: Ketil's blasphemy line is his only when the party carried the dead's gear in -- 12-03, its `blasphemy>=1` had read as always true on the grid, js/town.js T.cond)
+        var want = p.id === 'pyro' ? window.DS.DATA.text['deep.pyroSees'].t /* (12-09: his meeting at the vault doors opens on the first game's word of him turning -- mode=solskaftend1209) */ : p.id === 'quartermaster' ? window.DS.DATA.shops.qm.greeting : (((N8[p.id].talk || []).filter(function (e) { return !e['if']; })[0]) || {}).say; // (the line with no condition: Ketil's blasphemy line is his only when the party carried the dead's gear in -- 12-03, its `blasphemy>=1` had read as always true on the grid, js/town.js T.cond)
         want = [].concat(want || [])[0] || '';
         if (w.indexOf(want.slice(0, 40)) < 0 || w.indexOf(N8[p.id].name) < 0) bad.push(p.id + ': "' + w.slice(0, 90) + '"'); else words.push(p.id + (u.sheet ? '(' + u.sheet + ')' : '(' + u.kind + ')'));
       });
@@ -12526,7 +12587,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var u = folkSk(Bcp, p.id); if (!u || u.x !== p.at[0] || u.y !== Y(p.at[1])) { cb.push(p.id + ' not stood'); return; }
         var side = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(function (o) { return [u.x + o[0], u.y + o[1]]; }).filter(function (q) { return D.grid.canStand(Bcp.roam.token, q[0], q[1]) && !Bcp.units.some(function (v) { return v !== Bcp.roam.token && v.x === q[0] && v.y === q[1]; }); })[0];
         if (!side) { cb.push(p.id + ' unreachable'); return; }
-        var w = useSk(Bcp, side, [u.x, u.y]), want = p.id === 'smith' ? window.DS.DATA.shops.copperbottom.greeting : p.id === 'gatewatch' ? (SKk.GATEOPEN ? SKk.GATEWORD : window.DS.DATA.text['deep.gateShut'].t) /* (the gate open since 12-03: his word not "the gate opens when he walks it" -- mode=solskaft1203) */ : [].concat(((N8[p.id].talk || [])[0] || {}).say || [])[0] || '';
+        var w = useSk(Bcp, side, [u.x, u.y]), want = p.id === 'smith' ? window.DS.DATA.shops.copperbottom.greeting : p.id === 'gatewatch' ? (SKk.END ? SKk.END.barred : SKk.GATEOPEN ? SKk.GATEWORD : window.DS.DATA.text['deep.gateShut'].t) /* (the gate open since 12-03: his word not "the gate opens when he walks it" -- mode=solskaft1203; barred again since 12-09 till the king sends them, his word by the flags -- mode=solskaftend1209) */ : [].concat(((N8[p.id].talk || [])[0] || {}).say || [])[0] || '';
         if (w.indexOf(want.slice(0, 40)) < 0 || w.indexOf(N8[p.id].name) < 0) cb.push(p.id + ': "' + w.slice(0, 90) + '"'); else cw.push(p.id);
       });
       okSk('the works\' people, each stood with the first game\'s word: ' + cw.join(', ') + (cb.length ? '; WRONG: ' + cb.join('; ') : ''), !cb.length && cw.length === SKk.CFOLK.length);

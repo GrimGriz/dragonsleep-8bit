@@ -178,7 +178,7 @@
   };
   CA.PIC = { anvil: ['anvil'], furnace: ['cold_furnace'], cupel: ['cupel_hearth'], trap: ['hoist_trap_overhead', { first: true }] };
   use('solskaft_cart', ['anvil', 'cold_furnace', 'cupel_hearth', 'hoist_trap_overhead', 'dead_lift_well', 'dead_lift_rear', 'dead_lift_near', 'forge_fire_01', 'forge_fire_02', 'forge_fire_03',
-    'forge_fire_04', 'forge_fire_05', 'forge_fire_06', 'hand_cart_x_loaded', 'crate_tall', 'crate_low', 'barrel', SK.GATEOPEN ? 'highway_gate_x_raised' : 'highway_gate_x_down', 'shroom_bed_1', 'shroom_bed_2', 'shroom_bed_3']);
+    'forge_fire_04', 'forge_fire_05', 'forge_fire_06', 'hand_cart_x_loaded', 'crate_tall', 'crate_low', 'barrel', 'highway_gate_x_raised', 'highway_gate_x_down', 'shroom_bed_1', 'shroom_bed_2', 'shroom_bed_3']);
   var LIFT = null;
   CA.pic = function (nm, args) {
     if (nm === 'rack' || nm === 'carve' || nm === 'chevron' || nm === 'face') return A.blank();      // (the lamp rack, the drum's carving and the mint's and treasury's doors are modules on the walls; the floor's ruts)
@@ -196,7 +196,7 @@
     noFire(m, [[17, SK.Y(25)], [18, SK.Y(25)]]);
     animAt(m, sq(17, 25), ['forge_fire_01', 'forge_fire_02', 'forge_fire_03', 'forge_fire_04', 'forge_fire_05', 'forge_fire_06'], 8, { d: 1.5 });  // (the forge, its fire in its mouth)
     lay(sq(2, 5), 'hand_cart_x_loaded', { first: true }, 1.5); lay(sq(4, 5), 'crate_tall', { first: true }); lay(sq(7, 7), 'crate_low', { first: true }); lay(sq(8, 7), 'barrel', { first: true });
-    lay(sq(31, 26), SK.GATEOPEN ? 'highway_gate_x_raised' : 'highway_gate_x_down', { first: true }, -0.4);                                      // (the gate across the lane: down and barred, or raised since 12-03, SK.GATEOPEN)
+    lay(sq(31, 26), SK.GATEOPEN ? 'highway_gate_x_raised' : 'highway_gate_x_down', { first: true }, -0.4);                                      // (the gate across the lane: down and barred, or raised since 12-03, SK.GATEOPEN -- since 12-09 as the floor was laid, by the flags: js/solskaft.js SK.gateLay; both cells fetched)
     for (var y = 0; y < SK.H; y++) for (var x = 0; x < SK.W; x++) if ((SK.CROWS[y] || '').charAt(x) === 'n') (function (s, k) { if (s) m.props.push({ skArt: true, kind: 'decal', sq: s, depth: s.x + s.y, gz: s.gz, layer: -1, make: function () { return A.cell('shroom_bed_' + k, { first: true }) || A.blank(); } }); })(m.at(x, y), 1 + ((x + y) % 3));
   };
 
