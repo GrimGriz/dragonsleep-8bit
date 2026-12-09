@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-09
 
+- 2026-12-09 · `decf4113` · the house · ruled · A dialog plays over the game by default, a shop keeps its own screen; landed in CLAUDE.md by the lanes desk · *"1 - default to game-as-dialog-background format, with exception for shops I guess?"*; *"default policy for all, but I was at opening the gate when i typed it"*; *"Yes, write it"*
+- 2026-12-09 · `decf4113` · the story build · seen · He walked main from Sólskaft's gate onto the highway's mouth at level 3 and fought the squad twice; his notes went to the road and Sólskaft seats · *"kind feels like only the last row should be an exit square"*; *"2 - lack of stair props (i.e. garrison up/down staircase)"*; *"I was wondering if our verticals actually line up between floors"*
 - 2026-12-09 · `3f00620d` · the story build · The journal's two road missions, a lean built and not ruled: "Meet Pyro at First Lamp" from Pyro's sending to his step through the circle, "Walk Ingrith to the Breach" from her morning to the seal whole (road-1209) · *"deepholm road to first lamp"*
 - 2026-12-09 · `264c996a` · the story build · Ulf on his talking portrait at First Lamp, the Tiny Hut handed over there; `winters1021` asks no Work row of him, who keeps no counter (`ef692f0b`) (road-1209)
 - 2026-12-09 · `04e684b0` · the grid's rules · The AI's spiders walk along a face to get in biting reach, and bite from the wall when one is in reach (wallwalk-1209) · *"yes to the 1-3 spider leans"*
