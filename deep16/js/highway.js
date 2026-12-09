@@ -307,7 +307,7 @@
   HW.CROP = { hw_mouth: 12, hw_breach: 12 };
   HW.fightMap = function (key, y0, y1, entry) {
     var rows = HW.ROWS[key].slice(y0, y1 + 1);
-    return { caveArt: true, rubble: true, name: 'The Highway', sub: M.FLOORS[key].sub, dark: true, step: 10, rows: rows, entry: entry.map(function (e) { return [e[0], e[1] - y0]; }), foes: [], wave: null };
+    return { storyOnly: true, caveArt: true, rubble: true, name: 'The Highway', // (storyOnly: the Pocket DM's table does not deal it -- js/pocket.js mapIds; the road's places are the story's) sub: M.FLOORS[key].sub, dark: true, step: 10, rows: rows, entry: entry.map(function (e) { return [e[0], e[1] - y0]; }), foes: [], wave: null };
   };
   if (D.MAPS) D.MAPS.hw_mouth_fight = HW.fightMap(HW.MOUTH, HW.CROP.hw_mouth, 41, [[11, 37], [12, 37], [13, 37], [14, 37], [10, 38], [15, 38]]);
   if (D.FIGHTS) D.FIGHTS.push({ id: 'hwsquad', story: true, level: 6, map: 'hw_mouth_fight', name: 'The Squad on the Road', sub: 'the highway, leg one: the mouth', music: 'boss',

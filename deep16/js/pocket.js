@@ -767,7 +767,8 @@
     if (this.mapSel && D.MAPS[this.mapSel]) return this.mapSel;
     return null;
   };
-  Pocket.prototype.mapIds = function () { return Object.keys(D.MAPS).filter(function (id) { var d = D.MAPS[id]; return d && d.rows && d.entry && id !== 'wet' && id !== 'testground' && id !== 'floodstair-old' && !d.from8; }); }; // (floodstair-old: the ladder's copy of the old stair, data/maps.js -- the table's Flooded Stair is the new one, 10-03; a floor with no entry takes no party: the Gate Floor, js/view.js, is the figures' display, and a ladder's trial drew it 10-03 and froze setting the field)
+  Pocket.prototype.mapIds = function () { return Object.keys(D.MAPS).filter(function (id) { var d = D.MAPS[id]; return d && d.rows && d.entry && id !== 'wet' && id !== 'testground' && id !== 'floodstair-old' && !d.from8 && !d.storyOnly; }); }; // (storyOnly: a story floor's own squares cut as a grid map for the class bench -- the highway's, js/highway.js HW.fightMap, 12-09 -- not the table's to deal)
+  // (floodstair-old: the ladder's copy of the old stair, data/maps.js -- the table's Flooded Stair is the new one, 10-03; a floor with no entry takes no party: the Gate Floor, js/view.js, is the figures' display, and a ladder's trial drew it 10-03 and froze setting the field)
   // (at the DM's table the floors the campaign struck are never drawn -- his "your limited number of ladder map exclusions": js/pocketdm.js)
   Pocket.prototype.randomMap = function () { var ids = this.mapIds(), cp = this.st && this.st.dm && this.st.camp, s = cp && cp.strike || [], ok = ids.filter(function (id) { return s.indexOf(id) < 0; }); if (ok.length) ids = ok; return ids[Math.floor(D.rand() * ids.length)]; };
   // a ladder's foes as rolled, handed to the DM's table (js/pocketdm.js: the campaign's units take the places of rolled ones of their CR); the release edition keeps the roll
