@@ -4,6 +4,13 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-09
 
+- 2026-12-09 · `2f1b3a7e` · the bestiary · Art 118: a cling row on the eight Spider Climb sheets, laid as delivered by tools/clingrow.py, NE and its mirror NW (cut118-1208) · *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then *"do the request for all of them"*
+- 2026-12-09 · `6918fd90` · the bestiary · A clinger on a face is drawn in its cling row on the face, turned to the wall; Spider Climb on the wolf spider, phase spider, ettercap, black pudding, ochre jelly and roper, not the drider (cut118-1208) · *"sort of, downwheel seems to make it go up - but the sprite doesn't rotate and treat the wall as a floor"*
+- 2026-12-09 · `e858adfa` · the bestiary · Art 118's wall bite: a `clingbite` row on `giantspider_p1`, played when the giant spider bites while it clings to a face (cut-wallbite-1209) · *"start cutters for the inbox (sonnets seem fine at it)"*
+- 2026-12-09 · `7e602ae2` · the bestiary · The spider cut and wired by the SRD: `spider_p1`, a Pocket DM beast at CR 0, its cling row laid (art-wanted 119; cut119-1208) · *"land the other spiders"*
+- 2026-12-09 · `9de8ca17` · the bestiary · The swarm of spiders cut and wired by the SRD: `spiderswarm_p1`, a Pocket DM beast at CR 1/2 (art-wanted 120; cut119-1208) · *"land the other spiders"*
+- 2026-12-09 · `e66c3a8b` · the house · The desk's settle: art-wanted without 118, 119 and 120; mode=charms gives Polymorph's weakest beast (now the 1 HP Spider) 2 HP before its smaller blow
+- 2026-12-09 · `2f1b3a7e` · the bestiary · seen · The cling rows in the pane, a giant spider and a pudding on the Climbing Floor's face · *"as far as cutting, it's fine as I can tell - but the climbing up the wall only works if you can target a 'top' of that wall and you can seem to move horizontally once you're on the wall"*
 - 2026-12-09 · `87a92fc6` · the AI and the dark · The bulette penned in on the made road leaps off it over them and dives (`sharkHop`); bench `bulette1209` covers levels 3 to 5 over ten seeds, and seed 22 at level 3 plays the whole cycle; by the seat bulette-1209 · *"he seems to just sit on the road and fight"*
 - 2026-12-09 · `f9e8217f` · eyes on the screen · The bulette's entry on `eyes-wanted.md` gets the cause and two doors at level 3 for the card seat · *"he seems to just sit on the road and fight"*
 - 2026-12-09 · `2d593c90` · the story build · Art 117 page 3 redrawn to the grid: Ragna's wheel (9 cells) and the header cistern (4) re-cut into `skrace_p1` over the same names; no floor moved; by the cutter cut-page3-1209 · *"gotta walk through before we play with it, but the prop fix being cut"*
