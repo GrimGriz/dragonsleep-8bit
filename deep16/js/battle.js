@@ -114,6 +114,9 @@
     if (missed.length) console.warn('DEEP16: not a class or a bestiary monster: ' + missed.join(', '));
     if (NB && this.o.foeAt) foes.forEach(function (u, i) { var p = self.o.foeAt[i]; if (p) { u.x = p[0]; u.y = p[1]; } }); // (the class floor's &foeat= and &partyat=: js/classes.js npcFight)
     if (NB && this.o.partyAt && party[0]) { party[0].x = this.o.partyAt[0]; party[0].y = this.o.partyAt[1]; }
+    // (&hang=<ft> with &foeat=: each climber set on its square starts clinging that high up the face behind it -- the face one square up y, else up x -- as mode=cling1208 stages it; a show of
+    // the cling row and the wall bite, which no fight brings about by luck. 12-09, the card seat cards-1209, for his "not all climbers, but spiders for sure" cards)
+    if (NB && this.o.hangTest > 0 && this.o.foeAt) foes.forEach(function (u, i) { var p = self.o.foeAt[i], st = m.def.step || 1, n = Math.max(1, Math.round(self.o.hangTest / 2.5)); if (!p || !u.climbs) return; [[0, -1], [-1, 0]].some(function (d) { var fx = p[0] + d[0], fy = p[1] + d[1]; if (!m.at(fx, fy) || m.gz(fx, fy) - m.gz(p[0], p[1]) <= n * st) return false; u.hang = { face: [fx, fy], foot: [p[0], p[1]], z: m.gz(p[0], p[1]) + n * st }; return true; }); });
     if (NB && this.o.runes) this.seatRunes(foes, this.o.runes, m, party); // (the DM's runes: each unit where he laid it, its posture on each -- Battle.seatRunes, js/runes.js)
     if (this.o.embed && this.o.embed.revealed) foes.forEach(function (u) { u.hidden0 = false; }); // (seen coming: the roper under the ledger-lamp)
     var lent = (F.allies || []).map(function (f) { return self.makeFoe(Object.assign({ side: 'party', ally: true }, f)); }); // (ours for the fight, the brute's to run: the Skylights' stable fighters up the south road, the garrison behind the hatch -- 10-05)

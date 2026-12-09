@@ -6094,6 +6094,26 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eCB) { repCB.errors.push(String(eCB && eCB.stack || eCB).slice(0, 900)); }
     }
   }
+  // THE CARD SEAT'S WALL DOOR (mode=cards1209; the card seat cards-1209, for the cards eyes-spiders-on-wall-1209): the class floor's &hang=<ft> with &foeat= starts each climber on its
+  // square clinging that high up the face behind it (battle.js, after &foeat=), as cling1208 stages it by hand -- the card's door, so the cling, the walk along the face and the wall bite
+  // are on screen without luck. 1 the spider and the pudding hang 5 ft up their faces; 2 a goblin (no climb speed) set by the same door stands; 3 no &hang, no one hangs
+  if (get('mode', '') === 'cards1209') {
+    var repC9 = { checks: [], errors: [] }, GC9 = D.grid;
+    function okC9(what, v) { repC9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkC9(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); return Bx; }
+    try {
+      var B9 = mkC9('?npc=giantspider,pudding,goblin&vs=fighter:3&lvl=3&map=climbfloor&foeat=17,6;13,6;9,6&hang=5&partyat=20,8'), M9 = GC9.map, st9 = M9.def.step;
+      var sp9 = B9.units.filter(function (u) { return u.kind === 'giantspider'; })[0], pu9 = B9.units.filter(function (u) { return u.kind === 'pudding'; })[0], gb9 = B9.units.filter(function (u) { return u.kind === 'goblin'; })[0];
+      function h9(u) { return u && u.hang ? JSON.stringify(u.hang.face) + ' at ' + (u.hang.z - M9.gz(u.x, u.y)) / st9 * 2.5 + ' ft' : 'none'; }
+      okC9('1 &hang=5: the giant spider at ' + sp9.x + ',' + sp9.y + ' clings ' + h9(sp9) + ', the pudding at ' + pu9.x + ',' + pu9.y + ' ' + h9(pu9) + ' (want [17,5] and [13,5], 5 ft, both hanging)',
+        GC9.hanging(sp9) && GC9.hanging(pu9) && JSON.stringify(sp9.hang.face) === '[17,5]' && JSON.stringify(pu9.hang.face) === '[13,5]' && sp9.hang.z - M9.gz(17, 6) === 2 * st9 && pu9.hang.z - M9.gz(13, 6) === 2 * st9);
+      okC9('2 a goblin set by the same door (no climb speed) stands at ' + gb9.x + ',' + gb9.y + ': ' + h9(gb9), !gb9.hang && gb9.x === 9 && gb9.y === 6);
+      var B9b = mkC9('?npc=giantspider&vs=fighter:3&lvl=3&map=climbfloor&foeat=17,6&partyat=20,8'), sp9b = B9b.units.filter(function (u) { return u.kind === 'giantspider'; })[0];
+      okC9('3 no &hang: the giant spider at ' + sp9b.x + ',' + sp9b.y + ' hangs ' + h9(sp9b), !sp9b.hang && sp9b.x === 17 && sp9b.y === 6);
+    } catch (eC9) { repC9.errors.push(String(eC9 && eC9.stack || eC9).slice(0, 900)); }
+    var preC9 = document.createElement('pre'); preC9.id = 'out'; preC9.textContent = 'BENCH16 ' + JSON.stringify(repC9); document.body.appendChild(preC9);
+    return;
+  }
   // THE WALL WALK (mode=wallwalk1209; the seat wallwalk-1209, the grid's rules item 13 -- Griz, 12-09, on ?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor: "the climbing up the
   // wall only works if you can target a 'top' of that wall and you can seem to move horizontally once you're on the wall"): a druid as a wolf spider picks the FACE at its foot and climbs
   // part way with the top taken; clings there; walks along the face at its height, 5 ft a square off its move and its climb; round an outer corner; an opportunity attack at the cling's
