@@ -415,6 +415,17 @@
     if (M.hasGuest(B, 'ingrith')) M.guestOut(B, 'ingrith');
     B.card(R.wrap([HW.LAMPGIVE.home]), 300); D.sfx('popup'); yield 30;
   };
+  // THE TINY HUT FROM ULF (the story build lane's B: "The reward: sheet_tinyhut ... given at First Lamp by Ulf on lamp1 & sealCleared & !clearedWithDwarves (once;
+  // tinyHutGiven): 'You cleared it alone. This was in the station's chest for whoever did.'"; his 10-14 "'something special' is more magic item type reward, maybe a spell
+  // sheet that's not there if you come back with the dwarves to clear it" and "Tiny Hut as the sheet"). His word with the camp broken: the lane's line verbatim, the sheet
+  // to the pack. A first clear made with the dwarves (clearedWithDwarves) waits on the tandem's escorts: none is made on leg one yet, so the sheet is the four's
+  HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."' };
+  HW.tinyHutDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.clearedWithDwarves && !flags.tinyHutGiven); };
+  HW.tinyHut = function* (B) {
+    var flags = B.roam.flags, R = D.roam; if (!HW.tinyHutDue(flags)) return;
+    flags.tinyHutGiven = 1; R.give(B, 'sheet_tinyhut', 1, 'Ulf'); D.sfx('chest');
+    B.card(R.wrap(['{y}Ulf, the warden{/}', HW.TINYHUT.line, '{y}' + ((DS.DATA.items.sheet_tinyhut || {}).name || 'Sheet: Tiny Hut') + '{/} to the pack.']), 400); yield 30;
+  };
   HW.ingrithDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.breachSealed); };
   HW.morning = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.ingrithDue(flags) || flags.ingrithMorning) return;
@@ -611,6 +622,7 @@
       // (the warden of an evening, the first night not yet talked through: his word is the hearth's -- the shield talk and the sleep, as E on the hearth gives them)
       if (trig.npc === 'ulf' && !B.roam.flags[HW.NIGHT1.flag] && M.night(M.hourNow(D.roam.q, B))) { yield* HW.hearth(B); return; }
       if (trig.npc === 'ingrith' && HW.ingrithDue(B.roam.flags) && !B.roam.flags.ingrithWalks) { yield* HW.ingrithAsk(B); return; } // (her ask again, at the bay)
+      if (trig.npc === 'ulf' && HW.tinyHutDue(B.roam.flags)) { B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf('ulf', B.roam.flags))), 420); D.sfx('popup'); yield 20; yield* HW.tinyHut(B); return; }
       B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
     }
     yield* fire0.apply(this, arguments);

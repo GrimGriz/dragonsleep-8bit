@@ -4921,6 +4921,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okHT('Ingrith home through the circle (' + !D.mines.guestUnit(B9b, 'ingrith') + ', "' + (r9.cards.filter(function (c) { return /takes her up the road/.test(c); })[0] || '').slice(0, 40) + '..."); the recharge an item, ' + (lc9 && lc9.name + ' at ' + lc9.price + ' sp'),
         !D.mines.guestUnit(B9b, 'ingrith') && r9.cards.some(function (c) { return /takes her up the road/.test(c); }) && !!lc9 && lc9.price === 500);
       var r9c = runHT(B9b, HWT.lampGive(B9b)); okHT('given once (' + (r9c.cards.length === 0) + ')', r9c.cards.length === 0);
+      // 6. THE TINY HUT FROM ULF
+      var B10a = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10'), r10a = runHT(B10a, D.town.fire(B10a, { town: 'talk', npc: 'ulf', id: 'talk:ulf' }));
+      okHT('the camp not broken: Ulf\'s plain words, no sheet (' + !(B10a.inv || []).some(function (x) { return x.id === 'sheet_tinyhut'; }) + ')', !(B10a.inv || []).some(function (x) { return x.id === 'sheet_tinyhut'; }) && !B10a.roam.flags.tinyHutGiven);
+      var B10 = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared'), r10 = runHT(B10, D.town.fire(B10, { town: 'talk', npc: 'ulf', id: 'talk:ulf' })), sh10 = (B10.inv || []).filter(function (x) { return x.id === 'sheet_tinyhut'; })[0];
+      var r10b = runHT(B10, D.town.fire(B10, { town: 'talk', npc: 'ulf', id: 'talk:ulf' })), it10 = DS.DATA.items.sheet_tinyhut;
+      okHT('cleared alone: "' + (r10.cards.filter(function (c) { return /cleared it alone/.test(c); })[0] || '').slice(0, 70) + '...", the sheet to the pack (' + (sh10 && sh10.n) + ', ' + (it10 && it10.use && it10.use.spell) + '), once (' + !r10b.cards.some(function (c) { return /cleared it alone/.test(c); }) + ')',
+        r10.cards.some(function (c) { return /You cleared it alone\. This was in the station's chest for whoever did\./.test(c); }) && !!sh10 && sh10.n === 1 && it10 && it10.use.spell === 'tinyhut' && !r10b.cards.some(function (c) { return /cleared it alone/.test(c); }));
+      var B10c = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared,clearedWithDwarves'); runHT(B10c, D.town.fire(B10c, { town: 'talk', npc: 'ulf', id: 'talk:ulf' }));
+      okHT('a first clear made with the dwarves: no sheet (' + !B10c.roam.flags.tinyHutGiven + ')', !B10c.roam.flags.tinyHutGiven);
       okHT('talked to at the bay, her ask again: ' + r6b.asked.join(' / ') + ' -- now she walks (' + !!g6 + '), off the bay (' + !B6b.units.some(function (u) { return u.npc === 'ingrith'; }) + ')', /INGRITH SCALEBEAM/.test(r6b.asked[0] || '') && !!g6 && !B6b.units.some(function (u) { return u.npc === 'ingrith'; }));
     } catch (eHT) { repHT.errors.push(String(eHT && eHT.stack || eHT).slice(0, 900)); }
     D.store.get = stGHT; D.store.set = stSHT; D.music = muHT; window.DS.autoPicks = apHT;
