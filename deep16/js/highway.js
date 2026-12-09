@@ -319,11 +319,40 @@
   HW.LINES.trough = 'The trough at the bay, fed from the cistern behind the wall; its overflow goes down a grate to the drain under the station.';
   HW.LINES.lamp1North = 'The made road runs on north out of the bay into the dark: the second leg, and Second Lamp at the end of it. That is another day\'s walk.';
   HW.ARRIVE_LAMP1 = 'A light ahead, then the bay opening round it: First Lamp. The tower burns on its column, and a dwarf in the warden\'s coat watches you come up the road.';
-  // the hearth's night (the realm: "the hearth where a party's first night on the road is talked through" -- the talk itself, the lane's I, to come with C)
+  // the hearth's night (the realm: "the hearth where a party's first night on the road is talked through")
   HW.hearth = function* (B) {
     var R = D.roam, a = yield { prompt: { who: B.roam.token, title: 'THE HEARTH', lines: R.wrap([HW.LINES.hearth]), opts: [{ label: 'SLEEP HERE', value: 0 }, { label: 'NOT YET', value: 1 }] } };
     if (a !== 0) return;
+    yield* HW.night1(B);
     yield* M.sleep(B);
+  };
+  // FIRST LAMP'S NIGHT -- THE SHIELD TALK (the story build lane's I and C: "the first rest at First Lamp plays S.lampNight(1) before lampRest: the shield talk -- Ulf and
+  // the party at the hearth; if the Door-Shield is in the pack, the Burial's law of the line in Ulf's mouth (Audun's line ended at Third Lamp; the ledger released it; Asmund
+  // has an heir, which is why his hammer stays on him)"; "Each is short -- four to six lines, one answer-choice at most, nothing of the vigil in any dwarf's mouth"). His
+  // law (10-14): "(b) is they wouldn't pass unless that wrong-class dwarf passed without heirs (why valuable items on dead family with living members ripe for grave
+  // robbing)". The realm: Audun the door-warden, his line wiped out, his shield the Door-Shield (solskaft.md, CANON 09-26). Once a pass (night1a); the lines the seat's
+  // drafts (RULED 09-24, they stand), invented.json hw-night1-1209; the scene on the REVIEW shelf, r-night1-1209
+  HW.NIGHT1 = {
+    flag: 'night1a',
+    shield: [
+      'Ulf banks the hearth and does not sit. He is looking at the shield. "That rim\'s truesilver. That\'s Audun\'s door-shield."',
+      '"His line ended at Third Lamp, the last of them. The ledger let his gear go, or it would be on him still, in the wall under the stone."'
+    ],
+    ask: '"While there\'s blood left to claim it, what a dwarf fought with goes down with them. Asmund\'s line has an heir, so his hammer stays where it lies. Audun\'s has none, so you carry his shield."',
+    after: '"Carry it like it\'s borrowed. It is." He sits, finally, and the fire takes the rest of the night.',
+    plain: [
+      'Ulf banks the hearth and sits with his back to the wall, where he can see the bay.',
+      '"First night out\'s the long one. The file\'s on the bay. Sleep."'
+    ]
+  };
+  HW.hasShield = function (B) { var H = D.house, hc = H && H.cur; return (B.inv || []).concat((hc && hc.inv) || []).some(function (x) { return x.id === 'doorshield' && x.n > 0; }) || (B.roam.members || []).some(function (u) { return u.src && u.src.equip && u.src.equip.shield === 'doorshield'; }); }; // (in the pack or on an arm: js/roam.js reads a hero's src.equip)
+  HW.night1 = function* (B) {
+    var R = D.roam, f = B.roam.flags, N = HW.NIGHT1, u = B.units.filter(function (x) { return x.npc === 'ulf'; })[0]; if (f[N.flag]) return;
+    f[N.flag] = 1; HW.night1Last = { shield: HW.hasShield(B), asked: null };
+    if (!HW.night1Last.shield) { D.sfx('popup'); B.card(R.wrap(['{y}Ulf, the warden{/}'].concat(N.plain)), 400); yield 30; return; }
+    var a = yield { prompt: { who: u || B.roam.token, title: 'ULF, AT THE HEARTH', lines: R.wrap(N.shield), opts: [{ label: 'ASK HIM WHY', value: 0 }, { label: 'SAY NOTHING', value: 1 }] } };
+    HW.night1Last.asked = a === 0;
+    D.sfx('popup'); B.card(R.wrap(['{y}Ulf, the warden{/}'].concat(a === 0 ? [N.ask, N.after] : [N.after])), 420); yield 30;
   };
 
   // ---------------------------------------------------------------- the floor's own map (js/mines.js M.FLOORS `own`)
@@ -475,6 +504,8 @@
     if (def && def.key === HW.LAMP1 && trig.town === 'talk' && HW.folkOf(trig.npc)) {
       var u = B.units.filter(function (x) { return x.npc === trig.npc; })[0], t = B.roam.token, f = HW.folkOf(trig.npc);
       if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y);
+      // (the warden of an evening, the first night not yet talked through: his word is the hearth's -- the shield talk and the sleep, as E on the hearth gives them)
+      if (trig.npc === 'ulf' && !B.roam.flags[HW.NIGHT1.flag] && M.night(M.hourNow(D.roam.q, B))) { yield* HW.hearth(B); return; }
       B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
     }
     yield* fire0.apply(this, arguments);

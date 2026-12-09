@@ -4852,6 +4852,42 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preHB);
     return;
   }
+  // FIRST LAMP'S STORY BEATS (mode=hwbeats1209; js/highway.js, the story build lane's C, H and I, a beat at a time): 1. the first night's shield talk at the hearth --
+  // without the Door-Shield, Ulf's two plain lines; with it in the pack, the Burial's law (ASK HIM WHY) or the shorter word (SAY NOTHING); once a pass, then the sleep
+  if (get('mode', '') === 'hwbeats1209') {
+    var repHT = { checks: [], errors: [], notes: [] }, memHT = {}, stGHT = D.store.get, stSHT = D.store.set, muHT = D.music, apHT = window.DS.autoPicks, HWT = D.highway, RHT = D.roam, MHT = D.mines;
+    function okHT(what, v) { repHT.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHT[k] ? JSON.parse(memHT[k]) : null; }; D.store.set = function (k, v) { memHT[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHT(q) { var B = RHT.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    function runHT(B, g, ans) {
+      var q = (ans || []).slice(), v, out = { cards: [], asked: [], slept: 0 }, k = 0, card0 = B.card, s0 = D.house.sleepOnFloor; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return card0.apply(this, arguments); };
+      D.house.sleepOnFloor = function* (B2, o) { out.slept = o.hours; };
+      try { while (k++ < 200000) { if (D.top() !== B) break; var st = g.next(v); v = undefined; if (st.done) break; var y = st.value; if (typeof y === 'number') { B.t += Math.max(1, y); continue; } if (!y) continue; if (y.prompt) { var ls = y.prompt.opts.map(function (o) { return o.label; }), a = q.length ? q.shift() : ls[0], i = Math.max(0, ls.indexOf(a)); out.asked.push(y.prompt.title + ': ' + ls.join('|') + ' > ' + ls[i]); v = y.prompt.opts[i].value; continue; } } }
+      finally { B.card = card0; D.house.sleepOnFloor = s0; }
+      return out;
+    }
+    try {
+      // 1. THE SHIELD TALK
+      var B1 = floorHT('?roam=hw_lamp1&at=4,9&face=-1,0&hour=20'); B1.inv = (B1.inv || []).filter(function (x) { return x.id !== 'doorshield'; }); B1.roam.members.forEach(function (u) { if (u.src && u.src.equip && u.src.equip.shield === 'doorshield') u.src.equip.shield = null; });
+      var r1 = runHT(B1, HWT.hearth(B1), ['SLEEP HERE']), r1b = runHT(B1, HWT.hearth(B1), ['SLEEP HERE']);
+      okHT('no Door-Shield: ' + r1.asked.join(' / ') + ' -- Ulf\'s plain word ("' + (r1.cards.filter(function (c) { return /Ulf/.test(c); })[0] || '').slice(0, 60) + '..."), night1a ' + !!B1.roam.flags.night1a + ', slept ' + r1.slept + ' hours; the second night no talk (' + !r1b.cards.some(function (c) { return /Ulf/.test(c); }) + '), slept ' + r1b.slept,
+        /THE HEARTH: SLEEP HERE\|NOT YET > SLEEP HERE/.test(r1.asked[0] || '') && r1.cards.some(function (c) { return /long one/.test(c); }) && !!B1.roam.flags.night1a && r1.slept > 0 && !r1b.cards.some(function (c) { return /Ulf/.test(c); }) && r1b.slept > 0);
+      var B2 = floorHT('?roam=hw_lamp1&at=4,9&face=-1,0&hour=20'); B2.inv = (B2.inv || []).concat([{ id: 'doorshield', n: 1 }]);
+      var r2 = runHT(B2, HWT.hearth(B2), ['SLEEP HERE', 'ASK HIM WHY']), said2 = r2.cards.join(' ');
+      okHT('the Door-Shield in the pack, ASK HIM WHY: ' + r2.asked.join(' / ') + ' -- the law of the line (' + /heir/.test(said2) + '), Audun\'s (' + /Audun/.test(r2.asked.join(' ') + said2 + JSON.stringify(HWT.NIGHT1.shield)) + '), "borrowed" (' + /borrowed/.test(said2) + '), slept ' + r2.slept,
+        /ULF, AT THE HEARTH: ASK HIM WHY\|SAY NOTHING > ASK HIM WHY/.test(r2.asked[1] || '') && /heir/.test(said2) && /borrowed/.test(said2) && r2.slept > 0 && HWT.night1Last.shield === true && HWT.night1Last.asked === true);
+      var B3 = floorHT('?roam=hw_lamp1&at=4,9&face=-1,0&hour=20'); B3.inv = (B3.inv || []).concat([{ id: 'doorshield', n: 1 }]);
+      var r3 = runHT(B3, HWT.hearth(B3), ['SLEEP HERE', 'SAY NOTHING']), said3 = r3.cards.join(' ');
+      okHT('SAY NOTHING: no law said (' + !/heir/.test(said3) + '), only "borrowed" (' + /borrowed/.test(said3) + '); nothing of the vigil in his mouth (' + !/vigil/i.test(JSON.stringify(HWT.NIGHT1)) + '), at most four to six lines (' + (HWT.NIGHT1.shield.length + 2) + ')',
+        !/heir/.test(said3) && /borrowed/.test(said3) && !/vigil/i.test(JSON.stringify(HWT.NIGHT1)) && HWT.NIGHT1.shield.length + 2 <= 6);
+    } catch (eHT) { repHT.errors.push(String(eHT && eHT.stack || eHT).slice(0, 900)); }
+    D.store.get = stGHT; D.store.set = stSHT; D.music = muHT; window.DS.autoPicks = apHT;
+    if (errs.length) repHT.errors = repHT.errors.concat(errs);
+    var preHT = document.createElement('pre'); preHT.id = 'out'; preHT.textContent = 'BENCH16 ' + JSON.stringify(repHT);
+    document.body.appendChild(preHT);
+    return;
+  }
   // FIRST LAMP (mode=hwlamp1209; js/highway.js FIRST LAMP, grey first): the bay from the march and back; the station's things (the tower lit, the slate, the circle flush and
   // dormant in the rune-room sunk two steps, nine cots in the barrack-cut, the trough, the names and the litters); the people on their sheets by their jobs, each with words,
   // the lamp-keeper's and the cook's carrying the road past the lamp at its edges; the hearth's night; the road north another day
