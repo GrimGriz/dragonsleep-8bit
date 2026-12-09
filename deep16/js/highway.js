@@ -421,11 +421,26 @@
   // to the pack. A first clear made with the dwarves (clearedWithDwarves) waits on the tandem's escorts: none is made on leg one yet, so the sheet is the four's
   HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."' };
   HW.tinyHutDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.clearedWithDwarves && !flags.tinyHutGiven); };
+  HW.tinyHutGive = function (B) { var flags = B.roam.flags; flags.tinyHutGiven = 1; D.roam.give(B, 'sheet_tinyhut', 1, 'Ulf'); D.sfx('chest'); return (DS.DATA.items.sheet_tinyhut || {}).name || 'Sheet: Tiny Hut'; };
   HW.tinyHut = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.tinyHutDue(flags)) return;
-    flags.tinyHutGiven = 1; R.give(B, 'sheet_tinyhut', 1, 'Ulf'); D.sfx('chest');
-    B.card(R.wrap(['{y}Ulf, the warden{/}', HW.TINYHUT.line, '{y}' + ((DS.DATA.items.sheet_tinyhut || {}).name || 'Sheet: Tiny Hut') + '{/} to the pack.']), 400); yield 30;
+    var nm = HW.tinyHutGive(B);
+    B.card(R.wrap(['{y}Ulf, the warden{/}', HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.']), 400); yield 30;
   };
+  // ULF ON HIS TALKING PORTRAIT (pt_ulf, the art desk's, cut 11-21 and worn by no one till the road: the story build lane's people, "the lamps are not on the grid"): his word
+  // on the counter's screen as the king's and Ketil's are (js/counter.js C.VENDORS, C.SCRIPTS; js/solskaft.js) -- his two lines, the faces by what is said, and the Tiny Hut
+  // handed on it when it is due. The first night's hearth stays the hearth's own (HW.hearth: its choice and the sleep)
+  var Cu = D.counter;
+  if (Cu && Cu.VENDORS && Cu.SCRIPTS) {
+    if (!Cu.VENDORS.ulf) Cu.VENDORS.ulf = { sheet: 'pt_ulf', script: 'hwulf', name: 'Ulf, the warden', wait: '' };
+    if (Cu.PT) Cu.PT.ulf = 'pt_ulf';
+    Cu.SCRIPTS.hwulf = function* (sc, B) {
+      var flags = (B && B.roam && B.roam.flags) || {}, w = HW.wordsOf('ulf', flags);
+      yield sc.say([w[0]], 'attentive');
+      if (w[1]) yield sc.say([w[1]], flags[HW.CUT.flag] ? 'glad' : 'weary');
+      if (B && B.roam && HW.tinyHutDue(flags)) { var nm = HW.tinyHutGive(B); yield sc.say([HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.'], 'glad'); }
+    };
+  }
   HW.ingrithDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.breachSealed); };
   HW.morning = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.ingrithDue(flags) || flags.ingrithMorning) return;
@@ -646,6 +661,7 @@
       // (the warden of an evening, the first night not yet talked through: his word is the hearth's -- the shield talk and the sleep, as E on the hearth gives them)
       if (trig.npc === 'ulf' && !B.roam.flags[HW.NIGHT1.flag] && M.night(M.hourNow(D.roam.q, B))) { yield* HW.hearth(B); return; }
       if (trig.npc === 'ingrith' && HW.ingrithDue(B.roam.flags) && !B.roam.flags.ingrithWalks) { yield* HW.ingrithAsk(B); return; } // (her ask again, at the bay)
+      if (trig.npc === 'ulf' && D.counter && D.counter.takes('ulf') && D.SHEETS && D.SHEETS.pt_ulf) { yield* D.counter.talk(B, 'ulf'); return; } // (his word on his face: HW.ulfTalk below)
       if (trig.npc === 'ulf' && HW.tinyHutDue(B.roam.flags)) { B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf('ulf', B.roam.flags))), 420); D.sfx('popup'); yield 20; yield* HW.tinyHut(B); return; }
       B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
     }

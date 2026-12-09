@@ -4922,13 +4922,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         !D.mines.guestUnit(B9b, 'ingrith') && r9.cards.some(function (c) { return /takes her up the road/.test(c); }) && !!lc9 && lc9.price === 500);
       var r9c = runHT(B9b, HWT.lampGive(B9b)); okHT('given once (' + (r9c.cards.length === 0) + ')', r9c.cards.length === 0);
       // 6. THE TINY HUT FROM ULF
-      var B10a = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10'), r10a = runHT(B10a, D.town.fire(B10a, { town: 'talk', npc: 'ulf', id: 'talk:ulf' }));
+      var ulfT = function (B) { var out = [], g = D.counter.SCRIPTS.hwulf({ say: function (ls) { out.push([].concat(ls).join(' ')); return 1; } }, B), st, k = 0; while (k++ < 50) { st = g.next(); if (st.done) break; } return { cards: out }; };
+      var B10a = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10'), r10a = ulfT(B10a);
       okHT('the camp not broken: Ulf\'s plain words, no sheet (' + !(B10a.inv || []).some(function (x) { return x.id === 'sheet_tinyhut'; }) + ')', !(B10a.inv || []).some(function (x) { return x.id === 'sheet_tinyhut'; }) && !B10a.roam.flags.tinyHutGiven);
-      var B10 = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared'), r10 = runHT(B10, D.town.fire(B10, { town: 'talk', npc: 'ulf', id: 'talk:ulf' })), sh10 = (B10.inv || []).filter(function (x) { return x.id === 'sheet_tinyhut'; })[0];
-      var r10b = runHT(B10, D.town.fire(B10, { town: 'talk', npc: 'ulf', id: 'talk:ulf' })), it10 = DS.DATA.items.sheet_tinyhut;
+      var B10 = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared'), r10 = ulfT(B10), sh10 = (B10.inv || []).filter(function (x) { return x.id === 'sheet_tinyhut'; })[0];
+      var r10b = ulfT(B10), it10 = DS.DATA.items.sheet_tinyhut;
       okHT('cleared alone: "' + (r10.cards.filter(function (c) { return /cleared it alone/.test(c); })[0] || '').slice(0, 70) + '...", the sheet to the pack (' + (sh10 && sh10.n) + ', ' + (it10 && it10.use && it10.use.spell) + '), once (' + !r10b.cards.some(function (c) { return /cleared it alone/.test(c); }) + ')',
         r10.cards.some(function (c) { return /You cleared it alone\. This was in the station's chest for whoever did\./.test(c); }) && !!sh10 && sh10.n === 1 && it10 && it10.use.spell === 'tinyhut' && !r10b.cards.some(function (c) { return /cleared it alone/.test(c); }));
-      var B10c = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared,clearedWithDwarves'); runHT(B10c, D.town.fire(B10c, { town: 'talk', npc: 'ulf', id: 'talk:ulf' }));
+      var B10c = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared,clearedWithDwarves'); ulfT(B10c);
       okHT('a first clear made with the dwarves: no sheet (' + !B10c.roam.flags.tinyHutGiven + ')', !B10c.roam.flags.tinyHutGiven);
       // 7. THE JOURNAL'S TWO MISSIONS (the lean built): shown, their steps by the flags, done
       var Cj = D.counter, jq = function (fl) { var st = { flags: fl, party: [], inv: [] }; return Cj.quests(st).filter(function (q) { return q.id === 'meetpyro' || q.id === 'walkingrith'; }).map(function (q) { return q.id + (q.done ? ':done' : ':' + (q.where || '').slice(0, 24)); }); };
@@ -4978,12 +4979,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 3. THE PEOPLE
       var folk3 = B2.units.filter(function (u) { return HWL.folkOf(u.npc); }), shown3 = folk3.map(function (u) { return u.npc + ':' + u.sheet + ':' + u.name; });
       okHL('the people: ' + shown3.join('; '), folk3.length === 6 && folk3.every(function (u) { var f = HWL.folkOf(u.npc); return u.sheet === f.sheet && u.name === f.job && !!D.SHEETS[f.sheet]; }));
-      var said3 = {}; folk3.forEach(function (u) { var r = runHL(B2, T16fire(B2, u.npc)); said3[u.npc] = r.cards.join(' '); });
+      var ulfSay = function (B) { var out = [], g = D.counter.SCRIPTS.hwulf({ say: function (ls, face) { out.push('(' + face + ') ' + [].concat(ls).join(' ')); return 1; } }, B), st, k = 0; while (k++ < 50) { st = g.next(); if (st.done) break; } return out.join(' '); };
+      var said3 = {}; folk3.forEach(function (u) { if (u.npc === 'ulf') { said3.ulf = ulfSay(B2); return; } var r = runHL(B2, T16fire(B2, u.npc)); said3[u.npc] = r.cards.join(' '); });
+      D.scenes.length = 0; D.push(B2); runHL(B2, T16fire(B2, 'ulf')); var sc3 = D.top(); var onFace3 = sc3 !== B2 && sc3.sheet === 'pt_ulf'; D.scenes.length = 0; D.push(B2);
+      okHL('Ulf on his talking portrait: E on him opens the counter\'s screen on ' + (sc3 && sc3.sheet) + ' (' + onFace3 + '), his faces ' + (said3.ulf.match(/\((\w+)\)/g) || []).join(' '), onFace3 && /\(attentive\)/.test(said3.ulf));
       function T16fire(B, npc) { return D.town.fire(B, { town: 'talk', npc: npc, id: 'talk:' + npc }); }
       okHL('each speaks: ' + Object.keys(said3).map(function (k) { return k + ' "' + said3[k].slice(0, 40) + '..."'; }).join('; '), Object.keys(said3).length === 6 && Object.keys(said3).every(function (k) { return said3[k].length > 30; }));
       okHL('the lamp-keeper\'s and the cook\'s faint word on the road ahead (his "faint foreshadowing", never named): ' + /Snuffed/.test(said3.lampkeeper1) + ', ' + /scraps pit/.test(said3.cook1) + '; no grimlock named (' + !/grimlock/i.test(said3.lampkeeper1 + said3.cook1) + ')',
         /Snuffed/.test(said3.lampkeeper1) && /scraps pit/.test(said3.cook1) && !/grimlock/i.test(said3.lampkeeper1 + said3.cook1));
-      B2.roam.flags.sealCleared = 1; var ru = runHL(B2, T16fire(B2, 'ulf')).cards.join(' ');
+      B2.roam.flags.sealCleared = 1; B2.roam.flags.tinyHutGiven = 1; var ru = ulfSay(B2);
       okHL('Ulf after the breach is broken: "' + ru.slice(0, 80) + '..."', /camp is broken/.test(ru));
       // 3b. THE SAVE (RULED 12-09, "yes to those two leans"): First Lamp saves, the road's floors do not; its door THE WORLD's, the bay its gate
       var sv = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1'].map(function (k) { return k + ':' + !!MHL.FLOORS[k].save; }), wd = D.world.DOORS.hw_lamp1;
