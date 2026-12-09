@@ -40199,6 +40199,88 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // cells under the ledges' names; 2. a face at 60 or 80 px laid where the ravine's 20 and 40 end -- the Point's south edge a bank, a mountain field's high terraces a step -- each
   // name on the sheet and drawn from its image; 3. the caves keep the code's face at those heights; 4. a stub on a 60 or 80 px terrace the rock step's outer corner with the
   // stub lifted onto it; 5. the rules square for square the same with the art off.
+  if (get('mode', '') === 'mapart1208') { // (2026-12-08, the maps-art seat, his three notes on the lab's test lays: the basin's lip, the lamp brackets as props, the black lines)
+    var repMa = { checks: [], errors: [] };
+    var okMa = function (c, s) { repMa.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endMa = function () { if (errs.length) repMa.errors = repMa.errors.concat(errs); var fR = repMa.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repMa.ok = !fR && !repMa.errors.length; repMa.summary = (repMa.checks.length - fR) + '/' + repMa.checks.length + ' checks'; var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repMa); document.body.appendChild(pz); };
+    var failMa = function (e) { repMa.errors.push(String(e && e.stack || e).slice(0, 900)); endMa(); };
+    try {
+      var SRm = D.spr; SRm.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRm.ensure(['edificeroof_p1', 'workedstone_p1', 'roadfloor_p1', 'waterfloor_p1', 'hwfloor_p1']).then(function () {
+        try {
+          // a tile's frame as pixels: { w, h, ax, ay, d } (d: RGBA bytes)
+          var pxM = function (k, t, f) { var sh = D.SHEETS[k], s = sh && sh.tiles[t]; if (!s) return null; var bs = s.split(' '), b = bs[(f || 0) % bs.length].split(',').map(Number), c = document.createElement('canvas'); c.width = b[2]; c.height = b[3]; var x = c.getContext('2d'); x.drawImage(D.images[sh.image], b[0], b[1], b[2], b[3], 0, 0, b[2], b[3]); return { w: b[2], h: b[3], ax: b[4], ay: b[5], d: x.getImageData(0, 0, b[2], b[3]).data, n: bs.length }; };
+          var A = function (p, x, y) { return x < 0 || y < 0 || x >= p.w || y >= p.h ? 0 : p.d[(y * p.w + x) * 4 + 3]; };
+          var same = function (p, q, i) { return p.d[i] === q.d[i] && p.d[i + 1] === q.d[i + 1] && p.d[i + 2] === q.d[i + 2] && p.d[i + 3] === q.d[i + 3]; };
+          // 1. THE BASIN IN LAYERS: back, foam and front, four frames each, the back and the front together the delivered basin pixel for pixel and never both on one pixel
+          var ER = D.SHEETS.edificeroof_p1, bBad = [];
+          for (var f = 0; f < 4; f++) {
+            var W0 = pxM('edificeroof_p1', 'intake_pool', f), Bk = pxM('edificeroof_p1', 'intake_pool_back', f), Fr = pxM('edificeroof_p1', 'intake_pool_front', f), Fo = pxM('edificeroof_p1', 'intake_pool_foam', f);
+            if (!Bk || !Fr || !Fo) { bBad.push('frame ' + (f + 1) + ': no ' + (!Bk ? 'back' : !Fr ? 'front' : 'foam')); break; }
+            if (Bk.n !== 4 || Fr.n !== 4 || Fo.n !== 4 || Bk.ax !== W0.ax || Bk.ay !== W0.ay || Bk.w !== W0.w) { bBad.push('frames or anchor differ from intake_pool'); break; }
+            var mis = 0, both = 0, foamOff = 0, frontN = 0;
+            for (var i = 0; i < W0.d.length; i += 4) {
+              var b = Bk.d[i + 3] > 0, r = Fr.d[i + 3] > 0; if (b && r) both++; if (r) frontN++;
+              if (!same(b ? Bk : Fr, W0, i) && (b || r || W0.d[i + 3])) mis++;
+              if (Fo.d[i + 3] && !same(Fo, W0, i)) foamOff++;
+            }
+            if (mis || both || foamOff || frontN < 300) bBad.push('frame ' + (f + 1) + ': ' + mis + ' px not the basin\'s, ' + both + ' in both, ' + foamOff + ' foam px not the basin\'s, front ' + frontN + ' px');
+          }
+          okMa(!bBad.length, '1 the basin in three layers (back, foam, front), four frames each: back and front together the delivered basin pixel for pixel, no pixel in both' + (bBad.length ? ' -- ' + bBad.join('; ') : ''));
+          // 2. THE FALL LANDS IN IT: drawn back, fall, foam, front, the fall's base contact at the cell's fall_contact_px -- every one of its 32 columns' lowest pixel on the basin's
+          // water (below the far coping's inner edge, y > 36 + |x - 71| / 2) and not under the near coping (the front layer clear there)
+          var cl = (ER.cells || {}).intake_pool_back || {}, fc = cl.fall_contact_px, mc = ((ER.cells || {}).mountain_fall || {}).contact_px || [52, 102], fl = pxM('edificeroof_p1', 'mountain_fall', 0), Fr0 = pxM('edificeroof_p1', 'intake_pool_front', 0), Bk0 = pxM('edificeroof_p1', 'intake_pool_back', 0), fBad = [], cols = 0;
+          if (!fc || !Fr0) fBad.push('no fall_contact_px / no front layer');
+          else for (var x = 0; x < fl.w; x++) {
+            var lo = -1; for (var y = fl.h - 1; y >= 0; y--) if (A(fl, x, y)) { lo = y; break; }
+            if (lo < 0) continue; cols++;
+            var px_ = x - mc[0] + fc[0], py_ = lo - mc[1] + fc[1];
+            if (!A(Bk0, px_, py_)) fBad.push('col ' + x + ' off the basin at ' + px_ + ',' + py_);
+            else if (py_ <= 36 + Math.abs(px_ - 71) / 2) fBad.push('col ' + x + ' on the far coping at ' + px_ + ',' + py_);
+            else if (A(Fr0, px_, py_)) fBad.push('col ' + x + ' under the near coping at ' + px_ + ',' + py_);
+          }
+          okMa(fc && !fBad.length && cols === 32, '2 the fall lands IN the basin: ' + cols + ' columns, each one\'s foot on the water, none on the far coping, none under the near (contact at ' + JSON.stringify(fc) + ')' + (fBad.length ? ' -- ' + fBad.slice(0, 4).join('; ') : ''));
+          // 3. THE LAMP BRACKET A PROP: lamp_bracket_<x|y> (one frame) and _lit (four), on the wall cell's anchor, the lit one carrying a light record; the glow the map's
+          var WS = D.SHEETS.workedstone_p1, wBad = [];
+          ['x', 'y'].forEach(function (a) {
+            var u = pxM('workedstone_p1', 'lamp_bracket_' + a), l = pxM('workedstone_p1', 'lamp_bracket_' + a + '_lit'), lc = (WS.cells || {})['lamp_bracket_' + a + '_lit'] || {};
+            if (!u || !l) { wBad.push(a + ': no ' + (!u ? 'lamp_bracket_' + a : 'lamp_bracket_' + a + '_lit')); return; }
+            if (u.n !== 1 || l.n !== 4 || u.ax !== 36 || u.ay !== 94 || l.ax !== 36 || l.ay !== 94) wBad.push(a + ': frames ' + u.n + '/' + l.n + ', anchor ' + u.ax + ',' + u.ay);
+            if (!lc.light || !(lc.light.bright > 0) || !(lc.light.dim > 0) || !lc.light.color) wBad.push(a + ': the lit cell carries no light record');
+            if (!WS.fps || !(WS.fps['lamp_bracket_' + a + '_lit'] > 0)) wBad.push(a + ': no fps on the lit loop');
+          });
+          okMa(!wBad.length, '3 the lamp brackets are props: lamp_bracket_x and _y unlit (one frame), _lit (four), on the wall cell\'s anchor (36,94), the lit cell carrying the light a map gives its square' + (wBad.length ? ' -- ' + wBad.join('; ') : ''));
+          // 4. the prop is the drawn bracket lifted off its wall: every pixel of it the feature wall's at that spot, 200 or more; the lit frames that plus flame in fire colours only
+          var FIREm = { '184,52,40': 1, '200,80,20': 1, '240,140,36': 1, '248,192,72': 1, '248,214,122': 1 }, pBad = [], cnt = [];
+          ['x', 'y'].forEach(function (a) {
+            var u = pxM('workedstone_p1', 'lamp_bracket_' + a), w = pxM('workedstone_p1', 'wall_84_' + a + '_lamp_bracket'), n = 0, off = 0; if (!u || !w) { pBad.push(a + ': missing'); return; }
+            for (var i = 0; i < u.d.length; i += 4) if (u.d[i + 3]) { n++; if (!same(u, w, i)) off++; }
+            var fl_ = [];
+            for (var f = 0; f < 4; f++) { var l = pxM('workedstone_p1', 'lamp_bracket_' + a + '_lit', f), fire = 0, other = 0; for (var i = 0; i < l.d.length; i += 4) if (!same(l, u, i)) { if (FIREm[l.d[i] + ',' + l.d[i + 1] + ',' + l.d[i + 2]] && l.d[i + 3] === 255) fire++; else other++; } fl_.push(fire); if (fire < 8 || other) pBad.push(a + ' lit frame ' + (f + 1) + ': ' + fire + ' flame px, ' + other + ' others changed'); }
+            cnt.push(a + ' ' + n + ' px, flame ' + fl_.join('/')); if (n < 200 || off) pBad.push(a + ': ' + n + ' px, ' + off + ' not the wall\'s drawing');
+          });
+          okMa(!pBad.length, '4 the prop is the drawing lifted off its wall (' + cnt.join('; ') + '), each lit frame only flame added' + (pBad.length ? ' -- ' + pBad.join('; ') : ''));
+          // 5. THE BLACK LINES: the open road's grass laid round an earth-shore pond and beside the highway's paving -- not one pixel of any laid square left uncovered
+          var cv = document.createElement('canvas'), N = 8; cv.width = 64 * N + 16; cv.height = 32 * N + 16; var cx = cv.getContext('2d'), cover = new Uint8Array(cv.width * cv.height), OX = 32 * N + 8, OY = 8;
+          var drawT = function (k, t, i, j) { var sh = D.SHEETS[k], s = sh.tiles[t]; if (!s) return false; var b = s.split(' ')[0].split(',').map(Number), x = OX + (i - j) * 32, y = OY + (i + j) * 16; cx.drawImage(D.images[sh.image], b[0], b[1], b[2], b[3], x - b[4], y - b[5], b[2], b[3]);
+            for (var yy = 0; yy < 32; yy++) for (var xx = 0; xx < 64; xx++) if (Math.abs(xx + 0.5 - 32) / 32 + Math.abs(yy + 0.5 - 16) / 16 <= 1 + 1e-6) cover[(y + yy) * cv.width + x - 32 + xx] = 1; return true; };
+          var lay = function (i, j) {
+            if (i >= 3 && i <= 4 && j >= 3 && j <= 4) return ['waterfloor_p1', 'shallow_v' + (1 + (i + j) % 4)];
+            if (i >= 2 && i <= 5 && j >= 2 && j <= 5) { var lo_i = i === 2, hi_i = i === 5, lo_j = j === 2, hi_j = j === 5, e = 'shore_earth_';
+              return ['waterfloor_p1', e + (lo_i && lo_j ? 'in_b' : hi_i && lo_j ? 'in_l' : hi_i && hi_j ? 'in_t' : lo_i && hi_j ? 'in_r' : lo_j ? 'ur' : hi_i ? 'lr' : hi_j ? 'll' : 'ul') + '_v1']; }
+            if (j === 7) return ['hwfloor_p1', 'pave_x' + (1 + i % 4)];
+            return ['roadfloor_p1', 'grass_' + (1 + (i * 7 + j * 3) % 4)];
+          };
+          var miss = [];
+          for (var s = 0; s < 2 * N; s++) for (var i = 0; i < N; i++) { var j = s - i; if (j < 0 || j >= N) continue; var t = lay(i, j); if (!drawT(t[0], t[1], i, j)) miss.push(t.join(':')); }
+          var dd = cx.getImageData(0, 0, cv.width, cv.height).data, holes = 0; for (var k = 0; k < cover.length; k++) if (cover[k] && !dd[k * 4 + 3]) holes++;
+          okMa(!miss.length && holes === 0, '5 no black line: the open road\'s grass round an earth-shore pond and beside the highway\'s paving, ' + holes + ' px of the laid squares uncovered' + (miss.length ? ' -- no tile ' + miss.slice(0, 4).join(' ') : ''));
+        } catch (e2) { repMa.errors.push(String(e2 && e2.stack || e2).slice(0, 900)); }
+        endMa();
+      }, failMa);
+    } catch (e0) { failMa(e0); }
+    return;
+  }
   if (get('mode', '') === 'faces1208') {
     var repFc = { checks: [], errors: [] }, CAfc = D.caveart, isoFc = D.iso, Wfc = D.world;
     if (D.hscale !== 2) { D.hscale = 2; if (isoFc.setWall) isoFc.setWall(Math.round(isoFc.WALL * 2)); }

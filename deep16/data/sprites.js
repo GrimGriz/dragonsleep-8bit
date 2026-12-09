@@ -8299,7 +8299,7 @@
 },
 "edificeroof_p1": {
 "_note": "The Edifice's roof, the edge and the water (tools/edifice-sheet.py, DEEP16-EDIFICE-CUTTER-HANDOFF page 2, 2026-12-03): a tile is a loop (or a still), its frames' boxes in play order, `fps` the loop's rate, `cells` its role, footprint, anchor and contact. 72 x 132, anchor (36,94) the top vertex of the 1 x 1 ground square: MERLON-X, MERLON-Y, MERLON-CORNER (the full far or normal roof edge), VAULT-DOOR-SHUT (an X face, planks, braces and a gold ring), MERLON-STUB-X/Y/CORNER (the NEAR side: a 9 px rise, cap vertex (36,85), the face adds 9 px to the cap's occupied columns), MOUNTAIN-FALL (140 ms, an X face, 32 screen columns of 84 px rise, base contact (52,102)), FRONT-LIP-SPILL (170 ms, a Y-facing front lip, a flat granite coping, the water falls below the roof edge). INTAKE-POOL is 144 x 116, anchor (72,35) the rear vertex of its 2 x 2 footprint (160 ms; its nominal waterfall impact (72,49) in the cell): place the fall behind it so the fall's base contact meets the impact. One shared clock a family. Depth sort, playback and placement are the map's.",
-"image": "art/edificeroof_p1.png?v=199b93a54d",
+"image": "art/edificeroof_p1.png?v=7f39606155",
 "fw": 72,
 "fh": 132,
 "ax": 36,
@@ -8308,6 +8308,9 @@
 "anims": {},
 "fps": {
 "intake_pool": 6.25,
+"intake_pool_back": 6.25,
+"intake_pool_foam": 6.25,
+"intake_pool_front": 6.25,
 "mountain_fall": 7.143,
 "front_lip_spill": 5.882
 },
@@ -8321,7 +8324,10 @@
 "merlon_stub_corner": "438,0,72,132,36,94",
 "intake_pool": "511,0,144,116,72,35 656,0,144,116,72,35 801,0,144,116,72,35 0,133,144,116,72,35",
 "mountain_fall": "145,133,72,132,36,94 218,133,72,132,36,94 291,133,72,132,36,94 364,133,72,132,36,94",
-"front_lip_spill": "437,133,72,132,36,94 510,133,72,132,36,94 583,133,72,132,36,94 656,133,72,132,36,94"
+"front_lip_spill": "437,133,72,132,36,94 510,133,72,132,36,94 583,133,72,132,36,94 656,133,72,132,36,94",
+"intake_pool_back": "729,133,144,116,72,35 874,133,144,116,72,35 0,266,144,116,72,35 145,266,144,116,72,35",
+"intake_pool_foam": "290,266,144,116,72,35 435,266,144,116,72,35 580,266,144,116,72,35 725,266,144,116,72,35",
+"intake_pool_front": "870,266,144,116,72,35 0,383,144,116,72,35 145,383,144,116,72,35 290,383,144,116,72,35"
 },
 "cells": {
 "merlon_x": {
@@ -8417,6 +8423,78 @@
 "preview_impact_px": [
 72,
 49
+]
+},
+"intake_pool_back": {
+"id": "INTAKE-POOL-BACK",
+"frames": 4,
+"playback_ms": 160,
+"footprint_squares": [
+2,
+2
+],
+"preview_impact_px": [
+72,
+49
+],
+"role": "the basin behind the fall: the far coping, its inner walls and the water (draw first)",
+"layer_order": [
+"intake_pool_back",
+"mountain_fall",
+"intake_pool_foam",
+"intake_pool_front"
+],
+"fall_contact_px": [
+70,
+55
+]
+},
+"intake_pool_foam": {
+"id": "INTAKE-POOL-FOAM",
+"frames": 4,
+"playback_ms": 160,
+"footprint_squares": [
+2,
+2
+],
+"preview_impact_px": [
+72,
+49
+],
+"role": "the splash round the impact, drawn over the fall's foot (draw after the fall)",
+"layer_order": [
+"intake_pool_back",
+"mountain_fall",
+"intake_pool_foam",
+"intake_pool_front"
+],
+"fall_contact_px": [
+70,
+55
+]
+},
+"intake_pool_front": {
+"id": "INTAKE-POOL-FRONT",
+"frames": 4,
+"playback_ms": 160,
+"footprint_squares": [
+2,
+2
+],
+"preview_impact_px": [
+72,
+49
+],
+"role": "the near coping and its outer face (draw last, over the fall and anyone standing in the basin's back half)",
+"layer_order": [
+"intake_pool_back",
+"mountain_fall",
+"intake_pool_foam",
+"intake_pool_front"
+],
+"fall_contact_px": [
+70,
+55
 ]
 },
 "mountain_fall": {
@@ -56717,13 +56795,17 @@ true
 },
 "workedstone_p1": {
 "_note": "The worked-stone halls (tools/workedstone-sheet.py; art-wanted section 113, the maps seat's ask -- the art desk's notes call it 112; the page 1 checkpoint cut 2026-12-03, the full handoff cut that evening): cells on 72 x 132, each a box x,y,w,h and its anchor ax,ay = (36,94), the top vertex of its 1 x 1 ground square -- the CAVE KIT's cell and, where the cave kit has the piece, its names (cavewall_p1), the names js/caveart.js lays walls and stubs by. The first two cells, wall_84_x_plain_1 (a dressed wall's X face, 32 occupied columns of exactly 84 px, a clean parallelogram, no capstone; the engine's far wall is 84 x D.hscale and stacks the module again above it, darkened) and stub_09_x_plain_1 (the near stub, the whole square, its 64 x 32 top diamond up 9 px, top vertex 36,85, 9 px of face), are the checkpoint's. Then page 1: wall_84_<x|y>_plain_1..3, _outer_corner, _inner_corner, the feature walls wall_84_<x|y>_doorway, _sealed_door, _rune_panel, _burial_niche, _lamp_bracket, the stubs stub_09_<x|y>_plain_1..3 and corners; page 2: step_10_*, terrace_20_*, terrace_40_* (the vertical FACE only: lay the highway paving at the raised height as the tread), pillar_60, pillar_broken (one square, foot baseline y 118), coping_x/_y/_outer_corner/_inner_corner (7 px, the water laid independently behind), balustrade_x_full/_y_full (22 px) and _low (9 px). `cells` names each one's id, axis, profile and rise (base_point or top_vertex where it has one). Stock, laid on no map.",
-"image": "art/workedstone_p1.png?v=f46aef7c72",
+"image": "art/workedstone_p1.png?v=422bbb4dd3",
 "fw": 72,
 "fh": 132,
 "ax": 36,
 "ay": 94,
 "prop": true,
 "anims": {},
+"fps": {
+"lamp_bracket_x_lit": 6,
+"lamp_bracket_y_lit": 6
+},
 "tiles": {
 "wall_84_x_plain_1": "0,0,72,132,36,94",
 "stub_09_x_plain_1": "73,0,72,132,36,94",
@@ -56782,7 +56864,11 @@ true
 "balustrade_x_full": "876,399,72,132,36,94",
 "balustrade_y_full": "949,399,72,132,36,94",
 "balustrade_x_low": "0,532,72,132,36,94",
-"balustrade_y_low": "73,532,72,132,36,94"
+"balustrade_y_low": "73,532,72,132,36,94",
+"lamp_bracket_x": "146,532,72,132,36,94",
+"lamp_bracket_x_lit": "219,532,72,132,36,94 292,532,72,132,36,94 365,532,72,132,36,94 438,532,72,132,36,94",
+"lamp_bracket_y": "511,532,72,132,36,94",
+"lamp_bracket_y_lit": "584,532,72,132,36,94 657,532,72,132,36,94 730,532,72,132,36,94 803,532,72,132,36,94"
 },
 "cells": {
 "wall_84_x_plain_1": {
@@ -56943,7 +57029,8 @@ true
 52,
 102
 ],
-"id": "WALL-84-X-LAMP-BRACKET"
+"id": "WALL-84-X-LAMP-BRACKET",
+"superseded_for_laying_by": "wall_84_x_plain_<1-3> and lamp_bracket_x or lamp_bracket_x_lit (12-08): kept as delivered stock, not laid"
 },
 "wall_84_y_doorway": {
 "axis": "Y",
@@ -56993,7 +57080,8 @@ true
 20,
 102
 ],
-"id": "WALL-84-Y-LAMP-BRACKET"
+"id": "WALL-84-Y-LAMP-BRACKET",
+"superseded_for_laying_by": "wall_84_y_plain_<1-3> and lamp_bracket_y or lamp_bracket_y_lit (12-08): kept as delivered stock, not laid"
 },
 "stub_09_x_plain_2": {
 "axis": "X",
@@ -57364,6 +57452,66 @@ true
 102
 ],
 "id": "BALUSTRADE-Y-LOW"
+},
+"lamp_bracket_x": {
+"axis": "X",
+"from": "wall_84_x_lamp_bracket",
+"iron_px": 265,
+"bowl_rim_px": [
+47,
+72
+],
+"lay_on": "any wall piece of the same axis (wall_84_x_plain_1..3 here, the cave kit's too): the same cell and anchor",
+"id": "LAMP-BRACKET-X",
+"role": "the lamp bracket, unlit: a prop on the wall, no light"
+},
+"lamp_bracket_x_lit": {
+"axis": "X",
+"from": "wall_84_x_lamp_bracket",
+"iron_px": 265,
+"bowl_rim_px": [
+47,
+72
+],
+"lay_on": "any wall piece of the same axis (wall_84_x_plain_1..3 here, the cave kit's too): the same cell and anchor",
+"id": "LAMP-BRACKET-X-LIT",
+"role": "the lamp bracket, lit: four frames of flame; the glow is the map's `lights` on its square, never the prop's",
+"light": {
+"bright": 15,
+"dim": 30,
+"color": "fire",
+"srd": "a lamp: bright light in a 15-foot radius and dim light for an additional 30 feet (SRD 5.1)"
+}
+},
+"lamp_bracket_y": {
+"axis": "Y",
+"from": "wall_84_y_lamp_bracket",
+"iron_px": 263,
+"bowl_rim_px": [
+26,
+68
+],
+"lay_on": "any wall piece of the same axis (wall_84_y_plain_1..3 here, the cave kit's too): the same cell and anchor",
+"id": "LAMP-BRACKET-Y",
+"role": "the lamp bracket, unlit: a prop on the wall, no light"
+},
+"lamp_bracket_y_lit": {
+"axis": "Y",
+"from": "wall_84_y_lamp_bracket",
+"iron_px": 263,
+"bowl_rim_px": [
+26,
+68
+],
+"lay_on": "any wall piece of the same axis (wall_84_y_plain_1..3 here, the cave kit's too): the same cell and anchor",
+"id": "LAMP-BRACKET-Y-LIT",
+"role": "the lamp bracket, lit: four frames of flame; the glow is the map's `lights` on its square, never the prop's",
+"light": {
+"bright": 15,
+"dim": 30,
+"color": "fire",
+"srd": "a lamp: bright light in a 15-foot radius and dim light for an additional 30 feet (SRD 5.1)"
+}
 }
 },
 "source": "generated by the art desk (2026-12-03: WORKED-STONE-HALLS-X-CHECKPOINT, deep16/_src/worked-stone-113/checkpoint-1203, then WORKED-STONE-HALLS-CUTTER-HANDOFF, deep16/_src/worked-stone-113/full-1203; art-wanted section 113), cut by tools/workedstone-sheet.py"
