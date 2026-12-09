@@ -30422,7 +30422,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var fS = repK.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repK.ok = !fS && !repK.errors.length; repK.summary = (repK.checks.length - fS) + '/' + repK.checks.length + ' checks';
     var preK = document.createElement('pre'); preK.id = 'out'; preK.textContent = 'BENCH16 ' + JSON.stringify(repK);
     document.body.appendChild(preK);
-  // THE VAMPIRE SPAWN, 12-09 (mode=vampirespawn1209; the cutter seat cut-spawn-1209, on the lanes desk's brief and Griz's "start cutters for the inbox (sonnets seem fine at it)" -- art-wanted
+    return;
+  }
+  // THE VAMPIRE SPAWN, 12-09(mode=vampirespawn1209; the cutter seat cut-spawn-1209, on the lanes desk's brief and Griz's "start cutters for the inbox (sonnets seem fine at it)" -- art-wanted
   // 122): the SRD 5.1 Vampire Spawn (data/foes.js vampirespawn, tools/vampirespawn-sheet.py vampirespawn_p1) -- its block, its sheet's ten rows at their counts and its one-view cling, on the grid
   // an undead Medium climber that resists necrotic and nonmagical blades, the Claws gripping the one they hit and the Bite on the one it holds (1d6+3 piercing and 2d6 necrotic, pinned), the
   // gallery's CREATURES list and the show's rows, the ABERRATIONS, OOZES, ETC. shelf at CR 5, in no story fight, and one spawn fought watched against a level 5 fighter and cleric at four seeds
