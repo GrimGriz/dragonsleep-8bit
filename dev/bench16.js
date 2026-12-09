@@ -10023,8 +10023,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.defineProperty(cv, 'naturalWidth', { value: W }); D.images[sh.image] = cv; });
       var imgsQ = Object.keys(NEW).map(function (k) { var sh = D.SHEETS[k], i = sh && D.images && D.images[sh.image]; return i && i.naturalWidth ? 1 : 0; }).reduce(function (a, b) { return a + b; }, 0);
       // the floors, each against the code's own look (&props=code: SAq.on off) -- every open square still open, the rows, doors and signs the same
-      var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 5, 2, 'overshot_wheel'], wheelE: [FXq + 15, 2, 'hoist_wheel'], ragna: [FXq + 13, 8, 'ragna_wheel'], gate: [FXq + 13, 10, 'covenant_gate_lifted'], drop: [FXq + 10, 1, 'spill_x'], fall: [8, 1, 'show_fall_behind_x'] }],
-        ['solskaft_orchard', 12, { weir: [23, 2, 'weir_y'], notch: [25, 4, 'covenant_notch_head'], drop: [10, 1, 'launder_drop_x'], offtake: [18, 1, 'launder_offtake'], lift: [1, 6, 'lift_platform'] }],
+      var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 3, 2, 'overshot_wheel'], wheelE: [FXq + 15, 2, 'hoist_wheel'], ragna: [FXq + 12, 6, 'ragna_wheel'], gate: [FXq + 12, 8, 'covenant_gate_lifted'], drop: [FXq + 9, 1, 'spill_x'], fall: [15, 25, 'show_fall_behind_x'] } /* (stacked 12-09, mode=stack1209) */],
+        ['solskaft_orchard', 12, { weir: [8, 23, 'weir_y'], notch: [8, 24, 'covenant_notch_head'], drop: [11, 0, 'launder_drop_x'], offtake: [18, 23, 'launder_offtake'], lift: [5, 7, 'lift_platform'] }],
         ['solskaft_cistern', 10, { tank: [3, 1, 'header_cistern'], brick: [3, 0, 'bricked_cut_x'], conduit: [0, 1, 'conduit_mouth_x'], pipe: [3, 3, 'lead_pipe_down'] }]];
       FL.forEach(function (f) {
         var key = f[0], q = '?roam=' + key + '&hour=' + f[1] + '&lvl=3';
@@ -10171,20 +10171,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       var Y = function (r) { return SKw.H - 1 - r; }, G = 'solskaft_garrison', FX = SKw.FX || 24;
       // 1. ONE FLOOR BEHIND THE FALLS
-      var Bg = floorW('?roam=' + G + '&hour=10&lvl=3'), tg = Bg.roam.token; tg.x = 11; tg.y = 14; tg.tween = null; var walk1 = RW.walkRoute(tg, [FX + 13, 3]), wh1 = '';
-      if (walk1) { tg.x = FX + 13; tg.y = 3; wh1 = SKw.where(); }
-      var beh1 = trigsW().filter(function (t) { return (t.id === 'gOut' || t.id === 'fGarrison') && /way behind the falls/.test(t.text || ''); }).length;
-      okW('one floor behind the falls: ' + ((RW.def.rows || [])[0] || '').length + ' wide, the stair\'s head walked to the east wheel ' + !!walk1 + ' ("' + wh1 + '"); the way behind the falls\' two ends\' words ' + beh1 + '; a solskaft_falls floor ' + !!D.mines.FLOORS.solskaft_falls,
-        !!walk1 && wh1 === 'the falls-works, by the east wheel' && beh1 === 2 && !D.mines.FLOORS.solskaft_falls && ((RW.def.rows || [])[0] || '').length === 46);
+      // (STACKED 12-09, mode=stack1209: the floor behind the falls on the street's grid, the garrison turned, the works north of it -- the squares below re-read to it)
+      var Bg = floorW('?roam=' + G + '&hour=10&lvl=3'), tg = Bg.roam.token; tg.x = 27; tg.y = 20; tg.tween = null; var walk1 = RW.walkRoute(tg, [FX + 14, 3]), wh1 = '';
+      if (walk1) { tg.x = FX + 14; tg.y = 3; wh1 = SKw.where(); }
+      var beh1 = trigsW().filter(function (t) { return t.id === 'gOut' && /way behind the falls/.test(t.text || ''); }).length;
+      okW('one floor behind the falls: ' + ((RW.def.rows || [])[0] || '').length + ' wide, the stair\'s head walked to the east wheel ' + !!walk1 + ' ("' + wh1 + '"); the way behind the falls\' word ' + beh1 + '; a solskaft_falls floor ' + !!D.mines.FLOORS.solskaft_falls,
+        !!walk1 && wh1 === 'the falls-works, by the east wheel' && beh1 === 1 && !D.mines.FLOORS.solskaft_falls && ((RW.def.rows || [])[0] || '').length === 38);
       // 2. EVERY DOOR, BOTH WAYS
-      var h2 = { stairUp: hopW('solskaft', [27, Y(20)], [28, Y(20)]), stairDown: hopW(G, [11, 14], [11, 15]), liftUp: hopW(G, [FX + 3, 4], [FX + 2, 4]), liftDownO: hopW('solskaft_orchard', [3, 7], [2, 7]),
-        mineDown: hopW(G, [FX + 18, 4], [FX + 19, 4]), mineUp: hopW('solskaft_cart', [24, Y(28)], [24, Y(29)]), cisternUp: hopW('solskaft', [34, Y(6)], [34, Y(7)]), cisternDown: hopW('solskaft_cistern', [7, 1], [8, 1]) };
+      var h2 = { stairUp: hopW('solskaft', [27, Y(20)], [28, Y(20)]), stairDown: hopW(G, [27, 20], [28, 20]), liftUp: hopW(G, [FX + 5, 9], [FX + 4, 9]), liftDownO: hopW('solskaft_orchard', [7, 8], [6, 8]),
+        mineDown: hopW(G, [FX + 14, 9], [FX + 15, 9]), mineUp: hopW('solskaft_cart', [24, Y(30)], [24, Y(31)]), cisternUp: hopW('solskaft', [34, Y(6)], [34, Y(7)]), cisternDown: hopW('solskaft_cistern', [7, 1], [8, 1]),
+        ladderUp: hopW(G, [30, 25], [30, 24]), ladderDown: hopW('solskaft_catwalk', [15, 1], [16, 1]) };
       okW('every door both ways: ' + Object.keys(h2).map(function (k) { return k + ' ' + h2[k]; }).join('; '),
-        h2.stairUp === G + ' 11,14' && h2.stairDown === 'solskaft 27,' + Y(20) && h2.liftUp === 'solskaft_orchard 3,7' && h2.liftDownO === G + ' ' + (FX + 3) + ',4' && h2.mineDown === 'solskaft_cart 24,' + Y(28)
-        && h2.mineUp === G + ' ' + (FX + 18) + ',4' && h2.cisternUp === 'solskaft_cistern 7,1' && h2.cisternDown === 'solskaft 34,' + Y(6));
+        h2.stairUp === G + ' 27,20' && h2.stairDown === 'solskaft 27,' + Y(20) && h2.liftUp === 'solskaft_orchard 7,8' && h2.liftDownO === G + ' ' + (FX + 5) + ',9' && h2.mineDown === 'solskaft_cart 24,' + Y(30)
+        && h2.mineUp === G + ' ' + (FX + 14) + ',9' && h2.cisternUp === 'solskaft_cistern 7,1' && h2.cisternDown === 'solskaft 34,' + Y(6) && h2.ladderUp === 'solskaft_catwalk 15,1' && h2.ladderDown === G + ' 30,25');
       // 3. AN OLD SAVE ON THE FALLS-WORKS' OWN FLOOR
       D.scenes.length = 0; HW.begin(Object.assign(HW.fresh(), { at: { town: null } }), 0, null); HW.toTown('solskaft_falls', 'stair', [17, 3], null); var B3 = topW(), at3 = RW.def && RW.def.key + ' ' + (B3 && B3.roam ? B3.roam.token.x + ',' + B3.roam.token.y : '-');
-      okW('a save on the old falls-works floor at 17,3 loads onto ' + at3, at3 === G + ' ' + (FX + 17) + ',3');
+      okW('a save on the old falls-works floor at 17,3 loads onto ' + at3, at3 === G + ' ' + (FX + 5) + ',9');
       // 4. THE WORKS' PIECES
       floorW('?roam=' + G + '&hour=10&lvl=3');
       var p4 = ['the launder\'s drop', 'the west sluice gate', 'the east sluice gate', 'the west wheel', 'the east wheel', 'the winding drum', 'the counterweight', 'the stamp-mill wheel', 'the covenant\'s gate', 'the tail pit'].map(function (lb) { return lb + ' ' + labelsW(lb); });
@@ -10194,7 +10196,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 5. THE ORCHARD
       floorW('?roam=solskaft_orchard&hour=12&lvl=3');
       var o5 = { weir: labelsW('the weir'), notch: labelsW('the covenant\'s notch'), launder: labelsW('the launder'), drop: labelsW('the launder\'s drop'), offtakes: labelsW('an offtake'), pool: labelsW('the intake pool'), apple: labelsW('the apple trees'), pear: labelsW('the pear trees'), cherry: labelsW('the cherry trees') };
-      okW('the orchard: ' + JSON.stringify(o5), o5.weir === 3 && o5.notch === 1 && o5.launder > 5 && o5.drop === 2 && o5.offtakes === 2 && o5.pool > 0 && o5.apple === 12 && o5.pear === 8 && o5.cherry === 8);
+      okW('the orchard: ' + JSON.stringify(o5), o5.weir === 1 /* (one square since the stacking, 12-09) */ && o5.notch === 1 && o5.launder > 5 && o5.drop === 2 && o5.offtakes === 2 && o5.pool > 0 && o5.apple === 12 && o5.pear === 8 && o5.cherry === 8);
       // 6. THE CISTERN ROOM
       floorW('?roam=solskaft_cistern&hour=10&lvl=3');
       var c6 = { tank: labelsW('the header tank'), fountains: labelsW('the fountains\' pipe'), trough: labelsW('the trough\'s pipe'), overflow: labelsW('the overflow'), conduit: labelsW('the conduit'), brick: trigsW().filter(function (t) { return t.text === SKw.S8.brick; }).length };
@@ -10206,12 +10208,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // stays in the race")
       floorW('?roam=' + G + '&hour=10&lvl=3');
       var rows8 = SKw.JROWS || [], ch8 = function (x, y) { return (rows8[y] || '').charAt(FX + x); }, apart8 = true, chan8 = 0;
-      for (var y8 = 5; y8 <= 15; y8++) { if (/[RNV]/.test(ch8(13, y8))) chan8++; if (y8 !== 7 && !/[RNV]/.test(ch8(13, y8))) apart8 = false; /* (V: Ragna's wheel standing in the channel since 12-09, mode=skwalk1209) */ if (ch8(12, y8) !== '=' && ch8(12, y8) !== '#') apart8 = false; }
+      for (var y8 = 6; y8 <= 10; y8++) { if (/[RNV]/.test(ch8(12, y8))) chan8++; if (!/[RNV]/.test(ch8(12, y8))) apart8 = false; /* (V: Ragna's wheel standing in the channel since 12-09, mode=skwalk1209; the works re-laid north of the hall, the channel at local x 12, 12-09, mode=stack1209) */ if ('=#D'.indexOf(ch8(11, y8)) < 0) apart8 = false; /* (D: the hall's door into the works beside the culverts, 12-09) */ }
       var w8 = function (lb) { var t = trigsW().filter(function (z) { return z.label === lb; })[0]; return t ? t.text : ''; };
       var gate8 = w8('the covenant\'s gate'), race8 = w8('the culvert'), into8 = w8('the covenant\'s conduit'), out8 = w8('the covenant\'s culvert'), wheel8 = trigsW().filter(function (z) { return z.label === 'the stamp-mill wheel'; }).map(function (z) { return (z.rect[0] - FX) + ',' + z.rect[1]; }).join(' ');
       floorW('?roam=solskaft_orchard&hour=12&lvl=3'); var notch8 = w8('the covenant\'s notch'); floorW('?roam=solskaft_cistern&hour=10&lvl=3'); var tank8 = w8('the conduit');
       okW('the covenant\'s water apart: its channel ' + chan8 + ' squares, a dry square between it and the tail race every row ' + apart8 + '; Ragna\'s wheel at ' + wheel8 + '; the gate "' + gate8.slice(0, 60) + '"; the tail race "' + race8.slice(0, 60) + '"',
-        chan8 === 10 && apart8 && wheel8 === '13,8 13,9' && /cistern/.test(gate8) && !/stays in the race/.test(gate8) && /drain/.test(race8) && !/cistern/.test(race8) && /never meets the works/.test(into8) && /nothing else/.test(out8) && /old stamp-mill race/.test(notch8) && /own channel/.test(tank8));
+        chan8 === 5 && apart8 && wheel8 === '12,6 12,7' && /cistern/.test(gate8) && !/stays in the race/.test(gate8) && /drain/.test(race8) && !/cistern/.test(race8) && /never meets the works/.test(into8) && /nothing else/.test(out8) && /old stamp-mill race/.test(notch8) && /own channel/.test(tank8));
       // 7. THE CART LEVEL'S TAIL WATER
       floorW('?roam=solskaft_cart&hour=10&lvl=3');
       var c7 = { wash: labelsW('the washing trough'), drain: labelsW('the drain') };
@@ -10229,6 +10231,50 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // me at the first lamp": pyroSends1 and provingWalk set, no Ledger-Lamp and no guest; a second word is his First Lamp line, not the meeting again (RED: his first-game line
   // alone, no flag); (3) THE BAR LIFTED -- up the lane with the king's word, the watch's word and the gate up, the floor laid again open, walked through to the road's end
   // (RED: no lane trigger, the gate as it was)
+  // SÓLSKAFT STACKED, 12-09 (mode=stack1209; the tandem seat solskaft-end-1209, on his "I was wondering if our verticals actually line up between floors", "2 - yes", "Turn it", "yes
+  // turn it - the workings should be deeper under the mountain and the lifts running behind the throne room", and "yes, build it with the catwalk"): every vertical join in the
+  // street's own squares (x, r), floor against floor -- the garrison's stair over the guardroom's, the mine lift over the cart level's landing, the orchard lift under the orchard's
+  // crop lift, the launder's drop over the works' head trough, the pool's lip over the show fall, the Sunshaft's hole over the oathstone, the ladder under the catwalk's foot, the
+  // catwalk's way out on the Skylights' curtain (data/fights.js edifice: the garrison "Out of the falls' curtain" at the Edifice's 29-30,1), the funerary's stairs under the temples',
+  // the cistern stair; and no shaft through a room of the street (RED: the floors above each on a grid of their own, every pair apart)
+  if (get('mode', '') === 'stack1209') {
+    var repK9 = { checks: [], errors: [] };
+    function okK9(what, v) { repK9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var SKk9 = D.solskaft, has = function (rows, ch, f) { var o = []; (rows || []).forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ch) o.push(f(x, y)); }); return o.map(function (q) { return q.join(','); }).sort(); };
+      var J = SKk9.JROWS, O = SKk9.OROWS, C = SKk9.CROWS2, S = SKk9.ROWS, Ca = SKk9.CROWS, Bw = SKk9.BROWS, Ci = SKk9.CIROWS, H = SKk9.H;
+      var onJ = function (x, y) { return [x, 40 - y]; }, onO = function (x, y) { return [x + 6, 39 - y]; }, onC = function (x, y) { return [x + 14, 17 - y]; }, onS = function (x, y) { return [x, H - 1 - y]; }, onCi = function (x, y) { return [x + 26, 8 - y]; };
+      var inJ = function (x0, x1, ch) { return has(J, ch, onJ).filter(function (k) { var x = +k.split(',')[0]; return x >= x0 && x <= x1; }); };
+      var pairs = [], pair = function (what, a, b, ok) { pairs.push([what, a.join(' '), b.join(' '), ok]); };
+      // the garrison's stair over the guardroom's
+      var gU = has(J, 'U', onJ).filter(function (k) { return k !== '30,16'; }), sU = has(S, 'u', onS).filter(function (k) { return +k.split(',')[1] >= 19; });
+      pair('the garrison\'s stair', gU, sU, gU.join() === sU.join() && gU.length === 2);
+      // the lifts: the works' two platforms in the rock behind the throne room, the mine lift's over the cart level's foot, the orchard lift's under the orchard's head
+      var wLE = inJ(20, 27, 'L'), wLW = inJ(8, 15, 'L'), cM = has(Ca, 'M', onS), oL = has(O, 'L', onO);
+      pair('the mine lift', wLE, cM, cM.length === 2 && cM.every(function (k) { return wLE.indexOf(k) >= 0; }));
+      pair('the orchard lift', wLW, oL, wLW.join() === oL.join() && oL.length === 4);
+      // the launder's drop over the head trough; the lip over the show fall; the hole over the oathstone
+      var wJ = has(J, 'J', onJ), oJ = has(O, 'J', onO), gF = has(J, 'F', onJ).filter(function (k) { return +k.split(',')[1] === 15; }), oLip = has(O, 'F', onO).filter(function (k) { return +k.split(',')[1] === 15; });
+      pair('the launder\'s drop', oJ, wJ, oJ.join() === wJ.join() && oJ.length === 2);
+      pair('the pool\'s lip over the show fall', oLip, gF, oLip.join() === gF.join() && gF.length === 8);
+      var sO = has(S, 'O', onS), oF = has(O, 'f', onO); pair('the Sunshaft\'s hole over the oathstone', oF, sO, sO.length === 2 && sO.every(function (k) { return oF.indexOf(k) >= 0; }));
+      // the ladder and the catwalk; the catwalk's way out on the Skylights' curtain
+      var cU = has(C, 'U', onC), cX = has(C, 'X', onC), E = window.D16.MAPS.edifice, eOut = ((window.D16.FIGHTS || {}).edifice || {}).kingsWay ? window.D16.FIGHTS.edifice.kingsWay.out.map(function (q) { return [q[0] - 11, 16 - q[1]].join(','); }).sort() : ['29,1', '30,1'].map(function (k) { var q = k.split(','); return [q[0] - 11, 16 - q[1]].join(','); }).sort();
+      pair('the ladder', ['30,16'], cU, cU.join() === '30,16' && (J[40 - 16] || '').charAt(30) === 'U');
+      pair('the catwalk\'s way out and the Skylights\' curtain', cX, eOut, cX.join() === eOut.join());
+      // the funerary's stairs under the temples'; the cistern stair
+      var tX = has(S, 'X', onS).filter(function (k) { var r = +k.split(',')[1]; return r === 13 || r === 14; }), bU = has(Bw, 'U', onS);
+      pair('the funerary\'s stairs', tX, bU, tX.join() === bU.join());
+      var ciU = has(Ci, 'U', onCi); pair('the cistern stair', ciU, ['34,7'], ciU.join() === '34,7' && SKk9.doorAt(34, 7) && SKk9.doorAt(34, 7).id === 'cistern');
+      // no shaft through a room of the street: under every lift and the ladder, the street is rock (or past its back wall)
+      var shafts = wLE.concat(wLW, ['30,16']), holed = shafts.filter(function (k) { var q = k.split(','), r = +q[1], y = H - 1 - r; return y >= 0 && y < H && (S[y] || '').charAt(+q[0]) !== '#'; });
+      pairs.forEach(function (p) { okK9(p[0] + ': above ' + p[1] + ' -- below ' + p[2], p[3]); });
+      okK9('no shaft through the street: ' + shafts.length + ' shaft squares, through a room ' + (holed.join(' ') || 'none'), !holed.length);
+    } catch (eK9) { repK9.errors.push(String(eK9 && eK9.stack || eK9).slice(0, 900)); }
+    var preK9 = document.createElement('pre'); preK9.id = 'out'; preK9.textContent = 'BENCH16 ' + JSON.stringify(repK9);
+    document.body.appendChild(preK9);
+    return;
+  }
   // HIS WALK OF SÓLSKAFT ON MAIN, 12-09 (mode=skwalk1209; the tandem seat solskaft-end-1209, on his notes from the pane relayed by the lanes desk): (1) "default to game-as-dialog-
   // background format, with exception for shops I guess?" -- on Sólskaft's floors a talk with one who keeps no shop opens on the open screen, the floor behind it (Pyro, Ketil, the
   // gate watch, a folk at his job), a shop keeps its counter (the quartermaster) (RED: every talk the counter's blue screen); (2) "lack of stair props (i.e. garrison up/down
@@ -10257,8 +10303,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okW9('the game behind the words: Pyro ' + sh(py) + ', Ketil ' + sh(ke) + ', the yard hand ' + sh(yd) + ', the gate watch ' + sh(gw) + '; the shops: the quartermaster ' + sh(qm) + ', the smith ' + sh(sm),
         [py, ke, yd, gw].every(function (o) { return o.counter && o.open && o.bg; }) && [qm, sm].every(function (o) { return o.counter && !o.open; }));
       // 2. THE STAIRS DRAWN
-      var A9 = SKw9.art, upW = A9 && A9.FLOOR.solskaft.wall({ x: 28, y: Y(22) }, 'L'), Bg = floorW9('?roam=solskaft_garrison&hour=10&lvl=3'), downs = Bg.map.props.filter(function (p) { return p.skName === 'stair_down_x'; }).map(function (p) { return p.sq.x + ',' + p.sq.y; }).sort();
-      okW9('the stairs drawn: the guardroom\'s north wall over its stair "' + upW + '"; the garrison\'s stair down, its treads at ' + (downs.join(' ') || 'none'), upW === 'stair_up_x' && downs.join(' ') === '11,15 12,15');
+      var A9 = SKw9.art, upW = A9 && A9.FLOOR.solskaft.wall({ x: 28, y: Y(22) }, 'L'), Bg = floorW9('?roam=solskaft_garrison&hour=10&lvl=3'), downs = Bg.map.props.filter(function (p) { return /^stair_down_[xy]$/.test(p.skName); }).map(function (p) { return p.sq.x + ',' + p.sq.y; }).sort();
+      okW9('the stairs drawn: the guardroom\'s north wall over its stair "' + upW + '"; the garrison\'s stair down, its treads at ' + (downs.join(' ') || 'none'), upW === 'stair_up_x' && downs.join(' ') === '28,19 28,20' /* (in the smokehouse since the stacking, 12-09: mode=stack1209) */);
       // 3. THE FALLS-WORKS' DROP AND BRIDGE ONTO THEIR RUNS
       var pc = function (n) { return Bg.map.props.filter(function (p) { return p.skName === n || p.skName === n + '_01'; }); }, br = pc('footbridge_x'), sp = pc('spill_x'); // (the drop turns, frames spill_x_01..04)
       okW9('the falls-works: the footbridge ' + br.length + ' pieces, flipped ' + br.filter(function (p) { return p.skFlip; }).length + '; the launder\'s drop ' + sp.length + ', flipped ' + sp.filter(function (p) { return p.skFlip; }).length,
@@ -10268,9 +10314,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var Bw = floorW9('?roam=warrens&hour=9&lvl=3'), jo = talkW9(Bw, 'jory'), Bt = floorW9('?roam=silverton&hour=10&lvl=3'), ve = talkW9(Bt, 'vera');
       // 5. RAGNA'S WHEEL IN ITS RACE (his "the ones that came in the last prop zip that were the redraws": the page-3 redraw draws the race under its paddles along y): the wheel on
       // the covenant's channel's own squares (works 13, 8-9), no channel tile under it, its word there (RED: beside it at 14, the channel tiles running under nothing)
-      var FX9 = SKw9.FX, rg = Bg.map.props.filter(function (p) { return /^ragna_wheel/.test(p.skName); }).map(function (p) { return (p.sq.x - FX9) + ',' + p.sq.y; }), under9 = Bg.map.props.filter(function (p) { return /^race_y_v2/.test(p.skName) && p.sq.x === FX9 + 13 && (p.sq.y === 8 || p.sq.y === 9); }).length;
-      var rowV = [8, 9].map(function (y) { return (SKw9.JROWS[y] || '').charAt(FX9 + 13) + (SKw9.JROWS[y] || '').charAt(FX9 + 14); }).join(' ');
-      okW9('Ragna\'s wheel in its race: laid at ' + rg.join(' ') + ', channel tiles under it ' + under9 + ', its squares (13,14) "' + rowV + '"', rg.join(' ') === '13,8' && under9 === 0 && rowV === 'V= V=');
+      var FX9 = SKw9.FX, rg = Bg.map.props.filter(function (p) { return /^ragna_wheel/.test(p.skName); }).map(function (p) { return (p.sq.x - FX9) + ',' + p.sq.y; }), under9 = Bg.map.props.filter(function (p) { return /^race_y_v2/.test(p.skName) && p.sq.x === FX9 + 12 && (p.sq.y === 6 || p.sq.y === 7); }).length;
+      var rowV = [6, 7].map(function (y) { return (SKw9.JROWS[y] || '').charAt(FX9 + 12) + (SKw9.JROWS[y] || '').charAt(FX9 + 13); }).join(' ');
+      okW9('Ragna\'s wheel in its race: laid at ' + rg.join(' ') + ', channel tiles under it ' + under9 + ', its squares (13,14) "' + rowV + '"', rg.join(' ') === '12,6' && under9 === 0 && rowV === 'V= V=');
       okW9('the default for all: Jory at the Warrens\' mouth camp ' + sh(jo) + '; held in Silverton: Vera ' + sh(ve) + ' (C.OPEN_HELD ' + Object.keys(CW9.OPEN_HELD || {}).join(',') + ')', jo.counter && jo.open && ve.counter && !ve.open);
     } catch (eW9) { repW9.errors.push(String(eW9 && eW9.stack || eW9).slice(0, 900)); }
     D.store.get = stGW9; D.store.set = stSW9; D.music = muW9;
@@ -10441,11 +10487,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var Bs8 = floorS3('?roam=solskaft&hour=10&lvl=3'), t8 = Bs8.roam.token; t8.x = 27; t8.y = Y(20); t8.tween = null; Bs8.roam.fw = [1, 0]; t8.x = 28; Bs8.cards = [];
       driveS3(RS3.arrive(Bs8), function () { return D.top() !== Bs8 || RS3.def.key !== 'solskaft'; }, 2000); var Bg8 = topS3(), up8 = RS3.def.key, at8 = Bg8 && Bg8.roam ? [Bg8.roam.token.x, Bg8.roam.token.y] : null;
       var GA = SKs3.GAT || {}, rooms8 = [];
-      if (up8 === 'solskaft_garrison') { var gt = Bg8.roam.token; [['armory', [3, 5]], ['west barracks', [3, 11]], ['smokehouse', [19, 5]], ['east barracks', [19, 11]], ['the pool', [11, 2]]].forEach(function (p) { gt.x = GA.stair[0]; gt.y = GA.stair[1]; if (RS3.walkRoute(gt, p[1])) rooms8.push(p[0]); }); }
+      if (up8 === 'solskaft_garrison') { var gt = Bg8.roam.token, GJ8 = SKs3.GJ || function (x, y) { return [x, y]; }; [['armory', [3, 5]], ['west barracks', [3, 11]], ['smokehouse', [19, 5]], ['east barracks', [19, 11]], ['the pool', [11, 2]]].forEach(function (p) { gt.x = GA.stair[0]; gt.y = GA.stair[1]; if (RS3.walkRoute(gt, GJ8(p[1][0], p[1][1]))) rooms8.push(p[0]); }); } // (the rooms' squares as 12-03 laid them, turned onto the street's grid since 12-09: SK.GJ, mode=stack1209)
       var bunks8 = Object.keys(SKs3.GBUNKS || {}), dark8 = bunks8.filter(function (k) { return !SKs3.GBUNKS[k]; }).length;
       var out8 = null, down8 = null;
       if (up8 === 'solskaft_garrison') { var g8 = Bg8.roam.token; out8 = 'to the falls-works since 12-03 later: check 9'; // (barred at first; his "garrison to behind the falls another [way in]")
-        g8.x = 11; g8.y = 14; Bg8.roam.fw = [0, 1]; g8.y = 15; Bg8.cards = []; driveS3(RS3.arrive(Bg8), function () { return D.top() !== Bg8 || RS3.def.key !== 'solskaft_garrison'; }, 2000); var Bd8 = topS3(); down8 = RS3.def.key + ' ' + (Bd8 && Bd8.roam ? Bd8.roam.token.x + ',' + (SKs3.H - 1 - Bd8.roam.token.y) : '-'); }
+        g8.x = 27; g8.y = 20; Bg8.roam.fw = [1, 0]; g8.x = 28; Bg8.cards = []; /* (the stair down in the smokehouse since 12-09) */ driveS3(RS3.arrive(Bg8), function () { return D.top() !== Bg8 || RS3.def.key !== 'solskaft_garrison'; }, 2000); var Bd8 = topS3(); down8 = RS3.def.key + ' ' + (Bd8 && Bd8.roam ? Bd8.roam.token.x + ',' + (SKs3.H - 1 - Bd8.roam.token.y) : '-'); }
       okS3('the garrison\'s floor: up the guardroom\'s stair to ' + up8 + ' ' + at8 + '; walked to ' + rooms8.join(', ') + '; bunk tiers ' + bunks8.length + ', stripped ' + dark8 + '; the way out "' + (out8 || '-') + '"; down the stair to ' + down8 + '; saves ' + (D.mines.FLOORS.solskaft_garrison || {}).save,
         up8 === 'solskaft_garrison' && !!at8 && at8.join() === GA.stair.join() && rooms8.length === 5 && bunks8.length === 6 && dark8 === 4 && down8 === 'solskaft 27,20' && (D.mines.FLOORS.solskaft_garrison || {}).save === true);
       try { (function () {
@@ -10457,15 +10503,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         driveS3(RS3.arrive(B), function () { return RS3.def.key !== ky; }, 2000); var B2 = topS3(), t2 = B2 && B2.roam && B2.roam.token; return RS3.def.key + ' ' + (t2 ? t2.x + ',' + t2.y : '-') + (RS3.def.key === ky ? ' "' + window.DS.stripCodes(((B.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')).slice(0, 60) + '"' : ''); };
       var Yc = function (r) { return SKs3.H - 1 - r; };
       // (re-read 12-08 to the floor behind the falls being one, the works east of the garrison at SK.FX -- mode=solskaft1208: the garrison to the works is a walk now, not a door)
-      var FX9 = SKs3.FX || 24, Bw9 = floorS3('?roam=solskaft_garrison&hour=10&lvl=3'), tw9 = Bw9.roam.token; tw9.x = 16; tw9.y = 2; var gw9 = RS3.walkRoute(tw9, [FX9 + 3, 4]);
-      var h9 = { garrToFalls: gw9 ? 'walked' : 'no way', fallsToGarr: gw9 ? 'walked' : 'no way', fallsToOrchard: hop9('solskaft_garrison', [FX9 + 3, 4], [FX9 + 2, 4]), orchardToFalls: hop9('solskaft_orchard', [3, 7], [2, 7]),
-        fallsToCart: hop9('solskaft_garrison', [FX9 + 18, 4], [FX9 + 19, 4]), cartToFalls: hop9('solskaft_cart', [24, Yc(28)], [24, Yc(29)]), shaft: hop9('solskaft_cart', [25, Yc(28)], [25, Yc(29)]) };
-      var Bf9 = floorS3('?roam=solskaft_garrison&hour=10&lvl=3'), tf = Bf9.roam.token; tf.x = FX9 + 4; tf.y = 6; var cross9 = RS3.walkRoute(tf, [FX9 + 17, 6]);
+      // (re-read 12-09 to the stacking -- the works north of the hall, the lifts behind the throne room, the cart's landing at the back wall: mode=stack1209)
+      var FX9 = SKs3.FX || 24, Bw9 = floorS3('?roam=solskaft_garrison&hour=10&lvl=3'), tw9 = Bw9.roam.token; tw9.x = 27; tw9.y = 20; var gw9 = RS3.walkRoute(tw9, [FX9 + 5, 9]);
+      var h9 = { garrToFalls: gw9 ? 'walked' : 'no way', fallsToGarr: gw9 ? 'walked' : 'no way', fallsToOrchard: hop9('solskaft_garrison', [FX9 + 5, 9], [FX9 + 4, 9]), orchardToFalls: hop9('solskaft_orchard', [7, 8], [6, 8]),
+        fallsToCart: hop9('solskaft_garrison', [FX9 + 14, 9], [FX9 + 15, 9]), cartToFalls: hop9('solskaft_cart', [24, Yc(30)], [24, Yc(31)]), shaft: hop9('solskaft_cart', [25, Yc(30)], [25, Yc(31)]) };
+      var Bf9 = floorS3('?roam=solskaft_garrison&hour=10&lvl=3'), tf = Bf9.roam.token; tf.x = FX9 + 6; tf.y = 5; var cross9 = RS3.walkRoute(tf, [FX9 + 14, 5]);
       var stamp9 = (RS3.def.src8.triggers || []).filter(function (t) { return t.label === 'the stamp-mill wheel'; })[0], m8s = (window.DS.DATA.maps.solskaft.signs || []).map(function (s) { return s.text; });
       var Bo9 = floorS3('?roam=solskaft_orchard&hour=12&lvl=3'), trees9 = {}; (RS3.def.src8.triggers || []).forEach(function (t) { if (/trees$/.test(t.label || '')) trees9[t.label] = (trees9[t.label] || 0) + 1; });
       okS3('the falls-works, its lifts and the orchard: ' + Object.keys(h9).map(function (k) { return k + ' ' + h9[k]; }).join('; ') + '; across the race by the footbridge ' + !!cross9 + '; the stamp-mill wheel the first game\'s words ' + !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) + '; the orchard ' + JSON.stringify(trees9),
-        h9.garrToFalls === 'walked' && h9.fallsToGarr === 'walked' && h9.fallsToOrchard === 'solskaft_orchard 3,7' && h9.orchardToFalls === 'solskaft_garrison ' + (FX9 + 3) + ',4' && h9.fallsToCart === 'solskaft_cart 24,' + Yc(28) && h9.cartToFalls === 'solskaft_garrison ' + (FX9 + 18) + ',4'
-        && /^solskaft_cart 25,3 "THE MINE SHAFT.*down into the mines/.test(h9.shaft.replace(String(Yc(28)), '3')) && !!cross9 && !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) && trees9['the apple trees'] === 12 && trees9['the pear trees'] === 8 && trees9['the cherry trees'] === 8 && (D.mines.FLOORS.solskaft_orchard || {}).save === true);
+        h9.garrToFalls === 'walked' && h9.fallsToGarr === 'walked' && h9.fallsToOrchard === 'solskaft_orchard 7,8' && h9.orchardToFalls === 'solskaft_garrison ' + (FX9 + 5) + ',9' && h9.fallsToCart === 'solskaft_cart 24,' + Yc(30) && h9.cartToFalls === 'solskaft_garrison ' + (FX9 + 14) + ',9'
+        && new RegExp('^solskaft_cart 25,' + Yc(30) + ' "THE MINE SHAFT.*down into the mines').test(h9.shaft) && !!cross9 && !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) && trees9['the apple trees'] === 12 && trees9['the pear trees'] === 8 && trees9['the cherry trees'] === 8 && (D.mines.FLOORS.solskaft_orchard || {}).save === true);
       })(); } catch (e9) { okS3('the falls-works, its lifts and the orchard: THREW ' + String(e9).slice(0, 160), false); } // (a page before them: a FAIL line, not a throw)
     } catch (eS3) { repS3.errors.push(String(eS3 && eS3.stack || eS3).slice(0, 900)); }
     D.store.get = stGS3; D.store.set = stSS3; D.music = muS3;
@@ -13025,7 +13072,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var stairSq = function (rows, ch) { var o = []; rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ch) o.push([x, y]); }); return o; };
       var tSt = stairSq(SKk.ROWS, 'X').filter(function (q) { var r = SKk.H - 1 - q[1]; return r >= 8 && r <= 14; }), /* (r13-14 behind the halls since PASS TWO) */ inW = tSt.filter(function (q) { return q[0] <= 11; }).length, inE = tSt.filter(function (q) { return q[0] >= 26; }).length;
       var rockUnder = function (crows) { return tSt.every(function (q) { return crows[q[1]].charAt(q[0]) === '#'; }); }, crOld = SKk.CROWS.slice(); crOld = crOld.map(function (row, y) { var r = SKk.H - 1 - y; return r >= 9 && r <= 13 ? row.slice(0, 2) + 'nnnnnn' + row.slice(8) : row; });
-      var g1 = hop('solskaft', [7, Y(15)], [7, Y(14)]), g2 = hop('solskaft', [30, Y(15)], [30, Y(14)]), g3 = hop('solskaft_below', [6, Y(13)], [5, Y(13)]), g4 = hop('solskaft_below', [31, Y(13)], [32, Y(13)]); // (PASS TWO: down from behind each hall's back door; up again into the hall -- the feet at r13-14 since 11-12, his "no stairs I just came down to go back up", section 32)
+      var g1 = hop('solskaft', [7, Y(15)], [7, Y(14)]), g2 = hop('solskaft', [30, Y(15)], [30, Y(14)]), g3 = hop('solskaft_below', [6, Y(13)], [7, Y(13)]), g4 = hop('solskaft_below', [31, Y(13)], [30, Y(13)]); /* (the feet under the temples' own stairs since the stacking, x 7 and x 30, 12-09: mode=stack1209) */ // (PASS TWO: down from behind each hall's back door; up again into the hall -- the feet at r13-14 since 11-12, his "no stairs I just came down to go back up", section 32)
       okSk('the temple stairs: ' + inW + ' squares in Rekknar\'s, ' + inE + ' in the Dormant\'s; through rock at the cart level (' + rockUnder(SKk.CROWS) + '; RED: the cart level with the shroom farm as piece 2 laid it ' + rockUnder(crOld) + '); down the west to ' + g1.key + ' ' + g1.at + ' (the west hallway), the east to ' + g2.key + ' ' + g2.at + ' (the east), up again to ' + g3.key + ' ' + g3.at + ' and ' + g4.key + ' ' + g4.at,
         inW === 2 && inE === 2 && rockUnder(SKk.CROWS) && !rockUnder(crOld) && g1.key === 'solskaft_below' && g1.at.join() === (SKk.BLAND ? SKk.BLAND.w.join() : '5,12') && g2.key === 'solskaft_below' && g2.at.join() === (SKk.BLAND ? SKk.BLAND.e.join() : '32,12') /* (at each flight's foot since 11-18, SK.BLAND -- was 6,14 and 31,14: section 33) */ && g3.key === 'solskaft' && g3.at.join() === '8,15' && g4.key === 'solskaft' && g4.at.join() === '29,15');
       // 17. THE BURIAL'S LAW LAID: eight places, seven families, one waiting; every niche reads the first game's line by the first game's key; Geirmund's top tier pried, Audun's and Asmund's gear at their bases

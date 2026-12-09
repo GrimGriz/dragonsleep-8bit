@@ -280,48 +280,54 @@
     });
   };
   WA.floor = function (list) { return { dress: function (m) { WA.lay(m, typeof list === 'function' ? list(m) : list); } }; };
-  // THE FLOOR BEHIND THE FALLS: the garrison's show fall and its way behind the water (SK.GROWS), the falls-works (SK.FROWS, x + SK.FX)
+  // THE FLOOR BEHIND THE FALLS: the garrison's show fall and its way behind the water (SK.GROWS through SK.GJ, turned since 12-09), the falls-works deeper under the mountain
+  // (SK.WROWS, x + SK.FX) -- STACKED 12-09 on the street's grid (js/solskaft.js, the stacking): every piece on its new square, the old works' look kept piece for piece
   WA.FALLSLIST = function () {
-    var X = SK.FX, L = [], k, y, pool = function (v) { return frames('intake_pool_v' + v, 4); };
-    for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 1, { fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); // (the show fall, a curtain of fifteen modules a half-square apart, sheared to the run so their rims overlap and it reads as one sheet, their phases staggered: the map's "four phase orders")
-    for (k = 8; k <= 15; k++) L.push([pool(1 + (k % 4)), k, 2, { floor: true }]);                                              // (the fall's pool at the hall's end)
-    for (k = 16; k <= X + 4; k++) L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), k, 1, { floor: true }]);                       // (the way behind the falls, wet with the spray)
-    L.push([frames('sluice_open', 4), X + 5, 1, { foot: [2, 1] }], [frames('sluice_open', 4), X + 15, 1, { foot: [2, 1] }]);    // (the two sluice gates, open: both wheels turn)
-    [7, 8, 9, 10, 11, 12, 13, 14].forEach(function (x) { L.push([frames('head_trough_straight_x', 4), X + x, 1]); });            // (the head trough, gate to gate, under the drop)
-    L.push([frames('spill_x', 4), X + 10, 1, { foot: [2, 1], d: 0.7, flip: true }]);                                           // (the launder's drop, down through the ceiling into it -- FLIPPED 12-09: the cell's lintel is drawn along y, and laid on the trough's x-run it stood across the trough, his "top of waterfall outlet is sidways")
-    L.push([frames('overshot_wheel', 8), X + 5, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                       // (the west wheel, overshot)
+    var X = SK.FX, L = [], k, y, pool = function (v) { return frames('intake_pool_v' + v, 4); }, G = function (ox, oy) { return SK.GJ(ox, oy); };
+    for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) { var q = G(k, 1); L.push([frames('show_fall_behind_x', 4), q[0], q[1], { fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); } }); // (the show fall, a curtain of fifteen modules a half-square apart, sheared to the run so their rims overlap and it reads as one sheet, their phases staggered: the map's "four phase orders")
+    for (k = 8; k <= 15; k++) { var p2 = G(k, 2); L.push([pool(1 + (k % 4)), p2[0], p2[1], { floor: true }]); }               // (the fall's pool at the hall's south end)
+    for (k = 16; k <= 23; k++) { var w2 = G(k, 1); L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), w2[0], w2[1], { floor: true }]); } // (the way behind the falls, wet with the spray, to the ladder)
+    [19, 20].forEach(function (yy) { L.push(['stair_down_y', 28, yy, { floor: true, dry: true }]); });                           // (the garrison's stair down to the guardroom, in the smokehouse -- 12-09, his "lack of stair props (i.e. garrison up/down staircase)")
+    L.push([frames('sluice_open', 4), X + 3, 1, { foot: [2, 1] }], [frames('sluice_open', 4), X + 15, 1, { foot: [2, 1] }]);    // (the two sluice gates, open: both wheels turn)
+    [5, 6, 7, 8, 11, 12, 13, 14].forEach(function (x) { L.push([frames('head_trough_straight_x', 4), X + x, 1]); });            // (the head trough, gate to gate, under the drop)
+    L.push([frames('spill_x', 4), X + 9, 1, { foot: [2, 1], d: 0.7, flip: true }]);                                            // (the launder's drop, down through the ceiling into it -- flipped onto the trough's run, his "top of waterfall outlet is sidways")
+    L.push([frames('overshot_wheel', 8), X + 3, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                       // (the west wheel, overshot)
     L.push([frames('hoist_wheel', 8), X + 15, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                         // (the east wheel, the two-way hoist: hoisting)
-    L.push([frames('winding_drum', 4), X + 3, 2, { fps: WA.FPS.slow }], [frames('winding_drum', 4), X + 18, 2, { fps: WA.FPS.slow }]); // (the winding drums)
-    L.push(['counterweight_stone', X + 1, 2, { foot: [2, 1], flip: true }], ['counterweight_iron', X + 19, 2, { foot: [2, 1], flip: true }]); // (the counterweights in their guides, the art's y-run laid along x)
-    L.push(['lift_platform', X + 1, 3, { foot: [2, 2], d: 0.2 }], ['lift_platform', X + 19, 3, { foot: [2, 2], d: 0.2 }]);      // (the lifts, their platforms here)
-    [5, 6, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
-    for (y = 2; y <= 15; y++) [10, 11].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
-    for (y = 5; y <= 15; y++) if (y !== 8 && y !== 9) L.push([frames('race_y_v2', 4), X + 13, y, { floor: true }]);             // (the covenant's channel, the old stamp-mill race -- under Ragna's wheel (y 8-9) the wheel's own water, drawn in its cell)
-    [10, 11, 13].forEach(function (x) { L.push(['footbridge_x', X + x, 7, { d: 0.3, flip: true }]); });                         // (the footbridge across both -- FLIPPED 12-09: the cell's deck and rails are drawn along y, so laid as cut it ran down the race, his "bridges too"; the art desk's note, "Fit the bridge across the race along X")
-    [11, 12].forEach(function (x) { L.push(['stair_down_x', x, 15, { floor: true, dry: true }]); });                                       // (the garrison's stair down to the guardroom, its treads drawn -- 12-09, his "lack of stair props (i.e. garrison up/down staircase)"; the street's temples' stair down, the x-run's cell)
-    L.push([frames('conduit_mouth_y', 4), X + 13, 4]);                                                                         // (the covenant's conduit, coming in down the channel)
-    L.push([frames('ragna_wheel', 8), X + 13, 8, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel IN the old race, the stamps idle behind it -- 12-09: the redraw's race runs under its paddles along y, so it stands on the channel's squares, not beside them at X + 14)
-    L.push([frames('covenant_gate_lifted', 4), X + 13, 10, { fps: WA.FPS.slow }]);                                              // (the covenant's gate, the cam lifting it its measure)
+    [3, 4, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
+    L.push([frames('winding_drum', 4), X + 2, 6, { fps: WA.FPS.slow }], [frames('winding_drum', 4), X + 17, 6, { fps: WA.FPS.slow }]); // (the winding drums)
+    L.push(['counterweight_stone', X + 1, 7, { foot: [2, 1], flip: true }], ['counterweight_iron', X + 17, 7, { foot: [2, 1], flip: true }]); // (the counterweights in their guides, the art's y-run laid along x)
+    L.push(['lift_platform', X + 3, 8, { foot: [2, 2], d: 0.2 }], ['lift_platform', X + 15, 8, { foot: [2, 2], d: 0.2 }]);      // (the lifts in the rock behind the throne room, their platforms here)
+    for (y = 2; y <= 10; y++) [9, 10].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
+    [5, 8, 9, 10].forEach(function (yy) { L.push([frames('race_y_v2', 4), X + 12, yy, { floor: true }]); });                    // (the covenant's channel, the old stamp-mill race -- under Ragna's wheel (y 6-7) the wheel's own water, drawn in its cell)
+    [9, 10, 12].forEach(function (x) { L.push(['footbridge_x', X + x, 5, { d: 0.3, flip: true }]); });                          // (the footbridge across both, flipped across the races: "Fit the bridge across the race along X")
+    L.push([frames('conduit_mouth_y', 4), X + 12, 4]);                                                                         // (the covenant's conduit, coming in down the channel)
+    L.push([frames('ragna_wheel', 8), X + 12, 6, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel IN the old race, the stamps idle behind it)
+    L.push([frames('covenant_gate_lifted', 4), X + 12, 8, { fps: WA.FPS.slow }]);                                               // (the covenant's gate below it, the cam lifting it its measure)
     return L;
   };
   WA.FALLS = WA.floor(WA.FALLSLIST);
-  // THE ORCHARD (SK.OROWS): the intake pool and its lip, the stream in, the weir, the covenant's notch, the launder along the north wall with its offtakes and drop, the runnels, the lift's head
+  // THE ORCHARD (SK.OROWS, stacked 12-09: its x the street's less 6, its y r39 down): the intake pool along the back wall over the show fall and its lip, the stream in, the weir, the
+  // covenant's notch, the launder north up the gallery to its drop over the works, the offtakes and their runnels, the crop lift's head behind the throne room
   WA.ORCHARDLIST = function () {
     var L = [], x, y;
-    for (x = 24; x <= 26; x++) for (y = 1; y <= 3; y++) L.push([frames('intake_pool_v' + (1 + ((x + y) % 4)), 4), x, y, { floor: true }]);
-    for (y = 1; y <= 3; y++) L.push([frames('race_x_v1', 4), 27, y, { floor: true }]);                                         // (the stream in off the mountain's face)
-    for (x = 24; x <= 26; x++) L.push([frames('pool_lip_x', 4), x, 0]);                                                         // (the north lip, the show fall going over it)
-    for (y = 1; y <= 3; y++) L.push([frames('weir_y', 4), 23, y]);                                                               // (the weir, its notches)
-    L.push(['covenant_notch_head', 25, 4]);                                                                                      // (the covenant's notch and its conduit down)
-    for (x = 13; x <= 22; x++) if (x !== 18) L.push(['launder_straight_x', x, 1]);                                               // (the covered launder)
-    L.push([frames('launder_offtake', 4), 12, 1], [frames('launder_offtake', 4), 18, 1]);                                       // (its two offtakes)
-    L.push(['launder_straight_x', 11, 1], [frames('launder_drop_x', 4), 10, 1]);                                               // (its drop, down to the head trough)
-    for (x = 3; x <= 9; x++) L.push([frames('runnel_x', 4), x, 1, { floor: true }]);                                            // (the runnels: west along the apples, south between the pears and the cherries)
-    for (y = 2; y <= 12; y++) L.push([frames('runnel_y', 4), 18, y, { floor: true }]);
-    L.push(['lift_platform', 1, 6, { foot: [2, 2], d: 0.2 }]);                                                                   // (the orchard lift's head)
+    for (x = 9; x <= 16; x++) L.push([frames('intake_pool_v' + (1 + (x % 4)), 4), x, 23, { floor: true }]);                    // (the intake pool)
+    for (x = 9; x <= 16; x++) L.push([frames('pool_lip_x', 4), x, 24]);                                                         // (its lip, the show fall going over it toward you, down to the garrison's hall)
+    [22, 23].forEach(function (yy) { L.push([frames('race_y_v1', 4), 17, yy, { floor: true }]); });                             // (the stream in off the mountain's face)
+    L.push([frames('weir_y', 4), 8, 23]);                                                                                         // (the weir, its notches)
+    L.push(['covenant_notch_head', 8, 24]);                                                                                       // (the covenant's notch and its conduit down)
+    for (y = 1; y <= 22; y++) L.push(['launder_straight_x', 8, y, { flip: true }]);                                               // (the covered launder north up the gallery, the art's x-run laid along y)
+    [8, 9, 10].forEach(function (xx) { L.push(['launder_straight_x', xx, 0]); });                                                // (its turn east at the gallery's head)
+    L.push([frames('launder_drop_x', 4), 11, 0]);                                                                               // (its drop, down to the works' head trough)
+    L.push([frames('launder_offtake', 4), 6, 23], [frames('launder_offtake', 4), 18, 23]);                                     // (the two offtakes)
+    for (x = 1; x <= 5; x++) L.push([frames('runnel_x', 4), x, 23, { floor: true }]);                                           // (the runnels: west along the back row, south between the pears and the cherries)
+    for (y = 24; y <= 35; y++) L.push([frames('runnel_y', 4), 18, y, { floor: true }]);
+    L.push(['lift_platform', 5, 7, { foot: [2, 2], d: 0.2 }]);                                                                    // (the crop lift's head, behind the throne room)
     return L;
   };
   WA.ORCHARD = WA.floor(WA.ORCHARDLIST);
+  // THE CATWALK BEHIND THE FALLS (12-09): the show fall's curtain along the ledge's south side, as the garrison's hall has it below
+  WA.CATWALKLIST = function () { var L = [], k; for (k = 1; k <= 8; k++) [0, 0.5].forEach(function (h) { if (k + h <= 8) L.push([frames('show_fall_behind_x', 4), k, 2, { fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
+  WA.CATWALK = WA.floor(WA.CATWALKLIST);
   // THE CISTERN ROOM (SK.CIROWS): the header tank, the conduit's mouth in the west wall, the lead pipes down, the bricked cut in the north wall, the stair's head
   WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_x', 4), 0, 1], ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
     ['bricked_cut_x', 3, 0], ['cistern_stair_head_x', 8, 1, { floor: true }]];
@@ -332,6 +338,7 @@
   use('solskaft_garrison', (function () { var o = {}; WA.FALLSLIST().forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
   use('solskaft_orchard', (function () { var o = {}; WA.ORCHARDLIST().forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
   use('solskaft_cistern', (function () { var o = {}; WA.CISTERNLIST.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
+  use('solskaft_catwalk', (function () { var o = {}; WA.CATWALKLIST().forEach(function (p) { p[0].forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })()); // (12-09: the catwalk's curtain)
   use('solskaft', ['cistern_stair_wall_x']);
   A.WA = WA;
 
@@ -415,7 +422,7 @@
   };
   };
 
-  A.FLOOR = { solskaft: ST, solskaft_cart: CA, solskaft_below: BE, solskaft_asdis: LO, solskaft_garrison: WA.FALLS, solskaft_orchard: WA.ORCHARD, solskaft_cistern: WA.CISTERN };
+  A.FLOOR = { solskaft: ST, solskaft_cart: CA, solskaft_below: BE, solskaft_asdis: LO, solskaft_garrison: WA.FALLS, solskaft_orchard: WA.ORCHARD, solskaft_cistern: WA.CISTERN, solskaft_catwalk: WA.CATWALK };
 
   // ---------------------------------------------------------------- the code's pieces give way: SK.pic's makers return the cell when it has come (made again when it does)
   var cur = function () { return iso.map && iso.map.def && iso.map.def.key; };
