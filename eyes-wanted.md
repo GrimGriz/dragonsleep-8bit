@@ -45,6 +45,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-09 -- the cutter seat cut-spawn-1209 -- the vampire spawn (art-wanted 122): its sheet on the gallery and in a fight
+- built: `vampirespawn_p1` (tools/vampirespawn-sheet.py, the art desk's VAMPIRESPAWN-P1-122), worn by `deep16/data/foes.js` vampirespawn, the SRD 5.1 Vampire Spawn built as far as the engine plays today (the block, necrotic and nonmagical-blade resistance, Spider Climb, the Claws that grip, the Bite on the one it holds); a Pocket DM undead at CR 5 on the ABERRATIONS, OOZES, ETC. shelf, in no story fight. Rows idle, walk, attack (the Claws), grab, bite, burn, flinch, hurt (the Fall), prone and `cling` in one view. Grab and Burn are laid and not played: the Claws grip through the attack row, and nothing burns it in sunlight.
+- see it: its fight, `deep16/?show=vampirespawn&lvl=3`; the gallery, `deep16/?gallery&shelf=creatures&rows=vampirespawn_p1&lvl=3` (kind `moves`).
+- judge: does the figure read as one ordinary labourer turned thrall, hunched and hungry, on its square; do the Claws' raking swipe and the Bite on the held one read; does the Fall end collapsed and the Prone lie alive; is the cling the right way up?
+- commits: the branch `claude/cut-spawn-1209-82102d` -- built and NOT LANDED: the desk lands it
 ### 2026-12-09 -- the vampire cutter (cut-vampire-1209) -- the vampire's sheet, its blows, its bat and mist and wall cling (art-wanted 121)
 - built: `tools/vampire-sheet.py` -> `deep16/art/vampire_p1` (the art desk's own cells, five views of fourteen rows and the cling, one view); `data/foes.js` `vampire`, the SRD 5.1 block as far as the grid goes, in the Pocket DM's stores only (CR 13, the ABERRATIONS, OOZES, ETC. shelf)
 - see it: `deep16/?show=vampire&lvl=3` -- its Idle, Walk, Strike, Grab, Bite, Flinch and Fall played twice; the other rows (Charm, Call, To Bat, Bat, To Mist, Mist, Burn, cling) are no rule's yet and wait for the gallery: `deep16/?gallery&shelf=creatures&rows=vampire_p1&lvl=3` (every row, the five drawn views)
