@@ -38821,6 +38821,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       gn.x = 10; gn.y = 8; winC(gn, true); var hp0 = gn.hp, kind0 = gn.sheet; D.rules.startTurn(dr);
       runC(D.magic.cast(B1, dr, 'polymorph', 4, gn));
       okC('Polymorph a ' + gn.kind + ' (CR ' + gn.cr + '): now ' + (gn.beast && gn.beast.kind) + ' (' + (gn.beast && gn.beast.hp) + ' HP, AC ' + gn.baseAC + ', type ' + gn.type + ', known ' + (gn.known || []).length + '); its own ' + gn.hp + ' kept; his concentration ' + (dr.conc && dr.conc.id), !!gn.beast && gn.beast.morph && gn.type === 'beast' && gn.hp === hp0 && dr.conc && dr.conc.id === 'polymorph');
+      if (gn.beast.hp < 2) gn.beast.hp = 2; // (12-09, the lanes desk: the weakest beast is the SRD's Spider since art 119, 1 HP -- a blow of 1 would end the form, and this check wants one smaller than the beast)
       var bh = gn.beast.hp; B1.hurt(gn, 1, 'slashing');
       okC('a blow smaller than the beast: the beast ' + bh + ' -> ' + (gn.beast && gn.beast.hp) + ', its own ' + gn.hp, gn.beast && gn.beast.hp === bh - 1 && gn.hp === hp0);
       B1.hurt(gn, gn.beast.hp + 3, 'slashing');
