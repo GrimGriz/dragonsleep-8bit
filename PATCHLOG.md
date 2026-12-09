@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-08
 
+- 2026-12-08 · `30b7badb` · the story build · Art-wanted 117 cut: Sólskaft's waterworks in three sheets (`skwheels_p1`, `skweir_p1`, `skrace_p1`); by the cutter cut117-1208 · *"we got some in Fresh in the interim, if the solskaft needing the props isn't up yet we can put the props in"*
+- 2026-12-08 · `47e630b3` · the story build · Sólskaft's water floors dressed from art 117: the wheels, lifts, races, weir, launder and cistern in place of the stand-ins (`79e6eb85` the records) · *"go ahead and let the water rework get it's props"*
 - 2026-12-08 · `2c4e2fce` · the AI and the dark · The bulette fights like a shark, to the death: under, up 15-30 ft off and onto the tightest clump (the SRD's Deadly Leap), the bite on one flat, under again through the blows, never on the made road (bench bulette1208); by the seat bulette-1208 · *"have the bullette combat AI reworked as you describe"*, *"let's call it too stupid to run and make it fight to the death"*
 - 2026-12-08 · `9ae41ad3`, `6bd9dc29` · the maps · The Edifice's basin in three layers, the mountain fall landing in its water by the right ledge (bench mapart1208, `46bda0af`); stock; by the seat mapart-1208 · *"I shouldn't see that lip, makes it look like the fall lands behind it not into it"*, *"it seems 'left justified' instead of 'right justified' or right-ledge justified"*
 - 2026-12-08 · `8f199c31` · the maps · The worked-stone lamp bracket a prop on any wall, unlit or lit, its glow the map's lights; the bracket walls kept as stock, not laid · *"Those lantern on the walls of the other scene should be props where grid can put lighting attached or not? not drawn on wall"*
