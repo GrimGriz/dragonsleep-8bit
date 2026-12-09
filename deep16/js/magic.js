@@ -64,7 +64,9 @@
       // QUICKENED chosen on the ring (js/features.js T.meta): a leveled spell of an action is listed as the bonus action it is cast with, so the bonus action
       // alone casts it (SRD 5.1 Quickened Spell; 10-21, Griz: "MetaMagic on Sorc didn't allow spell cast when action was gone and bonus action remained").
       // The bonus-action spell's own law below still holds: none after a leveled spell this turn. (Not T.quicken: the AI's own plan, features.js TX.FIRST)
-      if (T && T.meta && T.meta.name === 'quickened' && sp.level && g.time === 'A' && !g.free && !g.again && ((u.feats && u.feats.sorcery) || 0) >= 2) e.g = g = Object.assign({}, g, { time: 'B', quick: true });
+      // A cantrip of an action too (12-08, Griz: "do the quickened per SRD" -- the SRD's "a spell that has a casting time of 1 action"); not when the bonus action
+      // can take no spell this turn (spent, or a bonus-action spell cast already): then the ring lists the spell as it is, with the action
+      if (T && T.meta && T.meta.name === 'quickened' && g.time === 'A' && !g.free && !g.again && T.bonus > 0 && !T.bonusSpell && ((u.feats && u.feats.sorcery) || 0) >= 2) e.g = g = Object.assign({}, g, { time: 'B', quick: true });
       var why = '';
       // under a roost (the rescue in the dens), its one law: no fire, no thunder (the 8-bit game greys them too, RULED 09-24)
       if (B.fight && B.fight.roost && /fire|thunder/.test(sp.el || '')) why = 'the roost overhead: no fire, no thunder';
@@ -461,7 +463,7 @@
     if (id === 'dancinglights' && u.conc && u.conc.id === 'dancinglights') g = Object.assign({}, g, { time: 'B', move: true }); // (the lights are up: this is the bonus action that moves them)
     var ex0 = M.EFFECT && M.EFFECT[id]; if (ex0 && ex0.geo) g = ex0.geo(B, u, g) || g; // (the floating weapon already up: its swing)
     var carry = M.touchRange(g) && D.familiar && D.familiar.carries(B, u, t); // (a touch spell the familiar carries: its turn's movement, RULED 09-30)
-    if (T.quicken && g.time === 'A' && sp.level) g = Object.assign({}, g, { time: 'B' }); // (Quickened Spell: js/features.js)
+    if (T.quicken && g.time === 'A') g = Object.assign({}, g, { time: 'B' }); // (Quickened Spell: js/features.js; a cantrip too since 12-08)
     if (g.time === 'B') { T.bonus = 0; if (!g.move && !g.again) T.bonusSpell = true; } else { T.action = 0; T.spellAction = g.free ? T.spellAction : sp.level ? 'leveled' : 'cantrip'; }
     // a spell cast FROM AN ITEM (11-15, the magic-items seat: the Wand of Web, SRD 5.1 "expend 1 of its charges to cast the web spell (save DC 15) from it"; js/magicitems.js
     // sets B.itemCast for the one cast): no slot spent, the item's own DC (no familiar's perk on it), its name on the card; the rest is the spell as any caster casts it

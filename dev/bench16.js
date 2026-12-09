@@ -4717,6 +4717,55 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     return;
   }
   function GN_setup(Bx) { if (window.DS.G && window.DS.G.setup && window.DS.G.map) window.DS.G.setup(window.DS.G.map, Bx.units); }
+  // QUICKENED PER THE SRD (mode=quicken1208; the quickened seat of 12-08, his "do the quickened per SRD", on the grid seat's answer to his card note "shouldn't that spell
+  // next round have only cost a bonus action (scorch ray) - if not should we gray out quickened when it becomes useless?"). SRD 5.1 Quickened Spell: "a spell that has a
+  // casting time of 1 action" -- a cantrip too; Casting Time, Bonus Action: "You can't cast another spell during the same turn, except for a cantrip with a casting time of 1 action"
+  if (get('mode', '') === 'quicken1208') {
+    var repQk = { checks: [], errors: [] };
+    function okQk(what, v) { repQk.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkQk() { var Bx = D.npcFight('?npc=goblin,goblin&vs=sorcerer:5&lvl=5', {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function runQk(Bx, u, cmd) { Bx.co = (function* () { yield* Bx.exec(u, cmd); })(); var k = 0, v; while (Bx.co && k++ < 4000) { var st = Bx.co.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function soQk(Bx) { var s = Bx.units.filter(function (u) { return u.side === 'party' && u.cls === 'sorcerer'; })[0]; s.known = ['firebolt', 'magicmissile', 'scorchingray', 'mistystep']; s.slots = [4, 3, 2]; s.slotsMax = [4, 3, 2]; s.feats.sorcery = 5; s.metamagic = ['quickened', 'twinned']; return s; }
+    function spQk(Bx, u, id) { return D.magic.list(Bx, u).filter(function (e) { return e.id === id; })[0] || null; }
+    function btnQk(Bx, u) { return D.features.commands(Bx, u).filter(function (c) { return c.id === 'meta-quickened'; })[0] || null; }
+    try {
+      var B1 = mkQk(), s1 = soQk(B1), gq = B1.units.filter(function (u) { return u.side === 'foe'; }); B1.active = s1;
+      gq.forEach(function (w, i) { w.x = s1.x + 1 + i; w.y = s1.y - 3; w.z = s1.z; });
+      // 1 a cantrip of an action, quickened: listed with the bonus action on the ring, and its why empty
+      D.rules.startTurn(s1); s1.turn.meta = { name: 'quickened' };
+      var fb1 = spQk(B1, s1, 'firebolt');
+      okQk('1 QUICKENED on, a fresh turn: Fire Bolt listed with the bonus action (' + (fb1 && fb1.g.time) + ', ok ' + (fb1 && fb1.ok) + '); its metamagic why "' + D.features.metaWhy(s1, 'quickened', 'firebolt', gq[0]) + '"',
+        !!fb1 && fb1.ok && fb1.g.time === 'B' && D.features.metaWhy(s1, 'quickened', 'firebolt', gq[0]) === '');
+      // 2 cast so: the bonus action and 2 points spent, the action kept -- then Fire Bolt again with the action (the SRD's own example), and no leveled spell
+      var p2 = s1.feats.sorcery; runQk(B1, s1, { do: 'cast', id: 'firebolt', target: gq[0] });
+      var log2 = (B1.log || []).join(' / ');
+      okQk('2 a quickened Fire Bolt: bonus ' + s1.turn.bonus + ', action ' + s1.turn.action + ', points ' + p2 + ' -> ' + s1.feats.sorcery + ', the card QUICKENED SPELL ' + /QUICKENED SPELL/.test(log2) + ', not "does nothing" ' + !/does nothing here/.test(log2),
+        s1.turn.bonus === 0 && s1.turn.action === 1 && s1.feats.sorcery === p2 - 2 && /QUICKENED SPELL/.test(log2) && !/does nothing here/.test(log2));
+      var fb2 = spQk(B1, s1, 'firebolt'), mm2 = spQk(B1, s1, 'magicmissile');
+      okQk('2b then with the action: Fire Bolt (' + (fb2 && fb2.g.time) + ', ok ' + (fb2 && fb2.ok) + '); Magic Missile barred (' + (mm2 && mm2.why) + ')', !!fb2 && fb2.ok && fb2.g.time === 'A' && !!mm2 && !mm2.ok && /only a cantrip/.test(mm2.why));
+      // 3 QUICKENED greyed when the turn leaves it nothing, its why on it: after a leveled spell on the action; after a bonus-action spell; the bonus action spent
+      D.rules.startTurn(s1); s1.feats.sorcery = 5; s1.turn.spellAction = 'leveled'; s1.turn.action = 0; var b3 = btnQk(B1, s1);
+      okQk('3 after a leveled spell with the action: QUICKENED ok ' + (b3 && b3.ok) + ', why "' + (b3 && b3.why) + '"', !!b3 && !b3.ok && /levelled spell/.test(b3.why));
+      D.rules.startTurn(s1); s1.turn.bonusSpell = true; s1.turn.bonus = 0; var b3b = btnQk(B1, s1);
+      okQk('3b after a bonus-action spell: QUICKENED ok ' + (b3b && b3b.ok) + ', why "' + (b3b && b3b.why) + '"', !!b3b && !b3b.ok && /one a turn/.test(b3b.why));
+      D.rules.startTurn(s1); s1.turn.bonus = 0; var b3c = btnQk(B1, s1);
+      okQk('3c the bonus action spent (an off-hand blow, say): QUICKENED ok ' + (b3c && b3c.ok) + ', why "' + (b3c && b3c.why) + '"', !!b3c && !b3c.ok && /bonus action is spent/.test(b3c.why));
+      // 4 open where the SRD leaves it room: a fresh turn; and after a cantrip on the action, a quickened Scorching Ray (his "next round")
+      D.rules.startTurn(s1); var b4 = btnQk(B1, s1);
+      okQk('4 a fresh turn: QUICKENED ok ' + (b4 && b4.ok), !!b4 && b4.ok);
+      s1.turn.spellAction = 'cantrip'; s1.turn.action = 0; s1.turn.meta = { name: 'quickened' }; var b4b = btnQk(B1, s1), sr4 = spQk(B1, s1, 'scorchingray');
+      okQk('4b after a cantrip with the action: QUICKENED ok ' + (b4b && b4b.ok) + '; Scorching Ray listed with the bonus action (' + (sr4 && sr4.g.time) + ', ok ' + (sr4 && sr4.ok) + ')', !!b4b && b4b.ok && !!sr4 && sr4.ok && sr4.g.time === 'B');
+      // 5 the toggle left on where the bonus action can take no spell: the cantrip listed as it is, with the action, not greyed by it; the wrapper pays nothing
+      D.rules.startTurn(s1); s1.feats.sorcery = 5; s1.turn.bonusSpell = true; s1.turn.bonus = 0; s1.turn.meta = { name: 'quickened' }; var fb5 = spQk(B1, s1, 'firebolt');
+      okQk('5 QUICKENED left on after a bonus-action spell: Fire Bolt with the action (' + (fb5 && fb5.g.time) + ', ok ' + (fb5 && fb5.ok) + ')', !!fb5 && fb5.ok && fb5.g.time === 'A');
+      runQk(B1, s1, { do: 'cast', id: 'firebolt', target: gq[1] });
+      okQk('5b cast: no points paid (' + s1.feats.sorcery + '), the action spent (' + s1.turn.action + ')', s1.feats.sorcery === 5 && s1.turn.action === 0);
+      // 6 what is not an action's spell: Misty Step (a bonus action already)
+      okQk('6 Misty Step: "' + D.features.metaWhy(s1, 'quickened', 'mistystep', null) + '"', /nothing to quicken/.test(D.features.metaWhy(s1, 'quickened', 'mistystep', null)));
+    } catch (eQk) { repQk.errors.push(String(eQk && eQk.stack || eQk).slice(0, 900)); }
+    var preQk = document.createElement('pre'); preQk.id = 'out'; preQk.textContent = 'BENCH16 ' + JSON.stringify(repQk); document.body.appendChild(preQk);
+    return;
+  }
   // HIS ANSWERS OF 12-08 TO THE GRID SEAT (mode=grid1208b): 9 "lean" (Haste's end keeps the bonus action), 11 the area by its heights and a point lifted on any floor,
   // 12 "lose the toying, they can reload"
   if (get('mode', '') === 'grid1208b') {
@@ -34305,7 +34354,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         !!mmQ && mmQ.ok && mmQ.g.time === 'B' && so.turn.bonus === 0 && so.feats.sorcery === 1 && so.slots[0] === 3 && /QUICKENED SPELL/.test(logQ));
       D.rules.startTurn(so); so.feats.sorcery = 3; so.turn.spellAction = 'leveled'; so.turn.action = 0; so.turn.meta = { name: 'quickened' };
       var mmQ2 = MQ.list(Bq, so).filter(function (e) { return e.id === 'magicmissile'; })[0], fbQ = MQ.list(Bq, so).filter(function (e) { return e.id === 'firebolt'; })[0];
-      okPq('...but not after a leveled spell with the action, the SRD\'s bonus-action law (' + (mmQ2 && mmQ2.why) + '); the cantrip is not quickened (' + (fbQ && fbQ.g.time) + ')', !!mmQ2 && !mmQ2.ok && /levelled spell/.test(mmQ2.why) && !!fbQ && fbQ.g.time === 'A');
+      // (re-read 12-08 to his "do the quickened per SRD": a cantrip of an action is quickened too, so after a leveled spell it is barred by the same law, not left as the action's)
+      okPq('...but not after a leveled spell with the action, the SRD\'s bonus-action law (' + (mmQ2 && mmQ2.why) + '); the quickened cantrip barred by it too (' + (fbQ && fbQ.g.time) + ', ' + (fbQ && fbQ.why) + ')', !!mmQ2 && !mmQ2.ok && /levelled spell/.test(mmQ2.why) && !!fbQ && !fbQ.ok && /levelled spell/.test(fbQ.why));
       // (3b) Moonbeam moved is an action, and no spell cast (SRD 5.1: "you can use an action to move the beam") -- a bonus-action Healing Word still goes after it
       var Bm2 = mkB(['druid:5', 'fighter:5'], ['goblin', 'goblin']), dr = Bm2.units.filter(function (w) { return w.side === 'party' && w.cls === 'druid'; })[0], fq = Bm2.units.filter(function (w) { return w.side === 'party' && w.cls === 'fighter'; })[0], gm = Bm2.units.filter(function (w) { return w.side === 'foe'; })[0];
       dr.known = ['moonbeam', 'healingword']; dr.slots = [4, 3, 2]; dr.slotsMax = [4, 3, 2]; fq.hp = 5;

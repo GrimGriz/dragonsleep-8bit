@@ -510,11 +510,23 @@
     if (!sp || !g || g.conc || g.free || g.shape === 'self' || id === 'chainlightning' || !/^(attack|single|touch)$/.test(g.shape)) return false;
     return !!(t && t.id && !t.units && t.x != null);
   };
+  // why QUICKENED has nothing to do this turn ('' when it has): a quickened spell is a bonus-action spell, and the SRD's Casting Time, Bonus Action:
+  // "You can't cast another spell during the same turn, except for a cantrip with a casting time of 1 action" -- none after a leveled spell on the
+  // action, one a turn, and the bonus action left to cast it with (12-08, Griz: "should we gray out quickened when it becomes useless?")
+  F.quickTurnWhy = function (u) {
+    var T = u.turn || {};
+    if (T.spellAction === 'leveled') return 'a levelled spell was cast this turn: no bonus-action spell may follow it, so nothing to quicken';
+    if (T.bonusSpell) return 'a bonus-action spell was cast this turn already: one a turn';
+    if (!(T.bonus > 0)) return 'the bonus action is spent';
+    return '';
+  };
   // why a metamagic does nothing for this spell ('' when it does)
   F.metaWhy = function (u, name, id, t) {
     var sp = M.data(id), g = M.geo(id), cost = F.metaCost(name, sp);
     if (!sp || !g) return 'no such spell';
-    if (name === 'quickened' && !(sp.level && g.time === 'A')) return 'nothing to quicken: a leveled spell that takes an action';
+    // Quickened Spell (SRD 5.1): "a spell that has a casting time of 1 action" -- a cantrip too (12-08, Griz: "do the quickened per SRD"; till then a leveled one only)
+    if (name === 'quickened' && !(g.time === 'A' && !g.free && !g.again)) return 'nothing to quicken: a spell that takes an action';
+    if (name === 'quickened' && F.quickTurnWhy(u)) return F.quickTurnWhy(u);
     if (name === 'twinned' && !F.twinnable(id, sp, g, t)) return g.conc ? 'a spell held in concentration is not twinned (one record of it)' : 'it reaches more than one creature, or only yourself';
     if ((name === 'careful' || name === 'heightened') && !sp.save) return 'no creature saves against it';
     if (name === 'empowered' && !sp.dmg) return 'it deals no damage'; // (Empowered Spell, 10-31)
@@ -3602,9 +3614,9 @@
     if (u.cls === 'bard' && u.lvl >= 6) out.push({ id: 'countercharm', label: 'COUNTERCHARM', cost: 'A', icon: 'sacred', skill: true, ok: act && !u.conds.countercharm && !u.conds.incapacitated,
       why: u.conds.countercharm ? 'the song is up already' : 'the action is spent', note: 'till the end of your next turn: you and friends within 30 ft, advantage on saves against being frightened or charmed' });
     if (u.cls === 'sorcerer' && u.lvl >= 3) (u.metamagic || []).forEach(function (mn) {
-      var on = !!(T.meta && T.meta.name === mn), cost = F.metaCost(mn, null), pt = points(u);
-      out.push({ id: 'meta-' + mn, label: mn.toUpperCase() + (on ? ' (ON)' : ''), cost: 'F', icon: 'skills', skill: true, ok: on || pt >= cost, why: 'only ' + pt + ' sorcery point' + (pt === 1 ? '' : 's') + ' of ' + cost,
-        note: ({ quickened: '2 points: the next action-spell (a leveled one) is cast as a bonus action', twinned: 'the next spell that reaches one creature also reaches a second: its level in points (1 a cantrip); not concentration',
+      var on = !!(T.meta && T.meta.name === mn), cost = F.metaCost(mn, null), pt = points(u), qw = mn === 'quickened' ? F.quickTurnWhy(u) : ''; // (QUICKENED greyed when the turn leaves it nothing: 12-08)
+      out.push({ id: 'meta-' + mn, label: mn.toUpperCase() + (on ? ' (ON)' : ''), cost: 'F', icon: 'skills', skill: true, ok: on || (pt >= cost && !qw), why: qw || 'only ' + pt + ' sorcery point' + (pt === 1 ? '' : 's') + ' of ' + cost,
+        note: ({ quickened: '2 points: the next spell of an action, a cantrip too, is cast as a bonus action (then only a cantrip with the action)', twinned: 'the next spell that reaches one creature also reaches a second: its level in points (1 a cantrip); not concentration',
           careful: '1 point: the next spell creatures save against: up to ' + Math.max(1, M.mod(u)) + ' of your friends caught in it succeed', heightened: '3 points: the next spell creatures save against: one has disadvantage on its first save',
           subtle: '1 point: the next spell is cast with no words or gestures -- no one can Counterspell it', empowered: '1 point: the next spell that deals damage: up to ' + Math.max(1, M.mod(u)) + ' of its damage dice under the middle rolled again' })[mn] + '; ' + pt + ' points left' });
     });
