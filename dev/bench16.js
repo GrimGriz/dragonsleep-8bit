@@ -7947,8 +7947,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var ms10 = B10.roam.members, ab10 = InZ4.abed(B10, [ms10[1], ms10[2]], [ms10[3]]), lay10 = ab10.map(function (u) { return u.name + '@' + u.x + ',' + u.y + (u.conds.prone ? ' prone' : ' up') + (u.liftZ ? ' z' + u.liftZ : ''); });
       // (heads NE by each one's own sheet since 12-08, his "barley and viv head is west, lymen is east - check sprites": the facing that puts THAT sheet's head NE -- Barley's
       // and Aurdin's prone frames facing SW, Lymen's NE, the nearest; a sheet with no prone frame turned onto its back, u.lieTurn -- js/inn.js In.headNE. It was facing NE for all)
-      var ne10 = function (u) { var n = (u.name || '').toLowerCase(); if (D.spr.proneFrame(u.sheet) < 0) return u.lieTurn != null && u.lieTurn > 0 && u.lieTurn < Math.PI / 2; return u.facing === (/^(barley|aurdin)/.test(n) ? 1 : D.spr.facingFor(0, -1)); };
-      lay10 = lay10.map(function (s, i) { return s + ' f' + ab10[i].facing + (ab10[i].lieTurn != null ? ' turn' : ''); });
+      // (HEADS TO THE HEADBOARDS since 12-08 -- art-wanted 116, his "1 - yes, we must need an art request for heads to headboards to not have been done yet - put in outbox":
+      // a sheet with a `sleep` row lies in it on a bed, u.bedSleep, NW (3) on a `z` -- the road-end room's two -- and no turn; the reading above stays for a sheet without)
+      var ne10 = function (u) { var n = (u.name || '').toLowerCase(); if (D.spr.anim(u.sheet, 'sleep')) return u.bedSleep === true && u.facing === 3 && u.lieTurn == null; if (D.spr.proneFrame(u.sheet) < 0) return u.lieTurn != null && u.lieTurn > 0 && u.lieTurn < Math.PI / 2; return u.facing === (/^(barley|aurdin)/.test(n) ? 1 : D.spr.facingFor(0, -1)); };
+      lay10 = lay10.map(function (s, i) { return s + ' f' + ab10[i].facing + (ab10[i].lieTurn != null ? ' turn' : '') + (ab10[i].bedSleep ? ' sleep' : ''); });
       okZ4('A10 the room behind the window: ' + lay10.join('; '), ab10.length === 3 && ab10[0].conds.prone && ab10[0].liftZ === InZ4.BEDLIFT && InZ4.UPROWS[ab10[0].y].charAt(ab10[0].x) === 'z' && ab10[1].conds.prone && InZ4.UPROWS[ab10[1].y].charAt(ab10[1].x) === 'z' && ne10(ab10[0]) && ne10(ab10[1]) && !ab10[2].conds.prone && !ab10[2].conds.asleep && ab10[2].awake);
       HZ4.playing = false; HZ4.cur = null;
       // A11. THE BAYS IN THE BARN: two in their stalls, one while Doran is away on the Pit road; the road's brought wagon puts the bay in its cut traces
@@ -8143,10 +8145,30 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // same carried to the guest floor drawn over the house
       var B6 = play8('bigroom'), hs6 = (B6.roam.members || []).filter(function (u) { return /^(barley|vivian|aurdin|lymen)/i.test(u.name || ''); }).map(function (u) { return { name: u.name, sheet: u.sheet }; });
       var sl6 = In8.abed(B6, hs6, []), rw6 = sl6.map(function (u) { return u.name + ' ' + u.sheet + ' f' + u.facing + (u.lieTurn != null ? ' turn ' + u.lieTurn.toFixed(2) : ''); });
-      var want6 = function (u) { var n = (u.name || '').toLowerCase(), pf = D.spr.proneFrame(u.sheet); if (pf < 0) return u.lieTurn != null && Math.abs(u.lieTurn - (Math.PI / 2 - Math.atan2(1, 2))) < 1e-6; return u.lieTurn == null && u.facing === (/^lymen/.test(n) ? 5 : /^(barley|aurdin)/.test(n) ? 1 : D.spr.facingFor(0, -1)); };
+      // (RE-READ 12-08, the sleep-1208 cutter -- art-wanted 116, HEADS TO THE HEADBOARDS: one on a bed whose sheet has a `sleep` row lies in it, u.bedSleep, NW (3) on a `z`
+      // and NE (5) on a `Z`, no turn; one on the floor, or a sheet with no `sleep` row, keeps the heads-NE reading above. `o`: the guest floor's 0,0 on this floor)
+      var want6 = function (u, o) { var n = (u.name || '').toLowerCase(), pf = D.spr.proneFrame(u.sheet), c = (In8.UPROWS[u.y - (o ? o[1] : 0)] || '').charAt(u.x - (o ? o[0] : 0));
+        if (u.liftZ && D.spr.anim(u.sheet, 'sleep')) return u.bedSleep === true && u.facing === In8.bedFace(c) && u.facing >= 0 && u.lieTurn == null;
+        if (u.bedSleep) return false;
+        if (pf < 0) return u.lieTurn != null && Math.abs(u.lieTurn - (Math.PI / 2 - Math.atan2(1, 2))) < 1e-6; return u.lieTurn == null && u.facing === (/^lymen/.test(n) ? 5 : /^(barley|aurdin)/.test(n) ? 1 : D.spr.facingFor(0, -1)); };
+      rw6 = sl6.map(function (u) { return u.name + ' ' + u.sheet + ' f' + u.facing + (u.lieTurn != null ? ' turn ' + u.lieTurn.toFixed(2) : '') + (u.bedSleep ? ' sleep' : '') + (u.liftZ ? ' bed' : ' floor'); });
       var up6 = In8.upView(B6, { at: In8.WATCH.window, face: [-1, 0], abed: sl6.map(function (u) { return { name: u.name, sheet: u.sheet, x: u.x, y: u.y, facing: 0, lift: u.liftZ || 0 }; }) }), su6 = B6.units.filter(function (u) { return /^abedUp/.test(u.id || ''); });
-      ok8('THE SLEEPERS\' HEADS NE BY THEIR OWN SHEETS, ON THE BEDS AND OVER THE HOUSE: ' + rw6.join('; ') + ' / up: ' + su6.map(function (u) { return u.name + ' f' + u.facing; }).join(', '), sl6.length >= 3 && sl6.every(want6) && su6.length === sl6.length && su6.every(want6));
-      In8.upViewOff(B6); reset8();
+      ok8('THE SLEEPERS IN BED HEADS TO THE HEADBOARDS IN THEIR SLEEP FRAMES, ON THE FLOOR HEADS NE BY THEIR OWN SHEETS; AND OVER THE HOUSE: ' + rw6.join('; ') + ' / up: ' + su6.map(function (u) { return u.name + ' f' + u.facing + (u.bedSleep ? ' sleep' : ''); }).join(', '),
+        sl6.length >= 3 && sl6.some(function (u) { return u.bedSleep; }) && sl6.every(function (u) { return want6(u); }) && su6.length === sl6.length && su6.every(function (u) { return want6(u, In8.UPAT); }));
+      In8.upViewOff(B6);
+      // 7. the bed's own side: a `Z` (the big room's three) NE, a `z` NW, the floor none; a sheet with no `sleep` row keeps the old reading on a bed; the row's two
+      // cells drawn; the longer beds (js/innprops.js IP.BED15, the lean, his word) laid two squares long and the sleeper on the middle -- then put back as laid
+      var mk7 = function (sheet, c, at) { var u = In8.unit(B6, { id: 'bedtest' + c, kind: 'commoner', at: at, name: 'Test', face: [0, 1] }); u.sheet = sheet; u.conds.asleep = { by: 'night' }; u.conds.prone = true; In8.headNE(u, c); In8.gone(B6, u); return u; };
+      var zN = mk7('lymen_p2', 'Z', [15, 1]), zW = mk7('vivian_p2', 'z', [1, 1]), zF = mk7('aurdin_p3', null, [2, 2]), zP = mk7('barley_p3', 'z', [4, 1]);
+      var cells7 = ['barley_p2', 'vivian_p2', 'aurdin_p3', 'lymen_p2'].map(function (s) { var a = D.spr.anim(s, 'sleep'); return s + (a ? ' ' + a.fw + 'x' + a.fh + ' drawn ' + JSON.stringify(a.drawn) : ' none'); });
+      ok8('A BED\'S SIDE: Z NE ' + zN.facing + ', z NW ' + zW.facing + ', the floor ' + (zF.bedSleep ? 'sleep' : 'none') + ', no sleep row (barley_p3) ' + (zP.bedSleep ? 'sleep' : 'f' + zP.facing) + '; the rows: ' + cells7.join(', '),
+        zN.bedSleep && zN.facing === 5 && zW.bedSleep && zW.facing === 3 && !zF.bedSleep && !zP.bedSleep && zP.facing === 1 && !zW.drawAt && cells7.every(function (s) { return / drawn \[3,5\]$/.test(s); }));
+      var bf0 = IP8.BED15; IP8.BED15 = true;
+      var pc7 = IP8.find(In8.UPROWS, true, {}), lp7 = (pc7.pieces || pc7).filter(function (p) { return /^inn_bed(15)?$/.test(p[0]); }), lz = mk7('aurdin_p3', 'z', [12, 1]), lZ = mk7('aurdin_p3', 'Z', [14, 1]);
+      IP8.BED15 = bf0;
+      ok8('THE LONGER BEDS (the lean, off till his word ' + bf0 + '): ' + lp7.map(function (p) { return p[0] + '@' + p[1] + ',' + p[2] + ' ' + p[3] + 'x' + p[4]; }).join('; ') + ' / on the middle ' + JSON.stringify(lz.drawAt) + ' ' + JSON.stringify(lZ.drawAt),
+        bf0 === false && lp7.length === 10 && lp7.every(function (p) { return p[0] === 'inn_bed15' && p[3] * p[4] === 2 && (p[5] ? p[4] === 2 : p[3] === 2); }) && lz.drawAt.x === 12.25 && lz.drawAt.y === 1 && lZ.drawAt.x === 14 && lZ.drawAt.y === 1.25);
+      reset8();
     } catch (e8) { rep8.errors.push(String(e8 && e8.stack || e8).slice(0, 900)); }
     reset8(); if (In8) { In8.stay = false; In8.bedHere = null; In8.duePlay = null; }
     D.store.get = st8g; D.store.set = st8s; D.music = mu8;

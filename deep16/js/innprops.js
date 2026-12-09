@@ -25,6 +25,10 @@
     var im = D.images && D.images[sh.image]; if (!im && D.spr && D.spr.load) D.spr.load(sh.image);
     return im && im.naturalWidth ? { sh: sh, im: im } : null;
   }
+  // THE BEDS HALF AGAIN AS LONG (12-08, the sleep-1208 cutter -- the LEAN, NOT LAID: his word to give): art-wanted 116's sleepers lie as long as they stand, and the
+  // stock bed is a one-square cot; set, every bed is `inn_bed15` (the same drawing at 1.5 x, its head where it was, its foot half way onto the next square: the square
+  // after a `z` along x, after a `Z` along y -- free floor in every room) and a sleeper lies on its middle (js/inn.js In.headNE u.drawAt). The floor's squares are as they were
+  IP.BED15 = false;
   var BOX = {}, CUT = {};
   function boxes(name) { var S = sheet(name); if (!S || !S.sh.tiles[name]) return null; return BOX[name] || (BOX[name] = S.sh.tiles[name].split(' ').map(function (b) { return b.split(',').map(Number); })); }
   // a square's column over the piece: from its two lower edges (and a few px under, for the feet) up off the top; the outer squares take what overhangs past the sides
@@ -69,8 +73,8 @@
       var c = at(x, y);
       if (!up && c === 'C' && at(x - 1, y) !== 'C' && at(x, y - 1) !== 'C') { var a = 0, b = 0; while (at(x + a, y) === 'C') a++; while (at(x, y + b) === 'C') b++; if (a === 2 && b === 4) { out.push(['inn_hearth', x, y, 2, 4]); flames.push(['inn_flameC', x, y]); } }
       if (c === 'T') out.push(['inn_tub', x, y, 1, 1]);                                          // (Elsbeth's tub)
-      if (c === 'z') out.push(['inn_bed', x, y, 1, 1]);
-      if (c === 'Z') out.push(['inn_bed', x, y, 1, 1, true]);                                     // (the bed mirrored: along y, its head to the north wall -- the big room's three, 11-05)
+      if (c === 'z') out.push(IP.BED15 ? ['inn_bed15', x, y, 2, 1] : ['inn_bed', x, y, 1, 1]);
+      if (c === 'Z') out.push(IP.BED15 ? ['inn_bed15', x, y, 1, 2, true] : ['inn_bed', x, y, 1, 1, true]); // (the bed mirrored: along y, its head to the north wall -- the big room's three, 11-05)
       if (c === 'c') out.push([cn++ % 2 ? 'inn_barrel' : 'inn_crate', x, y, 1, 1]);              // (the crates, every other one a barrel)
       if (c === 'H' && at(x - 1, y) !== 'H') { n = 0; while (at(x + n, y) === 'H') n++; for (var h = 0; h + 2 <= n; h += 2) out.push(['inn_rack', x + h, y, 2, 1]); } // (the fish drying along the wall, a rack each two squares)
       if (c === 'K' && at(x - 1, y) !== 'K' && at(x + 1, y) === 'K' && at(x + 2, y) !== 'K') out.push(['inn_worktable', x, y, 2, 1]); // (the kitchen's two)

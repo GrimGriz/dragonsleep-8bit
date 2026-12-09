@@ -456,7 +456,7 @@
   };
   S.regrow = function (u, from) { if (from !== S.scaleTarget(u)) u.scaleEase = { from: from, t: D.battle ? D.battle.t : 0 }; };
   // how tall a unit stands above its foot (HP bars, labels, picking): the figure as drawn, so a grown one's bar sits on its head
-  S.unitTop = function (u) { return (u.rider ? S.RIDE.lift - S.RIDE.cut + S.top(u.rider) : S.top(u.sheet)) * S.scaleOf(u) * (u.proneLook && u.hp > 0 && S.proneFrame(u.sheet) >= 0 ? 0.6 : 1); }; // (lying prone, on hands and knees: about 0.6 of its height -- its bar, its marks, where the mouse finds it)
+  S.unitTop = function (u) { var sl = u.bedSleep && S.anim(u.sheet, 'sleep'); if (sl) return (sl.ay + 2) * S.scaleOf(u); return(u.rider ? S.RIDE.lift - S.RIDE.cut + S.top(u.rider) : S.top(u.sheet)) * S.scaleOf(u) * (u.proneLook && u.hp > 0 && S.proneFrame(u.sheet) >= 0 ? 0.6 : 1); }; // (lying prone, on hands and knees: about 0.6 of its height -- its bar, its marks, where the mouse finds it)
 
   // until a sheet exists: a capsule in the unit's colour, so the grid can be built before the art lands
   // a cool capsule for the Keeper's figure and its water while a sheet of its is late (10-03: the lazy sheets; the scene's own gate holds the first frames, this is for a sheet that lands after)
