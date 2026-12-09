@@ -39,6 +39,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the quickened seat (quickened-1208) -- QUICKENED takes a cantrip; greyed when the turn leaves it nothing
+- built: QUICKENED takes any spell of an action, a cantrip too (SRD 5.1 Quickened Spell); the button greys with its why once a levelled spell has gone on the action, a bonus-action spell has been cast, or the bonus action is spent; left on where the bonus action can take no spell, the ring lists the spell with the action and nothing is paid (deep16/js/features.js F.quickTurnWhy, F.metaWhy; deep16/js/magic.js M.list, M.cast).
+- see it: his hands (kind `controls`), a sorcerer of 3 or more with Fire Bolt and Scorching Ray against goblins, e.g. `deep16/?npc=goblin,goblin&vs=sorcerer:3&lvl=3`: QUICKENED, Fire Bolt on the bonus action, then Fire Bolt again with the action; another turn, Scorching Ray with the action, then the QUICKENED button.
+- judge: his *"shouldn't that spell next round have only cost a bonus action (scorch ray) - if not should we gray out quickened when it becomes useless?"* -- a quickened cantrip goes on the bonus action and the action still casts a cantrip; QUICKENED is grey with its reason after a levelled spell on the action.
+- commits: the branch `claude/quickened-1208-07bcc2`, `d4b7a4be`, not landed
+
 ### 2026-12-08 -- the soldiering seat (soldiering-1208, its second turn) -- the corner is of its wall
 - built: a member who turns the CORNER (or sets AS CORNER) keeps its wall's colour and number, only its arrow pointing out the flank; it steps with the line's MARCH and DRESS (a DRESS toward it is open now), lends its reaction to THE PUSH (+1 on the DC), swings with a PIVOT, and may call any of them; the pike behind the one that turned stays set (deep16/js/features.js F.lineHead, F.cornersOf, F.wallMarks).
 - see it: his hands, `deep16/?npc=ogre,ogre&formation=4,4&lvl=3&fresh=1208cn` (kind `controls`): FORM UP, then the end shield's CORNER, then DRESS toward the corner and MARCH. Watched, the corners of his own fight: `deep16/?npc=@dwarfline&side=@dominionline&lvl=3&watch&seed=22` (round 2 the west end, round 3 the east; the push of round 2 reads "the wall of 3").
