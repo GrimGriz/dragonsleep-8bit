@@ -4768,6 +4768,36 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preHM);
     return;
   }
+  // THE ROAD RANDOMS LIKE THE GULCH AND THE WET (mode=hwrandom1209; js/highway.js THE ROAD'S RANDOM FIGHTS, his "2 the road is a roam and should random like gulch and the
+  // wet"): the floor a zone of hw1 but for the gate's apron, the count its rate, a count run out on the road an encounter from hw1's groups, met on the floor
+  if (get('mode', '') === 'hwrandom1209') {
+    var repHR = { checks: [], errors: [], notes: [] }, memHR = {}, stGHR = D.store.get, stSHR = D.store.set, muHR = D.music, apHR = window.DS.autoPicks, RHR = D.roam;
+    function okHR(what, v) { repHR.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHR[k] ? JSON.parse(memHR[k]) : null; }; D.store.set = function (k, v) { memHR[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHR(q) { var B = RHR.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    try {
+      var B1 = floorHR('?roam=hw_mouth&at=12,30&face=0,-1'), d1 = RHR.def, Z = window.DS.DATA.encounters.hw1;
+      okHR('the floor\'s zone: ' + d1.zone8 + '; at 12,30 ' + RHR.zoneAt(B1, 12, 30) + ', at 12,10 ' + RHR.zoneAt(B1, 12, 10) + ', on the gate\'s apron 12,56 ' + RHR.zoneAt(B1, 12, 56), d1.zone8 === 'hw1' && RHR.zoneAt(B1, 12, 30) === 'hw1' && RHR.zoneAt(B1, 12, 10) === 'hw1' && RHR.zoneAt(B1, 12, 56) === null);
+      var cs = []; for (var i = 0; i < 40; i++) cs.push(RHR.resetEnc(B1.roam)); var lo = Math.min.apply(null, cs), hi = Math.max.apply(null, cs);
+      okHR('the count by hw1\'s rate ' + Z.rate.join('-') + ' x R.RATE ' + RHR.RATE + ': 40 draws ' + lo + ' to ' + hi, lo >= Z.rate[0] * RHR.RATE && hi <= Z.rate[1] * RHR.RATE);
+      var kinds = {}; Z.groups.forEach(function (g) { g.e.forEach(function (e) { kinds[e[0]] = 1; }); });
+      var B2 = floorHR('?roam=hw_mouth&at=12,30&face=0,-1'); B2.roam.flags.hwSquad = 1; B2.roam.encIn = 1;
+      var g2 = RHR.arrive(B2), v2, st2, k2 = 0, ev2 = null; while (k2++ < 5000) { if (D.top() !== B2) break; st2 = g2.next(v2); v2 = undefined; if (st2.done) { ev2 = st2.value; break; } var y2 = st2.value; if (typeof y2 === 'number') { B2.t += y2; continue; } if (y2 && y2.prompt) { v2 = y2.prompt.opts[0].value; continue; } if (y2 && y2.turn) { B2.units.forEach(function (u) { if (u.side === 'foe') { u.hp = 0; u.dead = true; } }); v2 = { do: 'end' }; } }
+      // (fought as Web Gulch's table is: on a field cut from the floor round where they meet -- js/mines.js M.cut, M.fieldDef -- the floor's own squares there)
+      var L2 = B2.roam.last || {}, F2 = D.top(), md2 = F2 && F2 !== B2 && F2.map && F2.map.def, fs2 = F2 && F2 !== B2 ? F2.units.filter(function (u) { return u.side === 'foe'; }).map(function (u) { return u.kind; }).sort() : [];
+      okHR('a count run out on the road: ' + (L2.why || '-') + ', ' + (L2.kinds || []).join(',') + ' -- all from hw1 (' + (L2.kinds || []).every(function (k) { return kinds[k]; }) + '); fought on the field cut from the floor (' + (md2 && (md2.name || md2.key)) + ', its foes ' + fs2.join(',') + ')',
+        L2.why === 'steps' && (L2.kinds || []).length > 0 && L2.kinds.every(function (k) { return kinds[k]; }) && F2 !== B2 && fs2.join() === L2.kinds.slice().sort().join());
+      D.scenes.length = 0;
+      var B3 = floorHR('?roam=hw_mouth&at=12,57&face=0,-1'); B3.roam.encIn = 1; var g3 = RHR.arrive(B3), st3, k3 = 0, ev3; while (k3++ < 2000) { st3 = g3.next(); if (st3.done) { ev3 = st3.value; break; } }
+      okHR('on the gate\'s apron no count: ' + ev3 + ', the count still ' + B3.roam.encIn, ev3 == null && B3.roam.encIn === 1);
+    } catch (eHR) { repHR.errors.push(String(eHR && eHR.stack || eHR).slice(0, 900)); }
+    D.store.get = stGHR; D.store.set = stSHR; D.music = muHR; window.DS.autoPicks = apHR;
+    if (errs.length) repHR.errors = repHR.errors.concat(errs);
+    var preHR = document.createElement('pre'); preHR.id = 'out'; preHR.textContent = 'BENCH16 ' + JSON.stringify(repHR);
+    document.body.appendChild(preHR);
+    return;
+  }
   // THE LAD LIKE THE WET, AND THE FOG OF WAR (mode=gulchlad1120; the gulch seat's try, on Griz's 11-20 "try the encounters like the Wet with fog of war, including reworking
   // the gulch floor around the trapped lad, such that a wet-like encounter that matches the current grid fight is triggered"; js/gulch.js THE LAD LIKE THE WET, THE FOG OF
   // WAR): 1. the fog: the gully black past what the token has seen, the far end's figures not drawn, seen kept as the party walks, by night by the party's eyes; 2. the hollow

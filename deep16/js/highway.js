@@ -84,6 +84,13 @@
     if (R0.flags[HW.SQUAD.flag]) { B.card(D.roam.wrap([HW.LINES.squadWon]), 300); yield 30; }
   };
 
+  // THE ROAD'S RANDOM FIGHTS (12-09, his answer to the seat's question 2 -- one roll a march, fought where the party arrives -- relayed by the lanes desk: "2 the road is a
+  // roam and should random like gulch and the wet"): each floor's squares are a zone of the road's table, content/encounters.json `hw1` (leg one: hobgoblin squads with a
+  // sergeant, bugbears, an ogre with goblins, worgs, the bugbear chief), counted by the steps as Web Gulch's and the Wet's are (js/roam.js R.arrive, its rate [14, 26] x
+  // R.RATE) and fought where they meet. Not on the gate's apron (y 54 on, in sight of Sólskaft's gate and its watch). The marches spend hours, not steps: no roll there
+  HW.ZONE = { hw_mouth: 'hw1' };
+  HW.zones = function (key, w, h) { var z = HW.ZONE[key]; return z ? [{ zone: z, rect: key === HW.MOUTH ? [0, 0, w, 54] : [0, 0, w, h] }] : []; };
+
   // ---------------------------------------------------------------- the floor's own map (js/mines.js M.FLOORS `own`)
   HW.map = function (key) {
     return function (hour, flags) {
@@ -98,7 +105,7 @@
         trig.push({ id: 'hwSquad', rect: HW.SQUAD.rect.slice(), on: 'step', script: 'hw:squad', cond: '!flag:' + HW.SQUAD.flag });
         trig.push({ id: 'hwPullOff', rect: [8, 34, 11, 1], on: 'step', script: 'hw:sign', text: HW.LINES.pullOff, once: true, cond: 'flag:' + HW.SQUAD.flag });
       }
-      return { id: key, name: 'The Highway', rows: rows.slice(), legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: [], npcs: [], triggers: trig, chests: [] };
+      return { id: key, name: 'The Highway', rows: rows.slice(), legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: [], npcs: [], triggers: trig, chests: [], zones: HW.zones(key, w, h) };
     };
   };
   M.FLOORS[HW.MOUTH] = { src: HW.MOUTH, own: true, map: HW.map(HW.MOUTH), door: HW.MOUTH, place: 'The Highway', sub: 'the mouth and the sealed mile', save: false, clock: true, iso: true,
