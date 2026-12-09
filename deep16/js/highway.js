@@ -132,10 +132,16 @@
     ]
   };
   HW.DEAD = { hw_breach: { flag: 'lairBackFound', sq: (function () { var o = []; for (var y = 3; y <= 8; y++) for (var x = 1; x <= 6; x++) o.push([x, y]); return o.concat([[7, 6], [8, 6]]); })() } };
-  HW.rowsOf = function (key, flags) { // (a floor's rows by its flags: the breach's dead end laid open once the hole under the rug is found)
-    var rows = HW.ROWS[key].slice(), dd = HW.DEAD[key]; if (!dd || !(flags || {})[dd.flag]) return rows;
-    dd.sq.forEach(function (q) { var r = rows[q[1]]; rows[q[1]] = r.slice(0, q[0]) + '.' + r.slice(q[0] + 1); });
+  HW.rowsOf = function (key, flags) { // (a floor's rows by its flags: the breach's dead end laid open once the hole under the rug is found; the cut seal's neck shut once sealed)
+    var rows = HW.ROWS[key].slice(), dd = HW.DEAD[key], f = flags || {}, put = function (q, ch) { var r = rows[q[1]]; rows[q[1]] = r.slice(0, q[0]) + ch + r.slice(q[0] + 1); };
+    if (dd && f[dd.flag]) dd.sq.forEach(function (q) { put(q, '.'); });
+    if (key === 'hw_breach' && f.breachSealed) for (var y = 19; y <= 20; y++) for (var x = 21; x <= 24; x++) put([x, y], '#');
     return rows;
+  };
+  // the seals by the flags: the breach's cut halves until Ingrith seals it, then the one seal whole in the shut wall where the hole was
+  HW.sealsOf = function (key, flags) {
+    var s = (HW.SEALS[key] || []).slice(); if (key !== 'hw_breach' || !(flags || {}).breachSealed) return s;
+    return s.filter(function (q) { return q[2] !== 'cut'; }).concat([[25, 19, 'whole']]);
   };
   HW.LEGEND = { '#': 'caveWall', '.': 'caveFloor', '=': 'dwarfFloor', 'P': 'caveFloor', 'r': 'caveFloor', 'y': 'dwarfFloor', '~': 'pool', 'k': 'crate' }; // (the grid's own letters are laid back over them: HW.floor)
   // the seals: each on the open square at a notch's back, the wall on its upper-left edge (hwseal_p1's _y cells, the art desk's 108 paste 5: Rekknar's sign, pale whole)
@@ -215,6 +221,38 @@
     HW.cutLast = set;
     yield* M.inPlace(B, 'hwcutseal', set);
     if (R0.flags[HW.CUT.flag]) { B.card(R.wrap([R.say8('deep.cutSealDone')]), 300); yield 30; }
+  };
+  // THE RETURN WITH INGRITH: THE SCOUTS, THE SEALING (the story build lane's B and C: "The return (with Ingrith, C) or a first clear made with the dwarves
+  // (clearedWithDwarves) ...: the hobgoblin scouting party is in the camp ... on a SECOND clear ... MORE of them (+2 hobgoblins) and goblin-corpse tiles"; "the walk back up
+  // highway_1 to the cut seal -- the scouts (B) are there now; she seals and runes it (breachSealed; the seal tile at x28 reads whole again)"; his 10-14 "on return (or if
+  // first clear is with dwarves) a hobgoblin scouting party ... has checked in. They're there if first clear with dwarves, if second clear more hobgoblins as proof of breach
+  // is goblin corpses"). The party back at the cut seal with Ingrith walking: the scouts in the camp among the goblins' dead -- their sergeant and four, and the second
+  // clear's two more (the seat's count for "a hobgoblin scouting party": 1,300 XP x 2.5 = 3,250 adjusted, MEDIUM for four at 6 with Ingrith beside them -- bench
+  // hwbeats1209). Won, Ingrith seals and runes the cut: breachSealed, the neck shut in rock, the seal drawn whole. A first clear made with the dwarves waits on the tandem's
+  // muster (the escorts, solskaft-end-1209): not built here
+  HW.SCOUTS = {
+    flag: 'breachScouts',
+    foes: [['hobsergeant', 12, 22], ['hobgoblin', 15, 19], ['hobgoblin', 16, 25], ['hobgoblin', 10, 19], ['hobgoblin', 11, 27], ['hobgoblin', 18, 21], ['hobgoblin', 14, 29]],
+    corpses: [[13, 18], [17, 23], [9, 23], [15, 27], [12, 25]],
+    minGap: 3
+  };
+  HW.LINES.scouts = 'The camp is not empty. Hobgoblins stand among the goblins\' dead, turning them over with their boots -- a scouting party, come through to see why the camp went quiet. Their sergeant sees you first.';
+  HW.LINES.scoutsWon = 'The scouts are down among the goblins they came to count.';
+  HW.LINES.sealing = ['Ingrith kneels at the cut with her chalk and her chisels and does not hurry. The broken plug goes back in the hole in pieces, and the pieces take the runes she cuts across them.', '"Whole," she says, and writes it in the ledger. "White again. The slate at the lamp can be chalked tonight."'];
+  HW.scoutsDue = function (f) { return !!(f[HW.CUT.flag] && f.ingrithWalks && !f.breachSealed); };
+  HW.scouts = function* (B) {
+    var R0 = B.roam, R = D.roam, Gu = D.gulch, f = R0.flags; if (!HW.scoutsDue(f) || !M.hasGuest(B, 'ingrith')) return;
+    if (!f[HW.SCOUTS.flag]) {
+      var set = { list: HW.SCOUTS.foes.map(function (q) { return q[0]; }), at: [13, 22], how: 'among the goblins\' dead', flag: HW.SCOUTS.flag, trig: ['hwScouts'], music: 'boss', line: HW.LINES.scouts,
+        place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, HW.SCOUTS.foes, HW.SCOUTS.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
+        onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, HW.SCOUTS.foes, HW.SCOUTS.minGap); } };
+      HW.scoutsLast = set;
+      yield* M.inPlace(B, 'hwscouts', set);
+      if (!f[HW.SCOUTS.flag]) return;
+      B.card(R.wrap([HW.LINES.scoutsWon]), 260); yield 30;
+    }
+    f.breachSealed = 1; D.sfx('confirm'); B.card(R.wrap(HW.LINES.sealing), 420); yield 40;
+    yield* M.go(B, HW.BREACH, [26, 20], [1, 0], [], null, { quiet: true }); // (the floor laid again: the neck shut, the seal whole; the party on the road's shoulder outside it)
   };
   // the truesilver in the cut (the first game's S.vein: not with goblins at your back; once, a lump the size of a fist)
   HW.vein = function* (B) {
@@ -392,13 +430,14 @@
         if (rows[h - 1].charAt(x) !== '#') trig.push({ id: 'hwback' + x, rect: [x, h - 1, 1, 1], on: 'step', script: 'hw:back' });
         if (rows[0].charAt(x) !== '#') trig.push({ id: 'hwnorth' + x, rect: [x, 0, 1, 1], on: 'step', script: 'hw:north' });
       }
-      (HW.SEALS[key] || []).forEach(function (s, i) { if (s[2] === 'whole') trig.push(sign(s[0], s[1], HW.LINES.seal, 'hwseal' + i)); else if (s[2] === 'cut') trig.push(sign(s[0], s[1], HW.LINES.sealCut, 'hwseal' + i)); });
+      HW.sealsOf(key, flags).forEach(function (s, i) { if (s[2] === 'whole') trig.push(sign(s[0], s[1], HW.LINES.seal, 'hwseal' + i)); else if (s[2] === 'cut') trig.push(sign(s[0], s[1], HW.LINES.sealCut, 'hwseal' + i)); });
       if (key === HW.MOUTH) {
         trig.push({ id: 'hwSquad', rect: HW.SQUAD.rect.slice(), on: 'step', script: 'hw:squad', cond: '!flag:' + HW.SQUAD.flag });
         trig.push({ id: 'hwPullOff', rect: [8, 34, 11, 1], on: 'step', script: 'hw:sign', text: HW.LINES.pullOff, once: true, cond: 'flag:' + HW.SQUAD.flag });
       }
       if (key === HW.BREACH) {
         trig.push({ id: 'hwCutSeal', rect: HW.CUT.rect.slice(), on: 'step', script: 'hw:cut', cond: '!flag:' + HW.CUT.flag });
+        if (HW.scoutsDue(flags || {})) trig.push({ id: 'hwScouts', rect: HW.CUT.rect.slice(), on: 'step', script: 'hw:scouts' }); // (back with Ingrith: the scouts, then the sealing)
         HW.CUT.seam.forEach(function (q, i) { trig.push({ id: 'hwVein' + i, rect: [q[0], q[1], 1, 1], on: 'use', script: 'hw:vein' }); });
         trig.push({ id: 'hwRug', rect: HW.RUG.at.concat([1, 1]), on: 'use', script: 'hw:rug' });
         if (flags && flags[HW.DEAD.hw_breach.flag]) trig.push({ id: 'hwDeadEnd', rect: [1, 3, 6, 6], on: 'step', script: 'hw:sign', text: HW.LINES.deadEnd, once: true });
@@ -459,9 +498,9 @@
       def.hud = 'First Lamp';
       (def.people || []).forEach(function (p) { var f = HW.folkOf(p.id); if (f) p.kind = f.kind; });
     }
-    if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
+    if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }).concat(flags[HW.CUT.flag] ? HW.SCOUTS.corpses.map(function (b) { return b.slice(); }) : []); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
-    def.hwSeals = (HW.SEALS[key] || []).slice();
+    def.hwSeals = HW.sealsOf(key, flags);
     def.ft = 5; if (key !== HW.LAMP1) def.hud = 'The Highway';
     var first = !flags['seen:' + key]; flags['seen:' + key] = 1; def.firstVisit = first;
     def.hello = ['{y}' + M.FLOORS[key].place.toUpperCase() + '{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], key === HW.LAMP1 ? [] : [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn], [ '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
@@ -548,6 +587,7 @@
     if (s === 'hw:vein') { yield* HW.vein(B); return; }
     if (s === 'hw:rug') { yield* HW.rug(B); return; }
     if (s === 'hw:gricks') { yield* HW.gricks(B); return; }
+    if (s === 'hw:scouts') { yield* HW.scouts(B); return; }
     if (s === 'hw:hearth') { yield* HW.hearth(B); return; }
     if (s === 'hw:back') {
       var SK = D.solskaft, key = D.roam.def.key;
@@ -601,6 +641,10 @@
     intro: 'A warranted wall, breached from the far side. Beyond it, a camp: hide tents, bones, a fire, and the smell of goblins. The camp comes up off its blankets, blades first.',
     from: 'the story build lane\'s B: "6-8 goblins and a bugbear chief as their pecking-order top, the hobgoblins OUT of the first clear", sized for four at 6 (his 12-02) with two bugbears under the chief',
     won: 'THE CAMP IS BROKEN.', foes: HW.CUT.foes.map(function (f, i) { return { id: 'cs' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_breach] }; }), wave: null });
+  // the scouts at the cut seal, the return with Ingrith: the same squares as the camp's (the four alone on the bench: Ingrith would only make it easier)
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwscouts', story: true, level: 6, map: 'hw_breach_fight', name: 'The Scouts at the Cut Seal', sub: 'the highway, leg one: the breach, again', music: 'boss',
+    intro: HW.LINES.scouts, from: 'the story build lane\'s B: the hobgoblin scouting party on the return, "+2 hobgoblins" on a second clear; the seat\'s count, a sergeant and six', won: 'THE SCOUTS ARE DOWN.',
+    foes: HW.SCOUTS.foes.map(function (f, i) { return { id: 'sc' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_breach] }; }), wave: null });
   // the Grick Den, y 3-36: the cave whole, the party out of the cleft, the gricks hidden in the stone as the floor's are
   if (D.MAPS) D.MAPS.hw_grickden_fight = HW.fightMap(HW.DEN, HW.CROP.hw_grickden, 36, [[15, 20], [16, 20], [15, 21], [16, 21], [17, 20], [17, 21]]);
   if (D.FIGHTS) D.FIGHTS.push({ id: 'hwgricks', story: true, level: 6, map: 'hw_grickden_fight', name: 'The Grick Den', sub: 'the highway, leg one: off the road', music: 'boss',
