@@ -5704,6 +5704,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       if (UIw.aimFace) UIw.aimFace(Bw, drW, fp12); var cf12 = UIw.climbFace(Bw, drW, 18, 6);
       okWW('12 the mouse on the face 10 ft over 18,6: ' + JSON.stringify(fp12) + '; the foot\'s face ' + (cf12 ? (cf12.atFoot ? 'at the foot, ' + cf12.face : cf12.key) : 'none') + ', picked ' + (Bw.climbZ != null ? (Bw.climbZ - GW.map.gz(18, 6)) / stW * 2.5 : '-') + ' ft, the click ' + UIw.valid(Bw, drW, 18, 6) + ' (want foot 18,6, face 18,5, 10 ft; ok)',
         !!fp12 && String(fp12.foot) === '18,6' && String(fp12.face) === '18,5' && fp12.z === GW.map.gz(18, 6) + 2 * Lw && !!cf12 && cf12.atFoot && Bw.climbZ === fp12.z && UIw.valid(Bw, drW, 18, 6) === 'ok');
+      // 12b like fly (his relayed 12-09 "it should kind of work like fly (if you're next to a wall) - right now running up next to a wall and shift-wheel just beeps at you"): standing at
+      // the foot, the cursor off on the floor, Shift+wheel up picks 5 ft on the face beside it, the cursor brought to it, and the click on itself climbs
+      Bw.climbZ = null; Bw.faceAim = null; Bw.climbAt = null; drW.x = 18; drW.y = 6; delete drW.hang; D.rules.startTurn(drW); Bw.cache = null; Bw.cursor = { x: 10, y: 10 };
+      var w12 = UIw.stepClimb(Bw, 1), v12 = UIw.valid(Bw, drW, 18, 6);
+      okWW('12b next to the wall, the cursor at 10,10, Shift+wheel up: ' + w12 + ', the cursor at ' + Bw.cursor.x + ',' + Bw.cursor.y + ', picked ' + (Bw.climbZ != null ? (Bw.climbZ - GW.map.gz(18, 6)) / stW * 2.5 + ' ft' : 'nothing') + ', the click on itself ' + v12 + ' (want true, 18,6, 5 ft, ok)', w12 === true && Bw.cursor.x === 18 && Bw.cursor.y === 6 && Bw.climbZ === GW.map.gz(18, 6) + Lw && v12 === 'ok');
       // 13 clinging, a square along the face is a square the click takes (UI.valid ok), and the hand's own click there walks the face (exec); the AI's exec does not (its spiders as they were)
       drW.x = 18; drW.y = 6; drW.hang = { face: [18, 5], foot: [18, 6], z: GW.map.gz(18, 6) + 2 * Lw }; D.rules.startTurn(drW); Bw.cache = null; Bw.climbZ = null; Bw.faceAim = null;
       var v13 = UIw.valid(Bw, drW, 19, 6);

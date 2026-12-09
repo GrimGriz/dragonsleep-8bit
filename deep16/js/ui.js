@@ -231,6 +231,9 @@
   UI.stepClimb = function (B, d) {
     var u = UI.climber(B); if (!u || !B.cursor) return false;
     var f = UI.climbFace(B, u, B.cursor.x, B.cursor.y), L = G.LAYER();
+    // (like fly, 12-09 -- Griz: "it should kind of work like fly (if you're next to a wall) - right now running up next to a wall and shift-wheel just beeps at you": no face where the
+    // cursor is, the wheel takes the face beside the climber itself -- its own square, the cursor brought to it, a click or E there climbs)
+    if (!f && !(B.cursor.x === u.x && B.cursor.y === u.y)) { var fS = UI.climbFace(B, u, u.x, u.y); if (fS) { f = fS; B.cursor.x = u.x; B.cursor.y = u.y; } }
     if (!f) { D.sfx('error'); B.card(['{c}CLIMB{/}  {g}point at a square up or down a face, or at yourself on one, to pick the height (Shift+wheel){/}'], 160, 'climb-layer'); return false; }
     var z0 = UI.climbPick(B, u, B.cursor.x, B.cursor.y), cur = z0 != null ? z0 : f.cling ? u.hang.z : f.zT, z =f.zF + Math.round((cur - f.zF) / L) * L + d * L;
     // (the wheel's way is the climb's way, 12-08, his card eyes-climb-layer-1015: "downwheel seems to make it go up". Up a face, nothing picked is the whole face -- to the
