@@ -30170,7 +30170,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         SP.spiderClimb && SP.webSense && SP.webWalker && /SRD 5\.1 Spider/.test(SP.src));
       var wantS = { idle: 4, walk: 8, attack: 6, flinch: 4, hurt: 6, cling: 8 }, offS = Object.keys(wantS).filter(function (k) { return !aS || !aS[k] || aS[k].frames !== wantS[k]; });
       okK('S2 its sheet (' + (SP && SP.sheet) + '): ' + Object.keys(wantS).length + ' rows at their counts, the Bite on frame 4 (release ' + (aS && aS.attack.release) + '), the cling drawn in one view and its mirror (' + JSON.stringify(aS && aS.cling.drawn) + ')' + (offS.length ? ' -- off: ' + offS.join(', ') : ''),
-        !!SS && !offS.length && aS.attack.release === 3 && JSON.stringify(aS.cling.drawn) === '[1,7]' && !aS.idle.drawn);
+        !!SS && !offS.length && aS.attack.release === 3 && JSON.stringify(aS.cling.drawn) === '[3,5]' && !aS.idle.drawn);
       var BS = D.npcFight('?npc=spider&vs=fighter:1&lvl=1', {}); D.battle = BS; BS.enter(); var kS = 0; while (!BS.order.length && kS++ < 400) BS.co.next(); BS.dark = false;
       var SU = BS.units.filter(function (u) { return u.kind === 'spider'; })[0], FI = BS.units.filter(function (u) { return u.side === 'party' && !u.familiar; })[0];
       okK('S3 on the grid by ?npc=spider: Tiny (sizeCat ' + D.Battle.sizeCat(SU) + '), climb ' + SU.climbs + ', Spider Climb ' + !!SU.spiderClimb + ', Web Sense ' + !!SU.webSense + ', Web Walker ' + !!SU.webWalker + ', ' + SU.hp + ' HP',

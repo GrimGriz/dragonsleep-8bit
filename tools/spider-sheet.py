@@ -12,7 +12,7 @@ pixel, and a fresh Lanczos of the 198 px windows lost them) and only snaps each 
 "Final Deep16 palette mapping, runtime registration, mirrored wall placement and engine playback remain for the cutter".
 
 Rows: idle 4; walk 8; attack 6 (the Bite, `release` 3: printed frame 4 the contact, the art desk's); flinch 4; hurt 6 (Fall); cling 8, ONE VIEW -- the drawn lower-left
-wall face in the SW slot and its mirror, the lower-right face, in the SE slot (`drawn: [1, 7]`, the slots between left empty: js/sprites.js frameOf plays the nearest
+wall face in the NE slot and its mirror, the lower-right face, in the NW slot (`drawn: [3, 5]`, the cling seat cut118's layout: js/ui.js UI.clingAt turns a clinger to its face; js/sprites.js frameOf plays the nearest
 drawn one); frame 1 the still hold, the head uphill. SW W NW mirrored from SE E NE, about the anchor. The cell 32 x 32, the anchor 16,16 (the art desk's pivot).
 
 `from_cells` is shared with tools/spiderswarm-sheet.py (art-wanted 120).
@@ -36,8 +36,8 @@ def src_folder(name):
 
 FACE = {'S': 0, 'SE': 7, 'E': 6, 'NE': 5, 'N': 4}
 MIRROR = {1: 7, 2: 6, 3: 5}      # SW from SE, W from E, NW from NE
-ONE = {'lower-left': 1}           # the wall cling's drawn face: SW's slot; its mirror SE's
-ONE_MIRROR = {7: 1}
+ONE = {'lower-left': 5}           # the wall cling's drawn face, the cliff's lower-left: NE's slot; its mirror, the lower-right, NW's (the cling seat cut118's layout,
+ONE_MIRROR = {3: 5}               # tools/clingrow.py: js/ui.js UI.clingAt turns a clinger by D.spr.facingFor(face - foot) -- the lower-left face's top is foot+(0,-1), NE)
 
 
 def flip(o, ax):
@@ -77,13 +77,16 @@ def from_cells(name, label, cells, rows, fw, fh, ax, ay, release, one_rows, sour
     sheet = np.zeros((H, W, 4), np.uint8); anims, y, top = {}, 0, 0
     for (r, fps, n) in rows:
         drawn = sorted(set(f for (f, rr, i) in cells if rr == r))
+        ayr = ay
+        if r in one_rows:   # (the cling's base at the cling height, the body up the face: 1 + the lowest opaque row in any frame -- clingrow.py's)
+            ayr = 1 + max(int(np.where((cells[(f, r, i)][..., 3] > 0).any(1))[0].max()) for f in drawn for i in range(n))
         for f in drawn:
             for i in range(n):
                 c = cells[(f, r, i)]; sheet[y + f * fh:y + (f + 1) * fh, i * fw:(i + 1) * fw] = c
                 ys = np.where((c[..., 3] > 0).any(1))[0]
                 if len(ys) and r != 'cling':
                     top = max(top, ay - ys[0])
-        a = dict(y=y, fw=fw, fh=fh, ax=ax, ay=ay, frames=n, fps=fps)
+        a = dict(y=y, fw=fw, fh=fh, ax=ax, ay=ayr, frames=n, fps=fps)
         if r in release:
             a['release'] = release[r]
         if r in one_rows:
@@ -97,10 +100,10 @@ def from_cells(name, label, cells, rows, fw, fh, ax, ay, release, one_rows, sour
 
 
 NAME, FW = 'spider_p1', 32
-ROWS = [('idle', 6, 4), ('walk', 10, 8), ('attack', 10, 6), ('flinch', 12, 4), ('hurt', 8, 6), ('cling', 8, 8)]
+ROWS = [('idle', 6, 4), ('walk', 10, 8), ('attack', 10, 6), ('flinch', 12, 4), ('hurt', 8, 6), ('cling', 10, 8)]
 ROWOF = {'idle': 'idle', 'walk': 'walk', 'bite': 'attack', 'flinch': 'flinch', 'hurt': 'hurt', 'cling': 'cling'}
 SOURCE = ('drawn by the art desk (SPIDER-P1-119, 2026-12-08: the spider, five views and a wall cling), its native 1x cells snapped to the 64 by tools/spider-sheet.py; '
-          'SW W NW mirrored; the cling one view (SW, its mirror SE) -- the SRD 5.1 Spider: deep16/data/foes.js spider')
+          'SW W NW mirrored; the cling one view (NE, its mirror NW) -- the SRD 5.1 Spider: deep16/data/foes.js spider')
 
 
 def main():

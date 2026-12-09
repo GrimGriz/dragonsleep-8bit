@@ -54779,7 +54779,7 @@ true
 "source": "drawn by the art desk (SPELLWEAVER-P1, 11-28: the Drow Spell-Weaver, white hair, violet hood and cloak, empty hands -- idle, walk, Fire Bolt attack, cast), cut by tools/spellweaver-sheet.py over tools/vivian-sheet.py; SW W NW mirrored"
 },
 "spider_p1": {
-"image": "art/spider_p1.png?v=dd043ff1aa",
+"image": "art/spider_p1.png?v=e924454c7a",
 "fw": 32,
 "fh": 32,
 "ax": 16,
@@ -54837,17 +54837,17 @@ true
 "fw": 32,
 "fh": 32,
 "ax": 16,
-"ay": 16,
+"ay": 26,
 "frames": 8,
-"fps": 8,
+"fps": 10,
 "drawn": [
-1,
-7
+3,
+5
 ]
 }
 },
 "name": "Spider",
-"source": "drawn by the art desk (SPIDER-P1-119, 2026-12-08: the spider, five views and a wall cling), its native 1x cells snapped to the 64 by tools/spider-sheet.py; SW W NW mirrored; the cling one view (SW, its mirror SE) -- the SRD 5.1 Spider: deep16/data/foes.js spider"
+"source": "drawn by the art desk (SPIDER-P1-119, 2026-12-08: the spider, five views and a wall cling), its native 1x cells snapped to the 64 by tools/spider-sheet.py; SW W NW mirrored; the cling one view (NE, its mirror NW) -- the SRD 5.1 Spider: deep16/data/foes.js spider"
 },
 "stirge_p1": {
 "image": "art/stirge_p1.png?v=4ec27e83d0",

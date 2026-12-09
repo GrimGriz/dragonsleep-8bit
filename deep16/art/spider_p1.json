@@ -57,15 +57,15 @@
    "fw": 32,
    "fh": 32,
    "ax": 16,
-   "ay": 16,
+   "ay": 26,
    "frames": 8,
-   "fps": 8,
+   "fps": 10,
    "drawn": [
-    1,
-    7
+    3,
+    5
    ]
   }
  },
  "name": "Spider",
- "source": "drawn by the art desk (SPIDER-P1-119, 2026-12-08: the spider, five views and a wall cling), its native 1x cells snapped to the 64 by tools/spider-sheet.py; SW W NW mirrored; the cling one view (SW, its mirror SE) -- the SRD 5.1 Spider: deep16/data/foes.js spider"
+ "source": "drawn by the art desk (SPIDER-P1-119, 2026-12-08: the spider, five views and a wall cling), its native 1x cells snapped to the 64 by tools/spider-sheet.py; SW W NW mirrored; the cling one view (NE, its mirror NW) -- the SRD 5.1 Spider: deep16/data/foes.js spider"
 }
