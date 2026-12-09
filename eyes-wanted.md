@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-09 -- the tandem seat (solskaft-end-1209) -- the two hard gates that close Sólskaft
+- built: `deep16/js/solskaft.js` SK.shutBy, SK.takeAsmund: E on Asmund's niche in the funerary asks LEAVE IT / TAKE IT; taken, the hammer goes in the pack and the garrison (the drill-sergeant and his four) comes down Rekknar's stair -- a fight on the floor. From then Sólskaft is shut: the highway's bar stays down, the gate watch and Pyro say why, the vault doors stay shut from the plaza (Ketil's word behind them). The sack's gate reads `sackKept`, which nothing on the grid sets yet (the night crew is not built here). Bench `solskaftend1209` check 5.
+- see it: the take and the fight, the show `deep16/?solskaft&beat=asmund&lvl=3` -- E on the niche west of you (funerary 14,29), TAKE IT. The shut words, `deep16/scenes.html#r-shut-1209`.
+- judge: his *"fight with the dwarves, if they live solskaft closed"* -- does the garrison coming read as the dwarves answering a grave-robbing? Is it plain on the screen afterward that Sólskaft is shut to them, and why?
+- commits: the branch `claude/solskaft-end-1209-f7b28f` (the desk lands)
+
 ### 2026-12-09 -- the tandem seat (solskaft-end-1209) -- the muster at the gate
 - built: `deep16/js/solskaft.js` SK.muster: with the word from below come (`wordBelow`, which the road will set), up the cart level's lane the gate watch's screen plays the first game's muster as built, its words verbatim -- the season mustered, Ingrith's ask, Pyro sends Brann and Hedda; they walk in the party after (`mustered`, `escortsOut`), or the road alone on `noEscort`. Pyro on the street sends them to the gate. Bench `solskaftend1209` check 4.
 - see it: the words, `deep16/scenes.html#r-muster-1209`; in the game, the show `deep16/?solskaft&beat=muster&lvl=3` -- walk north up the lane from cart 32,12; at 32,8 the muster plays, then Brann and Hedda follow the four.

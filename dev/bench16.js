@@ -9920,6 +9920,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function driveE9(g, o) {
       o = o || {}; var said = [], v, k = 0, st, ans = (o.ans || []).slice();
       while (k++ < (o.cap || 8000)) {
+        if (o.until && o.until()) break;
         var top = D.top();
         if (top && CE9 && top instanceof CE9.Counter) {
           var w = top.wait || {}, bs = top.buttons();
@@ -9970,6 +9971,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         ['deep.musterCome', 'deep.ingrithAsk', 'deep.pyroSends', 'deep.heddaOrders', 'deep.brannGo', 'deep.guestsJoin'].every(function (k) { return m4.s.indexOf(tx(k).slice(0, 40)) >= 0; }) && /Ingrith Scalebeam:/.test(m4.s) && /Brann Silversands:/.test(m4.s)
           && m4.f.mustered === 1 && m4.f.escortsOut === 1 && m4.gs === 'brann,hedda' && m4b.f.mustered === 1 && !m4b.f.escortsOut && m4b.gs === '' && m4b.s.indexOf(tx('deep.musterAlone')) >= 0 && m4b.s.indexOf(tx('deep.brannGo').slice(0, 30)) < 0
           && m4c.lane === false && p4.indexOf(tx('deep.pyroToGate')) >= 0);
+      // 5. THE TWO HARD GATES (his "if we let them keep it, they can equip the weapons but Solskaft never opens to them"; "fight with the dwarves, if they live solskaft closed"):
+      // Asmund's niche -- LEAVE IT takes nothing; TAKE IT, the hammer in the pack and the garrison down the stair (the drill-sergeant and his four, a set fight); either flag --
+      // the highway's bar stays down with the king's word given, the watch's and the king's words say why, the lane is not laid; the vault doors from the plaza stay shut
+      // (sackKept, asmundTaken), and open with neither (RED: the niche a card, no gate)
+      var niche5 = function (ans) { var B = floorE9('?roam=solskaft_below&hour=10&lvl=3'), s = useE9(B, [15, Y(2)], [14, Y(2)], { ans: [ans], until: function () { return !!(B.roam.last && B.roam.last.kinds); } }), f = B.roam.flags;
+        return { s: s, f: f, ham: (B.inv || []).some(function (x) { return x.id === 'asmundhammer' && x.n > 0; }), kinds: ((B.roam.last || {}).kinds || []).slice().sort().join(',') }; };
+      var n5l = niche5('LEAVE'), n5t = niche5('TAKE');
+      var B5c = floorE9('?roam=solskaft_cart&hour=10&lvl=3&flags=pyroSends1,gateBarUp,asmundTaken'), g5 = gateSq(B5c), gw5 = SKe9.WORDS.gatewatch(B5c).join(' '), lane5 = (RE9.def.src8.triggers || []).some(function (t) { return t.id === 'skLane'; });
+      var B5p = floorE9('?roam=solskaft&hour=10&lvl=3&flags=pyroSends1,asmundTaken'), u5 = B5p.units.filter(function (x) { return x.npc === 'pyro'; })[0], p5 = u5 ? useE9(B5p, [u5.x, u5.y - 1], [u5.x, u5.y]) : '';
+      var vault5 = function (fl) { var B = floorE9('?roam=silverton&gate=south&hour=10&lvl=3' + (fl ? '&flags=' + fl : '')), vt = (RE9.def.src8.triggers || []).filter(function (t) { return t.id === 'vault:solskaft'; })[0]; if (!vt) return { key: 'no vault', s: '' };
+        var vx = vt.rect[0] + Math.floor(vt.rect[2] / 2), vy = vt.rect[1], s = useE9(B, [vx, vy + 1], [vx, vy], { until: function () { return RE9.def.key !== 'silverton' || (B.cards || []).some(function (c) { return /stay shut/.test(c.lines.join(' ')); }); } }); return { key: RE9.def.key, s: s }; };
+      var v5s = vault5('sackKept'), v5g = vault5('asmundTaken'), v5o = vault5('');
+      okE9('the two hard gates: Asmund\'s niche LEAVE IT -- taken ' + !!n5l.f.asmundTaken + ', the hammer ' + n5l.ham + '; TAKE IT -- "' + n5t.s.slice(0, 200) + '", asmundTaken ' + n5t.f.asmundTaken + ', the hammer ' + n5t.ham + ', the garrison ' + n5t.kinds
+        + '; taken, the cart level with the king\'s word: ' + g5 + ' of 4 open, the lane laid ' + lane5 + ', the watch "' + gw5 + '", the king "' + p5.slice(0, 80) + '"; the vault doors from the plaza -- the sack kept: ' + v5s.key + ' "' + v5s.s.slice(0, 120) + '"; the hammer taken: ' + v5g.key + '; neither: ' + v5o.key,
+        !n5l.f.asmundTaken && !n5l.ham && /PROMPT ASMUND, of the Silversands\. Season 3\. Fell at the Second Lamp\./.test(n5t.s) && n5t.s.indexOf(tx('deep.asmundGear').slice(0, 30)) >= 0 && /> TAKE IT/.test(n5t.s) && n5t.f.asmundTaken === 1 && n5t.ham && n5t.kinds === 'drillsergeant,trooper,trooper,trooper,trooper'
+          && g5 === 0 && !lane5 && gw5 === E.shutWatch && p5.indexOf(E.shutPyro) >= 0 && v5s.key === 'silverton' && /doesn't open to you/.test(v5s.s) && /Geirmund/.test(v5s.s) && v5g.key === 'silverton' && /Asmund/.test(v5g.s) && v5o.key === 'solskaft');
     } catch (eE9) { repE9.errors.push(String(eE9 && eE9.stack || eE9).slice(0, 900)); }
     D.store.get = stGE9; D.store.set = stSE9; D.music = muE9;
     var preE9 = document.createElement('pre'); preE9.id = 'out'; preE9.textContent = 'BENCH16 ' + JSON.stringify(repE9);
@@ -12640,6 +12657,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       Nk.forEach(function (k) {
         var q = k.split(',').map(Number), n = SKk.NICHE[k], x = q[0], y = Y(q[1]), side = x <= 18 ? [x + 1, y] : [x - 1, y]; if (!D.grid.canStand(Bt.roam.token, side[0], side[1])) { nBad.push(k + ' unreachable'); return; }
         var w = useSk(Bt, side, [x, y]);
+        if (!w && SKk.isAsmund && SKk.isAsmund(n)) w = window.DS.stripCodes(SKk.nicheSay(n).join(' ')); // (12-09: E on Asmund's niche asks LEAVE IT / TAKE IT on its stone line, a prompt and no card -- the prompt's own lines read in mode=solskaftend1209 check 5)
         if (n.kind === 'gear' && n.wi === 1) audun = w; if (n.kind === 'gear' && n.wi === 5) asmund = w; if (n.kind === 'patron' && n.wi === 0 && !patron) patron = w;
         if (!w) nBad.push(k + ' said nothing'); else nOk++;
       });

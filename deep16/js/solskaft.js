@@ -1363,13 +1363,29 @@
     up: 'Bar\'s up, on the king\'s word. First Lamp\'s a long day down. Ulf keeps it.'
   };
   SK.flagsOf = function (B) { var b = B && B.roam ? B : D.battle; return (b && b.roam && b.roam.flags) || {}; };
-  // the gate's state, by the flags: open once the watch has lifted the bar on the king's word
-  SK.gateOpen = function (f) { f = f || {}; return !!f.gateBarUp; };
-  SK.liftDue = function (f) { f = f || {}; return !!f.pyroSends1 && !f.gateBarUp; };
+  // THE TWO HARD GATES THAT CLOSE SÓLSKAFT (the story review lane §4, his notes of 10-14 on the plot explorer, laned as "4a" and built on his 12-03 "D - right, tuesday scripting"):
+  // the sack -- "if we let them keep it, they can equip the weapons but Solskaft never opens to them"; Asmund's gear -- "fight with the dwarves, if they live solskaft closed".
+  // Built the smaller reading (the Sólskaft seat's 12-03 reading of both: "a hard branch ... the front door never opens"; "taking the dead's gear is a fight with the dwarves, not a
+  // renown fine; survivors find Solskaft closed"): either flag shuts it -- the vault doors stay shut from the plaza, the highway's bar stays down, the king and the watch say why.
+  // Asmund's hammer is taken at his niche on the funerary (below, SK.takeAsmund); the sack's keeping (sackKept) is the night crew's scene's to set, and that scene is not on the
+  // grid yet (the crew, the pried niche's sack, the story's) -- so the sack's gate stands with nothing on the grid to open it. The seat's words: invented.json solskaft-end-gates-1209
+  SK.shutBy = function (f) { f = f || {}; return f.sackKept ? 'sack' : f.asmundTaken ? 'gear' : null; };
+  Object.assign(SK.END, {
+    shutWatch: 'Not for you. Not the road, and not the door. Out the way you came, while the king still lets you.',
+    shutPyro: 'You know what you did. The doors are behind you.',
+    shutDoor: { sack: ['The vault doors stay shut.', 'From behind them, Ketil: "You kept what the crew pried off the Geirmund bones. Sólskaft doesn\'t open to you."'],
+      gear: ['The vault doors stay shut.', 'From behind them, Ketil: "You took Asmund\'s hammer off his chest, and fought us for it. Sólskaft doesn\'t open to you."'] },
+    gearTake: 'You lift the hammer off his chest.',
+    gearComes: 'Boots on the stair behind you, a lot of them: the garrison comes down out of Rekknar\'s temple with its axes out.',
+    gearFight: 'THE GARRISON, down Rekknar\'s stair for Asmund\'s hammer: the drill-sergeant and his four.'
+  });
+  // the gate's state, by the flags: open once the watch has lifted the bar on the king's word, and never for a party Sólskaft is shut to
+  SK.gateOpen = function (f) { f = f || {}; return !!f.gateBarUp && !SK.shutBy(f); };
+  SK.liftDue = function (f) { f = f || {}; return !!f.pyroSends1 && !f.gateBarUp && !SK.shutBy(f); };
   // THE MUSTER AT THE GATE (the first game's S.muster AS BUILT, its words verbatim -- the story review lane §6.11 "THE MUSTER AS BUILT"; his 11-18 "hold for road build", held for
   // the road till this tandem): the word from below come (wordBelow, the road's to set), the party at the lane -- the season mustered, Ingrith's ask, Pyro sends Brann and Hedda
   // with them as far as Third Lamp (into the token as guests: js/mines.js M.guestIn), or the road alone when the ledger doubts them (noEscort); the bar up with it
-  SK.musterDue = function (f) { f = f || {}; return !!f.wordBelow && !f.mustered; };
+  SK.musterDue = function (f) { f = f || {}; return !!f.wordBelow && !f.mustered && !SK.shutBy(f); };
   SK.MUSTER = { ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' }, pyro: { name: 'Pyronimus', sheet: 'pt_pyro', side: 'left' },
     hedda: { name: 'Hedda Greyseam', sheet: 'pt_hedda', side: 'right' }, brann: { name: 'Brann Silversands', sheet: 'pt_brann', side: 'left' } };
   SK.escortsIn = function (B) { var f = B.roam.flags; if (!f.escortsOut || f.raidWon) return; ['brann', 'hedda'].forEach(function (id) { if (!M.hasGuest(B, id) && ((DS.DATA || {}).heroes || {})[id]) M.guestIn(B, id); }); };
@@ -1388,7 +1404,7 @@
     };
     SK.gateLay({});
   })();
-  SK.WORDS.gatewatch = function (B) { var f = SK.flagsOf(B); return [SK.gateOpen(f) ? SK.END.up : f.pyroSends1 ? SK.END.lift : SK.END.barred]; };
+  SK.WORDS.gatewatch = function (B) { var f = SK.flagsOf(B); return [SK.shutBy(f) ? SK.END.shutWatch : SK.gateOpen(f) ? SK.END.up : f.pyroSends1 ? SK.END.lift : SK.END.barred]; };
   // the floor laid again where the party stands, quietly (the bar up: the gate's squares open, its art raised) -- a scene's own cut, as the inn's wagon night's (M.go o.quiet)
   SK.relay = function* (B) { var t = B.roam.token; yield* M.go(B, D.roam.def.key, [t.x, t.y], B.roam.fw || [0, 1], null, null, { quiet: true }); };
   // Pyro's read of them: the lead's check, silent (the first game's EV.check, DC 10, flavour) -- a bench pins the die (SK.END_D20)
@@ -1404,6 +1420,7 @@
     // PYRO AT THE VAULT DOORS: the meeting, once; then his word that he will be at First Lamp
     C.SCRIPTS.pyro = function* (sc, B) {
       var st = sc.st, f = st.flags;
+      if (SK.shutBy(f)) { yield sc.say([SK.END.shutPyro], 'stern'); return; } // (the hard gates: Sólskaft shut to them)
       if (SK.musterDue(f)) { yield sc.say(Lx('deep.pyroToGate'), 'grave'); return; } // (the word from below come: to the gate, the first game's)
       if (f.pyroSends1) { yield sc.say([SK.END.after], 'attentive'); return; }
       yield sc.narr(Lx('deep.pyroSees'));
@@ -1445,11 +1462,36 @@
     var f = B.roam.flags, s = trig.script;
     if (s === 'sk:lane') { if (SK.laneDue(f)) yield* D.counter.talk(B, 'gatewatch'); return; }
     if (s === 'sk:door' && trig.door === 'cGate' && !SK.GATEOPEN && SK.laneDue(f)) { yield* D.counter.talk(B, 'gatewatch'); return; }
+    if (s === 'sk:niche' && SK.isAsmund(SK.NICHE[trig.niche])) { yield* SK.takeAsmund(B, trig); return; }
     yield* trigEnd0.apply(this, arguments);
+  };
+  // ASMUND'S HAMMER (the second hard gate): E on his niche, LEAVE IT or TAKE IT (the first game's S.niche asked the same); taken -- the dead's gear off a line not yet ended, no
+  // warrant -- the garrison comes down Rekknar's stair for it, a fight on the funerary's own squares, and Sólskaft is shut to the party from then (SK.shutBy). The garrison: the
+  // drill-sergeant and his four (data/foes.js drillsergeant, CR 3, and trooper, CR 1: 1500 XP, x2 for five, 3000 adjusted -- between medium 2400 and hard 3600 for four at 6,
+  // the level the party leaves Sólskaft at -- DMG, not feel)
+  SK.GARRISON_FIGHT = ['drillsergeant', 'trooper', 'trooper', 'trooper', 'trooper'];
+  SK.isAsmund = function (n) { var fam = n && SK.BURIAL.FAM[n.wi]; return !!n && n.kind === 'gear' && !!fam && fam.id === 'asmund'; };
+  SK.takeAsmund = function* (B, trig) {
+    var R = D.roam, R0 = B.roam, f = R0.flags, n = SK.NICHE[trig.niche], line = SK.stone8(n.key8, [n.wi, n.ti, n.kind]);
+    D.sfx('popup');
+    if (f.asmundTaken) { B.card(R.wrap([line, SK.L('deep.asmundBare')]), 360); yield 20; return; }
+    var a = yield { prompt: { who: R0.token, title: 'ASMUND\'S NICHE', lines: R.wrap([line, SK.L('deep.asmundGear')]), opts: [{ label: 'LEAVE IT', value: 0 }, { label: 'TAKE IT', value: 1 }] } };
+    if (a !== 1) return;
+    f.asmundTaken = 1; f.blasphemy = (f.blasphemy || 0) + 1; R.give(B, 'asmundhammer', 1, 'Asmund\'s niche'); D.sfx('chest');
+    B.card(R.wrap([SK.END.gearTake, SK.END.gearComes]), 300); yield 40;
+    yield* R.encounter(B, 'set', { list: SK.GARRISON_FIGHT.slice(), at: [SK.BLAND.w[0], SK.Y(SK.BLAND.w[1])], flag: 'asmundFought', line: SK.END.gearFight, how: 'down Rekknar\'s stair' });
+  };
+  // the vault doors from the plaza: shut to a party Sólskaft is shut to
+  var fireEnd0 = T.fire;
+  T.fire = function* (B, trig) {
+    var why = trig && trig.id === 'vault:solskaft' && SK.shutBy(SK.flagsOf(B));
+    if (why) { SK.lastSaid = 'shut'; D.sfx('error'); B.card(D.roam.wrap(SK.END.shutDoor[why]), 420); yield 20; return; }
+    yield* fireEnd0.apply(this, arguments);
   };
   SK.BEATS.push(
     { id: 'pyrosends', key: 'solskaft', label: 'PYRO AT THE VAULT DOORS: "meet me at the first lamp"', note: 'A step inside the vault doors at ten in the morning, Pyro on the left. E on him: he turns, reads you (LOOK HIM IN THE EYE or TAKE HIS HAND), and sends the four down the road alone -- "Meet me at the first lamp." Then the cart level: the highway gate is barred till the gate watch has his word.', at: [18, 1], hour: 10 },
     { id: 'gatebar', key: 'solskaft_cart', label: 'THE BAR LIFTED: the gate watch, on the king\'s word', note: 'On the cart level\'s lane to the highway, Pyro\'s word given. Walk north up the lane: three squares short of the gate the gate watch has the king\'s word, puts his shoulder under the bar, and the gate goes up into the rock. Walk on through it to the road\'s dark end.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } },
-    { id: 'muster', key: 'solskaft_cart', label: 'THE MUSTER AT THE GATE: Ingrith\'s ask, Pyro sends Brann and Hedda', note: 'The word from below come (Third Lamp gone dark). Walk north up the lane to the gate: the season mustered, Ingrith\'s ask, Pyro sends Brann and Hedda with you as far as Third Lamp -- they walk in the party after.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1, gateBarUp: 1, wordBelow: 1 } }
+    { id: 'muster', key: 'solskaft_cart', label: 'THE MUSTER AT THE GATE: Ingrith\'s ask, Pyro sends Brann and Hedda', note: 'The word from below come (Third Lamp gone dark). Walk north up the lane to the gate: the season mustered, Ingrith\'s ask, Pyro sends Brann and Hedda with you as far as Third Lamp -- they walk in the party after.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1, gateBarUp: 1, wordBelow: 1 } },
+    { id: 'asmund', key: 'solskaft_below', label: 'ASMUND\'S HAMMER: taken, and the garrison comes for it', note: 'On the funerary\'s west side by Asmund\'s wedge, at the base. E on the niche west of you: LEAVE IT or TAKE IT. Taken: the garrison comes down Rekknar\'s stair -- the drill-sergeant and his four -- and from then Sólskaft is shut to the party: the highway\'s bar stays down, and the vault doors stay shut from the plaza.', at: [15, 2], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } }
   );
 })();
