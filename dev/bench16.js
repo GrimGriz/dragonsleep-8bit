@@ -4744,8 +4744,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var top3 = D.top(), tok3 = top3 && top3.roam && top3.roam.token;
       okHM('the south edge: back into Sólskaft -- now ' + (RHM.def && RHM.def.key) + ' at ' + (tok3 && tok3.x + ',' + tok3.y) + ' (the cart level inside the gate: x 32, r 29 = y ' + SK3.Y(29) + ')',
         top3 !== B3 && RHM.def.key === 'solskaft_cart' && tok3 && tok3.x === 32 && tok3.y === SK3.Y(29));
-      var B3n = floorHM('?roam=hw_mouth&at=12,0&face=0,-1'), r3n = runHM(B3n, MHM.trigger(B3n, north3[1], [12, 0]));
-      okHM('the north edge with the breach\'s floor not built: no floor pushed (' + !r3n.pushed + '), the road\'s line said ("' + (r3n.cards[0] || '').slice(0, 60) + '...")', !r3n.pushed && /runs on north/.test(r3n.cards.join(' ')));
+      var B3n = floorHM('?roam=hw_mouth&at=12,0&face=0,-1&hour=7'), h3n = RHM.def.hour, r3n = runHM(B3n, MHM.trigger(B3n, north3[1], [12, 0])), top3n = D.top(), tk3n = top3n && top3n.roam && top3n.roam.token;
+      okHM('the north edge: the march to the breach (since 12-09 later, hw_breach built) -- now ' + RHM.def.key + ' at ' + (tk3n && tk3n.x + ',' + tk3n.y) + ', ' + h3n + ':00 to ' + RHM.def.hour + ':00',
+        top3n !== B3n && RHM.def.key === 'hw_breach' && tk3n && tk3n.x === 29 && tk3n.y === 42 && RHM.def.hour === (h3n + 2) % 24);
       // 4. THE SQUAD
       var B4 = floorHM('?roam=hw_mouth&at=12,38&face=0,-1'), tr4 = ((RHM.def.src8 && RHM.def.src8.triggers) || []).filter(function (t) { return t.id === 'hwSquad'; })[0];
       okHM('the squad\'s square: ' + (tr4 && tr4.on + ' ' + tr4.rect.join(',') + ' ' + tr4.cond), !!tr4 && tr4.on === 'step' && tr4.rect.join() === '8,36,11,1' && tr4.cond === '!flag:hwSquad');
@@ -4766,6 +4767,89 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     if (errs.length) repHM.errors = repHM.errors.concat(errs);
     var preHM = document.createElement('pre'); preHM.id = 'out'; preHM.textContent = 'BENCH16 ' + JSON.stringify(repHM);
     document.body.appendChild(preHM);
+    return;
+  }
+  // THE BREACH (mode=hwbreach1209; js/highway.js THE BREACH, the story build lane's B): 1. the floor from the march (two hours from the mouth's north end) and back;
+  // 2. the cut seal's halves, the seam and two whole seals; the camp's tents, fire and bones; 3. BACK AWAY; FIGHT on the floor's own squares, the cast seated, sealCleared
+  // and the first game's line; 4. the vein: busy with the camp up, a lump once after, then the gap; 5. the rug: a missed search finds nothing and is not tried again that
+  // visit, a made one opens the crawl and the dead end (the floor laid again), its sign B's words; 6. sized HARD for four at 6, the grid map the floor's own squares
+  if (get('mode', '') === 'hwbreach1209') {
+    var repHB = { checks: [], errors: [], notes: [] }, memHB = {}, stGHB = D.store.get, stSHB = D.store.set, muHB = D.music, apHB = window.DS.autoPicks, HWB = D.highway, RHB = D.roam, MHB = D.mines;
+    function okHB(what, v) { repHB.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHB[k] ? JSON.parse(memHB[k]) : null; }; D.store.set = function (k, v) { memHB[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHB(q) { var B = RHB.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    function runHB(B, g, ans) {
+      var q = (ans || []).slice(), v, out = { fight: null, cards: [], asked: [] }, k = 0, card0 = B.card; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return card0.apply(this, arguments); };
+      try {
+        while (k++ < 200000) {
+          if (D.top() !== B) break;
+          var st = g.next(v); v = undefined; if (st.done) break; var y = st.value;
+          if (typeof y === 'number') { B.t += Math.max(1, y); continue; }
+          if (!y) continue;
+          if (y.prompt) { var ls = y.prompt.opts.map(function (o) { return o.label; }), a = q.length ? q.shift() : ls[0], i = Math.max(0, ls.indexOf(a)); out.asked.push(y.prompt.title + ': ' + ls.join('|') + ' > ' + ls[i]); v = y.prompt.opts[i].value; continue; }
+          if (y.turn) {
+            if (!out.fight) { var fs = B.units.filter(function (u) { return u.side === 'foe' && !u.dead && u.hp > 0 && !u.roamAside; }); out.fight = { kinds: fs.map(function (u) { return u.kind; }).sort(), onFloor: D.battle === B && D.grid.map === B.map }; }
+            B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v = { do: 'end' }; continue;
+          }
+        }
+      } finally { B.card = card0; }
+      return out;
+    }
+    var trigOf = function (id) { return ((RHB.def.src8 && RHB.def.src8.triggers) || []).filter(function (t) { return t.id === id; })[0]; };
+    try {
+      // 1. THE MARCHES
+      var B0 = floorHB('?roam=hw_mouth&at=12,0&face=0,-1&hour=9'), n0 = trigOf('hwnorth12'); runHB(B0, MHB.trigger(B0, n0, [12, 0]));
+      var B1 = D.top(), d1 = RHB.def, t1 = B1.roam.token;
+      okHB('the march north from the mouth: ' + d1.key + ' ' + d1.w + ' x ' + d1.h + ' at ' + t1.x + ',' + t1.y + ' on "' + d1.rows[t1.y].charAt(t1.x) + '", 9:00 to ' + RHB.def.hour + ':00, the cave\'s art ' + d1.caveArt + ', its zone ' + d1.zone8,
+        d1.key === 'hw_breach' && d1.w === 40 && d1.h === 44 && t1.x === 29 && t1.y === 42 && d1.rows[42].charAt(29) === '=' && RHB.def.hour === 11 && d1.caveArt === true && d1.zone8 === 'hw1');
+      var s1 = trigOf('hwback29'); runHB(B1, MHB.trigger(B1, s1, [29, 43])); var B1b = D.top(), t1b = B1b.roam.token;
+      okHB('and back south: ' + RHB.def.key + ' at ' + t1b.x + ',' + t1b.y + ', ' + RHB.def.hour + ':00', RHB.def.key === 'hw_mouth' && t1b.x === 12 && t1b.y === 1 && RHB.def.hour === 13);
+      // 2. THE WALL AND THE CAMP
+      var B2 = floorHB('?roam=hw_breach&at=26,20&face=-1,0'), m2 = B2.map, d2 = RHB.def, pr2 = m2.props.filter(function (p) { return p.kind === 'seal'; }).map(function (p) { return p.caveName; });
+      var bad2 = (d2.hwSeals || []).filter(function (s) { var a = m2.at(s[0], s[1]), w = m2.at(s[0] - 1, s[1]); return !a || !a.open || (w && w.open); });
+      okHB('the wall: ' + pr2.join(',') + ' -- each open with the rock on its upper-left (' + !bad2.length + ')', pr2.length === 6 && !bad2.length && pr2.filter(function (n) { return /^seal_cut_y\d$/.test(n); }).length === 2 && pr2.filter(function (n) { return /^truesilver_\d_y$/.test(n); }).length === 2 && pr2.filter(function (n) { return n === 'seal_whole_y'; }).length === 2);
+      var cells2 = pr2.every(function (n) { return !!D.SHEETS.hwseal_p1.tiles[n]; }), camp2 = m2.props.filter(function (p) { return p.kind === 'roadprop'; }).map(function (p) { return p.row; }).filter(Boolean);
+      okHB('every cell on the sheet (' + cells2 + '); the camp: ' + m2.props.filter(function (p) { return p.kind === 'roadprop'; }).length + ' props, a fire ' + !!(m2.campfires && m2.campfires.length) + ', the fire\'s light ' + JSON.stringify((d2.ownLights || []).map(function (l) { return l.id; })) + ', the rug drawn ' + m2.props.some(function (p) { return p.kind === 'rug'; }),
+        cells2 && m2.props.filter(function (p) { return p.kind === 'roadprop'; }).length >= 7 && !!(m2.campfires && m2.campfires.length) && (d2.ownLights || []).some(function (l) { return l.id === 'goblinfire'; }) && m2.props.some(function (p) { return p.kind === 'rug'; }));
+      // 3. THE CUT SEAL
+      var tr3 = trigOf('hwCutSeal'); okHB('the cut seal\'s square: ' + (tr3 && tr3.on + ' ' + tr3.rect.join(',') + ' ' + tr3.cond), !!tr3 && tr3.on === 'step' && tr3.rect.join() === '23,19,2,2' && tr3.cond === '!flag:sealCleared');
+      var B3a = floorHB('?roam=hw_breach&at=24,19&face=-1,0'), r3a = runHB(B3a, HWB.cutSeal(B3a, true), ['BACK AWAY']);
+      okHB('BACK AWAY: ' + r3a.asked.join(' / ') + ' -- no fight (' + !r3a.fight + '), no flag (' + !B3a.roam.flags.sealCleared + ')', /^THE CUT SEAL: FIGHT\|BACK AWAY > BACK AWAY/.test(r3a.asked[0] || '') && !r3a.fight && !B3a.roam.flags.sealCleared);
+      var B3 = floorHB('?roam=hw_breach&at=24,19&face=-1,0'), r3 = runHB(B3, HWB.cutSeal(B3, true), ['FIGHT']), want3 = HWB.CUT.foes.map(function (f) { return f[0]; }).sort(), cl3 = HWB.cutLast || {};
+      okHB('FIGHT on the floor\'s squares (' + (r3.fight && r3.fight.onFloor) + '): ' + (r3.fight && r3.fight.kinds.join(',')), r3.fight && r3.fight.onFloor === true && r3.fight.kinds.join() === want3.join());
+      var pl3 = (cl3.placed || []).slice().sort().join(' '), set3 = HWB.CUT.foes.map(function (f) { return f[0] + '@' + f[1] + ',' + f[2]; }).sort().join(' ');
+      okHB('seated through the camp as set (' + (pl3 === set3) + ': ' + pl3 + ')', pl3 === set3);
+      okHB('won: sealCleared ' + !!B3.roam.flags.sealCleared + ', the square spent ' + !!(B3.roam.spent && B3.roam.spent.hwCutSeal) + ', the first game\'s line ("' + (r3.cards.filter(function (c) { return /camp is broken/.test(c); })[0] || '').slice(0, 50) + '...")',
+        !!B3.roam.flags.sealCleared && !!(B3.roam.spent && B3.roam.spent.hwCutSeal) && r3.cards.some(function (c) { return /camp is broken/.test(c); }));
+      // 4. THE VEIN
+      var B4 = floorHB('?roam=hw_breach&at=26,22&face=-1,0'), r4a = runHB(B4, HWB.vein(B4)); B4.roam.flags.sealCleared = 1;
+      var tsN = function (B) { var s = (B.inv || []).filter(function (x) { return x.id === 'truesilver'; })[0]; return s ? s.n : 0; }, ts0 = tsN(B4), r4b = runHB(B4, HWB.vein(B4)), ts1 = tsN(B4), r4c = runHB(B4, HWB.vein(B4)), ts2 = tsN(B4);
+      okHB('the vein: with the camp up "' + (r4a.cards[0] || '').slice(0, 30) + '..."; cleared, truesilver ' + ts0 + ' -> ' + ts1 + ' (lumpTaken ' + !!B4.roam.flags.lumpTaken + '); again ' + ts2 + ', "' + (r4c.cards[0] || '').slice(0, 30) + '..."',
+        /Not with goblins/.test(r4a.cards[0] || '') && ts1 === ts0 + 1 && ts2 === ts1 && !!B4.roam.flags.lumpTaken && /gap where the lump/.test(r4c.cards[0] || ''));
+      // 5. THE RUG
+      var roll0 = HWB.rugRoll, B5 = floorHB('?roam=hw_breach&at=10,6&face=-1,0');
+      try {
+        HWB.rugRoll = function () { return { who: 'test', r: 1, v: 0, t: 1 }; };
+        var r5a = runHB(B5, HWB.rug(B5)); HWB.rugRoll = function () { return { who: 'test', r: 20, v: 5, t: 25 }; }; var r5b = runHB(B5, HWB.rug(B5));
+        okHB('a missed search: "' + (r5a.cards[0] || '').slice(0, 40) + '..."; tried again the same visit, nothing more though the roll would make it (' + !B5.roam.flags.lairBackFound + ')', /Cold stone/.test(r5a.cards[0] || '') && /Cold stone/.test(r5b.cards[0] || '') && !B5.roam.flags.lairBackFound);
+        var B5b = floorHB('?roam=hw_breach&at=10,6&face=-1,0'), dead0 = RHB.def.rows[6].charAt(8), r5c = runHB(B5b, HWB.rug(B5b)), B5c = D.top(), d5 = RHB.def;
+        okHB('a made search: lairBackFound ' + !!B5c.roam.flags.lairBackFound + ', the floor laid again (' + (B5c !== B5b) + '), the crawl at 8,6 "' + dead0 + '" -> "' + d5.rows[6].charAt(8) + '", the dead end 3,5 "' + d5.rows[5].charAt(3) + '", its sign ' + !!trigOf('hwDeadEnd') + ', the hole drawn ' + !!(d5.hwRug && d5.hwRug.found),
+          !!B5c.roam.flags.lairBackFound && B5c !== B5b && dead0 === '#' && d5.rows[6].charAt(8) === '.' && d5.rows[5].charAt(3) === '.' && !!trigOf('hwDeadEnd') && trigOf('hwDeadEnd').text === HWB.LINES.deadEnd && d5.hwRug.found === true);
+      } finally { HWB.rugRoll = roll0; }
+      var B5d = floorHB('?roam=hw_breach&at=10,6&face=-1,0'), rl5 = HWB.rugRoll(B5d);
+      okHB('the roll is the party\'s own best Investigation: ' + (rl5 && rl5.who + ' ' + rl5.r + ' + ' + rl5.v + ' = ' + rl5.t) + ' against DC ' + HWB.RUG.dc, !!rl5 && rl5.t === rl5.r + rl5.v && rl5.r >= 1 && rl5.r <= 20);
+      // 6. THE SIZE AND THE MAP
+      var F6 = D.fight('hwcutseal'), df6 = D.pocket.diff([6, 6, 6, 6], F6.foes.map(function (f) { return f.kind; }));
+      okHB('sized for four at 6: ' + df6.xp + ' XP x ' + df6.mult + ' = ' + df6.adj + ', ' + df6.label + '; the fight\'s level ' + F6.level + '; no hobgoblin in the first clear (' + !F6.foes.some(function (f) { return /^hob/.test(f.kind); }) + ')',
+        F6.level === 6 && df6.label === 'HARD' && !F6.foes.some(function (f) { return /^hob/.test(f.kind); }) && F6.foes.filter(function (f) { return f.kind === 'goblin'; }).length >= 6 && F6.foes.filter(function (f) { return f.kind === 'goblin'; }).length <= 8 && F6.foes.some(function (f) { return f.kind === 'bugbearchief'; }));
+      var M6 = D.MAPS[F6.map], c6 = HWB.CROP.hw_breach, same6 = M6.rows.every(function (r, i) { return r === HWB.ROWS.hw_breach[i + c6]; });
+      okHB('the grid map ' + F6.map + ' is the floor\'s own squares (' + same6 + '), its foes and entry on open squares, its tents ' + (M6.tents || []).length, same6 && F6.foes.every(function (f) { return M6.rows[f.at[1]].charAt(f.at[0]) === '.'; }) && M6.entry.every(function (e) { return M6.rows[e[1]].charAt(e[0]) !== '#'; }) && (M6.tents || []).length === 4);
+    } catch (eHB) { repHB.errors.push(String(eHB && eHB.stack || eHB).slice(0, 900)); }
+    D.store.get = stGHB; D.store.set = stSHB; D.music = muHB; window.DS.autoPicks = apHB;
+    if (errs.length) repHB.errors = repHB.errors.concat(errs);
+    var preHB = document.createElement('pre'); preHB.id = 'out'; preHB.textContent = 'BENCH16 ' + JSON.stringify(repHB);
+    document.body.appendChild(preHB);
     return;
   }
   // THE ROAD RANDOMS LIKE THE GULCH AND THE WET (mode=hwrandom1209; js/highway.js THE ROAD'S RANDOM FIGHTS, his "2 the road is a roam and should random like gulch and the

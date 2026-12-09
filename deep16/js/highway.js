@@ -24,6 +24,7 @@
   HW.MARCH = 2;                      // (each march between two places: about two hours on the made road)
   HW.LINES = {
     hello: 'The made road runs north from the gate: dressed stone down the middle, raw cavern either side, and the dark all the way down.',
+    helloOn: 'The made road runs on north and back south: dressed stone down the middle, raw cavern either side, dark both ways.',
     arrive: 'Behind you the gate stands open on Sólskaft\'s lamps. Ahead, nothing is lit. The seals in the west wall catch your light and give it back, pale.',
     seal: 'A seal of Rekknar\'s, a round plug of dressed stone set in the wall where a side-cave met the road. The balance beam on it is whole, and pale.',
     pullOff: 'Here the cavern opens either side of the made road -- a pull-off, where two carts could pass and one could turn. The stone rises out of the floor in teeth.',
@@ -49,11 +50,36 @@
     '#########..====...########', '#######....====..#########', '#######....====...########', '#######....====....#######',
     '########...====...########', '########...====...########', '#########..====..#########', '#########..====..#########',
     '#########..====..#########', '#########..====..#########', '#########..====..#########', '#########..====..#########'
+    ],
+    // THE BREACH (40 x 44): the made road x 28-31 north; the cut seal a neck in its west wall (x 21-24, y 19-20) into the goblins' cavern (x 8-21, y 14-31); a passage
+    // north out of the camp (x 13-14, y 11-15) to the back cave (x 9-20, y 2-11, B's "12x10"), its rug at (9, 6) against the west wall; behind it, rock till the hole is
+    // found, the crawl (x 7-8, y 6) and B's "6x6 dead end" (x 1-6, y 3-8) -- HW.DEAD, laid open by the flag lairBackFound (HW.rowsOf)
+    hw_breach: [
+    '##########################..====..######', '##########################..====..######', '##########..........####....====...#####', '#########.........r..####...====...#####',
+    '#########..........r.#####..====..######', '#########.......P....####...====.r.#####', '#########............####...====....####', '#########............###....====...#####',
+    '#########............####...====...#####', '#########..P.........####.P.====..######', '#########............#####..====...#####', '##########..........#####...====....####',
+    '#############..##########...====...#####', '#############..#########....====.P.#####', '#############..##########...====..######', '############......########..====...#####',
+    '###########........######...====....####', '##########..........#####...====...#####', '#########............####...====...#####', '#########.............r.....====..######',
+    '#########............r.r....====...#####', '#########.P..........####...====....####', '########..............###...====...#####', '########..............###...====...#####',
+    '#########..........P.###....====..######', '#########............####...====...#####', '#########............#####..====....####', '#########............####...====...#####',
+    '##########..........#####...====..P#####', '###########........#####....====..######', '############......#######...====...#####', '#########################...====....####',
+    '##########################..====...#####', '#########################.P.====...#####', '#########################...====..######', '########################....====...#####',
+    '#########################...====....####', '##########################r.====...#####', '#########################...====...#####', '#########################...====..######',
+    '########################....====...#####', '##########################..====..######', '##########################..====..######', '##########################..====..######'
     ]
+  };
+  HW.DEAD = { hw_breach: { flag: 'lairBackFound', sq: (function () { var o = []; for (var y = 3; y <= 8; y++) for (var x = 1; x <= 6; x++) o.push([x, y]); return o.concat([[7, 6], [8, 6]]); })() } };
+  HW.rowsOf = function (key, flags) { // (a floor's rows by its flags: the breach's dead end laid open once the hole under the rug is found)
+    var rows = HW.ROWS[key].slice(), dd = HW.DEAD[key]; if (!dd || !(flags || {})[dd.flag]) return rows;
+    dd.sq.forEach(function (q) { var r = rows[q[1]]; rows[q[1]] = r.slice(0, q[0]) + '.' + r.slice(q[0] + 1); });
+    return rows;
   };
   HW.LEGEND = { '#': 'caveWall', '.': 'caveFloor', '=': 'dwarfFloor', 'P': 'caveFloor', 'r': 'caveFloor' }; // (the grid's own letters are laid back over them: HW.floor)
   // the seals: each on the open square at a notch's back, the wall on its upper-left edge (hwseal_p1's _y cells, the art desk's 108 paste 5: Rekknar's sign, pale whole)
-  HW.SEALS = { hw_mouth: [[7, 49, 'whole'], [7, 41, 'whole'], [2, 24, 'whole'], [7, 8, 'whole']] };
+  // (the breach's: the cut seal's two halves stained red either side of the neck its cutters made, the truesilver seam they drove it through beside them -- the first
+  // game's "they drove the seal right through the seam" -- and two whole down the road. Leg one's ten: four at the mouth, three here, three past)
+  HW.SEALS = { hw_mouth: [[7, 49, 'whole'], [7, 41, 'whole'], [2, 24, 'whole'], [7, 8, 'whole']],
+    hw_breach: [[25, 18, 'cut'], [25, 21, 'cut'], [25, 17, 'seam'], [25, 22, 'seam'], [25, 33, 'whole'], [25, 38, 'whole']] };
   HW.isFloor = function (key) { return !!HW.ROWS[key]; };
 
   // ---------------------------------------------------------------- THE SQUAD ON THE ROAD: the mouth's set fight
@@ -88,61 +114,146 @@
   // roam and should random like gulch and the wet"): each floor's squares are a zone of the road's table, content/encounters.json `hw1` (leg one: hobgoblin squads with a
   // sergeant, bugbears, an ogre with goblins, worgs, the bugbear chief), counted by the steps as Web Gulch's and the Wet's are (js/roam.js R.arrive, its rate [14, 26] x
   // R.RATE) and fought where they meet. Not on the gate's apron (y 54 on, in sight of Sólskaft's gate and its watch). The marches spend hours, not steps: no roll there
-  HW.ZONE = { hw_mouth: 'hw1' };
+  HW.ZONE = { hw_mouth: 'hw1', hw_breach: 'hw1' };
   HW.zones = function (key, w, h) { var z = HW.ZONE[key]; return z ? [{ zone: z, rect: key === HW.MOUTH ? [0, 0, w, 54] : [0, 0, w, h] }] : []; };
+
+  // ---------------------------------------------------------------- THE BREACH: the cut seal, the goblins' camp, the back cave and its rug (the story build lane's B)
+  // B, the lane's words: "the camp is GOBLINS with the tribe at its back ... the seat's cast: 6-8 goblins and a bugbear chief as their pecking-order top, the hobgoblins OUT
+  // of the first clear; sized by the DMG for four at 5"; his 12-02, "pace it for them being 6 when they start" -- so sized for four at 6: eight goblins and the bugbear
+  // chief, and two bugbears of the chief's own under him (B names the chief the pecking order's top; his 10-14 "intermingling and pecking order dominance"): 1,500 XP
+  // x 3 (eleven heads) = 4,500 adjusted, HARD (3,600 to 5,600; js/pocket.js PK.diff; bench hwbreach1209). The ladder's `cutseal` on `camp` (data/fights.js, the 8-bit
+  // cast, level 5) is the Pocket DM's and is left as it is: this is a fight of its own, on the floor's own squares (fight hwcutseal for the class bench).
+  // The return with Ingrith (C) and the hobgoblin scouts, a first clear made with the dwarves, and the Tiny Hut at First Lamp are built with First Lamp.
+  HW.BREACH = 'hw_breach';
+  HW.CUT = {
+    rect: [23, 19, 2, 2],     // (in through the cut seal: the neck's two squares off the road's shoulder)
+    flag: 'sealCleared',      // (the first game's flag, content/flags.json: the camp broken)
+    foes: [['bugbearchief', 11, 21], ['bugbear', 13, 19], ['bugbear', 13, 24], ['goblin', 16, 19], ['goblin', 18, 22], ['goblin', 16, 28], ['goblin', 11, 23], ['goblin', 10, 18], ['goblin', 12, 29], ['goblin', 19, 17], ['goblin', 15, 30]],
+    minGap: 3,
+    tents: [[12, 17, 'a'], [17, 26, 'a'], [11, 26, 'b'], [16, 16, 'b']], fire: [14, 21], bones: [[10, 24], [18, 20]],
+    seam: [[25, 17], [25, 22]]   // (the truesilver either side of the cut: the first game's vein, its lump -- js/highway.js hw:vein)
+  };
+  HW.RUG = { at: [9, 6], dc: 12, skill: 'investigation' }; // (B: "passive Perception 25 never finds it; ACTIVE SEARCH ... Investigation 12 -> lairBackFound"; his 10-14 "real high passive but findable on active search")
+  HW.LINES.sealCut = 'A seal of Rekknar\'s, cut: the plug broken out of the wall in pieces and stained red where its runes were, and a hole the width of two goblins where it stood.';
+  HW.LINES.backCave = 'Behind the camp the cavern narrows to a passage, and the passage to a short cave: bedding, gnawed bones, a hide rug against the far wall. It goes no further.';
+  HW.LINES.rugNone = 'You lift the rug\'s edge and turn it back. Cold stone under it, and the smell of goblin. Nothing else that you can see.';
+  HW.LINES.rugFound = 'Under the rug the stone is not stone: a lid of packed earth and hide over a hole, and below it a crawl, worked by small hands, going on under the wall.';
+  HW.LINES.rugHole = 'The rug rolled back against the wall, and the hole under it: the crawl goes on under the wall into the dark.';
+  HW.LINES.deadEnd = 'The cave goes on, and the sprawl beyond it is for a season this one does not have'; // (the story build lane's B, the sign's words verbatim)
+  HW.cutSeal = function* (B, step) {
+    var R0 = B.roam, R = D.roam, Gu = D.gulch; if (R0.flags[HW.CUT.flag]) return;
+    D.sfx('encounter'); R0.token.anim = 'idle'; R0.token.animT = B.t;
+    var a = yield { prompt: { who: R0.token, title: 'THE CUT SEAL', lines: R.wrap([].concat(R.say8('deep.cutSeal'))), opts: [{ label: 'FIGHT', value: 0 }, { label: 'BACK AWAY', value: 1 }] } };
+    if (a !== 0) { if (step) M.stepBack(B); return; }
+    var set = { list: HW.CUT.foes.map(function (f) { return f[0]; }), at: [14, 22], how: 'up off their blankets', flag: HW.CUT.flag, trig: ['hwCutSeal'], music: 'boss', line: R.say8('deep.cutSealIntro'),
+      place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, HW.CUT.foes, HW.CUT.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
+      onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, HW.CUT.foes, HW.CUT.minGap); } };
+    HW.cutLast = set;
+    yield* M.inPlace(B, 'hwcutseal', set);
+    if (R0.flags[HW.CUT.flag]) { B.card(R.wrap([R.say8('deep.cutSealDone')]), 300); yield 30; }
+  };
+  // the truesilver in the cut (the first game's S.vein: not with goblins at your back; once, a lump the size of a fist)
+  HW.vein = function* (B) {
+    var R0 = B.roam, R = D.roam, f = R0.flags, say;
+    if (!f[HW.CUT.flag]) say = [R.say8('deep.veinBusy')];
+    else if (f.lumpTaken) say = [R.say8('deep.veinDone')];
+    else { f.lumpTaken = 1; R.give(B, 'truesilver', 1, 'the seam'); D.sfx('chest'); say = [R.say8('deep.vein'), '{y}' + ((DS.DATA.items.truesilver || {}).name || 'Truesilver') + '{/} to the pack.']; }
+    D.sfx('popup'); B.card(R.wrap(say), 360); yield 20;
+  };
+  // the rug: an ACTIVE search, the party's best Investigation rolled silently (as Ásdís's supper rolls: js/asdis.js), once a visit; found, the floor laid again with the crawl
+  // and the dead end open (HW.rowsOf). The seat's mechanism, the primer's gap 7 lean -- no SEARCH on a roam floor was built before
+  HW.rugRoll = function (B) {
+    var best = null; (B.roam.members || []).forEach(function (m) { var h = m.src; if (!h || h.guest || h.dead || h.ko) return; var v = DS.R.skill(h, HW.RUG.skill, 'int'), r = 1 + D.rint(20); if (!best || r + v > best.t) best = { who: m.name, r: r, v: v, t: r + v }; });
+    return best;
+  };
+  HW.rug = function* (B) {
+    var R0 = B.roam, R = D.roam, f = R0.flags, fl = HW.DEAD.hw_breach.flag;
+    if (f[fl]) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugHole]), 300); yield 20; return; }
+    if (R0.rugTried) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugNone]), 300); yield 20; return; }
+    R0.rugTried = true; var b = HW.rugRoll(B); HW.rugLast = b;
+    if (!b || b.t < HW.RUG.dc) { D.sfx('popup'); B.card(R.wrap([HW.LINES.rugNone]), 300); yield 20; return; }
+    f[fl] = 1; D.sfx('confirm'); B.card(R.wrap([HW.LINES.rugFound]), 360); yield 30;
+    var t = R0.token; yield* M.go(B, HW.BREACH, [t.x, t.y], R0.fw ? [R0.fw[0], R0.fw[1]] : [-1, 0], [], null, { quiet: true }); // (the floor laid again with the crawl open, where they stand)
+  };
 
   // ---------------------------------------------------------------- the floor's own map (js/mines.js M.FLOORS `own`)
   HW.map = function (key) {
     return function (hour, flags) {
-      var rows = HW.ROWS[key], h = rows.length, w = rows[0].length, trig = [];
+      var rows = HW.rowsOf(key, flags), h = rows.length, w = rows[0].length, trig = [], lights = [];
       var sign = function (x, y, text, id) { return { id: id || 'hwsign' + x + '_' + y, rect: [x, y, 1, 1], on: 'use', script: 'hw:sign', text: text }; };
       for (var x = 0; x < w; x++) {
         if (rows[h - 1].charAt(x) !== '#') trig.push({ id: 'hwback' + x, rect: [x, h - 1, 1, 1], on: 'step', script: 'hw:back' });
         if (rows[0].charAt(x) !== '#') trig.push({ id: 'hwnorth' + x, rect: [x, 0, 1, 1], on: 'step', script: 'hw:north' });
       }
-      (HW.SEALS[key] || []).forEach(function (s, i) { trig.push(sign(s[0], s[1], HW.LINES.seal, 'hwseal' + i)); });
+      (HW.SEALS[key] || []).forEach(function (s, i) { if (s[2] === 'whole') trig.push(sign(s[0], s[1], HW.LINES.seal, 'hwseal' + i)); else if (s[2] === 'cut') trig.push(sign(s[0], s[1], HW.LINES.sealCut, 'hwseal' + i)); });
       if (key === HW.MOUTH) {
         trig.push({ id: 'hwSquad', rect: HW.SQUAD.rect.slice(), on: 'step', script: 'hw:squad', cond: '!flag:' + HW.SQUAD.flag });
         trig.push({ id: 'hwPullOff', rect: [8, 34, 11, 1], on: 'step', script: 'hw:sign', text: HW.LINES.pullOff, once: true, cond: 'flag:' + HW.SQUAD.flag });
       }
-      return { id: key, name: 'The Highway', rows: rows.slice(), legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: [], npcs: [], triggers: trig, chests: [], zones: HW.zones(key, w, h) };
+      if (key === HW.BREACH) {
+        trig.push({ id: 'hwCutSeal', rect: HW.CUT.rect.slice(), on: 'step', script: 'hw:cut', cond: '!flag:' + HW.CUT.flag });
+        HW.CUT.seam.forEach(function (q, i) { trig.push({ id: 'hwVein' + i, rect: [q[0], q[1], 1, 1], on: 'use', script: 'hw:vein' }); });
+        trig.push({ id: 'hwRug', rect: HW.RUG.at.concat([1, 1]), on: 'use', script: 'hw:rug' });
+        if (flags && flags[HW.DEAD.hw_breach.flag]) trig.push({ id: 'hwDeadEnd', rect: [1, 3, 6, 6], on: 'step', script: 'hw:sign', text: HW.LINES.deadEnd, once: true });
+        trig.push({ id: 'hwBackCave', rect: [13, 11, 2, 1], on: 'step', script: 'hw:sign', text: HW.LINES.backCave, once: true });
+        if (!(flags && flags[HW.CUT.flag])) lights.push({ id: 'goblinfire', kind: 'map', x: HW.CUT.fire[0], y: HW.CUT.fire[1], bright: 20, dim: 20, color: 'fire', flame: true }); // (the goblins' fire, its light while it burns)
+      }
+      var UN = D.roam && D.roam.USE_NAME; // (the foot line's "E: <what>", as Sólskaft names its squares -- not the trigger's id)
+      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : UN[t.id]; });
+      return { id: key, name: 'The Highway', rows: rows, legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: [], triggers: trig, chests: [], zones: HW.zones(key, w, h) };
     };
   };
   M.FLOORS[HW.MOUTH] = { src: HW.MOUTH, own: true, map: HW.map(HW.MOUTH), door: HW.MOUTH, place: 'The Highway', sub: 'the mouth and the sealed mile', save: false, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; }, // (no day under the rock: the road's hours are its marches')
     gates: { gate: [HW.ENTRY[0], HW.ENTRY[1], HW.ENTRY[2]], north: [12, 1, [0, 1]] } };
+  M.FLOORS[HW.BREACH] = { src: HW.BREACH, own: true, map: HW.map(HW.BREACH), door: HW.BREACH, place: 'The Highway', sub: 'the breach\'s mile', save: false, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
+    gates: { south: [29, 42, [0, -1]], north: [29, 1, [0, 1]] } };
 
   // the floor laid: the grid's own letters back over the first game's names (stalagmites 'P', rubble 'r'), the cave's art and the made road's (js/caveart.js), the words
   var floor0 = M.floor;
   M.floor = function (key, q, flags, hour) {
     var def = floor0.apply(this, arguments); if (!HW.isFloor(key)) return def;
     flags = flags || {};
-    def.rows = HW.ROWS[key].slice();
+    def.rows = HW.rowsOf(key, flags);
+    if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
     def.hwSeals = (HW.SEALS[key] || []).slice();
     def.ft = 5; def.hud = 'The Highway';
     var first = !flags['seen:' + key]; flags['seen:' + key] = 1; def.firstVisit = first;
-    def.hello = ['{y}THE HIGHWAY{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [HW.LINES.arrive] : [], [HW.LINES.hello, '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
+    def.hello = ['{y}THE HIGHWAY{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn, '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
     def.where = function () { return HW.where(key); };
     return def;
   };
   HW.where = function (key) {
     var t = D.roam && D.battle && D.battle.roam && D.battle.roam.token; if (!t) return M.FLOORS[key].sub;
     if (key === HW.MOUTH) return t.y >= 54 ? 'the gate\'s apron' : t.y >= 18 && t.y <= 35 ? 'the pull-off' : 'the sealed stretch';
+    if (key === HW.BREACH) return t.x <= 6 ? 'the dead end' : t.y <= 11 && t.x <= 21 ? 'the back cave' : t.y <= 15 && t.x <= 21 ? 'the passage behind the camp' : t.x <= 21 ? 'the goblins\' camp' : t.x <= 24 ? 'the cut seal' : 'the breach\'s mile';
     return M.FLOORS[key].sub;
   };
 
   // the seals in the wall: hwseal_p1's cells on their squares, drawn over the cave's wall module at that face (the anchor the square's rear vertex: the sheet's note)
   var SEAL = 'hwseal_p1', iso = D.iso;
   var sheetOf = function (k) { var sh = D.SHEETS && D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; };
-  HW.sealCell = function (s) { return s[2] === 'cut' ? 'seal_cut_y' + (1 + ((s[0] * 7 + s[1] * 3) % 4)) : 'seal_whole_y'; };
+  HW.sealCell = function (s) { return s[2] === 'cut' ? 'seal_cut_y' + (1 + ((s[0] * 7 + s[1] * 3) % 4)) : s[2] === 'seam' ? 'truesilver_' + (1 + ((s[0] + s[1]) % 3)) + '_y' : 'seal_whole_y'; };
   if (iso && iso.load) {
     var load0 = iso.load;
     iso.load = function (def) {
       var m = load0.apply(this, arguments);
-      if (!def || !def.hwSeals || !def.hwSeals.length || !m || !m.props) return m;
+      if (!def || !m || !m.props || !(def.hwSeals || def.hwRug)) return m;
       var asked = false;
-      def.hwSeals.forEach(function (sl) {
+      // THE RUG (B: "a rug tile `R` on the floor at the back wall"; the art desk's rug is in 108 paste 3, HELD on his "code-build the stations and look/test before
+      // deciding what tiles it needs" -- so the code's: a hide rug flat on its square, stitched, its corners curled; once the hole is found, rolled back off a black hole)
+      if (def.hwRug) {
+        var rs = m.at(def.hwRug.at[0], def.hwRug.at[1]), found = def.hwRug.found;
+        if (rs) m.props.push({ kind: 'rug', sq: rs, depth: rs.x + rs.y, layer: -0.9, gz: rs.gz, draw: function (ctx) {
+          var c = iso.center(rs.x, rs.y, rs.gz), P = function (dx, dy) { return iso.toScreen(c.x + dx, c.y + dy); };
+          var dia = function (k, fill, stroke) { var a = P(0, -16 * k), b = P(32 * k, 0), d = P(0, 16 * k), e = P(-32 * k, 0); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(d.x, d.y); ctx.lineTo(e.x, e.y); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } };
+          if (found) { dia(0.55, '#050407', '#2a2018'); var r0 = P(-20, -12); ctx.fillStyle = '#5a3a24'; ctx.fillRect(Math.round(r0.x - 9), Math.round(r0.y - 3), 18, 6); return; } // (the hole, the rug rolled against the wall)
+          dia(0.82, '#6b4428', '#3a2414'); dia(0.6, '#7a5232', '#9a6a40');
+        } });
+      }
+      (def.hwSeals || []).forEach(function (sl) {
         var s = m.at(sl[0], sl[1]); if (!s || !s.open) return;
         var name = HW.sealCell(sl);
         m.props.push({ kind: 'seal', caveName: name, sq: s, depth: s.x + s.y - 0.4, gz: s.gz, draw: function (ctx) {
@@ -163,25 +274,37 @@
     var s = trig.script; if (!/^hw:/.test(s || '')) { yield* trigger0.apply(this, arguments); return; }
     if (s === 'hw:sign') { D.sfx('popup'); B.card(D.roam.wrap([trig.text]), 360); yield 20; return; }
     if (s === 'hw:squad') { yield* HW.squad(B, true); return; }
+    if (s === 'hw:cut') { yield* HW.cutSeal(B, true); return; }
+    if (s === 'hw:vein') { yield* HW.vein(B); return; }
+    if (s === 'hw:rug') { yield* HW.rug(B); return; }
     if (s === 'hw:back') {
-      var SK = D.solskaft;
+      var SK = D.solskaft, key = D.roam.def.key;
+      if (key !== HW.MOUTH) { yield* HW.march(B, key, 'south'); return; } // (back down the road: the march the other way)
       if (SK && M.FLOORS[SK.CART]) { yield* M.go(B, SK.CART, [HW.CART_BACK[0], SK.Y(HW.CART_BACK[1])], HW.CART_BACK[2], [HW.LINES.back]); return; }
       M.stepBack(B); return;
     }
     if (s === 'hw:north') { yield* HW.march(B, D.roam.def.key, 'north'); return; }
   };
   // THE MARCH: off a place's far end, the hours spent on the made road (js/mines.js M.pass) and the next place's near end. A place not built yet: the road's line, and back
-  HW.NEXT = { hw_mouth: { north: null } }; // (the breach's floor next: { key, at: [x, y, face], hours })
+  // (the desk's 12-02 estimate, standing as a lean: about two hours a march; the walk on a floor spends nothing, its fights fifteen minutes each)
+  HW.LINES.marchN = 'Two hours on the made road, north: the seals go by in the wall one after another, pale, and nothing comes out of the dark either side.';
+  HW.LINES.marchS = 'Two hours back down the made road, south, toward the gate.';
+  HW.NORTH = { hw_breach: 'The made road runs on north into the dark, past the turn-off to the caves south of it, toward First Lamp.' };
+  HW.ARRIVE = { hw_breach: 'Here the west wall is broken: a seal cut out of it, and firelight beyond the hole where it stood.' };
+  HW.NEXT = {
+    hw_mouth: { north: { key: 'hw_breach', at: [29, 42, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
+    hw_breach: { south: { key: 'hw_mouth', at: [12, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: null } // (the Grick Den's turn-off next)
+  };
   HW.march = function* (B, key, side) {
     var nx = (HW.NEXT[key] || {})[side];
-    if (!nx || !M.FLOORS[nx.key]) { M.stepBack(B); D.sfx('popup'); B.card(D.roam.wrap([HW.LINES.north]), 300); yield 20; return; }
+    if (!nx || !M.FLOORS[nx.key]) { M.stepBack(B); D.sfx('popup'); B.card(D.roam.wrap([HW.NORTH[key] || HW.LINES.north]), 300); yield 20; return; }
     yield* M.pass(B, nx.hours || HW.MARCH);
     yield* M.go(B, nx.key, [nx.at[0], nx.at[1]], nx.at[2], nx.lines || []);
   };
 
   // ---------------------------------------------------------------- the same squares as a grid map (the benches play the set fight on them: data/fights.js's shape)
   // The pull-off and the stretch either side of it, y 12-41 of the floor (HW.CROP), the party where the squad's trigger finds them and the squad where it comes from
-  HW.CROP = { hw_mouth: 12 };
+  HW.CROP = { hw_mouth: 12, hw_breach: 12 };
   HW.fightMap = function (key, y0, y1, entry) {
     var rows = HW.ROWS[key].slice(y0, y1 + 1);
     return { caveArt: true, rubble: true, name: 'The Highway', sub: M.FLOORS[key].sub, dark: true, step: 10, rows: rows, entry: entry.map(function (e) { return [e[0], e[1] - y0]; }), foes: [], wave: null };
@@ -190,4 +313,11 @@
   if (D.FIGHTS) D.FIGHTS.push({ id: 'hwsquad', story: true, level: 6, map: 'hw_mouth_fight', name: 'The Squad on the Road', sub: 'the highway, leg one: the mouth', music: 'boss',
     intro: HW.LINES.squad, from: 'the realm\'s canon (solskaft.md, THE STATION OF NINE): "a file of three on leg one meets a hobgoblin squad and its sergeant"; sized for four at 6 (his 12-02)',
     won: 'THE SQUAD IS BROKEN.', foes: HW.SQUAD.foes.map(function (f, i) { return { id: 'sq' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_mouth] }; }), wave: null });
+  // the breach's camp, y 12-33 (the passage behind the camp to the road's far shoulder), the party in the cut seal's neck and on the shoulder by it; the tents and fire stand
+  if (D.MAPS) { D.MAPS.hw_breach_fight = HW.fightMap(HW.BREACH, HW.CROP.hw_breach, 33, [[23, 19], [24, 19], [23, 20], [24, 20], [25, 19], [25, 20]]);
+    var cb = HW.CROP.hw_breach, mb = D.MAPS.hw_breach_fight; mb.tents = HW.CUT.tents.map(function (t) { return [t[0], t[1] - cb, t[2]]; }); mb.fire = [HW.CUT.fire[0], HW.CUT.fire[1] - cb]; mb.bones = HW.CUT.bones.map(function (b) { return [b[0], b[1] - cb]; }); mb.lights = [[HW.CUT.fire[0], HW.CUT.fire[1] - cb, 20, 'fire']]; }
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwcutseal', story: true, level: 6, map: 'hw_breach_fight', name: 'The Cut Seal', sub: 'the highway, leg one: the breach', music: 'boss',
+    intro: 'A warranted wall, breached from the far side. Beyond it, a camp: hide tents, bones, a fire, and the smell of goblins. The camp comes up off its blankets, blades first.',
+    from: 'the story build lane\'s B: "6-8 goblins and a bugbear chief as their pecking-order top, the hobgoblins OUT of the first clear", sized for four at 6 (his 12-02) with two bugbears under the chief',
+    won: 'THE CAMP IS BROKEN.', foes: HW.CUT.foes.map(function (f, i) { return { id: 'cs' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_breach] }; }), wave: null });
 })();
