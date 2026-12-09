@@ -5479,22 +5479,32 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
   // and fight"): it stays under and follows footfalls, picks the tightest clump, comes up and leaps on it, bites one flat beside it, goes under again, works the road from the
   // verge, and leaves hurt badly (js/ai.js burrower). &door=<?npc=...> or &fight=<id> with &trace=1: one fight played by the class AI, each of the bulette's turns a line
-  if (get('mode', '') === 'bulette1208') {
-    var repBU = { checks: [], errors: [], log: [] }, GBU = D.grid;
+  // mode=bulette1209 (the seat bulette-1209, 12-09, after the card seat found it biting from the road on ?fight=bulette&watch&seed=22&lvl=3 -- his "he seems to just sit on the
+  // road and fight"): the same helpers, the fight played as the door plays it at levels 3, 4 and 5 (the checks after bulette1208's below)
+  if (get('mode', '') === 'bulette1208' || get('mode', '') === 'bulette1209') {
+    var repBU = { checks: [], errors: [], log: [] }, GBU = D.grid, m1209 = get('mode', '') === 'bulette1209';
     function okBU(what, v) { repBU.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
-    function mkBU(door, fight, sd) {
-      D.seed = get('raw', '') ? sd : sd * 7919 + 104729; D.lastError = null; // (&raw=1: the seed as a door's &seed= sets it, deep16/js/main.js)
-      var Bx = door ? D.npcFight(door, {}) : new D.Battle({ ladder: true, fight: fight, bench: true }); D.battle = Bx; Bx.enter();
-      Bx.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
+    function mkBU(door, fight, sd, lv, asD) {
+      D.seed = get('raw', '') || asD ? sd : sd * 7919 + 104729; D.lastError = null; // (&raw=1: the seed as a door's &seed= sets it, deep16/js/main.js)
+      var asDoor = asD || get('asdoor', ''), Bx = door ? D.npcFight(door, {}) : asDoor ? new D.Battle({ ladder: true, fight: fight, level: lv || undefined, watch: true, record: { fight: fight, name: fight, level: lv } }) : new D.Battle({ ladder: true, fight: fight, bench: true, level: lv || undefined }); D.battle = Bx; Bx.enter(); // (lv: the door's &lvl=; &asdoor=1 builds it as deep16/?fight=<id>&watch&seed=S&lvl=L does, js/main.js -- 12-09)
+      if (!asDoor) Bx.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
       return Bx;
     }
     function stoneBU(u) { return GBU.foot(u).filter(function (q) { return GBU.solidFloor(q[0], q[1]); }).length; }
+    // up on the stone at a turn's end: is there dirt it could stand on within its move -- walked (its speed), or jumped (15-30 ft, a clear line: its Standing Leap)? 'walk', 'jump' or ''
+    function dirtBU(u) {
+      var off = function (x, y) { return !GBU.foot(u, x, y).some(function (q) { return GBU.solidFloor(q[0], q[1]); }) && GBU.canStand(u, x, y); };
+      var rm = GBU.reach(u, u.speed || 40); if (Object.keys(rm).some(function (k) { var e = rm[k]; return e.stand && off(e.x, e.y); })) return 'walk';
+      for (var y = u.y - 6; y <= u.y + 6; y++) for (var x = u.x - 6; x <= u.x + 6; x++) { var j = 5 * Math.max(Math.abs(x - u.x), Math.abs(y - u.y)); if (j >= 15 && j <= 30 && off(x, y) && GBU.losPoint(u.x, u.y, x, y)) return 'jump'; }
+      return '';
+    }
     // the whole fight to a round cap; each bulette turn: where it ended, under or up, its squares on worked stone, whether dirt was in reach, and its lines
     function playBU(Bx, cap) {
       var v, k = 0, r, turns = [], cur = null, prev = null, nl = 0;
       function close() {
         if (!cur) return; var u = cur.u;
         cur.end = { x: u.x, y: u.y, under: !!u.under, stone: stoneBU(u), hp: u.hp, dead: !!(u.dead || u.hp <= 0), fled: !!u.fled };
+        if (cur.end.stone && !cur.end.under && !cur.end.dead) cur.end.dirt = dirtBU(u); // (dirt within its move: a walk, or its Standing Leap's 30 ft -- 12-09)
         cur.lines = (Bx.log || []).slice(cur.n0).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); }).filter(function (l) { return /bulette|ground|leaps|  [A-Z][a-z]+: (STR|DEX)/i.test(l); });
         turns.push(cur); cur = null;
       }
@@ -5511,14 +5521,40 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     }
     function lineBU(t) {
       var s = t.start, e = t.end, say = function (p) { return '(' + p.x + ',' + p.y + ')' + (p.under ? ' under' : ' up') + (p.stone ? ' stone' + p.stone : ''); };
-      return 'R' + t.round + ' ' + say(s) + ' -> ' + say(e) + ' hp ' + e.hp + (e.fled ? ' FLED' : '') + (e.dead ? ' DEAD' : '') + ' :: ' + t.lines.join(' / ').slice(0, 700);
+      return 'R' + t.round + ' ' + say(s) + ' -> ' + say(e) + (e.dirt != null ? ' dirt:' + (e.dirt || 'none') : '') + ' hp ' + e.hp + (e.fled ? ' FLED' : '') + (e.dead ? ' DEAD' : '') + ' :: ' + t.lines.join(' / ').slice(0, 700);
     }
     try {
       if (get('trace', '')) {
-        var BxT = mkBU(get('door', ''), get('fight', ''), +get('seed', 1)), pT = playBU(BxT, +get('rounds', 14));
+        var BxT = mkBU(get('door', ''), get('fight', ''), +get('seed', 1), +get('tlvl', 0)), pT = playBU(BxT, +get('rounds', 14));
         repBU.log = pT.turns.map(lineBU); repBU.log.push('result ' + pT.result + ' round ' + pT.round);
         repBU.log.push.apply(repBU.log, BxT.units.map(function (u) { return u.name + ' ' + u.hp + '/' + u.maxhp + ' at (' + u.x + ',' + u.y + ')' + (u.dead ? ' dead' : ''); }));
         okBU('traced', true);
+      } else if (m1209) {
+        // 1 OFF THE STONE AT EVERY LEVEL (point 5; the card seat's finding): the story fight as its door plays it (?fight=bulette&watch&seed=S&lvl=L), levels 3, 4 and 5, seeds
+        // 1-10 -- it never ends two turns running up on the made road while dirt was within its move (a walk, or its Standing Leap)
+        var bad1 = [], sum1 = [], stoneEnds = 0, corked = 0, offs = 0;
+        [3, 4, 5].forEach(function (lv) {
+          for (var sd = 1; sd <= 10; sd++) {
+            var Bf = mkBU('', 'bulette', sd, lv, true), pf = playBU(Bf, 14), lp = 0;
+            pf.turns.forEach(function (t, i) {
+              var L1 = t.lines.join(' / '); if (/comes down on/.test(L1)) lp++; if (/lumbers off the stone|leaps off the stone/.test(L1)) offs++;
+              if (t.end.stone && !t.end.under && !t.end.dead) { stoneEnds++; if (!t.end.dirt) corked++; }
+              var p1 = pf.turns[i - 1], last = i === pf.turns.length - 1 && pf.result !== 'none'; // (a turn the fight ended in -- Aurdin's death loses the story fight -- ends where the fight stopped it)
+              if (p1 && !last && p1.end.stone && !p1.end.under && !p1.end.dead && t.end.stone && !t.end.under && !t.end.dead && t.end.dirt) bad1.push('L' + lv + ' seed ' + sd + ' ' + lineBU(t).slice(0, 220));
+            });
+            sum1.push('L' + lv + 's' + sd + ' ' + pf.result + ' R' + pf.round + ' leaps ' + lp);
+          }
+        });
+        okBU('1 the story fight as its door plays it, levels 3-5, seeds 1-10 (' + sum1.join('; ') + '): turns ended up on the stone ' + stoneEnds + ' (no dirt in its move at ' + corked + '), off the stone ' + offs + 'x; two turns running up on the stone with dirt in its move: ' + (bad1.length ? bad1.join(' || ') : 'none'), !bad1.length);
+        // 2 SEED 22 AT LEVEL 3, the card seat's door: the cycle -- the leap onto them, then the bite, off the stone (walked or leapt) and under, then a second run
+        var B22 = mkBU('', 'bulette', 22, 3, true), p22 = playBU(B22, 14), st22 = 0, w22 = [];
+        p22.turns.forEach(function (t) {
+          var L2 = t.lines.join(' / ');
+          if (st22 === 0 && /comes down on/.test(L2)) { st22 = 1; w22.push('R' + t.round + ' leap'); }
+          else if (st22 === 1 && /Bite/.test(L2) && /lumbers off the stone|leaps off the stone/.test(L2) && t.end.under) { st22 = 2; w22.push('R' + t.round + ' bite, off the stone, under'); }
+          else if (st22 === 2 && /bursts up|comes down on/.test(L2)) { st22 = 3; w22.push('R' + t.round + ' up again'); }
+        });
+        okBU('2 ?fight=bulette&watch&seed=22&lvl=3: ' + (w22.join(', ') || 'no leap') + ' (' + p22.result + ' R' + p22.round + ') :: ' + p22.turns.map(lineBU).map(function (s) { return s.slice(0, 120); }).join(' || '), st22 === 3);
       } else {
         var DOOR = '?npc=bulette&lvl=5&map=breach&vs=fighter:5,fighter:5,fighter:5,fighter:5';
         var mkS = function () { var Bx = D.npcFight(DOOR, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; };

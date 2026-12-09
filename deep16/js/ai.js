@@ -1031,7 +1031,7 @@
   // and jumps (Standing Leap, a long jump of 30 ft; the Deadly Leap asks a jump of 15 ft or more "as part of its movement", and each foot of a jump is a foot of the move --
   // SRD 5.1 Jumping), comes down on them, and stays up; its next turn it bites one flat beside it. (4) Bitten, it goes under where it stands -- the blows of those beside it
   // first, Intelligence 2 and no Disengage -- and circles off for another run. (5) Worked stone (a map's noBurrow) it never digs under nor stays on: it comes up on the verge
-  // and leaps onto the road, and walks back off it to the dirt. (6) It fights to the death (RULED 12-08, Griz: "the feared stuff just huddles at the corners of the map until you come kill it - a bullette retreat would just keep it under ground, let's call it too stupid to run and make it fight to the death"): no hit points at which it leaves.
+  // and leaps onto the road, and walks back off it to the dirt -- or, the way off stood in, leaps off it (sharkHop, 12-09; dev/bench16.js mode=bulette1209). (6) It fights to the death (RULED 12-08, Griz: "the feared stuff just huddles at the corners of the map until you come kill it - a bullette retreat would just keep it under ground, let's call it too stupid to run and make it fight to the death"): no hit points at which it leaves.
   // Under, it is out of every reach as any burrower is (sink, rise above: no blow, spell or opportunity attack finds it); a READY meets it as it comes up (rise)
   // and as its jump comes down within reach (sharkLeap), as the 10-06 Leap by the SRD has it. dev/bench16.js mode=bulette1208
   function sqFt(ax, ay, bx, by) { return 5 * Math.max(Math.abs(ax - bx), Math.abs(ay - by)); }
@@ -1113,6 +1113,26 @@
     if (B.readyForced) yield* B.readyForced(); // (put out into a readier's reach: battle.js forced)
     yield 34; u.anim = 'idle';
   }
+  // corked on the stone (no dirt its walk reaches: they stand across the way off -- the Breach's south chute, seed 22 at level 3, 12-09): off it by its Standing Leap, a jump
+  // of 15 to 30 ft over them to the nearest dirt it can come down on with 5 ft left to dive -- the blows of those beside it as it leaves their reach (B.provoke), no Deadly Leap
+  // (no one in the space it lands in). With no such jump it stays and bites, as before
+  function* sharkHop(B, u, hs) {
+    var T = u.turn, top = Math.min(30, T.move - 5), best = null, bs = Infinity;
+    if (top < 15 || !(u.leap)) return;
+    for (var y = u.y - 6; y <= u.y + 6; y++) for (var x = u.x - 6; x <= u.x + 6; x++) {
+      var j = sqFt(u.x, u.y, x, y); if (j < 15 || j > top) continue;
+      if (stoneAt(u, x, y) || !G.canStand(u, x, y) || !G.losPoint(u.x, u.y, x, y)) continue;
+      var near = hs.length ? Math.min.apply(null, hs.map(function (w) { return G.dist(u, w, x, y); })) : 0, sc = j - 0.01 * Math.min(near, 60); // (the shortest jump; of those, farther from them)
+      if (sc < bs) { bs = sc; best = { x: x, y: y, j: j }; }
+    }
+    if (!best) return;
+    B.card(['{r}' + the(B, u) + '{/} leaps off the stone, ' + best.j + ' ft over them.  {g}(Standing Leap: it cannot dig through worked stone, and they stand in its way){/}'], 200);
+    yield* B.provoke(u, 'leaping off the stone');
+    if (u.dead || u.hp <= 0) return;
+    T.move = Math.max(0, T.move - best.j);
+    u.tween = { fx: u.x, fy: u.y, fz: 60, t: 0, dur: B.pace(22, true) }; u.x = best.x; u.y = best.y; D.sfx('crit');
+    yield 24;
+  }
   // under again: the blows of those beside it as it goes (it does not Disengage), then off under the ground -- out to circle at the leap's distance from the nearest.
   // Off worked stone first, walking: the nearest dirt it can reach, and down there if 5 ft of the move is left. True when it went under
   function* sharkUnder(B, u) {
@@ -1123,6 +1143,7 @@
       var rm = G.reach(u, T.move), dirt = null, dc = Infinity, hs0 = felt(B, u);
       Object.keys(rm).forEach(function (k) { var e = rm[k]; if (!e.stand || stoneAt(u, e.x, e.y) || !G.canStand(u, e.x, e.y)) return; var sc = e.cost + (e.cost + 5 <= T.move ? 0 : 1000) - 0.01 * Math.min.apply(null, hs0.map(function (w) { return G.dist(u, w, e.x, e.y); }).concat([60])); if (sc < dc) { dc = sc; dirt = e; } });
       if (dirt) { B.card(['{r}' + the(B, u) + '{/} lumbers off the stone.  {g}(it cannot dig through worked stone){/}'], 200); yield* walkTo(B, u, dirt); }
+      else yield* sharkHop(B, u, hs0);
       if (u.dead || u.hp <= 0) return false;
     }
     if (!canDig(B, u) || T.move < 5) return false;
