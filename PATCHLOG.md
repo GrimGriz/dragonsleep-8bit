@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-09
 
+- 2026-12-09 · `3f00620d` · the story build · The journal's two road missions, a lean built and not ruled: "Meet Pyro at First Lamp" from Pyro's sending to his step through the circle, "Walk Ingrith to the Breach" from her morning to the seal whole (road-1209) · *"deepholm road to first lamp"*
+- 2026-12-09 · `264c996a` · the story build · Ulf on his talking portrait at First Lamp, the Tiny Hut handed over there; `winters1021` asks no Work row of him, who keeps no counter (`ef692f0b`) (road-1209)
 - 2026-12-09 · `04e684b0` · the grid's rules · The AI's spiders walk along a face to get in biting reach, and bite from the wall when one is in reach (wallwalk-1209) · *"yes to the 1-3 spider leans"*
 - 2026-12-09 · `be3f2b20` · the story build · The highway's third and fourth floors: the Grick Den off the road (five gricks in the standing stone, HARD at 6, optional) and the great cavern, the road on a shelf 20 ft above it (road-1209) · *"'Fights happen on the floor's own squares,' - and that should be in mind when we design the road and caves and caverns it cuts near and through"*
 - 2026-12-09 · `7d68d28a` · the story build · First Lamp, grey first: the bay, the lit tower, the seal-ledger's slate, the barrack-cut and its hearth, the sunk rune-room and its circle; Ulf, three troopers, the lamp-keeper and the cook speak (road-1209) · *"code-build the stations and look/test before deciding what tiles it needs? lean yes"*
