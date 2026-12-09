@@ -647,6 +647,85 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: a `cling` row on each of the eight sheets, 8 frames, one view -- the lower-left wall face -- mirrored by the cutter for the lower-right face. Laid by the climb code (u.hang on a face, `deep16/js/battle.js` and `ui.js`) -- the grid's rules lane, not built yet.
 
+His words, 12-08, to the lanes desk, on its scheme for the town's water: *"I like it better than what we have for Solskaft at present"*, then *"go ahead and start it now, have it do art request for sprite props it will need (wheels and such and anything else appropriate)"*. The floors are built grey-boxed in `deep16/js/solskaft.js` (the garrison and the falls-works one floor, `solskaft_garrison`; the orchard's launder and weir; the cistern room `solskaft_cistern`). The package is `deep16/_src/outbox/ASK-2026-12-08-solskaft-waterworks/` (and its zip): `README-FOR-GRIZ.md`, `attach/` (the November Sólskaft ask's projection guide, figure size, trooper and palette; ten SHOTs of the rooms as built), and the three pastes below, one image each. The rules are ART-134 to ART-138's (the diamond 64 x 32, 8 px a foot, a storey 120 px). Wheels animate in 8 frames, drums and water in 4. Until the art comes back the rooms stay grey-boxed. Previews for his OK first; the ART numbers his.
+
+### art-wanted 117, PASTE 1 of 3 -- SÓLSKAFT'S WATERWORKS: THE WHEELS AND THE LIFTS (the falls-works)
+
+ATTACH, in this order, before pasting: `attach/PROJECTION-GUIDE.png`, `attach/REF-2026-10-21-town-figure-size.png`, `attach/trooper_p0.png`, `attach/PALETTE-2026-10-28-deep16-64-colours.png`, then `attach/SHOT-1-behind-the-falls-whole-floor.png`, `attach/SHOT-2-works-drop-trough-sluices-wheels.png`, `attach/SHOT-3-works-east-wheel-and-mine-lift.png`.
+
+```text
+Attached: the game's floor diamond at 1x (64 x 32 px, the 2:1 angle), a person against a square, a dwarf of the garrison (38 px tall: draw at his scale, 8 px a foot), the 64-colour palette, and three screenshots of the room today in grey boxes (the boxes are where each piece below stands).
+
+SÓLSKAFT, THE FALLS-WORKS -- PROPS for an isometric tactics grid, the same set as the Sólskaft street and cart props you drew in November (ART-134 to ART-138: same granite, same oak and black iron, same rules). A dwarven mill room two storeys tall cut in granite behind a waterfall: water comes down through the ceiling into a stone trough, and two big water wheels turn the winding drums of two lifts. Dwarf work: dressed granite, oak, black iron straps and bolts, no ornament but a cut rune here and there. Plain even daylight (the game lays its own lamplight). "Along x" runs toward the screen's lower-right, "along y" toward the lower-left; the camera sees the lower-left and lower-right faces. One square = 5 ft = the 64 x 32 diamond. One storey = 15 ft = 120 px at 1x.
+
+PAGE 1 -- THE WHEELS AND THE LIFTS (every piece named on the page, each in its own cell):
+1. THE OVERSHOT WHEEL IN ITS FRAME: a wooden water wheel 14 ft across (112 px), buckets round its rim, on an iron axle in two oak trestles, its lower third sunk in a stone pit. Footprint 2 squares along x by 3 along y; the wheel turns in a plane along y, so the camera sees its face from the lower-left side, the axle running along x. Stands about 130 px from the floor to the top of the rim. ANIMATED: 8 frames turning (the buckets step one-eighth of the spacing each frame, so it loops), water pouring onto its top from above and running off its bottom into the pit; plus 1 frame STOPPED (dry, no water).
+2. THE TWO-WAY HOIST WHEEL: the same size and footprint, but two rings of buckets side by side on one rim, the two rings facing opposite ways, so water in one ring turns it one way and water in the other turns it back; a brake band of iron on its axle with a long oak lever. ANIMATED: 8 frames turning (the cutter plays them backwards for the other way), water pouring into the NEAR ring; plus 1 frame STOPPED with the brake on.
+3. THE SLUICE GATE: an oak gate sliding in stone grooves at the end of a stone trough, over the top of a wheel, raised by an iron rack and a small hand-wheel. Footprint 2 squares along x, about 40 px tall. Two states: SHUT (no water past it) and OPEN (gate raised, water pouring over its sill and down out of the bottom of the cell: 4 frames).
+4. THE WINDING DRUM: an oak drum bound in iron on an axle along x, a rope wound on it and running up out of the top of the cell, a pawl and ratchet at one end. Footprint 1 square, about 50 px tall. ANIMATED: 4 frames turning; plus 1 frame still.
+5. THE LIFT PLATFORM: an oak deck 2 x 2 squares with iron corners and a low rail on two sides, four ropes rising from its corners to a sheave out of frame, a handbell on a post. Drawn level, as it sits at a landing. Plus THE PLATFORM'S SHAFT MOUTH (the same 2 x 2 as an open hole with a stone kerb, for when the platform is away).
+6. THE COUNTERWEIGHT: rough stone blocks stacked in an iron cage, hanging from a rope, between two oak guide posts one storey tall (120 px). Footprint 2 squares along y by 1. A second version loaded with iron pigs instead of stone (the mine lift's).
+7. THE HEAD TROUGH: an open stone trough full of water running along x, 1 square a piece, about 24 px tall; a straight and an end-piece; the water surface ANIMATED 4 frames.
+8. THE SPILL: a ribbon of white water falling from the ceiling straight down past the trough into a pit, 2 squares wide along x, two storeys tall (240 px), ANIMATED 4 frames.
+
+Draw every piece in its own cell with its name under it; leave space between cells. Wheels, drum and water loop cleanly from the last frame to the first.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the props near it -- nothing else behind them, no drawn ground shadow, no gradient; frame numbers and labels outside each frame's space.
+```
+
+### art-wanted 117, PASTE 2 of 3 -- SÓLSKAFT'S WATERWORKS: THE WEIR, THE LAUNDER AND THE FALL (the orchard level, the garrison)
+
+ATTACH, in this order, before pasting: `attach/PROJECTION-GUIDE.png`, `attach/REF-2026-10-21-town-figure-size.png`, `attach/trooper_p0.png`, `attach/PALETTE-2026-10-28-deep16-64-colours.png`, then `attach/SHOT-6-orchard-whole.png`, `attach/SHOT-7-orchard-intake-pool-and-weir.png`, `attach/SHOT-8-orchard-launder-offtakes-drop.png`, `attach/SHOT-5-garrison-show-fall-and-the-way-behind.png`.
+
+```text
+Attached: the game's floor diamond at 1x (64 x 32 px, the 2:1 angle), a person against a square, a dwarf of the garrison (38 px tall: draw at his scale, 8 px a foot), the 64-colour palette, and four screenshots of the places today in grey boxes.
+
+SÓLSKAFT, WHERE THE WATER COMES IN -- PROPS AND TILES for an isometric tactics grid, the same set as the Sólskaft props you drew in November (same granite, same oak and black iron). On the top floor, an orchard under a glass roof: a mountain stream comes in at the back into a stone pool; a dressed stone weir across the pool splits it -- the lowest notch feeds the town's fountains first, the next feeds a covered stone channel (a launder) that carries the works' water along the back wall to a drop, and the rest goes over the pool's far lip as a waterfall. Below, the garrison's hall ends behind that waterfall. Plain even daylight. "Along x" toward the screen's lower-right, "along y" toward the lower-left; one square = 5 ft = the 64 x 32 diamond; one storey 120 px.
+
+PAGE 2 -- THE WEIR, THE LAUNDER AND THE FALL (every piece named, each in its own cell):
+1. THE INTAKE POOL: a water floor tile 64 x 32 that tiles seamlessly in both directions, 4 variants, its surface ANIMATED 4 frames (slow ripples); and its COPING, a dressed stone kerb 12 px tall along x and along y, with outer and inner corners.
+2. THE WEIR: a dressed stone wall across the pool, 1 square a piece along y, about 30 px tall, three notches cut in its top at three heights (low, middle, high), water spilling through the low and middle notches toward the camera; ANIMATED 4 frames.
+3. THE COVENANT'S NOTCH HEAD: a small stone box at the pool's side with a lead pipe going down out of it into the floor, a rune cut on its lid. 1 square, about 24 px tall.
+4. THE LAUNDER, a covered stone channel about 20 px tall, its top a row of stone slabs: STRAIGHT along x, STRAIGHT along y, the CORNER (both turns), and THE OFFTAKE (a straight piece with a small wooden gate in its near side, lifted a hand's width, a thin stream running out of it at the floor -- the stream ANIMATED 4 frames). 1 square a piece.
+5. THE LAUNDER'S DROP: the channel's open end, a carved stone mouth over a square hole in the floor, water pouring down into the hole; 1 square along x; ANIMATED 4 frames.
+6. THE RUNNEL: a floor tile 64 x 32 of grass with a stone gutter a hand deep running through it, water in the gutter; along x, along y, and a corner; ANIMATED 4 frames.
+7. THE POOL'S LIP: a coping piece (1 square along x) with the water going over it and falling away out of the bottom of the cell; ANIMATED 4 frames.
+8. THE SHOW FALL FROM BEHIND: a curtain of falling water seen from the cave behind it -- a wall module 1 square wide along x, two storeys tall (240 px), the light coming through the water, spray at its foot; it must tile side by side with no seam; ANIMATED 4 frames.
+9. THE WAY BEHIND THE FALLS: a floor tile 64 x 32 of wet dressed stone with puddles, 4 variants, seamless.
+
+Draw every piece in its own cell with its name under it; leave space between cells. Water loops cleanly from the last frame to the first.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the props near it -- nothing else behind them, no drawn ground shadow, no gradient; frame numbers and labels outside each frame's space.
+```
+
+### art-wanted 117, PASTE 3 of 3 -- SÓLSKAFT'S WATERWORKS: THE RACE, RAGNA'S WHEEL AND THE CISTERN ROOM
+
+ATTACH, in this order, before pasting: `attach/PROJECTION-GUIDE.png`, `attach/REF-2026-10-21-town-figure-size.png`, `attach/trooper_p0.png`, `attach/PALETTE-2026-10-28-deep16-64-colours.png`, then `attach/SHOT-4-works-race-bridge-ragnas-wheel.png`, `attach/SHOT-9-cistern-room.png`, `attach/SHOT-10-stable-and-the-cistern-stair.png`.
+
+```text
+Attached: the game's floor diamond at 1x (64 x 32 px, the 2:1 angle), a person against a square, a dwarf of the garrison (38 px tall: draw at his scale, 8 px a foot), the 64-colour palette, and three screenshots of the places today in grey boxes.
+
+SÓLSKAFT, WHERE THE WATER GOES -- PROPS AND TILES for an isometric tactics grid, the same set as the Sólskaft props you drew in November (same granite, same oak and black iron, lead grey for the pipes). The used water runs down a stone race past an old stamp-mill wheel that meters the town's fountains; their share goes to a small stone cistern in a low room over the stable, whose height pushes the water out of the fountains in the street. The cistern is where the town's water was poisoned sixty years ago, through an old bricked-up cut in its wall marked with a red slash. Plain even daylight. "Along x" toward the screen's lower-right, "along y" toward the lower-left; one square = 5 ft = the 64 x 32 diamond; one storey 120 px.
+
+PAGE 3 -- THE RACE, RAGNA'S WHEEL AND THE CISTERN ROOM (every piece named, each in its own cell):
+1. THE RACE: fast water in a stone channel sunk in the floor, a floor tile 64 x 32 running along y (and one along x), seamless end to end, 2 variants; ANIMATED 4 frames.
+2. THE TAIL PIT: an iron grating 1 square in the floor with white water falling away under it; ANIMATED 4 frames.
+3. THE FOOTBRIDGE: an oak plank bridge with a rope rail, 1 square, across the race along x (its planks along y).
+4. RAGNA'S WHEEL, THE OLD STAMP-MILL WHEEL ON ITS RACE: an old, much-mended wooden wheel 10 ft across (80 px), its paddles dipping in the race (water turning it from below), on a stone bank beside the race, with a row of three idle wooden stamps on a cam shaft behind it (the ore it broke is long gone). Footprint 1 square along x by 2 along y, the wheel's plane along y. ANIMATED 8 frames turning; plus 1 frame stopped.
+5. THE COVENANT'S GATE: a small iron gate in a stone frame beside the wheel, lifted a set height by an iron cam arm from the wheel's axle; 1 square, about 32 px tall. Two states: DOWN and LIFTED (water running under it, 4 frames).
+6. THE HEADER CISTERN: a stone tank lined with lead, 3 squares along x by 2 along y, its rim 5 ft (40 px) above the floor, full to near its lip, the water surface ANIMATED 4 frames; drawn so it can be cut whole.
+7. THE CONDUIT'S MOUTH: a stone spout in a wall (a wall module, both facings), a steady stream falling from it; ANIMATED 4 frames.
+8. LEAD PIPE RUNS, dull grey lead pipe a hand thick on iron brackets low on a wall or the floor, 1 square a piece: straight along x, straight along y, an elbow, a tee, and a PIPE DOWN (a pipe turning down into the floor through a lead collar).
+9. THE BRICKED CUT WITH THE RED MARK: a wall module (both facings) of dressed granite in which an old arched opening has been bricked up with rougher, darker brick, a long red slash painted across the brick; and the same as its 12 px STUB.
+10. THE CISTERN STAIR: a narrow stair up into the rock -- a wall module (both facings) with a dark opening and the first steps rising into it; and its head as a floor piece (1 square, both axes), the steps going down.
+
+Draw every piece in its own cell with its name under it; leave space between cells. Water and wheels loop cleanly from the last frame to the first.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+Background: transparent (a PNG with alpha), or if not, one flat hot-pink #FF00FF with no colour of the props near it -- nothing else behind them, no drawn ground shadow, no gradient; frame numbers and labels outside each frame's space.
+```
 ## 119. The spider (SRD 5.1 Spider, a Tiny beast, CR 0): a fight sheet in all five views and its cling row (added 2026-12-08, the quickened seat quickened-1208, on his word) -- IN THE OUTBOX
 
 His word, 12-08, to the lanes desk: *"weird, i thought we could just recut the floor walking spiders at 90 degree difference, I guess outbox the art request"*, then, told the other Spider Climb creatures were named as not asked, *"do the request for all of them, as well as the requests for the ones not in the game"*. The SRD: `srd/19-misc-creatures.md` Spider: Tiny beast, speed 20 ft., climb 20 ft.; Spider Climb, Web Sense, Web Walker; Bite (+4, 1 piercing, DC 9 CON or 1d4 poison). No page of the realm wiki names it. The package is `deep16/_src/outbox/ASK-2026-12-08-spider/` and its `.zip`: `README-FOR-GRIZ.md`, `PASTE-1-spider.md` (the block below), `attach/` (`wolfspider_p1`). Nothing plays it till its foe is built.
