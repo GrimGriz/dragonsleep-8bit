@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-08
 
+- 2026-12-08 · `86ce5f83` · the grid's rules · QUICKENED takes any spell of an action, a cantrip too (the SRD's), and greys with its why when the turn leaves it nothing (bench quicken1208; `pocket1021` 3a re-read); by the seat quickened-1208 · *"do the quickened per SRD"*, *"should we gray out quickened when it becomes useless?"*
 - 2026-12-08 · `de8e3ff1` · the grid's rules · Haste's end takes the move and the action and leaves the bonus action, the SRD's words (bench grid1208b, `8fcc5cdd`); by the grid seat grid-1208 · *"9 - lean"*
 - 2026-12-08 · `1b46e194` · the grid's rules · An area's preview edges every layer it fills, a ground Fireball a half-sphere of squares, and its point lifts into the air on any floor (`rules1021c` part 4 re-read) · *"so a normal fireball will be a half-sphere made of squares"*
 - 2026-12-08 · `14206e36` · the bestiary · The Harbinger no longer toys with a small party · *"lose the toying, they can reload"*
