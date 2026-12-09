@@ -61,6 +61,7 @@
     // side, top open for ventilation) and a 2-square wide opening, small amount of hay somewhere") -- it had been a whole storey with a one-square door at 31
     set(29, 3, 34, 3, 'P'); set(31, 3, 32, 3, '=');
     set(29, 4, 34, 6, '=');                                  // the stable
+    set(34, 7, 34, 7, 'u');                                  // (12-08: the cistern stair, up into the rock behind the trough to the cistern room over the stable -- SK.CISTERN)
     set(29, 6, 32, 6, 'm'); set(33, 6, 33, 6, 't'); set(34, 5, 34, 5, 'h'); set(29, 4, 29, 4, 'h'); // its mangers, the trough off the cistern, the little fodder there is (a second forkful by the half-wall, seen over it from the street: his "small amount of hay somewhere")
     // THE COURT (r8-r13): the oathstone under the light; a temple each side
     set(13, 8, 24, 13, '=');
@@ -306,6 +307,7 @@
     if (key === SK.CART && r >= 26 && t.x >= 23 && t.x <= 25) return 'the mine lift\'s landing'; // (12-03)
     if (key === SK.CART) return r <= 7 && t.x <= 8 ? 'the wagon holding' : r <= 2 && t.x <= 14 ? 'the cart ramp' : t.x === 36 && r <= 6 ? 'the narrow ramp' : r <= 14 && t.x >= 9 && t.x <= 13 ? 'the west loading lane' : r <= 14 && t.x >= 24 && t.x <= 28 ? 'the east loading lane' : r <= 14 && t.x <= 8 ? 'the shroom farm' : r <= 14 && t.x >= 29 ? 'the road to the narrow ramp' : r <= 14 ? 'the road round the drum' : r >= 15 && r <= 17 && t.x >= 10 && t.x <= 13 ? 'the road behind the drum, at the mint\'s door' : r <= 17 && t.x <= 30 ? 'the road behind the drum' : t.x >= 31 ? 'the highway\'s mouth' : t.x <= 10 ? 'the Forge-Father\'s temple' : t.x <= 22 ? 'the forge' : 'the smelters';
     if (r >= 13 && r <= 15 && (t.x === 7 || t.x === 30)) return 'the stair down';
+    if (r === 7 && t.x === 34) return 'the cistern stair'; // (12-08)
     var rm = function (k) { var b = SK.ROOMSAT[k]; return t.x >= b[0] && t.x <= b[2] && r >= b[1] && r <= b[3]; }; // (PASS TWO, 11-12: the hallway and the rooms off it)
     if (r >= 25 && rm('treasury')) return 'the treasury'; // (12-03: the strongroom off the throne room's west end)
     if (r >= 15 && r <= 24) return rm('templeW') ? 'Rekknar\'s temple' : rm('templeE') ? 'the Dormant\'s temple' : rm('assay') ? 'the assay house' : rm('guard') ? 'the garrison\'s guardroom' : rm('ledger') ? 'Ingrith\'s ledger-room' : rm('petition') ? 'the petitioners\' room' : 'the hallway, under the rock';
@@ -554,6 +556,7 @@
     return g.map(function (row) { return row.join(''); });
   };
   SK.CROWS = SK.cbuild();
+  SK.WASH = [[23, 20, 'wash'], [23, 21, 'wash'], [29, 18, 'drain']]; // (x, r, the word: on the smelters' west wall and the wall behind them to the road -- 12-08, the tail water's end)
   SK.CLEGEND = { '#': 'dwarfWall', '=': 'dwarfFloor', D: 'doorway', v: 'skRamp', U: 'skStair', W: 'skWagon', k: 'crate', Q: 'skDrum', n: 'fungus', A: 'skAnvil', b: 'firepit',
     S: 'skRack', F: 'skFurnace', C: 'skCupel', G: 'skGate', g: 'skGateUp', H: 'skLift', M: 'skStair', Y: 'skMouth' };
   Object.assign(M.LAY, { skWagon: ['W'], skDrum: ['#'], skAnvil: ['k'], skRack: ['S'], skFurnace: ['k'], skCupel: ['k'], skGate: ['f'], skGateUp: ['='], skLift: ['k'] });
@@ -613,6 +616,9 @@
     forge: 'The forge: the one fire lit down here, the armory\'s racks along the wall.',
     rackArm: 'The armory\'s racks: splint and chain, axes and hammers, dwarven-made.',
     forgeAnvil: 'The smith\'s anvil, warm.',
+    // (the tail water's two signs by the smelters, 12-08 -- words only, the floor's tiles as they were: SK.WASH)
+    wash: 'A stone washing trough along the wall, a spout over it: the tail water from behind the falls comes down here, what the cistern did not take, to wash the ore before the smelters. It runs slow now, and clean.',
+    drain: 'The drain: a grated mouth in the wall where the washing water goes, out by its own adit through the rock to the mountain\'s foot. Never down the mine.',
     temple: 'The Forge-Father\'s temple: his anvil in the back wall, and the forge\'s noise through the wall.',
     gate: 'The highway gate, shut, its bar down.'
   };
@@ -625,11 +631,11 @@
     { id: 'mint', at: [[11, 18]], title: 'THE MINT', say: [null], to: 'nowhere: the king sealed it.' },
     // (the mine lift's landing north of the smelters, 12-03 later, his "the mine one that goes down brings up raw to be processed, so from there to processing on the level with the
     // forge would be one way the area is entered": up it to the falls-works by the east wheel; its shaft going on down into the mines, not built -- a step there says so and steps back)
-    { id: 'cMineLift', at: [[23, 29], [24, 29]], step: true, title: 'THE MINE LIFT', say: ['The mine lift, the raw ore riding it up to the smelters; up it to the falls-works by the east wheel.'], to: 'the falls-works behind the falls.', go: ['solskaft_falls', 17, 3, [-1, 0], 'raw'] },
+    { id: 'cMineLift', at: [[23, 29], [24, 29]], step: true, title: 'THE MINE LIFT', say: ['The mine lift, the raw ore riding it up to the smelters; up it to the falls-works by the east wheel.'], to: 'the falls-works behind the falls.', go: ['solskaft_garrison', 42, 4, [-1, 0], 'raw'] },
     { id: 'cShaft', at: [[25, 29]], step: true, title: 'THE MINE SHAFT', say: ['The lift\'s shaft goes on down into the mines below, cold air coming up it.'], to: 'down into the mines.' }
     // (the treasury's door gone from the cart level, 12-03, his "1 - lean": the treasury a strongroom off the throne room's west end on the street, SK.TREASURY)
   ];
-  (function () { var o = SK.LABEL || (SK.LABEL = {}), S8 = SK.CS8, Ln = SK.CLINES; o[S8.smelters] = 'the smelters'; o[S8.cupel] = 'the cupel-hearth'; o[S8.rack] = 'the ledger-lamp rack'; o[S8.anvil] = 'the Forge-Father\'s anvil'; o[S8.shrooms] = 'the shroom beds';
+  (function () { var o = SK.LABEL || (SK.LABEL = {}), S8 = SK.CS8, Ln = SK.CLINES; o[S8.smelters] = 'the smelters'; o[S8.cupel] = 'the cupel-hearth'; o[S8.rack] = 'the ledger-lamp rack'; o[S8.anvil] = 'the Forge-Father\'s anvil'; o[S8.shrooms] = 'the shroom beds'; o[Ln.wash] = 'the washing trough'; o[Ln.drain] = 'the drain';
     o[Ln.holding] = 'the wagon'; o[Ln.trap] = 'the hoist-trap'; o[Ln.drum] = 'the drum'; o[Ln.rackArm] = 'the armory\'s racks'; o[Ln.forgeAnvil] = 'the smith\'s anvil'; })();
   SK.WORDS.smith = function () { var s = ((DS.DATA || {}).shops || {}).copperbottom || {}; return [s.greeting || 'Welcome.']; }; /* (no "(His shop and the Winnower are to come.)" (11-16, Griz: "the is to come lines is either removed or built, not reworded" -- removed, the words-and-boxes seat)) */
   // (the gate watch's word with the gate open, 12-03: the first game's "The road's the king's. The gate opens when he walks it, not before." (deep.gateShut) stood against a gate
@@ -655,6 +661,7 @@
     var trig = [], Y = SK.Y, sign = SK.sign;
     trig.push(sign(3, 5, SK.CLINES.holding), sign(4, 5, SK.CLINES.holding), sign(27, 25, SK.CS8.smelters), sign(26, 25, SK.CS8.smelters), sign(25, 25, SK.CS8.smelters), sign(29, 21, SK.CS8.cupel),
       sign(30, 25, SK.CS8.rack), sign(6, 24, SK.CS8.anvil), sign(17, 22, SK.CLINES.forgeAnvil));
+    SK.WASH.forEach(function (w) { trig.push(sign(w[0], w[1], SK.CLINES[w[2]])); }); // (the tail water, 12-08)
     for (var r = 20; r <= 24; r++) trig.push(sign(13, r, SK.CLINES.rackArm));
     (SK.LIFT || []).forEach(function (q) { trig.push(sign(q[0], q[1], SK.CLINES.lift)); });
     [[11, 4], [11, 6], [26, 4], [26, 6]].forEach(function (q) { trig.push(sign(q[0], q[1], SK.CLINES.trap)); });
@@ -1030,9 +1037,10 @@
   // end; west off it the armory and a barracks of three tiers, stripped; east the smokehouse with the brewhouse vat and a barracks of three, two of them made up; past the pool the
   // garrison's way out behind the water, barred from this side. Nobody stands here yet (the muster is the road's, Tuesday's). Its words the seat's: invented.json solskaft-garrison-1203
   SK.GARRISON = 'solskaft_garrison';
-  SK.GROWS = [
+  SK.GROWS = [ // (the garrison's half of the floor behind the falls, x 0-23: its squares as 12-03 laid them, so a save there stands where it stood; 12-08 the mouth by the fall at 16,1 opened
+    // into the way behind the falls, a passage east through the rock at row 1 to the falls-works -- one floor since 12-08, SK.FROWS east of it)
     '########################',
-    '########FFFFFFFFX#######',
+    '########FFFFFFFF========',
     '########~~~~~~~~=#######',
     '#SSSSS=#========#kw=v=k#',
     '#S=====#========#=====k#',
@@ -1048,58 +1056,124 @@
     '########========########',
     '###########UU###########',
     '########################'];
-  SK.GLEGEND = { '#': 'dwarfWall', '=': 'dwarfFloor', D: 'doorway', S: 'skRackS', k: 'crate', w: 'firepit', v: 'skFurnace', b: 'skBed', '~': 'pool', F: 'water', U: 'skStair', X: 'skMouth' };
+  SK.GLEGEND = { '#': 'dwarfWall', '=': 'dwarfFloor', D: 'doorway', S: 'skRackS', k: 'crate', w: 'firepit', v: 'skFurnace', b: 'skBed', '~': 'pool', F: 'water', U: 'skStair', X: 'skMouth',
+    // (the falls-works' pieces, 12-08: grey-boxed stand-ins till art-wanted 117 comes back)
+    L: 'skStair', G: 'skSluice', q: 'skLaunder', J: 'skSpout', W: 'skWheel', V: 'skWheel', C: 'skWeight', Q: 'skWinder', o: 'bridgeV' };
   SK.GAT = { stair: [11, 14], face: [0, -1] }; // (where the stair up sets the party, facing north up the hall)
   SK.GROOMS = { armory: [1, 3, 6, 7, 'the armory'], barracksW: [1, 9, 6, 13, 'the west barracks'], kitchen: [17, 3, 22, 7, 'the smokehouse'], barracksE: [17, 9, 22, 13, 'the east barracks'], hall: [8, 2, 16, 14, 'the garrison\'s hall'] }; // (x0 y0 x1 y1, raw)
   SK.GLINES = {
-    arrive: ['Up the garrison\'s stair: their hall behind the falls, the water loud at its far end.'],
-    hello: 'The garrison\'s hall: the armory and a barracks off its west side, the smokehouse and a barracks off its east, the fall at the far end; the stair down to the guardroom behind.',
+    arrive: ['Behind the falls: the garrison\'s hall with the show fall loud at its far end, and east of it, through the way behind the water, the falls-works -- two wheels turning in a room two storeys tall.'],
+    hello: 'Behind the falls, one floor: the garrison\'s hall, its armory, barracks and smokehouse, the stair down to the guardroom; the way behind the water east to the falls-works -- the launder\'s drop, the two wheels and their lifts, the race and Ragna\'s wheel.',
     armory: 'The armory: spears and axes racked, mail on its stands, all of it oiled and counted.',
     bunkDark: 'A bunk tier, three high, stripped to the boards. Nobody has slept in it this season.',
     bunkMade: 'A bunk tier, three high, the blankets folded square: the watch off duty sleeps here.',
     smoke: 'The smokehouse: meat hung over a low fire, the smoke drawn off up a cut in the rock.',
     brew: 'The brewhouse vat, its lid weighted with a stone.',
-    fall: 'The fall: the mountain\'s water coming down past the end of the hall, loud enough to talk under.',
-    stores: 'Sacks and casks: the garrison\'s own stores.'
+    fall: 'The show fall: what the weir up on the orchard level lets go over its top notch, coming down past the end of the hall, loud enough to talk under. The working water goes round by the launder.',
+    stores: 'Sacks and casks: the garrison\'s own stores.',
+    behind: 'The way behind the falls: a wet passage cut along the back of the show fall, the garrison\'s hall at one end and the falls-works at the other.'
   };
   SK.GBUNKS = { '1,9': 0, '1,11': 0, '1,13': 0, '22,9': 0, '22,11': 1, '22,13': 1 }; // (six tiers, four dark: "four dark barracks tiers out of six" -- 1 made up)
   SK.GDOORS = [
-    { id: 'gDown', at: [[11, 15], [12, 15]], step: true, raw: true, title: 'THE GARRISON\'S STAIR', say: ['Down the stair to the guardroom off the hallway.'], to: 'the street level.', go: ['solskaft', 27, 20, [-1, 0]] },
-    { id: 'gOut', at: [[16, 1]], step: true, raw: true, title: 'THE WAY BEHIND THE FALLS', say: ['A passage behind the water, to the falls-works.'], to: 'the falls-works behind the falls.', go: ['solskaft_falls', 18, 10, [0, -1], 'raw'] } // (barred till 12-03 later; since his "garrison to behind the falls another [way in]", the falls-works, SK.FROWS)
+    { id: 'gDown', at: [[11, 15], [12, 15]], step: true, raw: true, title: 'THE GARRISON\'S STAIR', say: ['Down the stair to the guardroom off the hallway.'], to: 'the street level.', go: ['solskaft', 27, 20, [-1, 0]] }
+    // (gOut and fGarrison, the two ends of "the way behind the falls", were doors between two floors till 12-08; the floors are one now and the way is a passage, SK.BEHIND)
   ];
+  // ================================================================ THE FALLS-WORKS, THE SAME FLOOR (RE-CUT 12-08, the Sólskaft seat solskaft-1208, on the lanes desk's scheme for the water that he
+  // answered "I like it better than what we have for Solskaft at present", then "go ahead and start it now"; his question to it: "Seems the waterfall comes down before the throne room
+  // unless we redirect it on the above floor - I know that I want them to use the water to power the lifts ... I did get two separate seeming floors for the behind the falls area and
+  // I'm not sure why"). The garrison and the falls-works are one storey: one floor since 12-08, the garrison west (x 0-23, its squares as before) and the works east of it (x 24-45,
+  // SK.FX), joined by the way behind the falls. THE WATER, top to bottom: at the intake pool on the orchard level a weir splits the stream by notches at three heights -- the lowest
+  // the covenant's, so the fountains have water first; the next the works'; the rest goes over the top as the show fall the garrison's hall ends at. The works' water runs in a
+  // covered stone launder across the orchard and drops through the floor at the works' north end into a head trough; a sluice gate at each end of the trough feeds a wheel from
+  // above (overshot) in the one-storey drop from the orchard level to this floor -- the works a tall room, both levels. OPENING A WHEEL'S SLUICE ENGAGES IT: the wheel turns a winding
+  // drum, the drum winds the lift's rope over it, a counterweight hung on the far side. The wheels' tail water and what spills when both sluices are shut fall to the race down the
+  // middle, which runs south under the floor past Ragna's stamp-mill wheel -- it meters the fountains' share on to the cistern over the stable (solskaft_cistern); the rest goes on
+  // down to the cart level, to the ore washing and out by the drain. Words the seat's: invented.json solskaft-waterworks-1208.
+  SK.FX = 24; // (the works' x 0 on the joined floor)
+  SK.FROWS = [ // (the works' half, x 0-21 here = 24-45 on the floor: J the launder's drop, q the head trough, G a sluice gate, W a wheel, Q a winding drum, L a lift's platform, C its counterweight, F water, V Ragna's wheel, o the footbridge)
+    '######################',
+    '=====GGqqqJJqqqGG====#',
+    '#CCQ=WW===FF===WW=QCC#',
+    '#LL==WW===FF===WW==LL#',
+    '#LL==WW===FF===WW==LL#',
+    '#====FF===FF===FF====#',
+    '#=========FF=========#',
+    '#=========oo=========#',
+    '#=========FFV========#',
+    '#=========FFV========#',
+    '#=========FF=========#',
+    '#=========FF=========#',
+    '#=========FF=========#',
+    '#=========FF=========#',
+    '#=========FF=========#',
+    '##########FF##########',
+    '######################'];
+  SK.JROWS = SK.GROWS.map(function (row, y) { return row + SK.FROWS[y]; }); // (the floor behind the falls, 46 x 17)
+  SK.FROOMS = { wheelsW: [1, 1, 9, 5, 'the falls-works, by the west wheel'], wheelsE: [12, 1, 20, 5, 'the falls-works, by the east wheel'], bridge: [10, 7, 11, 7, 'the footbridge over the race'], race: [1, 6, 20, 14, 'the falls-works, along the race'] }; // (works x, y)
+  SK.FLINES = {
+    drop: 'The launder\'s drop: the works\' water, brought across the orchard overhead in its covered stone channel, comes down through the ceiling here into the head trough.',
+    trough: 'The head trough, stone-lined, full to its lip, running out to a sluice gate at each end.',
+    sluiceW: 'The west wheel\'s sluice gate. Open it and the trough pours onto the wheel from above and the wheel turns: that is how the orchard lift is engaged. Shut, the wheel stands and the brake holds the lift.',
+    sluiceE: 'The east wheel\'s sluice gate. Open it and the wheel turns and winds the mine lift; it has two chutes, and the one opened decides whether the buckets go round to hoist or to lower.',
+    wheelW: 'The west wheel, overshot, taller than two dwarves: the water falls into its buckets from the trough above and its weight turns it. Its axle drives the winding drum beside the orchard lift.',
+    wheelE: 'The east wheel: a two-way hoist wheel, two rings of buckets facing opposite ways, so it turns whichever way the open chute fills it -- up for ore, down for the empties. A brake band on its axle holds the load.',
+    drumW: 'The orchard lift\'s winding drum: the wheel\'s axle turns it, the lift\'s rope winds onto it, and the rope runs up over a sheave to the orchard level.',
+    drumE: 'The mine lift\'s winding drum, the bigger of the two, its rope paid out a long way down the shaft.',
+    weightW: 'The orchard lift\'s counterweight in its guides: stone in an iron cage, as heavy as the empty platform, so the wheel only lifts the load.',
+    weightE: 'The mine lift\'s counterweight, iron pigs in a cage, riding its guides opposite the platform.',
+    tail: 'The tail pit under the wheel: the spent water drops through a grating to the race below the floor.',
+    fall: 'The spill under the drop: what the trough cannot hold, and all of it when both sluices are shut, falls straight to the race.',
+    stamp: 'The stamp-mill wheel. The ore it broke is long gone; it turns because the covenant says the town\'s fountains must run, and the wheel is what meters them.', // (the first game's, verbatim: first/content/maps/solskaft.json)
+    meter: 'Beside the old wheel, the covenant\'s gate: the wheel turns a cam that lifts it a set height and no more, so the fountains\' share goes on to the conduit for the cistern, and the rest stays in the race.',
+    race: 'The race goes on under the floor through its culvert: the fountains\' share in its conduit to the cistern over the stable, the rest down to the cart level for the ore washing, and out by the drain.',
+    bridge: 'A footbridge across the race, wet with the spray.'
+  };
+  SK.FDOORS = [ // (joined squares: the works' x + SK.FX)
+    { id: 'fLiftW', at: [[25, 3], [26, 3], [25, 4], [26, 4]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The west wheel\'s lift, up to the orchard under the glass.'], to: 'the orchard on the third floor.', go: ['solskaft_orchard', 3, 7, [1, 0], 'raw'] },
+    { id: 'fLiftE', at: [[43, 3], [44, 3], [43, 4], [44, 4]], step: true, raw: true, title: 'THE MINE LIFT', say: ['The east wheel\'s lift, down past the forge\'s level into the mines: it brings the raw ore up to be processed.'], to: 'the cart level, by the smelters.', go: ['solskaft_cart', 24, 28, [0, 1]] }
+  ];
+  SK.BEHIND = [[16, 1], [24, 1]]; // (the way behind the falls' two ends: the garrison's mouth by the fall, the works' west door -- once-step words where gOut and fGarrison were doors)
+  SK.FSIGNS = function () { // [works x, y, text, label]
+    var L = SK.FLINES, s = [[10, 1, L.drop, 'the launder\'s drop'], [11, 1, L.drop, 'the launder\'s drop'], [7, 1, L.trough, 'the head trough'], [8, 1, L.trough, 'the head trough'], [9, 1, L.trough, 'the head trough'],
+      [12, 1, L.trough, 'the head trough'], [13, 1, L.trough, 'the head trough'], [14, 1, L.trough, 'the head trough'], [5, 1, L.sluiceW, 'the west sluice gate'], [6, 1, L.sluiceW, 'the west sluice gate'],
+      [15, 1, L.sluiceE, 'the east sluice gate'], [16, 1, L.sluiceE, 'the east sluice gate'], [3, 2, L.drumW, 'the winding drum'], [18, 2, L.drumE, 'the winding drum'],
+      [1, 2, L.weightW, 'the counterweight'], [2, 2, L.weightW, 'the counterweight'], [19, 2, L.weightE, 'the counterweight'], [20, 2, L.weightE, 'the counterweight'],
+      [5, 5, L.tail, 'the tail pit'], [6, 5, L.tail, 'the tail pit'], [15, 5, L.tail, 'the tail pit'], [16, 5, L.tail, 'the tail pit'], [10, 2, L.fall, 'the spill'], [11, 2, L.fall, 'the spill'],
+      [12, 8, L.stamp, 'the stamp-mill wheel'], [12, 9, L.stamp, 'the stamp-mill wheel'], [13, 9, L.meter, 'the covenant\'s gate'], [10, 15, L.race, 'the culvert'], [11, 15, L.race, 'the culvert'], [10, 7, L.bridge, 'the footbridge']];
+    for (var y = 2; y <= 4; y++) { s.push([5, y, L.wheelW, 'the west wheel'], [6, y, L.wheelW, 'the west wheel'], [15, y, L.wheelE, 'the east wheel'], [16, y, L.wheelE, 'the east wheel']); }
+    return s;
+  };
   SK.gmap = function () {
     var trig = [], sgn = function (x, y, text, label) { trig.push({ id: 'gsign' + x + '_' + y, rect: [x, y, 1, 1], on: 'use', script: 'sk:sign', text: text, label: label }); };
     for (var y = 3; y <= 7; y++) sgn(1, y, SK.GLINES.armory, 'the armory\'s racks'); for (var x = 2; x <= 5; x++) sgn(x, 3, SK.GLINES.armory, 'the armory\'s racks');
     Object.keys(SK.GBUNKS).forEach(function (k) { var q = k.split(',').map(Number); sgn(q[0], q[1], SK.GBUNKS[k] ? SK.GLINES.bunkMade : SK.GLINES.bunkDark, 'the bunks'); });
     sgn(18, 3, SK.GLINES.smoke, 'the smokehouse fire'); sgn(22, 6, SK.GLINES.smoke, 'the smokehouse fire'); sgn(20, 3, SK.GLINES.brew, 'the brewhouse vat'); sgn(17, 3, SK.GLINES.stores, 'the stores'); sgn(22, 3, SK.GLINES.stores, 'the stores'); sgn(22, 4, SK.GLINES.stores, 'the stores');
-    for (var fx = 8; fx <= 15; fx++) sgn(fx, 1, SK.GLINES.fall, 'the fall');
-    SK.GDOORS.forEach(function (d) { d.at.forEach(function (q, i) { trig.push({ id: 'door_' + d.id + i, rect: [q[0], q[1], 1, 1], on: 'step', script: 'sk:door', door: d.id, label: d.title.toLowerCase() }); }); });
+    for (var fx = 8; fx <= 15; fx++) sgn(fx, 1, SK.GLINES.fall, 'the show fall');
+    SK.FSIGNS().forEach(function (s) { sgn(s[0] + SK.FX, s[1], s[2], s[3]); });
+    SK.BEHIND.forEach(function (q, i) { trig.push({ id: i ? 'fGarrison' : 'gOut', rect: [q[0], q[1], 1, 1], on: 'step', script: 'sk:sign', text: SK.GLINES.behind, once: true }); });
+    SK.GDOORS.concat(SK.FDOORS).forEach(function (d) { d.at.forEach(function (q, i) { trig.push({ id: 'door_' + d.id + i, rect: [q[0], q[1], 1, 1], on: 'step', script: 'sk:door', door: d.id, label: d.title.toLowerCase() }); }); });
     trig.forEach(function (t) { if (t.label && D.roam && D.roam.USE_NAME) D.roam.USE_NAME[t.id] = t.label; });
-    var L = function (id, x, y, b, dm) { return { id: id, kind: 'map', x: x, y: y, bright: b, dim: dm, color: 'fire', flame: true, seep: true }; };
-    var lights = [L('gkHall1', 8, 4, 5, 10), L('gkHall2', 15, 4, 5, 10), L('gkHall3', 8, 12, 5, 10), L('gkHall4', 15, 12, 5, 10), L('gkArmory', 4, 5, 5, 10), L('gkSmoke', 21, 3, 10, 15), L('gkBarracks', 19, 11, 5, 10)]; // (the west barracks dark)
-    return { id: SK.GARRISON, name: 'Sólskaft', rows: SK.GROWS.slice(), legend: SK.GLEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: [], triggers: trig, chests: [] };
+    var L = function (id, x, y, b, dm) { return { id: id, kind: 'map', x: x, y: y, bright: b, dim: dm, color: 'fire', flame: true, seep: true }; }, X = SK.FX;
+    var lights = [L('gkHall1', 8, 4, 5, 10), L('gkHall2', 15, 4, 5, 10), L('gkHall3', 8, 12, 5, 10), L('gkHall4', 15, 12, 5, 10), L('gkArmory', 4, 5, 5, 10), L('gkSmoke', 21, 3, 10, 15), L('gkBarracks', 19, 11, 5, 10), // (the west barracks dark)
+      L('gkBehind', 20, 1, 5, 5), L('fkW', X + 4, 5, 5, 10), L('fkE', X + 17, 5, 5, 10), L('fkS', X + 7, 11, 5, 10), L('fkStamp', X + 14, 9, 5, 10)];
+    return { id: SK.GARRISON, name: 'Sólskaft', rows: SK.JROWS.slice(), legend: SK.GLEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: [], triggers: trig, chests: [] };
   };
-  SK.whereG = function (t) { var ks = Object.keys(SK.GROOMS); for (var i = 0; i < ks.length; i++) { var b = SK.GROOMS[ks[i]]; if (t.x >= b[0] && t.x <= b[2] && t.y >= b[1] && t.y <= b[3]) return b[4]; } return t.y <= 2 ? 'the fall\'s pool' : 'the garrison\'s stair'; };
-  M.FLOORS[SK.GARRISON] = { src: SK.GARRISON, own: true, map: SK.gmap, door: SK.GARRISON, place: 'Sólskaft', sub: 'the garrison, behind the falls', save: true, clock: true, iso: true,
+  SK.whereG = function (t) {
+    var inB = function (b, dx) { return t.x - dx >= b[0] && t.x - dx <= b[2] && t.y >= b[1] && t.y <= b[3]; }, ks = Object.keys(SK.GROOMS), i;
+    if (t.x >= SK.FX) { var kf = Object.keys(SK.FROOMS); for (i = 0; i < kf.length; i++) if (inB(SK.FROOMS[kf[i]], SK.FX)) return SK.FROOMS[kf[i]][4]; return t.y <= 1 && t.x <= SK.FX + 4 ? 'the way behind the falls' : 'the falls-works'; }
+    if (t.y === 1 && t.x >= 16) return 'the way behind the falls';
+    for (i = 0; i < ks.length; i++) if (inB(SK.GROOMS[ks[i]], 0)) return SK.GROOMS[ks[i]][4];
+    return t.y <= 2 ? 'the fall\'s pool' : 'the garrison\'s stair';
+  };
+  M.FLOORS[SK.GARRISON] = { src: SK.GARRISON, own: true, map: SK.gmap, door: SK.GARRISON, place: 'Sólskaft', sub: 'behind the falls: the garrison and the falls-works', save: true, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: M.seepPhase, phaseLine: function () { return ''; }, gates: { stair: [SK.GAT.stair[0], SK.GAT.stair[1], SK.GAT.face] } };
   (function () { var d = SK.DOORS.filter(function (z) { return z.id === 'stair'; })[0]; if (d) { d.go = [SK.GARRISON, SK.GAT.stair[0], SK.GAT.stair[1], SK.GAT.face, 'raw']; d.to = 'the garrison\'s floor behind the falls.'; } })(); // (the guardroom's stair up goes there now: 12-03)
+  Object.assign(M.LAY, { skWheel: ['k'], skSluice: ['f'], skLaunder: ['k'], skSpout: ['w'], skWeight: ['k'], skWinder: ['k'], skWeir: ['f'], skOfftake: ['k'], skPipe: ['k'], skCistern: ['D'], skRunnel: ['~'], skBrick: ['#'] }); // (the waterworks' grey-box stand-ins, 12-08)
 
-  // ================================================================ THE FALLS-WORKS, ITS TWO LIFTS AND THE ORCHARD (12-03 later, the Sólskaft seat solskaft-1203 in its second worktree, his words to the
-  // lanes desk: "the notion is by engaging different water wheels the lifts bring things down from the third floor and down into the mines, one on each side of the fall"; "based on
-  // distance and the fall - the mine one that goes down brings up raw to be processed, so from there to processing on the level with the forge would be one way the area is entered,
-  // garrison to behind the falls another"; the orchard "fruit trees and something else" -- SK-6 RULED 09-26d, "apple orchard and whatever else makes sense for east Washington state
-  // climate" (TarlynsPit/wiki/ear-queue.md); "ragna's wheel is part of waterfall to fountain plumbing I think" -- the realm page's falls-works: "the race comes down off the Sunshaft
-  // and turns the old stamp-mill wheel ... it turns because the water covenant says the town's fountains must run, and the wheel is what meters them", the bricked cut beside it).
-  // GREY-BOXED, as the garrison (his "it doesn't have to be pretty, but if we can get all of solskaft walkable its a win"). THE FALLS-WORKS behind the falls: the fall coming down at
-  // its north end and its race running south down the middle to the culvert (on to the cistern by the doors and the fountains), a footbridge across it; a water wheel on each bank by
-  // the fall, each geared to its lift -- the WEST lift up to the orchard, the EAST lift (the mine lift) down past the forge's level into the mines; on the race the old stamp-mill
-  // wheel, Ragna's, that meters the fountains; the bricked cut in the west wall; the way behind the water to the garrison. THE ORCHARD on the third floor under the glass: apples, pears
-  // and cherries in rows (the seat's reading of "whatever else makes sense for east Washington state climate", with the art desk's roof crowns, apple and pear), the Sunshaft's hole
-  // railed in its middle, the lift's head at its west side. ON THE CART LEVEL, by the smelters: the mine lift's landing, and its shaft head going on down (stopped there: the mines
-  // below are not built). Every SK.UP floor is its own grid in raw squares (y down the rows); its words the seat's: invented.json solskaft-falls-orchard-1203
-  SK.UP = {}; SK.UPDOORS = SK.GDOORS.slice();
-  SK.UP[SK.GARRISON] = { name: 'the garrison, behind the falls', lines: SK.GLINES, where: SK.whereG };
-  M.LAY.skWheel = ['k'];
+  // ================================================================ THE FLOORS ABOVE, ONE REGISTRY (12-03; the falls-works folded into the garrison's floor 12-08): the orchard and the cistern room
+  // each its own grid in raw squares (y down the rows); a save on the old falls-works floor (solskaft_falls, 12-03 to 12-08) loads onto the joined floor (SK.FALLSAT)
+  SK.UP = {}; SK.UPDOORS = SK.GDOORS.concat(SK.FDOORS);
+  SK.UP[SK.GARRISON] = { name: 'behind the falls', lines: SK.GLINES, where: SK.whereG };
   SK.upFloor = function (key, o) { // (o: name, sub, rows, legend, lines {arrive, hello}, doors, signs [[x, y, text, label]], lights(hour), rooms {k: [x0 y0 x1 y1 name]}, at [x, y], face, dflt)
     SK.UP[key] = { name: o.name, lines: o.lines, where: function (t) { var ks = Object.keys(o.rooms || {}); for (var i = 0; i < ks.length; i++) { var b = o.rooms[ks[i]]; if (t.x >= b[0] && t.x <= b[2] && t.y >= b[1] && t.y <= b[3]) return b[4]; } return o.dflt; } };
     SK.UPDOORS = SK.UPDOORS.concat(o.doors);
@@ -1112,68 +1186,89 @@
         return { id: key, name: 'Sólskaft', rows: o.rows.slice(), legend: o.legend, music: 'dungeon', exits: {}, dark: true, lights: o.lights(hour), npcs: [], triggers: trig, chests: [] };
       } };
   };
-  SK.FALLS = 'solskaft_falls'; SK.ORCHARD = 'solskaft_orchard';
-  SK.FROWS = [
-    '######################',
-    '##########FF##########',
-    '##========FF========##',
-    '##LL====WWFFWW====LL##',
-    '##LL====WWFFWW====LL##',
-    '##========FF========##',
-    '##========FF========##',
-    '##========oo========##',
-    '##========FFV=======##',
-    '##========FFV=======##',
-    '##========FF========##',
-    '##========FF======XX##',
-    '##########FF##########',
-    '######################'];
-  SK.FLINES = {
-    arrive: ['Behind the falls: the falls-works, the water loud, a wheel turning on each bank and the race running down the middle.'],
-    hello: 'The falls-works: the fall at the north end, a water wheel and a lift on each bank -- the west lift up to the orchard, the east one down to the mines -- the race down the middle under a footbridge, the old wheel on it; the way behind the water to the garrison.',
-    fall: 'The fall: the mountain\'s water coming down from the intake at the back of the glass, loud enough to talk under.',
-    wheelW: 'A water wheel on the fall\'s west edge, geared to the lift beside it: engaged, it hoists the orchard\'s lift.',
-    wheelE: 'A water wheel on the fall\'s east edge, geared to the lift beside it: engaged, it winds the mine lift up and down its shaft.',
-    stamp: 'The stamp-mill wheel. The ore it broke is long gone; it turns because the covenant says the town\'s fountains must run, and the wheel is what meters them.', // (the first game's, verbatim: first/content/maps/solskaft.json)
-    race: 'The race goes on under the floor through its culvert: to the cistern by the doors, and the fountains.',
-    bridge: 'A footbridge across the race, wet with the spray.'
+  SK.FALLS = SK.GARRISON; SK.ORCHARD = 'solskaft_orchard'; SK.CISTERN = 'solskaft_cistern'; // (SK.FALLS kept as a name for the works' floor: it is the garrison's since 12-08)
+  SK.OLDFALLS = 'solskaft_falls';
+  SK.FALLSAT = function (sq) { // (a square saved on the old falls-works floor, onto the joined one: the works' x + SK.FX where that square is open, else by the orchard lift)
+    var x = (sq || [])[0] + SK.FX, y = (sq || [])[1], row = SK.JROWS[y] || '', c = row.charAt(x);
+    return c && '=o'.indexOf(c) >= 0 ? [x, y] : [SK.FX + 3, 4];
   };
-  SK.FDOORS = [
-    { id: 'fLiftW', at: [[2, 3], [3, 3], [2, 4], [3, 4]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The west wheel\'s lift, up to the orchard under the glass.'], to: 'the orchard on the third floor.', go: [SK.ORCHARD, 3, 7, [1, 0], 'raw'] },
-    { id: 'fLiftE', at: [[18, 3], [19, 3], [18, 4], [19, 4]], step: true, raw: true, title: 'THE MINE LIFT', say: ['The east wheel\'s lift, down past the forge\'s level into the mines: it brings the raw ore up to be processed.'], to: 'the cart level, by the smelters.', go: ['solskaft_cart', 24, 28, [0, 1]] },
-    { id: 'fGarrison', at: [[18, 11], [19, 11]], step: true, raw: true, title: 'THE WAY BEHIND THE FALLS', say: ['Behind the water, back to the garrison\'s hall.'], to: 'the garrison.', go: [SK.GARRISON, 16, 2, [0, 1], 'raw'] }
-  ];
-  SK.upFloor(SK.FALLS, { name: 'the falls-works, behind the falls', sub: 'the falls-works, behind the falls', rows: SK.FROWS, lines: SK.FLINES, doors: SK.FDOORS, at: [17, 3], face: [-1, 0],
-    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', F: 'water', o: 'bridgeV', W: 'skWheel', V: 'skWheel', L: 'skStair', X: 'skMouth' },
-    signs: [[10, 1, SK.FLINES.fall, 'the fall'], [11, 1, SK.FLINES.fall, 'the fall'], [8, 3, SK.FLINES.wheelW, 'the west wheel'], [8, 4, SK.FLINES.wheelW, 'the west wheel'], [13, 3, SK.FLINES.wheelE, 'the east wheel'], [13, 4, SK.FLINES.wheelE, 'the east wheel'],
-      [12, 8, SK.FLINES.stamp, 'the stamp-mill wheel'], [12, 9, SK.FLINES.stamp, 'the stamp-mill wheel'], [1, 10, SK.S8.brick, 'the bricked cut'], [10, 12, SK.FLINES.race, 'the culvert'], [11, 12, SK.FLINES.race, 'the culvert'], [10, 7, SK.FLINES.bridge, 'the footbridge']],
-    rooms: { west: [2, 2, 9, 11, 'the falls-works, the west bank'], east: [12, 2, 19, 11, 'the falls-works, the east bank'], bridge: [10, 7, 11, 7, 'the footbridge over the race'] }, dflt: 'the falls-works',
-    lights: function () { var L = function (id, x, y, b, dm) { return { id: id, kind: 'map', x: x, y: y, bright: b, dim: dm, color: 'fire', flame: true, seep: true }; }; return [L('fkW', 5, 5, 5, 10), L('fkE', 16, 5, 5, 10), L('fkS', 7, 10, 5, 10), L('fkStamp', 14, 9, 5, 10)]; } });
-  SK.OROWS = (function () { // (the orchard, built: grass under the glass, its trees in rows, the Sunshaft's hole railed, the lift's head on the west)
-    var W = 24, H = 15, g = [], x, y; for (y = 0; y < H; y++) { g.push([]); for (x = 0; x < W; x++) g[y].push(x === 0 || y === 0 || x === W - 1 || y === H - 1 ? '#' : 'g'); }
+  SK.OROWS = (function () { // (the orchard, built 12-03: grass under the glass, its trees in rows, the Sunshaft's hole railed, the lift's head on the west; 12-08 four squares wider on the east
+    // for the intake pool and its weir, and the covered launder along the north wall from the weir to the drop, two offtakes off it and their runnels)
+    var W = 28, H = 15, g = [], x, y; for (y = 0; y < H; y++) { g.push([]); for (x = 0; x < W; x++) g[y].push(x === 0 || y === 0 || x === W - 1 || y === H - 1 ? '#' : 'g'); }
     [2, 4, 10, 12].forEach(function (r) { [5, 7, 9].forEach(function (c) { g[r][c] = 'a'; }); });   // apples, west
     [2, 4].forEach(function (r) { [15, 17, 19, 21].forEach(function (c) { g[r][c] = 'p'; }); });       // pears, east
     [10, 12].forEach(function (r) { [15, 17, 19, 21].forEach(function (c) { g[r][c] = 'c'; }); });     // cherries, east
     for (y = 6; y <= 8; y++) for (x = 11; x <= 13; x++) g[y][x] = 'f';                                  // the Sunshaft's hole, railed
     for (y = 6; y <= 7; y++) for (x = 1; x <= 2; x++) g[y][x] = 'L';                                    // the lift's head
+    for (x = 24; x <= 26; x++) { g[0][x] = 'F'; for (y = 1; y <= 3; y++) g[y][x] = 'F'; }            // the intake pool, and the show fall going over its north lip
+    for (y = 1; y <= 3; y++) { g[y][27] = 'F'; g[y][23] = 'Y'; }                                      // the stream in from the mountain's face; the weir
+    g[4][25] = 'H';                                                                                     // the covenant's notch: its conduit down
+    for (x = 12; x <= 22; x++) g[1][x] = 'q';                                                         // the covered launder along the north wall
+    g[1][10] = 'J'; g[1][11] = 'J';                                                                     // the launder's drop, down to the falls-works' head trough
+    g[1][12] = 'O'; g[1][18] = 'O';                                                                     // the offtakes
+    for (x = 3; x <= 9; x++) g[1][x] = 'r'; for (y = 2; y <= 12; y++) g[y][18] = 'r';                  // their runnels: west along the apples, south between the pears and the cherries
     return g.map(function (row) { return row.join(''); });
   })();
   SK.OLINES = {
-    arrive: ['Up the lift to the third floor: the orchard under the glass, light coming down through it onto rows of fruit trees.'],
-    hello: 'The orchard under the glass: apples on the west side, pears and cherries on the east, the Sunshaft\'s hole railed in the middle; the lift down to the falls-works on the west.',
+    arrive: ['Up the lift to the third floor: the orchard under the glass, light coming down through it onto rows of fruit trees, and the sound of water in the stone channel along the back wall.'],
+    hello: 'The orchard under the glass: apples on the west side, pears and cherries on the east, the Sunshaft\'s hole railed in the middle; the intake pool and its weir in the north-east, the covered launder along the north wall to its drop; the lift down to the falls-works on the west.',
     apple: 'Apple trees in their rows, pruned low and wide under the glass.',
     pear: 'Pear trees, the fruit set along the spurs.',
     cherry: 'Cherry trees in a short row, the fruit netted.',
-    hole: 'The Sunshaft\'s hole in the orchard\'s floor, railed: straight down through the street to the oathstone.'
+    hole: 'The Sunshaft\'s hole in the orchard\'s floor, railed: straight down through the street to the oathstone.',
+    pool: 'The intake pool: the mountain\'s stream comes in off the face here, at the back of the glass, and stills before the weir.',
+    inflow: 'The stream in from the mountain\'s face, cold and quick.',
+    lip: 'The pool\'s north lip: what the weir does not take goes over it as the show fall, down past the garrison\'s hall.',
+    weir: 'The weir: a dressed stone wall across the pool with notches cut at three heights. The lowest is the covenant\'s, so the fountains drink first; the next is the works\'; what rises over both goes over the lip as the show fall.',
+    covenant: 'The covenant\'s notch, the lowest in the weir: its water goes down a conduit of its own to the race behind the falls, before the works or the show fall have any. In a dry year it is the only one running.',
+    launder: 'The launder: a stone channel with slab covers, carrying the works\' water along the back wall to the drop.',
+    offtake: 'An offtake: a little wooden gate in the launder\'s side, lifted a hand\'s width. The orchard drinks off the works\' water as it goes by.',
+    runnel: 'A runnel, a stone gutter a hand deep, carrying the offtake\'s water along the trees.',
+    drop: 'The launder\'s drop: the channel ends at a stone mouth and the water goes down through the floor to the falls-works\' head trough, a storey below.'
   };
   SK.ODOORS = [
-    { id: 'oLift', at: [[1, 6], [2, 6], [1, 7], [2, 7]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The lift down by the fall, the crops riding it to the falls-works.'], to: 'the falls-works.', go: [SK.FALLS, 4, 3, [1, 0], 'raw'] }
+    { id: 'oLift', at: [[1, 6], [2, 6], [1, 7], [2, 7]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The lift down by the west wheel, the crops riding it to the falls-works.'], to: 'the falls-works.', go: [SK.GARRISON, SK.FX + 3, 4, [1, 0], 'raw'] }
   ];
   SK.upFloor(SK.ORCHARD, { name: 'the orchard, under the glass', sub: 'the orchard, under the glass', rows: SK.OROWS, lines: SK.OLINES, doors: SK.ODOORS, at: [3, 7], face: [1, 0],
-    legend: { '#': 'dwarfWall', g: 'grass', a: 'tree', p: 'tree', c: 'tree', f: 'fence', L: 'skStair' },
-    signs: (function () { var s = []; SK.OROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { var c = row.charAt(x); if (c === 'a') s.push([x, y, SK.OLINES.apple, 'the apple trees']); else if (c === 'p') s.push([x, y, SK.OLINES.pear, 'the pear trees']); else if (c === 'c') s.push([x, y, SK.OLINES.cherry, 'the cherry trees']); else if (c === 'f') s.push([x, y, SK.OLINES.hole, 'the Sunshaft\'s hole']); } }); return s; })(),
-    rooms: {}, dflt: 'the orchard, under the glass',
-    lights: function (hour) { var day = hour == null || !M.night(hour), out = []; if (day) [[6, 3], [18, 3], [6, 11], [18, 11], [12, 7]].forEach(function (q, i) { out.push({ id: 'okGlass' + i, kind: 'map', x: q[0], y: q[1], bright: 10, dim: 20, color: 'bone', flame: false, seep: true }); }); out.push({ id: 'okLift', kind: 'map', x: 3, y: 6, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }); return out; } }); // (the glass's light by day, as the street's south stretch: SK.lights)
+    legend: { '#': 'dwarfWall', g: 'grass', a: 'tree', p: 'tree', c: 'tree', f: 'fence', L: 'skStair', F: 'water', Y: 'skWeir', H: 'skPipe', q: 'skLaunder', J: 'skSpout', O: 'skOfftake', r: 'skRunnel' },
+    signs: (function () { var s = [], Ln = SK.OLINES, by = { a: [Ln.apple, 'the apple trees'], p: [Ln.pear, 'the pear trees'], c: [Ln.cherry, 'the cherry trees'], f: [Ln.hole, 'the Sunshaft\'s hole'], Y: [Ln.weir, 'the weir'], H: [Ln.covenant, 'the covenant\'s notch'],
+        q: [Ln.launder, 'the launder'], J: [Ln.drop, 'the launder\'s drop'], O: [Ln.offtake, 'an offtake'], r: [Ln.runnel, 'a runnel'] };
+      SK.OROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { var c = row.charAt(x), w = by[c]; if (c === 'F') w = x === 27 ? [Ln.inflow, 'the stream'] : y === 0 ? [Ln.lip, 'the lip'] : [Ln.pool, 'the intake pool']; if (w) s.push([x, y, w[0], w[1]]); } }); return s; })(),
+    rooms: { intake: [22, 1, 26, 5, 'the orchard, by the intake pool'] }, dflt: 'the orchard, under the glass',
+    lights: function (hour) { var day = hour == null || !M.night(hour), out = []; if (day) [[6, 3], [18, 3], [6, 11], [18, 11], [12, 7], [24, 4]].forEach(function (q, i) { out.push({ id: 'okGlass' + i, kind: 'map', x: q[0], y: q[1], bright: 10, dim: 20, color: 'bone', flame: false, seep: true }); }); out.push({ id: 'okLift', kind: 'map', x: 3, y: 6, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }); return out; } }); // (the glass's light by day, as the street's south stretch: SK.lights)
+
+  // ================================================================ THE CISTERN ROOM (12-08, the same seat): the realm's one small cistern -- "It stands at the east front of the second floor, over the
+  // stable, and the bricked cut with the red mark is there" (TarlynsPit/wiki/solskaft.md, CANON 11-11, his "5 - yes"; the fountains' spouts 10 ft up the facade, so the cistern sits above
+  // them). A header tank whose height pushes the fountains; the conduit in from the race behind the falls (the share Ragna's wheel meters); lead pipes down to Fountain Street's spouts
+  // and to the stable's trough, an overflow to the cart level; the bricked cut in its north wall with the first game's words (SK.S8.brick -- in the falls-works' west wall 12-03 to 12-08,
+  // moved here on the CANON). Up to it: a narrow stair from the stable's north-east corner, cut into the rock behind the trough (the street's one square carved, 34, r7). Grey-boxed.
+  SK.CIROWS = [ // (T the header tank, P a lead pipe down, c the conduit's mouth, B the bricked cut, U the stair down)
+    '###B######',
+    'c==TTT==U#',
+    '#==TTT===#',
+    '#P=P=P===#',
+    '#========#',
+    '##########'];
+  SK.CILINES = {
+    arrive: ['Up the narrow stair behind the stable: the cistern room, low and close, a stone tank filling most of it and the sound of water dripping into it.'],
+    hello: 'The cistern room over the stable: the header tank, the conduit in from behind the falls, the lead pipes down to the fountains and the trough; the bricked cut in the north wall; the stair down to the stable.',
+    tank: 'The header tank: dwarf-cut stone, lead-lined, full. It stands higher than the fountains\' spouts out front, and its height is what pushes their water up and out.',
+    conduit: 'The conduit\'s mouth: the fountains\' share, metered at Ragna\'s wheel behind the falls, comes in here and falls into the tank.',
+    pipeF: 'A lead pipe out of the tank\'s foot and down through the floor: to Fountain Street, the spouts ten feet up the Edifice\'s face.',
+    pipeT: 'A lead pipe down through the floor to the stable\'s trough.',
+    pipeO: 'The overflow: when the tank is full the rest runs off here, down a drain to the cart level.'
+  };
+  SK.CIDOORS = [
+    { id: 'ciDown', at: [[8, 1]], step: true, raw: true, title: 'THE CISTERN STAIR', say: ['Down the narrow stair to the stable.'], to: 'the street level, the guest stable.', go: ['solskaft', 34, 6, [0, 1]] }
+  ];
+  SK.upFloor(SK.CISTERN, { name: 'the cistern room, over the stable', sub: 'the cistern room, over the stable', rows: SK.CIROWS, lines: SK.CILINES, doors: SK.CIDOORS, at: [7, 1], face: [-1, 0],
+    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', T: 'skCistern', P: 'skPipe', c: 'skPipe', B: 'skBrick', U: 'skStair' },
+    signs: [[3, 1, SK.CILINES.tank, 'the header tank'], [4, 1, SK.CILINES.tank, 'the header tank'], [5, 1, SK.CILINES.tank, 'the header tank'], [3, 2, SK.CILINES.tank, 'the header tank'], [4, 2, SK.CILINES.tank, 'the header tank'], [5, 2, SK.CILINES.tank, 'the header tank'],
+      [0, 1, SK.CILINES.conduit, 'the conduit'], [1, 3, SK.CILINES.pipeO, 'the overflow'], [3, 3, SK.CILINES.pipeF, 'the fountains\' pipe'], [5, 3, SK.CILINES.pipeT, 'the trough\'s pipe'], [3, 0, SK.S8.brick, 'the bricked cut']],
+    rooms: {}, dflt: 'the cistern room, over the stable',
+    lights: function () { return [{ id: 'ciLamp', kind: 'map', x: 7, y: 3, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }]; } });
+  (function () { var d = { id: 'cistern', at: [[34, 7]], step: true, title: 'THE CISTERN STAIR', say: ['A narrow stair up into the rock behind the trough, to the cistern over the stable.'], to: 'the cistern room, over the stable.', go: [SK.CISTERN, 7, 1, [-1, 0], 'raw'] };
+    if (!SK.doorAt(34, 7)) SK.DOORS.push(d); })(); // (the street's door up to it: 12-08)
 
   // ---------------------------------------------------------------- THE VAULT DOORS JOINED (RULED 11-11 night, his "go ahead and build your leans 1-3": the street joined to Silverton's
   // vault doors, saving on). Out: the vault doors onto the Gate Plaza a step south of the Edifice's threshold (js/town.js marks.vault). In: E at that threshold, Silverton's floor, to a
@@ -1185,6 +1280,8 @@
     if (W.APPROACH) { W.APPROACH.solskaft = { mi: 4, z: Infinity }; W.APPROACH.solskaft_cart = { mi: 4, z: Infinity }; } // (as the Warrens' site-less door has: every door's approach the area's closest zoom, js/world.js W.closeZ -- bench world1103)
     Object.keys(SK.LODGE).concat(Object.keys(SK.UP || {})).forEach(function (k) { W.DOORS[k] = { roam: k, gates: { stair: [0, 1] } }; if (W.APPROACH) W.APPROACH[k] = { mi: 4, z: Infinity }; }); // (Ásdís's room and the garrison's floor save, 12-03: each its own door, as the street's)
   }
+  // a save on the falls-works' own floor of 12-03 to 12-08 (solskaft_falls) loads onto the floor behind the falls it is part of now, its square carried over (SK.FALLSAT)
+  if (D.house && D.house.toTown) { var toTown0 = D.house.toTown; D.house.toTown = function (id, gate, sq, dir) { if (id === SK.OLDFALLS) { id = SK.GARRISON; gate = 'stair'; sq = SK.FALLSAT(sq); } return toTown0.call(this, id, gate, sq, dir); }; }
   SK.WALK8 = '.=r,gdo'; // (the town's squares a party can stand on, as js/iso.js lays them: open and nothing standing)
   SK.vaultOut = function () { // (the plaza square nearest the threshold's south, ring by ring, that the party can stand on -- 11-12: the square a step south was a woodpile, and the town stood the party at its south gate)
     var L = (T.laidF && T.laidF[T.SCALE]) || (T.laidF = T.laidF || {}, T.laidF[T.SCALE] = T.lay(null, T.SCALE)), v = L.marks.vault; if (!v) return null;
@@ -1224,8 +1321,9 @@
     // (12-03, the Sólskaft seat solskaft-1203: the treasury off the throne room, the garrison's floor -- his "1 - lean", "10 - ... if we can get all of solskaft walkable its a win")
     { id: 'treasury', key: 'solskaft', label: 'THE TREASURY: the strongroom off the throne room', note: 'In the throne room by its west wall: the treasury\'s door, the king\'s own. Step in: open, and empty -- what it held went down to Deepholm at the withdrawal.', at: [11, 28], hour: 12 },
     { id: 'garrison', key: 'solskaft_garrison', label: 'THE GARRISON BEHIND THE FALLS: the hall, the armory, the barracks, the smokehouse', note: 'At the head of the garrison\'s stair, up from the guardroom: the hall runs north to the fall\'s pool. West, the armory and a barracks of three tiers, stripped; east, the smokehouse with the brewhouse vat and a barracks, two tiers made up. Past the pool the way behind the water to the falls-works. Grey-boxed: the grid\'s own squares.', at: [11, 14], hour: 10 },
-    { id: 'falls', key: 'solskaft_falls', label: 'THE FALLS-WORKS: the fall, the two wheels and their lifts, the stamp-mill wheel', note: 'In the falls-works behind the falls, by the east wheel: the fall at the north end, a water wheel each side of it geared to a lift -- the west one up to the orchard, the east one down to the mines; the race down the middle under a footbridge, the old stamp-mill wheel on it that meters the fountains (Ragna\'s); the bricked cut in the west wall; the way behind the water to the garrison. Grey-boxed.', at: [17, 3], hour: 10 },
-    { id: 'orchard', key: 'solskaft_orchard', label: 'THE ORCHARD UNDER THE GLASS: apples, pears, cherries', note: 'At the lift\'s head on the third floor at noon: the orchard under the glass, apple trees in rows on the west, pears and cherries on the east, the Sunshaft\'s hole railed in the middle. Grey-boxed.', at: [3, 7], hour: 12 },
+    { id: 'falls', key: 'solskaft_garrison', label: 'THE FALLS-WORKS: the launder\'s drop, the two wheels, their sluices, drums and lifts, Ragna\'s wheel', note: 'Behind the falls by the east wheel (one floor with the garrison since 12-08, the way behind the water west to its hall): the launder\'s drop at the north end into the head trough, a sluice gate at each end feeding a wheel from above, each wheel turning a winding drum for its lift -- the west up to the orchard, the east, two-way, down to the mines; the race down the middle under a footbridge, Ragna\'s stamp-mill wheel on it metering the fountains\' share. Grey-boxed.', at: [37, 3], hour: 10 },
+    { id: 'orchard', key: 'solskaft_orchard', label: 'THE ORCHARD UNDER THE GLASS: the trees, the intake pool and its weir, the launder', note: 'At the lift\'s head on the third floor at noon: the orchard under the glass, apple trees in rows on the west, pears and cherries on the east, the Sunshaft\'s hole railed in the middle; along the north wall the covered launder from the weir at the intake pool to its drop, its two offtakes and their runnels. Grey-boxed.', at: [3, 7], hour: 12 },
+    { id: 'cistern', key: 'solskaft_cistern', label: 'THE CISTERN ROOM over the stable: the header tank, the pipes, the bricked cut', note: 'Up the narrow stair behind the stable\'s trough: the header tank whose height pushes the fountains, the conduit in from behind the falls, the lead pipes down to Fountain Street and the trough, the overflow; in the north wall the bricked cut with its red mark (the first game\'s words). Grey-boxed.', at: [7, 1], hour: 10 },
     { id: 'minelift', key: 'solskaft_cart', label: 'THE MINE LIFT\'S LANDING by the smelters', note: 'On the cart level north of the smelters: the working mine lift, the raw ore riding it up to be processed, up it to the falls-works; its shaft going on down into the mines.', at: [24, 27], hour: 10 }
   ]);
   SK.play = function (bt) {

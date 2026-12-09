@@ -8435,6 +8435,67 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preQ);
     return;
   }
+  // SÓLSKAFT'S WATER, RE-CUT (mode=solskaft1208; the Sólskaft seat solskaft-1208, on the lanes desk's scheme he answered "I like it better than what we have for Solskaft at present",
+  // then "go ahead and start it now"): (1) the garrison and the falls-works ONE floor (solskaft_garrison, the works east of the garrison): walked from the stair's head to the works'
+  // east wheel by the way behind the falls, its two ends' words; no solskaft_falls floor; (2) every door of the changed floors ridden both ways -- the guardroom's stair, the orchard
+  // lift, the mine lift, the cistern stair; (3) a save on the old falls-works floor loads onto the joined one, on its square; (4) the works' pieces: the launder's drop, two sluice gates,
+  // two wheels, two drums, two counterweights, Ragna's wheel the first game's words, the bricked cut NOT here; (5) the orchard: the weir, the covenant's notch, the launder, two
+  // offtakes, the trees as before; (6) the cistern room: the tank, the pipes, the bricked cut with the first game's words, saves; (7) the cart level's tail-water words by the smelters
+  // (RED on the old file: no cistern floor, the falls-works its own floor, a FAIL line each)
+  if (get('mode', '') === 'solskaft1208') {
+    var repW = { checks: [], errors: [] }, memW = {}, stGW = D.store.get, stSW = D.store.set, muW = D.music, RW = D.roam, SKw = D.solskaft, HW = D.house;
+    function okW(what, v) { repW.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveW(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function topW() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveW(s.co, null, 2); return s; }
+    function floorW(q) { var B = RW.make(q + '&watch'); D.scenes.length = 0; D.push(B); return topW(); }
+    var trigsW = function () { return (RW.def && RW.def.src8 && RW.def.src8.triggers) || []; }, labelsW = function (lb) { return trigsW().filter(function (t) { return t.label === lb; }).length; };
+    // a step from `from` onto `to` on floor `key`: where it lands (the floor and the square, raw), else the card it said
+    var hopW = function (key, from, to) { var B = floorW('?roam=' + key + '&hour=10&lvl=3'), t = B.roam.token, ky = RW.def.key; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [to[0] - from[0], to[1] - from[1]]; t.x = to[0]; t.y = to[1]; B.cards = [];
+      driveW(RW.arrive(B), function () { return RW.def.key !== ky; }, 2000); var B2 = topW(), t2 = B2 && B2.roam && B2.roam.token; return RW.def.key + ' ' + (t2 ? t2.x + ',' + t2.y : '-') + (RW.def.key === ky ? ' "' + window.DS.stripCodes(((B.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')).slice(0, 60) + '"' : ''); };
+    D.store.get = function (k) { return memW[k]; }; D.store.set = function (k, v) { memW[k] = v; }; D.music = function () {};
+    try {
+      var Y = function (r) { return SKw.H - 1 - r; }, G = 'solskaft_garrison', FX = SKw.FX || 24;
+      // 1. ONE FLOOR BEHIND THE FALLS
+      var Bg = floorW('?roam=' + G + '&hour=10&lvl=3'), tg = Bg.roam.token; tg.x = 11; tg.y = 14; tg.tween = null; var walk1 = RW.walkRoute(tg, [FX + 13, 3]), wh1 = '';
+      if (walk1) { tg.x = FX + 13; tg.y = 3; wh1 = SKw.where(); }
+      var beh1 = trigsW().filter(function (t) { return (t.id === 'gOut' || t.id === 'fGarrison') && /way behind the falls/.test(t.text || ''); }).length;
+      okW('one floor behind the falls: ' + ((RW.def.rows || [])[0] || '').length + ' wide, the stair\'s head walked to the east wheel ' + !!walk1 + ' ("' + wh1 + '"); the way behind the falls\' two ends\' words ' + beh1 + '; a solskaft_falls floor ' + !!D.mines.FLOORS.solskaft_falls,
+        !!walk1 && wh1 === 'the falls-works, by the east wheel' && beh1 === 2 && !D.mines.FLOORS.solskaft_falls && ((RW.def.rows || [])[0] || '').length === 46);
+      // 2. EVERY DOOR, BOTH WAYS
+      var h2 = { stairUp: hopW('solskaft', [27, Y(20)], [28, Y(20)]), stairDown: hopW(G, [11, 14], [11, 15]), liftUp: hopW(G, [FX + 3, 4], [FX + 2, 4]), liftDownO: hopW('solskaft_orchard', [3, 7], [2, 7]),
+        mineDown: hopW(G, [FX + 18, 4], [FX + 19, 4]), mineUp: hopW('solskaft_cart', [24, Y(28)], [24, Y(29)]), cisternUp: hopW('solskaft', [34, Y(6)], [34, Y(7)]), cisternDown: hopW('solskaft_cistern', [7, 1], [8, 1]) };
+      okW('every door both ways: ' + Object.keys(h2).map(function (k) { return k + ' ' + h2[k]; }).join('; '),
+        h2.stairUp === G + ' 11,14' && h2.stairDown === 'solskaft 27,' + Y(20) && h2.liftUp === 'solskaft_orchard 3,7' && h2.liftDownO === G + ' ' + (FX + 3) + ',4' && h2.mineDown === 'solskaft_cart 24,' + Y(28)
+        && h2.mineUp === G + ' ' + (FX + 18) + ',4' && h2.cisternUp === 'solskaft_cistern 7,1' && h2.cisternDown === 'solskaft 34,' + Y(6));
+      // 3. AN OLD SAVE ON THE FALLS-WORKS' OWN FLOOR
+      D.scenes.length = 0; HW.begin(Object.assign(HW.fresh(), { at: { town: null } }), 0, null); HW.toTown('solskaft_falls', 'stair', [17, 3], null); var B3 = topW(), at3 = RW.def && RW.def.key + ' ' + (B3 && B3.roam ? B3.roam.token.x + ',' + B3.roam.token.y : '-');
+      okW('a save on the old falls-works floor at 17,3 loads onto ' + at3, at3 === G + ' ' + (FX + 17) + ',3');
+      // 4. THE WORKS' PIECES
+      floorW('?roam=' + G + '&hour=10&lvl=3');
+      var p4 = ['the launder\'s drop', 'the west sluice gate', 'the east sluice gate', 'the west wheel', 'the east wheel', 'the winding drum', 'the counterweight', 'the stamp-mill wheel', 'the covenant\'s gate', 'the tail pit'].map(function (lb) { return lb + ' ' + labelsW(lb); });
+      var stamp4 = trigsW().filter(function (t) { return t.label === 'the stamp-mill wheel'; })[0], m8s = (window.DS.DATA.maps.solskaft.signs || []).map(function (s) { return s.text; }), brick4 = trigsW().filter(function (t) { return t.text === SKw.S8.brick; }).length;
+      okW('the works\' pieces: ' + p4.join(', ') + '; Ragna\'s wheel the first game\'s words ' + !!(stamp4 && m8s.indexOf(stamp4.text) >= 0) + '; the bricked cut here ' + brick4,
+        p4.every(function (s) { return !/ 0$/.test(s); }) && labelsW('the winding drum') === 2 && labelsW('the west sluice gate') === 2 && !!(stamp4 && m8s.indexOf(stamp4.text) >= 0) && brick4 === 0);
+      // 5. THE ORCHARD
+      floorW('?roam=solskaft_orchard&hour=12&lvl=3');
+      var o5 = { weir: labelsW('the weir'), notch: labelsW('the covenant\'s notch'), launder: labelsW('the launder'), drop: labelsW('the launder\'s drop'), offtakes: labelsW('an offtake'), pool: labelsW('the intake pool'), apple: labelsW('the apple trees'), pear: labelsW('the pear trees'), cherry: labelsW('the cherry trees') };
+      okW('the orchard: ' + JSON.stringify(o5), o5.weir === 3 && o5.notch === 1 && o5.launder > 5 && o5.drop === 2 && o5.offtakes === 2 && o5.pool > 0 && o5.apple === 12 && o5.pear === 8 && o5.cherry === 8);
+      // 6. THE CISTERN ROOM
+      floorW('?roam=solskaft_cistern&hour=10&lvl=3');
+      var c6 = { tank: labelsW('the header tank'), fountains: labelsW('the fountains\' pipe'), trough: labelsW('the trough\'s pipe'), overflow: labelsW('the overflow'), conduit: labelsW('the conduit'), brick: trigsW().filter(function (t) { return t.text === SKw.S8.brick; }).length };
+      okW('the cistern room: ' + JSON.stringify(c6) + '; saves ' + (D.mines.FLOORS.solskaft_cistern || {}).save + '; the bricked cut\'s words the first game\'s ' + /red mark cut across it/.test(SKw.S8.brick),
+        c6.tank === 6 && c6.fountains === 1 && c6.trough === 1 && c6.overflow === 1 && c6.conduit === 1 && c6.brick === 1 && (D.mines.FLOORS.solskaft_cistern || {}).save === true);
+      // 7. THE CART LEVEL'S TAIL WATER
+      floorW('?roam=solskaft_cart&hour=10&lvl=3');
+      var c7 = { wash: labelsW('the washing trough'), drain: labelsW('the drain') };
+      var t7 = trigsW().filter(function (t) { return t.label === 'the drain'; })[0];
+      okW('the cart level\'s tail water: ' + JSON.stringify(c7) + ', the drain "' + (t7 ? t7.text.slice(0, 50) : '-') + '"', c7.wash === 2 && c7.drain === 1 && /never down the mine/i.test(t7 ? t7.text : ''));
+    } catch (eW) { repW.errors.push(String(eW && eW.stack || eW).slice(0, 900)); }
+    D.store.get = stGW; D.store.set = stSW; D.music = muW;
+    var preW = document.createElement('pre'); preW.id = 'out'; preW.textContent = 'BENCH16 ' + JSON.stringify(repW);
+    document.body.appendChild(preW);
+    return;
+  }
   // SÓLSKAFT, A BATTLESTATION: HIS PICKS OF 12-03 (mode=solskaft1203; the Sólskaft seat solskaft-1203, on his "4 - Solskaft should be a fully functional battlestation before we
   // send them down the road" and his answers to its survey): (1) the east walls see-through by default -- "I think we'd do better with most of the east walls usually transparent,
   // save maybe the back wall of the stables" (11-20), his "lean" -- the court's, the stable's and the hallway's east walls stubs, the stable's back wall and the halls' south walls
@@ -8520,13 +8581,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var hop9 = function (key, from, to) { var B = floorS3('?roam=' + key + '&hour=10&lvl=3'), t = B.roam.token, ky = RS3.def.key; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [to[0] - from[0], to[1] - from[1]]; t.x = to[0]; t.y = to[1]; B.cards = [];
         driveS3(RS3.arrive(B), function () { return RS3.def.key !== ky; }, 2000); var B2 = topS3(), t2 = B2 && B2.roam && B2.roam.token; return RS3.def.key + ' ' + (t2 ? t2.x + ',' + t2.y : '-') + (RS3.def.key === ky ? ' "' + window.DS.stripCodes(((B.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')).slice(0, 60) + '"' : ''); };
       var Yc = function (r) { return SKs3.H - 1 - r; };
-      var h9 = { garrToFalls: hop9('solskaft_garrison', [16, 2], [16, 1]), fallsToGarr: hop9('solskaft_falls', [18, 10], [18, 11]), fallsToOrchard: hop9('solskaft_falls', [4, 3], [3, 3]), orchardToFalls: hop9('solskaft_orchard', [3, 7], [2, 7]),
-        fallsToCart: hop9('solskaft_falls', [17, 3], [18, 3]), cartToFalls: hop9('solskaft_cart', [24, Yc(28)], [24, Yc(29)]), shaft: hop9('solskaft_cart', [25, Yc(28)], [25, Yc(29)]) };
-      var Bf9 = floorS3('?roam=solskaft_falls&hour=10&lvl=3'), tf = Bf9.roam.token; tf.x = 4; tf.y = 5; var cross9 = RS3.walkRoute(tf, [16, 5]);
+      // (re-read 12-08 to the floor behind the falls being one, the works east of the garrison at SK.FX -- mode=solskaft1208: the garrison to the works is a walk now, not a door)
+      var FX9 = SKs3.FX || 24, Bw9 = floorS3('?roam=solskaft_garrison&hour=10&lvl=3'), tw9 = Bw9.roam.token; tw9.x = 16; tw9.y = 2; var gw9 = RS3.walkRoute(tw9, [FX9 + 3, 4]);
+      var h9 = { garrToFalls: gw9 ? 'walked' : 'no way', fallsToGarr: gw9 ? 'walked' : 'no way', fallsToOrchard: hop9('solskaft_garrison', [FX9 + 3, 4], [FX9 + 2, 4]), orchardToFalls: hop9('solskaft_orchard', [3, 7], [2, 7]),
+        fallsToCart: hop9('solskaft_garrison', [FX9 + 18, 4], [FX9 + 19, 4]), cartToFalls: hop9('solskaft_cart', [24, Yc(28)], [24, Yc(29)]), shaft: hop9('solskaft_cart', [25, Yc(28)], [25, Yc(29)]) };
+      var Bf9 = floorS3('?roam=solskaft_garrison&hour=10&lvl=3'), tf = Bf9.roam.token; tf.x = FX9 + 4; tf.y = 6; var cross9 = RS3.walkRoute(tf, [FX9 + 17, 6]);
       var stamp9 = (RS3.def.src8.triggers || []).filter(function (t) { return t.label === 'the stamp-mill wheel'; })[0], m8s = (window.DS.DATA.maps.solskaft.signs || []).map(function (s) { return s.text; });
       var Bo9 = floorS3('?roam=solskaft_orchard&hour=12&lvl=3'), trees9 = {}; (RS3.def.src8.triggers || []).forEach(function (t) { if (/trees$/.test(t.label || '')) trees9[t.label] = (trees9[t.label] || 0) + 1; });
       okS3('the falls-works, its lifts and the orchard: ' + Object.keys(h9).map(function (k) { return k + ' ' + h9[k]; }).join('; ') + '; across the race by the footbridge ' + !!cross9 + '; the stamp-mill wheel the first game\'s words ' + !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) + '; the orchard ' + JSON.stringify(trees9),
-        h9.garrToFalls === 'solskaft_falls 18,10' && h9.fallsToGarr === 'solskaft_garrison 16,2' && h9.fallsToOrchard === 'solskaft_orchard 3,7' && h9.orchardToFalls === 'solskaft_falls 4,3' && h9.fallsToCart === 'solskaft_cart 24,' + Yc(28) && h9.cartToFalls === 'solskaft_falls 17,3'
+        h9.garrToFalls === 'walked' && h9.fallsToGarr === 'walked' && h9.fallsToOrchard === 'solskaft_orchard 3,7' && h9.orchardToFalls === 'solskaft_garrison ' + (FX9 + 3) + ',4' && h9.fallsToCart === 'solskaft_cart 24,' + Yc(28) && h9.cartToFalls === 'solskaft_garrison ' + (FX9 + 18) + ',4'
         && /^solskaft_cart 25,3 "THE MINE SHAFT.*down into the mines/.test(h9.shaft.replace(String(Yc(28)), '3')) && !!cross9 && !!(stamp9 && m8s.indexOf(stamp9.text) >= 0) && trees9['the apple trees'] === 12 && trees9['the pear trees'] === 8 && trees9['the cherry trees'] === 8 && (D.mines.FLOORS.solskaft_orchard || {}).save === true);
       })(); } catch (e9) { okS3('the falls-works, its lifts and the orchard: THREW ' + String(e9).slice(0, 160), false); } // (a page before them: a FAIL line, not a throw)
     } catch (eS3) { repS3.errors.push(String(eS3 && eS3.stack || eS3).slice(0, 900)); }
