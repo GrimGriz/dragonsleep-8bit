@@ -544,6 +544,7 @@
     if (key === HW.LAMP1) { // (the station's things by js/circles.js: the tower lit, the circle flush and dormant, the cots; the people by their jobs and looks)
       def.tower = HW.STATION.tower.slice(); def.circle = { at: HW.STATION.circle.at.slice(), sheet: HW.STATION.circle.sheet, state: flags.lamp1circle ? 'risen' : HW.STATION.circle.state }; def.cots = {}; // (the circle lit once Ingrith has spun it)
       def.hud = 'First Lamp';
+      flags.lamp1 = 1; // (the first game's flag for First Lamp reached, which the journal's King's Road reads -- content/quests.json kingsroad)
       (def.people || []).forEach(function (p) { var f = HW.folkOf(p.id); if (f) p.kind = f.kind; });
     }
     if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }).concat(flags[HW.CUT.flag] ? HW.SCOUTS.corpses.map(function (b) { return b.slice(); }) : []); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
