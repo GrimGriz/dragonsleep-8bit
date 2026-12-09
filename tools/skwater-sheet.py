@@ -50,7 +50,8 @@ def tname(cid):
 def top_vertex(c):
     """the cell's anchor in the one convention (the top vertex of its footprint's first square), in the cell's own px"""
     ax, ay = c['anchor_in_cell_xy']
-    if (c.get('anchor_datum') or '').startswith('upper'): return ax, ay
+    # 'upper...' = the map's floor cells; 'rear footprint vertex...' = the 12-09 grid redraw of page 3 (Ragna's wheel, the header cistern): both already the top vertex
+    if (c.get('anchor_datum') or '').startswith(('upper', 'rear')): return ax, ay
     fa, fb = (c.get('footprint_x_y') or [1, 1])[:2]
     return ax - (fa - fb) * HW // 2, ay - (fa + fb) * HH
 

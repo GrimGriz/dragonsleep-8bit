@@ -49714,7 +49714,7 @@ true
 },
 "skrace_p1": {
 "_note": "S\u00f3lskaft's waterworks (tools/skwater-sheet.py, the art desk's answer to art-wanted 117, page 3, 2026-12-08): each cell a box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint's first square on the ground; `cells` names each tile's page, footprint (x, y) and the map's datum; `loops` the animations as the map orders them.",
-"image": "art/skrace_p1.png?v=c7a733a00d",
+"image": "art/skrace_p1.png?v=390e6f5158",
 "fw": 64,
 "fh": 64,
 "ax": 32,
@@ -49722,66 +49722,66 @@ true
 "prop": true,
 "anims": {},
 "tiles": {
-"ragna_wheel_01": "0,0,96,164,64,116",
-"ragna_wheel_02": "97,0,96,164,64,116",
-"ragna_wheel_03": "194,0,96,164,64,116",
-"ragna_wheel_04": "291,0,96,164,64,116",
-"ragna_wheel_05": "388,0,96,164,64,116",
-"ragna_wheel_06": "485,0,96,164,64,116",
-"ragna_wheel_07": "582,0,96,164,64,116",
-"ragna_wheel_08": "679,0,96,164,64,116",
-"ragna_wheel_stopped": "776,0,96,164,64,116",
+"ragna_wheel_01": "0,0,96,189,64,140",
+"ragna_wheel_02": "97,0,96,189,64,140",
+"ragna_wheel_03": "194,0,96,189,64,140",
+"ragna_wheel_04": "291,0,96,189,64,140",
+"ragna_wheel_05": "388,0,96,189,64,140",
+"ragna_wheel_06": "485,0,96,189,64,140",
+"ragna_wheel_07": "582,0,96,189,64,140",
+"ragna_wheel_08": "679,0,96,189,64,140",
+"ragna_wheel_stopped": "776,0,96,189,64,140",
 "race_y_v1_01": "873,0,62,32,31,0",
 "race_y_v1_02": "936,0,62,32,31,0",
-"race_y_v1_03": "0,165,62,32,31,0",
-"race_y_v1_04": "63,165,62,32,31,0",
-"race_y_v2_01": "126,165,62,32,31,0",
-"race_y_v2_02": "189,165,62,32,31,0",
-"race_y_v2_03": "252,165,62,32,31,0",
-"race_y_v2_04": "315,165,62,32,31,0",
-"race_x_v1_01": "378,165,62,32,31,0",
-"race_x_v1_02": "441,165,62,32,31,0",
-"race_x_v1_03": "504,165,62,32,31,0",
-"race_x_v1_04": "567,165,62,32,31,0",
-"race_x_v2_01": "630,165,62,32,31,0",
-"race_x_v2_02": "693,165,62,32,31,0",
-"race_x_v2_03": "756,165,62,32,31,0",
-"race_x_v2_04": "819,165,62,32,31,0",
-"tail_pit_01": "882,165,62,32,31,0",
-"tail_pit_02": "945,165,62,32,31,0",
-"tail_pit_03": "0,198,62,32,31,0",
-"tail_pit_04": "63,198,62,32,31,0",
-"covenant_gate_lifted_01": "126,198,57,53,28,21",
-"covenant_gate_lifted_02": "184,198,57,53,28,21",
-"covenant_gate_lifted_03": "242,198,57,53,28,21",
-"covenant_gate_lifted_04": "300,198,57,53,28,21",
-"covenant_gate_down": "358,198,59,53,29,21",
-"footbridge_x": "418,198,64,49,32,17",
-"conduit_mouth_x_01": "483,198,64,62,32,30",
-"conduit_mouth_x_02": "548,198,64,62,32,30",
-"conduit_mouth_x_03": "613,198,64,62,32,30",
-"conduit_mouth_x_04": "678,198,64,62,32,30",
-"conduit_mouth_y_01": "743,198,64,72,32,40",
-"conduit_mouth_y_02": "808,198,64,72,32,40",
-"conduit_mouth_y_03": "873,198,64,72,32,40",
-"conduit_mouth_y_04": "938,198,64,72,32,40",
-"header_cistern_01": "0,271,160,109,64,30",
-"header_cistern_02": "161,271,160,110,64,30",
-"header_cistern_03": "322,271,160,110,64,30",
-"header_cistern_04": "483,271,160,110,64,30",
-"lead_pipe_y": "644,271,64,42,32,10",
-"lead_pipe_x": "709,271,64,46,32,14",
-"lead_pipe_elbow": "774,271,64,30,32,-2",
-"lead_pipe_tee": "839,271,64,44,32,12",
-"lead_pipe_down": "904,271,50,55,25,23",
-"cistern_stair_wall_y": "955,271,64,58,32,26",
-"cistern_stair_wall_x": "0,382,64,62,32,30",
-"bricked_cut_x": "65,382,61,105,30,73",
-"bricked_cut_y": "127,382,61,105,30,73",
-"bricked_cut_stub_x": "189,382,51,33,25,1",
-"bricked_cut_stub_y": "241,382,50,33,25,1",
-"cistern_stair_head_x": "292,382,62,32,31,0",
-"cistern_stair_head_y": "355,382,62,32,31,0"
+"race_y_v1_03": "0,190,62,32,31,0",
+"race_y_v1_04": "63,190,62,32,31,0",
+"race_y_v2_01": "126,190,62,32,31,0",
+"race_y_v2_02": "189,190,62,32,31,0",
+"race_y_v2_03": "252,190,62,32,31,0",
+"race_y_v2_04": "315,190,62,32,31,0",
+"race_x_v1_01": "378,190,62,32,31,0",
+"race_x_v1_02": "441,190,62,32,31,0",
+"race_x_v1_03": "504,190,62,32,31,0",
+"race_x_v1_04": "567,190,62,32,31,0",
+"race_x_v2_01": "630,190,62,32,31,0",
+"race_x_v2_02": "693,190,62,32,31,0",
+"race_x_v2_03": "756,190,62,32,31,0",
+"race_x_v2_04": "819,190,62,32,31,0",
+"tail_pit_01": "882,190,62,32,31,0",
+"tail_pit_02": "945,190,62,32,31,0",
+"tail_pit_03": "0,223,62,32,31,0",
+"tail_pit_04": "63,223,62,32,31,0",
+"covenant_gate_lifted_01": "126,223,57,53,28,21",
+"covenant_gate_lifted_02": "184,223,57,53,28,21",
+"covenant_gate_lifted_03": "242,223,57,53,28,21",
+"covenant_gate_lifted_04": "300,223,57,53,28,21",
+"covenant_gate_down": "358,223,59,53,29,21",
+"footbridge_x": "418,223,64,49,32,17",
+"conduit_mouth_x_01": "483,223,64,62,32,30",
+"conduit_mouth_x_02": "548,223,64,62,32,30",
+"conduit_mouth_x_03": "613,223,64,62,32,30",
+"conduit_mouth_x_04": "678,223,64,62,32,30",
+"conduit_mouth_y_01": "743,223,64,72,32,40",
+"conduit_mouth_y_02": "808,223,64,72,32,40",
+"conduit_mouth_y_03": "873,223,64,72,32,40",
+"conduit_mouth_y_04": "938,223,64,72,32,40",
+"header_cistern_01": "0,296,160,120,64,40",
+"header_cistern_02": "161,296,160,120,64,40",
+"header_cistern_03": "322,296,160,120,64,40",
+"header_cistern_04": "483,296,160,120,64,40",
+"lead_pipe_y": "644,296,64,42,32,10",
+"lead_pipe_x": "709,296,64,46,32,14",
+"lead_pipe_elbow": "774,296,64,30,32,-2",
+"lead_pipe_tee": "839,296,64,44,32,12",
+"lead_pipe_down": "904,296,50,55,25,23",
+"cistern_stair_wall_y": "955,296,64,58,32,26",
+"cistern_stair_wall_x": "0,417,64,62,32,30",
+"bricked_cut_x": "65,417,61,105,30,73",
+"bricked_cut_y": "127,417,61,105,30,73",
+"bricked_cut_stub_x": "189,417,51,33,25,1",
+"bricked_cut_stub_y": "241,417,50,33,25,1",
+"cistern_stair_head_x": "292,417,62,32,31,0",
+"cistern_stair_head_y": "355,417,62,32,31,0"
 },
 "cells": {
 "ragna_wheel_01": {
@@ -49791,9 +49791,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_02": {
 "page": 3,
@@ -49802,9 +49802,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_03": {
 "page": 3,
@@ -49813,9 +49813,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_04": {
 "page": 3,
@@ -49824,9 +49824,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_05": {
 "page": 3,
@@ -49835,9 +49835,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_06": {
 "page": 3,
@@ -49846,9 +49846,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_07": {
 "page": 3,
@@ -49857,9 +49857,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_08": {
 "page": 3,
@@ -49868,9 +49868,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "ragna_wheel_stopped": {
 "page": 3,
@@ -49879,9 +49879,9 @@ true
 1,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 80,
-"notes": ""
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "race_y_v1_01": {
 "page": 3,
@@ -50264,9 +50264,9 @@ true
 3,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 40,
-"notes": "Reflected to align the long axis with X."
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "header_cistern_02": {
 "page": 3,
@@ -50275,9 +50275,9 @@ true
 3,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 40,
-"notes": "Reflected to align the long axis with X."
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "header_cistern_03": {
 "page": 3,
@@ -50286,9 +50286,9 @@ true
 3,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 40,
-"notes": "Reflected to align the long axis with X."
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "header_cistern_04": {
 "page": 3,
@@ -50297,9 +50297,9 @@ true
 3,
 2
 ],
-"datum": "preview lower center; align to live footprint",
+"datum": "rear footprint vertex at floor elevation",
 "rise": 40,
-"notes": "Reflected to align the long axis with X."
+"notes": "Grid registration applied to the ImageGen redraw."
 },
 "lead_pipe_y": {
 "page": 3,
