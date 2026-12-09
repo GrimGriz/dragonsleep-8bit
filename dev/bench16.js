@@ -30422,6 +30422,57 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var fS = repK.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repK.ok = !fS && !repK.errors.length; repK.summary = (repK.checks.length - fS) + '/' + repK.checks.length + ' checks';
     var preK = document.createElement('pre'); preK.id = 'out'; preK.textContent = 'BENCH16 ' + JSON.stringify(repK);
     document.body.appendChild(preK);
+  // THE VAMPIRE SPAWN, 12-09 (mode=vampirespawn1209; the cutter seat cut-spawn-1209, on the lanes desk's brief and Griz's "start cutters for the inbox (sonnets seem fine at it)" -- art-wanted
+  // 122): the SRD 5.1 Vampire Spawn (data/foes.js vampirespawn, tools/vampirespawn-sheet.py vampirespawn_p1) -- its block, its sheet's ten rows at their counts and its one-view cling, on the grid
+  // an undead Medium climber that resists necrotic and nonmagical blades, the Claws gripping the one they hit and the Bite on the one it holds (1d6+3 piercing and 2d6 necrotic, pinned), the
+  // gallery's CREATURES list and the show's rows, the ABERRATIONS, OOZES, ETC. shelf at CR 5, in no story fight, and one spawn fought watched against a level 5 fighter and cleric at four seeds
+  if (get('mode', '') === 'vampirespawn1209') {
+    var repV = { checks: [], errors: [], notes: [] }, d0V = D.d;
+    function okV(what, v) { repV.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    var drainV = function (g) { var r, n = 0, v; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; } while (!r.done && n++ < 5000); return r.value; };
+    var pinV = function (d20, d6, d4) { D.d = function (n) { return n === 20 && d20 != null ? d20 : n === 6 && d6 != null ? d6 : n === 4 && d4 != null ? d4 : d0V.apply(this, arguments); }; };
+    try {
+      var VS = D.FOES.vampirespawn, SV = VS && D.SHEETS[VS.sheet], aV = SV && SV.anims, cl = VS && VS.attacks.claws, bi = VS && VS.attacks.bite;
+      okV('V1 the SRD 5.1 Vampire Spawn (' + (VS ? 'AC ' + VS.ac + ', ' + VS.hp + ' HP, ' + VS.type + ', CR ' + VS.cr + ', speed ' + VS.speed + ', climb ' + VS.climbs + '; Claws +' + cl.atk + ' ' + cl.dice + '+' + cl.mod + ', Bite +' + bi.atk + ' ' + bi.dice + '+' + bi.mod + ' and ' + bi.extra + ' ' + bi.extraType + ')' : 'MISSING'),
+        !!VS && VS.ac === 15 && VS.hp === 82 && VS.type === 'undead' && VS.cr === '5' && VS.speed === 30 && VS.climbs === 30 && VS.darkvision === 60 && VS.stealth === 6 && VS.perception === 13 && VS.init === 3 &&
+        VS.abil.str === 16 && VS.abil.dex === 16 && VS.abil.con === 16 && VS.abil.int === 11 && VS.abil.wis === 10 && VS.abil.cha === 12 && VS.saves.dex === 6 && VS.saves.wis === 3 &&
+        cl.atk === 6 && cl.dice === '2d4' && cl.mod === 3 && cl.type === 'slashing' && cl.grapple.dc === 13 && bi.atk === 6 && bi.dice === '1d6' && bi.mod === 3 && bi.type === 'piercing' && bi.extra === '2d6' && bi.extraType === 'necrotic' &&
+        VS.resist.indexOf('necrotic') >= 0 && VS.resist.indexOf('mundane') >= 0 && VS.spiderClimb && /SRD 5\.1 Vampire Spawn/.test(VS.src));
+      var wantV = { idle: 4, walk: 8, attack: 6, grab: 6, bite: 6, burn: 4, flinch: 4, hurt: 6, prone: 1, cling: 8 }, offV = Object.keys(wantV).filter(function (k) { return !aV || !aV[k] || aV[k].frames !== wantV[k]; });
+      okV('V2 its sheet (' + (VS && VS.sheet) + '): ' + Object.keys(wantV).length + ' rows at their counts, Claws, Grab and Bite on frame 4, the cling drawn in NE and NW (' + JSON.stringify(aV && aV.cling.drawn) + '), the cell 72 x 64' + (offV.length ? ' -- off: ' + offV.join(', ') : ''),
+        !!SV && !offV.length && aV.attack.release === 3 && aV.grab.release === 3 && aV.bite.release === 3 && JSON.stringify(aV.cling.drawn) === '[3,5]' && !aV.idle.drawn && SV.fw === 72 && SV.fh === 64);
+      var BV = D.npcFight('?npc=vampirespawn&vs=fighter:1&lvl=5', {}); D.battle = BV; BV.enter(); var kV = 0; while (!BV.order.length && kV++ < 400) BV.co.next(); BV.dark = false;
+      var VU = BV.units.filter(function (u) { return u.kind === 'vampirespawn'; })[0], FV = BV.units.filter(function (u) { return u.side === 'party' && !u.familiar; })[0];
+      okV('V3 on the grid by ?npc=vampirespawn: an undead Medium (sizeCat ' + D.Battle.sizeCat(VU) + '), climb ' + VU.climbs + ', Spider Climb ' + !!VU.spiderClimb + ', ' + VU.hp + ' HP, resists ' + (VU.resist || []).join('/'),
+        !!VU && D.Battle.sizeCat(VU) === 2 && VU.climbs === 30 && !!VU.spiderClimb && VU.hp === 82 && VU.type === 'undead');
+      // resistance: 10 necrotic takes 5, 10 fire takes 10; the nonmagical blades' resistance is the `mundane` entry battle.js attack() reads (a blow through hurt() is not an attack)
+      VU.hp = VU.maxhp = 82; BV.hurt(VU, 10, 'necrotic', {}); var rN = 82 - VU.hp; VU.hp = 82; BV.hurt(VU, 10, 'fire', {}); var rF = 82 - VU.hp; VU.hp = 82;
+      okV('V4 resistance: 10 necrotic takes ' + rN + ', 10 fire ' + rF + '; nonmagical blades by the `mundane` entry (' + (VU.resist || []).join('/') + ')', rN === 5 && rF === 10 && VU.resist.indexOf('mundane') >= 0);
+      // the Claws hit: damage and the grip (grappled, escape DC 13); then the Bite on the one it holds: 1d6+3 and 2d6 necrotic (pinned: 6s, so 6+3 and 12 = 21)
+      VU.x = FV.x + 1; VU.y = FV.y; D.grid.setup(D.grid.map, BV.units); FV.hp = FV.maxhp = 80; BV.active = VU; D.rules.startTurn(VU);
+      pinV(18, 6, null); var h0 = FV.hp; drainV(BV.attack(VU, FV, VU.attacks.claws)); var h1 = FV.hp, held = !!(FV.conds.restrained && FV.conds.restrained.by === VU.id && FV.conds.restrained.grapple);
+      drainV(BV.attack(VU, FV, VU.attacks.bite)); var h2 = FV.hp; D.d = d0V;
+      okV('V5 its Claws: a hit takes ' + (h0 - h1) + ' and grips (' + held + '); its Bite on the one it holds takes ' + (h1 - h2) + ' (1d6+3 piercing and 2d6 necrotic at 6s: 21)',
+        h0 - h1 > 0 && held && h1 - h2 === 21);
+      var kindsV = D.oneGallery && D.oneGallery.kinds ? (delete D.oneGallery._kinds, D.oneGallery.kinds()) : [], wV = D.show.wanted(VS.sheet, 'vampirespawn');
+      okV('V6 on the gallery\'s CREATURES list (' + (kindsV.indexOf('vampirespawn') >= 0) + '); the show plays ' + wV.join(', '),
+        kindsV.indexOf('vampirespawn') >= 0 && ['idle', 'walk', 'attack', 'grab', 'bite', 'burn', 'flinch', 'hurt', 'prone'].every(function (r) { return wV.indexOf(r) >= 0; }));
+      var PDv = D.pocketdm, shopsV = PDv.SHOPS.filter(function (s) { return PDv.shelf(s).indexOf('vampirespawn') >= 0; }), inFightsV = Object.keys(D.FIGHTS || {}).filter(function (id) { return JSON.stringify(D.FIGHTS[id]).indexOf('"vampirespawn"') >= 0; });
+      okV('V7 on the ' + shopsV.map(function (s) { return s.name; }).join(',') + ' shelf alone, at ' + PDv.fmt(PDv.price('vampirespawn')) + '; in no story fight (' + (inFightsV.join(', ') || 'none') + ')',
+        shopsV.length === 1 && shopsV[0].id === 'etc' && !inFightsV.length);
+      var tabV = [], endV = true, biteV = 0, clawV = 0;
+      for (var s4 = 0; s4 < 4; s4++) {
+        D.seed = 1209 * 7919 + s4 * 101; var BX = D.npcFight('?npc=vampirespawn&vs=fighter:5,cleric:5&lvl=5&watch', {}); D.battle = BX; BX.enter();
+        var resX = drive(BX), lgX = (BX.log || []).join(' | '), bX = (lgX.match(/Bite/g) || []).length, cX = (lgX.match(/Claws/g) || []).length;
+        tabV.push(resX + ' R' + BX.round + ' ' + cX + ' Claws ' + bX + ' Bites'); biteV += bX; clawV += cX; if (resX !== 'won' && resX !== 'lost') endV = false;
+      }
+      okV('V8 one spawn against a level 5 fighter and cleric, watched, four seeds: ' + tabV.join(', ') + ' -- every one ended ' + endV + ', Claws ' + clawV + ', Bites ' + biteV, endV && clawV > 0);
+    } catch (eV) { repV.errors.push(String(eV && eV.stack || eV).slice(0, 900)); }
+    D.d = d0V;
+    if (errs.length) repV.errors = repV.errors.concat(errs);
+    var fV2 = repV.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repV.ok = !fV2 && !repV.errors.length; repV.summary = (repV.checks.length - fV2) + '/' + repV.checks.length + ' checks';
+    var preV = document.createElement('pre'); preV.id = 'out'; preV.textContent = 'BENCH16 ' + JSON.stringify(repV);
+    document.body.appendChild(preV);
     return;
   }
   // THE POCKET DM'S CONSTRUCTS, 11-26 (mode=constructs1126; the cutter seat cutter-1126-constructs, on Griz's "there are 3 in Fresh, two for the Pocket DM stores"): the

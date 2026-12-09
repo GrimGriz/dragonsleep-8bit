@@ -1,0 +1,109 @@
+{
+ "image": "art/vampirespawn_p1.png",
+ "fw": 72,
+ "fh": 64,
+ "ax": 36,
+ "ay": 61,
+ "top": 52,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 4,
+   "fps": 5
+  },
+  "walk": {
+   "y": 512,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 8,
+   "fps": 10
+  },
+  "attack": {
+   "y": 1024,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "grab": {
+   "y": 1536,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "bite": {
+   "y": 2048,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "burn": {
+   "y": 2560,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 4,
+   "fps": 6
+  },
+  "flinch": {
+   "y": 3072,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 4,
+   "fps": 12
+  },
+  "hurt": {
+   "y": 3584,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 6,
+   "fps": 8
+  },
+  "prone": {
+   "y": 4096,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 61,
+   "frames": 1,
+   "fps": 1
+  },
+  "cling": {
+   "y": 4608,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 59,
+   "frames": 8,
+   "fps": 10,
+   "drawn": [
+    3,
+    5
+   ]
+  }
+ },
+ "name": "Vampire Spawn",
+ "source": "drawn by the art desk (VAMPIRESPAWN-P1-122, 2026-12-08: the vampire spawn, five views and a wall cling), its native 1x cells snapped to the 64 by tools/vampirespawn-sheet.py; SW W NW mirrored; the cling one view (NE, its mirror NW) -- the SRD 5.1 Vampire Spawn: deep16/data/foes.js vampirespawn"
+}

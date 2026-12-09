@@ -127,6 +127,24 @@
     multi: ['bite', 'claw', 'claw'], regen: 10,
     src: 'SRD 5.1 Troll (CR 5): Multiattack bite + two claws; Regeneration 10 at the start of its turn unless it took fire or acid since its last (read by brute(): battle.hurt marks u.burned)'
   },
+  // THE VAMPIRE SPAWN (2026-12-09, the cutter seat cut-spawn-1209, on the lanes desk's brief and Griz's "start cutters for the inbox (sonnets seem fine at it)" -- art-wanted 122):
+  // the SRD 5.1 Vampire Spawn (srd/monsters/v.md), built from what the engine plays today and no new system. BUILT: the block (AC 15, 82 HP, speed 30, the six scores, Dex +6 and
+  // Wis +3 saves, Stealth +6, passive 13, darkvision 60, CR 5); resistance to necrotic and to nonmagical blades; Spider Climb (climbs 30 and the no-shake-off flag as the giant
+  // spider's); the Multiattack's two attacks -- Claws +6 2d4+3, then the Bite +6 1d6+3 piercing and 2d6 necrotic on the one it holds. NOT BUILT, for the lane: Regeneration (the
+  // engine's `regen` is the troll's -- fire or acid stops it and it rises at 0; the SRD's is radiant or holy water and it does not rise), Sunlight Hypersensitivity, Harmed by Running
+  // Water, Forbiddance, Stake to the Heart, the Claws' grapple INSTEAD of damage (the Claws here grapple AND hurt, escape DC 13, grappled only), the Bite's hit-point-maximum drain and
+  // the heal for the same (its 2d6 necrotic is plain damage), the Bite's "willing, grappled, incapacitated or restrained" reading beyond the hold. A Pocket DM addition: IN NO FIGHT, ON NO TABLE.
+  vampirespawn: {
+    name: 'Vampire Spawn', type: 'undead', sheet: 'vampirespawn_p1', cr: '5', ac: 15, hp: 82, speed: 30, climbs: 30, size: 1, reach: 5, darkvision: 60,
+    abil: { str: 16, dex: 16, con: 16, int: 11, wis: 10, cha: 12 }, init: 3, perception: 13, stealth: 6,
+    saves: { str: 3, dex: 6, con: 3, int: 0, wis: 3, cha: 1 },
+    attacks: {
+      claws: { name: 'Claws', atk: 6, dice: '2d4', mod: 3, type: 'slashing', reach: 5, row: 'attack', grapple: { dc: 13, max: 1, size: 'L', only: true } },
+      bite: { name: 'Bite', atk: 6, dice: '1d6', mod: 3, type: 'piercing', extra: '2d6', extraType: 'necrotic', reach: 5, row: 'bite', needsHeld: true }
+    },
+    multi: ['claws', 'bite'], resist: ['necrotic', 'mundane'], spiderClimb: true,
+    src: 'SRD 5.1 Vampire Spawn (CR 5, 1,800 XP; Medium undead, neutral evil; AC 15 natural armor, 82 HP (11d8+33), speed 30; STR 16 DEX 16 CON 16 INT 11 WIS 10 CHA 12; saves Dex +6, Wis +3; Perception +3, Stealth +6, passive 13; darkvision 60; resists necrotic and bludgeoning, piercing and slashing from nonmagical attacks): Multiattack, two attacks, only one a Bite; Claws +6, 2d4+3 slashing (the grapple escape DC 13); Bite +6, 1d6+3 piercing and 2d6 necrotic; Spider Climb. The sheet the art desk\'s (2026-12-09, tools/vampirespawn-sheet.py vampirespawn_p1), its Grab, Burn and Cling rows laid and not played; Regeneration, the Weaknesses and the Bite\'s drain not built (the comment above)'
+  },
 
   // ------------------------------------------------------------------ the expansion's set pieces (09-27, the ladder seat): content/monsters.json's
   // numbers as the 8-bit game has them; sizes and speeds from the SRD (the 8-bit blocks carry none)
