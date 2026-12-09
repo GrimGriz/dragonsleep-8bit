@@ -945,6 +945,31 @@
     ctx.restore(); return ok;
   };
 
+  // THE GAME BEHIND THE WORDS, THE DEFAULT (2026-12-09, the tandem seat solskaft-end-1209; Griz, from the pane at the highway gate's bar: "1 - default to game-as-dialog-background
+  // format, with exception for shops I guess?", then to the lanes desk, "3 default policy for all, but I was at opening the gate when i typed it"): a talk with someone on a floor
+  // opens on THE OPEN SCREEN (below: the floor as the camera has it, dimmed, under the words; the one speaking top right, the party's lead answering) -- as the inn's suppers,
+  // Papa Urtusk's and Ásdís's offer did already. The exception is a shop: a keeper with shelves (a shop, a script that opens them, Winters', Ned's work) or a counter reached by
+  // its building's door (a store, the inn's rooms, the chapel) keeps the counter screen. A screen made by a scene itself (new C.Counter) is that scene's own, as before
+  C.floorShot = function (B) {
+    return function (ctx, x, y, w, h, behind) {
+      if (behind || !D.ui || !D.ui.drawBattle) return false;
+      var cards0 = B.cards; B.cards = [];
+      ctx.save(); try { D.ui.drawBattle(ctx, B); } catch (e) { ctx.restore(); B.cards = cards0; return false; } ctx.restore(); B.cards = cards0;
+      ctx.fillStyle = (D.hours && D.hours.SHOT && D.hours.SHOT.dim) || 'rgba(8,10,28,0.2)'; ctx.fillRect(0, 0, D.W, D.H); return true;
+    };
+  };
+  C.isShopTalk = function (v, shop, door) {
+    if (door || shop || v.shop || v.script === 'winters' || v.script === 'ned') return true;
+    var f = v.script && C.SCRIPTS[v.script]; return !!f && /shelves|C\.inn|C\.chapel|services/.test(String(f));
+  };
+  // HELD: Silverton's floors (the town and its rooms, def.town) keep the counter screen for now -- their keepers' screens carry rooms, the lantern window, the reading and the
+  // like, and their benches read that screen; turning them is a pass of its own, put to him by the seat (its report of 12-09). By the floor's key: the street, a room off it, the Hex
+  C.OPEN_HELD = { silverton: 1, room: 1, hex: 1 };
+  C.talkOpen = function (B, id, v, shop, door) {
+    var def = D.roam && D.roam.def;
+    if (!B || !B.roam || !def || C.OPEN_HELD[def.key] || !D.ui || !D.ui.drawBattle || C.isShopTalk(v || {}, shop, door)) return null;
+    return { room: true, open: true, bg: C.floorShot(B) };
+  };
   // ---------------------------------------------------------------- at a counter or a door: the screen up, the floor waiting under it (js/town.js T.fire)
   C.talk = function* (B, id, door) {
     C.shop16();
@@ -956,7 +981,7 @@
     var o = { id: id, name: nm, place: kp ? kp.name : rm ? rm.name : (door && door.name) || nm, what: kp ? (kp.name !== nm ? nm + ' at the counter' : '') : rm ? nm + ', behind the counter' : (door && door.what) || '' };
     o.script = v.script === 'winters' ? function (sc) { return C.winters(sc); } : v.script === 'ned' ? function (sc) { return C.ned(sc, B); } : v.script && C.SCRIPTS[v.script] ? function (sc) { return C.SCRIPTS[v.script](sc, B, id); } : shop && !v.own ? function (sc) { return C.shopkeeper(sc, B, id); } : function (sc) { return C.keeper(sc, B, id); };
     if (shop) o.place = shop.name;
-    var oo = C.talkOpen && C.talkOpen(B, id, v, shop); if (oo) Object.assign(o, oo); // (a floor's talk on the open screen, the floor dimmed behind the words, when the floor asks for it: js/solskaft.js SK.talkOpen, 12-09)
+    var oo = C.talkOpen && C.talkOpen(B, id, v, shop, door); if (oo) Object.assign(o, oo); // (a talk on the open screen, the floor dimmed behind the words: C.talkOpen below, 12-09)
     var Hc = D.hours && D.hours.spend && B && B.roam && D.hours.townFloor(B) ? D.hours : null, c0 = Hc ? Hc.clockAt(B) : null; // (the town's clock by what the party does: js/hours.js H16.spend, 11-25)
     var sc = new Counter(B, o); D.push(sc);
     while (!sc.done) yield 1;

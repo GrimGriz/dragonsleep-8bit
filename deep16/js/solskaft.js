@@ -1464,12 +1464,8 @@
   // THE GAME BEHIND THE WORDS (12-09, his note from the pane: "1 - default to game-as-dialog-background format, with exception for shops I guess?"): on Sólskaft's floors a talk
   // with anyone who keeps no shop opens on the open screen -- the floor as the camera has it, dimmed, under the words, the one speaking top right and the party's lead answering
   // (js/counter.js THE OPEN SCREEN; as Ásdís's offer, the inn's suppers, Papa Urtusk's) -- the king's meeting, the gate watch and the muster, Ketil, the folk at their jobs; a
-  // shop (the quartermaster's shelves, the Copperbottom's) keeps its counter screen. Read as the smallest: Sólskaft's floors alone; the road's are the road seat's (it had the note too)
-  SK.talkOpen = function (B, id, v, shop) {
-    var def = D.roam && D.roam.def; if (!B || !B.roam || !def || !SK.isFloor(def.key) || shop || (v && v.shop) || !D.asdis || !D.asdis.roomShot) return null;
-    return { room: true, open: true, bg: D.asdis.roomShot(B) };
-  };
-  if (D.counter) D.counter.talkOpen = SK.talkOpen;
+  // shop (the quartermaster's shelves, the Copperbottom's) keeps its counter screen. Since his "3 default policy for all" (12-09) it is the house's default, not Sólskaft's alone:
+  // js/counter.js C.talkOpen
   // the squares: the lane's step (the watch's word, when there is one to say), E on the barred gate with the king's word come (the same), the open road's far end
   var trigEnd0 = M.trigger;
   M.trigger = function* (B, trig, at) {

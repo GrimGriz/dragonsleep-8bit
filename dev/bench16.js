@@ -10263,6 +10263,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var pc = function (n) { return Bg.map.props.filter(function (p) { return p.skName === n || p.skName === n + '_01'; }); }, br = pc('footbridge_x'), sp = pc('spill_x'); // (the drop turns, frames spill_x_01..04)
       okW9('the falls-works: the footbridge ' + br.length + ' pieces, flipped ' + br.filter(function (p) { return p.skFlip; }).length + '; the launder\'s drop ' + sp.length + ', flipped ' + sp.filter(function (p) { return p.skFlip; }).length,
         br.length === 3 && br.every(function (p) { return p.skFlip; }) && sp.length === 1 && sp[0].skFlip === true);
+      // 4. THE DEFAULT FOR ALL (his "3 default policy for all"): past Sólskaft too -- Jory at the Warrens' mouth camp on the open screen; Silverton's floors HELD on the counter
+      // (C.OPEN_HELD: their keepers' screens a pass of their own) -- Vera on the street there (RED: Sólskaft's alone, or none)
+      var Bw = floorW9('?roam=warrens&hour=9&lvl=3'), jo = talkW9(Bw, 'jory'), Bt = floorW9('?roam=silverton&hour=10&lvl=3'), ve = talkW9(Bt, 'vera');
+      okW9('the default for all: Jory at the Warrens\' mouth camp ' + sh(jo) + '; held in Silverton: Vera ' + sh(ve) + ' (C.OPEN_HELD ' + Object.keys(CW9.OPEN_HELD || {}).join(',') + ')', jo.counter && jo.open && ve.counter && !ve.open);
     } catch (eW9) { repW9.errors.push(String(eW9 && eW9.stack || eW9).slice(0, 900)); }
     D.store.get = stGW9; D.store.set = stSW9; D.music = muW9;
     var preW9 = document.createElement('pre'); preW9.id = 'out'; preW9.textContent = 'BENCH16 ' + JSON.stringify(repW9);
