@@ -3137,7 +3137,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         p2.forEach(function (h) { D.rules.startTurn(h); runY(D.tactics.turn(B2, h)); });
       }
       sprung = p2.filter(function (h) { return !h.ready && h.reaction === 0; }).length; nRead = (l3.match(/readied/g) || []).length;
-      okY('its turn ' + turns3 + ': up ' + /bursts up/.test(l3) + ', readied strikes sprung ' + sprung + ' of ' + rx3 + ' (' + nRead + ' in the log), ' + w2.name + '\'s concentration gone ' + !w2.conc + ', the bite ' + /Bite/.test(l3) + ', under again ' + (bl.under === true) + ' (dives ' + /dives into the ground/.test(l3) + '; on the made road ' + D.grid.foot(bl).some(function (q) { return D.grid.solidFloor(q[0], q[1]); }) + ') -- ' + l3.slice(0, 300), /bursts up/.test(l3) && sprung >= 1 && nRead >= 1 && (bl.dead || bl.hp <= 0 || (bl.under === true && /dives into the ground/.test(l3)) || (/Bite/.test(l3) && !bl.under && D.grid.foot(bl).some(function (q) { return D.grid.solidFloor(q[0], q[1]); })))); // (since 10-29 the Breach's road is worked stone, his "the road tiles should be solid stone": bitten from the road, it stays up -- mode=notes1029)
+      okY('its turn ' + turns3 + ': up ' + /bursts up/.test(l3) + ', readied strikes sprung ' + sprung + ' of ' + rx3 + ' (' + nRead + ' in the log), ' + w2.name + '\'s concentration gone ' + !w2.conc + ', the bite ' + /Bite/.test(l3) + ', the Deadly Leap ' + /comes down on/.test(l3) + ', under again ' + (bl.under === true) + ' (dives ' + /dives into the ground/.test(l3) + '; on the made road ' + D.grid.foot(bl).some(function (q) { return D.grid.solidFloor(q[0], q[1]); }) + ') -- ' + l3.slice(0, 300), /bursts up/.test(l3) && sprung >= 1 && nRead >= 1 && (bl.dead || bl.hp <= 0 || (bl.under === true && /dives into the ground/.test(l3)) || (/Bite/.test(l3) && !bl.under && D.grid.foot(bl).some(function (q) { return D.grid.solidFloor(q[0], q[1]); })) || (/comes down on/.test(l3) && !bl.under))); // (since 10-29 the Breach's road is worked stone, his "the road tiles should be solid stone": bitten from the road, it stays up -- mode=notes1029; since 12-08 it comes up and leaps onto them, and stays up for its bite the next turn -- js/ai.js shark, mode=bulette1208)
       // 4 the dive provokes: beside a fighter with its reaction, the opportunity attack comes first
       var B4 = mkY('?npc=bulette&lvl=5&vs=fighter'), b4 = B4.units.filter(function (u) { return u.side === 'foe'; })[0], f4 = B4.units.filter(function (u) { return u.side === 'party'; })[0];
       b4.x = 9; b4.y = 5; f4.x = 9; f4.y = 7; f4.reaction = 1; D.rules.startTurn(b4);
@@ -4802,6 +4802,89 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okGb('11 cast there: the goblin under it untouched (' + hp11 + ' -> ' + g11.hp + ')', g11.hp === hp11);
     } catch (eGb) { repGb.errors.push(String(eGb && eGb.stack || eGb).slice(0, 900)); }
     var preGb = document.createElement('pre'); preGb.id = 'out'; preGb.textContent = 'BENCH16 ' + JSON.stringify(repGb); document.body.appendChild(preGb);
+    return;
+  }
+  // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
+  // and fight"): it stays under and follows footfalls, picks the tightest clump, comes up and leaps on it, bites one flat beside it, goes under again, works the road from the
+  // verge, and leaves hurt badly (js/ai.js burrower). &door=<?npc=...> or &fight=<id> with &trace=1: one fight played by the class AI, each of the bulette's turns a line
+  if (get('mode', '') === 'bulette1208') {
+    var repBU = { checks: [], errors: [], log: [] }, GBU = D.grid;
+    function okBU(what, v) { repBU.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkBU(door, fight, sd) {
+      D.seed = get('raw', '') ? sd : sd * 7919 + 104729; D.lastError = null; // (&raw=1: the seed as a door's &seed= sets it, deep16/js/main.js)
+      var Bx = door ? D.npcFight(door, {}) : new D.Battle({ ladder: true, fight: fight, bench: true }); D.battle = Bx; Bx.enter();
+      Bx.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
+      return Bx;
+    }
+    function stoneBU(u) { return GBU.foot(u).filter(function (q) { return GBU.solidFloor(q[0], q[1]); }).length; }
+    // the whole fight to a round cap; each bulette turn: where it ended, under or up, its squares on worked stone, whether dirt was in reach, and its lines
+    function playBU(Bx, cap) {
+      var v, k = 0, r, turns = [], cur = null, prev = null, nl = 0;
+      function close() {
+        if (!cur) return; var u = cur.u;
+        cur.end = { x: u.x, y: u.y, under: !!u.under, stone: stoneBU(u), hp: u.hp, dead: !!(u.dead || u.hp <= 0), fled: !!u.fled };
+        cur.lines = (Bx.log || []).slice(cur.n0).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); }).filter(function (l) { return /bulette|ground|leaps|  [A-Z][a-z]+: (STR|DEX)/i.test(l); });
+        turns.push(cur); cur = null;
+      }
+      while (Bx.co && k++ < 400000 && (Bx.round || 0) <= cap) {
+        try { r = Bx.co.next(v); } catch (eI) { repBU.errors.push(String(eI && eI.stack || eI).slice(0, 900)); break; }
+        v = undefined; if (r.done) break; var y = r.value;
+        var a = Bx.active;
+        if (a !== prev) { if (prev && prev.kind === 'bulette') close(); if (a && a.kind === 'bulette') cur = { u: a, round: Bx.round, n0: (Bx.log || []).length, start: { x: a.x, y: a.y, under: !!a.under, stone: stoneBU(a), hp: a.hp } }; prev = a; }
+        if (typeof y === 'number' || !y) continue; if (y.fx || y.entry || y.scene) continue;
+        if (y.prompt) { v = y.prompt.opts[0].value; continue; } if (y.turn) { v = { do: 'end' }; continue; }
+      }
+      if (cur) close();
+      return { turns: turns, result: Bx.result || 'none', round: Bx.round };
+    }
+    function lineBU(t) {
+      var s = t.start, e = t.end, say = function (p) { return '(' + p.x + ',' + p.y + ')' + (p.under ? ' under' : ' up') + (p.stone ? ' stone' + p.stone : ''); };
+      return 'R' + t.round + ' ' + say(s) + ' -> ' + say(e) + ' hp ' + e.hp + (e.fled ? ' FLED' : '') + (e.dead ? ' DEAD' : '') + ' :: ' + t.lines.join(' / ').slice(0, 700);
+    }
+    try {
+      if (get('trace', '')) {
+        var BxT = mkBU(get('door', ''), get('fight', ''), +get('seed', 1)), pT = playBU(BxT, +get('rounds', 14));
+        repBU.log = pT.turns.map(lineBU); repBU.log.push('result ' + pT.result + ' round ' + pT.round);
+        repBU.log.push.apply(repBU.log, BxT.units.map(function (u) { return u.name + ' ' + u.hp + '/' + u.maxhp + ' at (' + u.x + ',' + u.y + ')' + (u.dead ? ' dead' : ''); }));
+        okBU('traced', true);
+      } else {
+        var DOOR = '?npc=bulette&lvl=5&map=breach&vs=fighter:5,fighter:5,fighter:5,fighter:5';
+        var mkS = function () { var Bx = D.npcFight(DOOR, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; };
+        var setS = function (Bx, spots, bu) { var fs = Bx.units.filter(function (w) { return w.side === 'party'; }); spots.forEach(function (s, i) { if (fs[i]) { fs[i].x = s[0]; fs[i].y = s[1]; if (s[2]) fs[i].conds.prone = true; } }); bu.x = spots.bu[0]; bu.y = spots.bu[1]; bu.under = bu.ethereal = !!spots.bu[2]; return fs; };
+        var turnS = function (Bx, u) { var n0 = (Bx.log || []).length, q = 0, v, st; D.rules.startTurn(u); Bx.active = u; var g = D.ai.turn(Bx, u); while (q++ < 20000) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } Bx.active = null; return (Bx.log || []).slice(n0).join(' | ').replace(/\{\/?[a-z]*\}/g, ''); };
+        var savesS = function (t) { return (t.match(/\|\s+[^|:]+: (STR|DEX) d20/g) || []).length; };
+        // 1 THE CLUMP (points 1-3): under on the west verge, three of them in a knot on the road and one alone -- it comes up on the dirt 15-30 ft off and comes down on the three
+        var B1 = mkS(), bu1 = B1.units.filter(function (w) { return w.kind === 'bulette'; })[0], sp1 = [[9, 7], [10, 7], [9, 8], [12, 10]]; sp1.bu = [2, 7, true]; var fs1 = setS(B1, sp1, bu1);
+        var t1 = turnS(B1, bu1), j1 = /leaps (\d+) ft/.exec(t1), on1 = fs1.slice(0, 3).filter(function (w) { return t1.indexOf(w.name + ':') >= 0 || w.conds.prone; }).length;
+        okBU('1 the clump: under at 2,7, three in a knot at 9,7 / 10,7 / 9,8 and one alone at 12,10 -- it jumped ' + (j1 ? j1[1] : '?') + ' ft and came down on ' + savesS(t1) + ' (it ends up at ' + bu1.x + ',' + bu1.y + ', under ' + !!bu1.under + '); no one in its squares after: ' + !fs1.some(function (w) { return GBU.foot(bu1).some(function (q) { return q[0] === w.x && q[1] === w.y; }); }) + ' :: ' + t1.slice(0, 300),
+          j1 && +j1[1] >= 15 && +j1[1] <= 30 && savesS(t1) === 3 && !bu1.under && !fs1.some(function (w) { return GBU.foot(bu1).some(function (q) { return q[0] === w.x && q[1] === w.y; }); }));
+        // 2 OFF THE STONE (point 5): up on the made road with one beside it -- it bites and walks back to the dirt (the blows as it goes), and does not end on the stone
+        var B2 = mkS(), bu2 = B2.units.filter(function (w) { return w.kind === 'bulette'; })[0], sp2 = [[11, 4], [12, 11], [10, 12], [11, 12]]; sp2.bu = [9, 4, false]; setS(B2, sp2, bu2);
+        var t2 = turnS(B2, bu2);
+        okBU('2 off the stone: up on the road at 9,4 with one beside it -- it ends at ' + bu2.x + ',' + bu2.y + ', ' + stoneBU(bu2) + ' of its squares on the stone, under ' + !!bu2.under + ' :: ' + t2.slice(0, 300), !bu2.dead && stoneBU(bu2) === 0);
+        // 3 THE BITE, THEN UNDER (points 3-4): up on the dirt beside one flat and one hurt, its leap's dice as they were -- it bites the flat one (no leap: no 15 ft jump), and goes
+        // under; under, it is out of every reach (not present to a blow), and the card says so
+        var B3 = mkS(), bu3 = B3.units.filter(function (w) { return w.kind === 'bulette'; })[0], sp3 = [[7, 7, true], [4, 9], [11, 11], [12, 11]]; sp3.bu = [5, 7, false]; var fs3 = setS(B3, sp3, bu3); fs3[1].hp = 5; if (bu3.leap) bu3.leap.ready = true;
+        var t3 = turnS(B3, bu3);
+        okBU('3 the bite on the flat one (at 7,7), then under: bit ' + (/Bulette > ([^|]+?)\s+Bite\s+\([^;]*; [^)]*? at (\d+,\d+);/.exec(t3) || [0, 'no one', '-']).slice(1).join(' at ') + ', leapt ' + /leaps|comes down on/.test(t3) + ', under ' + !!bu3.under + ', out of reach ' + !GBU.present(bu3) + ', said ' + /cannot be seen, struck or blocked/.test(t3) + ' :: ' + t3.slice(0, 300),
+          /Bulette > [^|]+?\s+Bite\s+\([^)]*? at 7,7;/.test(t3) && !/leaps|comes down on/.test(t3) && bu3.under && !GBU.present(bu3) && /cannot be seen, struck or blocked/.test(t3));
+        // 4 TO THE DEATH (point 6, RULED 12-08, Griz: "let's call it too stupid to run and make it fight to the death"): under at a quarter of its hit points, the four in reach
+        // of a run -- it does not leave: it comes up and leaps on them
+        var B4 = mkS(), bu4 = B4.units.filter(function (w) { return w.kind === 'bulette'; })[0], sp4 = [[9, 7], [10, 7], [9, 8], [12, 10]]; sp4.bu = [2, 7, true]; setS(B4, sp4, bu4); bu4.hp = Math.floor(bu4.maxhp / 4);
+        var t4 = turnS(B4, bu4);
+        okBU('4 to the death at ' + bu4.hp + ' of ' + bu4.maxhp + ': fled ' + !!bu4.fled + ', came up and leapt ' + /comes down on/.test(t4) + ' :: ' + t4.slice(0, 200), !bu4.fled && !bu4.dead && /comes down on/.test(t4));
+        // 5 THE STORY FIGHT, played (the Breach, the four by the class AI, seeds 1-4): it leaps in each, and every turn it ends up on the made road is a turn it leapt onto it
+        var leapt = 0, badT = [], fights5 = [];
+        [1, 2, 3, 4].forEach(function (sd) {
+          var Bf = mkBU('', 'bulette', sd), pf = playBU(Bf, 14), lp = 0;
+          pf.turns.forEach(function (t) { var L5 = t.lines.join(' / '); if (/comes down on/.test(L5)) lp++; if (!t.end.dead && !t.end.under && t.end.stone && !/comes down on/.test(L5)) badT.push('seed ' + sd + ' ' + lineBU(t).slice(0, 160)); });
+          if (lp) leapt++; fights5.push('seed ' + sd + ' ' + pf.result + ' R' + pf.round + ' leaps ' + lp);
+        });
+        okBU('5 the story fight, seeds 1-4: it leapt in ' + leapt + ' of 4 (' + fights5.join('; ') + '); turns ended up on the stone with no leap: ' + (badT.length ? badT.join(' || ') : 'none'), leapt === 4 && !badT.length);
+      }
+    } catch (eBU) { repBU.errors.push(String(eBU && eBU.stack || eBU).slice(0, 900)); }
+    var preBU = document.createElement('pre'); preBU.id = 'out'; preBU.textContent = 'BENCH16 ' + JSON.stringify(repBU);
+    document.body.appendChild(preBU);
     return;
   }
   // THE GRID SEAT OF 12-08 (mode=grid1208; the lanes desk's grid-1208, on his cards of 12-06 to 12-08, the ear fold `the-lab\ear-fold-2026-12-08-noted.md`): the fight-floor

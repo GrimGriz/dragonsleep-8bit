@@ -279,7 +279,8 @@
     else if (u.classAI && D.tactics) yield* D.tactics.turn(B, u); // a class NPC (js/classes.js), or a hero on the bench: the class's own tactics (js/tactics.js)
     else if (u.kind === 'phasespider') yield* spider(B, u);
     else if (u.kind === 'keeper' && u.side === 'foe' && D.keeper) yield* D.keeper.turn(B, u); // (the Keeper of the Flooded Stair: the Slam, the Wave, the deep, the Ice Wall -- js/keeper.js, 10-03)
-    else if (u.burrow && u.side === 'foe') yield* burrower(B, u); // (the bulette: under the ground and up beside you, 10-01d)
+    else if (u.burrow && u.side === 'foe' && D.FOES[u.kind] && D.FOES[u.kind].shark) yield* shark(B, u); // (the bulette since 12-08: under, up, the leap on the clump, the bite, under again -- shark below)
+    else if (u.burrow && u.side === 'foe') yield* burrower(B, u); // (the bulette: under the ground and up beside you, 10-01d; the ankheg, the xorn, the earth elemental since)
     else if (u.kind === 'drow') yield* drow(B, u);
     else if (u.kind === 'drider') yield* drider(B, u);
     else if (u.weave) yield* weaver(B, u);
@@ -1022,6 +1023,187 @@
     if (u.dead || u.hp <= 0) return; // (the readied strikes may have ended it as it came up)
     yield* brute(B, u); // (the Leap if it is ready, else the bite)
     yield* diveAfter(B, u);
+  }
+  // ------------------------------------------------------------------ THE SHARK (the bulette since 12-08, data/foes.js `shark`; Griz: "have the bullette combat AI reworked as
+  // you describe", after "he seems to just sit on the road and fight" -- the lanes desk's six points). It never stands and trades blows. (1) Under, it follows footfalls: its
+  // tremorsense, the ones on the ground (nothing aloft: magic.js seeWhy). (2) It picks the tightest clump -- the landing over the most of them -- since the Deadly Leap pays by
+  // how many it comes down on (SRD 5.1: "land on its feet in a space that contains one or more other creatures. Each of those creatures..."). (3) It comes up 15 to 30 ft off
+  // and jumps (Standing Leap, a long jump of 30 ft; the Deadly Leap asks a jump of 15 ft or more "as part of its movement", and each foot of a jump is a foot of the move --
+  // SRD 5.1 Jumping), comes down on them, and stays up; its next turn it bites one flat beside it. (4) Bitten, it goes under where it stands -- the blows of those beside it
+  // first, Intelligence 2 and no Disengage -- and circles off for another run. (5) Worked stone (a map's noBurrow) it never digs under nor stays on: it comes up on the verge
+  // and leaps onto the road, and walks back off it to the dirt. (6) It fights to the death (RULED 12-08, Griz: "the feared stuff just huddles at the corners of the map until you come kill it - a bullette retreat would just keep it under ground, let's call it too stupid to run and make it fight to the death"): no hit points at which it leaves.
+  // Under, it is out of every reach as any burrower is (sink, rise above: no blow, spell or opportunity attack finds it); a READY meets it as it comes up (rise)
+  // and as its jump comes down within reach (sharkLeap), as the 10-06 Leap by the SRD has it. dev/bench16.js mode=bulette1208
+  function sqFt(ax, ay, bx, by) { return 5 * Math.max(Math.abs(ax - bx), Math.abs(ay - by)); }
+  function upAt(u, x, y, o) { var un = u.under, et = u.ethereal; u.under = false; u.ethereal = false; try { return G.canStand(u, x, y, o); } finally { u.under = un; u.ethereal = et; } } // (room for its body up there, whether it is under now or not)
+  function stoneAt(u, x, y) { return G.foot(u, x, y).some(function (q) { return G.solidFloor(q[0], q[1]); }); }
+  function felt(B, u) { return heroes(B, u).filter(function (w) { return !w.object && !G.aloft(w); }); } // (tremorsense: what stands on the ground)
+  // every landing over one or more of them: its body's squares free of walls and of anyone but the ones it comes down on -- no ally, no one down and dying (it feels the walking,
+  // not the fallen), no one bigger than Medium -- and a square beside each of them to be put out on, outside its body (SRD 5.1: "pushed 5 feet out of the bulette's space into
+  // an unoccupied space of the creature's choice"; the farthest from it, the one a creature would choose)
+  AI.sharkLandings = function (B, u, hs) {
+    var s = u.size || 1, seen = {}, out = [];
+    hs.forEach(function (h) {
+      for (var y = h.y - s + 1; y <= h.y + (h.size || 1) - 1; y++) for (var x = h.x - s + 1; x <= h.x + (h.size || 1) - 1; x++) {
+        var key = x + ',' + y; if (seen[key]) continue; seen[key] = 1;
+        if (!upAt(u, x, y, { ghost: true })) continue;
+        var fp = G.foot(u, x, y), inFp = function (q) { return fp.some(function (p) { return p[0] === q[0] && p[1] === q[1]; }); };
+        var occ = B.units.filter(function (w) { return w !== u && G.present(w) && !w.left && !G.aloft(w) && G.foot(w).some(inFp); }); // (one in the air over it is not in its space: a giant bat 20 ft up, aileads1114 s10)
+        if (!occ.length || occ.some(function (w) { return hs.indexOf(w) < 0 || (w.size || 1) > 1 || !(w.hp > 0); })) continue;
+        var taken = {}, outs = [], ok = true, cx = x + (s - 1) / 2, cy = y + (s - 1) / 2;
+        fp.forEach(function (p) { taken[p[0] + ',' + p[1]] = 1; });
+        occ.forEach(function (w) {
+          if (!ok) return; var best = null, bd = -1;
+          for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+            var qx = w.x + dx, qy = w.y + dy; if (taken[qx + ',' + qy] || !G.canStand(w, qx, qy)) continue;
+            var d = Math.hypot(qx - cx, qy - cy); if (d > bd) { bd = d; best = [qx, qy]; }
+          }
+          if (!best) { ok = false; return; }
+          taken[best[0] + ',' + best[1]] = 1; outs.push([w, best]);
+        });
+        if (ok) out.push({ x: x, y: y, occ: occ, outs: outs, stone: stoneAt(u, x, y) });
+      }
+    });
+    return out;
+  };
+  // the best run this turn: from a square it can come up on (under: any its dig reaches; up: where it stands), a jump of 15 to 30 ft, clear, onto the landing over the most
+  // of them; the dig and the jump one move (SRD 5.1, more than one speed). A landing on the made road is a little worse than one on dirt (it must walk off it), never refused
+  AI.sharkPlan = function (B, u, hs) {
+    var T = u.turn, L = u.leap; if (!L || !T || !T.action) return null;
+    var ls = AI.sharkLandings(B, u, hs); if (!ls.length) return null;
+    var tos = [];
+    if (u.under) { var rm = G.reach(u, Math.min(T.move, u.burrow), { ghost: true }); Object.keys(rm).forEach(function (k) { var e = rm[k]; if (e.stand && upAt(u, e.x, e.y) && !stoneAt(u, e.x, e.y)) tos.push(e); }); }
+    else tos.push({ x: u.x, y: u.y, cost: 0, here: true });
+    var best = null, bs = -Infinity;
+    ls.forEach(function (l) {
+      tos.forEach(function (e) {
+        var j = sqFt(e.x, e.y, l.x, l.y); if (j < 15 || j > 30 || e.cost + j > T.move) return;
+        var sc = l.occ.length * 1000 - (l.stone ? 40 : 0) - e.cost - j; if (sc <= bs) return;
+        if (!G.los(u, l.occ[0], e.x, e.y).clear) return;
+        bs = sc; best = { e: e, l: l, j: j };
+      });
+    });
+    return best;
+  };
+  // the jump and the landing (the Deadly Leap, SRD 5.1): the jump comes off the move; the readied strikes as it comes down within reach, before the landing (10-06, "SRD the
+  // leap"); then each in its space saves, STR or DEX, their choice -- failed, prone and the full damage; saved, half -- and every one of them is put out beside its body (the
+  // SRD puts out the ones who saved; the failed, knocked flat, the seat's lean: out beside it too, flat, since two bodies never share a square on this grid)
+  function* sharkLeap(B, u, p) {
+    var T = u.turn, L = u.leap, l = p.l, abs = L.abs || ['dex'];
+    T.action = 0; T.move = Math.max(0, T.move - p.j); L.ready = false;
+    B.card(['{r}' + the(B, u) + '{/} leaps ' + p.j + ' ft  {g}(Standing Leap: the jump is its move){/}'], 200);
+    u.tween = { fx: u.x, fy: u.y, fz: 60, t: 0, dur: B.pace(22, true) }; u.x = l.x; u.y = l.y;
+    u.facing = B.faceTo(u, l.occ[0]); u.anim = 'attack'; u.animT = B.t; D.sfx('crit');
+    if (B.readyHook && B.readyArmed && B.readyArmed()) { yield* B.readyHook(u); if (u.dead || u.hp <= 0) { u.anim = 'idle'; return; } }
+    var hit = l.occ.filter(function (w) { return !w.dead && w.hp > 0; });
+    T.attacked = (T.attacked || 0) + 1;
+    var parts = (L.dmg || [[L.dice, 'bludgeoning']]).map(function (q) { var r = D.roll(q[0]); return { type: q[1], r: r, txt: q[0] + ' ' + RU.fmtRolls(r.rolls) + ' = ' + r.total + ' ' + q[1] }; });
+    var tot = parts.reduce(function (a, q) { return a + q.r.total; }, 0), lines = ['{r}' + the(B, u) + '{/} comes down on ' + hit.map(function (w) { return w.name; }).join(', ') + ' like a falling wall!  {g}(Deadly Leap){/}', D.STREAM ? '' : '  ' + parts.map(function (q) { return q.txt; }).join('  +  ') + '  ' + abs.map(function (a) { return a.toUpperCase(); }).join(' or ') + ' DC ' + L.dc + (abs.length > 1 ? ' (their choice)' : '')], hurt = [];
+    yield 24;
+    hit.forEach(function (w) {
+      var ab = RU.bestSave(w, abs), sv = RU.save(w, ab, L.dc, false, null, tot), ev = ab === 'dex' && RU.evasion(w);
+      var share = parts.map(function (q) { return sv.ok ? (ev ? 0 : Math.floor(q.r.total / 2)) : (ev ? Math.floor(q.r.total / 2) : q.r.total); }), n = share.reduce(function (a, x) { return a + x; }, 0);
+      var flat = !sv.ok && !w.noProne && !RU.immuneTo(w, 'prone') && !(D.features && D.features.holdGround && D.features.holdGround(B, w, 'prone'));
+      lines.push('  ' + w.name + ': ' + ab.toUpperCase() + ' ' + RU.saveText(sv) + ' ' + (sv.ok ? '{n}saved: pushed out{/}' : flat ? '{o}failed: knocked flat beside it{/}' : '{o}failed{/}') + '  {r}' + n + '{/}' + (parts.length > 1 ? ' (' + share.join(' + ') + ')' : ''));
+      hurt.push([w, share]); if (flat) w.conds.prone = true;
+    });
+    l.outs.forEach(function (o) { var w = o[0]; if (w.dead) return; w.tween = { fx: w.x, fy: w.y, t: 0, dur: B.pace(10, true) }; w.x = o[1][0]; w.y = o[1][1]; if (B.forced) B.forced(w); });
+    B.card(lines, 400);
+    hurt.forEach(function (h) { FX.slash(h[0], D.PAL.ramps.red[4]); parts.forEach(function (q, i) { if (h[1][i] > 0 && !h[0].dead && h[0].hp > 0) B.hurt(h[0], h[1][i], q.type); }); });
+    if (B.readyForced) yield* B.readyForced(); // (put out into a readier's reach: battle.js forced)
+    yield 34; u.anim = 'idle';
+  }
+  // under again: the blows of those beside it as it goes (it does not Disengage), then off under the ground -- out to circle at the leap's distance from the nearest.
+  // Off worked stone first, walking: the nearest dirt it can reach, and down there if 5 ft of the move is left. True when it went under
+  function* sharkUnder(B, u) {
+    var T = u.turn;
+    if (u.under || u.dead || u.hp <= 0) return !!u.under;
+    if (u.conds.prone && !RU.rise(B, u)) return false;
+    if (!canDig(B, u) && stoneAt(u, u.x, u.y) && T.move > 0) {
+      var rm = G.reach(u, T.move), dirt = null, dc = Infinity, hs0 = felt(B, u);
+      Object.keys(rm).forEach(function (k) { var e = rm[k]; if (!e.stand || stoneAt(u, e.x, e.y) || !G.canStand(u, e.x, e.y)) return; var sc = e.cost + (e.cost + 5 <= T.move ? 0 : 1000) - 0.01 * Math.min.apply(null, hs0.map(function (w) { return G.dist(u, w, e.x, e.y); }).concat([60])); if (sc < dc) { dc = sc; dirt = e; } });
+      if (dirt) { B.card(['{r}' + the(B, u) + '{/} lumbers off the stone.  {g}(it cannot dig through worked stone){/}'], 200); yield* walkTo(B, u, dirt); }
+      if (u.dead || u.hp <= 0) return false;
+    }
+    if (!canDig(B, u) || T.move < 5) return false;
+    yield* B.provoke(u, 'diving under');
+    if (u.dead || u.hp <= 0 || !canDig(B, u)) return false;
+    yield* sink(B, u); T.move -= 5;
+    var hs = felt(B, u), cap = Math.min(T.move, Math.max(0, u.burrow - 5)), rm2 = G.reach(u, cap, { ghost: true }), far = null, fd = -Infinity;
+    Object.keys(rm2).forEach(function (k) {
+      var e = rm2[k], dmin = hs.length ? Math.min.apply(null, hs.map(function (w) { return G.dist(u, w, e.x, e.y); })) : 0;
+      var sc = -Math.abs(dmin - 20) - e.cost / 50; if (sc > fd) { fd = sc; far = e; } // (circling: 20 ft off the nearest, inside the next turn's jump)
+    });
+    if (far && (far.x !== u.x || far.y !== u.y)) { var m0 = T.move; T.move = cap; yield* walkTo(B, u, far, { ghost: true }); T.move = Math.max(0, m0 - (cap - T.move)); }
+    return true;
+  }
+  function* shark(B, u) {
+    var T = u.turn, hs = felt(B, u), reach = reachOf(u), wasUnder = !!u.under;
+    if (u.conds.restrained || u.conds.grappled || (u.holding && u.holding.length)) { yield* brute(B, u); return; } // (held: it bites what it can)
+    if (!hs.length) { if (!u.under) yield* sharkUnder(B, u); B.card(['{g}The ground heaves: something moves under it.{/}'], 160); yield 16; return; }
+    if (!u.under) {
+      // up: (3) the bite on one flat beside it -- else whoever is beside it -- then (4) under again
+      var bs = hs.filter(function (w) { return G.dist(u, w) <= reach; }).sort(function (a, b) { return (b.conds.prone ? 1 : 0) - (a.conds.prone ? 1 : 0) || a.hp / a.maxhp - b.hp / b.maxhp; });
+      if (u.conds.prone && !RU.rise(B, u)) { yield* brute(B, u); return; }
+      if (bs.length && T.action) {
+        u.facing = B.faceTo(u, bs[0]); T.action = 0; T.attacked = (T.attacked || 0) + 1; u.surfacedWait = false;
+        yield* B.attack(u, bs[0], u.attacks.bite); if (u.dead || u.hp <= 0) return;
+        yield* sharkUnder(B, u); return;
+      }
+      // no one beside it: a run from where it stands if there is one, else under and on
+      var p0 = AI.sharkPlan(B, u, hs);
+      if (p0) { u.surfacedWait = false; yield* sharkLeap(B, u, p0); return; }
+      if (u.surfacedWait && !stoneAt(u, u.x, u.y)) { B.card(['{g}' + the(B, u) + ' waits at the edge of the stone, feeling for footfalls.{/}'], 200); yield 16; return; } // (they stand where it cannot come at them: it stays up, on the dirt, where they can come at it)
+      if (!(yield* sharkUnder(B, u))) return;
+      if (u.dead || u.hp <= 0) return;
+      hs = felt(B, u);
+    }
+    // under: (2) the clump, (3) up and the leap
+    var p = AI.sharkPlan(B, u, hs);
+    if (p) {
+      u.surfacedWait = false;
+      var m0 = T.move, cap = Math.min(m0, u.burrow);
+      if (p.e.x !== u.x || p.e.y !== u.y) { T.move = cap; yield* walkTo(B, u, p.e, { ghost: true }); T.move = Math.max(0, m0 - (cap - T.move)); }
+      if (u.x !== p.e.x || u.y !== p.e.y) { B.card(['{g}The ground heaves: something moves under it.{/}'], 160); yield 16; return; } // (the dig fell short: it waits under)
+      yield* rise(B, u, p.l.occ[0]); if (u.dead || u.hp <= 0) return;
+      if (T.move >= p.j && T.action) { yield* sharkLeap(B, u, p); return; }
+      return;
+    }
+    // no run this turn (no landing over them, no takeoff in reach): up beside one it can bite -- one flat first -- and under again with what is left, the old way;
+    // else nearer under the ground, following the footfalls; and when the ground takes it no nearer (they stand deep on the made road), up on the verge nearest them
+    var m1 = T.move, cap1 = Math.min(m1, u.burrow), rm = G.reach(u, cap1, { ghost: true }), up = null, us = Infinity;
+    if (T.action) hs.forEach(function (t) {
+      Object.keys(rm).forEach(function (k) {
+        var e = rm[k]; if (!e.stand || !upAt(u, e.x, e.y) || G.dist(u, t, e.x, e.y) > reach) return;
+        var s = (t.conds.prone ? 0 : 100) + (t.hp / t.maxhp) * 50 + e.cost / 5; if (s < us) { us = s; up = { e: e, t: t }; }
+      });
+    });
+    if (up) {
+      T.move = cap1; yield* walkTo(B, u, up.e, { ghost: true }); T.move = Math.max(0, m1 - (cap1 - T.move));
+      if (u.dead || u.hp <= 0) return;
+      yield* rise(B, u, up.t); if (u.dead || u.hp <= 0) return;
+      if (G.standing(up.t) && G.dist(u, up.t) <= reach && T.action) { u.facing = B.faceTo(u, up.t); T.action = 0; T.attacked = (T.attacked || 0) + 1; yield* B.attack(u, up.t, u.attacks.bite); if (u.dead || u.hp <= 0) return; yield* sharkUnder(B, u); }
+      return;
+    }
+    var near = hs.slice().sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0], cl = near, cn = -1;
+    hs.forEach(function (t) { var n = hs.filter(function (w) { return G.dist(w, t) <= 10; }).length; if (n > cn || (n === cn && G.dist(u, t) < G.dist(u, cl))) { cn = n; cl = t; } }); // (the tightest knot of footfalls)
+    var e0 = null, d0 = G.dist(u, cl);
+    Object.keys(rm).forEach(function (k) { var e = rm[k]; if (!e.stand) return; var d = Math.abs(G.dist(u, cl, e.x, e.y) - 20) + e.cost / 50; if (G.dist(u, cl, e.x, e.y) < d0 && (!e0 || d < e0.s)) e0 = { e: e, s: d }; });
+    if (e0) {
+      T.move = cap1; yield* walkTo(B, u, e0.e, { ghost: true }); T.move = Math.max(0, m1 - (cap1 - T.move));
+      B.card(['{g}The ground heaves: something moves under it, toward ' + cl.name + '.{/}'], 200); yield 16; return;
+    }
+    // the ground takes it no nearer: up on the verge nearest them, on its feet where they can see it -- never out on the stone. Only from a turn it began under: one that dove
+    // this turn has spent its move getting there, and waits under for the next (roads1029: up beside no one at the end of a dive, into the readied blows for nothing)
+    var v = null, vs = Infinity;
+    if (!wasUnder) { B.card(['{g}The ground heaves: something moves under it.{/}'], 160); yield 16; return; }
+    Object.keys(rm).forEach(function (k) { var e = rm[k]; if (!e.stand || !upAt(u, e.x, e.y)) return; var d = G.dist(u, cl, e.x, e.y) + e.cost / 50; if (d < vs) { vs = d; v = e; } });
+    if (v) {
+      T.move = cap1; yield* walkTo(B, u, v, { ghost: true }); T.move = Math.max(0, m1 - (cap1 - T.move));
+      if (u.dead || u.hp <= 0) return;
+      yield* rise(B, u, cl); u.surfacedWait = true; return;
+    }
+    B.card(['{g}The ground heaves: something moves under it.{/}'], 160); yield 16;
   }
   // ... and under again, the bite given (10-02, handoff-2026-10-01-the-tendrils-and-ready §4.2; Griz's rule, 10-01d: "If the mechanics allow it and a smart player or AI would
   // do it, we'll allow it" -- the seat's call of 10-01d that kept it up through the party's turns is lifted now that READY answers it): a foe with `diveAfter` (data/foes.js:
