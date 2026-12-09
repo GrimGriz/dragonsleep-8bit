@@ -41,6 +41,49 @@ def play_checks(pl):
            tag + 'N, a note, SAVE: %s, the stamp %s' % (f.get('name'), (f.get('stamp') or 'missing')[:120]))
     ok(sum(x.get('picked', 0) for x in pl['runs']) >= 1, 'a choice taken by its button in the play-through (%d)' % sum(x.get('picked', 0) for x in pl['runs']))
 
+def note_checks():
+    # A LINE'S NOTE SAVED WITH ITS MARKS (the card seat of 12-08, its runner BC -- eyes-scenes-sim-1125's "Does a NOTE on a line save with its marks?", cut as a file's shape;
+    # Griz: "1 - make the benches if that's the best way to confirm function"): the simulator itself, not the play-through -- deep16/scenes.html served over http in Playwright's
+    # Chromium, the first REVIEW row played (#<id>, as an eyes row's door opens it), NOTE on its first line that carries marks, a note typed under the stamp, SAVE: the download
+    # caught (Playwright's, never his Downloads) and read -- hero_situations_feedback-<UTC>.json, from the scene simulator, the stamp in its notes, and the scene's entry with that
+    # line's number, words and every mark at its back
+    import asyncio, importlib.util
+    spec = importlib.util.spec_from_file_location('eyesharvest', os.path.join(HERE, 'eyes-harvest.py')); EH = importlib.util.module_from_spec(spec); spec.loader.exec_module(EH)
+    async def go():
+        from playwright.async_api import async_playwright
+        httpd, base = EH.serve()
+        try:
+            async with async_playwright() as p:
+                br = await EH.launch(p); ctx = await br.new_context(accept_downloads=True, viewport={'width': 1200, 'height': 900}); pg = await ctx.new_page()
+                try:
+                    await pg.goto(base + 'deep16/scenes.html', wait_until='load', timeout=60000)
+                    await pg.wait_for_function('() => window.SCENES && window.SCENES.byId && window.SCENES.CODE && window.SCENES.CODE.length > 0 && window.SCENES.REVIEW && window.SCENES.REVIEW.length > 0', timeout=60000)
+                    rid = await pg.evaluate('() => window.SCENES.REVIEW[0].id')
+                    await pg.evaluate('(id) => { location.hash = id; }', rid)
+                    await pg.wait_for_selector('#log .ln .tags', timeout=30000); await pg.wait_for_timeout(1500)
+                    ln = await pg.evaluate("""() => { var d = Array.prototype.slice.call(document.querySelectorAll('#log .ln')).filter(function (x) { return x.querySelector('.tags .tag') && x.querySelector('.noteBtn'); })[0];
+                      if (!d) return null; d.querySelector('.noteBtn').setAttribute('data-probe', '1');
+                      return { n: +d.getAttribute('data-n'), said: (d.querySelector('.said') || {}).textContent || '', tags: Array.prototype.slice.call(d.querySelectorAll('.tags .tag')).map(function (t) { return t.textContent; }) }; }""")
+                    if not ln: return {'rid': rid, 'err': 'no line with marks to note'}
+                    await pg.click('.noteBtn[data-probe="1"]'); await pg.wait_for_selector('#notes:not(.hidden)', timeout=5000)
+                    # typed by the keyboard, as he types it (12-08: the box held "hb:uh" for this line -- every key the game maps was eaten by js/core.js's window
+                    # keydown, on this page since the play-through; fixed the same day in deep16/scenes.js, the key stopped at the box as the play-through's own does)
+                    await pg.click('#notesText'); await pg.keyboard.press('Control+End'); await pg.keyboard.type('the probe: a note under the stamp')
+                    stamp = await pg.evaluate('() => document.getElementById("notesText").value')
+                    async with pg.expect_download(timeout=10000) as dl: await pg.click('#notesSave')
+                    d = await dl.value; path = await d.path(); text = open(path, encoding='utf-8').read() if path else ''
+                    return {'rid': rid, 'line': ln, 'draft': stamp, 'name': d.suggested_filename, 'file': json.loads(text) if text else None}
+                finally: await ctx.close(); await br.close()
+        finally: httpd.shutdown()
+    try: r = asyncio.run(go())
+    except Exception as e: r = {'err': str(e)[:200]}
+    if r.get('err'): ok(False, 'a line\'s NOTE, SAVEd: ' + r['err']); return
+    f, ln = r['file'] or {}, r['line']; sc = (f.get('scenes') or [{}])[0] if f.get('scenes') else {}
+    ok(bool(re.match(r'^hero_situations_feedback-(\d{4}-\d\d-\d\d-|\d{8}T)\d{4}Z\.json$', r['name'] or '')) and f.get('kind') == 'hero-situations-feedback' and f.get('from') == 'the scene simulator' and len(f.get('scenes') or []) == 1,
+       'a line\'s NOTE on %s, SAVE: the file %s (%s, from %s, %d scene note(s))' % (r['rid'], r['name'], f.get('kind'), f.get('from'), len(f.get('scenes') or [])))
+    ok(sc.get('scene') == r['rid'] and sc.get('line') == ln['n'] and sc.get('said') == ln['said'] and sc.get('marks') == ln['tags'] and bool(sc.get('stamp')) and sc['stamp'] in (f.get('notes') or '') and sc.get('note') == 'the probe: a note under the stamp',
+       '... the note carries line %s (%s): "%s", its marks %s (the line\'s at its back: %s), the stamp in the notes %s; the words the line\'s %s, the note %s' % (sc.get('line'), sc.get('scene'), (sc.get('said') or '')[:60], json.dumps(sc.get('marks'))[:200], json.dumps(ln['tags'])[:200], bool(sc.get('stamp')) and sc['stamp'] in (f.get('notes') or ''), sc.get('said') == ln['said'], json.dumps(sc.get('note'))))
+
 def main():
     every = len(sys.argv) > 1 and sys.argv[1] == 'all'
     prof = os.path.join(tempfile.gettempdir(), 'scenes-probe-%d' % os.getpid())
@@ -76,6 +119,7 @@ def main():
         if x.get('mark') is False: why.append('the mark expected was not at any line\'s back')
         ok(not why and x.get('ok'), '%s: %d lines, %s%s' % (x['id'], x.get('lines', 0), x.get('end'), '' if not why else ' -- ' + '; '.join(why)))
     if not every: play_checks(r.get('play'))
+    if not every: note_checks()
     ok(not r['storage']['gameKeysOutside'], 'the browser\'s storage holds nothing of the game\'s (%s)' % (', '.join(r['storage']['browser']) or 'empty'))
     if r.get('unreached'): print('     not reachable here (THE WORLD\'s walk): ' + '; '.join(r['unreached']))
 

@@ -220,6 +220,9 @@
     ta.value = notes.draft; ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; ta.scrollTop = ta.scrollHeight;
   };
   $('notesText').addEventListener('input', function () { notes.draft = this.value; keepNotes(); });
+  // (12-08, the card seat's bench runner: typed here, every key the game maps was eaten -- js/core.js's window keydown, on this page since the play-through of 12-02 --
+  // "the probe: a note under the stamp" arrived as "hb:uh". As the play-through's own box does: the key stops here)
+  $('notesText').addEventListener('keydown', function (ev) { ev.stopPropagation(); });
   $('notesBtn').onclick = function () { SIM.openNotes(null); };
   $('notesClose').onclick = function () { notes.draft = unstamp($('notesText').value); keepNotes(); $('notes').classList.add('hidden'); markNoted(); };
   $('notesSave').onclick = function () {
