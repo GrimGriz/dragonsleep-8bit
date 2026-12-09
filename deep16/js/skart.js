@@ -296,11 +296,11 @@
     L.push(['lift_platform', X + 1, 3, { foot: [2, 2], d: 0.2 }], ['lift_platform', X + 19, 3, { foot: [2, 2], d: 0.2 }]);      // (the lifts, their platforms here)
     [5, 6, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
     for (y = 2; y <= 15; y++) [10, 11].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
-    for (y = 5; y <= 15; y++) L.push([frames('race_y_v2', 4), X + 13, y, { floor: true }]);                                     // (the covenant's channel, the old stamp-mill race)
+    for (y = 5; y <= 15; y++) if (y !== 8 && y !== 9) L.push([frames('race_y_v2', 4), X + 13, y, { floor: true }]);             // (the covenant's channel, the old stamp-mill race -- under Ragna's wheel (y 8-9) the wheel's own water, drawn in its cell)
     [10, 11, 13].forEach(function (x) { L.push(['footbridge_x', X + x, 7, { d: 0.3, flip: true }]); });                         // (the footbridge across both -- FLIPPED 12-09: the cell's deck and rails are drawn along y, so laid as cut it ran down the race, his "bridges too"; the art desk's note, "Fit the bridge across the race along X")
     [11, 12].forEach(function (x) { L.push(['stair_down_x', x, 15, { floor: true, dry: true }]); });                                       // (the garrison's stair down to the guardroom, its treads drawn -- 12-09, his "lack of stair props (i.e. garrison up/down staircase)"; the street's temples' stair down, the x-run's cell)
     L.push([frames('conduit_mouth_y', 4), X + 13, 4]);                                                                         // (the covenant's conduit, coming in down the channel)
-    L.push([frames('ragna_wheel', 8), X + 14, 8, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel on the old race, the stamps idle behind it)
+    L.push([frames('ragna_wheel', 8), X + 13, 8, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel IN the old race, the stamps idle behind it -- 12-09: the redraw's race runs under its paddles along y, so it stands on the channel's squares, not beside them at X + 14)
     L.push([frames('covenant_gate_lifted', 4), X + 13, 10, { fps: WA.FPS.slow }]);                                              // (the covenant's gate, the cam lifting it its measure)
     return L;
   };

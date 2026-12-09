@@ -1104,8 +1104,8 @@
     '#====FF===FF=R=FF====#',
     '#=========FF=R=======#',
     '#=========oo=o=======#',
-    '#=========FF=RV======#',
-    '#=========FF=RV======#',
+    '#=========FF=V=======#',
+    '#=========FF=V=======#', // (12-09: Ragna's wheel stands IN the old race, the water under its paddles -- the art desk's page-3 redraw, his "the ones that came in the last prop zip that were the redraws"; it had stood beside it at 14)
     '#=========FF=N=======#',
     '#=========FF=R=======#',
     '#=========FF=R=======#',
@@ -1147,7 +1147,7 @@
       [15, 1, L.sluiceE, 'the east sluice gate'], [16, 1, L.sluiceE, 'the east sluice gate'], [3, 2, L.drumW, 'the winding drum'], [18, 2, L.drumE, 'the winding drum'],
       [1, 2, L.weightW, 'the counterweight'], [2, 2, L.weightW, 'the counterweight'], [19, 2, L.weightE, 'the counterweight'], [20, 2, L.weightE, 'the counterweight'],
       [5, 5, L.tail, 'the tail pit'], [6, 5, L.tail, 'the tail pit'], [15, 5, L.tail, 'the tail pit'], [16, 5, L.tail, 'the tail pit'], [10, 2, L.fall, 'the spill'], [11, 2, L.fall, 'the spill'],
-      [14, 8, L.stamp, 'the stamp-mill wheel'], [14, 9, L.stamp, 'the stamp-mill wheel'], [13, 10, L.meter, 'the covenant\'s gate'], [10, 15, L.race, 'the culvert'], [11, 15, L.race, 'the culvert'], [10, 7, L.bridge, 'the footbridge'],
+      [13, 8, L.stamp, 'the stamp-mill wheel'], [13, 9, L.stamp, 'the stamp-mill wheel'], [13, 10, L.meter, 'the covenant\'s gate'], [10, 15, L.race, 'the culvert'], [11, 15, L.race, 'the culvert'], [10, 7, L.bridge, 'the footbridge'],
       [13, 4, L.conduitIn, 'the covenant\'s conduit'], [13, 15, L.covenantOut, 'the covenant\'s culvert']];
     [5, 6, 8, 9, 11, 12, 13, 14].forEach(function (y) { s.push([13, y, L.channel, 'the covenant\'s channel']); });
     for (var y = 2; y <= 4; y++) { s.push([5, y, L.wheelW, 'the west wheel'], [6, y, L.wheelW, 'the west wheel'], [15, y, L.wheelE, 'the east wheel'], [16, y, L.wheelE, 'the east wheel']); }
