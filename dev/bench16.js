@@ -4852,6 +4852,39 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preHB);
     return;
   }
+  // THE ROAD'S FIGHTS LEAVE BY ITS ENDS (mode=hwexits1209; js/highway.js A FIGHT LEAVES BY THE ROAD'S ENDS, his note of 12-09: "kind feels like only the last row should be
+  // an exit square"): every road floor `exitsOnly` with its end rows its fight doors; a fight's pale squares those of them one of ours can reach this turn, none else -- never
+  // the clear squares; the fight's card names the road's ends, and the inn's line is put back after; the inn's own rule untouched
+  if (get('mode', '') === 'hwexits1209') {
+    var repHX = { checks: [], errors: [], notes: [] }, memHX = {}, stGHX = D.store.get, stSHX = D.store.set, muHX = D.music, apHX = window.DS.autoPicks, HWX = D.highway, RHX = D.roam;
+    function okHX(what, v) { repHX.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHX[k] ? JSON.parse(memHX[k]) : null; }; D.store.set = function (k, v) { memHX[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHX(q) { var B = RHX.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    try {
+      var keys = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1'], rowsOK = keys.map(function (k) { var B = floorHX('?roam=' + k + '&at=' + D.mines.FLOORS[k].gates[Object.keys(D.mines.FLOORS[k].gates)[0]].slice(0, 2).join(',')), d = RHX.def, h = d.rows.length, fd = d.fightDoors || [];
+        return { k: k, xo: !!d.exitsOnly, n: fd.length, ends: fd.every(function (q) { return q[1] === 0 || q[1] === h - 1; }), doors: (d.doors || []).length }; });
+      okHX('every road floor exitsOnly, its fight doors its first and last rows alone, its walk doors none: ' + rowsOK.map(function (r) { return r.k + ' ' + r.xo + ' ' + r.n + (r.ends ? '' : ' NOT ENDS') + ' doors ' + r.doors; }).join('; '),
+        rowsOK.every(function (r) { return r.xo && r.n > 0 && r.ends && r.doors === 0; }));
+      // the exits one of ours sees: near the gate end, its last row in reach; mid-floor, none
+      var B1 = floorHX('?roam=hw_mouth&at=12,56&face=0,-1'), G = D.grid, u1 = B1.roam.token, foe = B1.makeFoe({ id: 'hxfoe', kind: 'hobgoblin', at: [12, 20] }); B1.units.push(foe); G.setup(B1.map, B1.units);
+      RHX.setExits(B1, u1); var ex1 = (B1.exits || []).map(function (q) { return q.join(','); });
+      okHX('three squares from the gate end: the pale squares ' + ex1.length + ', all on the last row (' + (B1.exits || []).every(function (q) { return q[1] === 59; }) + ')', ex1.length > 0 && (B1.exits || []).every(function (q) { return q[1] === 59; }));
+      u1.x = 12; u1.y = 30; G.setup(B1.map, B1.units); RHX.setExits(B1, u1);
+      okHX('in the pull-off, mid-floor: no pale square (' + (B1.exits || []).length + ') -- not the clear squares the shared rule lit before (his note)', (B1.exits || []).length === 0);
+      var B2 = floorHX('?roam=webgulch&hour=10&at=20,50'); okHX('Web Gulch untouched: not exitsOnly (' + !RHX.def.exitsOnly + ')', !RHX.def.exitsOnly);
+      // the fight's card: the road's ends, and the inn's line back after
+      var l0 = RHX.EXITSONLY_LINE, B3 = floorHX('?roam=hw_mouth&at=12,37&face=0,-1'), seen = [], c0 = B3.card; B3.card = function (ls) { seen.push([].concat(ls).join(' ')); return c0.apply(this, arguments); };
+      var g3 = HWX.squad(B3, true), st3, v3, k3 = 0; try { while (k3++ < 100000) { if (D.top() !== B3) break; st3 = g3.next(v3); v3 = undefined; if (st3.done) break; var y3 = st3.value; if (typeof y3 === 'number') { B3.t += y3; continue; } if (y3 && y3.prompt) { v3 = y3.prompt.opts[0].value; continue; } if (y3 && y3.turn) { B3.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v3 = { do: 'end' }; } } } finally { B3.card = c0; }
+      okHX('the squad\'s fight card names the road\'s ends (' + seen.some(function (c) { return /ends of the road/.test(c); }) + '), never the world map (' + !seen.some(function (c) { return /world map/.test(c); }) + '); the inn\'s line put back (' + (RHX.EXITSONLY_LINE === l0) + ')',
+        seen.some(function (c) { return /ends of the road/.test(c); }) && !seen.some(function (c) { return /world map/.test(c); }) && RHX.EXITSONLY_LINE === l0 && /world map/.test(l0));
+    } catch (eHX) { repHX.errors.push(String(eHX && eHX.stack || eHX).slice(0, 900)); }
+    D.store.get = stGHX; D.store.set = stSHX; D.music = muHX; window.DS.autoPicks = apHX;
+    if (errs.length) repHX.errors = repHX.errors.concat(errs);
+    var preHX = document.createElement('pre'); preHX.id = 'out'; preHX.textContent = 'BENCH16 ' + JSON.stringify(repHX);
+    document.body.appendChild(preHX);
+    return;
+  }
   // FIRST LAMP'S STORY BEATS (mode=hwbeats1209; js/highway.js, the story build lane's C, H and I, a beat at a time): 1. the first night's shield talk at the hearth --
   // without the Door-Shield, Ulf's two plain lines; with it in the pack, the Burial's law (ASK HIM WHY) or the shorter word (SAY NOTHING); once a pass, then the sleep
   if (get('mode', '') === 'hwbeats1209') {

@@ -587,6 +587,7 @@
     }
     if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }).concat(flags[HW.CUT.flag] ? HW.SCOUTS.corpses.map(function (b) { return b.slice(); }) : []); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
+    def.exitsOnly = true; def.fightDoors = HW.endRows(def.rows); // (a fight here leaves by the road's ends alone: HW.endRows, his note of 12-09)
     def.hwSeals = HW.sealsOf(key, flags);
     def.ft = 5; if (key !== HW.LAMP1) def.hud = 'The Highway';
     var first = !flags['seen:' + key]; flags['seen:' + key] = 1; def.firstVisit = first;
@@ -602,6 +603,22 @@
     if (key === HW.LAMP1) return t.x <= 11 && t.y <= 14 ? 'the barrack-cut' : t.x <= 13 && t.y >= 16 ? 'the rune-room' : t.y >= 7 && t.y <= 22 && t.x <= 29 ? 'the bay' : 'the made road';
     if (key === HW.BREACH) return t.x <= 6 ? 'the dead end' : t.y <= 11 && t.x <= 21 ? 'the back cave' : t.y <= 15 && t.x <= 21 ? 'the passage behind the camp' : t.x <= 21 ? 'the goblins\' camp' : t.x <= 24 ? 'the cut seal' : 'the breach\'s mile';
     return M.FLOORS[key].sub;
+  };
+
+  // A FIGHT LEAVES BY THE ROAD'S ENDS (12-09, his note walking main in the pane, of the squad on the road with the pale squares lit many rows deep at the party's end:
+  // "kind feels like only the last row should be an exit square"). The floor's fights on their own squares (the set fights: the squad, the camp, the gricks, the scouts) lit
+  // every square a full move clear of the foes, js/roam.js R.setExits -- a floor with no ways of its own keeps every clear square, and the road's ways are its edge rows'
+  // triggers, not the floor's doors. The smallest reading, built here and on the road's floors alone: each road floor takes the inn's existing rule, `exitsOnly` with its
+  // `fightDoors` (js/roam.js, js/inn.js) -- the open squares of its first and last rows, the road's two ends, lit only when one of the four can reach one this turn; out by one
+  // is the floor's ordinary escape (js/roam.js R.after: "gets clear", the foes may follow), and the walk off that end is the edge's own as ever (the floor's `doors` stay
+  // empty: as doors, the end rows would be the town's ways out on the walk). The shared rule and every other floor are as they were. The road's random fights, on a field
+  // cut from the floor (js/mines.js M.fieldDef, the gulch's and the Wet's way), keep the field's own exits: shared code, asked, not changed
+  HW.endRows = function (rows) { var out = [], h = rows.length; [0, h - 1].forEach(function (y) { for (var x = 0; x < rows[y].length; x++) if ('.=r'.indexOf(rows[y].charAt(x)) >= 0) out.push([x, y]); }); return out; };
+  HW.EXITS_LINE = '{g}A way out: only off the ends of the road -- its first row or its last, when one of you can reach it this turn (the pale squares). One of you out takes the party with them.{/}';
+  var engage0 = D.roam.engage;
+  D.roam.engage = function* (B, grp, lurk, why) { // (the fight's card names the road's ends, not the inn's grounds: the line swapped for the road's floors while the fight opens)
+    var R = D.roam, l0 = R.EXITSONLY_LINE, on = R.def && HW.isFloor(R.def.key); if (on) R.EXITSONLY_LINE = HW.EXITS_LINE;
+    try { yield* engage0.apply(this, arguments); } finally { if (on) R.EXITSONLY_LINE = l0; }
   };
 
   // the seals in the wall: hwseal_p1's cells on their squares, drawn over the cave's wall module at that face (the anchor the square's rear vertex: the sheet's note)
