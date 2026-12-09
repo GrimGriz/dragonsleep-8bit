@@ -5555,6 +5555,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okCL('9 a goblin clinging (no cling row): ' + s9.anim + ' facing ' + s9.facing + ', moved by clingAt ' + JSON.stringify(caCL(Bc, gbC)) + ' (want not cling, null)', s9.anim !== 'cling' && caCL(Bc, gbC) === null);
     } catch (eCL) { repCL.errors.push(String(eCL && eCL.stack || eCL).slice(0, 900)); }
     }
+  }
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
   // and fight"): it stays under and follows footfalls, picks the tightest clump, comes up and leaps on it, bites one flat beside it, goes under again, works the road from the
   // verge, and leaves hurt badly (js/ai.js burrower). &door=<?npc=...> or &fight=<id> with &trace=1: one fight played by the class AI, each of the bulette's turns a line
