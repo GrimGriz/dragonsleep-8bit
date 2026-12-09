@@ -660,6 +660,7 @@
     flags = flags || {};
     def.rows = HW.rowsOf(key, flags);
     if (HW.HEIGHTS[key]) def.heights = HW.HEIGHTS[key].slice(); // (the great cavern's shelf and lip, First Lamp's sunk rune-room: js/iso.js `heights`)
+    if (HW.ROOMS[key]) HW.hookSee(); // (the rooms seen into: its see-through installed now, HW.hookSee)
     if (key === HW.LAMP1) { // (the station's things by js/circles.js: the tower lit, the circle flush and dormant, the cots; the people by their jobs and looks)
       def.tower = HW.STATION.tower.slice(); def.circle = { at: HW.STATION.circle.at.slice(), sheet: HW.STATION.circle.sheet, state: flags.lamp1circle ? 'risen' : HW.STATION.circle.state }; def.cots = {}; // (the circle lit once Ingrith has spun it)
       def.hud = 'First Lamp';
@@ -716,7 +717,10 @@
     for (y = b[1]; y <= b[3]; y++) for (x = b[0]; x <= b[2]; x++) for (var s = 1; s <= 4; s++) { add(m.at(x + s, y + s)); add(m.at(x + s, y + s - 1)); add(m.at(x + s - 1, y + s)); } // (and what stands in front of its floor on the screen)
     return want;
   };
-  if (D.roam && D.roam.occlude) {
+  // (installed when First Lamp is first laid, as Sólskaft's is when its street is -- js/skart.js A.hookSee -- wrapping whatever see-through the house has then, the inn's
+  // js/innprops.js IP.tick among it, so a page that never comes to First Lamp keeps its own chain as it was: the inn's bench inn1111 reads that chain)
+  HW.hookSee = function () {
+    if (HW.hooked || !D.roam || !D.roam.occlude) return; HW.hooked = true;
     var occHW0 = D.roam.occlude;
     D.roam.occlude = function (B) {
       var m = B && B.map, R0 = B && B.roam, def = D.roam.def; if (!m || !m.sq || !R0 || !R0.token || !def || !HW.ROOMS[def.key]) return occHW0.apply(this, arguments);
@@ -733,7 +737,7 @@
       Object.keys(dirty).forEach(function (kk) { if (m.rockImgs) delete m.rockImgs[kk]; });
       return res;
     };
-  }
+  };
 
   // the seals in the wall: hwseal_p1's cells on their squares, drawn over the cave's wall module at that face (the anchor the square's rear vertex: the sheet's note)
   var SEAL = 'hwseal_p1', iso = D.iso;
