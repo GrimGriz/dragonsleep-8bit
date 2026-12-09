@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-09 -- the road seat (road-1209) -- FIRST LAMP, grey first, for his walk before its tiles are asked
+- built: `deep16/js/highway.js` `hw_lamp1`, 34 x 30, two hours' march past the great cavern (07:00 out of Sólskaft, 17:00 here straight through): the bay, the lamp tower lit and its tallow, the seal-ledger's slate (`hwseal_p1`), the barrack-cut with nine cots and the hearth (SLEEP HERE), the rune-room sunk two steps with the circle flush and dark in its floor (a LEAN BUILT), the trough, the names, the litters; Ulf, three troopers, the lamp-keeper and the cook on their sheets, each speaking. Bench `hwlamp1209`; their words on the REVIEW shelf (`r-ulf-1209`, `r-lampkeeper-1209`, `r-cook-1209`).
+- see it: `deep16/?roam=hw_lamp1&at=21,28&hour=17`; steps: `['hw_lamp1', 21, 20, 'the bay as you come up the road']`, `['hw_lamp1', 16, 10, 'the tower, the slate, the lamp-keeper']`, `['hw_lamp1', 7, 11, 'the barrack-cut: cots, hearth, the cook']`, `['hw_lamp1', 7, 19, 'the rune-room and the circle, two steps down']`, `['hw_lamp1', 27, 8, 'the names in the wall']`. Words: `deep16/scenes.html#r-ulf-1209`, `#r-lampkeeper-1209`, `#r-cook-1209`.
+- judge: his own 12-02 (8), *"code-build the stations and look/test before deciding what tiles it needs"* -- which fittings want tiles (108 pastes 2 and 3 held); does the circle belong in a sunk rune-room off the bay (the lean); do the lamp-keeper's and the cook's lines read as faint.
+- commits: branch `claude/road-1209-a84621` (the desk lands)
+
 ### 2026-12-09 -- the road seat (road-1209) -- the highway's third and fourth floors: the Grick Den, the great cavern
 - built: `deep16/js/highway.js` `hw_grickden` (36 x 40: a cleft off the road into a broken cave of standing stone, five gricks hidden in it, HARD at 6, optional) and `hw_cavern` (44 x 36: the road on a shelf 20 ft above a cavern too wide to seal, a ramp down, a forest of stone; the road's table its fights). Two hours' march between each. Bench `hwgrick1209`; class bench `fight=hwgricks`.
 - see it: steps `['hw_grickden', 18, 20, 'the cleft into the den']`, `['hw_grickden', 8, 20, 'the den\'s stone: the gricks\' hide']`, `['hw_cavern', 10, 16, 'the lip and the drop']`, `['hw_cavern', 11, 17, 'the ramp down']`, `['hw_cavern', 25, 18, 'the cavern floor']`. The den's fight watched: `deep16/?fight=hwgricks&watch&seed=1&lvl=6` (level 6, the road's pace).

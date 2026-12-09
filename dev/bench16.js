@@ -4852,6 +4852,59 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preHB);
     return;
   }
+  // FIRST LAMP (mode=hwlamp1209; js/highway.js FIRST LAMP, grey first): the bay from the march and back; the station's things (the tower lit, the slate, the circle flush and
+  // dormant in the rune-room sunk two steps, nine cots in the barrack-cut, the trough, the names and the litters); the people on their sheets by their jobs, each with words,
+  // the lamp-keeper's and the cook's carrying the road past the lamp at its edges; the hearth's night; the road north another day
+  if (get('mode', '') === 'hwlamp1209') {
+    var repHL = { checks: [], errors: [], notes: [] }, memHL = {}, stGHL = D.store.get, stSHL = D.store.set, muHL = D.music, apHL = window.DS.autoPicks, HWL = D.highway, RHL = D.roam, MHL = D.mines;
+    function okHL(what, v) { repHL.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memHL[k] ? JSON.parse(memHL[k]) : null; }; D.store.set = function (k, v) { memHL[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorHL(q) { var B = RHL.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    function runHL(B, g, pick) {
+      var v, out = { cards: [], asked: [] }, k = 0, card0 = B.card; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return card0.apply(this, arguments); };
+      try { while (k++ < 200000) { if (D.top() !== B) break; var st = g.next(v); v = undefined; if (st.done) break; var y = st.value; if (typeof y === 'number') { B.t += Math.max(1, y); continue; } if (!y) continue; if (y.prompt) { out.asked.push(y.prompt.title); v = y.prompt.opts[pick || 0].value; continue; } } }
+      finally { B.card = card0; }
+      return out;
+    }
+    var trigOfL = function (id) { return ((RHL.def.src8 && RHL.def.src8.triggers) || []).filter(function (t) { return t.id === id; })[0]; };
+    try {
+      // 1. THE FLOOR AND ITS WAYS
+      var B1 = floorHL('?roam=hw_lamp1&at=21,0&face=0,-1&hour=17'), d1 = RHL.def, r1 = runHL(B1, MHL.trigger(B1, trigOfL('hwnorth21'), [21, 0]));
+      okHL('First Lamp: ' + d1.key + ' ' + d1.w + ' x ' + d1.h + ', the hud ' + d1.hud + ', its hello "' + (d1.hello[0] || '') + '"; the road north another day (still here ' + (D.top() === B1) + ', "' + (r1.cards[0] || '').slice(0, 50) + '...")',
+        d1.w === 34 && d1.h === 30 && d1.hud === 'First Lamp' && /FIRST LAMP/.test(d1.hello[0] || '') && D.top() === B1 && /another day/.test(r1.cards[0] || ''));
+      var B1s = floorHL('?roam=hw_lamp1&at=21,29&face=0,1&hour=17'); runHL(B1s, MHL.trigger(B1s, trigOfL('hwback21'), [21, 29]));
+      okHL('and south, the march back to the cavern: ' + RHL.def.key + ' at ' + D.top().roam.token.x + ',' + D.top().roam.token.y + ', ' + RHL.def.hour + ':00', RHL.def.key === 'hw_cavern' && D.top().roam.token.x === 7 && D.top().roam.token.y === 1 && RHL.def.hour === 19);
+      // 2. THE STATION'S THINGS
+      var B2 = floorHL('?roam=hw_lamp1&at=21,14&face=0,-1&hour=17'), m2 = B2.map, d2 = RHL.def, S = HWL.STATION, tw = m2.at(S.tower[0], S.tower[1]), ci = d2.circle;
+      var cots = m2.sq.filter(function (q) { return q.stands === 'a cot'; }).length, gz = function (x, y) { return m2.at(x, y).gz; };
+      okHL('the tower on ' + S.tower + ' (' + (tw && tw.stands) + '), lit ' + (d2.ownLights || []).filter(function (l) { return l.id === 'lamptower1'; }).map(function (l) { return l.bright + ' ft'; }) + '; the slate ' + m2.props.filter(function (p) { return p.kind === 'seal'; }).map(function (p) { return p.caveName; }) + '; cots ' + cots + ' (eight and the warden)',
+        tw && tw.stands === 'the lamp tower' && (d2.ownLights || []).some(function (l) { return l.id === 'lamptower1' && l.bright === 30; }) && m2.props.some(function (p) { return p.caveName === 'seal_slate_y'; }) && cots === 9);
+      okHL('the circle (a LEAN BUILT): ' + JSON.stringify(ci) + ' in the rune-room sunk two steps: its floor ' + gz(7, 19) + ', the doorway\'s step ' + gz(13, 18) + ' and ' + gz(12, 18) + ', the bay ' + gz(17, 18),
+        ci && ci.at.join() === '7,19' && ci.state === 'flush' && ci.sheet === 'zodiacwheel_p1' && gz(7, 19) === 0 && gz(13, 18) > 0 && gz(13, 18) < gz(17, 18) && gz(12, 18) === 0);
+      var signs2 = ['hwSlate', 'hwTower', 'hwNames', 'hwLitters', 'hwRuneBench', 'hwTrough', 'hwHearth', 'hwCircle'].filter(function (id) { var t = trigOfL(id); return t && m2.at(t.rect[0], t.rect[1]).open; });
+      okHL('the station\'s squares to E or step on, each on an open square: ' + signs2.join(','), signs2.length === 8);
+      // 3. THE PEOPLE
+      var folk3 = B2.units.filter(function (u) { return HWL.folkOf(u.npc); }), shown3 = folk3.map(function (u) { return u.npc + ':' + u.sheet + ':' + u.name; });
+      okHL('the people: ' + shown3.join('; '), folk3.length === 6 && folk3.every(function (u) { var f = HWL.folkOf(u.npc); return u.sheet === f.sheet && u.name === f.job && !!D.SHEETS[f.sheet]; }));
+      var said3 = {}; folk3.forEach(function (u) { var r = runHL(B2, T16fire(B2, u.npc)); said3[u.npc] = r.cards.join(' '); });
+      function T16fire(B, npc) { return D.town.fire(B, { town: 'talk', npc: npc, id: 'talk:' + npc }); }
+      okHL('each speaks: ' + Object.keys(said3).map(function (k) { return k + ' "' + said3[k].slice(0, 40) + '..."'; }).join('; '), Object.keys(said3).length === 6 && Object.keys(said3).every(function (k) { return said3[k].length > 30; }));
+      okHL('the lamp-keeper\'s and the cook\'s faint word on the road ahead (his "faint foreshadowing", never named): ' + /Snuffed/.test(said3.lampkeeper1) + ', ' + /scraps pit/.test(said3.cook1) + '; no grimlock named (' + !/grimlock/i.test(said3.lampkeeper1 + said3.cook1) + ')',
+        /Snuffed/.test(said3.lampkeeper1) && /scraps pit/.test(said3.cook1) && !/grimlock/i.test(said3.lampkeeper1 + said3.cook1));
+      B2.roam.flags.sealCleared = 1; var ru = runHL(B2, T16fire(B2, 'ulf')).cards.join(' ');
+      okHL('Ulf after the breach is broken: "' + ru.slice(0, 80) + '..."', /camp is broken/.test(ru));
+      // 4. THE HEARTH
+      var B4 = floorHL('?roam=hw_lamp1&at=4,9&face=-1,0&hour=17'), sl0 = 0, s0 = D.house.sleepOnFloor; D.house.sleepOnFloor = function* (B, o) { sl0 = o.hours; };
+      try { var r4 = runHL(B4, MHL.trigger(B4, trigOfL('hwHearth'), [3, 9])); } finally { D.house.sleepOnFloor = s0; }
+      okHL('the hearth: ' + r4.asked.join(' ') + ', SLEEP HERE sleeps the night (' + sl0 + ' hours)', /THE HEARTH/.test(r4.asked[0] || '') && sl0 > 0);
+    } catch (eHL) { repHL.errors.push(String(eHL && eHL.stack || eHL).slice(0, 900)); }
+    D.store.get = stGHL; D.store.set = stSHL; D.music = muHL; window.DS.autoPicks = apHL;
+    if (errs.length) repHL.errors = repHL.errors.concat(errs);
+    var preHL = document.createElement('pre'); preHL.id = 'out'; preHL.textContent = 'BENCH16 ' + JSON.stringify(repHL);
+    document.body.appendChild(preHL);
+    return;
+  }
   // THE GRICK DEN AND THE GREAT CAVERN (mode=hwgrick1209; js/highway.js, places three and four): the marches on from the breach and back; the den's floor, its cleft and
   // seals; the gricks hidden in its stone, fought in place, grickDone; sized HARD at 6 on the floor's own squares; the great cavern's shelf, lip and ramp by its heights,
   // its seal, its zone, and its north end saying the road goes on (First Lamp's floor next)
@@ -4905,8 +4958,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         d4.w === 44 && d4.h === 36 && gz(8, 20) === 20 && gz(11, 15) === 20 && gz(11, 17) === 10 && gz(12, 17) === 0 && gz(27, 17) === 0 && d4.zone8 === 'hw1');
       var lip4 = trigOfG('hwLip'), sl4 = d4.hwSeals || [];
       okHG('the lip\'s word on the shoulder (' + (lip4 && lip4.rect.join(',')) + '), its seal ' + sl4.map(function (s) { return s.join(','); }).join('; '), !!lip4 && sl4.length === 1 && m4.at(sl4[0][0], sl4[0][1]).open && !m4.at(sl4[0][0] - 1, sl4[0][1]).open);
-      var B4n = floorHG('?roam=hw_cavern&at=7,0&face=0,-1'), r4n = runHG(B4n, MHG.trigger(B4n, trigOfG('hwnorth7'), [7, 0]));
-      okHG('its north end with First Lamp\'s floor not built: still here (' + (D.top() === B4n) + '), "' + (r4n.cards[0] || '').slice(0, 60) + '"', D.top() === B4n && /First Lamp/.test(r4n.cards[0] || ''));
+      var a5 = walkG('?roam=hw_cavern&at=7,0&face=0,-1&hour=15', 'hwnorth7', [7, 0]);
+      okHG('its north end the march to First Lamp (since 12-09 later): ' + a5.key + ' ' + a5.at + ', 15:00 to ' + a5.hour + ':00', a5.key === 'hw_lamp1' && a5.at === '21,28' && a5.hour === 17);
       var all10 = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern'].reduce(function (n, k) { return n + (HWG.SEALS[k] || []).filter(function (s) { return s[2] !== 'seam'; }).length; }, 0) - 1;
       okHG('leg one\'s ten seals (the realm\'s "ten seals", the cut one drawn as its two halves): ' + all10, all10 === 10);
     } catch (eHG) { repHG.errors.push(String(eHG && eHG.stack || eHG).slice(0, 900)); }

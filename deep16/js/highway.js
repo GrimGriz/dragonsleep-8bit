@@ -94,6 +94,18 @@
     '##....====..#..................P.....r....##', '###...====..##.r.........................###', '###...====..##........rr.................###', '####..====r.###..P....................P.####',
     '###...====..####...........P...........#####', '##....====..#####................P....######', '###...====..######...P...............#######', '###...====..#######..........r......########',
     '####..====..#########.............##########', '###...====..###########.........############', '###...====.#################################', '###...====.#################################'
+    ],
+    // FIRST LAMP (34 x 30), grey first: the made road x 20-23 north through the widened bay (x 14-29, y 7-22, dressed); off the bay's west side the
+    // barrack-cut (x 3-11, y 8-14), and the rune-room (x 3-11, y 16-22) sunk two steps below the road (HW.HEIGHTS) with the circle in its floor
+    hw_lamp1: [
+    '###################.====.#########', '###################.====.#########', '##################..====..########', '##################..====..########',
+    '##################..====..########', '##################..====..########', '##################..====..########', '##############k===============####',
+    '###=y=y=y=y=##k===============####', '###=========##================####', '###===========================####', '###y==========================####',
+    '###=========##================####', '###=========##================####', '###=y=y=y=y=##================####', '##############================####',
+    '###=========##================####', '###=========##================####', '###===========================####', '###===========================####',
+    '###=========##================####', '###=========##=~~=============####', '###=========##================####', '##################..====..########',
+    '##################..====..########', '##################..====..########', '##################..====..########', '###################.====.#########',
+    '###################.====.#########', '###################.====.#########'
     ]
   };
   HW.HEIGHTS = {
@@ -107,6 +119,16 @@
     '22222222222220000000000000000000000000000022', '22222222222222000000000000000000000000000222', '22222222222222000000000000000000000000000222', '22222222222222200000000000000000000000002222',
     '22222222222222220000000000000000000000022222', '22222222222222222000000000000000000000222222', '22222222222222222200000000000000000002222222', '22222222222222222220000000000000000022222222',
     '22222222222222222222200000000000002222222222', '22222222222222222222222000000000222222222222', '22222222222222222222222222222222222222222222', '22222222222222222222222222222222222222222222'
+    ],
+    hw_lamp1: [
+    '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222',
+    '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222',
+    '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222',
+    '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222',
+    '2220000000002222222222222222222222', '2220000000002222222222222222222222', '2220000000000122222222222222222222', '2220000000000122222222222222222222',
+    '2220000000002222222222222222222222', '2220000000002222222222222222222222', '2220000000002222222222222222222222', '2222222222222222222222222222222222',
+    '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222', '2222222222222222222222222222222222',
+    '2222222222222222222222222222222222', '2222222222222222222222222222222222'
     ]
   };
   HW.DEAD = { hw_breach: { flag: 'lairBackFound', sq: (function () { var o = []; for (var y = 3; y <= 8; y++) for (var x = 1; x <= 6; x++) o.push([x, y]); return o.concat([[7, 6], [8, 6]]); })() } };
@@ -115,13 +137,13 @@
     dd.sq.forEach(function (q) { var r = rows[q[1]]; rows[q[1]] = r.slice(0, q[0]) + '.' + r.slice(q[0] + 1); });
     return rows;
   };
-  HW.LEGEND = { '#': 'caveWall', '.': 'caveFloor', '=': 'dwarfFloor', 'P': 'caveFloor', 'r': 'caveFloor' }; // (the grid's own letters are laid back over them: HW.floor)
+  HW.LEGEND = { '#': 'caveWall', '.': 'caveFloor', '=': 'dwarfFloor', 'P': 'caveFloor', 'r': 'caveFloor', 'y': 'dwarfFloor', '~': 'pool', 'k': 'crate' }; // (the grid's own letters are laid back over them: HW.floor)
   // the seals: each on the open square at a notch's back, the wall on its upper-left edge (hwseal_p1's _y cells, the art desk's 108 paste 5: Rekknar's sign, pale whole)
   // (the breach's: the cut seal's two halves stained red either side of the neck its cutters made, the truesilver seam they drove it through beside them -- the first
   // game's "they drove the seal right through the seam" -- and two whole down the road. Leg one's ten: four at the mouth, three here, three past)
   HW.SEALS = { hw_mouth: [[7, 49, 'whole'], [7, 41, 'whole'], [2, 24, 'whole'], [7, 8, 'whole']],
     hw_breach: [[25, 18, 'cut'], [25, 21, 'cut'], [25, 17, 'seam'], [25, 22, 'seam'], [25, 33, 'whole'], [25, 38, 'whole']],
-    hw_grickden: [[21, 6, 'whole'], [21, 30, 'whole']], hw_cavern: [[3, 25, 'whole']] }; // (the last three of leg one's ten; the great cavern itself "too wide to seal")
+    hw_grickden: [[21, 6, 'whole'], [21, 30, 'whole']], hw_cavern: [[3, 25, 'whole']], hw_lamp1: [[14, 9, 'slate']] }; // (First Lamp's: the seal-ledger's slate by the tower, hwseal_p1's own cell) // (the last three of leg one's ten; the great cavern itself "too wide to seal")
   HW.isFloor = function (key) { return !!HW.ROWS[key]; };
 
   // ---------------------------------------------------------------- THE SQUAD ON THE ROAD: the mouth's set fight
@@ -247,6 +269,63 @@
   HW.CAVERN = 'hw_cavern';
   HW.LINES.lip = 'East of the made road the floor drops away twenty feet into a cavern your light does not cross: no wall to seal it, no seal to set. Stone stands up out of it in a forest.';
 
+  // ---------------------------------------------------------------- FIRST LAMP: the bay, grey first (his 12-02 (8): "get the tiles for the caves and the road first and
+  // code-build the stations and look/test before deciding what tiles it needs? lean yes")
+  // The realm (TarlynsPit/wiki/solskaft.md, THE STATIONS AS BUILDINGS and THE THREE, CANON 10-14): "a station is a widened bay of the road, not a building on it -- room for
+  // two carts to pass and one to turn, the rooms (lamp-house, barrack-cut, cistern, store) sculpted off one side of the bay"; "the lamp burns tallow ... a tallow store at the
+  // tower's foot"; "the cistern is seep-fed ... a trough at the bay"; "the count of seals is a slate at the tower"; "the circle sits in the bay at First and Second Lamp"; "a
+  // hearth in every station's barrack-cut"; "each station keeps litters and a line of names cut in its wall"; First Lamp, "a barrack-cut for eight and a warden; the
+  // rune-bench -- the ledger's seal-and-rune kit kept here, the slate with ten marks; the hearth where a party's first night on the road is talked through". THE STATION
+  // OF NINE: a warden (Ulf), two files of three, the lamp-keeper and the cook.
+  // LEAN BUILT, NOT RULED (the 12-02 desk's recommendation, his later word that it is answered in this seat's brief): the circle in a rune-room off the bay beside the
+  // rune-bench, sunk two steps below the road (the page has the square OPEN; "in the bay" read as off it). Dormant until Ingrith spins it (C: with the morning, to come).
+  // Built here: the floor, its people and their words, the hearth's night. Not yet (the story build lane's C and H, next): the shield talk at the first night, Ingrith's
+  // morning, the walk back to the breach and its scouts, the circle spun and Pyro through it, the Ledger-Lamp's three charges, the Tiny Hut from Ulf.
+  HW.LAMP1 = 'hw_lamp1';
+  HW.STATION = {
+    tower: [15, 9], slate: [14, 9], crates: [[14, 7], [14, 8]], trough: [[15, 21], [16, 21]],
+    circle: { at: [7, 19], sheet: 'zodiacwheel_p1', state: 'flush' },
+    hearth: [3, 9], names: [27, 7], litters: [28, 7], runeBench: [3, 17]
+  };
+  // the people (THE STATION OF NINE as it stands the evening the party comes in: the warden, one file standing, the lamp-keeper and the cook; the other files out on the
+  // leg's seals and asleep). Their looks are the art desk's, worn here first: ulf_p1; trooper_p1; the generic dwarf's lamp-keeper and cook (art-wanted 109 paste 1)
+  HW.FOLK = [
+    { id: 'ulf', at: [18, 12], dir: 'right', kind: 'trooper', sheet: 'ulf_p1', job: 'Ulf, the warden' },
+    { id: 'hwtrooper1', at: [21, 15], dir: 'down', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
+    { id: 'hwtrooper2', at: [26, 10], dir: 'left', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
+    { id: 'hwtrooper3', at: [24, 19], dir: 'up', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
+    { id: 'lampkeeper1', at: [16, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_lampkeeper_p1', job: 'The lamp-keeper' },
+    { id: 'cook1', at: [5, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_cook_p1', job: 'The cook' }
+  ];
+  // THEIR WORDS (drafted by the seat, RULED 09-24 the drafts stand; invented.json hw-lamp1-words-1209). The lamp-keeper and the cook: his 12-02 "3 - use them for faint
+  // foreshadowing, i.e. been some grimlocks on the road this season, that's new (properly scripted don't quote)" -- his example is not a line to use; what the road past
+  // First Lamp holds (the General's grimlocks, the story build lane's M) is let show at its edges, never named
+  HW.WORDS = {
+    ulf: ['You\'re the four that walked it alone. The king sent a runner ahead of you to say you were coming, and not to send a file out for you. Didn\'t like it. Did it.', 'The hearth\'s yours tonight, and the cots at the back. We count the seals at first light.'],
+    ulfAfter: ['The breach\'s camp is broken, the file says. That\'s one cut seal fewer to mark red. Eat. Sleep.'],
+    hwtrooper1: ['On the bay. Nobody comes up the road past this lamp that I haven\'t seen first.'],
+    hwtrooper2: ['Our other file\'s out walking the seals. They come in at dark, they sleep, we walk.'],
+    hwtrooper3: ['Ten seals on this leg. The slate by the tower says which are whole. Most days that\'s ten.'],
+    lampkeeper1: ['Keeps it full, that\'s my whole work. Tallow up the tower, wick trimmed, the light out on the road so a carter can see it.', 'Second Lamp sent down twice this month their far light was out in the morning. Not burnt down. Snuffed. Somebody\'s keeping a lamp-keeper\'s hours who isn\'t one.'],
+    cook1: ['Sit, there\'s bread. The kitchen\'s Sólskaft\'s, the hearth is ours.', 'Something\'s been at the scraps pit nights. Rats don\'t leave a bone that clean, and rats don\'t mind a lit lamp. This one does.']
+  };
+  HW.LINES.hearth = 'The barrack-cut\'s hearth, its flue up beside the lamp\'s: a fire banked for the night, the cots along the walls, the station\'s quiet.';
+  HW.LINES.slate ='The seal-ledger: a slate by the tower with ten marks chalked on it, one for each seal on the leg back to the gate. Nine pale, one red.';
+  HW.LINES.names = 'A line of names cut into the bay\'s wall, small and close, the oldest worn almost smooth: the dead of this lamp, the road\'s own.';
+  HW.LINES.litters = 'Litters racked against the wall, poles and hide, enough to carry four.';
+  HW.LINES.runeBench = 'The rune-bench: a dwarf-cut shelf with the seal-ledger\'s kit laid out on it -- chisels, silvered chalk, a pot of ink gone hard at the rim, a balance-beam stamp.';
+  HW.LINES.circle = 'Sunk in the rune-room\'s floor, a wheel of signs cut into the stone, flush and dark. Nothing in it is lit.';
+  HW.LINES.tower = 'The lamp tower: dwarf-cut stone up into its own shaft, the open lamp at the top bright down the road both ways. Tallow in the crates at its foot.';
+  HW.LINES.trough = 'The trough at the bay, fed from the cistern behind the wall; its overflow goes down a grate to the drain under the station.';
+  HW.LINES.lamp1North = 'The made road runs on north out of the bay into the dark: the second leg, and Second Lamp at the end of it. That is another day\'s walk.';
+  HW.ARRIVE_LAMP1 = 'A light ahead, then the bay opening round it: First Lamp. The tower burns on its column, and a dwarf in the warden\'s coat watches you come up the road.';
+  // the hearth's night (the realm: "the hearth where a party's first night on the road is talked through" -- the talk itself, the lane's I, to come with C)
+  HW.hearth = function* (B) {
+    var R = D.roam, a = yield { prompt: { who: B.roam.token, title: 'THE HEARTH', lines: R.wrap([HW.LINES.hearth]), opts: [{ label: 'SLEEP HERE', value: 0 }, { label: 'NOT YET', value: 1 }] } };
+    if (a !== 0) return;
+    yield* M.sleep(B);
+  };
+
   // ---------------------------------------------------------------- the floor's own map (js/mines.js M.FLOORS `own`)
   HW.map = function (key) {
     return function (hour, flags) {
@@ -273,10 +352,21 @@
         trig.push({ id: 'hwGricks', rect: HW.GRICKS.rect.slice(), on: 'step', script: 'hw:gricks', cond: '!flag:' + HW.GRICKS.flag });
         trig.push({ id: 'hwCleft', rect: [20, 20, 1, 2], on: 'step', script: 'hw:sign', text: HW.LINES.cleft, once: true });
       }
+      var npcs = [];
+      if (key === HW.LAMP1) {
+        var S = HW.STATION;
+        trig.push(sign(S.slate[0], S.slate[1], HW.LINES.slate, 'hwSlate'), sign(15, 10, HW.LINES.tower, 'hwTower'), sign(S.names[0], S.names[1], HW.LINES.names, 'hwNames'), sign(S.litters[0], S.litters[1], HW.LINES.litters, 'hwLitters'),
+          sign(S.runeBench[0], S.runeBench[1], HW.LINES.runeBench, 'hwRuneBench'), sign(17, 21, HW.LINES.trough, 'hwTrough'));
+        trig.push({ id: 'hwHearth', rect: S.hearth.concat([1, 1]), on: 'use', script: 'hw:hearth' });
+        trig.push({ id: 'hwCircle', rect: [S.circle.at[0] - 1, S.circle.at[1] - 1, 3, 3], on: 'step', script: 'hw:sign', text: HW.LINES.circle, once: true });
+        lights.push({ id: 'lamptower1', kind: 'map', x: S.tower[0], y: S.tower[1], bright: 30, dim: 30, color: 'fire', flame: true }, // (the realm: "the tower's lamp is the open kind, bright 30 ft")
+          { id: 'hearth1', kind: 'map', x: S.hearth[0], y: S.hearth[1], bright: 10, dim: 10, color: 'fire', flame: true });
+        npcs = HW.FOLK.map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
+      }
       if (key === HW.CAVERN) trig.push({ id: 'hwLip', rect: [10, 14, 1, 8], on: 'step', script: 'hw:sign', text: HW.LINES.lip, once: true });
       var UN = D.roam && D.roam.USE_NAME; // (the foot line's "E: <what>", as Sólskaft names its squares -- not the trigger's id)
-      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : UN[t.id]; });
-      return { id: key, name: 'The Highway', rows: rows, legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: [], triggers: trig, chests: [], zones: HW.zones(key, w, h) };
+      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : ({ hwSlate: 'the seal-ledger', hwTower: 'the lamp tower', hwNames: 'the names', hwLitters: 'the litters', hwRuneBench: 'the rune-bench', hwTrough: 'the trough', hwHearth: 'the hearth' })[t.id] || UN[t.id]; });
+      return { id: key, name: 'The Highway', rows: rows, legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: npcs, triggers: trig, chests: [], zones: HW.zones(key, w, h) };
     };
   };
   M.FLOORS[HW.MOUTH] = { src: HW.MOUTH, own: true, map: HW.map(HW.MOUTH), door: HW.MOUTH, place: 'The Highway', sub: 'the mouth and the sealed mile', save: false, clock: true, iso: true,
@@ -291,6 +381,9 @@
   M.FLOORS[HW.CAVERN] = { src: HW.CAVERN, own: true, map: HW.map(HW.CAVERN), door: HW.CAVERN, place: 'The Highway', sub: 'the lip of the great cavern', save: false, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [7, 34, [0, -1]], north: [7, 1, [0, 1]] } };
+  M.FLOORS[HW.LAMP1] = { src: HW.LAMP1, own: true, map: HW.map(HW.LAMP1), door: HW.LAMP1, place: 'First Lamp', sub: 'the forward post and the seal-works', save: false, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
+    gates: { south: [21, 28, [0, -1]], north: [21, 1, [0, 1]], bay: [21, 14, [0, -1]] } };
 
   // the floor laid: the grid's own letters back over the first game's names (stalagmites 'P', rubble 'r'), the cave's art and the made road's (js/caveart.js), the words
   var floor0 = M.floor;
@@ -298,13 +391,18 @@
     var def = floor0.apply(this, arguments); if (!HW.isFloor(key)) return def;
     flags = flags || {};
     def.rows = HW.rowsOf(key, flags);
-    if (HW.HEIGHTS[key]) def.heights = HW.HEIGHTS[key].slice(); // (the great cavern's shelf and lip: js/iso.js `heights`)
+    if (HW.HEIGHTS[key]) def.heights = HW.HEIGHTS[key].slice(); // (the great cavern's shelf and lip, First Lamp's sunk rune-room: js/iso.js `heights`)
+    if (key === HW.LAMP1) { // (the station's things by js/circles.js: the tower lit, the circle flush and dormant, the cots; the people by their jobs and looks)
+      def.tower = HW.STATION.tower.slice(); def.circle = { at: HW.STATION.circle.at.slice(), sheet: HW.STATION.circle.sheet, state: HW.STATION.circle.state }; def.cots = {};
+      def.hud = 'First Lamp';
+      (def.people || []).forEach(function (p) { var f = HW.folkOf(p.id); if (f) p.kind = f.kind; });
+    }
     if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
     def.hwSeals = (HW.SEALS[key] || []).slice();
-    def.ft = 5; def.hud = 'The Highway';
+    def.ft = 5; if (key !== HW.LAMP1) def.hud = 'The Highway';
     var first = !flags['seen:' + key]; flags['seen:' + key] = 1; def.firstVisit = first;
-    def.hello = ['{y}THE HIGHWAY{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn, '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
+    def.hello = ['{y}' + M.FLOORS[key].place.toUpperCase() + '{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], key === HW.LAMP1 ? [] : [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn], [ '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
     def.where = function () { return HW.where(key); };
     return def;
   };
@@ -313,6 +411,7 @@
     if (key === HW.MOUTH) return t.y >= 54 ? 'the gate\'s apron' : t.y >= 18 && t.y <= 35 ? 'the pull-off' : 'the sealed stretch';
     if (key === HW.DEN) return t.x <= 16 ? 'the Grick Den' : t.x <= 21 ? 'the cleft' : 'the made road by the cleft';
     if (key === HW.CAVERN) return t.x >= 12 ? 'the great cavern' : 'the lip of the great cavern';
+    if (key === HW.LAMP1) return t.x <= 11 && t.y <= 14 ? 'the barrack-cut' : t.x <= 13 && t.y >= 16 ? 'the rune-room' : t.y >= 7 && t.y <= 22 && t.x <= 29 ? 'the bay' : 'the made road';
     if (key === HW.BREACH) return t.x <= 6 ? 'the dead end' : t.y <= 11 && t.x <= 21 ? 'the back cave' : t.y <= 15 && t.x <= 21 ? 'the passage behind the camp' : t.x <= 21 ? 'the goblins\' camp' : t.x <= 24 ? 'the cut seal' : 'the breach\'s mile';
     return M.FLOORS[key].sub;
   };
@@ -320,7 +419,7 @@
   // the seals in the wall: hwseal_p1's cells on their squares, drawn over the cave's wall module at that face (the anchor the square's rear vertex: the sheet's note)
   var SEAL = 'hwseal_p1', iso = D.iso;
   var sheetOf = function (k) { var sh = D.SHEETS && D.SHEETS[k], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; };
-  HW.sealCell = function (s) { return s[2] === 'cut' ? 'seal_cut_y' + (1 + ((s[0] * 7 + s[1] * 3) % 4)) : s[2] === 'seam' ? 'truesilver_' + (1 + ((s[0] + s[1]) % 3)) + '_y' : 'seal_whole_y'; };
+  HW.sealCell = function (s) { return s[2] === 'cut' ? 'seal_cut_y' + (1 + ((s[0] * 7 + s[1] * 3) % 4)) : s[2] === 'seam' ? 'truesilver_' + (1 + ((s[0] + s[1]) % 3)) + '_y' : s[2] === 'slate' ? 'seal_slate_y' : 'seal_whole_y'; };
   if (iso && iso.load) {
     var load0 = iso.load;
     iso.load = function (def) {
@@ -354,6 +453,27 @@
   }
 
   // ---------------------------------------------------------------- the squares: the signs, the ways off, the set fight
+  // First Lamp's people: their figures (the art desk's sheets, as Sólskaft's folk wear theirs: js/solskaft.js T.people), named by their jobs, and their words
+  HW.folkOf = function (id) { return HW.FOLK.filter(function (p) { return p.id === id; })[0] || null; };
+  HW.wordsOf = function (id, flags) { return id === 'ulf' && flags && flags[HW.CUT.flag] ? HW.WORDS.ulf.slice(0, 1).concat(HW.WORDS.ulfAfter) : HW.WORDS[id] || []; };
+  var people0 = T.people;
+  T.people = function (B) {
+    people0.apply(this, arguments);
+    var def = D.roam && D.roam.def; if (!def || def.key !== HW.LAMP1) return;
+    var want = [];
+    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && HW.folkOf(u.npc); if (!f) return; u.sheet = f.sheet; u.name = f.job; want.push(f.sheet); });
+    if (want.length && D.spr && D.spr.prefetch) D.spr.prefetch(want);
+  };
+  var fire0 = T.fire;
+  T.fire = function* (B, trig) {
+    var def = D.roam.def;
+    if (def && def.key === HW.LAMP1 && trig.town === 'talk' && HW.folkOf(trig.npc)) {
+      var u = B.units.filter(function (x) { return x.npc === trig.npc; })[0], t = B.roam.token, f = HW.folkOf(trig.npc);
+      if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y);
+      B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
+    }
+    yield* fire0.apply(this, arguments);
+  };
   var trigger0 = M.trigger;
   M.trigger = function* (B, trig, at) {
     var s = trig.script; if (!/^hw:/.test(s || '')) { yield* trigger0.apply(this, arguments); return; }
@@ -363,6 +483,7 @@
     if (s === 'hw:vein') { yield* HW.vein(B); return; }
     if (s === 'hw:rug') { yield* HW.rug(B); return; }
     if (s === 'hw:gricks') { yield* HW.gricks(B); return; }
+    if (s === 'hw:hearth') { yield* HW.hearth(B); return; }
     if (s === 'hw:back') {
       var SK = D.solskaft, key = D.roam.def.key;
       if (key !== HW.MOUTH) { yield* HW.march(B, key, 'south'); return; } // (back down the road: the march the other way)
@@ -376,15 +497,18 @@
   HW.LINES.marchN = 'Two hours on the made road, north: the seals go by in the wall one after another, pale, and nothing comes out of the dark either side.';
   HW.LINES.marchS = 'Two hours back down the made road, south, toward the gate.';
   HW.NORTH = { hw_breach: 'The made road runs on north into the dark, past the turn-off to the caves south of it, toward First Lamp.',
-    hw_cavern: 'The made road runs on north off the cavern\'s lip, and somewhere ahead of it a light: First Lamp.' };
+    hw_cavern: 'The made road runs on north off the cavern\'s lip, and somewhere ahead of it a light: First Lamp.',
+    hw_lamp1: HW.LINES.lamp1North };
   HW.ARRIVE = { hw_breach: 'Here the west wall is broken: a seal cut out of it, and firelight beyond the hole where it stood.',
     hw_grickden: 'A cleft opens in the west wall, broad and unsealed. Past it the stone stands in teeth.',
-    hw_cavern: 'The east wall falls away. The made road runs on along the lip of a cavern too wide to seal.' };
+    hw_cavern: 'The east wall falls away. The made road runs on along the lip of a cavern too wide to seal.',
+    hw_lamp1: HW.ARRIVE_LAMP1 };
   HW.NEXT = {
     hw_mouth: { north: { key: 'hw_breach', at: [29, 42, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
     hw_breach: { south: { key: 'hw_mouth', at: [12, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: { key: 'hw_grickden', at: [25, 38, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
     hw_grickden: { south: { key: 'hw_breach', at: [29, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: { key: 'hw_cavern', at: [7, 34, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
-    hw_cavern: { south: { key: 'hw_grickden', at: [25, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: null } // (First Lamp's bay next)
+    hw_cavern: { south: { key: 'hw_grickden', at: [25, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: { key: 'hw_lamp1', at: [21, 28, [0, -1]], hours: 2, lines: [HW.LINES.marchN] } },
+    hw_lamp1: { south: { key: 'hw_cavern', at: [7, 1, [0, 1]], hours: 2, lines: [HW.LINES.marchS] }, north: null } // (leg two: another day, beyond this seat)
   };
   HW.march = function* (B, key, side) {
     var nx = (HW.NEXT[key] || {})[side];
