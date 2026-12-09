@@ -1424,7 +1424,7 @@
     var Lx = function (k) { return [].concat(SK.L(k)); };
     // PYRO AT THE VAULT DOORS: the meeting, once; then his word that he will be at First Lamp
     C.SCRIPTS.pyro = function* (sc, B) {
-      var st = sc.st, f = st.flags;
+      var st = sc.st || (B && C.state(B)) || { flags: SK.flagsOf(B), party: [], inv: [] }, f = st.flags || {};
       if (SK.shutBy(f)) { yield sc.say([SK.END.shutPyro], 'stern'); return; } // (the hard gates: Sólskaft shut to them)
       if (SK.musterDue(f)) { yield sc.say(Lx('deep.pyroToGate'), 'grave'); return; } // (the word from below come: to the gate, the first game's)
       if (f.pyroSends1) { yield sc.say([SK.END.after], 'attentive'); return; }

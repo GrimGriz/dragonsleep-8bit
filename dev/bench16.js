@@ -9955,11 +9955,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         /Meet me at the first lamp\./.test(s2) && s2.indexOf(eyeYes.slice(0, 30)) >= 0 && /LOOK HIM IN THE EYE/.test(s2) && f2.pyroSends1 === 1 && f2.provingWalk === 1 && !lamp2 && !guest2 && s2b.indexOf(E.after) >= 0 && !/Meet me/.test(s2b));
       // 3. THE BAR LIFTED: up the lane with the king's word
       var B3 = floorE9('?roam=solskaft_cart&hour=10&lvl=3&flags=pyroSends1,provingWalk'), g3a = gateSq(B3), s3 = stepE9(B3, [32, Y(22)], [32, Y(23)]), B3b = topE9(), f3 = (B3b && B3b.roam && B3b.roam.flags) || {}, g3b = B3b && B3b.map ? gateSq(B3b) : -1;
-      var thru3 = false, end3 = '';
-      if (B3b && B3b.roam) { var t3 = B3b.roam.token; t3.x = 32; t3.y = Y(24); t3.tween = null; thru3 = !!RE9.walkRoute(t3, [32, Y(29)]); end3 = stepE9(B3b, [32, Y(29)], [32, Y(30)]); }
+      var thru3 = false, end3 = '', go3 = SKe9.roadGo && SKe9.roadGo(), key3 = '';
       var gw3 = B3b ? (SKe9.WORDS.gatewatch(B3b) || []).join(' ') : '';
+      if (B3b && B3b.roam) { var t3 = B3b.roam.token; t3.x = 32; t3.y = Y(24); t3.tween = null; thru3 = !!RE9.walkRoute(t3, [32, Y(29)]); end3 = stepE9(B3b, [32, Y(29)], [32, Y(30)]); key3 = RE9.def.key; }
+      // (the road's far end: COMING SOON with the road's first floor not on the page, down to it when it is -- SK.ROAD_GO; the gate's desk batch of 12-09 ran it with hw_mouth present)
+      var endOk3 = go3 ? key3 === go3[0] : /COMING SOON/.test(end3) && key3 === 'solskaft_cart';
+      end3 = (go3 ? 'to ' + key3 + ' ' : '') + end3;
       okE9('the bar lifted: barred ' + (4 - g3a) + ' of 4 before; up the lane: "' + s3.slice(0, 260) + '"; gateBarUp ' + f3.gateBarUp + ', the floor laid again ' + (B3b !== B3) + ' with ' + g3b + ' of 4 open; through to the road\'s end ' + thru3 + ': "' + end3.slice(0, 120) + '"; the watch then "' + gw3 + '"',
-        g3a === 0 && s3.indexOf(E.lift) >= 0 && /goes up into the rock/.test(s3) && f3.gateBarUp === 1 && B3b !== B3 && g3b === 4 && thru3 && /COMING SOON/.test(end3) && gw3 === E.up);
+        g3a === 0 && s3.indexOf(E.lift) >= 0 && /goes up into the rock/.test(s3) && f3.gateBarUp === 1 && B3b !== B3 && g3b === 4 && thru3 && endOk3 && gw3 === E.up);
       // 4. THE MUSTER AT THE GATE (his "hold for road build"): the word from below come, up the lane -- Ingrith's ask, Pyro sends Brann and Hedda, both into the party; the ledger
       // doubting them (noEscort), the road alone and no guests; Pyro's word on the street sends them to the gate (RED: no muster on the grid)
       var TX = window.DS.DATA.text, tx = function (k) { return [].concat(TX[k].t).join(' '); };
@@ -10049,9 +10052,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var Bg = floorS3('?roam=solskaft_cart&hour=10&lvl=3&flags=pyroSends1,gateBarUp'), mg = Bg.map, gsq /* (12-09: the gate barred till the king sends them and the watch lifts the bar -- mode=solskaftend1209; open here on those two) */ = [31, 32, 33, 34].filter(function (x) { var s = mg.at(x, Y(26)); return s && s.open && s.walk !== false; }).length;
       var t0 = Bg.roam.token; t0.x = 32; t0.y = Y(23); t0.tween = null; var thru = RS3.walkRoute(t0, [32, Y(29)]);
       var t5 = Bg.roam.token; t5.x = 32; t5.y = Y(29); t5.tween = null; Bg.roam.fw = [0, -1]; t5.x = 32; t5.y = Y(30); Bg.cards = []; driveS3(RS3.arrive(Bg), null, 400);
-      var rg = window.DS.stripCodes(((Bg.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')), back5 = [t5.x, SKs3.H - 1 - t5.y], gwW = SKs3.WORDS.gatewatch().join(' ');
-      okS3('the highway gate drawn open: ' + gsq + ' of its 4 squares walked, through it to the road\'s end ' + !!thru + '; there: "' + rg + '", stepped back to ' + back5 + '; the gate watch: "' + gwW + '"',
-        gsq === 4 && !!thru && /COMING SOON/.test(rg) && /Where it goes: the highway/.test(rg) && back5.join() === '32,29' && !/shut|opens when he walks it/i.test(gwW));
+      var rg = window.DS.stripCodes(((Bg.cards || []).map(function (c) { return c.lines.join(' '); })).join(' / ')), back5 = [t5.x, SKs3.H - 1 - t5.y], gwW = SKs3.WORDS.gatewatch(Bg).join(' ');
+      var go5 = SKs3.roadGo && SKs3.roadGo(), key5 = RS3.def.key; // (12-09: with the road's first floor on the page the far end goes down to it, SK.ROAD_GO -- mode=solskaftend1209 check 6; without it, COMING SOON as built here)
+      okS3('the highway gate drawn open: ' + gsq + ' of its 4 squares walked, through it to the road\'s end ' + !!thru + '; there: ' + (go5 ? 'to ' + key5 + ', ' : '') + '"' + rg + '", stepped back to ' + back5 + '; the gate watch: "' + gwW + '"',
+        gsq === 4 && !!thru && (go5 ? key5 === go5[0] : /COMING SOON/.test(rg) && /Where it goes: the highway/.test(rg) && back5.join() === '32,29') && !/shut|opens when he walks it/i.test(gwW));
       // 6. THE TREASURY OFF THE THRONE ROOM (his "1 - lean"): a strongroom at the throne room's west end, its door in the west wall, walked into from the dais; its first-game word at
       // the door, "Open, and empty"; named where it stands; nothing of it left on the cart level (RED: a door by the forge with no room)
       var Bt = floorS3('?roam=solskaft&hour=12&lvl=3'), TR = SKs3.TREASURY || [3, 26, 8, 30], dx = TR[2] + 1, t6 = Bt.roam.token; t6.x = 18; t6.y = Y(27); t6.tween = null;
@@ -26508,7 +26512,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       [SK5.BLINES, SK5.LINES, SK5.CLINES, SK5.LLINES].forEach(function (o) { Object.keys(o || {}).forEach(function (k) { if (typeof o[k] === 'string' && TOCOME.test(o[k])) sk5.push('lines ' + k); }); });
       okWB('5 Sólskaft: ' + nW5 + ' folk\'s words, its doors\' lines and the funerary\'s, none to come' + (sk5.length ? ' -- ' + sk5.join('; ') : ''), nW5 >= 4 && !sk5.length);
       // 5b Pyro on his talking portrait (the counter's script, not SK.WORDS): every box a line, none undefined (11-16, Griz: "undefined second pyro block on live" -- the second box read w[1] after the "to come" line went)
-      var sc5 = { said: [], say: function (ls) { sc5.said.push([].concat(ls)); return null; } }, py5 = [];
+      var sc5 = { said: [], say: function (ls) { sc5.said.push([].concat(ls)); return null; }, narr: function (ls) { sc5.said.push([].concat(ls)); return null; }, ask: function (q) { sc5.said.push([].concat(q)); return null; }, st: { flags: {}, party: [], inv: [] } }, py5 = []; // (narr, ask and st since 12-09: his meeting at the vault doors is a scene on the portrait -- mode=solskaftend1209)
       try { var it5 = D.counter && D.counter.SCRIPTS && D.counter.SCRIPTS.pyro ? D.counter.SCRIPTS.pyro(sc5) : null; if (!it5) py5.push('no script'); for (var k5 = 0; it5 && k5 < 8 && !it5.next().done; k5++) {} } catch (eP5) { py5.push('threw ' + eP5.message); }
       sc5.said.forEach(function (ls) { if (!ls.length || ls.some(function (l) { return l == null || l === '' || /undefined/.test(String(l)); })) py5.push(JSON.stringify(ls)); });
       okWB('5b Pyro on his talking portrait: ' + sc5.said.length + ' box(es) ' + JSON.stringify(sc5.said).slice(0, 140) + ' (want each box a line, none undefined)' + (py5.length ? ' -- ' + py5.join('; ') : ''), sc5.said.length >= 1 && !py5.length);
