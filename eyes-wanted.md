@@ -45,6 +45,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-08 -- the cutter seat cut119-1208 -- the spider (art-wanted 119): its sheet on the gallery
+- built: `spider_p1` (tools/spider-sheet.py, the art desk's SPIDER-P1-119), worn by `deep16/data/foes.js` spider, the SRD 5.1 Spider: a Tiny beast at CR 0 on the Pocket DM's BEASTS shelf, in no story fight. Rows idle, walk, attack (the Bite), flinch, hurt (the Fall), and `cling` drawn in one view (the wall's lower-left face, mirrored for the lower-right) -- the cling plays on a wall only once the cling seat (art-wanted 118) wires it.
+- see it: the gallery, `deep16/?gallery&shelf=creatures&rows=spider_p1&lvl=3` (kind `moves`, a figure the story does not fight yet); its fight, `deep16/?show=spider&lvl=3`.
+- judge: does it read as a spider at a quarter of the square beside a hero; do the Bite, the Flinch and the Fall read in each view; is the cling the right way up (the head uphill)?
+- commits: the branch `claude/cut119-1208-5b17a4`, `e0cd65ef` and its records commit, not landed
 ### 2026-12-09 -- the cutter seat cut119-1209 -- the giant spider bites while it clings to a face (art 118's wall bite)
 - built: the art desk's wall-bite strip cut onto `giantspider_p1` as a `clingbite` row under the `cling` (`tools/clingbite.py`), NE as drawn and NW its mirror; a giant spider that makes a melee Bite while hanging on a face plays it on the face, turned to it, once, and goes back to the cling's still hold (`deep16/js/battle.js` the row pick, `deep16/js/ui.js` the draw)
 - see it: a giant spider 10 ft up the Climbing Floor's lower-left face, a fighter on the square under it: `deep16/?npc=giantspider,goblin&vs=fighter:3&lvl=3&map=climbfloor` and a spider that climbs and bites -- no show door stages a wall yet: the card seat's to stage one, as `mode=clingbite1209` stages it

@@ -9,7 +9,7 @@ how: each creature is a recall written down before any lookup (the seat's own me
 
 ## The count (his understanding holds)
 
-The SRD 5.1 carries **317 stat blocks** (the monsters A-Z, Appendix MM-A's creatures, MM-B's people). **About 58 are on the grid** as foes (`deep16/data/foes.js` cites each by its SRD name), and five more only as familiar shapes (bat, frog, owl, rat, spider). **About 254 are not**: 68 beasts, 43 dragons, 30 monstrosities, 26 people, 23 fiends, 17 undead, 14 elementals, 9 constructs, 6 each of celestials, fey, giants and plants, 3 swarms, 1 aberration (the list by type is at the foot).
+The SRD 5.1 carries **317 stat blocks** (the monsters A-Z, Appendix MM-A's creatures, MM-B's people). **About 58 are on the grid** as foes (`deep16/data/foes.js` cites each by its SRD name), and five more only as familiar shapes (bat, frog, owl, rat, spider -- the Spider a foe too since 2026-12-08, `spider`, a Pocket DM beast at CR 0). **About 254 are not**: 68 beasts, 43 dragons, 30 monstrosities, 26 people, 23 fiends, 17 undead, 14 elementals, 9 constructs, 6 each of celestials, fey, giants and plants, 3 swarms, 1 aberration (the list by type is at the foot).
 
 A reason they matter to the Pocket DM beyond fights: **the druid reads the bestiary.** Wild Shape offers only the beasts `foes.js` has (`deep16/js/features.js` F.SHAPES: wolf, wolf spider, axe beak, giant frog, giant spider, giant bat), and the summoning spells' pools are the bestiary by type and CR (`deep16/data/summons.js` D.pool). Every beast drawn in is a new shape and a new summon the day after.
 
