@@ -956,6 +956,7 @@
     var o = { id: id, name: nm, place: kp ? kp.name : rm ? rm.name : (door && door.name) || nm, what: kp ? (kp.name !== nm ? nm + ' at the counter' : '') : rm ? nm + ', behind the counter' : (door && door.what) || '' };
     o.script = v.script === 'winters' ? function (sc) { return C.winters(sc); } : v.script === 'ned' ? function (sc) { return C.ned(sc, B); } : v.script && C.SCRIPTS[v.script] ? function (sc) { return C.SCRIPTS[v.script](sc, B, id); } : shop && !v.own ? function (sc) { return C.shopkeeper(sc, B, id); } : function (sc) { return C.keeper(sc, B, id); };
     if (shop) o.place = shop.name;
+    var oo = C.talkOpen && C.talkOpen(B, id, v, shop); if (oo) Object.assign(o, oo); // (a floor's talk on the open screen, the floor dimmed behind the words, when the floor asks for it: js/solskaft.js SK.talkOpen, 12-09)
     var Hc = D.hours && D.hours.spend && B && B.roam && D.hours.townFloor(B) ? D.hours : null, c0 = Hc ? Hc.clockAt(B) : null; // (the town's clock by what the party does: js/hours.js H16.spend, 11-25)
     var sc = new Counter(B, o); D.push(sc);
     while (!sc.done) yield 1;

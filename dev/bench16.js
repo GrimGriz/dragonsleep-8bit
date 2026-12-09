@@ -10229,6 +10229,46 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // me at the first lamp": pyroSends1 and provingWalk set, no Ledger-Lamp and no guest; a second word is his First Lamp line, not the meeting again (RED: his first-game line
   // alone, no flag); (3) THE BAR LIFTED -- up the lane with the king's word, the watch's word and the gate up, the floor laid again open, walked through to the road's end
   // (RED: no lane trigger, the gate as it was)
+  // HIS WALK OF SÓLSKAFT ON MAIN, 12-09 (mode=skwalk1209; the tandem seat solskaft-end-1209, on his notes from the pane relayed by the lanes desk): (1) "default to game-as-dialog-
+  // background format, with exception for shops I guess?" -- on Sólskaft's floors a talk with one who keeps no shop opens on the open screen, the floor behind it (Pyro, Ketil, the
+  // gate watch, a folk at his job), a shop keeps its counter (the quartermaster) (RED: every talk the counter's blue screen); (2) "lack of stair props (i.e. garrison up/down
+  // staircase)" -- the guardroom's stair up has its arch on the rock north of its head (stair_up_x), the garrison's stair down its treads (stair_down_x) (RED: plain rock, bare
+  // floor); (3) "fallworks - ... top of waterfall outlet is sidways, bridges too" -- the launder's drop and the footbridge laid flipped onto their runs (RED: laid as cut)
+  if (get('mode', '') === 'skwalk1209') {
+    var repW9 = { checks: [], errors: [] }, memW9 = {}, stGW9 = D.store.get, stSW9 = D.store.set, muW9 = D.music, CW9 = D.counter, RW9 = D.roam, SKw9 = D.solskaft;
+    function okW9(what, v) { repW9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function floorW9(q) { var B = RW9.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } var k = 0; while (k++ < 3 && s && s.co) { var st = s.co.next(); if (st.done) break; } return s; }
+    // E on a folk from the square beside him: the screen it opens (driven till a screen is up)
+    function talkW9(B, id) {
+      var u = B.units.filter(function (x) { return x.npc === id; })[0]; if (!u) return { none: true };
+      var from = [[0, -1], [0, 1], [1, 0], [-1, 0]].map(function (o) { return [u.x + o[0], u.y + o[1]]; }).filter(function (q) { return D.grid.canStand(B.roam.token, q[0], q[1]); })[0]; if (!from) return { none: true, why: 'no square beside' };
+      var t = B.roam.token; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [u.x - from[0], u.y - from[1]]; B.roam.path = null; D.grid.setup(B.map, B.units); B.cards = []; B.roam.keys.push('use');
+      var k = 0, v; while (k++ < 400 && D.top() === B) { var st = B.co.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number') B.t += st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; }
+      var sc = D.top() !== B ? D.top() : null, o = { counter: !!sc && sc instanceof CW9.Counter, open: !!(sc && sc.o && sc.o.open), bg: !!(sc && sc.o && sc.o.bg) };
+      if (sc && sc.close) sc.close(); D.scenes.length = 0; D.push(B); return o;
+    }
+    D.store.get = function (k) { return memW9[k]; }; D.store.set = function (k, v) { memW9[k] = v; }; D.music = function () {};
+    try {
+      var Y = function (r) { return SKw9.H - 1 - r; };
+      // 1. THE GAME BEHIND THE WORDS
+      var Bs = floorW9('?roam=solskaft&hour=10&lvl=3'), py = talkW9(Bs, 'pyro'), ke = talkW9(Bs, 'ketil'), qm = talkW9(Bs, 'quartermaster'), yd = talkW9(Bs, 'yardhand');
+      var Bc = floorW9('?roam=solskaft_cart&hour=10&lvl=3'), gw = talkW9(Bc, 'gatewatch'), sm = talkW9(Bc, 'smith');
+      var sh = function (o) { return o.none ? 'none' : (o.open ? 'OPEN' : 'counter') + (o.bg ? '+floor' : ''); };
+      okW9('the game behind the words: Pyro ' + sh(py) + ', Ketil ' + sh(ke) + ', the yard hand ' + sh(yd) + ', the gate watch ' + sh(gw) + '; the shops: the quartermaster ' + sh(qm) + ', the smith ' + sh(sm),
+        [py, ke, yd, gw].every(function (o) { return o.counter && o.open && o.bg; }) && [qm, sm].every(function (o) { return o.counter && !o.open; }));
+      // 2. THE STAIRS DRAWN
+      var A9 = SKw9.art, upW = A9 && A9.FLOOR.solskaft.wall({ x: 28, y: Y(22) }, 'L'), Bg = floorW9('?roam=solskaft_garrison&hour=10&lvl=3'), downs = Bg.map.props.filter(function (p) { return p.skName === 'stair_down_x'; }).map(function (p) { return p.sq.x + ',' + p.sq.y; }).sort();
+      okW9('the stairs drawn: the guardroom\'s north wall over its stair "' + upW + '"; the garrison\'s stair down, its treads at ' + (downs.join(' ') || 'none'), upW === 'stair_up_x' && downs.join(' ') === '11,15 12,15');
+      // 3. THE FALLS-WORKS' DROP AND BRIDGE ONTO THEIR RUNS
+      var pc = function (n) { return Bg.map.props.filter(function (p) { return p.skName === n || p.skName === n + '_01'; }); }, br = pc('footbridge_x'), sp = pc('spill_x'); // (the drop turns, frames spill_x_01..04)
+      okW9('the falls-works: the footbridge ' + br.length + ' pieces, flipped ' + br.filter(function (p) { return p.skFlip; }).length + '; the launder\'s drop ' + sp.length + ', flipped ' + sp.filter(function (p) { return p.skFlip; }).length,
+        br.length === 3 && br.every(function (p) { return p.skFlip; }) && sp.length === 1 && sp[0].skFlip === true);
+    } catch (eW9) { repW9.errors.push(String(eW9 && eW9.stack || eW9).slice(0, 900)); }
+    D.store.get = stGW9; D.store.set = stSW9; D.music = muW9;
+    var preW9 = document.createElement('pre'); preW9.id = 'out'; preW9.textContent = 'BENCH16 ' + JSON.stringify(repW9);
+    document.body.appendChild(preW9);
+    return;
+  }
   if (get('mode', '') === 'solskaftend1209') {
     var repE9 = { checks: [], errors: [] }, memE9 = {}, stGE9 = D.store.get, stSE9 = D.store.set, muE9 = D.music, CE9 = D.counter, RE9 = D.roam, SKe9 = D.solskaft, ME9 = D.mines;
     function okE9(what, v) { repE9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }

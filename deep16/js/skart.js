@@ -101,6 +101,11 @@
   ST.HANG = { L: { '7,7': 'tariff_board_x', '29,7': 'manger_x', '30,7': 'manger_x', '31,7': 'manger_x', '32,7': 'manger_x', '23,22': 'spear_rack_x', '24,22': 'spear_rack_x',
     '25,22': 'spear_rack_x', '27,22': 'watch_slate_x' }, R: {} }; // (the guardroom's rack and slate on its north wall, r22 -- PASS TWO, 11-12)
   ST.HANG.L[SK.CUT[0] + ',' + (SK.CUT[1] + 1)] = 'dormant_cut_x'; // (the Dormant's cut in its hall's north wall, over SK.CUT)
+  // THE GARRISON'S STAIR UP, DRAWN (12-09, the tandem seat solskaft-end-1209, his note from the pane: "lack of stair props (i.e. garrison up/down staircase)"): the guardroom's stair
+  // (x 28, r 20-21) rises into the rock north of its head, the arch and its first treads on that rock's south face -- the funerary's stair up, the same cell (stair_up_x); it had been
+  // walked with nothing drawn but the floor
+  ST.HANG.L['28,22'] = 'stair_up_x';
+  use('solskaft', ['stair_up_x']);
   // (the assay house's walls, from its block's square -- js/solskaft.js SK.ASSAYWALL, ART-140: the assayers' mark and the crucible shelves)
   SK.ASSAYWALL.L.forEach(function (w) { var a = SK.assayAt(w[1], 3); ST.HANG.L[a[0] + ',' + a[1]] = w[0]; });
   SK.ASSAYWALL.R.forEach(function (w) { var a = SK.assayAt(-1, w[1]); ST.HANG.R[a[0] + ',' + a[1]] = w[0]; });
@@ -265,7 +270,7 @@
     list.forEach(function (p) {
       var s = m.at(p[1], p[2]), o = p[3] || {}; if (!s) return; var f = o.foot || [1, 1], d = o.floor ? 0 : (f[0] - 1) + (f[1] - 1) + (o.d == null ? 0.5 : o.d);
       for (var i = 0; i < f[0]; i++) for (var j = 0; j < f[1]; j++) off(m, m.at(p[1] + i, p[2] + j)); // (the stand-ins' code blocks under the piece)
-      var opt = { first: true, flip: !!o.flip }, base = { skArt: true, kind: o.floor ? 'decal' : 'sk', skName: typeof p[0] === 'string' ? p[0] : p[0][0], skWater: true, sq: s, depth: s.x + s.y + d, gz: s.gz, layer: o.floor ? -1 : 0 };
+      var opt = { first: true, flip: !!o.flip }, base = { skArt: true, kind: o.floor ? 'decal' : 'sk', skName: typeof p[0] === 'string' ? p[0] : p[0][0], skFlip: !!o.flip, skWater: !o.dry, /* (dry: a piece off the street's sheet laid with the water's, the garrison's stair -- not the waterworks', mode=skwater1208) */ sq: s, depth: s.x + s.y + d, gz: s.gz, layer: o.floor ? -1 : 0 };
       if (typeof p[0] === 'string') { base.make = function () { return A.cell(p[0], opt) || A.blank(); }; m.props.push(base); return; }
       var fr = p[0], fps = o.fps || WA.FPS.water, ph = o.phase == null ? s.x * 0.7 + s.y * 0.3 : o.phase;
       base.draw = function (ctx) {
@@ -283,7 +288,7 @@
     for (k = 16; k <= X + 4; k++) L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), k, 1, { floor: true }]);                       // (the way behind the falls, wet with the spray)
     L.push([frames('sluice_open', 4), X + 5, 1, { foot: [2, 1] }], [frames('sluice_open', 4), X + 15, 1, { foot: [2, 1] }]);    // (the two sluice gates, open: both wheels turn)
     [7, 8, 9, 10, 11, 12, 13, 14].forEach(function (x) { L.push([frames('head_trough_straight_x', 4), X + x, 1]); });            // (the head trough, gate to gate, under the drop)
-    L.push([frames('spill_x', 4), X + 10, 1, { foot: [2, 1], d: 0.7 }]);                                                       // (the launder's drop, down through the ceiling into it)
+    L.push([frames('spill_x', 4), X + 10, 1, { foot: [2, 1], d: 0.7, flip: true }]);                                           // (the launder's drop, down through the ceiling into it -- FLIPPED 12-09: the cell's lintel is drawn along y, and laid on the trough's x-run it stood across the trough, his "top of waterfall outlet is sidways")
     L.push([frames('overshot_wheel', 8), X + 5, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                       // (the west wheel, overshot)
     L.push([frames('hoist_wheel', 8), X + 15, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                         // (the east wheel, the two-way hoist: hoisting)
     L.push([frames('winding_drum', 4), X + 3, 2, { fps: WA.FPS.slow }], [frames('winding_drum', 4), X + 18, 2, { fps: WA.FPS.slow }]); // (the winding drums)
@@ -292,7 +297,8 @@
     [5, 6, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
     for (y = 2; y <= 15; y++) [10, 11].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
     for (y = 5; y <= 15; y++) L.push([frames('race_y_v2', 4), X + 13, y, { floor: true }]);                                     // (the covenant's channel, the old stamp-mill race)
-    [10, 11, 13].forEach(function (x) { L.push(['footbridge_x', X + x, 7, { d: 0.3 }]); });                                     // (the footbridge across both)
+    [10, 11, 13].forEach(function (x) { L.push(['footbridge_x', X + x, 7, { d: 0.3, flip: true }]); });                         // (the footbridge across both -- FLIPPED 12-09: the cell's deck and rails are drawn along y, so laid as cut it ran down the race, his "bridges too"; the art desk's note, "Fit the bridge across the race along X")
+    [11, 12].forEach(function (x) { L.push(['stair_down_x', x, 15, { floor: true, dry: true }]); });                                       // (the garrison's stair down to the guardroom, its treads drawn -- 12-09, his "lack of stair props (i.e. garrison up/down staircase)"; the street's temples' stair down, the x-run's cell)
     L.push([frames('conduit_mouth_y', 4), X + 13, 4]);                                                                         // (the covenant's conduit, coming in down the channel)
     L.push([frames('ragna_wheel', 8), X + 14, 8, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel on the old race, the stamps idle behind it)
     L.push([frames('covenant_gate_lifted', 4), X + 13, 10, { fps: WA.FPS.slow }]);                                              // (the covenant's gate, the cam lifting it its measure)
