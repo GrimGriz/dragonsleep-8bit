@@ -4,6 +4,10 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-09
 
+- 2026-12-09 · `87a92fc6` · the AI and the dark · The bulette penned in on the made road leaps off it over them and dives (`sharkHop`); bench `bulette1209` covers levels 3 to 5 over ten seeds, and seed 22 at level 3 plays the whole cycle; by the seat bulette-1209 · *"he seems to just sit on the road and fight"*
+- 2026-12-09 · `f9e8217f` · eyes on the screen · The bulette's entry on `eyes-wanted.md` gets the cause and two doors at level 3 for the card seat · *"he seems to just sit on the road and fight"*
+- 2026-12-09 · `2d593c90` · the story build · Art 117 page 3 redrawn to the grid: Ragna's wheel (9 cells) and the header cistern (4) re-cut into `skrace_p1` over the same names; no floor moved; by the cutter cut-page3-1209 · *"gotta walk through before we play with it, but the prop fix being cut"*
+- 2026-12-09 · `231a155b` · the story build · Records: art-in-hand's 117 entry, the ENGINE-RETURN for the art desk
 - 2026-12-09 · `ac5f7dcc` · the house · ruled · His six rulings of 12-08 landed in CLAUDE.md: a card's door on live, the card seat decides bench or card, his notes whole in PATCHLOG, Monster Party on hold, an art ask zipped, the bulette to the death; by the lanes desk · *"sure"*
 - 2026-12-09 · `687879f0` · shipped · main to live, 81 commits from `fbb480a2`: the day's fold and fixes, Soldiering un-held, Sólskaft's water and its drawn props, QUICKENED, the sleepers in their beds, the bulette, the card seat's 291 rows; the full gate GREEN (510 checks) on `687879f0`, the live files md5-equal; the cling rows, the spider and the swarm left unlanded for the next desk · *"try to get these to live"*, *"once it makes live, archive the seats and do the session close please"*
 
