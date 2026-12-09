@@ -495,6 +495,17 @@
     hwtrooper1: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, hwtrooper2: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' },
     hwtrooper3: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }
   };
+  // A COSTUME HELD THE WHOLE TALK (12-09, his notes from live on the card eyes-hw-openscreen-1209: "talk to trooper, his idle changes to a different character", "cook has same
+  // idle problem", "lampkeeper also loses costume during animation"; the card's ask answered "No: they lose costume at some point in their animation"): the generic dwarf's
+  // talking portrait (pt_dwarf) is one sheet with a row a costume -- trooper, cook, lampkeeper -- and its `idle` row the plain dwarf; the open screen's face shows the said row
+  // for a dwell, then goes back to `idle` (js/counter.js C.frameAt), so the costume dropped between lines. Sólskaft's dwarves keep theirs by the counter's held look (C.VENDORS
+  // look: "an unnamed one's costume, held the whole talk"), which the open screen does not read. Here, a speaker with a costume row (HW.WHO's `row`) on one of the road's
+  // scenes is drawn on that row, still, the whole time they stand -- the counter's held look's own way. No other screen is touched
+  var frameAt0 = D.counter && D.counter.frameAt;
+  if (frameAt0) D.counter.frameAt = function (sh, face, t) {
+    var sc = D.top && D.top(); if (sc && sc.o && sc.o.id === 'hwscene' && sc.spk) { var w = sc.spk(); if (w && w.row && sh && D.SHEETS[w.sheet] === sh && sh.anims[w.row]) return { anim: w.row, frame: 0 }; }
+    return frameAt0.apply(this, arguments);
+  };
   HW.scene = function* (B, what, fn) {
     var res = {}, run = function (sc) { return fn(sc, res); }, C = D.counter;
     if (HW.sceneRun) { yield* HW.sceneRun(B, what, run, res); return res; }
@@ -690,6 +701,39 @@
     var R = D.roam, l0 = R.EXITSONLY_LINE, on = R.def && HW.isFloor(R.def.key); if (on) R.EXITSONLY_LINE = HW.EXITS_LINE;
     try { yield* engage0.apply(this, arguments); } finally { if (on) R.EXITSONLY_LINE = l0; }
   };
+
+  // THE ROOMS SEEN INTO (12-09, his note from live at First Lamp: "cook has same idle problem - when stepping into a room, making the blocking walls on the outside of the room
+  // transparent"): the barrack-cut and the rune-room are cut off the bay's west side, and the rock between them and the eye (the barrack-cut's south wall, the bay's wall at the
+  // rooms' east edge) stood whole in front of whoever was inside. Taken Sólskaft's way (js/skart.js A.hookSee, WHAT MAKES THE ROOM VISIBLE): in a room, its walls toward the eye
+  // -- the row under its south edge and the column past its east edge -- and every whole wall standing between the eye and its floor are cut to the near wall's stub (the
+  // occluder's own cut: q.rock 'near', q.occCut), put back when the party walks out; outside a room the floor's occluder as before
+  HW.ROOMS = { hw_lamp1: [[3, 8, 11, 14, 'the barrack-cut'], [3, 16, 11, 22, 'the rune-room']] };
+  HW.roomAt = function (key, x, y) { return (HW.ROOMS[key] || []).filter(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]; })[0] || null; };
+  HW.roomCut = function (m, b) {
+    var want = {}, add = function (q) { if (q && !q.open) want[q.x + ',' + q.y] = q; }, x, y;
+    for (x = b[0] - 1; x <= b[2] + 1; x++) add(m.at(x, b[3] + 1));   // (its south wall: the row under it, toward the eye)
+    for (y = b[1] - 1; y <= b[3] + 1; y++) { add(m.at(b[2] + 1, y)); add(m.at(b[2] + 2, y)); } // (its east wall, two squares of rock deep between the rooms and the bay)
+    for (y = b[1]; y <= b[3]; y++) for (x = b[0]; x <= b[2]; x++) for (var s = 1; s <= 4; s++) { add(m.at(x + s, y + s)); add(m.at(x + s, y + s - 1)); add(m.at(x + s - 1, y + s)); } // (and what stands in front of its floor on the screen)
+    return want;
+  };
+  if (D.roam && D.roam.occlude) {
+    var occHW0 = D.roam.occlude;
+    D.roam.occlude = function (B) {
+      var m = B && B.map, R0 = B && B.roam, def = D.roam.def; if (!m || !m.sq || !R0 || !R0.token || !def || !HW.ROOMS[def.key]) return occHW0.apply(this, arguments);
+      if (!m.hwNoStal) { m.hwNoStal = true; m.props = (m.props || []).filter(function (p) { return p.kind !== 'stalactite'; }); m.sorted = null; } // (a worked station's dressed ceiling: none of the cave's stalactites hung by its walls -- left hanging in the air once a room's walls were cut)
+      var t = R0.token, b = HW.roomAt(def.key, t.x, t.y), res; HW.inRoom = b ? b[4] : null;
+      if (b) m.occKey = null; else res = occHW0.apply(this, arguments);
+      var key = t.x + ',' + t.y + '|' + (b ? b[4] : ''); if (m.hwSeeKey === key && m.occCut && m.occCut === m.hwSeeCut) return res; m.hwSeeKey = key;
+      var want = b ? HW.roomCut(m, b) : {}, dirty = {};
+      if (!b) (m.occCut || []).forEach(function (q) { want[q.x + ',' + q.y] = q; });
+      var mark = function (q) { for (var yy = -1; yy <= 1; yy++) for (var xx = -1; xx <= 1; xx++) dirty[(q.x + xx) + ',' + (q.y + yy)] = 1; };
+      (m.occCut || []).forEach(function (q) { if (!want[q.x + ',' + q.y]) { q.rock = q.occWas; delete q.occCut; delete q.occWas; mark(q); } });
+      Object.keys(want).forEach(function (kk) { var q = want[kk]; if (!q.occCut) { q.occWas = q.rock; q.rock = 'near'; q.occCut = true; mark(q); } });
+      m.occCut = m.hwSeeCut = Object.keys(want).map(function (kk) { return want[kk]; });
+      Object.keys(dirty).forEach(function (kk) { if (m.rockImgs) delete m.rockImgs[kk]; });
+      return res;
+    };
+  }
 
   // the seals in the wall: hwseal_p1's cells on their squares, drawn over the cave's wall module at that face (the anchor the square's rear vertex: the sheet's note)
   var SEAL = 'hwseal_p1', iso = D.iso;

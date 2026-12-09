@@ -5042,7 +5042,21 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var scI = D.top(), wI = null; if (scI !== Bi && scI.o && scI.o.script) { var gI2 = scI.o.script({ by: function (w, l, f) { return { who: w, say: l, face: f }; }, narr: function (l) { return { say: l }; }, askBy: function (w, p, o, f) { return { who: w, ask: p, opts: o }; } }, {}); wI = gI2.next().value; }
         okHL('Ingrith\'s ask at the bay on the open screen (' + !!(scI !== Bi && scI.o && scI.o.open) + '), her face ' + (wI && wI.who && wI.who.sheet) + ', its choice ' + (wI && (wI.opts || []).join('/')), scI !== Bi && scI.o && scI.o.open && wI && wI.who.sheet === 'pt_ingrith' && (wI.opts || []).join() === 'WALK WITH HER,NOT YET');
         D.scenes.length = 0;
+        // (his notes from live, 12-09: "talk to trooper, his idle changes to a different character", "lampkeeper also loses costume during animation" -- a costume row held the
+        // whole talk: long past the face's dwell the open screen still draws pt_dwarf on the speaker's own row, never its plain `idle`)
+        var shD = D.SHEETS.pt_dwarf, heldD = ['hwtrooper1', 'cook1', 'lampkeeper1'].map(function (id) { var w = D.highway.WHO[id], fake = { o: { id: 'hwscene' }, spk: function () { return w; } }; D.scenes.length = 0; D.push(B2); D.scenes.push(fake);
+          var a = D.counter.frameAt(shD, { anim: w.row, t0: 0 }, 5000), b = D.counter.frameAt(shD, null, 5000); D.scenes.length = 0; D.push(B2); return id + ' ' + a.anim + '/' + b.anim; });
+        var offD = D.counter.frameAt(shD, null, 5000);
+        okHL('the costume held the whole talk (long past the dwell, and between lines): ' + heldD.join(', ') + '; off the road\'s scenes the frame is the house\'s own (' + offD.anim + ')',
+          heldD.every(function (s) { var p = s.split(' ')[1].split('/'); return p[0] === p[1] && p[0] !== 'idle'; }) && offD.anim === 'idle');
       } finally { D.highway.sceneRun = sr3; }
+      // (his note from live: "when stepping into a room, making the blocking walls on the outside of the room transparent" -- in the barrack-cut its south wall and the rock to the
+      // bay cut to the near stub; out in the bay, put back)
+      var Bw = floorHL('?roam=hw_lamp1&at=6,11&face=-1,0&hour=17'), mw = Bw.map; RHL.occlude(Bw); var inW = D.highway.inRoom, sW = mw.at(6, 15), eW = mw.at(12, 13), cutIn = !!(sW && sW.occCut && sW.rock === 'near' && eW && eW.occCut);
+      Bw.roam.token.x = 21; Bw.roam.token.y = 14; RHL.occlude(Bw); var outW = D.highway.inRoom, backW = !sW.occCut && sW.rock !== 'near' || !sW.occCut;
+      var Br = floorHL('?roam=hw_lamp1&at=7,19&face=-1,0&hour=17'), mr = Br.map; RHL.occlude(Br); var rS = mr.at(7, 23), inR = D.highway.inRoom;
+      okHL('stepping into a room: in ' + inW + ' its south wall (6,15) and the rock to the bay (12,13) cut to the stub (' + cutIn + '); out in the bay (' + outW + ') put back (' + backW + '); in ' + inR + ' its south wall (7,23) cut (' + !!(rS && rS.occCut) + '); no stalactites at the station (' + !mw.props.some(function (p) { return p.kind === 'stalactite'; }) + ')',
+        inW === 'the barrack-cut' && cutIn && outW === null && backW && inR === 'the rune-room' && !!(rS && rS.occCut) && !mw.props.some(function (p) { return p.kind === 'stalactite'; }));
       B2.roam.flags.sealCleared = 1; B2.roam.flags.tinyHutGiven = 1; var ru = ulfSay(B2);
       okHL('Ulf after the breach is broken: "' + ru.slice(0, 80) + '..."', /camp is broken/.test(ru));
       // 3b. THE SAVE (RULED 12-09, "yes to those two leans"): First Lamp saves, the road's floors do not; its door THE WORLD's, the bay its gate
