@@ -561,7 +561,7 @@
   Battle.gripSize = gripSize;
   Battle.sizeCat = function (u) {
     var bf = u.beast && D.FOES && D.FOES[u.beast.kind], n = bf ? (bf.size || 1) : (u.size || 1);
-    var c = n > 1 ? n + 1 : (bf ? 2 : u.sizeClass === 'S' || /halfling|gnome/i.test(u.race || '') ? 1 : u.familiar ? 0 : 2);
+    var c = n > 1 ? n + 1 : (bf ? 2 : u.sizeClass === 'S' || /halfling|gnome/i.test(u.race || '') ? 1 : u.familiar || u.sizeClass === 'T' ? 0 : 2); // (sizeClass 'T': the Tiny spider, 12-08)
     var en = u.conds && u.conds.enlarged; if (en) c += en.down ? -1 : 1;
     return Math.max(0, Math.min(5, c));
   };

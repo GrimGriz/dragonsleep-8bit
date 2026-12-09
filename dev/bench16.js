@@ -30151,6 +30151,64 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preF);
     return;
   }
+  // THE SPIDER, 12-08 (mode=spiders1208; the cutter seat cut119-1208, on the lanes desk's brief and Griz's "do the request for all of them, as well as the requests for
+  // the ones not in the game" -- art-wanted 119): the SRD 5.1 Spider (data/foes.js spider, tools/spider-sheet.py spider_p1) -- its block, its sheet's rows and its one-view
+  // cling, Tiny by Battle.sizeCat, its Bite's 1 piercing and the DC 9 CON save for 1d4 poison (failed and saved), its climb and web traits on the unit; the gallery's
+  // CREATURES list and the show's rows; on the BEASTS shelf at 10 sp and out of the pocket's pot (CR 0); and four spiders fought watched against a level 1 fighter
+  if (get('mode', '') === 'spiders1208') {
+    var repK = { checks: [], errors: [], notes: [] }, d0K = D.d;
+    function okK(what, v) { repK.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    var drainK = function (g) { var r, n = 0, v; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; } while (!r.done && n++ < 5000); return r.value; };
+    var qK = [], pinK = function (d20s, d4) { qK = d20s.slice(); D.d = function (n) { return n === 20 && qK.length ? qK.shift() : n === 4 && d4 != null ? d4 : d0K.apply(this, arguments); }; };
+    var saidK = function (B) { var s = []; var c0 = B.card; B.card = function (l) { s.push((l || []).join(' ').replace(/\{\w\}|\{\/\}/g, '')); return c0.apply(this, arguments); }; return { s: s, off: function () { B.card = c0; } }; };
+    try {
+      var SP = D.FOES.spider, SS = SP && D.SHEETS[SP.sheet], aS = SS && SS.anims, bt = SP && SP.attacks.bite;
+      okK('S1 the SRD 5.1 Spider (' + (SP ? 'AC ' + SP.ac + ', ' + SP.hp + ' HP, ' + SP.type + ', CR ' + SP.cr + ', speed ' + SP.speed + ', climb ' + SP.climbs + ', darkvision ' + SP.darkvision + ', Stealth +' + SP.stealth + ', passive ' + SP.perception + '; Bite +' + bt.atk + ' ' + bt.dice + '+' + bt.mod + ' ' + bt.type + ', CON DC ' + bt.save.dc + ' or ' + bt.save.dice + ' ' + bt.save.type + (bt.save.half ? ' (HALF)' : '') : 'NONE') + ')',
+        !!SP && SP.ac === 12 && SP.hp === 1 && SP.type === 'beast' && SP.cr === '0' && SP.speed === 20 && SP.climbs === 20 && SP.darkvision === 30 && SP.stealth === 4 && SP.perception === 10 && SP.init === 2 &&
+        SP.abil.str === 2 && SP.abil.dex === 14 && SP.abil.con === 8 && SP.abil.int === 1 && SP.abil.wis === 10 && SP.abil.cha === 2 &&
+        bt.atk === 4 && bt.dice === '1d1' && bt.mod === 0 && bt.type === 'piercing' && bt.save.ab === 'con' && bt.save.dc === 9 && bt.save.dice === '1d4' && bt.save.type === 'poison' && !bt.save.half && !bt.save.zero &&
+        SP.spiderClimb && SP.webSense && SP.webWalker && /SRD 5\.1 Spider/.test(SP.src));
+      var wantS = { idle: 4, walk: 8, attack: 6, flinch: 4, hurt: 6, cling: 8 }, offS = Object.keys(wantS).filter(function (k) { return !aS || !aS[k] || aS[k].frames !== wantS[k]; });
+      okK('S2 its sheet (' + (SP && SP.sheet) + '): ' + Object.keys(wantS).length + ' rows at their counts, the Bite on frame 4 (release ' + (aS && aS.attack.release) + '), the cling drawn in one view and its mirror (' + JSON.stringify(aS && aS.cling.drawn) + ')' + (offS.length ? ' -- off: ' + offS.join(', ') : ''),
+        !!SS && !offS.length && aS.attack.release === 3 && JSON.stringify(aS.cling.drawn) === '[1,7]' && !aS.idle.drawn);
+      var BS = D.npcFight('?npc=spider&vs=fighter:1&lvl=1', {}); D.battle = BS; BS.enter(); var kS = 0; while (!BS.order.length && kS++ < 400) BS.co.next(); BS.dark = false;
+      var SU = BS.units.filter(function (u) { return u.kind === 'spider'; })[0], FI = BS.units.filter(function (u) { return u.side === 'party' && !u.familiar; })[0];
+      okK('S3 on the grid by ?npc=spider: Tiny (sizeCat ' + D.Battle.sizeCat(SU) + '), climb ' + SU.climbs + ', Spider Climb ' + !!SU.spiderClimb + ', Web Sense ' + !!SU.webSense + ', Web Walker ' + !!SU.webWalker + ', ' + SU.hp + ' HP',
+        !!SU && D.Battle.sizeCat(SU) === 0 && SU.climbs === 20 && !!SU.spiderClimb && !!SU.webSense && !!SU.webWalker && SU.hp === 1);
+      // the Bite: a hit and a failed save (1 + 1d4 at 3: 4), a hit and a made save (1)
+      SU.x = FI.x + 1; SU.y = FI.y; D.grid.setup(D.grid.map, BS.units); FI.hp = FI.maxhp = 50;
+      var h0 = FI.hp, sS = saidK(BS); pinK([19, 1], 3); BS.active = SU; D.rules.startTurn(SU); drainK(BS.attack(SU, FI, SU.attacks.bite)); var h1 = FI.hp;
+      pinK([19, 20], 3); D.rules.startTurn(SU); drainK(BS.attack(SU, FI, SU.attacks.bite)); var h2 = FI.hp; sS.off(); D.d = d0K;
+      var svS = sS.s.filter(function (l) { return /CON save/.test(l); });
+      okK('S4 its Bite: a hit and a failed DC 9 CON save, 1 piercing and 1d4 poison at 3 (' + h0 + ' to ' + h1 + '); a hit and a made save, 1 piercing alone (' + h1 + ' to ' + h2 + ') -- "' + (svS[0] || '').slice(0, 90) + '" / "' + (svS[1] || '').slice(0, 60) + '"',
+        h0 - h1 === 4 && h1 - h2 === 1 && svS.length === 2 && /DC 9/.test(svS[0]) && /FAILED/.test(svS[0]) && /SAVED/.test(svS[1]));
+      // the gallery and the show
+      var kindsS = D.oneGallery && D.oneGallery.kinds ? (delete D.oneGallery._kinds, D.oneGallery.kinds()) : [], wS = D.show.wanted(SP.sheet, 'spider');
+      okK('S5 on the gallery\'s CREATURES list (' + (kindsS.indexOf('spider') >= 0) + '); the show plays ' + wS.join(', ') + ' (the cling is the wall\'s, not the flat test ground\'s)',
+        kindsS.indexOf('spider') >= 0 && ['idle', 'walk', 'attack', 'flinch'].every(function (r) { return wS.indexOf(r) >= 0; }) && wS.indexOf('cling') < 0);
+      // the Pocket DM: the BEASTS shelf at CR 0 (10 sp), on no other; out of the pocket's random pot (CR 0)
+      var PDs = D.pocketdm, shopS = PDs.SHOPS.filter(function (s) { return s.id === 'beasts'; })[0], othersS = PDs.SHOPS.filter(function (s) { return s.id !== 'beasts' && PDs.shelf(s).indexOf('spider') >= 0; });
+      okK('S6 on the ' + shopS.name + ' shelf (' + (PDs.shelf(shopS).indexOf('spider') >= 0) + '), on no other (' + othersS.map(function (s) { return s.id; }).join(',') + '), at ' + PDs.fmt(PDs.price('spider')) + '; in the pocket\'s pot ' + (D.pocket.pot([], 'hexfloor', true).indexOf('spider') >= 0),
+        PDs.shelf(shopS).indexOf('spider') >= 0 && !othersS.length && PDs.price('spider') === PDs.CP0 && D.pocket.pot([], 'hexfloor', true).indexOf('spider') < 0);
+      // in no story fight, on no wave
+      var inFights = Object.keys(D.FIGHTS || {}).filter(function (id) { return JSON.stringify(D.FIGHTS[id]).indexOf('"spider"') >= 0; });
+      okK('S7 in no story fight (' + (inFights.join(', ') || 'none') + ')', !inFights.length);
+      // four spiders and a level 1 fighter, watched (the class AI on both sides) at four seeds: each ends, the spiders bite and their poison is rolled
+      var tabS = [], endS = true, biteS = 0, saveS = 0;
+      for (var s4 = 0; s4 < 4; s4++) {
+        D.seed = 1208 * 7919 + s4 * 101; var BW = D.npcFight('?npc=spider,spider,spider,spider&vs=fighter:1&lvl=1&watch', {}); D.battle = BW; BW.enter(); var sW = saidK(BW);
+        var resW = drive(BW); sW.off(); var lgW = (BW.log || []).join(' | '), bW = (lgW.match(/Bite/g) || []).length, vW = sW.s.filter(function (l) { return /CON save/.test(l); }).length;
+        tabS.push(resW + ' R' + BW.round + ' ' + bW + ' bites ' + vW + ' saves'); biteS += bW; saveS += vW; if (resW !== 'won' && resW !== 'lost') endS = false;
+      }
+      okK('S8 four spiders against a level 1 fighter, watched, four seeds: ' + tabS.join(', ') + ' -- every one ended ' + endS + ', bites ' + biteS + ', poison saves ' + saveS, endS && biteS > 0 && saveS > 0);
+    } catch (eK) { repK.errors.push(String(eK && eK.stack || eK).slice(0, 900)); }
+    D.d = d0K;
+    if (errs.length) repK.errors = repK.errors.concat(errs);
+    var fS = repK.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repK.ok = !fS && !repK.errors.length; repK.summary = (repK.checks.length - fS) + '/' + repK.checks.length + ' checks';
+    var preK = document.createElement('pre'); preK.id = 'out'; preK.textContent = 'BENCH16 ' + JSON.stringify(repK);
+    document.body.appendChild(preK);
+    return;
+  }
   // THE POCKET DM'S CONSTRUCTS, 11-26 (mode=constructs1126; the cutter seat cutter-1126-constructs, on Griz's "there are 3 in Fresh, two for the Pocket DM stores"): the
   // rug of smothering by the SRD (data/foes.js rugofsmothering, js/constructs.js, tools/rugofsmothering-sheet.py) -- its block and sheet, Smother's grip with no damage on
   // the hit, the 2d6 + 3 at the start of the HELD one's turn, Damage Transfer odd and even and not through its immunity, one at a time and Medium or smaller, the AI holding

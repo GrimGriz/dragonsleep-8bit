@@ -801,6 +801,18 @@
     attacks: { bite: { name: 'Bite', atk: 3, dice: '1d6', mod: 1, type: 'piercing', reach: 5, save: { ab: 'con', dc: 11, dice: '2d6', type: 'poison', half: true, zero: true } } },
     multi: 1, webWalker: true, webSense: true, spiderClimb: true, src: 'SRD 5.1 Giant Wolf Spider (CR 1/4); content/monsters.json wolfspider' // (Spider Climb flagged 12-08, art 118)
   },
+  // THE SPIDER (2026-12-08, the cutter seat cut119-1208, on the lanes desk's brief and Griz's "do the request for all of them, as well as the requests for the ones not in
+  // the game" -- art-wanted 119): the SRD 5.1 Spider (srd/19-misc-creatures.md), its sheet tools/spider-sheet.py (the art desk's SPIDER-P1-119). A Pocket DM addition, unmet
+  // in the story till it needs one (his 11-15 word): IN NO FIGHT, ON NO TABLE -- on the BEASTS shelf at CR 0 (10 sp); the pocket's random pot leaves CR 0 out. Tiny
+  // (`sizeClass: 'T'`, js/battle.js Battle.sizeCat). Its Spider Climb, Web Sense and Web Walker the giant spider's flags; its `cling` row the wall face's
+  spider: {
+    name: 'Spider', type: 'beast', sheet: 'spider_p1', cr: '0', ac: 12, hp: 1, speed: 20, climbs: 20, size: 1, sizeClass: 'T', reach: 5, darkvision: 30,
+    abil: { str: 2, dex: 14, con: 8, int: 1, wis: 10, cha: 2 }, init: 2, perception: 10, stealth: 4,
+    saves: { str: -4, dex: 2, con: -1, int: -5, wis: 0, cha: -4 },
+    attacks: { bite: { name: 'Bite', atk: 4, dice: '1d1', mod: 0, type: 'piercing', reach: 5, save: { ab: 'con', dc: 9, dice: '1d4', type: 'poison' } } },
+    multi: 1, webWalker: true, webSense: true, spiderClimb: true,
+    src: 'SRD 5.1 Spider (CR 0, 10 XP, Tiny beast; AC 12, 1 HP (1d4-1), speed 20, climb 20; STR 2 DEX 14 CON 8 INT 1 WIS 10 CHA 2; Stealth +4; darkvision 30, passive Perception 10): Bite +4, reach 5, 1 piercing (1d1), and a DC 9 CON save or 1d4 poison (none on a success); Spider Climb (its climb speed, and no blow shakes it off a face, as the giant spider), Web Sense, Web Walker -- the giant spider\'s readings (10-05 night)'
+  },
   grick: {
     name: 'Grick', type: 'monstrosity', sheet: 'grick_p1', cr: '2', ac: 14, hp: 27, speed: 30, climbs: 30, size: 1, reach: 5, darkvision: 60,
     abil: { str: 14, dex: 14, con: 11, int: 3, wis: 14, cha: 5 }, init: 2, perception: 12,

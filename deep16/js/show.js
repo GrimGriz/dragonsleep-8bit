@@ -114,6 +114,7 @@
     return ks.length > 0 && ks.every(function (k) { var a = d.attacks[k]; return a.spell || sh.anims[String(a.name || k).toLowerCase().replace(/[^a-z]/g, '')]; });
   };
   // (a climb row is not wanted here: the test ground is flat, nothing to climb -- it plays on a face or a rope, js/ui.js; the troll's and the stone giant's, 10-04.
+  // Nor a wall cling, a Spider Climb creature's `cling` (12-08, art-wanted 118 to 120): the wall face's, drawn in one view.
   // A hide row is: the goblin's Hide is built since 10-07 -- the AI's own after its turn, and the director's beat below where it has not shown it twice)
   // (nor a cutscene's row: GreyFang's `headless` plays only in his end, js/trophy.js -- 10-14)
   // (nor a row that is another's drawing under a second name, its sheet's `same`: the Harbinger's `kneel` is his `cast`, the row the engine plays for his Kneel -- 10-15)
