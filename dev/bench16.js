@@ -8485,6 +8485,18 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var c6 = { tank: labelsW('the header tank'), fountains: labelsW('the fountains\' pipe'), trough: labelsW('the trough\'s pipe'), overflow: labelsW('the overflow'), conduit: labelsW('the conduit'), brick: trigsW().filter(function (t) { return t.text === SKw.S8.brick; }).length };
       okW('the cistern room: ' + JSON.stringify(c6) + '; saves ' + (D.mines.FLOORS.solskaft_cistern || {}).save + '; the bricked cut\'s words the first game\'s ' + /red mark cut across it/.test(SKw.S8.brick),
         c6.tank === 6 && c6.fountains === 1 && c6.trough === 1 && c6.overflow === 1 && c6.conduit === 1 && c6.brick === 1 && (D.mines.FLOORS.solskaft_cistern || {}).save === true);
+      // 8. THE COVENANT'S WATER APART (RE-CUT 12-08 later, his "Go with your cistern changes to Solskaft", on the lanes desk's answer: the covenant's water feeds the cistern by its own
+      // channel, the old stamp-mill race, never the race the lift wheels drain into; Ragna's wheel still the meter, on that channel) -- the works' rows: the covenant's channel from
+      // its conduit to its own culvert, a square of dry floor between it and the tail race on every row; the wheel and the gate on it; the words (RED: one race, the gate's "the rest
+      // stays in the race")
+      floorW('?roam=' + G + '&hour=10&lvl=3');
+      var rows8 = SKw.JROWS || [], ch8 = function (x, y) { return (rows8[y] || '').charAt(FX + x); }, apart8 = true, chan8 = 0;
+      for (var y8 = 5; y8 <= 15; y8++) { if (/[RN]/.test(ch8(13, y8))) chan8++; if (y8 !== 7 && !/[RN]/.test(ch8(13, y8))) apart8 = false; if (ch8(12, y8) !== '=' && ch8(12, y8) !== '#') apart8 = false; }
+      var w8 = function (lb) { var t = trigsW().filter(function (z) { return z.label === lb; })[0]; return t ? t.text : ''; };
+      var gate8 = w8('the covenant\'s gate'), race8 = w8('the culvert'), into8 = w8('the covenant\'s conduit'), out8 = w8('the covenant\'s culvert'), wheel8 = trigsW().filter(function (z) { return z.label === 'the stamp-mill wheel'; }).map(function (z) { return (z.rect[0] - FX) + ',' + z.rect[1]; }).join(' ');
+      floorW('?roam=solskaft_orchard&hour=12&lvl=3'); var notch8 = w8('the covenant\'s notch'); floorW('?roam=solskaft_cistern&hour=10&lvl=3'); var tank8 = w8('the conduit');
+      okW('the covenant\'s water apart: its channel ' + chan8 + ' squares, a dry square between it and the tail race every row ' + apart8 + '; Ragna\'s wheel at ' + wheel8 + '; the gate "' + gate8.slice(0, 60) + '"; the tail race "' + race8.slice(0, 60) + '"',
+        chan8 === 10 && apart8 && wheel8 === '14,8 14,9' && /cistern/.test(gate8) && !/stays in the race/.test(gate8) && /drain/.test(race8) && !/cistern/.test(race8) && /never meets the works/.test(into8) && /nothing else/.test(out8) && /old stamp-mill race/.test(notch8) && /own channel/.test(tank8));
       // 7. THE CART LEVEL'S TAIL WATER
       floorW('?roam=solskaft_cart&hour=10&lvl=3');
       var c7 = { wash: labelsW('the washing trough'), drain: labelsW('the drain') };

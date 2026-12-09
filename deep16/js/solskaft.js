@@ -617,7 +617,7 @@
     rackArm: 'The armory\'s racks: splint and chain, axes and hammers, dwarven-made.',
     forgeAnvil: 'The smith\'s anvil, warm.',
     // (the tail water's two signs by the smelters, 12-08 -- words only, the floor's tiles as they were: SK.WASH)
-    wash: 'A stone washing trough along the wall, a spout over it: the tail water from behind the falls comes down here, what the cistern did not take, to wash the ore before the smelters. It runs slow now, and clean.',
+    wash: 'A stone washing trough along the wall, a spout over it: the lift wheels\' tail water from behind the falls comes down here by its own race, never the covenant\'s, to wash the ore before the smelters. It runs slow now, and clean.',
     drain: 'The drain: a grated mouth in the wall where the washing water goes, out by its own adit through the rock to the mountain\'s foot. Never down the mine.',
     temple: 'The Forge-Father\'s temple: his anvil in the back wall, and the forge\'s noise through the wall.',
     gate: 'The highway gate, shut, its bar down.'
@@ -1058,7 +1058,7 @@
     '########################'];
   SK.GLEGEND = { '#': 'dwarfWall', '=': 'dwarfFloor', D: 'doorway', S: 'skRackS', k: 'crate', w: 'firepit', v: 'skFurnace', b: 'skBed', '~': 'pool', F: 'water', U: 'skStair', X: 'skMouth',
     // (the falls-works' pieces, 12-08: grey-boxed stand-ins till art-wanted 117 comes back)
-    L: 'skStair', G: 'skSluice', q: 'skLaunder', J: 'skSpout', W: 'skWheel', V: 'skWheel', C: 'skWeight', Q: 'skWinder', o: 'bridgeV' };
+    L: 'skStair', G: 'skSluice', q: 'skLaunder', J: 'skSpout', W: 'skWheel', V: 'skWheel', C: 'skWeight', Q: 'skWinder', o: 'bridgeV', R: 'water', N: 'skSluice', P: 'skSpout' };
   SK.GAT = { stair: [11, 14], face: [0, -1] }; // (where the stair up sets the party, facing north up the hall)
   SK.GROOMS = { armory: [1, 3, 6, 7, 'the armory'], barracksW: [1, 9, 6, 13, 'the west barracks'], kitchen: [17, 3, 22, 7, 'the smokehouse'], barracksE: [17, 9, 22, 13, 'the east barracks'], hall: [8, 2, 16, 14, 'the garrison\'s hall'] }; // (x0 y0 x1 y1, raw)
   SK.GLINES = {
@@ -1086,30 +1086,33 @@
   // the covenant's, so the fountains have water first; the next the works'; the rest goes over the top as the show fall the garrison's hall ends at. The works' water runs in a
   // covered stone launder across the orchard and drops through the floor at the works' north end into a head trough; a sluice gate at each end of the trough feeds a wheel from
   // above (overshot) in the one-storey drop from the orchard level to this floor -- the works a tall room, both levels. OPENING A WHEEL'S SLUICE ENGAGES IT: the wheel turns a winding
-  // drum, the drum winds the lift's rope over it, a counterweight hung on the far side. The wheels' tail water and what spills when both sluices are shut fall to the race down the
-  // middle, which runs south under the floor past Ragna's stamp-mill wheel -- it meters the fountains' share on to the cistern over the stable (solskaft_cistern); the rest goes on
-  // down to the cart level, to the ore washing and out by the drain. Words the seat's: invented.json solskaft-waterworks-1208.
+  // drum, the drum winds the lift's rope over it, a counterweight hung on the far side. The wheels' tail water and what spills when both sluices are shut fall to the TAIL RACE down
+  // the middle, which goes on down to the cart level, to the ore washing and out by its own drain. RE-CUT 12-08 later on his ruling, "Go with your cistern changes to Solskaft" (the
+  // lanes desk's answer to his "What do you think, I don't know plumbing"): THE COVENANT'S WATER NEVER MEETS THE WORKS' -- it is the town's drinking water, and water that has been
+  // over the lift wheels carries grease and grit, and the lowest notch only guarantees the fountains if its water stays apart. Its conduit comes down from the weir into the old
+  // stamp-mill race beside the tail race (R), idle since the mill stopped, which carries only the covenant's water past Ragna's wheel -- still the meter, its cam lifting the covenant's
+  // gate (N) -- and on to the cistern over the stable (solskaft_cistern). Words the seat's: invented.json solskaft-waterworks-1208.
   SK.FX = 24; // (the works' x 0 on the joined floor)
-  SK.FROWS = [ // (the works' half, x 0-21 here = 24-45 on the floor: J the launder's drop, q the head trough, G a sluice gate, W a wheel, Q a winding drum, L a lift's platform, C its counterweight, F water, V Ragna's wheel, o the footbridge)
+  SK.FROWS = [ // (the works' half, x 0-21 here = 24-45 on the floor: J the launder's drop, q the head trough, G a sluice gate, W a wheel, Q a winding drum, L a lift's platform, C its counterweight, F water (the tail race down the middle), V Ragna's wheel, o the footbridge; 12-08 later: P the covenant's conduit coming in, R the covenant's channel (the old stamp-mill race), N the covenant's gate)
     '######################',
     '=====GGqqqJJqqqGG====#',
     '#CCQ=WW===FF===WW=QCC#',
     '#LL==WW===FF===WW==LL#',
-    '#LL==WW===FF===WW==LL#',
-    '#====FF===FF===FF====#',
-    '#=========FF=========#',
-    '#=========oo=========#',
-    '#=========FFV========#',
-    '#=========FFV========#',
-    '#=========FF=========#',
-    '#=========FF=========#',
-    '#=========FF=========#',
-    '#=========FF=========#',
-    '#=========FF=========#',
-    '##########FF##########',
+    '#LL==WW===FF=P=WW==LL#',
+    '#====FF===FF=R=FF====#',
+    '#=========FF=R=======#',
+    '#=========oo=o=======#',
+    '#=========FF=RV======#',
+    '#=========FF=RV======#',
+    '#=========FF=N=======#',
+    '#=========FF=R=======#',
+    '#=========FF=R=======#',
+    '#=========FF=R=======#',
+    '#=========FF=R=======#',
+    '##########FF#R########',
     '######################'];
   SK.JROWS = SK.GROWS.map(function (row, y) { return row + SK.FROWS[y]; }); // (the floor behind the falls, 46 x 17)
-  SK.FROOMS = { wheelsW: [1, 1, 9, 5, 'the falls-works, by the west wheel'], wheelsE: [12, 1, 20, 5, 'the falls-works, by the east wheel'], bridge: [10, 7, 11, 7, 'the footbridge over the race'], race: [1, 6, 20, 14, 'the falls-works, along the race'] }; // (works x, y)
+  SK.FROOMS = { wheelsW: [1, 1, 9, 5, 'the falls-works, by the west wheel'], wheelsE: [12, 1, 20, 5, 'the falls-works, by the east wheel'], bridge: [10, 7, 13, 7, 'the footbridge over the races'], covenant: [12, 4, 14, 15, 'the falls-works, by the covenant\'s channel'], race: [1, 6, 20, 14, 'the falls-works, along the race'] }; // (works x, y)
   SK.FLINES = {
     drop: 'The launder\'s drop: the works\' water, brought across the orchard overhead in its covered stone channel, comes down through the ceiling here into the head trough.',
     trough: 'The head trough, stone-lined, full to its lip, running out to a sluice gate at each end.',
@@ -1121,12 +1124,15 @@
     drumE: 'The mine lift\'s winding drum, the bigger of the two, its rope paid out a long way down the shaft.',
     weightW: 'The orchard lift\'s counterweight in its guides: stone in an iron cage, as heavy as the empty platform, so the wheel only lifts the load.',
     weightE: 'The mine lift\'s counterweight, iron pigs in a cage, riding its guides opposite the platform.',
-    tail: 'The tail pit under the wheel: the spent water drops through a grating to the race below the floor.',
-    fall: 'The spill under the drop: what the trough cannot hold, and all of it when both sluices are shut, falls straight to the race.',
+    tail: 'The tail pit under the wheel: the spent water drops through a grating to the tail race below the floor.',
+    fall: 'The spill under the drop: what the trough cannot hold, and all of it when both sluices are shut, falls straight to the tail race.',
+    conduitIn: 'The covenant\'s conduit, coming down from the weir\'s lowest notch: its water falls here into the old stamp-mill race and never meets the works\' water.',
+    channel: 'The old stamp-mill race, idle since the mill stopped: a narrow stone channel carrying the covenant\'s water alone, clear and cold, past Ragna\'s wheel to the cistern. Nothing off the lift wheels goes into it.',
     stamp: 'The stamp-mill wheel. The ore it broke is long gone; it turns because the covenant says the town\'s fountains must run, and the wheel is what meters them.', // (the first game's, verbatim: first/content/maps/solskaft.json)
-    meter: 'Beside the old wheel, the covenant\'s gate: the wheel turns a cam that lifts it a set height and no more, so the fountains\' share goes on to the conduit for the cistern, and the rest stays in the race.',
-    race: 'The race goes on under the floor through its culvert: the fountains\' share in its conduit to the cistern over the stable, the rest down to the cart level for the ore washing, and out by the drain.',
-    bridge: 'A footbridge across the race, wet with the spray.'
+    meter: 'The covenant\'s gate in the old race: Ragna\'s wheel turns a cam that lifts it a set height and no more, so the fountains\' water goes on to the cistern at the covenant\'s measure, and what is over spills sideways into the tail race and goes with it.',
+    race: 'The tail race goes on under the floor through its culvert: the lift wheels\' water, greasy and gritty, down to the cart level for the ore washing, and out by its own drain.',
+    covenantOut: 'The old race goes on under the floor through its own culvert: the covenant\'s water, and nothing else, to the cistern over the stable.',
+    bridge: 'A footbridge across the tail race and the old race beside it, wet with the spray.'
   };
   SK.FDOORS = [ // (joined squares: the works' x + SK.FX)
     { id: 'fLiftW', at: [[25, 3], [26, 3], [25, 4], [26, 4]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The west wheel\'s lift, up to the orchard under the glass.'], to: 'the orchard on the third floor.', go: ['solskaft_orchard', 3, 7, [1, 0], 'raw'] },
@@ -1139,7 +1145,9 @@
       [15, 1, L.sluiceE, 'the east sluice gate'], [16, 1, L.sluiceE, 'the east sluice gate'], [3, 2, L.drumW, 'the winding drum'], [18, 2, L.drumE, 'the winding drum'],
       [1, 2, L.weightW, 'the counterweight'], [2, 2, L.weightW, 'the counterweight'], [19, 2, L.weightE, 'the counterweight'], [20, 2, L.weightE, 'the counterweight'],
       [5, 5, L.tail, 'the tail pit'], [6, 5, L.tail, 'the tail pit'], [15, 5, L.tail, 'the tail pit'], [16, 5, L.tail, 'the tail pit'], [10, 2, L.fall, 'the spill'], [11, 2, L.fall, 'the spill'],
-      [12, 8, L.stamp, 'the stamp-mill wheel'], [12, 9, L.stamp, 'the stamp-mill wheel'], [13, 9, L.meter, 'the covenant\'s gate'], [10, 15, L.race, 'the culvert'], [11, 15, L.race, 'the culvert'], [10, 7, L.bridge, 'the footbridge']];
+      [14, 8, L.stamp, 'the stamp-mill wheel'], [14, 9, L.stamp, 'the stamp-mill wheel'], [13, 10, L.meter, 'the covenant\'s gate'], [10, 15, L.race, 'the culvert'], [11, 15, L.race, 'the culvert'], [10, 7, L.bridge, 'the footbridge'],
+      [13, 4, L.conduitIn, 'the covenant\'s conduit'], [13, 15, L.covenantOut, 'the covenant\'s culvert']];
+    [5, 6, 8, 9, 11, 12, 13, 14].forEach(function (y) { s.push([13, y, L.channel, 'the covenant\'s channel']); });
     for (var y = 2; y <= 4; y++) { s.push([5, y, L.wheelW, 'the west wheel'], [6, y, L.wheelW, 'the west wheel'], [15, y, L.wheelE, 'the east wheel'], [16, y, L.wheelE, 'the east wheel']); }
     return s;
   };
@@ -1220,7 +1228,7 @@
     inflow: 'The stream in from the mountain\'s face, cold and quick.',
     lip: 'The pool\'s north lip: what the weir does not take goes over it as the show fall, down past the garrison\'s hall.',
     weir: 'The weir: a dressed stone wall across the pool with notches cut at three heights. The lowest is the covenant\'s, so the fountains drink first; the next is the works\'; what rises over both goes over the lip as the show fall.',
-    covenant: 'The covenant\'s notch, the lowest in the weir: its water goes down a conduit of its own to the race behind the falls, before the works or the show fall have any. In a dry year it is the only one running.',
+    covenant: 'The covenant\'s notch, the lowest in the weir: its water goes down a conduit of its own to the old stamp-mill race behind the falls and on to the cistern, before the works or the show fall have any, and never mixed with the works\' water. In a dry year it is the only one running.',
     launder: 'The launder: a stone channel with slab covers, carrying the works\' water along the back wall to the drop.',
     offtake: 'An offtake: a little wooden gate in the launder\'s side, lifted a hand\'s width. The orchard drinks off the works\' water as it goes by.',
     runnel: 'A runnel, a stone gutter a hand deep, carrying the offtake\'s water along the trees.',
@@ -1253,7 +1261,7 @@
     arrive: ['Up the narrow stair behind the stable: the cistern room, low and close, a stone tank filling most of it and the sound of water dripping into it.'],
     hello: 'The cistern room over the stable: the header tank, the conduit in from behind the falls, the lead pipes down to the fountains and the trough; the bricked cut in the north wall; the stair down to the stable.',
     tank: 'The header tank: dwarf-cut stone, lead-lined, full. It stands higher than the fountains\' spouts out front, and its height is what pushes their water up and out.',
-    conduit: 'The conduit\'s mouth: the fountains\' share, metered at Ragna\'s wheel behind the falls, comes in here and falls into the tank.',
+    conduit: 'The conduit\'s mouth: the covenant\'s water, straight from the weir\'s lowest notch by its own channel and metered at Ragna\'s wheel behind the falls, comes in here and falls into the tank.',
     pipeF: 'A lead pipe out of the tank\'s foot and down through the floor: to Fountain Street, the spouts ten feet up the Edifice\'s face.',
     pipeT: 'A lead pipe down through the floor to the stable\'s trough.',
     pipeO: 'The overflow: when the tank is full the rest runs off here, down a drain to the cart level.'
