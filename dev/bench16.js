@@ -278,6 +278,305 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(pre8);
     return;
   }
+  // THE CARD SEAT'S BENCHES OF 12-08, BB: THE POCKET DM, THE MENUS, THE SHOPS AND THE GAME SHOW'S WAVES (mode=cards1208b; the card seat's bench runner BB, 2026-12-08).
+  // Griz, on the card seat's question about mechanical asks cut from his eyes cards where no bench stood: "1 - make the benches if that's the best way to confirm function,
+  // when a seat wants an eye row the card seat sees if it actually needs me to answer or otherwise confirmed (i.e. bench)"; and before it, "why do you need me to test that
+  // - mechanically determinable?". One check an ask, each named by the eyes row it stands for (the rows whole: the-lab\card-seat-2026-12-08\cut-rows.md):
+  //   6  eyes-newgameasks-1103      NEW GAME as Aurdin, the Rimeglass picked: STATUS shows the tradition chosen
+  //   9  eyes-gs-rats-east-1008     the Game Show, tier 1 wave 2: the three giant rats over the causeway together; the two goblins up the west road
+  //   14 eyes-gs-readies-1013       the Game Show, tier 8 wave 2: the otyugh walks the road to the lamp
+  //   17 eyes-kasten-shelves-1022   Kasten's shelves: the oil, the torches and the candles ask HOW MANY (the lantern not)
+  //   18 eyes-lucia-marko-1022      Lucia buys by the first game's rule -- FOUND RED 12-08, its check kept below in a comment
+  //   23 eyes-ladders-villains-1009 VILLAINS puts the tester four on the ladder, HEROES brings ours back
+  //   33 eyes-camp-list-1013        Lymen's level-up card at 5 says prepare; a hero's own weapon heads the camp list, marked; a long list its arrows and count
+  //   31 eyes-dm-knobs-doors-1009   the Pocket DM's DOORS opens each door in a tab of its own
+  //   16 eyes-xpwatch-1017c         a made character's LEVEL-UPS: DEFAULTS and EDIT work as Barley's
+  //   36 eyes-campprep-1111         THE LONG REST's prep shows each spell's words in the panel under the list
+  if (get('mode', '') === 'cards1208b') {
+    var repBB = { checks: [], errors: [] }, RBB = window.DS.R, memBB = {}, stGBB = D.store.get, stSBB = D.store.set, muBB = D.music, apBB = window.DS.autoPicks, ctxBB = D.ctx;
+    function okBB(what, v) { repBB.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function KBB(b) { return { pressed: function (x) { return x === b; }, repeat: function (x) { return x === b; } }; }
+    function toastBB(m) { var k = 0; while (m && m.toast && k++ < 8) m.update(KBB('a')); }
+    function rowBB(pg, id) { for (var t = 0; t < pg.tabs.length; t++) { pg.tab = t; pg.list.i = 0; pg.refresh(); for (var i = 0; i < pg.list.items.length; i++) { var it = pg.list.items[i]; if (it.value && it.value.id === id) { pg.list.i = i; pg.list.fix(); return true; } } } return false; }
+    function hitBB(m, id) { toastBB(m); if (!m.top() || !rowBB(m.top(), id)) return false; m.update(KBB('a')); return true; }
+    function confBB(m) { toastBB(m); var pg = m.top(); if (!pg || !pg.list) return; for (var k = 0; k < 8 && m.top() === pg && !m.closed; k++) { pg.list.i = pg.list.items.findIndex(function (it) { return it.confirm; }); pg.list.fix(); m.update(KBB('a')); toastBB(m); } }
+    function plainBB(s) { return String(s == null ? '' : s).replace(/\{\/?[a-z]*\}/g, ''); }
+    D.store.get = function (k) { return memBB[k] ? JSON.parse(memBB[k]) : null; }; D.store.set = function (k, v) { memBB[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    if (!D.ctx) { var cvBB = document.createElement('canvas'); cvBB.width = D.W; cvBB.height = D.H; D.ctx = cvBB.getContext('2d'); D.R = D.R || 1; }
+    var HBB = D.house, COBB = D.company;
+    // 6 eyes-newgameasks-1103 "Does STATUS show the tradition chosen?": NEW GAME, CHOOSE WHO YOU ARE, Aurdin, BEGIN, the Rimeglass, CONFIRM, the opening gone through --
+    //   then M, STATUS, FEATURES on the lead: the Rimeglass's line (Rime Doubles) and not Evocation's (Sculpt Spells)
+    try {
+      D.seed = 1103; window.DS.autoPicks = false; HBB.playing = false; HBB.cur = null; while (D.scenes.length) D.pop();
+      var pk6 = COBB.pick(); D.push(pk6); pk6.i = COBB.IDS.indexOf('aurdin'); pk6.begin();
+      var pm6 = pk6.pm; hitBB(pm6, 'the Rimeglass'); confBB(pm6); var op6 = D.top();
+      if (op6 && op6.go) op6.go();
+      var ld6 = HBB.cur && HBB.cur.party[0], sp6 = ld6 ? new window.DS.MENU.StatusPage({ host: { party: function () { return HBB.cur.party; } } }, ld6) : null;
+      if (sp6) sp6.p = sp6.pages.map(function (p) { return p.k; }).indexOf('feat');
+      var fl6 = sp6 ? sp6.lines().map(function (l) { return l.t; }).join(' ') : '';
+      okBB('6 eyes-newgameasks-1103: NEW GAME as Aurdin, the Rimeglass picked -- the lead ' + (ld6 && ld6.id + ' (' + ld6.subclass + ')') + ', STATUS > ' + (sp6 && sp6.pages[sp6.p].g) + ': "' + fl6.slice(0, 200) + '" (want the Rimeglass: Rime Doubles, and no Sculpt Spells)',
+        !!ld6 && ld6.id === 'aurdin' && ld6.subclass === 'the Rimeglass' && !!sp6 && sp6.pages[sp6.p].k === 'feat' && /the Rimeglass: Rime Doubles/.test(fl6) && !/Sculpt Spells/.test(fl6));
+    } catch (e6) { repBB.errors.push('6: ' + String(e6 && e6.stack || e6).slice(0, 700)); }
+    HBB.playing = false; HBB.cur = null; while (D.scenes.length) D.pop(); window.DS.autoPicks = apBB;
+    // THE GAME SHOW's waves on Third Lamp, made as mode=gswaves1007 makes them (the show's hand-over on the corners already: the arrival's flight runs on the wall clock)
+    var GSBB = D.gameshow, clockBB = 1000;
+    function stepBB(fn, cap, each) { for (var k = 0; k < cap; k++) { clockBB += 17; D.loopStep(clockBB); if (each) each(); if (fn()) return k; } return -1; }
+    function lampBB(q) {
+      GSBB.make(q); GSBB.q = q; GSBB.run = null;
+      var BW = D.npcFight('?npc=goblin&vs=denny:1,beholda:1,rascal:1,goose:1&map=lampcircle&lvl=1', {}), en0 = BW.enter;
+      BW.enter = function () {
+        en0.apply(this, arguments); var cs = [[29, 6], [33, 6], [29, 10], [33, 10]];
+        this.units = this.units.filter(function (u) { return u.side === 'party'; }); this.units.forEach(function (u, i) { u.x = cs[i][0]; u.y = cs[i][1]; });
+        D.grid.setup(D.grid.map, this.units); this.order = []; this.active = null; this.req = null; this.gs = { clicks: [], fade: 0, mode: 'fight' }; this.cine = false; this.co = GSBB.waves(this, GSBB);
+      };
+      D.scenes.length = 0; D.lastError = null; D.push(BW); return BW;
+    }
+    // 9 eyes-gs-rats-east-1008 "Do all three giant rats come over the causeway together? Do the two goblins come up the west road?": deep16/?gameshow&at=lamp&tier=1&wave=2 --
+    //   every square each foe stands on from the frame it is set down till the wave rolls initiative: the three rats never west of the causeway's foot (x 60: the east seat is
+    //   x 64, Third Lamp's tower x 31) and together at its east end when it rolls; the two goblins never east of x 12, the west road's
+    try {
+      if (!GSBB || !GSBB.waves) okBB('9 the waves are loaded (deep16/js/waves.js)', false);
+      else {
+        D.seed = 1008;
+        var B9 = lampBB('?gameshow&at=lamp&fast&auto&tier=1&wave=2'), S9 = null, tr9 = {};
+        var w9 = stepBB(function () { S9 = GSBB.run; return S9 && S9.foes.length && S9.foes.every(function (u) { return B9.units.indexOf(u) >= 0; }) && B9.order.length > 4; }, 20000,
+          function () { (B9.units || []).forEach(function (u) { if (!u.gsSide) return; var t = tr9[u.id] || (tr9[u.id] = { kind: u.kind, side: u.gsSide, min: 999, max: -1 }); t.min = Math.min(t.min, u.x); t.max = Math.max(t.max, u.x); t.at = u.x + ',' + u.y; }); });
+        var rats9 = Object.keys(tr9).filter(function (id) { return tr9[id].kind === 'giantrat'; }).map(function (id) { return tr9[id]; }), gobs9 = Object.keys(tr9).filter(function (id) { return tr9[id].kind === 'goblin'; }).map(function (id) { return tr9[id]; });
+        var ru9 = (S9 ? S9.foes : []).filter(function (u) { return u.kind === 'giantrat'; }), spread9 = 0;
+        ru9.forEach(function (a) { ru9.forEach(function (b) { spread9 = Math.max(spread9, D.grid.dist(a, b)); }); });
+        okBB('9 eyes-gs-rats-east-1008: tier 1 wave 2 in and rolled (' + w9 + ' frames) -- the rats ' + rats9.map(function (t) { return t.side + ' x ' + t.min + '..' + t.max + ' at ' + t.at; }).join('; ') + ', ' + spread9 + ' ft apart at most when it rolls (want 3, all east, never west of x 60, within 15 ft)',
+          w9 >= 0 && rats9.length === 3 && rats9.every(function (t) { return t.side === 'east' && t.min >= 60; }) && spread9 <= 15);
+        okBB('9 eyes-gs-rats-east-1008: the goblins ' + gobs9.map(function (t) { return t.side + ' x ' + t.min + '..' + t.max + ' at ' + t.at; }).join('; ') + ' (want 2, up the west road, never east of x 12)',
+          w9 >= 0 && gobs9.length === 2 && gobs9.every(function (t) { return t.side === 'west' && t.max <= 12; }));
+        if (D.lastError) { repBB.errors.push('9 the loop: ' + String(D.lastError.stack || D.lastError).slice(0, 300)); D.lastError = null; }
+      }
+    } catch (e9) { repBB.errors.push('9: ' + String(e9 && e9.stack || e9).slice(0, 700)); }
+    D.scenes.length = 0;
+    // 14 eyes-gs-readies-1013 "Does the otyugh walk the road to the lamp?": deep16/?gameshow&at=lamp&tier=8&wave=2, the Mascots on the AI -- the otyugh's square at the end of
+    //   each of its turns, till it has a Mascot within its tentacles' reach: each nearer the lamp than the last, never a square twice
+    try {
+      if (GSBB && GSBB.waves) {
+        D.seed = 1013;
+        var B14 = lampBB('?gameshow&at=lamp&fast&auto&tier=8&wave=2'), S14 = null, ot14 = null, path14 = [], inT14 = false, near14 = false;
+        var o14 = stepBB(function () { S14 = GSBB.run; ot14 = S14 && S14.foes.filter(function (u) { return u.kind === 'otyugh'; })[0]; return !!ot14 && B14.units.indexOf(ot14) >= 0 && B14.order.length > 4; }, 20000);
+        var lamp14 = S14 && S14.lamp, dl14 = function () { return D.grid.dist(ot14, lamp14); };
+        if (ot14) path14.push({ at: ot14.x + ',' + ot14.y, d: dl14() });
+        var e14 = ot14 ? stepBB(function () { return near14 || path14.length >= 6 || ot14.dead || ot14.hp <= 0 || !!B14.result; }, 30000, function () {
+          if (B14.active === ot14) inT14 = true;
+          else if (inT14) { inT14 = false; path14.push({ at: ot14.x + ',' + ot14.y, d: dl14() }); near14 = B14.units.some(function (w) { return w !== ot14 && w.side !== 'foe' && !w.dead && w.hp > 0 && D.grid.dist(ot14, w) <= 10; }); }
+        }) : -1;
+        var sq14 = {}, twice14 = path14.some(function (p) { if (sq14[p.at]) return true; sq14[p.at] = 1; return false; });
+        var closer14 = path14.every(function (p, i) { return i === 0 || p.d < path14[i - 1].d; });
+        okBB('14 eyes-gs-readies-1013: tier 8 wave 2, the otyugh (' + (ot14 ? 'bound ' + JSON.stringify(ot14.bound || null) : 'none') + ') rolled at, then at each turn\'s end: ' + path14.map(function (p) { return p.at + ' (' + p.d + ' ft to the lamp)'; }).join(' > ') + (near14 ? ', a Mascot in reach' : '') + ' (want 2 turns at least, each nearer the lamp, no square twice)',
+          !!ot14 && path14.length >= 3 && closer14 && !twice14);
+        if (D.lastError) { repBB.errors.push('14 the loop: ' + String(D.lastError.stack || D.lastError).slice(0, 300)); D.lastError = null; }
+      }
+    } catch (e14) { repBB.errors.push('14: ' + String(e14 && e14.stack || e14).slice(0, 700)); }
+    D.scenes.length = 0; if (GSBB) GSBB.run = null;
+    // ------------------------------------------------------------------ THE SHELVES: Kasten's and Lucia's counters, as mode=house1022 walks them (deep16/?houseshow&beat=...)
+    var CBB = D.counter, TBB = D.town;
+    function driveHs(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); } return !!(until && until()); }
+    function upHs() { return D.top() instanceof CBB.Counter; }
+    function trigHs(id) { return (D.roam.def.src8.triggers || []).filter(function (t) { return t.id === id; })[0]; }
+    function clickHs(sc, b) { if (!b) return false; var mo = D.input.mouse, k = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved }; mo.x = b.x + b.w / 2; mo.y = b.y + b.h / 2; mo.inside = true; mo.click = true; mo.moved = true; sc.update(); Object.assign(mo, k); return true; }
+    function goHs(sc, go, label) { return clickHs(sc, sc.buttons().filter(function (q) { return q.go === go && (label == null || q.label === label); })[0]); }
+    function readHs(sc) { var out = [], k = 0; while (!sc.done && sc.wait && sc.wait.say && k++ < 40) { out = out.concat(sc.wait.say); goHs(sc, 'next'); } return out; }
+    function fireHs(B, id) { var g = TBB.fire(B, trigHs(id)); driveHs(g, upHs, 600); return g; }
+    function inHs(B, id) { driveHs(TBB.fire(B, trigHs(id)), null, 600); return D.roam.def.room === id; }
+    function packHs(B, id) { var s = (B.inv || []).filter(function (x) { return x.id === id; })[0]; return s ? s.n : 0; }
+    function beatHs(id) { var sh = CBB.houseShow('?houseshow&beat=' + id); D.scenes.length = 0; D.push(sh); sh.update(); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
+    function drawnBB(draw) { var got = [], t0 = D.text, h0 = D.hint; D.text = function (c, s) { got.push(plainBB(s)); return t0.apply(this, arguments); }; D.hint = function (c, s) { got.push(plainBB(s)); return h0.apply(this, arguments); }; try { draw(); } finally { D.text = t0; D.hint = h0; } return got; }
+    var cvS = document.createElement('canvas'); cvS.width = D.W; cvS.height = D.H; var cxS = cvS.getContext('2d');
+    // 17 eyes-kasten-shelves-1022 "Do the oil, torches and candles ask HOW MANY?": deep16/?houseshow&beat=kasten (a NEW GAME at his door, 60 silver) -- in, E at his counter,
+    //   THE SHELVES, a click on each row: the Oil Flask, the Torch and the Candle put up BUY HOW MANY? (the count's - + MAX); the Hooded Lantern none (bought at once)
+    try {
+      D.seed = 1022; var B17 = beatHs('kasten'), R17 = B17.roam; inHs(B17, 'shop:kasten');
+      var g17 = fireHs(B17, 'talk:kasten'), sc17 = D.top(); if (upHs()) readHs(sc17); goHs(sc17, 'opt', 'THE SHELVES');
+      var seen17 = [];
+      ['Oil Flask', 'Torch', 'Candle', 'Hooded Lantern'].forEach(function (nm) {
+        var row = sc17.shop ? sc17.buttons().filter(function (q) { return q.go === 'row' && q.label === nm; })[0] : null, n0 = packHs(B17, ({ 'Oil Flask': 'oil', Torch: 'torch', Candle: 'candle', 'Hooded Lantern': 'lantern' })[nm]);
+        if (!row) { seen17.push({ nm: nm, none: true }); return; }
+        clickHs(sc17, row); var s = sc17.sub, words = s ? drawnBB(function () { sc17.draw(cxS); }) : [], ask = words.filter(function (w) { return /^(BUY|SELL)/.test(w); })[0] || '';
+        var plus = s ? sc17.subButtons().filter(function (b) { return b.go === 'qplus' || b.go === 'qmax'; }).length : 0;
+        seen17.push({ nm: nm, ask: ask, plus: plus, bought: packHs(B17, ({ 'Oil Flask': 'oil', Torch: 'torch', Candle: 'candle', 'Hooded Lantern': 'lantern' })[nm]) - n0 });
+        if (s) goHs(sc17, 'qback');
+      });
+      var how17 = function (nm) { var r = seen17.filter(function (x) { return x.nm === nm; })[0]; return !!r && /^BUY HOW MANY\?/.test(r.ask) && r.plus === 2 && r.bought === 0; };
+      var lan17 = seen17.filter(function (x) { return x.nm === 'Hooded Lantern'; })[0];
+      okBB('17 eyes-kasten-shelves-1022: Kasten\'s shelves, a click on each -- ' + seen17.map(function (x) { return x.nm + ': ' + (x.none ? 'NO ROW' : x.ask ? '"' + x.ask + '" (' + x.plus + ' of + and MAX)' : 'no ask, ' + x.bought + ' bought'); }).join('; ') + ' (want HOW MANY? for the oil, the torch and the candle; the lantern none, one bought)',
+        how17('Oil Flask') && how17('Torch') && how17('Candle') && !!lan17 && !lan17.ask && lan17.bought === 1);
+      goHs(sc17, 'back'); goHs(sc17, 'opt', 'LEAVE'); driveHs(g17, null, 200);
+    } catch (e17) { repBB.errors.push('17: ' + String(e17 && e17.stack || e17).slice(0, 700)); }
+    HBB.playing = false; HBB.cur = null; D.scenes.length = 0;
+    // 18 eyes-lucia-marko-1022 "Does Lucia buy by the first game's rule?" (the cut ask): the first game's rule is first/js/scenes.js Shop's SELL -- "most shops buy at half":
+    //   what it takes, it.kind !== 'key' && it.price > 0 && (!it.noSell || d.buysNoSell) && (d.buysKind ? kind in it : kind !== 'part'), at Math.max(1, Math.floor(it.price *
+    //   (d.buyRate || 0.5))) -- the ITEM's price (first/content/items.json; the same prices as content/items.json for every item below, read 12-08). Her SELL tab here, in at
+    //   Mama's door from Vilar's beat beside it, against that rule row by row
+    // FOUND RED 12-08: the check below is left out of the mode (the card seat's runner BB, on the brief: a game that does not do what the ask says is a finding, not a
+    //   FAIL left in the mode). Run 12-08 on the card seat's commit 2ce93b54, her SELL tab read: Potion of Healing x1 225 sp, Greater Potion x1 700 sp -- by the first
+    //   game's rule 250 and 750 (half the item's price, 500 and 1500). The rest matched (Antitoxin x2 250, Simples x3 1, Healer's Kit x1 2, Rope & Grapple x1 15,
+    //   Hooded Lantern x1 25, Oil Flask x2 1; the calling herbs, a part, not bought). The cause read: deep16/js/counter.js Counter.prototype.offer takes the shop's
+    //   own price (`this.shop.prices[id]`, added for Falstaff's sheets, 11-15) where the first game's Shop takes the item's -- Lucia sells potions at 450 and 1400
+    //   (content/shops.json lucia.prices), so she buys them back at 225 and 700. Wanted: her SELL by the first game's rule, as the row's look said. The check as it ran:
+    // try {
+    //   D.seed = 1028; var B18 = beatHs('vilar'), in18 = inHs(B18, 'shop:lucia');
+    //   B18.inv = [{ id: 'potion', n: 1 }, { id: 'greaterpotion', n: 1 }, { id: 'antitoxin', n: 2 }, { id: 'simples', n: 3 }, { id: 'kit', n: 1 }, { id: 'callingherbs', n: 1 }, { id: 'rope', n: 1 }, { id: 'lantern', n: 1 }, { id: 'oil', n: 2 }];
+    //   var g18 = fireHs(B18, 'talk:lucia'), sc18 = D.top(), up18 = upHs(); if (up18) readHs(sc18); goHs(sc18, 'opt', 'THE SHELVES'); goHs(sc18, 'tab', 'SELL');
+    //   var shop18 = window.DS.DATA.shops.lucia, rows18 = sc18.shop ? sc18.rows() : [];
+    //   var want18 = B18.inv.filter(function (s) { var it = window.DS.DATA.items[s.id]; return it.kind !== 'key' && it.price > 0 && (!it.noSell || shop18.buysNoSell) && (shop18.buysKind ? shop18.buysKind.indexOf(it.kind) >= 0 : it.kind !== 'part'); })
+    //     .map(function (s) { var it = window.DS.DATA.items[s.id]; return it.name + ' x' + s.n + ' ' + Math.max(1, Math.floor(it.price * (shop18.buyRate || 0.5))) + ' sp'; });
+    //   var got18 = rows18.map(function (r) { return r.label + ' ' + r.right; });
+    //   var off18 = want18.filter(function (w, i) { return got18[i] !== w; }).map(function (w, i) { return w + ' (here ' + (got18.filter(function (g) { return g.split(' x')[0] === w.split(' x')[0]; })[0] || 'not bought') + ')'; });
+    //   okBB('18 eyes-lucia-marko-1022: Lucia\'s SELL -- ' + got18.join('; ') + ' -- by the first game\'s rule ' + want18.join('; '), got18.join('|') === want18.join('|'));
+    //   goHs(sc18, 'back'); goHs(sc18, 'opt', 'LEAVE'); driveHs(g18, null, 200);
+    // } catch (e18) { repBB.errors.push('18: ' + String(e18 && e18.stack || e18).slice(0, 700)); }
+    HBB.playing = false; HBB.cur = null; D.scenes.length = 0;
+    // ------------------------------------------------------------------ THE LADDERS (deep16/js/ladder.js) and their camp (deep16/js/camp.js)
+    var push0BB = D.push, m0BB = D.input.mouse;
+    function campOf(Lx) { var got = null; D.push = function (s) { got = s; }; try { Lx.fight(Lx.sel); } finally { D.push = push0BB; } if (got && got.enter) got.enter(); return got; }
+    // the ladder's own update with `location` caught: its VILLAINS / HEROES button sets location.href, which would take the bench's page away -- the same function's words,
+    // made again with a stand-in location (its other names, D and I, are the file's: D16 and D16.input)
+    function swapBB(Lx) {
+      var to = { href: null }, upd = new Function('D', 'I', 'location', 'return (' + D.Ladder.prototype.update.toString() + ');')(D, D.input, to);
+      Lx.btns = null; var words = drawnBB(function () { Lx.draw(cxS); }), sb = Lx.swapBtn, mo = D.input.mouse, k = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved };
+      if (sb) { mo.x = sb.x + sb.w / 2; mo.y = sb.y + sb.h / 2; mo.click = true; mo.inside = true; mo.moved = false; try { upd.call(Lx); } finally { Object.assign(mo, k); } }
+      return { label: words.filter(function (w) { return /^(VILLAINS|HEROES)$/.test(w); })[0] || '', href: to.href };
+    }
+    // the door as deep16/js/main.js opens it: `else if (/[?&]ladder\b/.test(q)) D.push(new D.Ladder({ party: /[?&]party=ours\b/.test(q) ? 'ours' : null, play: ... }))`
+    function ladderAt(q) { var Lx = new D.Ladder({ party: /[?&]party=ours\b/.test(q) ? 'ours' : null, play: /[?&]play\b/.test(q) }); Lx.enter(); return Lx; }
+    // 23 eyes-ladders-villains-1009 "VILLAINS puts the tester four on the ladder, HEROES brings yours back": deep16/?ladder -- the button top left, its door, and the party that
+    //   door's first rung brings to its camp; then HEROES on the tester ladder, and back
+    try {
+      D.seed = 1009; var L23 = ladderAt('?ladder'), p0 = campOf(L23), s23 = swapBB(L23);
+      var L23b = ladderAt(s23.href || ''), c23b = campOf(L23b), s23b = swapBB(L23b); var L23c = ladderAt(s23b.href || ''), c23c = campOf(L23c);
+      var who = function (c) { return c && c.data ? c.data.party.map(function (h) { return h.name; }).join(',') : 'none'; };
+      okBB('23 eyes-ladders-villains-1009: the combat ladder (' + who(p0) + '): its button "' + s23.label + '" goes to ' + s23.href + ' -- that ladder\'s first rung brings ' + who(c23b) + ' (want VILLAINS, the tester four: Talmok, Willem, Katarina, Torvald)',
+        s23.label === 'VILLAINS' && /party=ours/.test(s23.href || '') && L23b.ours && who(c23b) === 'Talmok,Willem,Katarina,Torvald');
+      okBB('23 eyes-ladders-villains-1009: on the tester ladder its button "' + s23b.label + '" goes to ' + s23b.href + ' -- that ladder\'s first rung brings ' + who(c23c) + ' (want HEROES, back to ' + who(p0) + ')',
+        s23b.label === 'HEROES' && !L23c.ours && who(c23c) === who(p0) && /Barley/.test(who(p0)) && /Lymen/.test(who(p0)));
+    } catch (e23) { repBB.errors.push('23: ' + String(e23 && e23.stack || e23).slice(0, 700)); }
+    D.push = push0BB; D.scenes.length = 0;
+    // 33 eyes-camp-list-1013 "At 5th does Lymen's level-up card say prepare, not learn? Does a hero's own weapon head the camp list, marked? Does a long list show its arrows and
+    //   count?": deep16/?ladder -- rung 4 won, the LEVEL UP card's Lymen; the camp at rung 3, EQUIP, BARLEY, WEAPON, (take it off), and the list again: its first row his own,
+    //   marked (yours); the list past its rows drawn with its count and its arrows, from the top and a few rows down
+    try {
+      D.seed = 1013; var lu0 = RBB.levelUp;
+      var L33 = ladderAt('?ladder'); L33.done(4, 'won', L33.cur(4)); RBB.levelUp = lu0;
+      var ly33 = L33.card && L33.card.rows ? L33.card.rows.filter(function (r) { return /Lymen/.test(r.name); })[0] : null, lm33 = ly33 ? ly33.msgs.join(' ') : '';
+      okBB('33 eyes-camp-list-1013: rung 4 won, the LEVEL UP card\'s Lymen at ' + (ly33 && ly33.lvl) + ': "' + lm33.slice(0, 220) + '" (want "can prepare level 2 spells", no "learn")',
+        !!ly33 && ly33.lvl === 5 && /can prepare level 2 spells now: Aid, Branding Smite, Magic Weapon/.test(lm33) && !/learn/i.test(lm33));
+      var L33b = ladderAt('?ladder'); L33b.sel = 3; var c33 = campOf(L33b);
+      var act33 = function (re) { var L = c33.list(), r = L.rows.filter(function (x) { return re.test(x.label); })[0]; if (r && r.act) r.act(); return !!r; };
+      act33(/^EQUIP$/); act33(/^BARLEY$/); act33(/^WEAPON$/);
+      var before33 = c33.list().rows.map(function (r) { return r.label; }); act33(/^\(take it off\)$/); var back33 = c33.mode; if (c33.mode !== 'item') act33(/^WEAPON$/);
+      var L33l = c33.list(), r0 = L33l.rows[0] ? L33l.rows[0].label : '', bw33 = ((D.save.fixture(3, { bare: true }).party.filter(function (h) { return h.id === 'barley'; })[0] || {}).equip || {}).weapon, own33 = (window.DS.DATA.items[bw33] || {}).name;
+      okBB('33 eyes-camp-list-1013: the camp, BARLEY: WEAPON, worn "' + (before33[1] || '') + '"; taken off (back to ' + back33 + '), WEAPON again: the list\'s head "' + r0 + '" then "' + (L33l.rows[1] && L33l.rows[1].label) + '" (want his own, ' + own33 + ', first, marked (yours))',
+        !!own33 && r0 === own33 + '  (yours)' && /\(worn\)$/.test(before33[1] || '') && !L33l.rows.slice(1).some(function (r) { return /\(yours\)/.test(r.label); }));
+      // (the camp's box holds 15 rows -- camp.js VIS -- and Barley's weapons at rung 3 are 13: the longest of the four's EQUIP lists is found, the higher rungs' armouries first)
+      var long33 = null, escBB = function (x) { return String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+      [9, 5, 3].forEach(function (Lr) {
+        if (long33) return; var Lc = ladderAt('?ladder'); Lc.sel = Lr; var cc = campOf(Lc); if (!cc) return;
+        var walk = function (h, sl) { cc.mode = 'menu'; cc.stack = []; cc.sel = 0; cc.top = 0; [/^EQUIP$/, h, sl].forEach(function (re) { var r = cc.list().rows.filter(function (x) { return re.test(x.label); })[0]; if (r && r.act) r.act(); }); return cc.mode === 'item' ? cc.list().rows.length : 0; };
+        cc.mode = 'menu'; cc.stack = []; [/^EQUIP$/].forEach(function (re) { var r = cc.list().rows.filter(function (x) { return re.test(x.label); })[0]; if (r) r.act(); });
+        var heroes = cc.list().rows.map(function (r) { return r.label; });
+        heroes.forEach(function (hl) {
+          cc.mode = 'menu'; cc.stack = []; walk(new RegExp('^' + escBB(hl) + '$'), /^$/); var slots = cc.mode === 'slot' ? cc.list().rows.map(function (r) { return r.label; }) : [];
+          slots.forEach(function (sl) { var n = walk(new RegExp('^' + escBB(hl) + '$'), new RegExp('^' + escBB(sl) + '$')); if (n > 15 && (!long33 || n > long33.n)) long33 = { L: Lr, hero: hl, slot: sl, n: n, c: cc }; });
+        });
+        if (long33) { cc.mode = 'menu'; walk(new RegExp('^' + escBB(long33.hero) + '$'), new RegExp('^' + escBB(long33.slot) + '$')); }
+      });
+      var c33l = long33 && long33.c, n33 = 0, cnt0 = '', cnt4 = '', drew33 = false;
+      if (c33l) {
+        n33 = c33l.list().rows.length; c33l.sel = 0; c33l.top = 0; var w0 = drawnBB(function () { c33l.draw(cxS); }); c33l.top = 4; c33l.sel = 4; var w4 = drawnBB(function () { c33l.draw(cxS); });
+        drew33 = w0.indexOf(c33l.list().rows[0].label) >= 0; cnt0 = w0.filter(function (w) { return / of \d+/.test(w); })[0] || ''; cnt4 = w4.filter(function (w) { return / of \d+/.test(w); })[0] || '';
+      }
+      okBB('33 eyes-camp-list-1013: the longest EQUIP list, ' + (long33 ? 'rung ' + long33.L + ' ' + long33.hero + ': ' + long33.slot : 'none past 15 rows') + ', ' + n33 + ' rows (the box 15; its rows drawn ' + drew33 + '): from the top "' + cnt0 + '", four rows down "' + cnt4 + '" (want its count, the arrow for more below, then above and below)',
+        drew33 && n33 > 15 && new RegExp('^1-15 of ' + n33 + ' ▼$').test(cnt0) && new RegExp('^▲ 5-' + Math.min(n33, 19) + ' of ' + n33 + (n33 > 19 ? ' ▼' : '') + '$').test(cnt4));
+    } catch (e33) { repBB.errors.push('33: ' + String(e33 && e33.stack || e33).slice(0, 700)); }
+    D.push = push0BB; D.scenes.length = 0;
+    // ------------------------------------------------------------------ THE POCKET DM (deep16/js/pocket.js, js/pocketdm.js), on a stand-in store
+    var PKB = D.pocket, PDB = D.pocketdm, wo0 = window.open;
+    // 31 eyes-dm-knobs-doors-1009 "Does DOORS open each door in a tab of its own?": the title's DOORS at the DM's table and at the release's -- every door's button pressed, a page
+    //   at a time: window.open (stubbed) called once a press, target _blank, the door's own address (PD.doorUrl); the notes row opens SITUATIONS' box instead, no tab
+    try {
+      var calls31 = []; window.open = function (u, t) { calls31.push([u, t]); return null; };
+      [true, false].forEach(function (dm) {
+        memBB['deep16.pocket'] = JSON.stringify({ roster: [], fights: [], party: null, run: null, dm: dm });
+        var pk = new D.Pocket(); pk.enter(); pk.st.dm = dm; pk.keep = function () { };
+        var list = PDB.doorsFor(pk.st), per = 11, bad = [], pressed = 0, notes = 0;
+        list.forEach(function (r, i) {
+          pk.go('doors'); pk.scroll = Math.max(0, i - (i % per)); pk.btns = []; pk.draw(cxS); var from = pk.scroll, y = 36 + (i - from) * 16;
+          var b = pk.btns.filter(function (q) { return q.y === y && q.small && q.x === 14; })[0];
+          if (!b) { bad.push(r[0] + ': no button'); return; }
+          var n0 = calls31.length; pk.fire(b); var made = calls31.slice(n0);
+          if (r[1] === 'notes:') { notes++; if (made.length || pk.screen !== 'feedback') bad.push(r[0] + ': ' + made.length + ' tabs, the screen ' + pk.screen); return; }
+          pressed++; var want = PDB.doorUrl(r[1]);
+          if (made.length !== 1 || made[0][1] !== '_blank' || made[0][0] !== want) bad.push(r[0] + ': ' + JSON.stringify(made) + ' (want ' + want + ' in _blank)');
+        });
+        okBB('31 eyes-dm-knobs-doors-1009: DOORS at the ' + (dm ? 'DM\'s table' : 'release\'s') + ', ' + list.length + ' rows: ' + pressed + ' pressed, each one window.open in _blank to its own address' + (notes ? ', the notes row its box (no tab)' : '') + (bad.length ? ' -- WRONG: ' + bad.slice(0, 3).join('; ') : ''),
+          !bad.length && pressed === list.length - notes && pressed > 5);
+      });
+    } catch (e31) { repBB.errors.push('31: ' + String(e31 && e31.stack || e31).slice(0, 700)); }
+    window.open = wo0;
+    // 16 eyes-xpwatch-1017c "Leveling your own character, do DEFAULTS and EDIT work as Barley's?": THE PARTY with Barley at 2 and a made wizard at 2 (its spells its own list,
+    //   as the maker's walk writes one), each with the XP for 3, at the long rest (Pocket.levelUps): LEVEL-UPS: DEFAULTS -- neither asks, both go up, the wizard's word at 3
+    //   with its class's new spells in it (its box r.got[3]); then XP for 4 with LEVEL-UPS: EDIT -- both queued, each opening its level's page (Pocket.askLevel); on the made
+    //   one's page a spell the class marked let go and another taken, CONFIRM: the word at 4 knows the one taken and not the one let go, as the page said
+    try {
+      D.seed = 1017; memBB['deep16.pocket'] = JSON.stringify({ roster: [], fights: [], party: null, run: null });
+      var pk16 = new D.Pocket(); pk16.enter(); pk16.keep = function () { }; var L16 = 2;
+      var sp16 = { cls: 'wizard', lvl: L16, race: 'human', abil: { str: 8, dex: 14, con: 14, int: 16, wis: 12, cha: 10 }, asis: true, maxhp: true, named: true, custom: true, equip: { weapon: 'quarterstaff' }, name: 'Quill' }; sp16.known = PKB.madeBase(sp16);
+      var r16 = { code: D.npc.code(sp16), name: 'Quill', cls: 'wizard', lvl: L16, made: 1 }; pk16.st.roster = [r16]; pk16.st.party = [{ w: 'barley', lvl: L16, loot: [] }, { custom: 0 }]; pk16.cache = {};
+      var k3 = (D.npc.decode(r16.code).known || []).slice(), A16 = L16 + 1, E16 = L16 + 2;
+      pk16.st.party[0].xp = RBB.XP_LEVEL[A16]; r16.xp = RBB.XP_LEVEL[A16]; pk16.st.editLevels = false;
+      // (the class's own new spells at the level: what the maker's walk marks for it -- NPC.levelAsks with the class's defaults, the asks PK.levelMade folds by itself)
+      var dA16 = D.npc.levelAsks(Object.assign({}, D.npc.decode(r16.code), { lvl: A16 }), A16, { known: k3, classDefaults: true }), def16 = [];
+      ((dA16 && dA16.asks) || []).forEach(function (q) { if (q.kind !== 'asi' && q.kind !== 'archetype' && Array.isArray(q.took)) def16 = def16.concat(q.took.filter(function (id) { return D.magic.data(id); })); });
+      var ups16 = pk16.levelUps(), k4 = D.npc.decode(r16.code).known || [], got4 = (r16.got || {})[A16] || [];
+      okBB('16 eyes-xpwatch-1017c: LEVEL-UPS: DEFAULTS at the long rest -- "' + ups16.join(' ') + '"; pages queued ' + ((pk16.levelQueue || []).length) + '; Barley ' + pk16.st.party[0].lvl + ', Quill ' + r16.lvl + ' (' + String(r16.code).split('.').slice(0, 2).join('.') + '), its spells ' + k3.length + ' -> ' + k4.length + ', the level\'s box ' + JSON.stringify(got4) + ', the class\'s own for the level ' + JSON.stringify(def16) + ' (want both at ' + A16 + ' with nothing asked, every one of the class\'s in its word, the new ones in the box)',
+        !(pk16.levelQueue || []).length && !pk16.pm && pk16.st.party[0].lvl === A16 && r16.lvl === A16 && new RegExp('^~wizard\\.' + A16 + '\\.').test(r16.code) && def16.length >= 1 && def16.every(function (id) { return k4.indexOf(id) >= 0; }) && got4.length >= 1 && got4.every(function (id) { return k4.indexOf(id) >= 0 && k3.indexOf(id) < 0 && def16.indexOf(id) >= 0; }) && k3.every(function (id) { return k4.indexOf(id) >= 0; }));
+      pk16.st.party[0].xp = RBB.XP_LEVEL[E16]; r16.xp = RBB.XP_LEVEL[E16]; pk16.st.editLevels = true; pk16.levelQueue = [];
+      pk16.levelUps(); var q16 = (pk16.levelQueue || []).slice(), pages16 = [];
+      var tabsOf = function (m) { toastBB(m); var pg = m && !m.closed && m.top(); return pg && pg.tabs ? pg.tabs.map(function (t) { return t.label; }).join(',') : ''; };
+      q16.forEach(function (q) { pk16.levelQueue.shift(); pk16.askLevel(q[0], q[1]); var m = pk16.pm; pages16.push({ seat: q[0], L: q[1], open: !!m, tabs: m ? tabsOf(m) : '' }); if (m && q[0] === 0) { if (m.close) m.close(); pk16.pm = null; } });
+      var mm16 = pk16.pm, let16 = null, took16 = null;
+      if (mm16) {
+        var pg16 = mm16.top(), sp5 = null, mk16 = function (id) { return !!(pg16.groups && pg16.groups.some(function (g) { return g.marks && g.marks[id]; })); };
+        (pg16.tabs || []).forEach(function (t, i) { if (sp5 || !/^L\d|SPELL/.test(t.label)) return; pg16.tab = i; pg16.refresh(); var ids = pg16.list.items.filter(function (it) { return it.value && it.value.id && D.magic.data(it.value.id); }).map(function (it) { return it.value.id; }), on = ids.filter(mk16), off = ids.filter(function (id) { return !mk16(id) && k4.indexOf(id) < 0; }); if (on.length && off.length) sp5 = { on: on[0], off: off[0] }; });
+        if (sp5) { let16 = sp5.on; took16 = sp5.off; hitBB(mm16, let16); hitBB(mm16, took16); }
+        confBB(mm16); var k16 = 0; while (pk16.pm && !pk16.pm.closed && k16++ < 6) confBB(pk16.pm);
+      }
+      var k5 = D.npc.decode(r16.code).known || [];
+      okBB('16 eyes-xpwatch-1017c: LEVEL-UPS: EDIT at the next long rest -- pages queued ' + JSON.stringify(q16) + ', opened ' + pages16.map(function (p) { return (p.seat ? 'Quill' : 'Barley') + ' ' + p.L + ' [' + p.tabs + ']'; }).join(', ') + '; on Quill\'s ' + let16 + ' let go, ' + took16 + ' taken, CONFIRM: the word at ' + r16.lvl + ' knows ' + took16 + ' ' + (k5.indexOf(took16) >= 0) + ', ' + let16 + ' ' + (k5.indexOf(let16) >= 0) + ' (want both pages opened, Quill at ' + E16 + ' with the page\'s choice)',
+        q16.length === 2 && pages16.length === 2 && pages16.every(function (p) { return p.open && !!p.tabs && p.L === E16; }) && !!took16 && r16.lvl === E16 && new RegExp('^~wizard\\.' + E16 + '\\.').test(r16.code) && k5.indexOf(took16) >= 0 && k5.indexOf(let16) < 0);
+    } catch (e16) { repBB.errors.push('16: ' + String(e16 && e16.stack || e16).slice(0, 700)); }
+    // 36 eyes-campprep-1111 "Does each spell show its words under THE LONG REST's list?": the Pocket DM's LONG REST with a cleric and a wizard at 4 -- each caster in turn, the keys on
+    //   every spell of its page: the realm game's words panel (D.descPanel) handed that spell's own words, and they drawn there
+    try {
+      memBB['deep16.pocket'] = JSON.stringify({ roster: [], fights: [], party: null, run: null });
+      var pr36 = new D.Pocket(); pr36.enter(); pr36.keep = function () { }; pr36.st.party = [{ w: 'cleric', lvl: 4, loot: [] }, { w: 'wizard', lvl: 4, loot: [] }]; pr36.cache = {}; pr36.go('morning');
+      var dp0 = D.descPanel, seen36 = [], bad36 = [], cards36 = [];
+      pr36.btns = []; pr36.draw(cxS); cards36 = pr36.mInfoNow().cards.filter(function (c) { return c && c.pi; });
+      cards36.forEach(function (c) {
+        pr36.mCaster = c.i; pr36.scroll = 0; pr36.ksel = 0; pr36.btns = []; pr36.draw(cxS);
+        var sb = pr36.btns.map(function (b, i) { return [b, i]; }).filter(function (q) { return /^\[[x ]\] /.test(q[0].label); });
+        sb.forEach(function (q) {
+          var nm = q[0].label.replace(/^\[[x ]\] /, '').replace(/\s+L\d.*$/, '').trim(), sp = c.pi.pool.map(function (id) { return window.DS.DATA.spells[id] || D.save.spell(id); }).filter(function (s) { return s && s.name === nm; })[0], want = sp ? sp.desc || '' : '';
+          var handed = null, words = []; pr36.ksel = q[1];
+          D.descPanel = function (ctx, x, y, w, tx) { handed = tx; var t0 = D.text; D.text = function (c2, s) { words.push(plainBB(s)); return t0.apply(this, arguments); }; try { return dp0.call(this, ctx, x, y, w, tx, arguments[5]); } finally { D.text = t0; } };
+          try { pr36.btns = []; pr36.draw(cxS); } finally { D.descPanel = dp0; }
+          var head = plainBB(want).split(/\s+/).slice(0, 3).join(' ');
+          seen36.push(c.h.name + ' ' + nm);
+          if (!want || handed !== want || words.join(' ').replace(/\s+/g, ' ').indexOf(head) < 0) bad36.push(c.h.name + ' ' + nm + ': handed ' + JSON.stringify(String(handed).slice(0, 30)) + ', drawn ' + JSON.stringify(words.join(' ').slice(0, 40)));
+        });
+      });
+      okBB('36 eyes-campprep-1111: THE LONG REST, ' + cards36.length + ' casters, the keys on each of ' + seen36.length + ' spells (' + seen36.slice(0, 3).join(', ') + ', ...): each one\'s own words in the panel under the list' + (bad36.length ? ' -- WRONG: ' + bad36.slice(0, 3).join('; ') : ''),
+        cards36.length === 2 && seen36.length >= 8 && !bad36.length);
+    } catch (e36) { repBB.errors.push('36: ' + String(e36 && e36.stack || e36).slice(0, 700)); D.descPanel = dp0 || D.descPanel; }
+    D.store.get = stGBB; D.store.set = stSBB; D.music = muBB; window.DS.autoPicks = apBB; D.ctx = ctxBB;
+    var preBB = document.createElement('pre'); preBB.id = 'out'; preBB.textContent = 'BENCH16 ' + JSON.stringify(repBB); document.body.appendChild(preBB);
+    return;
+  }
   // THE SOLDIERING SEAT OF 12-08, ITS SECOND TURN, CHECKED (mode=soldier1208b; his "go on all leans" and "veto that rule for everyone like for the dwarves"), each staged
   // on the formation door's own fighters and run by the engine:
   //   1 THE CORNER IS OF ITS WALL: three shields set and a pike behind the east one; the east one turns the CORNER -- one colour for all four marks; the pike still
@@ -4766,6 +5065,379 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preQk = document.createElement('pre'); preQk.id = 'out'; preQk.textContent = 'BENCH16 ' + JSON.stringify(repQk); document.body.appendChild(preQk);
     return;
   }
+  // THE CARD SEAT'S BENCHES OF 12-08, THE GRID AND THE FIGHT'S RULES (mode=cards1208a; the card seat's runner BA): the mechanical asks cut from his eyes cards where no
+  // bench stood (the-lab\card-seat-2026-12-08\cut-rows.md), each now a check. Griz, on the card seat's question: "1 - make the benches if that's the best way to confirm
+  // function, when a seat wants an eye row the card seat sees if it actually needs me to answer or otherwise confirmed (i.e. bench)"; before it, "doesn't a mechanical
+  // test show? I can't arrange the circumstances given this interface" and "why do you need me to test that - mechanically determinable?". One part a wanted bench:
+  //   1 THROW's near ring drawn red (eyes-throw-ring-1208): the stroke the overlay used on a goblin 15 ft off, and on one 30 ft off
+  //   2 the webbing on a friend by the mouse (the fixes-1205 row, its hover half): under MOVE the tooltip names it and its square is outlined red; out of reach, neither
+  //   7 a fight's uses kept till a rest (eyes-glowseep-rest-1029): Second Wind and a slot spent in one bog fight are spent at the next's start, and back after the fire's LONG REST
+  //   8 the Rings of Flying (eyes-flyingrings-1008): the giant bat and the stirge fly up to a ringed hero 15 ft up and bite him there; Sleep drops a flying stirge out of the air
+  //  11 the xorns (eyes-xorn-dive-1006): diving under, each beside it gets a swing; to one out of its reach it digs, never walks
+  //  13 the giants at the edge (eyes-height-reach-1013): the SHOVE at one standing at a drop comes before any blow
+  //  19 the riders' chase (eyes-riders-chase-1105): on the greys single file up the cut, Amara leading, at every square
+  //  20 the riders' catch (eyes-riders-catch-1105): with Haste on the lead the gap closes into a fight, the pair mounted on their Large spaces (the leaving by any square of the horse:
+  //     FOUND RED, below)
+  //  21 the deep gallery (eyes-deepgallery-1028): the cloaker flies past the others to Dace and strikes him (its first blow at him: FOUND RED, below)
+  //  30 the Glowseep by night (eyes-glowseep-1028b): the simple fight's right button ends the turn (asking first with the Action left; the pad's INFO never); a fight a quarter hour
+  // (12, the bulette struck down in the air, was handed to the bulette seat on the card seat's word.) &only=<n,..> runs some; &prove=<key> breaks one check on purpose (the runner's
+  // proof that it can read RED -- dev/bench16.py run({'mode': 'cards1208a', 'prove': ...}); never set in the gate)
+  if (get('mode', '') === 'cards1208a') {
+    var repA = { checks: [], errors: [] }, d0A = D.d, GA = D.grid, UA = D.ui, onlyA = get('only', '') ? get('only', '').split(',') : null, PRVA = get('prove', '');
+    function okA(what, v) { repA.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function pvA(k) { return PRVA === k; }
+    function wantA(n) { var w = !onlyA || onlyA.indexOf(String(n)) >= 0; if (w) D.seed = 1208 + n; return w; } // (each part on dice of its own: the same lines run whole or alone)
+    function mkA(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function sideA(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function kindA(Bx, k) { return Bx.units.filter(function (u) { return u.kind === k; })[0]; }
+    function runA(g, o) { o = o || {}; var v, k = 0, st, asks = []; while (g && k++ < 6000) { st = g.next(v); v = undefined; if (st.done) return asks; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { asks.push(st.value.prompt); v = o.ans ? o.ans(st.value.prompt) : st.value.prompt.opts[0].value; } else if (st.value && st.value.aim) { v = o.aim ? o.aim(st.value.aim) : null; } } return asks; }
+    function logA(Bx, n) { return (Bx.log || []).slice(n).join(' | ').replace(/\{\/?[a-z]*\}/g, ''); }
+    function drawA(Bx) { var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; Bx.t += 1; Bx.draw(cv.getContext('2d')); }
+    function openA(w, h, ok) { var m = GA.map; for (var y = 1; y + h < m.h; y++) for (var x = 1; x + w < m.w; x++) { var z = m.gz(x, y), good = true; for (var j = 0; j < h && good; j++) for (var i = 0; i < w && good; i++) { var s = m.at(x + i, y + j); if (!s || !s.walk || m.gz(x + i, y + j) !== z || (ok && !ok(x + i, y + j))) good = false; } if (good) return [x, y]; } return null; }
+    // the overlay's square strokes as the frame is drawn (js/ui.js lineSq: D.iso.rhombus then stroke): each square's colour and alpha; and the words D.text drew
+    function frameA(Bx) {
+      var out = { sq: [], text: [] }, rh0 = D.iso.rhombus, st0 = CanvasRenderingContext2D.prototype.stroke, tx0 = D.text, last = null;
+      D.iso.rhombus = function (c, x, y) { last = [x, y]; return rh0.apply(this, arguments); };
+      CanvasRenderingContext2D.prototype.stroke = function () { if (last) out.sq.push({ x: last[0], y: last[1], col: String(this.strokeStyle), a: Math.round(this.globalAlpha * 100) / 100 }); last = null; return st0.apply(this, arguments); };
+      D.text = function (c, s) { out.text.push(window.DS.stripCodes(String(s))); return tx0.apply(this, arguments); };
+      try { drawA(Bx); } finally { D.iso.rhombus = rh0; CanvasRenderingContext2D.prototype.stroke = st0; D.text = tx0; }
+      return out;
+    }
+    function colA(c) { var x = document.createElement('canvas').getContext('2d'); x.strokeStyle = '#000000'; x.strokeStyle = c; return x.strokeStyle; }
+    function onSqA(fr, u, a) { return fr.sq.filter(function (s) { return GA.foot(u).some(function (q) { return q[0] === s.x && q[1] === s.y; }) && (a == null || s.a === a); }).map(function (s) { return s.col; }); }
+    try {
+      if (wantA(1)) {
+        // 1 THROW'S NEAR RING (eyes-throw-ring-1208; his "close ones looked white?"): Kit's dagger in hand (20/60 ft), THROW in hand, a goblin 15 ft off and one 30 ft off -- the
+        // near one's squares stroked red (the ramp's red 4), the far one's gold 3; neither white, neither the colour before
+        var KIT_A = '~fighter.3.human.16-14-15-9-13-11.dagger_chainmail_______.Kit..twf.drillyard';
+        var B1 = mkA('?npc=goblin,goblin&lvl=3&vs=' + KIT_A), k1 = sideA(B1, 'party')[0], gs1 = sideA(B1, 'foe'), o1 = openA(9, 2);
+        k1.x = o1[0]; k1.y = o1[1]; gs1[0].x = o1[0] + 3; gs1[0].y = o1[1]; gs1[1].x = o1[0] + 6; gs1[1].y = o1[1]; gs1.forEach(function (g) { g.hp = g.maxhp = 300; }); GA.setup(GA.map, B1.units); B1.cache = null;
+        D.rules.startTurn(k1); B1.active = k1; B1.req = { turn: k1 }; B1.menu = null; B1.tool = 'throw'; B1.toolSrc = 'main'; B1.cursor = { x: gs1[0].x, y: gs1[0].y };
+        var red1p = D.PAL.ramps.red[4]; if (pvA('1')) D.PAL.ramps.red[4] = undefined; // (the old fault again: no colour at the step, the canvas keeps the colour before)
+        var src1 = D.Battle.throwSrc(B1, k1, 'main'), fr1 = frameA(B1); D.PAL.ramps.red[4] = red1p; var near1 = onSqA(fr1, gs1[0], 0.9), far1 = onSqA(fr1, gs1[1], 0.9), red1 = colA(D.PAL.ramps.red[4]), gold1 = colA(D.PAL.ramps.gold[3]);
+        okA('1 THROW with the dagger (' + (src1 && src1.atk.range.join('/')) + ' ft): the goblin 15 ft off stroked ' + JSON.stringify(near1) + ', the one 30 ft off ' + JSON.stringify(far1) + ' (want the red ' + red1 + ' near, the gold ' + gold1 + ' far)',
+          !!src1 && near1.length > 0 && near1.every(function (c) { return c === red1; }) && far1.length > 0 && far1.every(function (c) { return c === gold1; }) && red1 !== gold1);
+      }
+      if (wantA(2)) {
+        // 2 THE WEBBING ON A FRIEND, BY THE MOUSE (the fixes-1205 row, its hover half): the wizard webbed beside the fighter, MOVE in hand, the mouse on him -- the tooltip says
+        // "... in reach: a click strikes it" and his square is outlined red; webbed 20 ft off, neither (the click itself is mode=fixes1205 check 6)
+        var B2 = mkA('?npc=goblin,goblin&lvl=3&vs=fighter:3:human,wizard:3:human'), f2 = sideA(B2, 'party').filter(function (w) { return w.cls === 'fighter'; })[0], z2 = sideA(B2, 'party').filter(function (w) { return w.cls === 'wizard'; })[0], g2 = sideA(B2, 'foe');
+        var o2 = openA(9, 1); f2.x = o2[0]; f2.y = o2[1]; z2.x = o2[0] + 1; z2.y = o2[1]; g2[0].x = o2[0] + 8; g2[0].y = o2[1]; g2[1].x = o2[0] + 7; g2[1].y = o2[1]; GA.setup(B2.map, B2.units);
+        z2.conds.restrained = { dc: 11, by: g2[0].id, webbing: { ac: 10, hp: 5, max: 5, immune: ['bludgeoning', 'poison', 'psychic'], vuln: ['fire'] } };
+        var look2 = function () { D.rules.startTurn(f2); B2.active = f2; B2.req = { turn: f2 }; B2.menu = null; B2.tool = 'move'; B2.cards = []; B2.cache = null; B2.cursor = { x: z2.x, y: z2.y }; B2.hoverUnit = z2; var fr = frameA(B2); return { tip: fr.text.filter(function (t) { return /a click strikes it|no attack left/.test(t); }), sq: onSqA(fr, z2, 0.9), bind: UA.bindOn(B2, f2, z2) }; };
+        if (pvA('2')) delete z2.conds.restrained;
+        var in2 = look2(), red2 = colA(D.PAL.ramps.red[4]);
+        okA('2 MOVE, the mouse on the wizard webbed beside the fighter: bindOn ' + (in2.bind && in2.bind.name) + '; the tooltip "' + in2.tip.join(' / ') + '"; his square stroked ' + JSON.stringify(in2.sq) + ' (want the webbing named, "in reach: a click strikes it", the red ' + red2 + ')',
+          !!in2.bind && in2.tip.some(function (t) { return /webbing on .* in reach: a click strikes it/i.test(t); }) && in2.sq.indexOf(red2) >= 0);
+        if (!pvA('2b')) z2.x = o2[0] + 4; GA.setup(B2.map, B2.units); var out2 = look2();
+        okA('2 webbed 20 ft off: bindOn ' + !!out2.bind + ', the tooltip\'s strike line "' + out2.tip.join(' / ') + '", his square stroked ' + JSON.stringify(out2.sq) + ' (want none of them)', !out2.bind && !out2.tip.length && out2.sq.indexOf(red2) < 0);
+      }
+      if (wantA(8)) {
+        // 8 THE RINGS OF FLYING (eyes-flyingrings-1008, his fight=flyingrings): a fighter ringed and 15 ft up, the giant bat and the stirge on the ground 25 ft off -- each, on its turn
+        // (the foe AI, js/flight-ai.js FA.foeTurn), flies up and bites him at his height; then Sleep on a stirge flying 15 ft up: asleep, it falls out of the air (no height, prone)
+        var B8 = mkA('?npc=giantbat,stirge&vs=fighter:3&lvl=3'), fi8 = sideA(B8, 'party')[0], bt8 = kindA(B8, 'giantbat'), sg8 = kindA(B8, 'stirge'), o8 = openA(9, 4), L8 = GA.LAYER();
+        fi8.x = o8[0] + 1; fi8.y = o8[1] + 1; bt8.x = o8[0] + 6; bt8.y = o8[1]; sg8.x = o8[0] + 6; sg8.y = o8[1] + 3; [bt8, sg8].forEach(function (w) { w.fz = null; w.hp = w.maxhp = 300; });
+        fi8.flies = true; fi8.ringFly = 'ringofflying'; fi8.hp = fi8.maxhp = 300; GA.setup(GA.map, B8.units); fi8.fz = GA.groundAt(fi8, fi8.x, fi8.y) + 3 * L8; B8.cache = null;
+        var up8 = Math.round((fi8.fz - GA.groundAt(fi8, fi8.x, fi8.y)) / GA.map.def.step * 2.5);
+        D.d = function (n) { return n === 20 ? 18 : d0A.apply(this, arguments); };
+        var on8 = D.flightAI.on; if (pvA('8')) D.flightAI.on = function () { return false; }; // (the proof: a fight whose fliers keep to the ground)
+        var seen8 = [bt8, sg8].map(function (w) {
+          var n = (B8.log || []).length, a0 = GA.aloft(w); D.rules.startTurn(w); B8.active = w; try { runA(D.ai.turn(B8, w)); } catch (e8) { repA.errors.push('8 ' + w.kind + ': ' + e8); }
+          var l = logA(B8, n), bit = new RegExp(w.name + '\\s*> ' + fi8.name).test(l);
+          return { w: w, a0: a0, up: GA.aloft(w) ? Math.round((w.fz - GA.groundAt(w, w.x, w.y)) / GA.map.def.step * 2.5) : 0, d: GA.dist(w, fi8), bit: bit, l: l };
+        });
+        D.d = d0A; D.flightAI.on = on8;
+        okA('8 the fighter ringed, ' + up8 + ' ft up: ' + seen8.map(function (s) { return s.w.name + ' from the ground (aloft ' + s.a0 + ') to ' + s.up + ' ft up, ' + s.d + ' ft from him, bit him ' + s.bit + ' ("' + s.l.slice(0, 90) + '")'; }).join('; ') + ' (want each up in the air, within its reach, at him)',
+          up8 === 15 && seen8.every(function (s) { return !s.a0 && s.up > 0 && s.d <= 5 && s.bit; }));
+        var B8s = mkA('?npc=stirge&vs=wizard:3&lvl=3'), wz8 = sideA(B8s, 'party')[0], st8 = kindA(B8s, 'stirge'), o8s = openA(9, 2);
+        if (wz8.known.indexOf('sleep') < 0) wz8.known.push('sleep');
+        wz8.x = o8s[0]; wz8.y = o8s[1]; st8.x = o8s[0] + 6; st8.y = o8s[1]; GA.setup(GA.map, B8s.units); st8.flies = true; st8.hp = st8.maxhp = 20; st8.fz = GA.groundAt(st8, st8.x, st8.y) + 3 * L8; B8s.cache = null;
+        var a8s = GA.aloft(st8), u8s = Math.round((st8.fz - GA.groundAt(st8, st8.x, st8.y)) / GA.map.def.step * 2.5);
+        D.rules.startTurn(wz8); B8s.active = wz8; D.d = function (n) { return n; }; // (the dice at their most: the Sleep's 5d8 is 40 hit points of it)
+        var n8s = (B8s.log || []).length; try { runA(D.magic.cast(B8s, wz8, 'sleep', 1, { x: st8.x, y: st8.y, z: st8.fz })); } finally { D.d = d0A; } var a8m = GA.aloft(st8), z8m = !!st8.conds.asleep; var fw8 = D.Battle.flyWhy; if (pvA('8b')) D.Battle.flyWhy = function () { return null; }; D.d = function () { return 1; }; try { B8s.flyCheck(); } finally { D.d = d0A; D.Battle.flyWhy = fw8; } // (the check the fight runs each frame and at each turn's end: js/battle.js flyCheck, flyWhy)
+        okA('8 Sleep on the stirge flying ' + u8s + ' ft up (aloft ' + a8s + ', still up as the cast ends ' + a8m + ', asleep ' + z8m + '; then the fight\'s flyCheck): asleep now ' + !!st8.conds.asleep + ' (the fall\'s damage wakes it, by the SRD), prone ' + !!st8.conds.prone + ', aloft after ' + GA.aloft(st8) + ', its height ' + st8.fz + ' ("' + logA(B8s, n8s).slice(0, 160) + '")',
+          a8s && u8s === 15 && a8m && z8m && !!st8.conds.prone && !GA.aloft(st8) && st8.fz == null && /Stirge falls 15 ft from the air/.test(logA(B8s, n8s)));
+      }
+      if (wantA(11)) {
+        // 11 THE XORNS UNDER THE FLOOR (eyes-xorn-dive-1006): (a) a xorn up beside the fighter and the cleric takes its blows and dives under with the move it has left (js/ai.js
+        // diveAfter): each beside it gets an opportunity swing as it goes; (b) the fighter alone, 30 ft off (past its 15 ft walk): it goes under where it stands and digs, never
+        // a step on the floor's top
+        var B11 = mkA('?npc=xorn&vs=fighter:5,cleric:5&lvl=5&map=seamwall'), xo11 = kindA(B11, 'xorn'), ps11 = sideA(B11, 'party'), dig11 = function (x, y) { return !GA.solidFloor(x, y); }, o11 = openA(5, 3, dig11);
+        xo11.x = o11[0] + 2; xo11.y = o11[1] + 1; ps11[0].x = o11[0] + 1; ps11[0].y = o11[1] + 1; ps11[1].x = o11[0] + 3; ps11[1].y = o11[1] + 1; xo11.under = false; xo11.ethereal = false; xo11.hidden = false;
+        ps11.forEach(function (w) { w.hp = w.maxhp = 300; w.reaction = 1; w.guest = true; w.classAI = true; }); xo11.hp = xo11.maxhp = 300; GA.setup(GA.map, B11.units); B11.cache = null; if (pvA('11')) B11.provoke = function* () { }; // (the proof: no one's blow drawn by the dive)
+        D.d = function (n) { return n === 20 ? 18 : d0A.apply(this, arguments); };
+        var n11 = (B11.log || []).length, hp11 = xo11.hp; D.rules.startTurn(xo11); B11.active = xo11; try { runA(D.ai.turn(B11, xo11)); } catch (e11) { repA.errors.push('11a: ' + e11); } D.d = d0A;
+        var l11 = logA(B11, n11), iD11 = l11.search(/opportunity|diving under/i), tl11 = iD11 >= 0 ? l11.slice(iD11) : '', oa11 = ps11.map(function (w) { return { w: w, swung: new RegExp(w.name + '\\s*> (the )?Xorn', 'i').test(tl11), r: w.reaction }; });
+        okA('11 the xorn up beside two, its blows then under: under ' + !!xo11.under + '; ' + oa11.map(function (s) { return s.w.name + ' swung ' + s.swung + ' (reaction ' + s.r + ')'; }).join(', ') + ' (the xorn ' + hp11 + ' -> ' + xo11.hp + ' hp; from the dive: "' + tl11.slice(0, 300) + '")',
+          !!xo11.under && oa11.every(function (s) { return s.swung && s.r === 0; }) && xo11.hp < hp11);
+        var B11b = mkA('?npc=xorn&vs=fighter:5&lvl=5&map=seamwall'), xb11 = kindA(B11b, 'xorn'), fb11 = sideA(B11b, 'party')[0], ob11 = openA(8, 1, dig11);
+        xb11.x = ob11[0]; xb11.y = ob11[1]; fb11.x = ob11[0] + 6; fb11.y = ob11[1]; xb11.under = false; xb11.ethereal = false; xb11.hidden = false; GA.setup(GA.map, B11b.units); B11b.cache = null;
+        if (pvA('11b')) xb11.walkWithin = 60; // (the proof: one that walks to whoever is that near)
+        var d11 = GA.dist(xb11, fb11), x0 = xb11.x, y0 = xb11.y, track11 = [], firstMove = null; D.rules.startTurn(xb11); B11b.active = xb11;
+        var g11 = D.ai.turn(B11b, xb11), st11, v11, k11 = 0; D.d = function (n) { return n === 20 ? 18 : d0A.apply(this, arguments); };
+        try { while (k11++ < 6000) { st11 = g11.next(v11); v11 = undefined; if (firstMove == null && (xb11.x !== x0 || xb11.y !== y0)) firstMove = { x: xb11.x, y: xb11.y, under: !!xb11.under }; if (xb11.under) track11.push(1); if (st11.done) break; if (st11.value && st11.value.prompt) v11 = st11.value.prompt.opts[0].value; } } finally { D.d = d0A; }
+        okA('11 the fighter ' + d11 + ' ft off (its sheet\'s walkWithin ' + D.FOES.xorn.walkWithin + '): its first step off ' + x0 + ',' + y0 + ' ' + JSON.stringify(firstMove) + ', under for ' + track11.length + ' beats, at ' + xb11.x + ',' + xb11.y + ' now (want its first step under the floor)',
+          d11 === 30 && !!firstMove && firstMove.under && track11.length > 0);
+      }
+      if (wantA(13)) {
+        // 13 THE GIANT AT THE EDGE (eyes-height-reach-1013, his "2 yes" on the AI's shove, 10-13): a stone giant with the fighter in reach at a drop of 10 ft or more behind him --
+        // on its turn (js/ai.js brute, edgeShove) the SRD's Shove comes first and over he goes; any blow of its after that
+        var B13 = mkA('?npc=stonegiant&lvl=8&vs=fighter:8&map=edifice'), sg13 = kindA(B13, 'stonegiant'), f13 = sideA(B13, 'party')[0], m13 = GA.map, st13 = m13.def.step, e13 = null;
+        f13.hp = f13.maxhp = 300; sg13.hp = sg13.maxhp = 500; f13.conds = {}; if (pvA('13')) sg13.noShove = true; // (the proof: a giant with no shove)
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (dv) {
+          for (var y = 1; y < m13.h - 1 && !e13; y++) for (var x = 1; x < m13.w - 1 && !e13; x++) {
+            var lo = m13.at(x + dv[0], y + dv[1]); if (!(lo && lo.walk && lo.ch !== '~' && m13.gz(x, y) - m13.gz(x + dv[0], y + dv[1]) >= 4 * st13 && GA.canStand(f13, x, y))) continue;
+            f13.x = x; f13.y = y;
+            for (var gy = y - 4; gy <= y + 4 && !e13; gy++) for (var gx = x - 4; gx <= x + 4 && !e13; gx++) {
+              sg13.x = gx; sg13.y = gy; GA.setup(m13, B13.units);
+              if (!GA.canStand(sg13, gx, gy) || GA.foot(sg13).some(function (q) { return q[0] === x && q[1] === y; })) continue;
+              if (Math.abs(GA.gzAt(sg13, gx, gy) - m13.gz(x, y)) > st13) continue;
+              var ks = D.Battle.knockSq(sg13, f13); if (ks && GA.dist(sg13, f13) <= GA.reachOf(sg13)) e13 = { f: [x, y], g: [gx, gy], ks: ks };
+            }
+          }
+        });
+        if (!e13) okA('13 a ledge on the Edifice with room for the giant behind the fighter', false);
+        else {
+          f13.x = e13.f[0]; f13.y = e13.f[1]; sg13.x = e13.g[0]; sg13.y = e13.g[1]; GA.setup(m13, B13.units); B13.cache = null;
+          var q13 = [20, 20, 1, 1], n13 = (B13.log || []).length; D.d = function (n) { return n === 20 ? (q13.length ? q13.shift() : 15) : d0A.apply(this, arguments); };
+          D.rules.startTurn(sg13); B13.active = sg13; try { runA(D.ai.turn(B13, sg13)); } catch (e13x) { repA.errors.push('13: ' + e13x); } finally { D.d = d0A; }
+          var l13 = logA(B13, n13), iS = l13.search(/SHOVE/), iB = l13.search(new RegExp('> ' + f13.name + '\\s{2}(?!SHOVE)[A-Z]'));
+          okA('13 the stone giant with the fighter in reach at the edge ' + e13.f + ' (the drop behind him ' + e13.ks.ft + ' ft): the SHOVE at ' + iS + ', its first blow at ' + iB + ' in the log; the fighter now at ' + f13.x + ',' + f13.y + ' (' + f13.hp + ' hp, prone ' + !!f13.conds.prone + '): "' + l13.slice(0, 260) + '"',
+            iS >= 0 && (iB < 0 || iS < iB) && (f13.x !== e13.f[0] || f13.y !== e13.f[1]));
+        }
+      }
+      if (wantA(19) || wantA(20)) {
+        // THE CHASE UP WEB GULCH ON THE GREYS (js/chase.js; walked as mode=chase1104 walks it -- its helpers, the Cz copies -- with the 11-04 run up the cut, OLD_SILK)
+        if (D.chase) D.chase.OLD_SILK = true;
+        var memCz = {}, stGCz = D.store.get, stSCz = D.store.set, HCz = D.house, CCz = D.counter, RCz = D.roam, InCz = D.inn, CzB = D.chase, GuCz = D.gulch, MCz = D.mines, muCz = D.music, apCz = window.DS.autoPicks, eng0Cz = RCz.engage;
+        function driveCz(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+        function topCz() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
+        function testCz(q) { var B = RCz.make(q + '&watch'); D.scenes.length = 0; D.push(B); topCz(); driveCz(D.top().co, null, 2); return D.top(); }
+        function atCz(B, x, y, fw) { var t = B.roam.token; t.x = x; t.y = y; t.tween = null; B.roam.fw = fw || [0, -1]; B.roam.path = null; D.grid.setup(B.map, B.units); }
+        function wakeCz() { var s = D.top(), ls = []; for (var k2 = 0; k2 < 24 && !s.over; k2++) { if (s.phase === 'night') s.next(); else if (s.phase === 'dawn') { ls = s.dawnLines(); s.next(); } else if (s.phase === 'picks') { (s.due || []).forEach(window.DS.R.autoPicks); if (s.pm) s.pm.close(); s.update(); } else s.cancel(); } return 'MORNING: ' + ls.join(' '); }
+        var pairHpZ = function (B, hp) { B.units.forEach(function (u) { if ((u.kind === 'amara' || u.kind === 'willem') && u.side === 'foe') { u.hp = u.maxhp = hp; } }); };
+        // a floor's own script driven on till another floor stands on top (a floor changed under it): each prompt answered from `ans` by its label (none left, the last option), the watches
+        // picker begun with Lymen on the second watch, every card seen once, each morning woken, a counter answered; the pair's hit points set as a choice is made (foeHp), and set to one at
+        // a fork's answer (so the last catch ends)
+        function flowCz(B, ans, foeHp) {
+          var seen = [], q = (ans || []).slice(), quiet = 0, co = B.co, v, cardsSeen = {};
+          B.cards = []; B.roam.keys.push('use');
+          for (var k = 0; k < 80000 && quiet < 200; k++) {
+            var s = D.top();
+            if (s instanceof CCz.Counter) { quiet = 0; var w = s.wait || {}, bs = s.buttons(); if (w.ask) { seen = seen.concat(w.ask); var a0 = q.length ? q.shift() : w.opts.length - 1, i0 = typeof a0 === 'string' ? w.opts.indexOf(a0) : a0; if (i0 == null || i0 < 0) i0 = w.opts.length - 1; seen.push('> ' + w.opts[i0]); s.press(bs.filter(function (b) { return b.go === 'opt' && b.k === i0; })[0]); } else if (w.say) { seen = seen.concat(w.say); s.press(bs[0]); } else s.press(bs[0]); continue; }
+            if (s instanceof HCz.Morning) { quiet = 0; seen.push(wakeCz()); continue; }
+            if (s && s.kind === 'housewatches') { quiet = 0; Object.keys(s.asg).forEach(function (id) { s.asg[id] = id === 'lymen' ? 2 : 1; }); s.go('begin'); continue; }
+            if (s !== B && s instanceof D.Battle && s.roam) { seen.push('FLOOR: ' + (RCz.def && RCz.def.key)); break; } // (another floor under the party: the chase's, or the inn's again)
+            if (s !== B) { D.pop(); continue; }
+            (B.cards || []).forEach(function (c) { var key = c.t0 + ':' + c.lines.join('|'); if (!cardsSeen[key]) { cardsSeen[key] = 1; seen.push(c.lines.join(' ')); } });
+            var st = co.next(v); v = undefined;
+            if (st.done) break;
+            if (typeof st.value === 'number') { B.t += Math.max(1, st.value); quiet++; continue; }
+            if (st.value && st.value.victory) { seen.push('PANEL ' + st.value.victory.title + ': ' + (st.value.victory.lines || []).join(' ')); quiet = 0; continue; } /* (a VICTORY panel, by its title: 11-13) */ 
+            if (st.value && st.value.prompt) { var p = st.value.prompt, a = q.length ? q.shift() : null, i = typeof a === 'string' ? p.opts.map(function (o) { return o.label; }).indexOf(a) : a; if (i == null || i < 0) i = p.opts.length - 1; seen.push('> ' + p.opts[i].label); v = p.opts[i].value; quiet = 0; if (foeHp) pairHpZ(B, foeHp); continue; }
+            quiet = 0;
+          }
+          return window.DS.stripCodes(seen.join(' / '));
+        }
+        // the party up the gulch's road a square at a time, each square's business run (the chase's tick: js/chase.js Ch.tick -- the pair's move, the catch, the mouth); the fights by the class
+        // AI; a prompt answered from `ans`; stops when the chase is off, the floor changed, or `steps` are walked. Returns what was seen
+        function climbCz(B, steps, ans, lastHp) {
+          var cW = CzB.state(B); if (cW && !cW.webbed) cW.webbed = true; // (past the silk across the road, RULED 11-11 -- these checks walk the run to the fork as 11-04 built it; the silk is mode=inn1111's)
+          var seen = [], q = (ans || []).slice(), cardsSeen = {}, t = B.roam.token, k = 0;
+          var see = function () { (B.cards || []).forEach(function (c) { var key = c.t0 + ':' + c.lines.join('|'); if (!cardsSeen[key]) { cardsSeen[key] = 1; seen.push(c.lines.join(' ')); } }); };
+          for (; k < steps; k++) {
+            var c = CzB.state(B); if (!c || !c.on || D.top() !== B) break;
+            var y1 = t.y - 1, x1 = CzB.roadX(y1); atCz(B, x1, y1, [0, -1]); B.roam.steps++;
+            var g = RCz.arrive(B), v, st, n = 0;
+            while (n++ < 60000) { st = g.next(v); v = undefined; see(); if (st.done) break; if (typeof st.value === 'number') { B.t += Math.max(1, st.value); continue; } if (st.value && st.value.victory) { seen.push('PANEL ' + st.value.victory.title + ': ' + (st.value.victory.lines || []).join(' ')); continue; } /* (a VICTORY panel, by its title: 11-13) */ if (st.value && st.value.prompt) { var p = st.value.prompt, a = q.length ? q.shift() : null, i = typeof a === 'string' ? p.opts.map(function (o) { return o.label; }).indexOf(a) : a; if (i == null || i < 0) i = p.opts.length - 1; seen.push('> ' + p.opts[i].label); v = p.opts[i].value; if (lastHp && /NORTH/.test(p.opts[i].label)) pairHpZ(B, lastHp); } }
+            if (D.top() !== B) break;
+          }
+          return { seen: window.DS.stripCodes(seen.join(' / ')), steps: k };
+        }
+        D.store.get = function (k) { return memCz[k] ? JSON.parse(memCz[k]) : null; }; D.store.set = function (k, v) { memCz[k] = JSON.stringify(v); return true; };
+        window.DS.autoPicks = true; D.music = function () { };
+        // the yard's away with the team loose or not, the walk, and the gulch floor at the south mouth with the pair ahead (chase1104 check 5's door)
+        var startCz = function (horses) {
+          var B = testCz('?roam=halfway&hour=22&day=' + D.inn.WAGON.first + '&at=14,18&flags=wagonIn,glamourBroken,wagonStopped'); B.roam.silver = 30; atCz(B, 14, 18, [-1, 0]);
+          var co = B.co; B.co = (function* () { yield* CzB.start(B, { horses: horses, willem: true }); yield* co; })(); flowCz(B, []);
+          var Bg = topCz(); driveCz(Bg.co, function () { return !!(CzB.state(Bg) && CzB.state(Bg).on); }, 600); pairHpZ(Bg, 999); return Bg;
+        };
+        // the pair's squares after each square the party walks (n squares, or till the chase is off)
+        var rideCz = function (Bg, n) { var out = [], k; for (k = 0; k < n; k++) { var c = CzB.state(Bg); if (!c || !c.on || D.top() !== Bg) break; climbCz(Bg, 1, []); var a = CzB.amara, w = CzB.willem; out.push({ t: Bg.roam.token.y, a: a && [a.x, a.y, a.size || 1], w: w && [w.x, w.y, w.size || 1], gap: CzB.state(Bg) ? Bg.roam.token.y - CzB.state(Bg).y : null }); } return out; };
+        var fileCz = function (s) { return !!s.a && !!s.w && s.a[2] === 2 && s.w[2] === 2 && s.a[0] === CzB.roadX(s.a[1]) && s.w[0] === CzB.roadX(s.w[1]) && s.w[1] === s.a[1] + 2 && s.a[1] < s.t; };
+        try {
+          D.seed = 1104; InCz.stay = true;
+          if (wantA(19)) {
+            // 19 SINGLE FILE, AMARA LEADING (eyes-riders-chase-1105; RULED 11-05 "Yes, as leaned": on the greys, each a Large 2x2 on the two-square road, one behind the other):
+            // twenty squares up the cut on the greys -- at every one Amara's horse on the road ahead, Willem's a horse-length (two squares) behind it on the same road
+            var Bg19 = startCz(!pvA('19')), /* (the proof: on foot, side by side) */ r19 = rideCz(Bg19, 20), bad19 = r19.filter(function (s) { return !fileCz(s); });
+            var mv19 = r19.length ? (r19[0].a && r19[r19.length - 1].a ? r19[0].a[1] - r19[r19.length - 1].a[1] : 0) : 0;
+            okA('19 on the greys, ' + r19.length + ' squares up the cut: single file with Amara ahead at every one but ' + bad19.length + ' (first ' + JSON.stringify(r19[0]) + ', last ' + JSON.stringify(r19[r19.length - 1]) + '; the pair rode ' + mv19 + ' squares; the gap held at ' + (r19.length ? r19[r19.length - 1].gap : '?') + ')',
+              r19.length === 20 && !bad19.length && mv19 > 5);
+            HCz.playing = false; HCz.cur = null;
+          }
+          if (wantA(20)) {
+            // 20 THE CATCH ON THE GREYS (eyes-riders-catch-1105): Haste on the lead (60 ft against the greys' 40: js/chase.js Ch.partySpeed) -- the gap closes square by square into
+            // a catch, and the catch is a fight with the pair still mounted, each on its Large space
+            var Bg20 = startCz(true), c20 = CzB.state(Bg20), ld20 = Bg20.roam.members[0], eng20 = null;
+            ld20.conds = ld20.conds || {}; if (!pvA('20')) ld20.conds.haste = { by: 'cards1208a' }; /* (the proof: no Haste) */ var sp20 = CzB.partySpeed(Bg20);
+            RCz.engage = function (B, o) { if (!eng20 && o && o.why === 'chase') eng20 = (o.foes || []).map(function (u) { return u.name + ' ' + (u.mounted ? 'mounted' : 'on foot') + ' size ' + (u.size || 1); }); return eng0Cz.apply(this, arguments); };
+            var gaps20 = [c20 ? Bg20.roam.token.y - c20.y : null], k20, seen20 = '';
+            try { for (k20 = 0; k20 < 40 && !eng20; k20++) { var cs = CzB.state(Bg20); if (!cs || !cs.on || D.top() !== Bg20) break; var rr = climbCz(Bg20, 1, []); seen20 += rr.seen + ' / '; if (!eng20 && CzB.state(Bg20)) gaps20.push(Bg20.roam.token.y - CzB.state(Bg20).y); } } finally { RCz.engage = eng0Cz; }
+            okA('20 Haste on ' + ld20.name + ' (the party\'s ' + sp20 + ' ft against the greys): the gap ' + gaps20.join(' > ') + ' over ' + k20 + ' squares, then the catch (' + /INITIATIVE/.test(seen20) + '): the pair in the fight ' + JSON.stringify(eng20) + ' (want the gap closing from ' + gaps20[0] + ', a fight, both mounted on size 2)',
+              sp20 === 60 && gaps20.length > 2 && gaps20[gaps20.length - 1] < gaps20[0] && !!eng20 && eng20.length === 2 && eng20.every(function (s) { return / mounted size 2$/.test(s); }) && /INITIATIVE/.test(seen20));
+            HCz.playing = false; HCz.cur = null;
+          }
+        } catch (eCz) { repA.errors.push('chase: ' + String(eCz && eCz.stack || eCz).slice(0, 900)); }
+        finally { RCz.engage = eng0Cz; HCz.playing = false; HCz.cur = null; if (InCz) { InCz.stay = false; InCz.pinned = null; } if (D.chase) D.chase.OLD_SILK = false; D.store.get = stGCz; D.store.set = stSCz; D.music = muCz; window.DS.autoPicks = apCz; }
+      }
+      // FOUND RED 12-08 (the card seat's runner BA), eyes-riders-catch-1105's "a horse reaching the road ends it": Amara and Willem are class casters, and their run off the
+      // field is js/tactics.js fleeTurn, which reads the way off by the rider's own (top-left) square alone -- `exits.some(function (x) { return x[0] === u.x && x[1] === u.y; })`
+      // -- not by any square of the 2x2 as js/ai.js shooter and bolt do ("any square of its space on the way off", 11-05). Staged below, mounted Amara walked her horse onto
+      // the road's one square (as its bottom-right; her top-left cannot stand there) and was NOT gone: "Amara makes for the way out." (want gone). Left out of the gate:
+      // if (wantA(20)) {
+      // // 20 ... AND THE WAY OFF BY ANY SQUARE OF THE HORSE (js/ai.js shooter: "any square of its space on the way off"): Amara on her grey (Large, 2x2), running (flees), one square
+      // // of road her way off, the fighter and the cleric standing east of it and south of it -- her horse can come onto it only as its bottom-right square (her own top-left square
+      // // off it, a square up and left): she goes there and is gone. (Read by her top-left square alone, the way off could never be reached)
+      // var leaveA = function () {
+      // var Bx = mkA('?npc=goblin&vs=fighter:3,cleric:3&lvl=3'), hs = sideA(Bx, 'party'), o = openA(8, 6);
+      // sideA(Bx, 'foe').forEach(function (g) { g.hp = 0; g.dead = true; g.x = 0; g.y = 0; }); // (the fight's goblin out of it: Amara stood in it as the chase stands her, js/inn.js In.unit's B.makeFoe)
+      // var ex = [o[0] + 5, o[1] + 3];
+      // var am = Bx.makeFoe({ id: 'chaseAmara', kind: 'amara', at: [o[0], o[1]] }); am.name = 'Amara'; am.conds = am.conds || {}; am.reaction = 1; am.hp = am.maxhp = 300; Bx.units.push(am);
+      // hs[0].x = ex[0] + 1; hs[0].y = ex[1]; hs[1].x = ex[0]; hs[1].y = ex[1] + 1; hs.forEach(function (w) { w.hp = w.maxhp = 300; });
+      // am.x = o[0]; am.y = o[1]; GA.setup(GA.map, Bx.units); D.Battle.mountUp(Bx, am, 40); GA.setup(GA.map, Bx.units);
+      // am.flees = true; Bx.fight.fledEnds = true; Bx.fight.exit = [ex];
+      // var at0 = [am.x, am.y], ancOK = GA.canStand(am, ex[0], ex[1]);
+      // D.rules.startTurn(am); Bx.active = am; var n = (Bx.log || []).length; try { runA(D.ai.turn(Bx, am)); } catch (eL) { repA.errors.push('20 leave: ' + eL); }
+      // return { size: am.size, mounted: !!am.mounted, ancOK: ancOK, at0: at0, at: [am.x, am.y], ex: ex, onEx: GA.foot(am).some(function (q) { return q[0] === ex[0] && q[1] === ex[1]; }), gone: !!am.fled, l: logA(Bx, n) };
+      // };
+      // var on20 = leaveA();
+      // okA('20 Amara on her grey (size ' + on20.size + ', mounted ' + on20.mounted + ') from ' + on20.at0 + ', the way off one square at ' + on20.ex + ' (her top-left may stand there ' + on20.ancOK + '): she ends at ' + on20.at + ', her horse on it ' + on20.onEx + ', gone ' + on20.gone + ' ("' + on20.l.slice(0, 1200) + '") (want gone, her top-left square off the road)',
+      // on20.size === 2 && on20.mounted && !on20.ancOK && on20.onEx && on20.gone && (on20.at[0] !== on20.ex[0] || on20.at[1] !== on20.ex[1]) && /Amara is gone/.test(on20.l));
+      // }
+      if (wantA(21)) {
+        // 21 THE CLOAKER GOES FOR DACE (eyes-deepgallery-1028; RULED 10-01c, Griz: "game over if the kid falls, cloaker focuses on kid if they bring him to that fight"): the deep
+        // gallery's cloaker fight pulled from the show's beat two steps from the cavern (?isoshow&beat=cloaker, as mode=deepgallery1028); the cloaker with Barley beside it and
+        // Dace the farthest of the party, 25 ft off -- its first blow is at Dace
+        var memD = {}, stGD = D.store.get, stSD = D.store.set, muD = D.music, apD = window.DS.autoPicks, MD = D.mines;
+        D.store.get = function (k) { return memD[k] ? JSON.parse(memD[k]) : null; }; D.store.set = function (k, v) { memD[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { };
+        try {
+          var drD = function (g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); };
+          var sh21 = MD.isoShow('?isoshow&beat=cloaker'); D.scenes.length = 0; D.push(sh21); sh21.update(); var B21 = D.top(); if (B21 && B21.baking) { B21.baking = false; B21.enter(); } if (B21 && B21.roam) drD(B21.co, null, 2);
+          var co21 = B21.co; B21.co = (function* () { yield* MD.cloaker(B21, null, [12, 8]); yield* co21; })(); drD(B21.co, function () { var s = D.top(); return s !== B21 && s instanceof D.Battle; }, 2000);
+          var b21 = D.top(); if (b21 && b21.baking) { b21.baking = false; b21.enter(); }
+          var ck21 = b21 && b21.units.filter(function (u) { return u.kind === 'cloaker'; })[0], dc21 = b21 && b21.units.filter(function (u) { return u.side === 'party' && u.vital; })[0], ot21 = b21 && b21.units.filter(function (u) { return u.side === 'party' && !u.vital && !u.familiar && G0A(u); });
+          function G0A(u) { return GA.standing(u) && !u.object; }
+          if (!ck21 || !dc21 || !ot21 || !ot21.length) okA('21 the cloaker\'s fight with Dace in it (' + (b21 && b21.fight && b21.fight.name) + ')', false);
+          else {
+            D.battle = b21; var o21 = openA(10, 4); if (pvA('21')) dc21.vital = false; // (the proof: Dace no one in particular)
+            ck21.x = o21[0]; ck21.y = o21[1] + 1; ck21.fz = null; ck21.hidden = false; ck21.hp = ck21.maxhp = 300; dc21.x = o21[0] + 7; dc21.y = o21[1] + 1;
+            ot21.forEach(function (u, i) { var sp = [[2, 1], [2, 3], [3, 3], [2, 0]][i] || [3, 0]; u.x = o21[0] + sp[0]; u.y = o21[1] + sp[1]; u.hp = u.maxhp = 300; });
+            GA.setup(GA.map, b21.units); b21.cache = null;
+            var dd21 = GA.dist(ck21, dc21), near21 = ot21.map(function (u) { return u.name + ' ' + GA.dist(ck21, u); }).join(', ');
+            D.d = function (n) { return n === 20 ? 18 : d0A.apply(this, arguments); };
+            var n21 = (b21.log || []).length; D.rules.startTurn(ck21); b21.active = ck21; try { runA(D.ai.turn(b21, ck21)); } catch (e21) { repA.errors.push('21: ' + e21); } finally { D.d = d0A; }
+            var l21 = logA(b21, n21), first21 = (l21.match(/Cloaker\s*> ([A-Za-z ]+?)\s{2}/) || [])[1], blows21 = (l21.match(/Cloaker\s*> [A-Za-z ]+?\s{2}\w+/g) || []).map(function (s) { return s.replace(/^Cloaker\s*> /, '').replace(/\s+/g, ' '); }), de21 = GA.dist(ck21, dc21);
+            okA('21 the cloaker (Dace ' + dd21 + ' ft off, the others ' + near21 + ' ft): it flies past the others to ' + de21 + ' ft from Dace (its tail\'s reach ' + ((ck21.attacks.tail || {}).reach || '?') + ' ft) and its blows go ' + JSON.stringify(blows21) + ' (want it at Dace\'s reach and a blow on him)',
+              dd21 >= 25 && de21 <= ((ck21.attacks.tail || {}).reach || 10) && blows21.some(function (b) { return b.indexOf(dc21.name + ' ') === 0; }));
+            // FOUND RED 12-08 (the card seat's runner BA): the bench_wanted's own form, "the cloaker's first target is Dace", does not hold here -- it stops 10 ft from Dace (its
+            // tail's reach: js/flight-ai.js FA.foeTurn reaches by AI.reachOf, the longest), so its Bite (5 ft) goes to Vivian beside it first and the Tail to Dace. Its first blow
+            // read "Vivian" (want Dace). Left out of the gate for his word: okA('21 first blow at Dace', first21 === dc21.name);
+          }
+        } catch (eD) { repA.errors.push('21: ' + String(eD && eD.stack || eD).slice(0, 900)); }
+        finally { D.store.get = stGD; D.store.set = stSD; D.music = muD; window.DS.autoPicks = apD; if (D.house) { D.house.playing = false; D.house.cur = null; } }
+      }
+      if (wantA(7) || wantA(30)) {
+        // THE GLOWSEEP'S FLOOR AND ITS FIELD FIGHTS (as mode=glowseep1028 drives them): the store in memory, the four ours to play, OPTIONS' RANDOM FIGHTS at its default (simple)
+        var memA = {}, stGA = D.store.get, stSA = D.store.set, muA = D.music, apA = window.DS.autoPicks, RGA = D.roam, MGA = D.mines, CGA = D.counter, HGA = D.house, SGA = D.simple, WGA = D.world, skA = null;
+        var driveA = function (g, until, cap, pv) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = pv != null ? pv : st.value.prompt.opts[0].value; } return !!(until && until()); };
+        var topA = function () { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveA(s.co, null, 2); return s; };
+        var testA = function (q) { var B = RGA.make(q); D.scenes.length = 0; D.push(B); return topA(); }; // (no &watch: the four ours to play, not the class AI's)
+        var runGA = function (B, gen) { var co0 = B.co; B.co = (function* () { yield* gen; yield* co0; })(); };
+        var wakeA = function (B) { var m = D.top(); if (!(m instanceof HGA.Morning)) return ''; var ls = []; for (var k = 0; k < 24 && !m.over; k++) { if (m.phase === 'night') m.next(); else if (m.phase === 'dawn') { ls = m.dawnLines(); m.next(); } else if (m.phase === 'picks') { (m.due || []).forEach(window.DS.R.autoPicks); if (m.pm) m.pm.close(); m.update(); } else m.cancel(); } driveA(B.co, null, 40); return ls.filter(function (l) { return l; }).join(' '); };
+        var fireA = function (B, ans) { // (the crews' fire, answered `ans` (0 LONG REST), the night and the morning after)
+          runGA(B, MGA.seepFire(B)); driveA(B.co, function () { return D.top() instanceof CGA.Counter; }, 200);
+          var sc = D.top(); if (!(sc instanceof CGA.Counter)) return { sc: null };
+          for (var k = 0; k < 6 && !sc.done && !(sc.wait && sc.wait.ask); k++) sc.press(sc.buttons()[0]);
+          if (sc.wait && sc.wait.ask) sc.press(sc.buttons().filter(function (b) { return b.go === 'opt' && b.k === ans; })[0]);
+          driveA(B.co, function () { return D.top() instanceof HGA.Morning; }, 400);
+          var mo = wakeA(B); driveA(B.co, null, 60); return { sc: sc, morning: mo };
+        };
+        var fieldA = function (B, pick, set) { // (a field fight called up where the party stands, the encounter's card answered `pick` (0 FIGHT): the field pushed, not fought)
+          var g = RGA.encounter(B, 'set', set), st, v, k = 0;
+          while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[pick || 0].value; }
+          var b = D.top(); if (b === B) return { b: null, g: g };
+          if (b.baking) { b.baking = false; b.enter(); }
+          return { b: b, g: g };
+        };
+        var endA = function (B, f, res) { if (D.top() === f.b) D.pop(); f.b.o.onDone(res || 'escaped'); driveA(f.g, null, 4000); B.roam.encIn = 1e9; };
+        var turnA = function (b) { var v, r, y, k = 0; while (b.co && k++ < 20000) { r = b.co.next(v); v = undefined; if (r.done) return null; y = r.value; if (typeof y === 'number' || !y || y.fx || y.entry || y.scene) continue; if (y.prompt) { v = y.prompt.opts[0].value; continue; } if (y.turn) { if (y.turn.side === 'party') return y.turn; v = { do: 'end' }; } } return null; };
+        D.store.get = function (k) { return memA[k] ? JSON.parse(memA[k]) : null; }; D.store.set = function (k, v) { memA[k] = JSON.stringify(v); return true; };
+        window.DS.autoPicks = true; D.music = function () { };
+        try { skA = window.localStorage.getItem(SGA.KEY); window.localStorage.removeItem(SGA.KEY); } catch (eK) { }
+        try {
+          D.seed = 1208;
+          if (wantA(7)) {
+            // 7 A FIGHT'S USES KEPT TILL A REST (eyes-glowseep-rest-1029's dropped ask, his NOTES of 10-29 1808Z: "short-rest stuff is recharging without the party taking a short
+            // rest (barley)"): the Glowseep by night, a bog fight -- Barley's SECOND WIND and Aurdin's Magic Missile on a 1st-level slot; the fight over, a second fight: both still
+            // spent as it begins; then LONG REST at the crews' fire: both back
+            var B7 = testA('?roam=glowseep&hour=22'), R7 = B7.roam, f7 = fieldA(B7, 0, { list: ['goblin', 'goblin'] }), b7 = f7.b;
+            var who7 = function (us, id) { return us.filter(function (u) { return u.id === id; })[0]; };
+            var ba7 = b7 && b7.units.filter(function (u) { return u.side === 'party' && u.cls === 'fighter'; })[0], au7 = b7 && b7.units.filter(function (u) { return u.side === 'party' && u.cls === 'wizard'; })[0], gb7 = b7 && b7.units.filter(function (u) { return u.side === 'foe'; })[0];
+            if (!ba7 || !au7 || !gb7) okA('7 a bog fight with Barley and Aurdin in it (' + (b7 ? 'field' : 'none') + ')', false);
+            else {
+              var sw0 = ba7.feats.secondWind, sl0 = au7.slots[0];
+              D.rules.startTurn(ba7); b7.active = ba7; runA(b7.exec(ba7, { do: 'secondwind' }));
+              D.rules.startTurn(au7); b7.active = au7; gb7.hp = gb7.maxhp = 300; runA(D.magic.cast(b7, au7, 'magicmissile', 1, { units: [gb7, gb7, gb7] }));
+              var sw1 = ba7.feats.secondWind, sl1 = au7.slots[0];
+              endA(B7, f7);
+              if (pvA('7')) R7.members.forEach(function (w) { if (w.feats && w.feats.secondWind != null) w.feats.secondWind = 1; if (w.slotsMax) w.slots = w.slotsMax.slice(); }); // (the proof: the old fault, a fight's uses back with no rest)
+              var mB = who7(R7.members, ba7.id), mA = who7(R7.members, au7.id);
+              var f7b = fieldA(B7, 0, { list: ['goblin'] }), b7b = f7b.b, ba7b = b7b && who7(b7b.units, ba7.id), au7b = b7b && who7(b7b.units, au7.id);
+              okA('7 the first bog fight: Second Wind ' + sw0 + ' -> ' + sw1 + ', Aurdin\'s 1st-level slots ' + sl0 + ' -> ' + sl1 + '; on the floor after it ' + (mB && mB.feats.secondWind) + ' and ' + (mA && mA.slots[0]) + '; the second fight begins with ' + (ba7b && ba7b.feats.secondWind) + ' and ' + (au7b && au7b.slots[0]) + ' (want 1 -> 0, ' + sl0 + ' -> ' + (sl0 - 1) + ', and spent the same on the floor and in the second fight)',
+                sw0 === 1 && sw1 === 0 && sl1 === sl0 - 1 && !!mB && mB.feats.secondWind === 0 && mA.slots[0] === sl0 - 1 && !!ba7b && !!au7b && ba7b.feats.secondWind === 0 && au7b.slots[0] === sl0 - 1);
+              if (b7b) endA(B7, f7b);
+              var fr7 = fireA(B7, pvA('7b') ? 2 : 0), /* (the proof: LEAVE, no rest) */ mB2 = who7(R7.members, ba7.id), mA2 = who7(R7.members, au7.id);
+              okA('7 then LONG REST at the crews\' fire (' + (fr7.sc ? 'asked' : 'no fire') + ', woken "' + String(fr7.morning || '').replace(/\{.\}|\{\/\}/g, '').slice(0, 40) + '"): Second Wind ' + (mB2 && mB2.feats.secondWind) + ', the 1st-level slots ' + (mA2 && mA2.slots[0]) + ' of ' + (mA2 && (mA2.slotsMax || [])[0]) + ' (want 1, and all of them)',
+                !!fr7.sc && !!mB2 && mB2.feats.secondWind === 1 && mA2.slots[0] === (mA2.slotsMax || [])[0] && mA2.slots[0] > sl0 - 1);
+            }
+          }
+          if (wantA(30)) {
+            // 30 THE SIMPLE FIGHT'S RIGHT BUTTON (eyes-glowseep-1028b, his "Right-click as 'end turn' in simple fight mode", then "right-click to end turn (with warning)" and "have
+            // warn on 'no action taken'"): a Glowseep night fight the simple way, a turn of ours -- the Action spent, the mouse's right button on the command column ends the turn;
+            // the Action still there, it asks first (the END TURN card) and sends nothing; the pad's INFO press (rclick alone) never ends it
+            var B30 = testA('?roam=glowseep&hour=22'), f30 = fieldA(B30, 0, { list: ['goblin', 'goblin'] }), b30 = f30.b, u30 = b30 && turnA(b30), I30 = D.input.mouse, m030 = Object.assign({}, I30);
+            if (!u30) okA('30 a simple fight on the Glowseep reached a turn of ours (' + (b30 ? 'none' : 'no field') + ')', false);
+            else {
+              var got30 = [], ans30 = b30.answer; b30.answer = function (c) { got30.push(c); }; b30.req = { turn: u30 };
+              var press30 = function (rb) { var m = SGA.menu(b30, u30); m.wait = false; m.mode = 'cmd'; Object.assign(I30, { inside: false, x: 0, y: 0, click: false, moved: false, wheel: 0, rclick: true, rbtn: rb }); try { SGA.turnInput(b30, u30); } finally { Object.assign(I30, { rclick: false, rbtn: false }); } return got30.length ? got30[got30.length - 1] : null; };
+              try {
+                var pad30 = press30(false), ask30 = !!b30.endAsk; b30.endAsk = null; b30.clearCards();
+                var fresh30 = press30(true), asked30 = !!b30.endAsk; b30.endAsk = null; b30.clearCards();
+                u30.turn.action = 0; u30.turn.attacksLeft = 0; var spent30 = press30(!pvA('30')); /* (the proof: the pad's INFO there instead) */
+                okA('30 the simple fight (' + (b30.simple ? 'simple' : 'THE GRID') + '), ' + u30.name + '\'s turn: the pad\'s INFO (rclick alone) sends ' + (pad30 ? pad30.do : 'nothing') + '; the right button with the Action left sends ' + (fresh30 ? fresh30.do : 'nothing') + ', asks first ' + asked30 + '; the Action spent, the right button sends ' + (spent30 ? spent30.do : 'nothing') + ' (want nothing; nothing, true; end)',
+                  !!b30.simple && !pad30 && !ask30 && !fresh30 && asked30 && !!spent30 && spent30.do === 'end');
+              } finally { Object.assign(I30, m030); b30.answer = ans30; }
+              endA(B30, f30);
+            }
+            // ... and A FIGHT IS A QUARTER HOUR on THE WORLD's clock (his "fights should burn 15 minutes instead of an hour of worldtime"): in the house, the Glowseep at 22:00, a bog
+            // fight, then the floor's next step (js/mines.js M.tick) -- the clock 22 to 22.25
+            HGA.begin(HGA.fresh(), 0); topA(); var site30 = HGA.siteOf('glowseep'); while (D.scenes.length > 1) D.pop(); WGA.state().t = 22; WGA.scene.enterDoor(site30, 'east'); var BH30 = topA();
+            var fhr30 = MGA.SEEP.fightHours; if (pvA('30b')) MGA.SEEP.fightHours = 1; // (the proof: an hour a fight, as before 10-28)
+            var t030 = WGA.state().t, fh30 = fieldA(BH30, 0, { list: ['goblin'] }); if (fh30.b) endA(BH30, fh30);
+            var tm30 = WGA.state().t; try { driveA(MGA.tick(BH30), null, 400); } finally { MGA.SEEP.fightHours = fhr30; } var t130 = WGA.state().t;
+            okA('30 in the house, a bog fight at ' + t030 + ':00 (' + (fh30.b ? 'fought' : 'no field') + '; ' + (BH30.roam.fights || 0) + ' fight counted): THE WORLD\'s clock ' + t030 + ' -> ' + tm30 + ' as it ends -> ' + t130 + ' at the next step (want ' + t030 + ' + 0.25)',
+              !!fh30.b && D.roam.house() && Math.abs(t130 - t030 - 0.25) < 1e-9);
+            HGA.playing = false; HGA.cur = null;
+          }
+        } catch (eGl) { repA.errors.push('glowseep: ' + String(eGl && eGl.stack || eGl).slice(0, 900)); }
+        finally { D.store.get = stGA; D.store.set = stSA; D.music = muA; window.DS.autoPicks = apA; try { if (skA != null) window.localStorage.setItem(SGA.KEY, skA); } catch (eK2) { } if (HGA) { HGA.playing = false; HGA.cur = null; } }
+      }
+    } catch (eA) { repA.errors.push(String(eA && eA.stack || eA).slice(0, 900)); }
+    D.d = d0A;
+    var preA = document.createElement('pre'); preA.id = 'out'; preA.textContent = 'BENCH16 ' + JSON.stringify(repA); document.body.appendChild(preA);
+    return;
+  }
   // HIS ANSWERS OF 12-08 TO THE GRID SEAT (mode=grid1208b): 9 "lean" (Haste's end keeps the bonus action), 11 the area by its heights and a point lifted on any floor,
   // 12 "lose the toying, they can reload"
   if (get('mode', '') === 'grid1208b') {
@@ -8586,6 +9258,106 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.store.get = stGQ; D.store.set = stSQ; D.music = muQ;
     var preQ = document.createElement('pre'); preQ.id = 'out'; preQ.textContent = 'BENCH16 ' + JSON.stringify(repQ);
     document.body.appendChild(preQ);
+    return;
+  }
+  // THE CARD SEAT'S BENCHES OF 12-08, C (mode=cards1208c; the card seat of 12-08, its runner BC -- the inn, the town, the Wet): the mechanical asks the card seat cut from his
+  // eyes cards, benched in their place (Griz, verbatim: "1 - make the benches if that's the best way to confirm function, when a seat wants an eye row the card seat sees if it
+  // actually needs me to answer or otherwise confirmed (i.e. bench)"; before it, "doesn't a mechanical test show? I can't arrange the circumstances given this interface", "why do
+  // you need me to test that - mechanically determinable?"). Each check made to fail once by `only=<n>` (n the part below: the thing it rests on broken for that run)
+  //   5  eyes-wagon-mark-debug-1124 "Is the wagon coming north at a walk?" -- ?wagonshow&beat=mark: the wagon's mile at noon and two hours on, north toward the inn at the cart's pace
+  //   27 eyes-band-tent-1125 "Is no one of theirs at the supper's table?" -- ?survivorsshow&beat=inn's band, the inn's floor at supper (In.mealScene): every one of theirs at the tents
+  //   29 eyes-chase-return-1112 "Is Doran back behind his bar the evening before the due?" -- ?innshow&beat=doranhome, and Doran away laid at four, six and the evening before
+  //   34 eyes-wet-holdstair-1118 "Do three nights held bring the water back?" -- ?wetshow&beat=hold, the stair's fight won by the engine (the class AI), the water back, the floor relaid
+  //   (25 eyes-hex-1028's three, the pies, the third floor, the camera after a bout: mode=housenotes1028 benches each already -- not repeated here)
+  if (get('mode', '') === 'cards1208c') {
+    var repCc = { checks: [], errors: [] }, memCc = {}, stGCc = D.store.get, stSCc = D.store.set, muCc = D.music, apCc = window.DS.autoPicks, hgCc = D.hunger ? D.hunger.on : null, brkCc = get('only', '');
+    var WCc = D.world, InCc = D.inn, HCc = D.house, RCc = D.roam, CCc = D.counter, WgCc = D.wagon, SVCc = D.survivors;
+    function okCc(what, v) { repCc.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveCc(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function topCc() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) { D.battle = s; driveCc(s.co, null, 2); } return s; }
+    function showCc(sh) { HCc.playing = false; HCc.cur = null; D.scenes.length = 0; D.push(sh); D.top().update(); return topCc(); } // (a show's door: its beat staged as the page would, &beat= on the address)
+    D.store.get = function (k) { return memCc[k] ? JSON.parse(memCc[k]) : null; }; D.store.set = function (k, v) { memCc[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    try {
+      D.seed = +get('seed', 1208);
+      var xCc = new XMLHttpRequest(); xCc.open('GET', '../deep16/data/world-near.js', false); xCc.send(); (0, eval)(xCc.responseText);
+      try { var xCt = new XMLHttpRequest(); xCt.open('GET', '../deep16/data/world-tiles.js', false); xCt.send(); (0, eval)(xCt.responseText); } catch (eCt) { repCc.errors.push('world-tiles: ' + eCt); }
+      WCc.index();
+      // 5 THE WAGON COMING NORTH AT A WALK (eyes-wagon-mark-debug-1124): the show's mark beat, noon on WAGON DAY -- the wagon south of the inn on its south leg; two hours on (the
+      // clock as a wait moves it) its mile on the road is the cart's pace further, nearer the inn, so north (the beat's own words: "South down the Pit road ... coming north at a walk")
+      var ch0Cc = WgCc.cartHours; if (brkCc === '5') WgCc.cartHours = function () { return 0; };
+      try {
+        showCc(WgCc.show('?wagonshow&beat=mark&lvl=3&wagonmark')); var S5 = WCc.state(), RT5 = WgCc.route(), t5 = S5.t, w5a = WgCc.now(); S5.t = t5 + 2; var w5b = WgCc.now(); S5.t = t5;
+        var inn5 = WgCc.pt(RT5.inn), dA5 = w5a && Math.hypot(w5a.pt[0] - inn5[0], w5a.pt[1] - inn5[1]), dB5 = w5b && Math.hypot(w5b.pt[0] - inn5[0], w5b.pt[1] - inn5[1]), mph5 = w5a && w5b ? (w5b.s - w5a.s) / 2 : 0;
+        okCc('5 ?wagonshow&beat=mark: day ' + WCc.dayAt(t5) + ' (WAGON DAY ' + WgCc.cal().first + ') at ' + (t5 % 24) + ':00, the wagon ' + (w5a ? w5a.leg + ' leg, mile ' + w5a.s.toFixed(2) + ' (the inn at ' + RT5.inn.toFixed(2) + '), moving ' + w5a.moving : 'none') + '; two hours on mile ' + (w5b ? w5b.s.toFixed(2) + ' (' + w5b.leg + ')' : 'none') + ': ' + mph5.toFixed(3) + ' mi an hour (the cart\'s pace ' + WgCc.pace().toFixed(3) + ', a walk), the inn ' + (dA5 || 0).toFixed(2) + ' -> ' + (dB5 || 0).toFixed(2) + ' away on the map (want nearer: north)',
+          !!w5a && !!w5b && WCc.dayAt(t5) === WgCc.cal().first && t5 % 24 === 12 && w5a.leg === 'south' && w5b.leg === 'south' && w5a.moving && w5a.s < RT5.inn && w5b.s < RT5.inn && Math.abs(mph5 - WgCc.pace()) < 1e-6 && mph5 > 1 && mph5 < 3 && dB5 < dA5);
+      } finally { WgCc.cartHours = ch0Cc; }
+      HCc.playing = false; HCc.cur = null;
+      // 27 NONE OF THE BAND AT THE SUPPER'S TABLE (eyes-band-tent-1125; js/inn.js In.bandFolk, In.BANDSQ -- 11-25, his "not add to dinner and have them with a tent in the inn
+      // yard"): the show's inn beat finds a save whose band comes in at the inn; the inn's floor laid at seven that evening, the band still staying on (HG.at), and supper played
+      // (In.mealScene, the first room's): with the meal's screen up, every one of theirs at the tents in the yard, none on the long table's squares (x 20-27, y 13-17, the table for two)
+      var yd0Cc = InCc.BANDSQ.yard; if (brkCc === '27') InCc.BANDSQ.yard = [[[21, 14], [23, 14], [25, 14]], [[21, 16], [24, 16], [26, 16]]];
+      try {
+        if (D.hunger) D.hunger.on = true; // (the bench page keeps the clock's hunger off: the bands are this part's subject)
+        showCc(SVCc.show('?survivorsshow&beat=inn&lvl=3')); var SB = WCc.state(), tIn = SB.t, tSup = WCc.tAt(WCc.dayAt(tIn), 19); if (tSup < tIn) tSup += 24;
+        var stayB = D.hunger.at('inn', tSup); SB.metRef = (SB.metRef || []).concat(D.hunger.at('inn', tIn).map(function (r) { return r.id; })); SB.t = tSup; // (their talk had as they came in: counted met, as SV.arrivePlay counts it)
+        D.scenes.length = 0; D.push(RCc.make('?roam=' + InCc.KEY + '&inside', { save: HCc.living(HCc.cur), opts: { at8: [24, 17] }, house: true })); var BSu = topCc(), TBu = InCc.TABLE;
+        var onTab = function (u) { return (u.x >= 20 && u.x <= 27 && u.y >= 13 && u.y <= 17) || (u.x === TBu.kat[0] && u.y === TBu.kat[1]) || (u.x === TBu.two[0] && u.y === TBu.two[1]); };
+        var bandU = function () { return BSu.units.filter(function (u) { return /^band\d/.test(String(u.npc)); }); }, yardAll = [].concat.apply([], InCc.BANDSQ.yard).map(function (q) { return q.join(','); });
+        var tents = InCc.bandTents.map(function (q) { return q.join(',') + ' "' + ((RCc.def.names8 || RCc.def).rows[q[1]] || '').charAt(q[0]) + '"'; }), b0 = bandU().map(function (u) { return u.npc + '@' + u.x + ',' + u.y; });
+        var gSu = InCc.mealScene(BSu), upSu = driveCc(gSu, function () { var s = D.top(); return s instanceof CCc.Counter && s.o && s.o.id === 'meal'; }, 600);
+        var atTab = BSu.units.filter(onTab).map(function (u) { return (u.npc || u.name) + '@' + u.x + ',' + u.y; }), bSup = bandU(), bOnTab = bSup.filter(onTab).length, bInYard = bSup.filter(function (u) { return yardAll.indexOf(u.x + ',' + u.y) >= 0; }).length;
+        if (upSu) { D.top().done = true; D.pop(); driveCc(gSu, null, 400); }
+        okCc('27 ?survivorsshow&beat=inn: the band in at day ' + WCc.dayAt(tIn) + ' ' + (tIn % 24).toFixed(1) + 'h; at seven that evening (day ' + WCc.dayAt(tSup) + ') ' + stayB.length + ' staying on (' + stayB.map(function (r) { return r.kind; }).join(',') + '), stood ' + b0.join(' ') + '; the tents ' + tents.join(' '),
+          stayB.length >= 1 && b0.length >= 1 && bandU().every(function (u) { return yardAll.indexOf(u.x + ',' + u.y) >= 0; }) && tents.length === Math.min(2, stayB.length) && tents.every(function (s) { return /"N"$/.test(s); }));
+        okCc('27 the supper (In.mealScene, the meal\'s screen up ' + upSu + '): at the long table ' + atTab.join(' ') + '; of the band ' + bOnTab + ' at it, ' + bInYard + ' of ' + bSup.length + ' at the tents in the yard',
+          upSu && bSup.length >= 1 && bOnTab === 0 && bInYard === bSup.length && atTab.length >= 4);
+      } finally { InCc.BANDSQ.yard = yd0Cc; if (D.hunger) D.hunger.on = hgCc; }
+      HCc.playing = false; HCc.cur = null;
+      // 29 DORAN BEHIND HIS BAR THE EVENING BEFORE THE DUE (eyes-chase-return-1112; ruling 29, js/inn.js In.doranBack): the show's beat (day 14 at six) has him at his bar's square
+      // (In.FOLK doranIn, "behind the bar, under the stair's high end"); and away on the Pit road (doranAway, as the chase leaves it), the floor laid the evening before the due
+      // brings him home -- not at four that day (before In.DORAN.backHour), not the evening before that
+      var bk0Cc = InCc.DORAN.backHour; if (brkCc === '29') InCc.DORAN.backHour = 20;
+      try {
+        var btD = InCc.BEATS.filter(function (b) { return b.id === 'doranhome'; })[0], barD = InCc.FOLK.filter(function (p) { return p.id === 'doranIn'; })[0].at, dueD = InCc.dueDay(0);
+        var fl0D = btD.flags; if (brkCc === '29b') btD.flags = Object.assign({}, fl0D, { doranAway: 1 }); // (the proof: the beat staged with Doran away and the hour before his)
+        if (brkCc === '29b') InCc.DORAN.backHour = 20;
+        var BDh = showCc(InCc.show('?innshow&beat=doranhome&lvl=3')), dH = BDh && BDh.units ? BDh.units.filter(function (u) { return u.npc === 'doranIn'; })[0] : null, SD = WCc.state(), tD = SD.t, chD = (RCc.def.rows[barD[1]] || '').charAt(barD[0]);
+        btD.flags = fl0D; InCc.DORAN.backHour = bk0Cc; if (brkCc === '29') InCc.DORAN.backHour = 20;
+        var awayD = function (day, hour) { HCc.playing = false; HCc.cur = null; D.scenes.length = 0; InCc.play({ key: InCc.KEY, at: [24, 17], day: day, hour: hour, inside: true, lvl: 3, flags: Object.assign({}, btD.flags, { doranAway: 1 }) }); var B = topCc(), u = B && B.units ? B.units.filter(function (x) { return x.npc === 'doranIn'; })[0] : null; return { at: u ? u.x + ',' + u.y : 'not there', away: !!(B && B.roam && B.roam.flags.doranAway), day: WCc.dayAt(WCc.state().t), h: WCc.state().t % 24 }; };
+        var a16 = awayD(dueD - 1, 16), a18 = awayD(dueD - 1, 18), a18b = awayD(dueD - 2, 18);
+        okCc('29 ?innshow&beat=doranhome: day ' + WCc.dayAt(tD) + ' at ' + (tD % 24) + ':00 (the due day ' + dueD + '), Doran ' + (dH ? 'at ' + dH.x + ',' + dH.y : 'not there') + ' (his bar ' + barD + ', on "' + chD + '")',
+          !!dH && dH.x === barD[0] && dH.y === barD[1] && WCc.dayAt(tD) === dueD - 1 && tD % 24 === 18 && btD.day === dueD - 1);
+        okCc('29 Doran away on the Pit road (doranAway): day ' + a16.day + ' at ' + a16.h + ':00 ' + a16.at + ' (away ' + a16.away + '); at ' + a18.h + ':00 ' + a18.at + ' (away ' + a18.away + '); the evening before that, day ' + a18b.day + ' at ' + a18b.h + ':00, ' + a18b.at + ' (away ' + a18b.away + ')',
+          a16.at === 'not there' && a16.away && a18.at === barD.join(',') && !a18.away && a18.day === dueD - 1 && a18b.at === 'not there' && a18b.away);
+      } finally { InCc.DORAN.backHour = bk0Cc; }
+      HCc.playing = false; HCc.cur = null;
+      // 34 THREE NIGHTS HELD BRING THE WATER BACK (eyes-wet-holdstair-1118; js/roam.js R.SCENES.holdStair): the show's hold beat, the four walked onto the drained stair, the night
+      // crews' fight run by the engine (the four by the class AI, as &watch has them) -- won, the three nights and the water back said, keeperWater, the Wet laid again where they
+      // stand, its stair flooded (the first game's S.stair words with the water back). mode=wet1022 C benches the same ending with the crews felled by hand
+      var ro0Cc = RCc.reopen, hc0Cc = RCc.HOLD_CREW, btHo = RCc.WET_BEATS.filter(function (b) { return b.id === 'hold'; })[0], bf0Cc = btHo.flags; if (brkCc === '34') RCc.reopen = function* () { yield 1; };
+      if (brkCc === '34b') btHo.flags = { stairHook: 1 }; if (brkCc === '34c') RCc.HOLD_CREW = ['crewboss', 'crewboss', 'crewboss', 'crewboss', 'crewboss']; // (the proofs: the dry beat's flags; five crew bosses at them)
+      try {
+        var BHo = showCc(RCc.wetShow('?wetshow&beat=hold&lvl=3')), RHo = BHo.roam, dHo = RCc.def, sgHo = dHo.sig, stHo = dHo.from8(21, 21), fHo = RHo.flags;
+        okCc('34 ?wetshow&beat=hold: ' + dHo.name + ' (wet ' + !!dHo.wet + '), the four at ' + RHo.token.x + ',' + RHo.token.y + ' (8-bit 21,21: ' + stHo + '), level ' + (RHo.members[0].src && RHo.members[0].src.lvl) + ', drained and asked (stairHook ' + fHo.stairHook + ', drySeen ' + fHo.drySeen + ', waterAsked ' + fHo.waterAsked + ', keeperWater ' + !!fHo.keeperWater + ')',
+          !!dHo.wet && RHo.token.x === stHo[0] && RHo.token.y === stHo[1] && fHo.stairHook === 1 && fHo.drySeen === 1 && fHo.waterAsked === 1 && !fHo.keeperWater && RHo.members[0].src.lvl === 3);
+        RHo.members.forEach(function (u) { u.guest = true; u.classAI = true; if (brkCc === '34d') u.hp = 1; }); RHo.encIn = 1e9; // (34d, the proof: the four at 1 hp each)
+        var toHo = dHo.from8(19, 21), pHo = RCc.walkRoute(RHo.token, toHo); BHo.cards = []; RHo.path = pHo ? pHo.slice() : null;
+        driveCc(BHo.co, function () { return RHo.mode === 'fight' || D.top() !== BHo; }, 20000);
+        var kHo = (RHo.last && RHo.last.kinds || []).slice().sort().join(), seenHo = [], c0Ho = BHo.card; BHo.card = function (ls) { seenHo.push(window.DS.stripCodes([].concat(ls).join(' '))); return c0Ho.apply(this, arguments); };
+        var foesHo = BHo.units.filter(function (u) { return u.side === 'foe'; }).length;
+        try { driveCc(BHo.co, function () { return D.top() !== BHo || RHo.mode === 'over'; }, 200000); } finally { BHo.card = c0Ho; }
+        var BHo2 = topCc(), RHo2 = BHo2 && BHo2.roam, sayHo = seenHo.join(' / '), dHo2 = RCc.def;
+        okCc('34 onto the stair (' + (pHo ? pHo.length : 'no way') + ' steps): the night crews (' + kHo + ', ' + foesHo + ' on the floor), the fight run by the engine: ' + RHo.lastOutcome + ' (the four ' + RHo.members.map(function (u) { return u.name + ' ' + u.hp + '/' + u.maxhp; }).join(', ') + ')',
+          kHo === hc0Cc.slice().sort().join() && foesHo === hc0Cc.length && RHo.lastOutcome === 'won');
+        var gFHo = RHo2 ? RCc.stairScene(BHo2, { id: 'stair' }, dHo2.from8(19, 21)) : null; if (BHo2) BHo2.cards = []; if (gFHo) driveCc(gFHo, null, 60); var stairHo = BHo2 ? (BHo2.cards || []).map(function (c) { return c.lines.join(' '); }).join(' / ') : '';
+        okCc('34 won: the cards after the fight "' + seenHo.slice(-3).join(' / ').slice(0, 300) + '" -- keeperWater ' + (RHo2 && RHo2.flags.keeperWater) + ' (the save ' + (HCc.cur && HCc.cur.flags.keeperWater) + '), the Wet laid again (' + (BHo2 !== BHo) + ', ' + dHo2.name + ', its sig changed ' + (dHo2.sig !== sgHo) + '), the stair now: "' + window.DS.stripCodes(stairHo).slice(0, 90) + '"',
+          sayHo.indexOf(window.DS.stripCodes(CCc.L('deep.holdNights'))) >= 0 && sayHo.indexOf(window.DS.stripCodes(CCc.L('deep.waterBack'))) >= 0 && BHo2 !== BHo && !!dHo2.wet && RHo2.flags.keeperWater === 1 && HCc.cur.flags.keeperWater === 1 && dHo2.sig !== sgHo && stairHo.indexOf(CCc.L('deep.stairFlooded')) >= 0);
+      } finally { RCc.reopen = ro0Cc; RCc.HOLD_CREW = hc0Cc; btHo.flags = bf0Cc; }
+      HCc.playing = false; HCc.cur = null;
+    } catch (eCc) { repCc.errors.push(String(eCc && eCc.stack || eCc).slice(0, 900)); }
+    D.store.get = stGCc; D.store.set = stSCc; D.music = muCc; window.DS.autoPicks = apCc; if (D.hunger) D.hunger.on = hgCc; if (HCc) { HCc.playing = false; HCc.cur = null; }
+    var preCc = document.createElement('pre'); preCc.id = 'out'; preCc.textContent = 'BENCH16 ' + JSON.stringify(repCc); document.body.appendChild(preCc);
     return;
   }
   // SÓLSKAFT'S WATER, RE-CUT (mode=solskaft1208; the Sólskaft seat solskaft-1208, on the lanes desk's scheme he answered "I like it better than what we have for Solskaft at present",

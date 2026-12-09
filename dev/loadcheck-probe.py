@@ -64,6 +64,34 @@ async def main():
                     r = await look(br, base, url, rt)
                     if r['state'] == 'bad' and WORDS in r['card'] and any(needs in b for b in r['bad']): break
                 ok(r['state'] == 'bad' and WORDS in r['card'] and any(needs in b for b in r['bad']), 'RED   %-32s %s: %s' % (what, r['state'], ('; '.join(b.split(':')[0] for b in r['bad']) or r['card'])[:200])) # (the throw's own words left out: they carry "Error", which dev/check.py reads as RED -- as dev/loaderr-probe.py)
+            # THE CARD'S WAY BACK (the card seat of 12-08, its runner BC -- eyes-loadfail-1118's "Does RELOAD bring the page back?", cut as mechanical; Griz: "1 - make the benches if
+            # that's the best way to confirm function"): on deep16/?loadfail, the card up, its RELOAD button, Enter, r and R each reload the page -- a navigation, the page's own
+            # mark gone after it, and the card up again on the new page
+            async def reload_by(how):
+                pg = await br.new_page(viewport={'width': 960, 'height': 540})
+                try:
+                    await pg.goto(base + 'deep16/?loadfail', wait_until='load', timeout=60000)
+                    for _ in range(40):
+                        if (await pg.evaluate(STATE))['state'] != 'loading': break
+                        await pg.wait_for_timeout(250)
+                    r0 = await pg.evaluate(STATE)
+                    if r0['state'] != 'bad' or WORDS not in r0['card']: return 'no card (%s)' % r0['state']
+                    await pg.evaluate('() => { window.__beforeReload = 1; }')
+                    try:
+                        async with pg.expect_navigation(timeout=8000):
+                            if how == 'RELOAD': await pg.click('#loadcheck button')
+                            else: await pg.keyboard.press(how)
+                    except Exception: return 'no navigation'
+                    for _ in range(40):
+                        if (await pg.evaluate(STATE))['state'] != 'loading': break
+                        await pg.wait_for_timeout(250)
+                    r1 = await pg.evaluate(STATE); kept = await pg.evaluate('() => !!window.__beforeReload')
+                    return 'reloaded' if not kept and r1['state'] == 'bad' and WORDS in r1['card'] and '?loadfail' in pg.url else 'navigated, but mark kept %s, %s' % (kept, r1['state'])
+                except Exception as e: return 'err ' + str(e)[:120]
+                finally: await pg.close()
+            for how in ('RELOAD', 'Enter', 'r', 'R'):
+                got = await reload_by(how)
+                ok(got == 'reloaded', 'deep16/?loadfail: %-6s on the card -> %s' % (how if how != 'RELOAD' else 'RELOAD (the button)', got))
             await br.close()
     finally: httpd.shutdown()
 

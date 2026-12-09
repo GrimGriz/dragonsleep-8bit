@@ -231,6 +231,30 @@
     var pv = tk(function () { var sx = SN.newGame(67); sx.party8 = null; SN.dawn(sx); var g = SN.unit(sx, 'gk2'), c = SN.unit(sx, 'patrol'); g.at = SN.MOOT.slice(); c.at = [4, 5]; return SN.preview(sx, c, SN.MOOT); });
     ok(wv && wv.k === Math.floor(wv.cover / 2) && wv.held && pv && pv.lines.some(function (l) { return l.indexOf('They hold the moot ground') === 0; }),
       'p.12: the Gray Keeping on the moot ground -- the crossbows\' volley at them halved behind their cover (' + (wv ? wv.cover + ' to ' + wv.k : 'no volley of two or more found') + '), and the march\'s pop-up says they hold it');
+    // (the card seat of 12-08, its runner BC -- eyes-snoot-walls-1015d's two asks cut as words there or not, Griz: "1 - make the benches if that's the best way to confirm
+    // function"): HOLD's tip in the ring for GreyFang's men in the Pit names Tarlyn's Pit and what holding gives (the ring as the page draws it, its HOLD button's title); a
+    // band out of the Pit has the plain tip. And a fight at the held Pit opens on THEY HOLD: the show built from the day's beats (SN.Show.build, SN.Show.scene) -- its banners in
+    // order, the fight's own, then THEY HOLD TARLYN'S PIT with GreyFang's name, before any round or blow
+    var tipH = tk(function () {
+      var UIh = SN.UI, Vh = SN.V; if (!UIh || !UIh.ring || !document.getElementById('ring')) return null;
+      var sh = SN.newGame(4242); sh.party8 = null; SN.dawn(sh); var gh = SN.unit(sh, 'greyfang'); gh.on = true; gh.at = SN.PIT.slice(); gh.came = null; gh.order = { type: 'hold' };
+      Vh.init(document.getElementById('map')); Vh.fit(800, 500); UIh.load(sh); UIh.ringMode = 'main';
+      var tipOf = function (id) { Vh.sel = id; UIh.render(); UIh.ring(); var b = document.querySelector('#ring button[data-k="hold"]'); return b ? b.getAttribute('title') : 'no HOLD button'; };
+      var pa = SN.unit(sh, 'patrol'); pa.at = [8, 5]; pa.came = null; // (the patrol starts in the Pit too: stood out on the road for the plain tip)
+      var r = { pit: tipOf('greyfang'), out: tipOf('patrol'), outAt: SN.unit(sh, 'patrol').at.join(',') }; Vh.sel = null; UIh.render(); return r;
+    });
+    ok(!!tipH && /^Hold this hex -- Tarlyn's Pit: /.test(tipH.pit) && /no charge die against you/.test(tipH.pit) && /volleys at you halved/.test(tipH.pit) && /\+1 morale/.test(tipH.pit) && tipH.out === 'Hold this hex',
+      'his word 10-15, holding ground, the ring: HOLD\'s tip for GreyFang\'s men in the Pit "' + (tipH && tipH.pit) + '"; for the road patrol at ' + (tipH && tipH.outAt) + ' "' + (tipH && tipH.out) + '"');
+    var bnH = tk(function () {
+      var B = wP.beats, iF = -1; B.forEach(function (b, i) { if (iF < 0 && b.t === 'fight' && SN.same(b.at, SN.PIT)) iF = i; }); if (iF < 0) return null;
+      var iN = iF + 1; while (iN < B.length && B[iN].t !== 'fight') iN++;
+      var sw = SN.Show.build(wP, iF, iN, B[iF].at), seen = [];
+      sw.segs.forEach(function (sg) { var bn = SN.Show.scene(sw, sg.t0 + sg.d / 2).banner; var w = bn ? (bn.big + (bn.small ? ' (' + bn.small + ')' : '')) : ''; if (w && seen[seen.length - 1] !== w) seen.push(w); });
+      return seen;
+    });
+    var bigH = (bnH || []).map(function (w) { return w.split(' (')[0]; });
+    ok(!!bnH && /^A FIGHT AT TARLYN'S PIT$/.test(bigH[0]) && bigH[1] === 'THEY HOLD TARLYN\'S PIT' && /GreyFang/.test(bnH[1]) && /half cover from every shot, \+1 morale/.test(bnH[1]) && !bigH.slice(0, 2).some(function (w) { return /^ROUND/.test(w); }),
+      'his word 10-15, holding ground, the show: a band charging GreyFang\'s men in the Pit -- the fight\'s banners in order: ' + (bnH || ['none']).slice(0, 4).join(' / '));
     // ---- no surrender, and a rout of men joins or disbands (his rules 10-15: "when the humans get routed can we do a 'joins group within two' OR ELSE
     // disbands?", "Rout over surrender for the gnolls as well")
     ok(tk(function () { return SN.react(176) === 'rout' && SN.react(100) === 'rout' && SN.react(85) === 'rout' && SN.react(65) === 'retreat' && SN.react(45) === 'back' && SN.react(25) === 'backoff'; }),
