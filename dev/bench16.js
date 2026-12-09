@@ -4888,6 +4888,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // FIRST LAMP'S STORY BEATS (mode=hwbeats1209; js/highway.js, the story build lane's C, H and I, a beat at a time): 1. the first night's shield talk at the hearth --
   // without the Door-Shield, Ulf's two plain lines; with it in the pack, the Burial's law (ASK HIM WHY) or the shorter word (SAY NOTHING); once a pass, then the sleep
   if (get('mode', '') === 'hwbeats1209') {
+    var sceneRun0 = D.highway.sceneRun; D.highway.sceneRun = function* (B, what, run) { // (the road's open-screen scenes without the screen: words as cards, asks as the floor's prompts, a scene's opening mark kept)
+      (D.highway.scenesSeen = D.highway.scenesSeen || []).push(what.name); var fake = { by: function (w, l, f) { return { say: ['{y}' + w.name + '{/}'].concat(l), face: f, who: w }; }, narr: function (l) { return { say: [].concat(l), narr: true }; }, say: function (l, f) { return { say: [].concat(l), face: f }; },
+        ask: function (pr, o, f) { return { ask: [].concat(pr), opts: o, face: f }; }, askBy: function (w, pr, o, f) { return { ask: [].concat(pr), opts: o, face: f, who: w }; } };
+      var g = run(fake), v, k = 0; while (k++ < 200) { var st = g.next(v); v = undefined; if (st.done) break; var y = st.value || {}; if (y.ask) { v = yield { prompt: { title: what.title || (y.who ? y.who.name : what.name).toUpperCase(), lines: y.ask, opts: y.opts.map(function (l, i) { return { label: l, value: i }; }) } }; continue; } if (y.say) { B.card(y.say, 300); yield 1; } } };
     var repHT = { checks: [], errors: [], notes: [] }, memHT = {}, stGHT = D.store.get, stSHT = D.store.set, muHT = D.music, apHT = window.DS.autoPicks, HWT = D.highway, RHT = D.roam, MHT = D.mines;
     function okHT(what, v) { repHT.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     D.store.get = function (k) { return memHT[k] ? JSON.parse(memHT[k]) : null; }; D.store.set = function (k, v) { memHT[k] = JSON.stringify(v); return true; };
@@ -4973,6 +4977,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eHT) { repHT.errors.push(String(eHT && eHT.stack || eHT).slice(0, 900)); }
     D.store.get = stGHT; D.store.set = stSHT; D.music = muHT; window.DS.autoPicks = apHT;
     if (errs.length) repHT.errors = repHT.errors.concat(errs);
+    D.highway.sceneRun = sceneRun0;
     var preHT = document.createElement('pre'); preHT.id = 'out'; preHT.textContent = 'BENCH16 ' + JSON.stringify(repHT);
     document.body.appendChild(preHT);
     return;
@@ -4981,6 +4986,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // dormant in the rune-room sunk two steps, nine cots in the barrack-cut, the trough, the names and the litters); the people on their sheets by their jobs, each with words,
   // the lamp-keeper's and the cook's carrying the road past the lamp at its edges; the hearth's night; the road north another day
   if (get('mode', '') === 'hwlamp1209') {
+    var sceneRun0 = D.highway.sceneRun; D.highway.sceneRun = function* (B, what, run) { // (the road's open-screen scenes without the screen: words as cards, asks as the floor's prompts, a scene's opening mark kept)
+      (D.highway.scenesSeen = D.highway.scenesSeen || []).push(what.name); var fake = { by: function (w, l, f) { return { say: ['{y}' + w.name + '{/}'].concat(l), face: f, who: w }; }, narr: function (l) { return { say: [].concat(l), narr: true }; }, say: function (l, f) { return { say: [].concat(l), face: f }; },
+        ask: function (pr, o, f) { return { ask: [].concat(pr), opts: o, face: f }; }, askBy: function (w, pr, o, f) { return { ask: [].concat(pr), opts: o, face: f, who: w }; } };
+      var g = run(fake), v, k = 0; while (k++ < 200) { var st = g.next(v); v = undefined; if (st.done) break; var y = st.value || {}; if (y.ask) { v = yield { prompt: { title: what.title || (y.who ? y.who.name : what.name).toUpperCase(), lines: y.ask, opts: y.opts.map(function (l, i) { return { label: l, value: i }; }) } }; continue; } if (y.say) { B.card(y.say, 300); yield 1; } } };
     var repHL = { checks: [], errors: [], notes: [] }, memHL = {}, stGHL = D.store.get, stSHL = D.store.set, muHL = D.music, apHL = window.DS.autoPicks, HWL = D.highway, RHL = D.roam, MHL = D.mines;
     function okHL(what, v) { repHL.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     D.store.get = function (k) { return memHL[k] ? JSON.parse(memHL[k]) : null; }; D.store.set = function (k, v) { memHL[k] = JSON.stringify(v); return true; };
@@ -5020,6 +5029,20 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okHL('each speaks: ' + Object.keys(said3).map(function (k) { return k + ' "' + said3[k].slice(0, 40) + '..."'; }).join('; '), Object.keys(said3).length === 6 && Object.keys(said3).every(function (k) { return said3[k].length > 30; }));
       okHL('the lamp-keeper\'s and the cook\'s faint word on the road ahead (his "faint foreshadowing", never named): ' + /Snuffed/.test(said3.lampkeeper1) + ', ' + /scraps pit/.test(said3.cook1) + '; no grimlock named (' + !/grimlock/i.test(said3.lampkeeper1 + said3.cook1) + ')',
         /Snuffed/.test(said3.lampkeeper1) && /scraps pit/.test(said3.cook1) && !/grimlock/i.test(said3.lampkeeper1 + said3.cook1));
+      // (every road dialog on the open screen, his "3 default policy for all": with the benches' runner off, the cook's and Ingrith's talks open the house's open screen, the
+      // speaker on their own face -- the generic dwarf's cook row, Ingrith's portrait)
+      var sr3 = D.highway.sceneRun; D.highway.sceneRun = null;
+      try {
+        D.scenes.length = 0; D.push(B2); var gC = T16fire(B2, 'cook1'); for (var kC = 0; kC < 50 && D.top() === B2; kC++) { var sC = gC.next(); if (sC.done) break; }
+        var scC = D.top(), okC3 = scC !== B2 && !!(scC.o && scC.o.open && typeof scC.o.bg === 'function' && scC.o.id === 'hwscene');
+        var w0 = null; if (okC3 && scC.o.script) { var gS = scC.o.script({ by: function (w, l, f) { return { who: w, say: l, face: f }; }, narr: function (l) { return { say: l }; }, askBy: function (w, p, o, f) { return { who: w, ask: p, opts: o }; } }); w0 = gS.next().value; }
+        D.scenes.length = 0; D.push(B2);
+        okHL('the cook\'s talk on the open screen (' + okC3 + '), on ' + (w0 && w0.who && w0.who.sheet + '/' + w0.face) + ': "' + (w0 && [].concat(w0.say).join(' ').slice(0, 40)) + '..."', okC3 && w0 && w0.who.sheet === 'pt_dwarf' && w0.face === 'cook' && /scraps pit/.test([].concat(w0.say).join(' ')));
+        var Bi = floorHL('?roam=hw_lamp1&at=16,11&face=-1,0&hour=10&flags=sealCleared,ingrithMorning'), gI = T16fire(Bi, 'ingrith'); for (var kI = 0; kI < 50 && D.top() === Bi; kI++) { var sI = gI.next(); if (sI.done) break; }
+        var scI = D.top(), wI = null; if (scI !== Bi && scI.o && scI.o.script) { var gI2 = scI.o.script({ by: function (w, l, f) { return { who: w, say: l, face: f }; }, narr: function (l) { return { say: l }; }, askBy: function (w, p, o, f) { return { who: w, ask: p, opts: o }; } }, {}); wI = gI2.next().value; }
+        okHL('Ingrith\'s ask at the bay on the open screen (' + !!(scI !== Bi && scI.o && scI.o.open) + '), her face ' + (wI && wI.who && wI.who.sheet) + ', its choice ' + (wI && (wI.opts || []).join('/')), scI !== Bi && scI.o && scI.o.open && wI && wI.who.sheet === 'pt_ingrith' && (wI.opts || []).join() === 'WALK WITH HER,NOT YET');
+        D.scenes.length = 0;
+      } finally { D.highway.sceneRun = sr3; }
       B2.roam.flags.sealCleared = 1; B2.roam.flags.tinyHutGiven = 1; var ru = ulfSay(B2);
       okHL('Ulf after the breach is broken: "' + ru.slice(0, 80) + '..."', /camp is broken/.test(ru));
       // 3b. THE SAVE (RULED 12-09, "yes to those two leans"): First Lamp saves, the road's floors do not; its door THE WORLD's, the bay its gate
@@ -5038,6 +5061,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eHL) { repHL.errors.push(String(eHL && eHL.stack || eHL).slice(0, 900)); }
     D.store.get = stGHL; D.store.set = stSHL; D.music = muHL; window.DS.autoPicks = apHL;
     if (errs.length) repHL.errors = repHL.errors.concat(errs);
+    D.highway.sceneRun = sceneRun0;
     var preHL = document.createElement('pre'); preHL.id = 'out'; preHL.textContent = 'BENCH16 ' + JSON.stringify(repHL);
     document.body.appendChild(preHL);
     return;

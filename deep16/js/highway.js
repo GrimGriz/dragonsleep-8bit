@@ -249,9 +249,12 @@
       HW.scoutsLast = set;
       yield* M.inPlace(B, 'hwscouts', set);
       if (!flags[HW.SCOUTS.flag]) return;
-      B.card(R.wrap([HW.LINES.scoutsWon]), 260); yield 30;
     }
-    flags.breachSealed = 1; D.sfx('confirm'); B.card(R.wrap(HW.LINES.sealing), 420); yield 40;
+    flags.breachSealed = 1; D.sfx('confirm');
+    yield* HW.scene(B, { name: 'Ingrith Scalebeam', what: 'at the cut seal' }, function* (sc) { // (the open screen: his "3 default policy for all")
+      if (flags[HW.SCOUTS.flag]) yield sc.narr([HW.LINES.scoutsWon]);
+      yield sc.narr([HW.LINES.sealing[0]]); yield sc.by(HW.WHO.ingrith, [HW.LINES.sealing[1]], 'welcoming');
+    });
     yield* M.go(B, HW.BREACH, [26, 20], [1, 0], [], null, { quiet: true }); // (the floor laid again: the neck shut, the seal whole; the party on the road's shoulder outside it)
   };
   // the truesilver in the cut (the first game's S.vein: not with goblins at your back; once, a lump the size of a fist)
@@ -392,9 +395,13 @@
   HW.circleDue = function (flags) { return !!(flags.breachSealed && flags.ingrithWalks && !flags.lamp1circle); };
   HW.circleSpin = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.circleDue(flags) || !M.hasGuest(B, 'ingrith')) return;
-    flags.lamp1circle = 1; D.sfx('confirm'); B.card(R.wrap(HW.CIRCLE.spin), 420); yield 40;
+    flags.lamp1circle = 1; D.sfx('confirm');
+    yield* HW.scene(B, { name: 'Pyro', what: 'the circle in the rune-room' }, function* (sc) {
+      yield sc.narr(HW.CIRCLE.spin);
+      yield sc.by(HW.WHO.pyro, [R.say8('deep.lamp1Pyro')], 'welcoming'); yield sc.by(HW.WHO.pyro, [HW.CIRCLE.pyro], 'attentive');
+      yield sc.narr([R.say8('deep.pyroJoins')]);
+    });
     flags.pyroArrived = 1; flags.pyroLeads = 1; M.guestIn(B, 'pyro');
-    B.card(R.wrap(['{y}Pyro{/} ' + R.say8('deep.lamp1Pyro'), '{y}Pyro{/} ' + HW.CIRCLE.pyro, R.say8('deep.pyroJoins')]), 420); D.sfx('popup'); yield 40;
     yield* HW.lampGive(B);
     var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); // (the floor laid again: the circle lit)
   };
@@ -411,9 +418,11 @@
   HW.lampGive = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (flags.lampGiven) return;
     flags.lampGiven = 1; flags.ledgerCharges = 3; R.give(B, 'ledgerlamp', 1, 'Ingrith'); D.sfx('chest');
-    B.card(R.wrap(HW.LAMPGIVE.give.concat(['{y}' + ((DS.DATA.items.ledgerlamp || {}).name || 'Ledger-Lamp') + '{/} to the pack: three charges.'])), 480); yield 40;
+    yield* HW.scene(B, { name: 'Ingrith Scalebeam', what: 'by the lit wheel' }, function* (sc) {
+      yield sc.by(HW.WHO.ingrith, HW.LAMPGIVE.give, 'attentive');
+      yield sc.narr(['{y}' + ((DS.DATA.items.ledgerlamp || {}).name || 'Ledger-Lamp') + '{/} to the pack: three charges.', HW.LAMPGIVE.home]);
+    });
     if (M.hasGuest(B, 'ingrith')) M.guestOut(B, 'ingrith');
-    B.card(R.wrap([HW.LAMPGIVE.home]), 300); D.sfx('popup'); yield 30;
   };
   // THE TINY HUT FROM ULF (the story build lane's B: "The reward: sheet_tinyhut ... given at First Lamp by Ulf on lamp1 & sealCleared & !clearedWithDwarves (once;
   // tinyHutGiven): 'You cleared it alone. This was in the station's chest for whoever did.'"; his 10-14 "'something special' is more magic item type reward, maybe a spell
@@ -425,7 +434,7 @@
   HW.tinyHut = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.tinyHutDue(flags)) return;
     var nm = HW.tinyHutGive(B);
-    B.card(R.wrap(['{y}Ulf, the warden{/}', HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.']), 400); yield 30;
+    yield* HW.scene(B, { name: 'Ulf, the warden', what: 'in the bay' }, function* (sc) { yield sc.by(HW.WHO.ulf, [HW.TINYHUT.line], 'glad'); yield sc.narr(['{y}' + nm + '{/} to the pack.']); });
   };
   // ULF ON HIS TALKING PORTRAIT (pt_ulf, the art desk's, cut 11-21 and worn by no one till the road: the story build lane's people, "the lamps are not on the grid"): his word
   // on the counter's screen as the king's and Ketil's are (js/counter.js C.VENDORS, C.SCRIPTS; js/solskaft.js) -- his two lines, the faces by what is said, and the Tiny Hut
@@ -458,18 +467,42 @@
     var sc = new C.Counter(B, { id: 'ulf', name: 'Ulf, the warden', place: 'First Lamp', what: 'in the bay', room: true, open: true, bg: HW.shot(B), script: function (s) { return C.SCRIPTS.hwulf(s, B); } });
     HW.ulfLast = sc; D.push(sc); while (!sc.done) yield 1;
   };
+  // EVERY ROAD DIALOG ON THE OPEN SCREEN (12-09, his clarification of the note above: "3 default policy for all, but I was at opening the gate when i typed it"): the road's
+  // talks that were cards and prompts over the floor -- the people of First Lamp, the shield talk, Ingrith's morning and her ask, the sealing, the circle and Pyro, the
+  // Ledger-Lamp, the Tiny Hut -- are scenes on the open screen, each speaker on their own face (js/counter.js Counter.by: { name, sheet, side }; the generic dwarf's rows for
+  // the lamp-keeper, the cook and the file's troopers, pt_dwarf), a narration in its middle box (Counter.narr), a choice its ask (Counter.askBy). What a scene decides comes
+  // back in its result; the floor's own doings (a guest in, the floor laid again) come after the screen is down. The signs on the station's things stay the floor's cards: they
+  // are no one's words. HW.sceneRun, when set, runs a scene without the screen (the benches: its words as cards, its asks as the floor's prompts)
+  HW.WHO = {
+    ulf: { name: 'Ulf, the warden', sheet: 'pt_ulf', side: 'right' }, ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' }, pyro: { name: 'Pyro', sheet: 'pt_pyro', side: 'right' },
+    lampkeeper1: { name: 'The lamp-keeper', sheet: 'pt_dwarf', side: 'right', row: 'lampkeeper' }, cook1: { name: 'The cook', sheet: 'pt_dwarf', side: 'right', row: 'cook' },
+    hwtrooper1: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, hwtrooper2: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' },
+    hwtrooper3: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }
+  };
+  HW.scene = function* (B, what, fn) {
+    var res = {}, run = function (sc) { return fn(sc, res); }, C = D.counter;
+    if (HW.sceneRun) { yield* HW.sceneRun(B, what, run, res); return res; }
+    var key = D.roam.def && D.roam.def.key, F = key && M.FLOORS[key];
+    var sc = new C.Counter(B, { id: 'hwscene', name: what.name, place: (F && F.place) || 'The Highway', what: what.what || '', room: true, open: true, bg: HW.shot(B), script: run });
+    HW.sceneLast = sc; D.push(sc); while (!sc.done) yield 1;
+    return res;
+  };
   HW.ingrithDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.breachSealed); };
   HW.morning = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.ingrithDue(flags) || flags.ingrithMorning) return;
-    flags.ingrithMorning = 1; D.sfx('popup'); B.card(R.wrap([HW.INGRITH.come]), 400); yield 30;
-    yield* HW.ingrithAsk(B);
+    flags.ingrithMorning = 1; D.sfx('popup');
+    yield* HW.ingrithAsk(B, true);
   };
-  HW.ingrithAsk = function* (B) {
-    var flags = B.roam.flags, R = D.roam, u = B.units.filter(function (x) { return x.npc === 'ingrith'; })[0];
-    var a = yield { prompt: { who: u || B.roam.token, title: 'INGRITH SCALEBEAM', lines: R.wrap(HW.INGRITH.ask), opts: [{ label: 'WALK WITH HER', value: 0 }, { label: 'NOT YET', value: 1 }] } };
-    if (a !== 0) { D.sfx('popup'); B.card(R.wrap([HW.INGRITH.waits]), 300); yield 20; if (!u) { var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); } return; } // (she stands at the bay: the floor laid again)
+  HW.ingrithAsk = function* (B, come) {
+    var flags = B.roam.flags, u = B.units.filter(function (x) { return x.npc === 'ingrith'; })[0];
+    var r = yield* HW.scene(B, { name: 'Ingrith Scalebeam', what: come ? 'first light, in the bay' : 'by the slate' }, function* (sc, res) {
+      if (come) yield sc.narr([HW.INGRITH.come]);
+      res.a = yield sc.askBy(HW.WHO.ingrith, HW.INGRITH.ask, ['WALK WITH HER', 'NOT YET'], 'attentive');
+      yield res.a === 0 ? sc.narr([HW.INGRITH.joins]) : sc.by(HW.WHO.ingrith, [HW.INGRITH.waits], 'weary');
+    });
+    if (r.a !== 0) { if (!u) { var t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); } return; } // (she stands at the bay: the floor laid again)
     flags.ingrithWalks = 1; if (u) { B.units = B.units.filter(function (x) { return x !== u; }); D.grid.setup(B.map, B.units); }
-    M.guestIn(B, 'ingrith'); D.sfx('confirm'); B.card(R.wrap([HW.INGRITH.joins]), 300); yield 30;
+    M.guestIn(B, 'ingrith'); D.sfx('confirm');
   };
   // FIRST LAMP'S NIGHT -- THE SHIELD TALK (the story build lane's I and C: "the first rest at First Lamp plays S.lampNight(1) before lampRest: the shield talk -- Ulf and
   // the party at the hearth; if the Door-Shield is in the pack, the Burial's law of the line in Ulf's mouth (Audun's line ended at Third Lamp; the ledger released it; Asmund
@@ -494,10 +527,14 @@
   HW.night1 = function* (B) {
     var R = D.roam, flags = B.roam.flags, N = HW.NIGHT1, u = B.units.filter(function (x) { return x.npc === 'ulf'; })[0]; if (flags[N.flag]) return;
     flags[N.flag] = 1; HW.night1Last = { shield: HW.hasShield(B), asked: null };
-    if (!HW.night1Last.shield) { D.sfx('popup'); B.card(R.wrap(['{y}Ulf, the warden{/}'].concat(N.plain)), 400); yield 30; return; }
-    var a = yield { prompt: { who: u || B.roam.token, title: 'ULF, AT THE HEARTH', lines: R.wrap(N.shield), opts: [{ label: 'ASK HIM WHY', value: 0 }, { label: 'SAY NOTHING', value: 1 }] } };
-    HW.night1Last.asked = a === 0;
-    D.sfx('popup'); B.card(R.wrap(['{y}Ulf, the warden{/}'].concat(a === 0 ? [N.ask, N.after] : [N.after])), 420); yield 30;
+    var shield = HW.night1Last.shield;
+    var r = yield* HW.scene(B, { name: 'Ulf, the warden', what: 'at the hearth', title: 'ULF, AT THE HEARTH' }, function* (sc, res) {
+      if (!shield) { yield sc.narr([N.plain[0]]); yield sc.by(HW.WHO.ulf, [N.plain[1]], 'weary'); return; }
+      res.a = yield sc.askBy(HW.WHO.ulf, N.shield, ['ASK HIM WHY', 'SAY NOTHING'], 'grave');
+      if (res.a === 0) yield sc.by(HW.WHO.ulf, [N.ask], 'grave');
+      yield sc.by(HW.WHO.ulf, [N.after], 'weary');
+    });
+    HW.night1Last.asked = shield ? r.a === 0 : null;
   };
 
   // ---------------------------------------------------------------- THE JOURNAL'S TWO MISSIONS (LEAN BUILT, NOT RULED: the 12-02 desk's lean, "two missions, 'Meet Pyro
@@ -697,7 +734,8 @@
       if (trig.npc === 'ingrith' && HW.ingrithDue(B.roam.flags) && !B.roam.flags.ingrithWalks) { yield* HW.ingrithAsk(B); return; } // (her ask again, at the bay)
       if (trig.npc === 'ulf' && D.counter && D.counter.Counter && D.SHEETS && D.SHEETS.pt_ulf) { yield* HW.ulfTalk(B); return; } // (his word on his face over the bay: HW.ulfTalk below)
       if (trig.npc === 'ulf' && HW.tinyHutDue(B.roam.flags)) { B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf('ulf', B.roam.flags))), 420); D.sfx('popup'); yield 20; yield* HW.tinyHut(B); return; }
-      B.card(D.roam.wrap(['{y}' + f.job + '{/}'].concat(HW.wordsOf(trig.npc, B.roam.flags))), 420); D.sfx('popup'); yield 20; return;
+      var who = HW.WHO[trig.npc] || { name: f.job, sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, ws = HW.wordsOf(trig.npc, B.roam.flags);
+      yield* HW.scene(B, { name: who.name, what: HW.where(def.key) }, function* (sc) { yield sc.by(who, ws, who.row || 'attentive'); }); return; // (on the open screen, his "3 default policy for all")
     }
     yield* fire0.apply(this, arguments);
   };
