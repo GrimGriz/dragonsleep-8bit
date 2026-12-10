@@ -10324,14 +10324,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okW9('the falls-works: the footbridge ' + br.length + ' pieces, flipped ' + br.filter(function (p) { return p.skFlip; }).length + '; the launder\'s drop ' + sp.length + ', flipped ' + sp.filter(function (p) { return p.skFlip; }).length,
         br.length === 3 && br.every(function (p) { return p.skFlip; }) && sp.length === 1 && sp[0].skFlip === true);
       // 4. THE DEFAULT FOR ALL (his "3 default policy for all"): past Sólskaft too -- Jory at the Warrens' mouth camp on the open screen; Silverton's floors HELD on the counter
-      // (C.OPEN_HELD: their keepers' screens a pass of their own) -- Vera on the street there (RED: Sólskaft's alone, or none)
+      // (C.OPEN_HELD: their keepers' screens a pass of their own) -- Vera on the street there (RED: Sólskaft's alone, or none); TURNED 12-10 (keepers-1210): Vera on the open screen too
       var Bw = floorW9('?roam=warrens&hour=9&lvl=3'), jo = talkW9(Bw, 'jory'), Bt = floorW9('?roam=silverton&hour=10&lvl=3'), ve = talkW9(Bt, 'vera');
       // 5. RAGNA'S WHEEL IN ITS RACE (his "the ones that came in the last prop zip that were the redraws": the page-3 redraw draws the race under its paddles along y): the wheel on
       // the covenant's channel's own squares (works 13, 8-9), no channel tile under it, its word there (RED: beside it at 14, the channel tiles running under nothing)
       var FX9 = SKw9.FX, rg = Bg.map.props.filter(function (p) { return /^ragna_wheel/.test(p.skName); }).map(function (p) { return (p.sq.x - FX9) + ',' + p.sq.y; }), under9 = Bg.map.props.filter(function (p) { return /^race_y_v2/.test(p.skName) && p.sq.x === FX9 + 12 && (p.sq.y === 6 || p.sq.y === 7); }).length;
       var rowV = [6, 7].map(function (y) { return (SKw9.JROWS[y] || '').charAt(FX9 + 12) + (SKw9.JROWS[y] || '').charAt(FX9 + 13); }).join(' ');
       okW9('Ragna\'s wheel in its race: laid at ' + rg.join(' ') + ', channel tiles under it ' + under9 + ', its squares (13,14) "' + rowV + '"', rg.join(' ') === '12,6' && under9 === 0 && rowV === 'V= V=');
-      okW9('the default for all: Jory at the Warrens\' mouth camp ' + sh(jo) + '; held in Silverton: Vera ' + sh(ve) + ' (C.OPEN_HELD ' + Object.keys(CW9.OPEN_HELD || {}).join(',') + ')', jo.counter && jo.open && ve.counter && !ve.open);
+      okW9('the default for all: Jory at the Warrens\' mouth camp ' + sh(jo) + '; in Silverton too since 12-10 (keepers-1210, mode=keepers1210): Vera ' + sh(ve) + ' (C.OPEN_HELD ' + (Object.keys(CW9.OPEN_HELD || {}).join(',') || 'none') + ')', jo.counter && jo.open && ve.counter && ve.open);
     } catch (eW9) { repW9.errors.push(String(eW9 && eW9.stack || eW9).slice(0, 900)); }
     D.store.get = stGW9; D.store.set = stSW9; D.music = muW9;
     var preW9 = document.createElement('pre'); preW9.id = 'out'; preW9.textContent = 'BENCH16 ' + JSON.stringify(repW9);
@@ -20616,8 +20616,64 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preFX);
     return;
   }
+  // SILVERTON'S KEEPERS ON THE OPEN SCREEN, 12-10 (mode=keepers1210; deep16/js/counter.js C.COUNTER, C.isShopTalk, C.OPEN_HELD, C.talkOpen -- the keepers seat keepers-1210, on the
+  // lanes desk's slot of his "have lanes slot that for next session"; the house rule RULED 12-09, Griz: "1 - default to game-as-dialog-background format, with exception for shops
+  // I guess?", "default policy for all, but I was at opening the gate when i typed it"): every keeper with a portrait on Silverton's street, at its doors, in each room off it and
+  // on the Hex's three floors, talked to as the game does it (T.fire) -- which screen comes up, the counter or the open screen with the floor drawn behind the words, against
+  // the table the seat put to him (KPC below: a shop or a service keeps its counter; every other talk goes over the game). Each open screen drawn once, its floor behind it
+  if (get('mode', '') === 'keepers1210') {
+    var repKp = { checks: [], errors: [], report: [] }, memKp = {}, stGKp = D.store.get, stSKp = D.store.set, CKp = D.counter, TKp = D.town, HKp = D.house, RKp = D.roam, XKp = D.hex;
+    function okKp(what, v) { repKp.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveKp(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function floorKp() { var B = D.top(); if (B && B.baking) { B.baking = false; B.enter(); } D.battle = B; if (B && B.co) driveKp(B.co, null, 2); return B; }
+    function offKp(B) { while (D.top() !== B && D.scenes.length > 1) D.pop(); }
+    // the keepers who keep their counter: the shops (shelves) and the services (silver across a counter for a night, a floor, a stitch, the scales, a pie, a sending, a reading,
+    // a gallon) -- every other keeper talked to here goes over the game
+    var KPC = { winters: 'shop', ned: 'shop', kessler: 'shop', calla: 'shop', kasten: 'shop', lucia: 'shop', vilar: 'shop', marko: 'shop', lisbet: 'shop', percy: 'shop', signy: 'shop', kael: 'shop', falstaff: 'shop', higertha: 'shop', concession: 'shop',
+      cassia: 'service', aldwin: 'service', davos: 'service', barber: 'service', hessle: 'service', marta: 'service', merrick: 'service', sylvia: 'service', bartenderS: 'service', bartenderE: 'service' };
+    D.store.get = function (k) { return memKp[k] ? JSON.parse(memKp[k]) : null; }; D.store.set = function (k, v) { memKp[k] = JSON.stringify(v); return true; };
+    try {
+      HKp.playing = false; HKp.cur = null; var recKp = HKp.fresh('lymen'); HKp.begin(recKp, 0); var B = floorKp(), rows = [], seen = {};
+      var tryKp = function (tr, where) {
+        var id = tr.npc || String(tr.id).split(':')[1]; if (!id || !CKp.takes(id) || seen[id]) return; seen[id] = 1;
+        offKp(B); var key = RKp.def.key, g = tr.direct ? CKp.talk(B, id) : TKp.fire(B, tr); driveKp(g, function () { return D.top() instanceof CKp.Counter; }, 800);
+        var sc = D.top() instanceof CKp.Counter ? D.top() : null, row = { id: id, where: where, key: key, screen: sc ? (sc.o.open ? 'open' : 'counter') : 'none', bg: false, err: null };
+        if (sc) { try { sc.typeSync(); sc.typeAt.t0 = -1e9; var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var cx = cv.getContext('2d'); sc.draw(cx); if (get('shots', '') && /(^|,)/.test(',' + get('shots', '') + ',') && (',' + get('shots', '') + ',').indexOf(',' + id + ',') >= 0) (repKp.shots = repKp.shots || {})[id] = cv.toDataURL('image/png'); /* (shots=<ids>: the screen as drawn, for a seat's own eyes) */ row.bg = !!(sc.o.bg && sc.o.bg(cx, 0, 0, D.W, D.H, false)); } catch (eD) { row.err = String(eD).slice(0, 160); } }
+        rows.push(row); offKp(B);
+      };
+      var streetKp = function () { return (RKp.def.src8.triggers || []).slice(); };
+      // the street: its people, then each door -- a room's keeper and who stands beside them inside, or the word at a door with no room behind it
+      streetKp().forEach(function (tr) { if (tr.town === 'talk') tryKp(tr, 'the street'); });
+      streetKp().forEach(function (tr) {
+        if (tr.town !== 'door' || /^hex:/.test(tr.id)) return;
+        if (!TKp.hasRoom(tr.id)) { tryKp(tr, 'at the door, ' + tr.id); return; }
+        driveKp(TKp.fire(B, tr), null, 800); offKp(B); if (RKp.def.key !== 'room') return;
+        (RKp.def.src8.triggers || []).forEach(function (t2) { if (t2.town === 'talk') tryKp(t2, 'in ' + tr.id); });
+        offKp(B); driveKp(TKp.goOut(B), null, 400);
+      });
+      // on the street with no square of their own this hour (Signy by pin 26, Elsbeth with her candles by 23): the word had as the counter has it (C.talk), the street behind
+      ['signy', 'elsbethCandles'].forEach(function (id) { if (!seen[id]) tryKp({ id: 'talk:' + id, npc: id, direct: true }, 'the street, by the talk itself'); });
+      // the Hex: its three floors, laid one by one (js/hex.js HX.lay)
+      var hexT = streetKp().filter(function (t) { return t.id === 'hex:front'; })[0];
+      if (hexT) { driveKp(TKp.fire(B, hexT), null, 800); offKp(B);
+        [1, 2, 3].forEach(function (lv) { XKp.lay(B, lv, lv === 1 ? XKp.ENTRY.front[0] : XKp.spiralSq()[0], [0, 1]); (RKp.def.src8.triggers || []).forEach(function (t3) { if (t3.town === 'talk') tryKp(t3, 'the Hex, floor ' + lv); }); }); }
+      rows.forEach(function (r) { repKp.report.push('  ' + r.id + ' (' + r.where + ', ' + r.key + '): ' + r.screen + (r.screen === 'open' ? (r.bg ? ', the floor behind' : ', NO FLOOR BEHIND') : '') + (r.err ? ' ERR ' + r.err : '')); });
+      var onS = rows.filter(function (r) { return r.screen !== 'none'; }), wrongKp = onS.filter(function (r) { return r.screen !== (KPC[r.id] ? 'counter' : 'open'); }), byKey = function (k) { return onS.filter(function (r) { return r.key === k; }); };
+      okKp('1 walked ' + rows.length + ' keepers with a portrait -- the street, its doors, ' + byKey('room').length + ' in rooms, ' + onS.filter(function (r) { return /^hex/.test(r.key); }).length + ' in the Hex; ' + onS.length + ' on a screen of the counter\'s', rows.length >= 50 && byKey('room').length >= 15 && onS.filter(function (r) { return /^hex/.test(r.key); }).length >= 8);
+      okKp('2 each on the screen the table says (a shop or a service its counter, every other talk over the game)' + (wrongKp.length ? ' -- NOT: ' + wrongKp.map(function (r) { return r.id + ' ' + r.screen; }).join(', ') : ''), !wrongKp.length);
+      ['silverton', 'room', 'hex1', 'hex2'].forEach(function (k, i) { var o = byKey(k).filter(function (r) { return r.screen === 'open'; }); okKp('3' + 'abcd'.charAt(i) + ' ' + k + ': ' + o.length + ' talks over the game (' + o.map(function (r) { return r.id; }).join(', ') + ')', o.length >= 1); });
+      var noBg = onS.filter(function (r) { return r.screen === 'open' && !r.bg; }), errK = onS.filter(function (r) { return r.err; });
+      okKp('4 every open screen drawn with its floor behind the words, none in error' + (noBg.length || errK.length ? ' -- NOT: ' + noBg.concat(errK).map(function (r) { return r.id + (r.err ? ' ' + r.err : ''); }).join(', ') : ''), !noBg.length && !errK.length);
+      var missK = Object.keys(KPC).filter(function (k) { return !onS.some(function (r) { return r.id === k; }); });
+      okKp('5 every keeper the table keeps on the counter was walked and kept it' + (missK.length ? ' -- not walked: ' + missK.join(', ') : ''), !missK.length);
+    } catch (eKp) { repKp.errors.push(String(eKp && eKp.stack || eKp).slice(0, 900)); }
+    D.store.get = stGKp; D.store.set = stSKp; if (HKp) { HKp.playing = false; HKp.cur = null; }
+    var preKp = document.createElement('pre'); preKp.id = 'out'; preKp.textContent = 'BENCH16 ' + JSON.stringify(repKp);
+    document.body.appendChild(preKp);
+    return;
+  }
   if (get('mode', '') === 'hours1028') {
-    var repHw = { checks: [], errors: [] }, memHw = {}, stGHw = D.store.get, stSHw = D.store.set, CHw = D.counter, THw = D.town, HHw = D.house, RHw = D.roam, WHw = D.world, HWw = D.hours, apHw = window.DS.autoPicks, IHw = D.input;
+    var repHw ={ checks: [], errors: [] }, memHw = {}, stGHw = D.store.get, stSHw = D.store.set, CHw = D.counter, THw = D.town, HHw = D.house, RHw = D.roam, WHw = D.world, HWw = D.hours, apHw = window.DS.autoPicks, IHw = D.input;
     function okHw(what, v) { repHw.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     function driveHw(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 20000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
     function topHw() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
@@ -20627,7 +20683,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function offHw(B) { while (D.top() !== B && D.scenes.length > 1) D.pop(); }
     function cardsHw(B) { if (B.saidHw) return; B.saidHw = []; var c0 = B.card; B.card = function (ls) { B.saidHw.push(window.DS.stripCodes([].concat(ls).join(' '))); return c0.apply(this, arguments); }; }
     function lastHw(B) { return B.saidHw[B.saidHw.length - 1] || ''; }
-    function clickHw(sc, b) { if (!b) return false; var mo = IHw.mouse, k = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved }; mo.x = b.x + b.w / 2; mo.y = b.y + b.h / 2; mo.inside = true; mo.click = true; mo.moved = true; sc.update(); Object.assign(mo, k); return true; }
+    function clickHw(sc, b) { if (!b) return false; if (sc.typed && !sc.typed()) { sc.typeSync(); sc.typeAt.t0 = -1e9; } /* (an open screen types its words out first: a player's click finishes the typing -- Silverton turned, 12-10) */ var mo = IHw.mouse, k = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved }; mo.x = b.x + b.w / 2; mo.y = b.y + b.h / 2; mo.inside = true; mo.click = true; mo.moved = true; sc.update(); Object.assign(mo, k); return true; }
     // a word with someone on the floor: a card's, or the counter's screen read through (each question answered by the first option matching `pick`, else LEAVE)
     function talkHw(B, id, pick) {
       var tr = trigHw('talk:' + id); if (!tr) return null; var g = THw.fire(B, tr), out = [], k = 0;
@@ -31666,8 +31722,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function trigW(id) { return (D.roam.def.src8.triggers || []).filter(function (t) { return t.id === id; })[0]; }
     function fireW(B, id) { var tr = trigW(id); if (!tr) return null; var g = TW.fire(B, tr); driveW(g, upW, 600); return g; }
     function goW(sc, go, label) { var b = sc.buttons().filter(function (q) { return q.go === go && (label == null || q.label === label); })[0]; return clickW(sc, b); }
-    function clickW(sc, b) { if (!b) return false; var mo = D.input.mouse, k = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved }; mo.x = b.x + b.w / 2; mo.y = b.y + b.h / 2; mo.inside = true; mo.click = true; mo.moved = true; sc.update(); Object.assign(mo, k); return true; } // (every choice pressed by a click on its drawn box: the mouse alone -- a button whose box will not take a click fails here)
-    function readW(sc) { var out = [], k = 0; while (!sc.done && sc.wait && sc.wait.say && k++ < 40) { out = out.concat(sc.wait.say); goW(sc, 'next'); } return out; } // (every page read, till a question or the end)
+    function clickW(sc, b) { if (!b) return false; if (sc.typed && !sc.typed()) { sc.typeSync(); sc.typeAt.t0 = -1e9; } /* (an open screen types its words out first: a player's click finishes the typing -- Silverton turned, 12-10) */ var mo = D.input.mouse, k = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved }; mo.x = b.x + b.w / 2; mo.y = b.y + b.h / 2; mo.inside = true; mo.click = true; mo.moved = true; sc.update(); Object.assign(mo, k); return true; } // (every choice pressed by a click on its drawn box: the mouse alone -- a button whose box will not take a click fails here)
+    function readW(sc) { var out = [], k = 0, w0 = null; while (!sc.done && sc.wait && sc.wait.say && k++ < 40) { if (sc.wait !== w0) out = out.concat(sc.wait.say); w0 = sc.wait; goW(sc, 'next'); } return out; } // (every page read, till a question or the end; a wait's lines once, however many pages its box makes of them -- the open screen's narrower box pages more, Silverton turned 12-10)
     function readQW(sc) { return readW(sc).concat((sc.wait && sc.wait.ask) || []); } // (and the question's own words: a shelves keeper's line is the question since 10-28, no OK before it -- mode=housenotes1028)
     function inW(B, id) { driveW(TW.fire(B, trigW(id)), null, 600); return D.roam.def.room === id; }
     function outW(B) { driveW(TW.goOut(B), null, 200); return !D.roam.def.room; }

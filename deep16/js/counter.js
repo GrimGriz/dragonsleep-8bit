@@ -958,13 +958,21 @@
       ctx.fillStyle = (D.hours && D.hours.SHOT && D.hours.SHOT.dim) || 'rgba(8,10,28,0.2)'; ctx.fillRect(0, 0, D.W, D.H); return true;
     };
   };
+  // THE SERVICES THAT KEEP THEIR COUNTER (2026-12-10, the keepers seat keepers-1210, on the lanes desk's slot of his "have lanes slot that for next session"): a keeper
+  // whose script sells, or takes silver for a service across a counter, keeps the counter screen -- named here, one by one, so a script's words cannot move a keeper by
+  // chance (the 12-09 test read each script's source for "shelves", "C.inn", "C.chapel" or "services", and the inn's, the leech-house's, Venn's, Hessle's, Marta's, Merrick's
+  // and Sylvia's carried none of them). The Hex's hatches and Mama's (shelves); Cassia's rooms, Aldwin's floor, Davos's stitching, Venn's (the rest offers and the stitch
+  // paid); Hessle's scales; Marta's pies cooked for silver; Merrick's window; Sylvia's reading (five silver the cup); the Hex's bar (a gallon and a short rest).
+  // A word at a door with no room behind it (Mela at the Stew's, Mical, Brennan at the forge, Venn Hale, Tam, Kess) is a talk, over the game, unless its keeper is one of these
+  // (Venn the barber stitches at his): the 12-09 rule kept every door's word on the counter, and his rule's one exception is a shop
+  C.COUNTER = { hatch: 1, lucia: 1, inn: 1, chapel: 1, leech: 1, barber: 1, hessle: 1, marta: 1, lantern: 1, swann: 1, bar: 1 };
   C.isShopTalk = function (v, shop, door) {
-    if (door || shop || v.shop || v.script === 'winters' || v.script === 'ned') return true;
-    var f = v.script && C.SCRIPTS[v.script]; return !!f && /shelves|C\.inn|C\.chapel|services/.test(String(f));
+    if (shop || v.shop || v.own || v.script === 'winters' || v.script === 'ned' || C.COUNTER[v.script]) return true;
+    var f = v.script && C.SCRIPTS[v.script]; return !!f && /shelves/.test(String(f));
   };
-  // HELD: Silverton's floors (the town and its rooms, def.town) keep the counter screen for now -- their keepers' screens carry rooms, the lantern window, the reading and the
-  // like, and their benches read that screen; turning them is a pass of its own, put to him by the seat (its report of 12-09). By the floor's key: the street, a room off it, the Hex
-  C.OPEN_HELD = { silverton: 1, room: 1, hex: 1 };
+  // SILVERTON TURNED (2026-12-10, keepers-1210): its floors -- the street, a room off it, the Hex -- held on the counter screen 12-09 till a pass of their own; turned now,
+  // the house rule there too. A floor named here keeps the counter screen for every talk on it (none: the switch stays for a floor that must)
+  C.OPEN_HELD = {};
   C.talkOpen = function (B, id, v, shop, door) {
     var def = D.roam && D.roam.def;
     if (!B || !B.roam || !def || C.OPEN_HELD[def.key] || !D.ui || !D.ui.drawBattle || C.isShopTalk(v || {}, shop, door)) return null;
