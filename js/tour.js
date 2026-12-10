@@ -129,8 +129,20 @@
   T.walkFrom = function () { var f = T.walkAll()._from; return f && f.slot != null && Date.now() - (f.at || 0) < 12 * 3600 * 1000 ? f.slot : null; };
   // what the cards earned that game, said when it is taken up again (T.walkTakeEarned; deep16/js/eyeswalk.js EW.welcome) -- 11-16 night, his "the 'leave' sylvias table didn't
   // hand off or notice of xp and hand off back to the game i talked to her with"
-  T.walkEarn = function (each) { var a = T.walkAll(), f = a._from; if (!f) return; f.cards = (f.cards || 0) + 1; f.earned = (f.earned || 0) + (each || 0); put(WKEY, JSON.stringify(a)); };
-  T.walkTakeEarned = function () { var a = T.walkAll(), f = a._from; if (!f || !f.cards) return null; var r = { cards: f.cards, each: f.earned || 0 }; f.cards = 0; f.earned = 0; put(WKEY, JSON.stringify(a)); return r; };
+  T.walkEarn = function (each, how) { var a = T.walkAll(), f = a._from; if (!f) return; if (how === 'asked') f.asked = (f.asked || 0) + 1; else f.cards = (f.cards || 0) + 1; f.earned = (f.earned || 0) + (each || 0); put(WKEY, JSON.stringify(a)); };
+  T.walkTakeEarned = function () { var a = T.walkAll(), f = a._from; if (!f || !(f.cards || f.asked)) return null; var r = { cards: f.cards || 0, asked: f.asked || 0, each: f.earned || 0 }; f.cards = 0; f.asked = 0; f.earned = 0; put(WKEY, JSON.stringify(a)); return r; };
+  // EVERY CARD PAYS (2026-12-10, the card seat cards-1210; Griz: "Yes, pay every card", to the lanes desk's "Should every answered card pay its 50 XP, not just the walked
+  // ones?"): a card answered to its end -- its asks, or a verdict -- pays its 50 once, whatever its kind, by the walk's own road (deep16/js/eyeswalk.js EW.pay, set here as
+  // T.payHook): one pay a card, a scene's rows together; a card its walk paid already (or any of its rows) pays nothing more; a pass pays nothing; with no game at her booth
+  // nothing is paid, as the walk's. Marked on the walk's store as the walk marks it (xp), `asked` beside it so the card never reads as walked. Returns EW.pay's, or null
+  T.payHook = null;
+  T.paidAny = function (ids) { var a = T.walkAll(); return (ids || []).some(function (id) { return a[id] && a[id].xp; }); };
+  T.payCard = function (ids) {
+    ids = (ids || []).filter(Boolean); if (!ids.length || !T.payHook || T.paidAny(ids)) return null;
+    var r = T.payHook('asked'), a = T.walkAll();
+    ids.forEach(function (id) { var w = a[id] || {}; w.done = w.done || []; w.xp = true; w.asked = true; a[id] = w; }); put(WKEY, JSON.stringify(a));
+    return r;
+  };
   T.setWalkFrom = function (slot) { var a = T.walkAll(); if (slot == null) delete a._from; else a._from = { slot: slot, at: Date.now() }; put(WKEY, JSON.stringify(a)); };
   T.walked = function () { var B = T.bar; if (!B) return; B.walked = true; if (B.el) raise(B); }; // (every step seen: her card up, E the next card)
   // THE ONE GALLERY OPENED FROM A CARD (the split seat, 11-18, on his 11-17 "wasn't sure what pressing 'n' inthe one gallery would do with regard to the card interface i was
@@ -217,7 +229,7 @@
       f.asks = mine; stamp(f);
     });
     T.fbPut(FB); T.askPut(null);
-    answered(B, 'asked');
+    answered(B, 'asked', T.payCard(A.ids)); // (answered to its end: the card's 50 XP to the game at her booth -- 12-10, "Yes, pay every card")
   }
   function askPass(B) { T.holding = false; B.asking.ids.forEach(function (id) { T.pass(id); }); T.askPut(null); answered(B, 'pass'); }
   // R: the parts of the scene that showed this move put back (the page's replayer), then the question again where it stood; with no replayer for it -- no move to
@@ -370,7 +382,7 @@
     var note = '<p class="look">' + esc(r.look || '') + '</p><p class="pt">' + esc(r.pt || '') + '</p>';
     // the walk: each step ticked as it is seen, the floor named where it is another's; every step seen, the 50 XP said and E the next card (deep16/js/eyeswalk.js)
     var steps = Array.isArray(r.steps) && r.steps.length ? r.steps : null, wk = steps ? T.walk(here.id) : null;
-    if (wk && wk.xp) B.walked = true;
+    if (wk && wk.xp && !wk.asked) B.walked = true; // (paid by its answer, 12-10, not its walk: not walked)
     if (steps) now += (now ? '</p><p class="now">' : '') + '<b>WALK AND LOOK</b> ' + wk.done.length + '/' + steps.length + ': ' + steps.map(function (s, i) { return (wk.done.indexOf(i) >= 0 ? '&#10003; ' : '&#9675; ') + esc(s[3]) + ' <span class="pl">(' + esc(s[0]) + ' ' + s[1] + ',' + s[2] + ')</span>'; }).join(' &middot; ') +
       (B.walked ? '</p><p class="now"><b>Every step seen' + (T.walkFrom() != null ? ': 50 XP to each one standing in your game.' : '.') + '</b> <kbd>E</kbd> the next card, or answer as ever.' : '');
     B.card.innerHTML = '<p class="her">' + esc((T.LINES.card[B.k] || ('Card ' + (B.k + 1) + '.')) + ' ' + cap(p.name) + '.') + '</p><h2>' + esc(obj || r.title) + '</h2>' +
@@ -446,9 +458,10 @@
     var here = B.row(); if (B.noting && B.noting.el && here && here.r) T.note(here.id, B.noting.el.value); } // (what is in the line, into the store: laid down, the page left)
   function lower(B) { keepTyped(B); B.up = false; B.noting = null; draw(B); var D = window.D16; if (D && D.canvas) try { D.canvas.focus(); } catch (e) { /* (no focus) */ } }
   // an answer: a beat in the bar, then on to the next card face down, or her table
-  function answered(B, what) {
+  function answered(B, what, pay) {
     var FB = T.fb(), here = B.row(), f = FB[here.id] || {}, nx = T.nextCard(B.d, B.k, FB);
-    B.el.querySelector('.t').innerHTML = '<b>' + esc(what === 'pass' ? 'passed' : what === 'walked' ? 'walked' : what === 'asked' ? 'answered' : f.v ? vName(f.v) : 'noted') + '</b> &middot; ' + (nx < 0 ? 'to her table' : 'on to the ' + ORD[Math.min(nx, 5)] + ' card');
+    B.el.querySelector('.t').innerHTML = '<b>' + esc(what === 'pass' ? 'passed' : what === 'walked' ? 'walked' : what === 'asked' ? 'answered' : f.v ? vName(f.v) : 'noted') + '</b> &middot; ' +
+      (pay && pay.paid ? '<b>+' + pay.each + ' XP</b> to each one standing in your game &middot; ' : '') + (nx < 0 ? 'to her table' : 'on to the ' + ORD[Math.min(nx, 5)] + ' card');
     B.card.className = 'down'; B.leaving = true; // (no second answer in the beat before the door changes)
     go(T.onFrom(B.d, B.k));
   }
@@ -466,8 +479,8 @@
     // a note being typed is kept before a verdict or N redraws the card (11-19, Griz: "I open the note on the sylvia card and type it in, and then set the number for the card
     // and it empties the note box for me to fill it or something?" -- a note opened by 2 or 3 was not kept on blur, and the redraw filled the line from the store, empty)
     if ((k === 'works' || k === 'broken' || k === 'unclear' || k === 'hard' || k === 'easy' || k === 'note') && B.noting && B.noting.el && String(B.noting.el.value || '').trim()) T.note(here.id, B.noting.el.value);
-    if (k === 'works' || k === 'hard' || k === 'easy') { T.mark(here.id, k); answered(B, k); return; }
-    if (k === 'broken' || k === 'unclear') { T.mark(here.id, k); B.up = true; B.noting = { then: true }; draw(B); return; } // (what broke, in his words, then and there)
+    if (k === 'works' || k === 'hard' || k === 'easy') { T.mark(here.id, k); answered(B, k, T.payCard([here.id])); return; } // (a verdict answers a card too: its 50, 12-10)
+    if (k === 'broken' || k === 'unclear') { T.mark(here.id, k); T.payCard([here.id]); B.up = true; B.noting = { then: true }; draw(B); return; } // (what broke, in his words, then and there)
     if (k === 'note') { B.up = true; B.noting = { then: false }; draw(B); return; }
     if (k === 'pass') { T.pass(here.id); answered(B, 'pass'); return; }
     if (k === 'walked') { if (!B.walked) return; T.note(here.id, T.WALKED); answered(B, 'walked'); return; } // (every step seen: the next card -- deep16/js/eyeswalk.js)

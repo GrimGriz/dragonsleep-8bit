@@ -40,11 +40,27 @@
     var R0 = B && B.roam, fu = R0 && R0.token && R0.token.x != null ? R0.token : members(B)[0]; EW.floated = null; if (!fu || !D.fx || !D.fx.float) return;
     try { var txt = '+' + EW.XP + ' XP'; D.fx.float(txt, fu, (D.PAL && D.PAL.ramps && D.PAL.ramps.gold && D.PAL.ramps.gold[4]) || '#ffd76a', true); if (D.fx.ring) D.fx.ring(fu, 'gold', 30); EW.floated = txt; } catch (e) { /* (no figure to float over) */ }
   };
+  // THE PAY, one road for every card (2026-12-10, the card seat cards-1210; Griz: "Yes, pay every card", to the lanes desk's "Should every answered card pay its 50 XP, not
+  // just the walked ones?"): the XP to the game that came to her booth, written into that save and nothing else -- never to the card's own staged party (his "the only thing
+  // that should carry back to the game for the player who enters via sylvia is the xp"); "+50 XP" floated where a floor stands; counted for her way-in line by how it was
+  // earned (how: 'walked', every step seen; 'asked', a card answered to its end -- js/tour.js T.payCard). Returns { paid, each, said }
+  EW.pay = function (B, how) {
+    var H = D.house, slot = T.walkFrom ? T.walkFrom() : null, rec = slot != null && H && H.read ? H.read(slot) : null;
+    if (!rec) return { paid: false, each: 0, said: '{g}(No game came to her booth: the XP goes to one that does.){/}' };
+    var standing = rec.party.filter(function (p) { return p.hp > 0 && !p.dead; }), bk = standing.length && H.bank ? H.bank(EW.XP * standing.length, standing) : null;
+    if (!bk) return { paid: false, each: 0, said: '' };
+    D.store.set(H.key(slot), rec); EW.paid = { slot: slot, each: bk.each, how: how || 'walked' };
+    if (B) EW.float(B);
+    if (T.walkEarn) T.walkEarn(bk.each, how);
+    return { paid: true, each: bk.each, said: String(bk.line || '').replace(/\.?$/, '') + ' in your game.' };
+  };
+  T.payHook = function (how) { var B = D.top ? D.top() : null; try { return EW.pay(B && (B.roam || B.units) ? B : null, how); } catch (e) { return null; } };
   // BACK IN THE GAME (his "the 'leave' sylvias table didn't hand off or notice of xp and hand off back to the game i talked to her with"): her table's LEAVE takes up the game
   // that came to her booth (deep16/?resume=<slot>, js/main.js; deep16/js/swann.js), and the first thing on screen says what the cards earned it
   EW.welcome = function () {
     var e = T.walkTakeEarned ? T.walkTakeEarned() : null; EW.welcomed = e; if (!e) return null;
-    var lines = ['{y}SYLVIA\'S CARDS{/}: ' + e.cards + ' card' + (e.cards === 1 ? '' : 's') + ' walked.', 'Each one standing gained ' + e.each + ' XP.'];
+    var wk = e.cards ? e.cards + ' card' + (e.cards === 1 ? '' : 's') + ' walked' : '', ak = e.asked ? (wk ? e.asked + ' answered' : e.asked + ' card' + (e.asked === 1 ? '' : 's') + ' answered') : ''; // (12-10: the answered cards pay too)
+    var lines = ['{y}SYLVIA\'S CARDS{/}: ' + [wk, ak].filter(Boolean).join(', ') + '.', 'Each one standing gained ' + e.each + ' XP.'];
     setTimeout(function () { var s = D.top(); if (s && s.card) { s.card(lines, 360); if (D.sfx) D.sfx('chest'); } }, 700);
     return lines;
   };
@@ -60,19 +76,12 @@
     var lines = hit.map(function (s) { return '{y}SEEN{/}: ' + s[3] + '.'; });
     if (w.done.length >= steps.length && !w.xp) {
       w.xp = true;
-      // the XP to the game that came to her booth, written into that save and nothing else -- never to the card's own staged party (his "the only thing that should carry
-      // back to the game for the player who enters via sylvia is the xp")
-      var H = D.house, slot = T.walkFrom ? T.walkFrom() : null, rec = slot != null && H && H.read ? H.read(slot) : null, said = '';
-      if (rec) {
-        var standing = rec.party.filter(function (p) { return p.hp > 0 && !p.dead; }), bk = standing.length && H.bank ? H.bank(EW.XP * standing.length, standing) : null;
-        if (bk) { D.store.set(H.key(slot), rec); said = String(bk.line || '').replace(/\.?$/, '') + ' in your game.'; EW.paid = { slot: slot, each: bk.each }; EW.float(B); if (T.walkEarn) T.walkEarn(bk.each); }
-      } else said = '{g}(No game came to her booth: the XP goes to one that does.){/}';
-      lines.push('{y}EVERY STEP SEEN.{/} ' + said);
+      lines.push('{y}EVERY STEP SEEN.{/} ' + EW.pay(B, 'walked').said);
       if (D.sfx) D.sfx('chest');
     } else if (D.sfx) D.sfx('confirm');
     T.walkPut(h.id, w);
     if (B.card) B.card(lines, 240);
-    if (w.xp && T.walked) T.walked();
+    if (w.xp && !w.asked && T.walked) T.walked();
     return { seen: hit.length, done: w.done.length, of: steps.length, xp: !!w.xp };
   };
   function arrow(ctx, B, x, y) {

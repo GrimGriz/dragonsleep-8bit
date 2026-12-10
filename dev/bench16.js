@@ -2325,6 +2325,75 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preSP);
     return;
   }
+  // EVERY CARD PAYS, 12-10 (mode=paycards1210; js/tour.js T.payCard, deep16/js/eyeswalk.js EW.pay -- the card seat cards-1210, on Griz: "Yes, pay every card", to the lanes
+  // desk's "Should every answered card pay its 50 XP, not just the walked ones?"): his game at her booth (slot 2, each at 1000 XP); 1 a card of each kind -- moves, foes, words,
+  // controls, rules, faces, a place card on a fight floor -- answered to its end pays 50 each into slot 2; 2 a scene's two rows, one card: one pay; 3 a card its walk paid
+  // already pays nothing more; 4 a pass pays nothing; 5 a verdict (a row with no asks) pays; 6 the bar says it; 7 her way-in line counts them; 8 no game at her booth: nothing
+  if (get('mode', '') === 'paycards1210') {
+    var repPC = { checks: [], errors: [] }, memPC = {}, stGPC = D.store.get, stSPC = D.store.set, TPC = window.DS.TOUR, lsPC = {}, eyes0PC = window.DS.EYES, sc0PC = window.DS.EYES_SCENES, nav0PC = TPC && TPC.nav, dl0PC = TPC && TPC.navDelay;
+    var keepPC = ['dsl-eyeswalk:v1', 'dsl-situations-feedback:v1', 'dsl-swann-deck:v1', 'dsl-swann-asking:v1'];
+    function okPC(what, v) { repPC.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    keepPC.forEach(function (k) { try { lsPC[k] = window.localStorage.getItem(k); window.localStorage.removeItem(k); } catch (eL) { lsPC[k] = null; } });
+    D.store.get = function (k) { return memPC[k] ? JSON.parse(memPC[k]) : null; }; D.store.set = function (k, v) { memPC[k] = JSON.stringify(v); return true; };
+    try {
+      okPC('0 the pay is on the page: T.payCard ' + !!(TPC && TPC.payCard) + ', T.payHook ' + !!(TPC && TPC.payHook), !!(TPC && TPC.payCard && TPC.payHook));
+      var KPC2 = ['moves', 'foes', 'words', 'controls', 'rules', 'faces', 'places'], EPC = {}, idsPC = [];
+      KPC2.forEach(function (k) { var id = 'eyes-pay-' + k + '-1210'; idsPC.push(id); EPC[id] = { pri: 2, title: k, pt: 'p', look: 'l', obj: 'o', url: k === 'places' ? 'deep16/?npc=goblin&lvl=3&map=crawlwalls' : 'deep16/?npc=goblin&watch&lvl=3', kind: k, asks: ['Is the ' + k + ' card right?'] }; });
+      EPC['eyes-pay-places-1210'].steps = [['crawlwalls', 4, 7, 'a spot on a fight floor']];
+      EPC['eyes-pay-sca-1210'] = { pri: 2, title: 'a', pt: 'p', look: 'l', obj: 'o', url: 'deep16/?rows=goblin', kind: 'moves', asks: ['Does A read?'], scene: 'pay-1210' };
+      EPC['eyes-pay-scb-1210'] = { pri: 2, title: 'b', pt: 'p', look: 'l', obj: 'o', url: 'deep16/?rows=goblin', kind: 'moves', asks: ['Does B read?'], scene: 'pay-1210' };
+      EPC['eyes-pay-walked-1210'] = { pri: 2, title: 'w', pt: 'p', look: 'l', obj: 'o', url: 'deep16/?roam=galleries_g3', kind: 'places', asks: ['Walked and right?'], walk: true, steps: [['galleries_g3', 7, 9, 'a spot']] };
+      EPC['eyes-pay-pass-1210'] = { pri: 2, title: 'p', pt: 'p', look: 'l', obj: 'o', url: 'deep16/?npc=goblin&lvl=3', kind: 'controls', asks: ['Pass me?'] };
+      EPC['eyes-pay-verdict-1210'] = { pri: 2, title: 'v', pt: 'p', look: 'l', obj: 'o', url: 'deep16/?npc=goblin&lvl=3' };
+      EPC['eyes-pay-nogame-1210'] = { pri: 2, title: 'n', pt: 'p', look: 'l', obj: 'o', url: 'deep16/?npc=goblin&lvl=3', kind: 'controls', asks: ['No game?'] };
+      window.DS.EYES = EPC; window.DS.EYES_SCENES = { 'pay-1210': { url: 'deep16/?show=goblin&side=fighter:3&lvl=3' } };
+      var deckPC = { no: 1, at: '2026-12-10T00:00:00.000Z', ids: idsPC.concat(['eyes-pay-sca-1210', 'eyes-pay-walked-1210', 'eyes-pay-pass-1210', 'eyes-pay-verdict-1210', 'eyes-pay-nogame-1210']), shown: [] };
+      window.localStorage.setItem('dsl-swann-deck:v1', JSON.stringify(deckPC));
+      var navPC = [], IPC = D.input; TPC.nav = function (h) { navPC.push(h); }; TPC.navDelay = 0;
+      var keyPC = function (code, k) { document.body.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: k, bubbles: true })); document.body.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: k, bubbles: true })); if (IPC && IPC.clear) IPC.clear(); };
+      var barPC = function () { var e = document.querySelector('#swann-bar .t'); return e ? e.textContent : ''; };
+      // his game at her booth: slot 2, a fresh party each at 1000 XP
+      var HPC = D.house, recPC = HPC.fresh('lymen'); recPC.party.forEach(function (h) { h.xp = 1000; h.hp = h.hp || 10; h.dead = false; }); memPC[HPC.key(2)] = JSON.stringify(recPC); TPC.setWalkFrom(2);
+      var xpPC = function () { var r = memPC[HPC.key(2)] ? JSON.parse(memPC[HPC.key(2)]) : null; return r ? r.party.map(function (h) { return h.xp; }) : []; };
+      var gainPC = function (a, b) { return a.length && a.length === b.length ? b[0] - a[0] : NaN; };
+      var answerPC = function (k) { try { TPC.unmount(); } catch (eU) { /* (none up) */ } var B = TPC.mount(k, { deck: deckPC }); if (B.asking && !B.up) TPC.played('scene'); var n = 0; while (B.asking && !B.leaving && n++ < 8) keyPC('KeyY', 'y'); return B; };
+      okPC('0b his game read at her booth: slot 2, ' + xpPC().length + ' standing at ' + xpPC().join(','), xpPC().length >= 1 && xpPC().every(function (v) { return v === 1000; }) && TPC.walkFrom() === 2);
+      // 1 each kind
+      var perPC = [];
+      KPC2.forEach(function (k, i) { var a = xpPC(), B = answerPC(i), b = xpPC(), w = TPC.walk(idsPC[i]), f = TPC.fb()[idsPC[i]] || {}; perPC.push({ k: k, g: gainPC(a, b), xp: !!w.xp, asked: !!w.asked, v: f.v, left: !!B.leaving }); });
+      okPC('1 a card of each kind answered to its end pays 50 into his game: ' + perPC.map(function (p) { return p.k + ' +' + p.g + (p.xp && p.asked ? ' paid' : ' NOT MARKED') + ' (' + p.v + ')'; }).join(', '),
+        perPC.length === 7 && perPC.every(function (p) { return p.g === 50 && p.xp && p.asked && p.v === 'works' && p.left; }));
+      // 2 a scene's card: two rows, one pay
+      var a2 = xpPC(), B2 = answerPC(7), b2 = xpPC(), wa = TPC.walk('eyes-pay-sca-1210'), wb = TPC.walk('eyes-pay-scb-1210');
+      okPC('2 a scene\'s card (' + (B2.asking ? B2.asking.ids.length : 0) + ' rows): +' + gainPC(a2, b2) + ' (want 50, once), both rows marked paid ' + (!!wa.xp && !!wb.xp), B2.asking && B2.asking.ids.length === 2 && gainPC(a2, b2) === 50 && !!wa.xp && !!wb.xp);
+      // 3 its walk paid it already: nothing more
+      TPC.walkPut('eyes-pay-walked-1210', { done: [0], xp: true });
+      var a3 = xpPC(), B3 = answerPC(8), b3 = xpPC(), f3 = TPC.fb()['eyes-pay-walked-1210'] || {}, w3 = TPC.walk('eyes-pay-walked-1210');
+      okPC('3 a card its walk paid, answered after: +' + gainPC(a3, b3) + ' (want 0), answered ' + f3.v + ', still read as walked ' + !w3.asked, gainPC(a3, b3) === 0 && f3.v === 'works' && !w3.asked && !!B3.leaving);
+      // 4 a pass
+      try { TPC.unmount(); } catch (eU4) { /* (none up) */ }
+      var a4 = xpPC(), B4 = TPC.mount(9, { deck: deckPC }); if (!B4.up) keyPC('KeyH', 'h'); keyPC('KeyP', 'p'); var b4 = xpPC(), w4 = TPC.walk('eyes-pay-pass-1210');
+      okPC('4 a pass: +' + gainPC(a4, b4) + ' (want 0), not marked paid ' + !w4.xp + ', passed ' + !!B4.leaving, gainPC(a4, b4) === 0 && !w4.xp && !!B4.leaving);
+      // 5 a verdict on a row with no asks; 6 the bar says it
+      try { TPC.unmount(); } catch (eU5) { /* (none up) */ }
+      var a5 = xpPC(), B5 = TPC.mount(10, { deck: deckPC }); if (!B5.up) keyPC('KeyH', 'h'); keyPC('Digit1', '1'); var b5 = xpPC(), bar5 = barPC();
+      okPC('5 a verdict (WORKS) on a row with no asks: +' + gainPC(a5, b5) + ' (want 50)', gainPC(a5, b5) === 50);
+      okPC('6 the bar says it: "' + bar5 + '"', /\+50 XP to each one standing in your game/.test(bar5));
+      // 7 her way-in line: nine cards answered, 450 each
+      var fr7 = JSON.parse(JSON.stringify(TPC.walkAll()._from || {})), wl7 = D.eyeswalk && D.eyeswalk.welcome ? D.eyeswalk.welcome() : null;
+      okPC('7 her way-in line: the tally ' + fr7.asked + ' answered, ' + (fr7.cards || 0) + ' walked, ' + fr7.earned + ' XP; ' + JSON.stringify(wl7), fr7.asked === 9 && !fr7.cards && fr7.earned === 450 && !!wl7 && /9 cards answered/.test(wl7.join(' ')) && /gained 450 XP/.test(wl7.join(' ')));
+      // 8 no game at her booth
+      TPC.setWalkFrom(null); var a8 = xpPC(), B8 = answerPC(11), b8 = xpPC(), f8 = TPC.fb()['eyes-pay-nogame-1210'] || {};
+      okPC('8 no game at her booth: answered ' + f8.v + ', his save +' + gainPC(a8, b8) + ' (want 0), the bar "' + barPC() + '"', f8.v === 'works' && gainPC(a8, b8) === 0 && !/\+50 XP/.test(barPC()) && !!B8.leaving);
+    } catch (ePC) { repPC.errors.push(String(ePC && ePC.stack || ePC).slice(0, 900)); }
+    try { if (TPC) { TPC.unmount(); TPC.nav = nav0PC; TPC.navDelay = dl0PC; } } catch (eU) { /* (no bar) */ }
+    window.DS.EYES = eyes0PC; window.DS.EYES_SCENES = sc0PC;
+    Object.keys(lsPC).forEach(function (k) { try { if (lsPC[k] == null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, lsPC[k]); } catch (eL) { /* (no store) */ } });
+    D.store.get = stGPC; D.store.set = stSPC;
+    var prePC = document.createElement('pre'); prePC.id = 'out'; prePC.textContent = 'BENCH16 ' + JSON.stringify(repPC);
+    document.body.appendChild(prePC);
+    return;
+  }
   // THE EYES ROWS WALKED, 11-16 night (mode=eyeswalk1116; deep16/js/eyeswalk.js, js/tour.js T.walk / T.walked / T.mountRow -- the lanes desk, on Griz: "2 - card takes you to
   // place, you complete all the arrows, 50 xp and next card", "50 xp per card completed, for people who interface through sylvia's booth"): 0 the file; 1 a row's steps on
   // her bar, the arrow over the first not seen on this floor; 2 a member beside the other step: seen, nothing paid; 3 every step seen: 50 XP to each one standing, once, her
