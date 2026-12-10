@@ -240,7 +240,9 @@
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, HW.CUT.foes, HW.CUT.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
       onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, HW.CUT.foes, HW.CUT.minGap); } };
     HW.cutLast = set;
+    var withDwarves = M.hasGuest(B, 'pyro') || M.hasGuest(B, 'ingrith'); // (12-10, js/highway2.js: the king can be walking here now -- he joined at Second Lamp, the party having gone on past a camp never broken)
     yield* M.inPlace(B, 'hwcutseal', set);
+    if (R0.flags[HW.CUT.flag] && withDwarves) R0.flags.clearedWithDwarves = 1; // (B: "a first clear made with the dwarves (clearedWithDwarves: the cut seal entered with Ingrith or Pyro as a guest)" -- no Tiny Hut after: HW.tinyHutDue. The scouts in the camp at such a clear are not built: asked)
     if (R0.flags[HW.CUT.flag]) { B.card(R.wrap([R.say8('deep.cutSealDone')]), 300); yield 30; }
   };
   // THE RETURN WITH INGRITH: THE SCOUTS, THE SEALING (the story build lane's B and C: "The return (with Ingrith, C) or a first clear made with the dwarves

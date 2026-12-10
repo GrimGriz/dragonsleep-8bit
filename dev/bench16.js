@@ -5422,6 +5422,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var rw10 = runH2(W10, HW2.circleSpin(W10)), T10 = D.top(), f10 = T10.roam.flags;
         okH2('back at First Lamp with the breach sealed, the king already walking: the wheel woken (' + !!f10.lamp1circle + '), no "Meet me at the first lamp" (' + !/Meet me at the first lamp/.test(saidW(rw10)) + '), the Ledger-Lamp handed (' + !!f10.lampGiven + ', ' + f10.ledgerCharges + '), Ingrith home (' + !MH2.guestUnit(T10, 'ingrith') + '), one king (' + T10.roam.members.filter(function (u) { return u.script === 'measure'; }).length + ')',
           !!f10.lamp1circle && !/Meet me at the first lamp/.test(saidW(rw10)) && !!f10.lampGiven && f10.ledgerCharges === 3 && !MH2.guestUnit(T10, 'ingrith') && T10.roam.members.filter(function (u) { return u.script === 'measure'; }).length === 1);
+        // 7. THE GOBLINS' CAMP BROKEN WITH THE KING WALKING (he joined at Second Lamp, the party back up the road to a camp never broken): a first clear made with the dwarves
+        var W11 = wq('hw_breach', '26,20', 'pyroArrived,pyroLeads,pyroUnhappy'); MH2.guestIn(W11, 'pyro');
+        var rw11 = runH2(W11, HW2.cutSeal(W11, true), ['FIGHT']), f11 = W11.roam.flags, W12 = wq('hw_breach', '26,20'), rw12 = runH2(W12, HW2.cutSeal(W12, true), ['FIGHT']), f12 = W12.roam.flags;
+        okH2('the cut seal with the king walking: sealCleared ' + !!f11.sealCleared + ', clearedWithDwarves ' + !!f11.clearedWithDwarves + ', his measure on a leg-one floor too (' + (rw11.fight && rw11.fight.measure) + '), no Tiny Hut owed (' + !HW2.tinyHutDue(f11) + '); the four alone: clearedWithDwarves ' + !!f12.clearedWithDwarves + ', the Tiny Hut owed (' + HW2.tinyHutDue(f12) + ')',
+          !!f11.sealCleared && !!f11.clearedWithDwarves && rw11.fight && rw11.fight.measure === true && !HW2.tinyHutDue(f11) && !!f12.sealCleared && !f12.clearedWithDwarves && HW2.tinyHutDue(f12) === true);
       }
     } catch (eH2) { repH2.errors.push(String(eH2 && eH2.stack || eH2).slice(0, 900)); }
     D.rint = rnd0; HW2.sceneRun = sceneRunH2;
