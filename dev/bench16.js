@@ -4982,6 +4982,95 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preHT);
     return;
   }
+  // FIRST LAMP'S BAY DRESSED (mode=hwbay1210; js/highway.js THE BAY DRESSED, his "main floor feels a little sparse", "should the bay be sparse?", and on the desk's answer
+  // "1 - that lean sounds like an opus and everything you said before it makes more sense"): each fitting on its squares from a cell its sheet holds; the road and the
+  // bay's middle clear; every square the floor's doors and people use still walked; every E, old and new, reached from a square beside it; the station's walls' pieces all
+  // in the worked-stone sheet; the lit brackets' lights
+  if (get('mode', '') === 'hwbay1210') {
+    var repBY = { checks: [], errors: [], notes: [] }, memBY = {}, stGBY = D.store.get, stSBY = D.store.set, muBY = D.music, apBY = window.DS.autoPicks, HWB = D.highway, RBY = D.roam;
+    function okBY(what, v) { repBY.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memBY[k] ? JSON.parse(memBY[k]) : null; }; D.store.set = function (k, v) { memBY[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    function floorBY(q) { var B = RBY.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    try {
+      var BB = floorBY('?roam=hw_lamp1&at=21,14&face=0,-1&hour=17'), mB = BB.map, dB = RBY.def, FITB = (HWB.FIT || {}).hw_lamp1 || [], SB = HWB.STATION;
+      var trigsB = (dB.src8 && dB.src8.triggers) || [], trigB = function (id) { return trigsB.filter(function (t) { return t.id === id; })[0]; };
+      var walkB = function (x, y) { var s = mB.at(x, y); return !!(s && s.open && s.walk && !s.block && !s.pillar); };
+      // 1. THE FITTINGS: each on its squares, its cell in its sheet, what stands not walked through
+      var sqsOf = function (f) { var fa = (f.foot || [1, 1])[0], fb = (f.foot || [1, 1])[1], o = []; for (var i = 0; i < Math.max(fa, fb); i++) o.push([f.at[0] + (fa > 1 ? i : 0), f.at[1] + (fb > 1 ? i : 0)]); return o; };
+      var badF = [];
+      FITB.forEach(function (f) {
+        var props = mB.props.filter(function (p) { return p.hwFit === f.id; }), sq = sqsOf(f);
+        if (props.length !== sq.length) badF.push(f.id + ': ' + props.length + ' props for ' + sq.length + ' squares');
+        if (!f.code) f.cells.forEach(function (c) { if (!(D.SHEETS[f.k] && D.SHEETS[f.k].tiles[c])) badF.push(f.id + ': no cell ' + c + ' on ' + f.k); });
+        if (f.code && typeof HWB.CODEFIT[f.code] !== 'function') badF.push(f.id + ': no drawing ' + f.code);
+        sq.forEach(function (q) { var s = mB.at(q[0], q[1]); if (!s || !s.open) badF.push(f.id + ': ' + q + ' not floor'); else if (f.stand && (s.walk || s.stands !== f.stand)) badF.push(f.id + ': ' + q + ' walked through'); else if (!f.stand && !f.wall && !f.code && !s.block) badF.push(f.id + ': ' + q + ' neither stood nor a store square'); });
+      });
+      var idsB = FITB.map(function (f) { return f.id; });
+      okBY('the fittings, ' + FITB.length + ' (' + idsB.join(' ') + '): each on its squares from a cell its sheet holds, what stands not walked through' + (badF.length ? ' -- ' + badF.join('; ') : ''),
+        FITB.length >= 18 && !badF.length && ['tallow1', 'cartUp', 'cartHalt', 'hearth', 'table', 'runeBench', 'trough1', 'trough2', 'keptLamp', 'bracketW', 'bracketE', 'bracketDoors', 'grate'].every(function (id) { return idsB.indexOf(id) >= 0; }));
+      okBY('no art of the Halfway Inn\'s timber: the sheets ' + HWB.DRESS_SHEETS.join(', ') + ' (the worked stone and Sólskaft\'s own); the code\'s crates gone from the store (' + mB.props.filter(function (p) { return p.kind === 'block' && p.sq.ch === 'k'; }).length + ' left), its four squares still a store (' + SB.crates.map(function (q) { return mB.at(q[0], q[1]).block; }).join('') + ')',
+        HWB.DRESS_SHEETS.every(function (k) { return (k === 'workedstone_p1' || /^sk[a-z]+_p1$/.test(k)) && !!D.SHEETS[k]; }) && HWB.DRESS_SHEETS.indexOf('innprops_p1') < 0 && FITB.every(function (f) { return f.code || HWB.DRESS_SHEETS.indexOf(f.k) >= 0; }) && !mB.props.some(function (p) { return p.kind === 'block' && p.sq.ch === 'k'; }) && SB.crates.length === 4 && SB.crates.every(function (q) { return mB.at(q[0], q[1]).block === 'k'; }));
+      // 2. OPEN IN THE MIDDLE: the made road end to end, and the bay between its fitted walls
+      var roadBad = [], midBad = [];
+      for (var yB = 0; yB < mB.h; yB++) for (var xB = 20; xB <= 23; xB++) if (!walkB(xB, yB)) roadBad.push(xB + ',' + yB);
+      for (var yB2 = 9; yB2 <= 20; yB2++) for (var xB2 = 17; xB2 <= 27; xB2++) if (!walkB(xB2, yB2)) midBad.push(xB2 + ',' + yB2);
+      okBY('open in the middle: the made road x 20-23 walked end to end (' + (roadBad.join(' ') || 'all') + '), and the bay x 17-27, y 9-20 with nothing stood on it (' + (midBad.join(' ') || 'all clear') + ')', !roadBad.length && !midBad.length);
+      // 3. THE SQUARES THE FLOOR'S DOORS, PEOPLE AND BEATS USE
+      var doorsB = [[4, 9], [6, 10], [6, 11], [7, 19], [16, 11], [17, 10], [19, 12], [21, 14], [21, 24], [21, 28], [21, 1], [15, 11], [3, 9], [15, 10], [7, 11], [27, 8], [16, 10], [21, 16], [21, 20], [21, 22], [17, 20], [15, 14], [27, 9], [17, 9], [6, 20]].concat( /* the doors' squares, the people's, and every step a card on the eyes list or in js/eyes.js names on this floor */HWB.FOLK.map(function (p) { return p.at; }));
+      var cr = HWB.CIRCLE.rect; for (var xC = cr[0]; xC < cr[0] + cr[2]; xC++) doorsB.push([xC, cr[1]]);
+      var doorBad = doorsB.filter(function (q) { return !walkB(q[0], q[1]) && !BB.units.some(function (u) { return u.x === q[0] && u.y === q[1]; }); });
+      var seen = {}, queue = [[21, 14]]; seen['21,14'] = 1;
+      while (queue.length) { var pB = queue.shift(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var x = pB[0] + d[0], y = pB[1] + d[1], k = x + ',' + y; if (!seen[k] && mB.at(x, y) && mB.at(x, y).open && mB.at(x, y).walk && !mB.at(x, y).block) { seen[k] = 1; queue.push([x, y]); } }); }
+      var unreached = doorsB.filter(function (q) { return !seen[q.join()]; });
+      okBY('the squares the floor\'s doors, people and beats use, ' + doorsB.length + ': each still floor to stand on (' + (doorBad.map(String).join(' ') || 'all') + ') and walked to from the bay (' + (unreached.map(String).join(' ') || 'all') + ')', !doorBad.length && !unreached.length);
+      // 4. EVERY E: the eight as built and the three new, each with a square beside it that the party can walk to
+      var useIds = ['hwSlate', 'hwTower', 'hwNames', 'hwLitters', 'hwRuneBench', 'hwTrough', 'hwHearth', 'hwCartUp', 'hwCartHalt', 'hwTallow', 'hwTallowW', 'hwTroughW', 'hwRuneBenchE'], useBad = [];
+      useIds.forEach(function (id) {
+        var t = trigB(id); if (!t) { useBad.push(id + ': none'); return; }
+        var near = false; for (var y = t.rect[1] - 1; y <= t.rect[1] + t.rect[3] && !near; y++) for (var x = t.rect[0] - 1; x <= t.rect[0] + t.rect[2] && !near; x++) if (seen[x + ',' + y]) near = true;
+        if (!near) useBad.push(id + ': no square beside it');
+      });
+      var BU = floorBY('?roam=hw_lamp1&at=17,9&face=0,-1&hour=17'), unU = RBY.useNear(BU), BU2 = floorBY('?roam=hw_lamp1&at=27,10&face=1,0&hour=17'), unU2 = RBY.useNear(BU2), BU3 = floorBY('?roam=hw_lamp1&at=4,9&face=-1,0&hour=17'), unU3 = RBY.useNear(BU3);
+      okBY('every E reached: ' + useIds.join(',') + (useBad.length ? ' -- ' + useBad.join('; ') : '') + '; beside the up-cart E finds ' + (unU && unU.trig.id) + ', beside the halted cart ' + (unU2 && unU2.trig.id) + ', at the hearthstone as the night\'s doors stand ' + (unU3 && unU3.trig.id),
+        !useBad.length && unU && unU.trig.id === 'hwCartUp' && unU2 && unU2.trig.id === 'hwCartHalt' && unU3 && unU3.trig.id === 'hwHearth');
+      // 5. THE BARRACK-CUT: nine cots still, the hearth's art behind its hearthstone, lit
+      var cotsB = mB.sq.filter(function (q) { return q.stands === 'a cot'; }).length, hf = FITB.filter(function (f) { return f.id === 'hearth'; })[0];
+      okBY('the barrack-cut: cots ' + cotsB + ' (eight and the warden), the hearth\'s art on ' + (hf && hf.at) + ' behind the hearthstone ' + SB.hearth + ' (walked: ' + walkB(SB.hearth[0], SB.hearth[1]) + '), its light ' + (dB.ownLights || []).some(function (l) { return l.id === 'hearth1'; }),
+        cotsB === 9 && hf && hf.at[0] === SB.hearth[0] && hf.at[1] === SB.hearth[1] - 1 && walkB(SB.hearth[0], SB.hearth[1]) && (dB.ownLights || []).some(function (l) { return l.id === 'hearth1'; }));
+      // 6. THE LIGHTS: the tower's as it was, a light for each lit bracket and the kept lamp
+      var litB = (dB.ownLights || []).filter(function (l) { return /^hwfit_/.test(l.id); }).map(function (l) { return l.id.slice(6) + ' ' + l.bright + '/' + l.dim; });
+      okBY('the lights: the tower\'s bright 30 as it was (' + (dB.ownLights || []).some(function (l) { return l.id === 'lamptower1' && l.bright === 30; }) + '); ' + litB.join(', ') + ' (a lamp: bright 15, dim to 45)',
+        (dB.ownLights || []).some(function (l) { return l.id === 'lamptower1' && l.bright === 30; }) && litB.length === 4 && litB.filter(function (s) { return / 15\/45$/.test(s); }).length === 3);
+      // 7. THE WALLS: the station's rock in the worked stone -- every piece js/caveart.js can name for a far face, a corner or a stub is on the sheet; the named faces are
+      // far walls with floor before them, their cells on their sheets
+      var WSB = D.SHEETS.workedstone_p1, wantB = [], missB;
+      ['x', 'y'].forEach(function (a) { [1, 2, 3].forEach(function (n) { wantB.push('wall_84_' + a + '_plain_' + n, 'stub_09_' + a + '_plain_' + n); }); wantB.push('wall_84_' + a + '_inner_corner', 'wall_84_' + a + '_outer_corner', 'stub_09_' + a + '_inner_corner', 'stub_09_' + a + '_outer_corner', 'terrace_20_' + a + '_outer_corner', 'terrace_40_' + a + '_outer_corner'); });
+      missB = wantB.filter(function (n) { return !(WSB && WSB.tiles[n]); });
+      var facesB = (HWB.FACES || {}).hw_lamp1 || {}, faceBad = [];
+      Object.keys(facesB).forEach(function (k) {
+        var mm = /^([LR]):(\d+),(\d+)$/.exec(k), x = +mm[2], y = +mm[3], rk = mB.at(x, y), fr = mm[1] === 'L' ? mB.at(x, y + 1) : mB.at(x + 1, y), c = facesB[k];
+        if (!rk || rk.open || rk.ch !== '#') faceBad.push(k + ': not rock'); else if (!fr || !fr.open) faceBad.push(k + ': no floor before it'); else if (!HWB.dressedAt('hw_lamp1', rk)) faceBad.push(k + ': not the station\'s rock');
+        if (!(D.SHEETS[c[0]] && D.SHEETS[c[0]].tiles[c[1]])) faceBad.push(k + ': no cell ' + c[1]); if ((mm[1] === 'L') !== /_x(_|$)/.test(c[1])) faceBad.push(k + ': the cell faces the other way');
+      });
+      var rockN = mB.sq.filter(function (s) { return s.ch === '#' && (s.rock === 'far' || s.rock === 'near') && HWB.dressedAt('hw_lamp1', s); }).length, rawN = mB.sq.filter(function (s) { return s.ch === '#' && (s.rock === 'far' || s.rock === 'near') && !HWB.dressedAt('hw_lamp1', s); }).length;
+      okBY('the station\'s walls: ' + wantB.length + ' pieces the cave\'s wall code can name, all on workedstone_p1 (' + (missB.join(' ') || 'none missing') + '); ' + rockN + ' rock squares the station\'s, ' + rawN + ' the road\'s raw cavern still; the floor\'s own rock art wrapped (' + (typeof dB.rockArt) + ', def.hwDress ' + dB.hwDress + ')',
+        !missB.length && rockN > 60 && rawN > 10 && typeof dB.rockArt === 'function' && dB.hwDress === 'hw_lamp1');
+      okBY('the named faces, ' + Object.keys(facesB).join(' ') + ': each a far wall of the station with floor before it, its cell on its sheet and facing it' + (faceBad.length ? ' -- ' + faceBad.join('; ') : ''), Object.keys(facesB).length === 6 && !faceBad.length);
+      // 8. THE ROOMS SEEN INTO, as before: in the barrack-cut its near walls cut, and put back on the way out (the cut reads the same rock the worked stone draws)
+      var BR = floorBY('?roam=hw_lamp1&at=6,11&face=-1,0&hour=17'); RBY.occlude(BR); var cutIn = (BR.map.occCut || []).length, inR = HWB.inRoom;
+      BR.roam.token.x = 21; BR.roam.token.y = 14; RBY.occlude(BR); var stillCut = (BR.map.occCut || []).filter(function (q) { return q.x <= 13 && q.y === 15; }).length;
+      okBY('the rooms seen into as before: in ' + inR + ' ' + cutIn + ' rock squares cut to the stub; out in the bay the room\'s south wall whole again (' + stillCut + ' still cut)', inR === 'the barrack-cut' && cutIn > 10 && stillCut === 0);
+      // 9. THE NEW WORDS
+      okBY('the new words: "' + HWB.LINES.cartUp.slice(0, 40) + '...", "' + HWB.LINES.cartHalt.slice(0, 40) + '...", "' + HWB.LINES.tallow.slice(0, 40) + '..."; E\'s names ' + ['hwCartUp', 'hwCartHalt', 'hwTallow'].map(function (id) { return RBY.USE_NAME[id]; }).join(', '),
+        /Dwarves draw the carts/.test(HWB.LINES.cartUp) && /up-haul/.test(HWB.LINES.cartHalt) && /tallow store/.test(HWB.LINES.tallow) && RBY.USE_NAME.hwCartUp === 'the hand cart' && RBY.USE_NAME.hwCartHalt === 'the empty cart' && RBY.USE_NAME.hwTallow === 'the tallow store');
+    } catch (eBY) { repBY.errors.push(String(eBY && eBY.stack || eBY).slice(0, 900)); }
+    D.store.get = stGBY; D.store.set = stSBY; D.music = muBY; window.DS.autoPicks = apBY;
+    if (errs.length) repBY.errors = repBY.errors.concat(errs);
+    var preBY = document.createElement('pre'); preBY.id = 'out'; preBY.textContent = 'BENCH16 ' + JSON.stringify(repBY);
+    document.body.appendChild(preBY);
+    return;
+  }
   // FIRST LAMP (mode=hwlamp1209; js/highway.js FIRST LAMP, grey first): the bay from the march and back; the station's things (the tower lit, the slate, the circle flush and
   // dormant in the rune-room sunk two steps, nine cots in the barrack-cut, the trough, the names and the litters); the people on their sheets by their jobs, each with words,
   // the lamp-keeper's and the cook's carrying the road past the lamp at its edges; the hearth's night; the road north another day
