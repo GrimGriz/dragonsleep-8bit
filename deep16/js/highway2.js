@@ -252,6 +252,317 @@
   HW.SCRIPTS2 = HW.SCRIPTS2 || {};
   HW.SCRIPTS2['hw2:bulette'] = function* (B) { yield* HW.bulette(B, true); };
 
+  // ---------------------------------------------------------------- SECOND LAMP: the stage-swap and the chandlery
+  // The realm (TarlynsPit/wiki/solskaft.md): "Second Lamp: a manned outpost, never abandoned" (CANON 09-26d, his "The second lamp just an outpost that wasn't
+  // abandoned"); "Its cistern runs; a drainage cut below it, under a weighted grate; roster slates on its wall. Its garrison ... Thyra Silversands and three"; THE THREE,
+  // NOT IDENTICAL (CANON 10-14): "SECOND LAMP -- the stage-swap and the chandlery: the midpoint of a four-day haul is where the haul swaps teams ... the haulage depot,
+  // not only a watch; the running cistern (trough, washing, the drain and its grate); Gudrun's Lamp Stores (rope, oil, torches, lantern, simples -- a carter's shop
+  // exactly); the tallow for all three lamps broken into lamp-lots here; spare wheels and the road's one wheelwright's bench; cots for two teams as well as the watch;
+  // its circle small"; THE STATION OF NINE: "the cook -- at Second Lamp, Gudrun". The circle: his 12-02 "circle location can vary by each, recommend", the desk's
+  // recommendation in this seat's brief and his 12-10 "road leans are good" -- "SECOND ... at road grade in the bay's cart-turning space".
+  // The floor (40 x 34): the made road x 24-27 north through the widened bay (x 16-35, y 7-25: wider than First Lamp's -- two carts abreast and the turning space east of
+  // the road); off the bay's west side, three rooms: the barrack-cut (x 3-13, y 7-13: the watch's cots and the crews', the hearth), Gudrun's store-cut (x 5-13, y 15-19:
+  // her counter, the tallow in lamp-lots, the wheelwright's bench) and the cistern room (x 5-13, y 21-25: the running cistern, the weighted grate). Leg two's fourth seal
+  // in the road's neck south of the bay. Laid from stock as First Lamp is (lampbay-1210's three tables, HW.FIT / HW.FACES / HW.DRESSED); the cutters' hwlamp_p1 and the
+  // stores sheet (art-wanted 124, 125) take these squares by an HW.FIT line each once the desk lands them
+  Object.assign(HW.ROWS, {
+    hw_lamp2: [
+    '#######################.====.###########', '#######################.====.###########', '#######################.====.###########', '######################..====..##########',
+    '######################..====..##########', '######################..====..##########', '######################..====..##########', '###==y=y=y=y=y##kkk=================####',
+    '###===========##k===================####', '###y==========##====================####', '###=================================####', '###y==========##====================####',
+    '###===========##====================####', '###y=y=y=y=y=y##====================####', '################====================####', '#####=========##====================####',
+    '#####=========##====================####', '#####===============================####', '#####=========##====================####', '#####=========##====================####',
+    '################====================####', '#####=========##====================####', '#####=~~~=====##====================####', '#####=~~~===========================####',
+    '#####=~~~=====##====================####', '#####=========##====================####', '######################..====..##########', '######################..====..##########',
+    '######################..====..##########', '######################..====..##########', '######################..====..##########', '#######################.====.###########',
+    '#######################.====.###########', '#######################.====.###########'
+    ]
+  });
+  HW.STATIONS.hw_lamp2 = 1;
+  HW.SEALS.hw_lamp2 = [[22, 28, 'whole'], [16, 9, 'slate']];
+  HW.STATION2 = { tower: [17, 9], slate: [16, 9], circle: { at: [32, 20], sheet: 'zodiacwheel3_p1', state: 'flush' }, hearth: [3, 8], names: [30, 7], litters: [32, 7], counter: [9, 17], grate: [11, 24] };
+  HW.ROOMS.hw_lamp2 = [[3, 7, 13, 13, 'the barrack-cut'], [5, 15, 13, 19, 'Gudrun\'s stores'], [5, 21, 13, 25, 'the cistern room']];
+  HW.DRESSED.hw_lamp2 = [1, 6, 37, 26];
+  var WS = 'workedstone_p1', CT = 'skcart_p1', FN = 'skfun_p1', LG = 'sklodge_p1', ST = 'skstreet_p1', AS = 'skassay_p1';
+  var FIRE = ['hearth_x_lit_01', 'hearth_x_lit_02', 'hearth_x_lit_03', 'hearth_x_lit_04'], KEPT = ['kept_lamp_01', 'kept_lamp_02', 'kept_lamp_03', 'kept_lamp_04'];
+  HW.FACES.hw_lamp2 = { 'L:20,6': [ST, 'watch_slate_x'], 'L:21,6': [ST, 'watch_slate_x'], 'L:30,6': [FN, 'name_wall_x_repeat'], 'L:31,6': [FN, 'name_wall_x_short_row'],
+    'L:4,6': [LG, 'crockery_shelf_x'], 'L:8,6': [ST, 'spear_rack_x'], 'R:4,17': [CT, 'ledger_lamp_rack_y'] };
+  HW.FIT.hw_lamp2 = [
+    // the lamp-house corner: the tallow store at the tower's foot, the down-cart drawn up at it
+    { id: 'tallow1', k: CT, cells: ['crate_tall'], at: [16, 7] }, { id: 'tallow2', k: CT, cells: ['barrel'], at: [17, 7] }, { id: 'tallow3', k: CT, cells: ['barrel'], at: [18, 7] }, { id: 'tallow4', k: CT, cells: ['crate_low'], at: [16, 8] },
+    { id: 'cartUp', k: CT, cells: ['hand_cart_x_loaded'], at: [19, 8], foot: [2, 1], stand: 'a hand cart' },
+    // the stage-swap: two carts turned out east of the road, one loaded for the down-haul, one empty for the up -- where the hauls change crews
+    { id: 'cartDown', k: CT, cells: ['hand_cart_y_loaded'], at: [34, 9], foot: [1, 2], stand: 'a hand cart' }, { id: 'cartHalt', k: CT, cells: ['hand_cart_y_empty'], at: [34, 13], foot: [1, 2], stand: 'a hand cart' },
+    // the barrack-cut: the hearth, the table
+    { id: 'hearth', k: LG, cells: FIRE, fps: 6, at: [3, 7], wall: true, stand: 'the hearth' },
+    { id: 'table', k: LG, cells: ['table'], at: [7, 10], stand: 'the table' }, { id: 'stool1', k: LG, cells: ['stool_square'], at: [8, 10], stand: 'a stool' }, { id: 'stool2', k: LG, cells: ['stool_round'], at: [7, 11], stand: 'a stool' },
+    // Gudrun's stores: her counter across the room, the tallow in lamp-lots behind it, the chest, the wheelwright's bench at the back
+    { id: 'counter', k: ST, cells: ['quartermaster_counter_x'], at: [9, 17], foot: [2, 1], stand: 'the counter' },
+    { id: 'lot1', k: CT, cells: ['crate_tall'], at: [5, 15] }, { id: 'lot2', k: CT, cells: ['barrel'], at: [6, 15], stand: 'a cask of tallow' }, { id: 'lot3', k: CT, cells: ['crate_low'], at: [7, 15], stand: 'a crate of lamp-lots' }, { id: 'lot4', k: CT, cells: ['barrel'], at: [5, 16], stand: 'a cask of tallow' },
+    { id: 'chest', k: LG, cells: ['chest'], at: [13, 15], stand: 'the stores\' chest' },
+    { id: 'wheelBench', k: ST, cells: ['guardroom_bench_x'], at: [6, 19], foot: [2, 1], stand: 'the wheelwright\'s bench' }, { id: 'anvil', k: CT, cells: ['anvil'], at: [5, 19], stand: 'an anvil' },
+    { id: 'keptStore', k: FN, cells: KEPT, fps: 5, at: [13, 19], stand: 'a kept lamp', light: 10 },
+    // the water: the trough in the bay, its grate; the cistern room's kept lamp and the weighted grate over the drainage cut
+    { id: 'trough1', k: ST, cells: ['water_trough_x'], at: [18, 23], stand: 'the trough' }, { id: 'trough2', k: ST, cells: ['water_trough_x'], at: [19, 23], stand: 'the trough' }, { id: 'grateBay', code: 'grate', at: [20, 23] },
+    { id: 'keptCistern', k: FN, cells: KEPT, fps: 5, at: [13, 21], stand: 'a kept lamp', light: 10 }, { id: 'grate', code: 'grate', at: [11, 24] },
+    // lit lamp brackets on the bay's walls
+    { id: 'bracketW', k: WS, cells: ['lamp_bracket_x_lit'], fps: 6, at: [19, 7], wall: true, light: 15 }, { id: 'bracketE', k: WS, cells: ['lamp_bracket_x_lit'], fps: 6, at: [34, 7], wall: true, light: 15 },
+    { id: 'bracketDoors', k: WS, cells: ['lamp_bracket_y_lit'], fps: 6, at: [16, 14], wall: true, light: 15 }, { id: 'bracketDoors2', k: WS, cells: ['lamp_bracket_y_lit'], fps: 6, at: [16, 20], wall: true, light: 15 }
+  ];
+  // the people (THE STATION OF NINE as the evening finds it: the warden, one file standing, the lamp-keeper, and Gudrun, who is the stores and the cook; the other files
+  // out on the leg and asleep -- and Halldor's six two days up the north cut). Thyra and Gudrun on the art desk's own sheets (thyra_p1, gudrun_p1; pt_thyra, pt_gudrun)
+  HW.FOLK2 = [
+    { id: 'thyra', at: [21, 12], dir: 'right', kind: 'trooper', sheet: 'thyra_p1', job: 'Thyra Silversands, the warden' },
+    { id: 'hw2trooper1', at: [25, 18], dir: 'down', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
+    { id: 'hw2trooper2', at: [31, 11], dir: 'left', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
+    { id: 'hw2trooper3', at: [28, 23], dir: 'up', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the file' },
+    { id: 'lampkeeper2', at: [18, 10], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_lampkeeper_p1', job: 'The lamp-keeper' },
+    { id: 'gudrun', at: [9, 16], dir: 'down', kind: 'trooper', sheet: 'gudrun_p1', job: 'Gudrun Tallowmark' }
+  ];
+  Object.assign(HW.WHO, {
+    thyra: { name: 'Thyra Silversands', sheet: 'pt_thyra', side: 'right' }, gudrun: { name: 'Gudrun Tallowmark', sheet: 'pt_gudrun', side: 'right' },
+    lampkeeper2: { name: 'The lamp-keeper', sheet: 'pt_dwarf', side: 'right', row: 'lampkeeper' },
+    hw2trooper1: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, hw2trooper2: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' },
+    hw2trooper3: { name: 'A trooper of the file', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }
+  });
+  // THEIR WORDS (the seat's drafts, RULED 09-24 the drafts stand; invented.json hw2-lamp2-words-1210). Thyra's first line is the first game's (deep.thyra1). The
+  // lamp-keeper and a trooper carry on First Lamp's faint foreshadowing (his 12-02 "use them for faint foreshadowing ... properly scripted don't quote"): the far light
+  // put out by a hand, never named
+  HW.WORDS2 = {
+    thyra: [R.say8('deep.thyra1'), 'Two crews bedded here when there was ore. Now it is the watch and Gudrun, and we hold it the same. Held, and never not held.'],
+    hw2trooper1: ['On the bay. The road comes through us both ways, so we watch it both ways.'],
+    hw2trooper2: ['We walk the leg in twos now. It used to be one dwarf and a lamp.'],
+    hw2trooper3: ['Four seals on this leg: three in the rock south of here, and ours by the door. The cavern never took one. You saw why.'],
+    lampkeeper2: ['Tallow for all three lamps comes through this bay and is broken here. First gets its lots up the road, Third gets them down it. I keep this one, and I count the other two.', 'Our far light, the one on the causeway side, went out twice this month. The wick was pinched, not burnt down. I have stopped trimming it short. It has not helped.']
+  };
+  L2.arrive2 = 'A light ahead, and then two: the tower, and under it a bay twice the width of First Lamp\'s, carts turned out either side of the road. Second Lamp. Held, and never not held.';
+  L2.hearth2 = 'The barrack-cut\'s hearth, banked for the night. Cots for the watch along the walls, and past them cots for two crews of hauliers, made up and not slept in.';
+  L2.slate2 = 'The seal-ledger: a slate by the tower with four marks chalked on it, one for each seal on the leg back to First Lamp. Four pale.';
+  L2.tower2 = 'The lamp tower, dwarf-cut stone up into its own shaft, the open lamp at the top bright down the road both ways. It has not been dark in any season anyone here has served.';
+  L2.tallow2 = 'The tallow store at the tower\'s foot, the biggest on the road: what the three lamps burn comes down to this bay in casks and leaves it in lots.';
+  L2.roster = 'The roster slates: the watch in three columns -- standing, walking, asleep -- chalked and rechalked till the slate is grey. Beside them two more, headed UP-HAUL and DOWN-HAUL, with nothing in either.';
+  L2.names2 = 'A line of names cut into the bay\'s wall: the dead of this lamp. Fewer than at First Lamp, and the newest of them is not new.';
+  L2.litters2 = 'Litters racked against the wall, poles and hide. One is down off the rack and leaning ready by the road.';
+  L2.cartDown = 'A hand cart loaded for the down-haul and roped, its shafts toward Third Lamp. The crew that would draw it is two days up the north cut with Halldor.';
+  L2.cartHalt2 = 'An empty cart turned out for the up-haul. This is where the hauls change hands: two days\' draw to either end from here, and back.';
+  L2.cartUp2 = 'A cart of casks drawn up at the tallow store, half unloaded. Two shafts and no harness: dwarves draw the carts on this road.';
+  L2.trough2 = 'The trough at the bay, and it runs: water in at one end from the cistern behind the wall, out at the other down a grate. The only running water on the road.';
+  L2.cistern = 'The cistern. Seep-water comes down the back wall into a cut basin, over a lip and away under the floor: clear, cold, and never still.';
+  L2.grate2 = 'The drain\'s grate: iron bars over the drainage cut, and two dressed blocks chained down on top of them. The blocks are newer than the grate. Under them, something drips.';
+  L2.lots = 'Tallow in lamp-lots: a cask broken down with a wire into blocks, each weighed, wrapped and chalked ONE, TWO or THREE for the lamp it burns at.';
+  L2.wheelBench = 'The road\'s one wheelwright\'s bench: spokes and felloes racked over it, a hub half-turned in the vice. There is dust on the hub.';
+  L2.rack = 'A rack of ledger-lamps on the wall behind the counter, hooded, each with the balance beam stamped on its cap. Not for sale.';
+  L2.counter = 'Gudrun Tallowmark\'s counter: rope in coils, oil in stoppered horn, torches by the bundle, and a box of twisted paper spills that smell of bitter herbs.';
+  L2.wheel2 = 'Set flush in the paving of the bay\'s turning space, a wheel of signs three paces across: the lamp\'s circle. A cart-halt and a circle want the same clear stone.';
+  L2.wheel2Lit = 'The wheel in the bay\'s turning space stands a hand above the paving, its signs lit: the lamp\'s circle, awake.';
+  L2.wheel1Lit = 'The wheel in the rune-room\'s floor stands risen, its signs lit.';
+  // THE ARRIVAL, AND PYRO'S UNHAPPINESS (the story build lane's C: "if the party walks on to Second Lamp before pyroArrived -> pyroUnhappy: he comes through Second
+  // Lamp's circle instead (Thyra spins it), his greeting is the cold one (the seat drafts)"; his 10-13 "pyro says 'meet me at the first lamp' - if they don't stick
+  // around there until he shows up (they get to lamp 2 first - he won't be happy)"). With the king walking: Thyra's report to him -- the first game's deep.thyraReport and
+  // deep.pyroPinned, re-cut for the lane's E ("Move the north cut past Second Lamp": the first game's "back along the road" and "back the way we came a little" would
+  // send the player the wrong way) -- and heardPinned. The north cut itself is E's, past the lamp: not built on this leg. Drafts: invented.json hw2-arrive-1210
+  HW.ARRIVE2 = {
+    report: ['"Thyra Silversands, Second Lamp. My king."', '"Halldor took six up the north cut, just past the lamp, after something that came through the wall and wasn\'t there when he got to it. Two days. A runner came back with half a word: pinned."'],
+    pinned: '"Then we go and unpin him. The north cut is a morning\'s work, and it is not this evening\'s. Rest first; he\'s held two days, he\'ll hold one more night."',
+    alone: ['The warden of Second Lamp stands in the road with her arms folded. She is not looking at you. She is looking at the wheel in the floor of the bay.', '"Thyra Silversands, Second Lamp. You\'ll be the four. Word came down the lamps ahead of you: you were to wait at First."'],
+    spin: 'She takes a lot of silvered chalk from the station\'s store and casts it across the wheel, and the stone wakes. A dwarf steps out of the light with a mace in each hand. He does not look round the bay. He looks at you.',
+    cold: ['"I said the first lamp. I stood in Ulf\'s bay and counted the cots, and none of them had you in it."', '"So: you walk fast, and you don\'t listen. I can use one of those. We\'ll see about the other on the way down."']
+  };
+  HW.arrive2 = function* (B) {
+    var flags = B.roam.flags; if (flags.lamp2Met) return;
+    flags.lamp2Met = 1; D.sfx('popup');
+    var alone = !flags.pyroArrived && !HW.kingWalks(B), A = HW.ARRIVE2;
+    if (alone) { flags.pyroUnhappy = 1; flags.pyroArrived = 1; flags.pyroLeads = 1; flags.lamp2circle = 1; }
+    yield* HW.scene(B, { name: 'Thyra Silversands', what: 'in the bay' }, function* (sc) {
+      if (alone) {
+        yield sc.narr([A.alone[0]]); yield sc.by(HW.WHO.thyra, [A.alone[1]], 'stern');
+        yield sc.narr([A.spin]); yield sc.by(HW.WHO.pyro, A.cold, 'stern');
+        yield sc.narr([R.say8('deep.pyroJoins')]);
+      }
+      yield sc.by(HW.WHO.thyra, A.report, 'reporting'); yield sc.by(HW.WHO.pyro, [A.pinned], 'grave');
+    });
+    flags.heardPinned = 1;
+    if (alone) { M.guestIn(B, 'pyro'); var t = B.roam.token; yield* M.go(B, HW.LAMP2, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); } // (the floor laid again: the wheel lit)
+  };
+  // SECOND LAMP'S NIGHT (the story build lane's I; the story-review lane 6.8, "SECOND LAMP'S NIGHT -- the stage-swap (first pass, with the king)", its six beats: the
+  // lots, the haul, the measure, the report, the seal to the Doors road, the silence; his 11-19 "give it to Gudrun, cut the file leader"). "Each is short -- four to six
+  // lines, one answer-choice at most, nothing of the vigil in any dwarf's mouth": six boxes, no choice. The lines quoted in 6.8 are kept verbatim ("We still break the
+  // lots. A lamp that gutters at Second gutters at all three."; "There were two crews bedded here when there was ore. Now there's us, and the cots."; "You went under
+  // it. I'd have gone round. I'm older."; "There's a way through to the Doors road off this leg. Sealed before my season; the marks on it are older than the road.";
+  // "Decline."); the rest the seat's drafts, invented.json hw2-night2-1210. The measure's line by which way they went (wentUnder / wentRound) and whether he drew the
+  // second mace on the leg (measureDrawn). Once a pass (night2a); the muster's pass with Brann and Hedda (night2b) is the muster's seat's
+  HW.NIGHT2 = {
+    flag: 'night2a',
+    lots: 'Gudrun Tallowmark breaks tallow at the hearth while they talk: a block cut into lots with a wire, each lot weighed in her hand and set down on the board.',
+    gudrun: ['"Charcoal, timber, salt, tallow, rope, bone-ash. That is what comes down. Nothing has gone up in seventy years. We still break the lots. A lamp that gutters at Second gutters at all three."', '"Two days\' haul to either end from here. There were two crews bedded here when there was ore. Now there\'s us, and the cots."'],
+    under: '"You went under it. I\'d have gone round. I\'m older."',
+    round: '"You went round it. So would I have. It will still be hanging there when the carts come back, and somebody will have to go under it then."',
+    neither: '"A leg of my road, and you are all at the other end of it. That is the first thing I ask of anyone."',
+    drawn: '"And I had the second mace out, on my own road. I count that."',
+    held: '"I kept one mace on my belt the whole leg. I count that too."',
+    seal: '"There\'s a way through to the Doors road off this leg. Sealed before my season; the marks on it are older than the road."',
+    silence: 'A trooper by the door starts on why the road closed. Thyra does not turn her head. "Decline." The fire is quiet a beat too long.',
+    plain: ['Thyra banks the hearth herself and takes the cot nearest the door.', '"The watch has the bay. Sleep."']
+  };
+  HW.night2 = function* (B) {
+    var flags = B.roam.flags, N = HW.NIGHT2; if (flags[N.flag]) return;
+    flags[N.flag] = 1; var king = HW.kingWalks(B); HW.night2Last = { king: king, way: flags.wentUnder ? 'under' : flags.wentRound ? 'round' : 'neither', drawn: !!flags.measureDrawn };
+    yield* HW.scene(B, { name: 'Thyra Silversands', what: 'at the hearth', title: 'SECOND LAMP, AT THE HEARTH' }, function* (sc) {
+      if (!king) { yield sc.narr([N.plain[0]]); yield sc.by(HW.WHO.thyra, [N.plain[1]], 'attentive'); return; }
+      yield sc.narr([N.lots]); yield sc.by(HW.WHO.gudrun, [N.gudrun[0]], 'attentive'); yield sc.by(HW.WHO.gudrun, [N.gudrun[1]], 'attentive');
+      yield sc.by(HW.WHO.pyro, [flags.wentUnder ? N.under : flags.wentRound ? N.round : N.neither, flags.measureDrawn ? N.drawn : N.held], 'attentive');
+      yield sc.by(HW.WHO.thyra, [N.seal], 'worried');
+      yield sc.narr([N.silence]);
+    });
+  };
+  HW.hearth2 = function* (B) {
+    var a = yield { prompt: { who: B.roam.token, title: 'THE HEARTH', lines: R.wrap([L2.hearth2]), opts: [{ label: 'SLEEP HERE', value: 0 }, { label: 'NOT YET', value: 1 }] } };
+    if (a !== 0) return;
+    yield* HW.night2(B);
+    yield* M.sleep(B);
+  };
+  // GUDRUN'S LAMP STORES (the realm: "Gudrun Tallowmark ... rope, oil, torch, lantern, simples, and the calling herbs at 50 sp -- the road's one shop"; content/shops.json
+  // lamp2, with the Lamp-Charge since 12-10: the story build lane's H, "lampcharge (50 gp ...) on the quartermaster's counter and in Gudrun's stores"). A shop keeps its
+  // screen, the floor behind its counter (his 12-09 "with exception for shops I guess?"; js/counter.js C.talkBack, 12-10): js/counter.js C.talk, her face pt_gudrun
+  var Cn = D.counter;
+  if (Cn && Cn.VENDORS && !Cn.VENDORS.gudrun) { Cn.VENDORS.gudrun = { sheet: 'pt_gudrun', shop: 'lamp2', name: 'Gudrun Tallowmark' }; }
+  HW.gudrun = function* (B) { if (Cn && Cn.talk) { yield* Cn.talk(B, 'gudrun'); return; } B.card(R.wrap(['{y}Gudrun Tallowmark{/}', ((DS.DATA.shops || {}).lamp2 || {}).greeting || '']), 300); yield 20; };
+
+  // ---------------------------------------------------------------- THE CIRCLES' ROAD BETWEEN THE LAMPS, AND THE LAMP-CHARGE (the story build lane's H)
+  // RULED 10-14, Griz: "Approve runework circles and no free ride. A Ledger Lamp holds 3 charges - lamp warden can use ingredients without ledger lamp, lamp needs
+  // ingredients to recharge (50gp for 3 charges)". The realm page: "no free ride -- a crossing eats one charge of a Ledger-Lamp or one lot of the ingredients (50 gp)
+  // ... a warden spins a circle from the station's store with no lamp at all". E on a lamp's wheel: TO <LAMP>, for each other lamp the party has stood at whose wheel
+  // answers (First Lamp's once Ingrith has woken it; Second Lamp's, a held station's, whenever asked) -- a charge of the Ledger-Lamp the spin (the line says what is
+  // left); with no charge, or no lamp, the station's warden spins it from the store for a lot, fifty gold (the seat's reading, asked: the lane's H reads "a warden's
+  // spin, free"; the realm page and his "no free ride" say the lot is paid). The crossing itself is a minute: no hours spent. No wheel is placed in Sólskaft yet: asked.
+  // THE LAMP-CHARGE (content/items.json lampcharge, 50 gp): used from the pack on a floor (js/roam.js R.menuAct) it fills the Ledger-Lamp to three
+  HW.LAMPS = {
+    1: { key: 'hw_lamp1', at: [7, 19], face: [1, 0], name: 'FIRST LAMP', reached: 'lamp1', lit: 'lamp1circle', needsLit: true, warden: 'Ulf' },
+    2: { key: 'hw_lamp2', at: [32, 20], face: [-1, 0], name: 'SECOND LAMP', reached: 'lamp2', lit: 'lamp2circle', needsLit: false, warden: 'Thyra' }
+  };
+  HW.LOT = 500; // (silver: fifty gold, the lot of chalk and ink)
+  L2.wheelNowhere = 'Nowhere else you have stood has a wheel that would answer this one.';
+  L2.wheelGo = 'The light stands up off the floor like water and takes you. A minute, no more, and other stone is under your boots.';
+  HW.charges = function (flags) { return flags.lampGiven ? Math.max(0, flags.ledgerCharges || 0) : 0; };
+  HW.wheel = function* (B, n) {
+    var flags = B.roam.flags, here = HW.LAMPS[n], st = Cn && Cn.state ? Cn.state(B) : null, silver = st ? st.silver() : 0;
+    var lit = !!flags[here.lit], state = n === 1 ? (lit ? L2.wheel1Lit : HW.LINES.circle) : (lit ? L2.wheel2Lit : L2.wheel2);
+    if (here.needsLit && !lit) { D.sfx('popup'); B.card(R.wrap([state]), 300); yield 20; return; }
+    var dests = Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); });
+    if (!dests.length) { D.sfx('popup'); B.card(R.wrap([state, L2.wheelNowhere]), 360); yield 20; return; }
+    var ch = HW.charges(flags), lines = [state], opts = [];
+    if (ch > 0) lines.push('The Ledger-Lamp holds ' + ch + (ch === 1 ? ' charge' : ' charges') + '. One sets the wheel going.');
+    else lines.push((flags.lampGiven ? 'The Ledger-Lamp is spent. ' : 'You carry no Ledger-Lamp. ') + here.warden + ' will spin the wheel from the station\'s store for a lot of chalk and ink: fifty gold' + (silver >= HW.LOT ? '.' : ', which you do not have.'));
+    dests.forEach(function (m) { if (ch > 0) opts.push({ label: 'TO ' + HW.LAMPS[m].name, value: m }); else if (silver >= HW.LOT) opts.push({ label: 'TO ' + HW.LAMPS[m].name + ', 50 GP', value: m }); });
+    opts.push({ label: 'NOT NOW', value: 0 });
+    D.sfx('popup');
+    var a = yield { prompt: { who: B.roam.token, title: 'THE WHEEL', lines: R.wrap(lines), opts: opts } };
+    if (!a) return;
+    var to = HW.LAMPS[a], say;
+    if (ch > 0) { flags.ledgerCharges = ch - 1; say = 'You open the Ledger-Lamp\'s hood over the wheel. A charge goes out of it into the stone: ' + (ch - 1) + ' left.'; }
+    else { st.silver(-HW.LOT); say = here.warden + ' casts a lot of silvered chalk from the station\'s store across the wheel, and writes fifty gold in the ledger.'; }
+    flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: ch > 0 ? 'charge' : 'lot', left: HW.charges(flags) };
+    D.sfx('confirm'); B.card(R.wrap([say]), 300); yield 30;
+    yield* M.go(B, to.key, to.at.slice(), to.face.slice(), [L2.wheelGo]);
+  };
+  L2.chargeNoLamp = 'Silvered chalk and ink, and no Ledger-Lamp to take them. Keep it for the day you carry one.';
+  L2.chargeFull = 'The Ledger-Lamp holds its three charges already.';
+  L2.chargeUsed = 'You work the chalk and the ink into the lamp\'s cap the way the warden showed you. The balance beam on it brightens: three charges.';
+  HW.lampCharge = function (B) {
+    var flags = B.roam.flags, s = (B.inv || []).filter(function (x) { return x.id === 'lampcharge' && x.n > 0; })[0];
+    if (!s) return null;
+    if (!flags.lampGiven) return L2.chargeNoLamp;
+    if (HW.charges(flags) >= 3) return L2.chargeFull;
+    s.n--; if (s.n <= 0) B.inv.splice(B.inv.indexOf(s), 1);
+    flags.ledgerCharges = 3; D.sfx('buff'); return L2.chargeUsed;
+  };
+  var menuAct2 = R.menuAct;
+  if (menuAct2) R.menuAct = function (B, kind, a, unitOf) {
+    if (kind === 'item' && a && a.id === 'lampcharge' && B && B.roam) { var line = HW.lampCharge(B); if (line) { B.card(R.wrap([line]), 240); return true; } }
+    return menuAct2.apply(this, arguments);
+  };
+
+  // the floor's squares
+  HW.FLOORX.hw_lamp2 = function (def, flags) {
+    var S2 = HW.STATION2;
+    def.tower = S2.tower.slice(); def.circle = { at: S2.circle.at.slice(), sheet: S2.circle.sheet, state: flags.lamp2circle ? 'risen' : S2.circle.state }; def.cots = {};
+    def.hud = 'Second Lamp'; def.hwDress = HW.LAMP2;
+    flags.lamp2 = 1; // (the first game's flag for Second Lamp reached)
+    (def.people || []).forEach(function (p) { var f = HW.folk2Of(p.id); if (f) p.kind = f.kind; });
+  };
+  HW.folk2Of = function (id) { return HW.FOLK2.filter(function (p) { return p.id === id; })[0] || null; };
+  HW.MAPX.hw_lamp2 = function (cx) {
+    var S2 = HW.STATION2, sign = cx.sign, t = cx.trig, use = function (id, rect, text) { t.push({ id: id, rect: rect, on: 'use', script: 'hw:sign', text: text }); };
+    t.push(sign(S2.slate[0], S2.slate[1], L2.slate2, 'hw2Slate'), sign(17, 10, L2.tower2, 'hw2Tower'), sign(S2.names[0], S2.names[1], L2.names2, 'hw2Names'), sign(31, 7, L2.names2, 'hw2NamesE'),
+      sign(S2.litters[0], S2.litters[1], L2.litters2, 'hw2Litters'), sign(20, 7, L2.roster, 'hw2Roster'), sign(21, 7, L2.roster, 'hw2RosterE'));
+    use('hw2Tallow', [17, 7, 2, 1], L2.tallow2); use('hw2TallowW', [16, 7, 1, 2], L2.tallow2); use('hw2CartUp', [19, 8, 2, 1], L2.cartUp2);
+    use('hw2CartDown', [34, 9, 1, 2], L2.cartDown); use('hw2CartHalt', [34, 13, 1, 2], L2.cartHalt2);
+    use('hw2Trough', [18, 23, 2, 1], L2.trough2); use('hw2Cistern', [6, 22, 3, 3], L2.cistern); use('hw2Grate', [S2.grate[0], S2.grate[1], 1, 1], L2.grate2);
+    use('hw2Lots', [5, 15, 3, 1], L2.lots); use('hw2LotsW', [5, 16, 1, 1], L2.lots); use('hw2WheelBench', [5, 19, 3, 1], L2.wheelBench); use('hw2Rack', [5, 17, 1, 1], L2.rack);
+    t.push({ id: 'hw2Counter', rect: [S2.counter[0], S2.counter[1], 2, 1], on: 'use', script: 'hw2:gudrun' });
+    t.push({ id: 'hw2Hearth', rect: S2.hearth.concat([1, 1]), on: 'use', script: 'hw2:hearth' });
+    t.push({ id: 'hw2Wheel', rect: [S2.circle.at[0] - 1, S2.circle.at[1] - 1, 3, 3], on: 'use', script: 'hw2:wheel', n: 2 });
+    if (!cx.flags.lamp2Met) t.push({ id: 'hw2ArriveS', rect: [22, 25, 8, 1], on: 'step', script: 'hw2:arrive' }, { id: 'hw2ArriveN', rect: [22, 7, 8, 1], on: 'step', script: 'hw2:arrive' });
+    t.push({ id: 'hw2PyroRoad3', rect: [29, 9, 5, 7], on: 'step', script: 'hw2:pyroRoad', n: 3, cond: '!flag:pyroRoad3' }); // (among the carts at the stage-swap: what the road was for)
+    (HW.FIT.hw_lamp2 || []).forEach(function (f) { if (f.light) cx.lights.push({ id: 'hwfit2_' + f.id, kind: 'map', x: f.at[0], y: f.at[1], bright: f.light, dim: f.wall ? f.light * 3 : f.light, color: 'fire', flame: true }); });
+    cx.lights.push({ id: 'lamptower2', kind: 'map', x: S2.tower[0], y: S2.tower[1], bright: 30, dim: 30, color: 'fire', flame: true }, { id: 'hearth2', kind: 'map', x: 3, y: 7, bright: 10, dim: 10, color: 'fire', flame: true });
+    cx.npcs = HW.FOLK2.filter(function (p) { return !p.when || p.when(cx.flags); }).map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
+  };
+  // (First Lamp's wheel answers too: E on it)
+  HW.MAPX.hw_lamp1 = function (cx) { cx.trig.push({ id: 'hw1Wheel', rect: [5, 17, 5, 5], on: 'use', script: 'hw2:wheel', n: 1 }); };
+  Object.assign(HW.USE_NAMES, { hw2Slate: 'the seal-ledger', hw2Tower: 'the lamp tower', hw2Names: 'the names', hw2NamesE: 'the names', hw2Litters: 'the litters', hw2Roster: 'the roster slates', hw2RosterE: 'the roster slates',
+    hw2Tallow: 'the tallow store', hw2TallowW: 'the tallow store', hw2CartUp: 'the hand cart', hw2CartDown: 'the loaded cart', hw2CartHalt: 'the empty cart', hw2Trough: 'the trough', hw2Cistern: 'the cistern', hw2Grate: 'the weighted grate',
+    hw2Lots: 'the lamp-lots', hw2LotsW: 'the lamp-lots', hw2WheelBench: 'the wheelwright\'s bench', hw2Rack: 'the ledger-lamps', hw2Counter: 'Gudrun\'s counter', hw2Hearth: 'the hearth', hw2Wheel: 'the wheel', hw1Wheel: 'the wheel' });
+  HW.WHEREX.hw_lamp2 = function (t) {
+    if (t.x <= 13 && t.y <= 13) return 'the barrack-cut';
+    if (t.x <= 13 && t.y >= 15 && t.y <= 19) return 'Gudrun\'s stores';
+    if (t.x <= 13 && t.y >= 21) return 'the cistern room';
+    return t.y >= 7 && t.y <= 25 ? (t.x >= 29 ? 'the stage-swap' : 'the bay') : 'the made road';
+  };
+  M.FLOORS[HW.LAMP2] = { src: HW.LAMP2, own: true, map: HW.map(HW.LAMP2), door: HW.LAMP2, place: 'Second Lamp', sub: 'the stage-swap and the chandlery', save: true, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
+    gates: { south: [25, 32, [0, -1]], north: [25, 1, [0, 1]], bay: [25, 16, [0, -1]] } };
+  var W2 = D.world;
+  if (W2 && W2.DOORS) { W2.DOORS[HW.LAMP2] = { roam: HW.LAMP2, gates: { bay: [0, 1] } }; if (W2.APPROACH) W2.APPROACH[HW.LAMP2] = { mi: 4, z: Infinity }; } // (THE WORLD's door with no site of its own, as First Lamp's: RULED 12-09, "a save at First Lamp, where the station's beds are" -- the same reading at Second)
+  HW.SCRIPTS2 = HW.SCRIPTS2 || {};
+  HW.SCRIPTS2['hw2:gudrun'] = function* (B) { yield* HW.gudrun(B); };
+  HW.SCRIPTS2['hw2:hearth'] = function* (B) { yield* HW.hearth2(B); };
+  HW.SCRIPTS2['hw2:wheel'] = function* (B, trig) { yield* HW.wheel(B, trig.n); };
+  HW.SCRIPTS2['hw2:arrive'] = function* (B) { yield* HW.arrive2(B); };
+  // the people: their figures and their words (js/highway.js's way at First Lamp)
+  var people2 = T.people;
+  T.people = function (B) {
+    people2.apply(this, arguments);
+    var def = R.def; if (!def || def.key !== HW.LAMP2) return;
+    var want = [];
+    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && HW.folk2Of(u.npc); if (!f) return; u.sheet = f.sheet; u.name = f.job; want.push(f.sheet); });
+    if (want.length && D.spr && D.spr.prefetch) D.spr.prefetch(want);
+  };
+  var fire2 = T.fire;
+  T.fire = function* (B, trig) {
+    var def = R.def, f = def && def.key === HW.LAMP2 && trig.town === 'talk' ? HW.folk2Of(trig.npc) : null;
+    if (!f) { yield* fire2.apply(this, arguments); return; }
+    var u = B.units.filter(function (x) { return x.npc === trig.npc; })[0], t = B.roam.token, flags = B.roam.flags;
+    if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y);
+    if (trig.npc === 'gudrun') { yield* HW.gudrun(B); return; }
+    if (trig.npc === 'thyra' && !flags.lamp2Met) { yield* HW.arrive2(B); return; } // (her report, if the party came into the bay some way that missed it -- by the wheel)
+    if (trig.npc === 'thyra' && !flags[HW.NIGHT2.flag] && M.night(M.hourNow(R.q, B))) { yield* HW.hearth2(B); return; } // (the warden of an evening, the night not yet talked through: her word is the hearth's, as Ulf's is at First Lamp)
+    var who = HW.WHO[trig.npc] || { name: f.job, sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, ws = HW.WORDS2[trig.npc] || [];
+    yield* HW.scene(B, { name: who.name, what: HW.where(def.key) }, function* (sc) { yield sc.by(who, ws, who.row || 'attentive'); });
+  };
+  // THE JOURNAL'S MISSION FOR THE LEG (his 12-10 "road leans are good": journal missions for the road's errands -- js/highway.js THE JOURNAL'S TWO MISSIONS)
+  if (Cn && Cn.OWN_QUESTS && Cn.QUESTS) {
+    HW.MISSIONS2 = [
+      { id: 'kingsmeasure', name: 'Walk the King\'s Road to Second Lamp', show: 'flag:pyroArrived', done: 'flag:lamp2',
+        text: 'The king of Sólskaft walks his road with you now: a day\'s march from First Lamp down to Second, the great cavern in the middle of it. He is watching how you walk it.',
+        doneText: 'Second Lamp: held, and never not held. The king has seen you walk a leg of his road.',
+        steps: [{ 'if': '!flag:buletteDead', where: 'North out of First Lamp\'s bay: the causeway over the great cavern, and the sealed stretch past it.' },
+          { where: 'On north up the made road, to the light of Second Lamp.' }] }
+    ];
+    Cn.OWN_QUESTS = Cn.OWN_QUESTS.filter(function (q) { return q.id !== 'kingsmeasure'; }).concat(HW.MISSIONS2);
+    if (Cn.QUESTS.indexOf('kingsmeasure') < 0) Cn.QUESTS.push('kingsmeasure');
+  }
+
   // ---------------------------------------------------------------- THE MARCHES OF LEG TWO (js/highway.js HW.march reads HW.NEXT)
   L2.marchN = 'Three hours on the made road, north and down: no seals in these walls, only the dark where the cavern would not take one, and the road going on through it.';
   L2.marchS = 'Three hours back up the made road, south.';
@@ -262,7 +573,11 @@
   HW.ARRIVE.hw_delve = 'The walls close in again, sealed and pale. Then, ahead, the paving is torn, and the east wall has a hole in it that no dwarf cut.';
   HW.NORTH.hw_delve = 'The made road runs on north past the hole, toward the light of Second Lamp.';
   HW.NEXT.hw_causeway = { south: { key: 'hw_lamp1', at: [21, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: { key: HW.DELVE, at: [14, 42, [0, -1]], hours: HW.MARCH2, lines: [L2.marchN2] } };
-  HW.NEXT.hw_delve = { south: { key: HW.CAUSEWAY, at: [21, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: null };
+  HW.ARRIVE.hw_lamp2 = L2.arrive2;
+  HW.NORTH.hw_lamp2 = 'The made road runs on north out of the bay into the dark: the third leg, the north cut a little way down it, and Third Lamp at its end. That is another day\'s walk.';
+  L2.marchN3 = 'Three hours on the made road, north. Then a light, low on the road ahead, that does not move.';
+  HW.NEXT.hw_delve = { south: { key: HW.CAUSEWAY, at: [21, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: { key: HW.LAMP2, at: [25, 32, [0, -1]], hours: HW.MARCH2, lines: [L2.marchN3] } };
+  HW.NEXT.hw_lamp2 = { south: { key: HW.DELVE, at: [14, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: null }; // (leg three: another day, beyond this seat)
 
   // ---------------------------------------------------------------- the squares' scripts
   var trigger2 = M.trigger;

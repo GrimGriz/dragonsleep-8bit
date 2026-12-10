@@ -515,4 +515,52 @@ His word, 12-03, on the maps seat's question whether the four worked-stone place
 
 Two pastes of two pages, 108's rules and cover note re-cut, the 12-08 background rule written in, previews first, drawn by the image generator, never by code. `PASTE-1-a-stations-fittings-the-rest.md`: the tallow store (lid shut, open), the cistern (two facings, still and trickling), the overflow drain, the grate hauled aside (124's grate's partner), the wall of names (both facings, 3 variants, stub), one litter laid on the floor (124's racked litters' partner). `PASTE-2-the-chandlery-the-store-and-the-rug.md`: Gudrun's stock shelf and counter goods, tallow in lamp-lots, spare wheels, bonded crates, the goblins' rug over its hole (whole, dragged aside, the hole alone). Left out: the flue (124's), the wheelwright's bench (struck 12-02). The README tells him the tallow store and the wall of names stand today on stock stand-ins and may be struck. The ART number is his to give. Section 124's zip CARRIED 2026-12-10 (his *"I carried something already"*), moved to `deep16/_src/art-desk/sent/`.
 
+## 126. Leg two of the highway: the fresh breach (heaved paving, the burrow mouth, spoil), the old marks round a seal, a washing slab (added 2026-12-10, the road seat road2-1210, on his *"2 - can start"* and the desk's brief: an art want as a paste-ready block and a zipped ask, stock laid meanwhile) -- IN THE OUTBOX, zipped: `deep16/_src/outbox/ASK-2026-12-10-leg-two-the-fresh-breach/` and its `.zip` (in the seat's worktree, for the desk to carry)
+
+One page, five pieces, previews first, drawn by the image generator, never by code. Only what no sheet holds and neither 124 nor 125 asks; Second Lamp's cistern, grates, litters, names, shelf, lamp-lots and spare wheels are 124's and 125's and stand on stock till they are cut. The wheelwright's bench is not asked (his 12-02 *"I have no idea what a wheelwright's bench would have or look like..."*). Pieces 4 and 5 are the seat's own, his to strike. The ART number is his to give. Attach `the-fresh-breach-as-laid.png`, `hwfloor_p1.png`, `hwseal_p1.png`, `second-lamp-bay-as-laid.png` (the package's `attach/`).
+
+```
+DEEP16 -- THE HIGHWAY, LEG TWO: FIVE PIECES (one page; previews first, for approval)
+
+Drawn by the image generator, never by code. Pixel art, isometric, 2:1: a floor square is a
+64 x 32 diamond. Match the attached sheets exactly -- the same 64-colour palette, the same dark
+outline, light from the upper left, the same blue-grey dwarf-cut paving and raw brown cave
+rock. Each piece on a transparent ground, in its own cell, with clear space round it; its
+footprint a whole number of floor squares; no shadow painted on the ground. A piece asked in
+two facings is drawn twice: once for a wall running to the lower right (we see its face from
+the lower left), once for a wall running to the lower left (its face from the lower right).
+
+The place: a dwarven cart highway deep underground, dressed paving down the middle of raw
+cavern. Picture 1 is a stretch of it where a burrowing beast the size of a cart came up out of
+the rock beside the road a month ago: a rough hole in the cave wall, rubble, the road's edge
+torn. No dwarf cut any of it.
+
+1. HEAVED PAVING, four tiles. The made road's paving (picture 2) broken from below: slabs
+   cracked through, tilted and lifted, raw rock and grit showing in the gaps. Flat on the
+   ground: each cell the 64 x 32 diamond, to be laid in place of a whole paving tile. Four
+   different tiles: lightly cracked; one slab lifted at a corner; two slabs heaved apart;
+   broken to rubble with one slab's edge still square.
+
+2. THE BURROW MOUTH, both facings. A rough hole in a raw cave wall, wider than tall, big
+   enough for something the size of a cart: no dressing, no lintel, clawed rock at its lip,
+   black inside, loose spoil spilling out of it onto the floor in front. Two squares wide.
+   The hole and its spoil ONLY: the wall round it is the cave's, in hand.
+
+3. A SPOIL HEAP, two cells. Dug rock and grit thrown up in a low heap, one square each, two
+   different heaps; a broken corner of a paving slab in one of them.
+
+4. THE OLD MARKS, both facings. A band of runes cut into a rock wall in a ring, to sit round
+   a round stone seal (picture 3; the seal is in hand, do not draw it -- leave the middle of
+   the ring empty and transparent, a circle the seal's size). These marks are far older than
+   the seal: shallow, worn nearly flat, a different hand from the seal's crisp sign, no colour
+   in them. ONE cell a facing.
+
+5. A WASHING SLAB. Beside a station's stone trough: a low stone slab with a wooden bucket on
+   it, a scrubbing board leaned against it and two wet grey cloths laid over its edge. ONE
+   cell, one square.
+
+Send the page as one image with a cell map: each cell's name, its box, and the point of its
+footprint nearest the top of the picture.
+```
+
 **PASTE 2 IN HAND 2026-12-10** (the art desk's GUDRUN-125-PAGE-1-CHANDLERY and GUDRUN-125-PAGE-2-BONDED-STORE-AND-RUG, cutter handoffs with cell maps, in Fresh; cut by the cutter seat cut-gudrun-1210 into `hwstores_p1`, 25 pieces, stock, laid nowhere): the chandlery (stock shelf, stubs, counter goods, tallow full and depleted, spare wheels), the bonded crates and stacks, the goblins' rug closed, half aside and the hole alone. Its block on `deep16-art-in-hand.md`. Paste 1 (the FIRST-LAMP zips) is the other cutter's; the section moves when both are in hand.
