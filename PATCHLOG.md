@@ -4,6 +4,12 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-10
 
+- 2026-12-10 · `00bd81f2` · the maps · The Crawling Walls, a fight map made for the wall-crawlers (20 ft rock faces with inner and outer corners, a shelf, a stack, a stair, strung and webbed) on the Pocket DM's LOCATIONS; foes with Spider Climb start on its faces and hold them till someone comes under the wall; bench `wallmap1210` (wallmap-1210) · *"2 - slap together a new map for all the wall-crawler moves to happen on into locations as well, the door can use it - skin it with pretty sprites"*
+- 2026-12-10 · `00bd81f2` · the grid's rules · A spider's walk along a face turns an inner corner; a raised square's drawn faces stay the art's after the sheets come in on a played page (wallmap-1210)
+- 2026-12-10 · `1c2dbb2a` · eyes on the screen · The eyes list: the Crawling Walls; the held cling entry of 12-09 live with its door (wallmap-1210) · *"we'll be getting 'the held card' stuff in the pocket DM this session at least"*
+- 2026-12-10 · ruled · the story build · The road's three leans stand: Ingrith comes only to First Lamp, the circle in the sunk rune-room, the two journal missions; the realm page's 10-14 line that the circle sits in the bay gives way · *"road leans are good"*; *"10-14 has probably been superceded..."*
+- 2026-12-10 · ruled · the story build · Sólskaft's vault doors stay open on main for testing; the gate on the stair mission comes before release · *"solskaft's open doors are for testing, they'll have to get in through the stair mission before 'release release'"*
+- 2026-12-10 · ruled · the story build · Keeping the crew's sack shuts Sólskaft as built; no fight with Ingrith · *"4 - yeah, keep it simple - for most players its a reload"*
 - 2026-12-10 · `ee9736cf` · the story build · The night crew at Geirmund's wedge in the funerary (challenge, Vivian knows them, a cut, leave), Ingrith down with the ledger and her warrant, the sack put back or kept, Audun's Door-Shield taken on the warrant; the eyes entry (`6dc26627`) (nightcrew-1210) · *"we'll see if we can get the night crew in after these seats are done"*; *"We'll build this stuff to main"*
 - 2026-12-10 · `3ccfa198` · the second game's house · Silverton turned: 30 talks over the game, 25 shops and services on their counter, the Hex's bar back on its counter; the eyes entry (`efe0b687`) (keepers-1210) · *"1 - default to game-as-dialog-background format, with exception for shops I guess?"*; *"have lanes slot that for next session"*
 
