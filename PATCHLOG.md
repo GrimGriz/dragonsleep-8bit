@@ -2,6 +2,11 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-10
+
+- 2026-12-10 · `ee9736cf` · the story build · The night crew at Geirmund's wedge in the funerary (challenge, Vivian knows them, a cut, leave), Ingrith down with the ledger and her warrant, the sack put back or kept, Audun's Door-Shield taken on the warrant; the eyes entry (`6dc26627`) (nightcrew-1210) · *"we'll see if we can get the night crew in after these seats are done"*; *"We'll build this stuff to main"*
+- 2026-12-10 · `3ccfa198` · the second game's house · Silverton turned: 30 talks over the game, 25 shops and services on their counter, the Hex's bar back on its counter; the eyes entry (`efe0b687`) (keepers-1210) · *"1 - default to game-as-dialog-background format, with exception for shops I guess?"*; *"have lanes slot that for next session"*
+
 ## 2026-12-09
 
 - 2026-12-09 · ruled · the story build · The Skylights map stays as it is: the catwalk is on its own floor and is not added to the held fight's map · *"we can leave the skylights map"*
