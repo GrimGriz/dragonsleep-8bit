@@ -132,7 +132,7 @@
   // (2) where in the code a line is written: every string in the scene files, by file and line, with the code just before it
   var CODE = [], CODEX = Object.create(null);
   function buildCode() {
-    var files = ['inn.js', 'counter.js', 'hours.js', 'town.js', 'mines.js', 'secondact.js', 'wagon.js', 'survivors.js', 'general.js', 'trueword.js', 'asdis.js', 'company.js', 'house.js', 'world.js', 'chase.js', 'solskaft.js', 'blackegg.js', 'snootroad.js', 'gulch.js', 'cradle.js', 'roam.js', 'hunger.js', 'hex.js', 'innprops.js', 'campfire.js', 'camp.js'];
+    var files = ['inn.js', 'counter.js', 'hours.js', 'town.js', 'mines.js', 'secondact.js', 'wagon.js', 'survivors.js', 'general.js', 'trueword.js', 'asdis.js', 'stair.js', 'company.js', 'house.js', 'world.js', 'chase.js', 'solskaft.js', 'blackegg.js', 'snootroad.js', 'gulch.js', 'cradle.js', 'roam.js', 'hunger.js', 'hex.js', 'innprops.js', 'campfire.js', 'camp.js'];
     var srcOf = {}; Array.prototype.forEach.call(document.scripts, function (s) { var m = /(?:^|\/)js\/([a-z0-9]+\.js)\?/.exec(s.getAttribute('src') || ''); if (m && !/\.\.\//.test(s.getAttribute('src'))) srcOf[m[1]] = s.getAttribute('src'); });
     return Promise.all(files.filter(function (f) { return srcOf[f]; }).map(function (f) {
       return window.SCENES_GET(srcOf[f].split('?')[0]).then(function (txt) {
