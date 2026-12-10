@@ -10502,6 +10502,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okN10('the Door-Shield: no warrant -- "' + s6a.slice(0, 160) + '", the shield ' + has(B6a, 'doorshield') + '; the warrant given -- "' + s6.slice(0, 320) + '", shieldTaken ' + f6.shieldTaken + ', on Lymen ' + (ly6 && ly6.equip.shield) + ', in the pack ' + has(B6, 'doorshield') + '; again "' + s6b.slice(0, 120) + '"',
         s6a.indexOf(tx('deep.shieldSeen').slice(0, 30)) >= 0 && !has(B6a, 'doorshield') && !B6a.roam.flags.shieldTaken
           && s6.indexOf(tx('deep.shieldWarrant').slice(0, 40)) >= 0 && /Put it on Lymen\? \[YES\|NO\]/.test(s6) && f6.shieldTaken === 1 && !!ly6 && ly6.equip.shield === 'doorshield' && !has(B6, 'doorshield') && s6b.indexOf(tx('deep.shieldGone').slice(0, 30)) >= 0);
+      // 7. THE SACK-KEEPERS TAKE IT TOO (12-10, his "i remember typing about letting those that kept the sack take the shield", "keep it simple"): a party that kept the sack,
+      // no warrant -- LEAVE IT takes nothing; TAKE IT, the first game's unwarranted words, the shield and onto Lymen, the gate as the sack already shut it; no fight (RED: words only)
+      var keep7 = function (ans) { var B = floorN10(Q + '&flags=crewMet,crewDealt,sackKept'), s = useN10(B, [24, Y(6)], [23, Y(6)], { ans: ans }), ly = B.roam.members.map(function (u) { return u.src; }).filter(function (h) { return h && (h.key || h.id) === 'lymen'; })[0];
+        return { B: B, s: s, f: B.roam.flags, on: ly && ly.equip.shield, fight: !!(B.roam.last && B.roam.last.kinds) }; };
+      var l7 = keep7(['LEAVE']), t7 = keep7(['TAKE', 'YES']);
+      okN10('the sack-keepers: LEAVE IT -- "' + l7.s.slice(0, 200) + '", taken ' + !!l7.f.shieldTaken + '; TAKE IT -- "' + t7.s.slice(0, 360) + '", shieldTaken ' + t7.f.shieldTaken + ', warrantShield ' + t7.f.warrantShield + ', on Lymen ' + t7.on + ', a fight ' + t7.fight + ', shut by ' + SKn10.shutBy(t7.f),
+        /PROMPT AUDUN, door-warden, of the Silversands\. Season 21\. Fell at the Third Lamp\. A door-warden's shield on his chest/.test(l7.s) && /\[LEAVE IT\|TAKE IT\]/.test(l7.s) && !l7.f.shieldTaken && !has(l7.B, 'doorshield')
+          && t7.s.indexOf(tx('deep.tookIt')) >= 0 && t7.f.shieldTaken === 1 && !t7.f.warrantShield && t7.on === 'doorshield' && !t7.fight && SKn10.shutBy(t7.f) === 'sack');
     } catch (eN10) { repN10.errors.push(String(eN10 && eN10.stack || eN10).slice(0, 900)); }
     SKn10.CREW && (SKn10.CREW.D20 = []);
     D.store.get = stGN10; D.store.set = stSN10; D.music = muN10;

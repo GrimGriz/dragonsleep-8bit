@@ -1741,9 +1741,21 @@
   SK.audunNiche = function* (B, n) {
     var R = D.roam, R0 = B.roam, f = R0.flags, line = SK.stone8(n.key8, [n.wi, n.ti, n.kind]), it = (DS.DATA.items || {}).doorshield || { name: 'Door-Shield' };
     if (f.shieldTaken) { B.card(R.wrap([line].concat(Lx('deep.shieldGone'))), 300); yield 20; return true; }
-    if (!f.warrantShield) return false;
-    f.shieldTaken = 1; R.give(B, 'doorshield', 1, 'Audun\'s niche, by the ledger\'s warrant'); D.sfx('chest');
-    B.card(R.wrap([line].concat(Lx('deep.shieldWarrant'), Lx('g.got', { item: it.name }))), 360); yield 30;
+    // THE SACK-KEEPERS TAKE IT TOO (12-10, his word to the desk on the seat's lean 4: "feels like we should allow it if they 'keep the sack' - but maybe trigger fight with
+    // ingrith?", then "yeah, keep it simple - for most players its a reload", and "i remember typing about letting those that kept the sack take the shield"): a party that kept
+    // the crew's sack (sackKept) may lift the shield off him with no warrant -- LEAVE IT or TAKE IT on the stone line, as the first game asked (S.niche, deep.shieldSeen,
+    // deep.tookIt); nothing more comes of it than the sack already brought (Sólskaft shut, SK.shutBy). Anyone else: words only till the warrant
+    if (!f.warrantShield && f.sackKept) {
+      D.sfx('popup');
+      var b = yield { prompt: { who: R0.token, title: 'AUDUN\'S NICHE', lines: R.wrap([line].concat(Lx('deep.shieldSeen'))), opts: [{ label: 'LEAVE IT', value: 0 }, { label: 'TAKE IT', value: 1 }] } };
+      if (b !== 1) return true;
+      f.shieldTaken = 1; f.blasphemy = (f.blasphemy || 0) + 1; R.give(B, 'doorshield', 1, 'Audun\'s niche, with no warrant'); D.sfx('chest');
+      B.card(R.wrap(Lx('deep.tookIt').concat(Lx('g.got', { item: it.name }))), 360); yield 30;
+    } else {
+      if (!f.warrantShield) return false;
+      f.shieldTaken = 1; R.give(B, 'doorshield', 1, 'Audun\'s niche, by the ledger\'s warrant'); D.sfx('chest');
+      B.card(R.wrap([line].concat(Lx('deep.shieldWarrant'), Lx('g.got', { item: it.name }))), 360); yield 30;
+    }
     var h = SK.shieldBearer(B); if (!h) return true;
     var a = yield { prompt: { who: R0.token, title: 'THE DOOR-SHIELD', lines: R.wrap([SK.CREW.WORDS.offerShield.split('{name}').join(h.name)]), opts: [{ label: 'YES', value: 0 }, { label: 'NO', value: 1 }] } };
     if (a !== 0) return true;
@@ -1772,6 +1784,7 @@
   };
   SK.BEATS.push(
     { id: 'nightcrew', key: 'solskaft_below', label: 'THE NIGHT CREW: Hask and his four at Geirmund\'s wedge', note: 'In the funerary\'s east hallway, at the night\'s second hour. Walk south toward the Warrens\' stair: the crew at Geirmund\'s pried niches, Hask\'s word, and CHALLENGE THEM, VIVIAN KNOWS THEM, TAKE A CUT or LEAVE.', at: [31, 9], hour: 2 },
-    { id: 'doorshield', key: 'solskaft_below', label: 'THE DOOR-SHIELD: Audun\'s niche, by the ledger\'s warrant', note: 'On the east side\'s base tier by Audun\'s wedge, the crew dealt with and Ingrith\'s warrant given. E on the niche west of you: the shield off his chest, and the ask to put it on Lymen.', at: [24, 6], hour: 10, flags: { crewMet: 1, crewDealt: 1, warrantShield: 1 } }
+    { id: 'doorshield', key: 'solskaft_below', label: 'THE DOOR-SHIELD: Audun\'s niche, by the ledger\'s warrant', note: 'On the east side\'s base tier by Audun\'s wedge, the crew dealt with and Ingrith\'s warrant given. E on the niche west of you: the shield off his chest, and the ask to put it on Lymen.', at: [24, 6], hour: 10, flags: { crewMet: 1, crewDealt: 1, warrantShield: 1 } },
+    { id: 'shieldkept', key: 'solskaft_below', label: 'THE DOOR-SHIELD, THE SACK KEPT: taken with no warrant', note: 'The crew dealt with and their sack kept, no warrant given. E on Audun\'s niche west of you: LEAVE IT or TAKE IT -- taken, the first game\'s words, and the ask to put it on Lymen; Sólskaft already shut by the sack (12-10, his "letting those that kept the sack take the shield").', at: [24, 6], hour: 10, flags: { crewMet: 1, crewDealt: 1, sackKept: 1 } }
   );
 })();
