@@ -20802,7 +20802,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // I guess?", "default policy for all, but I was at opening the gate when i typed it"): every keeper with a portrait on Silverton's street, at its doors, in each room off it and
   // on the Hex's three floors, talked to as the game does it (T.fire) -- which screen comes up, the counter or the open screen with the floor drawn behind the words, against
   // the table the seat put to him (KPC below: a shop or a service keeps its counter; every other talk goes over the game). Each open screen drawn once, its floor behind it
-  if (get('mode', '') === 'keepers1210') {
+  // THE COUNTER OVER THE GAME TOO, 12-10 (mode=counterbg1210, the same walk; deep16/js/counter.js C.talkBack -- Griz, to the lanes desk on the keepers seat's three questions:
+  // "Keepers - switches broke gates once, shelf interface would look fine with game background as far as I can tell"): every keeper who keeps the counter has the floor
+  // drawn behind it, dimmed, where the screen's dark gradient was; the portrait box, the counter under it and the purse its own; a shop's shelves opened over the floor
+  if (get('mode', '') === 'keepers1210' || get('mode', '') === 'counterbg1210') {
+    var CBKp = get('mode', '') === 'counterbg1210';
     var repKp = { checks: [], errors: [], report: [] }, memKp = {}, stGKp = D.store.get, stSKp = D.store.set, CKp = D.counter, TKp = D.town, HKp = D.house, RKp = D.roam, XKp = D.hex;
     function okKp(what, v) { repKp.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     function driveKp(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
@@ -20819,7 +20823,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var id = tr.npc || String(tr.id).split(':')[1]; if (!id || !CKp.takes(id) || seen[id]) return; seen[id] = 1;
         offKp(B); var key = RKp.def.key, g = tr.direct ? CKp.talk(B, id) : TKp.fire(B, tr); driveKp(g, function () { return D.top() instanceof CKp.Counter; }, 800);
         var sc = D.top() instanceof CKp.Counter ? D.top() : null, row = { id: id, where: where, key: key, screen: sc ? (sc.o.open ? 'open' : 'counter') : 'none', bg: false, err: null };
-        if (sc) { try { sc.typeSync(); sc.typeAt.t0 = -1e9; var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var cx = cv.getContext('2d'); sc.draw(cx); if (get('shots', '') && /(^|,)/.test(',' + get('shots', '') + ',') && (',' + get('shots', '') + ',').indexOf(',' + id + ',') >= 0) (repKp.shots = repKp.shots || {})[id] = cv.toDataURL('image/png'); /* (shots=<ids>: the screen as drawn, for a seat's own eyes) */ row.bg = !!(sc.o.bg && sc.o.bg(cx, 0, 0, D.W, D.H, false)); } catch (eD) { row.err = String(eD).slice(0, 160); } }
+        if (sc) { try { sc.typeSync(); sc.typeAt.t0 = -1e9; var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; var cx = cv.getContext('2d'); sc.draw(cx); if (get('shots', '') && /(^|,)/.test(',' + get('shots', '') + ',') && (',' + get('shots', '') + ',').indexOf(',' + id + ',') >= 0) (repKp.shots = repKp.shots || {})[id] = cv.toDataURL('image/png'); /* (shots=<ids>: the screen as drawn, for a seat's own eyes) */ row.bg = !!(sc.o.bg && sc.o.bg(cx, 0, 0, D.W, D.H, false)); row.behind = !!(sc.o.bg && sc.o.bg(cx, 0, 0, 40, 40, true)); row.room = !!sc.o.room; } catch (eD) { row.err = String(eD).slice(0, 160); } }
+        if (CBKp && sc && !sc.o.open && KPC[id] === 'shop') { // (its shelves: its words paged, THE SHELVES clicked, the shelves drawn over the floor)
+          try { var kS = 0, clk = function (b) { if (!b) return false; var mo = D.input.mouse, k0 = { x: mo.x, y: mo.y, click: mo.click, inside: mo.inside, moved: mo.moved }; mo.x = b.x + b.w / 2; mo.y = b.y + b.h / 2; mo.inside = true; mo.click = true; mo.moved = true; sc.update(); Object.assign(mo, k0); return true; };
+            while (D.top() === sc && !sc.shop && kS++ < 12) { var bS = sc.buttons(), shB = bS.filter(function (q) { return q.label === 'THE SHELVES'; })[0]; if (shB) { clk(shB); break; } var nx = bS.filter(function (q) { return q.go === 'next'; })[0]; if (!nx) break; clk(nx); }
+            row.shelves = !!sc.shop; if (sc.shop) { var cv2 = document.createElement('canvas'); cv2.width = D.W; cv2.height = D.H; sc.draw(cv2.getContext('2d')); if (get('shots', '') && (',' + get('shots', '') + ',').indexOf(',' + id + 'shelves,') >= 0) (repKp.shots = repKp.shots || {})[id + 'shelves'] = cv2.toDataURL('image/png'); row.shelvesBg = !!(sc.o.bg && sc.o.bg(cv2.getContext('2d'), 0, 0, D.W, D.H, false)); }
+          } catch (eS) { row.err = 'shelves: ' + String(eS).slice(0, 160); } }
         rows.push(row); offKp(B);
       };
       var streetKp = function () { return (RKp.def.src8.triggers || []).slice(); };
@@ -20839,6 +20848,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       if (hexT) { driveKp(TKp.fire(B, hexT), null, 800); offKp(B);
         [1, 2, 3].forEach(function (lv) { XKp.lay(B, lv, lv === 1 ? XKp.ENTRY.front[0] : XKp.spiralSq()[0], [0, 1]); (RKp.def.src8.triggers || []).forEach(function (t3) { if (t3.town === 'talk') tryKp(t3, 'the Hex, floor ' + lv); }); }); }
       rows.forEach(function (r) { repKp.report.push('  ' + r.id + ' (' + r.where + ', ' + r.key + '): ' + r.screen + (r.screen === 'open' ? (r.bg ? ', the floor behind' : ', NO FLOOR BEHIND') : '') + (r.err ? ' ERR ' + r.err : '')); });
+      if (CBKp) { // (mode=counterbg1210: the counters over the game)
+        var cts = rows.filter(function (r) { return r.screen === 'counter'; }), shopsK = cts.filter(function (r) { return KPC[r.id] === 'shop'; });
+        var noF = cts.filter(function (r) { return !r.bg; }), ownBox = cts.filter(function (r) { return r.behind || r.room; }), shNo = shopsK.filter(function (r) { return (!r.shelves || !r.shelvesBg) && r.id !== 'winters' && r.id !== 'ned'; }) /* (Winters' errands and Ned's scene come before any shelf on a first talk: their counter's floor is check 2's) */, erC = rows.filter(function (r) { return r.err; });
+        repKp.report = cts.map(function (r) { return '  ' + r.id + ' (' + r.where + ', ' + r.key + '): ' + (r.bg ? 'the floor behind' : 'NO FLOOR') + (KPC[r.id] === 'shop' ? (r.shelves ? ', the shelves ' + (r.shelvesBg ? 'over the floor' : 'NO FLOOR') : ', NO SHELVES') : '') + (r.err ? ' ERR ' + r.err : ''); });
+        okKp('1 walked ' + cts.length + ' keepers on the counter (' + shopsK.length + ' shops, ' + (cts.length - shopsK.length) + ' services), every one the table keeps there', cts.length >= 25 && Object.keys(KPC).every(function (k) { return cts.some(function (r) { return r.id === k; }); }));
+        okKp('2 each counter drawn with the floor behind it, dimmed' + (noF.length ? ' -- NOT: ' + noF.map(function (r) { return r.id; }).join(', ') : ''), !noF.length);
+        okKp('3 each counter\'s own still its own: the portrait box with its counter under it and the purse (no floor in the box, not a room)' + (ownBox.length ? ' -- NOT: ' + ownBox.map(function (r) { return r.id; }).join(', ') : ''), !ownBox.length);
+        okKp('4 every shop\'s shelves opened by THE SHELVES and drawn over the floor (' + shopsK.filter(function (r) { return r.shelves; }).length + ' of ' + shopsK.length + ')' + (shNo.length ? ' -- NOT: ' + shNo.map(function (r) { return r.id; }).join(', ') : ''), shopsK.length >= 13 && !shNo.length);
+        okKp('5 none in error' + (erC.length ? ' -- ' + erC.map(function (r) { return r.id + ' ' + r.err; }).join('; ') : ''), !erC.length);
+        throw 'done';
+      }
       var onS = rows.filter(function (r) { return r.screen !== 'none'; }), wrongKp = onS.filter(function (r) { return r.screen !== (KPC[r.id] ? 'counter' : 'open'); }), byKey = function (k) { return onS.filter(function (r) { return r.key === k; }); };
       okKp('1 walked ' + rows.length + ' keepers with a portrait -- the street, its doors, ' + byKey('room').length + ' in rooms, ' + onS.filter(function (r) { return /^hex/.test(r.key); }).length + ' in the Hex; ' + onS.length + ' on a screen of the counter\'s', rows.length >= 50 && byKey('room').length >= 15 && onS.filter(function (r) { return /^hex/.test(r.key); }).length >= 8);
       okKp('2 each on the screen the table says (a shop or a service its counter, every other talk over the game)' + (wrongKp.length ? ' -- NOT: ' + wrongKp.map(function (r) { return r.id + ' ' + r.screen; }).join(', ') : ''), !wrongKp.length);
@@ -20847,7 +20867,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okKp('4 every open screen drawn with its floor behind the words, none in error' + (noBg.length || errK.length ? ' -- NOT: ' + noBg.concat(errK).map(function (r) { return r.id + (r.err ? ' ' + r.err : ''); }).join(', ') : ''), !noBg.length && !errK.length);
       var missK = Object.keys(KPC).filter(function (k) { return !onS.some(function (r) { return r.id === k; }); });
       okKp('5 every keeper the table keeps on the counter was walked and kept it' + (missK.length ? ' -- not walked: ' + missK.join(', ') : ''), !missK.length);
-    } catch (eKp) { repKp.errors.push(String(eKp && eKp.stack || eKp).slice(0, 900)); }
+    } catch (eKp) { if (eKp !== 'done') repKp.errors.push(String(eKp && eKp.stack || eKp).slice(0, 900)); }
     D.store.get = stGKp; D.store.set = stSKp; if (HKp) { HKp.playing = false; HKp.cur = null; }
     var preKp = document.createElement('pre'); preKp.id = 'out'; preKp.textContent = 'BENCH16 ' + JSON.stringify(repKp);
     document.body.appendChild(preKp);

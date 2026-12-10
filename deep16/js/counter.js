@@ -551,6 +551,8 @@
     }
     if (this.hero) this.drawHero(ctx);
     var bs = this.buttons();
+    var rws = this.o.bg ? bs.filter(function (q) { return q.row; }) : []; // (the shelves' rows over the floor: a window under the list, as every other part of the screen has -- the prices over bricks unread, 12-10, C.talkBack)
+    if (rws.length && !this.sub) { var ry0 = Math.min.apply(null, rws.map(function (q) { return q.y; })), ry1 = Math.max.apply(null, rws.map(function (q) { return q.y + q.h; })), rx0 = Math.min.apply(null, rws.map(function (q) { return q.x; })), rx1 = Math.max.apply(null, rws.map(function (q) { return q.x + q.w; })); D.win8(ctx, rx0 - 3, ry0 - 4, rx1 - rx0 + 6, ry1 - ry0 + 6); }
     if (this.sub) {
       var s = this.sub, it = DS.DATA.items[s.id];
       D.win8(ctx, RX, 104, RW, 140);
@@ -978,6 +980,14 @@
     if (!B || !B.roam || !def || C.OPEN_HELD[def.key] || !D.ui || !D.ui.drawBattle || C.isShopTalk(v || {}, shop, door)) return null;
     return { room: true, open: true, bg: C.floorShot(B) };
   };
+  // THE COUNTER OVER THE GAME TOO (2026-12-10, keepers-1210; Griz, to the lanes desk, on the seat's three questions: "Keepers - switches broke gates once, shelf interface would
+  // look fine with game background as far as I can tell"): a shop or a service keeps its counter screen -- its portrait over the counter, its words, its shelves, its purse,
+  // every button where it was -- and the floor the party stands on is drawn behind it, dimmed as the open screen's is, where the screen's own dark gradient was. Only the
+  // backdrop: no switch, nothing a bench clicks moves. A screen a scene makes for itself keeps its own (new C.Counter with its own bg)
+  C.talkBack = function (B) {
+    var def = D.roam && D.roam.def;
+    return B && B.roam && def && D.ui && D.ui.drawBattle ? { bg: C.floorShot(B) } : null;
+  };
   // ---------------------------------------------------------------- at a counter or a door: the screen up, the floor waiting under it (js/town.js T.fire)
   C.talk = function* (B, id, door) {
     C.shop16();
@@ -989,7 +999,7 @@
     var o = { id: id, name: nm, place: kp ? kp.name : rm ? rm.name : (door && door.name) || nm, what: kp ? (kp.name !== nm ? nm + ' at the counter' : '') : rm ? nm + ', behind the counter' : (door && door.what) || '' };
     o.script = v.script === 'winters' ? function (sc) { return C.winters(sc); } : v.script === 'ned' ? function (sc) { return C.ned(sc, B); } : v.script && C.SCRIPTS[v.script] ? function (sc) { return C.SCRIPTS[v.script](sc, B, id); } : shop && !v.own ? function (sc) { return C.shopkeeper(sc, B, id); } : function (sc) { return C.keeper(sc, B, id); };
     if (shop) o.place = shop.name;
-    var oo = C.talkOpen && C.talkOpen(B, id, v, shop, door); if (oo) Object.assign(o, oo); // (a talk on the open screen, the floor dimmed behind the words: C.talkOpen below, 12-09)
+    var oo = (C.talkOpen && C.talkOpen(B, id, v, shop, door)) || C.talkBack(B); if (oo) Object.assign(o, oo); // (a talk on the open screen, the floor dimmed behind the words: C.talkOpen below, 12-09)
     var Hc = D.hours && D.hours.spend && B && B.roam && D.hours.townFloor(B) ? D.hours : null, c0 = Hc ? Hc.clockAt(B) : null; // (the town's clock by what the party does: js/hours.js H16.spend, 11-25)
     var sc = new Counter(B, o); D.push(sc);
     while (!sc.done) yield 1;
