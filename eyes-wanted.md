@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-10 -- the road seat (road2-1210) -- LEG TWO, PLACE TWO: the fresh breach, the old seal, the two bulettes
+- built: `hw_delve` (`deep16/js/highway2.js`): three hours north of the causeway a sealed stretch with three seals, the middle one old (E: its word); then torn paving and a rough hole in the east wall. A step short of the hole two bulettes come up through the stone, fought in place to the death. The king's second road line as the party comes onto the stretch.
+- see it: `deep16/?roam=hw_delve&at=14,42&face=0,-1&hour=13&lvl=6&guest=pyro`; steps `['hw_delve', 9, 27, 'E on the old seal in the west wall']`, `['hw_delve', 15, 25, 'a step short of the hole: the two come up']`, `['hw_delve', 22, 20, 'the hole, after']`. The class bench's fight: `deep16/?fight=hwbulette&lvl=6`.
+- judge: does the hole read as dug by a beast and not cut by a dwarf; the two coming up out of the stone on a floor fight; is two right with the king holding back (HARD by the DMG for five at 6).
+- commits: the branch `claude/road2-1210-6d54b8`
+
 ### 2026-12-10 -- the road seat (road2-1210) -- LEG TWO, PLACE ONE: the causeway over the great cavern, the thing over the road, the king's measure
 - built: `hw_causeway` (`deep16/js/highway2.js`, new): three hours north of First Lamp the made road on a causeway 20 ft over the cavern's floor; the floor either side by a ramp each; a rim-path round the north, east and south walls; a chasm along the west no square of which is stood on. The roper over the causeway, fought in place: seen by the Ledger-Lamp and a Perception 12 (PASS UNDER IT / GO BACK), else it takes them hidden; with the king walking two darkmantles and two gricks with it. The king holds back in every road fight (one mace), and a fight he draws the second mace in pays half its XP.
 - see it: the place, a `places` card -- `deep16/?roam=hw_causeway&at=21,46&face=0,-1&hour=10&lvl=6&guest=pyro`; steps `['hw_causeway', 21, 43, 'the causeway\'s foot: the king\'s word, the drop either side']`, `['hw_causeway', 26, 42, 'the rim-path, the long way round']`, `['hw_causeway', 24, 14, 'a ramp down to the cavern floor']`, `['hw_causeway', 13, 24, 'the chasm\'s lip']`. The fight, his hands -- the same door, walk north up the causeway to y 33 (`&flags=lampGiven` for the lamp's chance to see it first). The class bench's fight: `deep16/?fight=hwroper&lvl=6`.

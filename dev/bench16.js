@@ -5171,7 +5171,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   }
   // LEG TWO OF THE HIGHWAY, A MODE A PLACE (the road seat road2-1210, js/highway2.js; his 12-10 "2 - can start"): hwcauseway1210 the causeway over the great cavern,
   // its heights and chasm, the roper seen and not seen, with the king and without, and the king's measure on the road's fights (the XP halved when he draws the second mace)
-  if (/^hw(causeway)1210$/.test(get('mode', ''))) {
+  // hwdelve1210 the fresh breach: the marches, the sealed stretch and its old seal, the hole, the two bulettes under the stone fought in place (rounds of it played by the engine)
+  if (/^hw(causeway|delve)1210$/.test(get('mode', ''))) {
     var modeH2 = get('mode', ''), repH2 = { checks: [], errors: [], notes: [] }, memH2 = {}, stGH2 = D.store.get, stSH2 = D.store.set, muH2 = D.music, apH2 = window.DS.autoPicks, HW2 = D.highway, RH2 = D.roam, MH2 = D.mines;
     function okH2(what, v) { repH2.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     D.store.get = function (k) { return memH2[k] ? JSON.parse(memH2[k]) : null; }; D.store.set = function (k, v) { memH2[k] = JSON.stringify(v); return true; };
@@ -5197,8 +5198,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
               var fs = B.units.filter(function (u) { return u.side === 'foe' && !u.dead && u.hp > 0 && !u.roamAside; }), kg = B.units.filter(function (u) { return u.script === 'measure'; })[0];
               out.fight = { kinds: fs.map(function (u) { return u.kind; }).sort(), at: fs.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }), hidden: fs.filter(function (u) { return u.hidden0; }).length, aloft: fs.filter(function (u) { return u.fz > 0; }).length,
                 under: fs.filter(function (u) { return u.under; }).length, onFloor: D.battle === B && D.grid.map === B.map, measure: !!(B.o && B.o.measure), king: !!kg, kingSide: kg && kg.side };
-              if (o.draw) B.pyro = { phase: 2, held: true, down: false, why: 'down' }; else if (kg && !B.pyro) B.pyro = { phase: 1, held: true, down: false, why: null };
+              if (o.draw) B.pyro = { phase: 2, held: true, down: false, why: 'down' }; else if (kg && !B.pyro && !o.play) B.pyro = { phase: 1, held: true, down: false, why: null };
             }
+            if (o.play && B.round <= o.play) { out.played = B.round; v = { do: 'end' }; continue; } // (o.play: that many rounds left to the engine -- the four pass, the foes and the guests act)
+            if (o.play && !out.after) out.after = B.units.filter(function (u) { return u.side === 'foe' && !u.roamAside; }).map(function (u) { return { kind: u.kind, under: !!u.under, at: u.x + ',' + u.y, hp: u.hp }; });
             B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v = { do: 'end' }; continue;
           }
         }
@@ -5269,6 +5272,40 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var F9 = D.fight('hwroper'), M9 = D.MAPS[F9.map], c9 = HW2.CROP.hw_causeway;
         okH2('the grid map the floor\'s own squares (' + M9.rows.every(function (r, i) { return r === HW2.ROWS.hw_causeway[i + c9]; }) + ') and heights (' + M9.heights.every(function (r, i) { return r === HW2.HEIGHTS.hw_causeway[i + c9]; }) + '), off the table (' + !!M9.storyOnly + '), level ' + F9.level + ', the king a guest held back (' + F9.guests + ', ' + F9.measure + ')',
           M9.rows.every(function (r, i) { return r === HW2.ROWS.hw_causeway[i + c9]; }) && M9.heights.every(function (r, i) { return r === HW2.HEIGHTS.hw_causeway[i + c9]; }) && M9.storyOnly === true && F9.level === 6 && F9.measure === true && F9.guests.join() === 'pyro');
+      }
+      if (modeH2 === 'hwdelve1210') {
+        // 1. THE MARCHES
+        var e1 = walk2('?roam=hw_causeway&at=21,0&face=0,-1&hour=11&flags=wentUnder', 'hwnorth21', [21, 0]), e2 = walk2('?roam=hw_delve&at=14,43&face=0,1&hour=14', 'hwback14', [14, 43]);
+        okH2('the marches: the causeway north -> ' + e1.key + ' ' + e1.at + ', 11:00 to ' + e1.hour + ':00; the breach south -> ' + e2.key + ' ' + e2.at + ' ' + e2.hour + ':00', e1.key === 'hw_delve' && e1.at === '14,42' && e1.hour === 14 && e2.key === 'hw_causeway' && e2.at === '21,1' && e2.hour === 17);
+        // 2. THE FLOOR
+        var Bd = floorH2('?roam=hw_delve&at=14,40&face=0,-1'), md = Bd.map, dd = RH2.def, sld = dd.hwSeals || [], old = trigOf2('hwOldSeal1');
+        okH2('the floor: ' + dd.w + ' x ' + dd.h + ', zone ' + dd.zone8 + ', seals ' + sld.map(function (q) { return q.join(','); }).join('; ') + ' (each on an open square, the wall west of it), the old one\'s word "' + ((old && old.text) || '').slice(0, 44) + '..."',
+          dd.w === 30 && dd.h === 44 && dd.zone8 === 'hw2' && sld.length === 3 && sld.every(function (q) { var a = md.at(q[0], q[1]), w = md.at(q[0] - 1, q[1]); return a.open && !(w && w.open); }) && sld.filter(function (q) { return q[2] === 'old'; }).length === 1 && !!old && /older than the paving/.test(old.text) && old.on === 'use');
+        var fld = RH2.flood(Bd.roam.token, [14, 40], 400), clrd = HW2.BULETTE.foes.map(function (f) { return [0, 1].every(function (j) { return [0, 1].every(function (i) { return md.at(f[1] + i, f[2] + j).open; }); }); });
+        okH2('the hole: open off the road\'s east shoulder (' + md.at(22, 20).open + ', walked to ' + !!fld['22,20'] + '), the paving torn at its lip (' + HW2.ROWS.hw_delve[20].charAt(16) + '), both beasts\' squares clear (' + clrd.join(',') + '), the road through (' + !!fld['14,2'] + ')',
+          md.at(22, 20).open && !!fld['22,20'] && HW2.ROWS.hw_delve[20].charAt(16) === 'r' && clrd.every(Boolean) && !!fld['14,2']);
+        // 3. THE TWO UNDER THE STONE, in place
+        var B3d = floorH2('?roam=hw_delve&at=14,25&face=0,-1'), r3d = runH2(B3d, MH2.trigger(B3d, trigOf2('hwBulette0'), [14, 24])), f3d = B3d.roam.flags;
+        okH2('a step short of the hole: in place (' + (r3d.fight && r3d.fight.onFloor) + '), ' + (r3d.fight && r3d.fight.at.join(' ')) + ', under the stone ' + (r3d.fight && r3d.fight.under) + ', "' + (r3d.cards.filter(function (c) { return /second fin/.test(c); })[0] || '').slice(0, 30) + '..."',
+          r3d.fight && r3d.fight.onFloor === true && r3d.fight.kinds.join() === 'bulette,bulette' && r3d.fight.under === 2 && r3d.cards.some(function (c) { return /second fin/.test(c); }) && r3d.fight.measure === false);
+        okH2('won: buletteDead ' + !!f3d.buletteDead + ', both rows spent (' + !!(B3d.roam.spent && B3d.roam.spent.hwBulette0) + ', ' + !!(B3d.roam.spent && B3d.roam.spent.hwBulette1) + '), "' + (r3d.cards.filter(function (c) { return /no rune for a hole/.test(c); })[0] || '').slice(-44) + '"',
+          !!f3d.buletteDead && !!(B3d.roam.spent && B3d.roam.spent.hwBulette0) && !!(B3d.roam.spent && B3d.roam.spent.hwBulette1) && r3d.cards.some(function (c) { return /no rune for a hole/.test(c); }));
+        var t3n = trigOf2('hwBulette1'); floorH2('?roam=hw_delve&at=14,25&face=0,-1&flags=buletteDead'); var hs3 = trigOf2('hwHole');
+        okH2('from the north too (' + (t3n && t3n.rect.join(',')) + '); the hole\'s word after: "' + ((hs3 && hs3.text) || '').slice(0, 36) + '..."', !!t3n && t3n.rect[1] === 16 && !!hs3 && /a month old/.test(hs3.text));
+        // 4. THREE ROUNDS OF IT PLAYED BY THE ENGINE, the king walking: they come up, the king holds back, nothing throws
+        var B4d = floorH2('?roam=hw_delve&at=14,25&face=0,-1'); MH2.guestIn(B4d, 'pyro');
+        var r4d = runH2(B4d, HW2.bulette(B4d, true), [], { play: 3 }), up4 = (r4d.after || []).filter(function (u) { return !u.under; }).length, kg4 = B4d.roam.members.filter(function (u) { return u.script === 'measure'; })[0];
+        okH2('the king walking, three rounds played: rounds ' + r4d.played + ', the measure on (' + (r4d.fight && r4d.fight.measure) + '), up out of the stone ' + up4 + ' of ' + (r4d.after || []).length + ' (' + (r4d.after || []).map(function (u) { return u.at + (u.under ? ' under' : ' up') + ' ' + u.hp; }).join('; ') + '), the king held back (phase ' + (HW2.measureLast && HW2.measureLast.phase) + '), buletteDead ' + !!B4d.roam.flags.buletteDead,
+          r4d.played === 3 && r4d.fight && r4d.fight.measure === true && (r4d.after || []).length === 2 && up4 >= 1 && !!B4d.roam.flags.buletteDead && !!kg4);
+        var s5 = D.pocket.diff([6, 6, 6, 6, 6], ['bulette', 'bulette']), s4 = D.pocket.diff([6, 6, 6, 6], ['bulette', 'bulette']);
+        okH2('sized: five at 6 -- ' + s5.xp + ' x ' + s5.mult + ' = ' + s5.adj + ', ' + s5.label + '; the four alone -- ' + s4.label, s5.label === 'HARD' && s4.label === 'HARD' && s5.adj === 5400);
+        // 5. HIS SECOND LINE, on the sealed stretch
+        var B5d = floorH2('?roam=hw_delve&at=14,42&face=0,-1'); MH2.guestIn(B5d, 'pyro'); var r5d = runH2(B5d, MH2.trigger(B5d, trigOf2('hwPyroRoad2'), [14, 41]));
+        okH2('the king on the sealed stretch: "' + (r5d.cards.join(' ').match(/why I sealed the mint/) || [''])[0] + '" (pyroRoad2 ' + !!B5d.roam.flags.pyroRoad2 + ')', /why I sealed the mint/.test(r5d.cards.join(' ')) && !!B5d.roam.flags.pyroRoad2);
+        // 6. THE SAME SQUARES AS A GRID MAP
+        var Fd = D.fight('hwbulette'), Md = D.MAPS[Fd.map], cd = HW2.CROP.hw_delve;
+        okH2('the grid map the floor\'s own squares (' + Md.rows.every(function (r, i) { return r === HW2.ROWS.hw_delve[i + cd]; }) + '), off the table (' + !!Md.storyOnly + '), level ' + Fd.level + ', two under (' + Fd.foes.filter(function (f) { return f.under; }).length + '), the king held back (' + Fd.measure + ')',
+          Md.rows.every(function (r, i) { return r === HW2.ROWS.hw_delve[i + cd]; }) && Md.storyOnly === true && Fd.level === 6 && Fd.foes.filter(function (f) { return f.under; }).length === 2 && Fd.measure === true);
       }
     } catch (eH2) { repH2.errors.push(String(eH2 && eH2.stack || eH2).slice(0, 900)); }
     D.rint = rnd0; HW2.sceneRun = sceneRunH2;

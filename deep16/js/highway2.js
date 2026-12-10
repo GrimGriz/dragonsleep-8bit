@@ -188,13 +188,81 @@
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [21, 48, [0, -1]], north: [21, 1, [0, 1]] } };
 
+  // ---------------------------------------------------------------- THE FRESH BREACH: a hole a beast dug, and the beasts (the first game's S.bulette)
+  // The realm: "a fresh breach off the road where something dug in from below (no seal was ever there -- deep fauna, as built)". The first game: "The road bucks. Out of
+  // a breach in the south wall, rough-cut and new, something armored comes up through the stone like a fin through water" -- one bulette, two with the king; won, "There
+  // is no rune for a hole a beast dug." Here the hole is in the road's EAST wall (north is up the grid), so the opening line is the seat's own for this floor.
+  // SIZED: two bulettes, 3,600 XP x 1.5 = 5,400 adjusted -- HARD for five at 6 with the king held back (4,500 to 7,000) and HARD for the four alone at 6 (3,600 to
+  // 5,600): the same two either way. They start under the stone (`under`, as the ladder's `bulette` does: js/ai.js burrower) and come up through it.
+  // His 12-08: "let's call it too stupid to run and make it fight to the death" -- nothing on the grid makes a bulette run; it fights to the death as built.
+  // The floor (30 x 44): the made road x 13-16 north; a sealed stretch -- three of leg two's four seals in notches of the west wall, the middle one old (Thyra's line at
+  // Second Lamp's night: "the marks on it are older than the road"); the hole a rough pocket dug into the east wall (x 18-27, y 13-28), rubble through it, the paving
+  // torn at its lip. Painted by rule and seeded (the seat's generator)
+  Object.assign(HW.ROWS, {
+    hw_delve: [
+    '###########..====..###########', '###########..====..###########', '##########...====...##########', '###########..====..###########',
+    '###########..====..###########', '##########.P.====...##########', '##########...====...##########', '##########...====..###########',
+    '########.....====..###########', '##########...====..###########', '###########..====..###########', '###########..====....#########',
+    '##########...====.P.##########', '##########...====..###########', '###########..====....#.r.#####', '##########..P====...r....rr###',
+    '###########..====..rr.r....###', '###########..====........rr.##', '#########....====r..r.r....r##', '##########...===r.rrr...r...##',
+    '###########..==rrr...r......##', '##########...===r.rrr..r..rr##', '##########...==rr.r.r.r..r..##', '###########..====rrr.r....r.##',
+    '##########...====..r......r.##', '#########....====...rrr..r.###', '###########..====...rr....####', '########.....====..###.r.#####',
+    '###########..====...##########', '###########..====..###########', '##########...====..###########', '##########.P.====..###########',
+    '##########...====...##########', '##########...====...##########', '##########...====...##########', '###########..====...##########',
+    '########.....====...##########', '###########..====..###########', '#########....====...##########', '###########..====.P###########',
+    '##########...====...##########', '##########...====...##########', '###########..====..###########', '###########..====..###########'
+    ]
+  });
+  HW.SEALS.hw_delve = [[8, 36, 'whole'], [8, 27, 'old'], [8, 8, 'whole']];
+  HW.ZONE.hw_delve = 'hw2';
+  HW.BULETTE = {
+    rects: [[10, 24, 10, 1], [10, 16, 10, 1]],   // (across the road and its shoulders a little short of the hole, from either end)
+    at: [22, 20], flag: 'buletteDead', minGap: 4,
+    foes: [['bulette', 23, 16], ['bulette', 22, 23]]
+  };
+  L2.bulette = 'The road bucks. Out of the hole in the east wall, rough-cut and new, something armored comes up through the stone like a fin through water. Then a second fin.';
+  L2.hole = 'A hole in the road\'s east wall, rough-cut and new, the paving torn up at its lip: no notch, no plug, no rune. Something dug in from below.';
+  L2.oldSeal = 'A seal of Rekknar\'s, whole. But the marks cut in the wall round it are not the road\'s: older than the paving, worn nearly flat, and nobody at the lamps reads them now.';
+  HW.bulette = function* (B, step) {
+    var R0 = B.roam, Gu = D.gulch, flags = R0.flags, BU = HW.BULETTE; if (flags[BU.flag]) return;
+    D.sfx('encounter'); R0.token.anim = 'idle'; R0.token.animT = B.t;
+    var set = { list: BU.foes.map(function (f) { return f[0]; }), at: BU.at.slice(), how: 'up through the stone', flag: BU.flag, trig: ['hwBulette0', 'hwBulette1'], music: 'boss', line: L2.bulette,
+      place: function (B2, placed) {
+        if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, BU.foes, BU.minGap);
+        placed.forEach(function (u) { u.under = true; u.ethereal = true; }); // (under the stone till it comes up: js/battle.js makeFoe's `under`, js/ai.js burrower)
+        set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; });
+      } };
+    HW.buletteLast = set;
+    yield* M.inPlace(B, 'hwbulette', set);
+    if (flags[BU.flag]) { B.card(R.wrap([R.say8('deep.buletteDone')]), 360); yield 30; }
+  };
+  HW.FLOORX.hw_delve = function (def, flags) { def.rubble = true; };
+  HW.MAPX.hw_delve = function (cx) {
+    var BU = HW.BULETTE, f = cx.flags;
+    BU.rects.forEach(function (r, i) { cx.trig.push({ id: 'hwBulette' + i, rect: r.slice(), on: 'step', script: 'hw2:bulette', cond: '!flag:' + BU.flag }); });
+    cx.trig.push({ id: 'hwPyroRoad2', rect: [11, 41, 8, 1], on: 'step', script: 'hw2:pyroRoad', n: 2, cond: '!flag:pyroRoad2' }); // (coming onto the sealed stretch: why he sealed the mint)
+    cx.trig.push({ id: 'hwHole', rect: [17, 19, 2, 4], on: 'step', script: 'hw:sign', text: f[BU.flag] ? R.say8('deep.buletteDone') : L2.hole, once: true });
+    (HW.SEALS.hw_delve || []).forEach(function (s, i) { if (s[2] === 'old') cx.trig.push(cx.sign(s[0], s[1], L2.oldSeal, 'hwOldSeal' + i)); });
+  };
+  HW.USE_NAMES.hwOldSeal1 = 'the old seal';
+  HW.WHEREX.hw_delve = function (t) { return t.x >= 19 ? 'the hole a beast dug' : t.y >= 13 && t.y <= 28 ? 'the made road by the fresh breach' : 'the sealed stretch'; };
+  M.FLOORS[HW.DELVE] = { src: HW.DELVE, own: true, map: HW.map(HW.DELVE), door: HW.DELVE, place: 'The Highway', sub: 'the fresh breach', save: false, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
+    gates: { south: [14, 42, [0, -1]], north: [14, 1, [0, 1]] } };
+  HW.SCRIPTS2 = HW.SCRIPTS2 || {};
+  HW.SCRIPTS2['hw2:bulette'] = function* (B) { yield* HW.bulette(B, true); };
+
   // ---------------------------------------------------------------- THE MARCHES OF LEG TWO (js/highway.js HW.march reads HW.NEXT)
   L2.marchN = 'Three hours on the made road, north and down: no seals in these walls, only the dark where the cavern would not take one, and the road going on through it.';
   L2.marchS = 'Three hours back up the made road, south.';
+  L2.marchN2 = 'Three hours on the made road, north: the rock takes the road back, and there are seals in the wall again, pale, a long way apart.';
   HW.ARRIVE.hw_causeway = 'The walls go. The made road runs out onto a causeway, and either side of it the dark falls away: the great cavern, the one the dwarves could not seal.';
   HW.NORTH.hw_causeway = 'The made road runs on north off the causeway into the rock again, toward Second Lamp.';
   HW.NEXT.hw_lamp1.north = { key: HW.CAUSEWAY, at: [21, 48, [0, -1]], hours: HW.MARCH2, lines: [L2.marchN] };
-  HW.NEXT.hw_causeway = { south: { key: 'hw_lamp1', at: [21, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: null };
+  HW.ARRIVE.hw_delve = 'The walls close in again, sealed and pale. Then, ahead, the paving is torn, and the east wall has a hole in it that no dwarf cut.';
+  HW.NORTH.hw_delve = 'The made road runs on north past the hole, toward the light of Second Lamp.';
+  HW.NEXT.hw_causeway = { south: { key: 'hw_lamp1', at: [21, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: { key: HW.DELVE, at: [14, 42, [0, -1]], hours: HW.MARCH2, lines: [L2.marchN2] } };
+  HW.NEXT.hw_delve = { south: { key: HW.CAUSEWAY, at: [21, 1, [0, 1]], hours: HW.MARCH2, lines: [L2.marchS] }, north: null };
 
   // ---------------------------------------------------------------- the squares' scripts
   var trigger2 = M.trigger;
@@ -207,7 +275,7 @@
     if (s === 'hw2:pyroRoad') { yield* HW.pyroRoad(B, trig.n); return; }
     if (HW.SCRIPTS2[s]) { yield* HW.SCRIPTS2[s](B, trig, at); return; }
   };
-  HW.SCRIPTS2 = {};
+  HW.SCRIPTS2 = HW.SCRIPTS2 || {};
 
   // ---------------------------------------------------------------- the same squares as grid maps (the class bench plays the set fights on them)
   HW.fightMap2 = function (key, y0, y1, entry) {
@@ -222,4 +290,10 @@
     intro: 'The causeway runs straight across the great cavern, the dark falling away either side. Ahead, a stalactite hangs low over it. It has an eye.',
     from: 'the first game\'s S.roper (a roper and two darkmantles; four darkmantles and two gricks with the king), sized for the four at 6 and the king held back as a fifth: a roper, two darkmantles, two gricks',
     won: 'IT HANGS THERE LIKE A STALACTITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true }; }), wave: null });
+  // the fresh breach, y 8-32: the hole whole and the road either side of it, the party on the road south of the hole, the two under the stone
+  HW.CROP.hw_delve = 8;
+  if (D.MAPS) D.MAPS.hw_delve_fight = HW.fightMap2(HW.DELVE, HW.CROP.hw_delve, 32, [[13, 24], [14, 24], [15, 24], [16, 24], [14, 25], [15, 25]]);
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwbulette', story: true, level: 6, map: 'hw_delve_fight', name: 'The Fresh Breach', sub: 'the highway, leg two: a hole a beast dug', music: 'boss', guests: ['pyro'], measure: true,
+    intro: L2.bulette, from: 'the first game\'s S.bulette (one bulette; two with the king), sized for the four at 6 and the king held back as a fifth: two',
+    won: 'THERE IS NO RUNE FOR A HOLE A BEAST DUG.', foes: HW.BULETTE.foes.map(function (f, i) { return { id: 'bu' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_delve], under: true }; }), wave: null });
 })();
