@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-10
 
+- 2026-12-10 · `078b2af7` · the story build · First Lamp's drawn fittings laid in the bay from `hwlamp_p1`, in place of their stock stand-ins; the road and the bay's middle clear (lampbay-1210) · *"Lamp props in Fresh."*
 - 2026-12-10 · `510298cd` · the story build · Leg two of the road, three places: the causeway over the great cavern with the roper in place and the king's measure on the walk, the fresh breach and its old seal with two bulettes up through the stone (`9568e8cb`), Second Lamp with its people, its night, Gudrun's stores, the circles' road and the Lamp-Charge (`dc70e180`); a first clear with the king walking counts as made with the dwarves (`c88e1be1`); the benches (`d8c767f7`) (road2-1210) · *"2 - can start"*
 - 2026-12-10 · `c595d779` · the story build · A party that kept the crew's sack takes Audun's Door-Shield with no warrant (nightcrew-1210) · *"i remember typing about letting those that kept the sack take the shield"*; *"4 - feels like we should allow it if they 'keep the sack' - but maybe trigger fight with ingrith?"*; *"4 - yeah, keep it simple - for most players its a reload"*
 - 2026-12-10 · ruled · the story build · CORRECTION to the line below of this date: his "allow it if they keep the sack" and "keep it simple" were said of TAKING THE SHIELD, not of the vault doors; the desk misfiled them. Keeping the sack still shuts Sólskaft as built, on no word of his either way
