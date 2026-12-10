@@ -1,0 +1,761 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-09T20:44:01.084Z",
+ "previous_save": "2026-12-09T20:10:45.443Z",
+ "items": [
+  {
+   "id": "eyes-hw-exits-1209",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE ROAD'S FIGHTS LEAVE BY THE ROAD'S ENDS: only the first and last rows lit as ways out, the squad at the pull-off (level 6) (12-09)",
+   "pt": "the story build, the road seat road-1209, 6e039ec9 (js/highway.js exitsOnly and fightDoors on every road floor; mode=hwexits1209)",
+   "url": "deep16/?roam=hw_mouth&at=12,40&hour=12&lvl=6&fresh=1209ex",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-09T20:34:01.417Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hw-openscreen-1209",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE ROAD'S TALKS OVER THE GAME: Ulf over First Lamp's bay, the station's people, Ingrith, each on their own face (level 6) (12-09)",
+   "pt": "the story build, the road seat road-1209, 52b16f72 and 41ddf976 (js/highway.js HW.ulfTalk, HW.scene, HW.WHO; js/counter.js open: true)",
+   "url": "deep16/?roam=hw_lamp1&at=19,12&face=-1,0&hour=17&lvl=6&fresh=1209os",
+   "verdict": "broken",
+   "note": "Do the cook and the lamp-keeper speak over the floor, each on their own face? No: they lose costume at some point in their animation",
+   "at": "2026-12-09T20:10:37.951Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-hw-random-1209",
+   "eyes": true,
+   "pri": 1,
+   "title": "A RANDOM FIGHT ON THE ROAD, IN PLACE AS THE WET'S: a group seen down the road walks in, the fight where you meet (level 6) (12-09)",
+   "pt": "the story build, the road seat road-1209, ae39b842 (js/highway.js, js/roam.js R.encounter through M.inPlace; mode=hwrandom1209); the beat the card seat's (mode=cards1209 check 4)",
+   "url": "deep16/?isoshow&beat=hwrandom&lvl=6&fresh=1209hr",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-09T20:36:57.027Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-bulette-shark-1209",
+   "eyes": true,
+   "pri": 1,
+   "title": "THE BULETTE LIKE A SHARK, OFF THE ROAD: up, the Deadly Leap onto the four, one bite, under again; its leap off the stone when they stand across the chute (level 3) (12-09)",
+   "pt": "the AI and the dark, the seats bulette-1208 and bulette-1209 (deep16/js/ai.js shark; mode=bulette1209)",
+   "url": "deep16/?fight=bulette&watch&seed=22&lvl=3&fresh=1209bu",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-09T20:34:57.983Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-wallwalk-1209",
+   "eyes": true,
+   "pri": 1,
+   "title": "CLIMB BY POINTING AT THE FACE: the height under the mouse, the cling part way up, a click along the face to crawl it, as a spider (level 3) (12-09)",
+   "pt": "the grid's rules lane, item 13 (wallwalk-1209: deep16/js/ui.js UI.facePick, UI.footFace, UI.aimFace; battle.js faceClimb, faceWalk; grid.js G.faceReach)",
+   "url": "deep16/?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor&fresh=1209ww",
+   "verdict": "broken",
+   "note": "Can you start a climb by pointing at the face itself? No: only if it's a 15-foot surface? | Does a click along the face crawl you along it, on the wall? No: not as a lvl 3 druid getting my arse kicked :) | Is it plain that a click on the floor climbs down and walks? No: hard to say in combat",
+   "at": "2026-12-09T20:41:17.906Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-vampirespawn-1209",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE VAMPIRE SPAWN, CR 5 ON THE POCKET DM'S SHELF: a labourer turned thrall, the claws that grip, the bite on the held one (art-wanted 122) (12-09)",
+   "pt": "the bestiary, the cutter seat cut-spawn-1209 (tools/vampirespawn-sheet.py vampirespawn_p1; deep16/data/foes.js vampirespawn)",
+   "url": "deep16/?show=vampirespawn&lvl=3&seed=1&fresh=1209vs",
+   "verdict": "broken",
+   "note": "Do the spawn's CLAWS read as a raking swipe? No: yes, and the grab and bite looks good too | Does its BITE on the held one read? No: they're biting a familiar and I don't see held?",
+   "at": "2026-12-09T20:43:55.673Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-child-reward-1113",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CHILD DELIVERED: 250 XP each and the Boots of Elvenkind at GreyFang's door; and the child in a fight (level 3) (11-13)",
+   "pt": "the inn lane, 2026-11-13 (the inn seat of 11-12 second; RULED, your \"1 - lean, add 250 xp and magic item reward (seat's choice from SRD) to the successful delivery of the child to the house\"; deep16/js/inn.js In.childPit, In.childLost, In.layFollower)",
+   "url": "deep16/?innshow&beat=childpit&fresh=1113c",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-09T19:58:36.332Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-notell-gennet-1112h",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE NO-TELL NIGHT: Gennet at the stone again, and her look after the bucket (11-12)",
+   "pt": "the inn lane, 2026-11-12 (the inn seat of 11-12 second; RULED, your \"her being there to help Doran with the dragging and doing her pyscho-religious stuff makes sense\"; deep16/js/secondact.js A.drag, A.GEN_STONE)",
+   "url": "deep16/?innshow&beat=sacnone&fresh=1112hg",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-09T20:04:19.920Z",
+   "new_since_last_save": false
+  }
+ ],
+ "game": {
+  "sylvia": {
+   "v": 1,
+   "lead": "lymen",
+   "hired": [
+    "lymen"
+   ],
+   "party": [
+    {
+     "id": "lymen",
+     "name": "Lymen",
+     "cls": "paladin",
+     "lvl": 3,
+     "xp": 2175,
+     "base": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "abil": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "maxhp": 36,
+     "hp": 19,
+     "equip": {
+      "weapon": "longsword",
+      "armor": "chainmail",
+      "shield": "shield",
+      "ring": null
+     },
+     "known": [
+      "bless",
+      "curewounds",
+      "shieldoffaith",
+      "divinefavor"
+     ],
+     "feats": {
+      "channel": 1,
+      "lay": 0,
+      "relentless": 0
+     },
+     "conds": {},
+     "ko": false,
+     "subclass": "the Oath of the Green Return",
+     "look": "lymen",
+     "weapon": "sword",
+     "skills": {
+      "Athletics": 5,
+      "Insight": 3,
+      "Religion": 1,
+      "Intimidation": 4
+     },
+     "saveProf": [
+      "wis",
+      "cha"
+     ],
+     "attuned": [],
+     "slotsMax": [
+      3
+     ],
+     "slots": [
+      0
+     ],
+     "prepared": [
+      "bless",
+      "calledtoaccount",
+      "shieldoffaith"
+     ],
+     "style": "defense",
+     "chose": {
+      "2": {
+       "style": "defense"
+      },
+      "3": {
+       "archetype": "the Oath of the Green Return"
+      }
+     },
+     "hdLeft": 0
+    }
+   ],
+   "guests": [],
+   "inv": [
+    {
+     "id": "simples",
+     "n": 23
+    },
+    {
+     "id": "kit",
+     "n": 1
+    },
+    {
+     "id": "missionbread",
+     "n": 2
+    }
+   ],
+   "silver": 39,
+   "renown": 1,
+   "steps": 1583,
+   "flags": {
+    "qSeen": 1,
+    "papaLymen": 1,
+    "heardWork": 1,
+    "q:company": 1,
+    "q:work": 1,
+    "journalTaught": 1,
+    "pin": "cradles",
+    "kSeen": 1,
+    "cullHired": 1,
+    "paidBats": 9,
+    "paidMantles": 2,
+    "q:cull": 1,
+    "daceLight": 1,
+    "rumorIdx:scraper2": 1,
+    "heard:r-roost": 1,
+    "heardGalleries": 1,
+    "heard:r-boxes": 1,
+    "heardHex": 1,
+    "q:hex": 1,
+    "work:board": 1,
+    "workOrder": "board,winters",
+    "heard:r-cloakerNumber": 1,
+    "heardCloaker": 1,
+    "q:tail": 1,
+    "bread:2": 1,
+    "work:winters": 1,
+    "councilNotice": 1,
+    "swannMet": 1,
+    "heard:r-doserate": 1,
+    "heardCradles": 1,
+    "workAll": 1,
+    "q:cradles": 1,
+    "hex:brawl": 1,
+    "hex:freeman": 1,
+    "hex:card": 1,
+    "renownSay:bartenderS": 1,
+    "rumorIdx:towns1": 1,
+    "heard:r-dwarves": 1,
+    "renownSay:towns1": 1,
+    "bread:5": 1
+   },
+   "kills": {
+    "giantbat": 9,
+    "g3:giantbat": 9,
+    "darkmantle": 2,
+    "g3:darkmantle": 2,
+    "brawler": 1,
+    "stablefighter": 1,
+    "merc": 1
+   },
+   "world": {
+    "at": [
+     68,
+     21
+    ],
+    "from": [
+     67,
+     22
+    ],
+    "t": 104.58333333333334,
+    "today": 7.5,
+    "seed": 1218630137,
+    "map": "near",
+    "pos": [
+     117.6667222036678,
+     28.010474223952603
+    ],
+    "stars": {
+     "last": [
+      104,
+      117.75,
+      27.279800219209818
+     ]
+    },
+    "rv": [
+     "feedtrack",
+     0
+    ],
+    "todayHex": 4.378472222222221,
+    "zone": "north",
+    "snootSign": {},
+    "pushing": false,
+    "clear": 0,
+    "svAt": {
+     "site": "silverton",
+     "since": 104
+    }
+   },
+   "at": {
+    "town": "silverton",
+    "gate": "west",
+    "sq": [
+     31,
+     47
+    ],
+    "dir": "up"
+   },
+   "made": 1796514959863,
+   "saved": 1796847792132,
+   "staged": false,
+   "snootRoad": {
+    "day": 5,
+    "boardDay": 14,
+    "bands": [
+     {
+      "id": "gk1",
+      "tribe": "gray",
+      "hex": [
+       13,
+       20
+      ],
+      "offset": [
+       23,
+       20
+      ],
+      "of": 18,
+      "left": {
+       "gloryseekergray": 3,
+       "gnollgray": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": true,
+      "burned": 3
+     },
+     {
+      "id": "sg1",
+      "tribe": "skull",
+      "hex": [
+       10,
+       17
+      ],
+      "offset": [
+       18,
+       17
+      ],
+      "of": 18,
+      "left": {
+       "gloryseeker": 3,
+       "gnoll": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     },
+     {
+      "id": "sg2",
+      "tribe": "skull",
+      "hex": [
+       8,
+       16
+      ],
+      "offset": [
+       16,
+       16
+      ],
+      "of": 18,
+      "left": {
+       "gloryseeker": 3,
+       "gnoll": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     }
+    ],
+    "burned": [
+     "s137",
+     "s170",
+     "s193"
+    ],
+    "atBoard": {
+     "day": 14,
+     "boardDay": 14,
+     "bands": [
+      {
+       "id": "gk1",
+       "tribe": "gray",
+       "hex": [
+        13,
+        23
+       ],
+       "offset": [
+        24,
+        23
+       ],
+       "of": 18,
+       "left": {
+        "gloryseekergray": 3,
+        "gnollgray": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 18
+      },
+      {
+       "id": "sg1",
+       "tribe": "skull",
+       "hex": [
+        16,
+        19
+       ],
+       "offset": [
+        25,
+        19
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 12
+      },
+      {
+       "id": "sg2",
+       "tribe": "skull",
+       "hex": [
+        13,
+        21
+       ],
+       "offset": [
+        23,
+        21
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 5
+      },
+      {
+       "id": "wl2",
+       "tribe": "wall",
+       "hex": [
+        11,
+        20
+       ],
+       "offset": [
+        21,
+        20
+       ],
+       "of": 12,
+       "left": {
+        "gnoll": 8,
+        "hyena": 4
+       },
+       "gone": false,
+       "busy": false,
+       "burned": 0
+      }
+     ],
+     "burned": [
+      "s137",
+      "s170",
+      "s193",
+      "s126",
+      "s136",
+      "s192",
+      "s138",
+      "s122",
+      "s169",
+      "s182",
+      "s184",
+      "s202",
+      "s203",
+      "s168",
+      "s333",
+      "s123",
+      "s139",
+      "s140",
+      "s201",
+      "s353",
+      "s373",
+      "s106",
+      "s289",
+      "s272",
+      "s288",
+      "s307",
+      "s315",
+      "s335",
+      "s129",
+      "s163",
+      "s376",
+      "s387",
+      "s414",
+      "s421",
+      "s224"
+     ]
+    }
+   },
+   "trail": [
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 74.41666666666666,
+     "at": "2026-12-08T03:38:46.403Z"
+    },
+    {
+     "k": "rest",
+     "s": "WAIT: SHORT REST, 1 h, a short rest",
+     "t": 74.41666666666666,
+     "at": "2026-12-08T03:38:46.403Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 77,
+     "at": "2026-12-08T03:38:51.172Z"
+    },
+    {
+     "k": "rest",
+     "s": "WAIT: NEXT BELL, 2.58 h, a short rest",
+     "t": 77,
+     "at": "2026-12-08T03:38:51.172Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 77,
+     "at": "2026-12-08T03:38:58.418Z"
+    },
+    {
+     "k": "walk",
+     "s": "click 152,188 at zoom 9/9 on the area map: picked 66,22, from 67,22, 1 hex planned -- stopped at 66,22 on the area map after 0.5 h, dawn: the walk done",
+     "t": 77,
+     "at": "2026-12-08T03:39:28.718Z"
+    },
+    {
+     "k": "walk",
+     "s": "click 96,210 at zoom 7/9 on the area map: picked 63,24 (jct), from 66,22, 3 hexes planned -- stopped at 63,24 on the area map (the Galleries junction) after 1.5 h, morning: the walk done",
+     "t": 77.5,
+     "at": "2026-12-08T03:39:30.268Z"
+    },
+    {
+     "k": "walk",
+     "s": "click 21,134 at zoom 5/9 on the area map: picked 56,24 (mouth), from 63,24, 10 hexes planned -- stopped at 56,24 on the area map (the Guano Galleries' mouth) after 5 h, midday: a card up",
+     "t": 79,
+     "at": "2026-12-08T03:39:35.735Z"
+    },
+    {
+     "k": "town",
+     "s": "mouth by the east gate",
+     "t": 84,
+     "at": "2026-12-08T03:39:41.502Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 84,
+     "at": "2026-12-08T03:39:52.702Z"
+    },
+    {
+     "k": "town",
+     "s": "mouth by the east gate",
+     "t": 84,
+     "at": "2026-12-09T19:49:16.872Z"
+    },
+    {
+     "k": "talk",
+     "s": "galbunk",
+     "t": 84,
+     "at": "2026-12-09T19:49:24.723Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 85,
+     "at": "2026-12-09T19:49:27.793Z"
+    },
+    {
+     "k": "talk",
+     "s": "sabeth",
+     "t": 85.5,
+     "at": "2026-12-09T19:51:45.240Z"
+    },
+    {
+     "k": "talk",
+     "s": "galbunk",
+     "t": 85.5,
+     "at": "2026-12-09T19:51:51.540Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 86.5,
+     "at": "2026-12-09T19:51:54.808Z"
+    },
+    {
+     "k": "talk",
+     "s": "galbunk",
+     "t": 86.5,
+     "at": "2026-12-09T19:51:58.390Z"
+    },
+    {
+     "k": "rest",
+     "s": "long rest",
+     "t": 94.5,
+     "at": "2026-12-09T19:52:00.592Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 94.5,
+     "at": "2026-12-09T19:52:12.124Z"
+    },
+    {
+     "k": "talk",
+     "s": "sabeth",
+     "t": 95.25,
+     "at": "2026-12-09T19:56:09.060Z"
+    },
+    {
+     "k": "talk",
+     "s": "galbunk",
+     "t": 95.25,
+     "at": "2026-12-09T19:56:15.393Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 96.25,
+     "at": "2026-12-09T19:56:17.795Z"
+    },
+    {
+     "k": "walk",
+     "s": "click 427,97 at zoom 3/9 on the area map: picked 68,21 (silverton), from 56,24, 15 hexes planned -- stopped at 58,23 on the area map after 1.5 h, night: an encounter on the way",
+     "t": 96.25,
+     "at": "2026-12-09T19:56:27.210Z"
+    },
+    {
+     "k": "fight",
+     "s": "escaped in 1 rounds: Hyena, Hyena, Hyena, Hyena",
+     "t": 97.75,
+     "at": "2026-12-09T19:56:39.561Z"
+    },
+    {
+     "k": "walk",
+     "s": "click 402,108 at zoom 3/9 on the area map: picked 68,21 (silverton), from 58,23, 12 hexes planned -- stopped at 68,21 on the area map (Silverton) after 6 h, morning: a card up",
+     "t": 98,
+     "at": "2026-12-09T19:56:42.727Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104,
+     "at": "2026-12-09T19:56:49.310Z"
+    },
+    {
+     "k": "talk",
+     "s": "towns1",
+     "t": 104,
+     "at": "2026-12-09T19:56:57.961Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 104.16666666666667,
+     "at": "2026-12-09T19:56:59.112Z"
+    },
+    {
+     "k": "talk",
+     "s": "kael",
+     "t": 104.16666666666667,
+     "at": "2026-12-09T19:57:03.110Z"
+    },
+    {
+     "k": "clock",
+     "s": "15 min",
+     "t": 104.41666666666667,
+     "at": "2026-12-09T19:57:09.578Z"
+    },
+    {
+     "k": "talk",
+     "s": "aldwin",
+     "t": 104.41666666666667,
+     "at": "2026-12-09T19:57:30.361Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:36.213Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:48.511Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:52.628Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:53.861Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:10:51.219Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:11:10.237Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:07.416Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:10.965Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:12.132Z"
+    }
+   ],
+   "sylFrom": 1,
+   "restEnd": 94.5
+  },
+  "notes_draft": "-- day 18 · 04:00 night · The Guano Galleries (the dens) 25,5 · in the fight The Guano Galleries: the dens (started 2026-11-30T18:13:31.177Z) --\nfriendly item targeting behind bats\nf\n\n-- day 18 · 04:15 night · The Guano Galleries (the dens) 15,10 · in the fight The Guano Galleries: the dens (started 2026-11-30T18:18:07.114Z) --\ndancing light 'drift' looks like a new cast in a new spot\n\n-- day 16 · 01:00 night · The Halfway Inn (the yard and the shore) 44,18 · Sylvia's card eyes-notell-gennet-1112h --\nmake a perfectionist look at something...\nIs Gennet at the water's edge by the stone?\nYes.\nScene starts, shows a card - camera should zoom to water for the card, elsbeth shouldn't be there yet. \nCam to door, elsbeth comes out with bucket. splash as now, but image mirrored (she stands left of character, portrait splashes right to left)\n\n-- Sylvia's card · eyes-hw-openscreen-1209 · THE ROAD'S TALKS OVER THE GAME: Ulf over First Lamp's bay, t · 2026-12-09 20:05Z --\ntalk to trooper, his idle changes to a different character\n\n-- Sylvia's card · eyes-hw-openscreen-1209 · THE ROAD'S TALKS OVER THE GAME: Ulf over First Lamp's bay, t · 2026-12-09 20:07Z --\ncook has same idle problem - when stepping into a room, making the blocking walls on the outside of the room transparent\n\n-- Sylvia's card · eyes-hw-openscreen-1209 · THE ROAD'S TALKS OVER THE GAME: Ulf over First Lamp's bay, t · 2026-12-09 20:08Z --\nlampkeeper also loses costume during animation\n\n-- Sylvia's card · eyes-hw-openscreen-1209 · THE ROAD'S TALKS OVER THE GAME: Ulf over First Lamp's bay, t · 2026-12-09 20:09Z --\nmain floor feels a little sparse"
+ }
+}
