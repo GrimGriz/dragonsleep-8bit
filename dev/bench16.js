@@ -5094,8 +5094,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       // 1. THE FLOOR AND ITS WAYS
       var B1 = floorHL('?roam=hw_lamp1&at=21,0&face=0,-1&hour=17'), d1 = RHL.def, r1 = runHL(B1, MHL.trigger(B1, trigOfL('hwnorth21'), [21, 0]));
-      okHL('First Lamp: ' + d1.key + ' ' + d1.w + ' x ' + d1.h + ', the hud ' + d1.hud + ', its hello "' + (d1.hello[0] || '') + '"; the road north another day (still here ' + (D.top() === B1) + ', "' + (r1.cards[0] || '').slice(0, 50) + '...")',
-        d1.w === 34 && d1.h === 30 && d1.hud === 'First Lamp' && /FIRST LAMP/.test(d1.hello[0] || '') && D.top() === B1 && /another day/.test(r1.cards[0] || ''));
+      okHL('First Lamp: ' + d1.key + ' ' + d1.w + ' x ' + d1.h + ', the hud ' + d1.hud + ', its hello "' + (d1.hello[0] || '') + '"; the road north is leg two\'s march (since 12-10, js/highway2.js: to ' + RHL.def.key + ' ' + D.top().roam.token.x + ',' + D.top().roam.token.y + ', 17:00 to ' + RHL.def.hour + ':00)',
+        d1.w === 34 && d1.h === 30 && d1.hud === 'First Lamp' && /FIRST LAMP/.test(d1.hello[0] || '') && RHL.def.key === 'hw_causeway' && D.top().roam.token.x === 21 && D.top().roam.token.y === 48 && RHL.def.hour === 20);
       var B1s = floorHL('?roam=hw_lamp1&at=21,29&face=0,1&hour=17'); runHL(B1s, MHL.trigger(B1s, trigOfL('hwback21'), [21, 29]));
       okHL('and south, the march back to the cavern: ' + RHL.def.key + ' at ' + D.top().roam.token.x + ',' + D.top().roam.token.y + ', ' + RHL.def.hour + ':00', RHL.def.key === 'hw_cavern' && D.top().roam.token.x === 7 && D.top().roam.token.y === 1 && RHL.def.hour === 19);
       // 2. THE STATION'S THINGS
@@ -5167,6 +5167,115 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.highway.sceneRun = sceneRun0;
     var preHL = document.createElement('pre'); preHL.id = 'out'; preHL.textContent = 'BENCH16 ' + JSON.stringify(repHL);
     document.body.appendChild(preHL);
+    return;
+  }
+  // LEG TWO OF THE HIGHWAY, A MODE A PLACE (the road seat road2-1210, js/highway2.js; his 12-10 "2 - can start"): hwcauseway1210 the causeway over the great cavern,
+  // its heights and chasm, the roper seen and not seen, with the king and without, and the king's measure on the road's fights (the XP halved when he draws the second mace)
+  if (/^hw(causeway)1210$/.test(get('mode', ''))) {
+    var modeH2 = get('mode', ''), repH2 = { checks: [], errors: [], notes: [] }, memH2 = {}, stGH2 = D.store.get, stSH2 = D.store.set, muH2 = D.music, apH2 = window.DS.autoPicks, HW2 = D.highway, RH2 = D.roam, MH2 = D.mines;
+    function okH2(what, v) { repH2.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memH2[k] ? JSON.parse(memH2[k]) : null; }; D.store.set = function (k, v) { memH2[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    var sceneRunH2 = HW2.sceneRun; HW2.sceneRun = function* (B, what, run) { // (the road's open-screen scenes without the screen, as hwbeats1209 runs them: words as cards, asks as the floor's prompts)
+      var fake = { by: function (w, l, f) { return { say: ['{y}' + w.name + '{/}'].concat(l), face: f, who: w }; }, narr: function (l) { return { say: [].concat(l), narr: true }; }, say: function (l, f) { return { say: [].concat(l), face: f }; },
+        ask: function (pr, o, f) { return { ask: [].concat(pr), opts: o, face: f }; }, askBy: function (w, pr, o, f) { return { ask: [].concat(pr), opts: o, face: f, who: w }; } };
+      var g = run(fake), v, k = 0; while (k++ < 200) { var st = g.next(v); v = undefined; if (st.done) break; var y = st.value || {}; if (y.ask) { v = yield { prompt: { title: what.title || (y.who ? y.who.name : what.name).toUpperCase(), lines: y.ask, opts: y.opts.map(function (l, i) { return { label: l, value: i }; }) } }; continue; } if (y.say) { B.card(y.say, 300); yield 1; } } };
+    function floorH2(q) { var B = RH2.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; }
+    // a generator run on the floor: prompts answered from `ans` by label (else the first); a fight on the floor's own squares read at its first turn -- who, hidden, the
+    // measure -- then (o.draw: the king's second mace out) every foe down
+    function runH2(B, g, ans, o) {
+      var q = (ans || []).slice(), v, out = { cards: [], asked: [], fight: null }, k = 0, card0 = B.card; o = o || {}; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return card0.apply(this, arguments); };
+      try {
+        while (k++ < 200000) {
+          if (D.top() !== B) break;
+          var st = g.next(v); v = undefined; if (st.done) break; var y = st.value;
+          if (typeof y === 'number') { B.t += Math.max(1, y); continue; }
+          if (!y) continue;
+          if (y.prompt) { var ls = y.prompt.opts.map(function (p) { return p.label; }), a = q.length ? q.shift() : ls[0], i = Math.max(0, ls.indexOf(a)); out.asked.push(y.prompt.title + ': ' + ls.join('|') + ' > ' + ls[i]); v = y.prompt.opts[i].value; continue; }
+          if (y.turn) {
+            if (!out.fight) {
+              var fs = B.units.filter(function (u) { return u.side === 'foe' && !u.dead && u.hp > 0 && !u.roamAside; }), kg = B.units.filter(function (u) { return u.script === 'measure'; })[0];
+              out.fight = { kinds: fs.map(function (u) { return u.kind; }).sort(), at: fs.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }), hidden: fs.filter(function (u) { return u.hidden0; }).length, aloft: fs.filter(function (u) { return u.fz > 0; }).length,
+                under: fs.filter(function (u) { return u.under; }).length, onFloor: D.battle === B && D.grid.map === B.map, measure: !!(B.o && B.o.measure), king: !!kg, kingSide: kg && kg.side };
+              if (o.draw) B.pyro = { phase: 2, held: true, down: false, why: 'down' }; else if (kg && !B.pyro) B.pyro = { phase: 1, held: true, down: false, why: null };
+            }
+            B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v = { do: 'end' }; continue;
+          }
+        }
+      } finally { B.card = card0; }
+      return out;
+    }
+    var trigOf2 = function (id) { return ((RH2.def.src8 && RH2.def.src8.triggers) || []).filter(function (t) { return t.id === id; })[0]; };
+    var walk2 = function (q, id, sq, ans) { var B = floorH2(q), r = runH2(B, MH2.trigger(B, trigOf2(id), sq), ans); var T = D.top(); return { B: T, r: r, key: RH2.def.key, at: T.roam.token.x + ',' + T.roam.token.y, hour: RH2.def.hour }; };
+    var rnd0 = D.rint;
+    try {
+      if (modeH2 === 'hwcauseway1210') {
+        // 1. THE MARCH from First Lamp and back
+        var c1 = walk2('?roam=hw_lamp1&at=21,0&face=0,-1&hour=7', 'hwnorth21', [21, 0]), c2 = walk2('?roam=hw_causeway&at=21,49&face=0,1&hour=10', 'hwback21', [21, 49]);
+        okH2('the march: First Lamp north -> ' + c1.key + ' ' + c1.at + ', 07:00 to ' + c1.hour + ':00 (three hours); the causeway south -> ' + c2.key + ' ' + c2.at + ' ' + c2.hour + ':00', c1.key === 'hw_causeway' && c1.at === '21,48' && c1.hour === 10 && c2.key === 'hw_lamp1' && c2.at === '21,1' && c2.hour === 13);
+        // 2. THE FLOOR: the causeway over the floor, the rim-path, the ramps, the chasm
+        var B2 = floorH2('?roam=hw_causeway&at=21,40&face=0,-1'), m2 = B2.map, d2 = RH2.def, gz2 = function (x, y) { var s = m2.at(x, y); return s ? s.gz : null; };
+        okH2('the floor: ' + d2.w + ' x ' + d2.h + ', zone ' + d2.zone8 + '; the causeway ' + gz2(21, 24) + ' ft over the floor east ' + gz2(30, 24) + ' and west ' + gz2(15, 24) + ', the rim-path ' + gz2(41, 24) + ' and ' + gz2(30, 7) + ' and ' + gz2(30, 42) + ', the ramps ' + gz2(24, 14) + ' ' + gz2(19, 34) + ' ' + gz2(39, 29),
+          d2.w === 46 && d2.h === 50 && d2.zone8 === 'hw2' && gz2(21, 24) === 40 && gz2(30, 24) === 20 && gz2(15, 24) === 20 && gz2(41, 24) === 40 && gz2(30, 7) === 40 && gz2(30, 42) === 40 && gz2(24, 14) === 30 && gz2(19, 34) === 30 && gz2(39, 29) === 30);
+        var ch2 = m2.at(6, 20), fl2 = RH2.flood(B2.roam.token, [21, 40], 400), inCh = Object.keys(fl2).filter(function (k) { var a = k.split(','); return HW2.chasmAt('hw_causeway', +a[0], +a[1]); }).length;
+        okH2('the chasm: ' + m2.hwChasmN + ' squares at ' + (ch2 && ch2.gz) + ' ft, none stood on (walk ' + (ch2 && ch2.walk) + '), none of them in the party\'s reach (' + inCh + ' of ' + Object.keys(fl2).length + ' squares walked to); the rim reached on foot (' + !!fl2['41,24'] + '), the floor both sides (' + !!fl2['30,24'] + ', ' + !!fl2['15,24'] + ')',
+          m2.hwChasmN > 200 && ch2 && ch2.gz === 0 && ch2.walk === false && inCh === 0 && !!fl2['41,24'] && !!fl2['30,24'] && !!fl2['15,24']);
+        var rp2 = trigOf2('hwRoper'), inBox = function (x, y) { var r = rp2.rect; return x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]; };
+        okH2('the roper\'s squares ' + (rp2 && rp2.rect.join(',')) + ': the causeway and the floor either side in it (' + inBox(21, 30) + ', ' + inBox(30, 24) + ', ' + inBox(15, 24) + '), the rim-path out of it (' + !inBox(40, 24) + ', ' + !inBox(41, 30) + '), the road\'s ends out of it (' + !inBox(21, 40) + ', ' + !inBox(21, 10) + ')',
+          !!rp2 && inBox(21, 30) && inBox(30, 24) && inBox(15, 24) && !inBox(40, 24) && !inBox(41, 30) && !inBox(21, 40) && !inBox(21, 10) && rp2.cond === '!flag:roperDead');
+        // 3. NOT SEEN (no Ledger-Lamp): it takes them; the first game's three, hidden, the darkmantles up on the roof
+        var B3 = floorH2('?roam=hw_causeway&at=21,33&face=0,-1'), r3 = runH2(B3, HW2.roper(B3, true)), f3 = B3.roam.flags;
+        okH2('no Ledger-Lamp, the four alone: no ask at the causeway (' + r3.asked.join(' / ') + '), "' + (r3.cards.filter(function (c) { return /tendrils/.test(c); })[0] || '').slice(-44) + '"; in place (' + (r3.fight && r3.fight.onFloor) + '): ' + (r3.fight && r3.fight.at.join(' ')) + ', hidden ' + (r3.fight && r3.fight.hidden) + ', on the roof ' + (r3.fight && r3.fight.aloft),
+          !r3.asked.some(function (q) { return /THE CAUSEWAY/.test(q); }) && r3.cards.some(function (c) { return /tendrils/.test(c); }) && r3.fight && r3.fight.onFloor === true && r3.fight.kinds.join() === 'darkmantle,darkmantle,roper' && r3.fight.at.indexOf('roper@21,24') >= 0 && r3.fight.hidden === 3 && r3.fight.aloft === 2 && r3.fight.measure === false);
+        okH2('won: roperDead ' + !!f3.roperDead + ', roperSeen ' + !!f3.roperSeen + ', wentUnder ' + !!f3.wentUnder + ', the squares spent ' + !!(B3.roam.spent && B3.roam.spent.hwRoper) + ', "' + (r3.cards.filter(function (c) { return /like a stalactite/.test(c); })[0] || '').slice(0, 40) + '..."',
+          !!f3.roperDead && !!f3.roperSeen && !!f3.wentUnder && !!(B3.roam.spent && B3.roam.spent.hwRoper) && r3.cards.some(function (c) { return /like a stalactite/.test(c); }));
+        // 4. SEEN (the Ledger-Lamp, Perception 12 made): the choice
+        D.rint = function (n) { return n === 20 ? 19 : rnd0(n); };
+        var B4 = floorH2('?roam=hw_causeway&at=21,33&face=0,-1&flags=lampGiven'), r4 = runH2(B4, HW2.roper(B4, true), ['GO BACK']), f4 = B4.roam.flags;
+        okH2('the Ledger-Lamp and a 20: seen (' + !!f4.roperSeen + ', ' + (HW2.roperRoll && HW2.roperRoll.who + ' ' + HW2.roperRoll.t) + '), ' + r4.asked.join(' / ') + ' -- stepped back to ' + B4.roam.token.x + ',' + B4.roam.token.y + ', no fight (' + !r4.fight + '), not gone under (' + !f4.wentUnder + ')',
+          !!f4.roperSeen && /THE CAUSEWAY: PASS UNDER IT\|GO BACK > GO BACK/.test(r4.asked[0] || '') && B4.roam.token.y === 34 && !r4.fight && !f4.wentUnder && !f4.roperDead);
+        var r4b = runH2(B4, HW2.roper(B4, true), ['PASS UNDER IT']);
+        okH2('again, PASS UNDER IT: "' + (r4b.asked[0] || '') + '" -- the fight, nothing hidden (' + (r4b.fight && r4b.fight.hidden) + '), roperDead ' + !!f4.roperDead, r4b.fight && r4b.fight.hidden === 0 && r4b.fight.kinds.length === 3 && !!f4.roperDead && !!f4.wentUnder);
+        D.rint = function (n) { return n === 20 ? 0 : rnd0(n); };
+        var B4c = floorH2('?roam=hw_causeway&at=21,33&face=0,-1&flags=lampGiven'), r4c = runH2(B4c, HW2.roper(B4c, true));
+        D.rint = rnd0;
+        okH2('the Ledger-Lamp and a 1: not seen (' + (HW2.roperRoll && HW2.roperRoll.t) + ' against ' + HW2.ROPER.dc + '), no ask, hidden ' + (r4c.fight && r4c.fight.hidden), !r4c.asked.some(function (q) { return /THE CAUSEWAY/.test(q); }) && r4c.fight && r4c.fight.hidden === 3 && HW2.roperRoll.t < HW2.ROPER.dc);
+        // 5. WITH THE KING: two gricks more, and his measure
+        var B5 = floorH2('?roam=hw_causeway&at=21,33&face=0,-1'); MH2.guestIn(B5, 'pyro'); var x5 = B5.roam.xpBank || 0;
+        var r5 = runH2(B5, HW2.roper(B5, true)), f5 = B5.roam.flags, ml5 = HW2.measureLast || {};
+        okH2('the king walking: ' + (r5.fight && r5.fight.kinds.join(',')) + ' (the gricks at the ramps\' feet: ' + (r5.fight && r5.fight.at.filter(function (a) { return /grick/.test(a); }).join(' ')) + '); the fight says his measure (' + (r5.fight && r5.fight.measure) + '), he is of the party (' + (r5.fight && r5.fight.kingSide) + ')',
+          r5.fight && r5.fight.kinds.join() === 'darkmantle,darkmantle,grick,grick,roper' && r5.fight.at.filter(function (a) { var m = /^grick@(\d+),(\d+)$/.exec(a); return m && HW2.ROPER.king.some(function (k) { return Math.max(Math.abs(k[1] - m[1]), Math.abs(k[2] - m[2])) <= 4; }); }).length === 2 /* (each within four squares of its ramp's foot: the spill may nudge the one beside the party) */ && r5.fight.measure === true && r5.fight.king && r5.fight.kingSide === 'party');
+        okH2('one mace the whole fight: the XP whole (' + ml5.xp + ', cut ' + ml5.cut + '), measureFights ' + f5.measureFights + ', measureDrawn ' + (f5.measureDrawn || 0) + '; the measure off again after (' + !(B5.o && B5.o.measure) + ')',
+          ml5.xp > 0 && ml5.cut === 0 && ml5.phase === 1 && f5.measureFights === 1 && !f5.measureDrawn && !(B5.o && B5.o.measure));
+        var B6 = floorH2('?roam=hw_causeway&at=21,33&face=0,-1'); MH2.guestIn(B6, 'pyro');
+        var r6 = runH2(B6, HW2.roper(B6, true), [], { draw: true }), f6 = B6.roam.flags, ml6 = HW2.measureLast || {};
+        okH2('the second mace out: the fight\'s XP halved (' + ml6.xp + ' -> ' + (ml6.xp - ml6.cut) + '), said (' + r6.cards.some(function (c) { return /XP is halved/.test(c); }) + '), measureDrawn ' + f6.measureDrawn,
+          ml6.xp > 0 && ml6.cut === Math.floor(ml6.xp / 2) && ml6.xp === ml5.xp && r6.cards.some(function (c) { return /XP is halved/.test(c); }) && f6.measureDrawn === 1 && f6.measureFights === 1);
+        var d5 = D.pocket.diff([6, 6, 6, 6, 6], HW2.ROPER.foes.concat(HW2.ROPER.king).map(function (f) { return f[0]; })), d4 = D.pocket.diff([6, 6, 6, 6], HW2.ROPER.foes.map(function (f) { return f[0]; }));
+        okH2('sized: with the king, five at 6 -- ' + d5.xp + ' x ' + d5.mult + ' = ' + d5.adj + ', ' + d5.label + '; the four alone -- ' + d4.xp + ' x ' + d4.mult + ' = ' + d4.adj + ', ' + d4.label, d5.label === 'HARD' && d4.label === 'HARD');
+        // 6. HIS FALL: the reload
+        var g7 = RH2.after(B6, 'pyro', null, []), st7, k7 = 0, cards7 = [], card7 = B6.card; B6.card = function (ls) { cards7.push([].concat(ls).join(' ')); return card7.apply(this, arguments); };
+        while (k7++ < 400) { st7 = g7.next(); if (st7.done) break; } B6.card = card7;
+        okH2('the king down on the road: "' + (cards7[0] || '').slice(0, 40) + '...", the floor\'s fight lost (' + B6.roam.lastOutcome + ', ' + B6.roam.mode + ')', /THE KING FALLS/.test(cards7[0] || '') && B6.roam.lastOutcome === 'lost' && B6.roam.mode === 'over');
+        // 7. HIS WORD AT THE CAUSEWAY'S FOOT, once, and only with him walking
+        var B8 = floorH2('?roam=hw_causeway&at=21,44&face=0,-1'), r8 = runH2(B8, MH2.trigger(B8, trigOf2('hwPyroRoad1'), [21, 43]));
+        MH2.guestIn(B8, 'pyro'); var r8b = runH2(B8, MH2.trigger(B8, trigOf2('hwPyroRoad1'), [21, 43])), r8c = runH2(B8, HW2.pyroRoad(B8, 1));
+        okH2('without the king nothing said (' + r8.cards.length + ', pyroRoad1 ' + !!r8.pr + '); with him "' + (r8b.cards.join(' ').match(/The dead ride up this road/) || [''])[0] + '..." (pyroRoad1 ' + !!B8.roam.flags.pyroRoad1 + '), once (' + r8c.cards.length + ')',
+          r8.cards.length === 0 && /The dead ride up this road/.test(r8b.cards.join(' ')) && !!B8.roam.flags.pyroRoad1 && r8c.cards.length === 0);
+        // 8. ROUND BY THE RIM: off the north end with the thing never gone under
+        var B9 = floorH2('?roam=hw_causeway&at=21,0&face=0,-1&hour=11'), r9 = runH2(B9, MH2.trigger(B9, trigOf2('hwnorth21'), [21, 0])), T9 = D.top();
+        okH2('off the north end not having gone under: wentRound ' + !!B9.roam.flags.wentRound + ' ("' + (r9.cards.filter(function (c) { return /rim-path/.test(c); })[0] || '').slice(0, 40) + '...")', !!B9.roam.flags.wentRound && !B9.roam.flags.wentUnder && r9.cards.some(function (c) { return /rim-path/.test(c); }));
+        // 9. THE SAME SQUARES AS A GRID MAP
+        var F9 = D.fight('hwroper'), M9 = D.MAPS[F9.map], c9 = HW2.CROP.hw_causeway;
+        okH2('the grid map the floor\'s own squares (' + M9.rows.every(function (r, i) { return r === HW2.ROWS.hw_causeway[i + c9]; }) + ') and heights (' + M9.heights.every(function (r, i) { return r === HW2.HEIGHTS.hw_causeway[i + c9]; }) + '), off the table (' + !!M9.storyOnly + '), level ' + F9.level + ', the king a guest held back (' + F9.guests + ', ' + F9.measure + ')',
+          M9.rows.every(function (r, i) { return r === HW2.ROWS.hw_causeway[i + c9]; }) && M9.heights.every(function (r, i) { return r === HW2.HEIGHTS.hw_causeway[i + c9]; }) && M9.storyOnly === true && F9.level === 6 && F9.measure === true && F9.guests.join() === 'pyro');
+      }
+    } catch (eH2) { repH2.errors.push(String(eH2 && eH2.stack || eH2).slice(0, 900)); }
+    D.rint = rnd0; HW2.sceneRun = sceneRunH2;
+    D.store.get = stGH2; D.store.set = stSH2; D.music = muH2; window.DS.autoPicks = apH2;
+    if (errs.length) repH2.errors = repH2.errors.concat(errs);
+    var preH2 = document.createElement('pre'); preH2.id = 'out'; preH2.textContent = 'BENCH16 ' + JSON.stringify(repH2);
+    document.body.appendChild(preH2);
     return;
   }
   // THE GRICK DEN AND THE GREAT CAVERN (mode=hwgrick1209; js/highway.js, places three and four): the marches on from the breach and back; the den's floor, its cleft and

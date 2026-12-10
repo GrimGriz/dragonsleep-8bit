@@ -153,6 +153,9 @@
     hw_breach: [[25, 18, 'cut'], [25, 21, 'cut'], [25, 17, 'seam'], [25, 22, 'seam'], [25, 33, 'whole'], [25, 38, 'whole']],
     hw_grickden: [[21, 6, 'whole'], [21, 30, 'whole']], hw_cavern: [[3, 25, 'whole']], hw_lamp1: [[14, 9, 'slate']] }; // (First Lamp's: the seal-ledger's slate by the tower, hwseal_p1's own cell) // (the last three of leg one's ten; the great cavern itself "too wide to seal")
   HW.isFloor = function (key) { return !!HW.ROWS[key]; };
+  // (LEG TWO's hooks, 12-10, js/highway2.js -- a later leg's floors are laid by this file's own code and say what is theirs here: MAPX a floor's squares, FLOORX its
+  // def, WHEREX where the party stands on it, USE_NAMES the foot line's "E: <what>", STATIONS the lamps -- their own hud and no road line on the hello)
+  HW.MAPX = {}; HW.FLOORX = {}; HW.WHEREX = {}; HW.USE_NAMES = {}; HW.STATIONS = { hw_lamp1: 1 };
 
   // ---------------------------------------------------------------- THE SQUAD ON THE ROAD: the mouth's set fight
   // The realm's canon (TarlynsPit/wiki/solskaft.md, THE STATION OF NINE): "a file of three on leg one meets a hobgoblin squad and its sergeant". On the first walk the
@@ -460,6 +463,8 @@
   HW.circleSpin = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.circleDue(flags) || !M.hasGuest(B, 'ingrith')) return;
     flags.lamp1circle = 1; D.sfx('confirm');
+    // (the king already walking -- he came through Second Lamp's wheel, the party having gone on without him: js/highway2.js, pyroUnhappy -- she wakes the wheel and no one steps out)
+    if (flags.pyroArrived) { yield* HW.scene(B, { name: 'Ingrith Scalebeam', what: 'the circle in the rune-room' }, function* (sc) { yield sc.narr([HW.CIRCLE.spin[0]]); }); yield* HW.lampGive(B); var t1 = B.roam.token; yield* M.go(B, HW.LAMP1, [t1.x, t1.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); return; }
     yield* HW.scene(B, { name: 'Pyro', what: 'the circle in the rune-room' }, function* (sc) {
       yield sc.narr(HW.CIRCLE.spin);
       yield sc.by(HW.WHO.pyro, [R.say8('deep.lamp1Pyro')], 'welcoming'); yield sc.by(HW.WHO.pyro, [HW.CIRCLE.pyro], 'attentive');
@@ -679,8 +684,10 @@
         npcs = HW.FOLK.filter(function (p) { return !p.when || p.when(flags || {}); }).map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
       }
       if (key === HW.CAVERN) trig.push({ id: 'hwLip', rect: [10, 14, 1, 8], on: 'step', script: 'hw:sign', text: HW.LINES.lip, once: true });
+      // (LEG TWO, 12-10, js/highway2.js: a floor's own squares added by its own function -- HW.MAPX[key](cx): cx.trig, cx.lights, cx.npcs, cx.sign, cx.flags, cx.rows)
+      if (HW.MAPX[key]) { var cx = { key: key, rows: rows, flags: flags || {}, trig: trig, lights: lights, npcs: npcs, sign: sign, w: w, h: h }; HW.MAPX[key](cx); npcs = cx.npcs; }
       var UN = D.roam && D.roam.USE_NAME; // (the foot line's "E: <what>", as Sólskaft names its squares -- not the trigger's id)
-      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : ({ hwSlate: 'the seal-ledger', hwTower: 'the lamp tower', hwNames: 'the names', hwLitters: 'the litters', hwRuneBench: 'the rune-bench', hwTrough: 'the trough', hwHearth: 'the hearth', hwCartUp: 'the hand cart', hwCartHalt: 'the empty cart', hwTallow: 'the tallow store', hwTallowW: 'the tallow store', hwTroughW: 'the trough', hwRuneBenchE: 'the rune-bench' })[t.id] || UN[t.id]; });
+      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : ({ hwSlate: 'the seal-ledger', hwTower: 'the lamp tower', hwNames: 'the names', hwLitters: 'the litters', hwRuneBench: 'the rune-bench', hwTrough: 'the trough', hwHearth: 'the hearth', hwCartUp: 'the hand cart', hwCartHalt: 'the empty cart', hwTallow: 'the tallow store', hwTallowW: 'the tallow store', hwTroughW: 'the trough', hwRuneBenchE: 'the rune-bench' })[t.id] || HW.USE_NAMES[t.id] || UN[t.id]; });
       return { id: key, name: 'The Highway', rows: rows, legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: npcs, triggers: trig, chests: [], zones: HW.zones(key, w, h) };
     };
   };
@@ -721,17 +728,19 @@
       (def.people || []).forEach(function (p) { var f = HW.folkOf(p.id); if (f) p.kind = f.kind; });
     }
     if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }).concat(flags[HW.CUT.flag] ? HW.SCOUTS.corpses.map(function (b) { return b.slice(); }) : []); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
+    if (HW.FLOORX[key]) HW.FLOORX[key](def, flags, key); // (leg two's floors: js/highway2.js)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
     def.exitsOnly = true; def.fightDoors = HW.endRows(def.rows); // (a fight here leaves by the road's ends alone: HW.endRows, his note of 12-09)
     def.hwSeals = HW.sealsOf(key, flags);
-    def.ft = 5; if (key !== HW.LAMP1) def.hud = 'The Highway';
+    def.ft = 5; if (!HW.STATIONS[key]) def.hud = 'The Highway';
     var first = !flags['seen:' + key]; flags['seen:' + key] = 1; def.firstVisit = first;
-    def.hello = ['{y}' + M.FLOORS[key].place.toUpperCase() + '{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], key === HW.LAMP1 ? [] : [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn], [ '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
+    def.hello = ['{y}' + M.FLOORS[key].place.toUpperCase() + '{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], HW.STATIONS[key] ? [] : [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn], [ '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
     def.where = function () { return HW.where(key); };
     return def;
   };
   HW.where = function (key) {
     var t = D.roam && D.battle && D.battle.roam && D.battle.roam.token; if (!t) return M.FLOORS[key].sub;
+    if (HW.WHEREX[key]) return HW.WHEREX[key](t);
     if (key === HW.MOUTH) return t.y >= 54 ? 'the gate\'s apron' : t.y >= 18 && t.y <= 35 ? 'the pull-off' : 'the sealed stretch';
     if (key === HW.DEN) return t.x <= 16 ? 'the Grick Den' : t.x <= 21 ? 'the cleft' : 'the made road by the cleft';
     if (key === HW.CAVERN) return t.x >= 12 ? 'the great cavern' : 'the lip of the great cavern';
