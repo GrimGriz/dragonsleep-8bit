@@ -1,0 +1,1013 @@
+{
+ "_note": "First Lamp's station fittings (tools/hwlamp-sheet.py, the art desk's answers to art-wanted 124 and art-wanted 125 paste 1, 2026-12-10): each cell a box x,y,w,h and its anchor ax,ay -- the top (uppermost) vertex of its footprint's first square on the ground (X steps +32,+16; Y steps -32,+16). `cells` names the page (124 / 125-p1 / 125-p2), footprint [x, y] and the map's own footprint words. Loops: lamp_flue_smoke_1..4 (180 ms), wall_spout_basin_x/y_1..4 (120 ms), cot_sleeper_x/y_1..2 (720 ms), cistern_x/y_seep_1..4, overflow_drain_1..4. Stock only: laid on no floor.",
+ "image": "art/hwlamp_p1.png",
+ "fw": 112,
+ "fh": 84,
+ "ax": 55,
+ "ay": 40,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "lamp_flue_clear": "0,0,38,36,19,90",
+  "lamp_flue_smoke_1": "39,0,38,49,19,103",
+  "lamp_flue_smoke_2": "78,0,38,50,19,104",
+  "lamp_flue_smoke_3": "117,0,38,51,19,105",
+  "lamp_flue_smoke_4": "156,0,38,50,19,104",
+  "wall_spout_basin_x_1": "195,0,26,49,5,38",
+  "wall_spout_basin_x_2": "222,0,26,49,5,38",
+  "wall_spout_basin_x_3": "249,0,26,49,5,38",
+  "wall_spout_basin_x_4": "276,0,26,49,5,38",
+  "wall_spout_basin_y_1": "303,0,26,49,21,38",
+  "wall_spout_basin_y_2": "330,0,26,49,21,38",
+  "wall_spout_basin_y_3": "357,0,26,49,21,38",
+  "wall_spout_basin_y_4": "384,0,26,49,21,38",
+  "drain_grate_plain": "411,0,62,32,31,0",
+  "drain_grate_weighted": "0,52,62,32,31,0",
+  "litters_racked_x": "63,52,32,43,4,32",
+  "litters_racked_y": "96,52,32,43,28,32",
+  "rune_bench_kit": "129,52,60,35,16,32",
+  "wheel_chocks_halt_post": "190,52,51,29,25,5",
+  "shaft_harness_x": "242,52,39,39,7,42",
+  "shaft_harness_y": "282,52,39,39,32,42",
+  "cot_sleeper_x_1": "322,52,80,54,24,11",
+  "cot_sleeper_x_2": "403,52,80,54,24,11",
+  "cot_sleeper_y_1": "0,107,80,54,56,11",
+  "cot_sleeper_y_2": "81,107,80,54,56,11",
+  "tallow_store_shut": "162,107,59,47,29,26",
+  "tallow_store_open": "222,107,59,63,29,42",
+  "grate_hauled_aside": "282,107,53,28,27,-3",
+  "cistern_x_still": "336,107,94,64,32,18",
+  "cistern_x_seep_1": "0,172,94,64,32,18",
+  "cistern_x_seep_2": "95,172,94,64,32,18",
+  "cistern_x_seep_3": "190,172,94,64,32,18",
+  "cistern_x_seep_4": "285,172,94,64,32,18",
+  "cistern_y_still": "380,172,94,65,62,18",
+  "cistern_y_seep_1": "0,238,94,65,62,18",
+  "cistern_y_seep_2": "95,238,94,65,62,18",
+  "cistern_y_seep_3": "190,238,94,65,62,18",
+  "cistern_y_seep_4": "285,238,94,65,62,18",
+  "overflow_drain_1": "380,238,27,12,13,-9",
+  "overflow_drain_2": "408,238,27,12,13,-9",
+  "overflow_drain_3": "436,238,27,12,13,-9",
+  "overflow_drain_4": "464,238,27,12,13,-9",
+  "wall_names_x_1": "0,304,32,135,0,119",
+  "wall_names_x_2": "33,304,32,135,0,119",
+  "wall_names_x_3": "66,304,32,135,0,119",
+  "wall_names_y_1": "99,304,32,135,32,119",
+  "wall_names_y_2": "132,304,32,135,32,119",
+  "wall_names_y_3": "165,304,32,135,32,119",
+  "wall_names_stub_x_1": "198,304,35,32,0,15",
+  "wall_names_stub_x_2": "234,304,35,32,0,15",
+  "wall_names_stub_x_3": "270,304,35,32,0,15",
+  "wall_names_stub_y_1": "306,304,35,31,35,15",
+  "wall_names_stub_y_2": "342,304,36,31,35,15",
+  "wall_names_stub_y_3": "379,304,36,31,35,15",
+  "empty_litter_x": "416,304,78,40,20,-2",
+  "empty_litter_y": "0,440,79,40,58,-2"
+ },
+ "cells": {
+  "lamp_flue_clear": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    120
+   ],
+   "vertex": [
+    55,
+    116
+   ],
+   "footprint": "1\u00d71"
+  },
+  "lamp_flue_smoke_1": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    120
+   ],
+   "vertex": [
+    55,
+    116
+   ],
+   "footprint": "1\u00d71"
+  },
+  "lamp_flue_smoke_2": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    120
+   ],
+   "vertex": [
+    55,
+    116
+   ],
+   "footprint": "1\u00d71"
+  },
+  "lamp_flue_smoke_3": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    120
+   ],
+   "vertex": [
+    55,
+    116
+   ],
+   "footprint": "1\u00d71"
+  },
+  "lamp_flue_smoke_4": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    120
+   ],
+   "vertex": [
+    55,
+    116
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_x_1": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_x_2": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_x_3": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_x_4": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_y_1": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_y_2": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_y_3": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "wall_spout_basin_y_4": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    86
+   ],
+   "vertex": [
+    55,
+    53
+   ],
+   "footprint": "1\u00d71"
+  },
+  "drain_grate_plain": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    72
+   ],
+   "vertex": [
+    55,
+    20
+   ],
+   "footprint": "1\u00d71"
+  },
+  "drain_grate_weighted": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    72
+   ],
+   "vertex": [
+    55,
+    20
+   ],
+   "footprint": "1\u00d71"
+  },
+  "litters_racked_x": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    72
+   ],
+   "vertex": [
+    55,
+    41
+   ],
+   "footprint": "1\u00d71"
+  },
+  "litters_racked_y": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    72
+   ],
+   "vertex": [
+    55,
+    41
+   ],
+   "footprint": "1\u00d71"
+  },
+  "rune_bench_kit": {
+   "page": "124",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    55,
+    40
+   ],
+   "footprint": "2\u00d71 \u2198"
+  },
+  "wheel_chocks_halt_post": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    55,
+    27
+   ],
+   "footprint": "1\u00d71"
+  },
+  "shaft_harness_x": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    55,
+    51
+   ],
+   "footprint": "1\u00d71"
+  },
+  "shaft_harness_y": {
+   "page": "124",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    55,
+    51
+   ],
+   "footprint": "1\u00d71"
+  },
+  "cot_sleeper_x_1": {
+   "page": "124",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    81
+   ],
+   "vertex": [
+    46,
+    27
+   ],
+   "footprint": "2\u00d71 \u2198"
+  },
+  "cot_sleeper_x_2": {
+   "page": "124",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    81
+   ],
+   "vertex": [
+    46,
+    27
+   ],
+   "footprint": "2\u00d71 \u2198"
+  },
+  "cot_sleeper_y_1": {
+   "page": "124",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    81
+   ],
+   "vertex": [
+    71,
+    27
+   ],
+   "footprint": "2\u00d71 \u2199"
+  },
+  "cot_sleeper_y_2": {
+   "page": "124",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    81
+   ],
+   "vertex": [
+    71,
+    27
+   ],
+   "footprint": "2\u00d71 \u2199"
+  },
+  "tallow_store_shut": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    55,
+    51
+   ],
+   "footprint": "1 tile"
+  },
+  "tallow_store_open": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    55,
+    51
+   ],
+   "footprint": "1 tile"
+  },
+  "grate_hauled_aside": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    56,
+    24
+   ],
+   "footprint": "1 tile"
+  },
+  "cistern_x_still": {
+   "page": "125-p1",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    40,
+    28
+   ],
+   "footprint": "2 tiles along X"
+  },
+  "cistern_x_seep_1": {
+   "page": "125-p1",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    40,
+    28
+   ],
+   "footprint": "2 tiles along X"
+  },
+  "cistern_x_seep_2": {
+   "page": "125-p1",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    40,
+    28
+   ],
+   "footprint": "2 tiles along X"
+  },
+  "cistern_x_seep_3": {
+   "page": "125-p1",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    40,
+    28
+   ],
+   "footprint": "2 tiles along X"
+  },
+  "cistern_x_seep_4": {
+   "page": "125-p1",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    40,
+    28
+   ],
+   "footprint": "2 tiles along X"
+  },
+  "cistern_y_still": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    72,
+    28
+   ],
+   "footprint": "2 tiles along Y"
+  },
+  "cistern_y_seep_1": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    72,
+    28
+   ],
+   "footprint": "2 tiles along Y"
+  },
+  "cistern_y_seep_2": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    72,
+    28
+   ],
+   "footprint": "2 tiles along Y"
+  },
+  "cistern_y_seep_3": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    72,
+    28
+   ],
+   "footprint": "2 tiles along Y"
+  },
+  "cistern_y_seep_4": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    112,
+    84
+   ],
+   "vertex": [
+    72,
+    28
+   ],
+   "footprint": "2 tiles along Y"
+  },
+  "overflow_drain_1": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    51
+   ],
+   "vertex": [
+    56,
+    9
+   ],
+   "footprint": "1 tile"
+  },
+  "overflow_drain_2": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    51
+   ],
+   "vertex": [
+    56,
+    9
+   ],
+   "footprint": "1 tile"
+  },
+  "overflow_drain_3": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    51
+   ],
+   "vertex": [
+    56,
+    9
+   ],
+   "footprint": "1 tile"
+  },
+  "overflow_drain_4": {
+   "page": "125-p1",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    112,
+    51
+   ],
+   "vertex": [
+    56,
+    9
+   ],
+   "footprint": "1 tile"
+  },
+  "wall_names_x_1": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    150
+   ],
+   "vertex": [
+    29,
+    126
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_x_2": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    150
+   ],
+   "vertex": [
+    29,
+    126
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_x_3": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    150
+   ],
+   "vertex": [
+    29,
+    126
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_y_1": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    150
+   ],
+   "vertex": [
+    61,
+    126
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_y_2": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    150
+   ],
+   "vertex": [
+    61,
+    126
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_y_3": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    150
+   ],
+   "vertex": [
+    61,
+    126
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_stub_x_1": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    47
+   ],
+   "vertex": [
+    28,
+    22
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_stub_x_2": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    47
+   ],
+   "vertex": [
+    28,
+    22
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_stub_x_3": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    47
+   ],
+   "vertex": [
+    28,
+    22
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_stub_y_1": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    47
+   ],
+   "vertex": [
+    64,
+    22
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_stub_y_2": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    47
+   ],
+   "vertex": [
+    64,
+    22
+   ],
+   "footprint": "1 wall edge"
+  },
+  "wall_names_stub_y_3": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    1
+   ],
+   "cell": [
+    118,
+    47
+   ],
+   "vertex": [
+    64,
+    22
+   ],
+   "footprint": "1 wall edge"
+  },
+  "empty_litter_x": {
+   "page": "125-p2",
+   "foot": [
+    2,
+    1
+   ],
+   "cell": [
+    118,
+    63
+   ],
+   "vertex": [
+    43,
+    6
+   ],
+   "footprint": "2 tiles along X"
+  },
+  "empty_litter_y": {
+   "page": "125-p2",
+   "foot": [
+    1,
+    2
+   ],
+   "cell": [
+    118,
+    63
+   ],
+   "vertex": [
+    75,
+    6
+   ],
+   "footprint": "2 tiles along Y"
+  }
+ },
+ "loops": {
+  "lamp_flue_smoke": [
+   "lamp_flue_smoke_1",
+   "lamp_flue_smoke_2",
+   "lamp_flue_smoke_3",
+   "lamp_flue_smoke_4"
+  ],
+  "wall_spout_basin_x": [
+   "wall_spout_basin_x_1",
+   "wall_spout_basin_x_2",
+   "wall_spout_basin_x_3",
+   "wall_spout_basin_x_4"
+  ],
+  "wall_spout_basin_y": [
+   "wall_spout_basin_y_1",
+   "wall_spout_basin_y_2",
+   "wall_spout_basin_y_3",
+   "wall_spout_basin_y_4"
+  ],
+  "cot_sleeper_x": [
+   "cot_sleeper_x_1",
+   "cot_sleeper_x_2"
+  ],
+  "cot_sleeper_y": [
+   "cot_sleeper_y_1",
+   "cot_sleeper_y_2"
+  ],
+  "cistern_x_seep": [
+   "cistern_x_seep_1",
+   "cistern_x_seep_2",
+   "cistern_x_seep_3",
+   "cistern_x_seep_4"
+  ],
+  "cistern_y_seep": [
+   "cistern_y_seep_1",
+   "cistern_y_seep_2",
+   "cistern_y_seep_3",
+   "cistern_y_seep_4"
+  ],
+  "overflow_drain": [
+   "overflow_drain_1",
+   "overflow_drain_2",
+   "overflow_drain_3",
+   "overflow_drain_4"
+  ]
+ },
+ "source": "generated by the art desk (2026-12-10, art-wanted 124 and 125: deep16/_src/FIRST-LAMP-124-125), cut by tools/hwlamp-sheet.py"
+}
