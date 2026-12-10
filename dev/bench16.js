@@ -6133,6 +6133,102 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preC9 = document.createElement('pre'); preC9.id = 'out'; preC9.textContent = 'BENCH16 ' + JSON.stringify(repC9); document.body.appendChild(preC9);
     return;
   }
+  // THE CRAWLING WALLS (mode=wallmap1210; the seat wallmap-1210 -- Griz, 12-10, of the held cling card: "slap together a new map for all the wall-crawler moves to happen on into
+  // locations as well, the door can use it - skin it with pretty sprites"): data/maps.js `crawlwalls`. 1 the map and its ground (a long 20 ft face, an inner and an outer corner the
+  // camera shows, a 10 ft shelf, a 30 ft stack, a stair one step a square); 2 on the Pocket DM's locations shelf, OUTDOORS; 3 the look only (the squares the same with the art off)
+  // and the tall faces in the art's rock (a 160 px drop stacked from the 80 px module; no other map's faces change); 4 the perches: the four of the held card start on a face, a
+  // goblin stands; 5 the hold: each of the four, no one in its reach along the face, is on its face still after its turn; 6 one of ours at the foot: the spider walks the face and
+  // bites from the wall; 7 a walk round both corners is in a spider's face reach; 8 the door's own staging (&foeat= with &hang=, the map's perches left alone); 9 a fight played out
+  if (get('mode', '') === 'wallmap1210') {
+    var repWM = { checks: [], errors: [] }, GM = D.grid;
+    function okWM(what, v) { repWM.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkWM(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function runWM(it) { var r, v, n = 0; while (n++ < 20000) { r = it.next(v); v = undefined; if (r.done) break; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; } }
+    function playWM(Bx, rounds) { var k = 0, v, e = 0; Bx.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } }); while (Bx.co && k++ < 400000 && (Bx.round || 0) <= rounds) { var r; try { r = Bx.co.next(v); } catch (eF) { e++; repWM.errors.push(String(eF && eF.stack || eF).slice(0, 600)); break; } v = undefined; if (r.done) break; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; else if (y && y.turn) v = { do: 'end' }; } return e; }
+    function linesWM(Bx, n0) { return (Bx.log || []).slice(n0).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); }); }
+    function ftWM(u) { var m = GM.map; return u && u.hang && GM.hanging(u) ? (u.hang.z - m.gz(u.x, u.y)) / m.def.step * 2.5 : 0; }
+    var FOUR = ['spider', 'spiderswarm', 'vampirespawn', 'vampire'];
+    if (D.hscale !== 2) { D.hscale = 2; if (D.iso.setWall) D.iso.setWall(Math.round(D.iso.WALL * 2)); } // (the game's heights: a step 20 px -- js/main.js; the bench page runs at 1, where a 20 ft face is 80 px)
+    try {
+      var defM = D.MAPS.crawlwalls;
+      okWM('1 the map is in data/maps.js: ' + (defM ? defM.name + ', ' + defM.rows[0].length + 'x' + defM.rows.length : 'NONE'), !!defM);
+      if (defM) {
+        var mM = D.iso.load(defM), stM = mM.def.step, hOf = function (x, y) { var q = mM.at(x, y); return q && q.open ? Math.round(q.gz / stM) : -1; };
+        // (a face the camera shows: a raised open square over an open one toward +gy or +gx; its drop in steps of 2.5 ft)
+        var runX = 0, bestX = 0, inner = 0, outer = 0, shelf = 0, stack = 0;
+        for (var yM = 0; yM < mM.h; yM++) { runX = 0; for (var xM = 0; xM < mM.w; xM++) { var dS = hOf(xM, yM) - hOf(xM, yM + 1); if (hOf(xM, yM + 1) >= 0 && dS >= 8) { runX++; bestX = Math.max(bestX, runX); } else runX = 0; } }
+        for (var yM2 = 0; yM2 < mM.h; yM2++) for (var xM2 = 0; xM2 < mM.w; xM2++) {
+          var h0 = hOf(xM2, yM2); if (h0 < 0) continue;
+          var dS2 = h0 - hOf(xM2, yM2 + 1), dE2 = h0 - hOf(xM2 + 1, yM2), okS = hOf(xM2, yM2 + 1) >= 0, okE = hOf(xM2 + 1, yM2) >= 0;
+          if (okS && okE && dS2 >= 8 && dE2 >= 8) outer++; // (both shown faces drop: an outer corner)
+          if (okS && dS2 === 4) shelf++; if (h0 >= 12 && ((okS && dS2 >= 12) || (okE && dE2 >= 12))) stack++;
+          if (h0 === 0 && hOf(xM2, yM2 - 1) >= 8 && hOf(xM2 - 1, yM2) >= 8) inner++; // (a floor square with a face on both back sides: an inner corner)
+        }
+        var stair = 0; for (var yM3 = 0; yM3 < mM.h; yM3++) for (var xM3 = 0; xM3 < mM.w; xM3++) { var hS = hOf(xM3, yM3); if (hS >= 1 && hS <= 7 && [[0, 1], [0, -1], [1, 0], [-1, 0]].filter(function (d) { return Math.abs(hOf(xM3 + d[0], yM3 + d[1]) - hS) === 1; }).length >= 2) stair++; }
+        okWM('1b its ground: the longest 20 ft face along x ' + bestX + ' squares, outer corners ' + outer + ', inner corners ' + inner + ', 10 ft shelf faces ' + shelf + ', 30 ft stack squares ' + stack + ', stair squares ' + stair + ', climb ' + defM.climb + ' (want 8 or more, 2 or more, 2 or more, 3 or more, 1 or more, 4 or more, 12)',
+          bestX >= 8 && outer >= 2 && inner >= 2 && shelf >= 3 && stack >= 1 && stair >= 4 && defM.climb === 12);
+        // 2 the Pocket DM's shelf
+        var PDm = D.pocketdm, pkM = { mapIds: D.Pocket.prototype.mapIds };
+        var locs = PDm && PDm.locations ? PDm.locations(pkM, 'outdoors') : [];
+        okWM('2 on the Pocket DM\'s locations: dealt ' + (pkM.mapIds().indexOf('crawlwalls') >= 0) + ', OUTDOORS ' + (locs.indexOf('crawlwalls') >= 0) + ', ' + (PDm ? PDm.sizeOf('crawlwalls') + ' squares, ' + PDm.bandOf('crawlwalls')[1] : '') + ', not a story floor ' + !defM.storyOnly,
+          pkM.mapIds().indexOf('crawlwalls') >= 0 && locs.indexOf('crawlwalls') >= 0 && PDm.sizeOf('crawlwalls') > 150);
+        // 3 the look only, and the tall faces in the art
+        var CAm = D.caveart, ORm = D.openroad, PLm = D.plants, sig = function () { var m2 = D.iso.load(defM), o = []; for (var y = 0; y < m2.h; y++) for (var x = 0; x < m2.w; x++) { var q = m2.at(x, y); o.push(q ? (q.open ? 'o' : 'x') + (q.walk ? 'w' : '-') + q.gz + (q.rough ? 'r' : '') : '_'); } return o.join(','); };
+        var on0 = [CAm.on, ORm && ORm.on, PLm && PLm.on], sOn = sig(); CAm.on = false; if (ORm) ORm.on = false; if (PLm) PLm.on = false; var sOff = sig(); CAm.on = on0[0]; if (ORm) ORm.on = on0[1]; if (PLm) PLm.on = on0[2];
+        var mA = D.iso.load(defM), tallSq = null, shelfSq = null; for (var yA = 0; yA < mA.h && !tallSq; yA++) for (var xA = 0; xA < mA.w; xA++) { var qA = mA.at(xA, yA), nA = mA.at(xA, yA + 1), eA = mA.at(xA + 1, yA); var wA = mA.at(xA - 1, yA + 1); if (qA && qA.open && nA && nA.open && qA.gz - nA.gz === 8 * stM && !(eA && eA.open && qA.gz - eA.gz > 0) && !(wA && wA.open && wA.gz === qA.gz)) { tallSq = qA; break; } }
+        var pcs = tallSq ? CAm.ledges(mA, tallSq) : [], names = pcs.map(function (p) { return p[0] + '@' + p[2]; });
+        var gh = D.MAPS.gnollhills, mG = gh ? D.iso.load(gh) : null, other = 0; if (mG) for (var yG = 0; yG < mG.h; yG++) for (var xG = 0; xG < mG.w; xG++) { var qG = mG.at(xG, yG); if (qG && qG.open) CAm.ledges(mG, qG).forEach(function (p) { if (p[2] > 80) other++; }); }
+        D.iso.load(defM);
+        okWM('3 the look only: the squares the same with the art off ' + (sOn === sOff) + '; a 20 ft face at ' + (tallSq ? tallSq.x + ',' + tallSq.y : 'none') + ' takes ' + (names.join(' ') || 'no module') + ' (want the 80 px rock step three times, its foot at 160, then 120, then under the lip at 80, each on its sheet); stacked pieces on the Gnoll Hills ' + other + ' (want 0); the map\'s sheets ' + CAm.sheetsFor(defM).join(' '),
+          sOn === sOff && pcs.length === 3 && pcs[0][2] === 160 && pcs[1][2] === 120 && pcs[2][2] === 80 && pcs.every(function (p) { return /^ledge_80_x_/.test(p[0]) && CAm.has(CAm.FACES, 'step_' + p[0]); }) && other === 0 && CAm.sheetsFor(defM).indexOf(CAm.FACES) >= 0);
+        // 3b a floor baked again (its sheets come after the first bake, as on any played page): each raised square's standing picture is the new one, not the first bake's
+        var mR = D.iso.load(defM), was = mR.props.filter(function (p) { return p.kind === 'tile'; }).map(function (p) { return p.img; }); D.iso.rebake(mR);
+        var tilesR = mR.props.filter(function (p) { return p.kind === 'tile'; }), fresh = tilesR.filter(function (p, i) { return p.img === p.sq.tile && p.img !== was[i]; }).length, webs3 = mR.props.filter(function (p) { return p.kind === 'wallweb'; }).length, floorW = mR.props.filter(function (p) { return p.kind === 'webfloor'; }).length;
+        okWM('3b baked again: ' + fresh + ' of ' + tilesR.length + ' raised squares stand in the new bake\'s picture (want all); webs hung on the faces ' + webs3 + ' of ' + (defM.wallWebs || []).length + ', the floor\'s web under ' + floorW + ' of ' + (defM.webs || []).length + ' strung squares, each art cell on its sheet ' + ['web_wall_x', 'web_wall_y', 'web_floor'].map(function (n) { return CAm.has(CAm.SCENE, n); }).join(','),
+          tilesR.length > 100 && fresh === tilesR.length && webs3 === (defM.wallWebs || []).length && webs3 >= 6 && floorW === (defM.webs || []).length && CAm.has(CAm.SCENE, 'web_wall_x') && CAm.has(CAm.SCENE, 'web_wall_y'));
+        // 4 the perches
+        D.seed = 1210; var B4 = mkWM('?npc=spider,spiderswarm,vampirespawn,vampire,goblin&vs=fighter:3&lvl=3&map=crawlwalls'), f4 = FOUR.map(function (k) { return B4.units.filter(function (u) { return u.kind === k; })[0]; }), gb4 = B4.units.filter(function (u) { return u.kind === 'goblin'; })[0];
+        okWM('4 the perches: ' + f4.map(function (u) { return u ? u.kind + ' at ' + u.x + ',' + u.y + ' ' + ftWM(u) + ' ft up ' + JSON.stringify(u.hang && u.hang.face) : 'NONE'; }).join('; ') + '; the goblin at ' + (gb4 ? gb4.x + ',' + gb4.y + (gb4.hang ? ' HANGING' : ' standing') : 'NONE') + ' (want each of the four 5 ft or more up a face of its own, the goblin standing)',
+          f4.every(function (u) { return u && ftWM(u) >= 5; }) && !!gb4 && !gb4.hang && f4.map(function (u) { return u ? u.x + ',' + u.y : ''; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).length === 4);
+        // 5 the hold: its own first turn, the fighter far off -- it is on its face still
+        var held = FOUR.map(function (k) {
+          D.seed = 1211; var Bh = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bh.units.filter(function (w) { return w.kind === k; })[0], p = Bh.units.filter(function (w) { return w.side === 'party'; })[0];
+          if (!u || !ftWM(u)) return k + ' not perched'; p.x = 20; p.y = 16; var at0 = u.x + ',' + u.y;
+          D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u)); var on1 = ftWM(u) >= 5;
+          D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u));
+          return k + ' ' + at0 + (on1 ? ' held' : ' LEFT') + (ftWM(u) >= 5 ? ' held' : ' LEFT');
+        });
+        okWM('5 the hold, two turns with no one near: ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
+        // 6 one of ours comes to the foot of the wall: it walks the face and bites from it
+        var bit = ['spider', 'spiderswarm'].map(function (k) {
+          D.seed = 1212; var Bb = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bb.units.filter(function (w) { return w.kind === k; })[0], p = Bb.units.filter(function (w) { return w.side === 'party'; })[0];
+          if (!u || !ftWM(u)) return k + ' not perched'; var dx = u.hang.face[1] < u.y ? 3 : 0, dy = u.hang.face[1] < u.y ? 0 : 3; p.x = u.x + dx; p.y = u.y + dy; p.hp = p.maxhp = 200; var at0 = u.x + ',' + u.y, n0 = (Bb.log || []).length;
+          D.rules.startTurn(u); Bb.active = u; runWM(D.ai.turn(Bb, u)); var ls = linesWM(Bb, n0);
+          return k + ' ' + at0 + ' -> ' + u.x + ',' + u.y + (ftWM(u) >= 5 ? ' on the face' : ' OFF') + (ls.some(function (l) { return /along the face/.test(l); }) ? ' walked' : ' NO WALK') + (ls.some(function (l) { return /Bite/.test(l); }) ? ' bit' : ' NO BITE');
+        });
+        okWM('6 the fighter 15 ft along at the wall\'s foot: ' + bit.join('; ') + ' (want each on the face, walked, bit)', bit.every(function (h) { return /on the face walked bit$/.test(h); }));
+        // 7 round the corners: a giant wolf spider with a full move on the west face reaches squares on the north wall's foot (the inner corner) and on the step's east face (the outer)
+        D.seed = 1213; var B7 = mkWM('?npc=wolfspider&vs=fighter:3&lvl=3&map=crawlwalls'), w7 = B7.units.filter(function (u) { return u.kind === 'wolfspider'; })[0], m7 = GM.map, c7 = defM.corners || {};
+        var fr7 = {}; if (w7 && c7.from) { w7.x = c7.from[0]; w7.y = c7.from[1]; w7.hang = { face: [c7.from[0] + c7.from[2], c7.from[1] + c7.from[3]], foot: [c7.from[0], c7.from[1]], z: m7.gz(c7.from[0], c7.from[1]) + 4 * m7.def.step }; D.rules.startTurn(w7); w7.turn.move = 80; w7.turn.climbLeft = 80; fr7 = GM.faceReach(w7, 80); }
+        var k7 = Object.keys(fr7), ways7 = {}; k7.forEach(function (k) { var e = fr7[k]; ways7[e.d[0] + ',' + e.d[1]] = (ways7[e.d[0] + ',' + e.d[1]] || 0) + 1; });
+        okWM('7 round the corners: from ' + JSON.stringify(c7.from) + ' 10 ft up, ' + k7.length + ' face squares in an 80 ft walk, by the way they face ' + JSON.stringify(ways7) + '; the inner corner\'s far side ' + JSON.stringify(c7.inner) + ' ' + !!(c7.inner && fr7[c7.inner.join(',')]) + ', past the outer corner ' + JSON.stringify(c7.outer) + ' ' + !!(c7.outer && fr7[c7.outer.join(',')]) + ' (want both true, two ways faced)',
+          !!(c7.inner && fr7[c7.inner.join(',')]) && !!(c7.outer && fr7[c7.outer.join(',')]) && Object.keys(ways7).length >= 2);
+        // 8 the door's own staging: &foeat= with &hang= sets each where the door says, the map's perches left alone
+        var door = defM.clingDoor || '', B8 = door ? mkWM(door) : null, f8 = B8 ? FOUR.map(function (k) { return B8.units.filter(function (u) { return u.kind === k; })[0]; }) : [];
+        var want8 = (defM.perches || []).slice(0, 4).map(function (p) { return p[0] + ',' + p[1] + ' ' + p[2] + ' ft'; });
+        okWM('8 the cling door ' + door + ': ' + f8.map(function (u, i) { return u ? u.kind + ' ' + u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' : 'NONE'; }).join('; ') + ' (want the four, in the door\'s order, on the map\'s first four perches ' + want8.join('; ') + '; the door a show at level 3, its seed pinned)',
+          f8.length === 4 && ['spiderswarm', 'spider', 'vampirespawn', 'vampire'].every(function (k, i) { var u = B8.units.filter(function (w) { return w.kind === k; })[0]; return u && u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' === want8[i]; }) && /[?&]lvl=3\b/.test(door) && /[?&]watch\b/.test(door) && /[?&]seed=\d+/.test(door));
+        // 8b the door played: three rounds on, each of the four that lives is on a face (the hold is on screen long enough to judge), and no error
+        var on8 = [], rd8 = 0; if (B8) { playWM(B8, 3); rd8 = B8.round; on8 = f8.map(function (u) { return u.kind + (u.dead || u.hp <= 0 ? ' down' : ftWM(u) >= 5 ? ' on a face ' + ftWM(u) + ' ft' : ' OFF at ' + u.x + ',' + u.y); }); }
+        okWM('8b the door played to round ' + rd8 + ': ' + on8.join('; ') + ' (want none OFF)', !!B8 && on8.length === 4 && !on8.some(function (s) { return / OFF /.test(s); }));
+        // 9 a fight played out on it by the class AI: it ends, no error
+        D.seed = 1214; var B9m = mkWM('?npc=giantspider,spider,spiderswarm&vs=fighter:3,cleric:3,rogue:3,wizard:3&lvl=3&map=crawlwalls&watch'); D.lastError = null; var e9 = playWM(B9m, 12);
+        okWM('9 a fight played on it by the class AI, twelve rounds at the most: round ' + B9m.round + ', ' + (B9m.over() || 'not over') + ', errors ' + e9 + ' ' + (D.lastError || ''), !e9 && !D.lastError && (B9m.round > 1 || !!B9m.over()));
+      }
+    } catch (eWM) { repWM.errors.push(String(eWM && eWM.stack || eWM).slice(0, 900)); }
+    var preWM = document.createElement('pre'); preWM.id = 'out'; preWM.textContent = 'BENCH16 ' + JSON.stringify(repWM); document.body.appendChild(preWM);
+    return;
+  }
   // THE WALL WALK (mode=wallwalk1209; the seat wallwalk-1209, the grid's rules item 13 -- Griz, 12-09, on ?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor: "the climbing up the
   // wall only works if you can target a 'top' of that wall and you can seem to move horizontally once you're on the wall"): a druid as a wolf spider picks the FACE at its foot and climbs
   // part way with the top taken; clings there; walks along the face at its height, 5 ft a square off its move and its climb; round an outer corner; an opportunity attack at the cling's
@@ -43322,7 +43418,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okP(!!PLp, 'js/plants.js loaded (D.plants)');
       if (!PLp) { endP(); return; }
       var KP = Object.keys(D.MAPS).filter(function (k) { return D.MAPS[k].plants; }).sort();
-      okP(KP.join(',') === 'bog,gnollhills,northroad,pithills,point,yard', 'the six outdoor maps carry plants, the Point since 12-03 evening (mode=signature1203) (' + KP.join(' ') + ')');
+      okP(KP.join(',') === 'bog,crawlwalls,gnollhills,northroad,pithills,point,yard', 'the seven outdoor maps carry plants, the Point since 12-03 evening (mode=signature1203), the Crawling Walls since 12-10 (mode=wallmap1210) (' + KP.join(' ') + ')');
       SRP.offline = false;
       Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
       SRP.ensure(PLp.SHEETS.concat(['roadfloor_p1'])).then(function () {

@@ -338,7 +338,10 @@
       } };
   }
   // the floor painted again (11-05, the exteriors seat): a map whose `groundArt` was asked before its sheet had come (the sheets load as they are wanted) bakes once more when it comes
-  iso.rebake = function (m) { m = m || iso.map; if (m) bake(m); };
+  // (a floor baked again -- its art's sheets come since: a raised square's own picture is made anew by the bake (s.tile), and the prop that draws it standing was left holding the
+  // first one, so a raised square's faces stayed the code's on a page that fetched the sheets after its first bake -- every played fight; a headless shot with every sheet loaded
+  // first never showed it. The props take the new pictures. 12-10, the seat wallmap-1210, seen on the Crawling Walls' faces through dev/card-door.py)
+  iso.rebake = function (m) { m = m || iso.map; if (!m) return; bake(m); (m.props || []).forEach(function (p) { if (p.kind === 'tile' && p.sq && p.sq.tile) { p.img = p.sq.tile; p.imgOpen = p.sq.tileOpen || null; } }); };
 
   // ------------------------------------------------------------------ A BUILDING DRAWN FROM ITS ART (11-05, the exteriors seat; art-wanted section 36 pages 7, 8 and 9A -- Griz:
   // "5-9 we need and it wants to build something fancy to do it"): in place of roofCanvas's box, a building's walls laid a square at a time along the two faces the

@@ -1533,6 +1533,97 @@ window.D16.MAPS.climbfloor = {
   foes: [],
   wave: null
 };
+// The Crawling Walls (2026-12-10, the seat wallmap-1210; Griz, of the held cling card: "slap together a new map for all the wall-crawler moves to happen on into locations as
+// well, the door can use it - skin it with pretty sprites"): a ravine's floor under an L of high ground, made so every wall move of 12-09 (the grid's rules item 13) happens as a
+// matter of course. THE FACES, all of them ones the camera shows: the west bank's east face (foot x 4, y 7-13) and the north bank's south face (foot y 7, x 4-11), 20 ft, meeting
+// in an INNER corner at (4,7); the north bank steps back at x 12 -- an OUTER corner at (12,7), its east face (foot x 12, y 4-6), a second inner corner at (12,4), and the south
+// face on to x 16 (foot y 4); a 10 ft SHELF east of that (x 17-21, y 2-3: two lifts of 10 ft, rough stone -- the hands' way up, `faces`), a 30 ft STACK standing alone
+// (15-16, 9-10), and the STAIR in the east (x 22-23, a step a square from the floor to the shelf and on to the top: the control, no climb). `climb: 12`: a hand scales up to 30 ft.
+// `perches`: the foot squares and heights where the fight's foes with Spider Climb start, clinging (js/battle.js; they hold the wall till someone comes under it, js/ai.js
+// perchHolds) -- the first four are the cling door's, 5 ft up where the bite from the wall is in reach of one on the floor and 10 ft up where it is not. `corners`: the walk
+// mode=wallmap1210 reads round both. `clingDoor`: the held card's door, a show (the dice pinned by its seed, the party at level 3), read by the bench so the two cannot drift.
+// THE LOOK (the look only): the open road's grass on the high ground and bare earth on the ravine's floor (js/openroad.js `earth`), trees, tufts and bushes (js/plants.js), the
+// faces the art desk's rock step -- 80 px where the drop is 10 ft, and the same module stacked to the lip where it is 20 and 30 (`tallFaces`, js/caveart.js CA.stackOk) -- and
+// the spiders' silk: strung squares at the two inner corners (`webs`, the floor's web under them) and webs hung on the faces (`wallWebs`, js/caveart.js). Under the sky, no `dark`,
+// no ring of rock: every edge square is a way out. Its ground is rock and earth: dig anywhere but the stack
+window.D16.MAPS.crawlwalls = {
+  name: 'The Crawling Walls',
+  sub: 'a strung ravine: faces to climb, hold and walk', // (its ground on the Pocket DM's LOCATIONS: OUTDOORS, js/pocketdm.js PD.LAND)
+  raisedFaces: true, tallFaces: true,
+  openRoad: { road: '', earth: [
+    '.......................e',
+    '.................eeeeeee',
+    '................eeeeeeee',
+    '............eeeeeeeeeeee',
+    '...........eeeeeeeeeeeee',
+    '...........eeeeeeeeeeeee',
+    '....eeeeeeeeeeeeeeeeeeee',
+    '...eeeeeeeeeeeeeeeeeeeee',
+    '...eeeeeeeeeeeeeeeeeeeee',
+    '...eeeeeeeeeeeeeeeeeeeee',
+    '...eeeeeeeeeeeeeeeeeeeee',
+    '...eeeeeeeeeeeeeeeeeeeee',
+    '...eeeeeeeeeeeeeeeeeeeee',
+    'eeeeeeeeeeeeeeeeeeeeeeee',
+    '........................',
+    '........................',
+    '........................',
+    '........................'
+  ] },
+  plants: { trees: ['dead_tree', 'young_oak', 'pine'], bushes: 0.3, low: { on: '.g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c', 'ferns'], share: 0.12 } },
+  caveScenery: true, rubble: true,
+  step: 10, climb: 12, ground: 'earth',
+  faces: [[17, 2, 7, 2, 'rough'], [17, 0, 6, 2, 'rough']],
+  heights: [
+    '888888888888888888888887',
+    '888888888888888888888886',
+    '888888888888888884444445',
+    '888888888888888884444444',
+    '888888888888000000000044',
+    '888888888888000000000044',
+    '888888888888000000000033',
+    '888800000000000000000022',
+    '888800000000000000000011',
+    '888800000000000cc0000000',
+    '888800000000000cc0000000',
+    '888800000000000000000000',
+    '888800000000000000000000',
+    '888800000000000000000000',
+    '000000000000000000000000',
+    '000000000000000000000000',
+    '000000000000000000000000',
+    '000000000000000000000000'
+  ],
+  rows: [
+    '......T.......T...g.T...',
+    '.T...g.....g............',
+    '.........T.....g........',
+    '..g....g................',
+    '........................',
+    '.T......................',
+    '....................r...',
+    '.g......................',
+    '........................',
+    'T.......................',
+    '........rr..............',
+    '..g.....................',
+    '.............r..........',
+    '..................r.....',
+    '........................',
+    '......r..............g..',
+    '...g.....g......g.......',
+    '........................'
+  ],
+  entry: [[11, 16], [12, 16], [11, 17], [12, 17], [10, 15]],
+  perches: [[9, 7, 5], [5, 7, 5], [14, 4, 10], [4, 11, 10], [12, 5, 10], [16, 11, 15], [7, 7, 10]],
+  corners: { from: [4, 10, -1, 0], inner: [6, 7], outer: [12, 5] },
+  clingDoor: '?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210',
+  webs: [[4, 7], [4, 8], [5, 8], [12, 4], [13, 5], [6, 8]],
+  webDC: 12, // the giant spider's silk (SRD 5.1 Giant Spider, Web: DC 12 Strength to burst it)
+  wallWebs: [[4, 7, 'x', 110], [8, 7, 'x', 112], [11, 7, 'x', 104], [4, 9, 'y', 112], [4, 13, 'y', 108], [12, 4, 'x', 108], [16, 4, 'x', 104], [12, 6, 'y', 110], [16, 11, 'x', 190]], // (each over the head of one clinging 10 ft up, and off the perches' own squares where it can be)
+  foes: [],
+  wave: null
+};
 // The Edifice (10-04, the climbing seat's handoff; REBUILT 10-04 night as the exterior, 60 wide, after Silverton's rhythm -- Griz: "It's supposed to be external and the
 // third floor is internal tho possibly visible to the skylight glass that should make up the majority of the 4th floor/3rd floor ceiling"): Fountain Street along the foot
 // of Sólskaft's facade, as the 8-bit map has it (content/maps/silverton.json rows 2-11: the arches every four columns, the falls at the middle, the fountains along the

@@ -340,6 +340,10 @@
     while (open.length) {
       var c = open.shift(); if (c.cost + 5 > cap) continue;
       var eC = edge(c.x, c.y, c.d);
+      // (AN INNER CORNER, 12-10, the seat wallmap-1210 -- the Crawling Walls' two: in the corner's own square the clinger is on both walls at once, the one it came along and
+      // the one that meets it there, so the walk goes on along either. Before, the next square's face had to touch the face it came along, which across an inner corner is two
+      // squares off: the walk stopped in every inner corner, and only an outer one could be turned)
+      G.FACE_DIRS.forEach(function (d) { if ((d[0] === c.d[0] && d[1] === c.d[1]) || (d[0] === -c.d[0] && d[1] === -c.d[1]) || !G.faceAt(u, c.x, c.y, z, d, false)) return; var e2 = edge(c.x, c.y, d); if (touches(e2, edge(c.x, c.y, c.d))) eC = eC.concat(e2); });
       for (var n = 0; n < N8.length; n++) {
         var nx = c.x + N8[n][0], ny = c.y + N8[n][1], k = nx + ',' + ny; if (seen[k]) continue;
         if (N8[n][0] && N8[n][1] && !(m.gz(c.x + N8[n][0], c.y) <= z - L && m.at(c.x + N8[n][0], c.y)) && !(m.gz(c.x, c.y + N8[n][1]) <= z - L && m.at(c.x, c.y + N8[n][1]))) continue;

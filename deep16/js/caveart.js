@@ -113,13 +113,20 @@
   // code's face. The ramps (LEDGE-*-RAMP) are not laid: a slab's rules are a raised square's and its top is the floor's art.
   CA.ledges = function (m, s) {
     var dropTo = function (x, y) { var n = m.at(x, y); return s.gz - (n && n.open ? n.gz : 0); };
-    var dL = dropTo(s.x, s.y + 1), dR = dropTo(s.x + 1, s.y), ok = function (d) { return d === 20 || d === 40 || CA.tallOk(m.def, d); }, out = [];
+    var stk = function (d) { return CA.stackOk(m.def, d); };
+    var dL = dropTo(s.x, s.y + 1), dR = dropTo(s.x + 1, s.y), ok = function (d) { return d === 20 || d === 40 || CA.tallOk(m.def, d) || stk(d); }, out = [];
     var inner = function (ox, oy) { var o2 = m.at(ox, oy); return !!(o2 && o2.open && o2.gz === s.gz); }; // (the lower square's other back side raised as high: its face drops as far)
-    if (ok(dL) && dL === dR) return [['ledge_' + dL + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH + dL]];
-    if (ok(dL)) out.push([inner(s.x - 1, s.y + 1) ? 'ledge_' + dL + '_' + (pick(s.x, s.y + 1, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + dL + '_x_plain_' + pick(s.x, s.y, 'lx', 3), -HW, dL]);
-    if (ok(dR)) out.push([inner(s.x + 1, s.y - 1) ? 'ledge_' + dR + '_' + (pick(s.x + 1, s.y, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + dR + '_y_plain_' + pick(s.x, s.y, 'ly', 3), HW, dR]);
+    // (a stacked face, CA.stackOk: the 80 px module from the foot up, one every 40 px, the last under the lip -- each [the module's rise, its foot's drop], the foot's first)
+    var rise = function (d) { if (!stk(d)) return [[d, d]]; var o = []; for (var t = d; t > 80; t -= 40) o.push([80, t]); o.push([80, 80]); return o; };
+    if (ok(dL) && dL === dR) return rise(dL).map(function (r) { return ['ledge_' + r[0] + '_' + (pick(s.x, s.y, 'lo', 2) === 1 ? 'x' : 'y') + '_outer_corner', 0, -HH + r[1]]; });
+    if (ok(dL)) rise(dL).forEach(function (r) { out.push([inner(s.x - 1, s.y + 1) ? 'ledge_' + r[0] + '_' + (pick(s.x, s.y + 1, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + r[0] + '_x_plain_' + pick(s.x, s.y + (r[1] === dL ? 0 : r[1]), 'lx', 3), -HW, r[1]]); });
+    if (ok(dR)) rise(dR).forEach(function (r) { out.push([inner(s.x + 1, s.y - 1) ? 'ledge_' + r[0] + '_' + (pick(s.x + 1, s.y, 'li', 2) === 1 ? 'x' : 'y') + '_inner_corner' : 'ledge_' + r[0] + '_y_plain_' + pick(s.x + (r[1] === dR ? 0 : r[1]), s.y, 'ly', 3), HW, r[1]]); });
     return out;
   };
+  // A FACE TALLER THAN THE ART'S 80 PX (12-10, the seat wallmap-1210 -- the Crawling Walls, data/maps.js crawlwalls: faces of 20 and 30 ft, made to be climbed, held and walked):
+  // on a map under the sky that says `tallFaces: true`, a drop over 80 px on the 20 px mark is the 80 px module stacked from its foot to the lip (CA.ledges' `rise`), where every
+  // other map keeps the code's face for such a drop. The map's own word, so no other map's look changes
+  CA.stackOk = function (def, d) { return !!(def && def.tallFaces) && CA.daylit(def) && d > 80 && d % 20 === 0; };
   // A FAR FACE AS TALL AS THE ENGINE'S: the module is 84 px (the engine's WALL at &hscale=1); the far wall is WALL x D.hscale (168 at the default 2: js/main.js). So the face
   // is the module from its foot, and the module again over it as often as the face is tall, each darkened up the face as the code's face goes into the dark (js/iso.js
   // rockCanvas: v - pow(up, 1.6) x 0.62 of the ramp; here black over the module, the same curve, 0.95 at most) -- the code's brown face no longer shows over the grey stone
@@ -217,6 +224,17 @@
     (def.webs || []).forEach(function (q) {
       var s = m.at(q[0], q[1]); if (!s || !s.open) return;
       m.props.push({ kind: 'webfloor', sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz, draw: function (ctx) { if (CA.webHolds(s)) putScene(ctx, 'web_floor', s); } }); // (after the square's own tile)
+    });
+    // WEBS HUNG ON A FACE (12-10, the seat wallmap-1210, the Crawling Walls): a map's `wallWebs: [[x, y, 'x' | 'y', px], ...]` -- the square at the face's foot, the way the
+    // face runs (x: the face behind it to the north, y: to the west) and how far up the face its anchor hangs -- the art's WEB-WALL-X / -Y, never laid till now ("the web sheets
+    // and wall webs", above). The look only: no strung square, no rule; drawn after its square's floor and before anyone on it
+    (def.wallWebs || []).forEach(function (q) {
+      var s = m.at(q[0], q[1]); if (!s || !s.open) return;
+      m.props.push({ kind: 'wallweb', sq: s, depth: s.x + s.y, layer: -0.8, gz: s.gz, draw: function (ctx) {
+        var S = sheet(SCENE), b = box(SCENE, 'web_wall_' + (q[2] === 'y' ? 'y' : 'x')); if (!S || !b) return;
+        var c = iso.center(s.x, s.y, s.gz), p = iso.toScreen(c.x, c.y - HH); // (the anchor a wall module's: the top vertex of the square the face looks onto)
+        ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(p.x - b[4]), Math.round(p.y - b[5] - (q[3] || 0)), b[2], b[3]);
+      } });
     });
     if (!CA.outdoor(def)) CA.more(m, def); // (under the sky none of the cave's stock: CA.outdoor)
     m.sorted = null;

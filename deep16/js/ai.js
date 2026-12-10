@@ -204,6 +204,11 @@
     // the square cleared, the climb on, and what is left of the Attack action after it -- afterShove, from the brute)
     // (and a clinger keeps its action -- 10-05 night, Griz: "we let people attack from climbing but not the boss?": the climb is its move, and the turn goes on from the face, as a hero's on
     // a rope does -- its blows at whoever is in its reach; no throw from the face. Before, the turn ended on the face)
+    // (PERCHED, 12-10, the seat wallmap-1210 -- a map's `perches`, battle.js: one that started the fight on a face holds it, the turn spent watching, while no one of the other
+    // side has come within 15 ft of it; with one that near it gives them two of its turns to come under the wall (the walk along the face and the bite from it are wallBiteSq's,
+    // above), then goes for them as any clinger does. A blow that hurts it ends the wait at once. Before, a clinger with no one in its reach climbed on over the lip at its first
+    // turn -- the card seat of 12-09 watched all four of the held card leave the Climbing Floor's faces so)
+    else if (u.perched && u.hang && u.hang.face && G.hanging(u) && !u.hang.down && perchHolds(B, u)) { B.card(['{r}' + the(B, u) + '{/} holds the wall, ' + Math.round((u.hang.z - G.map.gz(u.x, u.y)) / G.map.def.step * 2.5) + ' ft up.'], 200); yield 16; return; }
     else if (u.hang && u.hang.face && G.hanging(u)) {
       if (u.hang.down) yield* climbRest(B, u);
       else {
@@ -1345,6 +1350,16 @@
   // to come and no one of the other side in its reach where it hangs, walks along the face at its height (G.faceReach, battle.js faceWalk) to the nearest square of it from which one
   // is in reach -- and bites from the wall (the turn goes on from there, as a cling's does); one in its reach already, it stays and bites ({ stay }). None such: as before (on up,
   // or down). { fr, x, y }, { stay } or null
+  // one perched on a face (battle.js, a map's `perches`), no one in its reach along the face this turn (wallBiteSq found none): does it hold the wall? Hurt since its last turn,
+  // it does not, and is perched no more; no one of the other side within 15 ft, it holds; one that near, it holds for two of its turns and then comes off the wall for them
+  function perchHolds(B, u) {
+    var hp0 = u.perchHp == null ? u.hp : u.perchHp; u.perchHp = u.hp;
+    if (u.hp < hp0) { u.perched = false; return false; }
+    var near = B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && G.dist(u, w) <= 15; });
+    if (!near) { u.perchWait = 0; return true; }
+    u.perchWait = (u.perchWait || 0) + 1; if (u.perchWait > 2) { u.perched = false; return false; }
+    return true;
+  }
   function wallBiteSq(B, u) {
     var T = u.turn; if (!(u.hang && u.hang.face && G.hanging(u) && u.spiderClimb && T && T.action && T.move >= 5 && G.faceReach && B.faceWalk)) return null;
     var foes = B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander; }), arm = G.reachOf(u);
