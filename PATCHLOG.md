@@ -4,6 +4,39 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-10
 
+- 2026-12-10 · seen · eyes on the screen · His four ear files of 12-09 2044Z to 12-10 1557Z folded (`receipts/situations-ear-file-2026-12-09-2044Z`, `-2010-0049Z`, `-0327Z`, `-1557Z`): 32 rows cut, 317 to 285, 24 works and 8 broken; the eight sorted into their lanes as leads; by the fold seat (fold-1210) · *"alright, that's the cards I'm making it through."*
+- 2026-12-10 · seen · the story build · `eyes-hw-exits-1209` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the story build · `eyes-hw-random-1209` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the AI and the dark · `eyes-bulette-shark-1209` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the grid's rules · `eyes-wallwalk-1209` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Can you start a climb by pointing at the face itself? No: only if it's a 15-foot surface? | Does a click along the face crawl you along it, on the wall? No: not as a lvl 3 druid getting my arse kicked :) | Is it plain that a click on the floor climbs down and walks? No: hard to say in combat"*
+- 2026-12-10 · seen · the bestiary · `eyes-vampirespawn-1209` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Do the spawn's CLAWS read as a raking swipe? No: yes, and the grab and bite looks good too | Does its BITE on the held one read? No: they're biting a familiar and I don't see held?"*
+- 2026-12-10 · seen · the bestiary · `eyes-spider-1209` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-spiderswarm-1209` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-vampire-1209` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Does the vampire's GRAB read as a hold? No: yes, and the bite does look good | Does its BITE read as a drink at the neck? No: probably, but this is popping up after it attacks a familiar - stay tuned"*
+- 2026-12-10 · seen · the bestiary · `eyes-guard-spear-1208` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-crewboss-mace-1208` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the Halfway Inn and the lake · `eyes-willem-show-1208` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Does he give ground in his own figure? No: looks like he just cast to me, but I don't understand the question"*
+- 2026-12-10 · seen · the story build · `eyes-trooperpike-fight-1120` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Is the thrust driven along the hip? No: yes, but he lacks a handaxe throw?"*
+- 2026-12-10 · seen · the bestiary · `eyes-rugofsmothering-1126` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-shieldguardian-1126` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the story build · `eyes-mender-fight-1125b` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-cockatrice-redraw-1118` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Does it read as a rooster-lizard, its comb red? No: yes, but i'd like to point out flinch animations don't play on prone targets"*
+- 2026-12-10 · seen · the grid's rules · `eyes-engulf-mound-1125` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the grid's rules · `eyes-engulf-cube-1125` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-greenhag-redraw-1118` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-animatedarmor-1115` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-pegasus-redraw-1116` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-swarms-1110` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the grid's rules · `eyes-release-frame-1015` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the grid's rules · `eyes-rockcatch-1008` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Does the thrown rock fly as a turning lump? No: yes, but we need to run the stone giants through the attack strip skeletons we invented after they were already in the game"*
+- 2026-12-10 · seen · the bestiary · `eyes-winterwolf-idle-1028` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-fly-aloft-1028` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-harpy-fly-1028` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-monster-moves-1028` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-aboleth-falls-1028` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-owlbear-1111` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
+- 2026-12-10 · seen · the bestiary · `eyes-werewolf-1111` (broken), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · *"Does its fall ease back into the priest in his robe? No: yes, but he looks like he's exhaling a vape every idle and I wanted to mention it somewhere"*
+- 2026-12-10 · seen · the bestiary · `eyes-griffon-1112i` (works), noted in `situations-ear-file-2026-12-10-1557Z.json`; cut · no note
 - 2026-12-10 · ruled · the story build · Art-wanted 125 to the outbox, zipped: the lamp stations' fittings 108 never delivered, less what 124 asks (two pastes); 108's unsent pastes 2 and 3 folded into it; 124's zip carried and moved to sent · *"gpt deleted the old 108 zip, can you put it back in the outbox - or a new request that covers what it didn't deliver yet"*
 - 2026-12-10 · `f43407f6` · the story build · The drained stair as an investigation: nine drafted scenes in the supper's shape (Papa at his door, six talks in town, the catch, Ingrith) playable on the scene simulator's REVIEW shelf, held out of play on a flag nothing sets; the reading page in the-lab (stair-page-1210) · *"i'm leaning we use the dialog interface we made for the inn and do this with better writing"*; *"see if the scene simulator html version is in the game yet, and give the fable seat that to work with"*
 - 2026-12-10 · `d9728fbc` · the story build · First Lamp's bay dressed as a working station from Sólskaft's stock: worked-stone walls, the tallow store and the up-cart, a cart-halt, the names, a trough and grate, the rune-bench, a hearth and table in the barrack-cut, lit brackets; the road and the bay's middle clear; the eyes entry (`35789fb3`) (lampbay-1210) · *"main floor feels a little sparse"*; *"1 - that lean sounds like an opus and everything you said before it makes more sense"*
