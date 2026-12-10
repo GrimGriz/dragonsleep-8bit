@@ -148,6 +148,7 @@
           if (u.kind === 'darkmantle' && u.flies && D.grid.flyTop) u.fz = D.grid.flyTop(u); // (up on the roof over the road, as a darkmantle lies in wait: js/roam.js R.CEILING)
         });
         set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; });
+        set.seat = { hidden: placed.filter(function (u) { return u.hidden0; }).length, aloft: placed.filter(function (u) { return u.fz > 0; }).length, under: 0 }; // (as seated, before anyone's turn: the bench reads this, not the first hero's turn -- a foe that won initiative has moved by then)
       },
       onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, list, RP.minGap); } };
     HW.roperLast = set; set.seen = seen;
@@ -231,6 +232,7 @@
         if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, BU.foes, BU.minGap);
         placed.forEach(function (u) { u.under = true; u.ethereal = true; }); // (under the stone till it comes up: js/battle.js makeFoe's `under`, js/ai.js burrower)
         set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; });
+        set.seat = { hidden: 0, aloft: 0, under: placed.filter(function (u) { return u.under; }).length }; // (as seated, before anyone's turn)
       } };
     HW.buletteLast = set;
     yield* M.inPlace(B, 'hwbulette', set);

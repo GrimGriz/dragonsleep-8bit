@@ -5202,10 +5202,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
               var fs = B.units.filter(function (u) { return u.side === 'foe' && !u.dead && u.hp > 0 && !u.roamAside; }), kg = B.units.filter(function (u) { return u.script === 'measure'; })[0];
               out.fight = { kinds: fs.map(function (u) { return u.kind; }).sort(), at: fs.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }), hidden: fs.filter(function (u) { return u.hidden0; }).length, aloft: fs.filter(function (u) { return u.fz > 0; }).length,
                 under: fs.filter(function (u) { return u.under; }).length, onFloor: D.battle === B && D.grid.map === B.map, measure: !!(B.o && B.o.measure), king: !!kg, kingSide: kg && kg.side };
-              if (o.draw) B.pyro = { phase: 2, held: true, down: false, why: 'down' }; else if (kg && !B.pyro && !o.play) B.pyro = { phase: 1, held: true, down: false, why: null };
+              // (the seating as the floor's own set made it, before anyone's turn -- HW.roperLast / HW.buletteLast `placed` and `seat`: at the first hero's turn a foe that won
+              // initiative has already moved, come up out of the stone or dropped off the roof; the seat gate caught that on 12-10, a bulette under the party's own square)
+              var LS = RH2.def.key === 'hw_causeway' ? HW2.roperLast : RH2.def.key === 'hw_delve' ? HW2.buletteLast : null;
+              if (LS && LS.seat && LS.placed) { out.fight.at = LS.placed.slice(); out.fight.kinds = LS.placed.map(function (a) { return a.split('@')[0]; }).sort(); out.fight.hidden = LS.seat.hidden; out.fight.aloft = LS.seat.aloft; out.fight.under = LS.seat.under; }
+              if (o.draw) B.pyro = { phase: 2, held: true, down: false, why: 'down' }; else if (kg && !o.play) B.pyro = { phase: 1, held: true, down: false, why: null }; // (the measure pinned for the count: one mace, whatever a first round's luck did before the first hero's turn)
             }
             if (o.play && B.round <= o.play) { out.played = B.round; v = { do: 'end' }; continue; } // (o.play: that many rounds left to the engine -- the four pass, the foes and the guests act)
-            if (o.play && !out.after) out.after = B.units.filter(function (u) { return u.side === 'foe' && !u.roamAside; }).map(function (u) { return { kind: u.kind, under: !!u.under, at: u.x + ',' + u.y, hp: u.hp }; });
+            if (o.play && !out.after) { out.after = B.units.filter(function (u) { return u.side === 'foe' && !u.roamAside; }).map(function (u) { return { kind: u.kind, under: !!u.under, at: u.x + ',' + u.y, hp: u.hp, max: u.maxhp }; }); out.hurt = B.roam.members.filter(function (m) { return m.hp < m.maxhp; }).length; out.roundAt = B.round; }
             B.units.forEach(function (u) { if (u.side === 'foe' && !u.roamAside) { u.hp = 0; u.dead = true; } }); v = { do: 'end' }; continue;
           }
         }
@@ -5296,11 +5300,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           !!f3d.buletteDead && !!(B3d.roam.spent && B3d.roam.spent.hwBulette0) && !!(B3d.roam.spent && B3d.roam.spent.hwBulette1) && r3d.cards.some(function (c) { return /no rune for a hole/.test(c); }));
         var t3n = trigOf2('hwBulette1'); floorH2('?roam=hw_delve&at=14,25&face=0,-1&flags=buletteDead'); var hs3 = trigOf2('hwHole');
         okH2('from the north too (' + (t3n && t3n.rect.join(',')) + '); the hole\'s word after: "' + ((hs3 && hs3.text) || '').slice(0, 36) + '..."', !!t3n && t3n.rect[1] === 16 && !!hs3 && /a month old/.test(hs3.text));
-        // 4. THREE ROUNDS OF IT PLAYED BY THE ENGINE, the king walking: they come up, the king holds back, nothing throws
+        // 4. A ROUND OF IT PLAYED BY THE ENGINE, the king walking (the four pass; the two and the king act): the two have left their seats or drawn blood, nothing throws,
+        // the fight still on at round two. (One round, and nothing asked of where a bulette is at that instant: it bites and dives again -- js/ai.js diveAfter -- and with
+        // the four passing, three rounds of two bulettes can lose the fight: the first cut of this check asked both and failed one run in three)
         var B4d = floorH2('?roam=hw_delve&at=14,25&face=0,-1'); MH2.guestIn(B4d, 'pyro');
-        var r4d = runH2(B4d, HW2.bulette(B4d, true), [], { play: 3 }), up4 = (r4d.after || []).filter(function (u) { return !u.under; }).length, kg4 = B4d.roam.members.filter(function (u) { return u.script === 'measure'; })[0];
-        okH2('the king walking, three rounds played: rounds ' + r4d.played + ', the measure on (' + (r4d.fight && r4d.fight.measure) + '), up out of the stone ' + up4 + ' of ' + (r4d.after || []).length + ' (' + (r4d.after || []).map(function (u) { return u.at + (u.under ? ' under' : ' up') + ' ' + u.hp; }).join('; ') + '), the king held back (phase ' + (HW2.measureLast && HW2.measureLast.phase) + '), buletteDead ' + !!B4d.roam.flags.buletteDead,
-          r4d.played === 3 && r4d.fight && r4d.fight.measure === true && (r4d.after || []).length === 2 && up4 >= 1 && !!B4d.roam.flags.buletteDead && !!kg4);
+        var r4d = runH2(B4d, HW2.bulette(B4d, true), [], { play: 1 }), seat4 = (r4d.fight && r4d.fight.at) || [], moved4 = (r4d.after || []).filter(function (u) { return seat4.indexOf(u.kind + '@' + u.at) < 0; }).length, bled4 = (r4d.after || []).filter(function (u) { return u.hp < u.max; }).length, kg4 = B4d.roam.members.filter(function (u) { return u.script === 'measure'; })[0];
+        okH2('the king walking, a round played by the engine: sampled at round ' + r4d.roundAt + ', the measure on (' + (r4d.fight && r4d.fight.measure) + '), both still in it (' + (r4d.after || []).map(function (u) { return u.at + (u.under ? ' under' : ' up') + ' ' + u.hp + '/' + u.max; }).join('; ') + '), ' + moved4 + ' off their seats, ' + bled4 + ' bled, ' + r4d.hurt + ' of ours hurt; then won, buletteDead ' + !!B4d.roam.flags.buletteDead,
+          r4d.played === 1 && r4d.roundAt === 2 && r4d.fight && r4d.fight.measure === true && (r4d.after || []).length === 2 && (moved4 + bled4 + r4d.hurt) > 0 && !!B4d.roam.flags.buletteDead && !!kg4);
         var s5 = D.pocket.diff([6, 6, 6, 6, 6], ['bulette', 'bulette']), s4 = D.pocket.diff([6, 6, 6, 6], ['bulette', 'bulette']);
         okH2('sized: five at 6 -- ' + s5.xp + ' x ' + s5.mult + ' = ' + s5.adj + ', ' + s5.label + '; the four alone -- ' + s4.label, s5.label === 'HARD' && s4.label === 'HARD' && s5.adj === 5400);
         // 5. HIS SECOND LINE, on the sealed stretch
