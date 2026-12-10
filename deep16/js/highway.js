@@ -102,7 +102,7 @@
     hw_lamp1: [
     '###################.====.#########', '###################.====.#########', '##################..====..########', '##################..====..########',
     '##################..====..########', '##################..====..########', '##################..====..########', '##############kkk=============####',
-    '###===y=y=y=##k===============####', '###=========##================####', '###===========================####', '###y==========================####',
+    '###===y=y===##k===============####', '###=========##================####', '###===========================####', '###===========================####',
     '###=========##================####', '###y========##================####', '###=y=y=y=y=##================####', '##############================####',
     '###=========##================####', '###=========##================####', '###===========================####', '###===========================####',
     '###=========##================####', '###=========##================####', '###=========##================####', '##################..====..########',
@@ -349,8 +349,8 @@
   HW.STATION = {
     tower: [15, 9], slate: [14, 9], crates: [[14, 7], [15, 7], [16, 7], [14, 8]], trough: [[16, 21], [17, 21]],
     circle: { at: [7, 19], sheet: 'zodiacwheel_p1', state: 'flush' },
-    hearth: [3, 9], names: [27, 7], litters: [28, 7], runeBench: [3, 17]
-  }; // (12-10: the store four squares; the trough the two its stone stands on; the rest as laid 12-09)
+    hearth: [3, 9], names: [27, 7], litters: [29, 7], runeBench: [3, 17]
+  }; // (12-10: the store four squares; the trough the two its stone stands on; the litters where the drawn rack stands, 29,7; the rest as laid 12-09)
   // THE BAY DRESSED (2026-12-10, the lamp-bay seat lampbay-1210, started by the lanes desk of 12-10. His words: on live 12-09, "main floor feels a little sparse"; to the
   // desk, "should the bay be sparse?"; and on the desk's answer -- open in the middle, busy at the walls, by the station's work on the realm page -- "1 - that lean sounds
   // like an opus and everything you said before it makes more sense". So: each fitting where the station's work puts it (TarlynsPit/wiki/solskaft.md THE STATIONS AS
@@ -371,32 +371,51 @@
   //     nine cots, one moved from beside the fire to the west wall.
   //   THE STATION'S WALLS: dressed -- the worked-stone halls' walls and stubs in place of the raw cavern's round the bay and its rooms (workedstone_p1: the cave kit's
   //     own names, so js/caveart.js's pieces are laid from it), lit lamp brackets on the north wall either side of the road and on the west wall between the two doors.
-  // Not laid, said to the desk with an art ask drafted: the tower's flue, a cistern proper, tallow in lamp-lots, the litters and the grate as art, the bench's kit.
-  var WSTONE = 'workedstone_p1', CARTS = 'skcart_p1', FUNS = 'skfun_p1', LODGE = 'sklodge_p1', STREET = 'skstreet_p1', ASSAY = 'skassay_p1';
-  HW.DRESS_SHEETS = [WSTONE, CARTS, FUNS, LODGE, STREET, ASSAY];
+  // THE DRAWN FITTINGS LAID (2026-12-10 later, the same seat, on the desk's relay of his "Lamp props in Fresh." and, of the seat's leans, "6 - leans"): art-wanted 124
+  // and 125's station pages, cut to hwlamp_p1 (tools/hwlamp-sheet.py), each in the place its function gives it and in its stand-in's place where one stood --
+  //   the tallow store's four squares: the store's own stone chests, one standing open (for Sólskaft's casks and crates);
+  //   the wall of names: the drawn panels, two variants (for Sólskaft's name wall); the litters racked in the corner past them, and one laid down under them;
+  //   the lamp's flue crowning the tower, its smoke moving;
+  //   the water: the cistern, seeping, where the trough stood (for the street's trough); its overflow's slot in the paving beside it and the drain's grate (for the
+  //     code's) a square on; the seep's spout and basin on the west wall between the bracket and the rune-room's door;
+  //   the rune-bench's kit laid out on the bench; the chocks and halt-post at the halted cart; the shaft-harness on the west wall by the lamp-house;
+  //   two of the other file asleep on their cots (two cots' squares: the count still nine).
+  var WSTONE = 'workedstone_p1', CARTS = 'skcart_p1', FUNS = 'skfun_p1', LODGE = 'sklodge_p1', STREET = 'skstreet_p1', ASSAY = 'skassay_p1', LAMPS = 'hwlamp_p1';
+  HW.DRESS_SHEETS = [WSTONE, CARTS, FUNS, LODGE, STREET, ASSAY, LAMPS];
   HW.DRESSED = { hw_lamp1: [1, 6, 31, 23] }; // (the rock squares that are the station's: x0, y0, x1, y1)
   // a far wall's face that is something: 'L' a rock square's face toward +y (a wall along x), 'R' toward +x (along y), by the rock's own square -> [sheet, cell]
-  HW.FACES = { hw_lamp1: { 'R:13,17': [WSTONE, 'wall_84_y_rune_panel'], 'R:2,17': [WSTONE, 'wall_84_y_rune_panel'], 'L:27,6': [FUNS, 'name_wall_x_repeat'], 'L:28,6': [FUNS, 'name_wall_x_short_row'],
+  HW.FACES = { hw_lamp1: { 'R:13,17': [WSTONE, 'wall_84_y_rune_panel'], 'R:2,17': [WSTONE, 'wall_84_y_rune_panel'], 'L:27,6': [LAMPS, 'wall_names_x_1'], 'L:28,6': [LAMPS, 'wall_names_x_2'],
     'L:4,7': [LODGE, 'crockery_shelf_x'], 'L:9,7': [STREET, 'spear_rack_x'] } };
   // the fittings: `at` the first square, `foot` [along x, along y] (1 x 1 unless said), `cells` one cell or a loop of them at `fps`; `stand` what stands there (its
-  // squares not walked through, as the tower's); `wall` a piece hung on the wall behind an open square (walked under); `code` the code's own drawing
+  // squares not walked through, as the tower's; `standRest` what its further squares are called); `wall` a piece hung on the wall behind an open square (walked
+  // under); `flat` a piece flat in the paving (walked over, under all that stands); `over` a piece set on what already stands on its square (the flue on the tower,
+  // the kit on the bench); `code` the code's own drawing
   var FIRE4 = ['hearth_x_lit_01', 'hearth_x_lit_02', 'hearth_x_lit_03', 'hearth_x_lit_04'], KEPT4 = ['kept_lamp_01', 'kept_lamp_02', 'kept_lamp_03', 'kept_lamp_04'];
+  var loop4 = function (stem) { return [1, 2, 3, 4].map(function (n) { return stem + n; }); };
   HW.FIT = { hw_lamp1: [
-    { id: 'tallow1', k: CARTS, cells: ['crate_tall'], at: [14, 7] }, { id: 'tallow2', k: CARTS, cells: ['barrel'], at: [15, 7] }, { id: 'tallow3', k: CARTS, cells: ['barrel'], at: [16, 7] }, { id: 'tallow4', k: CARTS, cells: ['crate_low'], at: [14, 8] },
+    { id: 'tallow1', k: LAMPS, cells: ['tallow_store_shut'], at: [14, 7] }, { id: 'tallow2', k: LAMPS, cells: ['tallow_store_open'], at: [15, 7] }, { id: 'tallow3', k: LAMPS, cells: ['tallow_store_shut'], at: [16, 7] }, { id: 'tallow4', k: LAMPS, cells: ['tallow_store_shut'], at: [14, 8] },
+    { id: 'flue', k: LAMPS, cells: loop4('lamp_flue_smoke_'), fps: 4, at: [15, 9], over: true },
     { id: 'cartUp', k: CARTS, cells: ['hand_cart_x_loaded'], at: [17, 8], foot: [2, 1], stand: 'a hand cart' },
+    { id: 'harness', k: LAMPS, cells: ['shaft_harness_y'], at: [14, 12], wall: true },
     { id: 'cartHalt', k: CARTS, cells: ['hand_cart_y_empty'], at: [28, 10], foot: [1, 2], stand: 'a hand cart' },
+    { id: 'chocks', k: LAMPS, cells: ['wheel_chocks_halt_post'], at: [28, 12], stand: 'the halt-post' },
+    { id: 'litters', k: LAMPS, cells: ['litters_racked_x'], at: [29, 7], stand: 'the litters' }, { id: 'litterDown', k: LAMPS, cells: ['empty_litter_y'], at: [29, 8], foot: [1, 2], stand: 'a litter' },
     { id: 'hearth', k: LODGE, cells: FIRE4, fps: 6, at: [3, 8], wall: true, stand: 'the hearth' },
     { id: 'table', k: LODGE, cells: ['table'], at: [8, 10], stand: 'the table' }, { id: 'stool1', k: LODGE, cells: ['stool_square'], at: [9, 10], stand: 'a stool' }, { id: 'stool2', k: LODGE, cells: ['stool_round'], at: [8, 11], stand: 'a stool' },
-    { id: 'runeBench', k: ASSAY, cells: ['stone_bench_x'], at: [3, 17], foot: [2, 1], stand: 'the rune-bench' },
-    { id: 'trough1', k: STREET, cells: ['water_trough_x'], at: [16, 21], stand: 'the trough' }, { id: 'trough2', k: STREET, cells: ['water_trough_x'], at: [17, 21], stand: 'the trough' }, // (two squares out from the west wall: the rock south-west of the bay stands between the eye and the wall's foot)
+    { id: 'sleeper1', k: LAMPS, cells: ['cot_sleeper_x_1', 'cot_sleeper_x_2'], fps: 0.5, at: [10, 8], foot: [2, 1], stand: 'a cot', standRest: 'a sleeper' },
+    { id: 'sleeper2', k: LAMPS, cells: ['cot_sleeper_y_1', 'cot_sleeper_y_2'], fps: 0.5, at: [3, 11], foot: [1, 2], stand: 'a cot', standRest: 'a sleeper' },
+    { id: 'runeBench', k: ASSAY, cells: ['stone_bench_x'], at: [3, 17], foot: [2, 1], stand: 'the rune-bench' }, { id: 'runeKit', k: LAMPS, cells: ['rune_bench_kit'], at: [3, 17], foot: [2, 1], over: true, off: [4, 12] }, // (`off`: px from the cell's own vertex -- the kit drawn for a taller bench than the assay's)
+    { id: 'cistern', k: LAMPS, cells: loop4('cistern_x_seep_'), fps: 4, at: [16, 21], foot: [2, 1], stand: 'the trough' }, // (two squares out from the west wall: the rock south-west of the bay stands between the eye and the wall's foot)
+    { id: 'overflow', k: LAMPS, cells: loop4('overflow_drain_'), fps: 4, at: [18, 21], flat: true }, { id: 'grate', k: LAMPS, cells: ['drain_grate_plain'], at: [18, 22], flat: true },
+    { id: 'spout', k: LAMPS, cells: loop4('wall_spout_basin_y_'), fps: 6, at: [14, 16], stand: 'the spout' },
     { id: 'keptLamp', k: FUNS, cells: KEPT4, fps: 5, at: [11, 16], stand: 'a kept lamp', light: 10 },
     { id: 'bracketW', k: WSTONE, cells: ['lamp_bracket_x_lit'], fps: 6, at: [17, 7], wall: true, light: 15 }, { id: 'bracketE', k: WSTONE, cells: ['lamp_bracket_x_lit'], fps: 6, at: [26, 7], wall: true, light: 15 },
-    { id: 'bracketDoors', k: WSTONE, cells: ['lamp_bracket_y_lit'], fps: 6, at: [14, 14], wall: true, light: 15 },
-    { id: 'grate', code: 'grate', at: [18, 21] }
+    { id: 'bracketDoors', k: WSTONE, cells: ['lamp_bracket_y_lit'], fps: 6, at: [14, 14], wall: true, light: 15 }
   ] };
   HW.LINES.cartUp = 'A hand cart drawn up at the tallow store, loaded and roped: casks down from Sólskaft on the tariff. Two shafts and no harness. Dwarves draw the carts on this road.';
   HW.LINES.cartHalt = 'An empty cart turned out of the road with its shafts down, waiting for the up-haul. The paving under its wheels is worn in two grooves.';
-  HW.LINES.tallow = 'The tallow store at the tower\'s foot: casks and crates, the lamp\'s whole diet. A tally is chalked on the nearest lid.';
+  HW.LINES.tallow = 'The tallow store at the tower\'s foot: stone chests of it in pale blocks, one standing open, the lamp\'s whole diet. A tally is chalked on the nearest lid.';
+  HW.LINES.spout = 'A stone spout in the wall and a basin under it: the cistern\'s seep, cold, with the taste of the rock in it.';
   // the people (THE STATION OF NINE as it stands the evening the party comes in: the warden, one file standing, the lamp-keeper and the cook; the other files out on the
   // leg's seals and asleep). Their looks are the art desk's, worn here first: ulf_p1; trooper_p1; the generic dwarf's lamp-keeper and cook (art-wanted 109 paste 1)
   HW.FOLK = [
@@ -428,7 +447,7 @@
   HW.LINES.runeBench = 'The rune-bench: a dwarf-cut shelf with the seal-ledger\'s kit laid out on it -- chisels, silvered chalk, a pot of ink gone hard at the rim, a balance-beam stamp.';
   HW.LINES.circle = 'Sunk in the rune-room\'s floor, a wheel of signs cut into the stone, flush and dark. Nothing in it is lit.';
   HW.LINES.tower = 'The lamp tower: dwarf-cut stone up into its own shaft, the open lamp at the top bright down the road both ways. Tallow in the crates at its foot.';
-  HW.LINES.trough = 'The trough at the bay, fed from the cistern behind the wall; its overflow goes down a grate to the drain under the station.';
+  HW.LINES.trough = 'The cistern at the bay, seep-fed and never quite still, the trough the carters water at; its overflow goes down a grate to the drain under the station.'; // (12-10 later: the drawn cistern stands where the trough did -- "fed from the cistern behind the wall" till then)
   HW.LINES.lamp1North = 'The made road runs on north out of the bay into the dark: the second leg, and Second Lamp at the end of it. That is another day\'s walk.';
   HW.ARRIVE_LAMP1 = 'A light ahead, then the bay opening round it: First Lamp. The tower burns on its column, and a dwarf in the warden\'s coat watches you come up the road.';
   // the hearth's night (the realm: "the hearth where a party's first night on the road is talked through")
@@ -677,7 +696,8 @@
         trig.push({ id: 'hwHearth', rect: S.hearth.concat([1, 1]), on: 'use', script: 'hw:hearth' });
         trig.push({ id: 'hwCartUp', rect: [17, 8, 2, 1], on: 'use', script: 'hw:sign', text: HW.LINES.cartUp }, { id: 'hwCartHalt', rect: [28, 10, 1, 2], on: 'use', script: 'hw:sign', text: HW.LINES.cartHalt },
           { id: 'hwTallow', rect: [15, 7, 2, 1], on: 'use', script: 'hw:sign', text: HW.LINES.tallow }, { id: 'hwTallowW', rect: [14, 7, 1, 2], on: 'use', script: 'hw:sign', text: HW.LINES.tallow },
-          { id: 'hwTroughW', rect: [16, 21, 1, 1], on: 'use', script: 'hw:sign', text: HW.LINES.trough }, { id: 'hwRuneBenchE', rect: [4, 17, 1, 1], on: 'use', script: 'hw:sign', text: HW.LINES.runeBench }); // (THE BAY DRESSED, 12-10: the new things' E, and the trough's and the bench's own squares as well as the squares they were read from)
+          { id: 'hwTroughW', rect: [16, 21, 1, 1], on: 'use', script: 'hw:sign', text: HW.LINES.trough }, { id: 'hwSpout', rect: [14, 16, 1, 1], on: 'use', script: 'hw:sign', text: HW.LINES.spout },
+          { id: 'hwLitterDown', rect: [29, 8, 1, 2], on: 'use', script: 'hw:sign', text: HW.LINES.litters }, { id: 'hwChocks', rect: [28, 12, 1, 1], on: 'use', script: 'hw:sign', text: HW.LINES.cartHalt }, { id: 'hwRuneBenchE', rect: [4, 17, 1, 1], on: 'use', script: 'hw:sign', text: HW.LINES.runeBench }); // (THE BAY DRESSED, 12-10: the new things' E, and the trough's and the bench's own squares as well as the squares they were read from)
         (HW.FIT[key] || []).forEach(function (f) { if (f.light) lights.push({ id: 'hwfit_' + f.id, kind: 'map', x: f.at[0], y: f.at[1], bright: f.light, dim: f.wall ? f.light * 3 : f.light, color: 'fire', flame: true }); }); // (a lamp bracket: bright 15 ft and dim 30 more, the cell's own note and the SRD's lamp)
         if (HW.circleDue(flags || {})) trig.push({ id: 'hwCircleSpin', rect: HW.CIRCLE.rect.slice(), on: 'step', script: 'hw:circle' }); // (back with the breach sealed: Ingrith spins it)
         trig.push({ id: 'hwCircle', rect: [S.circle.at[0] - 1, S.circle.at[1] - 1, 3, 3], on: 'step', script: 'hw:sign', text: HW.LINES.circle, once: true });
@@ -689,7 +709,7 @@
       // (LEG TWO, 12-10, js/highway2.js: a floor's own squares added by its own function -- HW.MAPX[key](cx): cx.trig, cx.lights, cx.npcs, cx.sign, cx.flags, cx.rows)
       if (HW.MAPX[key]) { var cx = { key: key, rows: rows, flags: flags || {}, trig: trig, lights: lights, npcs: npcs, sign: sign, w: w, h: h }; HW.MAPX[key](cx); npcs = cx.npcs; }
       var UN = D.roam && D.roam.USE_NAME; // (the foot line's "E: <what>", as Sólskaft names its squares -- not the trigger's id)
-      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : ({ hwSlate: 'the seal-ledger', hwTower: 'the lamp tower', hwNames: 'the names', hwLitters: 'the litters', hwRuneBench: 'the rune-bench', hwTrough: 'the trough', hwHearth: 'the hearth', hwCartUp: 'the hand cart', hwCartHalt: 'the empty cart', hwTallow: 'the tallow store', hwTallowW: 'the tallow store', hwTroughW: 'the trough', hwRuneBenchE: 'the rune-bench' })[t.id] || HW.USE_NAMES[t.id] || UN[t.id]; });
+      if (UN) trig.forEach(function (t) { if (t.on !== 'use') return; UN[t.id] = /^hwseal/.test(t.id) ? (t.text === HW.LINES.sealCut ? 'the cut seal' : 'the seal') : /^hwVein/.test(t.id) ? 'the seam' : t.id === 'hwRug' ? 'the rug' : ({ hwSlate: 'the seal-ledger', hwTower: 'the lamp tower', hwNames: 'the names', hwLitters: 'the litters', hwRuneBench: 'the rune-bench', hwTrough: 'the trough', hwHearth: 'the hearth', hwCartUp: 'the hand cart', hwCartHalt: 'the empty cart', hwTallow: 'the tallow store', hwTallowW: 'the tallow store', hwTroughW: 'the trough', hwRuneBenchE: 'the rune-bench', hwSpout: 'the spout', hwLitterDown: 'the litters', hwChocks: 'the empty cart' })[t.id] || HW.USE_NAMES[t.id] || UN[t.id]; });
       return { id: key, name: 'The Highway', rows: rows, legend: HW.LEGEND, music: 'dungeon', exits: {}, dark: true, lights: lights, npcs: npcs, triggers: trig, chests: [], zones: HW.zones(key, w, h) };
     };
   };
@@ -927,12 +947,13 @@
         var fa = (f.foot || [1, 1])[0], fb = (f.foot || [1, 1])[1], n = Math.max(fa, fb), s0 = m.at(f.at[0], f.at[1]); if (!s0) return;
         for (var i = 0; i < n; i++) (function (i) {
           var s = m.at(f.at[0] + (fa > 1 ? i : 0), f.at[1] + (fb > 1 ? i : 0)); if (!s) return;
-          if (f.stand) { s.walk = false; s.pillar = true; s.stands = f.stand; }
-          m.props.push({ kind: 'hwfit', hwFit: f.id, caveName: f.code || f.cells[0], sq: s, depth: s.x + s.y + (f.wall && !f.stand ? -0.4 : f.code === 'grate' ? 0 : 0.3), layer: f.code === 'grate' ? -0.9 : undefined, gz: s.gz, draw: function (ctx) {
+          if (f.stand) { s.walk = false; s.pillar = true; s.stands = i > 0 && f.standRest ? f.standRest : f.stand; }
+          var low = f.flat || f.code === 'grate';
+          m.props.push({ kind: 'hwfit', hwFit: f.id, caveName: f.code || f.cells[0], sq: s, depth: s.x + s.y + (f.over ? 0.6 : f.wall && !f.stand ? -0.4 : low ? 0 : 0.3), layer: low ? -0.9 : undefined, gz: s.gz, draw: function (ctx) {
             if (f.code) { HW.CODEFIT[f.code](ctx, s0); return; }
             var S = sheetOf(f.k); if (!S) { HW.askDress(m); return; }
             var fr = HW.fitFrame(f, clockNow()), b = boxOf(f.k, fr[0], fr[1]); if (!b) return;
-            var c = iso.center(s0.x, s0.y, s0.gz), a = iso.toScreen(c.x, c.y - HHY), sx0 = 0, sx1 = b[2], ax = Math.max(0, Math.min(b[2], b[4]));
+            var c = iso.center(s0.x, s0.y, s0.gz), a = iso.toScreen(c.x + (f.off ? f.off[0] : 0), c.y - HHY + (f.off ? f.off[1] : 0)), sx0 = 0, sx1 = b[2], ax = Math.max(0, Math.min(b[2], b[4]));
             if (f.wall && f.k !== WSTONE) { var dc = HW.darkCell(f.k, fr[0], fr[1], iso.WALL || 168); if (dc) { ctx.drawImage(dc, Math.round(a.x - b[4]), Math.round(a.y - b[5])); return; } } // (a wall module hung as a prop -- the hearth, its fire moving: darkened up the face as the wall is)
             // (a piece two squares long, cut at its first square's top vertex for the sort: along x the far square takes the right of it, along y the left)
             if (n > 1) { if ((fa > 1) === (i === 0)) sx1 = ax; else sx0 = ax; }
