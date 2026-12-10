@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-10
 
+- 2026-12-10 · `b5b6b59f` · eyes on the screen · EVERY CARD PAYS: a card answered to its end (its asks, or a verdict) pays its 50 XP once, whatever its kind, into the game that came to Sylvia's booth; a scene's rows one pay, a walked card no second pay, a pass nothing; bench `paycards1210` (cards-1210) · *"Yes, pay every card"*
 - 2026-12-10 · `a4b978e7` · eyes on the screen · THE CARD SEAT of 12-10: the eyes list carded for the ship, 26 cards (First and Second Lamp, the fresh breach, the causeway, Silverton's talks, the Crawling Walls and the cling, Sólskaft stacked, the fold's four made fresh), 4 rows cut as moot, 285 to 307; the stair investigation and the night crew held on the list for the next ship; the cards' XP hand-off checked (cards-1210) · *"Do the card seat and push to live, stair investigation night crew can go next push to live"*; *"have the card seat check the xp for card work handoff"*
 - 2026-12-10 · ruled · the second game's house · The keepers' three leans stand as built (the Hex's bar and Hessle on their counters; Casper, Androit and Aldric a talk) · *"4 leans are good"*
 - 2026-12-10 · ruled · the story build · Leg two stands as built till his playtest reaches it; its leans 1-3 and 5 stand · *"Leg Two - whatever is there now is fine until my playtesting gets there (4) leans 1-3 fine, 5 fine"*
