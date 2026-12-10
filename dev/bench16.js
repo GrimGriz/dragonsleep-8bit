@@ -10239,6 +10239,91 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preW);
     return;
   }
+  // THE NIGHT CREW AT GEIRMUND'S WEDGE, AND AUDUN'S DOOR-SHIELD, 12-10 (mode=nightcrew1210; the seat nightcrew-1210, on his "we'll see if we can get the night crew in after
+  // these seats are done" and "build with night crew if we have usage after these seats"): (1) the funerary laid with the crew at the pried niches -- Hask, Skell, a crewman,
+  // the wheelwright, their lamp, the catch's squares -- and without them once dealt with (RED: nobody stands there); (2) THE CATCH -- a step down the east hallway: the first
+  // game's words, Hask's, the four answers; LEAVE leaves them at it, and a word with Hask after asks again (RED: no catch); (3) CHALLENGE THEM -- the story's four in the
+  // fight; won, the sack and Ingrith's warrant (RED); (4) VIVIAN KNOWS THEM, made -- the sack dropped, the crew gone, Ingrith's warrant and her word on the sack; TAKE A CUT,
+  // made -- 200 silver, renown down, the line withheld, no warrant and no sack (RED); (5) THE SACK'S GATE -- PUT IT BACK (sackReturned) or KEEP IT (sackKept: the mail, the
+  // hammer, the ring in the pack, and Sólskaft shut, SK.shutBy) (RED: the pried niche a card); (6) THE DOOR-SHIELD -- words only with no warrant; with it, the shield off
+  // Audun's chest and onto Lymen's arm, and bare after (RED: words only always)
+  if (get('mode', '') === 'nightcrew1210') {
+    var repN10 = { checks: [], errors: [] }, memN10 = {}, stGN10 = D.store.get, stSN10 = D.store.set, muN10 = D.music, CN10 = D.counter, RN10 = D.roam, SKn10 = D.solskaft;
+    function okN10(what, v) { repN10.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function topN10() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
+    function floorN10(q) { var B = RN10.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = topN10(); var k = 0; while (k++ < 3 && s && s.co) { var st = s.co.next(); if (st.done) break; } return s; }
+    function driveN10(g, o) { // (a generator driven as a player answers: the counter screen's words paged on, its asks and the floor's prompts answered by `ans` in turn)
+      o = o || {}; var said = [], v, k = 0, st, ans = (o.ans || []).slice();
+      while (k++ < (o.cap || 8000)) {
+        if (o.until && o.until()) break;
+        var top = D.top();
+        if (top && CN10 && top instanceof CN10.Counter) {
+          var w = top.wait || {}, bs = top.buttons();
+          if (w.ask) { said.push('ASK ' + [].concat(w.ask).join(' ') + ' [' + bs.filter(function (x) { return x.go === 'opt'; }).map(function (x) { return x.label; }).join('|') + ']'); var want = ans.length ? ans.shift() : null, ops = bs.filter(function (x) { return x.go === 'opt'; }), b = ops.filter(function (x) { return want == null || new RegExp(want).test(x.label); })[0] || ops[0] || bs[0]; said.push('> ' + (b && b.label)); top.press(b); continue; }
+          if (w.say) { said.push(((w.who && w.who.name) || (top.o && top.o.name) || '') + ': ' + [].concat(w.say).join(' ')); top.press(bs[0]); continue; }
+          if (top.update) top.update(); if (top.done && D.top() === top) D.pop(); continue;
+        }
+        if (!g) break;
+        st = g.next(v); v = undefined; if (st.done) break;
+        if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value);
+        if (st.value && st.value.prompt) { var p = st.value.prompt; said.push('PROMPT ' + [].concat(p.lines || []).join(' ') + ' [' + p.opts.map(function (x) { return x.label; }).join('|') + ']'); var w2 = ans.length ? ans.shift() : null, oi = p.opts.filter(function (x) { return w2 == null || new RegExp(w2).test(x.label); })[0] || p.opts[0]; said.push('> ' + oi.label); v = oi.value; }
+      }
+      var B = D.top(); if (B && B.cards) said.push('CARDS ' + B.cards.map(function (c) { return c.lines.join(' '); }).join(' / '));
+      return window.DS.stripCodes(said.join(' / '));
+    }
+    function useN10(B, from, at, o) { var t = B.roam.token; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [at[0] - from[0], at[1] - from[1]]; B.roam.path = null; D.grid.setup(B.map, B.units); B.cards = []; B.roam.keys.push('use'); return driveN10(B.co, o); }
+    function stepN10(B, from, to, o) { var t = B.roam.token; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [to[0] - from[0], to[1] - from[1]]; t.x = to[0]; t.y = to[1]; B.cards = []; return driveN10(RN10.arrive(B), o); }
+    D.store.get = function (k) { return memN10[k]; }; D.store.set = function (k, v) { memN10[k] = v; }; D.music = function () {};
+    try {
+      var Y = function (r) { return SKn10.H - 1 - r; }, TX = window.DS.DATA.text, tx = function (k) { return [].concat(TX[k].t).join(' '); }, has = function (B, id) { return (B.inv || []).some(function (x) { return x.id === id && x.n > 0; }); };
+      var crewOf = function (B) { return B.units.filter(function (u) { return typeof u.npc === 'string' && ['hask', 'crewA', 'crewSkell', 'wheelwright'].indexOf(u.npc) >= 0; }); };
+      var Q = '?roam=solskaft_below&hour=2&lvl=3';
+      // 1. THE FUNERARY LAID WITH THEM
+      var B1 = floorN10(Q), c1 = crewOf(B1), at1 = c1.map(function (u) { return u.npc + '@' + u.x + ',' + (SKn10.H - 1 - u.y) + ':' + u.kind; }).sort().join(' '), trg1 = (RN10.def.src8.triggers || []).filter(function (t) { return /^ncCatch/.test(t.id || ''); }).length;
+      var B1b = floorN10(Q + '&flags=crewMet,crewDealt'), c1b = crewOf(B1b).length;
+      okN10('the funerary laid with the night crew: ' + at1 + '; the catch\'s triggers ' + trg1 + '; dealt with, ' + c1b + ' of them',
+        at1 === 'crewA@28,4:crewman crewSkell@28,3:skell hask@28,5:hask wheelwright@28,2:wheelwright' && trg1 === 2 && c1b === 0);
+      // 2. THE CATCH, and LEAVE; then a word with Hask
+      var B2 = floorN10(Q), s2 = stepN10(B2, [31, Y(7)], [31, Y(6)], { ans: ['LEAVE'] }), f2 = B2.roam.flags, u2 = crewOf(B2).filter(function (u) { return u.npc === 'hask'; })[0];
+      var s2b = u2 ? useN10(B2, [u2.x, u2.y + 1], [u2.x, u2.y], { ans: ['LEAVE'] }) : 'no Hask';
+      okN10('the catch: "' + s2.slice(0, 520) + '"; crewMet ' + f2.crewMet + ', crewLeft ' + f2.crewLeft + ', still there ' + crewOf(B2).length + '; a word with Hask after: "' + s2b.slice(0, 160) + '"',
+        s2.indexOf(tx('deep.crewCatch').slice(0, 40)) >= 0 && /Hask: Well\. Somebody's name got made\./.test(s2) && /\[CHALLENGE THEM\|VIVIAN KNOWS THEM\|TAKE A CUT\|LEAVE\]/.test(s2) && s2.indexOf(tx('deep.crewLeave')) >= 0
+          && f2.crewMet === 1 && f2.crewLeft === 1 && crewOf(B2).length === 4 && s2b.indexOf(tx('deep.crewAgain')) >= 0 && s2b.indexOf(tx('deep.crewCatch').slice(0, 30)) < 0);
+      // 3. CHALLENGE THEM: the story's four in the fight; won, the sack and Ingrith down with the warrant
+      var B3 = floorN10(Q), s3 = stepN10(B3, [31, Y(7)], [31, Y(6)], { ans: ['CHALLENGE'], until: function () { return !!(B3.roam.last && B3.roam.last.kinds); } }), k3 = ((B3.roam.last || {}).kinds || []).slice().sort().join(',');
+      var B3w = floorN10(Q + '&flags=crewMet,crewDealt'); B3w.roam.flags.wheelwrightRan = 1; var s3w = driveN10(SKn10.crewAfter(B3w, { fought: true })), f3w = B3w.roam.flags;
+      okN10('CHALLENGE THEM: "' + s3.slice(-200) + '", the fight\'s ' + k3 + ', the crew off the floor ' + (crewOf(B3).length === 0) + '; won: "' + s3w.slice(0, 400) + '", the sack ' + has(B3w, 'crewsack') + ', warrantShield ' + f3w.warrantShield,
+        s3.indexOf(tx('deep.crewFight')) >= 0 && k3 === 'crewman,hask,skell,wheelwright' && crewOf(B3).length === 0 && s3w.indexOf(tx('deep.crewDownRan').slice(0, 50)) >= 0 && has(B3w, 'crewsack')
+          && s3w.indexOf(tx('deep.ingrithLedger').slice(0, 30)) >= 0 && /Ingrith Scalebeam: One more line tonight/.test(s3w) && s3w.indexOf(tx('deep.ingrithSack').slice(0, 30)) >= 0 && f3w.warrantShield === 1);
+      // 4. VIVIAN KNOWS THEM, made; TAKE A CUT, made
+      SKn10.CREW.D20 = [20];
+      var B4 = floorN10(Q), s4 = stepN10(B4, [31, Y(7)], [31, Y(6)], { ans: ['VIVIAN'] }), f4 = B4.roam.flags;
+      SKn10.CREW.D20 = [20]; CN10.testRenown = 2;
+      var B4c = floorN10(Q), sil0 = B4c.roam.silver || 0, s4c = stepN10(B4c, [31, Y(7)], [31, Y(6)], { ans: ['CUT'] }), f4c = B4c.roam.flags, sil1 = B4c.roam.silver || 0;
+      okN10('VIVIAN KNOWS THEM: "' + s4.slice(0, 300) + '" -- crewDealt ' + f4.crewDealt + ', crewOwed ' + f4.crewOwed + ', the sack ' + has(B4, 'crewsack') + ', the crew gone ' + (crewOf(B4).length === 0) + ', warrantShield ' + f4.warrantShield
+        + '; TAKE A CUT: silver ' + sil0 + ' -> ' + sil1 + ', crewCut ' + f4c.crewCut + ', renown ' + CN10.testRenown + ', the sack ' + has(B4c, 'crewsack') + ', warrantShield ' + f4c.warrantShield + ', "' + s4c.slice(-260) + '"',
+        s4.indexOf(tx('deep.vivSteps')) >= 0 && /Vivian: Hask\./.test(s4) && s4.indexOf(tx('deep.vivWins').slice(0, 40)) >= 0 && s4.indexOf(tx('deep.sackDropped').slice(0, 30)) >= 0 && f4.crewDealt === 1 && f4.crewOwed === 1 && has(B4, 'crewsack') && crewOf(B4).length === 0 && f4.warrantShield === 1
+          && sil1 - sil0 === 200 && f4c.crewCut === 1 && CN10.testRenown === 1 && !has(B4c, 'crewsack') && !f4c.warrantShield && s4c.indexOf(tx('deep.ingrithWithheld').slice(0, 30)) >= 0 && crewOf(B4c).length === 0);
+      // 5. THE SACK'S GATE at the pried niche
+      var sack5 = function (ans) { var B = floorN10(Q + '&flags=crewMet,crewDealt'); B.inv = B.inv || []; B.inv.push({ id: 'crewsack', n: 1 }); var s = useN10(B, [28, Y(3)], [29, Y(3)], { ans: [ans] }); return { B: B, s: s, f: B.roam.flags }; };
+      var p5 = sack5('PUT'), k5 = sack5('KEEP'), n5 = sack5('NOT'), again5 = useN10(floorN10(Q + '&flags=crewMet,crewDealt,sackReturned'), [28, Y(4)], [29, Y(4)]);
+      okN10('the sack\'s gate: PUT IT BACK -- "' + p5.s.slice(0, 240) + '", sackReturned ' + p5.f.sackReturned + ', the sack ' + has(p5.B, 'crewsack') + ', after "' + again5.slice(0, 100) + '"; KEEP IT -- sackKept ' + k5.f.sackKept + ', the pack ' + ['chainshirt', 'warhammer', 'svalaring'].map(function (id) { return id + ' ' + has(k5.B, id); }).join(', ') + ', shut by ' + SKn10.shutBy(k5.f) + '; NOT NOW -- the sack ' + has(n5.B, 'crewsack'),
+        /PROMPT .*pried loose\. The crew's sack is on your back\. \[PUT IT BACK\|KEEP IT\|NOT NOW\]/.test(p5.s) && p5.f.sackReturned === 1 && !has(p5.B, 'crewsack') && !p5.f.sackKept && again5.indexOf(tx('deep.sackRests')) >= 0
+          && k5.f.sackKept === 1 && !has(k5.B, 'crewsack') && has(k5.B, 'chainshirt') && has(k5.B, 'warhammer') && has(k5.B, 'svalaring') && SKn10.shutBy(k5.f) === 'sack' && has(n5.B, 'crewsack') && !n5.f.sackKept && !n5.f.sackReturned);
+      // 6. THE DOOR-SHIELD at Audun's niche (x 23, r 6, from the tier's walk at x 24)
+      var B6a = floorN10(Q + '&flags=crewMet'), s6a = useN10(B6a, [24, Y(6)], [23, Y(6)]);
+      var B6 = floorN10(Q + '&flags=crewMet,crewDealt,warrantShield'), s6 = useN10(B6, [24, Y(6)], [23, Y(6)], { ans: ['YES'] }), f6 = B6.roam.flags;
+      var ly6 = B6.roam.members.map(function (u) { return u.src; }).filter(function (h) { return h && (h.key || h.id) === 'lymen'; })[0], s6b = useN10(B6, [24, Y(6)], [23, Y(6)]);
+      okN10('the Door-Shield: no warrant -- "' + s6a.slice(0, 160) + '", the shield ' + has(B6a, 'doorshield') + '; the warrant given -- "' + s6.slice(0, 320) + '", shieldTaken ' + f6.shieldTaken + ', on Lymen ' + (ly6 && ly6.equip.shield) + ', in the pack ' + has(B6, 'doorshield') + '; again "' + s6b.slice(0, 120) + '"',
+        s6a.indexOf(tx('deep.shieldSeen').slice(0, 30)) >= 0 && !has(B6a, 'doorshield') && !B6a.roam.flags.shieldTaken
+          && s6.indexOf(tx('deep.shieldWarrant').slice(0, 40)) >= 0 && /Put it on Lymen\? \[YES\|NO\]/.test(s6) && f6.shieldTaken === 1 && !!ly6 && ly6.equip.shield === 'doorshield' && !has(B6, 'doorshield') && s6b.indexOf(tx('deep.shieldGone').slice(0, 30)) >= 0);
+    } catch (eN10) { repN10.errors.push(String(eN10 && eN10.stack || eN10).slice(0, 900)); }
+    SKn10.CREW && (SKn10.CREW.D20 = []);
+    D.store.get = stGN10; D.store.set = stSN10; D.music = muN10;
+    var preN10 = document.createElement('pre'); preN10.id = 'out'; preN10.textContent = 'BENCH16 ' + JSON.stringify(repN10);
+    document.body.appendChild(preN10);
+    return;
+  }
   // SÓLSKAFT'S END OF THE ROAD, 12-09 (mode=solskaftend1209; the tandem seat solskaft-end-1209, on his "the rest can hold til Tuesday, probably in tandem rather than after road",
   // "7 - can we build the gate open until we script the pyro part, and push scripting that to the tuesday tandem", "D - right, tuesday scripting"): (1) the highway gate BARRED
   // till Pyro has sent them, the gate watch's word "the bar comes up when he sends you" (RED: drawn open since 12-03); (2) PYRO AT THE VAULT DOORS -- his read of them, then "Meet
@@ -13074,7 +13159,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // ================= THE FUNERARY, THE THIRD LEVEL BELOW (piece 3, 11-11; RULED 11-11, Griz: "approve the solskaft iso seat's leans")
       var BR = SKk.BROWS, bAt = function (x, r) { return BR[Y(r)].charAt(x); };
       // 15. ONE FLOOR ON THE DIAMONDS, paged, dark, its own flag; THE BIER UNDER THE OATHSTONE (RED: a stone moved east fits no bier); the tiers a true heightmap, each a step down from each hallway to the bier
-      var Bb = testSk('?roam=solskaft_below&hour=10'), db = RSk.def, fb = Bb.roam.flags, hb1 = db.hello.join(' '), hb2 = MSk.floor('solskaft_below', '?roam=solskaft_below&hour=10', fb, 10).hello.join(' ');
+      var Bb = testSk('?roam=solskaft_below&hour=10&flags=crewDealt') /* (12-10: the crew gone -- the night crew stand at Geirmund's wedge till dealt with, mode=nightcrew1210) */, db = RSk.def, fb = Bb.roam.flags, hb1 = db.hello.join(' '), hb2 = MSk.floor('solskaft_below', '?roam=solskaft_below&hour=10', fb, 10).hello.join(' ');
       var underStone = function (streetRows, belowRows) { var Yb = function (r) { return belowRows.length - 1 - r; }, o = [], b = []; for (var r2 = 0; r2 < streetRows.length; r2++) for (var x2 = 0; x2 < 38; x2++) { if (streetRows[Yb(r2)].charAt(x2) === 'O') o.push(x2 + ',' + r2); if (belowRows[Yb(r2)].charAt(x2) === 'Z') b.push(x2 + ',' + r2); } return o.length === 2 && o.join() === b.join(); };
       var stMoved = SKk.ROWS.slice(); stMoved[Y(10)] = stMoved[Y(10)].replace('=OO', 'OO=');
       var hts = db.heights || [], hr = function (x) { return parseInt((hts[Y(SKk.BSTAIR)] || '').charAt(x), 36); }, stepW = [], stepE = [];
@@ -13092,7 +13177,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 17. THE BURIAL'S LAW LAID: eight places, seven families, one waiting; every niche reads the first game's line by the first game's key; Geirmund's top tier pried, Audun's and Asmund's gear at their bases
       var Nk = Object.keys(SKk.NICHE), fams = {}, waits = 0, pried = 0, gear = [], placesN = SKk.PLACES.length;
       Nk.forEach(function (k) { var n = SKk.NICHE[k]; if (n.kind === 'waits') waits++; else fams[n.wi] = 1; if (n.kind === 'pried') pried++; if (n.kind === 'gear') gear.push(n.wi); });
-      var Bt = testSk('?roam=solskaft_below&hour=10'), audun = '', asmund = '', patron = '', nOk = 0, nBad = [];
+      var Bt = testSk('?roam=solskaft_below&hour=10&flags=crewDealt') /* (12-10: the crew gone -- the night crew stand at Geirmund's wedge till dealt with, mode=nightcrew1210) */, audun = '', asmund = '', patron = '', nOk = 0, nBad = [];
       Nk.forEach(function (k) {
         var q = k.split(',').map(Number), n = SKk.NICHE[k], x = q[0], y = Y(q[1]), side = x <= 18 ? [x + 1, y] : [x - 1, y]; if (!D.grid.canStand(Bt.roam.token, side[0], side[1])) { nBad.push(k + ' unreachable'); return; }
         var w = useSk(Bt, side, [x, y]);
@@ -13103,7 +13188,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okSk('the Burial\'s law: ' + placesN + ' places, ' + Object.keys(fams).length + ' families, ' + (waits ? 'one' : 'NONE') + ' waiting (' + waits + ' niches cut and empty); ' + nOk + ' of ' + Nk.length + ' niches said by E' + (nBad.length ? ' -- WRONG ' + nBad.slice(0, 4).join('; ') : '') + '; Geirmund\'s top tier pried (' + pried + '); Audun\'s gear "' + audun.slice(0, 70) + '", Asmund\'s "' + asmund.slice(0, 60) + '"; a patron "' + patron.slice(0, 60) + '"',
         placesN === 8 && Object.keys(fams).length === 7 && waits === 16 && pried === 4 && gear.sort().join() === '1,5' && !nBad.length && /AUDUN, door-warden, of the Silversands\. Season 21\. Fell at the Third Lamp\./.test(audun) && /rimmed in truesilver/.test(audun) && /ASMUND, of the Silversands\. Season 3\. Fell at the Second Lamp\./.test(asmund) && /GEIRMUND, of the Silversands, first of his line\./.test(patron));
       // 18. THE EAST HALLWAY: the Warrens' stair at its SOUTH end (it says where it goes, steps back); the Triad's chapel on its EAST side, the first game's words; the two kept lamps the only light
-      var Be = testSk('?roam=solskaft_below&hour=10'), wst = stepSk(Be, [31, Y(2)], [31, Y(1)]), chap = [];
+      var Be = testSk('?roam=solskaft_below&hour=10&flags=crewDealt') /* (12-10: the crew gone -- the night crew stand at Geirmund's wedge till dealt with, mode=nightcrew1210) */, wst = stepSk(Be, [31, Y(2)], [31, Y(1)]), chap = [];
       [[36, 4, 35, 4], [36, 6, 35, 6], [35, 9, 35, 8], [35, 6, 35, 7], [34, 8, 34, 7], [20, 11, 20, 12]].forEach(function (c) { chap.push(useSk(Be, [c[2], Y(c[3])], [c[0], Y(c[1])])); });
       var bier = useSk(Be, [17, Y(10)], [18, Y(10)]), lightsB = (db.ownLights || []).map(function (l) { return l.id; });
       var wantB = [SKk.BS8.anvil, SKk.BS8.ledger, SKk.BS8.cut, SKk.BS8.kneel, SKk.BS8.lamp, SKk.BS8.lamp], chOk = chap.every(function (w, i) { return w.indexOf(wantB[i].slice(0, 30)) >= 0; }), bText = window.DS.DATA.text['deep.bier'].t;

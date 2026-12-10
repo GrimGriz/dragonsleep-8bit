@@ -1569,3 +1569,209 @@
     { id: 'asmund', key: 'solskaft_below', label: 'ASMUND\'S HAMMER: taken, and the garrison comes for it', note: 'On the funerary\'s west side by Asmund\'s wedge, at the base. E on the niche west of you: LEAVE IT or TAKE IT. Taken: the garrison comes down Rekknar\'s stair -- the drill-sergeant and his four -- and from then Sólskaft is shut to the party: the highway\'s bar stays down, and the vault doors stay shut from the plaza.', at: [15, 2], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } }
   );
 })();
+
+// ================================================================ THE NIGHT CREW AT GEIRMUND'S WEDGE, AND AUDUN'S DOOR-SHIELD (2026-12-10, the seat nightcrew-1210, started by the
+// lanes desk of 12-10 on his "we'll see if we can get the night crew in after these seats are done", "build with night crew if we have usage after these seats" and "We'll build
+// this stuff to main"). The first game's S.crew (first/js/deep.js, the night crew, spec §5.3) and its Burial's law (S.niche, EV.ingrithArrives) on the funerary's own squares,
+// its words verbatim (content/text.json deep.crew*, deep.hask*, deep.viv*, deep.cut*, deep.ingrith*, deep.sack*, deep.shield*); the seat's own words are SK.CREW.WORDS
+// (invented.json nightcrew-1210). Hask, Skell, a crewman and the wheelwright stand at Geirmund's wedge (the pried niches, the east side's top tier by the Warrens' stair),
+// one lamp between them, till they are dealt with or paid; the catch springs on a step into the east hallway's south end or down the tier's walk toward them (crewMet), and
+// a word with any of them after asks again. CHALLENGE THEM -- the fight, the story's four (data/fights.js crew: the wheelwright runs when Hask falls), won: crewDealt, the
+// sack in the pack; VIVIAN KNOWS THEM (she walks with the party; once; Persuasion DC 13) -- they drop the sack and go up the stair (crewDealt, crewOwed); TAKE A CUT (once;
+// Intimidation DC 15) -- 200 silver, renown -1, they go with the sack (crewCut); LEAVE. Dealt with, Ingrith comes down with the ledger: what it felt, the warrant that
+// releases Audun's shield (warrantShield), the sack's going back "by you". Paid, she comes and withholds it. THE SACK'S GATE: E on the pried niche with the sack -- PUT IT
+// BACK (sackReturned) or KEEP IT (sackKept: the mail, the hammer and the ring in the pack, and Sólskaft shut to the party -- SK.shutBy, his "if we let them keep it, they
+// can equip the weapons but Solskaft never opens to them"). THE DOOR-SHIELD: Audun's niche gives it once the warrant is given (shieldTaken), and asks to put it on Lymen
+(function () {
+  var D = window.D16, DS = window.DS, M = D.mines, T = D.town, SK = D.solskaft; if (!SK || !M || !T) return;
+  var Y = function (r) { return SK.Y(r); };
+  var Lt = function (k, o) { return D.counter && D.counter.L ? D.counter.L(k, o) : k; }, Lx = function (k, o) { return [].concat(Lt(k, o)); };
+  SK.CREW = {
+    IDS: ['hask', 'crewA', 'crewSkell', 'wheelwright'],                                             // (talk ids: the first game's npcs, Skell the second game's fourth -- data/fights.js crew)
+    KIND: { hask: 'hask', crewA: 'crewman', crewSkell: 'skell', wheelwright: 'wheelwright' },         // (their figures: data/foes.js, each kind's own sheet)
+    AT: { hask: [28, 5], crewA: [28, 4], crewSkell: [28, 3], wheelwright: [28, 2] },                 // (x, r: on the top tier's walk, before Geirmund's pried niches at x 29; the wheelwright nearest the stair)
+    CATCH: [[30, 2, 3, 5], [28, 6, 1, 3]],                                                           // ([x, r0, w, h]: the east hallway's south end, and the tier's walk coming down to them)
+    LAMP: [28, 4],
+    D20: [],                                                                                          // (a bench pins the dice: SK.crewCheck)
+    WHO: { hask: { name: 'Hask', sheet: 'pt_hask', side: 'right' }, vivian: { name: 'Vivian', sheet: 'pt_vivian', side: 'left' },
+      ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' } },
+    WORDS: {
+      fight: 'THE NIGHT CREW, at Geirmund\'s wedge: Hask and Skell with their pry-bars, a crewman, and the wheelwright by the lamp.',
+      cutGone: 'The four of them shoulder the sack and go up the Warrens\' stair. The slabs stay where they left them.',
+      keep: ['You keep them: the mail, the hammer, the ring.', 'The niches stay open behind you. The stone has their names on it, and nothing else now.'],
+      offerShield: 'Put it on {name}?'
+    },
+    KEEP: ['chainshirt', 'warhammer', 'svalaring']                                                    // (KEEP IT: the sack's three as the pack's own -- Thora's mail a chain shirt, Ari's hammer a warhammer, Svala's ring)
+  };
+  Object.keys(SK.CREW.KIND).forEach(function (id) { T.KIND['nc_' + id] = SK.CREW.KIND[id]; });
+  SK.JOB.crewSkell = 'Skell';
+  SK.crewHere = function (f) { f = f || {}; return !f.crewDealt && !f.crewCut; };
+  SK.isCrew = function (id) { return SK.CREW.IDS.indexOf(id) >= 0; };
+  // the funerary laid with them on it, the catch's squares and their lamp, while they are there
+  var bmapN0 = SK.bmap;
+  SK.bmap = M.FLOORS[SK.BELOW].map = function (hour, flags) {
+    var m = bmapN0.apply(this, arguments), f = flags || {}, CR = SK.CREW;
+    if (!SK.crewHere(f)) return m;
+    CR.IDS.forEach(function (id) { var q = CR.AT[id]; m.npcs.push({ id: id, x: q[0], y: Y(q[1]), look: 'nc_' + id, dir: 'right' }); });
+    m.lights.push({ id: 'ncLamp', kind: 'map', x: CR.LAMP[0], y: Y(CR.LAMP[1]), bright: 5, dim: 15, color: 'fire', flame: true, seep: true });
+    if (!f.crewMet) CR.CATCH.forEach(function (c, i) { m.triggers.push({ id: 'ncCatch' + i, rect: [c[0], Y(c[1] + c[3] - 1), c[2], c[3]], on: 'step', script: 'sk:crew' }); });
+    return m;
+  };
+  // a check the scene rolls for one of them (the first game's EV.check, flavour): a bench pins the die
+  SK.crewCheck = function (h, skill, ab, dc) {
+    var r = SK.CREW.D20.length ? SK.CREW.D20.shift() : D.roll('1d20').total, v = h && DS.R && DS.R.skill ? DS.R.skill(h, skill, ab) : 0, ok = r + v >= dc;
+    if (D.house && D.house.trail) D.house.trail('check', 'THE NIGHT CREW: ' + (h ? h.name : 'the lead') + ' ' + skill + ' ' + r + '+' + v + ' vs ' + dc + (ok ? ', made' : ', missed'));
+    return ok;
+  };
+  // a scene on the open screen, the funerary under the words (js/highway.js HW.scene's way; his "default policy for all", 12-09)
+  SK.scene = function* (B, what, fn) {
+    var res = {}, C = D.counter;
+    var sc = new C.Counter(B, { id: 'skscene', name: what.name, place: 'Sólskaft', what: what.what || '', room: true, open: true, bg: C.floorShot ? C.floorShot(B) : null, script: function (s) { return fn(s, res); } });
+    SK.sceneLast = sc; D.push(sc); while (!sc.done) yield 1;
+    return res;
+  };
+  SK.crewGone = function (B) { // (off the floor: their figures, their words and the catch)
+    var R = D.roam, src = R.def && R.def.src8;
+    B.units = B.units.filter(function (u) { return !(typeof u.npc === 'string' && SK.isCrew(u.npc)); });
+    if (src) src.triggers = src.triggers.filter(function (t) { return !(t.town === 'talk' && SK.isCrew(t.npc)) && !/^ncCatch/.test(t.id || ''); });
+    if (R.def && R.def.ownLights) R.def.ownLights = R.def.ownLights.filter(function (l) { return l.id !== 'ncLamp'; });
+    D.grid.setup(B.map, B.units);
+  };
+  SK.renownDown = function () { var H = D.house, C = D.counter; if (H && H.playing && H.cur) H.cur.renown = Math.max(0, (H.cur.renown || 0) - 1); else if (C) C.testRenown = Math.max(0, (C.testRenown || 0) - 1); };
+  // THE CATCH: Hask's word, and what the party does about it
+  SK.crewScene = function* (B) {
+    var R0 = B.roam, f = R0.flags, C = D.counter, CR = SK.CREW, W = CR.WHO; if (!SK.crewHere(f)) return;
+    var st = C.state(B), up = function (h) { return h && !h.dead && h.hp > 0; };
+    var viv = st.party.filter(function (h) { return (h.key || h.id) === 'vivian' && up(h); })[0], lead = C.leadOf ? C.leadOf(st) : st.party[0];
+    var t = R0.token; B.units.forEach(function (u) { if (typeof u.npc === 'string' && SK.isCrew(u.npc)) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); });
+    var r = yield* SK.scene(B, { name: 'Hask', what: 'at Geirmund\'s wedge' }, function* (sc, res) {
+      if (!f.crewMet) { f.crewMet = 1; yield sc.narr(Lx('deep.crewCatch')); } else yield sc.narr(Lx('deep.crewAgain'));
+      yield sc.by(W.hask, Lx('deep.haskSees'), 'sneer');
+      while (true) {
+        var opts = [['CHALLENGE THEM', 'fight']];
+        if (viv && !f.vivTried) opts.push(['VIVIAN KNOWS THEM', 'viv']);
+        if (!f.cutTried) opts.push(['TAKE A CUT', 'cut']);
+        opts.push(['LEAVE', 'leave']);
+        var a = yield sc.askBy(W.hask, Lx('deep.crewAsk'), opts.map(function (o) { return o[0]; }), 'menace');
+        var pick = (opts[a] || opts[opts.length - 1])[1];
+        if (pick === 'leave') { f.crewLeft = 1; yield sc.narr(Lx('deep.crewLeave')); res.go = 'leave'; return; }
+        if (pick === 'viv') { // (the candle-girl carries the crews' maps; they know her face -- CANON, wiki/vivian.md)
+          f.vivTried = 1;
+          yield sc.by(W.vivian, Lx('deep.vivSteps'), 'attentive');
+          if (SK.crewCheck(viv, 'Persuasion', 'cha', 13)) { yield sc.narr(Lx('deep.vivWins')); f.crewDealt = 1; f.crewOwed = 1; res.go = 'viv'; return; }
+          yield sc.by(W.hask, Lx('deep.vivFails'), 'laugh'); pick = 'fight';
+        }
+        if (pick === 'cut') {
+          f.cutTried = 1;
+          yield sc.narr(Lx('deep.cutName'));
+          if (SK.crewCheck(lead, 'Intimidation', 'cha', 15)) {
+            st.silver(200); D.sfx('coin');
+            yield sc.by(W.hask, Lx('deep.cutTaken'), 'dismissive');
+            f.crewCut = 1; SK.renownDown();
+            yield sc.narr(Lx('g.foundSilver', { n: 200 }).concat(Lx('deep.renownDown'), [CR.WORDS.cutGone]));
+            res.go = 'cut'; return;
+          }
+          yield sc.by(W.hask, Lx('deep.cutFails'), 'laugh');
+          continue;
+        }
+        if (pick === 'fight') { yield sc.narr(Lx('deep.crewFight')); res.go = 'fight'; return; }
+      }
+    });
+    SK.crewLast = { go: r.go };
+    if (r.go === 'leave') return;
+    if (r.go === 'viv') { SK.crewGone(B); yield* SK.crewAfter(B, { sack: true }); return; }
+    if (r.go === 'cut') { SK.crewGone(B); yield* SK.ingrithDown(B, true); return; }
+    // the fight: on a field of the funerary as Asmund's garrison is (js/mines.js M.fieldFight), the story's four; the wheelwright runs when Hask falls (data/foes.js bolts)
+    SK.crewGone(B); var fb = null; f.wheelwrightRan = 0; R0.pulled = null; R0.lastOutcome = null;
+    var list = SK.CREW.IDS.map(function (id) { return SK.CREW.KIND[id]; });
+    yield* D.roam.encounter(B, 'set', { list: list, at: [28, Y(4)], flag: 'crewDealt', title: 'THE NIGHT CREW', line: SK.CREW.WORDS.fight, how: 'at Geirmund\'s wedge', recName: 'Sólskaft: the night crew', enter: function (b) { fb = b; } });
+    var out = R0.pulled || R0.lastOutcome;
+    SK.crewLast.out = out;
+    if (out !== 'won' && !f.crewDealt) return; // (a run: they stand at the wedge again when the floor is laid)
+    f.crewDealt = 1;
+    if (fb && (fb.units || []).some(function (u) { return u.kind === 'wheelwright' && u.fled; })) f.wheelwrightRan = 1;
+    yield* SK.crewAfter(B, { sack: true, fought: true });
+  };
+  // dealt with: the sack in the pack, and Ingrith down with the ledger
+  SK.crewAfter = function* (B, o) {
+    var R = D.roam, f = B.roam.flags, items = DS.DATA.items || {};
+    R.give(B, 'crewsack', 1, 'the night crew'); D.sfx('chest');
+    var first = o.fought ? Lx(f.wheelwrightRan ? 'deep.crewDownRan' : 'deep.crewDown') : Lx('deep.sackDropped');
+    B.card(R.wrap(first.concat(Lx('g.got', { item: (items.crewsack || {}).name || 'the sack' }))), 300); yield 30;
+    yield* SK.ingrithDown(B, false);
+  };
+  SK.packHas = function (B, id) { return (B.inv || []).some(function (x) { return x.id === id && x.n > 0; }); };
+  SK.packTake = function (B, id) { var s = (B.inv || []).filter(function (x) { return x.id === id; })[0]; if (!s) return false; s.n -= 1; if (s.n <= 0) B.inv.splice(B.inv.indexOf(s), 1); return true; };
+  // THE CLERIC COMES DOWN (the first game's EV.ingrithArrives, its words verbatim; on the open screen, her figure not walked in): the ledger felt it; dealt with, the warrant
+  // for Audun's shield and the sack's going back by your hand; paid, the line withheld
+  SK.ingrithDown = function* (B, cut) {
+    var f = B.roam.flags, W = SK.CREW.WHO.ingrith, sack = SK.packHas(B, 'crewsack');
+    yield* SK.scene(B, { name: 'Ingrith Scalebeam', what: 'at Geirmund\'s wedge' }, function* (sc) {
+      yield sc.narr(Lx('deep.ingrithLamp'));
+      yield sc.narr(Lx('deep.ingrithCome'));
+      yield sc.by(W, Lx('deep.ingrithLedger'), 'grave');
+      if (cut) { yield sc.by(W, Lx('deep.ingrithWithheld'), 'skeptical'); return; }
+      yield sc.by(W, Lx('deep.ingrithStopped'), 'attentive');
+      yield sc.by(W, Lx('deep.ingrithWarrant'), 'grave'); f.warrantShield = 1;
+      if (sack) yield sc.by(W, Lx('deep.ingrithSack'), 'attentive');
+    });
+  };
+  // THE PRIED NICHE, with the sack: PUT IT BACK or KEEP IT (the sack's gate)
+  SK.priedNiche = function* (B) {
+    var R = D.roam, R0 = B.roam, f = R0.flags, items = DS.DATA.items || {};
+    if (f.sackReturned) { B.card(R.wrap(Lx('deep.geirmundNames').concat(Lx('deep.sackRests'))), 300); yield 20; return true; }
+    if (!SK.packHas(B, 'crewsack') || f.sackKept) return false;
+    D.sfx('popup');
+    var a = yield { prompt: { who: R0.token, title: 'GEIRMUND\'S WEDGE', lines: R.wrap(Lx('deep.priedNiche').concat(Lx('deep.sackAsk'))), opts: [{ label: 'PUT IT BACK', value: 0 }, { label: 'KEEP IT', value: 1 }, { label: 'NOT NOW', value: 2 }] } };
+    if (a === 0) { SK.packTake(B, 'crewsack'); f.sackReturned = 1; D.sfx('confirm'); B.card(R.wrap(Lx('deep.sackBack')), 360); yield 20; return true; }
+    if (a === 1) {
+      SK.packTake(B, 'crewsack'); f.sackKept = 1; D.sfx('chest');
+      SK.CREW.KEEP.forEach(function (id) { R.give(B, id, 1, 'the crew\'s sack'); });
+      B.card(R.wrap(SK.CREW.WORDS.keep.concat(SK.CREW.KEEP.map(function (id) { return Lt('g.got', { item: (items[id] || {}).name || id }); }))), 360); yield 20; return true;
+    }
+    return true;
+  };
+  // AUDUN'S NICHE: the Door-Shield, released by the warrant (words only without it, as since 11-16)
+  SK.isAudun = function (n) { var fam = n && SK.BURIAL.FAM[n.wi]; return !!n && n.kind === 'gear' && !!fam && fam.id === 'audun'; };
+  SK.shieldBearer = function (B) {
+    var R = DS.R, it = (DS.DATA.items || {}).doorshield, hs = (B.roam.members || []).map(function (u) { return u.src; }).filter(function (h) { return h && h.equip && !h.guest && !h.dead; });
+    var ok = function (h) { var w = R && R.weaponOf ? R.weaponOf(h) : null; return (!R || !R.canEquip || R.canEquip(h, it)) && !(w && w.weapon && (w.weapon.props || []).indexOf('two-handed') >= 0); };
+    return hs.filter(function (h) { return (h.key || h.id) === 'lymen' && ok(h); })[0] || hs.filter(ok)[0] || null;
+  };
+  SK.audunNiche = function* (B, n) {
+    var R = D.roam, R0 = B.roam, f = R0.flags, line = SK.stone8(n.key8, [n.wi, n.ti, n.kind]), it = (DS.DATA.items || {}).doorshield || { name: 'Door-Shield' };
+    if (f.shieldTaken) { B.card(R.wrap([line].concat(Lx('deep.shieldGone'))), 300); yield 20; return true; }
+    if (!f.warrantShield) return false;
+    f.shieldTaken = 1; R.give(B, 'doorshield', 1, 'Audun\'s niche, by the ledger\'s warrant'); D.sfx('chest');
+    B.card(R.wrap([line].concat(Lx('deep.shieldWarrant'), Lx('g.got', { item: it.name }))), 360); yield 30;
+    var h = SK.shieldBearer(B); if (!h) return true;
+    var a = yield { prompt: { who: R0.token, title: 'THE DOOR-SHIELD', lines: R.wrap([SK.CREW.WORDS.offerShield.split('{name}').join(h.name)]), opts: [{ label: 'YES', value: 0 }, { label: 'NO', value: 1 }] } };
+    if (a !== 0) return true;
+    if (h.equip.shield) R.addPack(B, h.equip.shield, 1);
+    SK.packTake(B, 'doorshield'); h.equip.shield = 'doorshield'; D.sfx('confirm');
+    if (R.regear) R.regear(B);
+    return true;
+  };
+  // the squares and the words: the catch's step, a word with one of them, the two niches
+  var trigN0 = M.trigger;
+  M.trigger = function* (B, trig, at) {
+    var s = trig.script;
+    if (s === 'sk:crew') { if (SK.crewHere(B.roam.flags) && !B.roam.flags.crewMet) yield* SK.crewScene(B); return; }
+    if (s === 'sk:niche') {
+      var n = SK.NICHE[trig.niche];
+      if (n && n.kind === 'pried' && (yield* SK.priedNiche(B))) return;
+      if (SK.isAudun(n) && (yield* SK.audunNiche(B, n))) return;
+    }
+    yield* trigN0.apply(this, arguments);
+  };
+  var fireN0 = T.fire;
+  T.fire = function* (B, trig) {
+    var def = D.roam.def;
+    if (def && def.key === SK.BELOW && trig.town === 'talk' && SK.isCrew(trig.npc)) { yield* SK.crewScene(B); return; }
+    yield* fireN0.apply(this, arguments);
+  };
+  SK.BEATS.push(
+    { id: 'nightcrew', key: 'solskaft_below', label: 'THE NIGHT CREW: Hask and his four at Geirmund\'s wedge', note: 'In the funerary\'s east hallway, at the night\'s second hour. Walk south toward the Warrens\' stair: the crew at Geirmund\'s pried niches, Hask\'s word, and CHALLENGE THEM, VIVIAN KNOWS THEM, TAKE A CUT or LEAVE.', at: [31, 9], hour: 2 },
+    { id: 'doorshield', key: 'solskaft_below', label: 'THE DOOR-SHIELD: Audun\'s niche, by the ledger\'s warrant', note: 'On the east side\'s base tier by Audun\'s wedge, the crew dealt with and Ingrith\'s warrant given. E on the niche west of you: the shield off his chest, and the ask to put it on Lymen.', at: [24, 6], hour: 10, flags: { crewMet: 1, crewDealt: 1, warrantShield: 1 } }
+  );
+})();
