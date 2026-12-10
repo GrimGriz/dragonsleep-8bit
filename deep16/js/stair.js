@@ -1,26 +1,42 @@
 /* DEEP16 -- THE DRAINED STAIR AS AN INVESTIGATION: THE DRAFTED SCENES, PLAYABLE ON THE SCENE SIMULATOR AND NOWHERE ELSE (2026-12-10, the stair page seat, started
-   by the lanes desk; the story build lane's 12-10 section THE DRAINED STAIR AS AN INVESTIGATION and the reading page it is the code of,
-   the-lab/drained-stair-investigation-2026-12-10.html). His words, verbatim (Griz, 2026-12-10, to the lanes desk): "1 - i'm leaning we use the dialog interface we
-   made for the inn and do this with better writing"; "I'm parsing 'do it right' as papa with rumors, vivians in-town connections - up to including a Doors influence
-   behind their efforts in case the players didn't defeat the Keeper. The investigation 'role play' aspect of the table as well as we can squeeze it into game";
-   "papa send the runner kid to him at the door instead of a council meeting?"; and, of this file, "see if the scene simulator html version is in the game yet, and
-   give the fable seat that to work with".
+   by the lanes desk; the story build lane's 12-10 sections on the drained stair and the reading page this is the code of,
+   the-lab/drained-stair-investigation-2026-12-10.html). THE THIRD CUT, on his words to the seat (Griz, 2026-12-10), verbatim:
+     "rather than starting with papa's runners, stair drained and council already called - we could have Hob from the warrens having left word with Mama and or other
+     NPCs that Hob was looking for them, word of the Night Crew mucking about where they shouldn't. The mysterious character with them if the party didn't deal with
+     the keeper."; "Vivian not 'knowing' until she talks to Brennan - where the investigation gets them to the stairs at the right time, with the draining already
+     started when they arrive (or not at the right time, with a chance the Crew isn't stopped by the party)"; "Brennock - the one who knows where night crews go and
+     which is which"; "If the party defeats the crew at the draining stairs nights 1-2, we have to magic the rest of the water out and have ingrith meet them there";
+     "Too Late ingrith tasks the party with recovering the items on a clock to prevent Pyro having to solve the issue"; "hob starts clock lean"; "Mama has nothing
+     unless Viv is with party, to Viv:  Your old friends are getting in over their heads, Hob is looking for you."; "Investigation best case is determining factor man
+     house behind the crew"; of the one with the crew, "which needs to be from a school that can actually deal with the water elemental, whatever level we have to
+     make him"; and "opening - marta is gossip central, especially for viv, don't bring brennock from the center or town, insight from lymen or viv during
+     conversations about brennock (the people you used to work for vivian) with inter-party dialog (he's over by (location hints) within conversations/after npc
+     drops out of conversations"; "other leans all stand". Before those, to the lanes desk: "i'm leaning we use the dialog interface we made for the inn and do this
+     with better writing"; "The investigation 'role play' aspect of the table as well as we can squeeze it into game"; "I think I want to do it on a clock"; and of
+     this file, "see if the scene simulator html version is in the game yet, and give the fable seat that to work with".
      A DRAFT, HELD OUT OF THE PLAYED GAME: every scene here plays only while the flag `stairDraft` is set, and NOTHING in the game sets it -- only the review shelf's
-       rows (deep16/scenes-review.js r-stair-*), a door's `&flags=stairDraft`, and the bench. No trigger on the street, no journal, no gate; the catch and the ledger
-       here set none of the built scene's flags (crewMet, crewDealt, crewCut, warrantShield): they end on a card that says what the built scene does next. The other
-       flags this file sets (stairWho, stairHow, stairPaid, stairOwned, stairFifth) are the draft's own leads, read only here.
+       rows (deep16/scenes-review.js r-stair-*), a door's `&flags=stairDraft`, and the bench. No trigger, no journal, no clock, no gate: the pump's three nights are
+       TOLD here (a row's `stairNight` picks which night the stair is found on) and nothing counts them. The catches and the ledger set none of the built scene's
+       flags (crewMet, crewDealt, crewCut, warrantShield). The flags this file sets are the draft's own, read only here: stairWord (Hob is looking), stairClock (Hob
+       has said the count), stairHint (the party has said Brennock's name among themselves), stairKnows (Vivian knows she carried the map), stairWhen (the wheel's
+       place and hours), stairWho, stairHow (1 the bare fact, 2 the whole), stairPaid (somebody's money), stairMask (the vizard in hand), stairHouse (the house behind
+       the crew: the best case), stairOwned, stairFifth; stairAs and stairNight are the simulator's staging alone.
      THE LAW IS THE SUPPER'S (js/inn.js THE SUPPER AS RULED, 11-11), on the small engine Asdis's meals run (js/asdis.js A.meal), made general: ONE silent read a hero an
-       opening, the best passive's alone (a read here may name the hero whose it is, as the supper's reads do); ONE skill-shaded answer a hero an opening, rolled silently once a hero a skill a scene; no die on the screen, every check into
-       the play record (ST.trail); a miss is never a dead end. What is new here: an answer a LEAD opens (`lead`: heard in town, no roll, shaded with its source), more
-       than one speaker in a scene (the wheelwright, the Hex boy), and an opening's own answers (`t`).
-     EVERY LINE IS A DRAFT of the seat's but the ones marked KEPT, which are the first game's (content/text.json deep.*) or a keeper's standing line. Papa and the family
-       are reserved, his: Papa's lines are drafts in the first game's voice, to be built for play only as he rules them. The page marks each line kept, re-cut or new.
-     WHOSE FACTS: the realm's -- the Keeper a water weird that cannot leave its water (TarlynsPit/wiki/the-warrens.md); the heir's agent "the knacker's quiet partner"
-       with "a standing curiosity about what the dwarves sealed", Vivian's heavy maps reaching him through the mask-booth unknown to her (the-wizard-networks.md,
-       vivian.md); Gull's corner, Brennan's unmarked tools, Kess who hauled for the first crews (the-shaft-rows.md); the council's seats (the-council.md). The seat's,
-       each owed an invented.json line when this is built for play: that he paid for the siphon and said how; that with the Keeper beaten nobody paid; the east side's
-       man's four names; Casper keeping the candles out; Gull's "not that stair"; the wheelwright's new coin; Kess's wheel in the night; Ingrith's watch and the king's
-       one night; "a wrong name sent down that stair is a second broken oath". He is never named on the screen. */
+       opening (a read here may name the hero whose it is, as the supper's reads do); ONE skill-shaded answer a hero an opening, rolled silently once a hero a skill a
+       scene; no die on the screen, every check into the play record (ST.trail); a miss is never a dead end. New here: an answer a LEAD opens (`lead`: heard in town,
+       no roll, shaded with its source), more than one speaker, an opening's own answers (`t`), a scene that chains (`next`), and THE PARTY TALKING AMONG ITSELF
+       (S.hero: a hero's line to another hero, inside a scene or, `after`, once the one they were talking to has dropped out of it).
+     BRENNOCK IS NEVER NAMED BY THE TOWN (his word above). The party gets to him by itself: Lymen's or Vivian's Insight, read silently when night hands and maps come
+       up, and then said between them -- "the people you used to work for, Vivian" -- with where he is to be found (ST.hint). Without Vivian in the party nobody says
+       it, and he would say nothing to them if they found him (RULED 11-22).
+     THE ONE IN THE VIZARD IS AN ABJURER, WIZARD 7 (the seat's, on his "from a school that can actually deal with the water elemental"): the SRD's Magic Circle, 3rd
+       level, abjuration, turned inward on the Keeper's water; an hour a casting and an hour more a slot level above 3rd, so three 3rd-level slots and one 4th are FIVE
+       HOURS A NIGHT -- the crew's working night, and why the stair takes three; 100 gp of powdered silver and iron a casting. In the realm Abjuration is the Sealward
+       (TarlynsPit/wiki/the-doors.md): a Sealward-trained man, hired. Magic Circle is OUT of the game's fights (spells-srd-by-class.md): it is told, never cast. He is
+       there only when the party did not deal with the Keeper (keeperDone unset), is never fought, and leaves the mask.
+     EVERY LINE IS A DRAFT of the seat's but Mama's, which is his, and the ones marked KEPT, which are the first game's (content/text.json deep.*) or a keeper's
+       standing line. NOT IN THIS FILE: the too-late task (Ingrith's three things on three dawns; his lean taken, "build after"), whose words are on the page; Papa at
+       his door and Marta on Casper, the first cut's, retired. */
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, ST = D.stair = {};
@@ -33,72 +49,113 @@
   ST.passive = function (h, skill) { return 10 + DS.R.skill(h, skill, ST.AB[skill]); };
   ST.on = function (B) { return !!(B && B.roam && B.roam.flags && B.roam.flags[ST.FLAG]); };
   ST.WHO = {
-    papa: { name: 'Papa Urtusk', sheet: 'pt_papa', side: 'right' }, boy: { name: 'A Hex boy', sheet: 'pt_hexboy', side: 'right' },
+    marta: { name: 'Marta Venn', sheet: 'pt_marta', side: 'right' }, mama: { name: 'Mama', sheet: 'pt_lucia', side: 'right' }, pete: { name: 'Warrens Pete', sheet: 'pt_pete', side: 'right' },
+    hob: { name: 'Old Hob', sheet: 'pt_oldhob', side: 'right' },
     gull: { name: 'Gull', sheet: 'pt_gull', side: 'right' }, brennan: { name: 'Brennan', sheet: 'pt_brennan', side: 'right' }, kess: { name: 'Kess', sheet: 'pt_kess', side: 'right' },
-    brennock: { name: 'Brennock', sheet: 'pt_brennock', side: 'right' }, marta: { name: 'Marta Venn', sheet: 'pt_marta', side: 'right' },
+    brennock: { name: 'Brennock', sheet: 'pt_brennock', side: 'right' },
     booth: { name: 'The booth\'s hand', sheet: null, side: 'right' }, hask: { name: 'Hask', sheet: 'pt_hask', side: 'right' },
-    wheelwright: { name: 'The wheelwright', sheet: 'pt_wheelwright', side: 'right' }, ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' }
+    wheelwright: { name: 'The wheelwright', sheet: 'pt_wheelwright', side: 'right' }, ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' },
+    lymen: { name: 'Lymen', sheet: 'pt_lymen', side: 'left' }, vivian: { name: 'Vivian', sheet: 'pt_vivian', side: 'left' }, barley: { name: 'Barley', sheet: 'pt_barley', side: 'left' }, aurdin: { name: 'Aurdin', sheet: 'pt_aurdin', side: 'left' }
   };
   // an answer one hero has: `k` the hero, `q` the words, `run` what comes back; `sk` a skill that shades it
   var one = function (id, k, q, run, x) { return Object.assign({ id: id, who: [k], say: function () { return q; }, run: run }, x || {}); };
   var shade = function (skill) { return function () { return skill; }; };
-  var keeper = function (S) { return !S.f.keeperDone; }; // (the Keeper standing: beaten, nobody paid)
+  var keeper = function (S) { return !S.f.keeperDone; }; // (the Keeper standing: the one in the vizard is with the crew, and somebody's money is behind them)
   var withViv = function (S) { return S.has('vivian'); };
+  var others = function (id, q, run, x) { return Object.assign({ id: id, ok: function (S, e) { return ST.HEROES.indexOf(e.key) < 0; }, say: function () { return q; }, run: run }, x || {}); };
+  // BRENNOCK, SAID BETWEEN THEM (the head of this file): once, when night hands and their maps have come up and the one they were talking to has dropped out. Lymen's
+  // Insight or Vivian's, passive and silent, DC 12; it wants Vivian in the party -- he is hers to name. `where`: this place's own hint of where he is
+  ST.HINT_DC = 12;
+  ST.hint = function (S, where) {
+    if (S.f.stairHint || !S.has('vivian')) return;
+    var ly = S.heroOf('lymen'), viv = S.heroOf('vivian'), pl = ly ? ST.passive(ly.h, 'Insight') : 0, pv = ST.passive(viv.h, 'Insight');
+    if (Math.max(pl, pv) < ST.HINT_DC) { ST.trail(S.id + ': passive Insight vs DC ' + ST.HINT_DC + ', Brennock not thought of'); return; }
+    S.f.stairHint = 1;
+    if (ly && pl >= ST.HINT_DC) {
+      ST.trail(S.id + ': Lymen passive Insight ' + pl + ' vs DC ' + ST.HINT_DC + ', read: the people Vivian worked for');
+      S.hero('lymen', `Night hands don't find a dwarven stair by luck. Somebody sold them the way down.`); S.hero('lymen', `The people you used to work for, Vivian.`);
+      S.hero('vivian', `Brennock. I carried candles for him. And other things.`);
+    } else {
+      ST.trail(S.id + ': Vivian passive Insight ' + pv + ' vs DC ' + ST.HINT_DC + ', read: the people she worked for');
+      S.hero('vivian', `Night hands don't find a dwarven stair by luck. Somebody sold them the way down.`); S.hero('vivian', `I know who sells ways down. I carried for him. Brennock.`);
+    }
+    S.hero('vivian', where);
+  };
 
   ST.TALKS = {
-    // ================================================================ SCENE 0 AND 1: the Hex boy, then Papa at his door, the council sitting upstairs without him
-    papa: { who: 'papa', what: 'at his door', turns: 2, leave: 'GO',
+    // ================================================================ THE OPENING: word that Hob is looking for them. Marta is gossip central, for anyone and for Vivian most
+    marta: { who: 'marta', what: 'at her pies', turns: 2, leave: 'EAT',
       open: function (S) {
-        S.narr(`A Hex boy comes across the plaza at a run and stops a pace short.`);
-        S.by(`"Papa wants you. At his door. Not upstairs."`, null, 'boy');
-        S.by(`"He said to say that part twice. At his door."`, null, 'boy');
-        S.narr(`Across the plaza the Weigh-House lamp is burning.`);
-        S.narr(`Papa Urtusk is in his door. Three floors over his head the council is sitting, and his chair at that table is empty.`);
-        S.by(`"The scales are lit. I walked out of it."`);
-        S.by(`"Somebody pumped the water stair in the Warrens dry. Three nights of it. Last night they went through the door at the bottom."`);
-        S.by(`"Nobody bothers the dwarves. The last time somebody did, this town burned for a winter."`); // KEPT (deep.papaHook)
+        S.f.stairWord = 1;
+        S.by(`"Sit. Eat that."`);
+        S.by(`"Old Hob's sent a boy round every stall on this row asking for you lot. Hob doesn't ask for anybody."`);
+        if (withViv(S)) S.by(`"And your east-side crowd have been in here three mornings running, eating like men who've been paid ahead. Nobody pays those boys ahead, Viv."`);
+        else S.by(`"And there's night hands been in here three mornings running, eating like men who've been paid ahead. Nobody pays night hands ahead."`);
       },
-      reads: { floor: { hero: 'barley', t: 1, skill: 'Insight', dc: 12, opens: 'counted', text: `(insight) He has not once looked up at his own third floor.` },
-               watcher: { hero: 'vivian', t: 1, skill: 'Perception', dc: 13, opens: 'watched', text: `(perception) A man by the fountain has watched this door since the boy ran. He is not Hex.` } },
-      turn: { 2: function (S) {
-        S.by(`"The council will hand the dwarves somebody. I'd rather it was the ones who did it."`); // KEPT (deep.papaGo)
-        S.by(`"A crew that's found a tomb doesn't stop at one night. They'll be down there again after dark. Be there first."`);
-      } },
+      reads: { ahead: { hero: 'barley', skill: 'Insight', dc: 12, opens: 'ahead', text: `(insight) She has told you two things as if they were one.` } },
       ask: [
-        one('names', 'lymen', `Whose names are they saying up there?`, function (S) { S.by(`"The east side's man brought four. Yours."`); S.narr(`He looks at Lymen for a long moment and says nothing, which from Papa is a great deal.`); }, { t: 1 }), // (the look KEPT: deep.papaLymen)
-        one('counted', 'barley', `You left the table. They'll have counted by now.`, function (S) { S.by(`"They counted before I stood up. Two of those chairs are the east side's, and Hessle wants it over by morning. That's three, and I'm one."`); }, { t: 1, read: 'counted', skill: shade('Insight') }),
-        one('burning', 'aurdin', `The Water Burning was a shaft crew and a cistern. Nobody meant it. Did the dwarves ask who meant it?`, function (S) { S.by(`"They asked who. The town had no answer. So the king came out and got one."`); S.by(`"This time the council means to have its answer ready."`); },
-          { t: 1, ok: function (S, e) { return S.made(e, 'History', 12); }, skill: shade('History') }),
-        one('burningBlunt', 'aurdin', `What did the dwarves do, the last time?`, function (S) { S.by(`"Came out. One winter."`); }, { t: 1, ok: function (S, e) { return !S.asked.burning && !S.made(e, 'History', 12); } }),
-        one('whyus', 'vivian', `You've sons who'd go down there for you. Why us?`, function (S) { S.by(`"Send a Hex man down and the Hex was in it. Send the council's and the council knew. You four they've named already. You going down costs nobody anything."`); }, { t: 1 }),
-        { id: 'whyAny', t: 1, ok: function (S, e) { return ST.HEROES.indexOf(e.key) < 0; }, say: function () { return `Why us?`; }, run: function (S) { S.by(`"Because they've named you already. You going down costs nobody anything."`); } },
-        one('bring', 'lymen', `And if we bring them up?`, function (S) { S.by(`"Then the council has four with pry-bars in their hands, and it lets go of you."`); }, { t: 2 }),
-        one('runs', 'barley', `Who runs a crew like that?`, function (S) { S.by(`"Gull hires the Rows' night hands off his corner. He'll not say a name to me. He might to you."`); }, { t: 2 }),
-        one('built', 'aurdin', `A stair full of water is not emptied with buckets. Somebody built something.`, function (S) { S.by(`"Then somebody paid for it. Crews don't buy bellows. One forge in this town sells them."`); }, { t: 2 }),
-        one('know', 'vivian', `I'll know them. I know every crew on the east side.`, function (S) { S.by(`"I know you do, candle-girl. One man at that table knows it too, and he hasn't said. Yet."`); }, { t: 2 }),
-        { id: 'whereAny', t: 2, ok: function (S, e) { return ST.HEROES.indexOf(e.key) < 0; }, say: function () { return `Where?`; }, run: function () {} }
+        one('which', 'vivian', `Which of them?`, function (S) { S.by(`"The big one with the pry-bar and his three. One of them's a wheelwright. What's a wheelwright want with nights?"`); }),
+        one('where', 'lymen', `Where is Hob?`, function (S) { S.by(`"At the Warrens, where he always is. He'll not leave a shift to come and find you. That's how you know it's bad."`); }),
+        one('ahead', 'barley', `Hob asking, and night hands in coin. You think it's the one thing.`, function (S) { S.by(`"I think Hob works the wet, and those boys came in with wet to the knee. I sell pies. I don't think."`); }, { read: 'ahead', skill: shade('Insight') }),
+        one('paid', 'barley', `Paid by who?`, function (S) { S.by(`"If I knew that I'd be selling it, and not pies."`); }, { ok: function (S) { return !S.asked.ahead; } }),
+        one('since', 'aurdin', `Three mornings. And before that?`, function (S) { S.by(`"Before that they ate at home, like men with no money."`); }),
+        others('thanks', `We'll find him.`, function (S) { S.by(`"Finish that first. I don't bake for the plate."`); })
       ],
-      close: function (S) {
-        S.by(`"The Warrens. The wet, past the landing with the mark. After dark."`);
-        S.narr(`He does not go back up. He stays in his door, where the third floor's window can see him standing in it.`);
-      } },
+      close: function (S) { S.narr(`Marta turns back to the oven. Somebody else is already leaning on the stall with something to tell her.`); },
+      after: function (S) { ST.hint(S, `He renders at the east end of the Shaft Rows, past Gull's corner. He'll be at the kettles till dusk.`); } },
 
-    // ================================================================ SCENE 2, THE TOWN. Gull at his corner: WHO
+    // ---------------------------------------------------------------- Mama: nothing, unless Vivian is with them. HIS LINE, whole
+    mama: { who: 'mama', what: 'at the Pharmakaiea\'s counter', turns: 0, leave: 'GO',
+      open: function (S) { S.f.stairWord = 1; S.by(`"Your old friends are getting in over their heads. Hob is looking for you."`); }, // HIS (Griz, 2026-12-10)
+      reads: {}, ask: [], close: function (S) { S.narr(`She says it to Vivian and to nobody else, and goes back to her jars.`); } },
+
+    // ---------------------------------------------------------------- Warrens Pete in the Hex: the word for a party without her
+    pete: { who: 'pete', what: 'in the Hex', turns: 0, leave: 'GO',
+      open: function (S) { S.f.stairWord = 1; S.by(`"Old Hob's been asking after you lot. Wouldn't say what for. Hob doesn't ask after anybody."`); },
+      reads: {}, ask: [], close: function (S) { S.narr(`He orders another, and looks at the door as if Hob might come through it.`); } },
+
+    // ================================================================ HOB: THE CLOCK STARTS. One night of the pump is gone already; he says how many are left
+    hob: { who: 'hob', what: 'at the Warrens', turns: 2, leave: 'GO', place: 'The Warrens',
+      open: function (S) {
+        S.f.stairWord = 1; S.f.stairClock = 1;
+        S.narr(`Old Hob has his lamp turned low, which he never does.`);
+        S.by(`"There's a wheel turning on the daytime way. Nights. No wheel belongs there."`);
+        S.by(`"I went and looked at the water. It's down a hand on the stair wall. Water like that doesn't go down."`);
+        S.by(`"Promised, I told you. Not locked."`); // KEPT (his word from the shift, content/rumors.json r-promised)
+        S.by(`"A hand a night is what I make it, and faster as it goes. Two more nights and you could walk down to that door with dry boots."`);
+      },
+      reads: { tally: { hero: 'barley', skill: 'Insight', dc: 12, opens: 'tally', text: `(insight) He came looking for you. He did not go to the tally-man.` } },
+      ask: [
+        one('who', 'lymen', `Who?`, function (S) { S.by(`"Night hands. I don't know faces after dark and I don't want to."`); }),
+        one('tally', 'barley', `You could have told the tally-man.`, function (S) { S.by(`"And have the house come down early and find a crew at its water? They'd hand somebody to the dwarves by morning. It'd be whoever was nearest."`); S.by(`"That's me. Or it's you."`); }, { read: 'tally', skill: shade('Insight') }),
+        one('hours', 'barley', `What hours does it turn?`, function (S) { S.by(`"Starts after second bell. Stops before I'm up. I've not sat and counted."`); }, { ok: function (S) { return !S.asked.tally; } }),
+        one('wheel', 'vivian', `Night hands with a wheel. That's not a pry-bar crew.`, function (S) { S.by(`"No. Somebody's spent money. That's what frightens me."`); }),
+        one('thing', 'aurdin', `The thing in that water. It lets them?`, function (S, e) {
+          if (!keeper(S)) { S.by(`"There's nothing in that water now. You'd know. It's why they dare."`); return; }
+          S.by(`"It hasn't stirred. There's one stands at the edge the whole night with a face on that isn't his, and a ring of filings poured round the water."`); S.by(`"It doesn't come up while he's there."`); }, { skill: function (S) { return keeper(S) ? 'Arcana' : null; } }),
+        others('go', `We'll go and look.`, function (S) { S.by(`"Look at night. And look before the third one."`); })
+      ],
+      close: function (S) { S.narr(`Hob turns his lamp up again, for the look of it, and goes back to his shift.`); },
+      after: function (S) { ST.hint(S, `The rendering yard, east end of the Shaft Rows. You'll smell it before you see it.`); } },
+
+    // ================================================================ THE TOWN. Gull at his corner: WHO
     gull: { who: 'gull', what: 'at his corner', turns: 1, leave: 'LEAVE IT',
       open: function (S) {
         S.by(`"I hire by day. What a man does with my corner's hands after dark, I don't hear."`);
-        if (!keeper(S)) S.by(`"Every hand on the Rows knows what you four did to that water. You took the dog off the gate. Hask only walked in."`), S.f.stairWho = 1;
+        if (!keeper(S)) { S.by(`"Every hand on the Rows knows what you four did to that water. You took the dog off the gate. Hask only walked up to it."`); S.f.stairWho = 1; }
       },
       reads: {},
       ask: [
         one('coin', 'barley', `You said you'd found every way to turn a coin in this town. This is one of them.`, function (S) { S.f.stairWho = 1;
           S.by(`"It was. Not that stair. I told Hask not that stair."`); S.by(`"Twenty years a pry-bar captain and never lost a man. Three with him. One of them's no miner."`); }, { skill: function () { return 'his own man'; } }),
-        one('naming', 'lymen', `The council is naming us for it. Whoever you're covering will let it happen.`, function (S, e) {
-          if (S.made(e, 'Persuasion', 13)) { S.f.stairWho = 1; S.by(`"Hask. That's all you get, and you didn't get it here."`); } else S.by(`"Then go and look, paladin. They'll be down after second bell."`); }, { skill: shade('Persuasion') }),
-        one('map', 'vivian', `It's Hask. He had the east map in the spring.`, function (S) { S.f.stairWho = 1; S.by(`"You carried it. You'd know."`); }),
-        one('when', 'aurdin', `When do your corner's hands go down, the ones you don't hear about?`, function (S) { S.by(`"After second bell. I'd not know."`); })
+        one('naming', 'lymen', `Somebody will answer to the dwarves for that stair. Whoever you're covering will let it be you.`, function (S, e) {
+          if (S.made(e, 'Persuasion', 13)) { S.f.stairWho = 1; S.by(`"Hask. That's all you get, and you didn't get it here."`); } else S.by(`"Then go and look, paladin. They're down after second bell."`); }, { skill: shade('Persuasion') }),
+        one('bigger', 'vivian', `It's Hask. Wheels and pipe. He always thought bigger than his bar.`, function (S) { S.f.stairWho = 1; S.by(`"You'd know them better than I do, candle-girl."`); }),
+        one('when', 'aurdin', `When do your corner's hands go down, the ones you don't hear about?`, function (S) { S.by(`"After second bell. I'd not know."`); }),
+        others('nothing', `Then you've heard nothing.`, function (S) { S.by(`"That's what I'm paid for."`); })
       ],
-      close: function (S) { S.narr(S.f.stairWho ? `Gull turns back to his corner. He has said a name, and he will not say it twice.` : `Gull turns back to his corner.`); } },
+      close: function (S) { S.narr(S.f.stairWho ? `Gull turns back to his corner. He has said a name, and he will not say it twice.` : `Gull turns back to his corner.`); },
+      after: function (S) { ST.hint(S, `Two doors up the Rows from this corner. The yard with the kettles.`); } },
 
     // ---------------------------------------------------------------- Brennan at his forge: HOW (the plain layer gives the wheelwright; the rest is Barley's or Aurdin's)
     brennan: { who: 'brennan', what: 'at his forge', turns: 2, leave: 'LEAVE IT',
@@ -114,15 +171,17 @@
           if (!S.made(e, 'Investigation', 11)) { S.by(`"Coin. It spent."`); return; }
           S.f.stairHow = 2; S.by(keeper(S) ? `"New coin. Wheelwrights don't have new coin."` : `"Old silver. His own, by the look of it."`); S.by(`"He counted it twice. A man told it was carpentry doesn't count twice."`); }, { skill: shade('Investigation') }),
         one('unmarked', 'vivian', `Unmarked, the lot?`, function (S) { S.by(`"Everything I sell the Rows is unmarked. That's what they pay for."`); }),
-        one('whobought', 'lymen', `Would you know him again?`, function (S) { S.by(`"A wheelwright with a mallet through his belt. The Rows have one."`); })
+        one('whobought', 'lymen', `Would you know him again?`, function (S) { S.by(`"A wheelwright with a mallet through his belt. The Rows have one."`); }),
+        others('wheels', `A wheel for what?`, function (S) { S.by(`"For turning. Ask the man who bought it."`); })
       ],
       close: function (S) { S.narr(`Brennan takes the hammer up again.`); } },
 
-    // ---------------------------------------------------------------- Kess at her door: the hour, what the first crews knew, and (Barley's read, the Keeper standing) whose silver
+    // ---------------------------------------------------------------- Kess at her door: Hob's word for a party without Vivian, the hours, the first crews, whose silver
     kess: { who: 'kess', what: 'at her door', turns: 2, leave: 'LEAVE IT',
       open: function (S) {
         S.by(`"A penny a night, dreams included."`); // KEPT (content/npcs.json kess)
-        S.by(`"Three nights I've heard a wheel turning where no wheel is. They go down by the daytime way after second bell, when the shift's up and the book's shut."`);
+        if (!S.f.stairClock) { S.f.stairWord = 1; S.by(`"Hob sent a boy round. He wants you lot. I said I rent beds, I don't keep a diary."`); }
+        S.by(`"Two nights I've heard a wheel turning where no wheel is. It starts after second bell and it's stopped by fourth, when the shift's up and the book's shut."`);
         if (!keeper(S)) S.by(`"Nobody's silver in it. After you lot it was only water. Any fool with a wheel."`);
       },
       reads: { wheel: { hero: 'barley', skill: 'Insight', dc: 12, opens: 'whose', ok: keeper, text: `(insight) She knows more about that wheel than the sound of it.` } },
@@ -132,61 +191,142 @@
         { id: 'firstBlunt', who: ['lymen', 'aurdin'], ok: function (S, e) { return !S.asked.first && !S.made(e, 'History', 12); }, say: function () { return `Did crews ever go that deep, in your day?`; },
           run: function (S) { S.by(`"Not twice."`); } },
         one('whose', 'barley', `You know whose wheel it is.`, function (S) { S.f.stairPaid = 1;
-          S.by(`"I know whose silver. A quiet old man who buys what the knacker can't render. Pays on time."`); S.by(`"He's stood four of my sleepers their penny all month. The four that carried pipe."`); }, { read: 'whose', skill: shade('Insight') }),
+          S.by(`"I know whose silver. A quiet old man who buys what the knacker can't render. Pays on time."`); S.by(`"He's stood four of my sleepers their penny all month. The four that carry pipe."`); }, { read: 'whose', skill: shade('Insight') }),
         one('sleep', 'barley', `Your sleepers heard it too?`, function (S) { S.by(`"They hear everything. They say nothing. That's what a penny buys."`); }),
-        one('way', 'vivian', `The daytime way. Past Thrane's book, with pipe on their shoulders?`, function (S) { S.by(`"The book shuts at second bell. What walks by a shut book was never there."`); })
+        one('way', 'vivian', `The daytime way. Past Thrane's book, with pipe on their shoulders?`, function (S) { S.by(`"The book shuts at second bell. What walks by a shut book was never there."`); }),
+        others('penny', `Here's your penny.`, function (S) { S.by(`"Then you've a bed, and I've said my piece."`); })
       ],
-      close: function (S) { S.narr(`Kess coughs into her sleeve, and waits for the penny or the back of you.`); } },
+      close: function (S) { S.narr(`Kess coughs into her sleeve, and waits for the penny or the back of you.`); },
+      after: function (S) { ST.hint(S, `He's the far end of this street from here. The yard with the smoke.`); } },
 
-    // ---------------------------------------------------------------- Brennock at the rendering yard: WHO PAID. Nothing to strangers (RULED 11-22); all of it behind Vivian
-    brennock: { who: 'brennock', what: 'at the rendering yard', turns: 2, leave: 'LEAVE IT',
+    // ---------------------------------------------------------------- Brennock: "the one who knows where night crews go and which is which". Nothing to strangers (RULED
+    // 11-22). With Vivian: she learns HERE that the map she carried in the spring was this stair's; then which crew, which way down, which hours; then who drew on it
+    brennock: { who: 'brennock', what: 'at the rendering yard', turns: 3, leave: 'LEAVE IT',
       open: function (S) {
         S.by(`"Dead stock in, tallow and glue out."`); // KEPT
         if (withViv(S)) S.narr(`He nods at Vivian the way you nod at a courier. "Candle-girl." Neither of them says a word about maps in front of you.`); // KEPT (C.TALK16.brennock)
       },
       reads: { tally: { hero: 'vivian', skill: 'Perception', dc: 13, opens: 'tally', ok: function (S) { return keeper(S) && withViv(S); }, text: `(perception) Two tallies are chalked on the yard post. One is Brennock's hand. The other is small and very neat.` } },
       ask: [
-        one('whofor', 'vivian', `The east map. The one that showed the stair past the mark. Who was it for?`, function (S) {
-          S.by(keeper(S) ? `"You carried it. Couriers don't ask."` : `"Nobody's. It was an old map and Hask had it already. Whoever killed what kept that stair did the rest."`); }),
-        one('page', 'vivian', `The council has four names on its table for that stair and one of them is mine. Yours is the next one down the page.`, function (S, e) {
-          if (!S.made(e, 'Persuasion', 13)) { S.by(`"Go and sell candles, girl."`); return; }
-          S.f.stairPaid = 1; S.by(`"The booth. Same as ever. You sold the candles yourself."`); S.by(`"But he drew on it first. My partner. He's wanted that door since before you were born, and he found a wheelwright who'd listen."`); },
-          { ok: keeper, needs: function (S) { return !!S.asked.whofor; }, skill: shade('Persuasion') }),
-        one('tally', 'vivian', `Whose is the neat hand on your post?`, function (S) { S.by(`"A partner's. Yards have them."`); S.narr(`He rubs the smaller tally out with his thumb.`); }, { read: 'tally' }),
+        one('whose', 'vivian', `Somebody's running a wheel on the daytime way. Whose crew goes down there?`, function (S) { S.f.stairKnows = 1;
+          S.by(`"You'd know. You carried it."`); S.narr(`She does not answer at once.`);
+          S.by(`"The east map, in the spring. The one with the stair on it. You took it to the booth with the candles, same as the others."`); }),
+        one('press', 'vivian', `Then you'll tell me which crew, which way, and what hours. Or I'll tell Hob where the maps come from.`, function (S, e) {
+          S.f.stairWho = 1;
+          if (!S.made(e, 'Persuasion', 13)) { S.by(`"Hask. That's what you get."`); return; }
+          S.f.stairWhen = 1; S.by(`"Hask. Down the daytime way, past the shut book, second bell to fourth. The wheel's at the old sump head."`); S.by(`"I sold a map, girl. I didn't sell a stair."`); },
+          { needs: function (S) { return !!S.asked.whose; }, skill: shade('Persuasion') }),
+        one('drew', 'vivian', `Who put the stair on it? You don't draw.`, function (S) {
+          if (!keeper(S)) { S.by(`"It was always on it. Nobody wanted it while the water had something in it. You saw to that."`); return; }
+          S.f.stairPaid = 1; S.by(`"My partner. He's wanted that door since before you were born, and this spring he found a wheelwright who'd listen."`); S.narr(`He rubs the smaller tally off the post with his thumb.`); },
+          { needs: function (S) { return !!S.asked.whose; } }),
+        one('tally', 'vivian', `Whose is the neat hand on your post?`, function (S) { S.by(`"A partner's. Yards have them."`); }, { read: 'tally', ok: function (S) { return !S.asked.drew; } }),
         { id: 'strangers', ok: function (S, e) { return e.key !== 'vivian'; }, say: function () { return `Which shafts do the night crews watch?`; }, run: function (S) { S.by(`"I render stock. Ask a miner."`); } }
       ],
-      close: function (S) { S.narr(`Brennock goes back to the kettles.`); } },
+      close: function (S) { S.narr(`Brennock goes back to the kettles.`); },
+      after: function (S) { if (S.f.stairKnows && S.has('lymen')) { S.hero('lymen', `You didn't know.`); S.hero('vivian', `I knew I carried maps. I never once unrolled one.`); } } },
 
-    // ---------------------------------------------------------------- Marta at her pies, only with Vivian: the realm's "won't say unless danger escalates", the day it does
-    marta: { who: 'marta', what: 'at her pies', turns: 1, leave: 'EAT',
-      open: function (S) {
-        S.by(`"Sit. Eat that."`);
-        S.by(`"Casper came by before light. He's kept the candles out of what the east side's man read to the council. He wants it known that he did."`);
-        S.by(`"Two years I've said nothing about what you carry. I'm saying it now. Get them tonight, or Casper's favour is all that stands between you and that stair."`);
-      },
-      reads: {},
-      ask: [
-        one('price', 'vivian', `What does Casper want for it?`, function (S) { S.by(`"He hasn't said. That's the dear kind."`); }),
-        { id: 'friends', ok: function (S, e) { return e.key !== 'vivian'; }, say: function () { return `We'll see her through it.`; }, run: function (S) { S.by(`"See that you do. And finish that. I don't bake for the plate."`); } }
-      ],
-      close: function (S) { S.narr(`Marta turns back to the oven, and does not watch them go.`); } },
-
-    // ---------------------------------------------------------------- The Vizardry mask-booth on vice row: WHO PAID, only with the Keeper standing. No figure stands at
-    // the booth on the grid: its row on the review shelf plays it over Gull's corner (ST.sceneFor, stairAs)
+    // ---------------------------------------------------------------- The Vizardry mask-booth on vice row, only with the Keeper standing: Aurdin names the school; with
+    // the vizard in hand (from the wheel), the house. No figure stands at the booth on the grid: its row plays it over Gull's corner (ST.sceneFor, stairAs)
     booth: { who: 'booth', what: 'at the Vizardry mask-booth', turns: 2, leave: 'LEAVE IT',
       open: function (S) { S.narr(`The Vizardry mask-booth. Crude vizards with a hedge-glamour, a gold the hour. The real house is somewhere else.`); S.by(`"A gold the hour. Any face you like but your own."`); }, // (the narration KEPT: content/maps/silverton.json)
       reads: {},
       ask: [
-        one('candles', 'vivian', `The heavy box of candles went to this booth last month. You don't burn that many in a mask stall.`, function (S) { S.by(`"Candles, is it. We've no order in."`); }),
-        one('binding', 'aurdin', `A bound water cannot follow its water out of the place it was bound. A night crew does not know that. Someone who has read on bindings does.`, function (S) { S.f.stairPaid = 1;
-          S.by(`"The house doesn't discuss what its patrons read."`); S.narr(`Which is an answer.`); }, { ok: function (S, e) { return keeper(S) && S.made(e, 'Arcana', 12); }, skill: shade('Arcana') }),
-        one('buys', 'aurdin', `Who buys here, besides the curious?`, function (S) { S.by(`"Masks are a gold the hour."`); }, { ok: function (S, e) { return !S.asked.binding && !(keeper(S) && S.made(e, 'Arcana', 12)); } }),
+        { id: 'mask', all: true, lead: 'the wheel', ok: function (S) { return !!S.f.stairMask && keeper(S); }, say: function () { return `This is one of yours. It was left by a pump in the Warrens. Who had it by the night?`; },
+          run: function (S) { S.f.stairHouse = 1; S.f.stairPaid = 1; S.narr(`The booth's hand turns the vizard over, and finds the mark inside the brow, and wishes he had not.`); S.by(`"That one went out on account. Twelve nights paid ahead. The house with the knacker's ledger. The one that pays in new coin."`); S.by(`"You didn't have it from me."`); } },
+        one('candles', 'vivian', `The heavy box of candles came to this booth in the spring. You don't burn that many in a mask stall.`, function (S) { S.by(`"Candles, is it. We've no order in."`); }),
+        one('circle', 'aurdin', `A bound water, held in a ring of silver and iron filings. That is a warding circle turned inward. Abjuration. Who in this town buys a Sealward man by the night?`, function (S) { S.f.stairPaid = 1;
+          S.by(`"The house doesn't discuss what its patrons hire."`); S.narr(`Which is an answer.`); }, { ok: function (S, e) { return keeper(S) && !!S.f.stairClock && S.made(e, 'Arcana', 12); }, skill: shade('Arcana') }),
+        one('buys', 'aurdin', `Who buys here, besides the curious?`, function (S) { S.by(`"Masks are a gold the hour."`); }, { ok: function (S, e) { return !S.asked.circle && !(keeper(S) && !!S.f.stairClock && S.made(e, 'Arcana', 12)); } }),
         { id: 'face', ok: function (S, e) { return e.key !== 'vivian' && e.key !== 'aurdin'; }, say: function () { return `Not today.`; }, run: function (S) { S.by(`"Another day, another face."`); } }
       ],
       close: function (S) { S.narr(`The vizards turn a little on their hooks.`); } },
 
-    // ================================================================ SCENE 4: the catch at Geirmund's wedge, in the supper's shape. Ends on S.end: 'dealt' (the ledger
-    // follows), 'cut', 'fight' or 'left' -- and sets none of the built scene's flags (the head of this file)
+    // ================================================================ NIGHTS 1 AND 2: the crew at the wheel on the daytime way, the seal not yet cut. With the Keeper
+    // standing, the one in the vizard is at the water's edge (the head of this file). Stopped here, nothing leaves the tomb. No figures stand at a wheel on the
+    // grid: the row plays this over Geirmund's wedge (ST.sceneFor, stairNight)
+    wheel: { who: 'hask', what: 'at the wheel, on the daytime way', turns: 6, leave: 'LEAVE', place: 'The Warrens',
+      open: function (S) {
+        S.narr(`The daytime way ends at an old sump head. A wheel turns in it, a man on the bellows, pipe running off into the dark toward the stair. Four of them, and one lamp.`);
+        if (keeper(S)) S.narr(`At the water's edge beyond them stands a fifth, quite still, in a crude vizard from the row. A ring of grey filings is poured on the stone round the stair's mouth, and the water inside it does not move.`);
+        S.by(`"Shift's over, whoever you are. This is night work."`);
+        if (keeper(S)) S.narr(`The one in the vizard turns his painted face to you, scuffs a gap in the ring with his boot, and walks away down the pipe-run without hurrying. Behind him the water begins to stir.`);
+        else S.by(`"And you'd know this water. You emptied it of what mattered."`);
+      },
+      reads: {},
+      ask: [
+        { id: 'who', all: true, lead: 'Gull', ok: function (S) { return !!S.f.stairWho; }, say: function () { return `Hask. Gull told you not this stair.`; },
+          run: function (S) { S.named = 1; S.by(`"Gull talks."`); S.narr(`The two on the bellows look at each other, and then at the water.`); } },
+        { id: 'how', all: true, lead: 'Brennan', ok: function (S) { return S.f.stairHow >= 2; }, say: function () { return `Wheelwright. Brennan says somebody told you this was carpentry.`; },
+          run: function (S) { S.turned = 1; S.end = 'dealt'; S.by(`"It was a wheel and a pipe. Nobody said whose water."`, null, 'wheelwright'); S.narr(`He knocks the pin out of the wheel himself. It runs back a quarter turn and is still.`); S.by(`"Then it's done, and we're paid for two nights of three. Come away."`); S.narr(`They go up the daytime way. Nobody looks back at the stair.`); } },
+        { id: 'paid', all: true, lead: 'the partner', ok: function (S) { return !!S.f.stairPaid && keeper(S); }, say: function () { return `The quiet old man who pays you has just walked off and left you with what's in that water.`; },
+          run: function (S) { S.end = 'dealt'; S.by(`"He said it couldn't come up."`); S.narr(`Behind him the water on the stair lifts, and looks.`); S.by(`"Leave the wheel. Leave it."`); S.narr(`They go up the daytime way at a run.`); } },
+        one('stop', 'lymen', `Stop the wheel. Now.`, function (S) {
+          if (S.named) { S.end = 'dealt'; S.narr(`Hask looks at the two on the bellows. They have already let go of it.`); S.narr(`The wheel runs down by itself. They go up the daytime way without a word.`); return; }
+          S.end = 'fight'; S.by(`"Three nights' pay says no."`); S.narr(`Hask takes up the pry-bar. The wheelwright keeps his hand on the wheel.`); }),
+        one('viv', 'vivian', `Hask. I've carried your maps two years. You know my face, and you know what this is.`, function (S, e) { // KEPT (deep.vivSteps); the endings re-set to the wheel
+          if (S.named || S.made(e, 'Persuasion', 13)) { S.end = 'dealt'; S.narr(`Hask looks at her a long moment. Then he kicks the pin out of the wheel, and the four of them go up the daytime way without a word. They will remember who stood between them and the dwarves.`); }
+          else { S.end = 'fight'; S.narr(`Hask laughs. "Candle-girl. Go home. Or don't." The pry-bars come up.`); } }, { skill: shade('Persuasion') }),
+        one('circle', 'aurdin', `That was a warding circle, turned inward. Abjuration. Somebody bought you a Sealward man.`, function (S) { S.f.stairPaid = 1; S.by(`"Bought him by the night. He's cost more than the four of us and the wheel."`); S.by(`"And he's gone, so I'd talk less and stand further from that water."`); },
+          { ok: function (S, e) { return keeper(S) && S.made(e, 'Arcana', 12); }, skill: shade('Arcana') }),
+        one('ring', 'aurdin', `What was the ring for?`, function (S) { S.by(`"For keeping us alive. Ask him. If you can catch him."`); }, { ok: function (S, e) { return keeper(S) && !S.asked.circle && !S.made(e, 'Arcana', 12); } }),
+        one('cut', 'barley', `(Name a price for looking the other way.)`, function (S, e) { // KEPT (deep.cutName, cutTaken, cutFails); the roll silent
+          if (S.made(e, 'Intimidation', 15)) { S.end = 'cut'; S.narr(`Hask counts it out without looking at you. "Two hundred. Cheap, for what's down here."`); }
+          else S.narr(`Hask laughs at the number. "You haven't the stomach, and I haven't the time."`); }, { skill: shade('Intimidation') }),
+        { id: 'fight', all: true, last: true, say: function () { return `CHALLENGE THEM`; }, run: function (S) { S.end = 'fight'; S.narr(`Hask takes up the pry-bar. The wheelwright keeps his hand on the wheel.`); } }
+      ],
+      close: function (S) {
+        if (!S.end) { S.end = 'left'; S.narr(`You leave them to it. The wheel goes on turning behind you.`); return; }
+        if (S.end === 'dealt' && keeper(S)) { S.f.stairMask = 1; S.narr(`On the stone by the sump head lies a vizard, face up.`); }
+        if (S.end === 'fight') S.narr(`(The draft ends here: a fight with the four at the sump head, the Keeper awake in the water beside it. Won, the wheel is stopped and the ledger comes up.)`);
+        if (S.end === 'cut') S.narr(`(The draft ends here: 200 silver, renown -1, the wheel turns on, and the party has spent a night.)`);
+      },
+      next: function (S) { return S.end === 'dealt' ? 'ingrithStair' : null; } },
+
+    // ---------------------------------------------------------------- INGRITH ON THE STAIR, the crew stopped at the wheel: "we have to magic the rest of the water out and
+    // have ingrith meet them there". The seat's telling of the magic: the Keeper is bound by the warrant, the warrant is in her book, and she asks it to stand aside
+    ingrithStair: { who: 'ingrith', what: 'on the stair', turns: 2, leave: 'SAY NOTHING', place: 'The Warrens',
+      open: function (S) {
+        S.narr(`On the stair the water is at your knees and going down. Nobody is pumping it. It goes down the steps like something walking, and it leaves the stone dry behind it.`);
+        S.narr(`A lamp comes up from below. A dwarf in a grey cleric's coat, a ledger under her arm.`); // KEPT (deep.ingrithCome), re-set to the stair
+        S.by(`"The ledger felt the water start to go. It has been waiting to learn who would come for it. I did not expect it to be you."`);
+        if (keeper(S)) S.by(`"The keeper is bound by the warrant, and the warrant is in this book. I have asked it to stand aside tonight. It will be asked back."`);
+        else S.by(`"The keeper is gone from this stair, and the ledger knows who by. We will speak of that another night. Tonight the water goes down our own drain."`);
+        S.by(`"The seal on that door is whole. It will be whole in the ledger. That is a line I have never written about the surface."`);
+      },
+      reads: { waited: { hero: 'barley', t: 1, skill: 'Insight', dc: 12, opens: 'waited', text: `(insight) She was below that door before you were above it.` } },
+      turn: { 2: function (S) {
+        S.by(`"I am Ingrith Scalebeam. I keep Rekknar's ledger in Solskaft, and the water covenant, and the count of everything that goes up or down the highway. It has been a short count for a long time."`); // KEPT from here (deep.ingrithName, ingrithDoor, ingrithWarrant)
+        S.by(`"I will not ask you for anything tonight. The ledger does not buy with favours."`);
+        S.by(`"But it writes what it saw, and it saw four surface hands stop a crew at our water. Our front door opens for you: the four of you, and nobody else. Not the town. Not the council. You."`); // (re-cut: "at the dead" is "at our water" here)
+        S.by(`"Nobody up there will know why. Let them wonder."`);
+        S.by(`"One more line tonight. The door-warden Audun's line ended at the Third Lamp, and his shield is still on his bones, at the foot of the second wedge."`);
+        S.by(`"The ledger releases it to you. Take it off him yourself. Nobody hands the dead's gear across; that is the law."`);
+      } },
+      ask: [
+        { id: 'house', all: true, t: 1, lead: 'the booth', ok: function (S) { return !!S.f.stairHouse && keeper(S); }, say: function () { return `There is a house behind them. It bought the wheel, and it bought an abjurer by the night to hold your keeper down.`; },
+          run: function (S) { S.f.stairFifth = 1; S.narr(`She does not write that at once.`); S.by(`"Four hands and a purse. The ledger has no column for a purse."`); S.by(`"It will rule one. It has ruled columns for less."`); } },
+        { id: 'paidOnly', all: true, t: 1, lead: 'the partner', ok: function (S) { return !!S.f.stairPaid && !S.f.stairHouse && keeper(S); }, say: function () { return `Somebody paid for this. A wizard's man held your keeper down while they pumped.`; },
+          run: function (S) { S.by(`"Somebody. The ledger does not write somebody."`); S.by(`"When you have the house, bring it down this stair."`); } },
+        one('names', 'lymen', `Hask, and three who followed him.`, function (S) { S.by(`"Then it writes a name."`); S.by(`"And it writes that surface folk stopped them. That is a line it has not had to write in seventy years."`); }, { t: 1, ok: function (S) { return !!S.f.stairWho; } }), // (the second line KEPT: deep.ingrithStopped)
+        one('hands', 'lymen', `Four from the Shaft Rows. We don't have their names.`, function (S) { S.by(`"Then it writes four hands."`); S.by(`"And it writes that surface folk stopped them. That is a line it has not had to write in seventy years."`); }, { t: 1, ok: function (S) { return !S.f.stairWho; } }),
+        one('waited', 'barley', `You were under that door the whole time. You let them pump.`, function (S) { S.by(`"For a night more than I liked. If the garrison goes up a stair into a town, that has been done once, and I have read what the winter cost on both sides of the door."`); S.by(`"So I waited to learn whether anyone up there keeps your one law but us."`); }, { t: 1, read: 'waited', skill: shade('Insight') }),
+        one('aside', 'aurdin', `You asked a bound thing to stand aside, and it stood aside.`, function (S) { S.by(`"The warrant binds it to the ledger. Not to the water. Few remember the order of those words."`); }, { t: 1, ok: function (S, e) { return keeper(S) && S.made(e, 'Religion', 12); }, skill: shade('Religion') }),
+        one('drain', 'aurdin', `Where does the water go?`, function (S) { S.by(`"Where we send it. It is our stair."`); }, { t: 1, ok: function (S, e) { return !S.asked.aside && !(keeper(S) && S.made(e, 'Religion', 12)); } }),
+        one('mine', 'vivian', `Write mine under theirs. I carried the map that showed them the stair.`, function (S) { S.f.stairOwned = 1; S.narr(`The pen stops, and then goes on.`); S.by(`"The ledger has a line for couriers. It is a short one."`); S.by(`"It will also write that the courier came down here and said so, and that is a longer line."`); }, { t: 1, ok: function (S) { return !!S.f.stairKnows; } }),
+        one('maps', 'vivian', `They had a map. Somebody up there sells the way down.`, function (S) { S.by(`"Then somebody up there has a line coming. I will leave it empty until you fill it."`); }, { t: 1, ok: function (S) { return !S.f.stairKnows; } }),
+        one('door', 'lymen', `The door at the bottom. It was never locked?`, function (S) { S.by(`"Promised. It opens to the ones the ledger has written. As of tonight that is four more than it was."`); }, { t: 2 }),
+        one('late', 'barley', `And if we'd come a night later?`, function (S) { S.by(`"Then I would have met you among the dead, with less to give."`); }, { t: 2 }),
+        one('man', 'aurdin', `The man in the mask. Will your keeper know him again?`, function (S) { S.by(`"It was held in a circle for two nights by a face that was not a face. It will know the smell of his silver."`); }, { t: 2, ok: keeper }),
+        one('after', 'vivian', `Does the water come back?`, function (S) { S.by(`"When you have gone through. A promise wants its water."`); }, { t: 2 })
+      ],
+      close: function (S) {
+        S.narr(`She goes down ahead of you and sets her palm to the door at the stair's foot. It opens inward, onto lamps.`);
+        S.by(`"Come down. The door knows your faces now. Go and see the king. He stands at the vault door; he always does."`); // (re-cut from deep.ingrithStair)
+      } },
+
+    // ================================================================ NIGHT 3: the stair dry, the seal cut, the crew at Geirmund's wedge -- the catch, in the supper's
+    // shape. Ends on S.end: 'dealt' (the ledger follows), 'cut', 'fight' or 'left'
     catch: { who: 'hask', what: 'at Geirmund\'s wedge', turns: 6, leave: 'LEAVE', place: 'Sólskaft',
       open: function (S) {
         S.narr(`Below the door, the top tier of a tomb: niches in dressed stone, the dead in rows.`); // KEPT (deep.crewCatch)
@@ -196,17 +336,15 @@
       },
       reads: {},
       ask: [
-        // what the town gave: no roll
         { id: 'who', all: true, lead: 'Gull', ok: function (S) { return !!S.f.stairWho; }, say: function () { return `Hask. Gull told you not this stair.`; },
           run: function (S) { S.named = 1; S.by(`"Gull talks."`); S.narr(`The two with the bars look at each other, and then at the stair.`); } },
         { id: 'how', all: true, lead: 'Brennan', ok: function (S) { return S.f.stairHow >= 2; }, say: function () { return `Wheelwright. Brennan says somebody told you this was carpentry.`; },
           run: function (S) { S.turned = 1; S.narr(`The wheelwright sets the mallet down on the stone, carefully, and steps to your side of the lamp.`); S.by(`"It was a wheel and a pipe. Nobody said there were people in the walls."`, null, 'wheelwright'); S.by(`"Three, then. Still three."`); } },
-        { id: 'paid', all: true, lead: 'the partner', ok: function (S) { return !!S.f.stairPaid && keeper(S); }, say: function () { return `The knacker's partner pays on time. He won't be standing next to you when the council hands you down this stair.`; },
+        { id: 'paid', all: true, lead: 'the partner', ok: function (S) { return !!S.f.stairPaid && keeper(S); }, say: function () { return `The quiet old man who pays you won't be standing next to you when the dwarves come up that stair.`; },
           run: function (S) { S.end = 'dealt'; S.by(`"He said the dwarves never come up."`); S.by(`"He said a good deal. The silver was ours. All he wanted was the writing off that door, on a sheet."`); S.narr(`He drops the sack. They go up the stair, and nobody looks at the niches on the way.`); } },
-        // each hero's own
         one('back', 'lymen', `Put it back. All of it. Then walk up that stair ahead of us.`, function (S) {
           if (S.named) { S.end = 'dealt'; S.narr(`Hask looks at the two behind him. They have already put their bars down.`); S.narr(`He drops the sack, and they go up the stair without a word.`); return; }
-          S.end = 'fight'; S.by(`"Up to the council? I'd sooner the dwarves."`); S.narr(`Hask hefts the pry-bar. The wheelwright hangs back by the lamp.`); }), // (the last KEPT: deep.crewFight)
+          S.end = 'fight'; S.by(`"Ahead of you, to what? I'd sooner the dwarves."`); S.narr(`Hask hefts the pry-bar. The wheelwright hangs back by the lamp.`); }), // (the last KEPT: deep.crewFight)
         one('viv', 'vivian', `Hask. I've carried your maps two years. You know my face, and you know what this is.`, function (S, e) { // KEPT (deep.vivSteps, vivWins, vivFails); the roll silent, and sure once he is named
           if (S.named || S.made(e, 'Persuasion', 13)) { S.end = 'dealt'; S.narr(`Hask looks at her a long moment. Then he drops the sack, and the four of them go up the stair without a word. They will remember who stood between them and the dwarves.`); }
           else { S.end = 'fight'; S.narr(`Hask laughs. "Candle-girl. Go home. Or don't." The pry-bars come up.`); } }, { skill: shade('Persuasion') }),
@@ -224,13 +362,13 @@
       },
       next: function (S) { return S.end === 'dealt' ? 'ingrith' : null; } },
 
-    // ================================================================ SCENE 5: Ingrith with the ledger. She has stood on the dwarves' stair since the seal went
+    // ---------------------------------------------------------------- INGRITH AT THE DEAD, night 3: the water went over three nights, the seal tonight
     ingrith: { who: 'ingrith', what: 'with the ledger', turns: 2, leave: 'SAY NOTHING', place: 'Sólskaft',
       open: function (S) {
         S.narr(`A lamp comes along the tier from the far end, where a stair goes up.`); // KEPT (deep.ingrithLamp, ingrithCome)
         S.narr(`A dwarf in a grey cleric's coat, a ledger under her arm. The two of the garrison behind her stop where she stops.`);
-        S.by(`"The ledger felt the water go, three nights ago. It felt the seal go last night, at the second hour."`);
-        S.by(`"I have stood on our stair since, to see what the surface would do about it. The king gave you until tonight."`);
+        S.by(`"The ledger felt the water go, three nights of it. It felt the seal go tonight, at the second hour."`);
+        S.by(`"I have stood on our stair since the water moved, to see what the surface would do about it."`);
         S.by(`"It has been waiting for me to come down and write who."`); // KEPT (deep.ingrithLedger)
       },
       reads: { boots: { hero: 'barley', t: 1, skill: 'Insight', dc: 12, opens: 'watched', text: `(insight) Her boots are dry and her lamp is half burned down. She did not come down that stair just now.` } },
@@ -245,18 +383,21 @@
         S.by(`"That sack goes back on the bodies it came off. Not by me; by you. The pried niches, at the near end of the top tier."`);
       } },
       ask: [
-        { id: 'fifth', all: true, t: 1, lead: 'the partner', ok: function (S) { return !!S.f.stairPaid && keeper(S); }, say: function () { return `There is a fifth. A wizard's man in Silverton told them how to take the water. He wanted the writing off your door.`; },
-          run: function (S) { S.f.stairFifth = 1; S.narr(`She does not write that at once.`); S.by(`"That is not a hand. That is a reader."`); S.by(`"The ledger will hold a line open for him. It has held lines open longer."`); } },
+        { id: 'house', all: true, t: 1, lead: 'the booth', ok: function (S) { return !!S.f.stairHouse && keeper(S); }, say: function () { return `There is a house behind them. It bought the wheel, and it bought an abjurer by the night to hold your keeper down.`; },
+          run: function (S) { S.f.stairFifth = 1; S.narr(`She does not write that at once.`); S.by(`"Four hands and a purse. The ledger has no column for a purse."`); S.by(`"It will rule one. It has ruled columns for less."`); } },
+        { id: 'fifth', all: true, t: 1, lead: 'the partner', ok: function (S) { return !!S.f.stairPaid && !S.f.stairHouse && keeper(S); }, say: function () { return `There is a fifth. A wizard's man held your keeper down while they pumped, and somebody paid him. He wanted the writing off your door.`; },
+          run: function (S) { S.narr(`She does not write that at once.`); S.by(`"That is not a hand. That is a reader."`); S.by(`"The ledger will hold a line open for him. When you have his house, bring it down this stair."`); } },
         one('names', 'lymen', `Hask, and three who followed him.`, function (S) { S.by(`"Then it writes a name."`); S.by(`"It will write that surface folk stopped them. That is a line it has not had to write in seventy years."`); }, { t: 1, ok: function (S) { return !!S.f.stairWho; } }), // (the second line KEPT: deep.ingrithStopped)
         one('hands', 'lymen', `Four from the Shaft Rows. We don't have their names.`, function (S) { S.by(`"Then it writes four hands."`); S.by(`"It will write that surface folk stopped them. That is a line it has not had to write in seventy years."`); }, { t: 1, ok: function (S) { return !S.f.stairWho; } }),
-        one('watched', 'barley', `You watched them work. You could have stopped it the first night.`, function (S) { S.by(`"With a garrison, up a stair, into a town. That was done once. I have read what the winter cost, on both sides of the door."`); S.by(`"So I waited to learn whether anyone up there keeps your one law but us."`); }, { t: 1, read: 'watched', skill: shade('Insight') }),
+        one('watched', 'barley', `You watched them work. You could have stopped it the first night.`, function (S) { S.by(`"With a garrison, up a stair, into a town. That was done once. I have read what the winter cost, on both sides of the door."`); S.by(`"So I waited to learn whether anyone up there keeps your one law but us. You were a night later than I hoped."`); }, { t: 1, read: 'watched', skill: shade('Insight') }),
         one('warrant', 'aurdin', `A warrant is an oath in Rekknar's ledger. Then the cut is written against the ones who cut it, and not against the town?`, function (S) { S.by(`"Against four hands. Rekknar does not reckon towns. Kings do that."`); }, { t: 1, ok: function (S, e) { return S.made(e, 'Religion', 12); }, skill: shade('Religion') }),
         one('town', 'aurdin', `Does the ledger hold the town to account for this?`, function (S) { S.by(`"The ledger holds hands to account. Ask the king about towns."`); }, { t: 1, ok: function (S, e) { return !S.asked.warrant && !S.made(e, 'Religion', 12); } }),
-        one('mine', 'vivian', `Write mine under theirs. I carried the map that showed them the stair.`, function (S) { S.f.stairOwned = 1; S.narr(`The pen stops, and then goes on.`); S.by(`"The ledger has a line for couriers. It is a short one."`); S.by(`"It will also write that the courier came down here and said so, and that is a longer line."`); }, { t: 1 }),
-        one('meant', 'lymen', `The council meant to hand you four of us for it.`, function (S) { S.by(`"I know. A town deciding something can be heard through a door."`); S.by(`"The ledger would have refused you. It writes hands, not offerings. A wrong name sent down that stair is a second broken oath, and then I could not have kept the king in his door."`); }, { t: 2 }),
-        one('tonight', 'barley', `And if we'd not come tonight?`, function (S) { S.by(`"Then you would be asking the garrison, in your street."`); }, { t: 2 }),
-        one('reader', 'aurdin', `What is written on that door, that a man would pay for a copy?`, function (S) { S.by(`"A warrant. Who swore it, to whom, and what for. He will not have it from me either."`); }, { t: 2, ok: function (S) { return !!S.f.stairFifth; } }),
-        one('casper', 'vivian', `Does your ledger write who kept a name off a council's table?`, function (S) { S.by(`"No. Yours will. Mind what it charges."`); }, { t: 2 })
+        one('mine', 'vivian', `Write mine under theirs. I carried the map that showed them the stair.`, function (S) { S.f.stairOwned = 1; S.narr(`The pen stops, and then goes on.`); S.by(`"The ledger has a line for couriers. It is a short one."`); S.by(`"It will also write that the courier came down here and said so, and that is a longer line."`); }, { t: 1, ok: function (S) { return !!S.f.stairKnows; } }),
+        one('maps', 'vivian', `They had a map. Somebody up there sells the way down.`, function (S) { S.by(`"Then somebody up there has a line coming. I will leave it empty until you fill it."`); }, { t: 1, ok: function (S) { return !S.f.stairKnows; } }),
+        one('later', 'lymen', `And if we had come tomorrow?`, function (S) { S.by(`"Then these niches would be empty, and I would be asking you where three things went. And the king would be asking me."`); }, { t: 2 }),
+        one('king', 'barley', `What does your king do, if nobody comes?`, function (S) { S.by(`"He solves it. He has solved it once before. Your town calls that winter the Burning."`); }, { t: 2 }),
+        one('reader', 'aurdin', `What is written on that door, that a man would pay for a copy?`, function (S) { S.by(`"A warrant. Who swore it, to whom, and what for. He will not have it from me either."`); }, { t: 2 }),
+        one('crews', 'vivian', `They'll come back. Not these four. Others.`, function (S) { S.by(`"To an iron bar and a garrison's lock. A promise was the gentler door."`); }, { t: 2 })
       ],
       close: function (S) {
         S.narr(`Her two set the garrison's iron across the cut door. A broken oath stays broken in the ledger; the crews' road is shut with a lock now, instead of a promise.`); // KEPT (deep.ingrithBars, ingrithStair)
@@ -270,6 +411,8 @@
     var C = D.counter, st = C.state(B), f = st.flags, T = ST.TALKS[id], four = ST.four(B), main = ST.WHO[T.who], i;
     var S = { f: f, id: id, asked: {}, opened: {}, cur: {}, out: [], rolls: {}, turn: 0, end: null, carry: carry || null };
     S.has = function (k) { return four.some(function (e) { return e.key === k; }); };
+    S.heroOf = function (k) { return four.filter(function (e) { return e.key === k; })[0] || null; };
+    S.hero = function (k, line) { if (S.heroOf(k)) S.out.push({ by: 1, line: line, who: ST.WHO[k] }); }; // (the party among itself: a hero's line on that hero's own face)
     S.by = function (line, face, who) { S.out.push({ by: 1, line: line, face: face || undefined, who: ST.WHO[who] || main }); }; S.narr = function (line) { S.out.push({ narr: line }); };
     S.made = function (e, skill, dc) { var k = e.key + ':' + skill + ':' + dc; if (S.rolls[k] == null) { var r = ST.d20(), v = DS.R.skill(e.h, skill, ST.AB[skill]); S.rolls[k] = r + v >= dc; ST.trail(id + ': ' + e.hero.name + ' ' + skill + ' ' + r + (v >= 0 ? ' + ' : ' - ') + Math.abs(v) + ' = ' + (r + v) + ' vs DC ' + dc + (S.rolls[k] ? ', made' : ', missed') + ' (silent)'); } return S.rolls[k]; };
     var wait = function (o) { return o.narr ? sc.narr([o.narr]) : sc.by(o.who, [o.line], o.face); };
@@ -313,8 +456,10 @@
       prompt = last || prompt;
     }
     sc.echo = null; sc.hero = null; S.out = [];
+    if (!T.turns) yield wait(prompt); // (a scene with no opening: its one word is said, not asked over)
     T.close(S); for (i = 0; i < S.out.length; i++) yield wait(S.out[i]);
-    ST.last = { id: id, end: S.end, leads: { who: f.stairWho || 0, how: f.stairHow || 0, paid: f.stairPaid || 0, fifth: f.stairFifth || 0, owned: f.stairOwned || 0 } };
+    if (T.after) { S.out = []; T.after(S); for (i = 0; i < S.out.length; i++) yield wait(S.out[i]); } // (once the one they were talking to has dropped out: the party among itself)
+    ST.last = { id: id, end: S.end, leads: { word: f.stairWord || 0, clock: f.stairClock || 0, hint: f.stairHint || 0, knows: f.stairKnows || 0, when: f.stairWhen || 0, who: f.stairWho || 0, how: f.stairHow || 0, paid: f.stairPaid || 0, mask: f.stairMask || 0, house: f.stairHouse || 0, fifth: f.stairFifth || 0, owned: f.stairOwned || 0 } };
     return S;
   };
   // a scene on the open screen, the floor dimmed behind the words; `next` chains the catch into the ledger
@@ -325,14 +470,16 @@
     ST.sceneLast = sc; D.push(sc); while (!sc.done) yield 1;
     var nx = S && T.next && T.next(S); if (nx) yield* ST.play(B, nx, { turned: S.turned });
   };
-  // which scene a talk opens, the draft on: Papa and the five who stand in Silverton by their own ids; any of the crew, the catch. Marta's only with Vivian
+  // which scene a talk opens, the draft on. Marta for anyone; Mama only with Vivian (without her: her own counter, as ever); Pete; Hob in town or at the camp; the four on
+  // the Rows by their own ids; any of the crew: the wheel on nights 1 and 2 (a row's stairNight), the catch at the dead otherwise
   ST.sceneFor = function (B, npc) {
     if (!ST.on(B) || typeof npc !== 'string') return null;
-    if (D.solskaft && D.solskaft.isCrew && D.solskaft.isCrew(npc)) return 'catch';
-    var fl = B.roam.flags, as = fl['stairAs']; if (npc === 'gull' && typeof as === 'string' && ST.TALKS[as]) return as; // (a stand-in for the simulator alone: Kess keeps her house and the booth has no figure, so no row can
+    var fl = B.roam.flags, as = fl['stairAs'], night = fl['stairNight'];
+    if (D.solskaft && D.solskaft.isCrew && D.solskaft.isCrew(npc)) return night === 1 || night === 2 ? 'wheel' : 'catch';
+    if (npc === 'gull' && typeof as === 'string' && ST.TALKS[as]) return as; // (a stand-in for the simulator alone: Kess keeps her house and the booth has no figure, so no row can
     // stand the party beside either -- a row sets stairAs and E on Gull plays that scene, its own name and face over Gull's corner)
-    if (npc === 'marta') return ST.four(B).some(function (e) { return e.key === 'vivian'; }) ? 'marta' : null;
-    return { papa: 1, gull: 1, brennan: 1, kess: 1, brennock: 1 }[npc] ? npc : null;
+    if (npc === 'lucia') return ST.four(B).some(function (e) { return e.key === 'vivian'; }) ? 'mama' : null;
+    return { marta: 'marta', warrenspete: 'pete', oldhob: 'hob', hobCamp: 'hob', gull: 'gull', brennan: 'brennan', kess: 'kess', brennock: 'brennock' }[npc] || null;
   };
   // THE ONE HOOK: a talk on the grid (js/town.js T.fire), and only with the draft's flag set. Without it this file changes nothing that plays
   var T0 = D.town;
@@ -341,5 +488,5 @@
   var C0 = D.counter;
   if (C0 && C0.talk) { var talk0 = C0.talk; C0.talk = function* (B, id) { var sid = ST.sceneFor(B, id); if (sid) { yield* ST.play(B, sid); return; } yield* talk0.apply(this, arguments); }; }
   var SK = D.solskaft;
-  if (SK && SK.crewScene) { var crew0 = SK.crewScene; SK.crewScene = function* (B) { if (ST.on(B)) { yield* ST.play(B, 'catch'); return; } yield* crew0.apply(this, arguments); }; }
+  if (SK && SK.crewScene) { var crew0 = SK.crewScene; SK.crewScene = function* (B) { if (ST.on(B)) { yield* ST.play(B, ST.sceneFor(B, 'hask')); return; } yield* crew0.apply(this, arguments); }; }
 })();
