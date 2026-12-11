@@ -564,3 +564,291 @@ footprint nearest the top of the picture.
 ```
 
 **PASTE 2 IN HAND 2026-12-10** (the art desk's GUDRUN-125-PAGE-1-CHANDLERY and GUDRUN-125-PAGE-2-BONDED-STORE-AND-RUG, cutter handoffs with cell maps, in Fresh; cut by the cutter seat cut-gudrun-1210 into `hwstores_p1`, 25 pieces, stock, laid nowhere): the chandlery (stock shelf, stubs, counter goods, tallow full and depleted, spare wheels), the bonded crates and stacks, the goblins' rug closed, half aside and the hole alone. Its block on `deep16-art-in-hand.md`. Paste 1 (the FIRST-LAMP zips) is the other cutter's; the section moves when both are in hand.
+
+## 127. The Zombie (SRD 5.1 Zombie, CR 1/4, Medium undead): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-zombie.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/z.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE ZOMBIE -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a zombie, Medium undead: a risen corpse of an ordinary labourer -- grey-green slack skin, one eye clouded white, the jaw hanging open, thin patchy hair; a rotted shirt and trousers stained with grave dirt, bare feet; one arm hangs lower than the other; no weapon; slow, heavy and mindless. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE ZOMBIE from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: swaying on its feet, the head lolling); Walk (8: a slow dragging shamble, one foot trailing); Slam (6: a heavy overhand swing of both arms); Rise (6: beaten down to its knees, it pushes itself back up to its feet); Flinch (4: struck, it recoils, then steadies); Fall (6: it topples forward to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE ZOMBIE from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: swaying on its feet, the head lolling); Walk (8: a slow dragging shamble, one foot trailing); Slam (6: a heavy overhand swing of both arms); Rise (6: beaten down to its knees, it pushes itself back up to its feet); Flinch (4: struck, it recoils, then steadies); Fall (6: it topples forward to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE ZOMBIE straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE ZOMBIE from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE ZOMBIE straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `zombie_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack rise flinch hurt prone`. Worn by a foe block not yet built.
+
+## 128. The Ghoul (SRD 5.1 Ghoul, CR 1, Medium undead): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-ghoul.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/g.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE GHOUL -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a ghoul, Medium undead: a gaunt, hairless eater of the dead -- grey-blue rubbery skin stretched over the ribs, a wide mouth of sharp teeth and a long dark tongue, pointed ears, sunken yellow eyes, long arms ending in hooked claws; the rags of a burial shroud at the waist; no weapon; it moves in a low, quick crouch. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE GHOUL from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: crouched low, the head twitching, claws flexing); Walk (8: a fast loping run in a crouch); Claws (6: a raking swipe with one clawed hand); Bite (6: it lunges with the jaws wide, then draws back); Flinch (4: struck, it recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE GHOUL from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: crouched low, the head twitching, claws flexing); Walk (8: a fast loping run in a crouch); Claws (6: a raking swipe with one clawed hand); Bite (6: it lunges with the jaws wide, then draws back); Flinch (4: struck, it recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE GHOUL straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE GHOUL from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE GHOUL straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `ghoul_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack bite flinch hurt prone`. Worn by a foe block not yet built.
+
+## 129. The Kobold (SRD 5.1 Kobold, CR 1/8, Small humanoid): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-kobold.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/k.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE KOBOLD -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a kobold, Small humanoid: a small reptilian folk standing only as tall as a Medium figure's chest -- rust-brown scales, a dog-like snout, two small horns sweeping back, orange eyes, a long thin tail; a ragged leather tunic and a rope belt with a pouch of stones; a dagger in the right hand, a sling tucked in the belt; quick, nervous and stooped. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE KOBOLD from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: shifting from foot to foot, the tail flicking); Walk (8: a quick scurrying run); Dagger (6: a darting stab with the dagger); Sling (6: it whirls the sling overhead and looses a stone); Cower (4: in sunlight it squints and shields its eyes with one arm); Flinch (4: struck, it recoils, then steadies); Fall (6: it crumples to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE KOBOLD from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: shifting from foot to foot, the tail flicking); Walk (8: a quick scurrying run); Dagger (6: a darting stab with the dagger); Sling (6: it whirls the sling overhead and looses a stone); Cower (4: in sunlight it squints and shields its eyes with one arm); Flinch (4: struck, it recoils, then steadies); Fall (6: it crumples to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE KOBOLD straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE KOBOLD from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE KOBOLD straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `kobold_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack sling cower flinch hurt prone`. Worn by a foe block not yet built.
+
+## 130. The Lizardfolk (SRD 5.1 Lizardfolk, CR 1/2, Medium humanoid): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-lizardfolk.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/l.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE LIZARDFOLK -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a lizardfolk, Medium humanoid: a tall scaled marsh hunter -- green-brown scales, a long lizard head with a low crest of spines, yellow eyes, a thick tail; a hide loincloth and a necklace of bones and teeth; a heavy wooden club in the right hand, a round wooden shield set with spikes on the left arm, two javelins slung across the back. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE LIZARDFOLK from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: standing braced, the tail swaying, the tongue flicking); Walk (8: a long-legged stride, the tail balancing); Club (6: an overhand blow with the heavy club); Bite (6: it snaps forward with the jaws); Shield (6: it punches the spiked shield forward); Javelin (6: it draws a javelin from its back and throws it); Flinch (4: struck, it recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE LIZARDFOLK from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: standing braced, the tail swaying, the tongue flicking); Walk (8: a long-legged stride, the tail balancing); Club (6: an overhand blow with the heavy club); Bite (6: it snaps forward with the jaws); Shield (6: it punches the spiked shield forward); Javelin (6: it draws a javelin from its back and throws it); Flinch (4: struck, it recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE LIZARDFOLK straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE LIZARDFOLK from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE LIZARDFOLK straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `lizardfolk_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack bite shield javelin flinch hurt prone`. Worn by a foe block not yet built.
+
+## 131. The Giant Scorpion (SRD 5.1 Giant Scorpion, CR 3, Large beast): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-giantscorpion.zip`). The look is the seat's draft from the SRD's traits (`srd/19-misc-creatures.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`, `deep16/art/owlbear_p1.png`.
+
+```text
+THE GIANT SCORPION -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure); 2 the owlbear's sheet from our game (the size of a Large figure beside her: draw this creature at that scale). The look: a giant scorpion, Large beast: a scorpion as long as a horse -- a sand-yellow and warm brown armoured shell, eight jointed legs, two heavy pincers held forward, the segmented tail arched high over the back with a dark stinger at its tip, a cluster of small black eyes. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE GIANT SCORPION from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: the pincers opening and closing, the tail swaying overhead); Walk (8: a fast scuttle on eight legs); Claw (6: one pincer snaps shut on a foe and holds); Sting (6: the tail whips forward over the body and stabs down); Flinch (4: struck, it recoils, then steadies); Fall (6: the legs fold under it and it sinks to the ground, the tail dropping; the last frame lies still); Prone (1: tipped on its side, the legs in the air, alive).
+
+HEAD 2 -- THE GIANT SCORPION from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: the pincers opening and closing, the tail swaying overhead); Walk (8: a fast scuttle on eight legs); Claw (6: one pincer snaps shut on a foe and holds); Sting (6: the tail whips forward over the body and stabs down); Flinch (4: struck, it recoils, then steadies); Fall (6: the legs fold under it and it sinks to the ground, the tail dropping; the last frame lies still); Prone (1: tipped on its side, the legs in the air, alive).
+
+HEAD 3 -- THE GIANT SCORPION straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE GIANT SCORPION from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE GIANT SCORPION straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `giantscorpion_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack sting flinch hurt prone`. Worn by a foe block not yet built.
+
+## 132. The Minotaur (SRD 5.1 Minotaur, CR 3, Large monstrosity): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-minotaur.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/m.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`, `deep16/art/owlbear_p1.png`.
+
+```text
+THE MINOTAUR -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure); 2 the owlbear's sheet from our game (the size of a Large figure beside her: draw this creature at that scale). The look: a minotaur, Large monstrosity: a huge man with the head of a bull, half again a fighter's height -- shaggy dark brown fur over the head, shoulders and legs, wide curved horns of pale bone, a brass ring in the nose, hooves for feet; a leather harness across the chest and a hide kilt; a greataxe in both hands. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE MINOTAUR from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: breathing hard, the head lowered, shifting its grip on the axe); Walk (8: a heavy pounding stride); Greataxe (6: a great two-handed chop with the axe); Gore (6: it drops its head and drives the horns up and forward); Charge (6: a run with the head down and the horns leading); Flinch (4: struck, it recoils, then steadies); Fall (6: it drops to its knees and falls to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE MINOTAUR from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: breathing hard, the head lowered, shifting its grip on the axe); Walk (8: a heavy pounding stride); Greataxe (6: a great two-handed chop with the axe); Gore (6: it drops its head and drives the horns up and forward); Charge (6: a run with the head down and the horns leading); Flinch (4: struck, it recoils, then steadies); Fall (6: it drops to its knees and falls to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE MINOTAUR straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE MINOTAUR from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE MINOTAUR straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `minotaur_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack gore charge flinch hurt prone`. Worn by a foe block not yet built.
+
+## 133. The Mummy (SRD 5.1 Mummy, CR 3, Medium undead): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-mummy.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/m.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE MUMMY -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a mummy, Medium undead: a dried corpse wrapped head to foot in yellowed linen bandages -- dark leathery skin showing where the wrappings have split, hollow eye sockets with a dim amber light in them, loose ends of bandage trailing from the arms; a tarnished bronze collar at the neck; no weapon; stiff and slow. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE MUMMY from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: standing stiff, the loose bandages stirring); Walk (8: a slow stiff-legged advance, the arms half raised); Fist (6: a heavy swing of one rotting fist); Glare (6: it lifts its head and points one hand at a foe, the eyes flaring bright); Flinch (4: struck, it recoils, then steadies); Fall (6: it crumples to the ground in a heap of wrappings; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE MUMMY from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: standing stiff, the loose bandages stirring); Walk (8: a slow stiff-legged advance, the arms half raised); Fist (6: a heavy swing of one rotting fist); Glare (6: it lifts its head and points one hand at a foe, the eyes flaring bright); Flinch (4: struck, it recoils, then steadies); Fall (6: it crumples to the ground in a heap of wrappings; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE MUMMY straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE MUMMY from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE MUMMY straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `mummy_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack glare flinch hurt prone`. Worn by a foe block not yet built.
+
+## 134. The Wight (SRD 5.1 Wight, CR 3, Medium undead): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-wight.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/w.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE WIGHT -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a wight, Medium undead: a dead warrior who still walks with purpose -- grey skin drawn tight over the skull, wisps of white hair, the eyes two cold white points of light; old studded leather armour in dark warm brown, a torn grey cloak; a longsword in the right hand, a longbow and quiver on the back; upright and deliberate where a zombie shambles. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE WIGHT from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: standing still, the sword low, the cloak stirring); Walk (8: a steady, measured stride); Longsword (6: a hard cut with the longsword); Longbow (6: it draws the longbow and looses an arrow); Drain (6: its empty hand reaches out, clutches at a foe and pulls back); Cower (4: in sunlight it turns its face away and raises an arm against the light); Flinch (4: struck, it recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE WIGHT from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: standing still, the sword low, the cloak stirring); Walk (8: a steady, measured stride); Longsword (6: a hard cut with the longsword); Longbow (6: it draws the longbow and looses an arrow); Drain (6: its empty hand reaches out, clutches at a foe and pulls back); Cower (4: in sunlight it turns its face away and raises an arm against the light); Flinch (4: struck, it recoils, then steadies); Fall (6: it collapses to the ground; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE WIGHT straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE WIGHT from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE WIGHT straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `wight_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack longbow drain cower flinch hurt prone`. Worn by a foe block not yet built.
+
+## 135. The Death Dog (SRD 5.1 Death Dog, CR 1, Medium monstrosity): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-deathdog.zip`). The look is the seat's draft from the SRD's traits (`srd/19-misc-creatures.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE DEATH DOG -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a death dog, Medium monstrosity: an ugly two-headed hound of the wastes -- a lean, rangy body with a short dun-brown coat, ribs showing, a thin tail; two heads side by side on thick necks, each with torn ears, small red eyes and slavering jaws. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE DEATH DOG from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: both heads low and growling, one turning to look aside); Walk (8: a loping trot); Bite (6: the two heads snap forward one after the other); Flinch (4: struck, it recoils, then steadies); Fall (6: it staggers and drops to the ground; the last frame lies still); Prone (1: lying on its side, alive).
+
+HEAD 2 -- THE DEATH DOG from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: both heads low and growling, one turning to look aside); Walk (8: a loping trot); Bite (6: the two heads snap forward one after the other); Flinch (4: struck, it recoils, then steadies); Fall (6: it staggers and drops to the ground; the last frame lies still); Prone (1: lying on its side, alive).
+
+HEAD 3 -- THE DEATH DOG straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE DEATH DOG from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE DEATH DOG straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `deathdog_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack flinch hurt prone`. Worn by a foe block not yet built.
+
+## 136. The Panther (SRD 5.1 Panther, CR 1/4, Medium beast): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-panther.zip`). The look is the seat's draft from the SRD's traits (`srd/19-misc-creatures.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE PANTHER -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a panther, Medium beast: a great hunting cat, long and low -- a sleek dark charcoal-grey coat with warm brown lights along the back and flanks, pale yellow eyes, white whiskers, a long tail. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE PANTHER from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: crouched, the tail tip flicking, the ears turning); Walk (8: a low, silent stalk); Claw (6: a swipe with one forepaw); Bite (6: it lunges and bites, then draws back); Pounce (6: it gathers itself and leaps, the forepaws out); Flinch (4: struck, it recoils, then steadies); Fall (6: it falls to the ground; the last frame lies still); Prone (1: lying on its side, alive).
+
+HEAD 2 -- THE PANTHER from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: crouched, the tail tip flicking, the ears turning); Walk (8: a low, silent stalk); Claw (6: a swipe with one forepaw); Bite (6: it lunges and bites, then draws back); Pounce (6: it gathers itself and leaps, the forepaws out); Flinch (4: struck, it recoils, then steadies); Fall (6: it falls to the ground; the last frame lies still); Prone (1: lying on its side, alive).
+
+HEAD 3 -- THE PANTHER straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE PANTHER from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE PANTHER straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `panther_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack bite pounce flinch hurt prone`. Worn by a foe block not yet built.
+
+## 137. The Medusa (SRD 5.1 Medusa, CR 6, Medium monstrosity): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-medusa.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/m.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`.
+
+```text
+THE MEDUSA -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure). The look: a medusa, Medium monstrosity: a woman under a curse, with a nest of living snakes for hair -- a dozen slim green-brown snakes rising and coiling from the scalp, pale grey-green skin with fine scales along the neck and arms, eyes that shine a hard gold; a long plain sleeveless dress in dusty ochre, belted, sandals; a shortsword in the right hand, a longbow and quiver on the back. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE MEDUSA from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: standing poised, the snakes of her hair writhing); Walk (8: a smooth, unhurried walk, the snakes swaying); Shortsword (6: a quick thrust with the shortsword); Snakes (6: she leans in and the snakes of her hair strike forward together); Longbow (6: she draws the longbow and looses an arrow); Gaze (6: she lifts her chin and stares, the eyes flaring bright gold); Flinch (4: struck, it recoils, then steadies); Fall (6: she collapses to the ground, the snakes going limp; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 2 -- THE MEDUSA from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: standing poised, the snakes of her hair writhing); Walk (8: a smooth, unhurried walk, the snakes swaying); Shortsword (6: a quick thrust with the shortsword); Snakes (6: she leans in and the snakes of her hair strike forward together); Longbow (6: she draws the longbow and looses an arrow); Gaze (6: she lifts her chin and stares, the eyes flaring bright gold); Flinch (4: struck, it recoils, then steadies); Fall (6: she collapses to the ground, the snakes going limp; the last frame lies still); Prone (1: lying on the ground, alive).
+
+HEAD 3 -- THE MEDUSA straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE MEDUSA from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE MEDUSA straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `medusa_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack snakes longbow gaze flinch hurt prone`. Worn by a foe block not yet built.
+
+## 138. The Gorgon (SRD 5.1 Gorgon, CR 5, Large monstrosity): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-gorgon.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/g.md`); no realm page names it. Nothing plays it yet: its foe block is not built.
+
+ATTACH, in this order: `deep16/art/ingrith_p2.png`, `deep16/art/owlbear_p1.png`.
+
+```text
+THE GORGON -- a foe for a tactics game, drawn on five sheets. Attached: 1 a fighter's sheet from our game (the style, the shading and the size of a Medium figure); 2 the owlbear's sheet from our game (the size of a Large figure beside her: draw this creature at that scale). The look: a gorgon, Large monstrosity: a great bull whose hide is overlapping plates of dark iron-grey metal -- heavy shoulders, short thick horns of dull iron, small red eyes, iron hooves; a thin green vapour curls from its nostrils. The look is a draft from the SRD's traits: no page of our realm names it.
+
+HEAD 1 -- THE GORGON from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround. Rows: Idle (4: pawing the ground with one hoof, vapour curling from the nostrils); Walk (8: a heavy, clanking walk); Gore (6: it hooks the horns up and forward); Hooves (6: it rears and stamps down with both front hooves); Charge (6: a run with the head down); Breath (6: it lowers its head and blows out a cone of green vapour); Flinch (4: struck, it recoils, then steadies); Fall (6: its legs give way and it crashes to the ground; the last frame lies still); Prone (1: lying on its side, alive).
+
+HEAD 2 -- THE GORGON from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only. Rows: Idle (4: pawing the ground with one hoof, vapour curling from the nostrils); Walk (8: a heavy, clanking walk); Gore (6: it hooks the horns up and forward); Hooves (6: it rears and stamps down with both front hooves); Charge (6: a run with the head down); Breath (6: it lowers its head and blows out a cone of green vapour); Flinch (4: struck, it recoils, then steadies); Fall (6: its legs give way and it crashes to the ground; the last frame lies still); Prone (1: lying on its side, alive).
+
+HEAD 3 -- THE GORGON straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE GORGON from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 5 -- THE GORGON straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and shell lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the creature exactly as the first sheet's turnaround shows it, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame -- every number used once, none skipped, one drawing for each number. Every frame faces the way its HEAD says; a walk is animated in place, not travelling across the sheet. Every frame stands apart with clear space around it: nothing overlaps a neighbour or a label. The same scale in every row and on every sheet, feet on one baseline. No scenery except what a row names.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a fight sheet `gorgon_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack hooves charge breath flinch hurt prone`. Worn by a foe block not yet built.
