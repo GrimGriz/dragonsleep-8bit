@@ -17,7 +17,7 @@
   var D = window.D16, iso = D.iso, SK = D.solskaft, M = D.mines; if (!iso || !SK || !M) return;
   var A = SK.art = {}, HW = 32, HH = 16;
   A.on = !/[?&]props=code\b/.test(typeof location !== 'undefined' ? location.search || '' : '');
-  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1', 'skworks_p1', 'skgarrison_p1']; // (skworks_p1, skgarrison_p1: art-wanted 139, 12-11 -- tools/sk139-sheet.py) // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
+  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1', 'skworks_p1', 'skgarrison_p1', 'skorchard_p1']; // (skworks_p1, skgarrison_p1, skorchard_p1: art-wanted 139, 12-11 -- tools/sk139-sheet.py) // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
   A.USED = {}; // (every tile a floor names, by floor -- the bench's check that each has a cell on a sheet: dev/bench16.js mode=solskaft1111)
   var use = function (key, names) { A.USED[key] = (A.USED[key] || []).concat(names); return names; };
   function where(name) { for (var i = 0; i < A.SHEETS.length; i++) { var sh = D.SHEETS && D.SHEETS[A.SHEETS[i]]; if (sh && sh.tiles[name]) return A.SHEETS[i]; } return null; }
@@ -336,7 +336,10 @@
   WA.ORCHARDLIST = function () {
     var L = [], x, y;
     for (x = 9; x <= 16; x++) L.push([frames('intake_pool_v' + (1 + (x % 4)), 4), x, 23, { floor: true }]);                    // (the intake pool)
-    for (x = 9; x <= 16; x++) L.push([frames('pool_lip_x', 4), x, 24, { flip: true }]);                                         // (its lip, the overflow going over it SOUTH into the slot in front, down to the garrison's hall -- mirrored 12-11: as cut it poured east, his "all seemed to be pouring east ... I would expect to pour south")
+    // (its lip, the overflow going over it SOUTH into its railed slot and down to the garrison's hall -- art-wanted 139 page 3's overflow, lip, slot and rail one piece a square, a
+    // closed end each side, on one frame counter at 120 ms; in place of 117's pool_lip_x, which as cut poured east -- his "all seemed to be pouring east ... I would expect to pour south")
+    var ovf = function (k) { return ['overflow_' + k + '_1', 'overflow_' + k + '_2', 'overflow_' + k + '_3', 'overflow_' + k + '_4']; };
+    for (x = 9; x <= 16; x++) L.push([ovf(x === 9 ? 'west' : x === 16 ? 'east' : 'straight'), x, 24, { fps: 1000 / 120, phase: 0, d: 0 }]);
     for (x = 9; x <= 16; x++) [0, 0.5].forEach(function (h) { if (x + h <= 16) L.push([frames('show_fall_behind_x', 4), x, 23, { fps: WA.FPS.water, phase: [0, 2, 1, 3][(x * 2 + h * 2) % 4], shear: true, ox: h, oy: -0.45, d: 0.1 + h, tall: 120 }]); }); // (the mountain's water falling into the pool over the back of the glass, one storey under it: 12-11, his "there should be the falls water coming in")
     [22, 23].forEach(function (yy) { L.push([frames('race_y_v1', 4), 17, yy, { floor: true }]); });                             // (the stream in off the mountain's face)
     L.push([frames('weir_y', 4), 8, 23]);                                                                                         // (the weir, its notches)
@@ -348,38 +351,53 @@
     for (x = 2; x <= 5; x++) L.push([frames('runnel_x', 4), x, 23, { floor: true }]);                                           // (the runnels: west along the back row, south between the pears and the cherries -- from 2 since 12-11, the west ladder's shaft in the corner)
     for (y = 24; y <= 35; y++) L.push([frames('runnel_y', 4), 18, y, { floor: true }]);
     L.push(['lift_shaft_mouth', 5, 7, { foot: [2, 2], d: 0.2, floor: true }]);                                                   // (the crop lift's head, behind the throne room: its shaft's mouth, the platform down at the works -- 12-11, his "lift looks like it goes up instead of down")
-    // the gallery's two working rooms (12-11, his "no reason for a 5-ft hallway - orchard related rooms?"): the gardener's store and the packing room, from Sólskaft's own stock
-    [['chest', 2, 14], ['old_fodder', 2, 15], ['barrel', 2, 19], ['crate_low', 2, 20], ['crate_tall', 2, 4], ['crate_low', 3, 4], ['crate_low', 2, 5], ['table', 2, 10], ['barrel', 2, 11]].forEach(function (p) { L.push([p[0], p[1], p[2], { dry: true }]); });
+    L.push(['crop_lift_head', 5, 7, { foot: [2, 2], d: 0.3, dry: true }]);                                                        // (its oak head-frame and sheave over the mouth, the ropes down the shaft: art-wanted 139 page 3)
+    // the gallery's two working rooms (12-11, his "no reason for a 5-ft hallway - orchard related rooms?"): the gardener's store and the packing room -- since 139 page 3 the art
+    // desk's own baskets, ladder, crates of apples in straw, packing table and tool racks (the racks on the floor squares against the store's north and west walls)
+    [['basket_stack', 2, 14], ['orchard_ladder', 2, 15], ['straw_apple_crate', 2, 19], ['basket_stack', 2, 20], ['straw_apple_crate', 2, 4], ['straw_apple_crate', 3, 4], ['basket_stack', 2, 5], ['straw_apple_crate', 2, 11]].forEach(function (p) { L.push([p[0], p[1], p[2], { dry: true }]); });
+    L.push(['packing_table_x', 2, 10, { foot: [2, 1], dry: true }], ['tool_rack_x', 4, 14, { dry: true, d: -0.4 }], ['tool_rack_y', 2, 17, { dry: true, d: -0.4 }]);
+    // THE SUNSHAFT'S RIM (139 page 3): the shaft's two far faces over the view down it (WA.shaftView), the kerb and rail round it -- the corners on the hole's own corner
+    // squares, the straights on its edges' middles, the near two on the squares beyond (the art lies along an edge: its anchor that edge's rim vertex)
+    var H0 = WA.HOLE0; L.push(['sunshaft_interior', H0[0], H0[1], { foot: [3, 3], floor: true, dry: true }]);
+    [['kerb_rear', 0, 0], ['kerb_right', 2, 0], ['kerb_front', 2, 2], ['kerb_left', 0, 2], ['kerb_x', 1, 0], ['kerb_x', 1, 3], ['kerb_y', 0, 1], ['kerb_y', 3, 1]].forEach(function (p) { L.push([p[0], H0[0] + p[1], H0[1] + p[2], { dry: true, d: -0.4 }]); });
+    // THE COVENANT'S PIPE (139 page 3; his lean 7): low on the gallery's west wall from its foot by the weir to its head, the doorways and the lift passed under, then a corner along
+    // the head's back and down through the floor toward the works' conduit
+    for (y = 1; y <= 22; y++) { if (y === 7 || y === 8 || y === 10 || y === 17) continue; L.push(['pipe_y', 7, y, { dry: true, d: -0.45 }]); }
+    L.push(['pipe_corner', 7, 0, { dry: true, d: -0.45 }], ['pipe_x', 8, 0, { dry: true, d: -0.45 }], ['pipe_floor_end', 9, 0, { dry: true, d: -0.45 }]);
     return L;
   };
+  WA.HOLE0 = [11, 28]; // (the Sunshaft's hole's rear square on the orchard's grid: the street's 17, r11 -- SK.OROWS 'f')
   // THE ORCHARD'S HOLE, ITS SLOT AND ITS TREES (12-11, the Sólskaft map seat solskaft-map-1211, his card notes "there is no hole, it's 9 tiles of floor with a code-drawn railing" and
   // "didn't we get tree props", then "orchard leans 1-7"): the Sunshaft's nine squares and the slot before the pool's lip drawn open -- dark, the light falling through the hole --
   // inside their code rails, till the art desk's kerb and lip come (art-wanted 139); the fruit trees the plants' young oaks (planttree_p1) till the art desk's apple, pear and cherry
-  WA.ORCHARDTREE = 'young_oak';
+  // THE FRUIT TREES (139 page 3, in place of the plants' young oaks that stood in from 12-11): the apples, pears and cherries the art desk drew, each square's tree by its glyph,
+  // four frames of sway at 240 ms, the phase by the square; the trunk then the crown at the same frame, the crown faint while the party stands behind the tree under it (the
+  // plants' rule, js/plants.js PL.behind, on the roam's token); the code's tree and its block given way
+  WA.FRUIT = { a: 'apple', p: 'pear', c: 'cherry' }; WA.FRUITMS = 240; WA.CROWN_FADE = 0.28;
   WA.orchardMore = function (m) {
-    var rows = SK.OROWS, hole = function (s, light) { return function (ctx) {
-      var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y); ctx.save(); ctx.beginPath(); ctx.moveTo(o.x, o.y - HH); ctx.lineTo(o.x + HW, o.y); ctx.lineTo(o.x, o.y + HH); ctx.lineTo(o.x - HW, o.y); ctx.closePath();
-      ctx.fillStyle = 'rgba(7,8,13,0.95)'; ctx.fill(); if (light) { ctx.clip(); ctx.fillStyle = 'rgba(232,220,170,0.10)'; ctx.beginPath(); ctx.ellipse(o.x, o.y, HW * 0.55, HH * 0.55, 0, 0, 7); ctx.fill(); } ctx.restore(); }; };
-    var TS = D.SHEETS && D.SHEETS.planttree_p1, timg = function () { var i = TS && D.images && D.images[TS.image]; return i && i.naturalWidth ? i : null; };
-    if (TS && !timg() && D.spr && D.spr.load && !D.spr.offline) D.spr.load(TS.image);
-    var tree = function (s, was) { return function (ctx) {
-      var I = timg(), P = D.plants; if (!I || !P || !P.frameAt) { var im = was && (was.img || (was.make && (was.img = was.make()))); if (im) { var c0 = iso.center(s.x, s.y, s.gz), o0 = iso.toScreen(c0.x, c0.y); ctx.drawImage(im.canvas, o0.x - im.ax, o0.y - im.ay); } return; }
-      var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y - iso.TH / 2), t = typeof performance !== 'undefined' ? performance.now() : Date.now();
-      ['_trunk', '_crown'].forEach(function (part) { var b = P.frameAt('planttree_p1', WA.ORCHARDTREE + part, s.x, s.y, t); if (b) ctx.drawImage(I, b[0], b[1], b[2], b[3], Math.round(o.x - b[4]), Math.round(o.y - b[5]), b[2], b[3]); });
+    var rows = SK.OROWS;
+    var fruit = function (s, kind, was) { var ph = (s.x * 7 + s.y * 13) % 4; return function (ctx) {
+      var t = typeof performance !== 'undefined' ? performance.now() : Date.now(), n = 1 + (Math.floor(t / WA.FRUITMS) + ph) % 4;
+      var tr = A.ready() && A.cell(kind + '_trunk_' + n, { first: true }), cr = A.ready() && A.cell(kind + '_crown_' + n, { first: true });
+      var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y);
+      if (!tr || !cr) { var im = was && (was.img || (was.make && (was.img = was.make()))); if (im) ctx.drawImage(im.canvas, o.x - im.ax, o.y - im.ay); return; }
+      ctx.drawImage(tr.canvas, Math.round(o.x - tr.ax), Math.round(o.y - tr.ay));
+      var Bt = D.top && D.top(), tk = Bt && Bt.roam && Bt.roam.token, behind = tk && tk.x + tk.y < s.x + s.y && tk.x + tk.y >= s.x + s.y - 3 && Math.abs((tk.x - tk.y) - (s.x - s.y)) <= 2;
+      if (behind) ctx.globalAlpha = WA.CROWN_FADE; ctx.drawImage(cr.canvas, Math.round(o.x - cr.ax), Math.round(o.y - cr.ay)); if (behind) ctx.globalAlpha = 1;
     }; };
     var holeSq = [];
     rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) {
       var ch = row.charAt(x), s = m.at(x, y); if (!s) continue;
       if (ch === 'f') holeSq.push(s);
-      else if (ch === 'z') m.props.push({ skArt: true, kind: 'decal', sq: s, depth: s.x + s.y, gz: s.gz, layer: -1, draw: hole(s, false) });
-      else if (ch === 'a' || ch === 'p' || ch === 'c') {
+      else if (WA.FRUIT[ch]) {
         var was = m.props.filter(function (p) { return p.sq === s && p.kind === 'tree'; })[0];
         m.props = m.props.filter(function (p) { return p.sq !== s || (p.kind !== 'tree' && p.kind !== 'block'); });
-        m.props.push({ skArt: true, kind: 'sk', skName: WA.ORCHARDTREE, sq: s, depth: s.x + s.y + 0.5, gz: s.gz, draw: tree(s, was) });
+        m.props.push({ skArt: true, kind: 'sk', skName: WA.FRUIT[ch] + '_whole_1', sq: s, depth: s.x + s.y + 0.5, gz: s.gz, draw: fruit(s, WA.FRUIT[ch], was) });
       }
     } });
     if (holeSq.length) { var xs = holeSq.map(function (q) { return q.x; }), ys = holeSq.map(function (q) { return q.y; }), X0 = Math.min.apply(null, xs), X1 = Math.max.apply(null, xs), Y0 = Math.min.apply(null, ys), Y1 = Math.max.apply(null, ys), mid = m.at((X0 + X1) / 2, (Y0 + Y1) / 2);
-      if (mid) m.props.push({ skArt: true, kind: 'decal', skName: 'sunshaft_view', sq: mid, depth: mid.x + mid.y, gz: mid.gz, layer: -1, draw: WA.shaftView([X0, Y0, X1, Y1], mid) }); }
+      m.props = m.props.filter(function (p) { return p.kind !== 'block' || holeSq.indexOf(p.sq) < 0; }); // (the code's rail on the hole's squares gives way to the kerb: 139 page 3)
+      if (mid) m.props.push({ skArt: true, kind: 'decal', skName: 'sunshaft_view', sq: mid, depth: X0 + Y0 - 0.5, gz: mid.gz, layer: -1, draw: WA.shaftView([X0, Y0, X1, Y1], mid) }); } // (its depth before the shaft's faces, 139's sunshaft_interior, drawn over it)
   };
   // THE STREET SEEN DOWN THE SUNSHAFT'S HOLE (12-11, his "screenshot the oathstone from the street layer, put it under the whole and move it around based on where the player
   // goes?"): the hole one window, cut to its 3 x 3; in it, two storeys down, the oathstone on the street's flags in the noon light -- drawn from the street's own cells

@@ -67,7 +67,7 @@ def taken():
     """every tile name on the other sheets: a new name must be its own"""
     out = {}
     for f in os.listdir(pix.ART):
-        if not f.endswith('.json') or f in ('skworks_p1.json', 'skgarrison_p1.json'): continue
+        if not f.endswith('.json') or f in ('skworks_p1.json', 'skgarrison_p1.json', 'skorchard_p1.json'): continue
         try: d = json.load(open(os.path.join(pix.ART, f), encoding='utf-8'))
         except Exception: continue
         for k in (d.get('tiles') or {}): out[k] = f
@@ -110,6 +110,26 @@ def main():
     save('skgarrison_p1', items, cells, {'smokehouse_fire': ['smokehouse_fire_01', 'smokehouse_fire_02', 'smokehouse_fire_03', 'smokehouse_fire_04']},
          'Sólskaft\'s garrison behind the falls (tools/sk139-sheet.py, art-wanted 139 page 2, 2026-12-11): the bunk tiers three high (along x and y, made up and stripped), '
          'the mail stands, the brewhouse vat, the smokehouse fire in four frames; each box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint\'s first square.', report)
+    # the orchard (page 3, 12-11 later: ORCHARD-139-CUTTER-HANDOFF): ORCHARD-139-PAGE-3.png and CELL-MAP.csv -- each row a rectangle, its anchor (the rear floor vertex
+    # A) in that rectangle, its footprint and its frame; the names the asset's, '-' to '_'
+    import csv
+    items, cells = [], {}
+    page = os.path.join(ART, 'orchard', 'ORCHARD-139-PAGE-3.png')
+    if os.path.isfile(page):
+        img = np.array(Image.open(page).convert('RGBA')); n0 = 0
+        for row in csv.DictReader(open(os.path.join(ART, 'orchard', 'CELL-MAP.csv'), encoding='utf-8')):
+            n0 += 1; x, y, w, h = (int(row[k]) for k in ('atlas_x', 'atlas_y', 'width', 'height'))
+            r, why = cut(img[y:y + h, x:x + w], None, int(row['anchor_x']), int(row['anchor_y']))
+            if r is None: fails.append('ORCHARD %s: %s' % (row['asset'], why)); continue
+            nm = tname(row['asset'])
+            if nm in other: fails.append('%s: the name is on %s already' % (nm, other[nm])); continue
+            foot = [int(row['footprint_x']), int(row['footprint_y'])]
+            items.append((nm, dict(g=r[0], ax=r[1], ay=r[2], foot=foot)))
+            cells[nm] = {'page': 'ORCHARD-139-PAGE-3', 'id': row['asset'], 'foot': foot, 'frame': row.get('frame') or '', 'layer': row.get('layer') or '', 'placement': row.get('placement') or '', 'datum': 'rear floor vertex A'}
+        report.append('orchard ORCHARD-139-PAGE-3: %d cells, %d cut' % (n0, len(items)))
+        save('skorchard_p1', items, cells, {}, 'Sólskaft\'s orchard under the glass (tools/sk139-sheet.py, art-wanted 139 page 3, 2026-12-11): the Sunshaft\'s shaft faces and its kerb, '
+             'the pool\'s overflow pouring south into its slot, the crop lift\'s head-frame, the apple, pear and cherry trees (whole, trunk and crown, four frames), the working rooms\' '
+             'pieces, the covenant\'s lead pipe; each box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint\'s first square on the ground.', report)
     print('\n'.join(report))
     for f in fails: print('FAIL ' + f)
     print('ALL: %s' % ('GREEN' if not fails else 'RED, %d' % len(fails)))

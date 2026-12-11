@@ -1275,9 +1275,10 @@
     // the 'pools lip' all seemed to be pouring east and what you're describing I would expect to pour south"): the gallery's two working rooms off its west side -- the gardener's
     // store and the packing room at the crop lift's head -- their crates, baskets and straw on the far walls; and the slot in the floor in front of the pool's lip, railed, the
     // overflow going over the lip south into it and down to the garrison's hall
-    set(8, 19, 12, 25, '='); set(8, 28, 12, 35, '=');                                              // the gardener's store; the packing room
-    [[8, 25], [8, 24], [8, 20], [8, 19], [8, 35], [9, 35], [8, 34], [8, 29], [8, 28]].forEach(function (q) { set(q[0], q[1], q[0], q[1], 'k'); });
-    set(15, 14, 22, 14, 'z');                                                                        // the slot before the lip, railed
+    set(8, 19, 11, 25, '='); set(8, 28, 11, 35, '=');                                              // the gardener's store; the packing room
+    set(12, 22, 12, 22, '='); set(12, 29, 12, 29, '=');                                              // their doorways off the gallery (12-11 later: the gallery's west wall stood again for the covenant's pipe, art-wanted 139 page 3)
+    [[8, 25], [8, 24], [8, 20], [8, 19], [8, 35], [9, 35], [8, 34], [8, 29], [9, 29], [8, 28]].forEach(function (q) { set(q[0], q[1], q[0], q[1], 'k'); }); // (the packing table two squares, 8-9, r29)
+    // (the slot before the lip, a row of its own 12-11 to 139: since page 3 the overflow's own pieces carry the lip, the slot and its rail on the lip's squares, r15)
     set(11, 31, 12, 32, 'L');                                                                        // the crop lift's head, behind the throne room
     set(30, 16, 30, 16, '#');                                                                        // the ladder's shaft to the catwalk, in the corner
     set(7, 16, 7, 16, '#');                                                                          // the west ladder's shaft, in the other corner (12-11: the way behind the falls both ways)
@@ -1292,8 +1293,7 @@
     hole: 'The Sunshaft\'s hole in the orchard\'s floor, railed: straight down through the street to the oathstone.',
     pool: 'The intake pool: the mountain\'s water comes down into it over the back of the glass, and a stream off the face at its east end; it stills before the weir.', // (12-11: the falls coming in, his "there should be the falls water coming in")
     inflow: 'The stream in from the mountain\'s face, cold and quick.',
-    lip: 'The pool\'s lip: what the weir does not take goes over it into the slot in front, and down past the garrison\'s hall below as the show fall.',
-    slot: 'The slot: a cut in the floor in front of the pool\'s lip, railed. The overflow goes down it, past the end of the garrison\'s hall a storey below, and out over the glass as the show fall.', // (12-11)
+    lip: 'The pool\'s lip and its slot: what the weir does not take goes over the lip into the railed slot cut below it, down past the end of the garrison\'s hall a storey below, and out over the glass as the show fall.', // (12-11: the lip, the slot and the rail one piece since art-wanted 139 page 3)
     store: 'The gardener\'s store: pruning hooks and saws on the wall, twine, baskets stacked, a bale of straw, and a chest of grafting knives.', // (12-11, his "orchard related rooms?")
     packing: 'The packing room at the crop lift\'s head: the fruit packed in straw in crates for the lift down, the empties stacked to go back out to the trees.', // (12-11)
     weir: 'The weir: a dressed stone wall at the pool\'s west end with notches cut at three heights. The lowest is the covenant\'s, so the fountains drink first; the next is the works\', into the launder; what rises over both goes over the lip as the show fall.',
@@ -1308,11 +1308,11 @@
     { id: 'oLift', at: [[5, 7], [6, 7], [5, 8], [6, 8]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The crop lift down the rock behind the throne room, to the falls-works by the west wheel.'], to: 'the falls-works.', go: [SK.GARRISON, SK.FX + 5, 9, [1, 0], 'raw'] }
   ];
   SK.upFloor(SK.ORCHARD, { name: 'the orchard, under the glass', sub: 'the orchard, under the glass', rows: SK.OROWS, lines: SK.OLINES, doors: SK.ODOORS, at: [7, 8], face: [0, 1],
-    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', g: 'grass', a: 'tree', p: 'tree', c: 'tree', f: 'fence', L: 'skStair', F: 'water', Y: 'skWeir', H: 'skPipe', q: 'skLaunder', J: 'skSpout', O: 'skOfftake', r: 'skRunnel', z: 'fence', k: 'crate' }, // (z the slot before the lip, k the working rooms' stores: 12-11)
+    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', g: 'grass', a: 'tree', p: 'tree', c: 'tree', f: 'fence', L: 'skStair', F: 'water', Y: 'skWeir', H: 'skPipe', q: 'skLaunder', J: 'skSpout', O: 'skOfftake', r: 'skRunnel', k: 'crate' }, // (k the working rooms' stores: 12-11)
     signs: (function () { var s = [], Ln = SK.OLINES, by = { a: [Ln.apple, 'the apple trees'], p: [Ln.pear, 'the pear trees'], c: [Ln.cherry, 'the cherry trees'], f: [Ln.hole, 'the Sunshaft\'s hole'], Y: [Ln.weir, 'the weir'], H: [Ln.covenant, 'the covenant\'s notch'],
-        q: [Ln.launder, 'the launder'], J: [Ln.drop, 'the launder\'s drop'], O: [Ln.offtake, 'an offtake'], r: [Ln.runnel, 'a runnel'], z: [Ln.slot, 'the slot'] };
+        q: [Ln.launder, 'the launder'], J: [Ln.drop, 'the launder\'s drop'], O: [Ln.offtake, 'an offtake'], r: [Ln.runnel, 'a runnel'] };
       SK.OROWS.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { var c = row.charAt(x), w = by[c], X = x + SK.OX, r = SK.OY - y; if (c === 'F') w = X === 23 ? [Ln.inflow, 'the stream'] : r === 15 ? [Ln.lip, 'the lip'] : [Ln.pool, 'the intake pool']; if (c === 'k') w = r >= 28 ? [Ln.packing, 'the packing room\'s crates'] : [Ln.store, 'the gardener\'s store']; if (w) s.push([x, y, w[0], w[1]]); } }); return s; })(),
-    rooms: { packing: [2, 4, 6, 11, 'the packing room, at the crop lift\'s head'], store: [2, 14, 6, 20, 'the gardener\'s store'], gallery: [6, 0, 9, 22, 'the orchard\'s gallery, north into the mountain'], intake: [7, 22, 18, 25, 'the orchard, by the intake pool'] }, dflt: 'the orchard, under the glass', // (the two rooms off the gallery and the slot: 12-11)
+    rooms: { packing: [2, 4, 5, 11, 'the packing room, at the crop lift\'s head'], store: [2, 14, 5, 20, 'the gardener\'s store'], gallery: [6, 0, 9, 22, 'the orchard\'s gallery, north into the mountain'], intake: [7, 22, 18, 24, 'the orchard, by the intake pool'] }, dflt: 'the orchard, under the glass', // (the two rooms off the gallery, 12-11; x 2-5 since 139 page 3: the gallery's wall between, a doorway each)
     lights: function (hour) { var day = hour == null || !M.night(hour), out = []; if (day) [[6, 27], [18, 27], [6, 33], [18, 33], [12, 30], [12, 24]].forEach(function (q, i) { out.push({ id: 'okGlass' + i, kind: 'map', x: q[0], y: q[1], bright: 10, dim: 20, color: 'bone', flame: false, seep: true }); }); [[7, 20], [7, 12], [7, 4]].forEach(function (q, i) { out.push({ id: 'okGallery' + i, kind: 'map', x: q[0], y: q[1], bright: 5, dim: 10, color: 'fire', flame: true, seep: true }); }); return out; } }); // (the glass's light by day over the orchard; lamps down the gallery)
   // ================================================================ THE CATWALK BEHIND THE FALLS (12-09, his "ladder to a catwalk behind the falls at the glass level", then "yes, build it with the
   // catwalk"): a wet ledge cut into the mountain's face behind the show fall at the glass's height, up the ladder from the garrison's way behind the falls; the Skylights' garrison
