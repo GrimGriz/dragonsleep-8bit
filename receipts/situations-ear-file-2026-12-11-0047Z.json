@@ -1,0 +1,1241 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-11T00:47:42.687Z",
+ "previous_save": "2026-12-10T23:00:44.966Z",
+ "items": [
+  {
+   "id": "eyes-hw-bulettes-fight-1210",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE FRESH BREACH'S TWO BULETTES, THE KING HOLDING BACK, HARD AT 6 (12-10)",
+   "pt": "the story build, the road seat road2-1210 (class bench fight=hwbulette)",
+   "url": "deep16/?fight=hwbulette&watch&seed=1&lvl=6&fresh=1210bf",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T21:47:23.509Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-hw-roper-fight-1210",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE THING OVER THE CAUSEWAY: the roper with two darkmantles and two gricks, the king holding back, HARD at 6 (12-10)",
+   "pt": "the story build, the road seat road2-1210 (class bench fight=hwroper)",
+   "url": "deep16/?fight=hwroper&watch&seed=1&lvl=6&fresh=1210rp",
+   "verdict": "broken",
+   "note": "Does the roper read as the thing over the road? No: he reads as a thing on the road",
+   "at": "2026-12-10T21:46:36.554Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-wallwalk-crawl-1210",
+   "eyes": true,
+   "pri": 1,
+   "title": "CLIMB BY POINTING AT THE FACE, ON THE CRAWLING WALLS: a druid in the wolf spider climbs and crawls a face while the foes hold theirs (level 3) (12-10)",
+   "pt": "the grid's rules lane, item 13 (wallwalk-1209: deep16/js/ui.js UI.facePick, UI.aimFace; battle.js faceClimb, faceWalk; grid.js G.faceReach) and the seat wallmap-1210",
+   "url": "deep16/?npc=giantspider,wolfspider,ettercap&vs=druid:3,fighter:3&lvl=3&map=crawlwalls&fresh=1210ww",
+   "verdict": "broken",
+   "note": "Does a click along the face crawl you along it, on the wall? No: sometimes - can we get the highlight with dot we get for ground move? | Is it plain that a click on the floor climbs down and walks? No: can't tell if you'll go down or to a spot around the corner",
+   "at": "2026-12-10T21:44:54.722Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-hw-cutseal-fight-1209",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE GOBLINS' CAMP FOUGHT IN PLACE: eight goblins, the bugbear chief and two bugbears, HARD for four at 6 (12-09)",
+   "pt": "the story build, the road seat road-1209 (js/highway.js HW.CUT; class bench fight=hwcutseal)",
+   "url": "deep16/?fight=hwcutseal&watch&seed=1&lvl=6&fresh=1209cs",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T21:49:49.120Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-hw-gricks-fight-1209",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE GRICK DEN'S FIVE GRICKS, HARD AT 6, fought on its own squares (12-09)",
+   "pt": "the story build, the road seat road-1209 (class bench fight=hwgricks)",
+   "url": "deep16/?fight=hwgricks&watch&seed=1&lvl=6&fresh=1209gk",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T21:48:58.072Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-point-banks-1208",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE POINT'S SOUTH EDGE: the tall earth banks at 60 and 80 px beside the 40 (12-08)",
+   "pt": "the maps lane, the cutter seat cutter-1208 (art-wanted 115; faces115_p1; js/caveart.js CA.ledges, CA.pieces) and the field seat of 12-05 (CA.daylit) · eyes",
+   "url": "deep16/?fight=chuul-ladder&lvl=3&fresh=1208pt",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T22:58:50.544Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-gulch-daylight-1208",
+   "eyes": true,
+   "pri": 2,
+   "title": "WEB GULCH'S STRUNG END IN DAYLIGHT: the ravine's sunlit rock and turf caps, no stalactites (12-05)",
+   "pt": "the maps lane, the field seat of 12-05 (js/caveart.js CA.daylit, CA.sceneOf; data/maps.js gulch caveArt.outdoor) · eyes",
+   "url": "deep16/?fight=ettercap&lvl=3&fresh=1208wg",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T22:56:32.916Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-southroad-hills-1208",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE PIT ROAD'S HILLS: a raised square's faces as the ground's own edges (12-05)",
+   "pt": "the maps lane, the field seat of 12-05 (js/caveart.js CA.daylit) · eyes",
+   "url": "deep16/?fight=southroad&lvl=3&fresh=1208sr",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T22:55:42.202Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-davos-face-1208",
+   "eyes": true,
+   "pri": 2,
+   "title": "DAVOS KREN'S TALKING PORTRAIT among the others in brown: Percy, Korvin, Merrick (12-08)",
+   "pt": "the second game's house 10-22 (tools/portrait-sheet.py; deep16/js/counter.js C.VENDORS davos); re-carded by the card seat's runner S1, 12-08",
+   "url": "deep16/?portraits&who=davos,percy,korvin,merrick&lvl=3&fresh=1208dv",
+   "verdict": "broken",
+   "note": "Is his reddish scar fine as drawn? No: Kren is fine, some of Merrick's look like open wound instead of scar (too red) (work, and skeptical not as bad)",
+   "at": "2026-12-11T00:29:55.352Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-generic-costumes-1208",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE UNNAMED IN COSTUME: the generic man and woman in each job's look, the twenty the portraits door can name (12-08)",
+   "pt": "the bestiary, the fourth cutter seat (tools/portrait-sheet.py pt_genman, pt_genwoman; deep16/js/counter.js C.GENERIC); re-carded by the card seat's runner S1, 12-08",
+   "url": "deep16/?portraits&who=towns1,towns2,hexpatron1,hexpatron2,gambler1,gambler2,bartenderS,bartenderE,towns3,ropewar,towns5,crew2,scraper1,scraper2,scrapeboss,drivecrew,guard1,dunmoreLine,towns6,towns7,seepcrew2,seepcrew1&lvl=3&fresh=1208gc",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:27:20.979Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-roadsouth-open-1208",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE ROAD SOUTH OPEN TO EVERY EDGE: no ring of bank or wall, any edge a way out (12-08)",
+   "pt": "the maps lane, 2026-12-03 evening (the maps seat maps-1203s; data/maps.js snootroad, the five rings) -- re-made 12-08 from eyes-outdoor-open-1203, whose door opened another map",
+   "url": "deep16/?fight=bandits&lvl=3&fresh=1208o",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T21:50:39.837Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-inn-yard-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE INN YARD IN THE INN'S OWN ART: the inn and stable, lamps, well, woodpile, rail, Amara's wagon (12-02)",
+   "pt": "the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/js/innprops.js IP.dressYard)",
+   "url": "deep16/?fight=wagon&lvl=3&fresh=1202y",
+   "verdict": "broken",
+   "note": "Do the inn and stable read as the Halfway Inn's? No: they're fine - but why not use a chunk of the realm map - and don't use combat goblins :) | Does Amara's wagon face the right way? No: the horses are at the back and the goblins are driving",
+   "at": "2026-12-11T00:17:36.499Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-stair-keeper-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "HOLDING THE STAIR ON THE KEEPER'S MAP: the party on the landing, the crews wading up the flooded steps (12-02)",
+   "pt": "the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/data/fights.js stair)",
+   "url": "deep16/?fight=stair&lvl=3&fresh=1202s",
+   "verdict": "broken",
+   "note": "Is the Flooded Stair the right map for Holding the Stair? No: on the Wet as triggered on the roam | Are the party on the landing and the crews below placed right? No: placement isn't bad, but only if you drain all but the last 4 steps of water",
+   "at": "2026-12-11T00:15:13.332Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-chuul-lake-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CHUUL'S LAKE: water with depth to every edge, no rock rim, the chuul out in the deep (12-02)",
+   "pt": "the maps lane, 2026-12-02 (the mouse-and-maps seat; deep16/data/maps.js point, js/keeper.js the sheet)",
+   "url": "deep16/?fight=chuul-ladder&lvl=3&fresh=1202l",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:13:05.110Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-caves-laid-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CAVES IN THE ART DESK'S STONE: limestone floor, walls to the dark, the near stubs, the ledges' faces, on 21 cave maps (12-03)",
+   "pt": "the maps lane, 2026-12-03 (the maps seat; deep16/js/caveart.js, cavefloor_p1 and cavewall_p1)",
+   "url": "deep16/?fight=crypt&lvl=3&fresh=1203c",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:12:16.162Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-maps-stock-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE GRICKS IN THE DEN'S STONE; THE BOG'S TURF BANK, THE GULLY'S ROCK; STALACTITES, TRICKLES, MUSHROOMS, STUMPS, BUSHES (12-03)",
+   "pt": "the maps lane, 2026-12-03 later (the maps seat; deep16/js/caveart.js, plants.js, openroad.js; js/iso.js STONES limestone)",
+   "url": "deep16/?fight=gricks&lvl=5&fresh=1203g",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:11:44.200Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-kings-road-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE KING'S ROAD IN THE HIGHWAY'S STONE: the carved road through the cave maps, the causeway's blocks over the black water (12-03)",
+   "pt": "the maps lane, 2026-12-03 evening (the maps seat maps-1203e; deep16/js/caveart.js CA.roadAt, hwfloor_p1)",
+   "url": "deep16/?fight=ogre&lvl=3&fresh=1203k",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:11:20.311Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-point-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE POINT, SIGNATURE: grass and tufts on the point, reeds at the water's edge, the lantern post a drawn lamp (12-03)",
+   "pt": "the maps lane, 2026-12-03 evening (the maps seat maps-1203e; deep16/js/openroad.js lamp, plants.js shore, data/maps.js point)",
+   "url": "deep16/?fight=chuul-ladder&lvl=3&fresh=1203p",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:10:54.721Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-water-moves-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "WATER THAT MOVES: the cave pools in the art desk's loops with their rock shores, the bog's shallows (12-03)",
+   "pt": "the maps lane, 2026-12-03 (the maps seat; deep16/js/waterart.js, waterfloor_p1)",
+   "url": "deep16/?fight=landlord&lvl=3&fresh=1203w",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T23:00:33.013Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-cave-scenery-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "STALAGMITES, COCOONS AND THE FLOOR'S WEB IN THE ART DESK'S STONE AND SILK: the Nest, Web Gulch, the cave maps (12-03)",
+   "pt": "the maps lane, 2026-12-03 (the maps seat; deep16/js/caveart.js CA.scenery, cavescenery_p1)",
+   "url": "deep16/?fight=brood&lvl=3&fresh=1203n",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T22:59:49.262Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-plants-laid-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "TREES AND GRASS IN A BREEZE ON THE OUTDOOR MAPS: the art desk's oaks, pines and dead trees, tufts, ferns, the bog's reeds; a crown that fades (12-03)",
+   "pt": "the maps lane, 2026-12-03 (the maps seat; deep16/js/plants.js, planttree_p1 and plantlow_p1)",
+   "url": "deep16/?fight=snoot&lvl=3&fresh=1203p",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-10T22:59:15.852Z",
+   "new_since_last_save": false
+  },
+  {
+   "id": "eyes-song-undertow-1125",
+   "eyes": true,
+   "pri": 2,
+   "title": "A STORY BATTLE'S SONG: \"undertow\", the Wet's -- the Keeper on the flooded stair, the landlord's Settling (11-25)",
+   "pt": "the second game's house lane, 2026-11-25 (odds-1125; js/audio.js undertow; deep16/data/fights.js keeper, wet)",
+   "url": "deep16/?fight=keeper&lvl=3&fresh=1125u",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:20:28.487Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-song-gallery-1125",
+   "eyes": true,
+   "pri": 2,
+   "title": "A STORY BATTLE'S SONG: \"gallery\", the cloaker's in the deep gallery (11-25)",
+   "pt": "the second game's house lane, 2026-11-25 (odds-1125; js/audio.js gallery; deep16/data/fights.js cloaker)",
+   "url": "deep16/?fight=cloaker&lvl=3&fresh=1125g",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:20:12.230Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-song-glory-1125",
+   "eyes": true,
+   "pri": 2,
+   "title": "A STORY BATTLE'S SONG: \"glory\", the glory-seekers' on the Pit road (11-25)",
+   "pt": "the second game's house lane, 2026-11-25 (odds-1125; js/audio.js glory; deep16/data/fights.js snoot)",
+   "url": "deep16/?fight=snoot&lvl=3&fresh=1125gl",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:19:55.701Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-barley-mail-1124c",
+   "eyes": true,
+   "pri": 2,
+   "title": "BARLEY IN HIS CHAIN MAIL: his own talking portrait, in place of the coat's stand-in, ART-161 (11-24)",
+   "pt": "the world map lane, 2026-11-24 (the cutter seat cutter-1124c; tools/portrait-sheet.py barley_mail; deep16/js/counter.js C.HERO_PT barley_p3)",
+   "url": "deep16/?portraits&who=barley_mail,barley_mail_small,barley_coat&lvl=3&fresh=1124cm",
+   "verdict": "broken",
+   "note": "Is Barley's face in the chain mail right? No: lot of yellow showing in different emotes (face)",
+   "at": "2026-12-11T00:38:16.255Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-road-portraits-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE ROAD'S SPEAKERS, TWELVE TALKING PORTRAITS WHOLE: the ten Idles now with their five moods each, and Torvald and Dagny (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/portrait-sheet.py; deep16/art/pt_<name>)",
+   "url": "deep16/?portraits&who=ketil,ulf,thyra,geir,halldor,brann,gudrun,hedda,ragna,sectblade,torvald,dagny&lvl=3&fresh=1121pt",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:40:39.224Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-tobin-portrait-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "TOBIN THORNE'S TALKING PORTRAIT: Idle 6 and five moods, the sack, the crate's lid (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/portrait-sheet.py; deep16/art/pt_tobin)",
+   "url": "deep16/?portraits&who=tobin&lvl=3&fresh=1121tp",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:39:07.192Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hask-portrait-1121",
+   "eyes": true,
+   "pri": 2,
+   "title": "HASK'S TALKING PORTRAIT: the night crew's half-orc boss, Idle 6 and five moods, the pry-bar on his shoulder (11-21)",
+   "pt": "the story build lane, 2026-11-21 (the cutter, cutter-1121; tools/portrait-sheet.py; deep16/art/pt_hask)",
+   "url": "deep16/?portraits&who=hask&lvl=3&fresh=1121hp",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:38:41.545Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-dominion-portraits-1125",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE SERGEANT'S AND THE MENDER'S TALKING PORTRAITS: the idles you approved, ART-163 and ART-164 (11-25)",
+   "pt": "the story build lane, 2026-11-25 (the cutter, cutter-1125; tools/portrait-sheet.py; deep16/art/pt_dmsergeant, pt_dmmender)",
+   "url": "deep16/?portraits&who=dmsergeant,dmmender&lvl=3&fresh=1125pt",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:36:59.178Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-dmlady-portrait-1125c",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE PATROL LADY'S TALKING PORTRAIT IN THE DOMINION'S CRIMSON: the idle you approved, ART-165 (11-25, night)",
+   "pt": "the story build lane, 2026-11-25 (the cutter, cutter-1125b; tools/portrait-sheet.py, tools/dmlady-sheet.py portrait; deep16/art/pt_dmlady)",
+   "url": "deep16/?portraits&who=dmlady,dmsergeant&lvl=3&fresh=1125lq",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:36:47.010Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-dmwagon-road-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE DOMINION'S PRISON WAGON ON THE ROAD: the cage, the roof load, the door toward the lady (the door at level 5, 12-02)",
+   "pt": "the story build lane, 2026-11-25 (the cutter, cutter-1125b; tools/dmwagon-sheet.py; deep16/art/dmwagon_p1; js/circles.js roadProps; data/maps.js dominionroad)",
+   "url": "deep16/?fight=snootwagon&lvl=5&fresh=1202wg5",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:12:43.655Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-dwarf-patrol-leader-1115",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE ROAD PATROL AND THE FILE LEADER: two more stills of the generic dwarf (11-15)",
+   "pt": "the story build lane, 2026-11-15 (the cutter of 1115; tools/portrait-sheet.py dwarf, pt_dwarf roadpatrol and fileleader)",
+   "url": "deep16/?portraits&who=dwarf&fresh=1115p",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:41:42.564Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-generalgrim-1110",
+   "eyes": true,
+   "pri": 2,
+   "title": "GENERAL GRIMLOCK GRIM'S TALKING PORTRAIT: the idle, nine moods, speaking, command and the monologue's three (11-10)",
+   "pt": "the story build, the cutter of 11-10 (tools/portrait-sheet.py generalgrim, its `cutline`; js/counter.js C.VENDORS.generalgrim, the show's `allFaces`; mode=generalgrim1110) · eyes",
+   "url": "deep16/?portraits&who=generalgrim&fresh=1110gg",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:41:58.679Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-bucketlook-1107",
+   "eyes": true,
+   "pri": 2,
+   "title": "Elsbeth's bucket and Gennet's silencing look: the drag's two new portrait rows (11-07)",
+   "pt": "the Halfway Inn and the lake, the desk of 11-07 (tools/portrait-sheet.py elsbethtub `bucket`, gennet `look`; the drag beat itself not built -- the inn lane's ruling 19) · eyes",
+   "url": "deep16/?portraits&who=elsbethtub,gennet&fresh=1107bl",
+   "verdict": "broken",
+   "note": "Does Elsbeth's BUCKET tip the water out onto the lead below? No: yes, but her attentive ribbon disappears",
+   "at": "2026-12-11T00:44:40.319Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-nerisse-face-1107",
+   "eyes": true,
+   "pri": 2,
+   "title": "Nerisse's talking portrait at the inn's hearth table, and the Blue looking out of her (11-07)",
+   "pt": "the lamia at the Halfway Inn, the desk of 11-07 (tools/portrait-sheet.py nerisse; deep16/art/pt_nerisse; deep16/js/counter.js C.anyPt) · eyes",
+   "url": "deep16/?portraits&who=nerisse&fresh=1107nf",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:43:03.856Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-signy-face-1107",
+   "eyes": true,
+   "pri": 2,
+   "title": "Signy the rope-maker's talking portrait: the grey braid, the leather apron, a rope twisted and let go (11-07)",
+   "pt": "the bestiary and the looks, the desk of 11-07 (tools/portrait-sheet.py signy; deep16/js/counter.js C.VENDORS.signy) · eyes",
+   "url": "deep16/?portraits&who=signy&fresh=1107sf",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:42:31.006Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-gulchturn-1031",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Braiding Ettercap's grid a quarter turn: the ledge and the slab to the NW, the party in from the SE, as the gully you walk (10-31)",
+   "pt": "iso roam combat, the Halloween desk, his \"quarter turn now\" on \"why is the grid fight using an old map layout that's NE when gulch is NW back wall\" (deep16/data/maps.js gulch; deep16/data/fights.js ettercap, ettercap-ladder, snared; mode=gulch1028) · eyes",
+   "url": "deep16/?fight=ettercap&fresh=1031g",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:21:20.429Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-crew-skell-1028",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Night Crew with its fourth: Skell, Hask's lieutenant, in a crewman's place (10-28)",
+   "pt": "the difficulty lane §2.2, your “Take the leans” (deep16/data/foes.js skell, deep16/data/fights.js crew)",
+   "url": "deep16/?fight=crew&fresh=28k",
+   "verdict": "broken",
+   "note": "Is the four-man crew the right weight of fight? No: party will be level 5, discuss with me upon review",
+   "at": "2026-12-11T00:23:39.585Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-harbinger-rise-1008",
+   "eyes": true,
+   "pri": 2,
+   "title": "The Harbinger rises: four mirror hyenas swarming, his Enlarge growth, Kneel spoken and the held kneeling (10-08)",
+   "pt": "the bestiary §11 (js/traits.js rise, callPack, stand, kneelVoice; js/ui.js the kneel look; js/looks.js ripple.held) · eyes",
+   "url": "deep16/?fight=harbinger&seed=636293&watch",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:26:06.065Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-itemicons-1008",
+   "eyes": true,
+   "pri": 2,
+   "title": "The torch, the lantern and the rope on the ITEM ring: their own icons, not the flask (10-08)",
+   "pt": "the house · eyes (deep16/js/icons.js MAPS.rope, D.iconFor)",
+   "url": "deep16/?fight=wet&station&fresh=1",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:24:40.565Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-doran-face-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "Doran Waterby's talking portrait behind his bar: the mug and the jug, the four moods, and a mug poured for you (11-05)",
+   "pt": "the Halfway Inn and the lake, cutter-1105 (tools/portrait-sheet.py doran; deep16/js/counter.js C.SHEETOF doranIn, doranYard) · eyes",
+   "url": "deep16/?portraits&who=doran&fresh=1105d",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:46:21.208Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-katarina-face-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "Katarina's talking portrait at the Halfway Inn: writing in her book by the fire, the four moods, and the book blotted and shut (11-05)",
+   "pt": "the Halfway Inn and the lake, cutter-1105 (tools/portrait-sheet.py katarina; deep16/js/counter.js C.anyPt; her talk js/inn.js, seat kat-1105) · eyes",
+   "url": "deep16/?portraits&who=katarina&fresh=1105k",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:45:52.538Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-willem-face-1105",
+   "eyes": true,
+   "pri": 2,
+   "title": "Willem Glass's talking portrait at the table: the coin on his knuckles, the four moods, and the coin found at his ear (11-05)",
+   "pt": "the Halfway Inn and the lake, the Waterby cutter (tools/portrait-sheet.py willem; deep16/js/counter.js C.VENDORS.willem) · eyes",
+   "url": "deep16/?portraits&who=willem&fresh=1105wp",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:45:04.426Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-linnet-ottilie-faces-1030",
+   "eyes": true,
+   "pri": 2,
+   "title": "Linnet Pellam's and Ottilie Skerrow's talking portraits from the art desk's ART-123 (10-30)",
+   "pt": "the bestiary, the Keeper cutter (tools/portrait-sheet.py pt_linnet, pt_ottilie; deep16/js/counter.js C.VENDORS) · eyes",
+   "url": "deep16/?portraits&who=linnet,ottilie&fresh=1030n",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:47:35.650Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-idony-face-1030",
+   "eyes": true,
+   "pri": 2,
+   "title": "Idony Fell's talking portrait from the art desk's ART-123: the notary's senior clerk (10-30)",
+   "pt": "the bestiary, the Keeper cutter (tools/portrait-sheet.py pt_idony; deep16/js/counter.js C.VENDORS idony) · eyes",
+   "url": "deep16/?portraits&who=idony&fresh=1030i",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:46:42.470Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-wall-front-1125",
+   "eyes": true,
+   "pri": 2,
+   "title": "A SET WALL FACES ITS FRONT: the shields and the pike turn to it when they set, and back to it after a blow (11-25)",
+   "pt": "the leveling lane, 2026-11-22 item 3 (the grid seat grid-1125b; deep16/js/features.js F.frontOf, F.restFront, js/battle.js frame; mode=grid1125b) -- his \"When in a shield wall can we make them face the direction the wall is pointed\", \"41 - yes\"",
+   "url": "deep16/?fight=line&lvl=3&watch&seed=1125&fresh=1125wf",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:18:41.765Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-urtusks-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "RUE AND HAL URTUSK: the arena family's scribe and shieldman, talking portraits and town figures, Rue at step 1, Hal at 2 (12-02)",
+   "pt": "the story build lane, 2026-12-02 night (the Fresh cutter cutter-1202b; tools/portrait-sheet.py rue hal; tools/race-townsfolk-sheet.py rue hal; deep16/js/sprites.js S.SKIN)",
+   "url": "deep16/?portraits&who=rue,hal,lymen,warda&fresh=1202u",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T00:36:34.628Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-four-peoples-1202",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE GENERIC ELF, GNOME, HALF-ELF AND HALFLING: a man and a woman of each, talking portraits and town figures (12-02)",
+   "pt": "the story build lane, 2026-12-02 evening (the Fresh cutter cutter-1202b; tools/portrait-sheet.py genelfman ... genhalflingwoman; tools/race-townsfolk-sheet.py elf, gnome, halfelf, halfling)",
+   "url": "deep16/?portraits&who=genelfman,genelfwoman,genhalfelfman,genhalfelfwoman,genhalflingman,genhalflingwoman,gengnomeman,gengnomewoman&fresh=1202p",
+   "verdict": "broken",
+   "note": "Does each face read as their people? No: half-elf guy loses beard in one frame and arm in another. text box is showing costume names not displayed expression. haflng man cheeks go too red (nose tip) halfling woman same",
+   "at": "2026-12-11T00:35:13.649Z",
+   "new_since_last_save": true
+  }
+ ],
+ "game": {
+  "sylvia": {
+   "v": 1,
+   "lead": "lymen",
+   "hired": [
+    "lymen"
+   ],
+   "party": [
+    {
+     "id": "lymen",
+     "name": "Lymen",
+     "cls": "paladin",
+     "lvl": 3,
+     "xp": 4275,
+     "base": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "abil": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "maxhp": 36,
+     "hp": 19,
+     "equip": {
+      "weapon": "longsword",
+      "armor": "chainmail",
+      "shield": "shield",
+      "ring": null
+     },
+     "known": [
+      "bless",
+      "curewounds",
+      "shieldoffaith",
+      "divinefavor"
+     ],
+     "feats": {
+      "channel": 1,
+      "lay": 0,
+      "relentless": 0
+     },
+     "conds": {},
+     "ko": false,
+     "subclass": "the Oath of the Green Return",
+     "look": "lymen",
+     "weapon": "sword",
+     "skills": {
+      "Athletics": 5,
+      "Insight": 3,
+      "Religion": 1,
+      "Intimidation": 4
+     },
+     "saveProf": [
+      "wis",
+      "cha"
+     ],
+     "attuned": [],
+     "slotsMax": [
+      3
+     ],
+     "slots": [
+      0
+     ],
+     "prepared": [
+      "bless",
+      "calledtoaccount",
+      "shieldoffaith"
+     ],
+     "style": "defense",
+     "chose": {
+      "2": {
+       "style": "defense"
+      },
+      "3": {
+       "archetype": "the Oath of the Green Return"
+      }
+     },
+     "hdLeft": 0
+    }
+   ],
+   "guests": [],
+   "inv": [
+    {
+     "id": "simples",
+     "n": 23
+    },
+    {
+     "id": "kit",
+     "n": 1
+    },
+    {
+     "id": "missionbread",
+     "n": 2
+    }
+   ],
+   "silver": 39,
+   "renown": 1,
+   "steps": 1640,
+   "flags": {
+    "qSeen": 1,
+    "papaLymen": 1,
+    "heardWork": 1,
+    "q:company": 1,
+    "q:work": 1,
+    "journalTaught": 1,
+    "pin": "cradles",
+    "kSeen": 1,
+    "cullHired": 1,
+    "paidBats": 9,
+    "paidMantles": 2,
+    "q:cull": 1,
+    "daceLight": 1,
+    "rumorIdx:scraper2": 1,
+    "heard:r-roost": 1,
+    "heardGalleries": 1,
+    "heard:r-boxes": 1,
+    "heardHex": 1,
+    "q:hex": 1,
+    "work:board": 1,
+    "workOrder": "board,winters",
+    "heard:r-cloakerNumber": 1,
+    "heardCloaker": 1,
+    "q:tail": 1,
+    "bread:2": 1,
+    "work:winters": 1,
+    "councilNotice": 1,
+    "swannMet": 1,
+    "heard:r-doserate": 1,
+    "heardCradles": 1,
+    "workAll": 1,
+    "q:cradles": 1,
+    "hex:brawl": 1,
+    "hex:freeman": 1,
+    "hex:card": 1,
+    "renownSay:bartenderS": 1,
+    "rumorIdx:towns1": 1,
+    "heard:r-dwarves": 1,
+    "renownSay:towns1": 1,
+    "bread:5": 1
+   },
+   "kills": {
+    "giantbat": 9,
+    "g3:giantbat": 9,
+    "darkmantle": 2,
+    "g3:darkmantle": 2,
+    "brawler": 1,
+    "stablefighter": 1,
+    "merc": 1
+   },
+   "world": {
+    "at": [
+     68,
+     21
+    ],
+    "from": [
+     67,
+     22
+    ],
+    "t": 104.75000000000001,
+    "today": 7.5,
+    "seed": 1218630137,
+    "map": "near",
+    "pos": [
+     117.6667222036678,
+     28.010474223952603
+    ],
+    "stars": {
+     "last": [
+      104,
+      117.75,
+      27.279800219209818
+     ]
+    },
+    "rv": [
+     "feedtrack",
+     0
+    ],
+    "todayHex": 4.343749999999999,
+    "zone": "north",
+    "snootSign": {},
+    "pushing": false,
+    "clear": 0,
+    "svAt": {
+     "site": "silverton",
+     "since": 104
+    }
+   },
+   "at": {
+    "town": "silverton",
+    "gate": "west",
+    "sq": [
+     31,
+     47
+    ],
+    "dir": "up"
+   },
+   "made": 1796514959863,
+   "saved": 1796947800333,
+   "staged": false,
+   "snootRoad": {
+    "day": 5,
+    "boardDay": 14,
+    "bands": [
+     {
+      "id": "gk1",
+      "tribe": "gray",
+      "hex": [
+       13,
+       20
+      ],
+      "offset": [
+       23,
+       20
+      ],
+      "of": 18,
+      "left": {
+       "gloryseekergray": 3,
+       "gnollgray": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": true,
+      "burned": 3
+     },
+     {
+      "id": "sg1",
+      "tribe": "skull",
+      "hex": [
+       10,
+       17
+      ],
+      "offset": [
+       18,
+       17
+      ],
+      "of": 18,
+      "left": {
+       "gloryseeker": 3,
+       "gnoll": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     },
+     {
+      "id": "sg2",
+      "tribe": "skull",
+      "hex": [
+       8,
+       16
+      ],
+      "offset": [
+       16,
+       16
+      ],
+      "of": 18,
+      "left": {
+       "gloryseeker": 3,
+       "gnoll": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     }
+    ],
+    "burned": [
+     "s137",
+     "s170",
+     "s193"
+    ],
+    "atBoard": {
+     "day": 14,
+     "boardDay": 14,
+     "bands": [
+      {
+       "id": "gk1",
+       "tribe": "gray",
+       "hex": [
+        13,
+        23
+       ],
+       "offset": [
+        24,
+        23
+       ],
+       "of": 18,
+       "left": {
+        "gloryseekergray": 3,
+        "gnollgray": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 18
+      },
+      {
+       "id": "sg1",
+       "tribe": "skull",
+       "hex": [
+        16,
+        19
+       ],
+       "offset": [
+        25,
+        19
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 12
+      },
+      {
+       "id": "sg2",
+       "tribe": "skull",
+       "hex": [
+        13,
+        21
+       ],
+       "offset": [
+        23,
+        21
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 5
+      },
+      {
+       "id": "wl2",
+       "tribe": "wall",
+       "hex": [
+        11,
+        20
+       ],
+       "offset": [
+        21,
+        20
+       ],
+       "of": 12,
+       "left": {
+        "gnoll": 8,
+        "hyena": 4
+       },
+       "gone": false,
+       "busy": false,
+       "burned": 0
+      }
+     ],
+     "burned": [
+      "s137",
+      "s170",
+      "s193",
+      "s126",
+      "s136",
+      "s192",
+      "s138",
+      "s122",
+      "s169",
+      "s182",
+      "s184",
+      "s202",
+      "s203",
+      "s168",
+      "s333",
+      "s123",
+      "s139",
+      "s140",
+      "s201",
+      "s353",
+      "s373",
+      "s106",
+      "s289",
+      "s272",
+      "s288",
+      "s307",
+      "s315",
+      "s335",
+      "s129",
+      "s163",
+      "s376",
+      "s387",
+      "s414",
+      "s421",
+      "s224"
+     ]
+    }
+   },
+   "trail": [
+    {
+     "k": "walk",
+     "s": "click 427,97 at zoom 3/9 on the area map: picked 68,21 (silverton), from 56,24, 15 hexes planned -- stopped at 58,23 on the area map after 1.5 h, night: an encounter on the way",
+     "t": 96.25,
+     "at": "2026-12-09T19:56:27.210Z"
+    },
+    {
+     "k": "fight",
+     "s": "escaped in 1 rounds: Hyena, Hyena, Hyena, Hyena",
+     "t": 97.75,
+     "at": "2026-12-09T19:56:39.561Z"
+    },
+    {
+     "k": "walk",
+     "s": "click 402,108 at zoom 3/9 on the area map: picked 68,21 (silverton), from 58,23, 12 hexes planned -- stopped at 68,21 on the area map (Silverton) after 6 h, morning: a card up",
+     "t": 98,
+     "at": "2026-12-09T19:56:42.727Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104,
+     "at": "2026-12-09T19:56:49.310Z"
+    },
+    {
+     "k": "talk",
+     "s": "towns1",
+     "t": 104,
+     "at": "2026-12-09T19:56:57.961Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 104.16666666666667,
+     "at": "2026-12-09T19:56:59.112Z"
+    },
+    {
+     "k": "talk",
+     "s": "kael",
+     "t": 104.16666666666667,
+     "at": "2026-12-09T19:57:03.110Z"
+    },
+    {
+     "k": "clock",
+     "s": "15 min",
+     "t": 104.41666666666667,
+     "at": "2026-12-09T19:57:09.578Z"
+    },
+    {
+     "k": "talk",
+     "s": "aldwin",
+     "t": 104.41666666666667,
+     "at": "2026-12-09T19:57:30.361Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:36.213Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:48.511Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:52.628Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T19:57:53.861Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:10:51.219Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:11:10.237Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:07.416Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:10.965Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:12.132Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:49:47.984Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:49:54.969Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:55:43.139Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:55:44.373Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:20:13.279Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:20:24.344Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:20:25.576Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:27:23.655Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:27:31.298Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T04:36:28.679Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T04:36:33.415Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T04:36:34.065Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T15:57:16.928Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T15:57:24.886Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:39:58.151Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:40:03.358Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:40:04.691Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:50:59.063Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:51:07.115Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:09:54.875Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:09:59.282Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:10:00.332Z"
+    }
+   ],
+   "sylFrom": 1,
+   "restEnd": 94.5
+  },
+  "notes_draft": "Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"
+ }
+}
