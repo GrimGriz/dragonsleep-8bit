@@ -5374,3 +5374,53 @@ His word, 2026-12-10, relayed by the lanes desk: *"bay:  it can outbox prop art 
 ## 125 (paste 1, pages 1 and 2). The lamp stations: the tallow store, the cistern, the overflow drain, the grate hauled aside, the wall of names, a litter laid down -- IN HAND AND CUT 2026-12-10
 
 The art desk's FIRST-LAMP-125-PAGE-1 (the lamp's keep and the water: `tallow_store_shut`/`_open`, `grate_hauled_aside`, `cistern_x`/`_y` still and four seeps, `overflow_drain_1..4`; 17 cells) and FIRST-LAMP-125-PAGE-2 (the dead's road: `wall_names_x`/`_y` 1..3, their `wall_names_stub_*` 1..3, `empty_litter_x`/`_y`; 14 cells), copied to `deep16/_src/FIRST-LAMP-124-125/` and cut with 124 into `hwlamp_p1` (56 cells in all) by `tools/hwlamp-sheet.py`. The anchor is the art desk's own vertex, the top vertex of the footprint's first square; every cell keeps the art desk's name. Stock, laid on no floor. Not here: paste 2 (the chandlery, the store, the rug) and the GUDRUN-125 pages.
+
+## 126. Leg two of the highway: the fresh breach (heaved paving, the burrow mouth, spoil), the old marks round a seal, a washing slab (added 2026-12-10, the road seat road2-1210, on his *"2 - can start"* and the desk's brief: an art want as a paste-ready block and a zipped ask, stock laid meanwhile) -- SENT 2026-12-10 (his *"outbox sent"*): `deep16/_src/art-desk/sent/ASK-2026-12-10-leg-two-the-fresh-breach.zip` -- **IN HAND AND CUT 2026-12-11** (the art desk's FRESH-BREACH-126-CUTTER-HANDOFF, all eleven cells of its one page, cut into `hwbreach_p1` by `tools/hwbreach-sheet.py`, the cutter cut-breach-1211; laid on the fresh breach and at Second Lamp's trough by `deep16/js/highway2.js` HW.BREACH_ART)
+
+One page, five pieces, previews first, drawn by the image generator, never by code. Only what no sheet holds and neither 124 nor 125 asks; Second Lamp's cistern, grates, litters, names, shelf, lamp-lots and spare wheels are 124's and 125's and stand on stock till they are cut. The wheelwright's bench is not asked (his 12-02 *"I have no idea what a wheelwright's bench would have or look like..."*). Pieces 4 and 5 are the seat's own, his to strike. The ART number is his to give. Attach `the-fresh-breach-as-laid.png`, `hwfloor_p1.png`, `hwseal_p1.png`, `second-lamp-bay-as-laid.png` (the package's `attach/`).
+
+```
+DEEP16 -- THE HIGHWAY, LEG TWO: FIVE PIECES (one page; previews first, for approval)
+
+Drawn by the image generator, never by code. Pixel art, isometric, 2:1: a floor square is a
+64 x 32 diamond. Match the attached sheets exactly -- the same 64-colour palette, the same dark
+outline, light from the upper left, the same blue-grey dwarf-cut paving and raw brown cave
+rock. Each piece on a transparent ground, in its own cell, with clear space round it; its
+footprint a whole number of floor squares; no shadow painted on the ground. A piece asked in
+two facings is drawn twice: once for a wall running to the lower right (we see its face from
+the lower left), once for a wall running to the lower left (its face from the lower right).
+
+The place: a dwarven cart highway deep underground, dressed paving down the middle of raw
+cavern. Picture 1 is a stretch of it where a burrowing beast the size of a cart came up out of
+the rock beside the road a month ago: a rough hole in the cave wall, rubble, the road's edge
+torn. No dwarf cut any of it.
+
+1. HEAVED PAVING, four tiles. The made road's paving (picture 2) broken from below: slabs
+   cracked through, tilted and lifted, raw rock and grit showing in the gaps. Flat on the
+   ground: each cell the 64 x 32 diamond, to be laid in place of a whole paving tile. Four
+   different tiles: lightly cracked; one slab lifted at a corner; two slabs heaved apart;
+   broken to rubble with one slab's edge still square.
+
+2. THE BURROW MOUTH, both facings. A rough hole in a raw cave wall, wider than tall, big
+   enough for something the size of a cart: no dressing, no lintel, clawed rock at its lip,
+   black inside, loose spoil spilling out of it onto the floor in front. Two squares wide.
+   The hole and its spoil ONLY: the wall round it is the cave's, in hand.
+
+3. A SPOIL HEAP, two cells. Dug rock and grit thrown up in a low heap, one square each, two
+   different heaps; a broken corner of a paving slab in one of them.
+
+4. THE OLD MARKS, both facings. A band of runes cut into a rock wall in a ring, to sit round
+   a round stone seal (picture 3; the seal is in hand, do not draw it -- leave the middle of
+   the ring empty and transparent, a circle the seal's size). These marks are far older than
+   the seal: shallow, worn nearly flat, a different hand from the seal's crisp sign, no colour
+   in them. ONE cell a facing.
+
+5. A WASHING SLAB. Beside a station's stone trough: a low stone slab with a wooden bucket on
+   it, a scrubbing board leaned against it and two wet grey cloths laid over its edge. ONE
+   cell, one square.
+
+Send the page as one image with a cell map: each cell's name, its box, and the point of its
+footprint nearest the top of the picture.
+```
+
+**Cut 2026-12-11** (the cutter cut-breach-1211, on his word to the lanes desk of 2026-12-10, *"Fresh is for next Tuesdays cutters unless props"* -- 126 is props). The art desk's handoff (`FRESH-BREACH-126-ATLAS-1X.png`, eleven 128 x 112 cells, a cell map with each footprint's uppermost vertex, `CUTTER-NOTES.md`, previews) copied from Fresh and cut whole: `paving_lightly_cracked`, `paving_corner_lifted`, `paving_two_slabs_heaved`, `paving_rubble_square_edge` (the road's own 64 x 32 diamond at 32,0, the masks equal to `hwfloor_p1` road_y1's); `burrow_mouth_x` (2 x 1 along x) and `burrow_mouth_y` (1 x 2 along y), anchored at the run's uppermost square; `spoil_heap_with_paving`, `spoil_heap_low`; `old_marks_x`, `old_marks_y`, anchored at their seal's own point as the art desk fitted them (PREVIEWS/REKKNAR-SEAL-FIT-1X.png, matched pixel for pixel -- two and one px off the map's vertex); `washing_slab`. Every pixel on the 64 colours and hard already (nothing snapped); two clear px inside `spoil_heap_with_paving` filled. **Laid:** the four paving tiles on the road's torn east edge in place of the road's own (the heaved and broken on its six rough squares, the cracked and lifted round them); the x mouth on the hole's far north wall, 23-24,14 (no wall of the hole runs along y: the y mouth is stock); the heap with the slab's corner at the torn lip (17,20), the low one under the mouth (22,16); the marks over the old seal (8,27); the slab at Second Lamp past the trough's east end (20,22), its grate in front. The engine's pass the notes asked for (sorting, collision, light) is in HW.BREACH_ART's head. Commits: see the lane's section (the story build, 2026-12-11, cut-breach-1211).
