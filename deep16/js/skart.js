@@ -275,7 +275,9 @@
       var fr = p[0], fps = o.fps || WA.FPS.water, ph = o.phase == null ? s.x * 0.7 + s.y * 0.3 : o.phase;
       base.draw = function (ctx) {
         if (!A.ready()) return; var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000, nm = fr[Math.floor(t * fps + ph) % fr.length], c = o.shear ? WA.sheared(nm) : A.cell(nm, opt);
-        if (!c) return; var q = iso.center(s.x + (o.ox || 0), s.y, s.gz), sc = iso.toScreen(q.x, q.y); ctx.drawImage(c.canvas, Math.round(sc.x - c.ax), Math.round(sc.y - c.ay)); };
+        if (!c) return; var q = iso.center(s.x + (o.ox || 0), s.y + (o.oy || 0), s.gz), sc = iso.toScreen(q.x, q.y);
+        if (o.tall) { ctx.save(); ctx.beginPath(); ctx.rect(Math.round(sc.x - c.ax) - 2, Math.round(sc.y - o.tall), c.canvas.width + 4, c.canvas.height + o.tall); ctx.clip(); } // (tall: only so many px of it above its foot -- the orchard's falls under the glass, one storey: 12-11)
+        ctx.drawImage(c.canvas, Math.round(sc.x - c.ax), Math.round(sc.y - c.ay)); if (o.tall) ctx.restore(); }; // (oy: set back toward the square's far edge -- the orchard's falls coming in, 12-11)
       m.props.push(base);
     });
   };
@@ -324,7 +326,8 @@
   WA.ORCHARDLIST = function () {
     var L = [], x, y;
     for (x = 9; x <= 16; x++) L.push([frames('intake_pool_v' + (1 + (x % 4)), 4), x, 23, { floor: true }]);                    // (the intake pool)
-    for (x = 9; x <= 16; x++) L.push([frames('pool_lip_x', 4), x, 24]);                                                         // (its lip, the show fall going over it toward you, down to the garrison's hall)
+    for (x = 9; x <= 16; x++) L.push([frames('pool_lip_x', 4), x, 24, { flip: true }]);                                         // (its lip, the overflow going over it SOUTH into the slot in front, down to the garrison's hall -- mirrored 12-11: as cut it poured east, his "all seemed to be pouring east ... I would expect to pour south")
+    for (x = 9; x <= 16; x++) [0, 0.5].forEach(function (h) { if (x + h <= 16) L.push([frames('show_fall_behind_x', 4), x, 23, { fps: WA.FPS.water, phase: [0, 2, 1, 3][(x * 2 + h * 2) % 4], shear: true, ox: h, oy: -0.45, d: 0.1 + h, tall: 120 }]); }); // (the mountain's water falling into the pool over the back of the glass, one storey under it: 12-11, his "there should be the falls water coming in")
     [22, 23].forEach(function (yy) { L.push([frames('race_y_v1', 4), 17, yy, { floor: true }]); });                             // (the stream in off the mountain's face)
     L.push([frames('weir_y', 4), 8, 23]);                                                                                         // (the weir, its notches)
     L.push(['covenant_notch_head', 8, 24]);                                                                                       // (the covenant's notch and its conduit down)
@@ -334,10 +337,37 @@
     L.push([frames('launder_offtake', 4), 6, 23], [frames('launder_offtake', 4), 18, 23]);                                     // (the two offtakes)
     for (x = 2; x <= 5; x++) L.push([frames('runnel_x', 4), x, 23, { floor: true }]);                                           // (the runnels: west along the back row, south between the pears and the cherries -- from 2 since 12-11, the west ladder's shaft in the corner)
     for (y = 24; y <= 35; y++) L.push([frames('runnel_y', 4), 18, y, { floor: true }]);
-    L.push(['lift_platform', 5, 7, { foot: [2, 2], d: 0.2 }]);                                                                    // (the crop lift's head, behind the throne room)
+    L.push(['lift_shaft_mouth', 5, 7, { foot: [2, 2], d: 0.2, floor: true }]);                                                   // (the crop lift's head, behind the throne room: its shaft's mouth, the platform down at the works -- 12-11, his "lift looks like it goes up instead of down")
+    // the gallery's two working rooms (12-11, his "no reason for a 5-ft hallway - orchard related rooms?"): the gardener's store and the packing room, from Sólskaft's own stock
+    [['chest', 2, 14], ['old_fodder', 2, 15], ['barrel', 2, 19], ['crate_low', 2, 20], ['crate_tall', 2, 4], ['crate_low', 3, 4], ['crate_low', 2, 5], ['table', 2, 10], ['barrel', 2, 11]].forEach(function (p) { L.push([p[0], p[1], p[2], { dry: true }]); });
     return L;
   };
-  WA.ORCHARD = WA.floor(WA.ORCHARDLIST);
+  // THE ORCHARD'S HOLE, ITS SLOT AND ITS TREES (12-11, the Sólskaft map seat solskaft-map-1211, his card notes "there is no hole, it's 9 tiles of floor with a code-drawn railing" and
+  // "didn't we get tree props", then "orchard leans 1-7"): the Sunshaft's nine squares and the slot before the pool's lip drawn open -- dark, the light falling through the hole --
+  // inside their code rails, till the art desk's kerb and lip come (art-wanted 139); the fruit trees the plants' young oaks (planttree_p1) till the art desk's apple, pear and cherry
+  WA.ORCHARDTREE = 'young_oak';
+  WA.orchardMore = function (m) {
+    var rows = SK.OROWS, hole = function (s, light) { return function (ctx) {
+      var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y); ctx.save(); ctx.beginPath(); ctx.moveTo(o.x, o.y - HH); ctx.lineTo(o.x + HW, o.y); ctx.lineTo(o.x, o.y + HH); ctx.lineTo(o.x - HW, o.y); ctx.closePath();
+      ctx.fillStyle = 'rgba(7,8,13,0.95)'; ctx.fill(); if (light) { ctx.clip(); ctx.fillStyle = 'rgba(232,220,170,0.10)'; ctx.beginPath(); ctx.ellipse(o.x, o.y, HW * 0.55, HH * 0.55, 0, 0, 7); ctx.fill(); } ctx.restore(); }; };
+    var TS = D.SHEETS && D.SHEETS.planttree_p1, timg = function () { var i = TS && D.images && D.images[TS.image]; return i && i.naturalWidth ? i : null; };
+    if (TS && !timg() && D.spr && D.spr.load && !D.spr.offline) D.spr.load(TS.image);
+    var tree = function (s, was) { return function (ctx) {
+      var I = timg(), P = D.plants; if (!I || !P || !P.frameAt) { var im = was && (was.img || (was.make && (was.img = was.make()))); if (im) { var c0 = iso.center(s.x, s.y, s.gz), o0 = iso.toScreen(c0.x, c0.y); ctx.drawImage(im.canvas, o0.x - im.ax, o0.y - im.ay); } return; }
+      var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y - iso.TH / 2), t = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      ['_trunk', '_crown'].forEach(function (part) { var b = P.frameAt('planttree_p1', WA.ORCHARDTREE + part, s.x, s.y, t); if (b) ctx.drawImage(I, b[0], b[1], b[2], b[3], Math.round(o.x - b[4]), Math.round(o.y - b[5]), b[2], b[3]); });
+    }; };
+    rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) {
+      var ch = row.charAt(x), s = m.at(x, y); if (!s) continue;
+      if (ch === 'f' || ch === 'z') m.props.push({ skArt: true, kind: 'decal', sq: s, depth: s.x + s.y, gz: s.gz, layer: -1, draw: hole(s, ch === 'f' && rows[y - 1] && rows[y + 1] && rows[y - 1].charAt(x) === 'f' && rows[y + 1].charAt(x) === 'f' && row.charAt(x - 1) === 'f' && row.charAt(x + 1) === 'f') }); // (the noon light down the hole's middle square only)
+      else if (ch === 'a' || ch === 'p' || ch === 'c') {
+        var was = m.props.filter(function (p) { return p.sq === s && p.kind === 'tree'; })[0];
+        m.props = m.props.filter(function (p) { return p.sq !== s || (p.kind !== 'tree' && p.kind !== 'block'); });
+        m.props.push({ skArt: true, kind: 'sk', skName: WA.ORCHARDTREE, sq: s, depth: s.x + s.y + 0.5, gz: s.gz, draw: tree(s, was) });
+      }
+    } });
+  };
+  WA.ORCHARD = { dress: function (m) { WA.lay(m, WA.ORCHARDLIST()); WA.orchardMore(m); } };
   // THE CATWALK BEHIND THE FALLS (12-09): the show fall's curtain along the ledge's south side, as the garrison's hall has it below
   WA.CATWALKLIST = function () { var L = [], k; for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 2, { /* (x 8-15 since 12-11: the ledge lengthened west, js/solskaft.js SK.CX) */ fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
   WA.CATWALK = WA.floor(WA.CATWALKLIST);

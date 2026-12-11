@@ -10654,7 +10654,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var imgsQ = Object.keys(NEW).map(function (k) { var sh = D.SHEETS[k], i = sh && D.images && D.images[sh.image]; return i && i.naturalWidth ? 1 : 0; }).reduce(function (a, b) { return a + b; }, 0);
       // the floors, each against the code's own look (&props=code: SAq.on off) -- every open square still open, the rows, doors and signs the same
       var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 3, 2, 'overshot_wheel'], wheelE: [FXq + 15, 2, 'hoist_wheel'], ragna: [FXq + 12, 6, 'ragna_wheel'], gate: [FXq + 12, 8, 'covenant_gate_lifted'], drop: [FXq + 9, 1, 'spill_x'], fall: [15, 25, 'show_fall_behind_x'] } /* (stacked 12-09, mode=stack1209) */],
-        ['solskaft_orchard', 12, { weir: [8, 23, 'weir_y'], notch: [8, 24, 'covenant_notch_head'], drop: [11, 0, 'launder_drop_x'], offtake: [18, 23, 'launder_offtake'], lift: [5, 7, 'lift_platform'] }],
+        ['solskaft_orchard', 12, { weir: [8, 23, 'weir_y'], notch: [8, 24, 'covenant_notch_head'], drop: [11, 0, 'launder_drop_x'], offtake: [18, 23, 'launder_offtake'], lift: [5, 7, 'lift_shaft_mouth'] /* (its shaft's mouth since 12-11, mode=skmap1211: his "lift looks like it goes up instead of down") */ }],
         ['solskaft_cistern', 10, { tank: [3, 1, 'header_cistern'], brick: [3, 0, 'bricked_cut_x'], conduit: [0, 1, 'conduit_mouth_x'], pipe: [3, 3, 'lead_pipe_down'] }]];
       FL.forEach(function (f) {
         var key = f[0], q = '?roam=' + key + '&hour=' + f[1] + '&lvl=3';
@@ -11003,7 +11003,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // whole across their width, and stood again in the hall; (2) "a bunch of square bales and a bookcase where it says armory", "lean + 4" -- the armory's racks on its north and
   // west walls, its floor clear; the bunks, cots and made beds; the stores, barrels and crates, from Sólskaft's own stock, no code block under them; (3) "I think they'd do it
   // symmetrical though", "6 yes" -- the way behind the falls west of the hall to a second ladder, ridden up and down; (4) the catwalk the way's width, its way out still on the
-  // Skylights' curtain (RED: the code's walls in front, the bookcase and the bales, one way and one ladder)
+  // Skylights' curtain; (6) the orchard, his "orchard leans 1-7" with the lip pouring south (RED: the code's walls in front, the bookcase and the bales, one way and one ladder,
+  // nine squares of floor in a railing, the lip pouring east, no falls in, the platform's ropes going up, the code's trees, a 5-ft gallery)
   if (get('mode', '') === 'skmap1211') {
     var repM1 = { checks: [], errors: [] }, memM1 = {}, stGM1 = D.store.get, stSM1 = D.store.set, muM1 = D.music, RM1 = D.roam, SKm1 = D.solskaft;
     function okM1(what, v) { repM1.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
@@ -11043,6 +11044,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var C5 = SKm1.CROWS2 || [], CX = SKm1.CX == null ? 14 : SKm1.CX, ends5 = [], out5 = [];
       C5.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { if (row.charAt(x) === 'U') ends5.push(x + CX); if (row.charAt(x) === 'X') out5.push((x + CX) + ',' + (17 - y)); } });
       okM1('the catwalk: ' + ((C5[1] || '').length) + ' wide from x ' + CX + ', its ladders at x ' + ends5.join(' ') + ', its way out at ' + out5.join(' ') + ' (the Skylights\' curtain 18,15 19,15)', ends5.join() === '7,30' && out5.join(' ') === '18,15 19,15');
+      // 6. THE ORCHARD (his "orchard leans 1-7, save the 'pools lip' all seemed to be pouring east and what you're describing I would expect to pour south"): the Sunshaft's hole
+      // and the slot before the lip drawn open inside their rails and not walked onto; the lip mirrored to pour south; the falls coming into the pool; the crop lift's shaft
+      // mouth; the trees the plants' young oaks; the gardener's store and the packing room walked into off the gallery
+      var B6 = floorM1('?roam=solskaft_orchard&hour=12&lvl=3'), m6 = B6.map, O6 = SKm1.OROWS || [], sq6 = function (ch) { var o = []; O6.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ch) o.push(m6.at(x, y)); }); return o.filter(Boolean); };
+      var dec6 = function (s) { return m6.props.some(function (p) { return p.sq === s && p.kind === 'decal' && p.skArt && typeof p.draw === 'function'; }); }, t6 = B6.roam.token, walk6 = function (q) { t6.x = 7; t6.y = 20; t6.tween = null; return !!RM1.walkRoute(t6, q); };
+      var hole6 = sq6('f'), slot6 = sq6('z'), lips6 = m6.props.filter(function (p) { return /^pool_lip_x/.test(p.skName || ''); }), falls6 = m6.props.filter(function (p) { return /^show_fall_behind_x/.test(p.skName || '') && p.sq.y === 23; });
+      var lift6 = m6.props.filter(function (p) { return /^lift_/.test(p.skName || ''); }).map(function (p) { return p.skName + '@' + p.sq.x + ',' + p.sq.y; }), trees6 = sq6('a').concat(sq6('p'), sq6('c')), oak6 = trees6.filter(function (s) { return m6.props.some(function (p) { return p.sq === s && p.skName === 'young_oak'; }) && !m6.props.some(function (p) { return p.sq === s && p.kind === 'tree'; }); }).length;
+      var into6 = { store: walk6([4, 17]), packing: walk6([4, 7]) }, wh6 = []; [[4, 17], [4, 7]].forEach(function (q) { t6.x = q[0]; t6.y = q[1]; wh6.push(SKm1.where()); });
+      var slotR6 = slot6.map(function (s) { return (s.x + 6) + ',' + (39 - s.y); }).join(' ');
+      okM1('the orchard: the hole ' + hole6.length + ' squares, drawn open ' + hole6.filter(dec6).length + ', walked onto ' + hole6.filter(function (s) { return walk6([s.x, s.y]); }).length + '; the slot at ' + slotR6 + ', drawn open ' + slot6.filter(dec6).length + ', walked onto ' + slot6.filter(function (s) { return walk6([s.x, s.y]); }).length +
+        '; the lip ' + lips6.length + ' pieces, mirrored ' + lips6.filter(function (p) { return p.skFlip; }).length + '; the falls into the pool ' + falls6.length + '; the lift ' + lift6.join(' ') + '; young oaks on ' + oak6 + '/' + trees6.length + ' trees; into the store ' + into6.store + ' and the packing room ' + into6.packing + ' ("' + wh6.join('", "') + '")',
+        hole6.length === 9 && hole6.every(dec6) && !hole6.some(function (s) { return walk6([s.x, s.y]); }) && slot6.length === 8 && slot6.every(dec6) && slotR6 === '15,14 16,14 17,14 18,14 19,14 20,14 21,14 22,14' && !slot6.some(function (s) { return walk6([s.x, s.y]); }) &&
+        lips6.length === 8 && lips6.every(function (p) { return p.skFlip; }) && falls6.length === 15 && lift6.join() === 'lift_shaft_mouth@5,7' && trees6.length === 28 && oak6 === 28 && into6.store && into6.packing && wh6[0] === 'the gardener\'s store' && wh6[1] === 'the packing room, at the crop lift\'s head');
     } catch (eM1) { repM1.errors.push(String(eM1 && eM1.stack || eM1).slice(0, 900)); }
     D.store.get = stGM1; D.store.set = stSM1; D.music = muM1;
     var preM1 = document.createElement('pre'); preM1.id = 'out'; preM1.textContent = 'BENCH16 ' + JSON.stringify(repM1);
