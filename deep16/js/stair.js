@@ -26,7 +26,10 @@
        scene; no die on the screen, every check into the play record (ST.trail); a miss is never a dead end. New here: an answer a LEAD opens (`lead`: heard in town,
        no roll, shaded with its source), more than one speaker, an opening's own answers (`t`), a scene that chains (`next`), and THE PARTY TALKING AMONG ITSELF
        (S.hero: a hero's line to another hero, inside a scene or, `after`, once the one they were talking to has dropped out of it).
-     BRENNOCK IS NEVER NAMED BY THE TOWN (his word above). The party gets to him by itself: Lymen's or Vivian's Insight, read silently when night hands and maps come
+     THE PARTY NAMES BRENNOCK ITSELF (his "insight from lymen or viv ... with inter-party dialog", above). That nobody in town points at him is the SEAT'S choice,
+       his to overrule, and NOT his rule: his "don't bring brennock from the center or town" was about where Brennock stands -- he had read the seat's "the centre
+       of the town" as moving the yard to the Hex (his word, 12-10: "I misread the above as moving him into the middle of the town (by the Hex), not what it seems
+       you mean 'plot centre'"). He stands where he has stood, at the rendering yard on the Shaft Rows. The party gets to him by itself: Lymen's or Vivian's Insight, read silently when night hands and maps come
        up, and then said between them -- "the people you used to work for, Vivian" -- with where he is to be found (ST.hint). Without Vivian in the party nobody says
        it, and he would say nothing to them if they found him (RULED 11-22).
      THE ONE IN THE VIZARD IS AN ABJURER, WIZARD 7 (the seat's, on his "from a school that can actually deal with the water elemental"): the SRD's Magic Circle, 3rd
