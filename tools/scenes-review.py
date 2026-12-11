@@ -74,6 +74,9 @@ def fold(paths):
     shelf = {rid: t for _, rid, t in rows()}
     notes, other = {}, []
     for p in paths:
+        if not os.path.exists(p):  # (a NOTES save a desk's tidy has moved under play-records/processed/, found by its name: dev/records-tidy.py, 12-11)
+            sys.path.insert(0, os.path.join(ROOT, 'dev')); import records
+            p = records.find(p) or p
         try:
             d = json.load(open(p, encoding='utf-8'))
         except Exception as e:

@@ -102,6 +102,7 @@ ALL_SCRIPTS = [['dev/snoot-headless-probe.py', 'days=5'], ['dev/bench8.py', 'lym
                ['dev/keeper-probe.py'], # (10-03, the stream's fixes: the Keeper's own probe, its fixes' checks in it -- the retreat, the break-free, the swirl's end, the prone rules, the opener, the log, the card)
                ['dev/glide-probe-1204.py'], # (12-04, THE ASKING's runner: on a places card the camera glides along the row's steps, holds on each, ticks it, and her question comes up -- deep16/js/eyeswalk.js THE GLIDE)
                ['dev/faces-probe-1204.py'], # (12-04, THE ASKING's runner: on an eyes card the portraits step by themselves and her question comes up after the last face -- deep16/js/counter.js C.autoFaces)
+               ['dev/records-tidy.py', 'selftest'], # (12-11, the records-tidy seat, his "folder the processed": a made-up play-records/ tidied -- records.py's fights and a SINCE by a moved file the same after, nothing lost, a clear and a changed verdict kept out of redundant/; no browser, a second)
                ['dev/scenes-probe.py'], # (11-25, the scenes seat, his "15-17, sure": the scene simulator, deep16/scenes.html, headless -- every REVIEW row and a scene of each kind played by the game's own code, their words and marks, nothing broke, nothing saved; `all` stays by hand)
                ['dev/walk8.py', 'leg=gulch', 'n=1', 'check']] # (here-to-there, 10-03: one walk of the shortest leg sure to meet a fight -- 35 steps in the gulch's zone against a countdown of at most 26 -- so the walker can't rot)
 

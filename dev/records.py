@@ -19,6 +19,10 @@ full log, then the later `ended`, then the more steps).
         Since 12-03 a NOTES save carries the fights since the last NOTES save (`fightRecords`): they are read as a play record's are, and
         a fight's head counts the tools put away with no answer, SQUARES gives each one's facing, and AFTER the floor's lines once it closed.
 
+Since 12-11 a desk tidies the folder after its parse (dev/records-tidy.py): what it has read moves under play-records/processed/, a redundant
+copy under processed/redundant/, the Pocket DM's saves stay. This reads processed/ as it reads the rest, finds a SINCE file by its name
+wherever it lies, and names each file in a fight's head as it stood before the tidy (processed/MANIFEST.tsv says where it went).
+
 Reading the transcripts (the memory feedback-read-his-play-record): lines printed ABOVE a turn's `== R<n> <who>` header belong to that
 turn; a step `REFUSED: ...` is a click the game turned away, `(the AI's turn)` a watched fight's turn of ours (js/record.js, 11-03 night).
 """
@@ -62,11 +66,26 @@ def kind(name):
     return 'other'
 
 
-def files():
-    out = []
-    for p in glob.glob(os.path.join(DIR, '*.json')) + glob.glob(os.path.join(DIR, 'merged', '*.json')):
-        out.append(p)
-    return sorted(out)
+def logical(p):
+    """a file's name as it stood in play-records/ before a tidy moved it under processed/ (dev/records-tidy.py, 12-11): merged/<name> for the
+    merge tool's folded files, <name> for the rest -- so the order a tie between two copies is settled in, and the files a fight's head names,
+    are the same wherever the file lies now"""
+    rel = os.path.relpath(p, DIR); parts = rel.replace('\\', '/').split('/')
+    if parts[0] != 'processed': return rel
+    return os.path.join('merged', parts[-1]) if 'merged' in parts[1:-1] else parts[-1]
+
+
+def files(pattern='*.json'):
+    """his files that match: play-records/ itself, merged/, and everything under processed/ (since 12-11 a desk's tidy moves what it has read
+    there, and the redundant copies under processed/redundant/ -- the dedupe "against every older record" reads them all, as before)"""
+    out = set(glob.glob(os.path.join(DIR, pattern)) + glob.glob(os.path.join(DIR, 'merged', pattern)) + glob.glob(os.path.join(DIR, 'processed', '**', pattern), recursive=True))
+    return sorted(out, key=lambda p: (logical(p), p))
+
+
+def find(name):
+    """a file of his by its name, wherever a tidy put it (None if there is none)"""
+    hit = files(glob.escape(os.path.basename(name)))
+    return hit[0] if hit else None
 
 
 def fights_of(p, d):
@@ -140,7 +159,7 @@ IN_FIGHT = re.compile(r'\(started (\d{4}-\d\d-\d\dT[\d:.]+Z)\) --$')
 def notes_by_fight():
     """his second-game NOTES written during a fight (since 11-03 night a stamp names the fight in front by its `started`, deep16/js/house.js H.stamp): started -> the notes under it"""
     out = {}
-    for p in glob.glob(os.path.join(DIR, 'hero_situations_feedback-*.json')):
+    for p in files('hero_situations_feedback-*.json'):
         d = load(p)
         if not isinstance(d, dict) or not isinstance(d.get('notes'), str): continue
         cur, block = None, []
@@ -213,7 +232,7 @@ def notes_since(since):
     """each NOTES file's new lines against the last file of the SAME box (its `from`: the second game's M menu, the Pocket DM's SITUATIONS, the scene simulator
     -- deep16/scenes.html, 11-25): three boxes write the one file name, and a file read against another box's draft reads as his own clear, written whole"""
     fs = []
-    for p in glob.glob(os.path.join(DIR, 'hero_situations_feedback-*.json')):
+    for p in files('hero_situations_feedback-*.json'):
         d = load(p)
         if isinstance(d, dict) and isinstance(d.get('notes'), str): fs.append((d.get('at') or saved_of(p, d), os.path.basename(p), d['notes'], d.get('from') or 'the second game', d.get('scenes')))
     fs.sort(key=lambda f: (f[0], f[1]))
@@ -244,9 +263,10 @@ def cmd_new(args):
         for r, c in fights_of(p, d):
             if c and c.get('started'): cards[c['started']] = c
             if not r or not r.get('started'): continue
-            k = r['started']; where.setdefault(k, set()).add(os.path.relpath(p, DIR))
+            k = r['started']; where.setdefault(k, set()).add(logical(p))
             best[k] = fuller(best[k], r) if k in best else r
     sp = os.path.join(DIR, sv) if not os.path.isabs(sv) else sv
+    if not os.path.isfile(sp) and not os.path.isabs(sv): sp = find(sv) or sp  # (a file a tidy has moved under processed/, found by its name: 12-11)
     if os.path.isfile(sp):  # a file: every fight in no file saved up to its own save
         cut = saved_of(sp, load(sp)); since = cut
         old = set()
