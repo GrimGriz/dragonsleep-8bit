@@ -44257,6 +44257,48 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preO = document.createElement('pre'); preO.id = 'out'; preO.textContent = 'BENCH16 ' + JSON.stringify(repO); document.body.appendChild(preO);
     return;
   }
+  // WHERE A FIGHT CAME FROM (mode=recfrom1211; the records-tidy seat tidy-1211, on the lanes desk's relay of Griz's "make sure the fights coming in as fight records
+  // from cards are labeled as such, a lot of cards are showing me specific animations and have pinned dice and such"): deep16/js/record.js REC.origin and `from` on
+  // every record begun -- each check RED on the file before it
+  if (get('mode', '') === 'recfrom1211') {
+    var repF = { checks: [], errors: [], report: [] };
+    function okF(what, v) { repF.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    var DKF = 'dsl-swann-deck:v1', keep0F = { plays: window.localStorage.getItem('deep16.plays'), deck: window.localStorage.getItem(DKF) }, DS0F = window.DS, TOUR0F = window.DS && window.DS.TOUR;
+    try {
+      var OF = D.rec && D.rec.origin;
+      okF('0 REC.origin is there (' + typeof OF + ')', typeof OF === 'function');
+      // 1. A CARD'S WATCHED FIGHT WITH ITS DICE PINNED: the roper's card, opened as her deck of one (&tourrow=)
+      var o1 = OF ? OF({ search: '?fight=hwroper&watch&seed=1&lvl=6&fresh=1210rp&tourrow=eyes-hw-roper-fight-1210' }) : {};
+      okF('1 a card\'s watched fight, the dice pinned: ' + JSON.stringify(o1) + ' (want card eyes-hw-roper-fight-1210, watched, seed 1, nothing staged)',
+        o1.card === 'eyes-hw-roper-fight-1210' && o1.watched === true && o1.seed === '1' && !o1.staged && /fight=hwroper/.test(o1.door || ''));
+      // 2. A STAGED BEAT DEALT FROM HER DECK (&tour=<n>: the deck's nth card, as this device holds it)
+      window.localStorage.setItem(DKF, JSON.stringify({ ids: ['eyes-a-1211', 'eyes-stone-singing-1113e'], no: 0, shown: [] }));
+      var o2 = OF ? OF({ search: '?innshow&beat=sacnone&fresh=1113s&tour=2' }) : {};
+      okF('2 a staged beat from her deck: ' + JSON.stringify(o2) + ' (want card eyes-stone-singing-1113e, staged "innshow beat=sacnone", no seed, not watched)',
+        o2.card === 'eyes-stone-singing-1113e' && o2.staged === 'innshow beat=sacnone' && o2.seed == null && !o2.watched);
+      // 3. A SHOW BY ITS CREATURE, NO CARD; AND HIS OWN PLAY: the story's door says none of it
+      var o3 = OF ? OF({ search: '?show=bulette&lvl=3' }) : {}, o3b = OF ? OF({ search: '?resume=sylvia' }) : {};
+      okF('3 a show with no card ' + JSON.stringify(o3) + ', and the story ' + JSON.stringify(o3b) + ' (want staged "show=bulette" and no card; then the door alone)',
+        o3.staged === 'show=bulette' && !o3.card && o3b.door === 'resume=sylvia' && !o3b.card && !o3b.staged && !o3b.seed && !o3b.watched);
+      // 4. A RECORD BEGUN CARRIES IT, AND TAKES THE CARD OF HER BAR MOUNTED AFTER IT BEGAN (the door's script runs before her bar is up): kept with `from.card`
+      window.DS = window.DS || {}; window.DS.TOUR = { DKEY: DKF };
+      var B4F = D.npcFight('?npc=goblin&lvl=3&vs=fighter:3', {}); D.battle = B4F; B4F.enter(); while (!B4F.order.length) B4F.co.next();
+      D.rec.start(B4F, { fight: 'recfrom1211-4', name: 'under her card', level: 3 });
+      var f4a = JSON.parse(JSON.stringify(B4F.rec.from || null)); // (as it began: the write below fills the same object)
+      window.DS.TOUR.bar = { row: function () { return { id: 'eyes-bar-card-1211', r: { title: 't' } }; } };
+      B4F.logOnly(['a line, so the checkpoint keeps it']); D.rec.checkpoint(B4F);
+      var k4 = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'recfrom1211-4'; })[0] || {};
+      okF('4 a record begun has from ' + JSON.stringify(f4a) + ' (no card yet); kept after her bar mounted: ' + JSON.stringify(k4.from || null) + ' (want the bench page\'s door, then card eyes-bar-card-1211)',
+        !!f4a && typeof f4a.door === 'string' && /mode=recfrom1211/.test(f4a.door) && !f4a.card && !!k4.from && k4.from.card === 'eyes-bar-card-1211');
+      D.scenes.length = 0;
+    } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
+    if (DS0F === undefined) { try { delete window.DS; } catch (eD) { window.DS = undefined; } } else { window.DS = DS0F; if (TOUR0F === undefined) delete window.DS.TOUR; else window.DS.TOUR = TOUR0F; }
+    try { if (keep0F.plays == null) window.localStorage.removeItem('deep16.plays'); else window.localStorage.setItem('deep16.plays', keep0F.plays); if (keep0F.deck == null) window.localStorage.removeItem(DKF); else window.localStorage.setItem(DKF, keep0F.deck); } catch (eS) { /* (a bench page's own store) */ }
+    if (errs.length) repF.errors = repF.errors.concat(errs);
+    var preF = document.createElement('pre'); preF.id = 'out'; preF.textContent = 'BENCH16 ' + JSON.stringify(repF);
+    document.body.appendChild(preF);
+    return;
+  }
   // WHAT THE PLAY RECORD STILL DID NOT WRITE (mode=recaudit1203; the fixes seat fixes-1202b on branch fixes-1203, RULED 12-03, Griz: "leans 1-6 from the fixes seat" --
   // ..\handoff-2026-11-03-the-play-records.md, its 2026-12-02 late audit): a check a lean, each RED on the files before it
   if (get('mode', '') === 'recaudit1203') {

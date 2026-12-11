@@ -300,11 +300,47 @@
     }
     flush(B); // (what its turn logged, after the walk)
   };
+  // WHERE THE FIGHT CAME FROM (12-11, Griz: "make sure the fights coming in as fight records from cards are labeled as such, a lot of cards are showing me specific
+  // animations and have pinned dice and such"; the records-tidy seat tidy-1211, on the lanes desk's relay -- the desk's readers had taken staged and pinned scenes for
+  // his play): `from` on every record begun, { door: the page's query, card: the card of Sylvia's it was opened under (js/tour.js: her bar over the page, else
+  // &tourrow=<row id>, else &tour=<n> on her deck, DKEY), seed: the door's &seed= (the dice pinned), staged: a show or a beat (any ...show, a gallery, &rows=, &beat=,
+  // a ...fail door), watched: &watch (the AI plays ours) }. dev/records.py heads the fight with it. The bar may mount after the fight begins (the door's script runs
+  // first), so a record that has no card yet takes it again as it is written (write, below)
+  var STAGED = /^(?:[a-z0-9]*show|gallery|fxgallery|mpgallery|rows|beat|[a-z]+fail)$/;
+  function query(loc) {
+    var q = String(((loc || window.location) || {}).search || '').replace(/^\?/, ''), keys = {};
+    q.split('&').forEach(function (kv) {
+      if (!kv) return; var i = kv.indexOf('='), k = i < 0 ? kv : kv.slice(0, i), v = i < 0 ? '' : kv.slice(i + 1);
+      try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { /* (a broken escape: as written) */ }
+      if (!Object.prototype.hasOwnProperty.call(keys, k)) keys[k] = v;
+    });
+    return { q: q, keys: keys };
+  }
+  function cardOf(keys) {
+    var T = window.DS && window.DS.TOUR;
+    try { var b = T && T.bar, row = b && b.row ? b.row() : null; if (row && row.id) return String(row.id); } catch (e) { /* (her bar, half built) */ }
+    if (keys.tourrow) return keys.tourrow;
+    if (keys.tour) {
+      try { var d = JSON.parse(window.localStorage.getItem((T && T.DKEY) || 'dsl-swann-deck:v1') || 'null'), id = d && d.ids && d.ids[Math.max(0, (+keys.tour | 0) - 1)]; if (id) return String(id); } catch (e) { /* (no deck held) */ }
+      return 'card ' + keys.tour + ' of her deck';
+    }
+    return null;
+  }
+  REC.origin = function (loc) {
+    var Q = query(loc), k = Q.keys, o = { door: Q.q };
+    var c = cardOf(k); if (c) o.card = c;
+    if (k.seed != null && k.seed !== '') o.seed = k.seed;
+    var st = Object.keys(k).filter(function (x) { return STAGED.test(x); });
+    if (st.length) o.staged = st.map(function (x) { return k[x] ? x + '=' + k[x] : x; }).join(' ');
+    if (Object.prototype.hasOwnProperty.call(k, 'watch')) o.watched = true;
+    return o;
+  };
   REC.start = function (B, what) {
     var n = (B.logEntries || []).length;
     // (simple: 11-15, the records seat's read of his fresh game -- every door passed `simple` and this dropped it, so a simple fight's SQUARES (each one's home in the lineup)
     // read as blows struck at 20-40 ft; the record now says which way the fight was fought, `B.o.simple` the battle's own switch where a door passed none)
-    B.rec = { v: 1, fight: what.fight, name: what.name, level: what.level, simple: !!(what.simple || (B.o && B.o.simple)), started: new Date().toISOString(), party: [], steps: [], logAt: n, logFrom: n, seen: new WeakSet((B.logEntries || []).filter(function (e) { return e && typeof e === 'object'; })), cardTxt: {}, cardAt: {}, hp0: {}, slots0: {} }; // (seen: what the log held before this fight -- not its own) (hp0: each party unit's hit points as the fight begins, for the PARTY block -- startHp, above; slots0 its slots, 11-10)
+    var from = null; try { from = REC.origin(); } catch (e) { from = { door: null, errors: String(e) }; } // (where it came from: a card, the door, the dice pinned, staged, watched -- above)
+    B.rec = { v: 1, fight: what.fight, name: what.name, level: what.level, simple: !!(what.simple || (B.o && B.o.simple)), started: new Date().toISOString(), from: from, party: [], steps: [], logAt: n, logFrom: n, seen: new WeakSet((B.logEntries || []).filter(function (e) { return e && typeof e === 'object'; })), cardTxt: {}, cardAt: {}, hp0: {}, slots0: {} }; // (seen: what the log held before this fight -- not its own) (hp0: each party unit's hit points as the fight begins, for the PARTY block -- startHp, above; slots0 its slots, 11-10)
     REC.snap(B);
   };
   // hp0 { id: hp }: written once a unit, never over (11-03, the desk's read of his Hex bout). REC.start runs at the top of Battle.enter, before the units are built, so this runs again as enter returns (below)
@@ -336,6 +372,7 @@
     // (a fight written before any answer -- left at once, or watched, or kept at a checkpoint -- still says who fought it: the PARTY block is taken at the first answer (note), and
     // his `roadday` of 11-30 23:39:53, left after 73 s with none, read PARTY [] beside a full PARTY END; the play records lane's 12-02 evening list, item 13. hp0 keeps it the start's)
     try { if (!r.party.length) partyBlock(B); } catch (e) { (r.errors = r.errors || []).push(String(e)); }
+    try { if (r.from && !r.from.card) { var c0 = cardOf(query().keys); if (c0) r.from.card = c0; } } catch (e) { /* (her bar mounted after the fight began: its card, now -- REC.origin) */ }
     r.result = result; r.rounds = B.round; r.ended = new Date().toISOString();
     r.partyEnd = B.units.filter(ours).map(function (w) { var o = { id: w.id, hp: Math.max(0, w.hp), maxhp: w.maxhp, down: !!(w.ko || w.hp <= 0 || (w.dead && !w.left)), left: w.left ? true : undefined }; /* (11-14, the play records lane 10: Battle.leave marks one who gets out `dead` beside `left`, so the getaway wrote Barley down at 26/26 -- out on their feet is not down) */ if (w.slots) o.slots = w.slots.slice(); var e = worn(w); if (e) o.equip = e; return o; }); // (the slots and the gear it ends with, 11-10)
     r.packEnd = packOf(B);

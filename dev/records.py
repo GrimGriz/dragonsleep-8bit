@@ -7,6 +7,8 @@ full log, then the later `ended`, then the more steps).
 
     python dev/records.py list
         every file by kind: its saved stamp (UTC), its fights, the newest fight's start -- to pick SINCE
+    python dev/records.py selftest
+        a made-up folder read: each fight's FROM line as WHERE A FIGHT CAME FROM below says (the full gate runs it: dev/check.py ALL_SCRIPTS)
     python dev/records.py new SINCE [--slices N] [--out DIR]
         SINCE: a UTC stamp (2026-11-03, 2026-11-03T13:12Z, 2026-11-03T13:12:46.123Z) -- every fight started at or after it; or a file in
         play-records/ -- every fight in no file saved up to that one's `saved` (the desk's "dedupe against every older record").
@@ -22,6 +24,16 @@ full log, then the later `ended`, then the more steps).
 Since 12-11 a desk tidies the folder after its parse (dev/records-tidy.py): what it has read moves under play-records/processed/, a redundant
 copy under processed/redundant/, the Pocket DM's saves stay. This reads processed/ as it reads the rest, finds a SINCE file by its name
 wherever it lies, and names each file in a fight's head as it stood before the tidy (processed/MANIFEST.tsv says where it went).
+
+WHERE A FIGHT CAME FROM -- the FROM line under its head (12-11, Griz: "make sure the fights coming in as fight records from cards are labeled as
+such, a lot of cards are showing me specific animations and have pinned dice and such"; a desk's readers had taken staged and pinned scenes for his
+play). Since 12-11 every record carries `from` (deep16/js/record.js REC.origin): CARD <row id> -- a card of Sylvia's was over the page (an eyes
+row: he was asked to look at something, not playing his game); STAGED <door keys> -- a show or a beat (?innshow&beat=sacnone, ?show=<creature>,
+?skyshow, a gallery): the engine set the scene and plays it; watched -- the AI played ours; dice pinned seed=<n> -- the door fixed the dice. On a
+watched or pinned card the AI's choices are still the engine's own and worth reading as such, but the dice and the staging are not his play: read
+his choices only where it says neither (a card on a plain door, the story under her bar, is still his hands). A record before 12-11 has no `from`:
+"CARD <id> (his NOTES stamp ...)" when a NOTES stamp of a card names the fight (house.js H.cardStamp, since 11-19), else "likely a card (paired by
+time ...)" when an ear file has a card answered between the fight's start and ten minutes after its end -- PAIRED, never known; nothing when neither.
 
 Reading the transcripts (the memory feedback-read-his-play-record): lines printed ABOVE a turn's `== R<n> <who>` header belong to that
 turn; a step `REFUSED: ...` is a click the game turned away, `(the AI's turn)` a watched fight's turn of ours (js/record.js, 11-03 night).
@@ -152,12 +164,15 @@ def head(r, c, where):
                len(st), len(st) - n_ai - n_rf - n_tl - n_ho, n_rf, n_ai, ((', tools put away %d' % n_tl) if n_tl else '') + ((', allies\' turns %d' % n_ho) if n_ho else ''), ', '.join(sorted(where))))
 
 
-STAMP = re.compile(r'^-- day .* --$')
+STAMP = re.compile(r"^-- (?:day|Sylvia's card) .* --$")  # (a card's stamp too, as deep16/js/house.js H.CARD_RE reads them: the notes under it were dropped till 12-11)
 IN_FIGHT = re.compile(r'\(started (\d{4}-\d\d-\d\dT[\d:.]+Z)\) --$')
+CARD_STAMP = re.compile(r"^-- Sylvia's card · ([^ ]+) ·")
+CARDS_BY_FIGHT = {}  # (started -> the cards whose NOTES stamp names that fight: notes_by_fight fills it)
 
 
 def notes_by_fight():
-    """his second-game NOTES written during a fight (since 11-03 night a stamp names the fight in front by its `started`, deep16/js/house.js H.stamp): started -> the notes under it"""
+    """his second-game NOTES written during a fight (since 11-03 night a stamp names the fight in front by its `started`, deep16/js/house.js H.stamp; a card's
+    stamp since 11-19, H.cardStamp, its row's id first): started -> the notes under it. Fills CARDS_BY_FIGHT"""
     out = {}
     for p in files('hero_situations_feedback-*.json'):
         d = load(p)
@@ -169,9 +184,56 @@ def notes_by_fight():
                     t = '\n'.join(block).strip()
                     if t not in out.setdefault(cur[0], []): out[cur[0]].append(t)
                 m = IN_FIGHT.search(ln); cur = (m.group(1),) if m else None; block = []
+                cm = CARD_STAMP.match(ln)
+                if m and cm and cm.group(1) not in CARDS_BY_FIGHT.setdefault(m.group(1), []): CARDS_BY_FIGHT[m.group(1)].append(cm.group(1))
             elif cur:
                 block.append(ln)
     return out
+
+
+ANSWERS = None
+PAIR_AFTER = 600  # (seconds after a fight's end that a card answered still pairs with it)
+
+
+def answers():
+    """every card he answered, from his ear files (an item's id, its door, its `at`), once each, by time"""
+    global ANSWERS
+    if ANSWERS is None:
+        seen = {}
+        for p in files('situations-ear-file-*.json'):
+            d = load(p)
+            for x in (d.get('items') or []) if isinstance(d, dict) else []:
+                if isinstance(x, dict) and x.get('id') and isinstance(x.get('at'), str) and (x.get('verdict') or x.get('note')): seen[(x['id'], x['at'])] = x
+        ANSWERS = sorted(seen.values(), key=lambda x: x['at'])
+    return ANSWERS
+
+
+def secs(a, b):
+    try:
+        f = lambda s: datetime.datetime.strptime(s[:19], '%Y-%m-%dT%H:%M:%S')
+        return (f(b) - f(a)).total_seconds()
+    except (TypeError, ValueError):
+        return None
+
+
+def from_line(r):
+    """where the fight came from: its own `from` (since 12-11), a card's NOTES stamp that names it, or a card paired by time -- said as paired"""
+    f = r.get('from')
+    if isinstance(f, dict):
+        bits = (['CARD %s' % f['card']] if f.get('card') else []) + (['STAGED %s' % f['staged']] if f.get('staged') else []) + \
+               (['watched (the AI played ours)'] if f.get('watched') else []) + (['dice pinned seed=%s' % f['seed']] if f.get('seed') not in (None, '') else [])
+        return 'FROM  %s  · door ?%s' % (' · '.join(bits) or 'his own play: no card, nothing staged, the dice his own', f.get('door') or '')
+    st = r.get('started') or ''
+    if CARDS_BY_FIGHT.get(st):
+        return 'FROM  CARD %s (his NOTES stamp in this fight names the card; the record, before 12-11, says nothing of its door, dice or staging)' % ', '.join(CARDS_BY_FIGHT[st])
+    end = r.get('ended') or st
+    near = [a for a in answers() if a['at'] >= st and (secs(end, a['at']) is not None and secs(end, a['at']) <= PAIR_AFTER)]
+    if not near: return None
+    fid = str(r.get('fight') or '')
+    named = [a for a in near if fid and re.search(r'[?&](?:fight|show|npc)=[^&]*\b%s\b' % re.escape(fid), a.get('url') or '')]
+    a = (named or near)[0]
+    return 'FROM  likely a card (paired by time: %s, answered %ds after the fight began%s; its door %s) -- PAIRED, not known: the record, before 12-11, does not say' % (
+        a['id'], secs(st, a['at']) or 0, ', its door names this fight' if named else '', a.get('url') or '?')
 
 
 FIGHT_NOTES = None
@@ -206,6 +268,8 @@ def text_of(r, c, where):
     global FIGHT_NOTES
     if FIGHT_NOTES is None: FIGHT_NOTES = notes_by_fight()
     L = ['#' * 100, head(r, c, where)]
+    fl = from_line(r)
+    if fl: L.append(fl)  # (where it came from: a card, staged, watched, the dice pinned -- 12-11; the docstring's WHERE A FIGHT CAME FROM)
     if c:
         L.append('POCKET CARD: q=%s | foes=%s | CR %s, %s | rung %s | result %s | HIS NOTES: %s'
                  % (c.get('q'), c.get('foes'), c.get('cr'), c.get('diff'), c.get('rung'), c.get('result'), json.dumps(c.get('notes') or '', ensure_ascii=False)))
@@ -310,7 +374,50 @@ def cmd_new(args):
     return 0
 
 
+def selftest():
+    """WHERE A FIGHT CAME FROM, read (12-11, the records-tidy seat; the full gate's ALL_SCRIPTS): a made-up play-records/ -- a fight with its `from`, one whose
+    card a NOTES stamp names, one a card answered two minutes after pairs with, one nothing pairs with, his own play -- each fight's FROM line as the docstring says"""
+    import shutil, subprocess
+    T = tempfile.mkdtemp(prefix='records-from-'); out = T + '-out'; bad, say = [], []
+    def check(ok, what): (say if ok else bad).append(('ok    ' if ok else 'FAIL  ') + what)
+    try:
+        S = lambda h, m=0: '2026-12-01T%02d:%02d:00.000Z' % (h, m)
+        def fight(n, h, fid='hwroper', **kw):
+            x = {'v': 1, 'fight': fid, 'name': 'fight %d' % n, 'started': S(h), 'ended': S(h, 1), 'steps': [], 'party': [], 'transcript': ['== R1 a'], 'log': ['a']}
+            x.update(kw); return x
+        fs = [fight(1, 1, **{'from': {'door': 'fight=hwroper&watch&seed=1&tourrow=eyes-x-1211', 'card': 'eyes-x-1211', 'seed': '1', 'watched': True}}),
+              fight(2, 2), fight(3, 3), fight(4, 5, fid='crypt'),
+              fight(5, 7, **{'from': {'door': 'innshow&beat=sacnone&tour=2', 'card': 'eyes-y-1211', 'staged': 'innshow beat=sacnone'}}),
+              fight(6, 8, **{'from': {'door': 'resume=sylvia'}})]
+        with open(os.path.join(T, 'deep16-play-record-2026-12-01-0900.json'), 'w', encoding='utf-8') as f: json.dump({'what': 'w', 'saved': S(9), 'fights': fs}, f)
+        row = lambda i, at, url: {'id': i, 'eyes': True, 'title': 't', 'url': url, 'verdict': 'works', 'note': '', 'at': at}
+        with open(os.path.join(T, 'situations-ear-file-2026-12-01-0900Z.json'), 'w', encoding='utf-8') as f:
+            json.dump({'_readme': {}, 'saved_at': S(9), 'previous_save': None, 'items': [row('eyes-r-1211', S(2, 3), 'deep16/?fight=hwroper&watch&seed=1'), row('eyes-z-1211', S(6), 'deep16/?show=x')], 'game': {}}, f)
+        with open(os.path.join(T, 'hero_situations_feedback-2026-12-01-0900Z.json'), 'w', encoding='utf-8') as f:
+            json.dump({'game': 'DRAGONSLEEP', 'kind': 'hero-situations-feedback', 'v': 2, 'from': 'the second game', 'at': S(9),
+                       'notes': "-- Sylvia's card · eyes-s-1211 · the roper · 2026-12-01 03:01Z · in the fight fight 3 (started %s) --\na note under the card\n" % S(3)}, f)
+        p = subprocess.run([sys.executable, os.path.abspath(__file__), 'new', '2000-01-01', '--out', out], env=dict(os.environ, RECORDS_DIR=T, PYTHONIOENCODING='utf-8'), capture_output=True, text=True, encoding='utf-8')
+        txt = ''.join(open(os.path.join(out, n), encoding='utf-8').read() for n in sorted(os.listdir(out)) if n.startswith('slice-')) if os.path.isdir(out) else p.stdout + p.stderr
+        blocks = {}
+        for b in txt.split('#' * 100)[1:]:
+            m = re.search(r'name=fight (\d)', b)
+            if m: blocks[int(m.group(1))] = b
+        fr = lambda n: (re.search(r'^FROM .*$', blocks.get(n, ''), re.M) or [None])[0] if blocks.get(n) else None
+        check(fr(1) == 'FROM  CARD eyes-x-1211 · watched (the AI played ours) · dice pinned seed=1  · door ?fight=hwroper&watch&seed=1&tourrow=eyes-x-1211', '1 a card\'s watched fight, pinned: %s' % fr(1))
+        check(fr(5) is not None and fr(5).startswith('FROM  CARD eyes-y-1211 · STAGED innshow beat=sacnone  · door ?'), '5 a staged beat under her card: %s' % fr(5))
+        check(fr(6) is not None and fr(6).startswith('FROM  his own play'), '6 his own play says so: %s' % fr(6))
+        check(fr(3) is not None and fr(3).startswith('FROM  CARD eyes-s-1211 (his NOTES stamp') and 'a note under the card' in blocks.get(3, ''), '3 a card his NOTES stamp names, its note in the fight: %s' % fr(3))
+        check(fr(2) is not None and 'likely a card (paired by time: eyes-r-1211, answered 180s after the fight began, its door names this fight' in fr(2) and 'PAIRED, not known' in fr(2), '2 paired by time, said as paired: %s' % fr(2))
+        check(fr(4) is None and 4 in blocks, '4 a card answered an hour after the fight does not pair: %s' % fr(4))
+    finally:
+        shutil.rmtree(T, ignore_errors=True); shutil.rmtree(out, ignore_errors=True)
+    for s in say + bad: print(s)
+    print('%s  records.py selftest (where a fight came from): %d checks' % ('FAIL' if bad else 'ok', len(say) + len(bad)))
+    return 1 if bad else 0
+
+
 def main(argv):
+    if argv and argv[0] == 'selftest': return selftest()
     if not argv or argv[0] not in ('list', 'new'): print(__doc__); return 1
     if not os.path.isdir(DIR): print('no play-records/ at', DIR); return 1
     return cmd_list() or 0 if argv[0] == 'list' else cmd_new(argv[1:])
