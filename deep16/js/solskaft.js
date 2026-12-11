@@ -1078,21 +1078,22 @@
   SK.GROOMS = { armory: [1, 3, 6, 7, 'the armory'], barracksW: [1, 9, 6, 13, 'the west barracks'], kitchen: [17, 3, 22, 7, 'the smokehouse'], barracksE: [17, 9, 22, 13, 'the east barracks'], hall: [8, 2, 16, 14, 'the garrison\'s hall'] }; // (x0 y0 x1 y1, raw)
   SK.GLINES = {
     arrive: ['Behind the falls: the garrison\'s hall with the show fall loud across its south end, and through its north end, deeper under the mountain, the falls-works -- two wheels turning in a room two storeys tall.'], // (re-cut 12-09: the floor turned and the works north of it -- the stacking)
-    hello: 'Behind the falls, one floor: the garrison\'s hall, its armory, barracks and smokehouse, the stair down to the guardroom; the way behind the water to the ladder up to the catwalk; through the hall\'s north end the falls-works -- the launder\'s drop, the two wheels, their lifts behind the throne room, the races and Ragna\'s wheel.',
-    armory: 'The armory: spears and axes racked, mail on its stands, all of it oiled and counted.',
+    hello: 'Behind the falls, one floor: the garrison\'s hall, its armory, barracks and smokehouse, the stair down to the guardroom; the way behind the water either side of the hall, a ladder up to the catwalk at each end; through the hall\'s north end the falls-works -- the launder\'s drop, the two wheels, their lifts behind the throne room, the races and Ragna\'s wheel.', // (12-11: the way both sides, his "they'd do it symmetrical")
+    armory: 'The armory: spears and axes racked on the walls, all of it oiled and counted.', // (12-11: the racks on its walls; the mail's stands wait on the art desk)
     bunkDark: 'A bunk tier, three high, stripped to the boards. Nobody has slept in it this season.',
     bunkMade: 'A bunk tier, three high, the blankets folded square: the watch off duty sleeps here.',
     smoke: 'The smokehouse: meat hung over a low fire, the smoke drawn off up a cut in the rock.',
     brew: 'The brewhouse vat, its lid weighted with a stone.',
     fall: 'The show fall: what the weir up on the orchard level lets go over its top notch, coming down past the end of the hall, loud enough to talk under. The working water goes round by the launder.',
     stores: 'Sacks and casks: the garrison\'s own stores.',
-    behind: 'The way behind the falls: a wet passage cut along the back of the show fall, the garrison\'s hall at one end and the ladder up to the catwalk at the other.',
+    behind: 'The way behind the falls: a wet passage cut along the back of the show fall either side of the garrison\'s hall, a ladder up to the catwalk at each end, so the troops off both barracks come out on the glass together.', // (12-11, his "they'd do it symmetrical")
     works: 'Through the hall\'s far end: the falls-works, deeper under the mountain, the lifts in the rock behind the throne room.'
   };
   SK.GBUNKS = { '1,9': 0, '1,11': 0, '1,13': 0, '22,9': 0, '22,11': 1, '22,13': 1 }; // (six tiers, four dark: "four dark barracks tiers out of six" -- 1 made up)
   SK.GDOORS = [
     { id: 'gDown', at: [[28, 19], [28, 20]], step: true, raw: true, title: 'THE GARRISON\'S STAIR', say: ['Down the stair to the guardroom off the hallway.'], to: 'the street level.', go: ['solskaft', 27, 20, [-1, 0]] }, // (12-09: in the smokehouse, over the guardroom's stair)
-    { id: 'gUp', at: [[30, 24]], step: true, raw: true, title: 'THE LADDER', say: ['A ladder up a shaft in the rock, past the orchard\'s level to the catwalk behind the falls.'], to: 'the catwalk behind the falls, at the glass.', go: ['solskaft_catwalk', 15, 1, [-1, 0], 'raw'] } // (12-09: his "ladder to a catwalk behind the falls at the glass level")
+    { id: 'gUp', at: [[30, 24]], step: true, raw: true, title: 'THE LADDER', say: ['A ladder up a shaft in the rock, past the orchard\'s level to the catwalk behind the falls.'], to: 'the catwalk behind the falls, at the glass.', go: ['solskaft_catwalk', 29 - 7, 1, [-1, 0], 'raw'] }, // (12-09: his "ladder to a catwalk behind the falls at the glass level"; the catwalk's x the street's less 7 since 12-11, SK.CX)
+    { id: 'gUpW', at: [[7, 24]], step: true, raw: true, title: 'THE LADDER', say: ['A ladder up a shaft in the rock, past the orchard\'s level to the catwalk behind the falls.'], to: 'the catwalk behind the falls, at the glass.', go: ['solskaft_catwalk', 1, 1, [1, 0], 'raw'] } // (12-11: the west ladder, his "they'd do it symmetrical")
     // (gOut and fGarrison, the two ends of "the way behind the falls", were doors between two floors till 12-08; the floors are one now and the way is a passage, SK.BEHIND)
   ];
   // ================================================================ THE FALLS-WORKS, THE SAME FLOOR (RE-CUT 12-08, the Sólskaft seat solskaft-1208, on the lanes desk's scheme for the water that he
@@ -1137,6 +1138,14 @@
     g[11][19] = 'D'; g[10][19] = 'D';                    // the hall's north end into the works (19, r29-30)
     var s1 = SK.GJ(21, 6), s2 = SK.GJ(21, 7); g[s1[1]][s1[0]] = 'U'; g[s2[1]][s2[0]] = 'U'; // the garrison's stair, in the smokehouse over the guardroom's (28, r20-21)
     g[24][30] = 'U';                                     // the ladder up to the catwalk, north of the way behind the falls' end (30, r16)
+    // THE GARRISON DRESSED, AND THE WAY BEHIND THE FALLS BOTH WAYS (12-11, the Sólskaft map seat solskaft-map-1211, his card notes: "do we need prop requests - there's a bunch of
+    // square bales and a bookcase where it says armory", then "lean + 4"; "Does the way behind the water lead on to the ladder? ... yes, I think they'd do it symmetrical though",
+    // then "6 yes"): the armory's racks hang on its north and west walls now (js/skart.js WA.GHANG), its floor clear; each bunk a cot or a made bed two squares long out from
+    // its wall (the second square stands with it); the way behind the falls runs west as well as east, a ladder up to the catwalk at each end (7 and 30, r16)
+    for (y = 0; y < SK.JH; y++) for (x = 0; x < SK.JW; x++) if (g[y][x] === 'S') g[y][x] = '=';
+    [13, 15, 17].forEach(function (yy) { g[yy][9] = 'b'; g[yy][28] = 'b'; });
+    for (x = 7; x <= 14; x++) g[25][x] = '=';             // the way behind the falls, west (r15)
+    g[24][14] = '='; g[24][7] = 'U';                      // its end by the hall; the west ladder (7, r16)
     return g.map(function (row) { return row.join(''); });
   })(); // (the floor behind the falls, 38 x 27, on the street's grid)
   SK.FROOMS = { wheelsW: [1, 1, 8, 5, 'the falls-works, by the west wheel'], wheelsE: [11, 1, 18, 5, 'the falls-works, by the east wheel'], bridge: [9, 5, 12, 5, 'the footbridge over the races'], covenant: [11, 4, 13, 10, 'the falls-works, by the covenant\'s channel'], liftW: [1, 6, 6, 9, 'the falls-works, by the orchard lift'], liftE: [13, 6, 18, 9, 'the falls-works, by the mine lift'], race: [1, 1, 18, 10, 'the falls-works, along the race'] }; // (works local x, y)
@@ -1165,7 +1174,7 @@
     { id: 'fLiftW', at: [[11, 8], [12, 8], [11, 9], [12, 9]], step: true, raw: true, title: 'THE ORCHARD LIFT', say: ['The west wheel\'s lift, up the rock behind the throne room to the orchard\'s gallery.'], to: 'the orchard on the third floor.', go: ['solskaft_orchard', 7, 8, [0, 1], 'raw'] },
     { id: 'fLiftE', at: [[23, 8], [24, 8], [23, 9], [24, 9]], step: true, raw: true, title: 'THE MINE LIFT', say: ['The east wheel\'s lift, down the rock behind the throne room past the forge\'s level into the mines: it brings the raw ore up to be processed.'], to: 'the cart level, by the smelters.', go: ['solskaft_cart', 24, 30, [0, 1]] }
   ];
-  SK.BEHIND = [[23, 25]]; // (the way behind the falls' end by the hall: a once-step word -- the other end is the ladder, SK.GDOORS gUp)
+  SK.BEHIND = [[23, 25], [14, 25]]; // (the way behind the falls' ends by the hall, east and west since 12-11: a once-step word -- the other ends are the ladders, SK.GDOORS gUp, gUpW)
   SK.INTO = [[19, 10]];   // (the hall's north end into the works: a once-step word)
   SK.FSIGNS = function () { // [works local x, y, text, label]
     var L = SK.FLINES, s = [[9, 1, L.drop, 'the launder\'s drop'], [10, 1, L.drop, 'the launder\'s drop'], [5, 1, L.trough, 'the head trough'], [6, 1, L.trough, 'the head trough'], [7, 1, L.trough, 'the head trough'], [8, 1, L.trough, 'the head trough'],
@@ -1180,7 +1189,7 @@
   };
   SK.gmap = function () {
     var trig = [], sgn = function (x, y, text, label) { trig.push({ id: 'gsign' + x + '_' + y, rect: [x, y, 1, 1], on: 'use', script: 'sk:sign', text: text, label: label }); }, gs = function (ox, oy, text, label) { var q = SK.GJ(ox, oy); sgn(q[0], q[1], text, label); }; // (gs: the garrison's squares as 12-03 laid them, turned)
-    for (var y = 3; y <= 7; y++) gs(1, y, SK.GLINES.armory, 'the armory\'s racks'); for (var x = 2; x <= 5; x++) gs(x, 3, SK.GLINES.armory, 'the armory\'s racks');
+    for (var y = 3; y <= 7; y++) gs(1, y, SK.GLINES.armory, 'the armory\'s racks'); for (var x = 9; x <= 13; x++) sgn(x, 19, SK.GLINES.armory, 'the armory\'s racks'); // (the west wall's racks, and since 12-11 the north wall's -- js/skart.js WA.GHANG)
     Object.keys(SK.GBUNKS).forEach(function (k) { var q = k.split(',').map(Number); gs(q[0], q[1], SK.GBUNKS[k] ? SK.GLINES.bunkMade : SK.GLINES.bunkDark, 'the bunks'); });
     gs(18, 3, SK.GLINES.smoke, 'the smokehouse fire'); gs(22, 6, SK.GLINES.smoke, 'the smokehouse fire'); gs(20, 3, SK.GLINES.brew, 'the brewhouse vat'); gs(17, 3, SK.GLINES.stores, 'the stores'); gs(22, 3, SK.GLINES.stores, 'the stores'); gs(22, 4, SK.GLINES.stores, 'the stores');
     for (var fx = 8; fx <= 15; fx++) gs(fx, 1, SK.GLINES.fall, 'the show fall');
@@ -1199,8 +1208,9 @@
     if (t.y <= 10) { var kf = Object.keys(SK.FROOMS); for (i = 0; i < kf.length; i++) if (inB(SK.FROOMS[kf[i]], t.x - SK.FX, t.y)) return SK.FROOMS[kf[i]][4]; return 'the falls-works'; }
     if (t.y === 11) return 'the garrison\'s hall, at the works\' door';
     var ox = t.x - SK.GOX, oy = SK.GOY - t.y; // (back onto the garrison's squares as 12-03 laid them)
-    if (oy === 1 && ox >= 16) return 'the way behind the falls';
-    if (oy === 2 && ox === 23) return 'the foot of the ladder';
+    if (oy === 1 && (ox >= 16 || ox <= 7)) return 'the way behind the falls'; // (west of the hall too since 12-11)
+    if (oy === 2 && (ox === 23 || ox === 0)) return 'the foot of the ladder';
+    if (oy === 2 && ox === 7) return 'the way behind the falls';
     for (i = 0; i < ks.length; i++) if (inB(SK.GROOMS[ks[i]], ox, oy)) return SK.GROOMS[ks[i]][4];
     return oy <= 2 ? 'the fall\'s pool' : 'the garrison\'s stair';
   };
@@ -1250,10 +1260,11 @@
     set(23, 16, 23, 17, 'F');                                                                        // the stream in from the mountain's face
     set(14, 16, 14, 16, 'Y'); set(14, 15, 14, 15, 'H');                                              // the weir; the covenant's notch, its conduit down
     set(12, 16, 12, 16, 'O'); set(24, 16, 24, 16, 'O');                                              // the offtakes (13, r16 left grass: the gallery's mouth)
-    set(7, 16, 11, 16, 'r'); set(24, 4, 24, 15, 'r');                                                // their runnels: west along the north row, south between the pears and the cherries
+    set(8, 16, 11, 16, 'r'); set(24, 4, 24, 15, 'r');                                                // their runnels: west along the north row, south between the pears and the cherries (from x 8 since 12-11: the west ladder's shaft in the corner)
     set(13, 17, 13, 39, '='); set(14, 17, 14, 38, 'q'); set(14, 39, 16, 39, 'q'); set(17, 39, 18, 39, 'J'); // the gallery north: its walk, the launder, the drop over the works' head trough
     set(11, 31, 12, 32, 'L');                                                                        // the crop lift's head, behind the throne room
     set(30, 16, 30, 16, '#');                                                                        // the ladder's shaft to the catwalk, in the corner
+    set(7, 16, 7, 16, '#');                                                                          // the west ladder's shaft, in the other corner (12-11: the way behind the falls both ways)
     return g.map(function (row) { return row.join(''); });
   })();
   SK.OLINES = {
@@ -1289,25 +1300,28 @@
   // comes out of the falls' curtain from here onto the glass ("Out of the falls' curtain at the back of the roof": the Edifice's 29-30,1 = the street's 18-19, r15). Its x the
   // street's less 14, its y the street's r counted down from r17. Grey-boxed; the curtain's two middle squares the way out onto the glass, which says where it goes and steps back
   // till a playthrough reaches the Skylights (his "we'll do skylights when a playthrough can get there again", 11-12). Words the seat's: invented.json solskaft-catwalk-1209
-  SK.CATWALK = 'solskaft_catwalk'; SK.CX = 14; SK.CY = 17;
+  // LENGTHENED WEST (12-11, the Sólskaft map seat solskaft-map-1211, his "yes, I think they'd do it symmetrical though", then "6 yes"): the ledge runs the width of the way behind
+  // the falls below it, x 7-30, a ladder down at each end (SK.GDOORS gUp, gUpW); its x the street's less 7 now (14 till 12-11: a save there stands 7 squares west, still on the ledge)
+  SK.CATWALK = 'solskaft_catwalk'; SK.CX = 7; SK.CY = 17;
   SK.CROWS2 = [ // (U the ladder down, F the show fall's curtain, X its two middle squares, the way out onto the glass)
-    '#################',
-    '#===============U',
-    '#FFFXXFFF########'];
+    '########################',
+    'U======================U',
+    '########FFFXXFFF########'];
   SK.CWLINES = {
     arrive: ['Up the ladder: the catwalk, a wet ledge cut along the mountain\'s face behind the show fall, the light of the glass coming through the water.'],
-    hello: 'The catwalk behind the falls, at the glass: the curtain of the show fall along it, the way out through the water onto the roof in its middle, the ladder down to the garrison at its east end.',
+    hello: 'The catwalk behind the falls, at the glass: the curtain of the show fall along it, the way out through the water onto the roof in its middle, a ladder down to the garrison at each end.',
     curtain: 'The show fall\'s curtain, close enough to touch: past it, through the water, the glass of the Edifice\'s roof.'
   };
   SK.CWDOORS = [
-    { id: 'cwDown', at: [[16, 1]], step: true, raw: true, title: 'THE LADDER', say: ['Down the ladder to the garrison\'s way behind the falls.'], to: 'the garrison\'s floor behind the falls.', go: [SK.GARRISON, 30, 25, [-1, 0], 'raw'] },
-    { id: 'cwOut', at: [[4, 2], [5, 2]], step: true, raw: true, title: 'THROUGH THE FALLS', say: ['Out through the falls\' curtain at the back of the roof: the garrison\'s way onto the glass.'], to: 'the Edifice\'s roof, the glass -- where the Skylights are fought.' }
+    { id: 'cwDown', at: [[23, 1]], step: true, raw: true, title: 'THE LADDER', say: ['Down the ladder to the garrison\'s way behind the falls.'], to: 'the garrison\'s floor behind the falls.', go: [SK.GARRISON, 30, 25, [-1, 0], 'raw'] },
+    { id: 'cwDownW', at: [[0, 1]], step: true, raw: true, title: 'THE LADDER', say: ['Down the ladder to the garrison\'s way behind the falls.'], to: 'the garrison\'s floor behind the falls.', go: [SK.GARRISON, 7, 25, [1, 0], 'raw'] }, // (12-11: the west ladder)
+    { id: 'cwOut', at: [[11, 2], [12, 2]], step: true, raw: true, title: 'THROUGH THE FALLS', say: ['Out through the falls\' curtain at the back of the roof: the garrison\'s way onto the glass.'], to: 'the Edifice\'s roof, the glass -- where the Skylights are fought.' }
   ];
-  SK.upFloor(SK.CATWALK, { name: 'the catwalk behind the falls', sub: 'the catwalk behind the falls, at the glass', rows: SK.CROWS2, lines: SK.CWLINES, doors: SK.CWDOORS, at: [15, 1], face: [-1, 0],
+  SK.upFloor(SK.CATWALK, { name: 'the catwalk behind the falls', sub: 'the catwalk behind the falls, at the glass', rows: SK.CROWS2, lines: SK.CWLINES, doors: SK.CWDOORS, at: [22, 1], face: [-1, 0],
     legend: { '#': 'dwarfWall', '=': 'dwarfFloor', U: 'skStair', F: 'water', X: 'skMouth' },
-    signs: [1, 2, 3, 6, 7, 8].map(function (x) { return [x, 2, SK.CWLINES.curtain, 'the show fall\'s curtain']; }),
+    signs: [8, 9, 10, 13, 14, 15].map(function (x) { return [x, 2, SK.CWLINES.curtain, 'the show fall\'s curtain']; }),
     rooms: {}, dflt: 'the catwalk behind the falls',
-    lights: function (hour) { var day = hour == null || !M.night(hour), out = [{ id: 'cwLamp', kind: 'map', x: 15, y: 1, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }]; if (day) out.push({ id: 'cwGlass', kind: 'map', x: 5, y: 1, bright: 10, dim: 20, color: 'bone', flame: false, seep: true }); return out; } });
+    lights: function (hour) { var day = hour == null || !M.night(hour), out = [{ id: 'cwLamp', kind: 'map', x: 22, y: 1, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }, { id: 'cwLampW', kind: 'map', x: 1, y: 1, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }]; if (day) out.push({ id: 'cwGlass', kind: 'map', x: 12, y: 1, bright: 10, dim: 20, color: 'bone', flame: false, seep: true }); return out; } });
 
   // ================================================================ THE CISTERN ROOM (12-08, the same seat): the realm's one small cistern -- "It stands at the east front of the second floor, over the
   // stable, and the bricked cut with the red mark is there" (TarlynsPit/wiki/solskaft.md, CANON 11-11, his "5 - yes"; the fountains' spouts 10 ft up the facade, so the cistern sits above
@@ -1565,7 +1579,7 @@
     { id: 'pyrosends', key: 'solskaft', label: 'PYRO AT THE VAULT DOORS: "meet me at the first lamp"', note: 'A step inside the vault doors at ten in the morning, Pyro on the left. E on him: he turns, reads you (LOOK HIM IN THE EYE or TAKE HIS HAND), and sends the four down the road alone -- "Meet me at the first lamp." Then the cart level: the highway gate is barred till the gate watch has his word.', at: [18, 1], hour: 10 },
     { id: 'gatebar', key: 'solskaft_cart', label: 'THE BAR LIFTED: the gate watch, on the king\'s word', note: 'On the cart level\'s lane to the highway, Pyro\'s word given. Walk north up the lane: three squares short of the gate the gate watch has the king\'s word, puts his shoulder under the bar, and the gate goes up into the rock. Walk on through it to the road\'s dark end.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } },
     { id: 'muster', key: 'solskaft_cart', label: 'THE MUSTER AT THE GATE: Ingrith\'s ask, Pyro sends Brann and Hedda', note: 'The word from below come (Third Lamp gone dark). Walk north up the lane to the gate: the season mustered, Ingrith\'s ask, Pyro sends Brann and Hedda with you as far as Third Lamp -- they walk in the party after.', at: [32, 19], hour: 10, flags: { pyroSends1: 1, provingWalk: 1, gateBarUp: 1, wordBelow: 1 } },
-    { id: 'catwalk', key: 'solskaft_catwalk', label: 'THE CATWALK BEHIND THE FALLS: the garrison\'s way out onto the glass', note: 'Up the ladder from the garrison\'s way behind the falls: a wet ledge behind the show fall at the glass\'s height. Walk west along it: in its middle, the way out through the curtain onto the roof -- where the Skylights\' garrison comes out (12-09, his "ladder to a catwalk behind the falls at the glass level").', at: [15, 1], hour: 12 },
+    { id: 'catwalk', key: 'solskaft_catwalk', label: 'THE CATWALK BEHIND THE FALLS: the garrison\'s way out onto the glass', note: 'Up the ladder from the garrison\'s way behind the falls: a wet ledge behind the show fall at the glass\'s height. Walk west along it: in its middle, the way out through the curtain onto the roof -- where the Skylights\' garrison comes out (12-09, his "ladder to a catwalk behind the falls at the glass level").', at: [22, 1], hour: 12 }, // (the catwalk's x the street's less 7 since 12-11)
     { id: 'asmund', key: 'solskaft_below', label: 'ASMUND\'S HAMMER: taken, and the garrison comes for it', note: 'On the funerary\'s west side by Asmund\'s wedge, at the base. E on the niche west of you: LEAVE IT or TAKE IT. Taken: the garrison comes down Rekknar\'s stair -- the drill-sergeant and his four -- and from then Sólskaft is shut to the party: the highway\'s bar stays down, and the vault doors stay shut from the plaza.', at: [15, 2], hour: 10, flags: { pyroSends1: 1, provingWalk: 1 } }
   );
 })();

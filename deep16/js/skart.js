@@ -288,6 +288,13 @@
     for (k = 8; k <= 15; k++) { var p2 = G(k, 2); L.push([pool(1 + (k % 4)), p2[0], p2[1], { floor: true }]); }               // (the fall's pool at the hall's south end)
     for (k = 16; k <= 23; k++) { var w2 = G(k, 1); L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), w2[0], w2[1], { floor: true }]); } // (the way behind the falls, wet with the spray, to the ladder)
     [19, 20].forEach(function (yy) { L.push(['stair_down_y', 28, yy, { floor: true, dry: true }]); });                           // (the garrison's stair down to the guardroom, in the smokehouse -- 12-09, his "lack of stair props (i.e. garrison up/down staircase)")
+    // THE GARRISON DRESSED FROM SÓLSKAFT'S OWN STOCK (12-11, the Sólskaft map seat solskaft-map-1211, his card note "do we need prop requests - there's a bunch of square bales and a
+    // bookcase where it says armory", then "lean + 4" -- the lean: dress it from the stock first, and one art ask after for what the stock lacks): the bunks a cot each out from their
+    // wall, the east barracks' two made-up ones made beds (SK.GBUNKS); the stores' barrels and crates; the way behind the falls wet west of the hall too; the armory's racks on its
+    // walls, WA.GHANG. Still the code's: the smokehouse's fires and the brewhouse vat (the art ask)
+    Object.keys(SK.GBUNKS).forEach(function (k) { var q = k.split(',').map(Number), j = G(q[0], q[1]), w = j[0] < 19; L.push([SK.GBUNKS[k] ? 'bed_x' : 'cot_x', w ? j[0] : j[0] - 1, j[1], { foot: [2, 1], dry: true, d: 0.3 }]); });
+    [['crate_tall', 17, 3], ['barrel', 22, 3], ['crate_low', 22, 4]].forEach(function (p) { var j = G(p[1], p[2]); L.push([p[0], j[0], j[1], { dry: true }]); });
+    for (k = 7; k <= 14; k++) L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), k, 25, { floor: true }]); L.push(['wet_stone_v2', 14, 24, { floor: true }]); // (the way behind the falls, west: 12-11, his "they'd do it symmetrical")
     L.push([frames('sluice_open', 4), X + 3, 1, { foot: [2, 1] }], [frames('sluice_open', 4), X + 15, 1, { foot: [2, 1] }]);    // (the two sluice gates, open: both wheels turn)
     [5, 6, 7, 8, 11, 12, 13, 14].forEach(function (x) { L.push([frames('head_trough_straight_x', 4), X + x, 1]); });            // (the head trough, gate to gate, under the drop)
     L.push([frames('spill_x', 4), X + 9, 1, { foot: [2, 1], d: 0.7, flip: true }]);                                            // (the launder's drop, down through the ceiling into it -- flipped onto the trough's run, his "top of waterfall outlet is sidways")
@@ -306,6 +313,12 @@
     return L;
   };
   WA.FALLS = WA.floor(WA.FALLSLIST);
+  // the armory's racks on its walls (12-11, his "a bookcase where it says armory"): its north wall (y 18) and its west wall (x 7), the cart level's armory racks and the street's
+  // spear racks, raw squares; every other face of the floor the code's own (WA.FALLS.wall answers nothing for it)
+  WA.GHANG = { L: { '9,18': 'armory_rack_x', '10,18': 'spear_rack_x', '11,18': 'armory_rack_x', '12,18': 'spear_rack_x', '13,18': 'armory_rack_x' },
+    R: { '7,19': 'armory_rack_y', '7,20': 'spear_rack_y', '7,21': 'armory_rack_y', '7,22': 'spear_rack_y', '7,23': 'armory_rack_y' } };
+  WA.FALLS.wall = function (s, side) { return WA.GHANG[side][s.x + ',' + s.y] || null; };
+  use('solskaft_garrison', ['armory_rack_x', 'armory_rack_y', 'spear_rack_x', 'spear_rack_y']);
   // THE ORCHARD (SK.OROWS, stacked 12-09: its x the street's less 6, its y r39 down): the intake pool along the back wall over the show fall and its lip, the stream in, the weir, the
   // covenant's notch, the launder north up the gallery to its drop over the works, the offtakes and their runnels, the crop lift's head behind the throne room
   WA.ORCHARDLIST = function () {
@@ -319,14 +332,14 @@
     [8, 9, 10].forEach(function (xx) { L.push(['launder_straight_x', xx, 0]); });                                                // (its turn east at the gallery's head)
     L.push([frames('launder_drop_x', 4), 11, 0]);                                                                               // (its drop, down to the works' head trough)
     L.push([frames('launder_offtake', 4), 6, 23], [frames('launder_offtake', 4), 18, 23]);                                     // (the two offtakes)
-    for (x = 1; x <= 5; x++) L.push([frames('runnel_x', 4), x, 23, { floor: true }]);                                           // (the runnels: west along the back row, south between the pears and the cherries)
+    for (x = 2; x <= 5; x++) L.push([frames('runnel_x', 4), x, 23, { floor: true }]);                                           // (the runnels: west along the back row, south between the pears and the cherries -- from 2 since 12-11, the west ladder's shaft in the corner)
     for (y = 24; y <= 35; y++) L.push([frames('runnel_y', 4), 18, y, { floor: true }]);
     L.push(['lift_platform', 5, 7, { foot: [2, 2], d: 0.2 }]);                                                                    // (the crop lift's head, behind the throne room)
     return L;
   };
   WA.ORCHARD = WA.floor(WA.ORCHARDLIST);
   // THE CATWALK BEHIND THE FALLS (12-09): the show fall's curtain along the ledge's south side, as the garrison's hall has it below
-  WA.CATWALKLIST = function () { var L = [], k; for (k = 1; k <= 8; k++) [0, 0.5].forEach(function (h) { if (k + h <= 8) L.push([frames('show_fall_behind_x', 4), k, 2, { fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
+  WA.CATWALKLIST = function () { var L = [], k; for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 2, { /* (x 8-15 since 12-11: the ledge lengthened west, js/solskaft.js SK.CX) */ fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
   WA.CATWALK = WA.floor(WA.CATWALKLIST);
   // THE CISTERN ROOM (SK.CIROWS): the header tank, the conduit's mouth in the west wall, the lead pipes down, the bricked cut in the north wall, the stair's head
   WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_x', 4), 0, 1], ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
@@ -422,6 +435,15 @@
   };
   };
 
+  // THE WORKS SEEN FROM INSIDE (12-11, the Sólskaft map seat solskaft-map-1211, his NOTE at 22,9 on the falls-works' card: "transparent the walls at x, 11 and x, 12 when player in
+  // the back area"): while the party is in the works (rows 0-10), the whole width of the works' south side -- the rock between the works and the hall, rows 10-12, and the barracks'
+  // walls behind it -- is kept in sight as the party is, so the faces standing in front of it are cut to their stubs (js/roam.js R.occlude, seeAlso, as the mine floors' ladders);
+  // out in the hall, as before
+  A.WORKSEE = { y: 10, row: 9, x0: 5, x1: 28 };
+  A.worksSee = function (m) {
+    var W = A.WORKSEE, band = []; for (var x = W.x0; x <= W.x1; x++) { var q = m.at(x, W.row); if (q) band.push(q); }
+    m.seeAlso = function (R0) { var t = R0 && R0.token; return t && t.y <= W.y ? band : []; };
+  };
   A.FLOOR = { solskaft: ST, solskaft_cart: CA, solskaft_below: BE, solskaft_asdis: LO, solskaft_garrison: WA.FALLS, solskaft_orchard: WA.ORCHARD, solskaft_cistern: WA.CISTERN, solskaft_catwalk: WA.CATWALK };
 
   // ---------------------------------------------------------------- the code's pieces give way: SK.pic's makers return the cell when it has come (made again when it does)
@@ -469,6 +491,7 @@
     }
     var m = load0.apply(this, arguments);
     if (def && def.key === SK.KEY) { A.whole(m); A.hookSee(); }
+    if (def && def.key === SK.GARRISON) A.worksSee(m);
     if (fl) { A.dress(m, fl); A.fetch(m); }
     return m;
   };

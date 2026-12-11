@@ -10810,10 +10810,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 2. EVERY DOOR, BOTH WAYS
       var h2 = { stairUp: hopW('solskaft', [27, Y(20)], [28, Y(20)]), stairDown: hopW(G, [27, 20], [28, 20]), liftUp: hopW(G, [FX + 5, 9], [FX + 4, 9]), liftDownO: hopW('solskaft_orchard', [7, 8], [6, 8]),
         mineDown: hopW(G, [FX + 14, 9], [FX + 15, 9]), mineUp: hopW('solskaft_cart', [24, Y(30)], [24, Y(31)]), cisternUp: hopW('solskaft', [34, Y(6)], [34, Y(7)]), cisternDown: hopW('solskaft_cistern', [7, 1], [8, 1]),
-        ladderUp: hopW(G, [30, 25], [30, 24]), ladderDown: hopW('solskaft_catwalk', [15, 1], [16, 1]) };
+        ladderUp: hopW(G, [30, 25], [30, 24]), ladderDown: hopW('solskaft_catwalk', [22, 1], [23, 1]) }; // (the catwalk's x the street's less 7 since 12-11, mode=skmap1211)
       okW('every door both ways: ' + Object.keys(h2).map(function (k) { return k + ' ' + h2[k]; }).join('; '),
         h2.stairUp === G + ' 27,20' && h2.stairDown === 'solskaft 27,' + Y(20) && h2.liftUp === 'solskaft_orchard 7,8' && h2.liftDownO === G + ' ' + (FX + 5) + ',9' && h2.mineDown === 'solskaft_cart 24,' + Y(30)
-        && h2.mineUp === G + ' ' + (FX + 14) + ',9' && h2.cisternUp === 'solskaft_cistern 7,1' && h2.cisternDown === 'solskaft 34,' + Y(6) && h2.ladderUp === 'solskaft_catwalk 15,1' && h2.ladderDown === G + ' 30,25');
+        && h2.mineUp === G + ' ' + (FX + 14) + ',9' && h2.cisternUp === 'solskaft_cistern 7,1' && h2.cisternDown === 'solskaft 34,' + Y(6) && h2.ladderUp === 'solskaft_catwalk 22,1' && h2.ladderDown === G + ' 30,25');
       // 3. AN OLD SAVE ON THE FALLS-WORKS' OWN FLOOR
       D.scenes.length = 0; HW.begin(Object.assign(HW.fresh(), { at: { town: null } }), 0, null); HW.toTown('solskaft_falls', 'stair', [17, 3], null); var B3 = topW(), at3 = RW.def && RW.def.key + ' ' + (B3 && B3.roam ? B3.roam.token.x + ',' + B3.roam.token.y : '-');
       okW('a save on the old falls-works floor at 17,3 loads onto ' + at3, at3 === G + ' ' + (FX + 5) + ',9');
@@ -10966,11 +10966,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       var SKk9 = D.solskaft, has = function (rows, ch, f) { var o = []; (rows || []).forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ch) o.push(f(x, y)); }); return o.map(function (q) { return q.join(','); }).sort(); };
       var J = SKk9.JROWS, O = SKk9.OROWS, C = SKk9.CROWS2, S = SKk9.ROWS, Ca = SKk9.CROWS, Bw = SKk9.BROWS, Ci = SKk9.CIROWS, H = SKk9.H;
-      var onJ = function (x, y) { return [x, 40 - y]; }, onO = function (x, y) { return [x + 6, 39 - y]; }, onC = function (x, y) { return [x + 14, 17 - y]; }, onS = function (x, y) { return [x, H - 1 - y]; }, onCi = function (x, y) { return [x + 26, 8 - y]; };
+      var onJ = function (x, y) { return [x, 40 - y]; }, onO = function (x, y) { return [x + 6, 39 - y]; }, onC = function (x, y) { return [x + (SKk9.CX == null ? 14 : SKk9.CX), 17 - y]; } /* (the catwalk's x the street's less 7 since 12-11, mode=skmap1211) */, onS = function (x, y) { return [x, H - 1 - y]; }, onCi = function (x, y) { return [x + 26, 8 - y]; };
       var inJ = function (x0, x1, ch) { return has(J, ch, onJ).filter(function (k) { var x = +k.split(',')[0]; return x >= x0 && x <= x1; }); };
       var pairs = [], pair = function (what, a, b, ok) { pairs.push([what, a.join(' '), b.join(' '), ok]); };
       // the garrison's stair over the guardroom's
-      var gU = has(J, 'U', onJ).filter(function (k) { return k !== '30,16'; }), sU = has(S, 'u', onS).filter(function (k) { return +k.split(',')[1] >= 19; });
+      var gU = has(J, 'U', onJ).filter(function (k) { return k !== '30,16' && k !== '7,16'; }) /* (the two ladders up to the catwalk: the west one since 12-11, mode=skmap1211) */, sU = has(S, 'u', onS).filter(function (k) { return +k.split(',')[1] >= 19; });
       pair('the garrison\'s stair', gU, sU, gU.join() === sU.join() && gU.length === 2);
       // the lifts: the works' two platforms in the rock behind the throne room, the mine lift's over the cart level's foot, the orchard lift's under the orchard's head
       var wLE = inJ(20, 27, 'L'), wLW = inJ(8, 15, 'L'), cM = has(Ca, 'M', onS), oL = has(O, 'L', onO);
@@ -10983,19 +10983,70 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var sO = has(S, 'O', onS), oF = has(O, 'f', onO); pair('the Sunshaft\'s hole over the oathstone', oF, sO, sO.length === 2 && sO.every(function (k) { return oF.indexOf(k) >= 0; }));
       // the ladder and the catwalk; the catwalk's way out on the Skylights' curtain
       var cU = has(C, 'U', onC), cX = has(C, 'X', onC), E = window.D16.MAPS.edifice, eOut = ((window.D16.FIGHTS || {}).edifice || {}).kingsWay ? window.D16.FIGHTS.edifice.kingsWay.out.map(function (q) { return [q[0] - 11, 16 - q[1]].join(','); }).sort() : ['29,1', '30,1'].map(function (k) { var q = k.split(','); return [q[0] - 11, 16 - q[1]].join(','); }).sort();
-      pair('the ladder', ['30,16'], cU, cU.join() === '30,16' && (J[40 - 16] || '').charAt(30) === 'U');
+      pair('the ladders', ['30,16', '7,16'], cU, cU.join() === '30,16,7,16' && (J[40 - 16] || '').charAt(30) === 'U' && (J[40 - 16] || '').charAt(7) === 'U'); // (a ladder at each end of the way behind the falls since 12-11, his "they'd do it symmetrical": mode=skmap1211)
       pair('the catwalk\'s way out and the Skylights\' curtain', cX, eOut, cX.join() === eOut.join());
       // the funerary's stairs under the temples'; the cistern stair
       var tX = has(S, 'X', onS).filter(function (k) { var r = +k.split(',')[1]; return r === 13 || r === 14; }), bU = has(Bw, 'U', onS);
       pair('the funerary\'s stairs', tX, bU, tX.join() === bU.join());
       var ciU = has(Ci, 'U', onCi); pair('the cistern stair', ciU, ['34,7'], ciU.join() === '34,7' && SKk9.doorAt(34, 7) && SKk9.doorAt(34, 7).id === 'cistern');
       // no shaft through a room of the street: under every lift and the ladder, the street is rock (or past its back wall)
-      var shafts = wLE.concat(wLW, ['30,16']), holed = shafts.filter(function (k) { var q = k.split(','), r = +q[1], y = H - 1 - r; return y >= 0 && y < H && (S[y] || '').charAt(+q[0]) !== '#'; });
+      var shafts = wLE.concat(wLW, ['30,16', '7,16']), holed = shafts.filter(function (k) { var q = k.split(','), r = +q[1], y = H - 1 - r; return y >= 0 && y < H && (S[y] || '').charAt(+q[0]) !== '#'; });
       pairs.forEach(function (p) { okK9(p[0] + ': above ' + p[1] + ' -- below ' + p[2], p[3]); });
       okK9('no shaft through the street: ' + shafts.length + ' shaft squares, through a room ' + (holed.join(' ') || 'none'), !holed.length);
     } catch (eK9) { repK9.errors.push(String(eK9 && eK9.stack || eK9).slice(0, 900)); }
     var preK9 = document.createElement('pre'); preK9.id = 'out'; preK9.textContent = 'BENCH16 ' + JSON.stringify(repK9);
     document.body.appendChild(preK9);
+    return;
+  }
+  // SÓLSKAFT'S FALLS-WORKS AND GARRISON CARDS, 12-11 (mode=skmap1211; the Sólskaft map seat solskaft-map-1211, his notes on eyes-solskaft-works-1210 and -garrison-1210 and his
+  // answers in the seat's window): (1) "transparent the walls at x, 11 and x, 12 when player in the back area" -- in the works, the faces of rows 10-12 in front of the works cut
+  // whole across their width, and stood again in the hall; (2) "a bunch of square bales and a bookcase where it says armory", "lean + 4" -- the armory's racks on its north and
+  // west walls, its floor clear; the bunks, cots and made beds; the stores, barrels and crates, from Sólskaft's own stock, no code block under them; (3) "I think they'd do it
+  // symmetrical though", "6 yes" -- the way behind the falls west of the hall to a second ladder, ridden up and down; (4) the catwalk the way's width, its way out still on the
+  // Skylights' curtain (RED: the code's walls in front, the bookcase and the bales, one way and one ladder)
+  if (get('mode', '') === 'skmap1211') {
+    var repM1 = { checks: [], errors: [] }, memM1 = {}, stGM1 = D.store.get, stSM1 = D.store.set, muM1 = D.music, RM1 = D.roam, SKm1 = D.solskaft;
+    function okM1(what, v) { repM1.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function driveM1(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function topM1() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveM1(s.co, null, 2); return s; }
+    function floorM1(q) { var B = RM1.make(q + '&watch'); D.scenes.length = 0; D.push(B); return topM1(); }
+    var hopM1 = function (key, from, to) { var B = floorM1('?roam=' + key + '&hour=10&lvl=3'), t = B.roam.token, ky = RM1.def.key; t.x = from[0]; t.y = from[1]; t.tween = null; B.roam.fw = [to[0] - from[0], to[1] - from[1]]; t.x = to[0]; t.y = to[1]; B.cards = [];
+      driveM1(RM1.arrive(B), function () { return RM1.def.key !== ky; }, 2000); var B2 = topM1(), t2 = B2 && B2.roam && B2.roam.token; return RM1.def.key + ' ' + (t2 ? t2.x + ',' + t2.y : '-'); };
+    D.store.get = function (k) { return memM1[k]; }; D.store.set = function (k, v) { memM1[k] = v; }; D.music = function () {};
+    try {
+      var G = 'solskaft_garrison', SA = SKm1.art || {}, WA = SA.WA || {};
+      // 1. THE WORKS SEEN FROM INSIDE
+      var B1 = floorM1('?roam=' + G + '&hour=10&lvl=3'), m1 = B1.map, t1 = B1.roam.token, band = function () { var o = []; for (var y = 10; y <= 12; y++) for (var x = 7; x <= 29; x++) { var q = m1.at(x, y); if (q && !q.open && (q.rock === 'far' || q.occCut)) o.push(q); } return o; };
+      t1.x = 22; t1.y = 9; t1.tween = null; m1.occKey = null; RM1.occlude(B1); var far1 = band(), cut1 = far1.filter(function (q) { return q.occCut; }).length;
+      t1.x = 18; t1.y = 20; m1.occKey = null; RM1.occlude(B1); var cutH = band().filter(function (q) { return q.occCut && q.y === 12 && q.x <= 14; }).length;
+      okM1('the works seen from inside: at 22,9 the faces of rows 10-12 in front ' + far1.length + ', cut ' + cut1 + '; from the hall at 18,20 the armory\'s north wall cut ' + cutH, far1.length >= 10 && cut1 === far1.length && cutH === 0);
+      // 2. THE ARMORY'S RACKS ON ITS WALLS
+      var J = SKm1.JROWS || [], racks = [], fw = WA.FALLS && WA.FALLS.wall; if (fw) { for (var x2 = 8; x2 <= 13; x2++) { var n2 = fw({ x: x2, y: 18 }, 'L'); if (n2) racks.push('N' + x2 + ' ' + n2); } for (var y2 = 19; y2 <= 23; y2++) { var w2 = fw({ x: 7, y: y2 }, 'R'); if (w2) racks.push('W' + y2 + ' ' + w2); } }
+      var floorA = []; for (var ya = 19; ya <= 23; ya++) floorA.push((J[ya] || '').slice(8, 14)); var signsA = ((RM1.def.src8 || {}).triggers || []).filter(function (t) { return t.label === 'the armory\'s racks'; }).length;
+      var used2 = ((SA.USED || {})[G] || []).filter(function (n) { return /rack/.test(n); }).length;
+      okM1('the armory\'s racks on its walls: ' + racks.join(', ') + '; its floor ' + floorA.join('/') + '; E on them from ' + signsA + ' squares; named for the floor ' + used2,
+        racks.length === 10 && racks.every(function (r) { return /(armory|spear)_rack_(x|y)$/.test(r) && (r.charAt(0) === 'N' ? /_x$/.test(r) : /_y$/.test(r)); }) && floorA.every(function (r) { return r === '======'; }) && signsA === 10 && used2 >= 4);
+      // 3. THE BUNKS AND THE STORES FROM STOCK
+      var pc3 = m1.props.filter(function (p) { return p.skArt && /^(cot_x|bed_x|barrel|crate_tall|crate_low)$/.test(p.skName); }), by3 = pc3.map(function (p) { return p.skName + '@' + p.sq.x + ',' + p.sq.y; }).sort();
+      var under3 = pc3.filter(function (p) { return m1.props.some(function (b) { return b.kind === 'block' && (b.sq === p.sq || (/^(cot|bed)/.test(p.skName) && b.sq === m1.at(p.sq.x + 1, p.sq.y))); }); }).length;
+      var t3 = B1.roam.token, walkTo = function (from, q) { t3.x = from[0]; t3.y = from[1]; return !!RM1.walkRoute(t3, q); };
+      var shut3 = [[9, 13], [9, 15], [9, 17], [28, 13], [28, 15], [28, 17]].filter(function (q) { return !walkTo(q[0] < 19 ? [11, 15] : [26, 15], q); }).length, bunk3 = walkTo([11, 15], [8, 13]);
+      okM1('the bunks and the stores from stock: ' + by3.join(' ') + '; a code block under them ' + under3 + '; the cots\' second squares not walked onto ' + shut3 + '/6 (a bunk\'s own square walked onto ' + bunk3 + ')',
+        by3.join(' ') === 'barrel@29,23 bed_x@28,13 bed_x@28,15 cot_x@28,17 cot_x@8,13 cot_x@8,15 cot_x@8,17 crate_low@29,22 crate_tall@24,23' && under3 === 0 && shut3 === 6 && !bunk3);
+      // 4. THE WAY BEHIND THE FALLS BOTH WAYS
+      var B4 = floorM1('?roam=' + G + '&hour=10&lvl=3'), t4 = B4.roam.token; t4.x = 18; t4.y = 20; t4.tween = null; var west4 = !!RM1.walkRoute(t4, [7, 25]), east4 = !!RM1.walkRoute(t4, [30, 25]);
+      var beh4 = ((RM1.def.src8 || {}).triggers || []).filter(function (t) { return /^g(Out|Behind)/.test(t.id); }).length; t4.x = 9; t4.y = 25; var wh4 = SKm1.where();
+      var h4 = { upW: hopM1(G, [7, 25], [7, 24]), downW: hopM1('solskaft_catwalk', [1, 1], [0, 1]), upE: hopM1(G, [30, 25], [30, 24]), downE: hopM1('solskaft_catwalk', [22, 1], [23, 1]) };
+      okM1('the way behind the falls both ways: from the hall to the west end ' + west4 + ', the east end ' + east4 + '; its words at ' + beh4 + ' ends; at 9,25 "' + wh4 + '"; ' + Object.keys(h4).map(function (k) { return k + ' ' + h4[k]; }).join('; '),
+        west4 && east4 && beh4 === 2 && wh4 === 'the way behind the falls' && h4.upW === 'solskaft_catwalk 1,1' && h4.downW === G + ' 7,25' && h4.upE === 'solskaft_catwalk 22,1' && h4.downE === G + ' 30,25');
+      // 5. THE CATWALK THE WAY'S WIDTH
+      var C5 = SKm1.CROWS2 || [], CX = SKm1.CX == null ? 14 : SKm1.CX, ends5 = [], out5 = [];
+      C5.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { if (row.charAt(x) === 'U') ends5.push(x + CX); if (row.charAt(x) === 'X') out5.push((x + CX) + ',' + (17 - y)); } });
+      okM1('the catwalk: ' + ((C5[1] || '').length) + ' wide from x ' + CX + ', its ladders at x ' + ends5.join(' ') + ', its way out at ' + out5.join(' ') + ' (the Skylights\' curtain 18,15 19,15)', ends5.join() === '7,30' && out5.join(' ') === '18,15 19,15');
+    } catch (eM1) { repM1.errors.push(String(eM1 && eM1.stack || eM1).slice(0, 900)); }
+    D.store.get = stGM1; D.store.set = stSM1; D.music = muM1;
+    var preM1 = document.createElement('pre'); preM1.id = 'out'; preM1.textContent = 'BENCH16 ' + JSON.stringify(repM1);
+    document.body.appendChild(preM1);
     return;
   }
   // HIS WALK OF SÓLSKAFT ON MAIN, 12-09 (mode=skwalk1209; the tandem seat solskaft-end-1209, on his notes from the pane relayed by the lanes desk): (1) "default to game-as-dialog-
