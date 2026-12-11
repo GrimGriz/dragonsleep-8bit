@@ -27,6 +27,23 @@ BROWSER = bench16.browser()
 EXTRA = bench16.EXTRA
 
 
+# THE ROWS THIS PROBE DRIVES, as they stood when it was written (12-11, the fold seat fold-1211): the fold cuts a row he has noted, whatever the verdict, and his
+# ear file of 12-11 0307Z cut eyes-point-1203 -- so js/eyes.js is served with each row below laid into DS.EYES when the deck no longer has it. The probe tests
+# THE GLIDE, not whether a row is still waiting for his eye.
+FIXTURES = {
+    'eyes-point-1203': {
+        'pri': 2, 'group': 'Eyes: built this week', 'kind': 'places',
+        'title': 'THE POINT, SIGNATURE: grass and tufts on the point, reeds at the water\'s edge, the lantern post a drawn lamp (12-03)',
+        'pt': 'the maps lane, 2026-12-03 evening (the maps seat maps-1203e; deep16/js/openroad.js lamp, plants.js shore, data/maps.js point)',
+        'obj': 'Fight the thing in the lake: does the point read as a grassy spit with reeds, a lit lantern on its post?',
+        'asks': ['Does the point read as a grassy spit?', 'Do the reeds at the water\'s edge read?', 'Does the lantern post read as a lit lamp?'], 'cues': [None, 'step1', 'step0'],
+        'url': 'deep16/?fight=chuul-ladder&lvl=3&fresh=1203p',
+        'steps': [['point', 10, 7, 'the lantern post, lit'], ['point', 14, 6, 'the reeds along the water\'s edge'], ['point', 8, 9, 'tufts and ferns in the grass']],
+    },
+}
+LAY = '\n;(function () { var E = (window.DS || {}).EYES, F = %s; if (E) Object.keys(F).forEach(function (k) { if (!E[k]) E[k] = F[k]; }); })();\n'
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -34,6 +51,17 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
+
+    def do_GET(self):
+        if self.path.split('?')[0] != '/js/eyes.js':
+            return super().do_GET()
+        with open(os.path.join(ROOT, 'js', 'eyes.js'), 'rb') as f:
+            body = f.read() + (LAY % json.dumps(FIXTURES)).encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/javascript; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
 
 # before the page's scripts: the deck of one, nothing walked or asked yet, and the page's own loop held (requestAnimationFrame waits while __probeHold)
