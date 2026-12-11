@@ -5522,6 +5522,84 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preH2);
     return;
   }
+  // THE FRESH BREACH DRAWN (mode=hwbreach1211; the cutter cut-breach-1211, 2026-12-11 -- art-wanted 126, hwbreach_p1, js/highway2.js HW.BREACH_ART): 1. the sheet, its
+  // eleven cells, the paving the road's own diamond; 2. the breach laid -- the heaved paving on the road's torn edge (the rough squares still rough, the rest still road),
+  // the mouth on the pocket's far north wall drawn just after the rock it is cut in and before anyone on its squares, its spoil rough ground, the two heaps flat on rough
+  // squares, the old marks on the old seal just after it, the cave's scatter and loose stones gone where a piece lies and kept elsewhere; 3. the hole, the mouth and the
+  // road still walked to; 4. the grid map of the fight drawn the same, cropped; 5. Second Lamp's washing slab past the trough's east end, its grate in front, standing,
+  // off the road and the bay's middle, the trough's side still reached; 6. with the sheet come, each paving square baked from its drawn tile and the road's own beside it,
+  // and the mouth darkened up the face (black over it by its height above the wall's foot, none at the foot)
+  if (get('mode', '') === 'hwbreach1211') {
+    var repBR = { checks: [], errors: [], notes: [] }, memBR = {}, stGBR = D.store.get, stSBR = D.store.set, muBR = D.music, apBR = window.DS.autoPicks, HWR = D.highway, RBR = D.roam;
+    var okBR = function (what, v) { repBR.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var endBR = function () { D.store.get = stGBR; D.store.set = stSBR; D.music = muBR; window.DS.autoPicks = apBR; if (errs.length) repBR.errors = repBR.errors.concat(errs); var pz = document.createElement('pre'); pz.id = 'out'; pz.textContent = 'BENCH16 ' + JSON.stringify(repBR); document.body.appendChild(pz); };
+    D.store.get = function (k) { return memBR[k] ? JSON.parse(memBR[k]) : null; }; D.store.set = function (k, v) { memBR[k] = JSON.stringify(v); return true; };
+    window.DS.autoPicks = true; D.music = function () { };
+    var floorBR = function (q) { var B = RBR.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; };
+    var BA = HWR.BREACH_ART || {}, AD = BA.hw_delve || {}, SHB = D.SHEETS.hwbreach_p1, ROWB = (HWR.ROWS || {}).hw_delve || [];
+    var boxB = function (k, t) { var s = D.SHEETS[k] && D.SHEETS[k].tiles[t]; return s ? s.split(' ')[0].split(',').map(Number) : null; };
+    try {
+      // 1. THE SHEET
+      var CELLSB = ['paving_lightly_cracked', 'paving_corner_lifted', 'paving_two_slabs_heaved', 'paving_rubble_square_edge', 'burrow_mouth_x', 'burrow_mouth_y', 'spoil_heap_with_paving', 'spoil_heap_low', 'old_marks_x', 'old_marks_y', 'washing_slab'];
+      var named = [].concat((AD.paving || []).map(function (p) { return p[2]; }), (AD.runs || []).map(function (r) { return r.cell; }), (AD.flats || []).map(function (f) { return f.cell; }), ((BA.hw_lamp2 || {}).stands || []).map(function (f) { return f.cell; }));
+      var rdB = boxB('hwfloor_p1', 'road_y1'), pvB = CELLSB.slice(0, 4).filter(function (t) { var b = boxB('hwbreach_p1', t); return !(b && rdB && b[2] === rdB[2] && b[3] === rdB[3] && b[4] === rdB[4] && b[5] === rdB[5]); });
+      okBR('1 the sheet hwbreach_p1: ' + (SHB ? Object.keys(SHB.tiles).length : 0) + ' cells, the eleven of the delivery (' + CELLSB.filter(function (t) { return !(SHB && SHB.tiles[t]); }).join(',') + ' missing); every cell laid is on it (' + named.filter(function (t) { return !(SHB && SHB.tiles[t]); }).join(',') + ' not); the paving the road\'s own diamond, 64 x 32 at 32,0 (' + pvB.join(',') + ' not)',
+        !!SHB && Object.keys(SHB.tiles).length === 11 && CELLSB.every(function (t) { return !!SHB.tiles[t]; }) && named.length === 17 && named.every(function (t) { return !!SHB.tiles[t]; }) && !pvB.length);
+      // 2. THE BREACH LAID
+      var Bb = floorBR('?roam=hw_delve&at=14,40&face=0,-1'), mb = Bb.map, LB = HWR.breachLast || {}, pv = AD.paving || [];
+      var pvOff = pv.filter(function (p) { return p[0] < 13 || p[0] > 16 || '=r'.indexOf((ROWB[p[1]] || '').charAt(p[0])) < 0; }).map(function (p) { return p.join(','); });
+      var pvRule = pv.filter(function (p) { var s = mb.at(p[0], p[1]), r = (ROWB[p[1]] || '').charAt(p[0]) === 'r'; return !s || !s.open || !!s.difficult !== r || (r !== /heaved|rubble/.test(p[2])); }).map(function (p) { return p.join(','); });
+      okBR('2 the heaved paving: ' + (LB.paving || []).length + ' squares laid on ' + LB.key + ', each on the made road\'s columns x 13-16 (off it: ' + pvOff.join(' ') + '); the heaved and broken on the torn edge\'s rough squares, still rough, the cracked and lifted on the road, still road (' + pvRule.join(' ') + ' not)',
+        LB.key === 'hw_delve' && (LB.paving || []).length === pv.length && pv.length >= 10 && !pvOff.length && !pvRule.length && pv.filter(function (p) { return (ROWB[p[1]] || '').charAt(p[0]) === 'r'; }).length === 6);
+      var mpr = mb.props.filter(function (p) { return p.kind === 'hwart' && p.hwArt === 'mouth'; }), m1 = mb.at(23, 14), m2 = mb.at(24, 14), r1 = mb.at(23, 13), r2 = mb.at(24, 13);
+      var dps = mpr.map(function (p) { return p.sq.x + ',' + p.sq.y + ' d' + p.depth.toFixed(2); });
+      okBR('2 the burrow mouth on the pocket\'s far north wall (' + (r1 && r1.rock) + ', ' + (r2 && r2.rock) + '): ' + dps.join('; ') + ' -- each half after its rock (' + (r1 && r1.x + r1.y) + ', ' + (r2 && r2.x + r2.y) + ') and before a figure on its square (x + y + 0.2); its spoil rough ground and walked on (' + !!(m1 && m1.difficult) + ' ' + !!(m2 && m2.difficult) + ', ' + !!(m1 && m1.walk !== false) + ' ' + !!(m2 && m2.walk !== false) + ')',
+        mpr.length === 2 && r1 && r1.rock === 'far' && r2 && r2.rock === 'far' && mpr.every(function (p) { var rk = mb.at(p.sq.x, p.sq.y - 1); return rk && p.depth > rk.x + rk.y && p.depth < p.sq.x + p.sq.y + 0.2; }) && m1.difficult && m2.difficult && m1.walk !== false && m2.walk !== false && (LB.runs || []).join() === 'mouth@23,14');
+      var hp = mb.props.filter(function (p) { return p.kind === 'hwart' && /^spoil/.test(p.hwArt); });
+      okBR('2 the two spoil heaps flat in the floor on rough squares: ' + hp.map(function (p) { return p.caveName + '@' + p.sq.x + ',' + p.sq.y + ' (' + p.sq.ch + ', layer ' + p.layer + ')'; }).join('; '),
+        hp.length === 2 && hp.every(function (p) { return p.sq.ch === 'r' && p.sq.difficult && p.layer < 0 && p.depth === p.sq.x + p.sq.y && p.sq.walk !== false; }));
+      var sealP = mb.props.filter(function (p) { return p.kind === 'seal' && p.sq.x === 8 && p.sq.y === 27; })[0], mkP = mb.props.filter(function (p) { return p.kind === 'hwart' && p.hwArt === 'marks'; });
+      okBR('2 the old marks: ' + mkP.map(function (p) { return p.caveName + '@' + p.sq.x + ',' + p.sq.y + ' d' + p.depth.toFixed(2); }).join(', ') + ' over the old seal (' + (sealP && sealP.caveName + ' d' + sealP.depth.toFixed(2)) + '), on its square, just after it; on no whole seal',
+        mkP.length === 1 && !!sealP && mkP[0].sq === sealP.sq && mkP[0].caveName === sealP.caveName.replace('seal_whole', 'old_marks') && mkP[0].depth > sealP.depth && mkP[0].depth < sealP.depth + 0.05);
+      var drawnSq = {}; (LB.paving || []).concat(['23,14', '24,14', '17,20', '22,16']).forEach(function (k) { drawnSq[k] = 1; });
+      var scat = mb.props.filter(function (p) { return (p.kind === 'roadprop' && /^scatter/.test(p.row || '')) || p.kind === 'stone'; }), scatOn = scat.filter(function (p) { return drawnSq[p.sq.x + ',' + p.sq.y]; }).length;
+      var nR = 0, nRd = 0; ROWB.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) === 'r') { nR++; if (drawnSq[x + ',' + y]) nRd++; } });
+      okBR('2 the cave\'s rubble scatter and loose stones off the drawn squares (' + scatOn + ' left on them, ' + LB.offScatter + ' taken, one a drawn rough square: ' + nRd + ') and kept on the rest of the rough ground (' + scat.length + ' of ' + (nR - nRd) + ')', scatOn === 0 && LB.offScatter === nRd && nRd === 9 && scat.length === nR - nRd);
+      // 3. WALKED
+      var flB = RBR.flood(Bb.roam.token, [14, 40], 600), outB = [[22, 20], [23, 14], [24, 14], [17, 20], [22, 16], [14, 2], [16, 20], [8, 27]].filter(function (q) { return !flB[q.join(',')]; });
+      okBR('3 walked to from the road: the hole, the mouth\'s two squares, both heaps, the torn edge, the old seal\'s notch, the road\'s north end (not reached: ' + outB.map(function (q) { return q.join(','); }).join(' ') + ')', !outB.length);
+      // 4. THE GRID MAP OF THE FIGHT
+      var Md = D.MAPS.hw_delve_fight, hwA = Md && Md.hwArt, mF = hwA ? D.iso.load(Md) : null, LF = HWR.breachLast || {};
+      okBR('4 the fight\'s grid map (hwbulette): drawn as the floor (' + (hwA && hwA.key) + ', cropped ' + (hwA && hwA.y0) + '): ' + (LF.paving || []).length + ' paving squares, the mouth ' + (LF.runs || []).join() + ', heaps ' + (LF.flats || []).join(' '),
+        !!hwA && hwA.key === 'hw_delve' && hwA.y0 === HWR.CROP.hw_delve && LF.key === 'hw_delve' && LF.y0 === 8 && (LF.paving || []).length === pv.length && (LF.runs || []).join() === 'mouth@23,6' && (LF.flats || []).join() === 'spoilLip@17,12,spoilHole@22,8' && !!mF);
+      // 5. SECOND LAMP'S WASHING SLAB
+      var Bs = floorBR('?roam=hw_lamp2&at=25,16&face=0,-1&hour=17'), ms = Bs.map, sl = ms.at(20, 22), slP = ms.props.filter(function (p) { return p.kind === 'hwart' && p.hwArt === 'washSlab'; });
+      var flS = RBR.flood(Bs.roam.token, [25, 16], 400), reachS = [[18, 24], [19, 24], [21, 22], [20, 21], [10, 23]].filter(function (q) { return !flS[q.join(',')]; });
+      var trough = (HWR.FIT.hw_lamp2 || []).filter(function (f) { return /^trough/.test(f.id); }).map(function (f) { return f.at.join(','); }), grate = (HWR.FIT.hw_lamp2 || []).filter(function (f) { return f.id === 'grateBay'; })[0];
+      okBR('5 the washing slab at Second Lamp: ' + slP.map(function (p) { return p.caveName + '@' + p.sq.x + ',' + p.sq.y; }).join() + ', standing (' + (sl && sl.walk) + ', "' + (sl && sl.stands) + '"), past the trough\'s east end (' + trough.join(' ') + ') with its grate in front (' + (grate && grate.at.join(',')) + '); off the road and the bay\'s middle; around it walked (not reached: ' + reachS.map(function (q) { return q.join(','); }).join(' ') + ')',
+        slP.length === 1 && sl && sl.walk === false && sl.stands === 'the washing slab' && trough.indexOf('19,23') >= 0 && grate && grate.at.join() === '20,23' && !(sl.x >= 24 && sl.x <= 27) && !(sl.x >= 21 && sl.x <= 33 && sl.y >= 9 && sl.y <= 21) && !reachS.length);
+    } catch (eBR) { repBR.errors.push(String(eBR && eBR.stack || eBR).slice(0, 900)); endBR(); return; }
+    // 6. THE PIXELS, the sheet come
+    try {
+      var SRb = D.spr; SRb.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      SRb.ensure(['hwbreach_p1', 'hwfloor_p1', 'cavefloor_p1', 'cavewall_p1', 'cavescenery_p1', 'waterfall_p1', 'hwcavern_p1', 'plantlow_p1', 'rubble_p1', 'hwseal_p1']).then(function () {
+        try {
+          var B6 = floorBR('?roam=hw_delve&at=14,40&face=0,-1'), m6 = B6.map, CAV = D.caveart, ga = m6.def && m6.def.groundArt, bad6 = [];
+          (AD.paving || []).forEach(function (p) { var t = ga && ga(p[0], p[1], m6), want = CAV.tile(p[2], 'hwbreach_p1'); if (!t || t !== want || t.w !== 64 || t.h !== 32) bad6.push(p.join(',')); });
+          var rd6 = ga && ga(14, 30, m6), road6 = /^road_y[1-4]$/.test(CAV.roadAt(m6.def, 14, 30) || '') && rd6 === CAV.tile(CAV.roadAt(m6.def, 14, 30), 'hwfloor_p1');
+          okBR('6 the sheet come: each paving square baked from its drawn tile (' + bad6.join(' ') + ' not), the road\'s own tile beside it at 14,30 (' + road6 + ')', !bad6.length && (AD.paving || []).length > 0 && road6);
+          var bm = boxB('hwbreach_p1', 'burrow_mouth_x'), dk = HWR.breachDark('burrow_mouth_x', 'x'), im6 = D.images[D.SHEETS.hwbreach_p1.image];
+          var raw = document.createElement('canvas'); raw.width = bm[2]; raw.height = bm[3]; raw.getContext('2d').drawImage(im6, bm[0], bm[1], bm[2], bm[3], 0, 0, bm[2], bm[3]);
+          var dR = raw.getContext('2d').getImageData(0, 0, bm[2], bm[3]).data, dD = dk.getContext('2d').getImageData(0, 0, bm[2], bm[3]).data, top = 0, topD = 0, foot = 0, footD = 0, alpha = 0;
+          for (var y = 0; y < bm[3]; y++) for (var x = 0; x < bm[2]; x++) { var i = (y * bm[2] + x) * 4; if (!dR[i + 3]) continue; if (dR[i + 3] !== dD[i + 3]) alpha++; var lum = dR[i] + dR[i + 1] + dR[i + 2], lumD = dD[i] + dD[i + 1] + dD[i + 2], fy = bm[5] + Math.max(0, Math.min(64, x - bm[4])) / 2;
+            if (y < fy - 20) { if (lum >= 90) { top++; if (lumD < lum) topD++; } } else if (y >= fy) { foot++; if (lumD !== lum) footD++; } }
+          okBR('6 the mouth darkened up the face: ' + topD + ' of ' + top + ' lit px more than 20 px over the wall\'s foot darker, ' + footD + ' of ' + foot + ' at and under the foot changed, the outline whole (' + alpha + ' px of alpha changed)', top > 50 && topD === top && foot > 50 && footD === 0 && alpha === 0);
+        } catch (e6) { repBR.errors.push(String(e6 && e6.stack || e6).slice(0, 900)); }
+        endBR();
+      }, function (e) { repBR.errors.push('the sheets did not come: ' + e); endBR(); });
+    } catch (e7) { repBR.errors.push(String(e7 && e7.stack || e7).slice(0, 900)); endBR(); }
+    return;
+  }
   // THE GRICK DEN AND THE GREAT CAVERN (mode=hwgrick1209; js/highway.js, places three and four): the marches on from the breach and back; the den's floor, its cleft and
   // seals; the gricks hidden in its stone, fought in place, grickDone; sized HARD at 6 on the floor's own squares; the great cavern's shelf, lip and ramp by its heights,
   // its seal, its zone, and its north end saying the road goes on (First Lamp's floor next)

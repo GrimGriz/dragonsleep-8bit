@@ -565,6 +565,124 @@
     if (Cn.QUESTS.indexOf('kingsmeasure') < 0) Cn.QUESTS.push('kingsmeasure');
   }
 
+  // ---------------------------------------------------------------- THE FRESH BREACH DRAWN; SECOND LAMP'S WASHING SLAB (2026-12-11, the cutter cut-breach-1211)
+  // Art-wanted 126, the art desk's FRESH-BREACH-126-CUTTER-HANDOFF, cut to hwbreach_p1 (tools/hwbreach-sheet.py); his word to the lanes desk, 2026-12-10: "Fresh is for
+  // next Tuesdays cutters unless props" -- these are props. Each piece where its stand-in stood (the road seat's ask: "what stands there now"):
+  //   THE HEAVED PAVING, in place of the road's own tile -- the cave's rubble pads on the road's east edge (its 'r' squares, rough ground as before) the two heaved and broken
+  //     tiles, and a ring of '=' squares round them (the road's ground as before) the lightly cracked and the lifted corner: baked into the floor (js/iso.js groundArt);
+  //   THE BURROW MOUTH where the pocket ends -- the only far wall in it with two squares of run, its north wall at 23-24,14 (burrow_mouth_x; the y facing is stock, laid
+  //     nowhere: no wall of the hole runs along y);
+  //   THE TWO SPOIL HEAPS for two of the cave's rubble pads: the one with the slab's corner at the torn lip, the low one under the mouth;
+  //   THE OLD MARKS round the old seal (HW.SEALS 'old'), over hwseal_p1's seal at the seal's own point -- registered as the art desk fitted them;
+  //   THE WASHING SLAB at Second Lamp past the trough's east end, its grate in front of it (the art desk's preview put it there).
+  // THE ENGINE'S PASS (the cutter notes: "Runtime sorting, collision and lighting still need an engine pass"):
+  //   sorting -- the mouth is the wall's: each half drawn just after the rock it is cut in (the rock's x + y, and a tenth), so whoever stands on the floor in front of it,
+  //     even on its own spoil, is drawn over it; the heaps flat in the floor (a figure stands on them); the slab stands as a fitting does (HW.FIT); the marks just after
+  //     the seal they ring; the cave's rubble scatter and loose stones taken off every square a drawn piece covers;
+  //   collision -- the mouth's two squares rough ground (its spoil), the heaps on rough squares already, the paving's squares their own rules, the slab's square stood on
+  //     by nothing (its name the floor's word for it);
+  //   light -- the mouth darkened up the face as the wall round it is (js/caveart.js CA.fade over the wall's height, iso.WALL), from the wall's foot along its run, so the
+  //     hole sits in the stone; the night and the lights over all of it as over everything (js/light.js). The heaps, the paving, the marks and the slab are on the floor
+  //     or the seal, lit as they are.
+  var BRS = HW.BREACH_SHEET = 'hwbreach_p1';
+  HW.BREACH_ART = {
+    hw_delve: {
+      paving: [[16, 19, 'paving_two_slabs_heaved'], [16, 20, 'paving_rubble_square_edge'], [15, 20, 'paving_two_slabs_heaved'], [16, 21, 'paving_rubble_square_edge'],
+        [15, 22, 'paving_two_slabs_heaved'], [16, 22, 'paving_rubble_square_edge'],
+        [16, 18, 'paving_corner_lifted'], [15, 19, 'paving_lightly_cracked'], [14, 20, 'paving_lightly_cracked'], [15, 21, 'paving_corner_lifted'], [14, 22, 'paving_lightly_cracked'],
+        [16, 23, 'paving_corner_lifted'], [15, 23, 'paving_lightly_cracked']],
+      runs: [{ id: 'mouth', cell: 'burrow_mouth_x', at: [23, 14], along: 'x' }],
+      flats: [{ id: 'spoilLip', cell: 'spoil_heap_with_paving', at: [17, 20] }, { id: 'spoilHole', cell: 'spoil_heap_low', at: [22, 16] }],
+      marks: true
+    },
+    hw_lamp2: { stands: [{ id: 'washSlab', cell: 'washing_slab', at: [20, 22], stand: 'the washing slab' }] }
+  };
+  var brSheet = function () { var sh = D.SHEETS && D.SHEETS[BRS], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; };
+  var brBox = function (name) { var sh = D.SHEETS && D.SHEETS[BRS], t = sh && sh.tiles[name]; return t ? t.split(' ')[0].split(',').map(Number) : null; };
+  HW.askBreach = function (m) { // (the sheet asked for once a floor: when it comes, the floor baked again for the paving)
+    if (!m || m.hwArtAsked || !D.spr || !D.spr.load || D.spr.offline || !D.SHEETS || !D.SHEETS[BRS]) return; m.hwArtAsked = true;
+    D.spr.load(D.SHEETS[BRS].image).then(function () { if (iso.map === m && brSheet()) { iso.rebake(m); m.sorted = null; } });
+  };
+  // the mouth darkened up the wall's face: over each column, black by its height above the wall's foot there (the foot runs down the run from the anchor, half a px a px)
+  var BRD = {};
+  HW.breachDark = function (name, along) {
+    var key = name + '|' + along; if (BRD[key]) return BRD[key];
+    var S = brSheet(), q = brBox(name), CAV = D.caveart; if (!S || !q || !CAV || !CAV.fade) return null;
+    var cv = document.createElement('canvas'); cv.width = q[2]; cv.height = q[3]; var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = false;
+    cx.drawImage(S.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
+    cx.globalCompositeOperation = 'source-atop';
+    var span = iso.WALL || 168;
+    for (var x = 0; x < q[2]; x++) {
+      var d = along === 'x' ? x - q[4] : q[4] - x, foot = q[5] + Math.max(0, Math.min(64, d)) / 2;
+      for (var y = 0; y < q[3]; y++) { var a = CAV.fade(Math.max(0, foot - y) / span); if (a > 0.005) { cx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; cx.fillRect(x, y, 1, 1); } }
+    }
+    return (BRD[key] = cv);
+  };
+  // a piece with its anchor at a square's top vertex (sx0..sx1: the slice of it drawn, by the cell's own x)
+  HW.breachPut = function (ctx, name, s, m, sx0, sx1, img) {
+    var S = brSheet(), b = brBox(name); if (!S || !b) { HW.askBreach(m); return false; }
+    var c = iso.center(s.x, s.y, s.gz), a = iso.toScreen(c.x, c.y - 16), x0 = sx0 == null ? 0 : sx0, x1 = sx1 == null ? b[2] : sx1; if (x1 <= x0) return true;
+    if (img) ctx.drawImage(img, x0, 0, x1 - x0, b[3], Math.round(a.x - b[4]) + x0, Math.round(a.y - b[5]), x1 - x0, b[3]);
+    else ctx.drawImage(S.im, b[0] + x0, b[1], x1 - x0, b[3], Math.round(a.x - b[4]) + x0, Math.round(a.y - b[5]), x1 - x0, b[3]);
+    return true;
+  };
+  HW.breachLast = null; // (what the last floor laid of it: the bench reads this)
+  Object.keys(HW.BREACH_ART).forEach(function (k) { var fx0 = HW.FLOORX[k]; HW.FLOORX[k] = function (def) { if (fx0) fx0.apply(this, arguments); def.hwArt = { key: k, y0: 0 }; }; });
+  if (iso && iso.load) {
+    var loadA0 = iso.load;
+    iso.load = function (def) {
+      var A = def && def.hwArt && HW.BREACH_ART[def.hwArt.key];
+      if (!A) return loadA0.apply(this, arguments);
+      var y0 = def.hwArt.y0 || 0, pave = {}, mine = {}, laid = { paving: [], runs: [], flats: [], stands: [], marks: [] };
+      (A.paving || []).forEach(function (p) { pave[p[0] + ',' + (p[1] - y0)] = p[2]; });
+      var ga0 = def.groundArt; // (js/caveart.js's, set as this load began: the paving's squares take the drawn tile, every other square as before)
+      if (ga0) def.groundArt = function (x, y, m) {
+        var nm = pave[x + ',' + y], CAV = D.caveart;
+        if (nm && CAV && CAV.tile) { if (brSheet()) { var t = CAV.tile(nm, BRS); if (t) return t; } else HW.askBreach(m); }
+        return ga0.apply(this, arguments);
+      };
+      var m = loadA0.apply(this, arguments);
+      if (!m || !m.props || !m.at) return m;
+      var at = function (q) { return m.at(q[0], q[1] - y0); };
+      Object.keys(pave).forEach(function (k) { var q = k.split(',').map(Number), s = m.at(q[0], q[1]); if (s && s.open) { mine[k] = 1; laid.paving.push(k); } });
+      (A.runs || []).forEach(function (r) {
+        var ax = r.along === 'x', sq = [0, 1].map(function (i) { return at([r.at[0] + (ax ? i : 0), r.at[1] + (ax ? 0 : i)]); });
+        if (!sq[0] || !sq[1] || !sq[0].open || !sq[1].open) return;
+        laid.runs.push(r.id + '@' + sq[0].x + ',' + sq[0].y);
+        sq.forEach(function (s, i) {
+          s.difficult = true; mine[s.x + ',' + s.y] = 1; // (the loose spoil at its foot: rough ground, as the cave's rubble is)
+          var rock = ax ? m.at(s.x, s.y - 1) : m.at(s.x - 1, s.y), dep = (rock ? rock.x + rock.y : s.x + s.y - 1) + 0.1;
+          m.props.push({ kind: 'hwart', hwArt: r.id, caveName: r.cell, sq: s, depth: dep, gz: s.gz, draw: function (ctx) {
+            var b = brBox(r.cell); if (!b) { HW.askBreach(m); return; }
+            var left = ax === (i === 0); // (cut at the run's first square's top vertex for the sort: along x the first square takes the left of it, along y the right -- HW.FIT's way)
+            HW.breachPut(ctx, r.cell, sq[0], m, left ? 0 : b[4], left ? b[4] : b[2], HW.breachDark(r.cell, r.along));
+          } });
+        });
+      });
+      (A.flats || []).forEach(function (f) {
+        var s = at(f.at); if (!s || !s.open) return; mine[s.x + ',' + s.y] = 1; laid.flats.push(f.id + '@' + s.x + ',' + s.y);
+        m.props.push({ kind: 'hwart', hwArt: f.id, caveName: f.cell, sq: s, depth: s.x + s.y, layer: -0.8, gz: s.gz, draw: function (ctx) { HW.breachPut(ctx, f.cell, s, m); } });
+      });
+      (A.stands || []).forEach(function (f) {
+        var s = at(f.at); if (!s || !s.open) return; s.walk = false; s.pillar = true; s.stands = f.stand; laid.stands.push(f.id + '@' + s.x + ',' + s.y);
+        m.props.push({ kind: 'hwart', hwArt: f.id, caveName: f.cell, sq: s, depth: s.x + s.y + 0.3, gz: s.gz, draw: function (ctx) { HW.breachPut(ctx, f.cell, s, m); } });
+      });
+      if (A.marks) (def.hwSeals || []).forEach(function (sl) {
+        if (sl[2] !== 'old') return; var s = m.at(sl[0], sl[1]); if (!s || !s.open) return;
+        var nm = /_x$/.test(HW.sealCell(sl)) ? 'old_marks_x' : 'old_marks_y'; laid.marks.push(nm + '@' + s.x + ',' + s.y);
+        m.props.push({ kind: 'hwart', hwArt: 'marks', caveName: nm, sq: s, depth: s.x + s.y - 0.39, gz: s.gz, draw: function (ctx) { HW.breachPut(ctx, nm, s, m); } }); // (just after the seal, at its point: highway.js draws it at s.x + s.y - 0.4)
+      });
+      var off = 0;
+      m.props = m.props.filter(function (p) { var gone = !!(p.sq && mine[p.sq.x + ',' + p.sq.y] && ((p.kind === 'roadprop' && /^scatter/.test(p.row || '')) || p.kind === 'stone')); if (gone) off++; return !gone; });
+      laid.offScatter = off; laid.key = def.hwArt.key; laid.y0 = y0; HW.breachLast = laid;
+      if (!brSheet()) HW.askBreach(m);
+      m.sorted = null;
+      return m;
+    };
+  }
+  var C2 = D.circles; // (a fight held for its sheet with its figures, as the road's props are: js/circles.js C.propSheets)
+  if (C2 && C2.propSheets) { var ps2 = C2.propSheets; C2.propSheets = function (def) { var out = ps2.apply(this, arguments); if (def && def.hwArt && HW.BREACH_ART[def.hwArt.key] && D.SHEETS && D.SHEETS[BRS] && out.indexOf(BRS) < 0) out.push(BRS); return out; }; }
+
   // ---------------------------------------------------------------- THE MARCHES OF LEG TWO (js/highway.js HW.march reads HW.NEXT)
   L2.marchN = 'Three hours on the made road, north and down: no seals in these walls, only the dark where the cavern would not take one, and the road going on through it.';
   L2.marchS = 'Three hours back up the made road, south.';
@@ -609,7 +727,7 @@
     won: 'IT HANGS THERE LIKE A STALACTITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true }; }), wave: null });
   // the fresh breach, y 8-32: the hole whole and the road either side of it, the party on the road south of the hole, the two under the stone
   HW.CROP.hw_delve = 8;
-  if (D.MAPS) D.MAPS.hw_delve_fight = HW.fightMap2(HW.DELVE, HW.CROP.hw_delve, 32, [[13, 24], [14, 24], [15, 24], [16, 24], [14, 25], [15, 25]]);
+  if (D.MAPS) { D.MAPS.hw_delve_fight = HW.fightMap2(HW.DELVE, HW.CROP.hw_delve, 32, [[13, 24], [14, 24], [15, 24], [16, 24], [14, 25], [15, 25]]); D.MAPS.hw_delve_fight.hwArt = { key: HW.DELVE, y0: HW.CROP.hw_delve }; } // (the breach drawn on the grid map too: HW.BREACH_ART)
   if (D.FIGHTS) D.FIGHTS.push({ id: 'hwbulette', story: true, level: 6, map: 'hw_delve_fight', name: 'The Fresh Breach', sub: 'the highway, leg two: a hole a beast dug', music: 'boss', guests: ['pyro'], measure: true,
     intro: L2.bulette, from: 'the first game\'s S.bulette (one bulette; two with the king), sized for the four at 6 and the king held back as a fifth: two',
     won: 'THERE IS NO RUNE FOR A HOLE A BEAST DUG.', foes: HW.BULETTE.foes.map(function (f, i) { return { id: 'bu' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_delve], under: true }; }), wave: null });
