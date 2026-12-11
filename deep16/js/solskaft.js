@@ -1079,7 +1079,8 @@
   SK.GLINES = {
     arrive: ['Behind the falls: the garrison\'s hall with the show fall loud across its south end, and through its north end, deeper under the mountain, the falls-works -- two wheels turning in a room two storeys tall.'], // (re-cut 12-09: the floor turned and the works north of it -- the stacking)
     hello: 'Behind the falls, one floor: the garrison\'s hall, its armory, barracks and smokehouse, the stair down to the guardroom; the way behind the water either side of the hall, a ladder up to the catwalk at each end; through the hall\'s north end the falls-works -- the launder\'s drop, the two wheels, their lifts behind the throne room, the races and Ragna\'s wheel.', // (12-11: the way both sides, his "they'd do it symmetrical")
-    armory: 'The armory: spears and axes racked on the walls, all of it oiled and counted.', // (12-11: the racks on its walls; the mail's stands wait on the art desk)
+    armory: 'The armory: spears and axes racked on the walls, mail on its stands, all of it oiled and counted.', // (12-11: the racks on its walls, the mail's stands from art-wanted 139)
+    mail: 'Mail on its stand, a plain iron helm on top, oiled against the damp of the falls.', // (12-11, art-wanted 139)
     bunkDark: 'A bunk tier, three high, stripped to the boards. Nobody has slept in it this season.',
     bunkMade: 'A bunk tier, three high, the blankets folded square: the watch off duty sleeps here.',
     smoke: 'The smokehouse: meat hung over a low fire, the smoke drawn off up a cut in the rock.',
@@ -1118,18 +1119,22 @@
   // the south wall. The door from the garrison's hall at 19, r29-30.
   SK.FX = 8; // (the works' local x 0 on the joined floor)
   SK.WROWS = [ // (local x 0-19, y 0-10 = r40-30: J the launder's drop, q the head trough, G a sluice gate, W a wheel, F water (the tail race; the tail pits under the wheels), o the footbridge, Q a winding drum, C a counterweight, L a lift's platform, P the covenant's conduit coming in, R the old stamp-mill race, V Ragna's wheel, N the covenant's gate)
+    // (RE-LAID 12-11 for art-wanted 139, the Sólskaft map seat solskaft-map-1211 -- his "1 yes" to the head trough raised: the trough, its catch and both sluices hang at
+    // 140 px over row 1 now, so the covenant's conduit comes out of the north wall under them (P, local 12 row 1) and the old race runs from it down past Ragna's wheel,
+    // 2 x 3 since 139 (V, local 12-13, rows 6-8), to the covenant's gate (N, row 9) and its culvert)
     '####################',
-    '#==GGqqqqJJqqqqGG==#',
-    '#==WW====FF====WW==#',
-    '#==WW====FF====WW==#',
-    '#==WW====FF=P==WW==#',
+    '#==GGqqqqJJqPqqGG==#',
+    '#==WW====FF=R==WW==#',
+    '#==WW====FF=R==WW==#',
+    '#==WW====FF=R==WW==#',
     '#==FF====oo=o==FF==#',
-    '#=Q======FF=V====Q=#',
-    '#CC======FF=V====CC#',
+    '#=Q======FF=VV===Q=#',
+    '#CC======FF=VV===CC#',
+    '#==LL====FF=VV=LL==#',
     '#==LL====FF=N==LL==#',
-    '#==LL====FF=R==LL==#',
     '#########FF#R#######'];
   SK.JW = 38; SK.JH = 27; // (the joined floor: the street's 38 squares wide, r40 down to r14)
+  SK.GMAIL = [[10, 20, 'mail_stand'], [12, 20, 'mail_stand_shield'], [10, 22, 'mail_stand']]; // (the armory's mail on its stands, joined squares -- art-wanted 139, 12-11: js/skart.js lays them)
   SK.JROWS = (function () {
     var g = [], x, y;
     for (y = 0; y < SK.JH; y++) { g.push([]); for (x = 0; x < SK.JW; x++) g[y].push('#'); }
@@ -1146,9 +1151,11 @@
     [13, 15, 17].forEach(function (yy) { g[yy][9] = 'b'; g[yy][28] = 'b'; });
     for (x = 7; x <= 14; x++) g[25][x] = '=';             // the way behind the falls, west (r15)
     g[24][14] = '='; g[24][7] = 'U';                      // its end by the hall; the west ladder (7, r16)
+    SK.GMAIL.forEach(function (q) { g[q[1]][q[0]] = 'k'; }); // the armory's mail stands (art-wanted 139, 12-11)
+    g[23][26] = 'w'; g[21][29] = 'w';                     // the smokehouse fires' second squares: each two long (art-wanted 139, 12-11)
     return g.map(function (row) { return row.join(''); });
   })(); // (the floor behind the falls, 38 x 27, on the street's grid)
-  SK.FROOMS = { wheelsW: [1, 1, 8, 5, 'the falls-works, by the west wheel'], wheelsE: [11, 1, 18, 5, 'the falls-works, by the east wheel'], bridge: [9, 5, 12, 5, 'the footbridge over the races'], covenant: [11, 4, 13, 10, 'the falls-works, by the covenant\'s channel'], liftW: [1, 6, 6, 9, 'the falls-works, by the orchard lift'], liftE: [13, 6, 18, 9, 'the falls-works, by the mine lift'], race: [1, 1, 18, 10, 'the falls-works, along the race'] }; // (works local x, y)
+  SK.FROOMS = { wheelsW: [1, 1, 8, 5, 'the falls-works, by the west wheel'], wheelsE: [11, 1, 18, 5, 'the falls-works, by the east wheel'], bridge: [9, 5, 12, 5, 'the footbridge over the races'], covenant: [11, 1, 13, 10, 'the falls-works, by the covenant\'s channel'], /* (from the north wall since 12-11) */ liftW: [1, 6, 6, 9, 'the falls-works, by the orchard lift'], liftE: [13, 6, 18, 9, 'the falls-works, by the mine lift'], race: [1, 1, 18, 10, 'the falls-works, along the race'] }; // (works local x, y)
   SK.FLINES = {
     drop: 'The launder\'s drop: the works\' water, brought across the orchard overhead in its covered stone channel, comes down through the ceiling here into the head trough.',
     trough: 'The head trough, stone-lined, full to its lip, running out to a sluice gate at each end.',
@@ -1162,7 +1169,7 @@
     weightE: 'The mine lift\'s counterweight, iron pigs in a cage, riding its guides opposite the platform.',
     tail: 'The tail pit under the wheel: the spent water drops through a grating to the tail race below the floor.',
     fall: 'The spill under the drop: what the trough cannot hold, and all of it when both sluices are shut, falls straight to the tail race.',
-    conduitIn: 'The covenant\'s conduit, coming down from the weir\'s lowest notch: its water falls here into the old stamp-mill race and never meets the works\' water.',
+    conduitIn: 'The covenant\'s conduit, out of the north wall under the head trough: down from the weir\'s lowest notch, its water falls here into the old stamp-mill race and never meets the works\' water.', // (12-11: out of the wall, his "where's the water north of ragna's wheel coming from?")
     channel: 'The old stamp-mill race, idle since the mill stopped: a narrow stone channel carrying the covenant\'s water alone, clear and cold, past Ragna\'s wheel to the cistern. Nothing off the lift wheels goes into it.',
     stamp: 'The stamp-mill wheel. The ore it broke is long gone; it turns because the covenant says the town\'s fountains must run, and the wheel is what meters them.', // (the first game's, verbatim: first/content/maps/solskaft.json)
     meter: 'The covenant\'s gate in the old race: Ragna\'s wheel turns a cam that lifts it a set height and no more, so the fountains\' water goes on to the cistern at the covenant\'s measure, and what is over spills sideways into the tail race and goes with it.',
@@ -1178,18 +1185,20 @@
   SK.INTO = [[19, 10]];   // (the hall's north end into the works: a once-step word)
   SK.FSIGNS = function () { // [works local x, y, text, label]
     var L = SK.FLINES, s = [[9, 1, L.drop, 'the launder\'s drop'], [10, 1, L.drop, 'the launder\'s drop'], [5, 1, L.trough, 'the head trough'], [6, 1, L.trough, 'the head trough'], [7, 1, L.trough, 'the head trough'], [8, 1, L.trough, 'the head trough'],
-      [11, 1, L.trough, 'the head trough'], [12, 1, L.trough, 'the head trough'], [13, 1, L.trough, 'the head trough'], [14, 1, L.trough, 'the head trough'], [3, 1, L.sluiceW, 'the west sluice gate'], [4, 1, L.sluiceW, 'the west sluice gate'],
+      [11, 1, L.trough, 'the head trough'], [13, 1, L.trough, 'the head trough'], [14, 1, L.trough, 'the head trough'], [3, 1, L.sluiceW, 'the west sluice gate'], [4, 1, L.sluiceW, 'the west sluice gate'], // (12, 1 the covenant's conduit since 12-11)
       [15, 1, L.sluiceE, 'the east sluice gate'], [16, 1, L.sluiceE, 'the east sluice gate'], [2, 6, L.drumW, 'the winding drum'], [17, 6, L.drumE, 'the winding drum'],
       [1, 7, L.weightW, 'the counterweight'], [2, 7, L.weightW, 'the counterweight'], [17, 7, L.weightE, 'the counterweight'], [18, 7, L.weightE, 'the counterweight'],
       [3, 5, L.tail, 'the tail pit'], [4, 5, L.tail, 'the tail pit'], [15, 5, L.tail, 'the tail pit'], [16, 5, L.tail, 'the tail pit'], [9, 2, L.fall, 'the spill'], [10, 2, L.fall, 'the spill'],
-      [12, 6, L.stamp, 'the stamp-mill wheel'], [12, 7, L.stamp, 'the stamp-mill wheel'], [12, 8, L.meter, 'the covenant\'s gate'], [9, 10, L.race, 'the culvert'], [10, 10, L.race, 'the culvert'], [9, 5, L.bridge, 'the footbridge'],
-      [12, 4, L.conduitIn, 'the covenant\'s conduit'], [12, 10, L.covenantOut, 'the covenant\'s culvert'], [12, 9, L.channel, 'the covenant\'s channel']];
+      [12, 6, L.stamp, 'the stamp-mill wheel'], [12, 7, L.stamp, 'the stamp-mill wheel'], [12, 8, L.stamp, 'the stamp-mill wheel'], [13, 6, L.stamp, 'the stamp-mill wheel'], [13, 7, L.stamp, 'the stamp-mill wheel'], [13, 8, L.stamp, 'the stamp-mill wheel'], // (Ragna's wheel on 2 x 3 since 12-11, art-wanted 139)
+      [12, 9, L.meter, 'the covenant\'s gate'], [9, 10, L.race, 'the culvert'], [10, 10, L.race, 'the culvert'], [9, 5, L.bridge, 'the footbridge'],
+      [12, 1, L.conduitIn, 'the covenant\'s conduit'], [12, 10, L.covenantOut, 'the covenant\'s culvert'], [12, 2, L.channel, 'the covenant\'s channel'], [12, 3, L.channel, 'the covenant\'s channel'], [12, 4, L.channel, 'the covenant\'s channel']]; // (the conduit out of the north wall under the raised trough, the channel from it: 12-11)
     for (var y = 2; y <= 4; y++) { s.push([3, y, L.wheelW, 'the west wheel'], [4, y, L.wheelW, 'the west wheel'], [15, y, L.wheelE, 'the east wheel'], [16, y, L.wheelE, 'the east wheel']); }
     return s;
   };
   SK.gmap = function () {
     var trig = [], sgn = function (x, y, text, label) { trig.push({ id: 'gsign' + x + '_' + y, rect: [x, y, 1, 1], on: 'use', script: 'sk:sign', text: text, label: label }); }, gs = function (ox, oy, text, label) { var q = SK.GJ(ox, oy); sgn(q[0], q[1], text, label); }; // (gs: the garrison's squares as 12-03 laid them, turned)
     for (var y = 3; y <= 7; y++) gs(1, y, SK.GLINES.armory, 'the armory\'s racks'); for (var x = 9; x <= 13; x++) sgn(x, 19, SK.GLINES.armory, 'the armory\'s racks'); // (the west wall's racks, and since 12-11 the north wall's -- js/skart.js WA.GHANG)
+    SK.GMAIL.forEach(function (q) { sgn(q[0], q[1], SK.GLINES.mail, 'the mail stand'); }); // (12-11, art-wanted 139)
     Object.keys(SK.GBUNKS).forEach(function (k) { var q = k.split(',').map(Number); gs(q[0], q[1], SK.GBUNKS[k] ? SK.GLINES.bunkMade : SK.GLINES.bunkDark, 'the bunks'); });
     gs(18, 3, SK.GLINES.smoke, 'the smokehouse fire'); gs(22, 6, SK.GLINES.smoke, 'the smokehouse fire'); gs(20, 3, SK.GLINES.brew, 'the brewhouse vat'); gs(17, 3, SK.GLINES.stores, 'the stores'); gs(22, 3, SK.GLINES.stores, 'the stores'); gs(22, 4, SK.GLINES.stores, 'the stores');
     for (var fx = 8; fx <= 15; fx++) gs(fx, 1, SK.GLINES.fall, 'the show fall');

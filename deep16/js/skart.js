@@ -17,7 +17,7 @@
   var D = window.D16, iso = D.iso, SK = D.solskaft, M = D.mines; if (!iso || !SK || !M) return;
   var A = SK.art = {}, HW = 32, HH = 16;
   A.on = !/[?&]props=code\b/.test(typeof location !== 'undefined' ? location.search || '' : '');
-  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1']; // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
+  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1', 'skworks_p1', 'skgarrison_p1']; // (skworks_p1, skgarrison_p1: art-wanted 139, 12-11 -- tools/sk139-sheet.py) // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
   A.USED = {}; // (every tile a floor names, by floor -- the bench's check that each has a cell on a sheet: dev/bench16.js mode=solskaft1111)
   var use = function (key, names) { A.USED[key] = (A.USED[key] || []).concat(names); return names; };
   function where(name) { for (var i = 0; i < A.SHEETS.length; i++) { var sh = D.SHEETS && D.SHEETS[A.SHEETS[i]]; if (sh && sh.tiles[name]) return A.SHEETS[i]; } return null; }
@@ -294,27 +294,37 @@
     // bookcase where it says armory", then "lean + 4" -- the lean: dress it from the stock first, and one art ask after for what the stock lacks): the bunks a cot each out from their
     // wall, the east barracks' two made-up ones made beds (SK.GBUNKS); the stores' barrels and crates; the way behind the falls wet west of the hall too; the armory's racks on its
     // walls, WA.GHANG. Still the code's: the smokehouse's fires and the brewhouse vat (the art ask)
-    Object.keys(SK.GBUNKS).forEach(function (k) { var q = k.split(',').map(Number), j = G(q[0], q[1]), w = j[0] < 19; L.push([SK.GBUNKS[k] ? 'bed_x' : 'cot_x', w ? j[0] : j[0] - 1, j[1], { foot: [2, 1], dry: true, d: 0.3 }]); });
+    // THE GARRISON'S OWN PIECES (art-wanted 139 page 2, 12-11, cut to skgarrison_p1 by tools/sk139-sheet.py): the bunk tiers three high in place of the stock's cots and beds,
+    // made up where SK.GBUNKS has the watch sleeping, stripped where it has none; the mail on its stands in the armory (SK.GMAIL); the brewhouse vat; the smokehouse's two
+    // fires with their racks of meat (the first along x on the south wall, the second turned along y by the stair); the stores still the stock's barrels and crates
+    Object.keys(SK.GBUNKS).forEach(function (k) { var q = k.split(',').map(Number), j = G(q[0], q[1]), w = j[0] < 19; L.push([SK.GBUNKS[k] ? 'bunk_x_made_up' : 'bunk_x_stripped', w ? j[0] : j[0] - 1, j[1], { foot: [2, 1], dry: true, d: 0.3 }]); });
+    SK.GMAIL.forEach(function (q) { L.push([q[2], q[0], q[1], { dry: true }]); });
+    var vat = G(20, 3), sm1 = G(18, 3), sm2 = G(22, 6); L.push(['brewhouse_vat', vat[0], vat[1], { dry: true }]);
+    L.push([frames('smokehouse_fire', 4), sm1[0], sm1[1], { foot: [2, 1], fps: 1000 / 150, dry: true }], [frames('smokehouse_fire', 4), sm2[0], sm2[1], { foot: [1, 2], fps: 1000 / 150, dry: true, flip: true, phase: 2 }]);
     [['crate_tall', 17, 3], ['barrel', 22, 3], ['crate_low', 22, 4]].forEach(function (p) { var j = G(p[1], p[2]); L.push([p[0], j[0], j[1], { dry: true }]); });
     for (k = 7; k <= 14; k++) L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), k, 25, { floor: true }]); L.push(['wet_stone_v2', 14, 24, { floor: true }]); // (the way behind the falls, west: 12-11, his "they'd do it symmetrical")
-    L.push([frames('sluice_open', 4), X + 3, 1, { foot: [2, 1] }], [frames('sluice_open', 4), X + 15, 1, { foot: [2, 1] }]);    // (the two sluice gates, open: both wheels turn)
-    [5, 6, 7, 8, 11, 12, 13, 14].forEach(function (x) { L.push([frames('head_trough_straight_x', 4), X + x, 1]); });            // (the head trough, gate to gate, under the drop)
-    L.push([frames('spill_x', 4), X + 9, 1, { foot: [2, 1], d: 0.7, flip: true }]);                                            // (the launder's drop, down through the ceiling into it -- flipped onto the trough's run, his "top of waterfall outlet is sidways")
-    L.push([frames('overshot_wheel', 8), X + 3, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                       // (the west wheel, overshot)
-    L.push([frames('hoist_wheel', 8), X + 15, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                         // (the east wheel, the two-way hoist: hoisting)
+    // THE WORKS RE-SEATED AND RAISED (art-wanted 139 page 1, 12-11, cut to skworks_p1 by tools/sk139-sheet.py -- his "1 yes" to the head trough raised and "2 it said 'west
+    // wheel' on the walkthrough marker, northwest corner - isn't aligning to tiles properly"): every piece registered at its footprint's rear vertex; the trough, its catch and
+    // both sluices hang at 140 px over row 1 -- the catch takes the launder through the ceiling and spills from its south lip into the tail race, both falls in the one piece (117's
+    // ceiling drop, the spill, retired); each sluice pours south into its wheel's crown; both wheels fed from the north
+    L.push([frames('w139_sluice_west_open', 4), X + 3, 1, { foot: [2, 1] }], [frames('w139_sluice_east_open', 4), X + 15, 1, { foot: [2, 1] }]); // (the two sluice gates, open: both wheels turn)
+    [5, 6, 7, 8, 11, 12, 13, 14].forEach(function (x) { L.push([frames('w139_head_trough_straight_x', 4), X + x, 1]); });       // (the head trough, gate to gate, at 140 px)
+    L.push([frames('w139_head_trough_catch_x', 4), X + 9, 1, { foot: [2, 1], d: 0.7 }]);                                       // (the catch: the launder's drop into it from the ceiling, the spill out of it to the tail race)
+    L.push([frames('w139_overshot_wheel', 8), X + 3, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                 // (the west wheel, overshot)
+    L.push([frames('w139_hoist_wheel', 8), X + 15, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                   // (the east wheel, the two-way hoist: hoisting)
     [3, 4, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
     L.push([frames('winding_drum', 4), X + 2, 6, { fps: WA.FPS.slow }], [frames('winding_drum', 4), X + 17, 6, { fps: WA.FPS.slow }]); // (the winding drums)
     L.push(['counterweight_stone', X + 1, 7, { foot: [2, 1], flip: true }], ['counterweight_iron', X + 17, 7, { foot: [2, 1], flip: true }]); // (the counterweights in their guides, the art's y-run laid along x)
     L.push(['lift_platform', X + 3, 8, { foot: [2, 2], d: 0.2 }], ['lift_platform', X + 15, 8, { foot: [2, 2], d: 0.2 }]);      // (the lifts in the rock behind the throne room, their platforms here)
     for (y = 2; y <= 10; y++) [9, 10].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
-    [5, 8, 9, 10].forEach(function (yy) { L.push([frames('race_y_v2', 4), X + 12, yy, { floor: true }]); });                    // (the covenant's channel, the old stamp-mill race -- under Ragna's wheel (y 6-7) the wheel's own water, drawn in its cell)
+    [2, 3, 4, 5, 9, 10].forEach(function (yy) { L.push([frames('race_y_v2', 4), X + 12, yy, { floor: true }]); });              // (the covenant's channel, the old stamp-mill race, from the north wall since 12-11 -- under Ragna's wheel (y 6-8) the wheel's own race, drawn in its cell)
     [9, 10, 12].forEach(function (x) { L.push(['footbridge_x', X + x, 5, { d: 0.3, flip: true }]); });                          // (the footbridge across both, flipped across the races: "Fit the bridge across the race along X")
-    L.push([frames('conduit_mouth_y', 4), X + 12, 4]);                                                                         // (the covenant's conduit, coming in down the channel)
-    L.push([frames('ragna_wheel', 8), X + 12, 6, { foot: [1, 2], fps: WA.FPS.slow }]);                                          // (Ragna's wheel IN the old race, the stamps idle behind it)
-    L.push([frames('covenant_gate_lifted', 4), X + 12, 8, { fps: WA.FPS.slow }]);                                               // (the covenant's gate below it, the cam lifting it its measure)
+    L.push([frames('conduit_mouth_x', 4), X + 12, 1]);                                                                         // (the covenant's conduit, out of the north wall under the raised trough, pouring south into the channel -- 12-11, his "where's the water north of ragna's wheel coming from?")
+    L.push([frames('w139_ragna_wheel', 8), X + 12, 6, { foot: [2, 3], fps: WA.FPS.slow }]);                                    // (Ragna's wheel IN the old race on 2 x 3 since 12-11 (art-wanted 139 page 3), the stamps idle behind it)
+    L.push([frames('covenant_gate_lifted', 4), X + 12, 9, { fps: WA.FPS.slow }]);                                               // (the covenant's gate below it, the cam lifting it its measure)
     return L;
   };
-  WA.FALLS = WA.floor(WA.FALLSLIST);
+  WA.FALLS = { dress: function (m) { WA.lay(m, WA.FALLSLIST()); var G = SK.GJ; noFire(m, [G(18, 3), G(19, 3), G(22, 6), G(22, 5)]); } }; // (the code's campfire on the smokehouse's squares gives way to its drawn fires: art-wanted 139, 12-11)
   // the armory's racks on its walls (12-11, his "a bookcase where it says armory"): its north wall (y 18) and its west wall (x 7), the cart level's armory racks and the street's
   // spear racks, raw squares; every other face of the floor the code's own (WA.FALLS.wall answers nothing for it)
   WA.GHANG = { L: { '9,18': 'armory_rack_x', '10,18': 'spear_rack_x', '11,18': 'armory_rack_x', '12,18': 'spear_rack_x', '13,18': 'armory_rack_x' },
@@ -399,7 +409,7 @@
   WA.CATWALKLIST = function () { var L = [], k; for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 2, { /* (x 8-15 since 12-11: the ledge lengthened west, js/solskaft.js SK.CX) */ fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
   WA.CATWALK = WA.floor(WA.CATWALKLIST);
   // THE CISTERN ROOM (SK.CIROWS): the header tank, the conduit's mouth in the west wall, the lead pipes down, the bricked cut in the north wall, the stair's head
-  WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_x', 4), 0, 1], ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
+  WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_y', 4), 0, 1] /* (the mouth in the WEST wall pouring east into the room toward the tank -- _y since 12-11; the _x had poured south along the wall, his "the conduits mouth flows to nowhere") */, ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
     ['bricked_cut_x', 3, 0], ['cistern_stair_head_x', 8, 1, { floor: true }]];
   WA.CISTERN = WA.floor(WA.CISTERNLIST);
   // (the street's end of the cistern stair: the stair's front cut into the rock behind the stable's trough, 34, r7 -- js/solskaft.js's door 'cistern')
