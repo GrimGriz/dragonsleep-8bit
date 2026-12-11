@@ -357,16 +357,43 @@
       var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y - iso.TH / 2), t = typeof performance !== 'undefined' ? performance.now() : Date.now();
       ['_trunk', '_crown'].forEach(function (part) { var b = P.frameAt('planttree_p1', WA.ORCHARDTREE + part, s.x, s.y, t); if (b) ctx.drawImage(I, b[0], b[1], b[2], b[3], Math.round(o.x - b[4]), Math.round(o.y - b[5]), b[2], b[3]); });
     }; };
+    var holeSq = [];
     rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) {
       var ch = row.charAt(x), s = m.at(x, y); if (!s) continue;
-      if (ch === 'f' || ch === 'z') m.props.push({ skArt: true, kind: 'decal', sq: s, depth: s.x + s.y, gz: s.gz, layer: -1, draw: hole(s, ch === 'f' && rows[y - 1] && rows[y + 1] && rows[y - 1].charAt(x) === 'f' && rows[y + 1].charAt(x) === 'f' && row.charAt(x - 1) === 'f' && row.charAt(x + 1) === 'f') }); // (the noon light down the hole's middle square only)
+      if (ch === 'f') holeSq.push(s);
+      else if (ch === 'z') m.props.push({ skArt: true, kind: 'decal', sq: s, depth: s.x + s.y, gz: s.gz, layer: -1, draw: hole(s, false) });
       else if (ch === 'a' || ch === 'p' || ch === 'c') {
         var was = m.props.filter(function (p) { return p.sq === s && p.kind === 'tree'; })[0];
         m.props = m.props.filter(function (p) { return p.sq !== s || (p.kind !== 'tree' && p.kind !== 'block'); });
         m.props.push({ skArt: true, kind: 'sk', skName: WA.ORCHARDTREE, sq: s, depth: s.x + s.y + 0.5, gz: s.gz, draw: tree(s, was) });
       }
     } });
+    if (holeSq.length) { var xs = holeSq.map(function (q) { return q.x; }), ys = holeSq.map(function (q) { return q.y; }), X0 = Math.min.apply(null, xs), X1 = Math.max.apply(null, xs), Y0 = Math.min.apply(null, ys), Y1 = Math.max.apply(null, ys), mid = m.at((X0 + X1) / 2, (Y0 + Y1) / 2);
+      if (mid) m.props.push({ skArt: true, kind: 'decal', skName: 'sunshaft_view', sq: mid, depth: mid.x + mid.y, gz: mid.gz, layer: -1, draw: WA.shaftView([X0, Y0, X1, Y1], mid) }); }
   };
+  // THE STREET SEEN DOWN THE SUNSHAFT'S HOLE (12-11, his "screenshot the oathstone from the street layer, put it under the whole and move it around based on where the player
+  // goes?"): the hole one window, cut to its 3 x 3; in it, two storeys down, the oathstone on the street's flags in the noon light -- drawn from the street's own cells
+  // (skstone_p1 oathstone and flags), smaller for the drop, darker away from the beam -- and shifted away from where the party stands, so the near rim hides the near side of
+  // the floor below and walking round the hole shows the stone from round about. Till the cells come, the hole is dark
+  WA.SHAFT = { scale: 0.62, k: 0.18, max: 22, drop: 10, dark: 0.45 };
+  WA.shaftView = function (box, ctr) { return function (ctx) {
+    var W = WA.SHAFT, gz = ctr.gz, P = function (x, y) { var c = iso.center(x, y, gz); return iso.toScreen(c.x, c.y); };
+    var a = P(box[0] - 0.5, box[1] - 0.5), b = P(box[2] + 0.5, box[1] - 0.5), c = P(box[2] + 0.5, box[3] + 0.5), d = P(box[0] - 0.5, box[3] + 0.5), mid = P(ctr.x, ctr.y);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fillStyle = 'rgb(7,8,13)'; ctx.fill(); ctx.clip();
+    var Bt = D.top && D.top(), tk = Bt && Bt.roam && Bt.roam.token, ox = 0, oy = 0, cl = function (v) { return Math.max(-W.max, Math.min(W.max, v)); };
+    if (tk) { var tp = P(tk.x, tk.y); ox = cl((mid.x - tp.x) * W.k); oy = cl((mid.y - tp.y) * W.k); } // (the floor below slides away from the one looking down)
+    var stone = A.ready() && A.cell('oathstone', { first: true });
+    if (stone) {
+      ctx.save(); ctx.translate(Math.round(mid.x + ox), Math.round(mid.y + oy + W.drop)); ctx.scale(W.scale, W.scale);
+      for (var i = -3; i <= 3; i++) for (var j = -3; j <= 3; j++) { var f = A.cell('flags_' + (1 + (((i + 9) * 7 + (j + 9) * 13) % 4)), { first: true }); if (f) ctx.drawImage(f.canvas, Math.round((i - j) * HW - f.ax), Math.round((i + j) * HH - f.ay)); }
+      ctx.drawImage(stone.canvas, -stone.ax, -stone.ay);
+      ctx.restore();
+      var g = ctx.createRadialGradient(mid.x + ox, mid.y + oy + W.drop, 8, mid.x + ox, mid.y + oy + W.drop, 3 * HW); g.addColorStop(0, 'rgba(255,236,180,0.16)'); g.addColorStop(0.35, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(4,5,9,' + (W.dark + 0.45) + ')');
+      ctx.fillStyle = g; ctx.fillRect(d.x - 4, a.y - 4, b.x - d.x + 8, c.y - a.y + 8);
+      ctx.fillStyle = 'rgba(4,5,9,' + W.dark * 0.5 + ')'; ctx.fillRect(d.x - 4, a.y - 4, b.x - d.x + 8, c.y - a.y + 8); // (two storeys down: the street darker than the orchard)
+    } else { ctx.fillStyle = 'rgba(232,220,170,0.10)'; ctx.beginPath(); ctx.ellipse(mid.x, mid.y, HW * 0.55, HH * 0.55, 0, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }; };
   WA.ORCHARD = { dress: function (m) { WA.lay(m, WA.ORCHARDLIST()); WA.orchardMore(m); } };
   // THE CATWALK BEHIND THE FALLS (12-09): the show fall's curtain along the ledge's south side, as the garrison's hall has it below
   WA.CATWALKLIST = function () { var L = [], k; for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 2, { /* (x 8-15 since 12-11: the ledge lengthened west, js/solskaft.js SK.CX) */ fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
