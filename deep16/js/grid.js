@@ -54,6 +54,28 @@
   G.LAYER = function () { return 2 * G.map.def.step; };
   G.winged = function (u) { return !!(u && (u.flies || u.floats) && !u.dead && !(u.conds && (u.conds.restrained || u.conds.prone))); };
   G.aloft = function (u) { return !!(u && u.fz != null && !u.dead && u.fz > G.groundAt(u, u.x, u.y)); };
+  // HOW HIGH, IN WORDS (12-11, Griz: "'SQUARES and the move lines should print a flier's height. It isn't built.' - definitely, creatures are on a 3D grid really"; the
+  // records-tidy seat tidy-1211, on the lanes desk's lead from his CR 2-3 fight of 12-06 19:11:25Z, a Giant Centipede and a Stirge both read 9,9): one off the ground
+  // under it, as the play record says it -- "aloft 10 ft" (a flier, G.aloft), "clinging 15 ft up" / "on a rope 10 ft up" (G.hanging), "attached to Vivian", "on Aurdin's
+  // shoulder", "riding Lymen", "carried by ...",
+  // "in the Chuul's claw", "engulfed" -- the feet over its own ground (G.upFt: 2.5 ft a step); null on its ground. Printed by deep16/js/record.js (SQUARES, a turn's
+  // header, a foe's walk) and Battle.atkTail (a blow's squares); dev/records.py prints SQUARES with it
+  G.upFt = function (u) { try { return Math.max(0, Math.round((G.gzAt(u, u.x, u.y) - G.groundAt(u, u.x, u.y)) / G.map.def.step * 2.5)); } catch (e) { return 0; } };
+  G.heightWord = function (u) {
+    if (!u || typeof u !== 'object') return null;
+    var nm = function (w) { if (w && typeof w !== 'object') w = (G.units || []).filter(function (x) { return x.id === w; })[0] || w; var s = w && typeof w === 'object' ? String(w.name || w.id) : String(w); return window.DS && window.DS.stripCodes ? window.DS.stripCodes(s) : s; };
+    if (u.riding) { // (one attached to its host -- a stirge's drain, battle.js attach -- or a familiar on its perch, js/familiar.js; else a rider)
+      var m = u.master ? nm(u.master) : 'its mount';
+      return u.attached ? 'attached to ' + m : u.perch === 'shoulder' ? 'on ' + m + '\'s shoulder' : u.perch === 'over' ? 'over ' + m : u.perch === 'feet' ? 'at ' + m + '\'s feet' : 'riding ' + m;
+    }
+    if (u.carriedBy) return 'carried by ' + nm(u.carriedBy);
+    if (u.inClaws) return 'in ' + nm(u.inClaws.by || u.inClaws) + '\'s claw';
+    if (u.conds && u.conds.engulfed) return 'engulfed';
+    var ft = G.upFt(u); if (!(ft > 0)) return null;
+    var hangs = false; try { hangs = !!(u.hang && G.hanging(u)); } catch (e) { hangs = false; }
+    if (hangs) return (u.hang.rope ? 'on a rope ' : 'clinging ') + ft + ' ft up';
+    return G.aloft(u) ? 'aloft ' + ft + ' ft' : ft + ' ft up';
+  };
   // the feet of movement a rise or a sink of dz px costs (5 ft a layer, to the 5)
   G.feetUp = function (dz) { return Math.ceil(Math.abs(dz) / G.map.def.step * 2.5 / 5) * 5; };
   // A MAP'S CEILING (10-13, Griz: "is ceiling static per map or can we section it?" -- "now so other maps know how we do it"): `sky`, ft over the map's lowest ground,

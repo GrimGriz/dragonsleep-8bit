@@ -44257,6 +44257,51 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preO = document.createElement('pre'); preO.id = 'out'; preO.textContent = 'BENCH16 ' + JSON.stringify(repO); document.body.appendChild(preO);
     return;
   }
+  // HOW HIGH (mode=recheight1211; the records-tidy seat tidy-1211, on the lanes desk's relay of Griz's "'SQUARES and the move lines should print a flier's height. It isn't
+  // built.' - definitely, creatures are on a 3D grid really" -- his CR 2-3 fight of 12-06 19:11:25Z R2, a Giant Centipede and a Stirge both read 9,9): deep16/js/grid.js
+  // G.heightWord, the record's SQUARES and == header, a foe's walk, a blow's squares -- each check RED on the files before it
+  if (get('mode', '') === 'recheight1211') {
+    var repH = { checks: [], errors: [], report: [] }, keepH = window.localStorage.getItem('deep16.plays');
+    function okH(what, v) { repH.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var GH = D.grid, HW = GH.heightWord, BH = D.npcFight('?npc=stirge&lvl=3&vs=fighter:3', {}); D.battle = BH; BH.enter(); while (!BH.order.length) BH.co.next(); BH.dark = false;
+      var stH = BH.units.filter(function (u) { return u.side === 'foe'; })[0], heH = BH.units.filter(function (u) { return u.side === 'party'; })[0], LH = GH.LAYER();
+      okH('0 G.heightWord is there (' + typeof HW + '); the fighter on his ground: ' + (HW ? HW(heH) : '-') + ' (want null); the stirge as the fight set it: ' + (HW ? HW(stH) : '-') + ' (a flier starts a layer up, as his 12-06 stirge did)',
+        typeof HW === 'function' && HW(heH) === null);
+      // 1. A FLIER ALOFT, AND THE RECORD'S SQUARES AND == HEADER: the stirge two layers up; the hero a layer up as his answer is written
+      stH.fz = GH.groundAt(stH, stH.x, stH.y) + 2 * LH;
+      D.rec.start(BH, { fight: 'recheight1211-1', name: 'how high', level: 3 }); BH.rec.party = [];
+      BH.co = (function* () { yield* BH.heroTurn(heH); })(); BH.req = null; BH.step();
+      heH.fz = GH.groundAt(heH, heH.x, heH.y) + LH; BH.answer({ do: 'end' }); heH.fz = null;
+      var tsH = (BH.rec.steps.filter(function (s) { return s.turnStart; })[0] || {}).turnStart || {}, foH = (tsH.foes || [])[0] || {};
+      D.rec.checkpoint(BH); var kH = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'recheight1211-1'; })[0] || {}, hdH = ((kH.transcript || []).filter(function (l) { return /^== R/.test(l); })[0]) || '';
+      okH('1 SQUARES: the stirge ' + JSON.stringify(foH.up || null) + ', the hero\'s own ' + JSON.stringify(tsH.up || null) + '; the header "' + hdH.slice(0, 60) + '" (want aloft 10 ft, aloft 5 ft, the header saying aloft 5 ft)',
+        foH.up === 'aloft 10 ft' && tsH.up === 'aloft 5 ft' && / aloft 5 ft  AI would/.test(hdH));
+      // 2. A FOE'S WALK THAT RISES, AND ONE THAT LANDS: the height where it changes, the rise in the feet
+      var fH = D.rec.foeFrom(BH, stH), x0H = stH.x; stH.fz = null; stH.x = x0H; fH = D.rec.foeFrom(BH, stH); stH.x = x0H + 1; stH.fz = GH.groundAt(stH, stH.x, stH.y) + 2 * LH; D.rec.foeWalked(BH, stH, fH);
+      var gH = D.rec.foeFrom(BH, stH); stH.x = x0H; stH.fz = null; D.rec.foeWalked(BH, stH, gH);
+      var linesH = [].concat(BH.rec.opening || []).concat.apply([], BH.rec.steps.map(function (s) { return s.then || []; })).filter(function (l) { return /Stirge's turn/.test(l); });
+      okH('2 a walk up and one down: ' + JSON.stringify(linesH) + ' (want "... to ' + (x0H + 1) + ',' + stH.y + ' aloft 10 ft (15 ft)." then "... aloft 10 ft to ' + x0H + ',' + stH.y + ' on the ground (15 ft).")',
+        linesH.length === 2 && new RegExp('to ' + (x0H + 1) + ',' + stH.y + ' aloft 10 ft \\(15 ft\\)\\.$').test(linesH[0]) && new RegExp(' aloft 10 ft to ' + x0H + ',' + stH.y + ' on the ground \\(15 ft\\)\\.$').test(linesH[1]));
+      // 3. A BLOW'S SQUARES: the stirge's from aloft says so; a blow of ours carries them when either is off its ground, not when both stand
+      stH.fz = GH.groundAt(stH, stH.x, stH.y) + 2 * LH;
+      var tlH = D.Battle.atkTail ? D.Battle.atkTail(stH, heH, { reach: 5 }, true) : '', wantA = D.Battle.tailWanted ? D.Battle.tailWanted(heH, stH) : false;
+      stH.fz = null; var wantB = D.Battle.tailWanted ? D.Battle.tailWanted(heH, stH) : true;
+      okH('3 the blow\'s squares "' + tlH + '"; a blow of ours at it aloft ' + wantA + ', on its ground ' + wantB + ' (want "Stirge at ..., aloft 10 ft"; true; false)', /Stirge at \d+,\d+, aloft 10 ft;/.test(tlH) && wantA === true && wantB === false);
+      // 4. A CLINGER ON A FACE, ONE ATTACHED, ONE CARRIED
+      heH.hang = { face: true, z: GH.groundAt(heH, heH.x, heH.y) + 3 * LH, foot: [heH.x, heH.y] }; var wC = HW(heH); delete heH.hang;
+      stH.riding = true; stH.attached = true; stH.master = heH; var wA = HW(stH); stH.riding = false; delete stH.attached; delete stH.master;
+      stH.carriedBy = heH.id; var wK = HW(stH); delete stH.carriedBy;
+      okH('4 clinging ' + JSON.stringify(wC) + ', attached ' + JSON.stringify(wA) + ', carried ' + JSON.stringify(wK) + ' (want clinging 15 ft up, attached to ' + heH.name + ', carried by ' + heH.name + ')',
+        wC === 'clinging 15 ft up' && wA === 'attached to ' + heH.name && wK === 'carried by ' + heH.name);
+      D.scenes.length = 0;
+    } catch (eH) { repH.errors.push(String(eH && eH.stack || eH).slice(0, 900)); }
+    try { if (keepH == null) window.localStorage.removeItem('deep16.plays'); else window.localStorage.setItem('deep16.plays', keepH); } catch (eS) { /* (a bench page's own store) */ }
+    if (errs.length) repH.errors = repH.errors.concat(errs);
+    var preH = document.createElement('pre'); preH.id = 'out'; preH.textContent = 'BENCH16 ' + JSON.stringify(repH);
+    document.body.appendChild(preH);
+    return;
+  }
   // WHERE A FIGHT CAME FROM (mode=recfrom1211; the records-tidy seat tidy-1211, on the lanes desk's relay of Griz's "make sure the fights coming in as fight records
   // from cards are labeled as such, a lot of cards are showing me specific animations and have pinned dice and such"): deep16/js/record.js REC.origin and `from` on
   // every record begun -- each check RED on the file before it

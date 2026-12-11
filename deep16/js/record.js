@@ -53,9 +53,13 @@
     Object.keys(v).forEach(function (k) { var x = plain(v[k], depth + 1); if (x !== undefined) o[k] = x; });
     return o;
   }
+  // one off its ground, in the record's words (12-11, Griz: "'SQUARES and the move lines should print a flier's height. It isn't built.' - definitely, creatures are on a
+  // 3D grid really"): grid.js G.heightWord; null on its ground, or where the grid cannot say
+  function upOf(w) { try { return G.heightWord ? G.heightWord(w) : null; } catch (e) { return null; } }
   function brief(B, w, u) {
     var o = { id: w.id, name: w.name, at: [w.x, w.y], hp: w.hp, maxhp: w.maxhp, conds: Object.keys(w.conds || {}) };
     if ((w.size || 1) > 1) o.size = w.size; // (a big one's squares from its corner: dev/records.py prints it with the square, 11-05)
+    var up = upOf(w); if (up) o.up = up; // (off its ground: "aloft 10 ft", "clinging 15 ft up", "riding Lymen" -- G.heightWord, 12-11: a stirge over a centipede read as two on 9,9)
     if (typeof w.facing === 'number' && D.spr && D.spr.FACINGS) o.facing = D.spr.FACINGS[w.facing] || w.facing; // (which way it looks, S..SE: a hide against its sight cone read from the record -- RULED 12-03, Griz: "leans 1-6 from the fixes seat", the audit's 4; his 11-30 23:14:47 SEEN-then-HIDDEN could not be settled without it)
     if (u) { o.dist = G.dist(u, w); try { o.seen = !!D.magic.sees(B, u, w); } catch (e) { /* (the sight question can't be asked here) */ } }
     return o;
@@ -105,6 +109,7 @@
       folk: B.units.filter(function (w) { return w !== u && live(w) && (folk(w) || w.bystander); }).map(function (w) { return brief(B, w, u); }), // (a bystander -- the lake's yielded Gennet, the offering; Elsbeth on the path -- folk, never a foe or an ally: his lake fight of 11-30 08:41:21 listed Gennet under foes, 12-02 evening) // (11-21, the reader of his 11-20 record: the gulch's Ettercap stood among ALLIES -- a floor's own people stand on its fights on the party's side, nobody's allies (ours, above): their own list, dev/records.py prints it)
       ai: u.hp > 0 && !u.dead ? plans(B, u, false, 3, fresh) : [], aiBonus: u.hp > 0 && !u.dead ? plans(B, u, true, 2, fresh) : [] }; // (one who is down has no plan to show: his Fare Home record's "AI would: strikes ... | disengages from 1" beside "Drill is down", 11-26)
     try { o.light = D.light.name(D.light.levelAt(B, u.x, u.y)); } catch (e) { /* (a lit map: nothing to say) */ }
+    var up = upOf(u); if (up) o.up = up; // (the one whose turn it is, off its ground: the transcript's == header says it after its square, 12-11)
     return o;
   }
   // the log since the last answer goes to it: what that answer did
@@ -159,7 +164,7 @@
   function transcript(steps, opening) {
     var out = (opening || []).length ? ['== before the first answer'].concat(opening.map(function (l) { return '      ' + l; })) : []; // (10-29, the notes seat in his record: the wolf spider's opening bite that dropped Aurdin was in the log alone)
     steps.forEach(function (s) {
-      if (s.turnStart) out.push('', '== R' + s.round + ' ' + s.who + '  hp ' + s.hp + '  at ' + s.at.join(',') + '  AI would: ' + (s.turnStart.ai || []).map(function (a) { return a.why + ' ' + a.score; }).join(' | '));
+      if (s.turnStart) out.push('', '== R' + s.round + ' ' + s.who + '  hp ' + s.hp + '  at ' + s.at.join(',') + (s.turnStart.up ? ' ' + s.turnStart.up : '') + '  AI would: ' + (s.turnStart.ai || []).map(function (a) { return a.why + ' ' + a.score; }).join(' | '));
       out.push('  ' + (s.tool && !s.cmd ? 'picked ' + s.tool + (s.spell ? ' (' + s.spell + ')' : '') + ', put away with no answer' : s.cmd ? (s.readied ? 'readied ' + s.readied + ': ' : '') + short(s.cmd) : s.ai ? '(the AI\'s turn)' : s.turnOf ? '(the ' + s.turnOf + '\'s turn)' : s.refused != null ? 'REFUSED' + (s.times > 1 ? ' x' + s.times : '') + ': ' + s.refused + (s.clicked ? '  -- ' + clicked(s.clicked) : '') : (s.prompt ? '[' + s.prompt.title + '] ' + s.answer : '?')) + '   (' + s.via + ')' + (s.left ? '  left: move ' + s.left.move + ', action ' + s.left.action + ', bonus ' + s.left.bonus : ''));
       (s.screen || []).forEach(function (l) { out.push('      on screen: ' + l); });
       (s.then || []).forEach(function (l) { out.push('      ' + l); });
@@ -286,16 +291,22 @@
   // (EVERY STOP OF ITS WALKS -- 12-02, the grid seat, the lanes desk's lead from his record of 11-29 21:09:23Z: "Sergeant (the Blade)'s turn: 4,5 to 4,7 (10 ft)." read as one step
   // beside Barley, yet Barley's opportunity attack came and the Handaxe line put the sergeant at 6,8 -- it had walked out to 6,8, thrown, surged and walked back. Now each walk's end is
   // a stop on the line, "4,5 to 6,8 to 4,7 (25 ft)", the feet the legs walked: u.recWay, kept by the moveAlong wrap below)
-  REC.foeFrom = function (B, u) { if (!B || !B.rec || B.rec.done || !u || u.side === 'party') return null; flush(B); u.recWay = []; return [u.x, u.y]; };
+  // (ITS HEIGHT AT EACH STOP -- 12-11, Griz: "'SQUARES and the move lines should print a flier's height. It isn't built.' - definitely, creatures are on a 3D grid really":
+  // a stop is [x, y, its height in words (G.heightWord, null on its ground), its feet up]; the line says the height where it changes -- "6,7 to 9,9 aloft 10 ft (25 ft)", "9,9 aloft
+  // 10 ft to 9,10 on the ground" -- and a rise or a fall in place is a walk too; the feet count the rise as the grid charges it, 5 ft a 5 ft)
+  function stop(u) { var ft = 0; try { ft = G.upFt ? G.upFt(u) : 0; } catch (e) { ft = 0; } return [u.x, u.y, upOf(u), ft]; }
+  function sameStop(a, b) { return a[0] === b[0] && a[1] === b[1] && (a[2] || null) === (b[2] || null); }
+  REC.foeFrom = function (B, u) { if (!B || !B.rec || B.rec.done || !u || u.side === 'party') return null; flush(B); u.recWay = []; return stop(u); };
   var moveAlong0 = D.Battle.prototype.moveAlong;
-  if (moveAlong0) D.Battle.prototype.moveAlong = function* (u) { var r = yield* moveAlong0.apply(this, arguments); if (u && u.recWay) { var l = u.recWay[u.recWay.length - 1]; if (!l || l[0] !== u.x || l[1] !== u.y) u.recWay.push([u.x, u.y]); } return r; };
+  if (moveAlong0) D.Battle.prototype.moveAlong = function* (u) { var r = yield* moveAlong0.apply(this, arguments); if (u && u.recWay) { var l = u.recWay[u.recWay.length - 1], s = stop(u); if (!l || !sameStop(l, s)) u.recWay.push(s); } return r; };
   REC.foeWalked = function (B, u, from) {
     var r = B && B.rec; if (!r || r.done || !from || !u) return;
-    var way = [from].concat((u.recWay || []).filter(function (q, i, a) { return i < a.length - 1 || q[0] !== u.x || q[1] !== u.y; })).concat([[u.x, u.y]]); delete u.recWay;
-    way = way.filter(function (q, i) { return i === 0 || q[0] !== way[i - 1][0] || q[1] !== way[i - 1][1]; });
-    if (from[0] !== u.x || from[1] !== u.y || way.length > 2) {
-      var ft = 0; for (var wi = 1; wi < way.length; wi++) ft += Math.max(Math.abs(way[wi][0] - way[wi - 1][0]), Math.abs(way[wi][1] - way[wi - 1][1])) * 5;
-      var line = 'R' + B.round + ' ' + (u.name || u.id) + '\'s turn: ' + way.map(function (q) { return q.join(','); }).join(' to ') + ' (' + ft + ' ft).';
+    var end = stop(u), way = [from].concat((u.recWay || []).filter(function (q, i, a) { return i < a.length - 1 || !sameStop(q, end); })).concat([end]); delete u.recWay;
+    way = way.filter(function (q, i) { return i === 0 || !sameStop(q, way[i - 1]); });
+    if (!sameStop(from, end) || way.length > 2) {
+      var ft = 0; for (var wi = 1; wi < way.length; wi++) ft += Math.max(Math.abs(way[wi][0] - way[wi - 1][0]), Math.abs(way[wi][1] - way[wi - 1][1])) * 5 + Math.ceil(Math.abs((way[wi][3] || 0) - (way[wi - 1][3] || 0)) / 5) * 5;
+      var at = function (q, i) { var h = q[2] || null, was = i ? (way[i - 1][2] || null) : null; return q[0] + ',' + q[1] + (h !== was ? ' ' + (h || 'on the ground') : ''); };
+      var line = 'R' + B.round + ' ' + (u.name || u.id) + '\'s turn: ' + way.map(at).join(' to ') + ' (' + ft + ' ft).';
       var dest = r.last || null; if (dest) dest.then = (dest.then || []).concat([line]); else r.opening = (r.opening || []).concat([line]);
     }
     flush(B); // (what its turn logged, after the walk)

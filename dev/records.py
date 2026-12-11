@@ -35,6 +35,13 @@ his choices only where it says neither (a card on a plain door, the story under 
 "CARD <id> (his NOTES stamp ...)" when a NOTES stamp of a card names the fight (house.js H.cardStamp, since 11-19), else "likely a card (paired by
 time ...)" when an ear file has a card answered between the fight's start and ten minutes after its end -- PAIRED, never known; nothing when neither.
 
+HOW HIGH (12-11, Griz: "'SQUARES and the move lines should print a flier's height. It isn't built.' - definitely, creatures are on a 3D grid
+really"): the grid is 3D -- a flier aloft, a climber clinging to a face, one on a rope, attached, perched, carried -- and two can hold one square at
+different heights (deep16/js/grid.js G.occupant, G.sharesZ). Since 12-11 the record says it wherever one is off its ground: SQUARES ("Stirge 9,9
+aloft 10 ft, 15 ft off" -- the last the distance), the turn's == header ("at 9,9 aloft 10 ft"), a foe's walk ("6,7 to 9,9 aloft 10 ft (30 ft)",
+the height where it changes, "on the ground" where it lands) and a blow's squares ("(Stirge at 9,9, aloft 10 ft; ...)", a blow of ours too when
+either is off its ground). A record before 12-11 does not: two on one square there may be a flier over a walker, not a bug.
+
 Reading the transcripts (the memory feedback-read-his-play-record): lines printed ABOVE a turn's `== R<n> <who>` header belong to that
 turn; a step `REFUSED: ...` is a click the game turned away, `(the AI's turn)` a watched fight's turn of ours (js/record.js, 11-03 night).
 """
@@ -245,8 +252,9 @@ def squares_line(ts):
     def one(w):
         s = '%s %s' % (w.get('name') or w.get('id'), ','.join(str(v) for v in (w.get('at') or [])))
         if (w.get('size') or 1) > 1: s += ' ' + SIZE_WORD.get(min(4, w['size']), 'size %s' % w['size'])
+        if w.get('up'): s += ' ' + w['up'] + ','  # (off its ground: "aloft 10 ft", "clinging 15 ft up", "attached to Vivian" -- deep16/js/grid.js G.heightWord, 12-11; before it a flier read on its square's floor)
         if w.get('facing') is not None: s += ' facing %s' % w['facing']  # (which way it looks, 12-03: deep16/js/record.js brief)
-        if w.get('dist') is not None: s += ' %s ft' % w['dist']
+        if w.get('dist') is not None: s += ' %s ft off' % w['dist']  # ("off" since 12-11, so the distance is not read as a height)
         if w.get('seen') is False: s += ' unseen'
         return s
     foes, allies = ts.get('foes') or [], ts.get('allies') or []
@@ -385,7 +393,9 @@ def selftest():
         def fight(n, h, fid='hwroper', **kw):
             x = {'v': 1, 'fight': fid, 'name': 'fight %d' % n, 'started': S(h), 'ended': S(h, 1), 'steps': [], 'party': [], 'transcript': ['== R1 a'], 'log': ['a']}
             x.update(kw); return x
-        fs = [fight(1, 1, **{'from': {'door': 'fight=hwroper&watch&seed=1&tourrow=eyes-x-1211', 'card': 'eyes-x-1211', 'seed': '1', 'watched': True}}),
+        ts = {'foes': [{'id': 'stirge', 'name': 'Stirge', 'at': [9, 9], 'up': 'aloft 10 ft', 'dist': 10}, {'id': 'centipede', 'name': 'Giant Centipede', 'at': [9, 9], 'dist': 5}], 'allies': []}
+        fs = [fight(1, 1, **{'from': {'door': 'fight=hwroper&watch&seed=1&tourrow=eyes-x-1211', 'card': 'eyes-x-1211', 'seed': '1', 'watched': True},
+                             'steps': [{'round': 1, 'who': 'lymen', 'at': [9, 10], 'hp': 10, 'via': 'code', 'turnStart': ts}], 'transcript': ['== R1 lymen  hp 10  at 9,10  AI would: ']}),
               fight(2, 2), fight(3, 3), fight(4, 5, fid='crypt'),
               fight(5, 7, **{'from': {'door': 'innshow&beat=sacnone&tour=2', 'card': 'eyes-y-1211', 'staged': 'innshow beat=sacnone'}}),
               fight(6, 8, **{'from': {'door': 'resume=sylvia'}})]
@@ -409,10 +419,12 @@ def selftest():
         check(fr(3) is not None and fr(3).startswith('FROM  CARD eyes-s-1211 (his NOTES stamp') and 'a note under the card' in blocks.get(3, ''), '3 a card his NOTES stamp names, its note in the fight: %s' % fr(3))
         check(fr(2) is not None and 'likely a card (paired by time: eyes-r-1211, answered 180s after the fight began, its door names this fight' in fr(2) and 'PAIRED, not known' in fr(2), '2 paired by time, said as paired: %s' % fr(2))
         check(fr(4) is None and 4 in blocks, '4 a card answered an hour after the fight does not pair: %s' % fr(4))
+        sq = (re.search(r'^ +SQUARES .*$', blocks.get(1, ''), re.M) or [''])[0].strip()
+        check('Stirge 9,9 aloft 10 ft, 10 ft off | Giant Centipede 9,9 5 ft off' in sq, 'HOW HIGH: SQUARES says the stirge is aloft over the centipede: %s' % sq)
     finally:
         shutil.rmtree(T, ignore_errors=True); shutil.rmtree(out, ignore_errors=True)
     for s in say + bad: print(s)
-    print('%s  records.py selftest (where a fight came from): %d checks' % ('FAIL' if bad else 'ok', len(say) + len(bad)))
+    print('%s  records.py selftest (where a fight came from, how high): %d checks' % ('FAIL' if bad else 'ok', len(say) + len(bad)))
     return 1 if bad else 0
 
 

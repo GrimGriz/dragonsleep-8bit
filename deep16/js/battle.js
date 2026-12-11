@@ -2828,7 +2828,7 @@
     // (the blow's SHORTHAND for the combat log, read each time its card is said, from this blow's own values: who, at whom, hit or miss or critical, and what landed --
     // the card's "= N", or what its parts took where the card is said again with that. js/clog.js CL.atk; 12-02, the log seat)
     if (D.clog) (this.shorts = this.shorts || {})[cid] = function () { return D.clog.atk(self, att, tgt, atk, { res: hit == null ? null : crit ? 'crit' : hit ? 'hit' : 'miss', n: !hit || !atkL ? null : bl ? bl.took - (bl.oil || 0) : dmg + fire + rad + ext + xtra.reduce(function (a, x) { return a + x[0]; }, 0) }); };
-    if (att.side === 'foe') (this.logTail = this.logTail || {})[cid] = Battle.atkTail(att, tgt, atk, melee); // (the log's: where each stood, 11-05)
+    if (Battle.tailWanted(att, tgt)) (this.logTail = this.logTail || {})[cid] = Battle.atkTail(att, tgt, atk, melee); // (the log's: where each stood, 11-05; and how high, a blow of ours too when either is off its ground, 12-11)
     // (one in a claw: its holder striking it keeps its facing -- the held one is in the claw already, and kept on the holder's own corner square the turn swung the claw, and the
     // held one with it, round to that corner; anyone else turns to the claw it is drawn at, Battle.clawSquare. 11-24, his lake fight: the second Pincer at Barley turned the chuul
     // to its own corner and brought him round beside Lymen, "that shielding (lymen) is sus (grappled, positioning)")
@@ -3835,8 +3835,12 @@
   // y, the grid's own), its size past Medium, the blow's reach or the shot's range, and the distance between them as the grid counts it. The head itself as ever (the benches and
   // the readers find a blow by "X > Y"); the card on the screen keeps its short head (Battle.card's logTail)
   Battle.SIZE_WORD = { 2: 'Large', 3: 'Huge', 4: 'Gargantuan' };
+  // (12-11, Griz: "'SQUARES and the move lines should print a flier's height. It isn't built.' - definitely, creatures are on a 3D grid really": each one off its ground says
+  // how high, "Stirge at 9,9, aloft 10 ft" -- G.heightWord; and a blow of ours carries the squares too when either is off its ground, Battle.tailWanted)
+  Battle.upOf = function (u) { try { return G.heightWord ? G.heightWord(u) : null; } catch (e) { return null; } };
+  Battle.tailWanted = function (att, tgt) { return att.side === 'foe' || !!(Battle.upOf(att) || Battle.upOf(tgt)); };
   Battle.atkTail = function (att, tgt, atk, melee) {
-    var sq = function (u) { var s = u.size || 1, d = u === att && u.drawAt; return window.DS.stripCodes(String(nameOf(u))) + ' at ' + (d ? d.x + ',' + d.y : u.x + ',' + u.y) + (s > 1 ? ', ' + Battle.SIZE_WORD[Math.min(4, s)] : '') + (d ? ', its weapon at ' + u.x + ',' + u.y : ''); }; // (drawAt: a caster whose floating weapon swings -- Spiritual Weapon, js/grimoire.js -- stood beside the target for the blow; its own square is drawAt. 12-02, the grid seat: "Mender at 10,12" was the weapon's)
+    var sq = function (u) { var s = u.size || 1, d = u === att && u.drawAt, up = Battle.upOf(u); return window.DS.stripCodes(String(nameOf(u))) + ' at ' + (d ? d.x + ',' + d.y : u.x + ',' + u.y) + (s > 1 ? ', ' + Battle.SIZE_WORD[Math.min(4, s)] : '') + (up ? ', ' + up : '') + (d ? ', its weapon at ' + u.x + ',' + u.y : ''); }; // (drawAt: a caster whose floating weapon swings -- Spiritual Weapon, js/grimoire.js -- stood beside the target for the blow; its own square is drawAt. 12-02, the grid seat: "Mender at 10,12" was the weapon's)
     var reach = melee ? (atk.reach || (atk === att.weapon ? G.armOf(att) : G.reachOf(att, null))) : 0, rg = !melee && atk.range ? [].concat(atk.range).join('/') + ' ft' : '';
     var ft = '?'; try { ft = G.dist(att, tgt); } catch (e) { /* (a thing with no square of its own) */ }
     return '  (' + sq(att) + '; ' + sq(tgt) + '; ' + (melee ? 'reach ' + reach + ' ft, ' : rg ? 'range ' + rg + ', ' : '') + ft + ' ft off)';
