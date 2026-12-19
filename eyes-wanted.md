@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- the seat ai-1219 -- the crawlers come off the wall when they're a mark
+- built: a crawler perched on a face stops holding the wall once one of the other side that sees it has a shot that reaches it (a bow, a thrown weapon, a ranged attack, an attack cantrip) -- it comes off for them as a hurt one did (`deep16/js/ai.js` perchHolds, shotAt). Where no one has a shot, the hold is as the 12-10 build made it. Benched: `mode=ailead1219` check 6 (both ways).
+- see it: the card he noted, `deep16/?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210` -- the fighter has handaxes to throw, so in round 1 all four come off (the spawn hides as it goes)
+- judge: does it play well now -- his words on `eyes-crawl-hold-1210`, *"Does holding the wall till someone comes under play well? No: no, they use ranged on you if they see you on the wall"*. Read by the seat as "they" the heroes, "you" the crawler (none of the four has a ranged attack of its own). Seen in the replay, not changed: coming off, the vampire and the swarm climb onto the ground at the wall's foot and back onto the face in the same move (the clinger's climb-on, `ai.js` ~212) -- worth his eye
+- commits: branch `claude/ai-1219`
+
 ### 2026-12-19 -- the density seat (density-1219) -- Barley's twin strike, paired longswords (the production cut)
 - built: `twinstrike` on `barley_p3` from the art desk's BARLEY-TWIN-STRIKE-CUTTER (five views, six frames, contact on frame 4), cut by `tools/barley-twinstrike-sheet.py` through the new any-size cut `tools/anycut.py`. A TWIN STRIKE with two longswords in his hands in mail plays it; any other pair plays what it played before (`js/sprites.js` S.twinRow, `js/battle.js`). His longsword and greataxe rows untouched.
 - see it: `deep16/?barleyshow&only=twin` -- two of him, LEFT the one-handed slash a twin strike played till now, RIGHT the new row, every facing, a goblin stood in front of the right-hand one. The art desk asked for three looks: north frame 4 (the blades foreshortened), south frame 5 (the tips near the floor), and east frame 4, which "reads as a thrust".
