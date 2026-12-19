@@ -41,6 +41,8 @@ KEY, KEYTOL = np.array([251, 4, 249]), 150   # (the page's flat magenta, measure
 ORDER = ['idle', 'walk', 'attack', 'grab', 'bite', 'charm', 'call', 'tobat', 'bat', 'tomist', 'mist', 'burn', 'flinch', 'hurt']
 FPS = {'idle': 6, 'walk': 8, 'attack': 10, 'grab': 10, 'bite': 10, 'charm': 8, 'call': 8, 'tobat': 10, 'bat': 10, 'tomist': 10, 'mist': 6, 'burn': 8, 'flinch': 12,
        'hurt': 8, 'cling': 8}
+BAT_LIFT = 8   # (12-11, Griz, his ear file, of the BAT after TO BAT: "looks low to the ground compared" -- To Bat's last frame leaves the bat's middle 36 to 39 px
+               # down the cell, the bat row drew it 45 to 46: every bat frame 8 px up, so the bat flies on from where To Bat ends. recut-1219)
 EXTRA = {'attack': {'release': 3}, 'grab': {'release': 3}, 'bite': {'release': 3}}   # (the desk's proposed contact: frame 4, index 3)
 SOURCE = ("drawn by the art desk (section 121, VAMPIRE-P1-121-CUTTER-HANDOFF, 12-08: five views of fourteen actions and the wall cling; the identity approved by Griz), "
           "cut by tools/vampire-sheet.py (12-09, cut-vampire-1209): the desk's own 72 x 64 native cells as delivered, each frame's registration kept; SW W NW mirrored; "
@@ -91,7 +93,9 @@ def mirror(fr):
 def lay(F):
     """cells {row: [8 facings][frames]}, geo {row: (fw, fh, ax, ay)}; the cling is laid apart (clingrow)"""
     tr = {(v, r): [trim(*f) for f in F[(v, r)]] for v in VIEWS for r in ORDER}
-    up = max(-y for t in tr.values() for o, x, y in t) + 2
+    for v in VIEWS:                      # (the bat BAT_LIFT px up: see BAT_LIFT)
+        tr[(v, 'bat')] = [(o, x, y - BAT_LIFT) for o, x, y in tr[(v, 'bat')]]
+    up =max(-y for t in tr.values() for o, x, y in t) + 2
     dn = max(y + o.shape[0] for t in tr.values() for o, x, y in t) + 2
     fh, ay = up + dn, up
     cells, geo = {}, {}

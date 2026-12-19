@@ -32,7 +32,7 @@ def _load(name):
 pix, AD = _load('pixelate'), _load('artdesk')
 
 NAME = 'basilisk_p1'
-FW, FH, AX, AY = 112, 54, 56, 50            # (E's bite and tail 54 px each side, S's crest 48 up)
+FW, FH, AX, AY = 112, 57, 56, 50            # (E's bite and tail 54 px each side, S's crest 48 up; 57 tall since 12-19 for SINK_FAR's 3 px)
 STAND = {'side': 32, 'S': 40, 'N': 40}
 
 def R(*rows):
@@ -126,6 +126,8 @@ E_SCALE = 0.68
 SINK = 2       # (12-08, Griz on the E and W views at that size: "yeah, looks like he's hovering inches above the floor though". Side-on all four feet stand on one row,
                # the anchor's, where every other view spreads them near and far down the screen, so from the camera's height he reads as on a ledge over his square;
                # E and W stand SINK px lower, into the floor, their feet at AY + SINK -- the cell has 3 px under AY. The cutter seat recut-1208's reasonable try)
+SINK_FAR = 3   # (12-11, Griz, his ear file: "Yes, but he's hovering in the other ones..." -- in S, SE, NE and N, and their mirrors, the lowest pixel at AY is
+               # the snout's or the tail's tip, the feet 3 to 5 px over it; those six stand 3 px lower, the cell grown 3 px under so no tip is cut. recut-1219)
 _scales0, _SHRINK = AD.scales, [False]
 def _scales(cuts, views, *a, **k):
     K = _scales0(cuts, views, *a, **k)
@@ -171,8 +173,8 @@ def build():
         frames[an] = [d['S'][an], mirror(d['SE'][an]), mirror(d['E'][an]), mirror(d['NE'][an]), d['N'][an], d['NE'][an], d['E'][an], d['SE'][an]]
         if len({len(fs) for fs in frames[an]}) > 1:
             raise SystemExit('%s: frame counts differ by facing %s' % (an, [len(fs) for fs in frames[an]]))
-        for f in (2, 6):                 # (W and E sunk SINK px: see SINK)
-            frames[an][f] = [np.roll(fr, SINK, axis=0).copy() for fr in frames[an][f]]
+        for f in range(8):               # (W and E sunk SINK px, the other six SINK_FAR: see SINK)
+            frames[an][f] = [np.roll(fr, SINK if f in (2, 6) else SINK_FAR, axis=0).copy() for fr in frames[an][f]]
     return frames
 
 
