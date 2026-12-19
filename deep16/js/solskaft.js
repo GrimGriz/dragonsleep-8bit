@@ -62,7 +62,7 @@
     set(29, 3, 34, 3, 'P'); set(31, 3, 32, 3, '=');
     set(29, 4, 34, 6, '=');                                  // the stable
     set(34, 7, 34, 7, 'u');                                  // (12-08: the cistern stair, up into the rock behind the trough to the cistern room over the stable -- SK.CISTERN)
-    set(29, 6, 32, 6, 'm'); set(33, 6, 33, 6, 't'); set(34, 5, 34, 5, 'h'); set(29, 4, 29, 4, 'h'); // its mangers, the trough off the cistern, the little fodder there is (a second forkful by the half-wall, seen over it from the street: his "small amount of hay somewhere")
+    set(29, 6, 32, 6, 'm'); set(33, 6, 33, 6, 't'); set(30, 5, 30, 5, 'h'); set(29, 4, 29, 4, 'h'); // (the first forkful off 34, r5 since 12-19: with the trough it boxed in the cistern stair's foot -- his "not if the player can't get to it...") // its mangers, the trough off the cistern, the little fodder there is (a second forkful by the half-wall, seen over it from the street: his "small amount of hay somewhere")
     // THE COURT (r8-r13): the oathstone under the light; a temple each side
     set(13, 8, 24, 13, '=');
     set(18, 10, 19, 10, 'O');                                // the pedestal and the oathstone, in the Sunshaft's circle
@@ -222,7 +222,7 @@
   SK.map = function (hour) {
     var trig = [], Y = SK.Y;
     trig.push(SK.sign(5, 6, SK.S8.scales), SK.sign(7, 7, SK.S8.tariff), SK.sign(18, 10, SK.S8.oath), SK.sign(19, 10, SK.S8.oath), SK.sign(18, 29, SK.S8.throne), SK.sign(19, 29, SK.S8.throne),
-      SK.sign(8, 16, SK.S8.rekknar), SK.sign(SK.CUT[0], SK.CUT[1] + 1, SK.S8.dormant), SK.sign(12, 24, SK.LINES.ledger), SK.sign(33, 6, SK.LINES.trough), SK.sign(34, 5, SK.LINES.fodder), SK.sign(29, 4, SK.LINES.fodder));
+      SK.sign(8, 16, SK.S8.rekknar), SK.sign(SK.CUT[0], SK.CUT[1] + 1, SK.S8.dormant), SK.sign(12, 24, SK.LINES.ledger), SK.sign(33, 6, SK.LINES.trough), SK.sign(30, 5, SK.LINES.fodder), SK.sign(29, 4, SK.LINES.fodder));
     for (var x = 5; x <= 7; x++) trig.push(SK.sign(x, 3, SK.LINES.counter));
     SK.ASSAYLAY.forEach(function (p) { if (!p[3]) return; for (var i = 0; i < (p[4] || 1); i++) { var a = SK.assayAt(p[1] + i, p[2]); trig.push(SK.sign(a[0], a[1], SK.assayWord(p[3]))); } }); // (the assay house's pieces, 11-12)
     SK.ASSAYWALL.L.forEach(function (w) { var a = SK.assayAt(w[1], 3); trig.push(SK.sign(a[0], a[1], SK.assayWord(w[2]))); }); SK.ASSAYWALL.R.forEach(function (w) { var a = SK.assayAt(-1, w[1]); trig.push(SK.sign(a[0], a[1], SK.assayWord(w[2]))); });
@@ -293,6 +293,19 @@
           var dx = Math.abs(sx + 0.5 - e.x), up = e.y - (sy + 0.5);
           if (dx <= 18 * z && up >= -2 * z && up <= 64 * z && (!best || th.x + th.y > best.sq[0] + best.sq[1])) best = { trig: tr, sq: [th.x, th.y] };
         });
+      });
+    });
+    // (12-19, his note on Asmund's card, "nothing happened, niche should be clickable", and his NOTE at 15,29 "card not triggered?": the funerary's niches, shrines and signs
+    // stand on solid squares, which iso.pick never picks, so a click on one walked nowhere -- each USE in a wall answers a click on its face as a door does, from the square
+    // in front of it: walked onto it, then used, as E; the solskaft-inn seat)
+    if (!best) trigs.forEach(function (tr) {
+      if (tr.on !== 'use' || !tr.script || /^door_/.test(tr.id || '') || !tr.rect || tr.rect[2] !== 1 || tr.rect[3] !== 1) return;
+      var q = tr.rect, s0 = m.at(q[0], q[1]); if (!s0 || s0.open) return;
+      [[1, 0], [0, 1]].forEach(function (o) {
+        var th = m.at(q[0] + o[0], q[1] + o[1]); if (!th || !th.open || th.walk === false) return;
+        var c1 = D.iso.center(q[0], q[1], th.gz), c2 = D.iso.center(th.x, th.y, th.gz), e = D.iso.toScreen((c1.x + c2.x) / 2, (c1.y + c2.y) / 2);
+        var dx = Math.abs(sx + 0.5 - e.x), up = e.y - (sy + 0.5);
+        if (dx <= 14 * z && up >= 2 * z && up <= 52 * z && (!best || th.x + th.y > best.sq[0] + best.sq[1])) best = { trig: tr, sq: [th.x, th.y] };
       });
     });
     return best;
@@ -460,6 +473,38 @@
       return { canvas: cv, ax: ox, ay: oy };
     }
   };
+  // THE LADDERS BETWEEN THE GARRISON AND THE CATWALK, DRAWN, AND THE CATWALK'S LIT PANES (12-19, the solskaft-inn seat, his notes on the catwalk's card: "ladder up below and
+  // ladder down on this side aren't clear (is ladder, right?)" -- they were: four bare squares -- and "4 lit glass panes the players technically can't reach would sell it better"):
+  // below, the ladder up its shaft's face, as the mines' (js/mines.js M.ladderPic); on the catwalk, the shaft's mouth in the ledge at each end, the ladder's head standing out of it;
+  // and high on the mountain's face over the ledge, out of reach, four panes of the glass's own top course, the day coming through them (dark at night)
+  SK.UPLADDERS = { solskaft_garrison: [[30, 24, 'up'], [7, 24, 'up']], solskaft_catwalk: [[0, 1, 'down'], [23, 1, 'down']] }; // (x, y as the floor's rows: SK.GDOORS gUp, gUpW; SK.CWDOORS)
+  SK.CWPANES = [3, 5, 18, 20]; // (x on the ledge's back wall, two either side of the curtain, the lamps at 1 and 22 left clear)
+  SK.pic.ladderDown = function () { // (the shaft's mouth in the floor, a dark square inset, the ladder's two rails and a rung standing out of it)
+    var cv = canvas(TW, TH + 40), cx = cv.getContext('2d'), ox = TW / 2, oy = TH / 2 + 34, wd = D.iso.ramp('leather'), dk = D.iso.ramp('outline')[0], st = D.iso.ramp('stone');
+    poly(cx, [P(ox, oy, -0.36, -0.36), P(ox, oy, 0.36, -0.36), P(ox, oy, 0.36, 0.36), P(ox, oy, -0.36, 0.36)], rgb(st[1]));
+    poly(cx, [P(ox, oy, -0.3, -0.3), P(ox, oy, 0.3, -0.3), P(ox, oy, 0.3, 0.3), P(ox, oy, -0.3, 0.3)], rgb(dk));
+    var line = function (a, b, col, w) { cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); cx.moveTo(Math.round(a[0]) + 0.5, Math.round(a[1]) + 0.5); cx.lineTo(Math.round(b[0]) + 0.5, Math.round(b[1]) + 0.5); cx.stroke(); };
+    [[rgb(dk), 3], [rgb(wd[2]), 1]].forEach(function (s) {
+      [-0.14, 0.14].forEach(function (t) { line(P(ox, oy, t, -0.22, -6), P(ox, oy, t, -0.26, 22), s[0], s[1]); });
+      [6, 15].forEach(function (z) { line(P(ox, oy, -0.14, -0.23, z), P(ox, oy, 0.14, -0.23, z), s[0], s[1]); });
+    });
+    return { canvas: cv, ax: ox, ay: oy };
+  };
+  SK.pic.pane = function (lit) { // (a pane of the glass set high in the rock's face on a square's north edge, leaded in four)
+    var cv = canvas(TW, 170), cx = cv.getContext('2d'), ox = TW / 2, oy = 150, dk = D.iso.ramp('outline')[0];
+    var Q = function (t, z) { return P(ox, oy, t - 0.5, -0.5, z); }, rect = function (t0, t1, z0, z1, col) { poly(cx, [Q(t0, z0), Q(t1, z0), Q(t1, z1), Q(t0, z1)], col); };
+    rect(0.16, 0.84, 62, 104, rgb(dk)); rect(0.2, 0.8, 65, 101, lit ? 'rgb(214,236,246)' : 'rgb(46,58,76)'); if (lit) rect(0.24, 0.5, 84, 98, 'rgb(246,252,255)');
+    rect(0.49, 0.51, 65, 101, rgb(dk)); rect(0.2, 0.8, 82, 84, rgb(dk));
+    return { canvas: cv, ax: ox, ay: oy };
+  };
+  SK.dressUpLadders = function (m, def, add) {
+    (SK.UPLADDERS[def.key] || []).forEach(function (l) {
+      var s = m.at(l[0], l[1]); if (!s || !s.open) return;
+      if (l[2] === 'down') { add({ kind: 'decal', sq: s, depth: s.x + s.y - 0.45, gz: s.gz, skLadder: 'down' }, SK.pic.ladderDown); return; }
+      var f = M.ladderFace && M.ladderFace(m, s); if (f) add({ kind: 'ladder', sq: s, depth: s.x + s.y - 0.4, gz: s.gz, skLadder: 'up' }, function () { return M.ladderPic(f); });
+    });
+    if (def.key === SK.CATWALK) { var day = def.skDay !== false; SK.CWPANES.forEach(function (x) { var s = m.at(x, 1); if (s && s.open) add({ kind: 'sk', sq: s, depth: s.x + s.y - 0.35, gz: s.gz, skPane: true }, function () { return SK.pic.pane(day); }); }); }
+  };
   // the pieces laid on the floor's squares when it loads (as js/mines.js M.isoDress lays the first game's things)
   var load0 = D.iso.load;
   D.iso.load = function (def) {
@@ -470,7 +515,7 @@
     if (def.key === SK.CART) { SK.dressCart(m, def, sq, off, piece, add); m.sorted = null; return m; }
     if (def.key === SK.BELOW) { SK.dressBelow(m, def, sq, off, piece, add); m.sorted = null; return m; }
     if (SK.isLodge(def.key)) { m.sorted = null; return m; } // (the lodging: the grid's own beds and table, the hearth's fire -- code-drawn till ART-138)
-    if (SK.UP && SK.UP[def.key]) { m.sorted = null; return m; } // (the garrison's floor, 12-03: grey-boxed, the grid's own racks, bunks, fires and water -- his "it doesn't have to be pretty")
+    if (SK.UP && SK.UP[def.key]) { SK.dressUpLadders(m, def, add); m.sorted = null; return m; } // (the garrison's floor, 12-03: grey-boxed, the grid's own racks, bunks, fires and water -- his "it doesn't have to be pretty"; its ladders and the catwalk's drawn since 12-19)
     // the oathstone on its pedestal, and the beam on it by day
     off(sq(18, 10), 'the oathstone'); off(sq(19, 10), 'the oathstone');
     piece(18, 10, SK.pic.oathstone, { fx: 19, fy: Y(10) + 0.5, d: 1.5 });

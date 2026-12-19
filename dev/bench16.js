@@ -11005,6 +11005,60 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // the watch, the mail on its stands, the brewhouse vat, the smokehouse's two fires with the code's campfire gone from their squares; (4) the cistern's conduit mouth in its
   // west wall pouring toward the tank (his "the conduits mouth flows to nowhere") (RED: 117's wheels off their squares, the floor-level trough, the conduit's box in the floor,
   // the stock's cots, no stands, no vat, the code's fires, the mouth pouring along its wall)
+  // HIS OPEN NOTES OF 12-11 ON SÓLSKAFT AND THE INN YARD, 12-19 (mode=solskaftinn1219; the solskaft-inn seat, started by the lanes desk of 12-19 on his "Do seats for the 'open
+  // from 12-11'"): 1. Asmund's niche answers a click on its face ("niche should be clickable"); 2. the ladders drawn, the catwalk's four panes ("ladder up below and ladder down
+  // on this side aren't clear", "4 lit glass panes"); 3. the cistern stair reached from the stable ("not if the player can't get to it..."), the cistern room's walls and the
+  // runnel from the mouth to the tank ("something broken and half drawn above the tank, and the conduits mouth flows to nowhere"); 4. the orchard's trees stiller ("being under
+  // glass, the trees probably shouldn't wiggle so much"); 5. the garrison stores' two components ("they need gulch silk or... for rope trick and a dome whorl"); 6. the yard
+  // re-laid as the walk ("the inn in the game has the stable north of the inn", "the horses are at the back and the goblins are driving"); 7. a sleeper's skipped turn says why
+  if (get('mode', '') === 'solskaftinn1219') {
+    var repI9 = { checks: [], errors: [] }, memI9 = {}, stGI9 = D.store.get, stSI9 = D.store.set, muI9 = D.music, RI9 = D.roam, SKi9 = D.solskaft;
+    function okI9(what, v) { repI9.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function floorI9(q) { var B = RI9.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } var k = 0; while (k++ < 3 && s && s.co) { var st = s.co.next(); if (st.done) break; } return s; }
+    D.store.get = function (k) { return memI9[k]; }; D.store.set = function (k, v) { memI9[k] = v; }; D.music = function () {};
+    try {
+      var YI = SKi9.Y;
+      // 1. ASMUND'S NICHE, CLICKED
+      var B1 = floorI9('?roam=solskaft_below&hour=10&lvl=3'), m1 = D.iso.map, t1 = B1.roam.token; t1.x = 15; t1.y = YI(2); t1.tween = null; D.grid.setup(m1, B1.units); B1.focus(t1);
+      var th1 = m1.at(15, YI(2)), c1a = D.iso.center(14, YI(2), th1.gz), c1b = D.iso.center(15, YI(2), th1.gz), e1 = D.iso.toScreen((c1a.x + c1b.x) / 2, (c1a.y + c1b.y) / 2), z1 = D.iso.inWorld ? 1 : D.iso.zoom;
+      var hit1 = RI9.def.doorClick && RI9.def.doorClick(B1, e1.x, e1.y - 24 * z1), floor1 = RI9.def.doorClick && RI9.def.doorClick(B1, e1.x + 60 * z1, e1.y + 30 * z1);
+      var asm1 = hit1 && SKi9.isAsmund(SKi9.NICHE[hit1.trig.niche]);
+      okI9('Asmund\'s niche clicked on its face: ' + JSON.stringify(hit1 && [hit1.trig.id, hit1.sq]) + ', his ' + !!asm1 + '; a click on the floor in front ' + JSON.stringify(floor1 && floor1.trig.id),
+        !!hit1 && hit1.trig.script === 'sk:niche' && !!asm1 && hit1.sq[0] === 15 && hit1.sq[1] === YI(2) && !floor1);
+      // 2. THE LADDERS AND THE PANES
+      var lad = function (q) { var B = floorI9(q), m = D.iso.map; return { up: m.props.filter(function (p) { return p.skLadder; }).map(function (p) { return p.skLadder + '@' + p.sq.x + ',' + p.sq.y; }).sort().join(' '), panes: m.props.filter(function (p) { return p.skPane; }).length }; };
+      var g2 = lad('?roam=solskaft_garrison&hour=12&lvl=3'), c2 = lad('?roam=solskaft_catwalk&hour=12&lvl=3');
+      okI9('the ladders: the garrison "' + g2.up + '", the catwalk "' + c2.up + '"; the catwalk\'s panes ' + c2.panes, g2.up === 'up@30,24 up@7,24' && c2.up === 'down@0,1 down@23,1' && c2.panes === 4 && g2.panes === 0);
+      // 3. THE CISTERN STAIR REACHED, AND THE ROOM'S WALLS AND RUNNEL
+      var B3 = floorI9('?roam=solskaft&hour=10&lvl=3'), t3 = B3.roam.token; t3.x = 31; t3.y = YI(0); t3.tween = null; var p3 = RI9.walkRoute(t3, [34, YI(7)]);
+      var B3c = floorI9('?roam=solskaft_cistern&hour=10&lvl=3'), m3 = D.iso.map, run3 = m3.props.filter(function (p) { return /^runnel_x/.test(p.skName || ''); }).map(function (p) { return p.sq.x + ',' + p.sq.y; }).sort().join(' ');
+      var WA3 = SKi9.art && SKi9.art.FLOOR && SKi9.art.FLOOR.solskaft_cistern, w3 = WA3 && WA3.wall ? [WA3.wall({ x: 5, y: 0 }, 'L'), WA3.wall({ x: 3, y: 0 }, 'L'), WA3.wall({ x: 0, y: 1 }, 'R'), WA3.wall({ x: 0, y: 3 }, 'R')].join() : '';
+      okI9('the cistern stair from the stable\'s apron: ' + (p3 ? p3.length + ' steps' : 'no way') + '; the room\'s walls "' + w3 + '"; the runnel "' + run3 + '"', !!p3 && w3 === 'plain_x,,,plain_y' && run3 === '1,1 2,1');
+      // 4. THE ORCHARD STILLER
+      var WAo = SKi9.art && SKi9.art.WA; okI9('the orchard\'s trees: frames ' + JSON.stringify(WAo && WAo.FRUITSTILL) + ' at ' + (WAo && WAo.FRUITMS) + ' ms', !!WAo && JSON.stringify(WAo.FRUITSTILL) === '[1,4]' && WAo.FRUITMS >= 1000);
+      // 5. THE GARRISON STORES' COMPONENTS
+      var QM = window.DS.DATA.shops.qm.items, SP = window.DS.DATA.spells;
+      okI9('the garrison stores: Rope Trick\'s ' + SP.ropetrick.component + ' ' + (QM.indexOf(SP.ropetrick.component) >= 0) + ', Tiny Hut\'s ' + SP.tinyhut.component + ' ' + (QM.indexOf(SP.tinyhut.component) >= 0), QM.indexOf('gulchsilk') >= 0 && QM.indexOf('domewhorl') >= 0 && SP.ropetrick.component === 'gulchsilk' && SP.tinyhut.component === 'domewhorl');
+      // 6. THE YARD AS THE WALK
+      var Y6 = D.MAPS.yard.rows, run = function (ch) { var r = [99, 99, -1, -1], n = 0; Y6.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ch) { n++; r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); } }); return r; };
+      var bb = []; (function () { var seen = {}; Y6.forEach(function (row, y) { for (var x = 0; x < row.length; x++) { if (row.charAt(x) !== 'b' || seen[x + ',' + y]) continue; var st = [[x, y]], r = [x, y, x, y], n = 0; seen[x + ',' + y] = 1; while (st.length) { var q = st.pop(); n++; r[0] = Math.min(r[0], q[0]); r[1] = Math.min(r[1], q[1]); r[2] = Math.max(r[2], q[0]); r[3] = Math.max(r[3], q[1]); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = q[0] + d[0], ny = q[1] + d[1]; if ((Y6[ny] || '').charAt(nx) === 'b' && !seen[nx + ',' + ny]) { seen[nx + ',' + ny] = 1; st.push([nx, ny]); } }); } bb.push({ r: r, n: n }); } }); })();
+      bb.sort(function (a, b) { return b.n - a.n; }); var inn6 = bb[0] && bb[0].r, st6 = bb[1] && bb[1].r, V6 = run('V'), W6 = run('W');
+      var F6 = D.fight('wagon'), team6 = F6.riders.filter(function (r) { return r.team; }), bed6 = F6.riders.filter(function (r) { return !r.team; });
+      var Bw = new D.Battle({ fight: 'wagon', bench: true }); D.battle = Bw; Bw.enter(); var wag6 = (Bw.map.props || []).filter(function (p) { return p.piece === 'yard_wagon'; }).length;
+      okI9('the yard: the inn ' + JSON.stringify(inn6) + ', the stable ' + JSON.stringify(st6) + ' (north of it: ' + (!!st6 && !!inn6 && st6[3] < inn6[1]) + '); the box V ' + JSON.stringify(V6) + ', the cover W ' + JSON.stringify(W6) + '; the greys ' + JSON.stringify(team6.map(function (r) { return [r.at, r.facing, r.foot]; })) + ', the two in the bed ' + JSON.stringify(bed6.map(function (r) { return r.at; })) + '; the drawing\'s squares laid ' + wag6,
+        bb.length === 2 && st6[3] < inn6[1] && V6.join() === '8,11,9,11' && W6.join() === '8,12,9,14' && team6.length === 2 && team6.every(function (r) { return r.facing === 5 && r.foot.join() === '1,2' && r.at[1] + 2 === V6[1]; }) && bed6.length === 2 && bed6.every(function (r) { return r.at[1] === W6[3]; }) && (!D.SHEETS.innprops_p2 || wag6 === 0 || wag6 === 8));
+      // 7. A SLEEPER'S TURN SAYS WHY
+      var Bs = new D.Battle({ fight: 'wagon', bench: true }); D.battle = Bs; Bs.enter(); var us = Bs.units.filter(function (u) { return u.side === 'party'; })[0], said7 = [], cardI9 = Bs.card;
+      Bs.card = function (l) { said7.push([].concat(l).join(' ')); return cardI9.apply(this, arguments); };
+      us.conds.asleep = { by: 'draught' }; var g7 = Bs.heroTurn(us), k7 = 0; while (k7++ < 6) { var s7 = g7.next(); if (s7.done) break; }
+      okI9('a sleeper\'s skipped turn: "' + said7.join(' | ') + '"', said7.some(function (s) { return /sleeps on the supper's draught\./.test(s); }) && !said7.some(function (s) { return /cannot act/.test(s); }));
+      var L8 = D.secondact && D.secondact.LINES; okI9('the supper\'s yield said: ' + JSON.stringify(L8 && [L8.doranYieldSup, L8.gennetYieldSup]), !!L8 && !!L8.doranYieldSup && !!L8.gennetYieldSup);
+    } catch (eI9) { repI9.errors.push(String(eI9 && eI9.stack || eI9).slice(0, 900)); }
+    D.store.get = stGI9; D.store.set = stSI9; D.music = muI9;
+    var preI9 = document.createElement('pre'); preI9.id = 'out'; preI9.textContent = 'BENCH16 ' + JSON.stringify(repI9);
+    document.body.appendChild(preI9);
+    return;
+  }
   if (get('mode', '') === 'skworks1211') {
     var repW1 = { checks: [], errors: [] }, memW1 = {}, stGW1 = D.store.get, stSW1 = D.store.set, muW1 = D.music, RW1 = D.roam, SKw1 = D.solskaft;
     function okW1(what, v) { repW1.checks.push((v ? 'ok   ' : 'FAIL ') + what); }

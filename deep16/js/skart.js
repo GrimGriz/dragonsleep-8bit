@@ -130,7 +130,7 @@
   ST.PIC = { oathstone: ['oathstone'], throne: ['throne', { lift: 8 }], stele: ['rekknar_ledger_stone'], scales: ['covered_assay_scales'], pillar: ['temple_pillar'] }; // (the pillar: ART-134 page 06, 11-12 -- the temples' four a side)
   use('solskaft', ['oathstone', 'throne', 'rekknar_ledger_stone', 'covered_assay_scales', 'temple_pillar', 'temple_pillar_stub']); // (the stub laid 11-18: A.pillarCut)
   // the things laid fresh where the code stood blocks: [name, x, r, opt] -- the counters, the desk, the stable's trough and fodder, the assay house's and the guardroom's
-  ST.THINGS = [['trade_counter_x', 5, 3], ['quartermaster_counter_x', 6, 5], ['ledger_desk', 12, 24], ['water_trough_x', 33, 6], ['old_fodder', 34, 5], ['old_fodder', 29, 4],
+  ST.THINGS = [['trade_counter_x', 5, 3], ['quartermaster_counter_x', 6, 5], ['ledger_desk', 12, 24], ['water_trough_x', 33, 6], ['old_fodder', 30, 5], ['old_fodder', 29, 4],
     ['stall_partition_x', 29, 3], ['stall_partition_x', 30, 3], ['stall_partition_x', 33, 3], ['stall_partition_x', 34, 3], // (the stable's half-wall on the apron, the art desk's stall partition: 11-12, his "stable area with half-wall (hallway side, top open for ventilation) and a 2-square wide opening, small amount of hay somewhere")
     ['guardroom_bench_x', 25, 19], ['stone_bench_x', 24, 24]].concat(SK.HALLBENCH.map(function (b) { return ['stone_bench_x', b[0], b[1] + 1, { flip: true, alongY: 2 }]; })).concat(SK.ASSAYLAY.map(function (p) { var a = SK.assayAt(p[1], p[2]); return [p[0], a[0], a[1]]; })); // (the assay house's: SK.ASSAYLAY, 11-12; PASS TWO: Ingrith's desk off the hallway, the guardroom's bench, the petitioners', the hallway's four along its walls)
   A.FOOT = { trade_counter_x: [3, 1], quartermaster_counter_x: [2, 1], guardroom_bench_x: [2, 1], stone_bench_x: [2, 1] }; // (known before the sheets come: the blocks given way at the floor's laying)
@@ -373,11 +373,13 @@
   // THE FRUIT TREES (139 page 3, in place of the plants' young oaks that stood in from 12-11): the apples, pears and cherries the art desk drew, each square's tree by its glyph,
   // four frames of sway at 240 ms, the phase by the square; the trunk then the crown at the same frame, the crown faint while the party stands behind the tree under it (the
   // plants' rule, js/plants.js PL.behind, on the roam's token); the code's tree and its block given way
-  WA.FRUIT = { a: 'apple', p: 'pear', c: 'cherry' }; WA.FRUITMS = 240; WA.CROWN_FADE = 0.28;
+  // (STILLER UNDER THE GLASS, 12-19, his NOTE at 11,26: "being under glass, the trees probably shouldn't wiggle so much" -- the sheet's frames 2 and 3 are its leans; the
+  // orchard turns only between 1 and 4, its two nearly upright, and slowly: WA.FRUITSTILL, 1600 ms a frame; the solskaft-inn seat)
+  WA.FRUIT = { a: 'apple', p: 'pear', c: 'cherry' }; WA.FRUITMS = 1600; WA.FRUITSTILL = [1, 4]; WA.CROWN_FADE = 0.28;
   WA.orchardMore = function (m) {
     var rows = SK.OROWS;
     var fruit = function (s, kind, was) { var ph = (s.x * 7 + s.y * 13) % 4; return function (ctx) {
-      var t = typeof performance !== 'undefined' ? performance.now() : Date.now(), n = 1 + (Math.floor(t / WA.FRUITMS) + ph) % 4;
+      var t = typeof performance !== 'undefined' ? performance.now() : Date.now(), FS = WA.FRUITSTILL, n = FS[(Math.floor(t / WA.FRUITMS) + ph) % FS.length];
       var tr = A.ready() && A.cell(kind + '_trunk_' + n, { first: true }), cr = A.ready() && A.cell(kind + '_crown_' + n, { first: true });
       var c = iso.center(s.x, s.y, s.gz), o = iso.toScreen(c.x, c.y);
       if (!tr || !cr) { var im = was && (was.img || (was.make && (was.img = was.make()))); if (im) ctx.drawImage(im.canvas, o.x - im.ax, o.y - im.ay); return; }
@@ -428,8 +430,13 @@
   WA.CATWALK = WA.floor(WA.CATWALKLIST);
   // THE CISTERN ROOM (SK.CIROWS): the header tank, the conduit's mouth in the west wall, the lead pipes down, the bricked cut in the north wall, the stair's head
   WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_y', 4), 0, 1] /* (the mouth in the WEST wall pouring east into the room toward the tank -- _y since 12-11; the _x had poured south along the wall, his "the conduits mouth flows to nowhere") */, ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
-    ['bricked_cut_x', 3, 0], ['cistern_stair_head_x', 8, 1, { floor: true }]];
+    ['bricked_cut_x', 3, 0], ['cistern_stair_head_x', 8, 1, { floor: true }],
+    [frames('runnel_x', 4), 1, 1, { floor: true }], [frames('runnel_x', 4), 2, 1, { floor: true }]]; // (12-19: the mouth's water runs to the tank in a runnel cut in the floor -- his "the conduits mouth flows to nowhere"; the orchard's runnel, skorchard)
   WA.CISTERN = WA.floor(WA.CISTERNLIST);
+  // (its walls, 12-19, the solskaft-inn seat, his card note "there's something broken and half drawn above the tank": the room's rock had no faces drawn, so the bricked cut and
+  // the conduit's wall stood alone in the dark as broken stubs -- the street's plain dressed stone on every face, but the two squares whose pieces are their own wall)
+  WA.CISTERN.wall = function (s, side) { if ((side === 'L' && s.x === 3 && s.y === 0) || (side === 'R' && s.x === 0 && s.y === 1)) return null; return side === 'L' ? 'plain_x' : 'plain_y'; };
+  use('solskaft_cistern', ['plain_x', 'plain_y']);
   // (the street's end of the cistern stair: the stair's front cut into the rock behind the stable's trough, 34, r7 -- js/solskaft.js's door 'cistern')
   ST.THINGS.push(['cistern_stair_wall_x', 34, 7]);
   WA.NAMES = function () { var o = {}, add = function (L) { L.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); }; add(WA.FALLSLIST()); add(WA.ORCHARDLIST()); add(WA.CISTERNLIST); return Object.keys(o); };
