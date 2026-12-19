@@ -45,6 +45,24 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- the cutter seat (cut-1219) -- the medusa, her gaze and her five attack rows (art-wanted 137)
+- built: `tools/medusa-sheet.py` -> `deep16/art/medusa_p1` (the art desk's own 72 x 96 cells, five views of idle, walk, Shortsword, Snakes, Longbow, Gaze, flinch, Fall, prone); `data/foes.js` `medusa`, the SRD 5.1 block whole: Petrifying Gaze on the grid's gaze rule (DC 14 CON, stone at once when failed by 5), Snake Hair, two Shortswords or two Longbow shots; the Pocket DM's stores only (MONSTROSITIES, CR 6)
+- see it: `deep16/?show=medusa&lvl=3` -- every row played twice, her gaze falling on a hero (the Gaze row plays as it does)
+- judge: that her Gaze row reads as a stare at 1x (the art desk warned the gold eyes are small: the head and shoulder carry it); the Snakes strike reaches out and back; the Longbow arrow leaves on the draw's release; the Fall lies down in one piece
+- commits: the cutter seat's branch `claude/cut-1219` (the desk's hashes once landed)
+
+### 2026-12-19 -- the cutter seat (cut-1219) -- the panther and its Pounce (art-wanted 136)
+- built: `tools/panther-sheet.py` -> `deep16/art/panther_p1` (five views of idle, walk, Claw, Bite, Pounce, flinch, Fall, prone); `data/foes.js` `panther`, the SRD 5.1 block; its Pounce (js/battle.js `proneMoved`): a claw after 20 ft or more moved plays the Pounce row and asks DC 12 STR or prone; the Pocket DM's stores only (BEASTS, CR 1/4). NOT built: the bonus Bite on the prone
+- see it: `deep16/?show=panther&lvl=3` -- every row played twice; a fight on a long floor shows the Pounce when it runs
+- judge: that the Pounce leap reads as a leap and lands (frames 4 and 5); the Claw and the Bite are two different blows; the walk reads as a big cat at a prowl; the Fall ends flat
+- commits: the cutter seat's branch `claude/cut-1219`
+
+### 2026-12-19 -- the cutter seat (cut-1219) -- the death dog (art-wanted 135)
+- built: `tools/deathdog-sheet.py` -> `deep16/art/deathdog_p1` (five views of idle, walk, Bite, flinch, Fall, prone); `data/foes.js` `deathdog`, the SRD 5.1 block: two Bites each a DC 12 CON save against the disease (poisoned for the fight), Two-Headed; the Pocket DM's stores only (MONSTROSITIES, CR 1). NOT built: the disease's daily hit point maximum cut
+- see it: `deep16/?show=deathdog&lvl=3` -- every row played twice
+- judge: that the two heads bite one after the other (the right neck first, the left on the next contact -- the engine plays one contact per row, on the first); one dog turned round the compass; the Fall and the prone on its flank
+- commits: the cutter seat's branch `claude/cut-1219`
+
 *(Nothing waiting before this note. THE CARD SEAT OF 2026-12-11 (cards-1211, before the ship of 12-11, on his "it is" to the desk's "Is that your word to card-seat and ship to live once the orchard is placed?") went through the 7 entries that stood here, of 12-10 and 12-11, the two HELD on his 12-10 word among them: 24 cards and no scene -- Sólskaft as art-wanted 139 drew it (the falls-works, Ragna's wheel and the covenant's water, the garrison, the cistern's mouth, the orchard and its gallery; the two older Sólskaft entries folded into them where 139 had not superseded them); the fresh breach drawn (art-wanted 126), the delve's first two asks made fresh, Second Lamp's slab; the night crew and the sack's gate by his hands at level 5 (his "party will be level 5"), the Door-Shield with no warrant, Hask's words on the simulator; the drained stair's twelve DRAFT scenes as the simulator's words. Cut as moot: eyes-hw-delve-1210 (its third ask judged the stand-in hole). Benched, no card: every placement, path and flag the entries named (skworks1211, skmap1211, hwbreach1211, hwdelve1210, nightcrew1210). Each named in `the-lab/card-seat-2026-12-11/summary.md`.)*
 
 *(Nothing waiting before the two HELD entries above. THE CARD SEAT OF 2026-12-10 (cards-1210, before the ship of 12-10) went through the 14 other entries that stood here, of 12-09 and 12-10: 26 cards and no scene -- First Lamp's bay dressed and drawn, and its people and rooms; Second Lamp, its four words on the simulator, the wheel; the fresh breach and its two bulettes; the causeway and the roper; Silverton turned; the Crawling Walls, the cling on its faces and the perch rule; Sólskaft stacked (the garrison, the works, the orchard, the catwalk, the guardroom's stair) and Pyro's words over the street; and the fold of 12-10's four card's-fault rows made fresh (the wall walk on the Crawling Walls, the vampire's and the spawn's bite on a held fighter, Willem's walk on the gallery). Cut as moot: eyes-solskaft-works-1208, -garrison-1208, -orchard-1208, eyes-hw-lamp1-1209. First Lamp's story (road-1209) had been carded by the 12-09 seat and was back on the list: cut, its cards stand. Each named in `the-lab/card-seat-2026-12-10/summary.md`.)*
