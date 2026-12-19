@@ -45382,7 +45382,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             var lastA = (b.rec.steps || [])[(b.rec.steps || []).length - 1] || {};
             okAe('the right button on the bare ground at ' + free.join(',') + ', Aurdin\'s action spent: the turn ends at once (' + JSON.stringify(sent[0] || null) + '), and the record writes it as "' + lastA.via + '" (not "code": the dens\' two ends of 11-01 were read as AUTO END\'s)',
               sent.length === 1 && sent[0].do === 'end' && lastA.cmd && lastA.cmd.do === 'end' && /^right-click \d+,\d+$/.test(lastA.via || ''));
-            b.rec = null; break;
+            b.rec = null; b.req = null; b.active = null; b.cursor = null;
+            // (12-19: the round's order is the seed's -- the gate's seed=1 has Vivian before Aurdin, the mode's own 1202 has him first, and the old `break` here left
+            // her turn unplayed, "no probe"; each turn stands the field itself, so go on to hers when she has not been yet)
+            if (out['r2vivian']) break;
+            v = { do: 'end' }; continue;
           }
         }
         if (b.round > 2) break;
