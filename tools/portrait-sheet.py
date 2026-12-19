@@ -198,7 +198,7 @@ PEOPLE = {
     # (tools/hero-portrait.py), under the same names, so C.HERO_PT's looks hold: the Red Mantle out of robes, the Ochre in them, Barley's coat
     'aurdin_ochre': ('aurdin/HERO-DIALOGUE-1104/AURDIN-OCHRE-DIALOGUE-PORTRAITS/sources', 'AURDIN', 'the hero box in Wizard\'s Robes (js/counter.js C.HERO_PT aurdin_p2)', {'edge': True, 'pat': '%s-P%02d.png', 'bust': 66, 'layout': LAYOUT[:5]}),
     'aurdin_red': ('aurdin/HERO-DIALOGUE-1104/AURDIN-RED-DIALOGUE-PORTRAITS/sources', 'AURDIN', 'the hero box out of robes (js/counter.js C.HERO_PT aurdin_p3)', {'edge': True, 'pat': '%s-P%02d.png', 'bust': 66, 'layout': LAYOUT[:5]}),
-    'barley_coat': ('barley/HERO-DIALOGUE-1104/sources', 'BARLEY', 'the hero box in his coat (js/counter.js C.HERO_PT barley_p2)', {'edge': True, 'pat': '%s-P%02d.png', 'bust': 66, 'layout': LAYOUT[:5]}),
+    'barley_coat': ('barley/HERO-DIALOGUE-1104/sources', 'BARLEY', 'the hero box in his coat (js/counter.js C.HERO_PT barley_p2)', {'edge': True, 'pat': '%s-P%02d.png', 'bust': 66, 'layout': LAYOUT[:5], 'unyellow': True}),  # (unyellow, 12-19: the mail's fix, Griz "2 - yes fix face")
     # Barley in his chain mail (11-24, the cutter seat cutter-1124c, on Griz's "if we lack the barley chain portrait the regular portrait is better than what we're using
     # for barley portrait scenes" and his "Outbox sent and stuff in Fresh"): the art desk's ART-161-BARLEY-MAIL-CUTTER-HANDOFF, sorted to deep16/_src/barley/ART-161/ --
     # its five ImageGen originals, the coat's pages redrawn in the mail (BARLEY-MAIL-P01 his approved Idle 6, the blink on 5; P02-P05 the four moods), cut as the coat
@@ -217,7 +217,7 @@ PEOPLE = {
     # here, not copied: a later change to the cutter rebuilds them with the rest. js/counter.js C.heroFull draws `pt_<name>_full` wherever an open screen draws the hero
     'aurdin_ochre_full': ('aurdin/HERO-DIALOGUE-1104/AURDIN-OCHRE-DIALOGUE-PORTRAITS/sources', 'AURDIN', 'the open screen in Wizard\'s Robes (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5]}),
     'aurdin_red_full': ('aurdin/HERO-DIALOGUE-1104/AURDIN-RED-DIALOGUE-PORTRAITS/sources', 'AURDIN', 'the open screen out of robes (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5]}),
-    'barley_coat_full': ('barley/HERO-DIALOGUE-1104/sources', 'BARLEY', 'the open screen in his coat (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5]}),
+    'barley_coat_full': ('barley/HERO-DIALOGUE-1104/sources', 'BARLEY', 'the open screen in his coat (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5], 'unyellow': True}),  # (the same, 12-19)
     'barley_mail_full': ('barley/ART-161/originals', 'BARLEY-MAIL', 'the open screen in his chain mail (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5], 'boxas': 'barley_coat_full', 'avoid': ['fire'], 'unyellow': True}),
     'vivian_full': ('vivian/PORTRAITS-1104/originals', 'VIVIAN', 'the open screen, any counter she leads (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-HEAD-%02d-*.png', 'flip': True,
                'layout': [(2, [3, 3], ['idle'] * 6), (3, [1], ['attentive']), (4, [1], ['welcoming']), (5, [1], ['skeptical']), (6, [1], ['concerned']), (7, [3, 3], ['coin'] * 6)]}),

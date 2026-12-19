@@ -32709,7 +32709,7 @@ true
 "source": "deep16/_src/barber/ART-85 (the art desk's ART-85, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_barley_coat": {
-"image": "art/pt_barley_coat.png?v=de1f22a803",
+"image": "art/pt_barley_coat.png?v=a23b1bea0c",
 "fw": 61,
 "fh": 70,
 "ax": 31,
@@ -32788,7 +32788,7 @@ false
 "source": "deep16/_src/barley/HERO-DIALOGUE-1104/sources (the art desk's BARLEY, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_barley_coat_full": {
-"image": "art/pt_barley_coat_full.png?v=e1d20ce2c7",
+"image": "art/pt_barley_coat_full.png?v=d00d3a73a5",
 "fw": 133,
 "fh": 154,
 "ax": 68,
