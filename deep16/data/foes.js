@@ -1260,6 +1260,24 @@
     multi: 1,
     src: 'SRD 5.1 Panther (CR 1/4, 50 XP; Medium beast, unaligned): AC 12, 13 HP (3d8), speed 50, climb 40; STR 14 DEX 15 CON 10 INT 3 WIS 14 CHA 7; Perception +4, Stealth +6, passive Perception 14; Keen Smell; Pounce (a claw after 20 ft straight toward the target: DC 12 STR or prone; then a bonus Bite on the prone -- not built); Bite +4 1d6 + 2 piercing, Claw +4 1d4 + 2 slashing'
   },
+  // THE MEDUSA (2026-12-19, the cutter seat cut-1219; art-wanted 137): the SRD 5.1 Medusa (srd/monsters/m.md), its sheet tools/medusa-sheet.py. A Pocket DM addition, unmet in the story, IN NO
+  // FIGHT, ON NO TABLE (the MONSTROSITIES shelf, CR 6). BUILT: AC 15, 127 HP, speed 30, darkvision 60, Perception +4, Stealth +5, passive 14; Petrifying Gaze on the grid's gaze rule
+  // (js/traits.js, the basilisk's: 30 ft, DC 14 CON, the stone begun and restrained, the save again at its next turn's end; `now5`: failed by 5 or more, stone at once; a hero may avert
+  // its eyes, and looking in the meantime forces the save; its reflection in bright light -- the steel mirror -- turns it on itself); Multiattack as the SRD gives it -- Snake Hair and two
+  // Shortswords in melee, or two Longbow shots at range (`rangedMulti`); Snake Hair +5, 1d4 + 2 piercing plus 4d6 poison; Shortsword +5, 1d6 + 2; Longbow +5, 150/600, 1d8 + 2 plus 2d6 poison.
+  medusa: {
+    name: 'Medusa', type: 'monstrosity', sheet: 'medusa_p1', cr: '6', ac: 15, armor: 'natural armor', hp: 127, speed: 30, size: 1, reach: 5, darkvision: 60,
+    abil: { str: 10, dex: 15, con: 16, int: 12, wis: 13, cha: 15 }, init: 2, perception: 14, stealth: 5,
+    saves: { str: 0, dex: 2, con: 3, int: 1, wis: 1, cha: 2 },
+    attacks: {
+      snakes: { name: 'Snake Hair', atk: 5, dice: '1d4', mod: 2, type: 'piercing', extra: '4d6', extraType: 'poison', reach: 5, row: 'snakes' },
+      shortsword: { name: 'Shortsword', atk: 5, dice: '1d6', mod: 2, type: 'piercing', reach: 5, row: 'attack' },
+      longbow: { name: 'Longbow', atk: 5, dice: '1d8', mod: 2, type: 'piercing', extra: '2d6', extraType: 'poison', range: [150, 600], ranged: true, row: 'longbow' }
+    },
+    multi: ['snakes', 'shortsword', 'shortsword'], rangedMulti: ['longbow', 'longbow'],
+    gaze: { range: 30, dc: 14, ab: 'con', stone: true, now5: true, mirror: true, title: 'THE MEDUSA\'S GAZE' },
+    src: 'SRD 5.1 Medusa (CR 6, 2,300 XP; Medium monstrosity, lawful evil): AC 15 (natural armor), 127 HP (17d8 + 51), speed 30; STR 10 DEX 15 CON 16 INT 12 WIS 13 CHA 15; Deception +5, Insight +4, Perception +4, Stealth +5, darkvision 60, passive Perception 14; Petrifying Gaze (30 ft, DC 14 CON; failed by 5 or more: petrified at once; otherwise restrained and the save again at the end of its next turn; the eyes may be averted; its own reflection in bright light turns the gaze on itself); Multiattack, three melee (Snake Hair and two Shortswords) or two Longbow; Snake Hair +5 1d4 + 2 piercing plus 4d6 poison; Shortsword +5 1d6 + 2; Longbow +5 150/600 1d8 + 2 plus 2d6 poison'
+  },
   // THE FEAST (11-26, the Thanksgiving seat; Griz: "Special Thanksgiving LobstaMonkee Fight (as they exist in the gameshow)", then "if we can get them as 'abberations' and into
   // the pocket DM with your map on the pocket DM, I should be able to build the module"): the art desk's three, ours and not the SRD's -- each block its STATBLOCK.md as the
   // art desk wrote it (deep16/_src/<id>/2026-11-26-<NAME>-COMBAT/), every one an ABERRATION on his word (the art desk had a plant, a monstrosity and a construct: the type is

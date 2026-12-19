@@ -19515,6 +19515,73 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(prePA);
     return;
   }
+  // THE MEDUSA, 12-19 (mode=medusa1219; the cutter seat cut-1219): the SRD 5.1 Medusa on the art desk's section 137, medusa_p1 (tools/medusa-sheet.py) -- 1. its block; 2. its sheet;
+  // 3. the Petrifying Gaze on the grid's gaze rule (js/traits.js): DC 14 CON, a failure by 5 or more is stone at once, a lesser failure begins it (restrained), a pass holds; her `gaze`
+  // row plays; an averted hero is not asked twice; 4. Snake Hair's poison and the Shortsword and the Longbow on their rows; 5. the Multiattack: three melee blows or two longbow shots;
+  // 6. on the Pocket DM's shelf and on no table; 7. fought at level 6 by four at four seeds; 8. its show
+  if (get('mode', '') === 'medusa1219') {
+    var repME = { checks: [], errors: [], notes: [] }, d0ME = D.d;
+    function okME(what, v) { repME.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var FME = D.FOES.medusa, AME = FME && FME.attacks;
+      okME('1 the block: ' + (FME ? FME.name + ', ' + FME.type + ', CR ' + FME.cr + ', AC ' + FME.ac + ', ' + FME.hp + ' HP, speed ' + FME.speed + '; Snake Hair +' + AME.snakes.atk + ' ' + AME.snakes.dice + '+' + AME.snakes.mod + ' and ' + AME.snakes.extra + ', Shortsword +' + AME.shortsword.atk + ', Longbow +' + AME.longbow.atk + ' ' + AME.longbow.extra + '; gaze DC ' + FME.gaze.dc : 'none'),
+        !!FME && FME.type === 'monstrosity' && FME.cr === '6' && FME.ac === 15 && FME.hp === 127 && FME.speed === 30 && FME.size === 1 && FME.darkvision === 60 && FME.perception === 14 && FME.stealth === 5 && FME.abil.dex === 15 &&
+        AME.snakes.atk === 5 && AME.snakes.dice === '1d4' && AME.snakes.mod === 2 && AME.snakes.extra === '4d6' && AME.shortsword.dice === '1d6' && AME.shortsword.mod === 2 && AME.longbow.dice === '1d8' && AME.longbow.extra === '2d6' && AME.longbow.range[0] === 150 &&
+        FME.gaze.dc === 14 && FME.gaze.ab === 'con' && FME.gaze.now5 === true && FME.gaze.range === 30 && JSON.stringify(FME.multi) === '["snakes","shortsword","shortsword"]' && JSON.stringify(FME.rangedMulti) === '["longbow","longbow"]');
+      var SME = D.SHEETS.medusa_p1 && D.SHEETS.medusa_p1.anims, wantME = { idle: 4, walk: 8, attack: 6, snakes: 6, longbow: 6, gaze: 6, flinch: 4, hurt: 6, prone: 1 };
+      var rowsME = SME ? Object.keys(wantME).filter(function (r) { return !SME[r] || SME[r].frames !== wantME[r]; }) : ['no sheet'];
+      okME('2 its sheet: ' + (SME ? Object.keys(wantME).map(function (r) { return r + ' ' + (SME[r] ? SME[r].frames : 0); }).join(', ') : 'none') + (rowsME.length ? ' -- WRONG ' + rowsME.join() : '') + '; contacts ' + (SME && [SME.attack.release, SME.snakes.release, SME.longbow.release, SME.gaze.release].join('/')) + ' (want 3/3/3/3)',
+        !!SME && !rowsME.length && SME.attack.release === 3 && SME.snakes.release === 3 && SME.longbow.release === 3 && SME.gaze.release === 3);
+      var topME = D.spr && D.spr.top && D.spr.top('medusa_p1');
+      okME('2b its top ' + topME + ' px (a Medium figure with a snake crown, 50 to 75)', topME >= 50 && topME <= 75);
+      var BME = D.npcFight('?npc=medusa&vs=fighter:6&lvl=6', {}); D.battle = BME; BME.enter(); var kME = 0; while (!BME.order.length && kME++ < 400) BME.co.next();
+      var UME = BME.units.filter(function (u) { return u.kind === 'medusa'; })[0], FIME = BME.units.filter(function (u) { return u.side === 'party'; })[0];
+      BME.units.forEach(function (w) { if (w !== UME && w !== FIME) w.left = true; });
+      FIME.x = UME.x + 3; FIME.y = UME.y; FIME.hp = FIME.maxhp = 400; FIME.ac = 5; D.grid.setup(D.grid.map, BME.units);
+      okME('3a the unit carries the gaze: ' + JSON.stringify(UME.gaze), !!UME.gaze && UME.gaze.dc === 14 && UME.gaze.now5 === true);
+      FIME.saves = Object.assign({}, FIME.saves, { con: 0 });
+      var gazeAt = function (roll) {
+        FIME.conds.petrified = false; FIME.conds.stoning = false; FIME.conds.restrained = false; UME.anim = 'idle';
+        D.d = function (n) { return n === 20 ? roll : d0ME.apply(this, arguments); };
+        var ok = D.magic.gazeSave(BME, FIME, UME), row = UME.anim; D.d = d0ME;
+        return { ok: ok, row: row, stone: !!FIME.conds.petrified, begun: !!FIME.conds.stoning };
+      };
+      var holds = gazeAt(15), begins = gazeAt(12), atonce = gazeAt(1);
+      okME('3b the gaze: a 15 (total 15) holds ' + JSON.stringify(holds) + '; a 12 (fails by 2) begins the stone ' + JSON.stringify(begins) + '; a 1 (fails by 5 or more) is stone at once ' + JSON.stringify(atonce),
+        holds.ok && !holds.stone && !holds.begun && !begins.ok && begins.begun && !begins.stone && !atonce.ok && atonce.stone && holds.row === 'gaze' && atonce.row === 'gaze');
+      FIME.conds.petrified = false; FIME.conds.stoning = false; FIME.conds.restrained = false;
+      var blowME = function (atk) {
+        FIME.hp = FIME.maxhp = 400; var types = [], hurt0 = BME.hurt; BME.hurt = function (u, n, type) { if (u === FIME) types.push(type); return hurt0.apply(this, arguments); };
+        D.d = function (n) { return n === 20 ? 19 : d0ME.apply(this, arguments); };
+        var seen = [], g = BME.attack(UME, FIME, atk), r, v, n = 0;
+        do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; if (UME.anim && seen.indexOf(UME.anim) < 0) seen.push(UME.anim); } while (!r.done && n++ < 20000);
+        BME.hurt = hurt0; D.d = d0ME; return { rows: seen.join('/'), types: types.join('+') };
+      };
+      BME.active = UME; D.rules.startTurn(UME);
+      var bS = blowME(AME.snakes), bW = blowME(AME.shortsword), bB = blowME(AME.longbow);
+      okME('4 Snake Hair plays ' + bS.rows + ' and hurts ' + bS.types + '; the Shortsword ' + bW.rows + ' ' + bW.types + '; the Longbow ' + bB.rows + ' ' + bB.types,
+        bS.rows.indexOf('snakes') >= 0 && bS.types.indexOf('piercing') >= 0 && bS.types.indexOf('poison') >= 0 && bW.rows.indexOf('attack') >= 0 && bW.types === 'piercing' && bB.rows.indexOf('longbow') >= 0 && bB.types.indexOf('poison') >= 0);
+      var PDME = D.pocketdm, shelfME = PDME.SHOPS.filter(function (s) { return PDME.shelf(s).indexOf('medusa') >= 0; }).map(function (s) { return s.name; });
+      var tabsME = window.DS.DATA.encounters || {}, onTabME = Object.keys(tabsME).filter(function (z) { return (tabsME[z].groups || []).some(function (g) { return (g.e || []).some(function (e) { return e[0] === 'medusa'; }); }); });
+      okME('6 priced ' + (PDME.price ? PDME.price('medusa') : '?') + ', on the shelf: ' + (shelfME.join(', ') || 'none') + ', on no table: ' + (onTabME.join(', ') || 'none'), PDME.price('medusa') === 6000 && shelfME.length > 0 && !onTabME.length);
+      var tabME = [], fieldME = true, endME = true, byAtk = {}, gazesME = 0, atkME0 = D.Battle.prototype.attack, gzME0 = D.magic.gazeSave;
+      D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'medusa' && atk) byAtk[atk.name] = (byAtk[atk.name] || 0) + 1; return atkME0.apply(this, arguments); };
+      D.magic.gazeSave = function (B, u, m) { if (m && m.kind === 'medusa') gazesME++; return gzME0.apply(this, arguments); };
+      for (var sME = 0; sME < 4; sME++) {
+        D.seed = 1219 * 5003 + sME * 101; var BLME = D.npcFight('?npc=medusa&vs=fighter:6,cleric:6,rogue:6,wizard:6&lvl=6&map=hexfloor&watch', {}); D.battle = BLME; BLME.enter();
+        var resME = drive(BLME), vLM = BLME.units.filter(function (u) { return u.kind === 'medusa'; })[0];
+        tabME.push(resME + ' R' + BLME.round + (vLM ? ' (' + Math.max(0, vLM.hp) + ' HP left)' : '')); if (!vLM) fieldME = false; if (resME !== 'won' && resME !== 'lost') endME = false;
+      }
+      D.Battle.prototype.attack = atkME0; D.magic.gazeSave = gzME0;
+      okME('5 fought at level 6 by four, four seeds: ' + tabME.join(', ') + ' -- fielded ' + fieldME + ', ended ' + endME + '; her blows ' + JSON.stringify(byAtk) + ', gaze saves ' + gazesME, fieldME && endME && (byAtk['Snake Hair'] || 0) + (byAtk['Longbow'] || 0) > 0 && gazesME > 0);
+      var wME = D.show && D.show.wanted ? D.show.wanted('medusa_p1', 'medusa') : [];
+      okME('8 the show wants ' + wME.join('/'), ['idle', 'walk', 'attack', 'snakes', 'longbow', 'flinch', 'hurt'].every(function (r) { return wME.indexOf(r) >= 0; }));
+    } catch (eME) { repME.errors.push(String(eME && eME.stack || eME).slice(0, 900)); }
+    D.d = d0ME;
+    var preME = document.createElement('pre'); preME.id = 'out'; preME.textContent = 'BENCH16 ' + JSON.stringify(repME);
+    document.body.appendChild(preME);
+    return;
+  }
   // THE HELL HOUND, 11-15 (mode=hellhound1115; the cutter-fresh-1115 seat): the SRD 5.1 Hell Hound on the art desk's ART-WANTED-64, hellhound_p1 (tools/hellhound-sheet.py),
   // its drawn smoke and fire off (Griz, 11-15: "should be done with the engine like we're doing other things") -- 1. its block; 2. the Bite on its `bite` row, 2d6 fire on
   // the hit; fire does nothing to it; 3. its Fire Breath on its `breath` row, the cone catching the fighter; 4. its sheet, every row; 5. its smoke on the air (js/looks.js

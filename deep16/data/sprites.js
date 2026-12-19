@@ -25858,6 +25858,103 @@
 "source": "deep16/_src/marta/ART-99/ART-99_HEAD-2_PAGE-1.png (the art desk's south idle, 10-21) and PAGE-2 to PAGE-5 (SE, E, NE, N: ART-121, 10-28), cut by tools/keeper-town-sheet.py",
 "door": "npc:marta"
 },
+"medusa_p1": {
+"image": "art/medusa_p1.png?v=a6e769fe95",
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"top": 62,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 4,
+"fps": 6
+},
+"walk": {
+"y": 768,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"y": 1536,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"snakes": {
+"y": 2304,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"longbow": {
+"y": 3072,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"gaze": {
+"y": 3840,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 6,
+"fps": 8,
+"release": 3
+},
+"flinch": {
+"y": 4608,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 4,
+"fps": 12
+},
+"hurt": {
+"y": 5376,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 6,
+"fps": 8
+},
+"prone": {
+"y": 6144,
+"fw": 72,
+"fh": 96,
+"ax": 36,
+"ay": 75,
+"frames": 1,
+"fps": 4
+}
+},
+"name": "Medusa",
+"source": "drawn by the art desk (MEDUSA-P1-137, 2026-12: the medusa, five views), its native 72 x 96 cells snapped to the 64 by tools/medusa-sheet.py (12-19, cut-1219); SW W NW mirrored -- the SRD 5.1 Medusa: deep16/data/foes.js medusa"
+},
 "mela_p1": {
 "image": "art/mela_p1.png?v=e55de31abb",
 "fw": 30,
