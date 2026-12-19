@@ -78,7 +78,7 @@ PEOPLE = {
     # two of the non-shop folk (10-21 night; Griz to the lanes desk: "non shop folk also have art in Fresh"): portraits only, no town page asked
     'mela': ('mela/ART-90', 'ART-90', 'keeper:mela', {}),
     'mical': ('mical/ART-91', 'ART-91', 'keeper:mical', {}),
-    'merrick': ('merrick/ART-93', 'ART-93', 'keeper:merrick', {}),  # (10-21 night, the same word: the message-lantern house's window)
+    'merrick': ('merrick/ART-93', 'ART-93', 'keeper:merrick', {'avoid': ['#801c1c', '#b83428', '#e8624a']}),  # (10-21 night, the same word: the message-lantern house's window) (avoid red, 12-19: Griz, his ear file of 12-11, "some of Merrick's look like open wound instead of scar (too red) (work, and skeptical not as bad)" -- the throat's scar snapped off the red ramp's three bright reds, its seam left in the dark ones and the rest to the nearest skin: healed; Kren's stands. recut-1219)
     # three more, each with a south idle (10-22, the NPC cutter seat; Griz to the lanes desk: "more NPC art is in", then "one cutter for all 3"): Brennan the smith
     # and Venn Hale of the fighters' stables at their doors, Korvin of the Hex's betting slate (his place is the Hex seat's)
     # (`gap`, by page: how near a piece must be to join a drawing -- Brennan's broad shoulders stand 5 px apart on his idle and work pages, Venn Hale's rows 11 px,
@@ -203,7 +203,7 @@ PEOPLE = {
     # for barley portrait scenes" and his "Outbox sent and stuff in Fresh"): the art desk's ART-161-BARLEY-MAIL-CUTTER-HANDOFF, sorted to deep16/_src/barley/ART-161/ --
     # its five ImageGen originals, the coat's pages redrawn in the mail (BARLEY-MAIL-P01 his approved Idle 6, the blink on 5; P02-P05 the four moods), cut as the coat
     # is, at the coat's frame and anchor (`boxas`) so the face holds its place in the hero box when his look turns from the coat to the mail
-    'barley_mail': ('barley/ART-161/originals', 'BARLEY-MAIL', 'the hero box in his chain mail (js/counter.js C.HERO_PT barley_p3)', {'edge': True, 'pat': '%s-P%02d.png', 'bust': 66, 'layout': LAYOUT[:5], 'boxas': 'barley_coat', 'avoid': ['fire']}),
+    'barley_mail': ('barley/ART-161/originals', 'BARLEY-MAIL', 'the hero box in his chain mail (js/counter.js C.HERO_PT barley_p3)', {'edge': True, 'pat': '%s-P%02d.png', 'bust': 66, 'layout': LAYOUT[:5], 'boxas': 'barley_coat', 'avoid': ['fire'], 'unyellow': True}),  # (unyellow: his face's gold patches, 12-19 -- see unyellow())
     # Vivian Venn, the party's rogue (11-05, cutter-1105, the character/beast cutter): the art desk's VIVIAN-VENN-DIALOGUE-PORTRAITS, art-wanted section 37 (the
     # Opus lanes desk's deep dive on his "Do a deep dive and put an informed portrait/identity art request in for Vivian in the outbox please") -- HEADs 2 to 7,
     # the generator's originals (VIVIAN-HEAD-02-IDLE.png ...): idle 6, the four moods, and THE COIN 6 (rolled over the knuckles, palmed, the hand opened empty) in
@@ -218,7 +218,7 @@ PEOPLE = {
     'aurdin_ochre_full': ('aurdin/HERO-DIALOGUE-1104/AURDIN-OCHRE-DIALOGUE-PORTRAITS/sources', 'AURDIN', 'the open screen in Wizard\'s Robes (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5]}),
     'aurdin_red_full': ('aurdin/HERO-DIALOGUE-1104/AURDIN-RED-DIALOGUE-PORTRAITS/sources', 'AURDIN', 'the open screen out of robes (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5]}),
     'barley_coat_full': ('barley/HERO-DIALOGUE-1104/sources', 'BARLEY', 'the open screen in his coat (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5]}),
-    'barley_mail_full': ('barley/ART-161/originals', 'BARLEY-MAIL', 'the open screen in his chain mail (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5], 'boxas': 'barley_coat_full', 'avoid': ['fire']}),
+    'barley_mail_full': ('barley/ART-161/originals', 'BARLEY-MAIL', 'the open screen in his chain mail (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-P%02d.png', 'layout': LAYOUT[:5], 'boxas': 'barley_coat_full', 'avoid': ['fire'], 'unyellow': True}),
     'vivian_full': ('vivian/PORTRAITS-1104/originals', 'VIVIAN', 'the open screen, any counter she leads (js/counter.js C.heroFull)', {'edge': True, 'pat': '%s-HEAD-%02d-*.png', 'flip': True,
                'layout': [(2, [3, 3], ['idle'] * 6), (3, [1], ['attentive']), (4, [1], ['welcoming']), (5, [1], ['skeptical']), (6, [1], ['concerned']), (7, [3, 3], ['coin'] * 6)]}),
     # Amara of the wagon and Elsbeth at the tub (11-04, the cutter of 11-04): the art desk's HALFWAY-INN-AMARA-PORTRAITS and -ELSBETH-TUB-PORTRAITS, art-wanted
@@ -228,7 +228,11 @@ PEOPLE = {
     # (and her bucket, 11-07, the desk of 11-07: art-wanted section 38's HEAD 7, the art desk's ELSBETH_HEAD-7_BUCKET.png -- she rises with the pail, tips it over the
     # drugged lead on the drag and shouts; played once, js/secondact.js A.drag; Griz, 11-07: "pop her up like conversation, wake up! you're supposed to stop it")
     'elsbethtub': ('elsbeth/INN-TUB-PORTRAITS-1104', 'K', 'npc:elsbeth (the Halfway Inn, js/inn.js M.talk)', {'edge': True, 'pat': '%sP%02d-*.png', 'avoid': ['red', 'fire'],
-                   'layout': LAYOUT + [('elsbeth/ART-38-BUCKET-1107/ELSBETH_HEAD-7_BUCKET.png', [3, 3], ['bucket'] * 6)]}),
+                   'layout': LAYOUT + [('elsbeth/ART-38-BUCKET-1107/ELSBETH_HEAD-7_BUCKET.png', [3, 3], ['bucket'] * 6)],
+                   # (retint, 12-19: Griz, his ear file of 12-11, of the bucket's tip, "yes, but her attentive ribbon disappears" -- the bucket page is lit cold from
+                   # the right and the cut gave her cream ribbon the silver ramp, grey-blue in her brown hair; in a box round the ponytail's tie the light
+                   # silvers go to the warm steps of their own lightness her attentive face's ribbon is drawn in. recut-1219)
+                   'retint': {'bucket': ((100, 45, 135, 85), {'#b8c3d4': '#d8d4c4', '#8a96aa': '#b49a7c', '#636e82': '#94795f', '#6e6a66': '#94795f', '#475061': '#765e4a'})}}),
     # Katarina at the Halfway Inn (11-05, cutter-1105, on the lanes desk's relay of Griz's "cutter has Katarina it doesn't know about yet"): the art desk's
     # HALFWAY-INN-KATARINA-PORTRAITS, art-wanted section 35 -- H01-Idle.png to H06-Work.png, writing in her book at a table by the common room's fire, the table's near
     # edge her ledge (cut off, as a counter's); her work the book written in, blotted and closed over her fingers, played once
@@ -450,6 +454,15 @@ for _race, _pfx in (('elf', 'ELF'), ('gnome', 'GNOME'), ('halfelf', 'HALF-ELF'),
         PEOPLE['gen%s%s' % (_race, _who.lower())] = (os.path.dirname(_pg), '%s-%s' % (_pfx, _who), 'the unnamed %s (no counter id yet)' % _race.replace('halfelf', 'half-elf'),
             {'edge': True, 'noledge': (_race, _who) not in _RAIL, 'cutline': True, 'gap': {_pg: 3}, 'avoid': _AVOID[_race], 'moods': dict(zip(COSTUMES, HALFORC_MOODS)),
              'layout': [(_pg, [5, 5, 5, 4], ['idle'] * 6 + COSTUMES)]})
+# (12-19, Griz, his ear file of 12-11: "half-elf guy loses beard in one frame and arm in another" -- the art desk drew his scraper and drive-spear faces with the
+# right forearm gone into a dark curl at the cell's edge: the forearm put back from his `agent` face, whose body sits on theirs to a pixel (19 and 24 silhouette
+# pixels apart, measured). His barkeep face is drawn clean-shaven: not a cut's to give back -- the dream list. recut-1219)
+# (12-19, the same note: "haflng man cheeks go too red (nose tip) halfling woman same" -- their blush and nose tips snapped to the red ramp's bright #b83428 in hard
+# blots; the man's waistcoat wears that red too, so it is not left out of the cut: in a band across the cheeks and nose of every face it goes to the skin's own
+# warm shade. The mouths, below the band, keep theirs. recut-1219)
+for _n, _y1 in (('genhalflingman', 78), ('genhalflingwoman', 66)):
+    PEOPLE[_n][3]['retint'] = {'*': ((0, 36, 999, _y1), {'#b83428': '#aa6c4a'})}   # (the band's foot over the man's waistcoat, over the woman's mouth)
+PEOPLE['genhalfelfman'][3]['restore'] = {'scraper': ('agent', (118, 112, 165, 159), (1, 0)), 'drivespear': ('agent', (118, 112, 165, 159), (0, 1))}
 # TOBIN THORNE, Marko's son, nineteen, who wants out (11-21, the cutter seat cutter-1121, on Griz's "fresh isn't empty, more incoming as well"; art-wanted 92):
 # the art desk's ART-157-TOBIN-THORNE-CUTTER-HANDOFF, sorted to deep16/_src/tobin/2026-11-21-ART-157/ -- its untouched 1672x941 pages under SOURCES/pt_tobin/
 # (not its PORTRAITS-1440x810 review pages): Idle 6 (the sack on his left shoulder, the lids lowering on 4, closed on 5) and five stills: attentive, restless,
@@ -701,6 +714,52 @@ def reskin(rgb, fig, hue=80, k=1.0, sat=None, hues=(28, 52), smin=0.18, vmin=0.1
     return np.clip(np.round(out), 0, 255).astype(np.uint8)
 
 
+GOLD_SKIN = {(0xa4, 0x70, 0x1e): (0xaa, 0x6c, 0x4a), (0xdc, 0xa2, 0x38): (0xd4, 0x9a, 0x72), (0xf8, 0xd6, 0x7a): (0xf0, 0xc8, 0xa0)}
+SKIN = {(0x4a, 0x2a, 0x1e), (0x7a, 0x46, 0x30), (0xaa, 0x6c, 0x4a), (0xd4, 0x9a, 0x72), (0xf0, 0xc8, 0xa0)}
+SKIN_RING = 0.6
+
+
+def unyellow(px, passes=12):
+    """`unyellow` (12-19, Griz, his ear file of 12-11, of Barley in the chain mail: "lot of yellow showing in different emotes (face)"): the face's warm lights
+    snapped to the gold ramp -- his hair's -- and showed as yellow patches on the cheek. A gold pixel with more skin than gold or other round it (its 8 neighbours)
+    goes to the skin step of its own lightness; the hair, gold among gold, stays. Repeated so a patch goes from its edge in. First, whole: a patch of gold (4-joined)
+    whose ring round it is skin for SKIN_RING or more goes to skin at once -- a cheek's solid blob, which the edge rule cannot reach; the hair's ring is outline,
+    leather and the dark of the brows, so it stays. recut-1219"""
+    px = px.copy()
+    rgb = [tuple(int(v) for v in p) for p in px[..., :3].reshape(-1, 3)]
+    h, w = px.shape[:2]
+    sk = np.array([c in SKIN for c in rgb]).reshape(h, w) & (px[..., 3] > 0)
+    go = np.array([c in GOLD_SKIN for c in rgb]).reshape(h, w) & (px[..., 3] > 0)
+    rim = ndimage.binary_dilation(px[..., 3] == 0, structure=np.ones((3, 3), bool), iterations=2)   # (the clear round the figure, 2 px in: past its outline)
+    top = np.where((px[..., 3] > 0).any(axis=1))[0].min()
+    lab, nl = ndimage.label(go)
+    hair = np.zeros((h, w), bool)
+    for i in range(1, nl + 1):
+        comp = lab == i
+        if rim[comp].any() and np.where(comp)[0].min() <= top + 0.12 * h:   # (a patch that reaches the figure's rim from the head's top is hair: never touched, by either rule; one at the jaw's rim is a face's)
+            hair |= comp; continue
+        ring = ndimage.binary_dilation(comp, structure=np.ones((3, 3), bool)) & ~comp
+        if ring.sum() and sk[ring].mean() >= SKIN_RING:
+            for y, x in zip(*np.where(comp)):
+                px[y, x, :3] = GOLD_SKIN[tuple(int(v) for v in px[y, x, :3])]
+    for _ in range(passes):
+        rgb = [tuple(int(v) for v in p) for p in px[..., :3].reshape(-1, 3)]
+        h, w = px.shape[:2]
+        sk = np.array([c in SKIN for c in rgb]).reshape(h, w) & (px[..., 3] > 0)
+        go = np.array([c in GOLD_SKIN for c in rgb]).reshape(h, w) & (px[..., 3] > 0)
+        n = np.zeros((h, w), int); g = np.zeros((h, w), int)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy or dx:
+                    n += np.roll(np.roll(sk, dy, 0), dx, 1); g += np.roll(np.roll(go, dy, 0), dx, 1)
+        flip = go & ~hair & (n >= 4) & (n > g)
+        if not flip.any():
+            break
+        for y, x in zip(*np.where(flip)):
+            px[y, x, :3] = GOLD_SKIN[tuple(int(v) for v in px[y, x, :3])]
+    return px
+
+
 def ledge_top(piece, box):
     """the top row of a counter drawn under the hands -- a run of rows at the piece's foot whose ends stand within 3 px of its widest foot row,
     wider than the figure above it -- or the piece's foot if there is none (a coat's hem is as wide as the coat)"""
@@ -884,6 +943,8 @@ def cut_person(name):
             im = im.resize((w, h), Image.BOX).convert('RGBA')
             av = ov.get('avoid'); av = av.get(act, av.get('*')) if isinstance(av, dict) else av   # (an action's own, or every action's)
             px = pix.pixelate(im, 1, do_lift=False, avoid=av)   # (`avoid`: ramps or colours the snap leaves out -- tools/pixelate.py)
+            if ov.get('unyellow'):
+                px = unyellow(px)
             axk = ax * k
             if ov.get('flip'):                                   # (`flip`: mirrored after the cut, the anchor with it -- the art desk drew him looking screen left, and he sits bottom left looking right: Lymen's, 10-30, Griz "will need to be mirrored to be bottom left screen")
                 px = np.ascontiguousarray(px[:, ::-1]); axk = px.shape[1] - axk
@@ -916,9 +977,22 @@ def cut_person(name):
             dst = sheet[r * fh + ys0:r * fh + ys0 + sub.shape[0], i * fw + xs0:i * fw + xs0 + sub.shape[1]]
             on = sub[..., 3] > 0
             dst[on] = sub[on]
+        rt = ov.get('retint', {}); rt = rt.get(act, rt.get('*'))
+        if rt:                                               # (`retint`: {row or '*': ((x0, y0, x1, y1) in the cell, {from hex: to hex})} -- a colour swapped in a box of a row's every frame: Elsbeth's ribbon, the halflings' blush, 12-19)
+            (x0, y0, x1, y1), swap = rt; x1, y1 = min(x1, fw), min(y1, fh)   # (a box past the cell stops at its edge)
+            for i in range(len(small[act])):
+                cellp = sheet[r * fh + y0:r * fh + y1, i * fw + x0:i * fw + x1]
+                for fr_, to_ in swap.items():
+                    hit = (cellp[..., :3] == [int(fr_[k:k + 2], 16) for k in (1, 3, 5)]).all(-1) & (cellp[..., 3] > 0)
+                    cellp[hit, :3] = [int(to_[k:k + 2], 16) for k in (1, 3, 5)]
         meta['anims'][act] = {'y': r * fh, 'fw': fw, 'fh': fh, 'ax': axx, 'ay': ayy, 'frames': len(small[act]), 'fps': FPS.get(act, 1), 'ledge': [bool(f[3]) for f in small[act]]}
         if act in ov.get('moods', {}):
             meta['anims'][act]['mood'] = ov['moods'][act]           # (the still's drawn mood under a costume's row name: the generic half-orcs')
+    # `restore`: {row: (from row, (x0, y0, x1, y1) in the cell, (dy, dx))} -- a box of a row's first frame put back from another row's, read dy, dx off (the
+    # two bodies' own registration, measured): the half-elf man's forearm, 12-19
+    for act, (src, (x0, y0, x1, y1), (dy, dx)) in ov.get('restore', {}).items():
+        ra, rs = order.index(act), order.index(src)
+        sheet[ra * fh + y0:ra * fh + y1, x0:x1] = sheet[rs * fh + y0 + dy:rs * fh + y1 + dy, x0 + dx:x1 + dx]
     os.makedirs(ART, exist_ok=True)
     Image.fromarray(sheet, 'RGBA').save(os.path.join(ART, 'pt_%s.png' % name), optimize=True)
     json.dump(meta, open(os.path.join(ART, 'pt_%s.json' % name), 'w'), indent=1)

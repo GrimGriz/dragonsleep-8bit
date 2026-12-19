@@ -1910,71 +1910,71 @@
 }
 },
 "basilisk_p1": {
-"image": "art/basilisk_p1.png?v=254dbd675b",
+"image": "art/basilisk_p1.png?v=9ecf64d6f2",
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
-"top": 41,
+"top": 38,
 "anims": {
 "idle": {
 "y": 0,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 6,
 "fps": 6
 },
 "walk": {
-"y": 432,
+"y": 456,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 8,
 "fps": 10
 },
 "attack": {
-"y": 864,
+"y": 912,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 6,
 "fps": 10
 },
 "hurt": {
-"y": 1296,
+"y": 1368,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 6,
 "fps": 8
 },
 "flinch": {
-"y": 1728,
+"y": 1824,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 4,
 "fps": 10
 },
 "prone": {
-"y": 2160,
+"y": 2280,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 2,
 "fps": 6
 },
 "gaze": {
-"y": 2592,
+"y": 2736,
 "fw": 112,
-"fh": 54,
+"fh": 57,
 "ax": 56,
 "ay": 50,
 "frames": 6,
@@ -32867,7 +32867,7 @@ false
 "source": "deep16/_src/barley/HERO-DIALOGUE-1104/sources (the art desk's BARLEY, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_barley_mail": {
-"image": "art/pt_barley_mail.png?v=617f243b06",
+"image": "art/pt_barley_mail.png?v=2cb8d5627a",
 "fw": 61,
 "fh": 70,
 "ax": 31,
@@ -32946,7 +32946,7 @@ false
 "source": "deep16/_src/barley/ART-161/originals (the art desk's BARLEY-MAIL, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_barley_mail_full": {
-"image": "art/pt_barley_mail_full.png?v=589951e9bb",
+"image": "art/pt_barley_mail_full.png?v=7b72bd1458",
 "fw": 133,
 "fh": 154,
 "ax": 68,
@@ -34685,7 +34685,7 @@ true
 "source": "deep16/_src/elsbeth/ART-123-ELSBETH-PORTRAITS-PARTIAL (the art desk's H1, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_elsbethtub": {
-"image": "art/pt_elsbethtub.png?v=465dae4016",
+"image": "art/pt_elsbethtub.png?v=4fcf48de8c",
 "fw": 166,
 "fh": 165,
 "ax": 87,
@@ -35994,7 +35994,7 @@ false
 "source": "deep16/_src/gnome-townsfolk/handoff/ORIGINALS (the art desk's GNOME-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_genhalfelfman": {
-"image": "art/pt_genhalfelfman.png?v=226019c0fe",
+"image": "art/pt_genhalfelfman.png?v=abd7201171",
 "fw": 166,
 "fh": 160,
 "ax": 86,
@@ -36394,7 +36394,7 @@ true
 "source": "deep16/_src/halfelf-townsfolk/handoff/ORIGINALS (the art desk's HALF-ELF-WOMAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_genhalflingman": {
-"image": "art/pt_genhalflingman.png?v=6fd5959e72",
+"image": "art/pt_genhalflingman.png?v=a0b570401d",
 "fw": 159,
 "fh": 161,
 "ax": 82,
@@ -36594,7 +36594,7 @@ false
 "source": "deep16/_src/halfling-townsfolk/handoff/ORIGINALS (the art desk's HALFLING-MAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_genhalflingwoman": {
-"image": "art/pt_genhalflingwoman.png?v=93d39f540b",
+"image": "art/pt_genhalflingwoman.png?v=a8fe0ef1dd",
 "fw": 153,
 "fh": 154,
 "ax": 81,
@@ -40406,7 +40406,7 @@ true
 "source": "deep16/_src/mela/ART-90 (the art desk's ART-90, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_merrick": {
-"image": "art/pt_merrick.png?v=179395e41f",
+"image": "art/pt_merrick.png?v=38859e3024",
 "fw": 166,
 "fh": 156,
 "ax": 92,
@@ -60011,7 +60011,7 @@ true
 "source": "drawn by the art desk (ART-150-ULF-SILVERSANDS-TOWN-CUTTER-HANDOFF, 11-19: art-wanted section 91, his town figure in five views), cut by tools/road-town-sheet.py over tools/vivian-sheet.py; SW W NW mirrored; worn by no one yet: First Lamp is not on the grid"
 },
 "vampire_p1": {
-"image": "art/vampire_p1.png?v=1fd9a33878",
+"image": "art/vampire_p1.png?v=161e56b102",
 "fw": 32,
 "fh": 60,
 "ax": 16,
