@@ -45,6 +45,30 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- the re-cutter recut-1219 -- the basilisk standing on the floor in every view
+- built: `tools/basilisk-sheet.py` SINK_FAR -- S, SE, NE and N (their mirrors too) stand 3 px lower, the cell 3 px taller under the feet; E and W as 12-08 left them (`basilisk_p1`).
+- see it: `deep16/?gallery&shelf=creatures&rows=basilisk&lvl=3` -- turn it round.
+- judge: his 12-11 *"Yes, but he's hovering in the other ones..."* -- are its feet on the floor in every facing, not only E and W?
+- commits: `39371f6e` on `claude/recut-1219`
+
+### 2026-12-19 -- the re-cutter recut-1219 -- the vampire's To Bat and To Mist, once each, and the bat at the height To Bat leaves it
+- built: `tools/vampire-sheet.py` BAT_LIFT, every bat frame 8 px up; `deep16/js/ui.js`, To Bat and To Mist play once and hand on to the bat's and the mist's loop (they had looped through the reel's hold: his "runs twice", "shows twice before he turns").
+- see it: `deep16/?gallery&shelf=creatures&rows=vampire_p1&lvl=3` -- the reel's TO BAT, BAT, TO MIST, MIST (the old card's cues).
+- judge: his 12-11 *"runs twice"*, *"looks low to the ground compared"*, *"shows twice before he turns"* -- does each turn play once into its form, and the bat fly on from where To Bat ends?
+- commits: `39371f6e` on `claude/recut-1219`
+
+### 2026-12-19 -- the re-cutter recut-1219 -- Merrick's scar healed, Barley's mail face, Elsbeth's bucket ribbon
+- built: `tools/portrait-sheet.py` -- Merrick off the three bright reds (the seam kept dark); Barley's mail portraits (`barley_mail`, `barley_mail_full`) `unyellow` (the gold patches on his face to skin, the hair kept gold); Elsbeth's `bucket` row `retint` round the ponytail (the tie cream again, as in `attentive`).
+- see it: `deep16/?portraits&who=merrick,barley_mail,barley_mail_small,elsbethtub&lvl=3`
+- judge: his words -- Merrick *"look like open wound instead of scar (too red)"*; Barley *"lot of yellow showing in different emotes (face)"*; Elsbeth *"her attentive ribbon disappears"*. Does each now read right? (Barley's coat faces have the same gold patches; not touched, he named the mail.)
+- commits: `43e389d8` on `claude/recut-1219`
+
+### 2026-12-19 -- the re-cutter recut-1219 -- the new peoples' faces: the half-elf man's arm, the halflings' blush, the text box's name
+- built: `tools/portrait-sheet.py` -- the half-elf man's scraper and drive-spear forearm put back from his agent face (`restore`); the halflings' bright cheek and nose red to the skin's warm shade (`retint`); `deep16/js/counter.js`, the ?portraits text box names a face by the expression drawn (`mood`), its costume in brackets.
+- see it: `deep16/?portraits&who=genhalfelfman,genhalflingman,genhalflingwoman&lvl=3`
+- judge: his 12-11 *"half-elf guy loses beard in one frame and arm in another. text box is showing costume names not displayed expression. haflng man cheeks go too red (nose tip) halfling woman same"* -- the arm whole, the cheeks soft, the box naming the expression. The beard is not back: his barkeep face is drawn clean-shaven (the dream list).
+- commits: `43e389d8` on `claude/recut-1219`
+
 ### 2026-12-19 -- the grid seat grid-1219 -- the crawl along a face on the Crawling Walls, lit and said
 - built: clinging up a face (Spider Climb), the mouse is read at the cling's height first, so a click where the square along the face is drawn crawls there (before, the floor under the mouse was read and the face's drawn side made a climb pick); the squares the face walk reaches are lit at the cling's height, as the ground move's are, and the crawl's path dotted there; the cursor says **"along the face"** (", round the corner" where the walk turns onto another face) or **"climbs down off the face, then walks"** on a floor square (`deep16/js/ui.js` UI.clingSq, UI.clingWay, hoverPick, the move's draw)
 - see it: `deep16/?npc=giantspider,wolfspider,ettercap&vs=druid:3,fighter:3&lvl=3&map=crawlwalls` (his card `eyes-wallwalk-crawl-1210`'s door, at `&lvl=3`): the druid's Wild Shape to the wolf spider, a click on a face's foot with the height under the mouse to climb, then point along the face, round an inner corner, and at the floor. A show that holds the foes on their faces would serve better (the 12-10 card staged it so); the card seat's call
