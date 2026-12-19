@@ -11053,6 +11053,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       us.conds.asleep = { by: 'draught' }; var g7 = Bs.heroTurn(us), k7 = 0; while (k7++ < 6) { var s7 = g7.next(); if (s7.done) break; }
       okI9('a sleeper\'s skipped turn: "' + said7.join(' | ') + '"', said7.some(function (s) { return /sleeps on the supper's draught\./.test(s); }) && !said7.some(function (s) { return /cannot act/.test(s); }));
       var L8 = D.secondact && D.secondact.LINES; okI9('the supper\'s yield said: ' + JSON.stringify(L8 && [L8.doranYieldSup, L8.gennetYieldSup]), !!L8 && !!L8.doranYieldSup && !!L8.gennetYieldSup);
+      // 9. BACK ON THE CART LEVEL, THE CAMERA ON THE PARTY (12-19, the desk's relay of his "when I came down the stairs the camera was centered on a dwarf by a forge, not my
+      // character"): the road's way back walked with the mouse left in the view's west edge band, where that click was; the floor comes up on the party and holds there till
+      // the mouse moves (js/ui.js UI.ARM); moved and back at the edge, the view scrolls as ever (RED: it slid west a frame at a time onto the forge's folk)
+      var B9 = floorI9('?roam=hw_mouth&hour=12&lvl=3'), tr9 = (RI9.def.src8.triggers || []).filter(function (t) { return t.script === 'hw:back'; })[0], m9 = D.input.mouse, keepM9 = JSON.stringify(m9);
+      var sx9 = function () { var B = D.top(), t = B && B.roam && B.roam.token; if (!t) return null; var c = D.iso.center(t.x, t.y, 0); return Math.round(D.iso.toScreen(c.x, c.y).x); }, run9 = function (n) { for (var i = 0; i < n; i++) D.update(); };
+      m9.x = 4; m9.y = 150; m9.inWin = true; m9.inside = true;
+      var g9 = tr9 && RI9.fire(B9, tr9, [tr9.rect[0], tr9.rect[1]]), k9 = 0; while (g9 && k9++ < 400) { var s9 = g9.next(); if (s9.done) break; }
+      var Bc9 = D.top(); if (Bc9 && Bc9.baking) { Bc9.baking = false; Bc9.enter(); } run9(90); var held9 = sx9(), key9 = RI9.def.key;
+      m9.x = 60; run9(5); m9.x = 4; run9(30); var moved9 = sx9(); Object.assign(m9, JSON.parse(keepM9));
+      okI9('back from the road with the mouse at the west edge: on ' + key9 + ', the party at screen x ' + held9 + ' of ' + D.W + ' after 90 frames; the mouse moved and back at the edge, ' + moved9,
+        key9 === 'solskaft_cart' && Math.abs(held9 - D.W / 2) <= 2 && moved9 > held9 + 40);
     } catch (eI9) { repI9.errors.push(String(eI9 && eI9.stack || eI9).slice(0, 900)); }
     D.store.get = stGI9; D.store.set = stSI9; D.music = muI9;
     var preI9 = document.createElement('pre'); preI9.id = 'out'; preI9.textContent = 'BENCH16 ' + JSON.stringify(repI9);

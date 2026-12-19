@@ -523,10 +523,17 @@
     iso.zoom = z1; cam.x = wx - (ax - D.W / 2) / z1; cam.y = wy - (ay - D.H / 2) / z1;
   };
   var EDGE = 16; // the edge band that scrolls the view, in screen pixels (it was 4-6); past the canvas's edge, full speed
+  UI.ARM = { B: null, map: null, x: -1, y: -1, on: false, px: 3 }; // (the edge scroll held on a view just come up till the mouse moves 3 px: UI.camera, 12-19)
   UI.camera = function (B) {
     var m = I.mouse, iso = D.iso, cam = iso.cam, map = iso.map, bk = map.bake, z = iso.zoom;
     var free = !m.drag && !B.menu && !(B.req && ((B.req.prompt && !B.req.prompt.pick) || B.req.entry)); // (a pick on the grid looks round as a turn does)
-    if (free && m.inWin && !(m.inside && overUI(B) && m.y < D.H - 3)) {
+    // A VIEW JUST COME UP HOLDS TILL THE MOUSE MOVES (12-19, the solskaft-inn seat; his NOTE on the cart level at 32,2, "returning from the road to this map isn't player-focused
+    // (forge sweeper dwarf centered?)", then "when I came down the stairs the camera was centered on a dwarf by a forge, not my character"): the floor comes up centred on the
+    // party, but a mouse left in the edge band -- where the click that went there was -- scrolled it away at once, a frame at a time, onto whoever stood that side. A new
+    // scene or floor (UI.ARM) takes no edge scroll until the mouse has moved off the square it was on when the view came up
+    if (UI.ARM.B !== B || UI.ARM.map !== map) { UI.ARM.B = B; UI.ARM.map = map; UI.ARM.x = m.x; UI.ARM.y = m.y; UI.ARM.on = false; }
+    if (!UI.ARM.on && (Math.abs(m.x - UI.ARM.x) > UI.ARM.px || Math.abs(m.y - UI.ARM.y) > UI.ARM.px)) UI.ARM.on = true;
+    if (free && UI.ARM.on && m.inWin && !(m.inside && overUI(B) && m.y < D.H - 3)) {
       // past the edge counts for a band as wide again (and twice over); further out the mouse is parked, not pushing
       var push = function (d) { return d >= EDGE || d < -2 * EDGE ? 0 : d <= 0 ? 6 : 1.5 + 4.5 * (1 - d / EDGE); };
       cam.x += (push(D.W - 1 - m.x) - push(m.x)) / z;
