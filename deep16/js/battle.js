@@ -2865,6 +2865,8 @@
       // (Martial Advantage's blow: the drilled lunge where the sheet has one, a melee blow while an ally who can act stands by the target and the
       // turn's Martial Advantage is unspent -- hit or miss, the drill shows either way; its dice are the hit's, below. The hobgoblins' sheets, 10-07)
       if (att.martial && melee && !(att.turn && att.turn.martialUsed) && D.spr.anim(att.sheet, 'martial') && this.units.some(function (w) { return w !== att && w.side === att.side && G.standing(w) && RU.canAct(w) && G.dist(w, tgt) <= 5; })) att.anim = 'martial';
+      // (the panther's Pounce, SRD 5.1, 12-19: a claw that has moved 20 ft or more first plays the sheet's `pounce` row, the leap -- atk.proneMoved, below; the save is the knockdown's)
+      if (atk.proneMoved && melee && att.turn && (att.turn.moved || 0) >= atk.proneMoved && D.spr.anim(att.sheet, 'pounce')) att.anim = 'pounce';
       // (the Harbinger's Pounce, 10-08: the first melee blow of a turn he has moved 20 ft or more is the leap -- his `pounce` row, the hit on its frame 6 (the row's `release`, below);
       // js/traits.js lands it; the mirror ripple runs over him as he leaves the ground)
       if (att.pounce && melee && att.turn && !att.turn.pounceTried && (att.turn.moved || 0) >= (att.pounce.min || 20) && D.spr.anim(att.sheet, 'pounce')) {
@@ -3336,7 +3338,7 @@
     // (atk.unspell: a made thing's knockdown falls on its prey's magic, not its body -- the mirror wolf's on a spell held, the mirror worg's on a slot; true when it had magic to
     // fall on, and then there is no knockdown: js/seep.js S.mirrorBite, 11-13)
     var unsp = atk.unspell && atk.prone && !tgt.dead && tgt.hp > 0 && D.seep && D.seep.mirrorBite ? yield* D.seep.mirrorBite(this, att, tgt, atk) : false;
-    if (!unsp && atk.prone && !(atk.proneRage && !att.raging) && !tgt.dead && tgt.hp > 0 && !(atk.proneMax && (tgt.size || 1) > atk.proneMax) && (offSq || (!tgt.conds.prone && !tgt.noProne && !RU.immuneTo(tgt, 'prone')))) { // (proneMax: the largest it can knock down -- the mouther's bite, Medium or smaller, 10-06)
+    if (!unsp && atk.prone && !(atk.proneRage && !att.raging) && !(atk.proneMoved && !(att.turn && (att.turn.moved || 0) >= atk.proneMoved)) && !tgt.dead && tgt.hp > 0 && !(atk.proneMax && (tgt.size || 1) > atk.proneMax) && (offSq || (!tgt.conds.prone && !tgt.noProne && !RU.immuneTo(tgt, 'prone')))) { // (proneMax: the largest it can knock down -- the mouther's bite, Medium or smaller, 10-06)
       var ks = RU.save(tgt, 'str', atk.prone);
       this.card(['{r}' + nameOf(tgt) + '{/}: STR save  ' + RU.saveText(ks) + ' vs DC ' + ks.dc + '  ' + (ks.ok ? (offSq ? '{n}HOLDS THE EDGE{/}' : '{n}STAYS UP{/}') : offSq ? '{o}KNOCKED OFF THE EDGE{/}' : '{o}KNOCKED PRONE{/} {g}(half the move to rise){/}')]);
       if (!ks.ok) { if (offSq) yield* this.knockOff(tgt, offSq, att); if (!tgt.noProne && !RU.immuneTo(tgt, 'prone') && !(D.features && D.features.holdGround && D.features.holdGround(this, tgt, 'prone'))) tgt.conds.prone = true; D.sfx('hit'); }

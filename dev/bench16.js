@@ -19459,6 +19459,62 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preDD);
     return;
   }
+  // THE PANTHER, 12-19 (mode=panther1219; the cutter seat cut-1219): the SRD 5.1 Panther on the art desk's section 136, panther_p1 (tools/panther-sheet.py) -- 1. its block; 2. its sheet;
+  // 3. the Claw: with no run-up it plays `attack` and asks no save; after 20 ft moved it plays `pounce` and asks DC 12 STR (failed: prone); 4. the Bite on its `bite` row; 5. Keen Smell;
+  // 6. on the Pocket DM's shelf and on no table; 7. fought at level 1 by four at four seeds; 8. its show
+  if (get('mode', '') === 'panther1219') {
+    var repPA = { checks: [], errors: [], notes: [] }, d0PA = D.d;
+    function okPA(what, v) { repPA.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var FPA = D.FOES.panther, APA = FPA && FPA.attacks;
+      okPA('1 the block: ' + (FPA ? FPA.name + ', ' + FPA.type + ', CR ' + FPA.cr + ', AC ' + FPA.ac + ', ' + FPA.hp + ' HP, speed ' + FPA.speed + ', climb ' + FPA.climbs + '; Claw +' + APA.claw.atk + ' ' + APA.claw.dice + '+' + APA.claw.mod + ' prone DC ' + APA.claw.prone + ' after ' + APA.claw.proneMoved + ', Bite +' + APA.bite.atk + ' ' + APA.bite.dice + '+' + APA.bite.mod : 'none'),
+        !!FPA && FPA.type === 'beast' && FPA.cr === '1/4' && FPA.ac === 12 && FPA.hp === 13 && FPA.speed === 50 && FPA.climbs === 40 && FPA.size === 1 && FPA.perception === 14 && FPA.stealth === 6 && FPA.abil.dex === 15 &&
+        APA.claw.atk === 4 && APA.claw.dice === '1d4' && APA.claw.mod === 2 && APA.claw.prone === 12 && APA.claw.proneMoved === 20 && APA.bite.atk === 4 && APA.bite.dice === '1d6' && APA.bite.mod === 2 && FPA.multi === 1);
+      var SPA = D.SHEETS.panther_p1 && D.SHEETS.panther_p1.anims, wantPA = { idle: 4, walk: 8, attack: 6, bite: 6, pounce: 6, flinch: 4, hurt: 6, prone: 1 };
+      var rowsPA = SPA ? Object.keys(wantPA).filter(function (r) { return !SPA[r] || SPA[r].frames !== wantPA[r]; }) : ['no sheet'];
+      okPA('2 its sheet: ' + (SPA ? Object.keys(wantPA).map(function (r) { return r + ' ' + (SPA[r] ? SPA[r].frames : 0); }).join(', ') : 'none') + (rowsPA.length ? ' -- WRONG ' + rowsPA.join() : '') + '; contacts ' + (SPA && [SPA.attack.release, SPA.bite.release, SPA.pounce.release].join('/')) + ' (want 3/3/3)', !!SPA && !rowsPA.length && SPA.attack.release === 3 && SPA.bite.release === 3 && SPA.pounce.release === 3);
+      var topPA = D.spr && D.spr.top && D.spr.top('panther_p1');
+      okPA('2b its top ' + topPA + ' px', topPA >= 30 && topPA <= 60);
+      var BPA = D.npcFight('?npc=panther&vs=fighter:1&lvl=1', {}); D.battle = BPA; BPA.enter(); var kPA = 0; while (!BPA.order.length && kPA++ < 400) BPA.co.next();
+      var UPA = BPA.units.filter(function (u) { return u.kind === 'panther'; })[0], FIPA = BPA.units.filter(function (u) { return u.side === 'party'; })[0];
+      BPA.units.forEach(function (w) { if (w !== UPA && w !== FIPA) w.left = true; });
+      FIPA.x = UPA.x + 1; FIPA.y = UPA.y; FIPA.hp = FIPA.maxhp = 400; FIPA.ac = 5; D.grid.setup(D.grid.map, BPA.units);
+      BPA.active = UPA; D.rules.startTurn(UPA);
+      var blowPA = function (atk, moved, hiRoll) {
+        FIPA.conds.prone = false; UPA.turn.moved = moved;
+        var nd20 = 0; D.d = function (n) { if (n !== 20) return d0PA.apply(this, arguments); return nd20++ === 0 ? 19 : (hiRoll ? 1 : 19); }; // (the first d20 the attack's, a hit; the next the save's: a 1 fails it, a 19 holds)
+        var cards = [], c0 = BPA.card; BPA.card = function (l) { cards.push(String(l && l.join ? l.join(' ') : l)); return c0.apply(this, arguments); };
+        var seen = [], g = BPA.attack(UPA, FIPA, atk), r, v, n = 0;
+        do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; if (UPA.anim && seen.indexOf(UPA.anim) < 0) seen.push(UPA.anim); } while (!r.done && n++ < 20000);
+        BPA.card = c0; D.d = d0PA;
+        return { rows: seen.join('/'), save: cards.some(function (c) { return /STR save/.test(c); }), prone: !!FIPA.conds.prone };
+      };
+      var noRun = blowPA(APA.claw, 0, false), run = blowPA(APA.claw, 25, false), runFail = blowPA(APA.claw, 25, true);
+      okPA('3 the Claw with no run-up: rows ' + noRun.rows + ', save asked ' + noRun.save + '; after 25 ft: rows ' + run.rows + ', save asked ' + run.save + ', with a failed save (a 1): prone ' + runFail.prone,
+        noRun.rows.indexOf('pounce') < 0 && noRun.rows.indexOf('attack') >= 0 && !noRun.save && run.rows.indexOf('pounce') >= 0 && run.save && runFail.prone);
+      var bite = blowPA(APA.bite, 25, false);
+      okPA('4 the Bite plays ' + bite.rows + ' and asks no knockdown save', bite.rows.indexOf('bite') >= 0 && !bite.save);
+      okPA('5 Keen Smell: keen "' + FPA.keen + '"', FPA.keen === 'smell');
+      var PDPA = D.pocketdm, shelfPA = PDPA.SHOPS.filter(function (s) { return PDPA.shelf(s).indexOf('panther') >= 0; }).map(function (s) { return s.name; });
+      var tabsPA = window.DS.DATA.encounters || {}, onTabPA = Object.keys(tabsPA).filter(function (z) { return (tabsPA[z].groups || []).some(function (g) { return (g.e || []).some(function (e) { return e[0] === 'panther'; }); }); });
+      okPA('6 priced ' + (PDPA.price ? PDPA.price('panther') : '?') + ', on the shelf: ' + (shelfPA.join(', ') || 'none') + ', on no table: ' + (onTabPA.join(', ') || 'none'), shelfPA.length > 0 && !onTabPA.length);
+      var tabPA = [], fieldPA = true, endPA = true, clawPA = 0, pouncePA = 0, atkPA0 = D.Battle.prototype.attack;
+      D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'panther' && atk) { clawPA++; if (atk.proneMoved && att.turn && (att.turn.moved || 0) >= atk.proneMoved) pouncePA++; } return atkPA0.apply(this, arguments); };
+      for (var sPA = 0; sPA < 4; sPA++) {
+        D.seed = 1219 * 6007 + sPA * 101; var BLPA = D.npcFight('?npc=panther&vs=fighter:1,cleric:1,rogue:1,wizard:1&lvl=1&map=hexfloor&watch', {}); D.battle = BLPA; BLPA.enter();
+        var resPA = drive(BLPA), vLP = BLPA.units.filter(function (u) { return u.kind === 'panther'; })[0];
+        tabPA.push(resPA + ' R' + BLPA.round + (vLP ? ' (' + Math.max(0, vLP.hp) + ' HP left)' : '')); if (!vLP) fieldPA = false; if (resPA !== 'won' && resPA !== 'lost') endPA = false;
+      }
+      D.Battle.prototype.attack = atkPA0;
+      okPA('7 fought at level 1 by four, four seeds: ' + tabPA.join(', ') + ' -- fielded ' + fieldPA + ', ended ' + endPA + ', its blows ' + clawPA + ' (' + pouncePA + ' after a 20 ft run)', fieldPA && endPA && clawPA > 0);
+      var wPA = D.show && D.show.wanted ? D.show.wanted('panther_p1', 'panther') : [];
+      okPA('8 the show wants ' + wPA.join('/'), ['idle', 'walk', 'attack', 'bite', 'flinch', 'hurt'].every(function (r) { return wPA.indexOf(r) >= 0; }));
+    } catch (ePA) { repPA.errors.push(String(ePA && ePA.stack || ePA).slice(0, 900)); }
+    D.d = d0PA;
+    var prePA = document.createElement('pre'); prePA.id = 'out'; prePA.textContent = 'BENCH16 ' + JSON.stringify(repPA);
+    document.body.appendChild(prePA);
+    return;
+  }
   // THE HELL HOUND, 11-15 (mode=hellhound1115; the cutter-fresh-1115 seat): the SRD 5.1 Hell Hound on the art desk's ART-WANTED-64, hellhound_p1 (tools/hellhound-sheet.py),
   // its drawn smoke and fire off (Griz, 11-15: "should be done with the engine like we're doing other things") -- 1. its block; 2. the Bite on its `bite` row, 2d6 fire on
   // the hit; fire does nothing to it; 3. its Fire Breath on its `breath` row, the cone catching the fighter; 4. its sheet, every row; 5. its smoke on the air (js/looks.js

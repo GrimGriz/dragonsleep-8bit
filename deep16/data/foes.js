@@ -1244,6 +1244,22 @@
     multi: 2, twoHeads: true,
     src: 'SRD 5.1 Death Dog (CR 1, 200 XP; Medium monstrosity, neutral evil): AC 12, 39 HP (6d8 + 12), speed 40; STR 15 DEX 14 CON 14 INT 3 WIS 13 CHA 6; Perception +5, Stealth +4, darkvision 120, passive Perception 15; Two-Headed (advantage on Perception and on saves against being blinded, charmed, deafened, frightened, stunned or knocked unconscious); Multiattack, two Bites +4, reach 5, 1d6 + 2 piercing, and a DC 12 CON save against disease or poisoned until cured (here: the fight). Not built: the daily save and the hit point maximum cut of 5 (1d10) a day'
   },
+  // THE PANTHER (2026-12-19, the cutter seat cut-1219; art-wanted 136): the SRD 5.1 Panther (srd/19-misc-creatures.md), its sheet tools/panther-sheet.py. A Pocket DM addition, unmet in
+  // the story, IN NO FIGHT, ON NO TABLE (the BEASTS shelf, CR 1/4). BUILT: AC 12, 13 HP, speed 50, climb 40, Perception +4 and Stealth +6; Keen Smell (`keen`, js/rules.js RU.keen);
+  // the Claw (+4, 1d4 + 2 slashing, first in its list: the AI's one blow a turn) and the Bite (+4, 1d6 + 2 piercing); Pounce -- a claw after 20 ft or more of moving (`proneMoved`,
+  // js/battle.js: the straight line read as the turn's distance moved, as the Harbinger's) plays the sheet's `pounce` row and asks DC 12 STR or prone. NOT BUILT: the bonus-action Bite
+  // on a prone target (the grid's AI has no bonus-action blow for a beast; the Bite is on its sheet and the show, no rule plays it in a fight).
+  panther: {
+    name: 'Panther', type: 'beast', sheet: 'panther_p1', cr: '1/4', ac: 12, hp: 13, speed: 50, climbs: 40, size: 1, reach: 5,
+    abil: { str: 14, dex: 15, con: 10, int: 3, wis: 14, cha: 7 }, init: 2, perception: 14, stealth: 6,
+    saves: { str: 2, dex: 2, con: 0, int: -4, wis: 2, cha: -2 },
+    attacks: {
+      claw: { name: 'Claw', atk: 4, dice: '1d4', mod: 2, type: 'slashing', reach: 5, row: 'attack', prone: 12, proneMoved: 20 },
+      bite: { name: 'Bite', atk: 4, dice: '1d6', mod: 2, type: 'piercing', reach: 5, row: 'bite' }
+    },
+    multi: 1,
+    src: 'SRD 5.1 Panther (CR 1/4, 50 XP; Medium beast, unaligned): AC 12, 13 HP (3d8), speed 50, climb 40; STR 14 DEX 15 CON 10 INT 3 WIS 14 CHA 7; Perception +4, Stealth +6, passive Perception 14; Keen Smell; Pounce (a claw after 20 ft straight toward the target: DC 12 STR or prone; then a bonus Bite on the prone -- not built); Bite +4 1d6 + 2 piercing, Claw +4 1d4 + 2 slashing'
+  },
   // THE FEAST (11-26, the Thanksgiving seat; Griz: "Special Thanksgiving LobstaMonkee Fight (as they exist in the gameshow)", then "if we can get them as 'abberations' and into
   // the pocket DM with your map on the pocket DM, I should be able to build the module"): the art desk's three, ours and not the SRD's -- each block its STATBLOCK.md as the
   // art desk wrote it (deep16/_src/<id>/2026-11-26-<NAME>-COMBAT/), every one an ABERRATION on his word (the art desk had a plant, a monstrosity and a construct: the type is
@@ -1879,7 +1895,7 @@ window.D16.FOES.commonerwoman = Object.assign({}, window.D16.FOES.commoner, { sh
 // `keenSenses` (hearing and smell) reads the same. The SRD's other keen creatures (the bears, the cats, the hawks and owls, the jackal, the mastiff, the dire wolf, the hell
 // hound, the weres...) have no sheet yet; the owlbear took its line 11-11, the werewolf the same day, the griffon 11-12: a new sheet of one takes its line here
 (function (F) {
-  var KEEN = { wolf: 'hearing and smell', worg: 'hearing and smell', mirrorwolf: 'hearing and smell', mirrorworg: 'hearing and smell', /* (the made wolf and worg keep the SRD blocks' senses, 11-13) */grimlock: 'hearing and smell', troll: 'smell', giantrat: 'smell', ratswarm: 'smell', giantbat: 'hearing', batswarm: 'hearing', owlbear: 'sight and smell', werewolf: 'hearing and smell', werewolfpriest: 'hearing and smell', griffon: 'sight' };
+  var KEEN = { wolf: 'hearing and smell', worg: 'hearing and smell', mirrorwolf: 'hearing and smell', mirrorworg: 'hearing and smell', /* (the made wolf and worg keep the SRD blocks' senses, 11-13) */grimlock: 'hearing and smell', troll: 'smell', giantrat: 'smell', ratswarm: 'smell', giantbat: 'hearing', batswarm: 'hearing', owlbear: 'sight and smell', werewolf: 'hearing and smell', werewolfpriest: 'hearing and smell', griffon: 'sight', panther: 'smell' };
   Object.keys(KEEN).forEach(function (k) { if (F[k]) F[k].keen = KEEN[k]; });
 })(window.D16.FOES);
 window.D16.FOES.commonerchild = Object.assign({}, window.D16.FOES.commoner, { name: 'Child', size: 1,

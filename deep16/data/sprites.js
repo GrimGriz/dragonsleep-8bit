@@ -30905,6 +30905,93 @@
 ],
 "source": "drawn by the art desk (ART-133-COLDRIDGE-OWLBEAR, 11-11: art-wanted section 46), cut by tools/owlbear-sheet.py; SW W NW mirrored -- the SRD 5.1 Owlbear: deep16/data/foes.js owlbear"
 },
+"panther_p1": {
+"image": "art/panther_p1.png?v=5e6f232a02",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"top": 53,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 4,
+"fps": 6
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"y": 1024,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"bite": {
+"y": 1536,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 6,
+"fps": 12,
+"release": 3
+},
+"pounce": {
+"y": 2048,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 6,
+"fps": 10,
+"release": 3
+},
+"flinch": {
+"y": 2560,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 4,
+"fps": 12
+},
+"hurt": {
+"y": 3072,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 6,
+"fps": 8
+},
+"prone": {
+"y": 3584,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 1,
+"fps": 4
+}
+},
+"name": "Panther",
+"source": "drawn by the art desk (PANTHER-P1-136, 2026-12: the panther, five views), its native 72 x 64 cells snapped to the 64 by tools/panther-sheet.py (12-19, cut-1219); SW W NW mirrored -- the SRD 5.1 Panther: deep16/data/foes.js panther"
+},
 "papa_p1": {
 "image": "art/papa_p1.png?v=3cb340a9ee",
 "fw": 45,
