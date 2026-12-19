@@ -45,6 +45,48 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- solskaft-inn-1219 -- Asmund's niche answers a click
+- built: a click on a niche's face in the funerary (or any USE in a wall on Sólskaft's floors) walks to the square in front and uses it, as E does (deep16/js/solskaft.js SK.doorClick)
+- see it: `deep16/?solskaft&beat=asmund&lvl=3`, the party at `solskaft_below` 15,29; click the wall square just west, 14,29 (the niche's face)
+- judge: his "nothing happened, niche should be clickable" -- does the click bring ASMUND'S NICHE (LEAVE IT / TAKE IT)? TAKE IT then plays the garrison's fight (the card he could not reach on 12-11)
+- commits: branch `claude/solskaft-inn-1219`
+
+### 2026-12-19 -- solskaft-inn-1219 -- the catwalk's ladders and four lit panes
+- built: the ladder up its shaft at each end of the garrison's way behind the falls; on the catwalk the shaft's mouth in the ledge at each end with the ladder's head out of it; four lit panes high on the ledge's back wall (SK.dressUpLadders, SK.pic.pane, SK.pic.ladderDown)
+- see it: steps `['solskaft_garrison', 30, 24, 'the ladder up, east end']`, `['solskaft_garrison', 7, 24, 'the ladder up, west end']`, `['solskaft_catwalk', 23, 1, 'the ladder down, east end']`, `['solskaft_catwalk', 4, 1, 'the lit panes overhead']`; door `deep16/?solskaft&beat=catwalk&lvl=3`
+- judge: his "ladder up below and ladder down on this side aren't clear (is ladder, right?)" -- read as ladders now? his "4 lit glass panes the players technically can't reach" -- do the panes sell the glass?
+- commits: branch `claude/solskaft-inn-1219`
+
+### 2026-12-19 -- solskaft-inn-1219 -- the cistern room walled, its water led, its stair reached
+- built: the cistern room's walls faced in plain stone, the bricked cut and the conduit in them; a runnel from the conduit's mouth to the tank (the orchard's runnel, mossy at its edges); the fodder off the stair's foot in the stable so it can be walked to (js/skart.js WA.CISTERN, js/solskaft.js)
+- see it: steps `['solskaft', 34, 24, 'the cistern stair, walked to from the stable']` (the street's square 34, r7), then `['solskaft_cistern', 2, 1, 'the runnel from the mouth to the tank']`, `['solskaft_cistern', 3, 0, 'the bricked cut in its wall']`; door `deep16/?solskaft&beat=stable&lvl=3`
+- judge: his "not if the player can't get to it..." -- can he walk to the stair and up? his "something broken and half drawn above the tank, and the conduits mouth flows to nowhere" -- whole now, and the water reaching the tank?
+- commits: branch `claude/solskaft-inn-1219`
+
+### 2026-12-19 -- solskaft-inn-1219 -- the orchard's trees stiller under the glass
+- built: the fruit trees turn between their two nearly upright frames only, 1600 ms a frame (js/skart.js WA.FRUITSTILL)
+- see it: step `['solskaft_orchard', 11, 26, 'the trees']`; door `deep16/?solskaft&beat=orchard&lvl=3`
+- judge: his "being under glass, the trees probably shouldn't wiggle so much" -- still enough?
+- commits: branch `claude/solskaft-inn-1219`
+
+### 2026-12-19 -- solskaft-inn-1219 -- the garrison stores sell Gulch Silk and a Dome Whorl
+- built: content/shops.json qm: Rope Trick's and Tiny Hut's components on the shelf
+- see it: `deep16/?solskaft&beat=toll&lvl=3`, the quartermaster's shelves
+- judge: a bench confirms the stock (`mode=solskaftinn1219` check 5); the card seat may hold this as a bench and no card
+- commits: branch `claude/solskaft-inn-1219`
+
+### 2026-12-19 -- solskaft-inn-1219 -- the wagon yard as the walk has it
+- built: `?fight=wagon`'s yard re-laid -- the stable north of the inn, the wagon along the yard's north-south way with its box and the two greys to the north, the two in the bed at its back (deep16/data/maps.js yard, data/fights.js, js/innprops.js IP.dressYard)
+- see it: `deep16/?fight=wagon&lvl=3`; steps `['yard', 8, 9, 'the greys before the box']`, `['yard', 8, 14, 'the two in the back']`, `['yard', 7, 2, 'the stable, north of the inn']`
+- judge: his "the horses are at the back and the goblins are driving" and "the inn in the game has the stable north of the inn" -- right way round now?
+- commits: branch `claude/solskaft-inn-1219`
+
+### 2026-12-19 -- solskaft-inn-1219 -- the lake's log says why, the supper's yield said
+- built: a hero asleep on the supper's draught is logged "sleeps on the supper's draught", not "cannot act" (js/battle.js heroTurn); the supper's fight that ends on a yield names who yielded (js/secondact.js A.LINES doranYieldSup, gennetYieldSup)
+- see it: `deep16/?innshow&beat=sacnone` (the sleepers' turns in the log); `deep16/?innshow&beat=sacfaint` (the yield) -- the words on the scene simulator's REVIEW shelf when the card seat writes the card
+- judge: the two new lines' words; the sleepers' line is benched (`mode=solskaftinn1219` check 7)
+- commits: branch `claude/solskaft-inn-1219`
+
 ### 2026-12-19 -- the re-cutter recut-1219 -- the half-elf man's neck whole facing north (and the townsfolk's dark cloth)
 - built: `tools/race-townsfolk-sheet.py` lays the 12-08 navy key on the townsfolk -- the back of his neck, drawn near-black, had been keyed away with the ground; the same holes found and gone in the half-orc man and woman, Rue and Hal; `dev/navy-key-1208-check.py` reads these looks now.
 - see it: `deep16/?gallery&shelf=creatures&rows=folkhalfelfman_p1,folkhalflingwoman_p1&beside&lvl=3` -- turn them to face N (the old card's door).

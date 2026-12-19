@@ -43,6 +43,8 @@
     yielded: '{y}Gennet Waterby{/} sits down on the path, the lantern beside her, and says it to nobody: "It gave back. It always gave back."',
     doran: '{y}Doran Waterby{/} comes down out of the lake door with the woodaxe: "Not the boys."',
     doranYield: '{y}Doran{/} lowers the axe and goes to her.',
+    doranYieldSup: '{y}Doran{/} lets the axe down onto the boards and holds up his empty hand. "Enough. Enough."', // (12-19: the supper's yield said -- invented.json halfway-supper-yield-1219)
+    gennetYieldSup: '{y}{name}{/} sits down where she stands, among the bowls, and does not get up.',
     doranSit: '{y}Doran{/} does not rage. He sits down.',
     childTaken: '{y}{name}{/} takes the child\'s hand, and she goes with it. The due has no offering.',
     childLeft: 'The child stands where the inn lady left her, on the path, in the lantern\'s light.',
@@ -304,6 +306,10 @@
     if (/^(lost|lose|dead|ko)$/.test(String(o)) || A.wiped(B)) return;
     try { D.music((D.roam.def && D.roam.def.music) || 'inn'); A.musicBack = (A.musicBack || 0) + 1; } catch (eM) { } // (11-13, his "Combat music that starts at dinner should turn off at yield (and start back up when party token breaks to fight monster)": the house's own again; the thing's fight starts its own, A.lakeFight)
     var doranUp = A.standing(B, Y.doran), gennetUp = A.standing(B, Y.gennet);
+    // (who gave up, said, 12-19, the solskaft-inn seat, from his record of the faint tell's supper: the fight ended on Doran's yield after one blow with no word of it -- the
+    // first yield ends it, a Commoner at half after one blow; the yield's own line now, then the confession as before)
+    if (o === 'yielded') { var yl = [Y.doran, Y.gennet].filter(function (u) { return u && u.yields && u.hp > 0 && u.hp <= u.maxhp / 2 && B.units.indexOf(u) >= 0; })[0];
+      if (yl) yield* In.card(B, [yl === Y.doran ? A.LINES.doranYieldSup : A.LINES.gennetYieldSup.split('{name}').join(yl.name)], 300); }
     if (!gennetUp) f.gennetDead = 1; if (!doranUp) { f.doranDead = 1; if (f.doranDeadDay == null) f.doranDeadDay = In.day(D.roam.q); }
     if (!doranUp) { A.clear(B, Y); A.backRoomClear(B); In.lay(B, 'inn', true); yield* In.card(B, [A.LINES.poisonNoConfess], 420); f.dueUnfed = In.dueCycle(In.day(D.roam.q)); yield* A.dueMorning(B, 'none'); return; }
     // THE YIELD (re-cut 11-12 on his 0043Z notes, the inn seat of 11-12; Griz on the faint tell: "reverts to old models after yield, then pops scene to standing regular

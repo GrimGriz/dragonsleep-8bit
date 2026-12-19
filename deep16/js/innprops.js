@@ -550,6 +550,9 @@
       if (c === 'k') pcs.push(['yard_woodpile', x, y, 1, 1]);
       if (c === 'f' && y > 0 && y < H - 1 && x > 0 && x < Wd - 1 && at(x - 1, y) !== 'f') { var nr = 0; while (at(x + nr, y) === 'f') nr++; for (var rr = 0; rr + 2 <= nr; rr += 2) pcs.push(['yard_rail', x + rr, y, 2, 1]); }
       if (c === 'V' && at(x, y - 1) !== 'V' && at(x + 1, y) === 'W') { var wl = 1, wh = 0; while (at(x + wl, y) === 'W') wl++; while (at(x, y + wh) === 'V') wh++; if (wl === 4 && wh === 2) pcs.push(['yard_wagon', x, y, 4, 2, true, true]); }
+      // (along y, 12-19: the drawing as the walk lays it, unmirrored -- V V its box at the north end, the team before it, W W under the cover behind; his "the horses are at
+      // the back and the goblins are driving" on the along-x wagon, whose box the mirror turned away from its team)
+      if (c === 'V' && at(x - 1, y) !== 'V' && at(x, y - 1) !== 'V' && at(x + 1, y) === 'V' && at(x, y + 1) === 'W') { var yl = 1; while (at(x, y + yl) === 'W' && at(x + 1, y + yl) === 'W') yl++; if (yl === 4) pcs.push(['yard_wagon', x, y, 2, 4, false, true]); }
     }
     pcs.forEach(function (pc) {
       for (var i = 0; i < pc[3]; i++) for (var j = 0; j < pc[4]; j++) (function (i, j) {

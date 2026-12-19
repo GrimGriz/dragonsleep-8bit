@@ -1347,7 +1347,9 @@
     if (!RU.canAct(u)) {
       // (the down said at the first turn down, not every round after -- "Vivian is down." R3 to R11 in his Keeper fight of 19:03:49Z, 11-06; `downSaid` goes at the fall, below)
       var downQ = u.hp <= 0 && u.downSaid;
-      if (!downQ) this.card(['{g}' + u.name + (u.hp <= 0 ? ' is down.' : u.conds.paralyzed ? ' is held fast.' : u.conds.stunned ? ' is stunned.' : ' cannot act.') + '{/}']);
+      // (the why said, 12-19, the solskaft-inn seat, from his record of the lake's night: "R1 Lymen cannot act. / R1 Vivian cannot act." -- they were asleep on the supper's
+      // draught, js/secondact.js, as the foes' own line already said, js/ai.js)
+      if (!downQ) this.card(['{g}' + u.name + (u.hp <= 0 ? ' is down.' : u.conds.paralyzed ? ' is held fast.' : u.conds.stunned ? ' is stunned.' : u.conds.asleep ? (u.conds.asleep.by === 'draught' ? ' sleeps on the supper\'s draught.' : ' sleeps.') : u.conds.petrified ? ' is stone.' : u.conds.incapacitated ? ' is incapacitated.' : ' cannot act.') + '{/}']);
       if (u.hp <= 0) u.downSaid = true;
       yield downQ ? 12 : 40;
       if (u.hp > 0) D.magic.endTurn(this, u); // a held hero still gets the save at the end of the turn (the weaver's Hold, the chuul)

@@ -8,8 +8,12 @@
   var D = window.D16 = window.D16 || {};
   // the wagon's team (the inn yard; Griz 09-27: "add horses to the wagon"): hitched in front of the wagon, which faces +gx,
   // under the rail; two greys, each two squares nose to tail (11-11, RULED: "yes to the gulch and greys" -- a bay and a grey till then; the team is "the greys" in every word). Scenery: they hold their squares and startle when the run begins
-  var TEAM = [{ at: [8, 3], sheet: 'horsegrey_p1', facing: 7, foot: [2, 1], blocks: true, team: true },
-              { at: [8, 4], sheet: 'horsegrey_p1', facing: 7, foot: [2, 1], blocks: true, team: true }];
+  // (12-19, the solskaft-inn seat, his notes on ?fight=wagon: "the horses are at the back and the goblins are driving", and "the inn in the game has the stable north of
+  // the inn, this one had it in the south": the yard re-laid as the walk has it, data/maps.js yard -- the wagon along y, its box at the north end and the greys before it,
+  // heads north, each 1 x 2 along y as js/inn.js In.WAGONL.team; the two in the bed at its back, the south end)
+  var TEAM = [{ at: [8, 9], sheet: 'horsegrey_p1', facing: 5, foot: [1, 2], blocks: true, team: true },
+              { at: [9, 9], sheet: 'horsegrey_p1', facing: 5, foot: [1, 2], blocks: true, team: true }];
+  var BED = [[8, 14], [9, 14]]; // (the wagon's back: the yard's V W 2 x 4 at 8-9, 11-14)
   D.FIGHTS = [
     // the first rungs (09-27, the Cowork seat, on Griz's "proceed with 4"): the 8-bit game's own creatures on the one map,
     // placed by hand; each names its foes and no wave. The blocks are data/foes.js; they fight by ai.js brute().
@@ -184,10 +188,10 @@
     { id: 'wagon', level: 4, map: 'yard', name: 'The Wagon Yard', sub: 'the Halfway Inn, at night', music: 'boss', noFlee: true,
       intro: 'Two Dominion soldiers in black half plate step out. Willem goes for the team.',
       from: 'the 8-bit game: events.js S.wagonFight (Amara and Willem; there, they run on foot and a chase follows). The two soldiers are the ladder\'s own (the Dominion patrol\'s line soldiers), not the 8-bit game\'s', won: 'THE GLAMOUR IS BROKEN.',
-      foes: [{ id: 'amara', kind: 'amara', at: [9, 6] }, { id: 'willem', kind: 'willem', at: [8, 5], traces: true }, { id: 'ds1', kind: 'dominion', at: [10, 7] }, { id: 'ds2', kind: 'dominion', at: [9, 9] }], wave: null,
+      foes: [{ id: 'amara', kind: 'amara', at: [10, 10] }, { id: 'willem', kind: 'willem', at: [10, 9], traces: true }, { id: 'ds1', kind: 'dominion', at: [11, 11] }, { id: 'ds2', kind: 'dominion', at: [10, 13] }], wave: null,
       // in the wagon's bed, the cargo: goblins to the eye until the glamour breaks, then children (Griz, 09-27: "we need NPC goblin
       // or children in that wagon"; the 8-bit game's W.goblin, look kid once glamourBroken)
-      riders: [{ at: [4, 3], sheet: 'goblin_p2', after: 'kid1_p0', gz: 12 }, { at: [4, 4], sheet: 'goblin_p2', after: 'kid2_p0', gz: 12 }].concat(TEAM) },
+      riders: [{ at: BED[0], sheet: 'goblin_p2', after: 'kid1_p0', gz: 12 }, { at: BED[1], sheet: 'goblin_p2', after: 'kid2_p0', gz: 12 }].concat(TEAM) },
     // the 8-bit game's own wagon yard (events.js S.wagonFight fights it here, js/embed.js; not on the ladder: no level). Griz,
     // 09-27: "add horses to the wagon ... have willem try to unhook them for the first part of the fight (until he takes damage)
     // - then amara and willem will try to make the escape on foot - either succeeding switches to chase 1 fight 2". Willem at
@@ -199,8 +203,8 @@
     { id: 'wagonnight', story: true, map: 'yard', name: 'The Wagon Yard', sub: 'the Halfway Inn, at night', music: 'boss', runWhenHurt: 'willem', fledEnds: true, loosen: 3,
       intro: 'Steel comes out. Willem goes for the team; Amara stands between him and you.',
       from: 'the 8-bit game: events.js S.wagonFight', won: 'THE YARD IS QUIET.', escaped: 'THEY ARE AWAY UP THE ROAD.',
-      foes: [{ id: 'amara', kind: 'amara', at: [10, 6] }, { id: 'willem', kind: 'willem', at: [8, 5], traces: true }], wave: null,
-      riders: [{ at: [4, 3], sheet: 'kid1_p0', gz: 12 }, { at: [4, 4], sheet: 'kid2_p0', gz: 12 }].concat(TEAM) },
+      foes: [{ id: 'amara', kind: 'amara', at: [10, 10] }, { id: 'willem', kind: 'willem', at: [10, 9], traces: true }], wave: null,
+      riders: [{ at: BED[0], sheet: 'kid1_p0', gz: 12 }, { at: BED[1], sheet: 'kid2_p0', gz: 12 }].concat(TEAM) },
     // the chase's road fights (events.js S.wagonChase: caught1, then caught2). The first: run down on the road, they run again from
     // the first turn (Amara's Darkness, Willem's images, a full stride north), and either one over the far edge is the 8-bit's
     // 'fled' -- the chase on the map, then the second. The second: nowhere left to run (noFlee), to the end. js/embed.js passes

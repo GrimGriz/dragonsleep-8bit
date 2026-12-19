@@ -949,7 +949,7 @@ window.D16.MAPS.deep = {
 // The Halfway Inn's yard at night (the 8-bit game's wagon night), re-cut 09-27 (set design; Griz: "the battlemap for that
 // first fight seems small ... get closer to the 8-bit scene") from tools/mapgen.py build_halfway at the same bearings: the
 // road down the west side (off both ends: the way out), the wagon pulled in off it, the well and the hitching rail, the
-// inn's long wall on the east with its two doors (the four come out of the near one), the woodpile, the stable to the south.
+// inn's long wall on the east with its two doors (the four come out of the near one), the woodpile, the stable to the north (12-19: as the walk has it, js/inn.js In.ROWS -- his "the inn in the game has the stable north of the inn, this one had it in the south").
 window.D16.MAPS.yard = {
   plants: { trees: ['oak', 'young_oak'], bushes: 0.4, low: { on: 'g', kinds: ['grass_tuft_a', 'grass_tuft_b', 'grass_tuft_c'], share: 0.35 } }, // (2026-12-03, the maps seat: plants in a breeze -- js/plants.js)
   name: 'The Inn Yard',
@@ -961,21 +961,21 @@ window.D16.MAPS.yard = {
   road: 'y',
   rows: [
     ',,Tfffffffffffffffffff',
-    ',,T...........gggggggf',
-    ',,g..w..fff...gggggggf',
-    ',,T.VWWW......gggggggf',
-    ',,g.VWWW......gggggggf',
-    ',,g.........bbbbbbbbbb',
+    ',,T..bbbbbb...gggggggf',
+    ',,g..bbbbbb...gggggggf',
+    ',,T..bbbbbb...gggggggf',
+    ',,g...........gggggggf',
+    ',,g...w.....bbbbbbbbbb',
     ',,g.........bbbbbbbbbb',
     ',,g........kbbbbbbbbbb',
     ',,g........kb=bbbbbb=b',
     ',,g...........gggggggf',
     ',,g...........gggggggf',
+    ',,T.....VV....gggggggf',
+    ',,g.....WW....gggggggf',
+    ',,T.....WW.ffff.gggggf',
+    ',,g.....WW....gggggggf',
     ',,g...........gggggggf',
-    ',,T...........gggggggf',
-    ',,g.bbbbb.....gggggggf',
-    ',,T.bbbbb.....gggggggf',
-    ',,g.bbbbbk....gggggggf',
     ',,Tfffffffffffffffffff'
   ],
   entry: [[13, 9], [12, 9], [14, 9], [13, 10], [12, 10]],
