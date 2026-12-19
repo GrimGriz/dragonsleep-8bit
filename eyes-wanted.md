@@ -59,9 +59,9 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ### 2026-12-19 -- the re-cutter recut-1219 -- Merrick's scar healed, Barley's mail face, Elsbeth's bucket ribbon
 - built: `tools/portrait-sheet.py` -- Merrick off the three bright reds (the seam kept dark); Barley's mail portraits (`barley_mail`, `barley_mail_full`) `unyellow` (the gold patches on his face to skin, the hair kept gold); Elsbeth's `bucket` row `retint` round the ponytail (the tie cream again, as in `attentive`).
-- see it: `deep16/?portraits&who=merrick,barley_mail,barley_mail_small,elsbethtub&lvl=3`
-- judge: his words -- Merrick *"look like open wound instead of scar (too red)"*; Barley *"lot of yellow showing in different emotes (face)"*; Elsbeth *"her attentive ribbon disappears"*. Does each now read right? (Barley's coat faces have the same gold patches; not touched, he named the mail.)
-- commits: `43e389d8` on `claude/recut-1219`
+- see it: `deep16/?portraits&who=merrick,barley_mail,barley_mail_small,barley_coat,barley_coat_small,elsbethtub&lvl=3`
+- judge: his words -- Merrick *"look like open wound instead of scar (too red)"*; Barley *"lot of yellow showing in different emotes (face)"*, and in his coat too (his *"2 - yes fix face"*, 12-19, the same fix); Elsbeth *"her attentive ribbon disappears"*. Does each now read right?
+- commits: `43e389d8`, `3b1230ee` (the coat) on `claude/recut-1219`
 
 ### 2026-12-19 -- the re-cutter recut-1219 -- the new peoples' faces: the half-elf man's arm, the halflings' blush, the text box's name
 - built: `tools/portrait-sheet.py` -- the half-elf man's scraper and drive-spear forearm put back from his agent face (`restore`); the halflings' bright cheek and nose red to the skin's warm shade (`retint`); `deep16/js/counter.js`, the ?portraits text box names a face by the expression drawn (`mood`), its costume in brackets.
