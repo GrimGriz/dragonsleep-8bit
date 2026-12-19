@@ -1338,6 +1338,14 @@
     });
     return best && (best.e.x !== u.x || best.e.y !== u.y) && !(here != null && best.s <= here) ? best.e : null;
   }
+  // the nearest of hs with a square beside it -- within r of it -- that u could stand on, not its own (12-19, the AI lane's 12-11 item 3: "no room beside anyone" only where so)
+  function roomBeside(u, hs, r) {
+    var n = Math.ceil(r / 5) + (u.size || 1) + 1;
+    return hs.filter(function (w) { return G.standing(w); }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }).filter(function (w) {
+      for (var y = w.y - n; y <= w.y + n; y++) for (var x = w.x - n; x <= w.x + n; x++) if ((x !== u.x || y !== u.y) && G.dist(u, w, x, y) <= r && G.canStand(u, x, y)) return true;
+      return false;
+    })[0] || null;
+  }
   function belowIt(u, w) { return !!u.keepLevel && G.gzAt(w, w.x, w.y) < G.gzAt(u, u.x, u.y) - 2 * G.map.def.step; }
   // the way down the face to a climber (the Skylights' spiders; 10-05 night, Griz: "get the spiders wall-crawling climbers (particularly webbed ones) - spider spiderclimb faster on web
   // per SRD"): a hunter with a climb speed on the lip over one of ours hanging on a rope or a face goes over and down the face beside them -- the column next to theirs, its foot the
@@ -1352,10 +1360,23 @@
   // or down). { fr, x, y }, { stay } or null
   // one perched on a face (battle.js, a map's `perches`), no one in its reach along the face this turn (wallBiteSq found none): does it hold the wall? Hurt since its last turn,
   // it does not, and is perched no more; no one of the other side within 15 ft, it holds; one that near, it holds for two of its turns and then comes off the wall for them
+  // has w a shot that reaches u from where it stands (a clear line, in range): a ranged or thrown weapon, a stat block's ranged attack, an attack cantrip it knows (12-19)
+  function shotAt(B, w, u) {
+    var d = G.range(w, u); if (!G.los(w, u).clear) return false;
+    var wps = [w.weapon, w.alt].concat(w.weapons || []).filter(function (wp) { return wp && wp.range && (wp.ranged || wp.thrown || (wp.props || []).indexOf('thrown') >= 0); });
+    if (wps.some(function (wp) { return d <= (wp.range[1] || wp.range[0] || 0); })) return true;
+    if (Object.keys(w.attacks || {}).some(function (k) { var a = w.attacks[k]; return a && a.range && d <= (a.range[1] || a.range[0] || a.range); })) return true;
+    var M = D.magic; return (w.known || []).some(function (id) { var sp = M.data(id), g = M.geo ? M.geo(id) : null; return sp && sp.level === 0 && sp.dmg && g && /^(attack|rays)$/.test(g.shape) && d <= (g.range || 0); });
+  }
   function perchHolds(B, u) {
     var hp0 = u.perchHp == null ? u.hp : u.perchHp; u.perchHp = u.hp;
     if (u.hp < hp0) { u.perched = false; return false; }
-    var near = B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && G.dist(u, w) <= 15; });
+    // SEEN ON THE WALL, A MARK (12-19, the seat ai-1219 -- his ear file of 12-11 on the card eyes-crawl-hold-1210, verbatim: "Does holding the wall till someone comes under play
+    // well? No: no, they use ranged on you if they see you on the wall"; the card's fighter carried handaxes to throw, "AI would: shoots Vampire Spawn", while the spawn and the vampire held the
+    // wall 10 ft up round on round): one of the other side that sees it and has a shot that reaches it -- a bow or a thrown weapon, a ranged attack, an attack cantrip -- and the wait
+    // is over: it comes off the perch for them as any clinger does. Read so by the seat: "they" the heroes, "you" the one on the wall
+    if (B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && RU.canAct(w) && D.magic.sees(B, w, u) && shotAt(B, w, u); })) { u.perched = false; return false; }
+    var near =B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && G.dist(u, w) <= 15; });
     if (!near) { u.perchWait = 0; return true; }
     u.perchWait = (u.perchWait || 0) + 1; if (u.perchWait > 2) { u.perched = false; return false; }
     return true;
@@ -1915,7 +1936,10 @@
         if (!T.rankHeld) { B.card(['{g}' + the(B, u) + ' waits for an opening: no room beside ' + (tgt.side === 'party' ? tgt.name : the(B, tgt)) + '.{/}'], 200); yield 10; }
         yield* B.exec(u, { do: 'ready', pick: 'attack', atk: kW }); return;
       }
-      else if (!ranged.length) { B.card(['{g}' + the(B, u) + (belowIt(u, tgt) ? ' holds the edge: no one below in reach.' : G.winged(u) && G.dist(u, tgt) <= T.move + reachOf(u, hs) + 10 ? ' circles, waiting for an opening: no room beside anyone.' : ' paces: it cannot get at anyone.') + '{/}']); yield 20; } // (at the lip over the fight, held to the roof: said as what it is doing -- 10-05)
+      // (ROOM IT HAD NO FEET LEFT FOR, 12-19, the seat ai-1219 -- the AI lane's 12-11 item 3: his Guano dens of 12-09 19:48:01Z R1, a darkmantle flew its 30 ft to 10 ft off Lymen,
+      // alone, with the squares round him empty, and "circles, waiting for an opening: no room beside anyone" -- the line was said whenever it stood within its move and a stride
+      // of one, its move spent or not. Now "no room" only where there is none: with a free square beside one of them it could take, it says how far off the nearest such one stands)
+      else if (!ranged.length) { var roomR = !belowIt(u, tgt) && roomBeside(u, hs, reachOf(u, hs)); B.card(['{g}' + the(B, u) + (belowIt(u, tgt) ? ' holds the edge: no one below in reach.' : roomR ? ' can get no nearer this turn: ' + (roomR.side === 'party' ? roomR.name : the(B, roomR)) + ' is ' + G.dist(u, roomR) + ' ft off.' : G.winged(u) && G.dist(u, tgt) <= T.move + reachOf(u, hs) + 10 ? ' circles, waiting for an opening: no room beside anyone.' : ' paces: it cannot get at anyone.') + '{/}']); yield 20; } // (at the lip over the fight, held to the roof: said as what it is doing -- 10-05)
       if (u.dead || u.hp <= 0) return;
     }
     if (!T.action) return;

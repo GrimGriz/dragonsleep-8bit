@@ -150,7 +150,14 @@
     if (u.hp <= 0 || !RU.canAct(u) || B.over()) return;
     if (yield* S.toRoof(B, u)) return;
     if ((yield* S.oilDown(B, u)) && !T.action) return; // (his flask at a troll down and knitting, and the call for fire; with Action Surge still his, the blows follow)
-    var foes = foesUp(B, u); if (!foes.length) { yield 16; return; }
+    // no one he can see to go at (12-19, the seat ai-1219 -- the AI lane's 12-11 item 2: his Fresh Breach card of 12-10 21:46:37Z, R1 and R3, "AI would: readies" and not a line
+    // under it, the bulettes under the stone; the Roper card's R1 the same, the roper standing as a stone): a foe under the ground or out of the world, his mace READIED for its
+    // coming, as the class turn does (SRD 5.1 Ready; js/tactics.js TX.readyWanted); else said, never silent
+    var foes = foesUp(B, u);
+    if (!foes.length) {
+      if (T.action && !u.ready && D.tactics && D.tactics.readyWanted(B, u) && u.weapon && u.weapon.name) { yield* B.exec(u, { do: 'ready', pick: 'weapon' }); return; }
+      B.card(['{g}' + u.name + ' waits, the mace up: no one he can see to go at.{/}'], 160); yield 16; return;
+    }
     var full = P.phase >= 3, main = u.weapon, off = u.offhand, bonusUsed = false;
     // Second Wind (at full): hurt below two fifths, the bonus action
     if (full && u.feats && u.feats.secondWind && u.hp < u.maxhp * 0.4 && T.bonus) {

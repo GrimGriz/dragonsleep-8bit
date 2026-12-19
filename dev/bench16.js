@@ -6826,11 +6826,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var held = FOUR.map(function (k) {
           D.seed = 1211; var Bh = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bh.units.filter(function (w) { return w.kind === k; })[0], p = Bh.units.filter(function (w) { return w.side === 'party'; })[0];
           if (!u || !ftWM(u)) return k + ' not perched'; p.x = 20; p.y = 16; var at0 = u.x + ',' + u.y;
+          p.alt = null; p.weapons = []; (Bh.inv || []).length = 0; // (no shot at it: since 12-19 a perch is left the moment one who sees it has a shot that reaches it -- his ear file of 12-11, "they use ranged on you if they see you on the wall"; mode=ailead1219 check 6)
           D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u)); var on1 = ftWM(u) >= 5;
           D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u));
           return k + ' ' + at0 + (on1 ? ' held' : ' LEFT') + (ftWM(u) >= 5 ? ' held' : ' LEFT');
         });
-        okWM('5 the hold, two turns with no one near: ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
+        okWM('5 the hold, two turns with no one near and no shot at it: ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
         // 6 one of ours comes to the foot of the wall: it walks the face and bites from it
         var bit = ['spider', 'spiderswarm'].map(function (k) {
           D.seed = 1212; var Bb = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bb.units.filter(function (w) { return w.kind === k; })[0], p = Bb.units.filter(function (w) { return w.side === 'party'; })[0];
@@ -6851,8 +6852,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okWM('8 the cling door ' + door + ': ' + f8.map(function (u, i) { return u ? u.kind + ' ' + u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' : 'NONE'; }).join('; ') + ' (want the four, in the door\'s order, on the map\'s first four perches ' + want8.join('; ') + '; the door a show at level 3, its seed pinned)',
           f8.length === 4 && ['spiderswarm', 'spider', 'vampirespawn', 'vampire'].every(function (k, i) { var u = B8.units.filter(function (w) { return w.kind === k; })[0]; return u && u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' === want8[i]; }) && /[?&]lvl=3\b/.test(door) && /[?&]watch\b/.test(door) && /[?&]seed=\d+/.test(door));
         // 8b the door played: three rounds on, each of the four that lives is on a face (the hold is on screen long enough to judge), and no error
-        var on8 = [], rd8 = 0; if (B8) { playWM(B8, 3); rd8 = B8.round; on8 = f8.map(function (u) { return u.kind + (u.dead || u.hp <= 0 ? ' down' : ftWM(u) >= 5 ? ' on a face ' + ftWM(u) + ' ft' : ' OFF at ' + u.x + ',' + u.y); }); }
-        okWM('8b the door played to round ' + rd8 + ': ' + on8.join('; ') + ' (want none OFF)', !!B8 && on8.length === 4 && !on8.some(function (s) { return / OFF /.test(s); }));
+        // (the fighter's throws taken off first, 12-19: with them he sees and can hit the four, and since his ear file of 12-11 they come off for him -- mode=ailead1219 check 6 plays that)
+        var on8 = [], rd8 = 0; if (B8) { B8.units.forEach(function (w) { if (w.side === 'party') { w.alt = null; w.weapons = []; } }); (B8.inv || []).length = 0; playWM(B8, 3); rd8 = B8.round; on8 = f8.map(function (u) { return u.kind + (u.dead || u.hp <= 0 ? ' down' : ftWM(u) >= 5 ? ' on a face ' + ftWM(u) + ' ft' : ' OFF at ' + u.x + ',' + u.y); }); }
+        okWM('8b the door played, no shot at them, to round ' + rd8 + ': ' + on8.join('; ') + ' (want none OFF)', !!B8 && on8.length === 4 && !on8.some(function (s) { return / OFF /.test(s); }));
         // 9 a fight played out on it by the class AI: it ends, no error
         D.seed = 1214; var B9m = mkWM('?npc=giantspider,spider,spiderswarm&vs=fighter:3,cleric:3,rogue:3,wizard:3&lvl=3&map=crawlwalls&watch'); D.lastError = null; var e9 = playWM(B9m, 12);
         okWM('9 a fight played on it by the class AI, twelve rounds at the most: round ' + B9m.round + ', ' + (B9m.over() || 'not over') + ', errors ' + e9 + ' ' + (D.lastError || ''), !e9 && !D.lastError && (B9m.round > 1 || !!B9m.over()));
@@ -6970,6 +6972,102 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okWW('14 the fight played to its end or eight rounds with the giant spider on the face: ' + e14 + ' errors, round ' + B14.round + (D.lastError ? ', lastError ' + String(D.lastError).slice(0, 120) : ''), !e14 && !D.lastError);
     } catch (eWW) { repWW.errors.push(String(eWW && eWW.stack || eWW).slice(0, 900)); }
     var preWW = document.createElement('pre'); preWW.id = 'out'; preWW.textContent = 'BENCH16 ' + JSON.stringify(repWW); document.body.appendChild(preWW);
+    return;
+  }
+  // THE AI LANE'S FIGHT-FOUND LEADS OF 12-11 (mode=ailead1219; the seat ai-1219, on the lanes desk's brief of 12-19, Griz's "lane the fight found fixes"): his cards played again
+  // as their doors play them -- &door=<the door's query, url-encoded> and &trace=1 prints the record's transcript (js/record.js), the "== R.. AI would:" headers and the lines
+  // under them, as his play record reads. Without &trace the checks run (below)
+  if (get('mode', '') === 'ailead1219') {
+    var repAL = { checks: [], errors: [], log: [] };
+    function okAL(what, v) { repAL.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    // a door built as js/main.js builds it: ?fight=<id>&watch&seed=S&lvl=L, or the class floor's ?npc=...
+    function mkAL(q) {
+      D.lastError = null; var sq = /[?&]seed=(\d+)/.exec(q); D.seed = sq ? +sq[1] | 0 : 1;
+      var Bx;
+      if (/[?&]npc=/.test(q)) Bx = D.npcFight(q, D.npcRecord ? D.npcRecord(q) : undefined);
+      else { var fq = /[?&]fight=([a-z0-9]+)/.exec(q)[1], lq = /[?&]lvl=(\d+)/.exec(q), fd = D.fight(fq); Bx = new D.Battle({ ladder: true, fight: fq, level: lq ? +lq[1] : undefined, watch: /[?&]watch\b/.test(q), record: { fight: fd.id, name: fd.name, level: lq ? +lq[1] : fd.level } }); }
+      D.battle = Bx; Bx.enter(); return Bx;
+    }
+    function playAL(Bx, cap, each) {
+      var v, k = 0, r, prev = null;
+      while (Bx.co && k++ < 400000 && (Bx.round || 0) <= cap) {
+        try { r = Bx.co.next(v); } catch (eI) { repAL.errors.push(String(eI && eI.stack || eI).slice(0, 900)); break; }
+        v = undefined; if (r.done) break; var y = r.value;
+        if (each && Bx.active !== prev) { each(Bx, Bx.active, prev); prev = Bx.active; }
+        if (typeof y === 'number' || !y) continue; if (y.fx || y.entry || y.scene) continue;
+        if (y.prompt) { v = y.prompt.opts[0].value; continue; } if (y.turn) { v = { do: 'end' }; continue; }
+      }
+      return Bx;
+    }
+    // the record's steps as his transcript prints them (record.js transcript, its headers and its lines)
+    function textAL(Bx) {
+      var rc = Bx.rec || {}, out = (rc.opening || []).map(function (l) { return '   ' + l; });
+      (rc.steps || []).forEach(function (s) {
+        if (s.turnStart) out.push('== R' + s.round + ' ' + s.who + ' hp ' + s.hp + ' at ' + s.at.join(',') + '  AI would: ' + (s.turnStart.ai || []).map(function (a) { return a.why + ' ' + a.score; }).join(' | '));
+        (s.then || []).forEach(function (l) { out.push('   ' + String(l).replace(/\{\/?[a-z]*\}/g, '')); });
+      });
+      return out;
+    }
+    try {
+      if (get('trace', '')) {
+        if (get('spy', '')) { // (which of the class turn's parts took a turn: the rogue's own, the plain act -- a line in the transcript before what it did)
+          var TXs = D.tactics, rt0 = TXs.rogueTurn;
+          TXs.rogueTurn = function* (B, u) { var x0 = u.x, y0 = u.y, h0 = !!u.conds.hidden, r0 = yield* rt0.apply(this, arguments); B.logEntries.push({ id: null, text: 'SPY rogueTurn ' + u.name + ' ' + x0 + ',' + y0 + (h0 ? ' hidden' : '') + ' -> ' + u.x + ',' + u.y + ' took=' + r0 + ' left action ' + (u.turn && u.turn.action) + ' bonus ' + (u.turn && u.turn.bonus) }); return r0; };
+        }
+        var BxT = playAL(mkAL(decodeURIComponent(get('door', ''))), +get('rounds', 6));
+        repAL.log = textAL(BxT); repAL.log.push('result ' + (BxT.result || 'none') + ' round ' + BxT.round);
+        repAL.log.push.apply(repAL.log, BxT.units.map(function (u) { return u.name + ' ' + u.hp + '/' + u.maxhp + ' at (' + u.x + ',' + u.y + ')' + (u.dead ? ' dead' : ''); }));
+        okAL('traced', true);
+      } else {
+        var GA = D.grid, TXA = D.tactics, d0A = D.d, strip = function (s) { return String(s || '').replace(/\{\/?[a-z]*\}/g, ''); };
+        var runA = function (B, u, keep) { var n0 = (B.log || []).length; if (!keep) D.rules.startTurn(u); B.active = u; var g = D.ai.turn(B, u), v, q = 0, st; while (q++ < 20000) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } B.active = null; return strip((B.log || []).slice(n0).join(' / ')); };
+        var mkA = function (q) { D.seed = 1219; var B = D.npcFight(q, {}); D.battle = B; B.enter(); var k = 0; while (!B.order.length && k++ < 400) B.co.next(); B.dark = false; return B; };
+        var placeA = function (B, list) { list.forEach(function (p) { p[0].x = p[1]; p[0].y = p[2]; p[0].conds = {}; p[0].fz = null; }); B.units.forEach(function (w) { if (list.every(function (p) { return p[0] !== w; })) w.left = true; }); GA.setup(GA.map, B.units.filter(function (w) { return !w.left; })); B.cache = null; };
+        var cls = function (B, c) { return B.units.filter(function (u) { return u.cls === c; })[0]; }, kind = function (B, k) { return B.units.filter(function (u) { return u.kind === k; })[0]; };
+        var whys = function (B, u) { return TXA.plans(B, u).map(function (p) { return p.why; }).join(' | '); };
+        // a card door played to round n: each of our turns' header and the lines under it, by who and round (the record's steps, as his transcript reads them)
+        var turnsA = function (q, n) { var Bx = playAL(mkAL(q), n), o = {}; ((Bx.rec || {}).steps || []).forEach(function (s) { if (!s.turnStart) return; o[s.who + ' R' + s.round] = { ai: (s.turnStart.ai || []).map(function (a) { return a.why; }).join(' | '), then: (s.then || []).map(strip).join(' / '), conds: s.turnStart.conds || [] }; }); return o; };
+
+        // 1a THE TOUCH HE CANNOT REACH (the Roper card 12-10 R5-R7): a paladin restrained 10 ft from a friend at 0 weighs no Lay on Hands or Cure Wounds on him; free, he does
+        var B1 = mkA('?npc=bulette&vs=paladin:3,wizard:3&lvl=3'), pa1 = cls(B1, 'paladin'), wz1 = cls(B1, 'wizard'), bu1 = kind(B1, 'bulette');
+        placeA(B1, [[pa1, 5, 5], [wz1, 7, 5], [bu1, 15, 11]]); wz1.hp = 0; wz1.conds.unconscious = true;
+        D.rules.startTurn(pa1); pa1.conds.restrained = { by: bu1.id }; var w1h = whys(B1, pa1); delete pa1.conds.restrained; var w1f = whys(B1, pa1);
+        okAL('1a restrained 10 ft from the wizard at 0: no touch heal on him in the plans [' + w1h.slice(0, 160) + ']; free, there is one [' + w1f.slice(0, 160) + ']', !/(Lay on Hands|Cure Wounds) on /.test(w1h) && /(Lay on Hands|Cure Wounds) on /.test(w1f));
+        // 1b NO FOE IN SIGHT, A FRIEND DOWN (the Breach card 12-09 R3, its own door and seed): the bulette dived, Lymen at 4 hp 10 ft from Aurdin at 2 -- he heals him, he does not READY
+        var t1b = turnsA('?fight=bulette&watch&seed=22&lvl=3', 3), l1b = (t1b['lymen R3'] || {}).then || '';
+        okAL('1b the Breach card, R3: Lymen tends Aurdin with the bulette under [' + l1b.slice(0, 160) + ']', /CURE WOUNDS|lays on hands|Potion/.test(l1b) && !/Lymen readies/.test(l1b));
+        // 2 PYRO'S TURN SAYS WHAT IT DOES (the Fresh Breach card 12-10 R1): the bulettes under the stone, he readies his mace -- a line under his header, never none
+        var t2 = turnsA('?fight=hwbulette&watch&seed=1&lvl=6', 1), p2 = t2['pyro R1'] || {};
+        okAL('2 the Fresh Breach card, R1: Pyro\'s turn has its line [' + (p2.then || '').slice(0, 140) + ']', /Pyro (readies|waits)/.test(p2.then || ''));
+        // 3 "NO ROOM BESIDE ANYONE" ONLY WHERE THERE IS NONE (his Guano dens 12-09 R1): a darkmantle 10 ft off a lone paladin on the open floor, its move spent, every square round him free
+        var B3 = mkA('?npc=darkmantle&vs=paladin:3&lvl=3'), dm3 = kind(B3, 'darkmantle'), pa3 = cls(B3, 'paladin');
+        B3.fight = Object.assign({}, B3.fight, { fliers: false }); placeA(B3, [[dm3, 9, 6], [pa3, 11, 6]]); if (dm3.aura) dm3.aura.used = true; var sp3 = dm3.speed; dm3.speed = 0; var l3 = runA(B3, dm3); dm3.speed = sp3; // (no feet left: its speed held at 0 for the turn -- a turn's move given back by a Dash would walk it in) // (its Darkness Aura already spent, as the dens' second darkmantle's was not cast that turn) // (the dens' own: its wings not the flight AI's, liers: false; 10 ft off, its 30 ft already flown -- as his record's darkmantle, its walk and its Hide before the line)
+        okAL('3 a darkmantle 10 ft off, its move spent, a lone paladin, room round him: no "no room beside anyone" (' + GA.dist(dm3, pa3) + ' ft after) -- ' + l3.slice(-260), !/no room beside anyone/.test(l3));
+        // 4a NO HIDE INTO BLINDSIGHT (the Roper card 12-10 R1): a rogue 30 ft off a darkmantle, inside its 60 ft blindsight, does not try to hide
+        var B4 = mkA('?npc=darkmantle&vs=rogue:3&lvl=3'), dm4 = kind(B4, 'darkmantle'), ro4 = cls(B4, 'rogue');
+        placeA(B4, [[ro4, 4, 6], [dm4, 10, 6]]); var l4 = runA(B4, ro4);
+        okAL('4a a rogue in a darkmantle\'s blindsight: no Hide -- ' + l4.slice(0, 200), !/hides/.test(l4));
+        // 4b THE ACTION AFTER THE HIDE (the Harbinger card 12-11 R2): Vivian hides with Cunning Action and still strikes
+        var t4 = turnsA('?fight=harbinger&seed=636293&watch', 2), v4 = t4['vivian R2'] || {};
+        okAL('4b the Harbinger card, R2: Vivian\'s action is used after her hide [' + (v4.then || '').slice(0, 200) + ']', /Vivian > /.test(v4.then || ''));
+        // 4c THE REACH SHE WALKS OUT OF IS PRICED (the Harbinger card 12-11 R4): a pike trooper's 10 ft reach, 10 ft off her -- the cover walk weighs its blow (TX.coverLog)
+        var B4c = mkA('?npc=trooperpike&vs=rogue:3&lvl=3'), tp4 = kind(B4c, 'trooperpike'), ro4c = cls(B4c, 'rogue');
+        placeA(B4c, [[ro4c, 6, 6], [tp4, 8, 6]]); TXA.coverLog = []; D.rules.startTurn(ro4c); var cl4 = (TXA.coverLog = []), l4c = runA(B4c, ro4c, true); TXA.coverLog = null;
+        okAL('4c a pike\'s reach 10 ft off her: the cover walk priced its blow (' + cl4.length + ' weighed) -- ' + l4c.slice(0, 160), cl4.some(function (c) { return c.u === ro4c.name; }));
+        // 5 GREATER INVISIBILITY AT 3 HP UNDER THE DRINK LIGHT (the Harbinger card 12-11 R1): Aurdin at 3 hp does not spend his 4th on it
+        var a5 = t4['aurdin R1'] || {};
+        okAL('5 the Harbinger card, R1: Aurdin at 3 hp, no Greater Invisibility [' + (a5.ai || '').slice(0, 120) + ' :: ' + (a5.then || '').slice(0, 120) + ']', !!a5.ai && !/Greater Invisibility/.test(a5.ai.split(' | ')[0] || '') && !/Greater Invisibility/.test(a5.then || ''));
+        // 6 SEEN ON THE WALL, A MARK (his ear file 12-11, eyes-crawl-hold-1210): the card's fighter has handaxes to throw and sees them -- in round 1 none of the four only holds the wall
+        var B6 = playAL(mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), 1), l6 = strip((B6.log || []).join(' / '));
+        okAL('6 the crawl card, R1, a fighter with a throw in sight: none holds the wall -- ' + l6.slice(0, 240), !/holds the wall/.test(l6) && !repAL.errors.length);
+        // ... and where no one of the other side has a shot (the bow taken off him), the perch is held as the 12-10 build made it
+        var B6b = mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), f6 = B6b.units.filter(function (u) { return u.side === 'party'; })[0];
+        if (f6) { f6.alt = null; f6.weapons = []; (B6b.inv || []).length = 0; } playAL(B6b, 1); var l6b = strip((B6b.log || []).join(' / '));
+        okAL('6 ... with no shot to fear (the fighter\'s handaxes gone), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));
+        D.d = d0A;
+      }
+    } catch (eAL) { repAL.errors.push(String(eAL && eAL.stack || eAL).slice(0, 900)); }
+    var preAL = document.createElement('pre'); preAL.id = 'out'; preAL.textContent = 'BENCH16 ' + JSON.stringify(repAL); document.body.appendChild(preAL);
     return;
   }
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road

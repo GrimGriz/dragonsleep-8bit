@@ -357,6 +357,8 @@
   // ------------------------------------------------------------------ spells: each castable one at its best use
   function slotOf(e) { return e.levels && e.levels.length ? e.levels[0] : e.level; }
   // a spell's weight at a use: damage worth, control worth, a heal, a buff -- the spell's own `ai` where it has one
+  // the spells that give hit points back (the no-foe branch of TX.turn tends the hurt with them first: heal on a plan, 12-19)
+  TX.HEALS = /^(curewounds|healingword|masscurewounds|masshealingword|prayerofhealing|heal|massheal|goodberry)$/;
   function spellPlans(B, u, fs, allies) {
     var out = [], list = M.list(B, u).filter(function (e) { return e.ok; });
     list.forEach(function (e) {
@@ -386,11 +388,11 @@
       // the Harbinger's Drink Light (js/traits.js TR.drinker): a levelled spell he would drink now is worth what he leaves of it -- none at 3rd and under -- and costs its slot
       // all the same; once his reaction is spent on someone else's spell, it is worth casting again (11-03 night, his "casting a fireball after he drank someone elses spell
       // would be good tactic")
-      if (e.level > 0 && !(e.g.free || e.g.again || e.g.move) && D.traits && D.traits.drinker) { var dk = D.traits.drinker(B, u); if (dk) best.score *= 1 - D.traits.drinkChance(dk, e.level); } // (the spell's own level, as the drink reads it -- not the slot)
+      if (e.level > 0 && !(e.g.free || e.g.again || e.g.move) && D.traits && D.traits.drinker) { var dk = D.traits.drinker(B, u); if (dk) { var dkC = D.traits.drinkChance(dk, e.level); best.score = best.score * (1 - dkC) - dkC * Math.min(((dk.drinkLight && dk.drinkLight.per) || 0) * e.level, Math.max(0, dk.maxhp - dk.hp)); } } // (and what a drink gives him: he heals per a level of it -- 12-19, the AI lane's 12-11 item 5, Aurdin's Greater Invisibility drunk in his Harbinger card) // (the spell's own level, as the drink reads it -- not the slot)
       // a slot is dear: a leveled spell must beat what a cantrip or a swing would do by its level's cost (a spell already paid for is free)
       if (e.level > 0 && !e.g.free) best.score -= slot * 1.2 + TX.paceCost(B, u, slot); // (TX.paceCost: the day's fights still to come, 11-26)
       if (best.score <= 0) return;
-      out.push({ kind: 'spell', id: e.id, level: e.level, score: best.score, why: e.name + (best.t && best.t.name ? ' on ' + best.t.name : '') + (best.meta ? ' (' + best.meta.name + ')' : ''), bonus: e.g.time === 'B', meta: best.meta || null, at: best.from || null, go: castGo(B, u, e, slot, best) }); // (at: the square it walks to first -- TX.awayTurn, 12-05)
+      out.push({ kind: 'spell', id: e.id, level: e.level, score: best.score, why: e.name + (best.t && best.t.name ? ' on ' + best.t.name : '') + (best.meta ? ' (' + best.meta.name + ')' : ''), bonus: e.g.time === 'B', heal: TX.HEALS.test(e.id), meta: best.meta || null, at: best.from || null, go: castGo(B, u, e, slot, best) }); // (at: the square it walks to first -- TX.awayTurn, 12-05)
     });
     return out;
   }
@@ -717,7 +719,13 @@
   EV.greaterinvisibility = function (B, u, e, slot, fs, allies) {
     if (u.conc) return null;
     var t = allies.filter(function (w) { return G.standing(w) && G.dist(u, w) <= 5 && !w.conds.invisible; }).sort(function (a, b) { return TX.dpr(b) - TX.dpr(a); })[0];
-    return t ? { score: TX.dpr(t) * 0.5 * 3, t: t } : null;
+    if (!t) return null;
+    // (the rounds it is likely to stand to use it -- 12-19, the seat ai-1219, the AI lane's 12-11 item 5: his Harbinger card of 12-11 00:24:41Z R1, Aurdin at 3 hp in the reach of
+    // three Backhands cast it on himself, a 4th-level slot, and was down the next turn. Three rounds were counted whoever it went on: now its hit points over what can reach it this
+    // round deals into the unseen, disadvantage taken at 0.6 -- three rounds at most, a third of one at least)
+    var thr = fs.filter(function (f) { return RU.canAct(f) && G.dist(f, t) <= G.reachOf(f) + (f.speed || 30); }).reduce(function (s2, f) { return s2 + TX.dpr(f); }, 0);
+    var lives = thr > 0 ? Math.max(1 / 3, Math.min(3, t.hp / (thr * 0.6))) : 3;
+    return { score: TX.dpr(t) * 0.5 * lives, t: t };
   };
   // Mislead (09-28h: the Window's 9th, Willem's 5th past his register): unseen till it attacks or casts, and a double for a blow to go
   // at -- worth it to one hurt and pressed (built in magic.js; no weighing had it, so no AI cast it)
@@ -808,6 +816,13 @@
     if (!fs.length) {
       // a troll lying at 0 and no other foe standing (foesOf leaves it out, so TX.plans never ran): the burn that keeps it down -- the cantrip's, or the pack's Oil Flask (10-05)
       if (yield* TX.burnDown(B, u)) return;
+      // THE HEAL WITH NO FOE IN SIGHT (12-19, the seat ai-1219 -- the AI lane's 12-11 item 1, Griz's "lane the fight found fixes": his Breach card of 12-09 20:34:02Z R3, Lymen at
+      // 4 hp 10 ft from Aurdin at 2, "AI would: Cure Wounds on Aurdin 9.2", then "Lymen readies the Longsword" -- the bulette under the ground, so this branch readied and never
+      // weighed the heal its own list put first; the Fresh Breach's R3 the same). One of ours down or badly hurt is tended first: the best heal plan -- a bonus action's, then
+      // the action's (Cure Wounds, Lay on Hands, a potion: TX.plans, `heal`) -- walked to and given; then READY with what is left
+      var healP = function (bo) { return TX.plans(B, u, bo).filter(function (p) { return p.heal && p.score > 0.5; })[0]; };
+      var hb = T.bonus && !T.bonusSpell ? healP(true) : null; if (hb) { yield* hb.go(); if (u.dead || u.hp <= 0 || B.over()) return; }
+      var ha = T.action && !T.attacksLeft ? healP(false) : null; if (ha) { yield* ha.go(); if (u.dead || u.hp <= 0 || B.over()) return; }
       // a foe under the ground, or out of the world, and nothing else to do: READY for its coming (SRD 5.1 Ready; 10-02)
       if (T.action && !u.ready && TX.readyWanted(B, u)) { yield* TX.readyUp(B, u); return; }
       // no one it knows of: toward the nearest it can hear, then wait
@@ -847,11 +862,20 @@
     yield* keepOff(B, u);
   };
   // every plan for u's action weighed, best first; `bonus`: the bonus-action spells instead (the play record reads both: js/record.js)
+  // NO FEET TO WALK ON (12-19, the seat ai-1219 -- the AI lane's 12-11 item 1: his Roper card of 12-10 21:44:55Z R5-R7, Lymen restrained by a tendril 10 ft from Aurdin down,
+  // "AI would: Lay on Hands on Aurdin 90 | Cure Wounds on Aurdin 18.3 | strikes Roper 8.27", three rounds, the heal never given): a turn's move is its speed whatever holds it
+  // (rules.js startTurn), and the touch plans priced a walk from it -- the restrained (SRD 5.1: speed 0) and the dancer (Otto's: "must use all its movement to dance without
+  // leaving its space") have none. The plans are weighed with the move at 0 for those, and the turn's own move put back after
+  TX.stuck = function (u) { var c = u && u.conds || {}; return !!(c.restrained || c.grappled || c.dancing); };
   TX.plans = function (B, u, bonus) {
+    var T = u.turn, mv = T ? T.move : null, held = T && T.move > 0 && TX.stuck(u);
+    if (held) T.move = 0;
+    try {
     var fs = foesOf(B, u), allies = alliesOf(B, u), sp = spellPlans(B, u, fs, allies);
     var plans = bonus ? sp.filter(function (p) { return p.bonus; }) : weaponPlans(B, u, fs).concat(sp.filter(function (p) { return !p.bonus && !(u.turn && u.turn.noSpell); })); // (noSpell: the General's second action after a spell, 11-10)
     if (!bonus) TX.ACTIONS.forEach(function (f) { var p = f(B, u, fs, allies); if (p) plans = plans.concat(p); });
     return plans.sort(function (a, b) { return b.score - a.score; });
+    } finally { if (held) T.move = mv; }
   };
   // the action: every plan weighed, the best taken; nothing worth doing -- close in (Dash), or Dodge
   function* act(B, u) {
@@ -1324,7 +1348,7 @@
     var t = allies.filter(function (w) { return !w.dead && G.dist(u, w) <= 5 + u.turn.move && TX.healNeed(B, u, w) >= 1; }).sort(function (a, b) { return a.hp / a.maxhp - b.hp / b.maxhp; })[0];
     if (!t) return null;
     var amt = Math.min(u.feats.lay, t.maxhp - Math.max(0, t.hp));
-    return { kind: 'feature', why: 'Lay on Hands on ' + t.name, score: amt * TX.healNeed(B, u, t) + TX.raiseWorth(B, u, t, amt), go: function* () { // (TX.raiseWorth, 11-26)
+    return { kind: 'feature', heal: true, why: 'Lay on Hands on ' + t.name, score: amt * TX.healNeed(B, u, t) + TX.raiseWorth(B, u, t, amt), go: function* () { // (TX.raiseWorth, 11-26)
       if (G.dist(u, t) > 5) yield* walk(B, u, AI.approach(u, t, G.reach(u, u.turn.move), 5));
       if (G.dist(u, t) <= 5 && u.turn.action) yield* B.layOnHands(u, t, false, Math.min(u.feats.lay, t.maxhp - Math.max(0, t.hp)));
     } };
@@ -1350,7 +1374,7 @@
     });
     if (!best) return null;
     var t = best.t;
-    return { kind: 'item', id: pot.id, score: best.score, why: t === u ? 'drinks a ' + pot.name : 'a ' + pot.name + ' to ' + t.name, go: function* () {
+    return { kind: 'item', heal: true, id: pot.id, score: best.score, why: t === u ? 'drinks a ' + pot.name : 'a ' + pot.name + ' to ' + t.name, go: function* () {
       if (best.from) yield* walk(B, u, best.from);
       if (u.dead || u.hp <= 0 || !u.turn.action || !B.itemTargetOK(u, pot.id, t)) return;
       yield* B.exec(u, { do: 'item', id: pot.id, target: t });
@@ -1462,7 +1486,8 @@
       // is no more than half her speed -- and an edge is worth about 5 on a middling d20 (the odds of a roll that matters go from half to three in four, or to one in four), a disadvantage as much against)
       var se = B.stealthEdges(u, (T.moved || 0) + (e.cost || 0)), edge = se.hadv !== se.hdis ? (se.hadv ? 5 : -5) : 0;
       e.hide = all.every(function (f) { var n = B.nearOf(f, u); return (!n || !n.bonus ? B.earPP(f, u) : f.perception + (f.twoHeads ? 5 : 0) + RU.keenPP(B, f, u) + n.bonus) <= u.stealth + 10 + edge + (u.conds.pwt ? 10 : 0); })
-        && !D.Battle.mirrorOn(B, u).length; // (no square in a Mirror's eye: nothing hides in front of it -- she hid into one every round and never struck, his Harbinger fight of 11-03)
+        && !D.Battle.mirrorOn(B, u).length // (no square in a Mirror's eye: nothing hides in front of it -- she hid into one every round and never struck, his Harbinger fight of 11-03)
+        && !(D.Battle.hideFinders && D.Battle.hideFinders(B, u).finders.length); // (nor in what perceives without sight -- a darkmantle's blindsight, 60 ft: battle.js Battle.hideFinders, what the Hide itself asks. 12-19, the AI lane's 12-11 item 4: his Roper card of 12-10 21:44:55Z R1, two hides SEEN at once, 'within the Darkmantle's blindsight')
       e.beside = all.some(function (f) { return G.dist(u, f) <= Math.max(5, G.reachOf(f)); });
       e.far = chase.every(function (f) { return G.dist(u, f) > G.reachOf(f) + (f.speed || 30); }); // (past what any one that could run at her could cover, even seen)
     });
@@ -1470,7 +1495,9 @@
     var safe = sq.filter(function (e) { return e.hide && !e.beside; });
     if (!safe.length) return false;
     // seen with a foe beside her: out to cover and Hide, taking the blows it gets as she leaves (no Disengage: the bonus action is the Hide) -- if she can stand them
-    var adj = G.foesNear(u, u.x, u.y, 5);
+    // (every foe whose reach she stands in, not only those 5 ft off: the cover walk leaves them all -- 12-19, the AI lane's 12-11 item 4, his Harbinger card's R4: she walked out of
+    // his 15 ft reach and a hyena's for cover, 22 damage, and the blows were never priced)
+    var adj = all.filter(function (f) { return G.dist(u, f) <= Math.max(5, G.reachOf(f)); });
     if (adj.length && !u.conds.hidden) {
       // (the hedge, RULED 11-16: a foe that can crit her down counts twice its mean -- TX.coverOA; she holds where the mean alone would have walked her out)
       var oaJ = TX.coverOA(u, adj.filter(function (f) { return f.reaction > 0 && RU.canAct(f); }));
@@ -1494,6 +1521,14 @@
       yield* B.hide(u);
       if (!u.conds.hidden && T.action > 0 && !T.attacksLeft) yield* B.hide(u);
       u._hideFails = u.conds.hidden ? 0 : (u._hideFails || 0) + 1;
+      // (THE ACTION AFTER THE HIDE, 12-19, the seat ai-1219 -- the AI lane's 12-11 item 4: his Harbinger card of 12-11 00:24:41Z, R2, "AI would: strikes Harbinger 20.04", then
+      // "Vivian hides ... HIDDEN" and the turn over, her action unspent -- a Cunning Action hide took her turn whole, every round she was found. With the action still hers,
+      // she uses it -- from hiding where the Hide took: the best shot from where she stands, else the class turn's best plan where one is worth it (the strike it weighed, at advantage now))
+      if (cun && T.action > 0 && !T.attacksLeft && !u.dead && u.hp > 0 && !B.over()) { // (and where the Hide would not take -- a Mirror's eye turned on her as she went, his R4 -- the action is not left unspent either)
+        var shH = rogueShots(B, u, all, foesOf(B, u), [{ x: u.x, y: u.y, cost: 0 }]).sort(function (a, b) { return b.score - a.score; })[0];
+        var pH = !(shH && shH.score > 0.5) ? TX.plans(B, u)[0] : null; // (nothing worth the action: she keeps her cover -- not the class turn's Dash into the open)
+        if (shH && shH.score > 0.5) yield* swingAll(B, u, shH.wp, shH.t); else if (pH && pH.score > 0.5) yield* pH.go();
+      }
       return true;
     }
     return false;
