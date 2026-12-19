@@ -759,7 +759,7 @@
     if (!sub(att, 'Path of the Sand', 3) || !att.conds.raging || atk.ranged || !att.turn || att.turn.sanded || tgt.dead || tgt.hp <= 0 || tgt.conds.prone || tgt.noProne || RU.immuneTo(tgt, 'prone') || (tgt.size || 1) > 2) return;
     att.turn.sanded = true;
     var dc = 8 + att.prof + D.mod(att.abil.str), sv = RU.save(tgt, 'str', dc);
-    B.card(['  {o}down in the sand{/}: ' + Nm(B, tgt) + ' STR ' + RU.saveText(sv) + ' vs DC ' + dc + '  ' + (sv.ok ? '{n}keeps its feet{/}' : '{o}PRONE{/}')], 240);
+    B.card(['  {o}down in the sand{/}: ' + Nm(B, tgt) + ' STR ' + RU.saveText(sv) + ' vs DC ' + dc + '  ' + (sv.ok ? '{n}keeps footing{/}' : '{o}PRONE{/}')], 240);
     if (!sv.ok && !(D.features && D.features.holdGround && D.features.holdGround(B, tgt, 'prone'))) tgt.conds.prone = true; // (HOLD GROUND, 10-30)
     yield 10;
   };
@@ -872,7 +872,7 @@
     if (onWeaponHitGR) yield* onWeaponHitGR(B, att, tgt, atk, crit);
     if (atk.sweep && !tgt.dead && tgt.hp > 0 && !tgt.conds.prone && !tgt.noProne && !RU.immuneTo(tgt, 'prone') && (tgt.size || 1) <= 2) {
       var sv = RU.save(tgt, 'dex', F.SWEEP_DC);
-      B.card(['  {o}swept{/}: ' + nm(B, tgt) + ' DEX ' + RU.saveText(sv) + ' vs DC ' + F.SWEEP_DC + '  ' + (sv.ok ? '{n}keeps its feet{/}' : '{o}PRONE{/}')], 200);
+      B.card(['  {o}swept{/}: ' + nm(B, tgt) + ' DEX ' + RU.saveText(sv) + ' vs DC ' + F.SWEEP_DC + '  ' + (sv.ok ? '{n}keeps footing{/}' : '{o}PRONE{/}')], 200);
       if (!sv.ok && !(D.features && D.features.holdGround && D.features.holdGround(B, tgt, 'prone'))) tgt.conds.prone = true; // (HOLD GROUND, 10-30)
       yield 8;
     }
@@ -1221,7 +1221,7 @@
     else if (pick === 'breakstride') { tgt.conds.stride = { by: att.id }; B.card(['  {y}BREAK STRIDE{/}: ' + D.Battle.nm(tgt) + ' is slowed  {g}(10 ft less speed through its next turn){/}'], 220); }
     else if (pick === 'takelegs') {
       var dcL = F.playDC(att), svL = RU.save(tgt, 'str', dcL);
-      B.card(['  {y}TAKE THE LEGS{/}: ' + D.Battle.nm(tgt) + ' STR ' + RU.saveText(svL) + ' vs DC ' + dcL + '  ' + (svL.ok ? '{n}keeps its feet{/}' : '{o}PRONE{/}')], 240);
+      B.card(['  {y}TAKE THE LEGS{/}: ' + D.Battle.nm(tgt) + ' STR ' + RU.saveText(svL) + ' vs DC ' + dcL + '  ' + (svL.ok ? '{n}keeps footing{/}' : '{o}PRONE{/}')], 240);
       if (!svL.ok && !(F.holdGround && F.holdGround(B, tgt, 'prone'))) tgt.conds.prone = true; // (HOLD GROUND, 10-30)
     }
     else if (pick === 'spook') {

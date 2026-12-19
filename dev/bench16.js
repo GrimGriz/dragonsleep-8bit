@@ -24316,7 +24316,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var n1b = (h1.B.log || []).length; pinLd(1, 18, 2); runLd(h1.B.exec(h1.L, { do: 'attack', target: h1.f })); D.d = d0Ld; var l1b = logLd(h1.B, n1b);
       RULd.startTurn(h1.L); h1.B.active = h1.L; var n1c = (h1.B.log || []).length; pinLd(1, 18, 19); runLd(h1.B.exec(h1.L, { do: 'attack', target: h1.f })); D.d = d0Ld; var l1c = logLd(h1.B, n1c);
       okLd('TAKE THE LEGS (placed ' + h1.ok + '; the wizard\'s STR save ' + FLd.saveOf(h1.f, 'str') + ', WIS ' + FLd.saveOf(h1.f, 'wis') + '): "' + ((l1.match(/TAKE THE LEGS[^/]*/) || [''])[0]) + '" -- prone ' + p1 + ', openings ' + o1 + ' -> ' + o1b + '; a second hit that turn plays nothing (' + !/TAKE THE LEGS/.test(l1b) + '); the next turn, saved: "' + ((l1c.match(/TAKE THE LEGS[^/]*/) || [''])[0]) + '", prone ' + !!h1.f.conds.prone + ', openings ' + h1.L.feats.openings,
-        h1.ok && /TAKE THE LEGS.*DC 13.*PRONE/.test(l1) && p1 && o1b === o1 - 1 && !/TAKE THE LEGS/.test(l1b) && /keeps its feet/.test(l1c) && !h1.f.conds.prone && h1.L.feats.openings === o1 - 2);
+        h1.ok && /TAKE THE LEGS.*DC 13.*PRONE/.test(l1) && p1 && o1b === o1 - 1 && !/TAKE THE LEGS/.test(l1b) && /keeps footing/.test(l1c) && !h1.f.conds.prone && h1.L.feats.openings === o1 - 2);
       // 3b. a Huge one: no legs to take -- SPOOK, the next he knows, in its place
       var g3 = { size: 3, conds: {}, hp: 10, noProne: false }; okLd('a Huge one\'s legs are not taken (' + !FLd.legsTakeable(g3) + '); a Large one\'s are (' + FLd.legsTakeable({ size: 2, conds: {}, hp: 10 }) + ')', !FLd.legsTakeable(g3) && FLd.legsTakeable({ size: 2, conds: {}, hp: 10 }));
       // 4. SPOOK by the AI's choice on a fighter 3 (weaker at WIS than STR): a hit, the WIS save failed -- frightened of the Ledger; through the end of his turn, gone at the end of his next
@@ -35777,6 +35777,110 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     if (errs.length) repRC.errors = repRC.errors.concat(errs);
     var preRC = document.createElement('pre'); preRC.id = 'out'; preRC.textContent = 'BENCH16 ' + JSON.stringify(repRC);
     document.body.appendChild(preRC);
+    return;
+  }
+  // THE FIGHT-FOUND FIXES OF 12-11, BUILT (mode=grid1219; the grid seat grid-1219, on the lanes desk's seats of 12-19 -- Griz: "Do seats for the 'open from 12-11'", and on 12-11 "lane the
+  // fight found fixes"): the grid's rules lane's 12-11 items 2 and 3 and its climb on the Crawling Walls, the bestiary's roper tendril, the menus' "No attack left", the play records'
+  // items 9, 10 and 12 -- each check RED on the files before it (a byte-exact swap), but the pull-off's (A3), which reads the ring as it stood: the lead struck
+  if (get('mode', '') === 'grid1219') {
+    var repGQ = { checks: [], errors: [] }, d0GQ = D.d, keepGQ = window.localStorage.getItem('deep16.plays'), GQ = D.grid, UIq = D.ui;
+    function okGQ(what, v) { repGQ.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkGQ(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function runGQ(it) { var r, v, n = 0; while (it && n++ < 20000) { r = it.next(v); v = undefined; if (r.done) return r.value; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; if (y && y.aim) v = D.battle.readyAuto(y.aim.who, y.aim.rd, y.aim.ctx); } }
+    function sideGQ(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function logGQ(Bx, n) { return (Bx.log || []).slice(n).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); }); }
+    function srcGQ(p) { var x = new XMLHttpRequest(); x.open('GET', p, false); x.send(); return x.responseText || ''; }
+    try {
+      // A1 "keeps its feet" on a named hero (the Keeper 12-11 00:20:12Z R1, "Barley: STR ... vs DC 15 keeps its feet"): a hero-name line takes no pronoun -- "keeps footing", in
+      // every save card that names a hero or a foe; the Keeper's log reader knows both words
+      var srA = ['features.js', 'keeper.js', 'mpmon.js'].map(function (f) { var s = srcGQ('../deep16/js/' + f); return [f, (s.match(/keeps its feet\{\/\}/g) || []).length, (s.match(/keeps footing\{\/\}/g) || []).length]; });
+      var klA = srcGQ('../deep16/js/keeperlog.js');
+      okGQ('A1 the save cards: ' + srA.map(function (a) { return a[0] + ' "keeps its feet" x' + a[1] + ', "keeps footing" x' + a[2]; }).join('; ') + '; the Keeper\'s log reader knows "keeps footing" ' + /keeps footing/.test(klA) + ' (want none, 3/2/1, true)',
+        srA.every(function (a) { return a[1] === 0; }) && srA[0][2] === 3 && srA[1][2] === 2 && srA[2][2] === 1 && /keeps footing/.test(klA));
+      // A2 "goes down." twice (climbfloor 12-09 20:37:54Z R4: the black pudding's Pseudopod, 5 bludgeoning then its acid on the druid the bludgeoning dropped): one fall, one card; and a
+      // paladin down already is not stood up by Relentless when struck again on the floor
+      var BA = mkGQ('?npc=goblin&lvl=3&vs=druid:3,paladin:3'), drA = sideGQ(BA, 'party').filter(function (u) { return u.cls === 'druid'; })[0], paA = sideGQ(BA, 'party').filter(function (u) { return u.cls === 'paladin'; })[0];
+      drA.hp = 5; delete drA.beast; drA.conds = {}; var nA = (BA.log || []).length; BA.hurt(drA, 5, 'bludgeoning'); BA.hurt(drA, 21, 'acid'); var lA = logGQ(BA, nA), dnA = lA.filter(function (l) { return /goes down/.test(l); }).length;
+      okGQ('A2 a blow of two kinds on a druid at 5: "goes down." x' + dnA + ', hp ' + drA.hp + ', down ' + !!drA.ko + ' (want 1, 0, true) -- ' + lA.join(' / ').slice(0, 200), dnA === 1 && drA.hp === 0 && !!drA.ko);
+      paA.hp = 3; paA.feats = paA.feats || {}; paA.feats.relentless = 0; BA.hurt(paA, 3, 'slashing'); paA.feats.relentless = 1; var nA2 = (BA.log || []).length; BA.hurt(paA, 4, 'slashing'); var lA2 = logGQ(BA, nA2);
+      okGQ('A2 a paladin down already, struck on the floor with Relentless back: hp ' + paA.hp + ', Relentless ' + paA.feats.relentless + ', said ' + JSON.stringify(lA2.join(' / ').slice(0, 120)) + ' (want 0, 1, nothing)', paA.hp === 0 && paA.feats.relentless === 1 && !lA2.some(function (l) { return /refuses to fall|goes down/.test(l); }));
+      // A2 Extra Attack's second swing read "left: move 20, action 0, bonus 1" (the Highway 12-09 20:35:13Z R2) -- the swing still in hand was in the record (attacksLeft) and never printed
+      var BX = mkGQ('?npc=goblin&lvl=5&vs=fighter:5'), fX = sideGQ(BX, 'party')[0], gX = sideGQ(BX, 'foe')[0];
+      fX.hp = fX.maxhp = 400; gX.hp = gX.maxhp = 400; gX.x = fX.x + 1; gX.y = fX.y; GQ.setup(GQ.map, BX.units);
+      D.rec.start(BX, { fight: 'grid1219-x', name: 'two swings', level: 5 });
+      BX.co = (function* () { yield* BX.heroTurn(fX); })(); BX.req = null; BX.step();
+      function pumpGQ(Bx) { var k = 0; while (Bx.co && k++ < 5000) { if (Bx.req && Bx.req.turn) return; if (Bx.req && Bx.req.prompt) { var o = Bx.req.prompt.opts[0].value; Bx.answer(o); continue; } Bx.wait = 0; Bx.waitFx = false; Bx.step(); } }
+      D.d = function (n) { return n === 20 ? 2 : 1; }; BX.answer({ do: 'attack', target: gX }); pumpGQ(BX); BX.answer({ do: 'attack', target: gX }); pumpGQ(BX); BX.answer({ do: 'end' }); D.d = d0GQ;
+      D.rec.checkpoint(BX); var kX = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'grid1219-x'; })[0] || {}, atX = (kX.transcript || []).filter(function (l) { return /^  attack /.test(l); });
+      okGQ('A2 the record of two swings: ' + JSON.stringify(atX.map(function (l) { return l.replace(/^.*left: /, 'left: '); })) + ' (want the second "action 0, bonus 1 (1 attack of the action left)")', atX.length === 2 && !/attack of the action left/.test(atX[0]) && /left: move \d+, action 0, bonus \d \(1 attack of the action left\)/.test(atX[1]));
+      // A3 the darkmantle's pull-off (the Guano dens 12-09 19:48:01Z: Lymen alone and blinded, ten rounds and never the DC 13 pull-off): the ring offers PULL IT OFF to the one it rides,
+      // the action his. RIGHT AS IT STANDS -- his record shows his clicks (attack after attack), the AI's own "would" weighs a strike; the lead is struck
+      var BP = mkGQ('?npc=darkmantle&lvl=3&vs=paladin:3'), lyP = sideGQ(BP, 'party')[0], dmP = sideGQ(BP, 'foe')[0];
+      lyP.hp = lyP.maxhp = 400; lyP.conds = {}; dmP.x = lyP.x; dmP.y = lyP.y - 1; D.rules.startTurn(dmP); BP.active = dmP; D.d = function (n) { return n === 20 ? 19 : n; }; runGQ(BP.attack(dmP, lyP, dmP.attacks[Object.keys(dmP.attacks)[0]])); D.d = d0GQ; BP.rideSync();
+      D.rules.startTurn(lyP); BP.active = lyP; var cmP = BP.commands(lyP).filter(function (c) { return c.id === 'detach'; })[0];
+      okGQ('A3 a darkmantle on the hero alone (attached ' + !!dmP.riding + ', blinded ' + !!lyP.conds.blinded + '): PULL IT OFF on his own ring ' + !!cmP + ', open ' + !!(cmP && cmP.ok) + ' -- ' + (cmP ? cmP.note : '') + ' (want true, true, true, true: the lead struck)', !!dmP.riding && !!lyP.conds.blinded && !!cmP && cmP.ok);
+      // C the roper's tendril, critical (the Roper card 12-10 21:44:55Z R1, "1d1-1 [1,1]-1 = 1 bludgeoning" and a concentration save): no damage (SRD 5.1, the tendril grapples), no save
+      var BC = mkGQ('?npc=roper&lvl=5&vs=paladin:5'), rC = sideGQ(BC, 'foe')[0], pC = sideGQ(BC, 'party')[0];
+      pC.hp = pC.maxhp = 400; pC.conds = {}; pC.conc = { id: 'divinefavor', name: 'Divine Favor' }; rC.x = pC.x; rC.y = pC.y - 3; GQ.setup(GQ.map, BC.units); D.rules.startTurn(rC); BC.active = rC;
+      var nC = (BC.log || []).length; D.d = function (n) { return n === 20 ? 20 : n; }; runGQ(BC.attack(rC, pC, rC.attacks.tendril)); D.d = d0GQ; var lC = logGQ(BC, nC);
+      okGQ('C the tendril, a natural 20: hp ' + pC.hp + '/400, held ' + !!(pC.conds.restrained && pC.conds.restrained.tendril) + ', a concentration save asked ' + lC.some(function (l) { return /holds Divine Favor|CON .*vs DC/.test(l); }) + ' -- ' + lC.join(' / ').slice(0, 220) + ' (want 400, true, false)',
+        pC.hp === 400 && !!(pC.conds.restrained && pC.conds.restrained.tendril) && !lC.some(function (l) { return /holds Divine Favor/.test(l); }) && lC.some(function (l) { return /CRITICAL/.test(l); }));
+      // D the menus' "REFUSED: No attack left this turn" six times (his records of 12-09): Wild Shape is the action (SRD 5.1, the Circle of the Land's), and the refusal right; the hover
+      // said a green "in reach" after the one blow. It says "in reach, no attack left" now
+      var BD = mkGQ('?npc=goblin&lvl=3&vs=druid:3'), drD = sideGQ(BD, 'party')[0], gD = sideGQ(BD, 'foe')[0];
+      gD.x = drD.x + 1; gD.y = drD.y; GQ.setup(GQ.map, BD.units); D.rules.startTurn(drD); BD.active = drD;
+      var cWS = BD.commands(drD).filter(function (c) { return c.id === 'wildshape'; })[0], w1 = UIq.reachWord ? UIq.reachWord(BD, drD, gD) : '(none)';
+      drD.turn.action = 0; var w2 = UIq.reachWord ? UIq.reachWord(BD, drD, gD) : '(none)';
+      okGQ('D Wild Shape costs ' + (cWS && cWS.cost) + ' (want A, the action); the hover on a goblin in reach with the action left "' + w1 + '", spent "' + w2 + '" (want "in reach", then "in reach, no attack left")',
+        !!cWS && cWS.cost === 'A' && /\{n\}in reach\{\/\}/.test(w1) && /in reach, no attack left/.test(w2));
+      // E 9 and 10 the record's order (the Highway 12-09 20:35:13Z R1, the Harbinger 12-11 00:24:41Z R4): a foe's walk line goes where its first step was taken -- after a bite before
+      // it set off, before what it walked into, and in the step that was the last when it set off, not one a prompt made in the middle
+      var BE = mkGQ('?npc=goblin&lvl=3&vs=fighter:3'), fE = sideGQ(BE, 'party')[0], gE = sideGQ(BE, 'foe')[0];
+      gE.x = fE.x + 4; gE.y = fE.y; GQ.setup(GQ.map, BE.units);
+      D.rec.start(BE, { fight: 'grid1219-e', name: 'the order', level: 3 }); var rE = BE.rec;
+      var stE = { round: 1, who: fE.id, cmd: { do: 'end' }, via: 'bench' }; rE.steps.push(stE); rE.last = stE;
+      var frE = D.rec.foeFrom(BE, gE); BE.card(['GQ bite before the walk']);
+      D.rules.startTurn(gE); BE.active = gE; var x0E = gE.x; runGQ(BE.moveAlong(gE, [[x0E - 1, gE.y], [x0E - 2, gE.y]], { spend: false }));
+      BE.card(['GQ what it walked into']); var stE2 = { round: 1, who: fE.id, prompt: { title: 'GQ PROMPT' }, answer: 'x', via: 'bench' }; D.rec.foeWalked && (function () { /* a prompt in the middle: a step pushed */ })();
+      var tE = BE.rec; tE.steps.push(stE2); BE.card(['GQ after the prompt']); D.rec.foeWalked(BE, gE, frE);
+      var allE = [].concat(stE.then || []).map(function (l) { return 'A|' + l; }).concat((stE2.then || []).map(function (l) { return 'B|' + l; })).map(function (l) { return l.replace(/\{\/?[a-z]*\}/g, ''); });
+      var iBite = -1, iWalk = -1, iInto = -1; allE.forEach(function (l, i) { if (/GQ bite before/.test(l)) iBite = i; if (/Goblin's turn:/.test(l)) iWalk = i; if (/GQ what it walked into/.test(l)) iInto = i; });
+      okGQ('E9/10 the lines in order: ' + JSON.stringify(allE).slice(0, 300) + ' (want the bite, then the walk, then what it walked into, all in the step that was last when it set off)',
+        iBite >= 0 && iWalk > iBite && iInto > iWalk && /^A\|/.test(allE[iWalk] || ''));
+      // E12 PARTY END on a floor's fight (Web Gulch 12-07 04:45:53Z, Barley alone; Gennet's yield 12-08 03:14:29Z): the party walks back into its first (js/roam.js R.into) before
+      // the last write -- every one who fought is listed; and a door with no level writes the party's, said so ("LNone" at records.py's head, the Wet 12-11 00:23:40Z)
+      var BG = mkGQ('?npc=goblin&lvl=3&vs=fighter:3,wizard:3,rogue:3'), psG = sideGQ(BG, 'party');
+      D.rec.start(BG, { fight: 'grid1219-g', name: 'the gather' }); BG.card(['GQ a line']); D.rec.checkpoint(BG);
+      psG[1].hp = 2; BG.units = BG.units.filter(function (u) { return u === psG[0] || u.side !== 'party'; }); BG.card(['GQ the gather']); D.rec.checkpoint(BG);
+      var kG = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'grid1219-g'; })[0] || {}, peG = kG.partyEnd || [];
+      okGQ('E12 PARTY END after the gather: ' + JSON.stringify(peG.map(function (p) { return p.id + ' ' + p.hp; })) + '; level ' + kG.level + ' from ' + kG.levelFrom + ' (want all three, the wizard at 2; 3 from the party)',
+        peG.length === 3 && peG.some(function (p) { return p.id === psG[1].id && p.hp === 2; }) && kG.level === 3 && kG.levelFrom === 'party');
+      // B THE CLIMB ON THE CRAWLING WALLS (his card eyes-wallwalk-crawl-1210: "Does a click along the face crawl you along it, on the wall? No: sometimes - can we get the highlight with dot
+      // we get for ground move?"; "Is it plain that a click on the floor climbs down and walks? No: can't tell if you'll go down or to a spot around the corner"): a wolf spider clinging
+      // 10 ft up climbfloor's face (wallwalk1209's spot); the mouse where the square along the face is drawn at the cling's height picks that square; the squares lit; the word
+      var Bw = mkGQ('?npc=giantspider,pudding&vs=druid:3&lvl=3&map=climbfloor'), stW = GQ.map.def.step, Lw = 2 * stW;
+      var drW = sideGQ(Bw, 'party')[0], spW = Bw.units.filter(function (u) { return u.kind === 'giantspider'; })[0], puW = Bw.units.filter(function (u) { return u.kind === 'pudding'; })[0];
+      D.rules.startTurn(drW); Bw.active = drW; runGQ(D.features.wildShape(Bw, drW, 'wolfspider'));
+      spW.x = 1; spW.y = 8; puW.x = 4; puW.y = 8; drW.x = 18; drW.y = 6; drW.conds = {}; drW.hang = { face: [18, 5], foot: [18, 6], z: GQ.map.gz(18, 6) + 2 * Lw }; GQ.setup(GQ.map, Bw.units);
+      D.rules.startTurn(drW); drW.turn.action = 0; Bw.req = { turn: drW }; Bw.tool = 'move'; Bw.cache = null; Bw.cursor = { x: drW.x, y: drW.y };
+      if (D.iso.follow) { try { D.iso.follow(drW.x, drW.y); } catch (eF) { /* (the camera as it is) */ } }
+      var cB = D.iso.center(19, 6, drW.hang.z), sB = D.iso.toScreen(cB.x, cB.y), hpB = UIq.hoverPick(Bw, drW, sB.x, sB.y), sqB = hpB && hpB.sq;
+      var cB0 = D.iso.center(19, 6, GQ.map.gz(19, 6)), sB0 = D.iso.toScreen(cB0.x, cB0.y);
+      okGQ('B1 the mouse on 19,6 as drawn 10 ft up the face (' + Math.round(sB.x) + ',' + Math.round(sB.y) + '; its floor at ' + Math.round(sB0.x) + ',' + Math.round(sB0.y) + '): picks ' + (sqB ? sqB.x + ',' + sqB.y : '-') + ', no face pick ' + !(hpB && hpB.face) + ' (want 19,6, true: the square along the face, crawled to)',
+        !!sqB && sqB.x === 19 && sqB.y === 6 && !(hpB && hpB.face));
+      var wyA = UIq.clingWay ? UIq.clingWay(Bw, drW, 19, 6) : '(none)', wyD = UIq.clingWay ? UIq.clingWay(Bw, drW, 18, 8) : '(none)', wyS = UIq.clingWay ? UIq.clingWay(Bw, drW, 18, 6) : '(none)';
+      okGQ('B2 what a click does: 19,6 ' + wyA + ', 18,8 on the floor ' + wyD + ', its own square ' + wyS + ' (want along, down, null)', wyA === 'along' && wyD === 'down' && wyS === null);
+      var cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H; Bw.cursor = { x: 19, y: 6 }; Bw.t += 1; Bw.draw(cv.getContext('2d')); var lit1 = Bw.faceLit, sh1 = Bw.clingShown;
+      Bw.cursor = { x: 18, y: 8 }; Bw.t += 1; Bw.draw(cv.getContext('2d')); var sh2 = Bw.clingShown;
+      okGQ('B3 drawn: the face\'s squares lit ' + lit1 + ' (want 2, 17,6 and 19,6: wallwalk1209 3), the cursor on 19,6 says ' + sh1 + ', on 18,8 ' + sh2 + ' (want along, down)', lit1 === 2 && sh1 === 'along' && sh2 === 'down');
+      var nB = (Bw.log || []).length; runGQ(Bw.exec(drW, { do: 'move', x: sqB ? sqB.x : 19, y: sqB ? sqB.y : 6 })); var lB = logGQ(Bw, nB);
+      okGQ('B4 the click on what the mouse picked: at ' + drW.x + ',' + drW.y + ', clinging ' + !!(drW.hang && GQ.hanging(drW)) + ' -- ' + lB.join(' / ').slice(0, 160) + ' (want 19,6, true, "along the face")', drW.x === 19 && drW.y === 6 && !!drW.hang && GQ.hanging(drW) && lB.some(function (l) { return /along the face/.test(l); }));
+      D.scenes.length = 0;
+    } catch (eGQ) { repGQ.errors.push(String(eGQ && eGQ.stack || eGQ).slice(0, 900)); D.d = d0GQ; }
+    try { if (keepGQ == null) window.localStorage.removeItem('deep16.plays'); else window.localStorage.setItem('deep16.plays', keepGQ); } catch (eS) { /* (a bench page's own store) */ }
+    if (errs.length) repGQ.errors = repGQ.errors.concat(errs);
+    var preGQ = document.createElement('pre'); preGQ.id = 'out'; preGQ.textContent = 'BENCH16 ' + JSON.stringify(repGQ);
+    document.body.appendChild(preGQ);
     return;
   }
   // the grid's rules lane, built whole (mode=rules1006; 10-06, Griz: "take the grid's rules lane whole"; handoff-2026-10-04-the-grids-rules.md): each check failed on the code

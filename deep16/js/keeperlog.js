@@ -48,7 +48,7 @@
     return f;
   }
   var ROLL = /\bd20\b|\b\d+d\d+\b/;
-  var OUT = /CRITICAL|HIT|MISS|KNOCKED DOWN|keeps its feet|STAYS UP|SAVED|FAILED|BREAKS|SPRINGS/g;
+  var OUT = /CRITICAL|HIT|MISS|KNOCKED DOWN|keeps footing|keeps its feet|STAYS UP|SAVED|FAILED|BREAKS|SPRINGS/g;
   // ---- the gap: an HP change nothing above logged (a feature's bonus action called straight from the AI -- Lay on Hands, a word of healing -- the start of a turn, a rule) is a line of its own,
   // with the cards that were shown between the actions; every HP change in the fight has a line (10-03, the desk: Vivian down at 0 and up at 15 with no line between: it was Lymen's Lay on Hands)
   function hpMap(B) { var o = {}; B.units.forEach(function (w) { if (!w.isWall) o[w.id] = w.hp; }); return o; }

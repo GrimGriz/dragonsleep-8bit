@@ -158,6 +158,16 @@ def cmd_list():
         print('%s  %-26s %-52s %4s fights  newest %s%s' % (r[0][:16] + 'Z', r[1], r[2], r[3] if r[3] else '-', r[4][:19] if r[4] else '-', r[5]))
 
 
+def level_of(r):
+    # (12-19, the grid seat grid-1219, the play records lane's 12-11 item 12: the Wet's record of 12-11 00:23:40Z read "LNone" -- its door gave no level. The party's highest
+    # stands in, said so; deep16/js/record.js writes it so since, `levelFrom: 'party'`)
+    lv = r.get('level')
+    if lv is not None:
+        return '%s%s' % (lv, " (the party's; the door gave none)" if r.get('levelFrom') == 'party' else '')
+    ls = [p.get('lvl') for p in (r.get('party') or []) if isinstance(p.get('lvl'), (int, float))]
+    return ("%d (the party's; the door gave none)" % max(ls)) if ls else '? (the door gave none)'
+
+
 def head(r, c, where):
     st = r.get('steps') or []
     n_ai = sum(1 for s in st if s.get('ai')); n_rf = sum(1 for s in st if s.get('refused') is not None)
@@ -167,7 +177,7 @@ def head(r, c, where):
     # each one's home in the lineup and a blow out of reach is struck from beside its target (deep16/js/simple.js), so a melee blow "at 40 ft" there is no fault
     way = 'way=SIMPLE (SQUARES are the lineup\'s homes; anyone strikes anyone)' if r.get('simple') is True else 'way=grid' if r.get('simple') is False else 'way=unsaid (before 11-15)'
     return ('FIGHT %s  door=%s  name=%s  L%s  %s  result=%s  rounds=%s  ended=%s  steps %d (answers %d, refused %d, AI turns %d%s)  (in %s)'
-            % (r.get('started'), r.get('fight'), r.get('name'), r.get('level'), way, r.get('result'), r.get('rounds'), r.get('ended'),
+            % (r.get('started'), r.get('fight'), r.get('name'), level_of(r), way, r.get('result'), r.get('rounds'), r.get('ended'),
                len(st), len(st) - n_ai - n_rf - n_tl - n_ho, n_rf, n_ai, ((', tools put away %d' % n_tl) if n_tl else '') + ((', allies\' turns %d' % n_ho) if n_ho else ''), ', '.join(sorted(where))))
 
 

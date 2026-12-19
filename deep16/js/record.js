@@ -83,7 +83,7 @@
     return { id: u.id, name: u.name, cls: u.cls, lvl: u.lvl, subclass: u.subclass, hp: startHp(u), maxhp: u.maxhp, ac: D.rules && D.rules.ac ? D.rules.ac(u) : u.baseAC,
       weapon: u.weapon && u.weapon.id, slots: startSlots(u), slotsMax: u.slotsMax && u.slotsMax.slice(), equip: worn(u), known: (u.known || []).slice(), darkvision: u.darkvision || 0 };
   }
-  function partyBlock(B) { var r = B.rec; r.party = B.units.filter(ours).map(sheet); r.pack = packOf(B); }
+  function partyBlock(B) { var r = B.rec; var us = B.units.filter(ours); r.party = us.map(sheet); r.pack = packOf(B); r.partyUnits = (r.partyUnits || []).concat(us.filter(function (w) { return (r.partyUnits || []).indexOf(w) < 0; })); } // (partyUnits: the figures themselves, for PARTY END -- write, below)
   // (11-10, the LEAD in his record of 11-09: a watched turn's "AI would" read "TypeError: Cannot read properties of undefined (reading 'action')" in round 1 -- REC.aiTurn runs as the
   // turn comes up, before the AI's own turn begins it (RU.startTurn), so round 1 had no turn and later rounds the last one, spent. `fresh`: weighed on a turn as it begins)
   function freshTurn(u) { return { move: D.rules && D.rules.speedNow ? D.rules.speedNow(u) : u.speed || 30, action: 1, bonus: 1, attacksLeft: 0, attackAction: false, sneakUsed: false, disengaged: false, spellAction: null, bonusSpell: false, moved: 0, freeObj: false, climbLeft: u.climbs || 0 }; }
@@ -165,7 +165,7 @@
     var out = (opening || []).length ? ['== before the first answer'].concat(opening.map(function (l) { return '      ' + l; })) : []; // (10-29, the notes seat in his record: the wolf spider's opening bite that dropped Aurdin was in the log alone)
     steps.forEach(function (s) {
       if (s.turnStart) out.push('', '== R' + s.round + ' ' + s.who + '  hp ' + s.hp + '  at ' + s.at.join(',') + (s.turnStart.up ? ' ' + s.turnStart.up : '') + '  AI would: ' + (s.turnStart.ai || []).map(function (a) { return a.why + ' ' + a.score; }).join(' | '));
-      out.push('  ' + (s.tool && !s.cmd ? 'picked ' + s.tool + (s.spell ? ' (' + s.spell + ')' : '') + ', put away with no answer' : s.cmd ? (s.readied ? 'readied ' + s.readied + ': ' : '') + short(s.cmd) : s.ai ? '(the AI\'s turn)' : s.turnOf ? '(the ' + s.turnOf + '\'s turn)' : s.refused != null ? 'REFUSED' + (s.times > 1 ? ' x' + s.times : '') + ': ' + s.refused + (s.clicked ? '  -- ' + clicked(s.clicked) : '') : (s.prompt ? '[' + s.prompt.title + '] ' + s.answer : '?')) + '   (' + s.via + ')' + (s.left ? '  left: move ' + s.left.move + ', action ' + s.left.action + ', bonus ' + s.left.bonus : ''));
+      out.push('  ' + (s.tool && !s.cmd ? 'picked ' + s.tool + (s.spell ? ' (' + s.spell + ')' : '') + ', put away with no answer' : s.cmd ? (s.readied ? 'readied ' + s.readied + ': ' : '') + short(s.cmd) : s.ai ? '(the AI\'s turn)' : s.turnOf ? '(the ' + s.turnOf + '\'s turn)' : s.refused != null ? 'REFUSED' + (s.times > 1 ? ' x' + s.times : '') + ': ' + s.refused + (s.clicked ? '  -- ' + clicked(s.clicked) : '') : (s.prompt ? '[' + s.prompt.title + '] ' + s.answer : '?')) + '   (' + s.via + ')' + (s.left ? '  left: move ' + s.left.move + ', action ' + s.left.action + ', bonus ' + s.left.bonus + (s.left.attacksLeft ? ' (' + s.left.attacksLeft + ' attack' + (s.left.attacksLeft > 1 ? 's' : '') + ' of the action left)' : '') : '')); // (attacksLeft: Extra Attack's swing still in hand reads action 0 -- 12-19, the grid seat, his record of 12-09 20:35:13Z)
       (s.screen || []).forEach(function (l) { out.push('      on screen: ' + l); });
       (s.then || []).forEach(function (l) { out.push('      ' + l); });
     });
@@ -298,16 +298,23 @@
   function sameStop(a, b) { return a[0] === b[0] && a[1] === b[1] && (a[2] || null) === (b[2] || null); }
   REC.foeFrom = function (B, u) { if (!B || !B.rec || B.rec.done || !u || u.side === 'party') return null; flush(B); u.recWay = []; return stop(u); };
   var moveAlong0 = D.Battle.prototype.moveAlong;
-  if (moveAlong0) D.Battle.prototype.moveAlong = function* (u) { var r = yield* moveAlong0.apply(this, arguments); if (u && u.recWay) { var l = u.recWay[u.recWay.length - 1], s = stop(u); if (!l || !sameStop(l, s)) u.recWay.push(s); } return r; };
+  // (WHERE THE WALK BEGAN, IN THE LINE'S ORDER -- 12-19, the grid seat grid-1219, the play records lane's 12-11 items 9 and 10: the walk's line went in at the turn's END, after
+  // whatever the turn had logged, so a readied blow with a prompt split from its damage by it -- the Highway 12-09 20:35:13Z R1, "Lymen > Worg ... HIT", [DIVINE SMITE?], "Worg's turn:
+  // 13,40 to 13,44", then the smite's damage -- and a bite before the walk read as at the square it walked to: the Harbinger 12-11 00:24:41Z R4, "Mirror Hyena's turn: 13,9 to 13,8",
+  // then "Bite (Mirror Hyena at 13,9", the Night Crew's Skell and the Fresh Breach's bulette the same. Now the place in the lines where its first step is taken is kept
+  // (u.recAnchor: the step and how many lines it had), and the walk's one line goes in there: before what it walked into, after what it did before it set off)
+  function anchorOf(B, u) { var r = B && B.rec; if (!r || r.done || !u || !u.recWay || u.recAnchor) return; flush(B); var st = r.last || null; u.recAnchor = { step: st, n: st ? (st.then || []).length : (r.opening || []).length }; }
+  if (moveAlong0) D.Battle.prototype.moveAlong = function* (u) { anchorOf(this, u); var r = yield* moveAlong0.apply(this, arguments); if (u && u.recWay) { var l = u.recWay[u.recWay.length - 1], s = stop(u); if (!l || !sameStop(l, s)) u.recWay.push(s); } return r; };
   REC.foeWalked = function (B, u, from) {
     var r = B && B.rec; if (!r || r.done || !from || !u) return;
-    var end = stop(u), way = [from].concat((u.recWay || []).filter(function (q, i, a) { return i < a.length - 1 || !sameStop(q, end); })).concat([end]); delete u.recWay;
+    var end = stop(u), way = [from].concat((u.recWay || []).filter(function (q, i, a) { return i < a.length - 1 || !sameStop(q, end); })).concat([end]), anc = u.recAnchor; delete u.recWay; delete u.recAnchor;
     way = way.filter(function (q, i) { return i === 0 || !sameStop(q, way[i - 1]); });
     if (!sameStop(from, end) || way.length > 2) {
       var ft = 0; for (var wi = 1; wi < way.length; wi++) ft += Math.max(Math.abs(way[wi][0] - way[wi - 1][0]), Math.abs(way[wi][1] - way[wi - 1][1])) * 5 + Math.ceil(Math.abs((way[wi][3] || 0) - (way[wi - 1][3] || 0)) / 5) * 5;
       var at = function (q, i) { var h = q[2] || null, was = i ? (way[i - 1][2] || null) : null; return q[0] + ',' + q[1] + (h !== was ? ' ' + (h || 'on the ground') : ''); };
       var line = 'R' + B.round + ' ' + (u.name || u.id) + '\'s turn: ' + way.map(at).join(' to ') + ' (' + ft + ' ft).';
-      var dest = r.last || null; if (dest) dest.then = (dest.then || []).concat([line]); else r.opening = (r.opening || []).concat([line]);
+      if (anc) { if (anc.step) { var tA = anc.step.then || []; anc.step.then = tA.slice(0, anc.n).concat([line]).concat(tA.slice(anc.n)); } else { var oA = r.opening || []; r.opening = oA.slice(0, anc.n).concat([line]).concat(oA.slice(anc.n)); } } // (where its first step began: anchorOf, above)
+      else { var dest = r.last || null; if (dest) dest.then = (dest.then || []).concat([line]); else r.opening = (r.opening || []).concat([line]); }
     }
     flush(B); // (what its turn logged, after the walk)
   };
@@ -385,11 +392,18 @@
     try { if (!r.party.length) partyBlock(B); } catch (e) { (r.errors = r.errors || []).push(String(e)); }
     try { if (r.from && !r.from.card) { var c0 = cardOf(query().keys); if (c0) r.from.card = c0; } } catch (e) { /* (her bar mounted after the fight began: its card, now -- REC.origin) */ }
     r.result = result; r.rounds = B.round; r.ended = new Date().toISOString();
-    r.partyEnd = B.units.filter(ours).map(function (w) { var o = { id: w.id, hp: Math.max(0, w.hp), maxhp: w.maxhp, down: !!(w.ko || w.hp <= 0 || (w.dead && !w.left)), left: w.left ? true : undefined }; /* (11-14, the play records lane 10: Battle.leave marks one who gets out `dead` beside `left`, so the getaway wrote Barley down at 26/26 -- out on their feet is not down) */ if (w.slots) o.slots = w.slots.slice(); var e = worn(w); if (e) o.equip = e; return o; }); // (the slots and the gear it ends with, 11-10)
+    // (A LEVEL THE DOOR DID NOT GIVE: the party's highest, and said so -- 12-19, the grid seat grid-1219, the play records lane's 12-11 item 12: the Wet's record of 12-11 00:23:40Z
+    // read "LNone" at records.py's head; its door passes none)
+    if (r.level == null && r.party.length) { r.level = Math.max.apply(null, r.party.map(function (p) { return +p.lvl || 0; })) || null; if (r.level != null) r.levelFrom = 'party'; }
+    // (EVERY ONE WHO FOUGHT, AT THE END: on a floor's fight the party walks back into the first of them still standing (js/roam.js R.into) before the last write, and PARTY END
+    // listed only that one -- 12-19, the grid seat, the play records lane's 12-11 item 12: Web Gulch of 12-07 04:45:53Z, Barley alone and the rest lost from the head; Gennet's
+    // yield of 12-08 03:14:29Z, Barley, Orrin and Pell. The figures the PARTY block was taken from are kept (partyBlock), and one no longer on the field is written as it stands)
+    var endU = B.units.filter(ours); (r.partyUnits || []).forEach(function (w) { if (endU.indexOf(w) < 0 && B.units.indexOf(w) < 0) endU.push(w); });
+    r.partyEnd = endU.map(function (w) { var o = { id: w.id, hp: Math.max(0, w.hp), maxhp: w.maxhp, down: !!(w.ko || w.hp <= 0 || (w.dead && !w.left)), left: w.left ? true : undefined }; /* (11-14, the play records lane 10: Battle.leave marks one who gets out `dead` beside `left`, so the getaway wrote Barley down at 26/26 -- out on their feet is not down) */ if (w.slots) o.slots = w.slots.slice(); var e = worn(w); if (e) o.equip = e; return o; }); // (the slots and the gear it ends with, 11-10)
     r.packEnd = packOf(B);
     r.log = (B.logEntries || []).slice(r.logFrom || 0).map(logText);
     try { r.transcript = transcript(r.steps, r.opening); } catch (e) { (r.errors = r.errors || []).push(String(e)); }
-    var out = {}; Object.keys(r).forEach(function (k) { if (k !== 'last' && k !== 'turnKey' && k !== 'logAt' && k !== 'logFrom' && k !== 'done' && k !== 'seen' && k !== 'cardTxt' && k !== 'cardAt' && k !== 'trying' && k !== 'outcome' && k !== 'toolOn' && k !== 'nAns') out[k] = r[k]; });
+    var out = {}; Object.keys(r).forEach(function (k) { if (k !== 'last' && k !== 'turnKey' && k !== 'logAt' && k !== 'logFrom' && k !== 'done' && k !== 'seen' && k !== 'cardTxt' && k !== 'cardAt' && k !== 'trying' && k !== 'outcome' && k !== 'toolOn' && k !== 'nAns' && k !== 'partyUnits') out[k] = r[k]; });
     out = JSON.parse(JSON.stringify(out)); // (a copy: the live record goes on growing, and the shrink below must not cut its log)
     var all = D.store.get(KEY) || [], at = -1;
     all.forEach(function (f, i) { if (f.fight === r.fight && f.started === r.started) at = i; });

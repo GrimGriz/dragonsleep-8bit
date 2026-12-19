@@ -3083,7 +3083,9 @@
     // damage
     if (tgt.hunterDef === 'multiattack') { (tgt.madHit = tgt.madHit || {})[att.id] = this.round + ':' + (this.active ? this.active.id : '-'); } // (Multiattack Defense: that one meets +4 AC for the rest of the turn)
     var dice = att.swarm && atk.halfHP && att.hp <= att.maxhp / 2 ? atk.halfHP : atk.dice; // a swarm at half its hit points bites for less
-    var dr = RU.damage(dice, atk.mod, { crit: crit, gwf: atk.gwf }), dmg = dr.total, parts = [dice + RU.sign(atk.mod) + ' ' + RU.fmtRolls(dr.rolls) + RU.sign(atk.mod) + ' = ' + dr.total + ' ' + atk.type];
+    // (holdOnly -- the roper's tendril, the grab: "1d1 - 1 = 0", no damage in the SRD -- is no die to double on a critical: 12-19, the grid seat, his record of the Roper card
+    // 12-10 21:44:55Z R1, "1d1-1 [1,1]-1 = 1 bludgeoning" and then a concentration save; the plain hits printed 0)
+    var dr = RU.damage(dice, atk.mod, { crit: crit && !atk.holdOnly, gwf: atk.gwf }), dmg = dr.total, parts = [dice + RU.sign(atk.mod) + ' ' + RU.fmtRolls(dr.rolls) + RU.sign(atk.mod) + ' = ' + dr.total + ' ' + atk.type];
     // Savage Attacks (the half-orc, SRD 5.1): a melee critical rolls one of the weapon's dice once more
     if (crit && melee && att.savage && /d/.test(dice)) { var sv0 = D.roll('1' + String(dice).replace(/^\d*/, '')); dmg += sv0.total; parts.push('{o}savage +' + sv0.total + '{/}'); }
     // Brutal Critical (the barbarian, 9; SRD 5.1): the same, once more (two at 13, three at 17). Fists have no die: nothing to add
@@ -3985,6 +3987,10 @@
       if (D.traits && D.traits.onDown) D.traits.onDown(this, this.active, u);
       return;
     }
+    // one of the party down already (at 0 before this blow, lying there): no second fall -- no "goes down." again, no Relentless at 1 from the floor, no second Rampage
+    // (12-19, the grid seat grid-1219: his record of 12-09 20:37:54Z, the black pudding's Pseudopod, 5 bludgeoning then its acid on the druid the bludgeoning dropped,
+    // "R4 Druid 3 goes down." twice -- a blow's later part fell on one its first had dropped; ai.js's own blows guard it, the attack's parts did not). MASSIVE DAMAGE above still reads it
+    if (hp0 <= 0 && u.ko && u.side === 'party' && !u.object) return;
     if (u.hp <= 0 && (u.side === 'party' && !u.guest || u.npc) && u.feats && u.feats.relentless > 0) {
       // Relentless (the 8-bit game's own, js/battle.js: Lymen, once a day): the blow that would drop him leaves him at 1 (review 09-28 #3)
       // (a half-orc class NPC's Relentless Endurance too: js/classes.js)

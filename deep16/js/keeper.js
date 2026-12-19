@@ -95,7 +95,7 @@
     hit.forEach(function (w) {
       if (w.conds.prone) return;
       var sv = RU.save(w, 'str', K.CFG.waveDC);
-      if (sv.ok || w.noProne || RU.immuneTo(w, 'prone')) rows.push('  ' + w.name + ': STR ' + RU.saveText(sv) + ' vs DC ' + K.CFG.waveDC + '  {n}keeps its feet{/}');
+      if (sv.ok || w.noProne || RU.immuneTo(w, 'prone')) rows.push('  ' + w.name + ': STR ' + RU.saveText(sv) + ' vs DC ' + K.CFG.waveDC + '  {n}keeps footing{/}');
       else { w.conds.prone = true; rows.push('  ' + w.name + ': STR ' + RU.saveText(sv) + ' vs DC ' + K.CFG.waveDC + '  {o}KNOCKED DOWN{/}'); }
     });
     B.card(rows, 260); yield 30;
@@ -327,7 +327,7 @@
     K.face(B, k, v); B.focus(k); D.sfx('splash'); k.anim = 'wave'; k.animT = B.t;
     var sv = RU.save(v, 'str', K.CFG.waveDC), ok = sv.ok || v.noProne || RU.immuneTo(v, 'prone');
     B.card(['{o}' + Nm(B, k) + '{/} raises a wave as ' + v.name + ' leaves its reach.  {g}(its opportunity attack, as a wave: STR DC ' + K.CFG.waveDC + ' or pushed ' + (K.CFG.oaSweep * 5) + ' ft toward the deep){/}',
-      '  ' + v.name + ': STR ' + RU.saveText(sv) + ' vs DC ' + K.CFG.waveDC + '  ' + (ok ? '{n}keeps its feet{/}' : '{o}KNOCKED DOWN{/}')], 240);
+      '  ' + v.name + ': STR ' + RU.saveText(sv) + ' vs DC ' + K.CFG.waveDC + '  ' + (ok ? '{n}keeps footing{/}' : '{o}KNOCKED DOWN{/}')], 240);
     var moved = 0, dest = (!ok && !anchored(B, v) && !v.conds.restrained) ? sweep(B, v, K.CFG.oaSweep, true) : null;
     FX.keeperSlam(k, v); yield 18; // (the wave goes out; the mover is in its square still)
     if (dest) { // the effect lights the square it lands in -- and only then does it go there

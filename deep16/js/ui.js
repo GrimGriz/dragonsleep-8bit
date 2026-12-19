@@ -226,6 +226,20 @@
     var z = Math.max(f.zF + L, Math.min(f.zT - L, f.zF + Math.round((fp.z - f.zF) / L) * L));
     if (B.climbZ !== z || B.climbAt !== f.key) { B.climbZ = z; B.climbFor = u.id; B.climbAt = f.key; B.cache = null; }
   };
+  // CLINGING: WHAT A CLICK THERE DOES (12-19, the grid seat grid-1219, his card eyes-wallwalk-crawl-1210: "can we get the highlight with dot we get for ground move?" and "can't tell
+  // if you'll go down or to a spot around the corner"): 'along' -- a square the face walk reaches at the cling's height, round a corner too (G.faceReach; battle.js faceWalk takes the
+  // click) -- or 'down', a square the ground move reaches, climbed down to and walked; null, neither (its own square, nowhere, or a height picked on a face: the climb's own word)
+  UI.clinging = function (B, u) { return !!(u && UI.climber(B) === u && u.hang && u.hang.face && G.hanging(u) && u.spiderClimb && !u.conds.restrained); };
+  UI.clingWay = function (B, u, x, y) {
+    if (!UI.clinging(B, u) || (x === u.x && y === u.y) || UI.climbPick(B, u, x, y) != null) return null;
+    var rc = reachCache(B, u); if (rc.face && rc.face[x + ',' + y]) return 'along';
+    var e = rc.move[x + ',' + y] || (rc.dash && rc.dash[x + ',' + y]); return e && e.stand ? 'down' : null;
+  };
+  // the square under the mouse at the cling's height, when the face walk reaches it (UI.hoverPick)
+  UI.clingSq = function (B, u, mx, my) {
+    if (!UI.clinging(B, u)) return null; var rc = reachCache(B, u); if (!rc.face) return null;
+    var t = D.iso.pickAt(mx, my, u.hang.z); return t && rc.face[t.x + ',' + t.y] ? { x: t.x, y: t.y } : null;
+  };
   // the height picked, if it is for this face and part way up it
   UI.climbPick = function (B, u, x, y) { if (B.climbFor !== u.id || B.climbZ == null) return null; var f = UI.climbFace(B, u, x, y); return f && f.key === B.climbAt && B.climbZ > f.zF + 0.5 && B.climbZ < f.zT - 0.5 ? B.climbZ : null; };
   UI.stepClimb = function (B, d) {
@@ -884,6 +898,11 @@
       if (!onIt(tile()) && !(G.aloft(pu) && onIt(D.iso.pickAt(mx, my, G.gzAt(pu, pu.x, pu.y))))) pu = null;
     }
     var rg = pu ? null : ropeRung(B, u, mx, my);
+    // (CLINGING, THE MOUSE AT THE CLING'S HEIGHT FIRST -- 12-19, the grid seat grid-1219, his card eyes-wallwalk-crawl-1210: "Does a click along the face crawl you along it, on the
+    // wall? No: sometimes". The square was read off the floor under the mouse, so a click where the clinger is drawn, up the face, took the square behind it -- the top of the wall,
+    // or the face's drawn side, a climb -- and only a low cling read true. As a flier's tile is read at its layer: the square under the mouse at the cling's height, when it is one
+    // the face walk reaches (G.faceReach), is the pick; else as before)
+    var clW0 = !pu && !rg ? UI.clingSq(B, u, mx, my) : null; if (clW0) return { unit: null, rung: null, face: null, sq: clW0 };
     // (a climber's move, the mouse on a face the camera shows and nothing in front of it: the face's foot, and the height under the mouse -- UI.facePick, 12-09)
     var fp = !pu && !rg && UI.climber(B) === u ? UI.facePick(B, u, mx, my) : null, tl = fp ? tile() : null;
     if (fp && tl && tl.x + tl.y > fp.face[0] + fp.face[1]) fp = null;
@@ -2838,6 +2857,9 @@
       }
       LAYERZ = rc.layer != null ? rc.layer : null; // (flight at a height: the squares at the layer)
       Object.keys(rc.move).forEach(function (k) { var e = rc.move[k]; if (e.stand && e.cost > 0) fillSq(ctx, e.x, e.y, R('glow', 1), 0.17); });
+      // (clinging: the squares the face walk reaches lit at the cling's height, as the ground move's are on the floor -- UI.clingWay, 12-19, his "can we get the highlight with dot we
+      // get for ground move?")
+      if (rc.face && UI.clinging(B, u)) { var lz0 = LAYERZ; LAYERZ = u.hang.z; Object.keys(rc.face).forEach(function (k) { var e = rc.face[k]; fillSq(ctx, e.x, e.y, R('glow', 1), 0.24); }); LAYERZ = lz0; B.faceLit = Object.keys(rc.face).length; } else B.faceLit = 0; // (dev/bench16.js mode=grid1219)
       var fq = fearSquares(B, u)[cx + ',' + cy]; if (fq) fillSq(ctx, fq.x, fq.y, FEAR_COL, 0.3); // (frightened: the square under the mouse the fear won't let them go to -- 10-30, his "the purple (frightened) when you mouse over is good, the tiles all colored is too much")
       if (LAYERZ != null) airColumn(cx, cy, LAYERZ, rc.move[cx + ',' + cy] || (rc.dash && rc.dash[cx + ',' + cy]), T.move, UI.valid(B, u, cx, cy)); // (the cursor itself is drawn at the layer below, red where it cannot go -- Griz, 10-08) // (the square in the air: a pale column down to the ground under it, as the rope's rung shows its height -- Griz, 10-08)
       LAYERZ = null;
@@ -2856,7 +2878,17 @@
       // the path's dots (10-01b, Griz: "we have pathing dots when you're selecting a tile to move to that seem to be always white - how bout we
       // make those green for the bonus longstrider and yellow when you mouse into range that will ask you about your dash when you click"):
       // white within the move, green on the steps Longstrider's +10 ft pays for (the last 10 ft of the turn's move), yellow past the move
-      if (e2 && e2.stand && !G.occupant(cx, cy, u)) {
+      // (clinging: a square along the face -- its dots along the face at the cling's height, the face walk's way, round the corner if it turns one -- and the word for what the click
+      // does there: "along the face", or "climbs down" for a floor square the ground move takes it to, its dots the climb-down walk's as ever. UI.clingWay, 12-19, his "can't tell if
+      // you'll go down or to a spot around the corner")
+      var cwD = UI.clingWay(B, u, cx, cy); B.clingShown = cwD; // (dev/bench16.js mode=grid1219)
+      if (cwD === 'along') {
+        var lz1 = LAYERZ; LAYERZ = u.hang.z; G.facePath(rc.face, cx, cy).forEach(function (q) { var st = rc.face[q[0] + ',' + q[1]]; dotSq(q[0], q[1], st && st.cost > T.move ? R('gold', 4) : R('bone', 2)); }); LAYERZ = lz1;
+        var feL = rc.face[cx + ',' + cy], plA = D.iso.center(cx, cy, u.hang.z), psA = D.iso.toScreen(plA.x, plA.y); LABELS.push({ x: psA.x + 18, y: psA.y + 5, text: '{c}along the face{/}' + (feL.d && rc.face[cx + ',' + cy] && (feL.d[0] !== Math.sign(u.hang.face[0] - u.hang.foot[0]) || feL.d[1] !== Math.sign(u.hang.face[1] - u.hang.foot[1])) ? ', round the corner' : '') + ', ' + feL.cost + ' ft', color: R('bone', 1) });
+      } else if (cwD === 'down') {
+        var edD = rc.move[cx + ',' + cy] || rc.dash[cx + ',' + cy], plD = D.iso.center(cx, cy, G.map.gz(cx, cy)), psD = D.iso.toScreen(plD.x, plD.y); LABELS.push({ x: psD.x + 18, y: psD.y - 4, text: '{o}climbs down{/} off the face, then walks: ' + edD.cost + ' ft', color: R('bone', 1) });
+      }
+      if (cwD !== 'along' && e2 && e2.stand && !G.occupant(cx, cy, u)) {
         var pmap = rc.dash && rc.dash[cx + ',' + cy] && !rc.move[cx + ',' + cy] ? rc.dash : rc.move, walked = T.moved || 0, budget = T.move + walked, ls = u.conds.longstrider ? 10 : 0;
         LAYERZ = rc.layer != null ? rc.layer : null; (G.path(pmap, cx, cy) || []).forEach(function (q) { var st = pmap[q[0] + ',' + q[1]], c = st ? st.cost : 0; dotSq(q[0], q[1], c > T.move ? R('gold', 4) : ls && walked + c > budget - ls ? R('orc', 3) : R('bone', 2)); }); // (the leaf green: the moss ramp is too dark to read as a dot)
       }
@@ -2941,7 +2973,7 @@
     // over the figures, red when the tool in hand would strike it, else the cursor's bone. A Medium one keeps its square
     var hvB = B.hoverUnit;
     if (hvB && tool !== 'move' && (hvB.size || 1) > 1 && !hvB.riding && !hvB.dead && G.present(hvB)) {
-      var hull = UI.cubeHull(B, hvB), hcol = G.hostile(u, hvB) && (tool === 'attack' || tool === 'menu') && B.canHit(u, hvB) ? R('red', 4) : R('bone', 2);
+      var hull = UI.cubeHull(B, hvB), hcol = G.hostile(u, hvB) && (tool === 'attack' || tool === 'menu') && B.canHit(u, hvB) && UI.attackLeft(u) ? R('red', 4) : R('bone', 2);
       if (hull.length >= 3) DEFER.push({ depth: 1e6, gz: 0, draw: function (c) {
         c.save(); c.strokeStyle = hcol; c.globalAlpha = 0.9; c.lineWidth = 1; c.beginPath(); c.moveTo(hull[0].x, hull[0].y);
         for (var hi = 1; hi < hull.length; hi++) c.lineTo(hull[hi].x, hull[hi].y);
@@ -2986,6 +3018,11 @@
       y += h + 2;
     });
   }
+  // the tooltip's word on a foe in reach: "in reach" while a blow is left this turn, and "in reach, no attack left" once the action is spent (12-19, the grid seat grid-1219:
+  // the menus lane's 12-11 lead, "REFUSED: No attack left this turn" six times in his records of 12-09 -- the hover said a green "in reach" after the one blow, and the big
+  // one's outline went red, as if the swing were armed; Wild Shape was the action, as the SRD has it, and the refusal right)
+  UI.attackLeft = function (u) { var T = u && u.turn; return !!(T && (T.attacksLeft || T.action || T.hasteAction || T.slamsLeft > 0)); };
+  UI.reachWord = function (B, u, w) { if (!B.canHit(u, w)) return ''; var rg = u.weapon && u.weapon.ranged ? 'in range' : 'in reach'; return UI.attackLeft(u) ? ' {n}' + rg + '{/}' : ' {g}' + rg + ', no attack left{/}'; };
   function tooltip(ctx, B, u) {
     if (B.inspect || B.list || (B.req && ((B.req.prompt && !B.req.prompt.pick) || B.req.entry))) return; // (a pick on the grid keeps the tooltip)
     var w = underCursor(B), lines = []; // (a darkmantle on a head the mouse is on, or the one the attack cued would strike)
@@ -2996,7 +3033,7 @@
         var d = G.dist(u, w), l = G.los(u, w), sp = B.tool === 'spell' && (B.spell.g.shape === 'attack' || B.spell.g.shape === 'rays');
         var e = RU.edges(u, w, sp ? { spell: true, ranged: true, range: [B.spell.g.range, B.spell.g.range] } : u.weapon);
         var dR = G.range(u, w), rngd = B.tool === 'spell' && B.spell && B.spell.g ? !D.magic.touchRange(B.spell.g) && (B.spell.g.range || 5) > 5 : !!(u.weapon && u.weapon.ranged);
-        var bits = [(rngd ? dR : d) + ' ft' + (dR !== d ? ' {g}(' + (rngd ? d + ' by squares' : dR + ' true') + '){/}' : '') + (!sp && B.canHit(u, w) ? (u.weapon && u.weapon.ranged ? ' {n}in range{/}' : ' {n}in reach{/}') : '')];
+        var bits = [(rngd ? dR : d) + ' ft' + (dR !== d ? ' {g}(' + (rngd ? d + ' by squares' : dR + ' true') + '){/}' : '') + (!sp ? UI.reachWord(B, u, w) : '')];
         if (!l.clear) bits.push('{o}no line{/}');
         else if (l.cover && d > 5) bits.push('{c}' + (l.cover >= 5 ? 'three-quarters cover (+5)' : 'half cover (+2)') + ': ' + l.why + '{/}'); // (+5: the shield wall's, 11-20)
         if (e.adv.length) bits.push('{n}adv: ' + e.adv.join(', ') + '{/}');
