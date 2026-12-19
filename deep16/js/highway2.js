@@ -263,6 +263,13 @@
   });
   HW.SEALS.hw_delve = [[8, 36, 'whole'], [8, 27, 'old'], [8, 8, 'whole']];
   HW.ZONE.hw_delve = 'hw2';
+  // THE SEALS' NOTCHES SEEN INTO (2026-12-19, the road seat road-1219; his notes of 12-11 on the cards eyes-hw-breach-drawn-1211 and eyes-hw-delve-1211: "Stood on the old
+  // seal, can you make out the worn marks round it? No: 9, 29 wall (and more?) would need to be transparent, I can't walk the party any closer than 9, 27"; "i guess
+  // what you're asking about is covered by the wall south of it..."). A seal stands at the back of a notch one square deep in the road's west wall, and the notch's own
+  // south wall, as tall as the cavern, stood whole between it and the eye from every square but the seal's. Each notch (the seal's square and the two east of it) is a
+  // room of the floor as First Lamp's are (js/highway.js THE ROOMS SEEN INTO, HW.roomCut): with the party in it, the rock under its south edge and what stands in front
+  // of its floor on the screen is cut to the near wall's stub -- 9,28 and 9,29 among them -- and put back when they walk out
+  HW.ROOMS.hw_delve = HW.SEALS.hw_delve.map(function (s) { return [s[0], s[1], s[0] + 2, s[1], s[2] === 'old' ? 'the old seal\'s notch' : 'a seal\'s notch', 3]; }); // (three rows of the rock under it: the seal is on the notch's west wall, and 8,29 stood over it still)
   HW.BULETTE = {
     rects: [[10, 24, 10, 1], [10, 16, 10, 1]],   // (across the road and its shoulders a little short of the hole, from either end)
     at: [22, 20], flag: 'buletteDead', minGap: 4,
@@ -328,6 +335,12 @@
     ]
   });
   HW.STATIONS.hw_lamp2 = 1;
+  // GUDRUN BETWEEN HER COUNTER AND ITS BACK SHELF (2026-12-19, the road seat road-1219; his note of 12-11 on the card eyes-hw-lamp2-1210: "Does Gudrun's counter in her
+  // store-cut read right? No: she should be between them on a stool or something? code drawn and not props?"). Not code: it is Sólskaft's quartermaster's counter from
+  // stock (skstreet_p1 quartermaster_counter_x), one piece that is a counter and a back shelf with a keeper's gap between them, laid whole in front of her square -- so
+  // she stood behind both with her hat showing. She keeps her square (9,16: the rules', her talk's) and is DRAWN in the gap, a little up as on a stool (js/ui.js
+  // `drawAt`, `lift`; no bob, no bar: `onCounter`), the piece drawn round her -- the whole of it before her, the counter's front again after (js/highway.js `split`)
+  HW.GUDRUN_SEAT = { drawAt: [9.62, 16.78], lift: 9, split: [26, 18, 17] };
   HW.SEALS.hw_lamp2 = [[22, 28, 'whole'], [16, 9, 'slate']];
   HW.STATION2 = { tower: [17, 9], slate: [16, 9], circle: { at: [32, 20], sheet: 'zodiacwheel3_p1', state: 'flush' }, hearth: [3, 8], names: [30, 7], litters: [32, 7], counter: [9, 17], grate: [11, 24] };
   HW.ROOMS.hw_lamp2 = [[3, 7, 13, 13, 'the barrack-cut'], [5, 15, 13, 19, 'Gudrun\'s stores'], [5, 21, 13, 25, 'the cistern room']];
@@ -346,7 +359,7 @@
     { id: 'hearth', k: LG, cells: FIRE, fps: 6, at: [3, 7], wall: true, stand: 'the hearth' },
     { id: 'table', k: LG, cells: ['table'], at: [7, 10], stand: 'the table' }, { id: 'stool1', k: LG, cells: ['stool_square'], at: [8, 10], stand: 'a stool' }, { id: 'stool2', k: LG, cells: ['stool_round'], at: [7, 11], stand: 'a stool' },
     // Gudrun's stores: her counter across the room, the tallow in lamp-lots behind it, the chest, the wheelwright's bench at the back
-    { id: 'counter', k: ST, cells: ['quartermaster_counter_x'], at: [9, 17], foot: [2, 1], stand: 'the counter' },
+    { id: 'counter', k: ST, cells: ['quartermaster_counter_x'], at: [9, 17], foot: [2, 1], stand: 'the counter', split: HW.GUDRUN_SEAT.split }, // (drawn round her: js/highway.js `split`)
     { id: 'lot1', k: CT, cells: ['crate_tall'], at: [5, 15] }, { id: 'lot2', k: CT, cells: ['barrel'], at: [6, 15], stand: 'a cask of tallow' }, { id: 'lot3', k: CT, cells: ['crate_low'], at: [7, 15], stand: 'a crate of lamp-lots' }, { id: 'lot4', k: CT, cells: ['barrel'], at: [5, 16], stand: 'a cask of tallow' },
     { id: 'chest', k: LG, cells: ['chest'], at: [13, 15], stand: 'the stores\' chest' },
     { id: 'wheelBench', k: ST, cells: ['guardroom_bench_x'], at: [6, 19], foot: [2, 1], stand: 'the wheelwright\'s bench' }, { id: 'anvil', k: CT, cells: ['anvil'], at: [5, 19], stand: 'an anvil' },
@@ -489,7 +502,34 @@
     1: { key: 'hw_lamp1', at: [7, 19], face: [1, 0], name: 'FIRST LAMP', reached: 'lamp1', lit: 'lamp1circle', needsLit: true, warden: 'Ulf' },
     2: { key: 'hw_lamp2', at: [32, 20], face: [-1, 0], name: 'SECOND LAMP', reached: 'lamp2', lit: 'lamp2circle', needsLit: false, warden: 'Thyra' }
   };
-  HW.LOT = 500; // (silver: fifty gold, the lot of chalk and ink)
+  HW.LOT = 500; // (silver: the lot of chalk and ink -- SRD 5.1 Teleportation Circle, srd/spells/level-5.md: "M (rare chalks and inks infused with precious gems with 50 gp, which the spell consumes)")
+  // THE WARDEN SPINS IT, AND IS PAID (2026-12-19, the road seat road-1219; his notes of 12-11 on the card eyes-hw-wheel-1210: "Do the wheel's prompt and its choices
+  // read right? No: make them talk to a person that does it (and pay them) if they don't have the charged lantern"; "With the lamp spent, is fifty gold for the warden's
+  // spin right? No: i think that's spell component cost? should be in SP though"). It is the spell's component (above), and the game's coin is silver: FIVE HUNDRED
+  // SILVER, said so. With a charge in the Ledger-Lamp the wheel answers E as before. With none -- the lamp spent, or no lamp -- the wheel's own word sends them to the
+  // station's warden, and the spin is in the warden's talk: Thyra's (js/highway2.js T.fire) and Ulf's (js/highway.js hwulf), the ask on their own faces, the silver
+  // paid to them, then the crossing. Drafts: invented.json hw-warden-spin-1219
+  HW.WARDEN_SPIN = {
+    ask: '"The wheel? With no charge in a lamp it takes a lot out of the station\'s store, chalk and ink, and the wheel eats the lot. Five hundred silver, in the ledger. Where to?"',
+    poor: '"The wheel takes a lot of chalk and ink out of the store, and it eats the lot: five hundred silver. Come back when you have it."',
+    paid: ' takes the silver and writes it in the ledger, then casts a lot of silvered chalk from the station\'s store across the wheel.'
+  };
+  HW.spinDests = function (flags, n) { return Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); }); };
+  HW.wardenSpinDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) <= 0 && HW.spinDests(flags, n).length > 0; };
+  // (the ask, inside the warden's own talk on the open screen: `who` the speaker's face -- HW.WHO -- or null on a screen that is one speaker's already, Ulf's)
+  HW.wardenAsk = function* (sc, who, B, n) {
+    var flags = B.roam.flags, st = Cn && Cn.state ? Cn.state(B) : null, silver = st ? st.silver() : 0, dests = HW.spinDests(flags, n), W = HW.WARDEN_SPIN;
+    if (silver < HW.LOT) { yield who ? sc.by(who, [W.poor], 'attentive') : sc.say([W.poor], 'attentive'); return 0; }
+    var labels = dests.map(function (m) { return 'TO ' + HW.LAMPS[m].name + ', ' + HW.LOT + ' SP'; }).concat(['NOT NOW']);
+    var a = yield who ? sc.askBy(who, [W.ask], labels, 'attentive') : sc.ask([W.ask], labels, 'attentive');
+    return a >= 0 && a < dests.length ? dests[a] : 0;
+  };
+  HW.wardenSpin = function* (B, n, a) {
+    var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null; if (!to || !st || st.silver() < HW.LOT) return;
+    st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: 'lot', left: HW.charges(flags) };
+    D.sfx('confirm'); B.card(R.wrap([here.warden + HW.WARDEN_SPIN.paid]), 300); yield 30;
+    yield* M.go(B, to.key, to.at.slice(), to.face.slice(), [L2.wheelGo]);
+  };
   L2.wheelNowhere = 'Nowhere else you have stood has a wheel that would answer this one.';
   L2.wheelGo = 'The light stands up off the floor like water and takes you. A minute, no more, and other stone is under your boots.';
   HW.charges = function (flags) { return flags.lampGiven ? Math.max(0, flags.ledgerCharges || 0) : 0; };
@@ -500,17 +540,17 @@
     var dests = Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); });
     if (!dests.length) { D.sfx('popup'); B.card(R.wrap([state, L2.wheelNowhere]), 360); yield 20; return; }
     var ch = HW.charges(flags), lines = [state], opts = [];
-    if (ch > 0) lines.push('The Ledger-Lamp holds ' + ch + (ch === 1 ? ' charge' : ' charges') + '. One sets the wheel going.');
-    else lines.push((flags.lampGiven ? 'The Ledger-Lamp is spent. ' : 'You carry no Ledger-Lamp. ') + here.warden + ' will spin the wheel from the station\'s store for a lot of chalk and ink: fifty gold' + (silver >= HW.LOT ? '.' : ', which you do not have.'));
-    dests.forEach(function (m) { if (ch > 0) opts.push({ label: 'TO ' + HW.LAMPS[m].name, value: m }); else if (silver >= HW.LOT) opts.push({ label: 'TO ' + HW.LAMPS[m].name + ', 50 GP', value: m }); });
+    // (no charge: the wheel is the warden's to spin, and the asking and the paying are in the warden's talk -- THE WARDEN SPINS IT, above)
+    if (ch <= 0) { D.sfx('popup'); B.card(R.wrap([state, (flags.lampGiven ? 'The Ledger-Lamp is spent. ' : 'You carry no Ledger-Lamp. ') + 'With no charge the wheel is ' + here.warden + '\'s to spin, out of the station\'s store. Ask ' + here.warden + '.']), 360); yield 20; return; }
+    lines.push('The Ledger-Lamp holds ' + ch + (ch === 1 ? ' charge' : ' charges') + '. One sets the wheel going.');
+    dests.forEach(function (m) { opts.push({ label: 'TO ' + HW.LAMPS[m].name, value: m }); });
     opts.push({ label: 'NOT NOW', value: 0 });
     D.sfx('popup');
     var a = yield { prompt: { who: B.roam.token, title: 'THE WHEEL', lines: R.wrap(lines), opts: opts } };
     if (!a) return;
     var to = HW.LAMPS[a], say;
-    if (ch > 0) { flags.ledgerCharges = ch - 1; say = 'You open the Ledger-Lamp\'s hood over the wheel. A charge goes out of it into the stone: ' + (ch - 1) + ' left.'; }
-    else { st.silver(-HW.LOT); say = here.warden + ' casts a lot of silvered chalk from the station\'s store across the wheel, and writes fifty gold in the ledger.'; }
-    flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: ch > 0 ? 'charge' : 'lot', left: HW.charges(flags) };
+    flags.ledgerCharges = ch - 1; say = 'You open the Ledger-Lamp\'s hood over the wheel. A charge goes out of it into the stone: ' + (ch - 1) + ' left.';
+    flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: 'charge', left: HW.charges(flags) };
     D.sfx('confirm'); B.card(R.wrap([say]), 300); yield 30;
     yield* M.go(B, to.key, to.at.slice(), to.face.slice(), [L2.wheelGo]);
   };
@@ -584,7 +624,8 @@
     people2.apply(this, arguments);
     var def = R.def; if (!def || def.key !== HW.LAMP2) return;
     var want = [];
-    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && HW.folk2Of(u.npc); if (!f) return; u.sheet = f.sheet; u.name = f.job; want.push(f.sheet); });
+    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && HW.folk2Of(u.npc); if (!f) return; u.sheet = f.sheet; u.name = f.job; want.push(f.sheet);
+      if (u.npc === 'gudrun') { var gs = HW.GUDRUN_SEAT; u.drawAt = { x: gs.drawAt[0], y: gs.drawAt[1] }; u.lift = gs.lift; u.onCounter = true; u.holdFacing = true; u.facing = D.spr.facingFor(0, 1); } }); // (on her stool between the counter and its shelf, facing her custom: HW.GUDRUN_SEAT)
     if (want.length && D.spr && D.spr.prefetch) D.spr.prefetch(want);
   };
   var fire2 = T.fire;
@@ -597,7 +638,9 @@
     if (trig.npc === 'thyra' && !flags.lamp2Met) { yield* HW.arrive2(B); return; } // (her report, if the party came into the bay some way that missed it -- by the wheel)
     if (trig.npc === 'thyra' && !flags[HW.NIGHT2.flag] && M.night(M.hourNow(R.q, B))) { yield* HW.hearth2(B); return; } // (the warden of an evening, the night not yet talked through: her word is the hearth's, as Ulf's is at First Lamp)
     var who = HW.WHO[trig.npc] || { name: f.job, sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, ws = HW.WORDS2[trig.npc] || [];
-    yield* HW.scene(B, { name: who.name, what: HW.where(def.key) }, function* (sc) { yield sc.by(who, ws, who.row || 'attentive'); });
+    var spin = trig.npc === 'thyra' && HW.wardenSpinDue(flags, 2); // (the wheel with no charge to spend: her spin, asked and paid here -- THE WARDEN SPINS IT)
+    var r2 = yield* HW.scene(B, { name: who.name, what: HW.where(def.key) }, function* (sc, res) { yield sc.by(who, ws, who.row || 'attentive'); if (spin) res.to = yield* HW.wardenAsk(sc, who, B, 2); });
+    if (r2 && r2.to) yield* HW.wardenSpin(B, 2, r2.to);
   };
   // THE JOURNAL'S MISSION FOR THE LEG (his 12-10 "road leans are good": journal missions for the road's errands -- js/highway.js THE JOURNAL'S TWO MISSIONS)
   if (Cn && Cn.OWN_QUESTS && Cn.QUESTS) {

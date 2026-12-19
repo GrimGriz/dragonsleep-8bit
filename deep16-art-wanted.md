@@ -739,6 +739,32 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: a fight sheet `gorgon_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack hooves charge breath flinch hurt prone`. Worn by a foe block not yet built.
 
+## 141. The road's costumes with idles of their own; the bridge's face (added 2026-12-19, the road seat road-1219, started by the lanes desk on his *"Do seats for the 'open from 12-11'"*)
+
+His note of 12-11 on the card `eyes-hw-lamp1-rooms-1210`, verbatim: *"Does each of First Lamp's people keep his own face, first line to last? No: you fixed it by turning the idle animations off? come on..."*. It was so: the generic dwarf's talking portrait (`pt_dwarf`, ART-122 / art-wanted 109 paste 1) is one sheet with one animated row, the plain dwarf's six-frame Idle, and a one-frame still for each costume. A speaker who plays the Idle turns into the plain dwarf; a speaker held on his costume stands still. Only drawing fixes it. The engine is ready: a costume row that has frames plays them on the Idle's clock (`deep16/js/highway.js` `HW.costumeFrame`, bench `hwroad1219`), so the day these are cut into `pt_dwarf` the road's people move with no code changed.
+
+Paste 2 is the seat's own ask, from his note of 12-11 on `eyes-hw-causeway-1210`: *"the road should be a bridge"*. The bridge is built (`hw_causeway`, 12-19) and its side is the cave's raw cliff face, which reads as a bank. Strike paste 2 before it goes if it is not wanted.
+
+In the zip `deep16/_src/outbox/ASK-2026-12-19-art-141-road-costume-idles-and-bridge.zip`: this text, `REF-pt_dwarf-idle-and-three-costumes.png` (the Idle's six frames over the three stills, from the sheet as cut), `REF-bridge-wide.png` and `REF-bridge-deck.png` (the bridge in the engine today).
+
+**Paste 1 -- three costume Idles for the generic dwarf's talking portrait**
+
+```
+ATTACH: REF-pt_dwarf-idle-and-three-costumes.png (top row: the approved Idle, six frames; bottom row: the approved stills of the Trooper, the Cook and the Lamp-keeper).
+
+DEEP16 talking portrait, the generic dwarf of Sólskaft's road stations. Same camera, framing, scale, shading and palette as the attached approved portrait: waist up, hands at the counter line, three-quarter view, the head's middle over the hands.
+
+HEAD: Trooper Idle
+One row of six frames, numbered 1 to 6. The Trooper exactly as his approved still shows him (his helm, his coat, his face): frame 1 is that still, unchanged. Frames 2 to 6 are the same small movement the approved Idle makes -- he turns his head a little to look aside, comes back, blinks -- with the body, the hands and the costume holding still. No change of costume, face, beard or size between frames.
+
+HEAD: Cook Idle
+The same, for the Cook as the approved still shows the Cook: frame 1 that still, frames 2 to 6 the Idle's small look aside and blink.
+
+HEAD: Lamp-keeper Idle
+The same, for the Lamp-keeper as the approved still shows the Lamp-keeper: frame 1 that still, frames 2 to 6 the Idle's small look aside and blink.
+
+Each frame the same size and on the same baseline as the attached frames, standing apart with clear space round it, nothing overlapping a neighbour or a label. Transparent PNG. If transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it; no colour of the figure near the background. No ground shadow, no gradient, glow or texture behind; frame numbers and labels outside each frame's space.
+
 ## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too.
 
 ATTACH, in this order: `deep16/art/guard_p2.png`, `deep16/_src/guard/2026-11-24-ART-158-SOLDIERING/originals/guard_p2-SE-push.png`.
@@ -760,5 +786,35 @@ Draw each HEAD above as its own separate image, in the order given: one sheet an
 Send previews for Griz's OK first; full sheets only after it.
 Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
 ```
+
+Cut as: three rows of `pt_dwarf`, `trooper`, `cook`, `lampkeeper`, six frames each in place of their one (frame 1 the still as it is now). The sheet's other costumes (sergeant, gatewatch, quartermaster and the rest) keep their stills: Sólskaft holds them still by the counter's own rule, and no note of his asks them to move.
+
+**Paste 2 -- the bridge's face (the seat's own ask)**
+
+```
+ATTACH: REF-bridge-wide.png and REF-bridge-deck.png (the bridge in the engine today: the made road's four squares straight across a round cavern, twenty feet over the cavern's floor on the side toward the eye, the dark on the far side; its side is drawn with the cave's raw cliff, which is what this replaces).
+
+DEEP16 isometric prop sheet, the same 2:1 pixel isometric, palette and stone as the dwarven worked-stone walls already in the game (the king's road of Sólskaft: grey-blue dressed stone, heavy, plain, old).
+
+The SIDE FACE of a dwarf-cut stone bridge, seen from the side toward the eye, as modules that stand side by side along the bridge's length. Each module is one map square wide along the bridge (64 px along the 2:1 edge) and 160 px tall from the deck's edge down to the cavern floor (twenty feet).
+
+HEAD: Arch span
+One module: the deck's edge course along the top, and under it a round dwarven arch one square wide, the opening under the arch EMPTY (transparent: the dark of the cavern shows through it).
+
+HEAD: Pier
+One module: the deck's edge course along the top, and under it a solid square pier of dressed stone down to the floor, a plain footing at the bottom.
+
+HEAD: Arch span, cracked
+A second arch span, the same size, with an old crack and a missing stone in the edge course.
+
+HEAD: Deck end
+The module where the bridge meets the cavern's rim: the edge course running into a solid abutment of dressed stone.
+
+No figures, no ground, no shadow on the ground, no scenery. Transparent PNG. If transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it, the arch openings pink too; no colour of the stone near the background. Each module standing apart with clear space round it, its name under it.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a stock sheet `hwbridge_p1`, laid on the east face of `hw_causeway`'s deck (x 23, y 9-40) in place of the cave's cliff there -- piers every fourth square, spans between, the ends at 9 and 40.
 
 Cut as: `guard_p2`'s `idle` and `walk` rows recut in all eight facings (SW W NW mirrored) on its 96 x 96 cell at its anchor (48, 76), the other rows (attack, throw, shove, keepback, push, pikeattack, pikerank, flinch, hurt, prone) as they are; registered so the Idle's shield sits where the Push's first frame has it.

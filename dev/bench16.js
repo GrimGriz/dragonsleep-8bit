@@ -5255,7 +5255,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // hwsecond1210 Second Lamp: the march, the station's floor and fittings, its people and words, the arrival with the king and without (pyroUnhappy), his third line,
   // the night's six boxes by which way they went, Gudrun's stores on the counter's screen, the journal's mission, the rooms seen into;
   // hwwheel1210 the circles' road between the lamps (a charge a spin, the warden's lot at fifty gold, NOT NOW) and the Lamp-Charge used from the pack
-  if (/^(hw(delve|second|wheel)1210|hwbridge1219)$/.test(get('mode', ''))) { // (12-19, road-1219: the causeway re-thought as a bridge -- hwcauseway1210's checks carried into hwbridge1219 and read against the new floor)
+  if (/^(hw(delve|second)1210|hw(bridge|wheel|road)1219)$/.test(get('mode', ''))) { // (12-19, road-1219: the causeway re-thought as a bridge -- hwcauseway1210's checks carried into hwbridge1219 and read against the new floor)
     var modeH2 = get('mode', ''), repH2 = { checks: [], errors: [], notes: [] }, memH2 = {}, stGH2 = D.store.get, stSH2 = D.store.set, muH2 = D.music, apH2 = window.DS.autoPicks, HW2 = D.highway, RH2 = D.roam, MH2 = D.mines;
     function okH2(what, v) { repH2.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     D.store.get = function (k) { return memH2[k] ? JSON.parse(memH2[k]) : null; }; D.store.set = function (k, v) { memH2[k] = JSON.stringify(v); return true; };
@@ -5487,7 +5487,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okH2('Second Lamp saves: the floor ' + dsS + ', can save ' + canS + ', saved as ' + recS.town + ' at ' + recS.sq + ', loaded ' + lkS + ' at ' + (tlS ? tlS.x + ',' + tlS.y : '-') + '; the causeway and the breach do not (' + MH2.FLOORS.hw_causeway.save + ', ' + MH2.FLOORS.hw_delve.save + ')',
           dsS === true && canS === true && recS.town === 'hw_lamp2' && lkS === 'hw_lamp2' && tlS && recS.sq && tlS.x === recS.sq[0] && tlS.y === recS.sq[1] && MH2.FLOORS.hw_causeway.save === false && MH2.FLOORS.hw_delve.save === false);
       }
-      if (modeH2 === 'hwwheel1210') {
+      if (modeH2 === 'hwwheel1219') { // (hwwheel1210's checks, its fourth re-cut 12-19: with no charge the wheel sends them to the warden, who is asked and paid in silver)
         var saidW = function (r) { return r.cards.join(' '); }, wq = function (key, at, fl, sv) { return floorH2('?roam=' + key + '&at=' + at + '&face=0,-1&hour=12' + (fl ? '&flags=' + fl : '') + (sv != null ? '&silver=' + sv : '')); };
         // 1. A DARK WHEEL, AND NOWHERE TO GO
         var W1 = wq('hw_lamp1', '7,21', 'lamp2'), rw1 = runH2(W1, MH2.trigger(W1, trigOf2('hw1Wheel'), [7, 20]));
@@ -5505,15 +5505,29 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // 3. NOT NOW
         var rw5 = runH2(T4, MH2.trigger(T4, trigOf2('hw2Wheel'), [32, 21]), ['NOT NOW']);
         okH2('NOT NOW: still at ' + RH2.def.key + ', charges ' + D.top().roam.flags.ledgerCharges, RH2.def.key === 'hw_lamp2' && D.top().roam.flags.ledgerCharges === 1);
-        // 4. NO CHARGE: the warden's lot, fifty gold -- no free ride
+        // 4. NO CHARGE: the wheel sends them to the warden; the warden is asked and paid -- five hundred silver -- and spins it (12-19, his "make them talk to a person that
+        // does it (and pay them) if they don't have the charged lantern"; "i think that's spell component cost? should be in SP though")
+        var CnW = D.counter, talkW = function (B, npc, ans) { return runH2(B, D.town.fire(B, { town: 'talk', npc: npc }), ans); };
         var W6 = wq('hw_lamp2', '32,22', 'lamp1,lamp1circle,lamp2Met,lampGiven', 700); W6.roam.flags.ledgerCharges = 0;
-        var rw6 = runH2(W6, MH2.trigger(W6, trigOf2('hw2Wheel'), [32, 21]), ['TO FIRST LAMP, 50 GP']), T6 = D.top();
-        okH2('the lamp spent, 700 silver: ' + rw6.asked[0] + ' -- "' + (saidW(rw6).match(/Thyra casts a lot of silvered chalk/) || [''])[0] + '...", at ' + RH2.def.key + ', silver ' + T6.roam.silver + ', charges still ' + T6.roam.flags.ledgerCharges,
-          /THE WHEEL: TO FIRST LAMP, 50 GP\|NOT NOW > TO FIRST LAMP, 50 GP/.test(rw6.asked[0] || '') && /Thyra casts a lot of silvered chalk/.test(saidW(rw6)) && RH2.def.key === 'hw_lamp1' && T6.roam.silver === 200 && T6.roam.flags.ledgerCharges === 0);
-        var rw7 = runH2(T6, MH2.trigger(T6, trigOf2('hw1Wheel'), [7, 20]));
-        okH2('200 silver left at First Lamp, the lamp spent: ' + rw7.asked[0] + ' (no way offered, Ulf named: ' + /Ulf will spin/.test(JSON.stringify(rw7.asked) + saidW(rw7)) + '), still at ' + RH2.def.key, /THE WHEEL: NOT NOW > NOT NOW/.test(rw7.asked[0] || '') && RH2.def.key === 'hw_lamp1');
-        var W8 = wq('hw_lamp2', '32,22', 'lamp1,lamp1circle,lamp2Met', 500), rw8 = runH2(W8, MH2.trigger(W8, trigOf2('hw2Wheel'), [32, 21]), ['TO FIRST LAMP, 50 GP']);
-        okH2('no Ledger-Lamp at all, 500 silver: the warden spins it for the lot (' + rw8.asked[0] + '), at ' + RH2.def.key + ', silver ' + D.top().roam.silver, /50 GP/.test(rw8.asked[0] || '') && RH2.def.key === 'hw_lamp1' && D.top().roam.silver === 0);
+        var rw6 = runH2(W6, MH2.trigger(W6, trigOf2('hw2Wheel'), [32, 21]));
+        okH2('the lamp spent, 700 silver, E on the wheel: no choice offered (' + rw6.asked.length + '), "' + (saidW(rw6).match(/The Ledger-Lamp is spent\. .*Ask Thyra\./) || [''])[0] + '", still at ' + RH2.def.key + ', silver ' + W6.roam.silver + ', no gold named (' + !/gold|GP/.test(saidW(rw6)) + ')',
+          rw6.asked.length === 0 && /The Ledger-Lamp is spent\. With no charge the wheel is Thyra's to spin, out of the station's store\. Ask Thyra\./.test(saidW(rw6)) && RH2.def.key === 'hw_lamp2' && W6.roam.silver === 700 && !/gold|GP/.test(saidW(rw6)));
+        var rw6b = talkW(W6, 'thyra', ['TO FIRST LAMP, 500 SP']), T6 = D.top();
+        okH2('Thyra asked: ' + rw6b.asked.join(' / ') + ' -- "' + (saidW(rw6b).match(/Thyra takes the silver[^.]*\./) || [''])[0] + '", at ' + RH2.def.key + ' ' + T6.roam.token.x + ',' + T6.roam.token.y + ', silver ' + T6.roam.silver + ', charges still ' + T6.roam.flags.ledgerCharges + '; her ask says silver ("' + (HW2.WARDEN_SPIN.ask.match(/Five hundred silver/) || [''])[0] + '") and the SRD\'s component is the lot (' + HW2.LOT + ' sp)',
+          /THYRA SILVERSANDS: TO FIRST LAMP, 500 SP\|NOT NOW > TO FIRST LAMP, 500 SP/.test(rw6b.asked.join(' / ')) && /Thyra takes the silver and writes it in the ledger/.test(saidW(rw6b)) && RH2.def.key === 'hw_lamp1' && T6.roam.token.x === 7 && T6.roam.token.y === 19 && T6.roam.silver === 200 && T6.roam.flags.ledgerCharges === 0 && /Five hundred silver/.test(HW2.WARDEN_SPIN.ask) && !/gold/i.test(HW2.WARDEN_SPIN.ask + HW2.WARDEN_SPIN.poor) && HW2.LOT === 500 && HW2.wheelLast && HW2.wheelLast.paid === 'lot');
+        // (Ulf's talk is his own screen, js/highway.js hwulf: its script run here on a stand-in screen -- what he says, what he asks -- and then the spin it leaves to be made)
+        var ulfRun = function (B, pick) { var fk = { say: function (l) { return { say: [].concat(l) }; }, ask: function (pr, o) { return { ask: [].concat(pr), opts: o }; } }, g = CnW.SCRIPTS.hwulf(fk, B), o = { says: [], asks: [] }, st, v, k = 0; HW2.ulfSpinTo = 0;
+          while (k++ < 50 && !(st = g.next(v)).done) { v = undefined; if (st.value && st.value.ask) { o.asks.push(st.value.opts.join('|')); v = pick == null ? st.value.opts.length - 1 : pick; } else if (st.value && st.value.say) o.says.push(st.value.say.join(' ')); } o.to = HW2.ulfSpinTo; return o; };
+        var rw7 = runH2(T6, MH2.trigger(T6, trigOf2('hw1Wheel'), [7, 20])), u7 = ulfRun(T6, 0);
+        okH2('200 silver left at First Lamp, the lamp spent: the wheel names Ulf (' + /Ask Ulf\./.test(saidW(rw7)) + ', asked ' + rw7.asked.length + '); Ulf, short of it: no ask (' + u7.asks.length + '), "' + (u7.says.join(' ').match(/Come back when you have it\./) || [''])[0] + '", no spin (' + !u7.to + '), still at ' + RH2.def.key,
+          /Ask Ulf\./.test(saidW(rw7)) && rw7.asked.length === 0 && u7.asks.length === 0 && /five hundred silver\. Come back when you have it\./.test(u7.says.join(' ')) && !u7.to && RH2.def.key === 'hw_lamp1');
+        CnW.state(T6).silver(300); var u7b = ulfRun(T6, null), u7c = ulfRun(T6, 0), rw7c = runH2(T6, HW2.wardenSpin(T6, 1, u7c.to)), T7 = D.top();
+        okH2('with 500: Ulf asks ' + u7c.asks.join(' / ') + '; NOT NOW spins nothing (' + !u7b.to + '); TO SECOND LAMP -- "' + (saidW(rw7c).match(/Ulf takes the silver/) || [''])[0] + '...", at ' + RH2.def.key + ' ' + T7.roam.token.x + ',' + T7.roam.token.y + ', silver ' + T7.roam.silver,
+          u7c.asks[0] === 'TO SECOND LAMP, 500 SP|NOT NOW' && !u7b.to && u7c.to === 2 && /Ulf takes the silver/.test(saidW(rw7c)) && RH2.def.key === 'hw_lamp2' && T7.roam.token.x === 32 && T7.roam.token.y === 20 && T7.roam.silver === 0);
+        var W8 = wq('hw_lamp2', '32,22', 'lamp1,lamp1circle,lamp2Met', 500), rw8 = runH2(W8, MH2.trigger(W8, trigOf2('hw2Wheel'), [32, 21])), rw8b = talkW(W8, 'thyra', ['TO FIRST LAMP, 500 SP']);
+        okH2('no Ledger-Lamp at all, 500 silver: the wheel says so and names her (' + /You carry no Ledger-Lamp\. .*Ask Thyra\./.test(saidW(rw8)) + '), Thyra spins it for the lot (' + rw8b.asked.join(' / ') + '), at ' + RH2.def.key + ', silver ' + D.top().roam.silver, /You carry no Ledger-Lamp\. .*Ask Thyra\./.test(saidW(rw8)) && rw8.asked.length === 0 && /500 SP/.test(rw8b.asked.join(' ')) && RH2.def.key === 'hw_lamp1' && D.top().roam.silver === 0);
+        var W8c = wq('hw_lamp2', '32,22', 'lamp1,lamp1circle,lamp2Met,lampGiven', 900); W8c.roam.flags.ledgerCharges = 2; var rw8c = talkW(W8c, 'thyra', []);
+        okH2('with a charge in the lamp Thyra asks nothing of the wheel (' + rw8c.asked.length + ' asks), still at ' + RH2.def.key + ', silver ' + W8c.roam.silver + '; Ingrith\'s word on the recharge is in silver ("' + (HW2.LAMPGIVE.give[2].match(/five hundred silver for three/) || [''])[0] + '")', rw8c.asked.length === 0 && RH2.def.key === 'hw_lamp2' && W8c.roam.silver === 900 && /five hundred silver for three/.test(HW2.LAMPGIVE.give[2]));
         // 5. THE LAMP-CHARGE, used from the pack
         var W9 = wq('hw_lamp2', '25,16', 'lamp2Met,lampGiven'); W9.roam.flags.ledgerCharges = 1; W9.inv = (W9.inv || []).concat([{ id: 'lampcharge', n: 2 }]);
         var cardsW = [], cardW0 = W9.card; W9.card = function (ls) { cardsW.push([].concat(ls).join(' ')); return cardW0.apply(this, arguments); };
@@ -5533,6 +5547,42 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var rw11 = runH2(W11, HW2.cutSeal(W11, true), ['FIGHT']), f11 = W11.roam.flags, W12 = wq('hw_breach', '26,20'), rw12 = runH2(W12, HW2.cutSeal(W12, true), ['FIGHT']), f12 = W12.roam.flags;
         okH2('the cut seal with the king walking: sealCleared ' + !!f11.sealCleared + ', clearedWithDwarves ' + !!f11.clearedWithDwarves + ', his measure on a leg-one floor too (' + (rw11.fight && rw11.fight.measure) + '), no Tiny Hut owed (' + !HW2.tinyHutDue(f11) + '); the four alone: clearedWithDwarves ' + !!f12.clearedWithDwarves + ', the Tiny Hut owed (' + HW2.tinyHutDue(f12) + ')',
           !!f11.sealCleared && !!f11.clearedWithDwarves && rw11.fight && rw11.fight.measure === true && !HW2.tinyHutDue(f11) && !!f12.sealCleared && !f12.clearedWithDwarves && HW2.tinyHutDue(f12) === true);
+      }
+      if (modeH2 === 'hwroad1219') { // (the road seat road-1219: his notes of 12-11 on the fresh breach's old seal, Gudrun's counter and First Lamp's rooms and people)
+        // 1. THE OLD SEAL'S NOTCH SEEN INTO (his "9, 29 wall (and more?) would need to be transparent, I can't walk the party any closer than 9, 27")
+        var Bn = floorH2('?roam=hw_delve&at=14,30&face=0,-1&flags=buletteDead'), mn = Bn.map, cutAt = function (x, y) { var q = mn.at(x, y); return !!(q && q.occCut); }, stalN = function () { return (mn.props || []).filter(function (pp) { return pp.kind === 'stalactite'; }).length; };
+        var st0 = stalN(); RH2.occlude(Bn); var out0 = [cutAt(9, 28), cutAt(9, 29), cutAt(8, 28), cutAt(8, 29)].join();
+        Bn.roam.token.x = 9; Bn.roam.token.y = 27; RH2.occlude(Bn); var in1 = [cutAt(9, 28), cutAt(9, 29), cutAt(8, 28), cutAt(8, 29), cutAt(7, 29)].join(), room1 = HW2.inRoom, wallKept = !cutAt(8, 26) && !cutAt(7, 27);
+        Bn.roam.token.x = 10; RH2.occlude(Bn); var in2 = [cutAt(9, 28), cutAt(9, 29), cutAt(8, 29)].join();
+        Bn.roam.token.x = 14; RH2.occlude(Bn); var out1 = [cutAt(9, 28), cutAt(9, 29), cutAt(8, 28), cutAt(8, 29)].join(), st1 = stalN();
+        okH2('the fresh breach, on the road at 14,30: the rock south of the old seal whole (' + out0 + '); at 9,27 in "' + room1 + '": 9,28 9,29 8,28 8,29 7,29 cut to the stub (' + in1 + '), the wall the seal is on standing (' + wallKept + '); at 10,27 the same (' + in2 + '); back on the road, whole again (' + out1 + '); the three notches rooms (' + (HW2.ROOMS.hw_delve || []).length + '); the cave keeps its stalactites (' + st0 + ' -> ' + st1 + ')',
+          out0 === 'false,false,false,false' && in1 === 'true,true,true,true,true' && room1 === 'the old seal\'s notch' && wallKept && in2 === 'true,true,true' && out1 === 'false,false,false,false' && HW2.ROOMS.hw_delve.length === 3 && st0 > 0 && st1 === st0);
+        var mk = (mn.props || []).filter(function (pp) { return pp.hwArt === 'marks'; })[0], sealP = (mn.props || []).filter(function (pp) { return pp.kind === 'seal' && pp.sq.x === 8 && pp.sq.y === 27; })[0];
+        okH2('what is seen there: the old seal on 8,27 (' + !!sealP + ') and its worn marks (' + (mk && mk.caveName) + ')', !!sealP && !!mk && mk.sq.x === 8 && mk.sq.y === 27);
+        // 2. GUDRUN BETWEEN HER COUNTER AND ITS SHELF (his "she should be between them on a stool or something? code drawn and not props?")
+        var Bg = floorH2('?roam=hw_lamp2&at=10,18&face=0,-1&hour=17&flags=lamp2Met'), mg = Bg.map, gu = Bg.units.filter(function (u) { return u.npc === 'gudrun'; })[0], fitP = function (id) { return (mg.props || []).filter(function (pp) { return pp.hwFit === id; }); };
+        var cb = fitP('counterBack'), cf = fitP('counter'), gd = gu && gu.drawAt ? gu.drawAt.x + gu.drawAt.y : null, cfit = (HW2.FIT.hw_lamp2 || []).filter(function (f) { return f.id === 'counter'; })[0];
+        okH2('Gudrun on her square ' + (gu && gu.x + ',' + gu.y) + ', drawn in the gap at ' + (gu && gu.drawAt && gu.drawAt.x + ',' + gu.drawAt.y) + ', up ' + (gu && gu.lift) + ' px as on a stool, still (' + (gu && gu.onCounter) + '), facing her custom (' + (gu && gu.facing) + '); the counter is stock (' + (cfit && cfit.k + ' ' + cfit.cells[0]) + '), drawn round her: the whole of it at depth ' + (cb[0] && cb[0].depth) + ', she at ' + gd + ', its front again at ' + cf.map(function (pp) { return pp.depth; }).join(' and '),
+          gu && gu.x === 9 && gu.y === 16 && gu.drawAt && gu.lift > 0 && gu.onCounter === true && cb.length === 1 && cf.length === 2 && gd > cb[0].depth && cf.every(function (pp) { return pp.depth > gd; }) && cfit && cfit.k === 'skstreet_p1' && Array.isArray(cfit.split) && cfit.split.length === 3 && [mg.at(9, 17), mg.at(10, 17)].every(function (q) { return q && q.walk === false && q.stands === 'the counter'; }));
+        var rg = runH2(Bg, D.town.fire(Bg, { town: 'talk', npc: 'gudrun' })); // (her talk is her shop still: the counter's screen takes the floor, so the run stops there)
+        okH2('E on her opens her stores still (the screen up: ' + (D.top() !== Bg) + ')', D.top() !== Bg);
+        // 3. FIRST LAMP: a piece hung on a wall goes when its wall is cut (his "them ropes on the front wall seem to be floating in air"); the kit on the bench
+        var Bl = floorH2('?roam=hw_lamp1&at=21,14&face=0,-1&hour=17'), ml = Bl.map, fitL = function (id) { return (HW2.FIT.hw_lamp1 || []).filter(function (f) { return f.id === id; })[0]; };
+        // (the wall a hung piece is on, and whether it is cut now: js/highway.js HW.wallOf, which the piece's own draw asks before it draws -- the bench's page loads no art, so the rule is read, not the pixels)
+        var gone = function (id) { var f = fitL(id), q = f && HW2.wallOf(ml, f, ml.at(f.at[0], f.at[1])); return !q ? null : (q.x + ',' + q.y + (q.open ? ' open' : '') + ':' + !!q.occCut); };
+        RH2.occlude(Bl); var h0 = gone('harness'), b0 = gone('bracketDoors');
+        Bl.roam.token.x = 8; Bl.roam.token.y = 12; RH2.occlude(Bl); var h1 = gone('harness'), b1 = gone('bracketDoors'), hr1 = gone('hearth'), bw1 = gone('bracketW');
+        Bl.roam.token.x = 21; Bl.roam.token.y = 14; RH2.occlude(Bl); var h2 = gone('harness');
+        var srcL = String(((ml.props || []).filter(function (q) { return q.hwFit === 'harness'; })[0] || {}).draw || '');
+        okH2('in the bay the shaft-harness\'s wall stands (' + h0 + ') and the doors\' bracket\'s (' + b0 + '); in the barrack-cut both are cut, so neither piece is drawn (' + h1 + ', ' + b1 + '), the hearth\'s wall, the room\'s own far one, stands (' + hr1 + '), the bay\'s north wall too (' + bw1 + '); back in the bay it stands again (' + h2 + '); the piece\'s draw asks its wall first (' + /HW\.wallOf\(m, f, s0\)/.test(srcL) + ')',
+          h0 === '13,12:false' && b0 === '13,14:false' && h1 === '13,12:true' && b1 === '13,14:true' && hr1 === '3,7:false' && bw1 === '17,6:false' && h2 === '13,12:false' && /if \(f\.wall && !f\.stand\) \{ var wq = HW\.wallOf\(m, f, s0\); if \(wq && wq\.occCut\) return; \}/.test(srcL));
+        var kit = (HW2.FIT.hw_lamp1 || []).filter(function (f) { return f.id === 'runeKit'; })[0];
+        okH2('the rune-bench\'s kit set down toward the bench\'s middle: ' + (kit && kit.off.join(',')) + ' px from its vertex (it sat at 4,12, half off the back edge)', kit && kit.over === true && kit.off[0] <= 0 && kit.off[1] >= 18 && kit.off[1] <= 24);
+        // 4. A COSTUME'S OWN IDLE (his "you fixed it by turning the idle animations off? come on..."): the road's speakers keep their row, and a row with frames plays them
+        var shD = D.SHEETS.pt_dwarf, rowsD = ['trooper', 'cook', 'lampkeeper'], nD = rowsD.map(function (r) { return shD.anims[r] ? shD.anims[r].frames : 0; });
+        var fake6 = { anims: { idle: { frames: 6 }, trooper: { frames: 6 }, cook: { frames: 1 } } }, seq = [0, 20, 40, 60, 80, 100, 130, 299, 300, 320].map(function (t) { return HW2.costumeFrame(fake6, 'trooper', t).frame; }).join(''), still = [0, 40, 100, 320].map(function (t) { return HW2.costumeFrame(fake6, 'cook', t).frame; }).join('');
+        okH2('pt_dwarf\'s road costumes are ' + nD.join(', ') + ' frame(s) today, its one idle the plain dwarf\'s ' + shD.anims.idle.frames + ' (the art desk\'s: art-wanted 141 asks each costume its own); a costume row of six plays on the idle\'s clock and holds (' + seq + '), never the plain dwarf (' + HW2.costumeFrame(fake6, 'trooper', 50).anim + '); a row of one stands (' + still + ')',
+          nD.every(function (n) { return n >= 1; }) && seq === '0123450001' && still === '0000' && HW2.costumeFrame(fake6, 'trooper', 50).anim === 'trooper');
       }
     } catch (eH2) { repH2.errors.push(String(eH2 && eH2.stack || eH2).slice(0, 900)); }
     D.rint = rnd0; HW2.sceneRun = sceneRunH2;

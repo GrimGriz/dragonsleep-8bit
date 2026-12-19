@@ -404,7 +404,7 @@
     { id: 'table', k: LODGE, cells: ['table'], at: [8, 10], stand: 'the table' }, { id: 'stool1', k: LODGE, cells: ['stool_square'], at: [9, 10], stand: 'a stool' }, { id: 'stool2', k: LODGE, cells: ['stool_round'], at: [8, 11], stand: 'a stool' },
     { id: 'sleeper1', k: LAMPS, cells: ['cot_sleeper_x_1', 'cot_sleeper_x_2'], fps: 0.5, at: [10, 8], foot: [2, 1], stand: 'a cot', standRest: 'a sleeper' },
     { id: 'sleeper2', k: LAMPS, cells: ['cot_sleeper_y_1', 'cot_sleeper_y_2'], fps: 0.5, at: [3, 11], foot: [1, 2], stand: 'a cot', standRest: 'a sleeper' },
-    { id: 'runeBench', k: ASSAY, cells: ['stone_bench_x'], at: [3, 17], foot: [2, 1], stand: 'the rune-bench' }, { id: 'runeKit', k: LAMPS, cells: ['rune_bench_kit'], at: [3, 17], foot: [2, 1], over: true, off: [4, 12] }, // (`off`: px from the cell's own vertex -- the kit drawn for a taller bench than the assay's)
+    { id: 'runeBench', k: ASSAY, cells: ['stone_bench_x'], at: [3, 17], foot: [2, 1], stand: 'the rune-bench' }, { id: 'runeKit', k: LAMPS, cells: ['rune_bench_kit'], at: [3, 17], foot: [2, 1], over: true, off: [-2, 20] }, // (`off`: px from the cell's own vertex -- the kit drawn for a taller bench than the assay's; 12-19, his "kinda hanging off the side of the bench": it sat at [4, 12], the stamp half off the bench's back edge, and is set down toward the bench's middle)
     { id: 'cistern', k: LAMPS, cells: loop4('cistern_x_seep_'), fps: 4, at: [16, 21], foot: [2, 1], stand: 'the trough' }, // (two squares out from the west wall: the rock south-west of the bay stands between the eye and the wall's foot)
     { id: 'overflow', k: LAMPS, cells: loop4('overflow_drain_'), fps: 4, at: [18, 21], flat: true }, { id: 'grate', k: LAMPS, cells: ['drain_grate_plain'], at: [18, 22], flat: true },
     { id: 'spout', k: LAMPS, cells: loop4('wall_spout_basin_y_'), fps: 6, at: [14, 16], stand: 'the spout' },
@@ -502,7 +502,7 @@
   // counter, Gudrun's stores) and use (+3, cap 3) and the circles' road between the lamps (TO <LAMP>, a charge a spin) come with leg two. The seat's call, standing for his
   // overrule: Ingrith goes home through the circle Pyro came out of -- she keeps the ledger in Sólskaft, and the king walks the road with them now
   HW.LAMPGIVE = {
-    give: ['Ingrith takes a lamp out of her pack, hooded, the ledger\'s balance beam stamped on its cap. "The ledger\'s own. Under warranty."', '"It lights further than a torch, and it shows the seals in the dark. Mind them: white\'s whole, red\'s cut, and cut means company."', '"Three charges in it. One sets a lamp\'s circle going. When it\'s spent, chalk and ink -- fifty gold for three -- and any warden will show you how."'],
+    give: ['Ingrith takes a lamp out of her pack, hooded, the ledger\'s balance beam stamped on its cap. "The ledger\'s own. Under warranty."', '"It lights further than a torch, and it shows the seals in the dark. Mind them: white\'s whole, red\'s cut, and cut means company."', '"Three charges in it. One sets a lamp\'s circle going. When it\'s spent, chalk and ink -- five hundred silver for three -- and any warden will show you how."'],
     home: 'Then she steps down into the lit wheel, the ledger under her arm, and the light takes her up the road to Sólskaft.'
   };
   HW.lampGive = function* (B) {
@@ -538,6 +538,8 @@
       yield sc.say([w[0]], 'attentive');
       if (w[1]) yield sc.say([w[1]], flags[HW.CUT.flag] ? 'glad' : 'weary');
       if (B && B.roam && HW.tinyHutDue(flags)) { var nm = HW.tinyHutGive(B); yield sc.say([HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.'], 'glad'); }
+      // (12-19, js/highway2.js THE WARDEN SPINS IT: the wheel with no charge in the lamp is his to spin, asked and paid in his talk; the crossing after the screen is down)
+      if (B && B.roam && HW.wardenSpinDue && HW.wardenSpinDue(flags, 1)) HW.ulfSpinTo = yield* HW.wardenAsk(sc, null, B, 1);
     };
   }
   // THE GAME AS THE TALK'S BACKGROUND (12-09, his note walking main in the pane, sent to both tandem seats: "1 - default to game-as-dialog-background format, with exception for
@@ -555,7 +557,8 @@
   HW.ulfTalk = function* (B) {
     var C = D.counter; if (D.house && D.house.trail) D.house.trail('talk', 'ulf');
     var sc = new C.Counter(B, { id: 'ulf', name: 'Ulf, the warden', place: 'First Lamp', what: 'in the bay', room: true, open: true, bg: HW.shot(B), script: function (s) { return C.SCRIPTS.hwulf(s, B); } });
-    HW.ulfLast = sc; D.push(sc); while (!sc.done) yield 1;
+    HW.ulfSpinTo = 0; HW.ulfLast = sc; D.push(sc); while (!sc.done) yield 1;
+    if (HW.ulfSpinTo) { var to = HW.ulfSpinTo; HW.ulfSpinTo = 0; yield* HW.wardenSpin(B, 1, to); }
   };
   // EVERY ROAD DIALOG ON THE OPEN SCREEN (12-09, his clarification of the note above: "3 default policy for all, but I was at opening the gate when i typed it"): the road's
   // talks that were cards and prompts over the floor -- the people of First Lamp, the shield talk, Ingrith's morning and her ask, the sealing, the circle and Pyro, the
@@ -575,9 +578,17 @@
   // for a dwell, then goes back to `idle` (js/counter.js C.frameAt), so the costume dropped between lines. Sólskaft's dwarves keep theirs by the counter's held look (C.VENDORS
   // look: "an unnamed one's costume, held the whole talk"), which the open screen does not read. Here, a speaker with a costume row (HW.WHO's `row`) on one of the road's
   // scenes is drawn on that row, still, the whole time they stand -- the counter's held look's own way. No other screen is touched
+  HW.costumeFrame = function (sh, row, t) {
+    var an = sh.anims[row], n = (an && an.frames) || 1, I = (D.counter && D.counter.IDLE) || { fps: 3, rest: 180 }; if (n < 2) return { anim: row, frame: 0 };
+    var run = n * 60 / I.fps, c = t % (run + I.rest); return { anim: row, frame: c < run ? Math.floor(c / (60 / I.fps)) : 0 };
+  };
   var frameAt0 = D.counter && D.counter.frameAt;
   if (frameAt0) D.counter.frameAt = function (sh, face, t) {
-    var sc = D.top && D.top(); if (sc && sc.o && sc.o.id === 'hwscene' && sc.spk) { var w = sc.spk(); if (w && w.row && sh && D.SHEETS[w.sheet] === sh && sh.anims[w.row]) return { anim: w.row, frame: 0 }; }
+    // (12-19, his note on the card eyes-hw-lamp1-rooms-1210: "you fixed it by turning the idle animations off? come on..." -- it was: the costume rows of pt_dwarf are one
+    // frame each, the art desk's stills, and the only idle on the sheet is the plain dwarf's six. Asked of the art desk, art-wanted 141: each road costume's own idle. A
+    // costume row that HAS frames plays them on the idle's own clock -- its frames once through, then the first held, C.IDLE -- so the day 141 is cut in, they move, with
+    // no line changed here; a one-frame row stands still, as before)
+    var sc = D.top && D.top(); if (sc && sc.o && sc.o.id === 'hwscene' && sc.spk) { var w = sc.spk(); if (w && w.row && sh && D.SHEETS[w.sheet] === sh && sh.anims[w.row]) return HW.costumeFrame(sh, w.row, t); }
     return frameAt0.apply(this, arguments);
   };
   HW.scene = function* (B, what, fn) {
@@ -797,6 +808,7 @@
   HW.roomCut = function (m, b) {
     var want = {}, add = function (q) { if (q && !q.open) want[q.x + ',' + q.y] = q; }, x, y;
     for (x = b[0] - 1; x <= b[2] + 1; x++) add(m.at(x, b[3] + 1));   // (its south wall: the row under it, toward the eye)
+    for (var dp = 2; dp <= (b[5] || 1); dp++) for (x = b[0] - dp; x <= b[2] + 1; x++) add(m.at(x, b[3] + dp)); // (b[5], 12-19: that many rows of rock under it -- a seal's notch, the thing to see on its west wall: js/highway2.js HW.ROOMS.hw_delve)
     for (y = b[1] - 1; y <= b[3] + 1; y++) { add(m.at(b[2] + 1, y)); add(m.at(b[2] + 2, y)); } // (its east wall, two squares of rock deep between the rooms and the bay)
     for (y = b[1]; y <= b[3]; y++) for (x = b[0]; x <= b[2]; x++) for (var s = 1; s <= 4; s++) { add(m.at(x + s, y + s)); add(m.at(x + s, y + s - 1)); add(m.at(x + s - 1, y + s)); } // (and what stands in front of its floor on the screen)
     return want;
@@ -808,7 +820,7 @@
     var occHW0 = D.roam.occlude;
     D.roam.occlude = function (B) {
       var m = B && B.map, R0 = B && B.roam, def = D.roam.def; if (!m || !m.sq || !R0 || !R0.token || !def || !HW.ROOMS[def.key]) return occHW0.apply(this, arguments);
-      if (!m.hwNoStal) { m.hwNoStal = true; m.props = (m.props || []).filter(function (p) { return p.kind !== 'stalactite'; }); m.sorted = null; } // (a worked station's dressed ceiling: none of the cave's stalactites hung by its walls -- left hanging in the air once a room's walls were cut)
+      if (!m.hwNoStal && HW.STATIONS[def.key]) { m.hwNoStal = true; /* (a station's alone, 12-19: the fresh breach's seal notches are seen into now -- js/highway2.js HW.ROOMS.hw_delve -- and its cave keeps its stalactites) */ m.props = (m.props || []).filter(function (p) { return p.kind !== 'stalactite'; }); m.sorted = null; } // (a worked station's dressed ceiling: none of the cave's stalactites hung by its walls -- left hanging in the air once a room's walls were cut)
       var t = R0.token, b = HW.roomAt(def.key, t.x, t.y), res; HW.inRoom = b ? b[4] : null;
       if (b) m.occKey = null; else res = occHW0.apply(this, arguments);
       var key = t.x + ',' + t.y + '|' + (b ? b[4] : ''); if (m.hwSeeKey === key && m.occCut && m.occCut === m.hwSeeCut) return res; m.hwSeeKey = key;
@@ -894,6 +906,8 @@
     for (var y = 0; y < q[3]; y++) { var a = CAV.fade(Math.max(0, q[5] + 8 - y) / span); if (a > 0.005) { cx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; cx.fillRect(0, y, q[2], 1); } }
     return (DKC[key] = cv);
   };
+  // the rock a wall piece hangs on: a `_y` cell on the wall up x from its square (the rock at x - 1), any other on the wall up y (the rock at y - 1)
+  HW.wallOf = function (m, f, s0) { return /_y(_|$)/.test(f.cells[0]) ? m.at(s0.x - 1, s0.y) : m.at(s0.x, s0.y - 1); };
   HW.dressedAt = function (key, s) { var b = HW.DRESSED[key]; return !!(b && s.x >= b[0] && s.x <= b[2] && s.y >= b[1] && s.y <= b[3]); };
   // the station's rock: js/caveart.js's own pieces by their names (CA.pieces: the far faces, the corners, the near stubs), drawn from the worked-stone sheet; a face
   // HW.FACES names takes its panel as the face's lowest module (the worked stone's own) or over it (Sólskaft's name wall, its foot at the face's run-start). A piece
@@ -949,14 +963,31 @@
           var s = m.at(f.at[0] + (fa > 1 ? i : 0), f.at[1] + (fb > 1 ? i : 0)); if (!s) return;
           if (f.stand) { s.walk = false; s.pillar = true; s.stands = i > 0 && f.standRest ? f.standRest : f.stand; }
           var low = f.flat || f.code === 'grate';
-          m.props.push({ kind: 'hwfit', hwFit: f.id, caveName: f.code || f.cells[0], sq: s, depth: s.x + s.y + (f.over ? 0.6 : f.wall && !f.stand ? -0.4 : low ? 0 : 0.3), layer: low ? -0.9 : undefined, gz: s.gz, draw: function (ctx) {
+          // (`split`, 12-19, his note at Gudrun's counter -- "she should be between them on a stool or something?": a piece that is two things with a place to stand between
+          // them, Sólskaft's quartermaster's counter and its back shelf, is drawn twice -- the whole of it before whoever stands in the gap (`back`), and its front part,
+          // the cell's pixels under the line of the front piece's top, [left-edge y, the corner's x, its y] in the cell's own px, again after them)
+          if (f.split && i === 0) m.props.push({ kind: 'hwfit', hwFit: f.id + 'Back', caveName: f.cells[0], sq: s, depth: s.x + s.y - 0.2, gz: s.gz, draw: function (ctx) {
+            var S = sheetOf(f.k); if (!S) { HW.askDress(m); return; }
+            var b = boxOf(f.k, f.cells[0], 0); if (!b) return;
+            var c = iso.center(s0.x, s0.y, s0.gz), a = iso.toScreen(c.x, c.y - HHY);
+            ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(a.x - b[4]), Math.round(a.y - b[5]), b[2], b[3]);
+          } });
+          m.props.push({ kind: 'hwfit', hwFit: f.id, caveName: f.code || f.cells[0], sq: s, depth: s.x + s.y + (f.split ? 0.7 : f.over ? 0.6 : f.wall && !f.stand ? -0.4 : low ? 0 : 0.3), layer: low ? -0.9 : undefined, gz: s.gz, draw: function (ctx) {
             if (f.code) { HW.CODEFIT[f.code](ctx, s0); return; }
+            // (12-19, his note in the barrack-cut seen into: "them ropes on the front wall seem to be floating in air" -- the shaft-harness and a lamp bracket hung on the
+            // bay's side of the wall between the bay and the room, which is cut to its stub while the party is in the room: a piece hung on a wall goes when its wall is cut)
+            if (f.wall && !f.stand) { var wq = HW.wallOf(m, f, s0); if (wq && wq.occCut) return; }
             var S = sheetOf(f.k); if (!S) { HW.askDress(m); return; }
             var fr = HW.fitFrame(f, clockNow()), b = boxOf(f.k, fr[0], fr[1]); if (!b) return;
             var c = iso.center(s0.x, s0.y, s0.gz), a = iso.toScreen(c.x + (f.off ? f.off[0] : 0), c.y - HHY + (f.off ? f.off[1] : 0)), sx0 = 0, sx1 = b[2], ax = Math.max(0, Math.min(b[2], b[4]));
             if (f.wall && f.k !== WSTONE) { var dc = HW.darkCell(f.k, fr[0], fr[1], iso.WALL || 168); if (dc) { ctx.drawImage(dc, Math.round(a.x - b[4]), Math.round(a.y - b[5])); return; } } // (a wall module hung as a prop -- the hearth, its fire moving: darkened up the face as the wall is)
             // (a piece two squares long, cut at its first square's top vertex for the sort: along x the far square takes the right of it, along y the left)
             if (n > 1) { if ((fa > 1) === (i === 0)) sx1 = ax; else sx0 = ax; }
+            if (f.split && sx1 > sx0) { // (the front piece alone: under its top's back edge, which runs down-right from the corner, and its short edge, down-left to the cell's left side)
+              var X0 = Math.round(a.x - b[4]), Y0 = Math.round(a.y - b[5]), sp = f.split;
+              ctx.save(); ctx.beginPath(); ctx.moveTo(X0, Y0 + sp[0]); ctx.lineTo(X0 + sp[1], Y0 + sp[2]); ctx.lineTo(X0 + b[2], Y0 + sp[2] + (b[2] - sp[1]) / 2); ctx.lineTo(X0 + b[2], Y0 + b[3]); ctx.lineTo(X0, Y0 + b[3]); ctx.closePath(); ctx.clip();
+              ctx.drawImage(S.im, b[0] + sx0, b[1], sx1 - sx0, b[3], X0 + sx0, Y0, sx1 - sx0, b[3]); ctx.restore(); return;
+            }
             if (sx1 > sx0) ctx.drawImage(S.im, b[0] + sx0, b[1], sx1 - sx0, b[3], Math.round(a.x - b[4]) + sx0, Math.round(a.y - b[5]), sx1 - sx0, b[3]);
           } });
         })(i);
