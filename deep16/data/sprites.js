@@ -5596,6 +5596,73 @@
 "source": "deep16/_src/davos/ART-98/ART-98_HEAD-2_PAGE-1.png (the art desk's south idle, 10-21) and PAGE-2 to PAGE-5 (SE, E, NE, N: ART-121, 10-28), cut by tools/keeper-town-sheet.py",
 "door": "leech:davos"
 },
+"deathdog_p1": {
+"image": "art/deathdog_p1.png?v=d71c7f46b2",
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"top": 44,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 4,
+"fps": 6
+},
+"walk": {
+"y": 512,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"y": 1024,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 6,
+"fps": 12,
+"release": 2
+},
+"flinch": {
+"y": 1536,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 4,
+"fps": 12
+},
+"hurt": {
+"y": 2048,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 6,
+"fps": 8
+},
+"prone": {
+"y": 2560,
+"fw": 72,
+"fh": 64,
+"ax": 36,
+"ay": 54,
+"frames": 1,
+"fps": 4
+}
+},
+"name": "Death Dog",
+"source": "drawn by the art desk (DEATHDOG-P1-135, 2026-12: the death dog, five views), its native 72 x 64 cells snapped to the 64 by tools/deathdog-sheet.py (12-19, cut-1219); SW W NW mirrored -- the SRD 5.1 Death Dog: deep16/data/foes.js deathdog"
+},
 "deepholmdoor_p1": {
 "_note": "Deepholm's door (tools/deepholmdoor-sheet.py, the art desk's DEEPHOLM-DOOR-CUTTER-HANDOFF, art-wanted section 108 paste 4, 2026-12-02): nine native cells, each a box x,y,w,h and its anchor ax,ay (local to the cell: the door's left jamb at floor level, a wall module's left front corner at floor level, a furniture piece the start of its long ground edge). DOOR-CLOSED and DOOR-OPEN stand at the same anchor, 3 x 1 along X, and differ only inside the opening. X runs lower-right, Y lower-left. Stock: no traversal, sorting or placement.",
 "image": "art/deepholmdoor_p1.png?v=0754a9fdb4",

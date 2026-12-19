@@ -1,0 +1,67 @@
+{
+ "image": "art/deathdog_p1.png",
+ "fw": 72,
+ "fh": 64,
+ "ax": 36,
+ "ay": 54,
+ "top": 44,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 54,
+   "frames": 4,
+   "fps": 6
+  },
+  "walk": {
+   "y": 512,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 54,
+   "frames": 8,
+   "fps": 10
+  },
+  "attack": {
+   "y": 1024,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 54,
+   "frames": 6,
+   "fps": 12,
+   "release": 2
+  },
+  "flinch": {
+   "y": 1536,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 54,
+   "frames": 4,
+   "fps": 12
+  },
+  "hurt": {
+   "y": 2048,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 54,
+   "frames": 6,
+   "fps": 8
+  },
+  "prone": {
+   "y": 2560,
+   "fw": 72,
+   "fh": 64,
+   "ax": 36,
+   "ay": 54,
+   "frames": 1,
+   "fps": 4
+  }
+ },
+ "name": "Death Dog",
+ "source": "drawn by the art desk (DEATHDOG-P1-135, 2026-12: the death dog, five views), its native 72 x 64 cells snapped to the 64 by tools/deathdog-sheet.py (12-19, cut-1219); SW W NW mirrored -- the SRD 5.1 Death Dog: deep16/data/foes.js deathdog"
+}

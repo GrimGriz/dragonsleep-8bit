@@ -19411,6 +19411,54 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preV9);
     return;
   }
+  // THE DEATH DOG, 12-19 (mode=deathdog1219; the cutter seat cut-1219): the SRD 5.1 Death Dog on the art desk's section 135, deathdog_p1 (tools/deathdog-sheet.py) -- 1. its block;
+  // 2. its sheet: every row, the five drawn views and their mirrors; 3. two Bites a turn on its `attack` row, each a DC 12 CON save against the disease (poisoned); 4. Two-Headed;
+  // 5. on the Pocket DM's shelf and on no table; 6. fought at a level 3 party of four at four seeds; 7. its show
+  if (get('mode', '') === 'deathdog1219') {
+    var repDD = { checks: [], errors: [], notes: [] }, d0DD = D.d;
+    function okDD(what, v) { repDD.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    try {
+      var FDD = D.FOES.deathdog, ADD = FDD && FDD.attacks;
+      okDD('1 the block: ' + (FDD ? FDD.name + ', ' + FDD.type + ', CR ' + FDD.cr + ', AC ' + FDD.ac + ', ' + FDD.hp + ' HP, speed ' + FDD.speed + '; Bite +' + ADD.bite.atk + ' ' + ADD.bite.dice + '+' + ADD.bite.mod + ' poison DC ' + ADD.bite.poison.dc + ', multi ' + FDD.multi : 'none'),
+        !!FDD && FDD.type === 'monstrosity' && FDD.cr === '1' && FDD.ac === 12 && FDD.hp === 39 && FDD.speed === 40 && FDD.size === 1 && FDD.darkvision === 120 && FDD.perception === 15 && FDD.stealth === 4 &&
+        FDD.abil.str === 15 && FDD.abil.int === 3 && ADD.bite.atk === 4 && ADD.bite.dice === '1d6' && ADD.bite.mod === 2 && ADD.bite.poison.dc === 12 && FDD.multi === 2 && FDD.twoHeads === true);
+      var SDD = D.SHEETS.deathdog_p1 && D.SHEETS.deathdog_p1.anims, wantDD = { idle: 4, walk: 8, attack: 6, flinch: 4, hurt: 6, prone: 1 };
+      var rowsDD = SDD ? Object.keys(wantDD).filter(function (r) { return !SDD[r] || SDD[r].frames !== wantDD[r]; }) : ['no sheet'];
+      okDD('2 its sheet: ' + (SDD ? Object.keys(wantDD).map(function (r) { return r + ' ' + (SDD[r] ? SDD[r].frames : 0); }).join(', ') : 'none') + (rowsDD.length ? ' -- WRONG ' + rowsDD.join() : '') + '; contact attack ' + (SDD && SDD.attack.release), !!SDD && !rowsDD.length && SDD.attack.release === 2);
+      var topDD = D.spr && D.spr.top && D.spr.top('deathdog_p1');
+      okDD('2b its top ' + topDD + ' px (a Medium creature 40 to 56)', topDD >= 40 && topDD <= 56);
+      var BDD = D.npcFight('?npc=deathdog&vs=fighter:3&lvl=3', {}); D.battle = BDD; BDD.enter(); var kDD = 0; while (!BDD.order.length && kDD++ < 400) BDD.co.next();
+      var UDD = BDD.units.filter(function (u) { return u.kind === 'deathdog'; })[0], FIDD = BDD.units.filter(function (u) { return u.side === 'party'; })[0];
+      BDD.units.forEach(function (w) { if (w !== UDD && w !== FIDD) w.left = true; });
+      FIDD.x = UDD.x + 1; FIDD.y = UDD.y; FIDD.hp = FIDD.maxhp = 400; FIDD.ac = 5; D.grid.setup(D.grid.map, BDD.units);
+      D.d = function (n) { return n === 20 ? 19 : d0DD.apply(this, arguments); };
+      BDD.active = UDD; D.rules.startTurn(UDD);
+      var cardsDD = [], card0DD = BDD.card; BDD.card = function (l) { cardsDD.push(String(l && l.join ? l.join(' ') : l)); return card0DD.apply(this, arguments); };
+      var seenDD = [], gDD = BDD.attack(UDD, FIDD, ADD.bite), rDD, vDD, nDD = 0;
+      do { rDD = gDD.next(vDD); vDD = undefined; if (!rDD.done && rDD.value && rDD.value.prompt) vDD = rDD.value.prompt.opts[0].value; if (UDD.anim && seenDD.indexOf(UDD.anim) < 0) seenDD.push(UDD.anim); } while (!rDD.done && nDD++ < 20000);
+      BDD.card = card0DD; D.d = d0DD;
+      okDD('3 a Bite plays ' + seenDD.join('/') + ', rolls the disease save (' + cardsDD.filter(function (c) { return /vs poison/.test(c); }).length + ' card), the fighter ' + (FIDD.conds.poisoned ? 'poisoned' : 'not poisoned') + ' with the roll high or low', seenDD.indexOf('attack') >= 0 && cardsDD.some(function (c) { return /vs poison/.test(c); }));
+      okDD('4 Two-Headed: twoHeads ' + UDD.twoHeads + ' on the unit (js/rules.js RU.save reads it for the blinded/charmed/frightened/stunned saves: not rolled here)', UDD.twoHeads === true);
+      var PDDD = D.pocketdm, shelfDD = PDDD.SHOPS.filter(function (s) { return PDDD.shelf(s).indexOf('deathdog') >= 0; }).map(function (s) { return s.name; });
+      var tabsDD = window.DS.DATA.encounters || {}, onTabDD = Object.keys(tabsDD).filter(function (z) { return (tabsDD[z].groups || []).some(function (g) { return (g.e || []).some(function (e) { return e[0] === 'deathdog'; }); }); });
+      okDD('5 priced ' + (PDDD.price ? PDDD.price('deathdog') : '?') + ', on the shelf: ' + (shelfDD.join(', ') || 'none') + ', on no table: ' + (onTabDD.join(', ') || 'none'), shelfDD.length > 0 && !onTabDD.length);
+      var tabDD = [], fieldDD = true, endDD = true, biteDD = 0, atkDD0 = D.Battle.prototype.attack;
+      D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'deathdog' && atk) biteDD++; return atkDD0.apply(this, arguments); };
+      for (var sDD = 0; sDD < 4; sDD++) {
+        D.seed = 1219 * 7919 + sDD * 101; var BLDD = D.npcFight('?npc=deathdog&vs=fighter:3,cleric:3,rogue:3,wizard:3&lvl=3&map=hexfloor&watch', {}); D.battle = BLDD; BLDD.enter();
+        var resDD = drive(BLDD), vL = BLDD.units.filter(function (u) { return u.kind === 'deathdog'; })[0];
+        tabDD.push(resDD + ' R' + BLDD.round + (vL ? ' (' + Math.max(0, vL.hp) + ' HP left)' : '')); if (!vL) fieldDD = false; if (resDD !== 'won' && resDD !== 'lost') endDD = false;
+      }
+      D.Battle.prototype.attack = atkDD0;
+      okDD('6 fought at level 3 by four, four seeds: ' + tabDD.join(', ') + ' -- fielded ' + fieldDD + ', ended ' + endDD + ', its Bites ' + biteDD, fieldDD && endDD && biteDD > 0);
+      var wDD = D.show && D.show.wanted ? D.show.wanted('deathdog_p1', 'deathdog') : [];
+      okDD('7 the show wants ' + wDD.join('/'), ['idle', 'walk', 'attack', 'flinch', 'hurt'].every(function (r) { return wDD.indexOf(r) >= 0; }));
+    } catch (eDD) { repDD.errors.push(String(eDD && eDD.stack || eDD).slice(0, 900)); }
+    D.d = d0DD;
+    var preDD = document.createElement('pre'); preDD.id = 'out'; preDD.textContent = 'BENCH16 ' + JSON.stringify(repDD);
+    document.body.appendChild(preDD);
+    return;
+  }
   // THE HELL HOUND, 11-15 (mode=hellhound1115; the cutter-fresh-1115 seat): the SRD 5.1 Hell Hound on the art desk's ART-WANTED-64, hellhound_p1 (tools/hellhound-sheet.py),
   // its drawn smoke and fire off (Griz, 11-15: "should be done with the engine like we're doing other things") -- 1. its block; 2. the Bite on its `bite` row, 2d6 fire on
   // the hit; fire does nothing to it; 3. its Fire Breath on its `breath` row, the cone catching the fighter; 4. its sheet, every row; 5. its smoke on the air (js/looks.js

@@ -1231,6 +1231,19 @@
     showSkip: ['charm', 'call', 'tobat', 'bat', 'tomist', 'mist', 'burn', 'cling'],
     src: 'SRD 5.1 Vampire (CR 13, 10,000 XP; Medium undead (shapechanger), lawful evil): AC 16 (natural armor), 144 HP (17d8 + 68), speed 30; STR 18 DEX 18 CON 18 INT 17 WIS 15 CHA 18; saves Dex +9, Wis +7, Cha +9; Perception +7, Stealth +9, passive Perception 17; darkvision 120; resistant to necrotic and to bludgeoning, piercing and slashing from nonmagical attacks; Legendary Resistance (3/Day); Spider Climb; Multiattack (vampire form), two attacks, only one a Bite -- here its Unarmed Strike seizing instead of striking (+9, reach 5, escape DC 18) and then its Bite on the one it holds (+9, 1d6 + 4 piercing plus 3d6 necrotic); legendary actions (three): Unarmed Strike (1, +9, 1d8 + 4 bludgeoning) and Bite (2). Not built: see the comment above'
   },
+  // THE DEATH DOG (2026-12-19, the cutter seat cut-1219; art-wanted 135, his "starts one sonnet cutter for the ones a sonnet can handle"): the SRD 5.1 Death Dog (srd/19-misc-creatures.md)
+  // from the mechanics the grid has, its sheet tools/deathdog-sheet.py (the art desk's section 135). A Pocket DM addition, unmet in the story, IN NO FIGHT, ON NO TABLE. BUILT: AC 12,
+  // 39 HP, speed 40, darkvision 120, Perception +5 and Stealth +4; Two-Headed (`twoHeads`: advantage on saves against blinded, charmed, deafened, frightened, stunned, unconscious,
+  // and +5 to its passive Perception, as the ettin); Multiattack, two Bites, each a DC 12 CON save against the disease -- poisoned (`poison`, the fight's length). NOT BUILT: the
+  // disease's daily save and its 5 (1d10) cut to the hit point maximum, and the death at 0 -- days and a cure the grid has no clock for.
+  deathdog: {
+    name: 'Death Dog', type: 'monstrosity', sheet: 'deathdog_p1', cr: '1', ac: 12, hp: 39, speed: 40, size: 1, reach: 5, darkvision: 120,
+    abil: { str: 15, dex: 14, con: 14, int: 3, wis: 13, cha: 6 }, init: 2, perception: 15, stealth: 4,
+    saves: { str: 2, dex: 2, con: 2, int: -4, wis: 1, cha: -2 },
+    attacks: { bite: { name: 'Bite', atk: 4, dice: '1d6', mod: 2, type: 'piercing', reach: 5, poison: { dc: 12 } } },
+    multi: 2, twoHeads: true,
+    src: 'SRD 5.1 Death Dog (CR 1, 200 XP; Medium monstrosity, neutral evil): AC 12, 39 HP (6d8 + 12), speed 40; STR 15 DEX 14 CON 14 INT 3 WIS 13 CHA 6; Perception +5, Stealth +4, darkvision 120, passive Perception 15; Two-Headed (advantage on Perception and on saves against being blinded, charmed, deafened, frightened, stunned or knocked unconscious); Multiattack, two Bites +4, reach 5, 1d6 + 2 piercing, and a DC 12 CON save against disease or poisoned until cured (here: the fight). Not built: the daily save and the hit point maximum cut of 5 (1d10) a day'
+  },
   // THE FEAST (11-26, the Thanksgiving seat; Griz: "Special Thanksgiving LobstaMonkee Fight (as they exist in the gameshow)", then "if we can get them as 'abberations' and into
   // the pocket DM with your map on the pocket DM, I should be able to build the module"): the art desk's three, ours and not the SRD's -- each block its STATBLOCK.md as the
   // art desk wrote it (deep16/_src/<id>/2026-11-26-<NAME>-COMBAT/), every one an ABERRATION on his word (the art desk had a plant, a monstrosity and a construct: the type is
