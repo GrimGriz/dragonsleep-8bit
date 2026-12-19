@@ -122,6 +122,18 @@ RACES['halfling'] = _other('halfling', 'HALFLING', 24, ['orc', 'fire', '#e8624a'
                            'the generic halfling man, his own clothes (the red waistcoat, barefoot)',
                            'the generic halfling woman, her own clothes (the cream blouse, the olive sash, barefoot)', False,
                            ['Halfling', 'both 24 px, stockier than the 22 px gnomes, barefoot (the art desk\'s notes)'])
+# THE NAVY KEY FOR THE FOUR PEOPLES (12-19, the re-cutter recut-1219): Griz on the half-elf man's N view, 12-11, "'north' facing half-elf man 'loses his head' due to
+# inappropriate transparency", and at the card's door 12-19, "a giant slash in his neck under his ear where you see floor as if that part of his head/neck has been
+# slashsed away" -- the back of his neck is drawn in a near-black shadow within 30 of the page's navy, and the house's flood from the window's edges took it with the
+# ground. The 12-08 navy key (tools/vivian-sheet.py NAVY_1208: a tolerance of 10, the drawn ground shadow flooded away) was never laid on these eight looks
+for _rc in ('elf', 'gnome', 'halfelf', 'halfling'):
+    for _w in ('man', 'woman'):
+        VS.NAVY_1208.setdefault('folk%s%s_p1' % (_rc, _w), 10)
+# (and the three more dev/navy-key-1208-check.py found RED once it could read this tool: the half-orc man and woman and Rue Urtusk; and Hal, whom it names NOT
+# JUDGED (his pages' navy spread 6.7, over its 6) with 47 frames it would flag: at 10 he was seen whole, holes in his dark coat and legs gone and no grain at
+# his edges, before and after rendered at 4x -- Ingrith's way, 12-08)
+for _lk in ('folkhalforcman_p1', 'folkhalforcwoman_p1', 'rue_p1', 'hal_p1'):
+    VS.NAVY_1208.setdefault(_lk, 10)
 
 # TWO NAMED PEOPLE, THE ARENA FAMILY'S HALF-ORC MEN (12-02 night, the Fresh cutter cutter-1202b; art-wanted 111 pastes 2 and 4): the art desk's RUE- and
 # HAL-URTUSK-CUTTER-HANDOFFs, one sheet a facing (S SE E NE N, the man alone, Idle 4 above Walk 8), their FRAME-MAP read as the townsfolk's (windows(): `source_path`,

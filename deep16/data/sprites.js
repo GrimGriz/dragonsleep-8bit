@@ -9789,7 +9789,7 @@
 "source": "drawn by the art desk (SECTION-109-GENERIC-DWARF-COSTUMES, 12-02: art-wanted section 109 paste 1, the Third Lamp survivor -- a blanket held closed in Idle, empty hands), cut by tools/dwarf-costumes-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; stock, laid on no map"
 },
 "folkelfman_p1": {
-"image": "art/folkelfman_p1.png?v=8fa6b08c2e",
+"image": "art/folkelfman_p1.png?v=979a2b4e69",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -9823,7 +9823,7 @@
 "source": "drawn by the art desk (the elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic elf man, his own clothes (the olive sleeveless tunic over cream sleeves, the long brown hair)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkelfwoman_p1": {
-"image": "art/folkelfwoman_p1.png?v=81fd6b0bcb",
+"image": "art/folkelfwoman_p1.png?v=734a9eb921",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -9857,7 +9857,7 @@
 "source": "drawn by the art desk (the elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic elf woman, her own clothes (the navy laced bodice, the cream blouse, the long dark hair)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkgnomeman_p1": {
-"image": "art/folkgnomeman_p1.png?v=55c7224bfe",
+"image": "art/folkgnomeman_p1.png?v=f830f0bdcf",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -9891,7 +9891,7 @@
 "source": "drawn by the art desk (the gnome townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic gnome man, his own clothes (the ochre jacket, the white beard)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkgnomewoman_p1": {
-"image": "art/folkgnomewoman_p1.png?v=f0f17b5501",
+"image": "art/folkgnomewoman_p1.png?v=bb65f21755",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -9925,7 +9925,7 @@
 "source": "drawn by the art desk (the gnome townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic gnome woman, her own clothes (the silver bun, the navy waistcoat, the plum skirt)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkhalfelfman_p1": {
-"image": "art/folkhalfelfman_p1.png?v=34f1a97fa1",
+"image": "art/folkhalfelfman_p1.png?v=dde39d7e0a",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -9959,7 +9959,7 @@
 "source": "drawn by the art desk (the half-elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-elf man, his own clothes (the navy shirt, the brown hair and beard)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkhalfelfwoman_p1": {
-"image": "art/folkhalfelfwoman_p1.png?v=efddf065d5",
+"image": "art/folkhalfelfwoman_p1.png?v=964b9bb21c",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -9993,7 +9993,7 @@
 "source": "drawn by the art desk (the half-elf townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-elf woman, her own clothes (the brown waistcoat, the cream blouse, the hair up)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkhalflingman_p1": {
-"image": "art/folkhalflingman_p1.png?v=b7ad2c5203",
+"image": "art/folkhalflingman_p1.png?v=66e471a802",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -10027,7 +10027,7 @@
 "source": "drawn by the art desk (the halfling townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic halfling man, his own clothes (the red waistcoat, barefoot)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkhalflingwoman_p1": {
-"image": "art/folkhalflingwoman_p1.png?v=66fdb2ee98",
+"image": "art/folkhalflingwoman_p1.png?v=f1454a2fed",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -10061,7 +10061,7 @@
 "source": "drawn by the art desk (the halfling townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic halfling woman, her own clothes (the cream blouse, the olive sash, barefoot)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; ordinary skin, off the orc ramp; stock, laid on no map"
 },
 "folkhalforcman_p1": {
-"image": "art/folkhalforcman_p1.png?v=642097bb8c",
+"image": "art/folkhalforcman_p1.png?v=f9b8f3114d",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -10095,7 +10095,7 @@
 "source": "drawn by the art desk (the half-orc townsfolk handoff, 12-02: art-wanted section 109 paste 2, the generic half-orc man, his own clothes (the brown laced shirt, the trousers and boots)), cut by tools/race-townsfolk-sheet.py over tools/folkdwarf-town-sheet.py and tools/vivian-sheet.py; SW W NW mirrored; on the orc ramp, worn at a half-orc step (js/sprites.js S.SKIN); stock, laid on no map"
 },
 "folkhalforcwoman_p1": {
-"image": "art/folkhalforcwoman_p1.png?v=e83b389379",
+"image": "art/folkhalforcwoman_p1.png?v=7f19d46bdf",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -14023,7 +14023,7 @@
 "door": "talk:gull"
 },
 "hal_p1": {
-"image": "art/hal_p1.png?v=8234adb175",
+"image": "art/hal_p1.png?v=3a75aec243",
 "fw": 72,
 "fh": 64,
 "ax": 36,
@@ -47600,7 +47600,7 @@ true
 "source": "generated by the art desk (Griz's ChatGPT project, 2026-10-14: ART-59, FINAL SHEETS), cut by tools/roadprops-sheet.py"
 },
 "rue_p1": {
-"image": "art/rue_p1.png?v=5284be8dec",
+"image": "art/rue_p1.png?v=1f94c6747b",
 "fw": 72,
 "fh": 64,
 "ax": 36,

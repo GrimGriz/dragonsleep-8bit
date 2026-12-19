@@ -19,7 +19,7 @@ from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOW, PX1, FRAC, FLAT = 10, 6, 0.03, 6.0
-CUTTERS = ("vivian-sheet.py'", "doran-sheet.py'", "fresh1201.py'")
+CUTTERS = ("vivian-sheet.py'", "doran-sheet.py'", "fresh1201.py'", "folkdwarf-town-sheet.py'")   # (the last: tools/race-townsfolk-sheet.py loads vivian-sheet through it, 12-19)
 
 
 class Stop(Exception):
@@ -118,7 +118,29 @@ def cutters(m):
             elif len(ps) == 2:
                 specs = [x for x in vars(m).values() if isinstance(x, dict) and 'SOURCES' in x and 'LOOKS' in x]
                 out.append((v, [(lk, (lambda v, L, lk: lambda: v.cut(L, lk))(v, L, lk)) for L in specs for lk in L['LOOKS']]))
+    # (tools/race-townsfolk-sheet.py, 12-19: its looks are put in VS.LOOKS only inside cut_race, and its keyed and skinned pages box down through its own
+    # ORIG_TO1X, which the measure below never saw -- "0 looks read" there, and the half-elf man's N neck keyed away unseen: Griz, "a giant slash in his neck under
+    # his ear where you see floor". Each look of its RACES is cut by cut_race(race, only=look), ORIG_TO1X measured as VS.to1x is. recut-1219)
+    if isinstance(getattr(m, 'RACES', None), dict) and callable(getattr(m, 'cut_race', None)) and hasattr(m, 'VS'):
+        def townsfolk(rc, lk):
+            def call():
+                o = m.ORIG_TO1X; last = [None]
+                def t(rgb, mask, k, *a, **kw):   # (a skinned page boxes the same mask down twice, the skin and the rest: measured once)
+                    if last[0] is not mask:
+                        last[0] = mask; CURRENT[0].measure(mask, k)
+                    return o(rgb, mask, k, *a, **kw)
+                m.ORIG_TO1X = t
+                try:
+                    m.cut_race(rc, only=lk)
+                finally:
+                    m.ORIG_TO1X = o
+            return call
+        looks = [(lk, townsfolk(rc, lk)) for rc, R in m.RACES.items() for lk, _, _ in R['looks']]
+        out = [(v, ls) for v, ls in out if v is not m.VS] + [(m.VS, looks)]
     return out
+
+
+CURRENT = [None]
 
 
 class Shim:
@@ -136,7 +158,7 @@ class Shim:
 
 
 def run(cm, call):
-    lk = Look(); saved = {n: getattr(cm, n) for n in ('figure', 'to1x', 'to1x_mode', 'Image') if hasattr(cm, n)}
+    lk = Look(); CURRENT[0] = lk; saved = {n: getattr(cm, n) for n in ('figure', 'to1x', 'to1x_mode', 'Image') if hasattr(cm, n)}
     cm.figure = lk.wrap(cm)
     for n in ('to1x', 'to1x_mode'):
         if n in saved:
