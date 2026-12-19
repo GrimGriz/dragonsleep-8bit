@@ -1,0 +1,817 @@
+{
+ "_readme": {
+  "what": "Playtest feedback from situations.html: one verdict and note a row -- an eyes row (js/eyes.js: built, not yet seen) or a story situation (?at=<id>, js/situations.js).",
+  "fold_back": "Fold every eyes row noted here that is still live in js/eyes.js (a folded row is already cut, so nothing folds twice; previous_save and new_since_last_save only hint at what is new -- RULED 10-15); a story situation note folds when its `at` is after the save of the last ear file folded. An eyes row noted at all is SEEN: a `seen` line in PATCHLOG.md with the note verbatim, and the row cut from js/eyes.js whatever the verdict (a fix that wants another look writes a fresh row). Broken and unclear become the fix list (in the lane its pt names); too hard / too easy are tuning; notes are the tester's words, verbatim.",
+  "saved_from": "Sylvia Swann's table (deep16/?cards), its SAVE"
+ },
+ "saved_at": "2026-12-11T07:23:37.508Z",
+ "previous_save": "2026-12-11T03:07:22.453Z",
+ "items": [
+  {
+   "id": "eyes-hw-breach-drawn-1211",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE FRESH BREACH DRAWN: the road heaved from below, the burrow mouth in the hole's wall, the spoil, the old marks round the seal (level 6) (12-11)",
+   "pt": "the story build, the cutter cut-breach-1211 (art-wanted 126, hwbreach_p1; js/highway2.js HW.BREACH_ART; mode=hwbreach1211)",
+   "url": "deep16/?roam=hw_delve&at=14,26&face=0,-1&hour=14&lvl=6&flags=buletteDead&fresh=1211bd",
+   "verdict": "broken",
+   "note": "Stood on the old seal, can you make out the worn marks round it? No: 9, 29 wall (and more?) would need to be transparent, I can't walk the party any closer than 9, 27",
+   "at": "2026-12-11T07:08:40.126Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hw-delve-1211",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE FRESH BREACH: the sealed stretch and its old seal, two bulettes up through the stone (level 6) (12-11)",
+   "pt": "the story build, the road seat road2-1210 (js/highway2.js hw_delve; mode=hwdelve1210) -- fresh for eyes-hw-delve-1210",
+   "url": "deep16/?roam=hw_delve&at=14,42&face=0,-1&hour=13&lvl=6&guest=pyro&fresh=1211dv",
+   "verdict": "broken",
+   "note": "Does the old seal's word read right? No: i guess what you're asking about is covered by the wall south of it...",
+   "at": "2026-12-11T07:06:39.213Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hw-lamp2-slab-1211",
+   "eyes": true,
+   "pri": 2,
+   "title": "SECOND LAMP'S WASHING SLAB past the trough, its grate in front (level 6) (12-11)",
+   "pt": "the story build, the cutter cut-breach-1211 (art-wanted 126, hwbreach_p1; js/highway2.js HW.BREACH_ART; mode=hwbreach1211)",
+   "url": "deep16/?roam=hw_lamp2&at=22,25&face=0,-1&hour=17&lvl=6&flags=lamp2Met&fresh=1211sl",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T07:04:49.800Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hw-lamp2-1210",
+   "eyes": true,
+   "pri": 2,
+   "title": "SECOND LAMP, THE STAGE-SWAP AND THE CHANDLERY: the wider bay, the carts, the wheel flush in the turning space, Gudrun's store-cut (level 6) (12-10)",
+   "pt": "the story build, the road seat road2-1210 (js/highway2.js hw_lamp2; mode=hwsecond1210)",
+   "url": "deep16/?roam=hw_lamp2&at=25,30&face=0,-1&hour=17&lvl=6&guest=pyro&flags=pyroArrived,pyroLeads&fresh=1210sl",
+   "verdict": "broken",
+   "note": "Does Gudrun's counter in her store-cut read right? No: she should be between them on a stool or something? code drawn and not props?",
+   "at": "2026-12-11T07:23:23.370Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hw-wheel-1210",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CIRCLES' ROAD BETWEEN THE LAMPS: E on Second Lamp's wheel, TO FIRST LAMP, the warden's lot at fifty gold (level 6) (12-10)",
+   "pt": "the story build, the road seat road2-1210 (js/highway2.js HW.wheel; mode=hwwheel1210)",
+   "url": "deep16/?roam=hw_lamp2&at=32,22&face=0,-1&hour=12&lvl=6&flags=lamp1,lamp1circle,lamp2Met,lampGiven&silver=700&fresh=1210wh",
+   "verdict": "broken",
+   "note": "Do the wheel's prompt and its choices read right? No: make them talk to a person that does it (and pay them) if they don't have the charged lantern | With the lamp spent, is fifty gold for the warden's spin right? No: i think that's spell component cost? should be in SP though",
+   "at": "2026-12-11T07:21:27.177Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-hw-causeway-1210",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE CAUSEWAY OVER THE GREAT CAVERN: the made road 20 ft up, the ramps, the rim-path round, the chasm on the west (level 6) (12-10)",
+   "pt": "the story build, the road seat road2-1210 (js/highway2.js hw_causeway; mode=hwcauseway1210)",
+   "url": "deep16/?roam=hw_causeway&at=21,46&face=0,-1&hour=10&lvl=6&guest=pyro&fresh=1210cw",
+   "verdict": "broken",
+   "note": "Is the rim-path a real way round? No: it's a giant rectangle  but it seems to go around | Does the chasm read as a drop, not a floor? No: squished verticals? the road should be a bridge, roper over the chasm on the 11,26 side with more rounded 42, 20 rim can let you avoid the fight - road as bridge, grapple-able up (vs climb up near rim)",
+   "at": "2026-12-11T07:19:06.347Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-crawl-hold-1210",
+   "eyes": true,
+   "pri": 2,
+   "title": "WALL-CRAWLERS HOLD THE WALL TILL SOMEONE COMES UNDER: the Crawling Walls' perch rule; the swarm's bite from a face (level 3) (12-10)",
+   "pt": "the grid's rules lane, the seat wallmap-1210 (deep16/js/battle.js perches, js/ai.js perchHolds; mode=wallmap1210)",
+   "url": "deep16/?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210&fresh=1210ch",
+   "verdict": "broken",
+   "note": "Does holding the wall till someone comes under play well? No: no, they use ranged on you if they see you on the wall",
+   "at": "2026-12-11T07:04:27.808Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-solskaft-eastwalls-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "SÓLSKAFT'S EAST WALLS SEE-THROUGH: the court, the stable, the halls and rooms off the hallway (12-03)",
+   "pt": "the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; deep16/js/skart.js A.eastWall)",
+   "url": "deep16/?solskaft&beat=court&lvl=3&fresh=1203e",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T07:00:53.233Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-solskaft-ketil-face-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "KETIL SPEAKS ON HIS OWN FACE at the vault doors (level 3) (12-03)",
+   "pt": "the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; deep16/js/solskaft.js C.VENDORS.ketil, content/npcs.json ketil)",
+   "url": "deep16/?solskaft&beat=doors&lvl=3&fresh=1203k",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T06:57:19.570Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-solskaft-qm-shelf-1203",
+   "eyes": true,
+   "pri": 2,
+   "title": "THE GARRISON STORES SELL THE USEFUL THINGS: arrows, bolts, a lantern, greater potions (level 3) (12-03)",
+   "pt": "the story build lane, 2026-12-03 (the Sólskaft seat solskaft-1203; content/shops.json qm)",
+   "url": "deep16/?solskaft&beat=toll&lvl=3&fresh=1203q",
+   "verdict": "broken",
+   "note": "Is nothing missing that a party leaving would look for? No: they need gulch silk or... for rope trick and a dome whorl for the long rest one?",
+   "at": "2026-12-11T06:56:46.887Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-pyro-talk-1112h",
+   "eyes": true,
+   "pri": 2,
+   "title": "PYRO SPEAKS ON HIS PORTRAIT at Solskaft's vault doors (11-12)",
+   "pt": "the story build lane by way of the inn lane, 2026-11-12 (the inn seat of 11-12 second, on the lanes desk's relay; deep16/js/counter.js C.VENDORS.pyro, C.FACES_LEFT; js/solskaft.js C.SCRIPTS.pyro)",
+   "url": "deep16/?solskaft&beat=doors&fresh=1112ha",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T07:01:30.573Z",
+   "new_since_last_save": true
+  },
+  {
+   "id": "eyes-solskaft-pillar-1112b",
+   "eyes": true,
+   "pri": 2,
+   "title": "SÓLSKAFT'S TEMPLE PILLARS DRAWN: the art desk's pillar in place of the code's, four a side (11-12)",
+   "pt": "the story build lane, 2026-11-12 (the ART-139 cutter; deep16/js/skart.js ST.PIC.pillar, tools/solskaft-sheet.py)",
+   "url": "deep16/?solskaft&beat=templestair&fresh=1112b",
+   "verdict": "works",
+   "note": "",
+   "at": "2026-12-11T07:02:06.819Z",
+   "new_since_last_save": true
+  }
+ ],
+ "game": {
+  "sylvia": {
+   "v": 1,
+   "lead": "lymen",
+   "hired": [
+    "lymen"
+   ],
+   "party": [
+    {
+     "id": "lymen",
+     "name": "Lymen",
+     "cls": "paladin",
+     "lvl": 4,
+     "xp": 6575,
+     "base": {
+      "str": 17,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 14
+     },
+     "abil": {
+      "str": 18,
+      "dex": 10,
+      "con": 15,
+      "int": 8,
+      "wis": 12,
+      "cha": 15
+     },
+     "maxhp": 48,
+     "hp": 48,
+     "equip": {
+      "weapon": "longsword",
+      "armor": "chainmail",
+      "shield": "shield",
+      "ring": null
+     },
+     "known": [
+      "bless",
+      "curewounds",
+      "shieldoffaith",
+      "divinefavor",
+      "heroism"
+     ],
+     "feats": {
+      "channel": 1,
+      "lay": 20,
+      "relentless": 1
+     },
+     "conds": {},
+     "ko": false,
+     "subclass": "the Oath of the Green Return",
+     "look": "lymen",
+     "weapon": "sword",
+     "skills": {
+      "Athletics": 5,
+      "Insight": 3,
+      "Religion": 1,
+      "Intimidation": 4
+     },
+     "saveProf": [
+      "wis",
+      "cha"
+     ],
+     "attuned": [],
+     "slotsMax": [
+      3
+     ],
+     "slots": [
+      3
+     ],
+     "prepared": [
+      "bless",
+      "calledtoaccount",
+      "shieldoffaith",
+      "curewounds"
+     ],
+     "style": "defense",
+     "chose": {
+      "2": {
+       "style": "defense"
+      },
+      "3": {
+       "archetype": "the Oath of the Green Return"
+      },
+      "4": {
+       "asi": {
+        "str": 1,
+        "cha": 1
+       }
+      }
+     },
+     "hdLeft": 3
+    }
+   ],
+   "guests": [],
+   "inv": [
+    {
+     "id": "simples",
+     "n": 23
+    },
+    {
+     "id": "kit",
+     "n": 1
+    },
+    {
+     "id": "missionbread",
+     "n": 2
+    }
+   ],
+   "silver": 39,
+   "renown": 1,
+   "steps": 1701,
+   "flags": {
+    "qSeen": 1,
+    "papaLymen": 1,
+    "heardWork": 1,
+    "q:company": 1,
+    "q:work": 1,
+    "journalTaught": 1,
+    "pin": "cradles",
+    "kSeen": 1,
+    "cullHired": 1,
+    "paidBats": 9,
+    "paidMantles": 2,
+    "q:cull": 1,
+    "daceLight": 1,
+    "rumorIdx:scraper2": 1,
+    "heard:r-roost": 1,
+    "heardGalleries": 1,
+    "heard:r-boxes": 1,
+    "heardHex": 1,
+    "q:hex": 1,
+    "work:board": 1,
+    "workOrder": "board,winters",
+    "heard:r-cloakerNumber": 1,
+    "heardCloaker": 1,
+    "q:tail": 1,
+    "bread:2": 1,
+    "work:winters": 1,
+    "councilNotice": 1,
+    "swannMet": 1,
+    "heard:r-doserate": 1,
+    "heardCradles": 1,
+    "workAll": 1,
+    "q:cradles": 1,
+    "hex:brawl": 1,
+    "hex:freeman": 1,
+    "hex:card": 1,
+    "renownSay:bartenderS": 1,
+    "rumorIdx:towns1": 1,
+    "heard:r-dwarves": 1,
+    "renownSay:towns1": 1,
+    "bread:5": 1
+   },
+   "kills": {
+    "giantbat": 9,
+    "g3:giantbat": 9,
+    "darkmantle": 2,
+    "g3:darkmantle": 2,
+    "brawler": 1,
+    "stablefighter": 1,
+    "merc": 1
+   },
+   "world": {
+    "at": [
+     68,
+     21
+    ],
+    "from": [
+     67,
+     22
+    ],
+    "t": 118.5,
+    "today": 0,
+    "seed": 1218630137,
+    "map": "near",
+    "pos": [
+     117.6667222036678,
+     28.010474223952603
+    ],
+    "stars": {
+     "last": [
+      118.5,
+      117.75,
+      27.279800219209818
+     ]
+    },
+    "rv": [
+     "feedtrack",
+     0
+    ],
+    "todayHex": 0,
+    "zone": "north",
+    "snootSign": {},
+    "pushing": false,
+    "clear": 0,
+    "svAt": {
+     "site": "silverton",
+     "since": 104
+    }
+   },
+   "at": {
+    "town": "silverton",
+    "gate": "west",
+    "sq": [
+     31,
+     47
+    ],
+    "dir": "up"
+   },
+   "made": 1796514959863,
+   "saved": 1796972111155,
+   "staged": false,
+   "snootRoad": {
+    "day": 5,
+    "boardDay": 14,
+    "bands": [
+     {
+      "id": "gk1",
+      "tribe": "gray",
+      "hex": [
+       13,
+       20
+      ],
+      "offset": [
+       23,
+       20
+      ],
+      "of": 18,
+      "left": {
+       "gloryseekergray": 3,
+       "gnollgray": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": true,
+      "burned": 3
+     },
+     {
+      "id": "sg1",
+      "tribe": "skull",
+      "hex": [
+       11,
+       18
+      ],
+      "offset": [
+       20,
+       18
+      ],
+      "of": 18,
+      "left": {
+       "gloryseeker": 3,
+       "gnoll": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     },
+     {
+      "id": "sg2",
+      "tribe": "skull",
+      "hex": [
+       10,
+       16
+      ],
+      "offset": [
+       18,
+       16
+      ],
+      "of": 18,
+      "left": {
+       "gloryseeker": 3,
+       "gnoll": 9,
+       "hyena": 6
+      },
+      "gone": false,
+      "busy": false,
+      "burned": 0
+     }
+    ],
+    "burned": [
+     "s137",
+     "s170",
+     "s193"
+    ],
+    "atBoard": {
+     "day": 14,
+     "boardDay": 14,
+     "bands": [
+      {
+       "id": "gk1",
+       "tribe": "gray",
+       "hex": [
+        13,
+        23
+       ],
+       "offset": [
+        24,
+        23
+       ],
+       "of": 18,
+       "left": {
+        "gloryseekergray": 3,
+        "gnollgray": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 18
+      },
+      {
+       "id": "sg1",
+       "tribe": "skull",
+       "hex": [
+        16,
+        19
+       ],
+       "offset": [
+        25,
+        19
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 12
+      },
+      {
+       "id": "sg2",
+       "tribe": "skull",
+       "hex": [
+        13,
+        21
+       ],
+       "offset": [
+        23,
+        21
+       ],
+       "of": 18,
+       "left": {
+        "gloryseeker": 3,
+        "gnoll": 9,
+        "hyena": 6
+       },
+       "gone": false,
+       "busy": true,
+       "burned": 5
+      },
+      {
+       "id": "wl2",
+       "tribe": "wall",
+       "hex": [
+        11,
+        20
+       ],
+       "offset": [
+        21,
+        20
+       ],
+       "of": 12,
+       "left": {
+        "gnoll": 8,
+        "hyena": 4
+       },
+       "gone": false,
+       "busy": false,
+       "burned": 0
+      }
+     ],
+     "burned": [
+      "s137",
+      "s170",
+      "s193",
+      "s126",
+      "s136",
+      "s192",
+      "s138",
+      "s122",
+      "s169",
+      "s182",
+      "s184",
+      "s202",
+      "s203",
+      "s168",
+      "s333",
+      "s123",
+      "s139",
+      "s140",
+      "s201",
+      "s353",
+      "s373",
+      "s106",
+      "s289",
+      "s272",
+      "s288",
+      "s307",
+      "s315",
+      "s335",
+      "s129",
+      "s163",
+      "s376",
+      "s387",
+      "s414",
+      "s421",
+      "s224"
+     ]
+    }
+   },
+   "trail": [
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:07.416Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:10.965Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-09T20:23:12.132Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:49:47.984Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:49:54.969Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:55:43.139Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.58333333333334,
+     "at": "2026-12-10T00:55:44.373Z"
+    },
+    {
+     "k": "clock",
+     "s": "10 min",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:20:13.279Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:20:24.344Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:20:25.576Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:27:23.655Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T03:27:31.298Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T04:36:28.679Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T04:36:33.415Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T04:36:34.065Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T15:57:16.928Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T15:57:24.886Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:39:58.151Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:40:03.358Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:40:04.691Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:50:59.063Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-10T21:51:07.115Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:09:54.875Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:09:59.282Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:10:00.332Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:48:00.263Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:48:06.060Z"
+    },
+    {
+     "k": "talk",
+     "s": "aldwin",
+     "t": 104.75000000000001,
+     "at": "2026-12-11T00:48:19.110Z"
+    },
+    {
+     "k": "rest",
+     "s": "short rest",
+     "t": 110.5,
+     "at": "2026-12-11T00:48:21.862Z"
+    },
+    {
+     "k": "rest",
+     "s": "WAIT TILL A LONG REST at Aldwin: 5.75 h, a short rest",
+     "t": 110.5,
+     "at": "2026-12-11T00:48:21.863Z"
+    },
+    {
+     "k": "rest",
+     "s": "long rest",
+     "t": 118.5,
+     "at": "2026-12-11T00:48:24.061Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 118.5,
+     "at": "2026-12-11T00:48:59.027Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 118.5,
+     "at": "2026-12-11T00:49:12.844Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 118.5,
+     "at": "2026-12-11T02:21:57.806Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 118.5,
+     "at": "2026-12-11T02:21:58.873Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 118.5,
+     "at": "2026-12-11T03:07:32.409Z"
+    },
+    {
+     "k": "save",
+     "s": "slot 1",
+     "t": 118.5,
+     "at": "2026-12-11T03:07:58.406Z"
+    },
+    {
+     "k": "town",
+     "s": "silverton by the west gate",
+     "t": 118.5,
+     "at": "2026-12-11T06:55:04.472Z"
+    },
+    {
+     "k": "talk",
+     "s": "sylvia",
+     "t": 118.5,
+     "at": "2026-12-11T06:55:08.688Z"
+    },
+    {
+     "k": "save",
+     "s": "Sylvia's moment",
+     "t": 118.5,
+     "at": "2026-12-11T06:55:11.155Z"
+    }
+   ],
+   "sylFrom": 1,
+   "restEnd": 118.5
+  },
+  "notes_draft": "-- day 5 · 22:30 night · Sólskaft (the orchard, under the glass) 11,26 --\nbeing under glass, the trees probably shouldn't wiggle so much\n\n-- day 5 · 22:30 night · Sólskaft (the cart level: the road round the drum) 32,2 --\nreturning from the road to this map isn't player-focused (forge sweeper dwarf centered?)\n\n-- Sylvia's card · eyes-hw-causeway-1210 · THE CAUSEWAY OVER THE GREAT CAVERN: the made road 20 ft up,  · 2026-12-11 07:15Z --\nis this squished verticals?  it seems about 10 feet up max - card system went wonky when I refreshed to try to not play through a fight"
+ }
+}
