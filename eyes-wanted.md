@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- the re-cutter recut-1219 -- the half-elf man's neck whole facing north (and the townsfolk's dark cloth)
+- built: `tools/race-townsfolk-sheet.py` lays the 12-08 navy key on the townsfolk -- the back of his neck, drawn near-black, had been keyed away with the ground; the same holes found and gone in the half-orc man and woman, Rue and Hal; `dev/navy-key-1208-check.py` reads these looks now.
+- see it: `deep16/?gallery&shelf=creatures&rows=folkhalfelfman_p1,folkhalflingwoman_p1&beside&lvl=3` -- turn them to face N (the old card's door).
+- judge: his 12-19 *"a giant slash in his neck under his ear where you see floor as if that part of his head/neck has been slashsed away"* -- is his neck whole facing north, and the rest of him as before?
+- commits: `45d0462e` on `claude/recut-1219`
+
 ### 2026-12-19 -- the re-cutter recut-1219 -- the basilisk standing on the floor in every view
 - built: `tools/basilisk-sheet.py` SINK_FAR -- S, SE, NE and N (their mirrors too) stand 3 px lower, the cell 3 px taller under the feet; E and W as 12-08 left them (`basilisk_p1`).
 - see it: `deep16/?gallery&shelf=creatures&rows=basilisk&lvl=3` -- turn it round.
