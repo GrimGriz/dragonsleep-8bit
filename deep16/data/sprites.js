@@ -1580,7 +1580,7 @@
 ]
 },
 "barley_p3": {
-"image": "art/barley_p3.png?v=029920b2cc",
+"image": "art/barley_p3.png?v=e0e6f3bddf",
 "fw": 64,
 "fh": 72,
 "ax": 32,
@@ -1753,9 +1753,25 @@
 "frames": 6,
 "fps": 12,
 "release": 3
+},
+"twinstrike": {
+"y": 9880,
+"fw": 84,
+"fh": 77,
+"ax": 42,
+"ay": 74,
+"frames": 6,
+"fps": 12,
+"release": 3,
+"kinds": [
+"longsword"
+],
+"dense": {
+"2": "barley_p3_x2"
+}
 }
 },
-"source": "drawn by the art desk (Barley in the chainmail hauberk and boots, empty-handed: his weapon drawn by the engine at the hands measured here), cut and snapped by tools/barley-sheet.py chain; 70 pages, 15 of them attempts the desk marked broken or did not select; the longsword row (the one-handed slash, the sword drawn in his hand) from the art desk's mannequin pilot of 11-04, cut by tools/barley-slash-sheet.py -- the greataxe row drawn by the art desk (ART-WANTED-85-BARLEY-CHAINMAIL-GREATAXE, 11-19), added by tools/barley-greataxe-sheet.py",
+"source": "drawn by the art desk (Barley in the chainmail hauberk and boots, empty-handed: his weapon drawn by the engine at the hands measured here), cut and snapped by tools/barley-sheet.py chain; 70 pages, 15 of them attempts the desk marked broken or did not select; the longsword row (the one-handed slash, the sword drawn in his hand) from the art desk's mannequin pilot of 11-04, cut by tools/barley-slash-sheet.py -- the greataxe row drawn by the art desk (ART-WANTED-85-BARLEY-CHAINMAIL-GREATAXE, 11-19), added by tools/barley-greataxe-sheet.py -- the twinstrike row drawn by the art desk (BARLEY-TWIN-STRIKE-CUTTER, 12-19: paired longswords), added by tools/barley-twinstrike-sheet.py through tools/anycut.py",
 "grips": {
 "idle": [
 "8.7 -34.6 -0.7 -27 6;9.4 -35 -0.2 -27.1 6;9.3 -34.7 -0.9 -26.9 6;9.1 -34.9 -0.6 -27.1 6;9.1 -34.9 -0.4 -27.4 6;9.4 -34.7 -0.4 -27 6",
@@ -1907,6 +1923,29 @@
 "8.7 -32.5 0.8 -25.4 6;7.7 -39.4 9.7 -34.7 6;8.8 -33 5.2 -32.5 6;8.8 -29.6 5.3 -30.2 6;8.1 -27.3 4.8 -29 6;8.5 -32.2 0.8 -25.3 6",
 "10.1 -32 -0 -24.7 6;9.3 -31.5 3.4 -29.8 6;-3.1 -30 1.5 -24.8 6;10.3 -30 -0.7 -24.1 6;10.1 -31 -0.5 -24.6 6;9.3 -31.8 -0.7 -24.7 6"
 ]
+}
+},
+"barley_p3_x2": {
+"image": "art/barley_p3_x2.png?v=edf946eeb9",
+"fw": 164,
+"fh": 152,
+"ax": 82,
+"ay": 146,
+"top": 96,
+"density": 2,
+"of": "barley_p3",
+"source": "the art-density pilot (12-19): barley_p3's twinstrike row cut at 2x from the same frame map, tools/barley-twinstrike-sheet.py 2",
+"anims": {
+"twinstrike": {
+"y": 0,
+"fw": 164,
+"fh": 152,
+"ax": 82,
+"ay": 146,
+"frames": 6,
+"fps": 12,
+"release": 3
+}
 }
 },
 "basilisk_p1": {

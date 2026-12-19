@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- THE ART-DENSITY PILOT, side by side (12-19, the density seat density-1219; Griz: "Start the pilot", on the art department's "Deep64 art-density pilot" note:
+     "Render both at identical apparent world size ... Compare at 1080p with nearest-neighbour rendering. Include a normal combat scene with existing terrain and
+     figures"). The game twice on one page: the switch off on the left, ?density=2 on the right, the same beat of Barley's show (js/barleyshow.js twinBeat). Each
+     half is 960 x 540 on a 1920-wide screen -- two device pixels a game pixel, so a 2x pixel is one device pixel; the links open either at the whole screen (four
+     device pixels a game pixel at 1080p, a 2x pixel two by two). An experiment's page: nothing in the game links here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DEEP16: the art-density pilot</title>
+<style>
+  html, body { margin: 0; background: #07060c; color: #c8c8dc; font: 13px/1.4 Consolas, Menlo, monospace; }
+  .row { display: flex; }
+  .half { flex: 1 1 50%; min-width: 0; }
+  .half p { margin: 6px 10px; }
+  iframe { display: block; width: 100%; height: calc(50vw * 270 / 480 + 24px); border: 0; background: #000; }
+  a { color: #ffd76a; }
+  .note { margin: 4px 10px 10px; color: #8c8ca8; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="half">
+    <p><b>TODAY</b>: the game as it ships. LEFT the slash a twin strike played till now, RIGHT the new twin strike. <a href="index.html?barleyshow&amp;only=twin&amp;zoom=1" target="_blank">whole screen</a> &middot; <a href="index.html?barleyshow&amp;only=twin&amp;zoom=2" target="_blank">closer</a></p>
+    <iframe id="off" title="the switch off"></iframe>
+  </div>
+  <div class="half">
+    <p><b>?density=2</b>: LEFT the twin strike as cut today, RIGHT the same frames at twice the density. <a href="index.html?barleyshow&amp;only=twin&amp;zoom=1&amp;density=2" target="_blank">whole screen</a> &middot; <a href="index.html?barleyshow&amp;only=twin&amp;zoom=2&amp;density=2" target="_blank">closer</a></p>
+    <iframe id="on" title="the switch on"></iframe>
+  </div>
+</div>
+<p class="note">Click a half to give it the keys: ENTER plays the beat again, UP and DOWN slow or quicken the clock. Both halves start together; the floor, the goblin and the left-hand Barley are today's pixels on both sides. At a window narrower than 1920 the halves fall under two device pixels a game pixel and the switch stands down: use the whole-screen links.</p>
+<script>
+  // both set in the same tick, so the two shows start as near together as the page can make them (&slow= keeps the show's own clock)
+  var q = /[?&]zoom=(\d)/.exec(location.search), z = q ? q[1] : '1';
+  document.getElementById('off').src = 'index.html?barleyshow&only=twin&zoom=' + z;
+  document.getElementById('on').src = 'index.html?barleyshow&only=twin&zoom=' + z + '&density=2';
+</script>
+</body>
+</html>

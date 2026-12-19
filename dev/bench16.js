@@ -4163,6 +4163,40 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preSS);
     return;
   }
+  // THE ART-DENSITY PILOT (mode=density1219; the density seat density-1219, on the lanes desk's brief of Griz's "Start the pilot" and the art department's "Keep this
+  // behind an experimental switch. Preserve the existing production pipeline"): the switch is off unless the address asks, and off it changes nothing -- the world is
+  // drawn one canvas pixel a game pixel and no dense sheet is named by any row but Barley's twin strike; that row is the production cut (six frames, contact at 3,
+  // for a pair of longswords only), his longsword and greataxe rows where they were; under the switch the density stands down wherever the screen has not two whole
+  // device pixels for each of its own
+  if (get('mode', '') === 'density1219') {
+    var repDN = { checks: [], errors: [] }, okDN = function (c, t) { repDN.checks.push((c ? 'ok   ' : 'FAIL ') + t); };
+    try {
+      var SDN = D.spr, shDN = D.SHEETS.barley_p3, twDN = shDN.anims.twinstrike, x2DN = D.SHEETS.barley_p3_x2, R0 = D.R, w0 = SDN.DENSE.want;
+      okDN(SDN.DENSE.want === 0 && SDN.DENSE.k === 1, 'the switch is off with no ?density= in the address (want ' + SDN.DENSE.want + ', k ' + SDN.DENSE.k + ')');
+      D.R = 4; okDN(SDN.denseK(1) === 1 && SDN.denseK(2) === 1, 'off, the world is drawn one canvas pixel a game pixel at any zoom');
+      okDN(!!twDN && twDN.frames === 6 && twDN.release === 3 && twDN.fps === 12 && String(twDN.kinds) === 'longsword', 'barley_p3 twinstrike: ' + (twDN ? twDN.frames + ' frames, contact at ' + twDN.release + ', ' + twDN.fps + ' fps, for ' + twDN.kinds : 'no row'));
+      okDN(shDN.anims.longsword.y === 8640 && shDN.anims.longsword.fw === 96 && shDN.anims.greataxe.y === 9312 && shDN.anims.greataxe.fw === 88 && twDN.y === 9312 + 8 * 71, 'his longsword and greataxe rows where they were, the twin strike under them (y ' + twDN.y + ')');
+      okDN(!(shDN.grips || {}).twinstrike, 'no grips on the row: no code weapon over the painted swords');
+      okDN(SDN.twinRow({ sheet: 'barley_p3', weapon: { kind: 'longsword' } }) && !SDN.twinRow({ sheet: 'barley_p3', weapon: { kind: 'mace' } }) && !SDN.twinRow({ sheet: 'barley_p3' }), 'the row plays for a pair of longswords and for no other pair');
+      okDN(!D.SHEETS.pyro_p2 || SDN.twinRow({ sheet: 'pyro_p2', weapon: { kind: 'mace' } }), "Pyro's twin strike row plays as before (no kinds on it)");
+      var denseRows = [], denseSheets = [];
+      Object.keys(D.SHEETS).forEach(function (k) { var sh = D.SHEETS[k]; if (sh.density) denseSheets.push(k); Object.keys(sh.anims || {}).forEach(function (a) { if (sh.anims[a].dense) denseRows.push(k + '.' + a); }); });
+      okDN(denseRows.join() === 'barley_p3.twinstrike' && denseSheets.join() === 'barley_p3_x2', 'one row names a dense sheet (' + denseRows.join() + ') and one dense sheet exists (' + denseSheets.join() + ')');
+      var a2DN = x2DN && x2DN.anims.twinstrike;
+      okDN(!!a2DN && x2DN.density === 2 && a2DN.frames === twDN.frames && a2DN.release === twDN.release && a2DN.fw % 2 === 0 && a2DN.fh % 2 === 0 && a2DN.ax % 2 === 0 && a2DN.ay % 2 === 0, 'the dense sheet: density 2, the same frames and contact, its cell and anchor on whole game pixels (' + (a2DN ? a2DN.fw + 'x' + a2DN.fh + ' at ' + a2DN.ax + ',' + a2DN.ay : 'none') + ')');
+      okDN(!!a2DN && Math.abs(a2DN.ax / 2 - twDN.ax) <= 2 && Math.abs(a2DN.ay / 2 - twDN.ay) <= 2, 'its foot within two game pixels of the 1x cell\'s in the cell (drawn at the same foot either way)');
+      SDN.DENSE.want = 2;
+      D.R = 4; okDN(SDN.denseK(1) === 2 && SDN.denseK(0.5) === 2 && SDN.denseK(2) === 2, 'under the switch at 1080p (4 device px a pixel): dense at zoom 1, 1/2 and 2');
+      okDN(SDN.denseK(0.75) === 1 && SDN.denseK(0.25) === 1, 'under the switch it stands down at zoom 3/4 and 1/4 (no two whole device pixels): the 1x rows');
+      D.R = 1; okDN(SDN.denseK(1) === 1, 'under the switch on a 480 x 270 screen it stands down');
+      D.R = 3; okDN(SDN.denseK(1) === 1 && SDN.denseK(2 / 3) === 2, 'under the switch at 3 device px a pixel: down at zoom 1, dense at 2/3');
+      SDN.DENSE.want = w0; D.R = R0;
+    } catch (eDN) { repDN.errors.push(String(eDN && eDN.stack || eDN).slice(0, 900)); }
+    if (errs.length) repDN.errors = repDN.errors.concat(errs);
+    var preDN = document.createElement('pre'); preDN.id = 'out'; preDN.textContent = 'BENCH16 ' + JSON.stringify(repDN);
+    document.body.appendChild(preDN);
+    return;
+  }
   // Barley, shown (mode=barleyshow; 10-20, Griz: "please do a show (not a gallery) of the eyes needed in question, with pauses between frame and 'enter' replay"):
   // deep16/js/barleyshow.js's beats run headless with &fast, each beat's own check a line here (a FAIL for a beat that did not show)
   if (get('mode', '') === 'barleyshow') {

@@ -1,0 +1,23 @@
+{
+ "image": "art/barley_p3_x2.png",
+ "fw": 164,
+ "fh": 152,
+ "ax": 82,
+ "ay": 146,
+ "top": 96,
+ "density": 2,
+ "of": "barley_p3",
+ "source": "the art-density pilot (12-19): barley_p3's twinstrike row cut at 2x from the same frame map, tools/barley-twinstrike-sheet.py 2",
+ "anims": {
+  "twinstrike": {
+   "y": 0,
+   "fw": 164,
+   "fh": 152,
+   "ax": 82,
+   "ay": 146,
+   "frames": 6,
+   "fps": 12,
+   "release": 3
+  }
+ }
+}

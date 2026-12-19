@@ -225,6 +225,27 @@
     cx.putImageData(id, 0, 0);
     return (eyedCv[name] = cv);
   };
+  // THE ART-DENSITY PILOT (12-19, the density seat density-1219; Griz: "Start the pilot", on the art department's "Deep64 art-density pilot" note: "an optional 2x native
+  // art-density mode ... retaining the existing logical coordinate system, five-foot grid, mechanical footprints and tactical field of view ... Keep this behind an
+  // experimental switch. Preserve the existing production pipeline until Griz reviews the comparison"). OFF unless the page's address says ?density=2 (or 4). A row cut
+  // at n x lives on a sheet of its own (<sheet>_x<n>, tools/anycut.py write_dense) that the row names in its `dense`; while the world is being drawn at n canvas pixels
+  // a game pixel (S.DENSE.k, set for the length of the world's draw by js/ui.js UI.drawBattle, 1 at every other time) S.draw takes that row's frame from the dense
+  // sheet and draws it at 1/n about the foot -- the same square, the same height, n x n of its pixels where one was. Everything else is drawn as it is, n canvas
+  // pixels a game pixel. The masks, the x-ray's outline, the grips and every rule keep the 1x row: nothing mechanical reads a dense sheet. o.dense === false: this
+  // one figure kept at 1x (the comparison's left-hand Barley, js/barleyshow.js)
+  S.DENSE = { want: +((/[?&]density=([24])\b/.exec(location.search) || [])[1] || 0), k: 1 };
+  // how dense the world may be drawn at a zoom: the switch's n where the screen has n whole device pixels for each of its pixels, else 1 (and the 1x rows)
+  S.denseK = function (z) { var n = S.DENSE.want, dev = z * (D.R || 1); return n > 1 && dev >= n - 1e-9 && Math.abs(dev / n - Math.round(dev / n)) < 1e-9 ? n : 1; };
+  function denseOf(f, o) {
+    var k = S.DENSE.k; if (k < 2 || (o && o.dense === false)) return null;
+    var a = D.SHEETS[f.sheet] && D.SHEETS[f.sheet].anims[f.anim], nm = a && a.dense && a.dense[k], hs = nm && D.SHEETS[nm], ha = hs && hs.anims[f.anim];
+    if (!ha) return null;
+    if (!S.has(nm)) { if (!S.offline && !S.failed(nm)) S.load(hs.image); return null; } // (fetched the first time it is wanted; the 1x row meanwhile)
+    return { img: D.images[hs.image], k: k, fw: ha.fw, fh: ha.fh, ax: ha.ax, ay: ha.ay, sx: f.fr * ha.fw, sy: ha.y + f.facing * ha.fh };
+  }
+  // a TWIN STRIKE's own row on a sheet, for the pair in the hands: a `twinstrike` row with `kinds` is painted with that sort of weapon (barley_p3's paired longswords,
+  // 12-19) and plays only for it; one with none plays for any pair (Pyro's, 11-12) -- js/battle.js
+  S.twinRow = function (u) { var a = u && S.anim(u.sheet, 'twinstrike'); return !!a && (!a.kinds || !!(u.weapon && a.kinds.indexOf(u.weapon.kind) >= 0)); };
   S.draw = function (ctx, name, anim, facing, t, x, y, o) {
     var sh = D.SHEETS && D.SHEETS[name];
     if (!sh || (!S.has(name) && (S.offline || S.failed(name)))) return S.placeholder(ctx, name, x, y, o);
@@ -237,7 +258,9 @@
     if (o && o.stone) ctx.filter = 'grayscale(1) brightness(1.08) contrast(0.92)'; // (a statue: its own shading in grey -- petrified, js/ui.js, 10-08)
     if (o && o.lie) { ctx.translate(x, y); ctx.rotate((o.lieTurn != null ? o.lieTurn : -Math.PI / 2) + (o.rock || 0)); ctx.translate(-x, -y + (o.lieShift != null ? o.lieShift : 6)); } // (o.lieShift: the body's middle on the square, not its feet -- a sleeper on a bed) (o.lieTurn: a sleeper turned so the head points where the scene lays it -- js/inn.js In.headNE, 12-08) // (o.rock: one down laughing shakes with it -- js/ui.js, 10-02)
     if (wg && wg.under) S.wield(ctx, wg, Math.round(x), Math.round(y));
-    ctx.drawImage(img, fr * fw, sy, fw, fh, dx, dy, fw, fh);
+    var hd = denseOf(f, o); // (the art-density pilot: this frame cut at n x, drawn at 1/n about the foot -- S.DENSE above; null but under ?density=)
+    if (hd) ctx.drawImage(hd.img, hd.sx, hd.sy, hd.fw, hd.fh, Math.round(x) - hd.ax / hd.k, Math.round(y) - hd.ay / hd.k, hd.fw / hd.k, hd.fh / hd.k);
+    else ctx.drawImage(img, fr * fw, sy, fw, fh, dx, dy, fw, fh);
     if (wg && !wg.under) { // over him, his fists drawn again on top so the hands close on the shaft
       S.wield(ctx, wg, Math.round(x), Math.round(y));
       wg.fists.forEach(function (p) { // (a 5x5 of the frame round each fist, kept inside the frame's own cell)
@@ -252,7 +275,12 @@
       tx.drawImage(img, fr * fw, sy, fw, fh, 0, 0, fw, fh);
       tx.globalCompositeOperation = 'source-in'; tx.fillStyle = o.tint; tx.fillRect(0, 0, fw, fh);
       ctx.globalAlpha = (o.tintAlpha == null ? 0.75 : o.tintAlpha) * (o.alpha == null ? 1 : o.alpha);
-      ctx.drawImage(tc, dx, dy);
+      if (hd) { // (the flash over a dense frame: its own silhouette, at its own size)
+        var tcH = S.tintCanvas(hd.fw, hd.fh), txH = tcH.getContext('2d');
+        txH.globalCompositeOperation = 'source-over'; txH.clearRect(0, 0, hd.fw, hd.fh); txH.drawImage(hd.img, hd.sx, hd.sy, hd.fw, hd.fh, 0, 0, hd.fw, hd.fh);
+        txH.globalCompositeOperation = 'source-in'; txH.fillStyle = o.tint; txH.fillRect(0, 0, hd.fw, hd.fh);
+        ctx.drawImage(tcH, 0, 0, hd.fw, hd.fh, Math.round(x) - hd.ax / hd.k, Math.round(y) - hd.ay / hd.k, hd.fw / hd.k, hd.fh / hd.k);
+      } else ctx.drawImage(tc, dx, dy);
     }
     ctx.restore();
     return sh.top || ay;

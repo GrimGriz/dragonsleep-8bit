@@ -25,7 +25,8 @@
   var WPN = { // (his own tool, not the floor's greatsword: content/items.json threshingflail; the battleaxe two-handed, the SRD's versatile d10)
     flail: { id: 'threshingflail', name: 'Threshing Flail', dice: '1d10', type: 'bludgeoning', kind: null, icon: null },
     battleaxe: { id: 'battleaxe', name: 'Battleaxe', dice: '1d10', type: 'slashing', kind: 'battleaxe', icon: null },
-    greataxe: { id: 'greataxe', name: 'Greataxe', dice: '1d12', type: 'slashing', kind: 'greataxe', icon: null } // (content/items.json greataxe: heavy, two-handed)
+    greataxe: { id: 'greataxe', name: 'Greataxe', dice: '1d12', type: 'slashing', kind: 'greataxe', icon: null }, // (content/items.json greataxe: heavy, two-handed)
+    longsword: { id: 'longsword', name: 'Longsword', dice: '1d8', type: 'slashing', kind: 'longsword', icon: null } // (one of the pair: the twin strike's beat, 12-19)
   };
 
   BS.make = function (q) {
@@ -173,6 +174,33 @@
         'left on ' + u.sheet + ' (before: attack, attack2, the code-drawn axe); right holding the greataxe, its rows now ' + now + ', at rest the ' + vw + '; facings ' + went.join(' ')];
     }
 
+    // THE TWIN STRIKE, PAIRED LONGSWORDS (12-19, the density seat density-1219, on the lanes desk's brief of Griz's "Start the pilot"; the art desk's
+    // BARLEY-TWIN-STRIKE-CUTTER: "Add to the current Barley mail combat sheet"): two of him in mail side by side with a goblin stood in front of the right-hand one,
+    // every facing, the row played once each. WITH THE SWITCH OFF (the game as it ships): LEFT what a twin strike with two longswords played till now -- his
+    // one-handed `longsword` slash -- RIGHT the new `twinstrike` row, both at today's size. UNDER ?density=2 (the art-density pilot, js/sprites.js S.DENSE): both play
+    // the twin strike, LEFT the row as cut today and RIGHT the same frames cut at twice the density, drawn at the same size. &zoom= sets how close (1 the fight's own)
+    function* twinBeat() {
+      var dn = D.spr.DENSE.want, z0 = D.iso.zoom, zq = +(get('zoom') || 0);
+      stage(home[0] + 3, home[1] - 1, 'chain', 'longsword');
+      if (zq || dn) D.iso.zoom = zq || 2;
+      var v = Object.assign({}, u, { id: (u.id || 'barley') + '_twin', name: 'Barley (twin strike)', conds: {}, x: home[0] + 2, y: home[1] - 2 });
+      B.units = [u, v, f]; G.setup(G.map, B.units); D.iso.lookAt(home[0] + 1, home[1] - 1, G.map.gz(home[0], home[1]));
+      var lrow = dn ? 'twinstrike' : 'longsword', order = [0, 7, 6, 5, 4, 3, 2, 1], went = [], a = D.spr.anim(u.sheet, 'twinstrike');
+      if (dn) u.dense = false;
+      for (var i = 0; i < order.length; i++) {
+        var fc = order[i];
+        u.facing = v.facing = fc; u.anim = u.blowRow = lrow; v.anim = v.blowRow = 'twinstrike'; u.animT = v.animT = B.t;
+        B.clearCards(); B.card(['{y}' + FN[fc] + '{/}   {g}' + (dn ? 'LEFT: the twin strike as cut today   RIGHT: the same frames at ' + dn + 'x the density' : 'LEFT: before, the one-handed slash   RIGHT: now, the twin strike') + '{/}'], 1e9);
+        yield* hold(Math.max(dur(lrow), dur('twinstrike')) + 16);
+        went.push(FN[fc]);
+      }
+      u.anim = v.anim = 'idle'; u.animT = v.animT = B.t; delete u.dense; delete u.blowRow; D.iso.zoom = z0;
+      var mace = D.spr.twinRow({ sheet: u.sheet, weapon: { kind: 'mace' } }), sword = D.spr.twinRow(v), free = !D.spr.wieldOf(v);
+      B.units = [u]; G.setup(G.map, B.units); B.clearCards();
+      return [!!a && a.frames === 6 && a.release === 3 && sword && !mace && free && sawAnim(lrow),
+        'right on ' + v.sheet + ' twinstrike (' + (a ? a.frames + ' frames, contact at ' + a.release : 'no row') + '); the row for two longswords ' + sword + ', for two maces ' + mace + '; no code weapon over it ' + free + '; ' + (dn ? 'density ' + dn : 'left the longsword slash') + '; facings ' + went.join(' ')];
+    }
+
     var BEATS = [
       { id: 'mail', look: 'coat', name: 'What he wears', what: 'His look by his armour (the rule): barefoot in his coat in no armour, leather, studded or hide; the chainmail and boots in a chain shirt or better -- medium or heavy armour of AC 13 and up (the SRD\'s Chain Shirt, Scale Mail, Breastplate, Ring Mail, Half Plate, Chain Mail, Splint, Plate). Watch him change as each goes on.',
         run: function* () {
@@ -190,6 +218,7 @@
       { id: 'chainflail', look: 'chain', wpn: 'flail', name: 'In mail: the flail', what: 'A goblin in reach. The Sweep, then Extra Attack\'s Overhead, with the threshing flail drawn by code: the staff through both fists, the beater swinging on its link and out straight on the blow (frame 4).', run: swingBeat },
       { id: 'chainaxe', look: 'chain', wpn: 'battleaxe', name: 'In mail: a battleaxe', what: 'The same two blows with a battleaxe in his hands instead: the haft through both fists, one bearded blade at its head, the edge the way he faces.', run: swingBeat },
       { id: 'greataxe', look: 'chain', name: 'In mail: a greataxe, before and now', what: 'Two of him side by side. LEFT: a greataxe as the game drew it before -- his empty-handed Sweep and Overhead with the axe drawn by code. RIGHT: a greataxe in his hands now -- both blows the art desk\'s chop, the axe painted in; at rest the code-drawn axe, as before. Every facing in turn.', run: greataxeBeat },
+      { id: 'twin', look: 'chain', name: 'In mail: the twin strike', what: 'Two of him side by side, a goblin stood in front of the right-hand one. LEFT: what a twin strike with two longswords played before, the one-handed slash. RIGHT: the art desk\'s twin strike, both blades painted in, contact on frame 4. Every facing in turn. (Under ?density=2 both play the twin strike: LEFT as cut today, RIGHT the same frames at twice the density.)', run: twinBeat },
       { id: 'chainwind', look: 'chain', name: 'In mail: Second Wind', what: 'At 10 HP he takes his Second Wind: the standing breath, the chest lifting, the guard back up, the flail in his hands throughout.', run: windBeat },
       { id: 'chainsurge', look: 'chain', name: 'In mail: Action Surge', what: 'Both blows spent, he surges -- the grip raised high and ready -- and swings a third time.', run: surgeBeat },
       { id: 'chainhands', look: 'chain', name: 'In mail: a hand free', what: 'The Dodge (the weapon across him), a potion, a hand on a thing and the win (both bare): one fist lets go and the other keeps the flail at its guard.', run: handsBeat },

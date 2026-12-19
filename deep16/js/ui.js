@@ -1766,7 +1766,10 @@
     if (B.dark && mo.inside && mo.y < BAR_Y && !B.menu && !(req && (req.entry || req.scene))) { var vu = UI.pickUnit(B, mo.x, mo.y); if (vu && vu.side === 'party' && G.standing(vu)) B.viewAs = vu; }
     // the world at 1:1 into its own canvas, W/zoom wide, then onto the screen at the zoom (crisp where the backing
     // scale times the zoom is whole); menus, cards and the floating numbers go on top at full size
-    var z = D.iso.zoom, vw = Math.ceil(D.W / z), vh = Math.ceil(D.H / z), wc = worldCanvas(vw, vh), wx = wc.getContext('2d');
+    // (the art-density pilot, 12-19, ?density=2 alone: the world's canvas KD pixels a game pixel, every draw into it scaled so, so a row cut at KD x lands pixel for
+    // pixel and all the rest is drawn as it is, KD x KD a pixel -- js/sprites.js S.DENSE. KD is 1 with the switch off, and nothing here changes)
+    var z = D.iso.zoom, vw = Math.ceil(D.W / z), vh = Math.ceil(D.H / z), KD = D.spr.DENSE.want ? D.spr.denseK(z) : 1, wc = worldCanvas(vw * KD, vh * KD), wx = wc.getContext('2d');
+    if (D.spr.DENSE.want) { wx.setTransform(KD, 0, 0, KD, 0, 0); D.spr.DENSE.k = KD; }
     wx.fillStyle = '#000'; wx.fillRect(0, 0, vw, vh);
     D.iso.inWorld = true; // (before the figures are placed: their positions are the world canvas's)
     try {
@@ -1808,11 +1811,11 @@
       // a rider the cursor means (a darkmantle on a head: underCursor) outlined, so the mouse shows it is on it (10-01, Griz: "I can't get any indication I'm mousing over the one on his head")
       var hr = hero && underCursor(B), ho = hr && hr.riding && objs.filter(function (o) { return o.unit === hr && o.shown; })[0];
       if (ho) D.spr.outline(wx, hr.sheet, ho.shown.anim === 'hurt' && !D.spr.anim(hr.sheet, 'hurt') ? 'idle' : ho.shown.anim, hr.facing || 0, ho.shown.t, ho.shown.x, ho.shown.y, G.hostile(hero, hr) ? R('red', 4) : R('glow', 2), { alpha: 0.95, once: ho.shown.once, frame: ho.shown.frame, scale: ho.shown.k });
-    } finally { D.iso.inWorld = false; DEFER = null; WCTX = null; }
+    } finally { D.iso.inWorld = false; DEFER = null; WCTX = null; D.spr.DENSE.k = 1; }
     var dev = z * D.R;
     ctx.imageSmoothingEnabled = Math.abs(dev - Math.round(dev)) > 1e-6;
     var shk = B.shakeT > 0 && (B.shakeT % 10) < 4; // (the roost coming down: a shake every ten frames, as the 8-bit's swarm)
-    ctx.drawImage(wc, 0, 0, vw, vh, shk ? Math.round((Math.random() - 0.5) * 6) : 0, shk ? Math.round((Math.random() - 0.5) * 4) : 0, vw * z, vh * z);
+    ctx.drawImage(wc, 0, 0, vw * KD, vh * KD, shk ? Math.round((Math.random() - 0.5) * 6) : 0, shk ? Math.round((Math.random() - 0.5) * 4) : 0, vw * z, vh * z);
     if (z * D.R < 1 - 1e-9) farMarks(ctx, B); // (a far step: the figures are a few pixels tall -- a mark on each, 10-04 night, Griz: "great idea")
     if (B.paintUnder) B.paintUnder(ctx); // (a floor's hour over its picture, under everything drawn after: the night on an outdoor roam -- js/roam.js R.paintUnder, 11-05)
     ctx.imageSmoothingEnabled = false;
@@ -2207,7 +2210,7 @@
     if (u.dead && (!has('hurt') || fledUp) && B.t - (u.deadT || 0) > 50) return null;
     var obj = {
       depth: p.depth, gz: p.gz, layer: 1, unit: u, draw: function (ctx) {
-        var o = { color: u.side === 'foe' ? R('violet', 3) : R('silver', 4), wield: D.spr.wieldOf(u) }, anim = u.anim, t = B.t - (u.animT || 0); // (wield: the weapon drawn in an empty-handed sheet's hands -- sprites.js S.wield, 10-20)
+        var o = { color: u.side === 'foe' ? R('violet', 3) : R('silver', 4), wield: D.spr.wieldOf(u), dense: u.dense }, anim = u.anim, t = B.t - (u.animT || 0); // (wield: the weapon drawn in an empty-handed sheet's hands -- sprites.js S.wield, 10-20)
         if (anim === 'stillflinch' && has('reveal') && t > D.spr.duration(u.sheet, 'stillflinch')) { t -= D.spr.duration(u.sheet, 'stillflinch'); anim = 'reveal'; } // (the lamia struck in her human form, then her Reveal, played once each -- battle.js hurt, 11-07)
         var down = u.dead || u.hp <= 0, sk = D.spr.scaleOf(u); // (sk: Enlarge and Reduce draw it bigger or smaller about its foot, sprites.js scaleOf)
         var oilDown = down && !u.dead && !!u.conds.oiled; // (one lying at 0 still shows its oil, and only that: js/looks.js -- 10-06, Griz: "we'll need on prone as well"; a troll is oiled where it lies)
