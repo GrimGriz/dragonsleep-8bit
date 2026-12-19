@@ -540,6 +540,7 @@
       if (B && B.roam && HW.tinyHutDue(flags)) { var nm = HW.tinyHutGive(B); yield sc.say([HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.'], 'glad'); }
       // (12-19, js/highway2.js THE WARDEN SPINS IT: the wheel with no charge in the lamp is his to spin, asked and paid in his talk; the crossing after the screen is down)
       if (B && B.roam && HW.wardenSpinDue && HW.wardenSpinDue(flags, 1)) HW.ulfSpinTo = yield* HW.wardenAsk(sc, null, B, 1);
+      else if (B && B.roam && HW.wardenNodDue && HW.wardenNodDue(flags, 1)) yield sc.say([HW.WARDEN_SPIN.nod], 'attentive'); // (a lantern carrier: his nod -- RULED 12-19, js/highway2.js HW.WARDEN_SPIN)
     };
   }
   // THE GAME AS THE TALK'S BACKGROUND (12-09, his note walking main in the pane, sent to both tandem seats: "1 - default to game-as-dialog-background format, with exception for

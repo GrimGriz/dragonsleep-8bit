@@ -512,22 +512,32 @@
   HW.WARDEN_SPIN = {
     ask: '"The wheel? With no charge in a lamp it takes a lot out of the station\'s store, chalk and ink, and the wheel eats the lot. Five hundred silver, in the ledger. Where to?"',
     poor: '"The wheel takes a lot of chalk and ink out of the store, and it eats the lot: five hundred silver. Come back when you have it."',
-    paid: ' takes the silver and writes it in the ledger, then casts a lot of silvered chalk from the station\'s store across the wheel.'
+    paid: ' takes the silver and writes it in the ledger, then casts a lot of silvered chalk from the station\'s store across the wheel.',
+    // (RULED 2026-12-19, Griz, relayed by the lanes desk: "Yeah, people/party without a lamp have to pay the component cost - when they have the ledger lamp they
+    // maintain charges or not without the person, person can nod/acknowledge lantern carriers and those that can go without paying (like King and Ingrith at best) -
+    // confirm SRD spell component price/use charge". So: a charged Ledger-Lamp is the party's own business at the wheel, and the warden only nods at it; the king or
+    // Ingrith walking with them goes without paying -- the warden spins it from the store for the asking; everyone else pays the lot)
+    nod: '"You carry the ledger\'s lamp, and it has a charge in it. The wheel is yours to spin. You don\'t need me for it."',
+    free: '"The wheel? Not a coin, in that company. The store is the king\'s and the ledger\'s to spend. Where to?"',
+    freely: ' casts a lot of silvered chalk from the station\'s store across the wheel, and writes nothing in the ledger against you.'
   };
+  HW.spinsFree = function (B) { return !!(M.hasGuest(B, 'pyro') || M.hasGuest(B, 'ingrith')); };
+  HW.wardenNodDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) > 0 && HW.spinDests(flags, n).length > 0; };
   HW.spinDests = function (flags, n) { return Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); }); };
   HW.wardenSpinDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) <= 0 && HW.spinDests(flags, n).length > 0; };
   // (the ask, inside the warden's own talk on the open screen: `who` the speaker's face -- HW.WHO -- or null on a screen that is one speaker's already, Ulf's)
   HW.wardenAsk = function* (sc, who, B, n) {
     var flags = B.roam.flags, st = Cn && Cn.state ? Cn.state(B) : null, silver = st ? st.silver() : 0, dests = HW.spinDests(flags, n), W = HW.WARDEN_SPIN;
-    if (silver < HW.LOT) { yield who ? sc.by(who, [W.poor], 'attentive') : sc.say([W.poor], 'attentive'); return 0; }
-    var labels = dests.map(function (m) { return 'TO ' + HW.LAMPS[m].name + ', ' + HW.LOT + ' SP'; }).concat(['NOT NOW']);
-    var a = yield who ? sc.askBy(who, [W.ask], labels, 'attentive') : sc.ask([W.ask], labels, 'attentive');
+    var free = HW.spinsFree(B);
+    if (!free && silver < HW.LOT) { yield who ? sc.by(who, [W.poor], 'attentive') : sc.say([W.poor], 'attentive'); return 0; }
+    var labels = dests.map(function (m) { return 'TO ' + HW.LAMPS[m].name + (free ? '' : ', ' + HW.LOT + ' SP'); }).concat(['NOT NOW']), line = free ? W.free : W.ask;
+    var a = yield who ? sc.askBy(who, [line], labels, 'attentive') : sc.ask([line], labels, 'attentive');
     return a >= 0 && a < dests.length ? dests[a] : 0;
   };
   HW.wardenSpin = function* (B, n, a) {
-    var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null; if (!to || !st || st.silver() < HW.LOT) return;
-    st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: 'lot', left: HW.charges(flags) };
-    D.sfx('confirm'); B.card(R.wrap([here.warden + HW.WARDEN_SPIN.paid]), 300); yield 30;
+    var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null, free = HW.spinsFree(B); if (!to || (!free && (!st || st.silver() < HW.LOT))) return;
+    if (!free) st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: free ? 'free' : 'lot', left: HW.charges(flags) };
+    D.sfx('confirm'); B.card(R.wrap([here.warden + (free ? HW.WARDEN_SPIN.freely : HW.WARDEN_SPIN.paid)]), 300); yield 30;
     yield* M.go(B, to.key, to.at.slice(), to.face.slice(), [L2.wheelGo]);
   };
   L2.wheelNowhere = 'Nowhere else you have stood has a wheel that would answer this one.';
@@ -639,7 +649,8 @@
     if (trig.npc === 'thyra' && !flags[HW.NIGHT2.flag] && M.night(M.hourNow(R.q, B))) { yield* HW.hearth2(B); return; } // (the warden of an evening, the night not yet talked through: her word is the hearth's, as Ulf's is at First Lamp)
     var who = HW.WHO[trig.npc] || { name: f.job, sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, ws = HW.WORDS2[trig.npc] || [];
     var spin = trig.npc === 'thyra' && HW.wardenSpinDue(flags, 2); // (the wheel with no charge to spend: her spin, asked and paid here -- THE WARDEN SPINS IT)
-    var r2 = yield* HW.scene(B, { name: who.name, what: HW.where(def.key) }, function* (sc, res) { yield sc.by(who, ws, who.row || 'attentive'); if (spin) res.to = yield* HW.wardenAsk(sc, who, B, 2); });
+    var nod = trig.npc === 'thyra' && HW.wardenNodDue(flags, 2); // (a lantern carrier: her nod, no more)
+    var r2 = yield* HW.scene(B, { name: who.name, what: HW.where(def.key) }, function* (sc, res) { yield sc.by(who, ws, who.row || 'attentive'); if (spin) res.to = yield* HW.wardenAsk(sc, who, B, 2); else if (nod) yield sc.by(who, [HW.WARDEN_SPIN.nod], 'attentive'); });
     if (r2 && r2.to) yield* HW.wardenSpin(B, 2, r2.to);
   };
   // THE JOURNAL'S MISSION FOR THE LEG (his 12-10 "road leans are good": journal missions for the road's errands -- js/highway.js THE JOURNAL'S TWO MISSIONS)
