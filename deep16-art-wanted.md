@@ -738,3 +738,27 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a fight sheet `gorgon_p1` in all eight facings (SW W NW mirrored), the rows `idle walk attack hooves charge breath flinch hurt prone`. Worn by a foe block not yet built.
+
+## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too.
+
+ATTACH, in this order: `deep16/art/guard_p2.png`, `deep16/_src/guard/2026-11-24-ART-158-SOLDIERING/originals/guard_p2-SE-push.png`.
+
+```text
+THE LINE GUARD AT REST WITH HIS SHIELD -- a soldier for a tactics game, two rows added to his existing sheet, drawn on five sheets. Attached: 1 his sheet from our game (the man as he is: brown-bearded, iron cap, padded jack, dark trousers and boots, the spear in his right hand -- keep him exactly as drawn, the same size, colours and proportions); 2 his Push page from our game (the round brown wooden shield with its iron boss, on his left arm: draw that same shield, the same size and colours). The change: in Idle and in Walk he now carries that shield on his left forearm, held across his body at rest, face out, so it is already on his arm when the Push begins; the spear stays upright in his right hand as in his existing Idle and Walk.
+
+HEAD 1 -- THE LINE GUARD from the bottom-right: isometric three-quarter view from above, every frame facing toward the bottom-right corner of the image, with the portrait and the turnaround (the turnaround showing the shield on his left arm). Rows: Idle (4: standing ready, the spear upright in the right hand, the shield on the left arm across the body, a slow breath); Walk (8: a steady walk toward the bottom-right, the spear upright, the shield held across the body, swinging a little with the step).
+
+HEAD 2 -- THE LINE GUARD from the top-right, seen from behind: every frame facing toward the top-right corner of the image, rows only -- HEAD 1's rows and counts (the shield's back and its strap seen on his left arm).
+
+HEAD 3 -- THE LINE GUARD straight from the front: every frame facing the viewer, toward the bottom of the image, rows only -- HEAD 1's rows and counts.
+
+HEAD 4 -- THE LINE GUARD from the right side in profile: every frame facing toward the right edge of the image, rows only -- HEAD 1's rows and counts (the shield on the far arm, its rim showing past his body).
+
+HEAD 5 -- THE LINE GUARD straight from behind: every frame facing away, toward the top of the image, rows only -- HEAD 1's rows and counts.
+
+Draw each HEAD above as its own separate image, in the order given: one sheet an image, never two sheets in one image. Every sheet: 16-bit pixel art animation sheet, SNES-era action RPG style, crisp dark outline, readable at small size. Isometric three-quarter view from above, the camera looking down at about thirty degrees, as in a tactics game. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather, hair and iron lean warm brown or grey, never pink, purple or blue. No ground shadow under the feet, no gradient, glow or texture behind; frame numbers and labels outside each frame's space. ONE sheet filling the whole image: no other panels, no title. Only the first sheet has a portrait and a turnaround -- top left one large portrait, beside it four stills labelled Front, Right, Back, Left; every later sheet is rows only and draws the man exactly as the first sheet's turnaround shows him, the same look, colours and size. Labelled rows of frames, each row's name at its left, numbered 1 to N under each frame; every frame the same size, the man the same size in every frame, his feet on the same line.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: `guard_p2`'s `idle` and `walk` rows recut in all eight facings (SW W NW mirrored) on its 96 x 96 cell at its anchor (48, 76), the other rows (attack, throw, shove, keepback, push, pikeattack, pikerank, flinch, hurt, prone) as they are; registered so the Idle's shield sits where the Push's first frame has it.
