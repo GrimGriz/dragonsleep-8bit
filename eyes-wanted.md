@@ -47,7 +47,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ### 2026-12-19 -- the cutter seat (cut-1219) -- the medusa, her gaze and her five attack rows (art-wanted 137)
 - built: `tools/medusa-sheet.py` -> `deep16/art/medusa_p1` (the art desk's own 72 x 96 cells, five views of idle, walk, Shortsword, Snakes, Longbow, Gaze, flinch, Fall, prone); `data/foes.js` `medusa`, the SRD 5.1 block whole: Petrifying Gaze on the grid's gaze rule (DC 14 CON, stone at once when failed by 5), Snake Hair, two Shortswords or two Longbow shots; the Pocket DM's stores only (MONSTROSITIES, CR 6)
-- see it: `deep16/?show=medusa&lvl=3` -- every row played twice, her gaze falling on a hero (the Gaze row plays as it does)
+- see it: `deep16/?show=medusa&lvl=3` -- every row but the Gaze played twice; the Gaze row on the gallery: `deep16/?gallery&shelf=creatures&rows=medusa_p1&lvl=3` (in a fight it plays as her gaze falls on a hero within 30 ft)
 - judge: that her Gaze row reads as a stare at 1x (the art desk warned the gold eyes are small: the head and shoulder carry it); the Snakes strike reaches out and back; the Longbow arrow leaves on the draw's release; the Fall lies down in one piece
 - commits: the cutter seat's branch `claude/cut-1219` (the desk's hashes once landed)
 

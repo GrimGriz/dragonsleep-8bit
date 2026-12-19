@@ -1274,7 +1274,7 @@
       shortsword: { name: 'Shortsword', atk: 5, dice: '1d6', mod: 2, type: 'piercing', reach: 5, row: 'attack' },
       longbow: { name: 'Longbow', atk: 5, dice: '1d8', mod: 2, type: 'piercing', extra: '2d6', extraType: 'poison', range: [150, 600], ranged: true, row: 'longbow' }
     },
-    multi: ['snakes', 'shortsword', 'shortsword'], rangedMulti: ['longbow', 'longbow'],
+    multi: ['snakes', 'shortsword', 'shortsword'], rangedMulti: ['longbow', 'longbow'], showSkip: ['gaze'], // (the Gaze row plays as the gaze falls on a hero in a fight -- js/traits.js M.gazeSave -- which the test ground's show stages for nothing; the gallery shows it)
     gaze: { range: 30, dc: 14, ab: 'con', stone: true, now5: true, mirror: true, title: 'THE MEDUSA\'S GAZE' },
     src: 'SRD 5.1 Medusa (CR 6, 2,300 XP; Medium monstrosity, lawful evil): AC 15 (natural armor), 127 HP (17d8 + 51), speed 30; STR 10 DEX 15 CON 16 INT 12 WIS 13 CHA 15; Deception +5, Insight +4, Perception +4, Stealth +5, darkvision 60, passive Perception 14; Petrifying Gaze (30 ft, DC 14 CON; failed by 5 or more: petrified at once; otherwise restrained and the save again at the end of its next turn; the eyes may be averted; its own reflection in bright light turns the gaze on itself); Multiattack, three melee (Snake Hair and two Shortswords) or two Longbow; Snake Hair +5 1d4 + 2 piercing plus 4d6 poison; Shortsword +5 1d6 + 2; Longbow +5 150/600 1d8 + 2 plus 2d6 poison'
   },
