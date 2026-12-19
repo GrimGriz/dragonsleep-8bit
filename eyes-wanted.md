@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- the grid seat grid-1219 -- the crawl along a face on the Crawling Walls, lit and said
+- built: clinging up a face (Spider Climb), the mouse is read at the cling's height first, so a click where the square along the face is drawn crawls there (before, the floor under the mouse was read and the face's drawn side made a climb pick); the squares the face walk reaches are lit at the cling's height, as the ground move's are, and the crawl's path dotted there; the cursor says **"along the face"** (", round the corner" where the walk turns onto another face) or **"climbs down off the face, then walks"** on a floor square (`deep16/js/ui.js` UI.clingSq, UI.clingWay, hoverPick, the move's draw)
+- see it: `deep16/?npc=giantspider,wolfspider,ettercap&vs=druid:3,fighter:3&lvl=3&map=crawlwalls` (his card `eyes-wallwalk-crawl-1210`'s door, at `&lvl=3`): the druid's Wild Shape to the wolf spider, a click on a face's foot with the height under the mouse to climb, then point along the face, round an inner corner, and at the floor. A show that holds the foes on their faces would serve better (the 12-10 card staged it so); the card seat's call
+- judge: his words, *"Does a click along the face crawl you along it, on the wall? No: sometimes - can we get the highlight with dot we get for ground move?"* and *"can't tell if you'll go down or to a spot around the corner"* -- does every click along the face crawl; are the lit squares and the dots plain at the wall's height; does the cursor's word tell a crawl round the corner from a climb down. The pick, the lit count and the word are benched (`mode=grid1219` B1-B4); how it reads is his
+- commits: `claude/grid-1219` da5fe961
+
 ### 2026-12-19 -- the cutter seat (cut-1219) -- the medusa, her gaze and her five attack rows (art-wanted 137)
 - built: `tools/medusa-sheet.py` -> `deep16/art/medusa_p1` (the art desk's own 72 x 96 cells, five views of idle, walk, Shortsword, Snakes, Longbow, Gaze, flinch, Fall, prone); `data/foes.js` `medusa`, the SRD 5.1 block whole: Petrifying Gaze on the grid's gaze rule (DC 14 CON, stone at once when failed by 5), Snake Hair, two Shortswords or two Longbow shots; the Pocket DM's stores only (MONSTROSITIES, CR 6)
 - see it: `deep16/?show=medusa&lvl=3` -- every row but the Gaze played twice; the Gaze row on the gallery: `deep16/?gallery&shelf=creatures&rows=medusa_p1&lvl=3` (in a fight it plays as her gaze falls on a hero within 30 ft)
