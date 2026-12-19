@@ -19,41 +19,52 @@
   HW.MARCH2 = 3; // (leg two: three marches of about three hours -- the seat's lean, as leg one's four of two were the desk's)
   var L2 = HW.LINES2 = {}; // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hw2-*)
   Object.assign(HW.ROWS, {
-    // THE CAUSEWAY (46 x 50): the made road x 20-23 on a causeway 20 ft over the cavern's floor (HW.HEIGHTS: 4 over 2), straight north; the floor below either side
-    // (x 11-19 west, x 24-39 east, stalagmites and rubble), a ramp down each side of the causeway (24,14-15 east; 19,34-35 west); the rim-path at the causeway's height
-    // along the north wall (y 6-7), the east wall (x 40-42) and the south wall (y 42-43), the long way round, a ramp off it at 39,29-30; the chasm along the west
-    // (x 3-11, 40 ft below the floor: HW.HEIGHTS 0 -- no square of it is stood on, HW.chasm). Painted by rule and seeded (the seat's generator; his paint later)
+    // THE BRIDGE OVER THE GREAT CAVERN (46 x 50; RE-THOUGHT 2026-12-19, the road seat road-1219, on his notes of 12-11 walking the causeway of 12-10 -- the card
+    // eyes-hw-causeway-1210: "it's a giant rectangle  but it seems to go around"; "squished verticals? the road should be a bridge, roper over the chasm on the 11,26
+    // side with more rounded 42, 20 rim can let you avoid the fight - road as bridge, grapple-able up (vs climb up near rim)"; his NOTES on the card: "is this squished
+    // verticals?  it seems about 10 feet up max"; and of the fight, "he reads as a thing on the road").
+    // THE SEAT'S READING, built: the road no longer rides a bank across a floor -- it is a BRIDGE, the made road's four squares x 20-23 and nothing else, straight
+    // across a cavern that is a round hole. "Squished verticals": the old floor drew twenty feet as two digits, and a digit is 2.5 ft to the grid and to the eye (js/grid.js
+    // G.feetUp), so it stood 5 ft; here the rim and the deck are at 8 and the cavern's floor at 0 -- twenty feet as the grid counts it and as it is drawn. WEST of the
+    // bridge is the chasm proper (HW.chasmAt: no floor, drawn as the dark, no square of it stood on); a spire of stone stands up out of it a pace off the deck (18-19,
+    // 24-25) and the roper is on the spire -- over the chasm, off the road. EAST the cavern's floor is twenty feet down and can be stood on: the rim, at the road's
+    // grade, goes round it in a curve (the long way, outside the roper's squares: it avoids the fight); a scree of fallen stone comes down off the rim at each end of
+    // the bridge (x 26-27, a digit a square) -- "climb up near rim"; and from down there the bridge is a wall overhead that a hand does not climb (`climb: 8`, the rim's
+    // own faces `rough`, the bridge's sheer: DC 22) and a Rope & Grapple does -- "grapple-able up". WHERE HIS WORDS COULD READ ANOTHER WAY (the smaller built, the
+    // other named in the lane's 12-19 section): "roper over the chasm" as HANGING from the roof over it -- the grid hangs one-square bodies alone (js/battle.js, a
+    // map's perches: `(u.size || 1) > 1` is left on the ground) and the roper is Large; and "grapple-able up" as the chasm itself climbed out of -- here the chasm
+    // proper is not entered at all. Painted by rule and seeded (the seat's generator; the rows are the record)
     hw_causeway: [
     '###################.====.#####################', '###################.====..####################', '###################.====.#####################', '###################.====.#####################',
-    '##################..====...###################', '##################..====..####################', '##################..====..................####', '##################..====...................###',
-    '####........r.rP..r.====...............r...###', '###.................====..............r....###', '####................====...................###', '###.........r.P.....====...................###',
-    '###.................====...r...............###', '###................P====...................###', '###............P....====...............P...###', '###.................====......P............###',
-    '###................r====...r..........P....###', '####................====........r..........###', '###..........r.P.P..====...................###', '###...............P.====...................###',
-    '###.................====...................###', '###.................====...................###', '###.................====........r...P..P...###', '###.................====.P......P..........###',
-    '####............P...====...................###', '###.................====.....P..r....r.....###', '###.................====...................###', '###.................====....r.....r.r......###',
-    '###.................====..r................###', '###.................====....P..............###', '###.................====P...........P......###', '####...........r....====....P..............###',
-    '###.................====...............P...###', '###...........r.....====..Pr...............###', '###.................====........P....P.....###', '###.................====....r.......r......###',
-    '###........P........====...................###', '###.................====.........P.........###', '####................====...P.r...P.........###', '###.................====.........P.........###',
-    '###.............rPr.====..........r........###', '####................====.....r.............###', '##################..====...................###', '##################..====..................####',
+    '##################..====...###################', '##################..====..####################', '#################...====....##################', '#################...====.....#################',
+    '#################...====........##############', '##################..====..r......#############', '###############.....====...........###########', '#############.......====...r........##########',
+    '###########.........====..r..........#########', '##########..........====......P..r....########', '#########...........====...r...........#######', '########............====..r............#######',
+    '########............====.......P........######', '#######.............====.................#####', '######..............====.................#####', '######..............====.................#####',
+    '######..............====..................####', '#####...............====......r...........####', '#####...............====........r.........####', '#####...............====.......P..........####',
+    '#####...............====.............r....####', '#####...............====........r.........####', '#####...............====..............r...####', '#####...............====..................####',
+    '#####...............====..................####', '######..............====.....P............####', '######..............====......rPP..P.r...#####', '######..............====......rP.........#####',
+    '#######.............====......P..........#####', '########............====................######', '########............====...r....r......#######', '#########...........====...............#######',
+    '##########..........====..r...r.......########', '###########.........====...r...r.....#########', '#############.......====............##########', '###############.....====..r........###########',
+    '##################..====...r.....#############', '#################...====........##############', '#################...====.....#################', '#################...====....##################',
     '##################..====..####################', '##################..====..####################', '###################.====..####################', '###################.====.#####################',
     '###################.====.#####################', '###################.====..####################'
     ]
   });
   Object.assign(HW.HEIGHTS, {
     hw_causeway: [
-    '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444',
-    '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444',
-    '4444000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444', '4444000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444',
-    '4440000000022222222244442222222222222222444444', '4440000000022222222244442222222222222222444444', '4440000000002222222244443222222222222222444444', '4440000000022222222244443222222222222222444444',
-    '4440000000002222222244442222222222222222444444', '4444000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444',
-    '4440000000022222222244442222222222222222444444', '4440000000022222222244442222222222222222444444', '4440000000022222222244442222222222222222444444', '4440000000002222222244442222222222222222444444',
-    '4444000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444', '4440000000002222222244442222222222222222444444',
-    '4440000000022222222244442222222222222222444444', '4440000000022222222244442222222222222223444444', '4440000000022222222244442222222222222223444444', '4444000000022222222244442222222222222222444444',
-    '4440000000000222222244442222222222222222444444', '4440000000002222222244442222222222222222444444', '4440000000002222222344442222222222222222444444', '4440000000002222222344442222222222222222444444',
-    '4440000000022222222244442222222222222222444444', '4440000000022222222244442222222222222222444444', '4444000000022222222244442222222222222222444444', '4440000000022222222244442222222222222222444444',
-    '4440000000002222222244442222222222222222444444', '4444000000000222222244442222222222222222444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444',
-    '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444',
-    '4444444444444444444444444444444444444444444444', '4444444444444444444444444444444444444444444444'
+    '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888',
+    '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888',
+    '8888888888888888888888888888888888888888888888', '8888888888888888880088880077888888888888888888', '8888888888888880000088880066088888888888888888', '8888888888888000000088880055000888888888888888',
+    '8888888888800000000088880044000008888888888888', '8888888888000000000088880033000000888888888888', '8888888880000000000088880022000000088888888888', '8888888800000000000088880011000000008888888888',
+    '8888888800000000000088880000000000008888888888', '8888888000000000000088880000000000000888888888', '8888880000000000000088880000000000000088888888', '8888880000000000000088880000000000000088888888',
+    '8888880000000000000088880000000000000088888888', '8888800000000000000088880000000000000008888888', '8888800000000000000088880000000000000008888888', '8888800000000000000088880000000000000008888888',
+    '8888800000000000008888880000000000000008888888', '8888800000000000008888880000000000000008888888', '8888800000000000000088880000000000000008888888', '8888800000000000000088880000000000000008888888',
+    '8888800000000000000088880000000000000008888888', '8888880000000000000088880000000000000088888888', '8888880000000000000088880000000000000088888888', '8888880000000000000088880000000000000088888888',
+    '8888888000000000000088880000000000000888888888', '8888888800000000000088880000000000008888888888', '8888888800000000000088880011000000008888888888', '8888888880000000000088880022000000088888888888',
+    '8888888888000000000088880033000000888888888888', '8888888888800000000088880044000008888888888888', '8888888888888000000088880055000888888888888888', '8888888888888880000088880066088888888888888888',
+    '8888888888888888880088880077888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888',
+    '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888',
+    '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888'
     ]
   });
   // leg two's four seals (the realm: "leg two the great cavern that could not be sealed, four seals"): none in the cavern
@@ -113,34 +124,41 @@
   // party's level while he holds back): with the king, a roper, two darkmantles and two gricks -- 2,900 XP x 2 = 5,800 adjusted, HARD for five at 6 (4,500 to 7,000);
   // without him (the party came on alone: pyroUnhappy's road), the first game's roper and two darkmantles -- 2,000 x 2 = 4,000, HARD for four at 6 (3,600 to 5,600).
   HW.ROPER = {
-    rect: [12, 15, 28, 19],   // (the causeway and the floor either side of it within the tendrils' fifty feet and a little: x 12-39, y 15-33 -- the rim-path, x 40 on, is outside it)
-    at: [21, 24], flag: 'roperDead', dc: 12, minGap: 4,
-    foes: [['roper', 21, 24], ['darkmantle', 22, 20], ['darkmantle', 20, 29]],
-    king: [['grick', 26, 15], ['grick', 17, 33]]   // (with the king: at the feet of the causeway's two ramps, in the stone)
+    rect: [18, 15, 14, 19],   // (the bridge, and the cavern's floor under its east side within the tendrils' fifty feet: x 18-31, y 15-33 -- the rim, x 35 on at these rows, is outside it)
+    at: [18, 24], flag: 'roperDead', dc: 12, minGap: 4,
+    foes: [['roper', 18, 24], ['darkmantle', 22, 20], ['darkmantle', 21, 29]],   // (the roper on its spire off the deck's west edge, 18-19, 24-25; the darkmantles on the roof over the deck)
+    king: [['grick', 23, 13], ['grick', 18, 41]]   // (with the king: one on the deck ahead, one in the stone of the south landing behind)
   };
   HW.roperFoes = function (B) { return HW.ROPER.foes.concat(HW.kingWalks(B) ? HW.ROPER.king : []); };
-  L2.causewayAsk = 'The rim-path winds the long way round, east along the cavern\'s wall. Or you can pass under it.';
-  L2.rim = 'The rim-path: a ledge at the causeway\'s height, cut along the cavern wall the long way round, wide enough for a cart and no wider. The dark below it is the cavern floor.';
-  L2.chasm = 'West of the causeway the cavern floor ends at a lip, and past the lip there is no floor: a chasm your light goes down into and does not come back from. The road does not cross it. Nothing does.';
-  L2.ramp = 'A ramp of fallen stone off the causeway\'s side, down to the cavern floor twenty feet below.';
-  L2.wentRound = 'You come off the rim-path onto the made road again. Behind you, over the causeway, the stalactite has not moved.';
+  L2.causewayAsk = 'The rim winds the long way round, east along the cavern\'s wall, out of its reach. Or you can cross under its eye.';
+  L2.rim = 'The rim: a ledge at the road\'s height, cut round the cavern\'s east wall the long way, wide enough for a cart and no wider. Below it the wall drops twenty feet to the cavern\'s floor.';
+  L2.chasm = 'West of the bridge there is no floor: a chasm your light goes down into and does not come back from. The road crosses it. Nothing else does.';
+  L2.ramp = 'A scree of fallen stone off the rim, down to the cavern\'s floor twenty feet below. From down there the bridge is a wall overhead: a rope and grapple would take it, hands would not.';
+  L2.wentRound = 'You come off the rim onto the made road again. Behind you, on its spire by the bridge, the stalagmite has not moved.';
+  // (the fight's words re-drafted for the bridge, 12-19: the first game's deep.roper* say "a stalactite hangs low over it", and his note was "he reads as a thing on
+  // the road" -- the thing stands on a spire beside the deck now, a stalagmite; invented.json hw-bridge-1219)
+  L2.roperBridge = 'The made road runs out onto a bridge, dwarf-cut and bare, straight across the great cavern, the dark falling away either side. West of it a spire of stone stands up out of the chasm a pace from the deck, and on the spire, a stalagmite.';
+  L2.roperSeen = 'The ledger-lamp catches it just so, and it isn\'t a stalagmite. It has an eye.';
+  L2.roperAgain = 'The thing on the spire waits, pretending.';
+  L2.roperGrabs = 'The stalagmite on the spire opens an eye, and its tendrils come across the gap.';
+  L2.roperDone = 'The bridge is clear. What\'s left of it sits on its spire like a stalagmite, which is all it ever wanted anyone to think.';
   HW.roper = function* (B, step) {
     var R0 = B.roam, Gu = D.gulch, flags = R0.flags, RP = HW.ROPER; if (flags[RP.flag]) return;
     R0.token.anim = 'idle'; R0.token.animT = B.t;
     var seen = !!flags.roperSeen, first = !seen, lines = [];
     if (first) {
-      lines.push(R.say8('deep.roperCauseway'));
+      lines.push(L2.roperBridge);
       var roll = HW.hasLamp(B) ? HW.bestRoll(B, 'perception', 'wis') : null; HW.roperRoll = roll;
-      if (roll && roll.t >= RP.dc) { seen = true; flags.roperSeen = 1; lines.push(R.say8('deep.roperSeen')); }
-    } else lines.push(R.say8('deep.roperAgain'));
+      if (roll && roll.t >= RP.dc) { seen = true; flags.roperSeen = 1; lines.push(L2.roperSeen); }
+    } else lines.push(L2.roperAgain);
     D.sfx(seen ? 'popup' : 'encounter');
     if (seen) {
-      var a = yield { prompt: { who: R0.token, title: 'THE CAUSEWAY', lines: R.wrap(lines.concat([L2.causewayAsk])), opts: [{ label: 'PASS UNDER IT', value: 0 }, { label: 'GO BACK', value: 1 }] } };
+      var a = yield { prompt: { who: R0.token, title: 'THE BRIDGE', lines: R.wrap(lines.concat([L2.causewayAsk])), opts: [{ label: 'CROSS THE BRIDGE', value: 0 }, { label: 'GO BACK', value: 1 }] } };
       if (a !== 0) { if (step) M.stepBack(B); return; }
-    } else { B.card(R.wrap(lines.concat([R.say8('deep.roperGrabs')])), 360); yield 30; }
+    } else { B.card(R.wrap(lines.concat([L2.roperGrabs])), 360); yield 30; }
     flags.wentUnder = 1;
     var list = HW.roperFoes(B);
-    var set = { list: list.map(function (f) { return f[0]; }), at: RP.at.slice(), how: 'over the causeway', flag: RP.flag, trig: ['hwRoper'], music: 'boss', line: seen ? R.say8('deep.roperAgain') : R.say8('deep.roperGrabs'),
+    var set = { list: list.map(function (f) { return f[0]; }), at: RP.at.slice(), how: 'on its spire by the bridge', flag: RP.flag, trig: ['hwRoper'], music: 'boss', line: seen ? L2.roperAgain : L2.roperGrabs,
       place: function (B2, placed) {
         if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, list, RP.minGap);
         placed.forEach(function (u) {
@@ -154,38 +172,67 @@
     HW.roperLast = set; set.seen = seen;
     yield* M.inPlace(B, 'hwroper', set);
     flags.roperSeen = 1;
-    if (flags[RP.flag]) { B.card(R.wrap([R.say8('deep.roperDone')]), 300); yield 30; }
+    if (flags[RP.flag]) { B.card(R.wrap([L2.roperDone]), 300); yield 30; }
   };
-  // the chasm: its squares lie 40 ft under the cavern's floor and are no one's to stand on -- not walked, not fought on, not fallen into (a square that is not there)
-  HW.chasmAt = function (key, x, y) { var hz = HW.HEIGHTS[key]; return !!(hz && hz[y] && hz[y].charAt(x) === '0' && key === HW.CAUSEWAY); };
+  // the chasm: west of the bridge the cavern has no floor (the heights' 0 at x < 20) -- its squares are no one's to stand on, not walked, not fought on, not fallen
+  // into (a square that is not there), and are drawn as the dark: the cave's own floor tile at a twelfth of its light. A drop to the WEST of what stands over it shows
+  // no face to the eye (a raised square shows its east and south faces on the diamonds), so a lit floor there read as level ground: js/highway.js's own note on the
+  // great cavern's shelf, and his "Does the chasm read as a drop, not a floor? No". The cavern's floor EAST of the bridge is twenty feet down under faces that do show,
+  // and is dimmed a little for its depth
+  HW.chasmAt = function (key, x, y) { var hz = HW.HEIGHTS[key]; return !!(key === HW.CAUSEWAY && x < 20 && hz && hz[y] && hz[y].charAt(x) === '0'); };
+  HW.basinAt = function (key, x, y) { var hz = HW.HEIGHTS[key]; return !!(key === HW.CAUSEWAY && x > 23 && hz && hz[y] && hz[y].charAt(x) === '0'); };
+  var DEEP = typeof WeakMap !== 'undefined' ? new WeakMap() : null, VOID = null;
+  HW.deepTile = function (t, f) {
+    if (!t || !t.data) { if (f > 0.5) return t; if (!VOID) { var n = 64 * 32 * 4, d = new Uint8ClampedArray(n); for (var y = 0; y < 32; y++) { var half = 32 - Math.abs(y + 0.5 - 16) * 2; for (var x = 0; x < 64; x++) if (Math.abs(x + 0.5 - 32) < half) { var i = (y * 64 + x) * 4; d[i] = 5; d[i + 1] = 5; d[i + 2] = 9; d[i + 3] = 255; } } VOID = { data: d, w: 64, h: 32 }; } return VOID; }
+    var by = DEEP && DEEP.get(t); if (!by) { by = {}; if (DEEP) DEEP.set(t, by); }
+    if (by[f]) return by[f];
+    var src = t.data, out = new Uint8ClampedArray(src.length); for (var k = 0; k < src.length; k += 4) { out[k] = src[k] * f; out[k + 1] = src[k + 1] * f; out[k + 2] = src[k + 2] * f + (f < 0.5 ? 3 : 0); out[k + 3] = src[k + 3]; }
+    return (by[f] = { data: out, w: t.w, h: t.h });
+  };
   var iso = D.iso;
   if (iso && iso.load) {
     var loadC0 = iso.load;
     iso.load = function (def) {
-      var m = loadC0.apply(this, arguments), key = def && def.hwChasm;
+      var key = def && def.hwChasm, y0 = (def && def.hwChasmY) || 0, ga0 = key && def.groundArt; // (js/caveart.js's, set as this load began: HW.BREACH_ART's way, below)
+      if (ga0) def.groundArt = function (x, y, m) { var t = ga0.apply(this, arguments); return HW.chasmAt(key, x, y + y0) ? HW.deepTile(t, 0.08) : HW.basinAt(key, x, y + y0) ? HW.deepTile(t, 0.6) : t; };
+      var m = loadC0.apply(this, arguments);
       if (!key || !m || !m.at) return m;
-      var y0 = def.hwChasmY || 0, n = 0;
+      var n = 0;
       for (var y = 0; y < def.rows.length; y++) for (var x = 0; x < def.rows[y].length; x++) if (HW.chasmAt(key, x, y + y0)) { var s = m.at(x, y); if (s) { s.walk = false; s.chasm = true; s.stands = 'the chasm'; n++; } }
       m.hwChasmN = n;
+      // THE STALAGMITE ON THE SPIRE, seen from the road before anything wakes it (SRD 5.1 Roper, False Appearance: "indistinguishable from a normal cave formation"): its
+      // own Still row on the spire's four squares while the thing lives and no fight has it on the floor as a unit (the fight's own figure stands there then)
+      var st = def.hwStill, s0 = st && m.at(st.at[0], st.at[1] - y0), s1 = st && m.at(st.at[0] + 1, st.at[1] + 1 - y0);
+      if (s0 && s1 && m.props) m.props.push({ kind: 'hwstill', sq: s1, depth: s1.x + s1.y + 0.2, gz: s0.gz, draw: function (ctx) {
+        var B = D.battle, f = B && B.roam && B.roam.flags; if (!f || f[HW.ROPER.flag]) return;
+        if ((B.units || []).some(function (u) { return u.kind === st.kind && !u.roamAside; })) return;
+        var c = iso.center(st.at[0] + 0.5, st.at[1] - y0 + 0.5, s0.gz), a = iso.toScreen(c.x, c.y);
+        D.spr.draw(ctx, st.sheet, 'still', 0, 0, a.x, a.y, {});
+      } });
       return m;
     };
   }
-  HW.FLOORX.hw_causeway = function (def, flags) { def.hwChasm = HW.CAUSEWAY; };
+  // (`climb`: a hand may try a face of eight steps, twenty feet -- sheer, DC 22 by js/grid.js G.climbDC, which is the bridge's; the rim's own faces and the screes'
+  // `rough`, DC 18; a Rope & Grapple set on any lip takes the check away. A fall off the deck into the cavern's floor is the grid's 20 ft)
+  HW.CLIMB = { hw_causeway: { climb: 8, faces: [[24, 6, 19, 38, 'rough'], [17, 6, 3, 3, 'rough'], [17, 41, 3, 3, 'rough']] } };
+  HW.FLOORX.hw_causeway = function (def, flags) { def.hwChasm = HW.CAUSEWAY; if (!flags[HW.ROPER.flag]) def.hwStill = { kind: 'roper', sheet: 'roper_p1', at: HW.ROPER.at.slice() }; def.climb = HW.CLIMB.hw_causeway.climb; def.faces = HW.CLIMB.hw_causeway.faces.map(function (f) { return f.slice(); }); };
   HW.MAPX.hw_causeway = function (cx) {
     var RP = HW.ROPER, f = cx.flags;
     cx.trig.push({ id: 'hwRoper', rect: RP.rect.slice(), on: 'step', script: 'hw2:roper', cond: '!flag:' + RP.flag });
     cx.trig.push({ id: 'hwPyroRoad1', rect: [19, 43, 6, 1], on: 'step', script: 'hw2:pyroRoad', n: 1, cond: '!flag:pyroRoad1' }); // (the causeway's foot, coming up from First Lamp: the dead ride up this road)
-    cx.trig.push({ id: 'hwRimS', rect: [26, 42, 1, 2], on: 'step', script: 'hw:sign', text: L2.rim, once: true }, { id: 'hwRimN', rect: [26, 6, 1, 2], on: 'step', script: 'hw:sign', text: L2.rim, once: true });
-    cx.trig.push({ id: 'hwChasm', rect: [13, 20, 1, 12], on: 'step', script: 'hw:sign', text: L2.chasm, once: true });
-    cx.trig.push({ id: 'hwRampE', rect: [24, 14, 1, 2], on: 'step', script: 'hw:sign', text: L2.ramp, once: true }, { id: 'hwRampW', rect: [19, 34, 1, 2], on: 'step', script: 'hw:sign', text: L2.ramp, once: true });
+    cx.trig.push({ id: 'hwRimS', rect: [28, 41, 1, 3], on: 'step', script: 'hw:sign', text: L2.rim, once: true }, { id: 'hwRimN', rect: [28, 6, 1, 3], on: 'step', script: 'hw:sign', text: L2.rim, once: true });
+    cx.trig.push({ id: 'hwChasm', rect: [20, 38, 4, 1], on: 'step', script: 'hw:sign', text: L2.chasm, once: true }); // (a few steps out onto the deck from the south)
+    cx.trig.push({ id: 'hwRampE', rect: [26, 9, 2, 1], on: 'step', script: 'hw:sign', text: L2.ramp, once: true }, { id: 'hwRampW', rect: [26, 40, 2, 1], on: 'step', script: 'hw:sign', text: L2.ramp, once: true }); // (the two screes' heads: the ids kept)
   };
   HW.WHEREX.hw_causeway = function (t) {
     if (t.y <= 5 || t.y >= 44) return 'the made road';
-    if (t.x >= 20 && t.x <= 23) return 'the causeway';
-    if (t.y <= 7 || t.y >= 42 || t.x >= 40) return 'the rim-path';
-    return t.x <= 19 ? 'the cavern floor, by the chasm' : 'the cavern floor';
+    if (t.x >= 20 && t.x <= 23) return t.y >= 9 && t.y <= 40 ? 'the bridge' : 'the made road';
+    var hz = HW.HEIGHTS.hw_causeway[t.y], h = hz ? +hz.charAt(t.x) : 8;
+    if (h === 0) return 'the cavern floor, under the bridge';
+    if (h < 8) return 'the scree';
+    return 'the rim';
   };
-  M.FLOORS[HW.CAUSEWAY] = { src: HW.CAUSEWAY, own: true, map: HW.map(HW.CAUSEWAY), door: HW.CAUSEWAY, place: 'The Highway', sub: 'the causeway over the great cavern', save: false, clock: true, iso: true,
+  M.FLOORS[HW.CAUSEWAY] = { src: HW.CAUSEWAY, own: true, map: HW.map(HW.CAUSEWAY), door: HW.CAUSEWAY, place: 'The Highway', sub: 'the bridge over the great cavern', save: false, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [21, 48, [0, -1]], north: [21, 1, [0, 1]] } };
 
@@ -558,7 +605,7 @@
       { id: 'kingsmeasure', name: 'Walk the King\'s Road to Second Lamp', show: 'flag:pyroArrived', done: 'flag:lamp2',
         text: 'The king of Sólskaft walks his road with you now: a day\'s march from First Lamp down to Second, the great cavern in the middle of it. He is watching how you walk it.',
         doneText: 'Second Lamp: held, and never not held. The king has seen you walk a leg of his road.',
-        steps: [{ 'if': '!flag:buletteDead', where: 'North out of First Lamp\'s bay: the causeway over the great cavern, and the sealed stretch past it.' },
+        steps: [{ 'if': '!flag:buletteDead', where: 'North out of First Lamp\'s bay: the bridge over the great cavern, and the sealed stretch past it.' },
           { where: 'On north up the made road, to the light of Second Lamp.' }] }
     ];
     Cn.OWN_QUESTS = Cn.OWN_QUESTS.filter(function (q) { return q.id !== 'kingsmeasure'; }).concat(HW.MISSIONS2);
@@ -687,8 +734,8 @@
   L2.marchN = 'Three hours on the made road, north and down: no seals in these walls, only the dark where the cavern would not take one, and the road going on through it.';
   L2.marchS = 'Three hours back up the made road, south.';
   L2.marchN2 = 'Three hours on the made road, north: the rock takes the road back, and there are seals in the wall again, pale, a long way apart.';
-  HW.ARRIVE.hw_causeway = 'The walls go. The made road runs out onto a causeway, and either side of it the dark falls away: the great cavern, the one the dwarves could not seal.';
-  HW.NORTH.hw_causeway = 'The made road runs on north off the causeway into the rock again, toward Second Lamp.';
+  HW.ARRIVE.hw_causeway = 'The walls go. The made road runs out onto a bridge, and either side of it the dark falls away: the great cavern, the one the dwarves could not seal.';
+  HW.NORTH.hw_causeway = 'The made road runs on north off the bridge into the rock again, toward Second Lamp.';
   HW.NEXT.hw_lamp1.north = { key: HW.CAUSEWAY, at: [21, 48, [0, -1]], hours: HW.MARCH2, lines: [L2.marchN] };
   HW.ARRIVE.hw_delve = 'The walls close in again, sealed and pale. Then, ahead, the paving is torn, and the east wall has a hole in it that no dwarf cut.';
   HW.NORTH.hw_delve = 'The made road runs on north past the hole, toward the light of Second Lamp.';
@@ -716,15 +763,16 @@
   HW.fightMap2 = function (key, y0, y1, entry) {
     var m = HW.fightMap(key, y0, y1, entry);
     if (HW.HEIGHTS[key]) { m.heights = HW.HEIGHTS[key].slice(y0, y1 + 1); m.hwChasm = key; m.hwChasmY = y0; }
+    if (HW.CLIMB[key]) { m.climb = HW.CLIMB[key].climb; m.faces = HW.CLIMB[key].faces.map(function (f) { return [f[0], f[1] - y0, f[2], f[3], f[4]]; }); }
     return m;
   };
   HW.CROP.hw_causeway = 6;
   if (D.MAPS) D.MAPS.hw_causeway_fight = HW.fightMap2(HW.CAUSEWAY, HW.CROP.hw_causeway, 43, [[20, 34], [21, 34], [22, 34], [23, 34], [21, 35], [22, 35]]);
   // (the bench's fight is the one with the king: he stands with the four, held back -- `measure`, js/pyro.js)
-  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwroper', story: true, level: 6, map: 'hw_causeway_fight', name: 'The Thing over the Causeway', sub: 'the highway, leg two: the great cavern', music: 'boss', guests: ['pyro'], measure: true,
-    intro: 'The causeway runs straight across the great cavern, the dark falling away either side. Ahead, a stalactite hangs low over it. It has an eye.',
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwroper', story: true, level: 6, map: 'hw_causeway_fight', name: 'The Thing by the Bridge', sub: 'the highway, leg two: the great cavern', music: 'boss', guests: ['pyro'], measure: true,
+    intro: L2.roperBridge + ' It has an eye.',
     from: 'the first game\'s S.roper (a roper and two darkmantles; four darkmantles and two gricks with the king), sized for the four at 6 and the king held back as a fifth: a roper, two darkmantles, two gricks',
-    won: 'IT HANGS THERE LIKE A STALACTITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true }; }), wave: null });
+    won: 'IT SITS THERE LIKE A STALAGMITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true }; }), wave: null });
   // the fresh breach, y 8-32: the hole whole and the road either side of it, the party on the road south of the hole, the two under the stone
   HW.CROP.hw_delve = 8;
   if (D.MAPS) { D.MAPS.hw_delve_fight = HW.fightMap2(HW.DELVE, HW.CROP.hw_delve, 32, [[13, 24], [14, 24], [15, 24], [16, 24], [14, 25], [15, 25]]); D.MAPS.hw_delve_fight.hwArt = { key: HW.DELVE, y0: HW.CROP.hw_delve }; } // (the breach drawn on the grid map too: HW.BREACH_ART)
