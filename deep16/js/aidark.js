@@ -232,4 +232,20 @@
       return best;
     };
   }
+  // ------------------------------------------------------------------ WHAT A FOE HAS SEEN SHOT (12-19, the seat ai-1219 -- Griz, on the perch: "I'd make it have evidence the someone it is
+  // seeing has a ranged attack (it doesn't know unrevealed game mechanics)"): every attack made at range -- a bow, a crossbow, a throw, an attack cantrip, a ray (grimoire.js spellAttack
+  // goes through B.attack too) -- is seen by each creature of the other side that sees the one making it as it is made. B.shotsSeen[<who saw>][<who shot>] = the round. js/ai.js
+  // perchHolds reads it (AI.shotsSeenBy): what the perched one knows of a foe's reach is what it has seen done, or a bow in its hand
+  var BP = D.Battle && D.Battle.prototype, attack0 = BP && BP.attack;
+  if (attack0) BP.attack = function* (att, tgt, atk) {
+    try {
+      var B = this, M = D.magic;
+      if (att && tgt && atk && (atk.ranged || atk.thrown) && G.range(att, tgt) > 5 && B.units) {
+        var ss = B.shotsSeen = B.shotsSeen || {};
+        B.units.forEach(function (w) { if (w !== att && G.hostile(w, att) && !w.dead && w.hp > 0 && (!M || !M.sees || M.sees(B, w, att))) (ss[w.id] = ss[w.id] || {})[att.id] = B.round || 0; });
+      }
+    } catch (e) { /* (what was seen must never stop a blow) */ }
+    return yield* attack0.apply(this, arguments);
+  };
+  AI.shotsSeenBy = function (B, u, w) { return !!(B && B.shotsSeen && B.shotsSeen[u.id] && B.shotsSeen[u.id][w.id] != null); };
 })();

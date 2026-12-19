@@ -1360,22 +1360,22 @@
   // or down). { fr, x, y }, { stay } or null
   // one perched on a face (battle.js, a map's `perches`), no one in its reach along the face this turn (wallBiteSq found none): does it hold the wall? Hurt since its last turn,
   // it does not, and is perched no more; no one of the other side within 15 ft, it holds; one that near, it holds for two of its turns and then comes off the wall for them
-  // has w a shot that reaches u from where it stands (a clear line, in range): a ranged or thrown weapon, a stat block's ranged attack, an attack cantrip it knows (12-19)
-  function shotAt(B, w, u) {
-    var d = G.range(w, u); if (!G.los(w, u).clear) return false;
-    var wps = [w.weapon, w.alt].concat(w.weapons || []).filter(function (wp) { return wp && wp.range && (wp.ranged || wp.thrown || (wp.props || []).indexOf('thrown') >= 0); });
-    if (wps.some(function (wp) { return d <= (wp.range[1] || wp.range[0] || 0); })) return true;
-    if (Object.keys(w.attacks || {}).some(function (k) { var a = w.attacks[k]; return a && a.range && d <= (a.range[1] || a.range[0] || a.range); })) return true;
-    var M = D.magic; return (w.known || []).some(function (id) { var sp = M.data(id), g = M.geo ? M.geo(id) : null; return sp && sp.level === 0 && sp.dmg && g && /^(attack|rays)$/.test(g.shape) && d <= (g.range || 0); });
+  // what u has to go on that w can shoot it (12-19 later, his "evidence"): a ranged weapon in w's hand that reaches it, or a shot or throw u has seen w make this fight
+  function shotSeen(B, u, w) {
+    var wp = w.weapon; if (wp && wp.ranged && wp.range && !(w.conds && w.conds.disarmed) && G.range(w, u) <= (wp.range[1] || wp.range[0] || 0)) return true;
+    return !!(AI.shotsSeenBy && AI.shotsSeenBy(B, u, w));
   }
   function perchHolds(B, u) {
     var hp0 = u.perchHp == null ? u.hp : u.perchHp; u.perchHp = u.hp;
     if (u.hp < hp0) { u.perched = false; return false; }
     // SEEN ON THE WALL, A MARK (12-19, the seat ai-1219 -- his ear file of 12-11 on the card eyes-crawl-hold-1210, verbatim: "Does holding the wall till someone comes under play
     // well? No: no, they use ranged on you if they see you on the wall"; the card's fighter carried handaxes to throw, "AI would: shoots Vampire Spawn", while the spawn and the vampire held the
-    // wall 10 ft up round on round): one of the other side that sees it and has a shot that reaches it -- a bow or a thrown weapon, a ranged attack, an attack cantrip -- and the wait
+    // wall 10 ft up round on round): one of the other side that sees it and that it has evidence can shoot it (below) -- and the wait
     // is over: it comes off the perch for them as any clinger does. Read so by the seat: "they" the heroes, "you" the one on the wall
-    if (B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && RU.canAct(w) && D.magic.sees(B, w, u) && shotAt(B, w, u); })) { u.perched = false; return false; }
+    // (EVIDENCE, NOT THE SHEET -- 12-19 later, Griz, relayed by the lanes desk: "I'd make it have evidence the someone it is seeing has a ranged attack (it doesn't know unrevealed game
+    // mechanics)": the one it sees, and that sees it, has a bow, a crossbow or a sling in hand, or it has seen that one make a shot or a throw this fight (js/aidark.js B.shotsSeen) --
+    // not the handaxes at a belt, a spell list or a pack it cannot see)
+    if (B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && RU.canAct(w) && D.magic.sees(B, w, u) && D.magic.sees(B, u, w) && G.los(w, u).clear && shotSeen(B, u, w); })) { u.perched = false; return false; }
     var near =B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && G.dist(u, w) <= 15; });
     if (!near) { u.perchWait = 0; return true; }
     u.perchWait = (u.perchWait || 0) + 1; if (u.perchWait > 2) { u.perched = false; return false; }

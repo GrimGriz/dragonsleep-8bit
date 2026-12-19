@@ -6826,12 +6826,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var held = FOUR.map(function (k) {
           D.seed = 1211; var Bh = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bh.units.filter(function (w) { return w.kind === k; })[0], p = Bh.units.filter(function (w) { return w.side === 'party'; })[0];
           if (!u || !ftWM(u)) return k + ' not perched'; p.x = 20; p.y = 16; var at0 = u.x + ',' + u.y;
-          p.alt = null; p.weapons = []; (Bh.inv || []).length = 0; // (no shot at it: since 12-19 a perch is left the moment one who sees it has a shot that reaches it -- his ear file of 12-11, "they use ranged on you if they see you on the wall"; mode=ailead1219 check 6)
           D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u)); var on1 = ftWM(u) >= 5;
           D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u));
           return k + ' ' + at0 + (on1 ? ' held' : ' LEFT') + (ftWM(u) >= 5 ? ' held' : ' LEFT');
         });
-        okWM('5 the hold, two turns with no one near and no shot at it: ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
+        okWM('5 the hold, two turns with no one near (his handaxes at his belt are no evidence of a shot -- 12-19): ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
         // 6 one of ours comes to the foot of the wall: it walks the face and bites from it
         var bit = ['spider', 'spiderswarm'].map(function (k) {
           D.seed = 1212; var Bb = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bb.units.filter(function (w) { return w.kind === k; })[0], p = Bb.units.filter(function (w) { return w.side === 'party'; })[0];
@@ -6852,7 +6851,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okWM('8 the cling door ' + door + ': ' + f8.map(function (u, i) { return u ? u.kind + ' ' + u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' : 'NONE'; }).join('; ') + ' (want the four, in the door\'s order, on the map\'s first four perches ' + want8.join('; ') + '; the door a show at level 3, its seed pinned)',
           f8.length === 4 && ['spiderswarm', 'spider', 'vampirespawn', 'vampire'].every(function (k, i) { var u = B8.units.filter(function (w) { return w.kind === k; })[0]; return u && u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' === want8[i]; }) && /[?&]lvl=3\b/.test(door) && /[?&]watch\b/.test(door) && /[?&]seed=\d+/.test(door));
         // 8b the door played: three rounds on, each of the four that lives is on a face (the hold is on screen long enough to judge), and no error
-        // (the fighter's throws taken off first, 12-19: with them he sees and can hit the four, and since his ear file of 12-11 they come off for him -- mode=ailead1219 check 6 plays that)
+        // (the fighter's throws taken off first, 12-19: a throw he makes in their sight is evidence of a shot, and since his ear file of 12-11 and his "evidence" word they come off for it --
+        // mode=ailead1219 check 6 plays that; here the hold itself is judged)
         var on8 = [], rd8 = 0; if (B8) { B8.units.forEach(function (w) { if (w.side === 'party') { w.alt = null; w.weapons = []; } }); (B8.inv || []).length = 0; playWM(B8, 3); rd8 = B8.round; on8 = f8.map(function (u) { return u.kind + (u.dead || u.hp <= 0 ? ' down' : ftWM(u) >= 5 ? ' on a face ' + ftWM(u) + ' ft' : ' OFF at ' + u.x + ',' + u.y); }); }
         okWM('8b the door played, no shot at them, to round ' + rd8 + ': ' + on8.join('; ') + ' (want none OFF)', !!B8 && on8.length === 4 && !on8.some(function (s) { return / OFF /.test(s); }));
         // 9 a fight played out on it by the class AI: it ends, no error
@@ -7057,14 +7057,36 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // 5 GREATER INVISIBILITY AT 3 HP UNDER THE DRINK LIGHT (the Harbinger card 12-11 R1): Aurdin at 3 hp does not spend his 4th on it
         var a5 = t4['aurdin R1'] || {};
         okAL('5 the Harbinger card, R1: Aurdin at 3 hp, no Greater Invisibility [' + (a5.ai || '').slice(0, 120) + ' :: ' + (a5.then || '').slice(0, 120) + ']', !!a5.ai && !/Greater Invisibility/.test(a5.ai.split(' | ')[0] || '') && !/Greater Invisibility/.test(a5.then || ''));
-        // 6 SEEN ON THE WALL, A MARK (his ear file 12-11, eyes-crawl-hold-1210): the card's fighter has handaxes to throw and sees them -- in round 1 none of the four only holds the wall
-        var B6 = playAL(mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), 1), l6 = strip((B6.log || []).join(' / '));
-        okAL('6 the crawl card, R1, a fighter with a throw in sight: none holds the wall -- ' + l6.slice(0, 240), !/holds the wall/.test(l6) && !repAL.errors.length);
-        // ... and where no one of the other side has a shot (the bow taken off him), the perch is held as the 12-10 build made it
+        // 6 SEEN ON THE WALL, A MARK -- BY EVIDENCE (his ear file 12-11, eyes-crawl-hold-1210, "they use ranged on you if they see you on the wall"; then, 12-19, "I'd make it have
+        // evidence the someone it is seeing has a ranged attack (it doesn't know unrevealed game mechanics)"): 6a the card's own door -- the fighter's greatsword in hand, his handaxes
+        // at his belt: no evidence, and in round 1 all four hold the wall
+        var B6 = playAL(mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), 1), l6 = strip((B6.log || []).join(' / ')), n6 = (l6.match(/holds the wall/g) || []).length;
+        okAL('6a the crawl card, R1, a greatsword in his hand and the handaxes at his belt: all four hold the wall (' + n6 + ' holds) -- ' + l6.slice(0, 200), n6 >= 4 && !repAL.errors.length);
+        // 6b a throw it saw: the vampire spawn on its perch, the fighter far off -- it holds; he throws a handaxe at it (in its sight), and at its next turn it comes off the wall
+        var stage6 = function (bow) {
+          D.seed = 1211; var Bs = mkWM6('?npc=vampirespawn&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bs.units.filter(function (w) { return w.kind === 'vampirespawn'; })[0], f = Bs.units.filter(function (w) { return w.side === 'party'; })[0];
+          if (!u || !f || !u.perched) return { why: 'not perched' };
+          f.x = Math.min(GA.map.w - 2, u.x + 5); f.y = Math.min(GA.map.h - 2, u.y + 3); var bx = 0; while (!GA.canStand(f, f.x, f.y) && bx++ < 40) { f.x = 1 + (f.x + 1) % (GA.map.w - 2); }
+          GA.setup(GA.map, Bs.units); Bs.cache = null;
+          if (bow) f.weapon = { id: 'shortbow', name: 'Shortbow', atk: 5, dice: '1d6', mod: 3, type: 'piercing', ranged: true, range: [80, 320], props: ['ammunition', 'two-handed'] };
+          var d = GA.dist(u, f), sees = D.magic.sees(Bs, u, f);
+          D.rules.startTurn(u); Bs.active = u; runA6(D.ai.turn(Bs, u)); var held1 = !!u.perched;
+          var threw = false;
+          if (!bow && f.alt) { D.rules.startTurn(f); Bs.active = f; D.d = function (n) { return n === 20 ? 2 : d0A.apply(this, arguments); }; runA6(Bs.attack(f, u, f.alt)); D.d = d0A; threw = !!(AI6.shotsSeenBy && AI6.shotsSeenBy(Bs, u, f)); u.perchHp = u.hp; }
+          D.rules.startTurn(u); Bs.active = u; runA6(D.ai.turn(Bs, u)); Bs.active = null;
+          return { d: d, sees: sees, held1: held1, threw: threw, off2: !u.perched };
+        };
+        var mkWM6 = function (q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; };
+        var runA6 = function (it) { var r, v, n = 0; while (n++ < 20000) { r = it.next(v); v = undefined; if (r.done) break; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; } }, AI6 = D.ai;
+        var s6b = stage6(false);
+        okAL('6b the spawn on its perch, the fighter ' + s6b.d + ' ft off in its sight (' + s6b.sees + '): before his throw it holds (' + s6b.held1 + '); his handaxe thrown at it, seen (' + s6b.threw + '), a miss; at its next turn it comes off (' + s6b.off2 + ')', s6b.held1 === true && s6b.threw === true && s6b.off2 === true);
+        // 6c a bow in his hand is evidence by itself: off the wall at its first turn
+        var s6c = stage6(true);
+        okAL('6c a shortbow in his hand, ' + s6c.d + ' ft off in its sight: it comes off the wall at its first turn (held ' + s6c.held1 + ')', s6c.held1 === false);
+        // 6d and where no one of the other side has a shot at all (the fighter's handaxes gone), the perch is held as the 12-10 build made it
         var B6b = mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), f6 = B6b.units.filter(function (u) { return u.side === 'party'; })[0];
         if (f6) { f6.alt = null; f6.weapons = []; (B6b.inv || []).length = 0; } playAL(B6b, 1); var l6b = strip((B6b.log || []).join(' / '));
-        okAL('6 ... with no shot to fear (the fighter\'s handaxes gone), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));
-        D.d = d0A;
+        okAL('6d with no shot at all (the fighter\'s handaxes gone), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));        D.d = d0A;
       }
     } catch (eAL) { repAL.errors.push(String(eAL && eAL.stack || eAL).slice(0, 900)); }
     var preAL = document.createElement('pre'); preAL.id = 'out'; preAL.textContent = 'BENCH16 ' + JSON.stringify(repAL); document.body.appendChild(preAL);
