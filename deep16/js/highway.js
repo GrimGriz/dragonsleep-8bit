@@ -285,7 +285,7 @@
       var po = t0.x === HW.SEALSHOW.party[0] && t0.y === HW.SEALSHOW.party[1] ? [] : R.walkRoute(t0, HW.SEALSHOW.party);
       if (po) {
         for (var iw = 0; iw < po.length; iw++) { yield* R.step(B, t0, po[iw]); S.partyOut++; } t0.anim = 'idle'; t0.animT = B.t;
-        var from = HW.leadLast && HW.leadLast.who === ing.id ? HW.leadLast.at : [t0.x, t0.y];
+        var from = HW.leadAll && HW.leadAll.ingrith ? HW.leadAll.ingrith.at : [t0.x, t0.y];
         HW.figOut(B, ing, from); S.ingrithToCut = yield* HW.figWalk(B, ing, HW.SEALSHOW.stand); ing.facing = D.spr.facingFor(-1, 0);
         for (var ik = 0; ik < 4; ik++) { D.sfx('cursor'); yield 22; } S.worked = true; S.shown = true; B.focus(t0);
       }
@@ -537,25 +537,31 @@
   // heals -- nothing of the rules changed) she is SEEN on the road's floors, a figure of her own a square ahead of the token the way it faces, walking as it walks. She is
   // a drawn companion and not a body: she blocks no square, takes no click and trips no trigger -- the party is still its token (RULED 10-14). Ahead where the square
   // ahead is floor she could stand on, a step off the token's height at most; else beside or behind it. Not drawn in a fight (she is on the floor herself then), while a
-  // beat has her out as a figure (HW.figOut), or once she has gone home. HW.LEADS: who leads, by guest id -- hers alone; the king walks inside the token as he did
-  HW.LEADS = ['ingrith'];
+  // beat has her out as a figure (HW.figOut), or once she has gone home. HW.LEADS: who leads, by guest id.
+  // THE KING LEADS THE SAME WAY (12-20; asked "Should the king lead the same way as Ingrith once he walks with you?", his answer: "4 yes"): Pyro walking with them is
+  // drawn ahead of the token as she is. With both walking (he came through Second Lamp's wheel and she is walked to the breach after) the king takes the square ahead
+  // and Ingrith the next free one round the token -- HW.LEADS' order. Each has a prop of their own on the floor (HW.leadProp), HW.leadAll what each last did
+  HW.LEADS = ['pyro', 'ingrith'];
+  HW.leadAll = {};
   HW.leadLast = null; // (the bench and the probes read where she was last drawn)
-  HW.leadWho = function (B) {
-    var R0 = B && B.roam; if (!R0 || !R0.token || R0.mode !== 'walk') return null;
-    for (var i = 0; i < HW.LEADS.length; i++) { var u = M.guestUnit(B, HW.LEADS[i]); if (u && !u.hwFig && u.hp > 0 && B.units.indexOf(u) < 0) return u; }
-    return null;
+  HW.leaders = function (B) { // (who leads now, in HW.LEADS' order)
+    var R0 = B && B.roam; if (!R0 || !R0.token || R0.mode !== 'walk') return [];
+    return HW.LEADS.map(function (id) { return M.guestUnit(B, id); }).filter(function (u) { return u && !u.hwFig && !u.hwHold && u.hp > 0 && B.units.indexOf(u) < 0; });
   };
-  HW.leadSq = function (B, u) { // (the square she makes for: ahead of the token, else the first free one round it, the way it faces first)
+  HW.leadId = function (u) { return (u && u.src && (u.src.key || u.src.id)) || (u && u.id); };
+  HW.leadWho = function (B, id) { var us = HW.leaders(B); return (id ? us.filter(function (u) { return HW.leadId(u) === id; })[0] : us[0]) || null; };
+  HW.leadSq = function (B, u, rank) { // (the square one makes for: ahead of the token, else the first free one round it, the way it faces first; `rank`: that many of them left to those ahead in the order)
     var R0 = B.roam, t = R0.token, m = B.map, fw = R0.fw || [0, -1], G0 = D.grid, st = (m.def && m.def.step) || 10, z = m.gz(t.x, t.y);
     var tries = [[fw[0], fw[1]], [fw[0] + fw[1], fw[1] - fw[0]], [fw[0] - fw[1], fw[1] + fw[0]], [fw[1], -fw[0]], [-fw[1], fw[0]], [-fw[0], -fw[1]]];
-    for (var i = 0; i < tries.length; i++) { var x = t.x + Math.sign(tries[i][0]), y = t.y + Math.sign(tries[i][1]), s = m.at(x, y); if (s && s.open && s.walk !== false && G0.canStand(u, x, y) && Math.abs(m.gz(x, y) - z) <= st) return [x, y]; }
+    for (var i = 0; i < tries.length; i++) { var x = t.x + Math.sign(tries[i][0]), y = t.y + Math.sign(tries[i][1]), s = m.at(x, y); if (s && s.open && s.walk !== false && G0.canStand(u, x, y) && Math.abs(m.gz(x, y) - z) <= st) { if (!(rank > 0)) return [x, y]; rank--; } }
     return [t.x, t.y];
   };
-  HW.leadProp = function (m) {
+  HW.leadProp = function (m, id) {
+    if (!id) return HW.LEADS.map(function (q) { return HW.leadProp(m, q); });
     var L = { x: null, y: null, facing: 0, moving: false, t: 0 };
     var p = { kind: 'hwlead', sq: m.sq[0], depth: 0, gz: 0, draw: function (ctx) {
-      var B = D.battle, u = B && B.map === m ? HW.leadWho(B) : null; if (!u) { L.x = null; HW.leadLast = null; return; }
-      var want = HW.leadSq(B, u), tk = B.roam.token;
+      var B = D.battle, us = B && B.map === m ? HW.leaders(B) : [], u = us.filter(function (q) { return HW.leadId(q) === id; })[0] || null; if (!u) { L.x = null; delete HW.leadAll[id]; if (!us.length) HW.leadLast = null; return; }
+      var rank = us.indexOf(u), want = HW.leadSq(B, u, rank), tk = B.roam.token;
       if (L.x == null || Math.max(Math.abs(L.x - tk.x), Math.abs(L.y - tk.y)) > 4) { L.x = want[0]; L.y = want[1]; L.facing = tk.facing || 0; } // (first seen, or left behind by a jump: beside them at once)
       var dt = L.bt == null ? 1 : Math.max(0, Math.min(30, B.t - L.bt)); L.bt = B.t; // (by the floor's own clock, not by the frames drawn)
       var dx = want[0] - L.x, dy = want[1] - L.y, d = Math.max(Math.abs(dx), Math.abs(dy)), sp = dt / 7; // (a hair quicker than the token's step, so she keeps ahead)
@@ -565,7 +571,7 @@
       var gx = Math.round(L.x), gy = Math.round(L.y), sq = m.at(gx, gy) || m.at(tk.x, tk.y), c = iso.center(L.x, L.y, sq ? sq.gz : 0), a = iso.toScreen(c.x, c.y);
       var dep = L.x + L.y + 0.05; if (Math.abs(dep - p.depth) > 0.01 || p.gz !== (sq ? sq.gz : 0)) { p.depth = dep; p.gz = sq ? sq.gz : 0; p.sq = sq || p.sq; m.sorted = null; }
       D.spr.draw(ctx, u.sheet, L.moving ? 'walk' : 'idle', L.facing, L.t, a.x, a.y, {});
-      HW.leadLast = { who: u.id, at: [gx, gy], want: want, moving: L.moving, ahead: [gx - tk.x, gy - tk.y] };
+      HW.leadAll[id] = { who: id, at: [gx, gy], want: want, moving: L.moving, ahead: [gx - tk.x, gy - tk.y], rank: rank }; if (rank === 0) HW.leadLast = HW.leadAll[id];
     } };
     m.props.push(p); m.sorted = null; return p;
   };
@@ -574,7 +580,7 @@
     flags.lamp1circle = 1; D.sfx('confirm');
     var t = B.roam.token, ing = M.guestUnit(B, 'ingrith'), S = HW.showLast = { key: R.def && R.def.key, ingrithToWheel: 0, woke: false, pyroFrom: null, pyroWalk: 0, ingrithBack: 0, ingrithHome: 0, gone: false };
     var onLamp = S.key === HW.LAMP1 && !!ing, py = null;
-    if (!flags.pyroArrived) py = M.guestIn(B, 'pyro'); // (in the party's count from here, his figure's sheet asked for now: it has her walk and the wheel's rise to come in)
+    if (!flags.pyroArrived) { py = M.guestIn(B, 'pyro'); if (py) py.hwHold = true; } // (in the party's count from here, his figure's sheet asked for now: it has her walk and the wheel's rise to come in)
     if (onLamp) { // (she steps out of the party and goes down to the wheel; it rises and turns under her chalk)
       t.anim = 'idle'; t.animT = B.t; HW.figOut(B, ing, [t.x, t.y]);
       S.ingrithToWheel = yield* HW.figWalk(B, ing, HW.SHOW.edge); ing.facing = D.spr.facingFor(-1, 0);
@@ -593,7 +599,7 @@
       yield sc.by(HW.WHO.pyro, [R.say8('deep.lamp1Pyro')], 'welcoming'); yield sc.by(HW.WHO.pyro, [HW.CIRCLE.pyro], 'attentive');
       yield sc.narr([R.say8('deep.pyroJoins')]);
     });
-    if (S.shown && py) HW.figIn(B, py);
+    if (S.shown && py) HW.figIn(B, py); if (py) py.hwHold = false; // (hwHold: not drawn leading till he has come out of the wheel)
     yield* HW.lampGive(B, S.shown ? ing : null);
     t = B.roam.token; yield* M.go(B, HW.LAMP1, [t.x, t.y], B.roam.fw ? B.roam.fw.slice() : [0, -1], [], null, { quiet: true }); // (the floor laid again: the circle lit)
   };
