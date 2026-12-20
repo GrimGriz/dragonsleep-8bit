@@ -5071,6 +5071,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         r10.cards.some(function (c) { return /You cleared it alone\. This was in the station's chest for whoever did\./.test(c); }) && !!sh10 && sh10.n === 1 && it10 && it10.use.spell === 'tinyhut' && !r10b.cards.some(function (c) { return /cleared it alone/.test(c); }));
       var B10c = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared,clearedWithDwarves'); ulfT(B10c);
       okHT('a first clear made with the dwarves: no sheet (' + !B10c.roam.flags.tinyHutGiven + ')', !B10c.roam.flags.tinyHutGiven);
+      // (12-19, bridge-1219; his "make sure this dwarf doesn't say i cleared it alone after clearing it with ingrith": once Ingrith has walked back with them the sheet is given on other words)
+      var B10d = floorHT('?roam=hw_lamp1&at=19,12&face=-1,0&hour=10&flags=sealCleared,ingrithMorning,ingrithWalks,breachSealed'), r10d = ulfT(B10d), all10d = r10d.cards.join(' ');
+      okHT('after Ingrith walked back with them Ulf does not say "alone" of the clearing: "' + (r10d.cards.filter(function (c) { return /station's chest/.test(c); })[0] || '').slice(0, 60) + '...", the sheet still given (' + !!B10d.roam.flags.tinyHutGiven + ')',
+        /The camp was broken before the ledger came down for it/.test(all10d) && !/cleared it alone/.test(all10d) && !!B10d.roam.flags.tinyHutGiven && HWT.tinyHutLine({}) === HWT.TINYHUT.line);
       // 7. THE JOURNAL'S TWO MISSIONS (the lean built): shown, their steps by the flags, done
       var Cj = D.counter, jq = function (fl) { var st = { flags: fl, party: [], inv: [] }; return Cj.quests(st).filter(function (q) { return q.id === 'meetpyro' || q.id === 'walkingrith'; }).map(function (q) { return q.id + (q.done ? ':done' : ':' + (q.where || '').slice(0, 24)); }); };
       var j0 = jq({}), j1 = jq({ pyroSends1: 1 }), j2 = jq({ pyroSends1: 1, lamp1: 1 }), j3 = jq({ pyroSends1: 1, lamp1: 1, sealCleared: 1, ingrithMorning: 1 }), j4 = jq({ pyroSends1: 1, lamp1: 1, ingrithMorning: 1, ingrithWalks: 1 }), j5 = jq({ pyroSends1: 1, lamp1: 1, ingrithMorning: 1, ingrithWalks: 1, breachSealed: 1, pyroArrived: 1 });

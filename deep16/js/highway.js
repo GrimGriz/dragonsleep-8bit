@@ -518,13 +518,18 @@
   // tinyHutGiven): 'You cleared it alone. This was in the station's chest for whoever did.'"; his 10-14 "'something special' is more magic item type reward, maybe a spell
   // sheet that's not there if you come back with the dwarves to clear it" and "Tiny Hut as the sheet"). His word with the camp broken: the lane's line verbatim, the sheet
   // to the pack. A first clear made with the dwarves (clearedWithDwarves) waits on the tandem's escorts: none is made on leg one yet, so the sheet is the four's
-  HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."' };
+  // (12-19, the road seat bridge-1219; his note of 12-20 on the card eyes-hw-circle-1209: "make sure this dwarf doesn't say i cleared it alone after clearing it with
+  // ingrith". The sheet is still the four's -- the camp was broken before she came down -- but once she has walked back to the breach with them (ingrithWalks: the scouts
+  // fought beside her, the seal made whole by her) "alone" is no longer what happened as he saw it, and Ulf says `after`. The seat's draft, invented.json
+  // hw-ulf-not-alone-1219; whether the sheet should be WITHHELD then is asked of him)
+  HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."', after: '"The camp was broken before the ledger came down for it. This was in the station\'s chest for whoever did that."' };
+  HW.tinyHutLine = function (flags) { return flags && (flags.ingrithWalks || flags.breachSealed) ? HW.TINYHUT.after : HW.TINYHUT.line; };
   HW.tinyHutDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.clearedWithDwarves && !flags.tinyHutGiven); };
   HW.tinyHutGive = function (B) { var flags = B.roam.flags; flags.tinyHutGiven = 1; D.roam.give(B, 'sheet_tinyhut', 1, 'Ulf'); D.sfx('chest'); return (DS.DATA.items.sheet_tinyhut || {}).name || 'Sheet: Tiny Hut'; };
   HW.tinyHut = function* (B) {
     var flags = B.roam.flags, R = D.roam; if (!HW.tinyHutDue(flags)) return;
     var nm = HW.tinyHutGive(B);
-    yield* HW.scene(B, { name: 'Ulf, the warden', what: 'in the bay' }, function* (sc) { yield sc.by(HW.WHO.ulf, [HW.TINYHUT.line], 'glad'); yield sc.narr(['{y}' + nm + '{/} to the pack.']); });
+    yield* HW.scene(B, { name: 'Ulf, the warden', what: 'in the bay' }, function* (sc) { yield sc.by(HW.WHO.ulf, [HW.tinyHutLine(flags)], 'glad'); yield sc.narr(['{y}' + nm + '{/} to the pack.']); });
   };
   // ULF ON HIS TALKING PORTRAIT (pt_ulf, the art desk's, cut 11-21 and worn by no one till the road: the story build lane's people, "the lamps are not on the grid"): his word
   // on the counter's screen as the king's and Ketil's are (js/counter.js C.VENDORS, C.SCRIPTS; js/solskaft.js) -- his two lines, the faces by what is said, and the Tiny Hut
@@ -537,7 +542,7 @@
       var flags = (B && B.roam && B.roam.flags) || {}, w = HW.wordsOf('ulf', flags);
       yield sc.say([w[0]], 'attentive');
       if (w[1]) yield sc.say([w[1]], flags[HW.CUT.flag] ? 'glad' : 'weary');
-      if (B && B.roam && HW.tinyHutDue(flags)) { var nm = HW.tinyHutGive(B); yield sc.say([HW.TINYHUT.line, '{y}' + nm + '{/} to the pack.'], 'glad'); }
+      if (B && B.roam && HW.tinyHutDue(flags)) { var nm = HW.tinyHutGive(B); yield sc.say([HW.tinyHutLine(flags), '{y}' + nm + '{/} to the pack.'], 'glad'); }
       // (12-19, js/highway2.js THE WARDEN SPINS IT: the wheel with no charge in the lamp is his to spin, asked and paid in his talk; the crossing after the screen is down)
       if (B && B.roam && HW.wardenSpinDue && HW.wardenSpinDue(flags, 1)) HW.ulfSpinTo = yield* HW.wardenAsk(sc, null, B, 1);
       else if (B && B.roam && HW.wardenNodDue && HW.wardenNodDue(flags, 1)) yield sc.say([HW.WARDEN_SPIN.nod], 'attentive'); // (a lantern carrier: his nod -- RULED 12-19, js/highway2.js HW.WARDEN_SPIN)
