@@ -19955,7 +19955,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okBE('C a claw with no run-up: no save, no Bite ' + JSON.stringify(pC), !pC.prone && !pC.mark && pC.after.indexOf('bite') < 0 && pC.types === 'slashing');
       okBE('D its bonus action spent: knocked down, no Bite ' + JSON.stringify(pD), pD.prone && pD.after.indexOf('bite') < 0 && pD.types === 'slashing');
       // (K, L: one already lying when the claw lands -- 12-19, Griz, asked "Should one already down get bitten too?": "any prone target")
-      var pK = pounceBE(25, [19, 19], false, true), pL = pounceBE(0, [19, 19], false, true);
+      var pK = pounceBE(25, [19, 19, 19, 19], false, true), pL = pounceBE(0, [19, 19, 19, 19], false, true); // (four d20s: on one lying prone both blows roll with advantage)
       okBE('K one already prone, a claw after 25 ft: no save, the Bite ' + JSON.stringify(pK), !pK.save && pK.mark === FIPB.id && pK.after.indexOf('bite') >= 0 && pK.types === 'slashing+piercing' && pK.fallsOn);
       okBE('L one already prone, a claw with no run-up: no Bite ' + JSON.stringify(pL), !pL.mark && pL.after.indexOf('bite') < 0 && pL.types === 'slashing');
       // ---- E to I: the gallop on the run-in
