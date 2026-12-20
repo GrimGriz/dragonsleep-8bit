@@ -45,6 +45,14 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-20 -- the road seat (bridge-1219) -- Ulf tells Ingrith the four broke the camp alone, then the Tiny Hut (his "2")
+- built: `deep16/js/highway.js` `HW.ingrithAsk`: at Ingrith's coming at first light (or her ask at the bay) with the camp broken alone and Ulf not yet talked to, Ulf speaks to her on his own face and the sheet goes to the pack, before her ask. The sheet can no longer be lost by walking her back first. Bench `hwbeats1209`
+- see it: `deep16/?roam=hw_lamp1&at=4,9&face=-1,0&hour=20&lvl=3&flags=sealCleared&fresh=1220ulf` -- E on the hearth beside you, SLEEP HERE; at first light Ingrith comes, Ulf says his word to her, the sheet, then her ask. Step: `['hw_lamp1', 4, 9, 'the hearth: sleep, and the morning']`
+- judge: Ulf's two lines (the seat's draft): *"Scalebeam. Before you take them anywhere, write this in your ledger: these four broke that camp alone. No file behind them."* then, to the four, *"This was in the station's chest for whoever did."* -- right words, right moment (before her ask)?
+- his words: *"2 - have him tell Ingrith than award if they've cleared and she shows up/they talk to her before they talk to him"*
+- not seen by the seat: the scene on a screen (its words and order are benched)
+- commits: `claude/bridge-1219` `aeb92e4c`
+
 ### 2026-12-20 -- the road seat (bridge-1219) -- the west half of the great cavern is a floor: both halves walked (his "1 a")
 - built: `deep16/js/highway2.js` THE WEST HALF A FLOOR: no chasm now. West of the bridge the cavern is the same floor twenty feet down, darker, with a scree of its own off the landing at each end of the bridge (x 16-17); the spire stands up off it, the stalagmite on it; nothing walks under the deck (the arches are seen through). The deck's sign and the fight's first line say a floor. Bench `hwbridge1219`
 - see it: `deep16/?roam=hw_causeway&at=21,44&face=0,-1&hour=12&lvl=3&flags=roperDead&fresh=1220west` -- (the thing dead, so the walk is free) north to the landing, west down the scree at 17,34-40 to the west floor, across to under the spire, back up the north scree. Steps: `['hw_causeway', 17, 40, 'the west scree, down off the landing']`, `['hw_causeway', 12, 24, 'the west floor: the bridge from its far side, the spire']`, `['hw_causeway', 27, 24, 'the east floor: the arches']`
