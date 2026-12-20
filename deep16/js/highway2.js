@@ -67,6 +67,18 @@
     '8888888888888888888888888888888888888888888888', '8888888888888888888888888888888888888888888888'
     ]
   });
+  // THE WEST HALF A FLOOR (2026-12-20, the road seat bridge-1219). His note of 12-20 on the road's card: "Bridge should be open at the bottom in a curve like an arch
+  // bridge, with both halves of the cavern accessible"; asked which way, of three -- "(a) give the west half a floor twenty feet down with its own way off the west
+  // rim, arches seen through only" -- his answer, relayed by the lanes desk: "1 a". So road-1219's chasm is un-made: west of the bridge the cavern has the same floor
+  // as east of it, twenty feet down, walked and fought on, and a scree of its own comes down to it off the landing at each end of the bridge, the east screes mirrored
+  // (x 16-17, a digit a square, y 9-15 and 34-40). The arches are seen through, not walked through: a square has one height and the deck's are the deck. The spire
+  // (18-19, 24-25) stands up off that floor now, the stalagmite on it as before; nothing of the roper's reach or its reel is changed here (his "will revisit after"),
+  // and a body that came off the deck's west side would have ground to land on. The rows above are road-1219's as generated; the screes are cut into them here
+  HW.WEST_SCREE = { x: [17, 16], north: 9, south: 40, steps: 7 };
+  (function () {
+    var W = HW.WEST_SCREE, rows = HW.ROWS.hw_causeway, hz = HW.HEIGHTS.hw_causeway, put = function (a, y, x, ch) { a[y] = a[y].slice(0, x) + ch + a[y].slice(x + 1); };
+    for (var k = 0; k < W.steps; k++) [W.north + k, W.south - k].forEach(function (y) { W.x.forEach(function (x, i) { put(hz, y, x, String(W.steps - k)); put(rows, y, x, i === 1 && k % 3 === 1 ? 'r' : '.'); }); });
+  })();
   // leg two's four seals (the realm: "leg two the great cavern that could not be sealed, four seals"): none in the cavern
   HW.ZONE.hw_causeway = 'hw2';
 
@@ -124,7 +136,7 @@
   // party's level while he holds back): with the king, a roper, two darkmantles and two gricks -- 2,900 XP x 2 = 5,800 adjusted, HARD for five at 6 (4,500 to 7,000);
   // without him (the party came on alone: pyroUnhappy's road), the first game's roper and two darkmantles -- 2,000 x 2 = 4,000, HARD for four at 6 (3,600 to 5,600).
   HW.ROPER = {
-    rect: [18, 15, 14, 19],   // (the bridge, and the cavern's floor under its east side within the tendrils' fifty feet: x 18-31, y 15-33 -- the rim, x 35 on at these rows, is outside it)
+    rect: [8, 15, 24, 19],   // (the bridge, and the cavern's floor either side of it within the tendrils' fifty feet: x 8-31, y 15-33 -- the rim, x 35 on at these rows, is outside it; x 8-17, the west floor, since 12-20: it was x 18 on)
     at: [18, 24], flag: 'roperDead', dc: 12, minGap: 4,
     foes: [['roper', 18, 24], ['darkmantle', 22, 20], ['darkmantle', 21, 29]],   // (the roper on its spire off the deck's west edge, 18-19, 24-25; the darkmantles on the roof over the deck)
     king: [['grick', 23, 13], ['grick', 18, 41]]   // (with the king: one on the deck ahead, one in the stone of the south landing behind)
@@ -132,12 +144,12 @@
   HW.roperFoes = function (B) { return HW.ROPER.foes.concat(HW.kingWalks(B) ? HW.ROPER.king : []); };
   L2.causewayAsk = 'The rim winds the long way round, east along the cavern\'s wall, out of its reach. Or you can cross under its eye.';
   L2.rim = 'The rim: a ledge at the road\'s height, cut round the cavern\'s east wall the long way, wide enough for a cart and no wider. Below it the wall drops twenty feet to the cavern\'s floor.';
-  L2.chasm = 'West of the bridge there is no floor: a chasm your light goes down into and does not come back from. The road crosses it. Nothing else does.';
+  L2.chasm = 'The bridge stands on its arches across the cavern, and the cavern goes on both sides of it, twenty feet down: the darker half to the west, a spire of stone standing up out of it by the deck. A scree comes down to each half off the landings.'; // (12-20: the west half a floor -- it was "no floor: a chasm")
   L2.ramp = 'A scree of fallen stone off the rim, down to the cavern\'s floor twenty feet below. From down there the bridge is a wall overhead: a rope and grapple would take it, hands would not.';
   L2.wentRound = 'You come off the rim onto the made road again. Behind you, on its spire by the bridge, the stalagmite has not moved.';
   // (the fight's words re-drafted for the bridge, 12-19: the first game's deep.roper* say "a stalactite hangs low over it", and his note was "he reads as a thing on
   // the road" -- the thing stands on a spire beside the deck now, a stalagmite; invented.json hw-bridge-1219)
-  L2.roperBridge = 'The made road runs out onto a bridge, dwarf-cut and bare, straight across the great cavern, the dark falling away either side. West of it a spire of stone stands up out of the chasm a pace from the deck, and on the spire, a stalagmite.';
+  L2.roperBridge = 'The made road runs out onto a bridge, dwarf-cut and bare, straight across the great cavern, the dark falling away either side. West of it a spire of stone stands up off the cavern\'s floor a pace from the deck, and on the spire, a stalagmite.';
   L2.roperSeen = 'The ledger-lamp catches it just so, and it isn\'t a stalagmite. It has an eye.';
   L2.roperAgain = 'The thing on the spire waits, pretending.';
   L2.roperGrabs = 'The stalagmite on the spire opens an eye, and its tendrils come across the gap.';
@@ -179,7 +191,10 @@
   // no face to the eye (a raised square shows its east and south faces on the diamonds), so a lit floor there read as level ground: js/highway.js's own note on the
   // great cavern's shelf, and his "Does the chasm read as a drop, not a floor? No". The cavern's floor EAST of the bridge is twenty feet down under faces that do show,
   // and is dimmed a little for its depth
-  HW.chasmAt = function (key, x, y) { var hz = HW.HEIGHTS[key]; return !!(key === HW.CAUSEWAY && x < 20 && hz && hz[y] && hz[y].charAt(x) === '0'); };
+  // (12-20, THE WEST HALF A FLOOR, above: there is no chasm now -- HW.chasmAt answers no for every square, kept for what asks it; the west floor is HW.westAt, drawn
+  // darker than the east floor, since no face shows the eye its drop: 0.42 of the cave's tile against the east's 0.6)
+  HW.chasmAt = function () { return false; };
+  HW.westAt = function (key, x, y) { var hz = HW.HEIGHTS[key]; return !!(key === HW.CAUSEWAY && x < 20 && hz && hz[y] && hz[y].charAt(x) === '0'); };
   HW.basinAt = function (key, x, y) { var hz = HW.HEIGHTS[key]; return !!(key === HW.CAUSEWAY && x > 23 && hz && hz[y] && hz[y].charAt(x) === '0'); };
   var DEEP = typeof WeakMap !== 'undefined' ? new WeakMap() : null, VOID = null;
   HW.deepTile = function (t, f) {
@@ -194,7 +209,7 @@
     var loadC0 = iso.load;
     iso.load = function (def) {
       var key = def && def.hwChasm, y0 = (def && def.hwChasmY) || 0, ga0 = key && def.groundArt; // (js/caveart.js's, set as this load began: HW.BREACH_ART's way, below)
-      if (ga0) def.groundArt = function (x, y, m) { var t = ga0.apply(this, arguments); return HW.chasmAt(key, x, y + y0) ? HW.deepTile(t, 0.08) : HW.basinAt(key, x, y + y0) ? HW.deepTile(t, 0.6) : t; };
+      if (ga0) def.groundArt = function (x, y, m) { var t = ga0.apply(this, arguments); return HW.westAt(key, x, y + y0) ? HW.deepTile(t, 0.42) : HW.basinAt(key, x, y + y0) ? HW.deepTile(t, 0.6) : t; };
       var m = loadC0.apply(this, arguments);
       if (!key || !m || !m.at) return m;
       var n = 0;
@@ -214,7 +229,7 @@
   }
   // (`climb`: a hand may try a face of eight steps, twenty feet -- sheer, DC 22 by js/grid.js G.climbDC, which is the bridge's; the rim's own faces and the screes'
   // `rough`, DC 18; a Rope & Grapple set on any lip takes the check away. A fall off the deck into the cavern's floor is the grid's 20 ft)
-  HW.CLIMB = { hw_causeway: { climb: 8, faces: [[24, 6, 19, 38, 'rough'], [17, 6, 3, 3, 'rough'], [17, 41, 3, 3, 'rough']] } };
+  HW.CLIMB = { hw_causeway: { climb: 8, faces: [[24, 6, 19, 38, 'rough'], [17, 6, 3, 3, 'rough'], [17, 41, 3, 3, 'rough'], [0, 6, 18, 38, 'rough']] } }; // (the last, 12-20: the west half's own wall and screes, x 0-17, as the east's -- the spire, x 18-19, and the bridge stay sheer)
   HW.FLOORX.hw_causeway = function (def, flags) { def.hwChasm = HW.CAUSEWAY; if (!flags[HW.ROPER.flag]) def.hwStill = { kind: 'roper', sheet: 'roper_p1', at: HW.ROPER.at.slice() }; def.climb = HW.CLIMB.hw_causeway.climb; def.faces = HW.CLIMB.hw_causeway.faces.map(function (f) { return f.slice(); }); };
   HW.MAPX.hw_causeway = function (cx) {
     var RP = HW.ROPER, f = cx.flags;
