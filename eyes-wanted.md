@@ -51,7 +51,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: Ulf's two lines (the seat's draft): *"Scalebeam. Before you take them anywhere, write this in your ledger: these four broke that camp alone. No file behind them."* then, to the four, *"This was in the station's chest for whoever did."* -- right words, right moment (before her ask)?
 - his words: *"2 - have him tell Ingrith than award if they've cleared and she shows up/they talk to her before they talk to him"*
 - not seen by the seat: the scene on a screen (its words and order are benched)
-- commits: `claude/bridge-1219` `aeb92e4c`
+- commits: `claude/bridge-1219` `6ac8ac21`
 
 ### 2026-12-20 -- the road seat (bridge-1219) -- the west half of the great cavern is a floor: both halves walked (his "1 a")
 - built: `deep16/js/highway2.js` THE WEST HALF A FLOOR: no chasm now. West of the bridge the cavern is the same floor twenty feet down, darker, with a scree of its own off the landing at each end of the bridge (x 16-17); the spire stands up off it, the stalagmite on it; nothing walks under the deck (the arches are seen through). The deck's sign and the fight's first line say a floor. Bench `hwbridge1219`
