@@ -89,12 +89,14 @@
     // the giant boar's Charge: 20 ft straight at it and a tusk that lands -- 2d6 more, and STR or prone. A charge of its own sort since 11-10 (the knellback's
     // Ram, ours -- a ChatGPT invention, the art desk's ART-21 draft): `ft` its run-up (20 the boar's), no `dice` no more damage, `maxSize` the biggest it can knock
     // down (2, Large: a Huge one keeps its feet without a save)
-    if (att.charge && att.turn && !att.turn.charged && (att.turn.moved || 0) >= (att.charge.ft || 20) && !tgt.dead && tgt.hp > 0) { // (what it walked this turn, battle.js moveAlong: not its speed less what is left -- a held, slowed or Longstrided boar read that wrong, a runner found 10-01b)
+    // (`only`: the one blow of its block that carries the charge, by name -- the gorgon's Trampling Charge is "a gore attack", its Hooves never; `bonus`: the blow of its
+    // block it may make at one it knocked down, as a bonus action -- TR.after strikes it at the end of its turn. The gorgon's, 12-19, the cutter seat cut2-1219, art-wanted 138)
+    if (att.charge && att.turn && !att.turn.charged && (att.turn.moved || 0) >= (att.charge.ft || 20) && !tgt.dead && tgt.hp > 0 && (!att.charge.only || !att.attacks || !att.attacks[att.charge.only] || atk.name === att.attacks[att.charge.only].name)) { // (what it walked this turn, battle.js moveAlong: not its speed less what is left -- a held, slowed or Longstrided boar read that wrong, a runner found 10-01b)
       att.turn.charged = true;
       var c = att.charge, cr = c.dice ? D.roll(c.dice, { crit: crit }) : null, big = !!c.maxSize && (tgt.size || 1) > c.maxSize, sv = big ? null : RU.save(tgt, 'str', c.dc);
       B.card(['{r}' + Nm(B, att) + ' charges home!{/}  ' + (cr ? c.dice + ' [' + cr.rolls.join(',') + '] = ' + cr.total + '  ' : '') + (big ? '{n}too big to knock down{/}' : 'STR ' + RU.saveText(sv) + ' vs DC ' + c.dc + '  ' + (sv.ok ? '{n}keeps their feet{/}' : '{o}KNOCKED DOWN{/}'))], 300);
       if (cr) B.hurt(tgt, cr.total, atk.type, { magic: !!atk.magic });
-      if (sv && !sv.ok && tgt.hp > 0 && !tgt.noProne) tgt.conds.prone = true;
+      if (sv && !sv.ok && tgt.hp > 0 && !tgt.noProne) { tgt.conds.prone = true; if (c.bonus) att.turn.trample = tgt.id; }
       yield 16;
     }
     // the Harbinger's Pounce (ours, 10-08, the SRD lion's shape): the blow battle.js played on his `pounce` row -- 20 ft of his turn, the leap, the hit
@@ -505,6 +507,16 @@
     if (u.cunning && T.bonus > 0 && !u.conds.hidden && !u.conds.restrained && !u.conds.dancing && !G.foesNear(u, u.x, u.y, 5).length) {
       var all = B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && RU.canAct(w); });
       if (all.length && all.every(function (w) { return B.seenBy(w, u) < 2; })) yield* B.hide(u);
+    }
+    // the charge's bonus blow (`charge.bonus`, above: the gorgon's Trampling Charge, SRD 5.1 -- "If the target is prone, the gorgon can make one attack with its hooves
+    // against it as a bonus action"): at the one its charge knocked down, still down, still beside it
+    if (u.charge && u.charge.bonus && T.trample && T.bonus && u.attacks && u.attacks[u.charge.bonus]) {
+      var tr = B.units.filter(function (w) { return w.id === T.trample; })[0]; T.trample = null;
+      if (tr && !tr.dead && tr.hp > 0 && tr.conds.prone && G.dist(u, tr) <= G.reachOf(u) && RU.canAct(u)) {
+        T.bonus = 0;
+        B.card(['{r}' + Nm(B, u) + ' tramples ' + Nm(B, tr) + '!{/}  {g}(its ' + u.attacks[u.charge.bonus].name.toLowerCase() + ' for the bonus action){/}'], 240); yield 12;
+        yield* B.attack(u, tr, u.attacks[u.charge.bonus]);
+      }
     }
     // Rampage: a bonus action -- half its speed toward the nearest, and a bite
     if (u.rampage && T.rampage && T.bonus) {

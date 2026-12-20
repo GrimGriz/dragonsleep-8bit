@@ -1,0 +1,96 @@
+{
+ "image": "art/gorgon_p1.png",
+ "fw": 136,
+ "fh": 80,
+ "ax": 68,
+ "ay": 74,
+ "top": 72,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 4,
+   "fps": 5
+  },
+  "walk": {
+   "y": 640,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 8,
+   "fps": 10
+  },
+  "attack": {
+   "y": 1280,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 6,
+   "fps": 10,
+   "release": 3
+  },
+  "hooves": {
+   "y": 1920,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 6,
+   "fps": 9,
+   "release": 3
+  },
+  "charge": {
+   "y": 2560,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 6,
+   "fps": 12
+  },
+  "breath": {
+   "y": 3200,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 6,
+   "fps": 7,
+   "release": 3
+  },
+  "flinch": {
+   "y": 3840,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 4,
+   "fps": 10
+  },
+  "hurt": {
+   "y": 4480,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 6,
+   "fps": 7
+  },
+  "prone": {
+   "y": 5120,
+   "fw": 136,
+   "fh": 80,
+   "ax": 68,
+   "ay": 74,
+   "frames": 1,
+   "fps": 4
+  }
+ },
+ "name": "Gorgon",
+ "source": "drawn by the art desk (GORGON-P1-138, 2026-12: the gorgon, five views, 45 ImageGen pages on magenta), its review-1x frames snapped to the 64 (four pages re-scaled from the sources, SCALE_FIX) by tools/gorgon-sheet.py (12-19, cut2-1219); SW W NW mirrored -- the SRD 5.1 Gorgon: deep16/data/foes.js gorgon"
+}

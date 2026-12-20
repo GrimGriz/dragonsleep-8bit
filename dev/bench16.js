@@ -19821,6 +19821,71 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(prePA);
     return;
   }
+  // THE GORGON, 12-19 (mode=gorgon1219; the cutter seat cut2-1219): the SRD 5.1 Gorgon on the art desk's section 138, gorgon_p1 (tools/gorgon-sheet.py) -- 1. its block; 2. its sheet;
+  // 3. the Petrifying Breath on the grid's breath rule (js/traits.js M.breathe): a 30-ft cone, DC 13 CON, a failure begins the stone, a pass holds, its `breath` row plays; 4. the
+  // Trampling Charge (js/traits.js, `charge.only` and `charge.bonus`, new 12-19): 20 ft walked and a gore that hits asks DC 16 STR, a failure is prone and its Hooves strike that one at
+  // its turn's end; the Hooves after the same walk carry no charge; a gore after 10 ft none; 5. on the Pocket DM's shelf and on no table; 6. fought at level 5 by four at four
+  // seeds; 7. its show wants every played row and not the gallop
+  if (get('mode', '') === 'gorgon1219') {
+    var repGO = { checks: [], errors: [], notes: [] }, d0GO = D.d;
+    function okGO(what, v) { repGO.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    var queueGO = function (rolls) { var q = rolls.slice(); D.d = function (n) { return n === 20 && q.length ? q.shift() : d0GO.apply(this, arguments); }; };
+    try {
+      var FGO = D.FOES.gorgon, AGO = FGO && FGO.attacks;
+      okGO('1 the block: ' + (FGO ? FGO.name + ', ' + FGO.type + ', CR ' + FGO.cr + ', AC ' + FGO.ac + ', ' + FGO.hp + ' HP, speed ' + FGO.speed + ', size ' + FGO.size + '; Gore +' + AGO.gore.atk + ' ' + AGO.gore.dice + '+' + AGO.gore.mod + ', Hooves +' + AGO.hooves.atk + ' ' + AGO.hooves.dice + '+' + AGO.hooves.mod + '; charge ' + JSON.stringify(FGO.charge) + '; breath ' + JSON.stringify(FGO.breath) : 'none'),
+        !!FGO && FGO.type === 'monstrosity' && FGO.cr === '5' && FGO.ac === 19 && FGO.hp === 114 && FGO.speed === 40 && FGO.size === 2 && FGO.darkvision === 60 && FGO.perception === 14 && FGO.abil.str === 20 && FGO.abil.con === 18 &&
+        AGO.gore.atk === 8 && AGO.gore.dice === '2d12' && AGO.gore.mod === 5 && AGO.gore.type === 'piercing' && AGO.hooves.dice === '2d10' && AGO.hooves.type === 'bludgeoning' && FGO.multi === 1 &&
+        FGO.charge.ft === 20 && FGO.charge.dc === 16 && FGO.charge.only === 'gore' && FGO.charge.bonus === 'hooves' && FGO.breath.ft === 30 && FGO.breath.shape === 'cone' && FGO.breath.dc === 13 && FGO.breath.ab === 'con' && FGO.breath.stone === true && FGO.breath.recharge === 5 &&
+        (FGO.condImmune || []).indexOf('petrified') >= 0);
+      var SGO = D.SHEETS.gorgon_p1 && D.SHEETS.gorgon_p1.anims, wantGO = { idle: 4, walk: 8, attack: 6, hooves: 6, charge: 6, breath: 6, flinch: 4, hurt: 6, prone: 1 };
+      var rowsGO = SGO ? Object.keys(wantGO).filter(function (r) { return !SGO[r] || SGO[r].frames !== wantGO[r]; }) : ['no sheet'];
+      okGO('2 its sheet: ' + (SGO ? Object.keys(wantGO).map(function (r) { return r + ' ' + (SGO[r] ? SGO[r].frames : 0); }).join(', ') : 'none') + (rowsGO.length ? ' -- WRONG ' + rowsGO.join() : '') + '; contacts ' + (SGO && [SGO.attack.release, SGO.hooves.release, SGO.breath.release].join('/')) + ' (want 3/3/3)',
+        !!SGO && !rowsGO.length && SGO.attack.release === 3 && SGO.hooves.release === 3 && SGO.breath.release === 3);
+      var BGO = D.npcFight('?npc=gorgon&vs=fighter:5&lvl=5', {}); D.battle = BGO; BGO.enter(); var kGO = 0; while (!BGO.order.length && kGO++ < 400) BGO.co.next();
+      var UGO = BGO.units.filter(function (u) { return u.kind === 'gorgon'; })[0], FIGO = BGO.units.filter(function (u) { return u.side === 'party'; })[0];
+      BGO.units.forEach(function (w) { if (w !== UGO && w !== FIGO) w.left = true; });
+      var placeGO = function (dx) { FIGO.x = UGO.x + dx; FIGO.y = UGO.y; FIGO.hp = FIGO.maxhp = 400; FIGO.ac = 5; FIGO.conds = {}; D.grid.setup(D.grid.map, BGO.units); };
+      FIGO.saves = Object.assign({}, FIGO.saves, { con: 0, str: 0 });
+      var runGO = function (g) { var r, v, n = 0, seen = []; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; if (UGO.anim && seen.indexOf(UGO.anim) < 0) seen.push(UGO.anim); } while (!r.done && n++ < 20000); return seen.join('/'); };
+      var breathGO = function (roll) {
+        placeGO(3); UGO.breathSpent = false; UGO.anim = 'idle'; queueGO([roll]);
+        var aim = D.magic.breathAim(BGO, UGO), rows = aim ? runGO(D.magic.breathe(BGO, UGO, aim)) : 'no aim'; D.d = d0GO;
+        return { rows: rows, begun: !!FIGO.conds.stoning, stone: !!FIGO.conds.petrified, restrained: !!FIGO.conds.restrained };
+      };
+      var bHold = breathGO(15), bFail = breathGO(3);
+      okGO('3 the breath: a 15 holds ' + JSON.stringify(bHold) + '; a 3 begins the stone ' + JSON.stringify(bFail), !bHold.begun && !bHold.stone && bFail.begun && !bFail.stone && bFail.restrained && bFail.rows.indexOf('breath') >= 0);
+      var blowGO = function (atk, moved, rolls) {
+        placeGO(2); BGO.active = UGO; D.rules.startTurn(UGO); UGO.turn.moved = moved; UGO.anim = 'idle';
+        var types = [], hurt0 = BGO.hurt; BGO.hurt = function (u, n, type) { if (u === FIGO) types.push(type); return hurt0.apply(this, arguments); };
+        queueGO(rolls); var rows = runGO(BGO.attack(UGO, FIGO, atk)), prone = !!FIGO.conds.prone, mark = UGO.turn.trample;
+        var after = runGO(D.traits.after(BGO, UGO)); BGO.hurt = hurt0; D.d = d0GO;
+        return { rows: rows, after: after, prone: prone, charged: !!UGO.turn.charged, trample: mark || null, types: types.join('+') };
+      };
+      var cGore = blowGO(UGO.attacks.gore, 20, [19, 1, 19]), cHoof = blowGO(UGO.attacks.hooves, 20, [19, 1]), cShort = blowGO(UGO.attacks.gore, 10, [19, 1]), cPass = blowGO(UGO.attacks.gore, 20, [19, 20]);
+      okGO('4a the charge: a gore after 20 ft, the STR save failed -- ' + JSON.stringify(cGore), cGore.charged && cGore.prone && cGore.rows.indexOf('attack') >= 0 && cGore.after.indexOf('hooves') >= 0 && cGore.types === 'piercing+bludgeoning');
+      okGO('4b the Hooves after 20 ft carry no charge ' + JSON.stringify(cHoof) + '; a gore after 10 ft none ' + JSON.stringify(cShort), !cHoof.charged && !cHoof.prone && !cShort.charged && !cShort.prone && cHoof.rows.indexOf('hooves') >= 0);
+      okGO('4c a passed save: no prone, no trample ' + JSON.stringify(cPass), cPass.charged && !cPass.prone && cPass.after.indexOf('hooves') < 0 && cPass.types === 'piercing');
+      var PDGO = D.pocketdm, shelfGO = PDGO.SHOPS.filter(function (s) { return PDGO.shelf(s).indexOf('gorgon') >= 0; }).map(function (s) { return s.name; });
+      var tabsGO = window.DS.DATA.encounters || {}, onTabGO = Object.keys(tabsGO).filter(function (z) { return (tabsGO[z].groups || []).some(function (g) { return (g.e || []).some(function (e) { return e[0] === 'gorgon'; }); }); });
+      okGO('5 priced ' + PDGO.price('gorgon') + ', on the shelf: ' + (shelfGO.join(', ') || 'none') + ', on no table: ' + (onTabGO.join(', ') || 'none'), PDGO.price('gorgon') > 0 && shelfGO.length > 0 && !onTabGO.length);
+      var tabGO = [], fieldGO = true, endGO = true, byGO = {}, breathsGO = 0, atkGO0 = D.Battle.prototype.attack, brGO0 = D.magic.breathe;
+      D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'gorgon' && atk) byGO[atk.name] = (byGO[atk.name] || 0) + 1; return atkGO0.apply(this, arguments); };
+      D.magic.breathe = function (B, u) { if (u && u.kind === 'gorgon') breathsGO++; return brGO0.apply(this, arguments); };
+      for (var sGO = 0; sGO < 4; sGO++) {
+        D.seed = 1219 * 7001 + sGO * 101; var BLGO = D.npcFight('?npc=gorgon&vs=fighter:5,cleric:5,rogue:5,wizard:5&lvl=5&map=hexfloor&watch', {}); D.battle = BLGO; BLGO.enter();
+        var resGO = drive(BLGO), vGO = BLGO.units.filter(function (u) { return u.kind === 'gorgon'; })[0];
+        tabGO.push(resGO + ' R' + BLGO.round + (vGO ? ' (' + Math.max(0, vGO.hp) + ' HP left)' : '')); if (!vGO) fieldGO = false; if (resGO !== 'won' && resGO !== 'lost') endGO = false;
+      }
+      D.Battle.prototype.attack = atkGO0; D.magic.breathe = brGO0;
+      okGO('6 fought at level 5 by four, four seeds: ' + tabGO.join(', ') + ' -- fielded ' + fieldGO + ', ended ' + endGO + '; its blows ' + JSON.stringify(byGO) + ', breaths ' + breathsGO, fieldGO && endGO && (byGO.Gore || 0) + (byGO.Hooves || 0) > 0 && breathsGO > 0);
+      var wGO = D.show && D.show.wanted ? D.show.wanted('gorgon_p1', 'gorgon') : [];
+      okGO('7 the show wants ' + wGO.join('/'), ['idle', 'walk', 'attack', 'hooves', 'breath', 'flinch', 'hurt'].every(function (r) { return wGO.indexOf(r) >= 0; }) && wGO.indexOf('charge') < 0);
+    } catch (eGO) { repGO.errors.push(String(eGO && eGO.stack || eGO).slice(0, 900)); }
+    D.d = d0GO;
+    var preGO = document.createElement('pre'); preGO.id = 'out'; preGO.textContent = 'BENCH16 ' + JSON.stringify(repGO);
+    document.body.appendChild(preGO);
+    return;
+  }
   // THE MEDUSA, 12-19 (mode=medusa1219; the cutter seat cut-1219): the SRD 5.1 Medusa on the art desk's section 137, medusa_p1 (tools/medusa-sheet.py) -- 1. its block; 2. its sheet;
   // 3. the Petrifying Gaze on the grid's gaze rule (js/traits.js): DC 14 CON, a failure by 5 or more is stone at once, a lesser failure begins it (restrained), a pass holds; her `gaze`
   // row plays; an averted hero is not asked twice; 4. Snake Hair's poison and the Shortsword and the Longbow on their rows; 5. the Multiattack: three melee blows or two longbow shots;

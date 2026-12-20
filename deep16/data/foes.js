@@ -1278,6 +1278,27 @@
     gaze: { range: 30, dc: 14, ab: 'con', stone: true, now5: true, mirror: true, title: 'THE MEDUSA\'S GAZE' },
     src: 'SRD 5.1 Medusa (CR 6, 2,300 XP; Medium monstrosity, lawful evil): AC 15 (natural armor), 127 HP (17d8 + 51), speed 30; STR 10 DEX 15 CON 16 INT 12 WIS 13 CHA 15; Deception +5, Insight +4, Perception +4, Stealth +5, darkvision 60, passive Perception 14; Petrifying Gaze (30 ft, DC 14 CON; failed by 5 or more: petrified at once; otherwise restrained and the save again at the end of its next turn; the eyes may be averted; its own reflection in bright light turns the gaze on itself); Multiattack, three melee (Snake Hair and two Shortswords) or two Longbow; Snake Hair +5 1d4 + 2 piercing plus 4d6 poison; Shortsword +5 1d6 + 2; Longbow +5 150/600 1d8 + 2 plus 2d6 poison'
   },
+  // THE GORGON (2026-12-19, the cutter seat cut2-1219; art-wanted 138): the SRD 5.1 Gorgon (srd/monsters/g.md), its sheet tools/gorgon-sheet.py. A Pocket DM addition, unmet in the story,
+  // IN NO FIGHT, ON NO TABLE (the MONSTROSITIES shelf, CR 5). BUILT: AC 19, 114 HP, speed 40, Large, darkvision 60, Perception +4, passive 14, immune to petrified; one blow an action (the SRD
+  // gives it no Multiattack) -- Gore +8, 2d12 + 5 piercing, or Hooves +8, 2d10 + 5 bludgeoning; Trampling Charge on the grid's charge rule (js/traits.js: 20 ft walked this turn and a
+  // gore that hits -- `only` -- DC 16 STR or prone, and its Hooves at the one knocked down as a bonus action at its turn's end -- `bonus`); Petrifying Breath on the grid's breath rule
+  // (a 30-ft cone, DC 13 CON, the stone begun and restrained, the save again at the end of the target's next turn, then petrified; Recharge 5-6). NOT BUILT: the charge's "straight
+  // toward" (the rule reads the feet walked this turn, as the boar's and the knellback's do). Its sheet's `charge` row (the gallop, head down) is cut and played by nothing yet: a
+  // charging gorgon walks on its `walk`.
+  gorgon: {
+    name: 'Gorgon', type: 'monstrosity', sheet: 'gorgon_p1', cr: '5', ac: 19, armor: 'natural armor', hp: 114, speed: 40, size: 2, reach: 5, darkvision: 60,
+    abil: { str: 20, dex: 11, con: 18, int: 2, wis: 12, cha: 7 }, init: 0, perception: 14,
+    saves: { str: 5, dex: 0, con: 4, int: -4, wis: 1, cha: -2 },
+    condImmune: ['petrified'],
+    attacks: {
+      gore: { name: 'Gore', atk: 8, dice: '2d12', mod: 5, type: 'piercing', reach: 5, row: 'attack' },
+      hooves: { name: 'Hooves', atk: 8, dice: '2d10', mod: 5, type: 'bludgeoning', reach: 5, row: 'hooves' }
+    },
+    multi: 1, charge: { ft: 20, dc: 16, only: 'gore', bonus: 'hooves' },
+    breath: { name: 'Petrifying Breath', shape: 'cone', ft: 30, ab: 'con', dc: 13, stone: true, recharge: 5 },
+    showSkip: ['charge'], // (the gallop row plays nowhere yet -- above; the gallery shows it)
+    src: 'SRD 5.1 Gorgon (CR 5, 1,800 XP; Large monstrosity, unaligned): AC 19 (natural armor), 114 HP (12d10 + 48), speed 40; STR 20 DEX 11 CON 18 INT 2 WIS 12 CHA 7; Perception +4, condition immunity petrified, darkvision 60, passive Perception 14; Trampling Charge (20 ft straight toward a creature and a gore that hits: DC 16 STR or prone; then one Hooves attack at the prone as a bonus action); Gore +8 2d12 + 5 piercing; Hooves +8 2d10 + 5 bludgeoning; Petrifying Breath (Recharge 5-6): a 30-ft cone, DC 13 CON, a failure begins the stone and restrains, the save again at the end of its next turn: a success ends it, a failure petrifies'
+  },
   // THE FEAST (11-26, the Thanksgiving seat; Griz: "Special Thanksgiving LobstaMonkee Fight (as they exist in the gameshow)", then "if we can get them as 'abberations' and into
   // the pocket DM with your map on the pocket DM, I should be able to build the module"): the art desk's three, ours and not the SRD's -- each block its STATBLOCK.md as the
   // art desk wrote it (deep16/_src/<id>/2026-11-26-<NAME>-COMBAT/), every one an ABERRATION on his word (the art desk had a plant, a monstrosity and a construct: the type is
