@@ -20014,10 +20014,31 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var after = runBE(D.traits.after(BGM, UGM), UGM); BGM.hurt = hurt0; D.d = d0BE;
         return { after: after.join('/'), mark: mark, charged: !!UGM.turn.charged, types: types.join('+') };
       };
-      // (the d20s: the gore's two -- advantage on one lying beside it -- the STR save a 20, held, so only "already down" can bring the Hooves; then the Hooves' two)
-      var gM = trampleBE(20, [19, 19, 20, 19, 19]), gN = trampleBE(10, [19, 19, 19, 19]);
-      okBE('M the gorgon: one already down, a gore after 20 ft, the save held -- its Hooves ' + JSON.stringify(gM), gM.charged && gM.mark === FIGM.id && gM.after.indexOf('hooves') >= 0 && gM.types === 'piercing+bludgeoning');
+      // (the d20s: the gore's two -- advantage on one lying beside it -- then the Hooves' two; since 12-20 one already down is asked no save, O below)
+      var gM = trampleBE(20, [19, 19, 19, 19]), gN = trampleBE(10, [19, 19, 19, 19]);
+      okBE('M the gorgon: one already down, a gore after 20 ft -- its Hooves ' + JSON.stringify(gM), gM.charged && gM.mark === FIGM.id && gM.after.indexOf('hooves') >= 0 && gM.types === 'piercing+bludgeoning');
       okBE('N one already down, a gore after 10 ft: no charge, no Hooves ' + JSON.stringify(gN), !gN.charged && !gN.mark && gN.after.indexOf('hooves') < 0 && gN.types === 'piercing');
+      // ---- O, P, Q: a charge into one already down asks no STR save and its card says they are down (12-20, Griz: "1 - check SRD, my lean is skip" -- every charge here has
+      // prone as its save's one outcome, and a condition imposed again gets no worse, srd/16-conditions.md)
+      var downChargeBE = function (kind, key) {
+        var BD = D.npcFight('?npc=' + kind + '&vs=fighter:5&lvl=5', {}); D.battle = BD; BD.enter(); var kD = 0; while (!BD.order.length && kD++ < 400) BD.co.next();
+        var UD = BD.units.filter(function (u) { return u.kind === kind; })[0], FD = BD.units.filter(function (u) { return u.side === 'party'; })[0];
+        BD.units.forEach(function (w) { if (w !== UD && w !== FD) w.left = true; });
+        FD.x = UD.x + 2; FD.y = UD.y; FD.hp = FD.maxhp = 400; FD.ac = 5; FD.conds = { prone: true }; D.grid.setup(D.grid.map, BD.units);
+        BD.active = UD; D.rules.startTurn(UD); UD.turn.moved = 25; UD.anim = 'idle';
+        var cards = [], c0 = BD.card; BD.card = function (l) { cards.push(String(l && l.join ? l.join(' ') : l)); return c0.apply(this, arguments); };
+        var saves = 0, sv0 = D.rules.save; D.rules.save = function (u, ab) { if (u === FD && ab === 'str') saves++; return sv0.apply(this, arguments); };
+        var types = [], hurt0 = BD.hurt; BD.hurt = function (u, n, type) { if (u === FD) types.push(type); return hurt0.apply(this, arguments); };
+        queueBE([19, 19, 19, 19]); runBE(BD.attack(UD, FD, UD.attacks[key]), UD); var after = runBE(D.traits.after(BD, UD), UD);
+        BD.card = c0; D.rules.save = sv0; BD.hurt = hurt0; D.d = d0BE;
+        var home = cards.filter(function (c) { return /charges home/.test(c); })[0] || '';
+        return { saves: saves, down: /already down/.test(home), feet: /keeps their feet|KNOCKED DOWN/.test(home), after: after.join('/'), types: types.join('+'), charged: !!UD.turn.charged };
+      };
+      var gO = downChargeBE('gorgon', 'gore'), bP = downChargeBE('giantboar', Object.keys(D.FOES.giantboar.attacks)[0]);
+      okBE('O the gorgon charges one already down: no STR save, the card says they are down, the Hooves ' + JSON.stringify(gO), gO.charged && gO.saves === 0 && gO.down && !gO.feet && gO.after.indexOf('hooves') >= 0);
+      okBE('P the giant boar charges one already down: no STR save, the card says so, its 2d6 still lands ' + JSON.stringify(bP), bP.charged && bP.saves === 0 && bP.down && !bP.feet && bP.types.split('+').length === 2);
+      var kQ = downChargeBE('knellback', 'ram');
+      okBE('Q the knellback (ours: the save of its Ram carries prone alone) rams one already down: no STR save, the card says so ' + JSON.stringify(kQ), kQ.charged && kQ.saves === 0 && kQ.down && !kQ.feet && kQ.types === 'bludgeoning');
       // ---- E to I: the gallop on the run-in
       var walkInBE = function (kind, dx, o) {
         o = o || {};

@@ -93,8 +93,11 @@
     // block it may make at one it knocked down, as a bonus action -- TR.after strikes it at the end of its turn. The gorgon's, 12-19, the cutter seat cut2-1219, art-wanted 138)
     if (att.charge && att.turn && !att.turn.charged && (att.turn.moved || 0) >= (att.charge.ft || 20) && !tgt.dead && tgt.hp > 0 && (!att.charge.only || !att.attacks || !att.attacks[att.charge.only] || atk.name === att.attacks[att.charge.only].name)) { // (what it walked this turn, battle.js moveAlong: not its speed less what is left -- a held, slowed or Longstrided boar read that wrong, a runner found 10-01b)
       att.turn.charged = true;
-      var c = att.charge, cr = c.dice ? D.roll(c.dice, { crit: crit }) : null, big = !!c.maxSize && (tgt.size || 1) > c.maxSize, sv = big ? null : RU.save(tgt, 'str', c.dc);
-      B.card(['{r}' + Nm(B, att) + ' charges home!{/}  ' + (cr ? c.dice + ' [' + cr.rolls.join(',') + '] = ' + cr.total + '  ' : '') + (big ? '{n}too big to knock down{/}' : 'STR ' + RU.saveText(sv) + ' vs DC ' + c.dc + '  ' + (sv.ok ? '{n}keeps their feet{/}' : '{o}KNOCKED DOWN{/}'))], 300);
+      // (one already down is asked no save, and the card says so: every charge here -- the gorgon's, the giant boar's, the knellback's -- has prone as its save's one outcome (SRD 5.1
+      // "or be knocked prone"; the knellback's Ram, ours, the same), and a condition imposed again gets no worse (srd/16-conditions.md). A charge whose save carried more than prone
+      // would keep it. 12-20, Griz: "1 - check SRD, my lean is skip"; the bestiary seat bestiary-1219)
+      var c = att.charge, cr = c.dice ? D.roll(c.dice, { crit: crit }) : null, big = !!c.maxSize && (tgt.size || 1) > c.maxSize, down0 = !!tgt.conds.prone, sv = big || down0 ? null : RU.save(tgt, 'str', c.dc);
+      B.card(['{r}' + Nm(B, att) + ' charges home!{/}  ' + (cr ? c.dice + ' [' + cr.rolls.join(',') + '] = ' + cr.total + '  ' : '') + (big ? '{n}too big to knock down{/}' : down0 ? '{o}' + Nm(B, tgt) + ' is already down{/}' : 'STR ' + RU.saveText(sv) + ' vs DC ' + c.dc + '  ' + (sv.ok ? '{n}keeps their feet{/}' : '{o}KNOCKED DOWN{/}'))], 300);
       if (cr) B.hurt(tgt, cr.total, atk.type, { magic: !!atk.magic });
       if (sv && !sv.ok && tgt.hp > 0 && !tgt.noProne) { tgt.conds.prone = true; if (c.bonus) att.turn.trample = tgt.id; }
       if (c.bonus && tgt.conds.prone && !tgt.dead && tgt.hp > 0) att.turn.trample = tgt.id; // (any prone target of the charge, knocked down by it or down already -- 12-20, Griz, asked whether the gorgon's Hooves hit one already down as the panther's Bite does: "2 yes"; the bestiary seat bestiary-1219)
