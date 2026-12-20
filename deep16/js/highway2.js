@@ -514,8 +514,8 @@
   // spin, free"; the realm page and his "no free ride" say the lot is paid). The crossing itself is a minute: no hours spent. No wheel is placed in Sólskaft yet: asked.
   // THE LAMP-CHARGE (content/items.json lampcharge, 50 gp): used from the pack on a floor (js/roam.js R.menuAct) it fills the Ledger-Lamp to three
   HW.LAMPS = {
-    1: { key: 'hw_lamp1', at: [7, 19], face: [1, 0], name: 'FIRST LAMP', reached: 'lamp1', lit: 'lamp1circle', needsLit: true, warden: 'Ulf' },
-    2: { key: 'hw_lamp2', at: [32, 20], face: [-1, 0], name: 'SECOND LAMP', reached: 'lamp2', lit: 'lamp2circle', needsLit: false, warden: 'Thyra' }
+    1: { key: 'hw_lamp1', at: [7, 19], face: [1, 0], name: 'FIRST LAMP', reached: 'lamp1', lit: 'lamp1circle', needsLit: true, warden: 'Ulf', npc: 'ulf' },
+    2: { key: 'hw_lamp2', at: [32, 20], face: [-1, 0], name: 'SECOND LAMP', reached: 'lamp2', lit: 'lamp2circle', needsLit: false, warden: 'Thyra', npc: 'thyra' }
   };
   HW.LOT = 500; // (silver: the lot of chalk and ink -- SRD 5.1 Teleportation Circle, srd/spells/level-5.md: "M (rare chalks and inks infused with precious gems with 50 gp, which the spell consumes)")
   // THE WARDEN SPINS IT, AND IS PAID (2026-12-19, the road seat road-1219; his notes of 12-11 on the card eyes-hw-wheel-1210: "Do the wheel's prompt and its choices
@@ -536,6 +536,33 @@
     free: '"The wheel? Not a coin, in that company. The store is the king\'s and the ledger\'s to spend. Where to?"',
     freely: ' casts a lot of silvered chalk from the station\'s store across the wheel, and writes nothing in the ledger against you.'
   };
+  // THE CROSSING SHOWN (2026-12-20, the road seat bridge-1219). Asked by the lanes desk "Second Lamp's wheel still says and does not show. Play it with figures too?",
+  // his answer: "5 yes" -- after his notes of 12-20, "it reads instead of animates", "he doesn't actually arrive through the wheel portal". Both lamps' wheels, both
+  // ways of spinning them (a charge of the Ledger-Lamp at the wheel; the warden's spin from his talk), with js/highway.js's pieces (SHOWN, NOT SAID: HW.figWalk,
+  // HW.wheelWake): when the spin is the warden's, the warden walks from the post to the wheel's edge; the party walks onto the wheel's hub (no step of it counted: a
+  // beat); the wheel rises out of the floor and turns; then the other lamp's floor, where the wheel they stand on turns as they come out of it (HW.arriveSpin, played
+  // by the floor's first drawn frame). "The light stands up off the floor like water and takes you" is not said where it is shown. HW.crossLast: what was played
+  HW.crossLast = null; HW.arriveSpin = null; HW.arriveLast = null;
+  HW.wheelEdge = function (B, n, u) { // (the nearest square to `u` just outside lamp n's wheel that it can stand on and walk to)
+    var here = HW.LAMPS[n], c = B.map && B.map.def && B.map.def.circle, sh = c && D.SHEETS && D.SHEETS[c.sheet], r = Math.floor(((sh && sh.squares) || 5) / 2) + 1, best = null, bl = Infinity;
+    for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; var q = [here.at[0] + dx, here.at[1] + dy]; if (!D.grid.canStand(u, q[0], q[1])) continue;
+      var pq = q[0] === u.x && q[1] === u.y ? [] : R.walkRoute(u, q); if (pq && pq.length < bl) { bl = pq.length; best = q; }
+    }
+    return best;
+  };
+  HW.crossShow = function* (B, n, to, byWarden) {
+    var here = HW.LAMPS[n], R0 = B.roam, t = R0.token, S = HW.crossLast = { from: n, to: to, warden: 0, party: 0, woke: false, shown: false };
+    if (!here || !R.def || R.def.key !== here.key || !HW.figWalk || !HW.wheelWake) return S;
+    var w = byWarden ? B.units.filter(function (u) { return u.npc === here.npc; })[0] : null;
+    if (w) { var e = HW.wheelEdge(B, n, w); if (e) { w.hwFig = true; S.warden = yield* HW.figWalk(B, w, e); w.facing = D.spr.facingFor(here.at[0] - w.x, here.at[1] - w.y); } }
+    var p = t.x === here.at[0] && t.y === here.at[1] ? [] : R.walkRoute(t, here.at);
+    if (p) { for (var i = 0; i < p.length; i++) { yield* R.step(B, t, p[i]); S.party++; } t.anim = 'idle'; t.animT = B.t; t.facing = D.spr.facingFor(here.face[0], here.face[1]); }
+    if (t.x !== here.at[0] || t.y !== here.at[1]) return S;
+    B.focus(t); S.woke = yield* HW.wheelWake(B); S.shown = !!S.woke;
+    if (S.shown) { HW.arriveSpin = HW.LAMPS[to].key; D.sfx('magic'); yield 12; }
+    return S;
+  };
   HW.spinsFree = function (B) { return !!(M.hasGuest(B, 'pyro') || M.hasGuest(B, 'ingrith')); };
   HW.wardenNodDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) > 0 && HW.spinDests(flags, n).length > 0; };
   HW.spinDests = function (flags, n) { return Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); }); };
@@ -553,7 +580,8 @@
     var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null, free = HW.spinsFree(B); if (!to || (!free && (!st || st.silver() < HW.LOT))) return;
     if (!free) st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: free ? 'free' : 'lot', left: HW.charges(flags) };
     D.sfx('confirm'); B.card(R.wrap([here.warden + (free ? HW.WARDEN_SPIN.freely : HW.WARDEN_SPIN.paid)]), 300); yield 30;
-    yield* M.go(B, to.key, to.at.slice(), to.face.slice(), [L2.wheelGo]);
+    var SW = yield* HW.crossShow(B, n, a, true);
+    yield* M.go(B, to.key, to.at.slice(), to.face.slice(), SW.shown ? [] : [L2.wheelGo]);
   };
   L2.wheelNowhere = 'Nowhere else you have stood has a wheel that would answer this one.';
   L2.wheelGo = 'The light stands up off the floor like water and takes you. A minute, no more, and other stone is under your boots.';
@@ -577,7 +605,8 @@
     flags.ledgerCharges = ch - 1; say = 'You open the Ledger-Lamp\'s hood over the wheel. A charge goes out of it into the stone: ' + (ch - 1) + ' left.';
     flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: 'charge', left: HW.charges(flags) };
     D.sfx('confirm'); B.card(R.wrap([say]), 300); yield 30;
-    yield* M.go(B, to.key, to.at.slice(), to.face.slice(), [L2.wheelGo]);
+    var SC = yield* HW.crossShow(B, n, a, false);
+    yield* M.go(B, to.key, to.at.slice(), to.face.slice(), SC.shown ? [] : [L2.wheelGo]);
   };
   L2.chargeNoLamp = 'Silvered chalk and ink, and no Ledger-Lamp to take them. Keep it for the day you carry one.';
   L2.chargeFull = 'The Ledger-Lamp holds its three charges already.';
@@ -853,6 +882,14 @@
         HW.bridgeLast = null;
       }
       var m = loadB0.apply(this, arguments);
+      if (m && m.props && def && def.key && HW.arriveSpin === def.key) { // (THE CROSSING SHOWN: the wheel they come out on turns, from the floor's first drawn frame)
+        HW.arriveSpin = null;
+        m.props.push({ kind: 'hwarrive', sq: m.sq[0], depth: -1, gz: 0, done: false, draw: function () {
+          if (this.done) return; var B = D.battle, C0 = D.circles; if (!B || B.map !== m) return; this.done = true;
+          if (C0 && C0.run && C0.run(B)) { D.sfx('magic'); C0.wake(B, null, { turns: 1, T: 1.8, dir: -1 }); HW.arriveLast = def.key; }
+        } });
+        m.sorted = null;
+      }
       if (Bd && m && !bgSheet()) HW.askBridge(m);
       return m;
     };
