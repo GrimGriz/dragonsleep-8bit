@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-19
 
+- 2026-12-19 · ruled · the bestiary · A charging gorgon plays its drawn gallop row as it runs in; not built yet (asked by cut2-1219: *"Should a charging gorgon (or boar) play its drawn gallop row as it runs in?"*) · *"1 yes to charging gorgon"*
 - 2026-12-19 · `01dbd4d8` · the bestiary · The Line Guard stands and walks with his shield: `guard_p2`'s idle and walk from art-wanted 140 (`tools/guard-shield-sheet.py`) (cut2-1219) · *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*; *"Start the cutter"*
 - 2026-12-19 · `8dbd655d` · the bestiary · The gorgon cut to `gorgon_p1` (art-wanted 138) and on the Pocket DM's shelf by the SRD, its Petrifying Breath and Trampling Charge (`charge.only`, `charge.bonus` in `traits.js`); bench `gorgon1219`; out of the gate's crowd show, where two gorgons' breaths turned too many watchers to stone, and into a show check of its own `ca44ce6f` (cut2-1219) · *"Start the cutter"*
 - 2026-12-19 · `633580c4` · the bestiary · Records: art-wanted 138 and 140 in hand; art-wanted 141 put back whole after a keep-both pick spliced 140 into it; the eyes entries; the dream list (cut2-1219) · *"Start the cutter"*
