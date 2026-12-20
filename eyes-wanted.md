@@ -50,15 +50,15 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?roam=hw_causeway&at=21,40&face=0,-1&hour=12&lvl=3&fresh=1220click` -- click north along the deck, square after square, to the far end; then `deep16/?roam=hw_lamp1&at=21,20&hour=12&lvl=3&fresh=1220click2` and click the bay's floor next to the rune-room's steps (13,18)
 - judge: that every click on the bridge's deck walks there; that a click on the dark west of it still says there is no way (it is the chasm); a bench confirms the rule -- this wants his hands only for the feel
 - his words: *"getting can't move here clicks, Bridge should be open at the bottom in a curve like an arch bridge, with both halves of the cavern accessible"*
-- commits: `claude/bridge-1219` `4e0b6023`
+- commits: `claude/bridge-1219` `74674d8c`
 
 ### 2026-12-20 -- the road seat (bridge-1219) -- First Lamp's circle SHOWN: Ingrith at the wheel, the wheel woken, Pyro out of it, her going home
-- built: `deep16/js/highway.js` SHOWN, NOT SAID: Ingrith walks out of the party down to the wheel's edge, the wheel rises and turns, Pyro stands on the hub and walks up to the party, his words; she walks back with the Ledger-Lamp, her words; she walks down onto the hub, the wheel turns, she is gone. The rune-room is seen into while it plays. The three narrations that said it are not played. Ulf, after, hands the Tiny Hut on other words (`1ee52ba4`). Bench `hwbeats1209`
+- built: `deep16/js/highway.js` SHOWN, NOT SAID: Ingrith walks out of the party down to the wheel's edge, the wheel rises and turns, Pyro stands on the hub and walks up to the party, his words; she walks back with the Ledger-Lamp, her words; she walks down onto the hub, the wheel turns, she is gone. The rune-room is seen into while it plays. The three narrations that said it are not played. Ulf, after, hands the Tiny Hut on other words (`aa5bdafc`). Bench `hwbeats1209`
 - see it: `deep16/?roam=hw_lamp1&at=21,24&hour=10&lvl=3&flags=sealCleared,ingrithMorning,ingrithWalks,breachSealed&guest=ingrith&fresh=1220ci` -- walk two squares north into the bay; then talk to Ulf (19,12). Steps: `['hw_lamp1', 21, 22, 'into the bay: Ingrith goes to the wheel']`, `['hw_lamp1', 19, 13, 'Ulf: his word with the Tiny Hut']`
 - judge: that her walk to the wheel, the wheel's rise and turn, and the king coming out of it and up to you read as the thing happening; that her going home down into the wheel reads; that it is not too long (about twenty seconds of walking and wheel); that Ulf does not say you cleared it alone
 - his words: *"it reads instead of animates"*; *"it just says he does, he doesn't actually arrive through the wheel portal"*; *"yes, but make sure this dwarf doesn't say i cleared it alone after clearing it with ingrith"*
 - not seen by the seat: Pyro's own figure on the hub and walking (his sheet does not load in the headless probe; the walk is benched), the wheel's rise and turn in real time, the whole beat at speed
-- commits: `claude/bridge-1219` `bae51dcb`, `1ee52ba4`
+- commits: `claude/bridge-1219` `ead217fa`, `aa5bdafc`
 
 ### 2026-12-20 -- the road seat (bridge-1219) -- Ingrith LEADS the party; the sealing at the breach SHOWN
 - built: `deep16/js/highway.js` INGRITH LEADS: walking with them she is a figure of her own a square ahead of the token on the road's floors, still in the party for a fight (a drawn companion, not a body). THE SEALING SHOWN: after the scouts, the party walks out of the camp to the road's shoulder, she goes to the cut's mouth and works at it, her "Whole", the floor laid again with the neck shut. Bench `hwbeats1209`
@@ -66,7 +66,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: that she reads as leading and not as lagging or sliding; that she turns with you; that she is with the four when the scouts' fight starts and ahead again after; that the walk out and her work at the cut read as the sealing
 - his words: *"She shouldn't join the party token, but lead them - still in group if fights happen though"*; *"text description where we can have animations, i.e. pyro's arrival, re-sealing the goblin camp"*
 - not seen by the seat: the sealing on a screen (benched); her figure through a fight's start and end; her on a floor of heights (the bridge's scree)
-- commits: `claude/bridge-1219` `bae51dcb`
+- commits: `claude/bridge-1219` `ead217fa`
 
 ### 2026-12-19 -- the road seat (bridge-1219) -- the bridge's stone face: arches and piers for the cave's cliff (art-wanted 141 paste 2)
 - built: `tools/hwbridge-sheet.py` -> `deep16/art/hwbridge_p1` (arch span, pier, cracked arch span, deck end); `deep16/js/highway2.js` `HW.BRIDGE_ART` lays it on the bridge's east face (x 23, y 9 to 40): a deck end at each end, seven piers, spans between, one cracked (y 27-28); the cave's cliff cleared so each arch is open to the dark behind; the deck, the drop and what climbs are unchanged; bench `hwbridge1219` (25 checks)
