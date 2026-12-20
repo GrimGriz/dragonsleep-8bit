@@ -8,6 +8,7 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-19 · Section 141 PASTE 2, the bridge's stone face (the art desk's HWBRIDGE-P1-141-CUTTER-HANDOFF: four 64 x 192 cells -- arch span, pier, cracked arch span, deck end -- each the east face of two squares of deck, the deck's edge from 0,32 to 64,0 and 160 px of drop; his approved span-pier-span placement) · `deep16/_src/hwbridge/` (the zip in Fresh) · cut by `tools/hwbridge-sheet.py` into `hwbridge_p1` (the cells whole, not trimmed; snapped to the 64 colours on the silver ramp, hard alpha) and laid by `deep16/js/highway2.js` `HW.BRIDGE_ART` on `hw_causeway`'s east face, x 23, y 9 to 40: sixteen cells, a deck end at each end, piers at y 13 to 37 every four, spans between, the cracked one at y 27; the cave's cliff cleared out of each square's picture so the arches are open (the road seat bridge-1219; his *"yes to both, dwarf idles hit art desk usage ceiling - will be for next session"*); paste 1, the costume Idles, is still wanted on `deep16-art-wanted.md`; the block is at the end of this file
 - 2026-12-19 · Section 140, the Line Guard's shield at rest, whole (the art desk's GUARD-P2-140-CUTTER-HANDOFF, five views: Idle 4 and Walk 8 with the round shield on the left forearm, the desk's own 96 x 96 cuts on the 76 foot line) · `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/` (the zip in Fresh) · put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py` (the 64 colours, hard alpha; SW W NW mirrored, the shield there on the right arm as every mirror carries it): the Line Guard and Bloodsnout's four stand and walk with it (the cutter seat cut2-1219; his *"Start the cutter"*); the block is at the end of this file
 - 2026-12-19 · Section 138, the Gorgon (SRD 5.1) whole (the art desk's GORGON-P1-138-CUTTER-HANDOFF, 45 ImageGen pages on magenta, five views: idle 4, walk 8, Gore 6 (`attack`), Hooves 6, Charge 6, Breath 6 (contacts on frame 4), flinch 4, Fall 6 (`hurt`), prone 1) · `deep16/_src/gorgon/` (the zip in Fresh) · cut by `tools/gorgon-sheet.py` into `gorgon_p1` from the desk's review-1x frames (its silver iron and moss vapour), four pages re-scaled from the sources (SE and S Charge up, N and NE Prone down), 136 x 80 cells, anchor 68,74; SW W NW mirrored; a Pocket DM addition on the SRD's block, in no story fight, on no table (the cutter seat cut2-1219; his *"Start the cutter"*); the block is at the end of this file
 - 2026-12-19 · Section 135, the Death Dog (SRD 5.1) whole (the art desk's DEATHDOG-P1-135-CUTTER-HANDOFF, five views: idle 4, walk 8, Bite 6 (`attack`, contact frame 3), flinch 4, Fall 6 (`hurt`), prone 1; the desk's own 72 x 64 cells, anchor 36,54) · `deep16/_src/deathdog/` (the zip in Fresh) · cut by `tools/deathdog-sheet.py` into `deathdog_p1` (the 64 colours, hard alpha; SW W NW mirrored from SE E NE), a Pocket DM addition on the SRD's block, in no story fight, on no table (the cutter seat cut-1219; his *"starts one sonnet cutter for the ones a sonnet can handle"*); the block is at the end of this file
@@ -5627,3 +5628,33 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: `guard_p2`'s `idle` and `walk` rows recut in all eight facings (SW W NW mirrored) on its 96 x 96 cell at its anchor (48, 76), the other rows (attack, throw, shove, keepback, push, pikeattack, pikerank, flinch, hurt, prone) as they are; registered so the Idle's shield sits where the Push's first frame has it.
+
+## 141, paste 2. The bridge's face (IN HAND 2026-12-19; asked 2026-12-19 by the road seat road-1219 from his note of 12-11 *"the road should be a bridge"*; kept for a re-roll)
+
+**Paste 2 -- the bridge's face (the seat's own ask)**
+
+```
+ATTACH: REF-bridge-wide.png and REF-bridge-deck.png (the bridge in the engine today: the made road's four squares straight across a round cavern, twenty feet over the cavern's floor on the side toward the eye, the dark on the far side; its side is drawn with the cave's raw cliff, which is what this replaces).
+
+DEEP16 isometric prop sheet, the same 2:1 pixel isometric, palette and stone as the dwarven worked-stone walls already in the game (the king's road of Sólskaft: grey-blue dressed stone, heavy, plain, old).
+
+The SIDE FACE of a dwarf-cut stone bridge, seen from the side toward the eye, as modules that stand side by side along the bridge's length. Each module is one map square wide along the bridge (64 px along the 2:1 edge) and 160 px tall from the deck's edge down to the cavern floor (twenty feet).
+
+HEAD: Arch span
+One module: the deck's edge course along the top, and under it a round dwarven arch one square wide, the opening under the arch EMPTY (transparent: the dark of the cavern shows through it).
+
+HEAD: Pier
+One module: the deck's edge course along the top, and under it a solid square pier of dressed stone down to the floor, a plain footing at the bottom.
+
+HEAD: Arch span, cracked
+A second arch span, the same size, with an old crack and a missing stone in the edge course.
+
+HEAD: Deck end
+The module where the bridge meets the cavern's rim: the edge course running into a solid abutment of dressed stone.
+
+No figures, no ground, no shadow on the ground, no scenery. Transparent PNG. If transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it, the arch openings pink too; no colour of the stone near the background. Each module standing apart with clear space round it, its name under it.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a stock sheet `hwbridge_p1`, laid on the east face of `hw_causeway`'s deck (x 23, y 9-40) in place of the cave's cliff there -- piers every fourth square, spans between, the ends at 9 and 40.

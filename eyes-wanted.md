@@ -45,6 +45,14 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-19 -- the road seat (bridge-1219) -- the bridge's stone face: arches and piers for the cave's cliff (art-wanted 141 paste 2)
+- built: `tools/hwbridge-sheet.py` -> `deep16/art/hwbridge_p1` (arch span, pier, cracked arch span, deck end); `deep16/js/highway2.js` `HW.BRIDGE_ART` lays it on the bridge's east face (x 23, y 9 to 40): a deck end at each end, seven piers, spans between, one cracked (y 27-28); the cave's cliff cleared so each arch is open to the dark behind; the deck, the drop and what climbs are unchanged; bench `hwbridge1219` (25 checks)
+- see it: `deep16/?roam=hw_causeway&at=22,26&face=0,-1&hour=12&lvl=3&fresh=1219face` (on the deck, the face running off below to the right); then walk the rim east and down the north scree (26,9 to 26,16) to the cavern floor and stand at 27,24 to see it from below. Steps: `['hw_causeway', 22, 26, 'the deck: the stone face below its east edge']`, `['hw_causeway', 40, 24, 'the rim at its widest: the whole bridge, its arches']`, `['hw_causeway', 27, 24, 'the cavern floor: the piers and arches overhead']`
+- judge: that the road now reads as a BUILT bridge and not a bank; that the arches read as open (dark through them) and the piers as standing on the cavern floor; that the stone sits with the deck's (it is darker and flatter than the art desk's picture: snapped to the 64 colours); that a figure at its foot stands in front of it
+- his words: *"the road should be a bridge"* (his note of 12-11); *"keep, maybe add - just got back from clearing the outbox"* (of the ask); *"yes to both, dwarf idles hit art desk usage ceiling - will be for next session"*
+- supersedes: nothing cut -- `eyes-hw-bridge-1219` (live, unseen) asks whether the road reads as a bridge twenty feet up; it now shows this face, and the card seat may fold this entry's question into that card rather than write a second
+- commits: the road seat's branch `claude/bridge-1219` (the desk's hashes once landed)
+
 ### 2026-12-19 -- the cutter seat (cut2-1219) -- the gorgon, its breath and its Trampling Charge (art-wanted 138)
 - built: `tools/gorgon-sheet.py` -> `deep16/art/gorgon_p1` (five views of idle, walk, Gore, Hooves, Charge, Breath, flinch, Fall, prone; cut from the art desk's 1x reviews, the SE and S Charge and the N and NE Prone re-scaled from the sources to match their views); `data/foes.js` `gorgon`, the SRD 5.1 block whole: Gore or Hooves, Petrifying Breath on the grid's breath rule (30-ft cone, DC 13 CON, the stone begun), Trampling Charge (a gore after 20 ft: DC 16 STR or prone, then its Hooves as a bonus action -- `js/traits.js` `charge.only`, `charge.bonus`, new); the Pocket DM's stores only (MONSTROSITIES, CR 5)
 - see it: `deep16/?show=gorgon&lvl=3` -- every row played twice, the breath staged on the heroes; the gallop row (`charge`) plays nowhere yet, the gallery shows it
