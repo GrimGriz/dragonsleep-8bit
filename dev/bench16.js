@@ -19825,7 +19825,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // 3. the Petrifying Breath on the grid's breath rule (js/traits.js M.breathe): a 30-ft cone, DC 13 CON, a failure begins the stone, a pass holds, its `breath` row plays; 4. the
   // Trampling Charge (js/traits.js, `charge.only` and `charge.bonus`, new 12-19): 20 ft walked and a gore that hits asks DC 16 STR, a failure is prone and its Hooves strike that one at
   // its turn's end; the Hooves after the same walk carry no charge; a gore after 10 ft none; 5. on the Pocket DM's shelf and on no table; 6. fought at level 5 by four at four
-  // seeds; 7. its show wants every played row and not the gallop
+  // seeds; 7. its show wants every played row and not the gallop; 8. its own show plays each of them twice
   if (get('mode', '') === 'gorgon1219') {
     var repGO = { checks: [], errors: [], notes: [] }, d0GO = D.d;
     function okGO(what, v) { repGO.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
@@ -19880,6 +19880,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okGO('6 fought at level 5 by four, four seeds: ' + tabGO.join(', ') + ' -- fielded ' + fieldGO + ', ended ' + endGO + '; its blows ' + JSON.stringify(byGO) + ', breaths ' + breathsGO, fieldGO && endGO && (byGO.Gore || 0) + (byGO.Hooves || 0) > 0 && breathsGO > 0);
       var wGO = D.show && D.show.wanted ? D.show.wanted('gorgon_p1', 'gorgon') : [];
       okGO('7 the show wants ' + wGO.join('/'), ['idle', 'walk', 'attack', 'hooves', 'breath', 'flinch', 'hurt'].every(function (r) { return wGO.indexOf(r) >= 0; }) && wGO.indexOf('charge') < 0);
+      // (8: its own show, ?show=gorgon -- not the gate's crowd show (check.py MODE_FOES): there two gorgons' four Breaths turned watchers to stone, which the
+      // director's 1-HP floor does not hold, and the crowd ran out of hands at round 8 -- many creatures short a second fall at seeds 1 to 4, 12-19)
+      D.seed = 1219 * 7919; var BSG = D.show.fight('?show=gorgon&lvl=3', { bench: true }); D.battle = BSG; BSG.enter();
+      var resSG = drive(BSG), tSG = (BSG.showTally || {}).gorgon_p1 || {}, shortSG = wGO.filter(function (r) { return (tSG[r] || 0) < 2; });
+      okGO('8 its own show ends ' + resSG + ' in ' + BSG.round + ' rounds: ' + wGO.map(function (r) { return r + ' ' + (tSG[r] || 0); }).join(', ') + (shortSG.length ? ' -- under two: ' + shortSG.join() : ''), resSG === 'won' && !shortSG.length);
     } catch (eGO) { repGO.errors.push(String(eGO && eGO.stack || eGO).slice(0, 900)); }
     D.d = d0GO;
     var preGO = document.createElement('pre'); preGO.id = 'out'; preGO.textContent = 'BENCH16 ' + JSON.stringify(repGO);
