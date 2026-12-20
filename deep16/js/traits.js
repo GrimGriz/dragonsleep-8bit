@@ -509,13 +509,15 @@
       if (all.length && all.every(function (w) { return B.seenBy(w, u) < 2; })) yield* B.hide(u);
     }
     // the charge's bonus blow (`charge.bonus`, above: the gorgon's Trampling Charge, SRD 5.1 -- "If the target is prone, the gorgon can make one attack with its hooves
-    // against it as a bonus action"): at the one its charge knocked down, still down, still beside it
-    if (u.charge && u.charge.bonus && T.trample && T.bonus && u.attacks && u.attacks[u.charge.bonus]) {
-      var tr = B.units.filter(function (w) { return w.id === T.trample; })[0]; T.trample = null;
+    // against it as a bonus action"): at the one its charge knocked down, still down, still beside it. The same shape for a blow's own knockdown (`proneBonus` on the blow,
+    // js/battle.js, which names T.trampleWith): the panther's Pounce, its Bite (SRD 5.1; 12-19, the bestiary seat bestiary-1219, Griz: "yes to both")
+    var bk = T.trampleWith || (u.charge && u.charge.bonus);
+    if (bk && T.trample && T.bonus && u.attacks && u.attacks[bk]) {
+      var tr = B.units.filter(function (w) { return w.id === T.trample; })[0], pw = !!T.trampleWith; T.trample = null; T.trampleWith = null;
       if (tr && !tr.dead && tr.hp > 0 && tr.conds.prone && G.dist(u, tr) <= G.reachOf(u) && RU.canAct(u)) {
         T.bonus = 0;
-        B.card(['{r}' + Nm(B, u) + ' tramples ' + Nm(B, tr) + '!{/}  {g}(its ' + u.attacks[u.charge.bonus].name.toLowerCase() + ' for the bonus action){/}'], 240); yield 12;
-        yield* B.attack(u, tr, u.attacks[u.charge.bonus]);
+        B.card(['{r}' + Nm(B, u) + (pw ? ' falls on ' : ' tramples ') + Nm(B, tr) + '!{/}  {g}(its ' + u.attacks[bk].name.toLowerCase() + ' for the bonus action){/}'], 240); yield 12;
+        yield* B.attack(u, tr, u.attacks[bk]);
       }
     }
     // Rampage: a bonus action -- half its speed toward the nearest, and a bite

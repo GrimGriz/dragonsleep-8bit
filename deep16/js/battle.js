@@ -2458,11 +2458,21 @@
     if (heldM.conds.grappled.hook) { yield STEP_FRAMES; return; } // (a dragger's hook hauls it: the haul says so itself -- js/features.js THE HOOK'S HOLD, 11-26)
     this.card(['{y}' + u.name + '{/} drags ' + (heldM.side === 'foe' ? Battle.nm(heldM, true) : heldM.name) + ' along.'], 160); yield STEP_FRAMES;
   };
+  // the charge's run-in (`charge.gait`, js/traits.js: the gorgon's gallop, its `charge` row, 12-19, the bestiary seat bestiary-1219 -- Griz: "1 yes to charging gorgon", asked "Should a
+  // charging gorgon (or boar) play its drawn gallop row as it runs in?"): a walk of its own turn that brings what it has walked to the charge's run-up or more, its charge not
+  // spent this turn, and that ends with a foe it can strike in reach -- the gallop, not the walk. The boar has no such row and no `gait`: it walks, as before
+  Battle.chargeGait = function (B, u, path, o) {
+    var c = u.charge, T = u.turn;
+    if (!c || !c.gait || !T || T.charged || !o || !o.spend || !path || !path.length || !D.spr.anim(u.sheet, c.gait)) return null;
+    if ((T.moved || 0) + path.length * 5 < (c.ft || 20)) return null;
+    var end = path[path.length - 1], units = (B && B.units) || [];
+    return units.some(function (w) { return w !== u && G.hostile(u, w) && G.standing(w) && G.dist(u, w, end[0], end[1]) <= G.reachOf(u); }) ? c.gait : null;
+  };
   function* moveAlong0(u, path, o) {
     var T = u.turn;
     // the gait: a sheet with a `slither` row plays it for a move of three squares or more, its walk for less (the grick, 10-02, Griz: "can we
     // do the old one for 1-2 squares and the new if they're going 3 squares or more" -- coiled and swaying for a step or two, laid flat to go far)
-    var gait = o && o.gait && D.spr.anim(u.sheet, o.gait) ? o.gait : path.length >= 3 && D.spr.anim(u.sheet, 'slither') ? 'slither' : 'walk'; // (o.gait: a step of a row's own -- the Grey Road's Give Ground plays `backstep`, 10-08)
+    var gait = o && o.gait && D.spr.anim(u.sheet, o.gait) ? o.gait : Battle.chargeGait(this, u, path, o) || (path.length >= 3 && D.spr.anim(u.sheet, 'slither') ? 'slither' : 'walk'); // (o.gait: a step of a row's own -- the Grey Road's Give Ground plays `backstep`, 10-08)
     u.anim = gait;
     // flat when it sets off: it gets up for half its speed if the walk has it, else it crawls (grid.js G.prone, rules.js RU.rise; SRD 5.1)
     if (u.conds.prone && o && o.spend && !u.ethereal) RU.rise(this, u);
@@ -3349,6 +3359,10 @@
       var ks = RU.save(tgt, 'str', atk.prone);
       this.card(['{r}' + nameOf(tgt) + '{/}: STR save  ' + RU.saveText(ks) + ' vs DC ' + ks.dc + '  ' + (ks.ok ? (offSq ? '{n}HOLDS THE EDGE{/}' : '{n}STAYS UP{/}') : offSq ? '{o}KNOCKED OFF THE EDGE{/}' : '{o}KNOCKED PRONE{/} {g}(half the move to rise){/}')]);
       if (!ks.ok) { if (offSq) yield* this.knockOff(tgt, offSq, att); if (!tgt.noProne && !RU.immuneTo(tgt, 'prone') && !(D.features && D.features.holdGround && D.features.holdGround(this, tgt, 'prone'))) tgt.conds.prone = true; D.sfx('hit'); }
+      // (atk.proneBonus: the blow of its block it may make at the one this knocked down, as a bonus action -- the charge's `bonus` shape, struck by js/traits.js TR.after at its
+      // turn's end. The panther's Pounce, SRD 5.1: "If the target is prone, the panther can make one bite attack against it as a bonus action"; 12-19, the bestiary seat
+      // bestiary-1219, Griz: "yes to both")
+      if (!ks.ok && atk.proneBonus && tgt.conds.prone && tgt.hp > 0 && att.turn) { att.turn.trample = tgt.id; att.turn.trampleWith = atk.proneBonus; }
       yield 24;
     }
     // a blow that begins the stone (atk.petrify: { dc } -- the cockatrice's bite, SRD 5.1: "against being magically petrified ... begins to turn to stone and is restrained";

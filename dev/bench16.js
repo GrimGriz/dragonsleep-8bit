@@ -19911,7 +19911,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.Battle.prototype.attack = atkGO0; D.magic.breathe = brGO0;
       okGO('6 fought at level 5 by four, four seeds: ' + tabGO.join(', ') + ' -- fielded ' + fieldGO + ', ended ' + endGO + '; its blows ' + JSON.stringify(byGO) + ', breaths ' + breathsGO, fieldGO && endGO && (byGO.Gore || 0) + (byGO.Hooves || 0) > 0 && breathsGO > 0);
       var wGO = D.show && D.show.wanted ? D.show.wanted('gorgon_p1', 'gorgon') : [];
-      okGO('7 the show wants ' + wGO.join('/'), ['idle', 'walk', 'attack', 'hooves', 'breath', 'flinch', 'hurt'].every(function (r) { return wGO.indexOf(r) >= 0; }) && wGO.indexOf('charge') < 0);
+      okGO('7 the show wants ' + wGO.join('/'), ['idle', 'walk', 'attack', 'hooves', 'breath', 'flinch', 'hurt', 'charge'].every(function (r) { return wGO.indexOf(r) >= 0; })); // (and the gallop since 12-19, the bestiary seat bestiary-1219: it plays on the run-in now, mode=bestiary1219)
       // (8: its own show, ?show=gorgon -- not the gate's crowd show (check.py MODE_FOES): there two gorgons' four Breaths turned watchers to stone, which the
       // director's 1-HP floor does not hold, and the crowd ran out of hands at round 8 -- many creatures short a second fall at seeds 1 to 4, 12-19)
       D.seed = 1219 * 7919; var BSG = D.show.fight('?show=gorgon&lvl=3', { bench: true }); D.battle = BSG; BSG.enter();
@@ -19921,6 +19921,79 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.d = d0GO;
     var preGO = document.createElement('pre'); preGO.id = 'out'; preGO.textContent = 'BENCH16 ' + JSON.stringify(repGO);
     document.body.appendChild(preGO);
+    return;
+  }
+  // THE PANTHER'S BITE AND THE GORGON'S GALLOP, 12-19 (mode=bestiary1219; the bestiary seat bestiary-1219, Griz: "yes to both" and "1 yes to charging gorgon") -- A. the panther's
+  // Pounce (SRD 5.1: "If the target is prone, the panther can make one bite attack against it as a bonus action"): a claw after 25 ft, the STR save failed, prone -- and at its turn's end
+  // (js/traits.js TR.after) its Bite on its `bite` row, the card "falls on", the bonus spent; B. none on a passed save; C. none on a claw with no run-up; D. none with its bonus spent;
+  // E. the gorgon's run-in (js/battle.js Battle.chargeGait): 30 ft off, the AI's walk in plays `charge` and never `walk`; F. a 10 ft step in walks; G. a 25 ft walk that ends with no one
+  // in reach walks; H. with its charge spent this turn it walks; I. the giant boar (no gait, no row asked) walks its 25 ft run-in; J. fought: four panthers' fights and four gorgons',
+  // the bonus Bites struck and the gallops played
+  if (get('mode', '') === 'bestiary1219') {
+    var repBE = { checks: [], errors: [], notes: [] }, d0BE = D.d, GBE = D.grid;
+    function okBE(what, v) { repBE.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    var queueBE = function (rolls) { var q = rolls.slice(); D.d = function (n) { return n === 20 && q.length ? q.shift() : d0BE.apply(this, arguments); }; };
+    var runBE = function (g, u) { var r, v, n = 0, seen = []; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; if (u.anim && seen.indexOf(u.anim) < 0) seen.push(u.anim); } while (!r.done && n++ < 20000); return seen; };
+    try {
+      // ---- A to D: the panther
+      var BPB = D.npcFight('?npc=panther&vs=fighter:1&lvl=3', {}); D.battle = BPB; BPB.enter(); var kPB = 0; while (!BPB.order.length && kPB++ < 400) BPB.co.next();
+      var UPB = BPB.units.filter(function (u) { return u.kind === 'panther'; })[0], FIPB = BPB.units.filter(function (u) { return u.side === 'party'; })[0];
+      BPB.units.forEach(function (w) { if (w !== UPB && w !== FIPB) w.left = true; });
+      okBE('A0 the block: the claw names its bonus blow "' + (UPB.attacks.claw.proneBonus || '') + '"', UPB.attacks.claw.proneBonus === 'bite');
+      var pounceBE = function (moved, rolls, noBonus) {
+        FIPB.x = UPB.x + 1; FIPB.y = UPB.y; FIPB.hp = FIPB.maxhp = 400; FIPB.ac = 5; FIPB.conds = {}; FIPB.saves = Object.assign({}, FIPB.saves, { str: 0 }); D.grid.setup(D.grid.map, BPB.units);
+        BPB.active = UPB; D.rules.startTurn(UPB); UPB.turn.moved = moved; UPB.anim = 'idle'; if (noBonus) UPB.turn.bonus = 0;
+        var types = [], hurt0 = BPB.hurt; BPB.hurt = function (u, n, type) { if (u === FIPB) types.push(type); return hurt0.apply(this, arguments); };
+        var cards = [], c0 = BPB.card; BPB.card = function (l) { cards.push(String(l && l.join ? l.join(' ') : l)); return c0.apply(this, arguments); };
+        queueBE(rolls); var rows = runBE(BPB.attack(UPB, FIPB, UPB.attacks.claw), UPB), prone = !!FIPB.conds.prone, mark = UPB.turn.trample || null;
+        var after = runBE(D.traits.after(BPB, UPB), UPB); BPB.hurt = hurt0; BPB.card = c0; D.d = d0BE;
+        return { rows: rows.join('/'), after: after.join('/'), prone: prone, mark: mark, types: types.join('+'), bonusLeft: UPB.turn.bonus, fallsOn: cards.some(function (c) { return /falls on/.test(c) && /bite for the bonus action/.test(c); }) };
+      };
+      var pA = pounceBE(25, [19, 1, 19]), pB = pounceBE(25, [19, 20]), pC = pounceBE(0, [19, 1]), pD = pounceBE(25, [19, 1, 19], true);
+      okBE('A the Pounce: 25 ft, a claw that hits, the save failed (a 1) -- ' + JSON.stringify(pA), pA.prone && pA.mark === FIPB.id && pA.after.indexOf('bite') >= 0 && pA.types === 'slashing+piercing' && pA.fallsOn && !pA.bonusLeft);
+      okBE('B a passed save: no Bite ' + JSON.stringify(pB), !pB.prone && !pB.mark && pB.after.indexOf('bite') < 0 && pB.types === 'slashing');
+      okBE('C a claw with no run-up: no save, no Bite ' + JSON.stringify(pC), !pC.prone && !pC.mark && pC.after.indexOf('bite') < 0 && pC.types === 'slashing');
+      okBE('D its bonus action spent: knocked down, no Bite ' + JSON.stringify(pD), pD.prone && pD.after.indexOf('bite') < 0 && pD.types === 'slashing');
+      // ---- E to I: the gallop on the run-in
+      var walkInBE = function (kind, dx, o) {
+        o = o || {};
+        var BW = D.npcFight('?npc=' + kind + '&vs=fighter:5&lvl=3&map=hexfloor', {}); D.battle = BW; BW.enter(); var kW = 0; while (!BW.order.length && kW++ < 400) BW.co.next();
+        var UW = BW.units.filter(function (u) { return u.kind === kind; })[0], FW = BW.units.filter(function (u) { return u.side === 'party'; })[0];
+        BW.units.forEach(function (w) { if (w !== UW && w !== FW) w.left = true; });
+        // an open stretch of floor: the foe's row, the fighter dx squares off
+        var x0 = null, y0 = null;
+        for (var yy = 2; yy < 30 && x0 == null; yy++) for (var xx = 2; xx < 30 && x0 == null; xx++) { var okRow = true; for (var q = 0; q <= dx + 2 && okRow; q++) for (var qy = 0; qy < 2; qy++) if (!GBE.canStand({ size: 1 }, xx + q, yy + qy)) okRow = false; if (okRow) { x0 = xx; y0 = yy; } }
+        if (x0 == null) return { err: 'no floor' };
+        UW.x = x0; UW.y = y0; FW.x = x0 + dx; FW.y = y0; FW.hp = FW.maxhp = 400; FW.conds = {}; D.grid.setup(D.grid.map, BW.units);
+        BW.active = UW; D.rules.startTurn(UW); UW.anim = 'idle'; if (o.charged) UW.turn.charged = true;
+        var rmW = GBE.reach(UW, UW.turn.move), dest = o.dest ? rmW[(x0 + o.dest) + ',' + y0] : D.ai.approach(UW, FW, rmW);
+        var seen = runBE(D.ai.walkTo(BW, UW, dest), UW);
+        return { rows: seen.join('/'), moved: UW.turn.moved || 0, inReach: GBE.dist(UW, FW) <= GBE.reachOf(UW) };
+      };
+      var gE = walkInBE('gorgon', 8), gF = walkInBE('gorgon', 4), gG = walkInBE('gorgon', 10, { dest: 5 }), gH = walkInBE('gorgon', 8, { charged: true }), bI = walkInBE('giantboar', 8);
+      okBE('E the gorgon 30 ft off walks in on its gallop ' + JSON.stringify(gE), gE.moved >= 20 && gE.inReach && gE.rows.indexOf('charge') >= 0 && gE.rows.split('/').indexOf('walk') < 0);
+      okBE('F a 10 ft step in walks ' + JSON.stringify(gF), gF.moved < 20 && gF.rows.indexOf('charge') < 0 && gF.rows.indexOf('walk') >= 0);
+      okBE('G a 25 ft walk that ends with no one in reach walks ' + JSON.stringify(gG), gG.moved >= 20 && !gG.inReach && gG.rows.indexOf('charge') < 0 && gG.rows.indexOf('walk') >= 0);
+      okBE('H its charge spent this turn: it walks ' + JSON.stringify(gH), gH.rows.indexOf('charge') < 0 && gH.rows.indexOf('walk') >= 0);
+      okBE('I the giant boar (no gait) walks its run-in as before ' + JSON.stringify(bI) + '; its sheet ' + (D.spr.anim('giantboar_p2', 'charge') ? 'has' : 'has no') + ' charge row', bI.moved >= 20 && bI.rows.indexOf('charge') < 0 && bI.rows.indexOf('walk') >= 0);
+      // ---- J: fought
+      var bitesBE = 0, gallopsBE = 0, tabBE = [], endBE = true, atkBE0 = D.Battle.prototype.attack, mvBE0 = D.Battle.prototype.moveAlong;
+      D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'panther' && atk && atk.name === 'Bite') bitesBE++; return atkBE0.apply(this, arguments); };
+      D.Battle.prototype.moveAlong = function (u, path, o) { if (u && u.kind === 'gorgon' && D.Battle.chargeGait(this, u, path, o)) gallopsBE++; return mvBE0.apply(this, arguments); };
+      ['panther', 'gorgon'].forEach(function (kind) {
+        for (var s = 0; s < 4; s++) {
+          D.seed = 1219 * 8009 + s * 101 + (kind === 'gorgon' ? 7 : 0);
+          var BL = D.npcFight('?npc=' + kind + (kind === 'panther' ? '&vs=fighter:1,cleric:1,rogue:1,wizard:1&lvl=1' : '&vs=fighter:5,cleric:5,rogue:5,wizard:5&lvl=5') + '&map=hexfloor&watch', {}); D.battle = BL; BL.enter();
+          var res = drive(BL); tabBE.push(kind + ' ' + res + ' R' + BL.round); if (res !== 'won' && res !== 'lost') endBE = false;
+        }
+      });
+      D.Battle.prototype.attack = atkBE0; D.Battle.prototype.moveAlong = mvBE0;
+      okBE('J fought, four seeds each: ' + tabBE.join(', ') + ' -- ended ' + endBE + '; the panther\'s Bites ' + bitesBE + ', the gorgon\'s gallops ' + gallopsBE, endBE && gallopsBE > 0);
+      repBE.notes.push('J: a bonus Bite in a real fight needs a 20 ft run, a hit and a failed DC 12 save; ' + bitesBE + ' at these seeds (a table, not a check)');
+    } catch (eBE) { repBE.errors.push(String(eBE && eBE.stack || eBE).slice(0, 900)); }
+    D.d = d0BE;
+    var preBE = document.createElement('pre'); preBE.id = 'out'; preBE.textContent = 'BENCH16 ' + JSON.stringify(repBE);
+    document.body.appendChild(preBE);
     return;
   }
   // THE MEDUSA, 12-19 (mode=medusa1219; the cutter seat cut-1219): the SRD 5.1 Medusa on the art desk's section 137, medusa_p1 (tools/medusa-sheet.py) -- 1. its block; 2. its sheet;

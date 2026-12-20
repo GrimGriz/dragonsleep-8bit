@@ -36,7 +36,7 @@
   var SH = D.show = {};
   SH.ROUNDS = 8;    // by this round every one on show goes down, shown or not
   SH.HP = 3;        // its hit points, times
-  var LOOPS = { idle: 1, walk: 1, slither: 1, roost: 1, braid: 1, run: 1, still: 1, fly: 1, sit: 1, rofl: 1 }; // (a loop counts when it starts, not each time it is set again)
+  var LOOPS = { idle: 1, walk: 1, slither: 1, roost: 1, braid: 1, run: 1, still: 1, fly: 1, sit: 1, rofl: 1, charge: 1 }; // (charge: the gorgon's gallop, a gait -- 12-19, bestiary-1219) // (a loop counts when it starts, not each time it is set again)
 
   // the rows a sheet has, and 'prone' where it has a prone frame (js/sprites.js S.PRONE, the LPC fall row)
   SH.rowsOf = function (sheet) {
@@ -296,7 +296,9 @@
     // Amara's and Willem's only in the road's chase (js/chase.js), so their shows saw none: 11-25, the seat module-1125, RULED -- the desk's "fix them", Griz's "good on the leans")
     // (and a gait its sheet has shown fewer than twice, though this one walked it once: its fellow held fast all fight -- seed 11's roper, 12-02, the gate-health seat, with shown() above)
     var tallyG = (B.showTally || {})[(u.made0 && u.made0.sheet) || u.sheet] || {};
-    var gaits = [['walk', 1, 2], ['slither', 3, 6], ['run', 4, 6]].filter(function (g) { return (!seen[g[0]] || (tallyG[g[0]] || 0) < 2 && (seen[g[0]] || 0) < 2 && u.showTurns >= 2 || (landFly && g[0] === 'walk')) && D.spr.anim(u.sheet, g[0]) && (g[0] === 'walk' || D.spr.anim(u.sheet, 'walk')); });
+    // (and a charger's gallop, charge.gait -- js/battle.js Battle.chargeGait plays it on a run-in to a foe in reach; here, four squares and more toward the watchers, the show's: the gorgon, 12-19, the bestiary seat bestiary-1219)
+    var chG = u.charge && u.charge.gait;
+    var gaits = [['walk', 1, 2], ['slither', 3, 6], ['run', 4, 6]].concat(chG ? [[chG, 4, 6]] : []).filter(function (g) { return (!seen[g[0]] || (tallyG[g[0]] || 0) < 2 && (seen[g[0]] || 0) < 2 && u.showTurns >= 2 || (landFly && g[0] === 'walk')) && D.spr.anim(u.sheet, g[0]) && (g[0] === 'walk' || D.spr.anim(u.sheet, 'walk')); });
     // THE RUG OF SMOTHERING (11-26, js/constructs.js): one wrapped round a watcher since its last turn -- the held one's turn has seen the 2d6 + 3 -- lets go: the held one breaks
     // free (the show's, never a rule), to see its Release; a rug that never walked walks after
     var smH = D.constructs && D.constructs.heldBy(u);
@@ -315,8 +317,8 @@
         if (d >= 1 && d < bd) { bd = d; best = c; }
       });
       if (best) {
-        B.card(['{c}THE SHOW{/}: the ' + u.name + ' has not shown its ' + g[0] + ' yet. ' + (g[0] === 'walk' ? 'A step or two' : g[0] === 'run' ? 'Four squares and more at a run' : 'Three squares and more') + ', to see it.'], 200);
-        yield* B.moveAlong(u, D.grid.path(rm, best.x, best.y), { noOA: true, gait: g[0] === 'run' ? 'run' : null });
+        B.card(['{c}THE SHOW{/}: the ' + u.name + ' has not shown its ' + g[0] + ' yet. ' + (g[0] === 'walk' ? 'A step or two' : g[0] === 'run' ? 'Four squares and more at a run' : g[0] === chG ? 'Four squares and more at a gallop' : 'Three squares and more') + ', to see it.'], 200);
+        yield* B.moveAlong(u, D.grid.path(rm, best.x, best.y), { noOA: true, gait: g[0] === 'run' || g[0] === chG ? g[0] : null });
         u.anim = 'idle';
       }
     }

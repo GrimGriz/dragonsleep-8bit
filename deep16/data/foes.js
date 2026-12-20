@@ -1247,18 +1247,18 @@
   // THE PANTHER (2026-12-19, the cutter seat cut-1219; art-wanted 136): the SRD 5.1 Panther (srd/19-misc-creatures.md), its sheet tools/panther-sheet.py. A Pocket DM addition, unmet in
   // the story, IN NO FIGHT, ON NO TABLE (the BEASTS shelf, CR 1/4). BUILT: AC 12, 13 HP, speed 50, climb 40, Perception +4 and Stealth +6; Keen Smell (`keen`, js/rules.js RU.keen);
   // the Claw (+4, 1d4 + 2 slashing, first in its list: the AI's one blow a turn) and the Bite (+4, 1d6 + 2 piercing); Pounce -- a claw after 20 ft or more of moving (`proneMoved`,
-  // js/battle.js: the straight line read as the turn's distance moved, as the Harbinger's) plays the sheet's `pounce` row and asks DC 12 STR or prone. NOT BUILT: the bonus-action Bite
-  // on a prone target (the grid's AI has no bonus-action blow for a beast; the Bite is on its sheet and the show, no rule plays it in a fight).
+  // js/battle.js: the straight line read as the turn's distance moved, as the Harbinger's) plays the sheet's `pounce` row and asks DC 12 STR or prone; the one it knocks down takes its Bite as a bonus action at its turn's end (proneBonus,
+  // js/traits.js TR.after, the gorgon's charge.bonus shape; 12-19, the bestiary seat bestiary-1219, Griz: "yes to both", on the SRD's "If the target is prone, the panther can make one bite attack").
   panther: {
     name: 'Panther', type: 'beast', sheet: 'panther_p1', cr: '1/4', ac: 12, hp: 13, speed: 50, climbs: 40, size: 1, reach: 5,
     abil: { str: 14, dex: 15, con: 10, int: 3, wis: 14, cha: 7 }, init: 2, perception: 14, stealth: 6,
     saves: { str: 2, dex: 2, con: 0, int: -4, wis: 2, cha: -2 },
     attacks: {
-      claw: { name: 'Claw', atk: 4, dice: '1d4', mod: 2, type: 'slashing', reach: 5, row: 'attack', prone: 12, proneMoved: 20 },
+      claw: { name: 'Claw', atk: 4, dice: '1d4', mod: 2, type: 'slashing', reach: 5, row: 'attack', prone: 12, proneMoved: 20, proneBonus: 'bite' },
       bite: { name: 'Bite', atk: 4, dice: '1d6', mod: 2, type: 'piercing', reach: 5, row: 'bite' }
     },
     multi: 1,
-    src: 'SRD 5.1 Panther (CR 1/4, 50 XP; Medium beast, unaligned): AC 12, 13 HP (3d8), speed 50, climb 40; STR 14 DEX 15 CON 10 INT 3 WIS 14 CHA 7; Perception +4, Stealth +6, passive Perception 14; Keen Smell; Pounce (a claw after 20 ft straight toward the target: DC 12 STR or prone; then a bonus Bite on the prone -- not built); Bite +4 1d6 + 2 piercing, Claw +4 1d4 + 2 slashing'
+    src: 'SRD 5.1 Panther (CR 1/4, 50 XP; Medium beast, unaligned): AC 12, 13 HP (3d8), speed 50, climb 40; STR 14 DEX 15 CON 10 INT 3 WIS 14 CHA 7; Perception +4, Stealth +6, passive Perception 14; Keen Smell; Pounce (a claw after 20 ft straight toward the target: DC 12 STR or prone; then a bonus Bite on the prone); Bite +4 1d6 + 2 piercing, Claw +4 1d4 + 2 slashing'
   },
   // THE MEDUSA (2026-12-19, the cutter seat cut-1219; art-wanted 137): the SRD 5.1 Medusa (srd/monsters/m.md), its sheet tools/medusa-sheet.py. A Pocket DM addition, unmet in the story, IN NO
   // FIGHT, ON NO TABLE (the MONSTROSITIES shelf, CR 6). BUILT: AC 15, 127 HP, speed 30, darkvision 60, Perception +4, Stealth +5, passive 14; Petrifying Gaze on the grid's gaze rule
@@ -1283,8 +1283,8 @@
   // gives it no Multiattack) -- Gore +8, 2d12 + 5 piercing, or Hooves +8, 2d10 + 5 bludgeoning; Trampling Charge on the grid's charge rule (js/traits.js: 20 ft walked this turn and a
   // gore that hits -- `only` -- DC 16 STR or prone, and its Hooves at the one knocked down as a bonus action at its turn's end -- `bonus`); Petrifying Breath on the grid's breath rule
   // (a 30-ft cone, DC 13 CON, the stone begun and restrained, the save again at the end of the target's next turn, then petrified; Recharge 5-6). NOT BUILT: the charge's "straight
-  // toward" (the rule reads the feet walked this turn, as the boar's and the knellback's do). Its sheet's `charge` row (the gallop, head down) is cut and played by nothing yet: a
-  // charging gorgon walks on its `walk`.
+  // toward" (the rule reads the feet walked this turn, as the boar's and the knellback's do). Its sheet's `charge` row (the gallop, head down) plays on the run-in (`gait`, js/battle.js
+  // Battle.chargeGait: a walk that brings its turn to 20 ft or more and ends with a foe in reach, its charge unspent; 12-19, the bestiary seat bestiary-1219).
   gorgon: {
     name: 'Gorgon', type: 'monstrosity', sheet: 'gorgon_p1', cr: '5', ac: 19, armor: 'natural armor', hp: 114, speed: 40, size: 2, reach: 5, darkvision: 60,
     abil: { str: 20, dex: 11, con: 18, int: 2, wis: 12, cha: 7 }, init: 0, perception: 14,
@@ -1294,9 +1294,8 @@
       gore: { name: 'Gore', atk: 8, dice: '2d12', mod: 5, type: 'piercing', reach: 5, row: 'attack' },
       hooves: { name: 'Hooves', atk: 8, dice: '2d10', mod: 5, type: 'bludgeoning', reach: 5, row: 'hooves' }
     },
-    multi: 1, charge: { ft: 20, dc: 16, only: 'gore', bonus: 'hooves' },
+    multi: 1, charge: { ft: 20, dc: 16, only: 'gore', bonus: 'hooves', gait: 'charge' }, // (gait: its gallop row on the run-in, js/battle.js Battle.chargeGait -- 12-19, Griz: "1 yes to charging gorgon"; the bestiary seat bestiary-1219)
     breath: { name: 'Petrifying Breath', shape: 'cone', ft: 30, ab: 'con', dc: 13, stone: true, recharge: 5 },
-    showSkip: ['charge'], // (the gallop row plays nowhere yet -- above; the gallery shows it)
     src: 'SRD 5.1 Gorgon (CR 5, 1,800 XP; Large monstrosity, unaligned): AC 19 (natural armor), 114 HP (12d10 + 48), speed 40; STR 20 DEX 11 CON 18 INT 2 WIS 12 CHA 7; Perception +4, condition immunity petrified, darkvision 60, passive Perception 14; Trampling Charge (20 ft straight toward a creature and a gore that hits: DC 16 STR or prone; then one Hooves attack at the prone as a bonus action); Gore +8 2d12 + 5 piercing; Hooves +8 2d10 + 5 bludgeoning; Petrifying Breath (Recharge 5-6): a 30-ft cone, DC 13 CON, a failure begins the stone and restrains, the save again at the end of its next turn: a success ends it, a failure petrifies'
   },
   // THE FEAST (11-26, the Thanksgiving seat; Griz: "Special Thanksgiving LobstaMonkee Fight (as they exist in the gameshow)", then "if we can get them as 'abberations' and into
