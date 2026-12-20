@@ -633,7 +633,9 @@
   // ingrith". First built as other words with the sheet still given; asked "he still gives it after Ingrith walked back, on words without 'alone'. Keep giving it?",
   // his answer: "3 no". So once she has walked back to the breach with them (ingrithWalks, or the seal made whole) the sheet is NOT given and Ulf says nothing of
   // it: it is the four's only while they are still the four that broke the camp alone -- talk to Ulf before walking her back)
-  HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."' };
+  HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."',
+    // (his words to Ingrith, the seat's draft: invented.json hw-ulf-tells-ingrith-1220 -- HW.ingrithAsk)
+    toIngrith: ['"Scalebeam. Before you take them anywhere, write this in your ledger: these four broke that camp alone. No file behind them."', 'He turns from her to the four of you. "This was in the station\'s chest for whoever did."'] };
   HW.tinyHutLine = function () { return HW.TINYHUT.line; };
   HW.tinyHutDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.clearedWithDwarves && !flags.ingrithWalks && !flags.breachSealed && !flags.tinyHutGiven); };
   HW.tinyHutGive = function (B) { var flags = B.roam.flags; flags.tinyHutGiven = 1; D.roam.give(B, 'sheet_tinyhut', 1, 'Ulf'); D.sfx('chest'); return (DS.DATA.items.sheet_tinyhut || {}).name || 'Sheet: Tiny Hut'; };
@@ -726,6 +728,11 @@
     var flags = B.roam.flags, u = B.units.filter(function (x) { return x.npc === 'ingrith'; })[0];
     var r = yield* HW.scene(B, { name: 'Ingrith Scalebeam', what: come ? 'first light, in the bay' : 'by the slate' }, function* (sc, res) {
       if (come) yield sc.narr([HW.INGRITH.come]);
+      // ULF TELLS INGRITH, THEN THE SHEET (12-20, bridge-1219). Asked "Should Ulf's first words hint that his sheet can be lost, or stay a quiet reward for talking to
+      // the warden?", his answer: "2 - have him tell Ingrith than award if they've cleared and she shows up/they talk to her before they talk to him". So the sheet
+      // cannot be lost: when she comes at first light, or is talked to at the bay, and they have broken the camp alone and not yet had Ulf's word (HW.tinyHutDue), Ulf
+      // says it to HER, and hands the four the Tiny Hut, before her ask. His "3 no" stands behind it: once she has walked back with them nothing is given
+      if (HW.tinyHutDue(flags)) { var nmH = HW.tinyHutGive(B); res.hut = nmH; yield sc.by(HW.WHO.ulf, HW.TINYHUT.toIngrith, 'glad'); yield sc.narr(['{y}' + nmH + '{/} to the pack.']); }
       res.a = yield sc.askBy(HW.WHO.ingrith, HW.INGRITH.ask, ['WALK WITH HER', 'NOT YET'], 'attentive');
       yield res.a === 0 ? sc.narr([HW.INGRITH.joins]) : sc.by(HW.WHO.ingrith, [HW.INGRITH.waits], 'weary');
     });
