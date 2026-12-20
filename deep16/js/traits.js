@@ -685,7 +685,7 @@
   function legHand(L) { return L.side === 'party' && !L.guest && !L.ally; }
   function legAtk(L, a) { return a.atk === 'weapon' ? L.weapon : L.attacks && typeof L.attacks === 'object' ? L.attacks[a.atk] : null; } // ('weapon': a hero's own blade)
   function legTargets(B, L, a) {
-    if (a.atk) { var at = legAtk(L, a); if (!at) return []; var rng = at.ranged ? at.range[1] : G.reachOf(L, at.reach); return B.units.filter(function (w) { return G.hostile(L, w) && G.standing(w) && !w.object && (at.ranged ? G.range : G.dist)(L, w) <= rng && M.sees(B, L, w) && (!at.ranged || G.los(L, w).clear) && !RU.charmedBy(L, w); }); }
+    if (a.atk) { var at = legAtk(L, a); if (!at) return []; var rng = at.ranged ? at.range[1] : G.reachOf(L, at.reach); return B.units.filter(function (w) { return G.hostile(L, w) && G.standing(w) && !w.object && (!at.needsHeld || (L.holding || []).indexOf(w) >= 0) && (at.ranged ? G.range : G.dist)(L, w) <= rng && M.sees(B, L, w) && (!at.ranged || G.los(L, w).clear) && !RU.charmedBy(L, w); }); }
     if (a.detect) return B.units.some(function (w) { return G.hostile(L, w) && G.standing(w) && w.conds.hidden; }) ? [null] : [];
     if (a.drain) return B.units.filter(function (w) { return G.standing(w) && w.conds.charmed && w.conds.charmed.by === L.id; });
     if (a.cast) return legCastTargets(B, L, a);
@@ -743,7 +743,7 @@
       var c = a.cost || 1, t = null, v = 0; if (c > L.legLeft) return;
       if (a.atk && legAtk(L, a)) {
         var at = legAtk(L, a), rng = at.ranged ? at.range[1] : G.reachOf(L, at.reach);
-        t = B.units.filter(function (w) { return G.hostile(L, w) && G.standing(w) && !w.object && (at.ranged ? G.range : G.dist)(L, w) <= rng && M.sees(B, L, w) && (!at.ranged || G.los(L, w).clear) && !RU.charmedBy(L, w); }).sort(function (p, q) { return p.hp - q.hp; })[0];
+        t = B.units.filter(function (w) { return G.hostile(L, w) && G.standing(w) && !w.object && (!at.needsHeld || (L.holding || []).indexOf(w) >= 0) && (at.ranged ? G.range : G.dist)(L, w) <= rng && M.sees(B, L, w) && (!at.ranged || G.los(L, w).clear) && !RU.charmedBy(L, w); }).sort(function (p, q) { return p.hp - q.hp; })[0]; // (a blow that needs its hold -- the vampire's legendary Bite, SRD 5.1 "one creature that is grappled by the vampire, incapacitated, or restrained", read by battle.js as its grip -- only at one it holds: battle.js refused the rest, "not in its grip: nothing", the legendary action spent. 12-19, the seat ai-1219, found by vampire1209 8)
         if (t) v = 2;
       } else if (a.detect) { if (B.units.some(function (w) { return G.hostile(L, w) && G.standing(w) && w.conds.hidden; })) v = 1; }
       else if (a.drain) { t = B.units.filter(function (w) { return G.standing(w) && w.conds.charmed && w.conds.charmed.by === L.id; })[0]; if (t) v = 3 * c; }

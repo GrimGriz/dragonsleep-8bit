@@ -2500,8 +2500,11 @@
               if (pushed) { u.anim = 'idle'; if (o && o.spend) T.move = 0; return; }
               continue;
             }
-            var atk = w.weapon || w.attacks.shortsword || w.attacks.longsword || w.attacks.bite
-              || w.attacks[Object.keys(w.attacks).filter(function (k) { return !w.attacks[k].ranged; })[0]]; // any melee attack (the morningstar)
+            // (not a blow that needs its hold -- the vampire's Bite, SRD 5.1 only at one it has grappled, incapacitated or restrained -- nor a grapple's own: 12-19, the seat ai-1219, found by
+            // vampire1209 8, the vampire's opportunity attack a Bite at the cleric it did not hold, refused below as "not in its grip")
+            var oaOK = function (a) { return a && !a.ranged && !a.needsHeld && !a.holdOnly; }, wa = w.attacks || {};
+            var atk = w.weapon || [wa.shortsword, wa.longsword, wa.bite].filter(oaOK)[0]
+              || wa[Object.keys(wa).filter(function (k) { return oaOK(wa[k]); })[0]]; // any melee attack (the morningstar)
             if (!atk) continue; // (no card for a swing it has nothing to make: 11-08, his record -- "Aurdin's owl: an opportunity attack on Willem." and nothing after)
             this.card(['{o}' + w.name + '{/}: an opportunity attack on ' + this.theOf(u) + '.']);
             if (u.conds.hidden) { delete u.conds.hidden; delete u.hidTotal; this.card(['{o}' + nameOf(u) + ' gives the position away: no longer hidden.{/}  {g}(an opportunity attack breaks stealth){/}'], 200); } // (10-04, Griz)

@@ -7014,6 +7014,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           var TXs = D.tactics, rt0 = TXs.rogueTurn;
           TXs.rogueTurn = function* (B, u) { var x0 = u.x, y0 = u.y, h0 = !!u.conds.hidden, r0 = yield* rt0.apply(this, arguments); B.logEntries.push({ id: null, text: 'SPY rogueTurn ' + u.name + ' ' + x0 + ',' + y0 + (h0 ? ' hidden' : '') + ' -> ' + u.x + ',' + u.y + ' took=' + r0 + ' left action ' + (u.turn && u.turn.action) + ' bonus ' + (u.turn && u.turn.bonus) }); return r0; };
         }
+        if (get('badbite', '')) { var atkBB = D.Battle.prototype.attack; D.Battle.prototype.attack = function (att, tgt, atk) { if (att && atk && atk.needsHeld && (att.holding || []).indexOf(tgt) < 0) repAL.errors.push('BADBITE R' + (this.round) + ' ' + att.name + ' > ' + (tgt && tgt.name) + ' holding ' + (att.holding || []).map(function (w) { return w.name; }).join(',') + ' :: ' + String(new Error().stack).split('\n').slice(2, 7).join(' | ')); return atkBB.apply(this, arguments); }; }
         var BxT = playAL(mkAL(decodeURIComponent(get('door', ''))), +get('rounds', 6));
         repAL.log = textAL(BxT); repAL.log.push('result ' + (BxT.result || 'none') + ' round ' + BxT.round);
         repAL.log.push.apply(repAL.log, BxT.units.map(function (u) { return u.name + ' ' + u.hp + '/' + u.maxhp + ' at (' + u.x + ',' + u.y + ')' + (u.dead ? ' dead' : ''); }));
@@ -7086,7 +7087,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // 6d and where no one of the other side has a shot at all (the fighter's handaxes gone), the perch is held as the 12-10 build made it
         var B6b = mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), f6 = B6b.units.filter(function (u) { return u.side === 'party'; })[0];
         if (f6) { f6.alt = null; f6.weapons = []; (B6b.inv || []).length = 0; } playAL(B6b, 1); var l6b = strip((B6b.log || []).join(' / '));
-        okAL('6d with no shot at all (the fighter\'s handaxes gone), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));        D.d = d0A;
+        okAL('6d with no shot at all (the fighter\'s handaxes gone), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));
+        // 7 (outside the lane's files: js/battle.js's opportunity attack, found by vampire1209 8 after the rebase) a vampire holding no one, a fighter walking out of its reach: its
+        // opportunity attack is a blow it can make -- its Unarmed Strike -- not a Bite that needs its hold (SRD 5.1), refused as "not in its grip"
+        var B7 = mkWM6('?npc=vampire&vs=fighter:5&lvl=5'), vp7 = kind(B7, 'vampire'), fi7 = cls(B7, 'fighter');
+        placeA(B7, [[vp7, 5, 5], [fi7, 6, 5]]); vp7.holding = []; vp7.reaction = 1; fi7.hp = fi7.maxhp = 300; var n7 = (B7.log || []).length;
+        D.rules.startTurn(fi7); B7.active = fi7; runA6(B7.moveAlong(fi7, [[7, 5], [8, 5]])); B7.active = null; var l7 = strip((B7.log || []).slice(n7).join(' / '));
+        okAL('7 the vampire\'s opportunity attack on the fighter leaving, holding no one: its Unarmed Strike, no Bite -- ' + l7.slice(0, 220), /opportunity attack/.test(l7) && /Unarmed Strike/.test(l7) && !/Bite|not in its grip/.test(l7));        D.d = d0A;
       }
     } catch (eAL) { repAL.errors.push(String(eAL && eAL.stack || eAL).slice(0, 900)); }
     var preAL = document.createElement('pre'); preAL.id = 'out'; preAL.textContent = 'BENCH16 ' + JSON.stringify(repAL); document.body.appendChild(preAL);
@@ -7787,8 +7794,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         r.stealth = 5; r.conds = {}; ps.forEach(function (f) { f.perception = 8; });
         Bh.nearOf = function () { return { side: 'front', bonus: 9, lvl: 2 }; }; // (every square in a cone's bright front: 8 + 9 = 17 against her 5 + 10)
         D.d = function (n) { return n === 20 ? 20 : n; };
-        Bh.round = 1; Bh.active = r; D.rules.startTurn(r); var hid = false, acted;
-        try { acted = runK(D.tactics.rogueTurn(Bh, r)); hid = !!r.conds.hidden; } finally { D.d = d0K; }
+        Bh.round = 1; Bh.active = r; D.rules.startTurn(r); var hid = false, acted, n0h = (Bh.log || []).length;
+        // (the Hide's own line, not her state at the turn's end: since 12-19 a hide with the action still hers is followed by her blow from it, which gives her away -- the AI lane's
+        // 12-11 item 4, his Harbinger card's "strikes Harbinger 20.04" then a hide and nothing; the seat ai-1219)
+        try { acted = runK(D.tactics.rogueTurn(Bh, r)); hid = !!r.conds.hidden || (Bh.log || []).slice(n0h).some(function (l) { return /hides: .*HIDDEN/.test(String(l)); }); } finally { D.d = d0K; }
         return { acted: !!acted, hid: hid, edges: Bh.stealthEdges ? Bh.stealthEdges(r) : null, shod: r.src && D.rules && r.src.equip && r.src.equip.feet };
       }
       tryK('the Hide estimate, run both ways', function () {
@@ -32676,14 +32685,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var buyR = PDk.buy(pkR.st, 'rugofsmothering'), unR = buyR.ok ? PDk.bind(pkR.st, [buyR.receipt.id]) : null, fillR = PDk.fill(pkR, 'hexfloor', 16);
       okK('P2 bought (' + (buyR.ok ? PDk.fmt(buyR.receipt.paid) : buyR.why) + ', the purse ' + PDk.fmt(cpR.purse) + '), bound as a unit (' + (unR ? PDk.unitName(unR) : '-') + '), and a CR 2 table on the hex floor takes it first: ' + fillR.foes.join(', ') + ' (theirs ' + fillR.mine + ')',
         buyR.ok && cpR.purse === PDk.START - 2000 && !!unR && fillR.mine === 1 && fillR.foes[0] === 'rugofsmothering');
-      // that table, fought by the class AI on both sides (&watch: the bench-balance pipeline's way) at six seeds: each ends, the rug fielded, and its grip lands in some
+      // that table, fought by the class AI on both sides (&watch: the bench-balance pipeline's way) at sixteen seeds: each ends, the rug fielded, and its grip lands in some
+      // (sixteen since 12-19, the seat ai-1219: six while the rogue spent her turns hiding into the rug's own blindsight, SEEN twice a turn -- the AI lane's 12-11 item 4, fixed -- which
+      // gave the speed-10 rug the rounds to reach someone; with her shooting it, four shooters drop it at range in R1-R2, and its grip lands in 1 seed of 16 -- the claim is the same)
       var tabK = [], wrapsK = 0, fieldK = true, endK = true;
-      for (var sK6 = 0; sK6 < 6; sK6++) {
+      for (var sK6 = 0; sK6 < 16; sK6++) {
         D.seed = 1126 * 7919 + sK6 * 101; var BL = D.npcFight('?npc=' + fillR.foes.join(',') + '&vs=fighter:3,cleric:3,rogue:3,wizard:3&lvl=3&map=hexfloor&watch', {}); D.battle = BL; BL.enter();
         var resL = drive(BL), rugL = BL.units.filter(function (u) { return u.kind === 'rugofsmothering'; })[0], lgL = (BL.log || []).join(' | '), wL = (lgL.match(/wraps /g) || []).length;
         tabK.push(resL + ' R' + BL.round + (wL ? ' ' + wL + ' wrap' + (wL > 1 ? 's' : '') : '')); wrapsK += wL; if (!rugL) fieldK = false; if (resL !== 'won' && resL !== 'lost') endK = false;
       }
-      okK('P3 that table fought at the DM\'s level 3 (four, the class AI on both sides), six seeds: ' + tabK.join(', ') + ' -- the rug fielded in each ' + fieldK + ', every one ended ' + endK + ', its Smother took hold ' + wrapsK + ' times', fieldK && endK && wrapsK > 0);
+      okK('P3 that table fought at the DM\'s level 3 (four, the class AI on both sides), sixteen seeds: ' + tabK.join(', ') + ' -- the rug fielded in each ' + fieldK + ', every one ended ' + endK + ', its Smother took hold ' + wrapsK + ' times', fieldK && endK && wrapsK > 0);
       // --- THE SHIELD GUARDIAN, A BRUTE (data/foes.js shieldguardian, js/constructs.js, tools/shieldguardian-sheet.py -- RULED 11-26, Griz: "cutter can leave it a brute,
       // the rest is grid seat stuff if all the animations are wired"): its block, every row on its sheet (the amulet's three waiting), Regeneration, its two Fists; no amulet
       var SG = D.FOES.shieldguardian, SS = SG && D.SHEETS[SG.sheet], aG = SS && SS.anims, fG = SG && SG.attacks.fist;
