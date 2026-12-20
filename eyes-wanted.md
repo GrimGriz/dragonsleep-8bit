@@ -53,9 +53,23 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - supersedes: nothing cut -- `eyes-hw-bridge-1219` (live, unseen) asks whether the road reads as a bridge twenty feet up; it now shows this face, and the card seat may fold this entry's question into that card rather than write a second
 - commits: the road seat's branch `claude/bridge-1219` (the desk's hashes once landed)
 
+### 2026-12-19 -- the bestiary seat (bestiary-1219) -- the gorgon gallops on its charge's run-in
+- built: `data/foes.js` gorgon `charge.gait: 'charge'`; `js/battle.js` Battle.chargeGait -- a walk of its own turn that brings it to 20 ft or more and ends with a foe in reach, its charge unspent, plays the `charge` row (the gallop, head down) in place of `walk`; `js/ui.js` loops it as a gait; `js/show.js` shows it four squares and more toward the watchers; its `showSkip` gone. The giant boar unchanged (no row, no gait: it walks)
+- see it: `deep16/?show=gorgon&want=charge&lvl=3&seed=1` -- the show's gallop at frame ~500 ("Four squares and more at a gallop"); the rule's own run-in in a watched fight, `deep16/?npc=gorgon&vs=fighter:3,cleric:3,rogue:3,wizard:3&lvl=3&watch&seed=2` (its charge home, a hero knocked down, in round 6)
+- judge: that the gallop reads as a charge -- the head down, the legs at a run, the speed of the steps matching the slide across the squares -- and that it turns to the Gore cleanly at the end of the run
+- his words: *"1 yes to charging gorgon"* (asked *"Should a charging gorgon (or boar) play its drawn gallop row as it runs in?"*)
+- commits: the bestiary seat's branch `claude/bestiary-1219`, `b5b3481c` (the desk's hashes once landed)
+
+### 2026-12-19 -- the bestiary seat (bestiary-1219) -- the panther's Pounce takes its bonus Bite
+- built: `data/foes.js` panther's Claw `proneBonus: 'bite'`; `js/battle.js` marks the one its knockdown laid prone; `js/traits.js` TR.after strikes the Bite at its turn's end (the gorgon's `charge.bonus` shape), the card "The Panther falls on <hero>! (its bite for the bonus action)"
+- see it: `deep16/?npc=panther,panther,panther&vs=wizard:3,cleric:3&lvl=3&watch&seed=8` -- round 1, frame ~700: a pounce knocks the wizard down and the Bite follows (the dice are the seed's, not pinned: a card seat may want a staged show)
+- judge: that the leap, the knockdown and the Bite read as one beat -- the `pounce` row, the hero down, then the `bite` row on the one lying there
+- his words: *"yes to both"* (asked *"Should the panther get its bonus Bite built?"*, after the SRD 5.1's *"If the target is prone, the panther can make one bite attack against it as a bonus action"*)
+- commits: the bestiary seat's branch `claude/bestiary-1219`, `b5b3481c` (the desk's hashes once landed)
+
 ### 2026-12-19 -- the cutter seat (cut2-1219) -- the gorgon, its breath and its Trampling Charge (art-wanted 138)
 - built: `tools/gorgon-sheet.py` -> `deep16/art/gorgon_p1` (five views of idle, walk, Gore, Hooves, Charge, Breath, flinch, Fall, prone; cut from the art desk's 1x reviews, the SE and S Charge and the N and NE Prone re-scaled from the sources to match their views); `data/foes.js` `gorgon`, the SRD 5.1 block whole: Gore or Hooves, Petrifying Breath on the grid's breath rule (30-ft cone, DC 13 CON, the stone begun), Trampling Charge (a gore after 20 ft: DC 16 STR or prone, then its Hooves as a bonus action -- `js/traits.js` `charge.only`, `charge.bonus`, new); the Pocket DM's stores only (MONSTROSITIES, CR 5)
-- see it: `deep16/?show=gorgon&lvl=3` -- every row played twice, the breath staged on the heroes; the gallop row (`charge`) plays nowhere yet, the gallery shows it
+- see it: `deep16/?show=gorgon&lvl=3` -- every row played twice, the breath staged on the heroes; the gallop row (`charge`) plays nowhere yet, the gallery shows it (since 12-19 it plays on the run-in and in this show: the bestiary seat's entry above)
 - judge: that it stands Large beside the heroes and the same size in all eight facings; the Breath's green cone leaves the muzzle at frame 4; the Hooves rear and stamp; the Fall lies down in one piece and the Prone matches its end
 - his words: *"Start the cutter"*
 - commits: the cutter seat's branch `claude/cut2-1219` (the desk's hashes once landed)
