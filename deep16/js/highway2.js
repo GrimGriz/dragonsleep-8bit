@@ -784,6 +784,66 @@
   var C2 = D.circles; // (a fight held for its sheet with its figures, as the road's props are: js/circles.js C.propSheets)
   if (C2 && C2.propSheets) { var ps2 = C2.propSheets; C2.propSheets = function (def) { var out = ps2.apply(this, arguments); if (def && def.hwArt && HW.BREACH_ART[def.hwArt.key] && D.SHEETS && D.SHEETS[BRS] && out.indexOf(BRS) < 0) out.push(BRS); return out; }; }
 
+  // ---------------------------------------------------------------- THE BRIDGE'S STONE FACE (2026-12-19, the road seat bridge-1219)
+  // Art-wanted 141 paste 2, road-1219's own ask ("the bridge's side face (arches and piers) for the cave's cliff there"), the art desk's HWBRIDGE-P1-141-CUTTER-HANDOFF,
+  // cut to hwbridge_p1 (tools/hwbridge-sheet.py): four cells of dressed stone, 64 x 192 -- an arch span, a pier, a cracked arch span, a deck end. His word to the lanes
+  // desk on starting this seat, 2026-12-19: "yes to both". The bridge of `8d89ae08` wore the cave's raw cliff on its side and read as a bank; here its EAST face, the
+  // one the eye sees (x 23, y 9 to 40), is the masonry: sixteen cells from the north abutment, each TWO squares of the face (a cell is 64 px across, a square of a face
+  // 32), by the art desk's map -- a deck end at each end, piers at y 13, 17, 21, 25, 29, 33, 37, a span on every square between, one of them the cracked one.
+  // HOW IT IS DRAWN: in the raised square's own picture (js/iso.js bake, the map's `ledgeArt`), so the sort is the deck's own -- a face is drawn with its square, under
+  // whoever stands on the deck and before whoever stands on the cavern's floor in front of it; nothing is a prop. The code's face is CLEARED out of the square's picture
+  // first and the cell's half laid in its place, so an arch's opening is clear through: what shows in it is what the floor painted there before the bridge -- the chasm's
+  // dark beyond, and under the deck nothing at all (no square is under it). The squares' rules are untouched: the deck, the drop, the fall, and what a hand or a rope
+  // climbs (HW.CLIMB) are as road-1219 left them. A cell is 160 px of drop -- twenty feet at the game's heights (D.hscale 2, js/main.js); at any other height (a bench
+  // at &hscale=1) the code's face stands, since the art would not fit it. The sheet not come yet: the code's face this time, the floor baked again when it comes.
+  var BGS = HW.BRIDGE_SHEET = 'hwbridge_p1';
+  HW.BRIDGE_ART = { hw_causeway: { x: 23, y: 9, drop: 160,
+    cells: ['deck_end', 'arch_span', 'pier', 'arch_span', 'pier', 'arch_span', 'pier', 'arch_span', 'pier', 'arch_span_cracked', 'pier', 'arch_span', 'pier', 'arch_span', 'pier', 'deck_end'] } };
+  // the cell on a square of the floor `key` (x, y the floor's own), and which half of it: `sx` the half's left edge in the cell (32: the square nearer the abutment at
+  // y 9, the cell's upper right; 0: the next one south, its lower left), `dy` how far under the square's own face-top the half starts
+  HW.bridgeCell = function (key, x, y) {
+    var A = HW.BRIDGE_ART[key]; if (!A || x !== A.x) return null;
+    var k = y - A.y, i = Math.floor(k / 2); if (k < 0 || i >= A.cells.length) return null;
+    return { cell: A.cells[i], i: i, sx: k % 2 ? 0 : 32, dy: k % 2 ? 0 : 16 };
+  };
+  var bgSheet = function () { var sh = D.SHEETS && D.SHEETS[BGS], im = sh && D.images && D.images[sh.image]; return im && im.naturalWidth ? { sh: sh, im: im } : null; };
+  var bgBox = function (name) { var sh = D.SHEETS && D.SHEETS[BGS], t = sh && sh.tiles[name]; return t ? t.split(' ')[0].split(',').map(Number) : null; };
+  HW.askBridge = function (m) { // (the sheet asked for once a floor: when it comes, the floor baked again)
+    if (!m || m.hwBridgeAsked || !D.spr || !D.spr.load || D.spr.offline || !D.SHEETS || !D.SHEETS[BGS]) return; m.hwBridgeAsked = true;
+    D.spr.load(D.SHEETS[BGS].image).then(function () { if (iso.map === m && bgSheet()) { iso.rebake(m); m.sorted = null; } });
+  };
+  HW.bridgeLast = null; // (what the last bake laid of it: the bench reads this)
+  // a square's east face in its own picture: `o` as js/iso.js gives it (ox, oy the top diamond's middle, faceH the face's height). The face is the 32 columns right of
+  // ox, column k from oy + 16 - floor(k / 2) down faceH
+  HW.bridgeFace = function (cx, m, s, o, y0) {
+    var def = m && m.def, B = def && def.hwBridge, A = B && HW.BRIDGE_ART[B.key], c = A && HW.bridgeCell(B.key, s.x, s.y + (y0 || 0)); if (!c) return false;
+    var L = HW.bridgeLast && HW.bridgeLast.m === m ? HW.bridgeLast : (HW.bridgeLast = { m: m, key: B.key, laid: {}, code: {}, n: 0 });
+    var k = s.x + ',' + s.y, east = m.isOpen(s.x + 1, s.y) ? m.gz(s.x + 1, s.y) : 0;
+    if (s.gz - east !== A.drop || o.faceH !== A.drop) { L.code[k] = 'drop ' + (s.gz - east); return false; } // (not the art's twenty feet: the code's face stands)
+    var S = bgSheet(), b = bgBox(c.cell); if (!S || !b) { L.code[k] = 'no sheet'; HW.askBridge(m); return false; }
+    for (var q = 0; q < 32; q++) cx.clearRect(o.ox + q, o.oy + 16 - Math.floor(q / 2), 1, o.faceH);
+    cx.drawImage(S.im, b[0] + c.sx, b[1], 32, b[3], o.ox, o.oy - 16 + c.dy, 32, b[3]);
+    delete L.code[k]; if (!L.laid[k]) L.n++; L.laid[k] = c.cell + ':' + c.sx;
+    return true;
+  };
+  var fxB0 = HW.FLOORX.hw_causeway; HW.FLOORX.hw_causeway = function (def) { if (fxB0) fxB0.apply(this, arguments); def.hwBridge = { key: HW.CAUSEWAY, y0: 0 }; };
+  if (iso && iso.load) {
+    var loadB0 = iso.load;
+    iso.load = function (def) {
+      var Bd = def && def.hwBridge && HW.BRIDGE_ART[def.hwBridge.key];
+      if (Bd) {
+        var la0 = def.ledgeArt && !def.ledgeArt.hwBridge ? def.ledgeArt : (def.ledgeArt && def.ledgeArt.la0) || null, y0 = def.hwBridge.y0 || 0; // (js/caveart.js's, set as this load began)
+        def.ledgeArt = function (cx, m, s, o) { if (la0) la0.apply(this, arguments); HW.bridgeFace(cx, m, s, o, y0); };
+        def.ledgeArt.hwBridge = true; def.ledgeArt.la0 = la0;
+        HW.bridgeLast = null;
+      }
+      var m = loadB0.apply(this, arguments);
+      if (Bd && m && !bgSheet()) HW.askBridge(m);
+      return m;
+    };
+  }
+  if (C2 && C2.propSheets) { var ps3 = C2.propSheets; C2.propSheets = function (def) { var out = ps3.apply(this, arguments); if (def && def.hwBridge && HW.BRIDGE_ART[def.hwBridge.key] && D.SHEETS && D.SHEETS[BGS] && out.indexOf(BGS) < 0) out.push(BGS); return out; }; }
+
   // ---------------------------------------------------------------- THE MARCHES OF LEG TWO (js/highway.js HW.march reads HW.NEXT)
   L2.marchN = 'Three hours on the made road, north and down: no seals in these walls, only the dark where the cavern would not take one, and the road going on through it.';
   L2.marchS = 'Three hours back up the made road, south.';
@@ -821,7 +881,7 @@
     return m;
   };
   HW.CROP.hw_causeway = 6;
-  if (D.MAPS) D.MAPS.hw_causeway_fight = HW.fightMap2(HW.CAUSEWAY, HW.CROP.hw_causeway, 43, [[20, 34], [21, 34], [22, 34], [23, 34], [21, 35], [22, 35]]);
+  if (D.MAPS) { D.MAPS.hw_causeway_fight = HW.fightMap2(HW.CAUSEWAY, HW.CROP.hw_causeway, 43, [[20, 34], [21, 34], [22, 34], [23, 34], [21, 35], [22, 35]]); D.MAPS.hw_causeway_fight.hwBridge = { key: HW.CAUSEWAY, y0: HW.CROP.hw_causeway }; } // (the bridge's stone face on the grid map too: HW.BRIDGE_ART)
   // (the bench's fight is the one with the king: he stands with the four, held back -- `measure`, js/pyro.js)
   if (D.FIGHTS) D.FIGHTS.push({ id: 'hwroper', story: true, level: 6, map: 'hw_causeway_fight', name: 'The Thing by the Bridge', sub: 'the highway, leg two: the great cavern', music: 'boss', guests: ['pyro'], measure: true,
     intro: L2.roperBridge + ' It has an eye.',
