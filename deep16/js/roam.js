@@ -216,7 +216,7 @@
         if (I.pressed('order')) R0.keys.push('order');
         if (I.pressed('dice')) R0.keys.push('fight'); // (F: an encounter now -- the test's own key)
         if (R0.mode === 'walk' && I.pressed('a')) R0.keys.push('use'); // (E: the thing beside the token -- the mark, the stair, the bucket: the 8-bit's USE)
-        R0.hover = m.inside ? D.iso.pick(m.x, m.y, 0) : null; R0.hoverXY = m.inside ? [m.x, m.y] : null; // (the square under the mouse: ORDER's box, and the walk's path to it)
+        R0.hover = m.inside ? D.iso.pick(m.x, m.y, R.pickZ()) : null; R0.hoverXY = m.inside ? [m.x, m.y] : null; // (the square under the mouse: ORDER's box, and the walk's path to it)
         if (R0.mode === 'order' && m.rclick && m.inside) R0.keys.push('turn'); // (a right click in ORDER: the formation as it stands facing the next way -- Griz, 10-13: "rightclick shows the ordering in different facings")
       }
       if (R0 && I.pressed('list')) R.showMap = !R.showMap; // (L: the floor map -- the whole Wet, what they saw, the ground and its ways out)
@@ -417,7 +417,7 @@
       if (ck) {
         // a click walks a short way only (10-14, Griz: "trying to get the hand pop-up by clicking on the rune is hilarious. Click to move only on squares within x ft (30-50?)":
         // the seat's pick, 50 ft by the path); and a click on the mark itself, while it is drawn on its wall, is a hand on it -- from beside it, walking there first if near
-        var mk = R.runeAt(B, ck.x, ck.y), sq = mk ? null : D.iso.pick(ck.x, ck.y, 0);
+        var mk = R.runeAt(B, ck.x, ck.y), sq = mk ? null : D.iso.pick(ck.x, ck.y, R.pickZ());
         if (mk) {
           var pm = R.besidePath(B, mk.sq);
           if (pm && pm.length * 5 <= R.clickFt()) { yield* R.walkBeside(B, mk.sq); if (Math.max(Math.abs(R0.token.x - mk.sq[0]), Math.abs(R0.token.y - mk.sq[1])) <= 1) yield* R.fire(B, mk.trig, mk.sq); }
@@ -481,6 +481,11 @@
       yield 1;
     }
   };
+  // THE SQUARE A CLICK MEANS ON A FLOOR OF HEIGHTS (12-19, the road seat bridge-1219; his note of 12-20 on the road's card: "getting can't move here clicks"): the walk
+  // asks js/iso.js for the square under the mouse at height 0 first (the street under a roof), so on a floor where low ground lies BEHIND high ground on the screen -- the
+  // chasm behind the bridge's deck, the rune-room behind First Lamp's bay -- a click on the high square took the hidden low one: "No way there from here" on the bridge,
+  // a walk into the rune-room at the lamp. A floor that says `pickFront` is asked for the front-most square, the one the eye sees (the road's floors: js/highway.js)
+  R.pickZ = function () { return R.def && R.def.pickFront ? null : 0; };
   R.step = function* (B, u, to) {
     var dx = to[0] - u.x, dy = to[1] - u.y;
     u.tween = { fx: u.x, fy: u.y, fz: G.gzAt(u, u.x, u.y), t: 0, dur: STEP, mode: null };
@@ -2225,7 +2230,7 @@
       var ck = R0.clicks.shift();
       t = R0.token;
       if (ck) {
-        var sq = D.iso.pick(ck.x, ck.y, 0);
+        var sq = D.iso.pick(ck.x, ck.y, R.pickZ());
         if (sq) {
           var who = R0.rest.filter(function (u) { return u.x === sq.x && u.y === sq.y; })[0];
           if (who) { sel = who; R0.sel = who; D.sfx('confirm'); }

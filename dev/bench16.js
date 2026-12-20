@@ -5429,6 +5429,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         D.hscale = 1; var B7b = floorH2('?roam=hw_causeway&at=21,40&face=0,-1'), L7b = HW2.bridgeLast || {}, why7b = Object.keys(L7b.code || {}).map(function (k) { return L7b.code[k]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }); D.hscale = hs7;
         var B7c = floorH2('?roam=hw_causeway&at=21,40&face=0,-1'), m7c = B7c.map, G7 = D.grid, fl7 = RH2.flood(B7c.roam.token, [21, 40], 600);
         okH2('at a height the art does not fit (&hscale=1) the code\'s face stands: "' + why7b.join('", "') + '"; and the squares\' rules as road-1219 left them: the deck four squares (' + [20, 21, 22, 23].every(function (x) { return m7c.at(x, 24).walk && m7c.at(x, 24).ch === '='; }) + '), the floor at its foot walked (' + !!fl7['24,24'] + '), the bridge\'s face sheer by hand (DC ' + G7.climbDC(8, { size: 1 }, G7.faceKind(23, 24)) + ', ' + (G7.faceKind(23, 24) || 'sheer') + '), the floor\'s faces ' + JSON.stringify(HW2.CLIMB.hw_causeway.faces),
+          (function () { // 7. A CLICK ON THE DECK IS THE DECK (12-19, bridge-1219; his "getting can't move here clicks"): the walk asked the square under the mouse at height 0, and the
+            // chasm's squares lie behind the deck's on the screen -- every click on the bridge took one and said "No way there from here". The road's floors of heights say
+            // pickFront, and the walk asks for the front-most square
+            var isoP = D.iso, tk = B7c.roam.token, bad = [], n = 0, zoom0 = isoP.zoom, pz = RH2.pickZ ? RH2.pickZ() : 0;
+            [[21, 36], [21, 28], [21, 20], [21, 12]].forEach(function (f) {
+              isoP.lookAt(f[0], f[1], m7c.at(f[0], f[1]).gz);
+              for (var y = f[1] - 4; y <= f[1] + 4; y++) for (var x = 20; x <= 23; x++) { var s = m7c.at(x, y), c = isoP.center(x, y, s.gz), a = isoP.toScreen(c.x, c.y), p = isoP.pick(a.x, a.y, pz), p0 = isoP.pick(a.x, a.y, 0); n++; if (p !== s) bad.push(x + ',' + y + '>' + (p ? p.x + ',' + p.y : 'none')); if (p0 && p0.chasm) bad.z0 = (bad.z0 || 0) + 1; }
+            });
+            isoP.zoom = zoom0;
+            okH2('a click on the deck is the deck: the floor says pickFront (' + !!RH2.def.pickFront + '), the walk asks for the front-most square (R.pickZ ' + pz + '); ' + n + ' deck squares clicked at their middles from four camera stands, ' + bad.length + ' took another square (' + bad.slice(0, 4).join(' ') + '); asked at height 0, as the walk did, ' + (bad.z0 || 0) + ' of them took a square of the chasm',
+              RH2.def.pickFront === true && pz === null && n === 144 && bad.length === 0 && (bad.z0 || 0) > 40);
+            return true;
+          })() &&
           why7b.join() === 'drop 80' && [20, 21, 22, 23].every(function (x) { return m7c.at(x, 24).walk && m7c.at(x, 24).ch === '='; }) && !!fl7['24,24'] && G7.climbDC(8, { size: 1 }, G7.faceKind(23, 24)) === 22 && G7.faceKind(23, 24) === null && JSON.stringify(HW2.CLIMB.hw_causeway.faces) === '[[24,6,19,38,"rough"],[17,6,3,3,"rough"],[17,41,3,3,"rough"]]');
         // 6. HIS FALL: the reload
         var g7 = RH2.after(B6, 'pyro', null, []), st7, k7 = 0, cards7 = [], card7 = B6.card; B6.card = function (ls) { cards7.push([].concat(ls).join(' ')); return card7.apply(this, arguments); };

@@ -764,6 +764,7 @@
     if (key === HW.BREACH) { def.tents = HW.CUT.tents.map(function (t) { return t.slice(); }); def.fire = HW.CUT.fire.slice(); def.bones = HW.CUT.bones.map(function (b) { return b.slice(); }).concat(flags[HW.CUT.flag] ? HW.SCOUTS.corpses.map(function (b) { return b.slice(); }) : []); def.rubble = true; def.hwRug = { at: HW.RUG.at.slice(), found: !!flags[HW.DEAD.hw_breach.flag] }; } // (the camp's tents, fire and bones: js/circles.js, goblincamp_p1)
     if (HW.FLOORX[key]) HW.FLOORX[key](def, flags, key); // (leg two's floors: js/highway2.js)
     def.caveArt = true; // (the cave's floor and walls, the stalagmites and stalactites, and the king's road on every '=' in hwfloor_p1: js/caveart.js)
+    if (HW.HEIGHTS[key]) def.pickFront = true; // (a click means the square the eye sees: js/roam.js R.pickZ, 12-19)
     def.exitsOnly = true; def.fightDoors = HW.endRows(def.rows); // (a fight here leaves by the road's ends alone: HW.endRows, his note of 12-09)
     def.hwSeals = HW.sealsOf(key, flags);
     def.ft = 5; if (!HW.STATIONS[key]) def.hud = 'The Highway';
