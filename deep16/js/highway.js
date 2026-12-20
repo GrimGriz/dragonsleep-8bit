@@ -635,7 +635,8 @@
   // it: it is the four's only while they are still the four that broke the camp alone -- talk to Ulf before walking her back)
   HW.TINYHUT = { line: '"You cleared it alone. This was in the station\'s chest for whoever did."',
     // (his words to Ingrith, the seat's draft: invented.json hw-ulf-tells-ingrith-1220 -- HW.ingrithAsk)
-    toIngrith: ['"Scalebeam. Before you take them anywhere, write this in your ledger: these four broke that camp alone. No file behind them."', 'He turns from her to the four of you. "This was in the station\'s chest for whoever did."'] };
+    toIngrith: ['"Scalebeam. Before you take them anywhere, write this in your ledger: these four broke that camp alone. No file behind them."', 'He turns from her to the four of you. "This was in the station\'s chest for whoever did."'],
+    told: '"Scalebeam. Write this in your ledger before you take them anywhere: these four broke that camp alone. They have had the station\'s thanks for it already."' };
   HW.tinyHutLine = function () { return HW.TINYHUT.line; };
   HW.tinyHutDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.clearedWithDwarves && !flags.ingrithWalks && !flags.breachSealed && !flags.tinyHutGiven); };
   HW.tinyHutGive = function (B) { var flags = B.roam.flags; flags.tinyHutGiven = 1; D.roam.give(B, 'sheet_tinyhut', 1, 'Ulf'); D.sfx('chest'); return (DS.DATA.items.sheet_tinyhut || {}).name || 'Sheet: Tiny Hut'; };
@@ -733,6 +734,10 @@
       // cannot be lost: when she comes at first light, or is talked to at the bay, and they have broken the camp alone and not yet had Ulf's word (HW.tinyHutDue), Ulf
       // says it to HER, and hands the four the Tiny Hut, before her ask. His "3 no" stands behind it: once she has walked back with them nothing is given
       if (HW.tinyHutDue(flags)) { var nmH = HW.tinyHutGive(B); res.hut = nmH; yield sc.by(HW.WHO.ulf, HW.TINYHUT.toIngrith, 'glad'); yield sc.narr(['{y}' + nmH + '{/} to the pack.']); }
+      // (12-20 later: Ulf tells her EVERY time. The seat's lean, put to him by the lanes desk -- "Ulf tells Ingrith every time, one line" -- his words: "leans on the
+      // open question, cards, ship, then close". When they had talked to Ulf first and have the sheet, he still says it to her as she arrives, one line and no sheet;
+      // at her coming only, not at her ask again by the slate. The seat's draft, invented.json hw-ulf-tells-ingrith-1220)
+      else if (come && flags.tinyHutGiven && flags[HW.CUT.flag] && !flags.clearedWithDwarves) { res.told = true; yield sc.by(HW.WHO.ulf, [HW.TINYHUT.told], 'glad'); }
       res.a = yield sc.askBy(HW.WHO.ingrith, HW.INGRITH.ask, ['WALK WITH HER', 'NOT YET'], 'attentive');
       yield res.a === 0 ? sc.narr([HW.INGRITH.joins]) : sc.by(HW.WHO.ingrith, [HW.INGRITH.waits], 'weary');
     });
