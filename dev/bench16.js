@@ -19925,7 +19925,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   }
   // THE PANTHER'S BITE AND THE GORGON'S GALLOP, 12-19 (mode=bestiary1219; the bestiary seat bestiary-1219, Griz: "yes to both" and "1 yes to charging gorgon") -- A. the panther's
   // Pounce (SRD 5.1: "If the target is prone, the panther can make one bite attack against it as a bonus action"): a claw after 25 ft, the STR save failed, prone -- and at its turn's end
-  // (js/traits.js TR.after) its Bite on its `bite` row, the card "falls on", the bonus spent; B. none on a passed save; C. none on a claw with no run-up; D. none with its bonus spent;
+  // (js/traits.js TR.after) its Bite on its `bite` row, the card "falls on", the bonus spent; B. none on a passed save; C. none on a claw with no run-up; D. none with its bonus spent; K. one already prone when a claw after the run-up lands takes the Bite (his "any prone target"), L. not with no run-up;
   // E. the gorgon's run-in (js/battle.js Battle.chargeGait): 30 ft off, the AI's walk in plays `charge` and never `walk`; F. a 10 ft step in walks; G. a 25 ft walk that ends with no one
   // in reach walks; H. with its charge spent this turn it walks; I. the giant boar (no gait, no row asked) walks its 25 ft run-in; J. fought: four panthers' fights and four gorgons',
   // the bonus Bites struck and the gallops played
@@ -19940,20 +19940,24 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var UPB = BPB.units.filter(function (u) { return u.kind === 'panther'; })[0], FIPB = BPB.units.filter(function (u) { return u.side === 'party'; })[0];
       BPB.units.forEach(function (w) { if (w !== UPB && w !== FIPB) w.left = true; });
       okBE('A0 the block: the claw names its bonus blow "' + (UPB.attacks.claw.proneBonus || '') + '"', UPB.attacks.claw.proneBonus === 'bite');
-      var pounceBE = function (moved, rolls, noBonus) {
-        FIPB.x = UPB.x + 1; FIPB.y = UPB.y; FIPB.hp = FIPB.maxhp = 400; FIPB.ac = 5; FIPB.conds = {}; FIPB.saves = Object.assign({}, FIPB.saves, { str: 0 }); D.grid.setup(D.grid.map, BPB.units);
+      var pounceBE = function (moved, rolls, noBonus, preProne) {
+        FIPB.x = UPB.x + 1; FIPB.y = UPB.y; FIPB.hp = FIPB.maxhp = 400; FIPB.ac = 5; FIPB.conds = preProne ? { prone: true } : {}; FIPB.saves = Object.assign({}, FIPB.saves, { str: 0 }); D.grid.setup(D.grid.map, BPB.units);
         BPB.active = UPB; D.rules.startTurn(UPB); UPB.turn.moved = moved; UPB.anim = 'idle'; if (noBonus) UPB.turn.bonus = 0;
         var types = [], hurt0 = BPB.hurt; BPB.hurt = function (u, n, type) { if (u === FIPB) types.push(type); return hurt0.apply(this, arguments); };
         var cards = [], c0 = BPB.card; BPB.card = function (l) { cards.push(String(l && l.join ? l.join(' ') : l)); return c0.apply(this, arguments); };
         queueBE(rolls); var rows = runBE(BPB.attack(UPB, FIPB, UPB.attacks.claw), UPB), prone = !!FIPB.conds.prone, mark = UPB.turn.trample || null;
         var after = runBE(D.traits.after(BPB, UPB), UPB); BPB.hurt = hurt0; BPB.card = c0; D.d = d0BE;
-        return { rows: rows.join('/'), after: after.join('/'), prone: prone, mark: mark, types: types.join('+'), bonusLeft: UPB.turn.bonus, fallsOn: cards.some(function (c) { return /falls on/.test(c) && /bite for the bonus action/.test(c); }) };
+        return { rows: rows.join('/'), after: after.join('/'), prone: prone, mark: mark, save: cards.some(function (c) { return /STR save/.test(c); }), types: types.join('+'), bonusLeft: UPB.turn.bonus, fallsOn: cards.some(function (c) { return /falls on/.test(c) && /bite for the bonus action/.test(c); }) };
       };
       var pA = pounceBE(25, [19, 1, 19]), pB = pounceBE(25, [19, 20]), pC = pounceBE(0, [19, 1]), pD = pounceBE(25, [19, 1, 19], true);
       okBE('A the Pounce: 25 ft, a claw that hits, the save failed (a 1) -- ' + JSON.stringify(pA), pA.prone && pA.mark === FIPB.id && pA.after.indexOf('bite') >= 0 && pA.types === 'slashing+piercing' && pA.fallsOn && !pA.bonusLeft);
       okBE('B a passed save: no Bite ' + JSON.stringify(pB), !pB.prone && !pB.mark && pB.after.indexOf('bite') < 0 && pB.types === 'slashing');
       okBE('C a claw with no run-up: no save, no Bite ' + JSON.stringify(pC), !pC.prone && !pC.mark && pC.after.indexOf('bite') < 0 && pC.types === 'slashing');
       okBE('D its bonus action spent: knocked down, no Bite ' + JSON.stringify(pD), pD.prone && pD.after.indexOf('bite') < 0 && pD.types === 'slashing');
+      // (K, L: one already lying when the claw lands -- 12-19, Griz, asked "Should one already down get bitten too?": "any prone target")
+      var pK = pounceBE(25, [19, 19], false, true), pL = pounceBE(0, [19, 19], false, true);
+      okBE('K one already prone, a claw after 25 ft: no save, the Bite ' + JSON.stringify(pK), !pK.save && pK.mark === FIPB.id && pK.after.indexOf('bite') >= 0 && pK.types === 'slashing+piercing' && pK.fallsOn);
+      okBE('L one already prone, a claw with no run-up: no Bite ' + JSON.stringify(pL), !pL.mark && pL.after.indexOf('bite') < 0 && pL.types === 'slashing');
       // ---- E to I: the gallop on the run-in
       var walkInBE = function (kind, dx, o) {
         o = o || {};

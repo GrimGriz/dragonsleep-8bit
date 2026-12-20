@@ -3359,12 +3359,13 @@
       var ks = RU.save(tgt, 'str', atk.prone);
       this.card(['{r}' + nameOf(tgt) + '{/}: STR save  ' + RU.saveText(ks) + ' vs DC ' + ks.dc + '  ' + (ks.ok ? (offSq ? '{n}HOLDS THE EDGE{/}' : '{n}STAYS UP{/}') : offSq ? '{o}KNOCKED OFF THE EDGE{/}' : '{o}KNOCKED PRONE{/} {g}(half the move to rise){/}')]);
       if (!ks.ok) { if (offSq) yield* this.knockOff(tgt, offSq, att); if (!tgt.noProne && !RU.immuneTo(tgt, 'prone') && !(D.features && D.features.holdGround && D.features.holdGround(this, tgt, 'prone'))) tgt.conds.prone = true; D.sfx('hit'); }
-      // (atk.proneBonus: the blow of its block it may make at the one this knocked down, as a bonus action -- the charge's `bonus` shape, struck by js/traits.js TR.after at its
-      // turn's end. The panther's Pounce, SRD 5.1: "If the target is prone, the panther can make one bite attack against it as a bonus action"; 12-19, the bestiary seat
-      // bestiary-1219, Griz: "yes to both")
-      if (!ks.ok && atk.proneBonus && tgt.conds.prone && tgt.hp > 0 && att.turn) { att.turn.trample = tgt.id; att.turn.trampleWith = atk.proneBonus; }
       yield 24;
     }
+    // (atk.proneBonus: the blow of its block it may make at a prone target of this hit, as a bonus action -- the charge's `bonus` shape, struck by js/traits.js TR.after at its
+    // turn's end. The panther's Pounce, SRD 5.1: "If the target is prone, the panther can make one bite attack against it as a bonus action"; 12-19, the bestiary seat
+    // bestiary-1219, Griz: "yes to both"; then, asked "Should one already down get bitten too?", "any prone target" -- knocked down by this pounce or lying there already;
+    // the run-up its knockdown asks (atk.proneMoved) is the pounce's, so it is asked here too)
+    if (atk.proneBonus && !unsp && tgt.conds.prone && !tgt.dead && tgt.hp > 0 && att.turn && !(atk.proneMoved && (att.turn.moved || 0) < atk.proneMoved)) { att.turn.trample = tgt.id; att.turn.trampleWith = atk.proneBonus; }
     // a blow that begins the stone (atk.petrify: { dc } -- the cockatrice's bite, SRD 5.1: "against being magically petrified ... begins to turn to stone and is restrained";
     // the save again at the end of its next turn: js/grimoire.js M.stoneBegin, the grid's rules §2.7, 10-08)
     if (atk.petrify && !tgt.dead && tgt.hp > 0 && !tgt.conds.petrified && !tgt.conds.stoning && !RU.immuneTo(tgt, 'petrified')) {

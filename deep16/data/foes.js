@@ -1247,7 +1247,7 @@
   // THE PANTHER (2026-12-19, the cutter seat cut-1219; art-wanted 136): the SRD 5.1 Panther (srd/19-misc-creatures.md), its sheet tools/panther-sheet.py. A Pocket DM addition, unmet in
   // the story, IN NO FIGHT, ON NO TABLE (the BEASTS shelf, CR 1/4). BUILT: AC 12, 13 HP, speed 50, climb 40, Perception +4 and Stealth +6; Keen Smell (`keen`, js/rules.js RU.keen);
   // the Claw (+4, 1d4 + 2 slashing, first in its list: the AI's one blow a turn) and the Bite (+4, 1d6 + 2 piercing); Pounce -- a claw after 20 ft or more of moving (`proneMoved`,
-  // js/battle.js: the straight line read as the turn's distance moved, as the Harbinger's) plays the sheet's `pounce` row and asks DC 12 STR or prone; the one it knocks down takes its Bite as a bonus action at its turn's end (proneBonus,
+  // js/battle.js: the straight line read as the turn's distance moved, as the Harbinger's) plays the sheet's `pounce` row and asks DC 12 STR or prone; any prone target of that claw -- knocked down by it or lying already (his "any prone target") -- takes its Bite as a bonus action at its turn's end (proneBonus,
   // js/traits.js TR.after, the gorgon's charge.bonus shape; 12-19, the bestiary seat bestiary-1219, Griz: "yes to both", on the SRD's "If the target is prone, the panther can make one bite attack").
   panther: {
     name: 'Panther', type: 'beast', sheet: 'panther_p1', cr: '1/4', ac: 12, hp: 13, speed: 50, climbs: 40, size: 1, reach: 5,
