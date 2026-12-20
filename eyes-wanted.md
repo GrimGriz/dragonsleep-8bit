@@ -45,6 +45,22 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-20 -- the road seat (bridge-1219) -- the west half of the great cavern is a floor: both halves walked (his "1 a")
+- built: `deep16/js/highway2.js` THE WEST HALF A FLOOR: no chasm now. West of the bridge the cavern is the same floor twenty feet down, darker, with a scree of its own off the landing at each end of the bridge (x 16-17); the spire stands up off it, the stalagmite on it; nothing walks under the deck (the arches are seen through). The deck's sign and the fight's first line say a floor. Bench `hwbridge1219`
+- see it: `deep16/?roam=hw_causeway&at=21,44&face=0,-1&hour=12&lvl=3&flags=roperDead&fresh=1220west` -- (the thing dead, so the walk is free) north to the landing, west down the scree at 17,34-40 to the west floor, across to under the spire, back up the north scree. Steps: `['hw_causeway', 17, 40, 'the west scree, down off the landing']`, `['hw_causeway', 12, 24, 'the west floor: the bridge from its far side, the spire']`, `['hw_causeway', 27, 24, 'the east floor: the arches']`
+- judge: that both halves read as the cavern's floor and can be walked; that the west half reads as DOWN (it shows the eye no face under the deck: it is only drawn darker -- the seat's doubt); that the spire reads as standing up off that floor
+- his words: *"Bridge should be open at the bottom in a curve like an arch bridge, with both halves of the cavern accessible"*; *"1 a"*
+- supersedes: the live cards `eyes-hw-bridge-1219` (asks "on its spire over the chasm?"; its look says "the chasm west") and `eyes-hw-bridge-fight-1219` now show a floor west of the bridge -- re-word or cut them for this entry
+- commits: `claude/bridge-1219` `71b3b5d4`
+
+### 2026-12-20 -- the road seat (bridge-1219) -- the wheels' crossings SHOWN; the king leads (his "5 yes", "4 yes")
+- built: `deep16/js/highway2.js` THE CROSSING SHOWN: at either lamp the warden walks to the wheel's edge when the spin is the warden's, the party walks onto the hub, the wheel rises and turns, and the wheel they come out on turns as they arrive; "The light ... takes you" is not said. `deep16/js/highway.js`: the king is drawn a square ahead of the token as Ingrith is; with both, the king ahead and she beside. Benches `hwwheel1219`, `hwbeats1209`
+- see it: `deep16/?roam=hw_lamp2&at=30,20&face=1,0&hour=12&lvl=3&flags=lamp1,lamp2,lamp1circle,lampGiven,ledgerCharges&guest=pyro&fresh=1220cross` -- the king ahead of you; E on the wheel, TO FIRST LAMP (one charge). Then with no charge left, talk to Ulf at First Lamp (18,12) and take his spin back. Steps: `['hw_lamp2', 31, 20, 'the wheel: E, TO FIRST LAMP']`, `['hw_lamp1', 19, 13, 'Ulf: his spin, he walks to the wheel']`
+- judge: that walking onto the hub and the wheel's rise and turn read as the crossing, and the turn at the far end as arriving; that the warden's walk to the wheel is worth its seconds (Ulf's is long: the bay to the rune-room); that the king reads as leading
+- his words: *"5 yes"* (to "Second Lamp's wheel still says and does not show. Play it with figures too?"); *"4 yes"* (to "Should the king lead the same way as Ingrith once he walks with you?")
+- not seen by the seat: any of it on a screen (the wheel's use is E at the wheel, not driven headless); the door's flags as written give the lamp ONE charge (a flag is set to 1) -- check it with `dev/card-door.py` before carding
+- commits: `claude/bridge-1219` `12f94fa9`, `0dd305b7`
+
 ### 2026-12-20 -- the road seat (bridge-1219) -- a click on the bridge's deck walks you there (his "can't move here clicks")
 - built: `deep16/js/roam.js` `R.pickZ`, `deep16/js/highway.js` `pickFront` on the road's floors of heights: a click means the square the eye sees. On the bridge every click on the deck had taken a chasm square hidden behind it ("No way there from here"); at First Lamp a click in the bay beside the rune-room could take a rune-room square. Bench `hwbridge1219` check 7
 - see it: `deep16/?roam=hw_causeway&at=21,40&face=0,-1&hour=12&lvl=3&fresh=1220click` -- click north along the deck, square after square, to the far end; then `deep16/?roam=hw_lamp1&at=21,20&hour=12&lvl=3&fresh=1220click2` and click the bay's floor next to the rune-room's steps (13,18)
@@ -53,9 +69,9 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - commits: `claude/bridge-1219` `74674d8c`
 
 ### 2026-12-20 -- the road seat (bridge-1219) -- First Lamp's circle SHOWN: Ingrith at the wheel, the wheel woken, Pyro out of it, her going home
-- built: `deep16/js/highway.js` SHOWN, NOT SAID: Ingrith walks out of the party down to the wheel's edge, the wheel rises and turns, Pyro stands on the hub and walks up to the party, his words; she walks back with the Ledger-Lamp, her words; she walks down onto the hub, the wheel turns, she is gone. The rune-room is seen into while it plays. The three narrations that said it are not played. Ulf, after, hands the Tiny Hut on other words (`aa5bdafc`). Bench `hwbeats1209`
+- built: `deep16/js/highway.js` SHOWN, NOT SAID: Ingrith walks out of the party down to the wheel's edge, the wheel rises and turns, Pyro stands on the hub and walks up to the party, his words; she walks back with the Ledger-Lamp, her words; she walks down onto the hub, the wheel turns, she is gone. The rune-room is seen into while it plays. The three narrations that said it are not played. Ulf, after, gives NO Tiny Hut and says nothing of it (RE-CUT 12-20 on his *"3 no"*, `6ac0f9f5`; a bench holds it, `hwbeats1209`). Bench `hwbeats1209`
 - see it: `deep16/?roam=hw_lamp1&at=21,24&hour=10&lvl=3&flags=sealCleared,ingrithMorning,ingrithWalks,breachSealed&guest=ingrith&fresh=1220ci` -- walk two squares north into the bay; then talk to Ulf (19,12). Steps: `['hw_lamp1', 21, 22, 'into the bay: Ingrith goes to the wheel']`, `['hw_lamp1', 19, 13, 'Ulf: his word with the Tiny Hut']`
-- judge: that her walk to the wheel, the wheel's rise and turn, and the king coming out of it and up to you read as the thing happening; that her going home down into the wheel reads; that it is not too long (about twenty seconds of walking and wheel); that Ulf does not say you cleared it alone
+- judge: that her walk to the wheel, the wheel's rise and turn, and the king coming out of it and up to you read as the thing happening; that her going home down into the wheel reads; that it is not too long (about twenty seconds of walking and wheel)
 - his words: *"it reads instead of animates"*; *"it just says he does, he doesn't actually arrive through the wheel portal"*; *"yes, but make sure this dwarf doesn't say i cleared it alone after clearing it with ingrith"*
 - not seen by the seat: Pyro's own figure on the hub and walking (his sheet does not load in the headless probe; the walk is benched), the wheel's rise and turn in real time, the whole beat at speed
 - commits: `claude/bridge-1219` `ead217fa`, `aa5bdafc`
