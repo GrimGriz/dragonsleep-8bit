@@ -20002,6 +20002,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var pK = pounceBE(25, [19, 19, 19, 19], false, true), pL = pounceBE(0, [19, 19, 19, 19], false, true); // (four d20s: on one lying prone both blows roll with advantage)
       okBE('K one already prone, a claw after 25 ft: no save, the Bite ' + JSON.stringify(pK), !pK.save && pK.mark === FIPB.id && pK.after.indexOf('bite') >= 0 && pK.types === 'slashing+piercing' && pK.fallsOn);
       okBE('L one already prone, a claw with no run-up: no Bite ' + JSON.stringify(pL), !pL.mark && pL.after.indexOf('bite') < 0 && pL.types === 'slashing');
+      // ---- M, N: the gorgon's Hooves at one already down (12-20, Griz, asked whether they hit one already down as the panther's Bite does: "2 yes")
+      var BGM = D.npcFight('?npc=gorgon&vs=fighter:5&lvl=5', {}); D.battle = BGM; BGM.enter(); var kGM = 0; while (!BGM.order.length && kGM++ < 400) BGM.co.next();
+      var UGM = BGM.units.filter(function (u) { return u.kind === 'gorgon'; })[0], FIGM = BGM.units.filter(function (u) { return u.side === 'party'; })[0];
+      BGM.units.forEach(function (w) { if (w !== UGM && w !== FIGM) w.left = true; });
+      var trampleBE = function (moved, rolls) {
+        FIGM.x = UGM.x + 2; FIGM.y = UGM.y; FIGM.hp = FIGM.maxhp = 400; FIGM.ac = 5; FIGM.conds = { prone: true }; D.grid.setup(D.grid.map, BGM.units);
+        BGM.active = UGM; D.rules.startTurn(UGM); UGM.turn.moved = moved; UGM.anim = 'idle';
+        var types = [], hurt0 = BGM.hurt; BGM.hurt = function (u, n, type) { if (u === FIGM) types.push(type); return hurt0.apply(this, arguments); };
+        queueBE(rolls); runBE(BGM.attack(UGM, FIGM, UGM.attacks.gore), UGM); var mark = UGM.turn.trample || null;
+        var after = runBE(D.traits.after(BGM, UGM), UGM); BGM.hurt = hurt0; D.d = d0BE;
+        return { after: after.join('/'), mark: mark, charged: !!UGM.turn.charged, types: types.join('+') };
+      };
+      // (the d20s: the gore's two -- advantage on one lying beside it -- the STR save a 20, held, so only "already down" can bring the Hooves; then the Hooves' two)
+      var gM = trampleBE(20, [19, 19, 20, 19, 19]), gN = trampleBE(10, [19, 19, 19, 19]);
+      okBE('M the gorgon: one already down, a gore after 20 ft, the save held -- its Hooves ' + JSON.stringify(gM), gM.charged && gM.mark === FIGM.id && gM.after.indexOf('hooves') >= 0 && gM.types === 'piercing+bludgeoning');
+      okBE('N one already down, a gore after 10 ft: no charge, no Hooves ' + JSON.stringify(gN), !gN.charged && !gN.mark && gN.after.indexOf('hooves') < 0 && gN.types === 'piercing');
       // ---- E to I: the gallop on the run-in
       var walkInBE = function (kind, dx, o) {
         o = o || {};

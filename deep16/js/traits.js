@@ -97,6 +97,7 @@
       B.card(['{r}' + Nm(B, att) + ' charges home!{/}  ' + (cr ? c.dice + ' [' + cr.rolls.join(',') + '] = ' + cr.total + '  ' : '') + (big ? '{n}too big to knock down{/}' : 'STR ' + RU.saveText(sv) + ' vs DC ' + c.dc + '  ' + (sv.ok ? '{n}keeps their feet{/}' : '{o}KNOCKED DOWN{/}'))], 300);
       if (cr) B.hurt(tgt, cr.total, atk.type, { magic: !!atk.magic });
       if (sv && !sv.ok && tgt.hp > 0 && !tgt.noProne) { tgt.conds.prone = true; if (c.bonus) att.turn.trample = tgt.id; }
+      if (c.bonus && tgt.conds.prone && !tgt.dead && tgt.hp > 0) att.turn.trample = tgt.id; // (any prone target of the charge, knocked down by it or down already -- 12-20, Griz, asked whether the gorgon's Hooves hit one already down as the panther's Bite does: "2 yes"; the bestiary seat bestiary-1219)
       yield 16;
     }
     // the Harbinger's Pounce (ours, 10-08, the SRD lion's shape): the blow battle.js played on his `pounce` row -- 20 ft of his turn, the leap, the hit
