@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-21
 
+- 2026-12-21 · `ad3317c7` · eyes on the screen · THE CARD SEAT of 12-21: the eyes list's 18 entries as 18 cards, two benched with no card (`road1221`; `inn1104`, `spared1221`), `eyes-dwarf-costumes-1202` cut as moot; 197 rows to 214 (cards-1221) · *"archive, main to live, then close"*
+- 2026-12-21 · `ad3317c7` · eyes on the screen · The portraits show takes `&faces=`: a card shows only the faces it asks about (cards-1221)
 - 2026-12-21 · `4c94b5fd` · the story build · Sólskaft's cistern room: the conduit's mouth is in the wall over the tank and pours into it, the wall whole above it, the runnel gone; bench `cistern1221` (solskaft-1221) · *"that thing on the left has open black above it and it looks like it should be above the water and pouring into it"*
 - 2026-12-21 · `4c94b5fd` · the story build · The cistern room's bricked cut shows its whole arch, set into the full wall left of the tank, on the desk's lean; bench `cistern1221` (solskaft-1221) · *"brick cut and the other thing are low appearing and the cut is half a sprite?"*
 - 2026-12-21 · `1a8a8be8` · the story build · Sólskaft's falls-works redrawn: eight sheets cut and laid, the lift wheels on 3 x 3, the water unbroken from launder to tail race; bench `skfalls1222` (works-1222) · *"I started a redraw of all those fall water works in that other (not the little cistern) room - what came through before ceiling is in Fresh"*
