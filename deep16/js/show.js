@@ -800,6 +800,8 @@
       F.dark = false; F.sub = 'the show: ' + kinds.join(', ') + ' against ' + sideKinds.join(', ');
       F.intro = 'One side against the other, each by its own AI, in good light.' + (wantQ.length + askQ.length ? ' Asked about: ' + wantQ.concat(askQ).join(', ').toUpperCase() + ' -- each named on a card as it plays, twice a sheet, and the fight ends itself when all are in.' : '');
     } else if (wantQ.length + askQ.length) F.intro += ' Asked about: ' + wantQ.concat(askQ).join(', ').toUpperCase() + ' -- each named on a card as it plays.';
+    // a creature whose numbers are final says them (`hitDice` on its sheet, data/foes.js): the General's, RULED 11-25, "not until finalized after fight is built and benched"; 12-22, "They stand"
+    kinds.forEach(function (k, i) { var fd = D.FOES[k]; if (fd && fd.hitDice && kinds.indexOf(k) === i) F.intro += ' ' + fd.name + ': CR ' + fd.cr + ', hit dice ' + fd.hitDice + ', ' + fd.hp + ' HP.'; });
     var B = new D.Battle(Object.assign({ npc: { foes: foes, party: cast ? sideParty : ['wizard:' + L, 'wizard:' + L, 'fighter:' + L + ':dwarf', 'rogue:' + L + ':human'] }, watch: true,
       familiars: cast ? [] : [{ kind: 'bat', by: 'p0-wizard' }, { kind: 'snake', by: 'p1-wizard' }], fightDef: F }, o || {}));
     B.show = true; B.showTally = {}; B.showKind = {}; B.showRipple = get('ripple'); // (&ripple=body|mane: js/looks.js LK.ripple)

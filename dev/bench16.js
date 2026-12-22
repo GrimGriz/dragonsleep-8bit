@@ -164,6 +164,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 4. the egg beside the saves: an eighth, white, its words
       var eGC = D.house.EGGS, rcGC = D.house.eggRects(D.house.eggsOf({ flags: { eggBucket: 1, eggClocks: 1 } }), { x: 90, y: 60, w: 300, h: 86 });
       okGC('the eggs: ' + eGC.length + ', the eighth ' + eGC[7].id + ' ' + eGC[7].hue + ' (' + D.house.EGG_WORDS.clocks[0] + '), under the box beside the Bucket List', eGC.length === 8 && eGC[7].hue === 'white' && D.house.EGG_WORDS.clocks[0] === 'Even Broken Clocks' && D.magic.EGGS.clocks.line === 'Even Broken Clocks' && rcGC.length === 8 && rcGC[6].y === rcGC[7].y && rcGC[7].x > rcGC[6].x);
+      var shGC = D.show.fight('?show=generalgrim&lvl=3').o.fightDef.intro, sgGC = D.show.fight('?show=grimlock&lvl=3').o.fightDef.intro;
+      okGC('his show\'s card gives his CR and hit dice, a grimlock\'s none: "' + shGC.slice(-70) + '"', /General Grimlock Grim: CR 4, hit dice 7d6, 70 HP\./.test(shGC) && !/hit dice/.test(sgGC));
       okGC('the doors: ' + D.general.BEATS.map(function (b) { return b.id; }).join(), D.general.BEATS.map(function (b) { return b.id; }).join() === 'monologue,cut,bridge,room');
       okGC('what they pay: the General ' + RGC.mon8('generalgrim').xp + ' XP, Beholda ' + RGC.mon8('generalbeholda').xp, RGC.mon8('generalgrim').xp === 1100 && RGC.mon8('generalbeholda').xp === 700);
       var zGC = RGC.pick('grimcut', {}); okGC('the passage\'s own fights: ' + (zGC && zGC.list.join()), !!zGC && zGC.list.indexOf('grimlock') >= 0);
