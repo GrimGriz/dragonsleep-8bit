@@ -290,8 +290,8 @@
     var gN = B.units.filter(function (u) { return u.npc === 'gennet'; })[0], dN = B.units.filter(function (u) { return u.npc === 'doranIn'; })[0];
     var gAt = seat && gN ? [gN.x, gN.y] : T.gennet.slice(), dAt = seat && dN ? [dN.x, dN.y] : T.doran.slice();
     [gN, dN].forEach(function (u) { if (u) In.gone(B, u); }); if (seat) B.units = B.units.filter(function (u) { return seat.added.indexOf(u) < 0; }); // (the three who sat for the picture: the fight stands them at those same seats -- A.seatFight)
-    Y.gennet = In.unit(B, { id: 'gennetSup', kind: 'gennet', at: gAt, name: In.named(f), face: [0, 1], foe: true }); Y.gennet.yields = true; Y.gennet.flees = false;
-    Y.doran = In.unit(B, { id: 'doranSup', kind: 'doran', at: dAt, name: 'Doran Waterby', face: [1, 0], foe: true }); Y.doran.yields = true; Y.doran.flees = false;
+    Y.gennet = In.unit(B, { id: 'gennetSup', kind: 'gennet', at: gAt, name: In.named(f), face: [0, 1], foe: true }); Y.gennet.yields = true; Y.gennet.flees = false; Y.gennet.spared = true; // (spared: a melee blow leaves them at 1 and yielding -- js/battle.js hurt, 12-21)
+    Y.doran = In.unit(B, { id: 'doranSup', kind: 'doran', at: dAt, name: 'Doran Waterby', face: [1, 0], foe: true }); Y.doran.yields = true; Y.doran.flees = false; Y.doran.spared = true;
     asleep.forEach(function (u) { u.conds.asleep = { by: 'draught' }; u.conds.prone = true; });
     f.poisonFight = 1; R0.fights++; R0.lastOutcome = null;
     try { D.music('boss'); } catch (e) { }

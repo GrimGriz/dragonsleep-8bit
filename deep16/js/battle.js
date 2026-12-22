@@ -3223,7 +3223,7 @@
     if (melee) FX.slash(tgt, crit ? D.PAL.ramps.gold[4] : null);
     // (one blow, one concentration save on all it dealt: the fire, the smite, a mark's, the blade's, and a bite's poison on a failed save below -- B.blowEnd, the grid's rules §2.1)
     var hp0FT = tgt.hp; // (Follow-Through's carry reads what it had: below)
-    var bl = this.blow(); tgt.blowIn = bl; // (what rides the weapon's hit from js/features.js -- Colossus Slayer, Divine Strike -- banks here too: `blow: tgt.blowIn`)
+    var bl = this.blow(); bl.melee = melee; tgt.blowIn = bl; // (melee: a `spared` one's knock-out reads it, in hurt()) (what rides the weapon's hit from js/features.js -- Colossus Slayer, Divine Strike -- banks here too: `blow: tgt.blowIn`)
     if (fire) { FX.sparkle(tgt, 'fire', 12); this.hurt(tgt, fire, 'fire', { blow: bl }); }
     if (rad && !tgt.dead) this.hurt(tgt, rad, 'radiant', { blow: bl });
     var blowSrc = { magic: !!(atk.magic || atk.spell), blow: bl }; // (the weapon's magic, or a spell attack's: Stoneskin reads it in hurt())
@@ -3992,6 +3992,11 @@
       if (/fire|acid/.test(type || '')) { delete u.regenDown; u.dead = true; u.deadT = this.t; D.sfx('die'); this.card(['{o}' + Battle.theName(u) + ' burns where it lies. It is dead.{/}'], 260); }
       return;
     }
+    // SPARED (12-21, the lanes desk; his card eyes-sacrifice-full-1112, "killed doran with a crit...", then "Let's leave them at 1 HP, Doran dying would be a save reload in most plays
+    // and is fine rare"): one marked `spared` (the Waterbys at the supper, js/secondact.js) that a melee blow would drop is left at 1, and yields as anyone at half does. The SRD's own
+    // choice, made for the player (Knocking a Creature Out: "When an attacker reduces a creature to 0 hit points with a melee attack, the attacker can knock the creature out"). A
+    // spell, a shot or a throw kills as ever
+    if (u.spared && u.side === 'foe' && u.hp > 0 && n >= u.hp && src && src.blow && src.blow.melee) n = u.hp - 1;
     var hp0 = u.hp; u.hp = Math.max(0, u.hp - n);
     if (u.hp <= 0 && u.mounted) Battle.dismount(this, u); // (a rider dropped comes off the grey: its own figure and square to fall in -- Battle.mountUp, 11-05)
     if (u.traces) this.hitAtTraces = true; // (nothing shows now: from their next moves they run, or he turns to fight: ai.js turn)

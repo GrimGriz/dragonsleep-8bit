@@ -11440,6 +11440,41 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // the watch, the mail on its stands, the brewhouse vat, the smokehouse's two fires with the code's campfire gone from their squares; (4) the cistern's conduit mouth in its
   // west wall pouring toward the tank (his "the conduits mouth flows to nowhere") (RED: 117's wheels off their squares, the floor-level trough, the conduit's box in the floor,
   // the stock's cots, no stands, no vat, the code's fires, the mouth pouring along its wall)
+  // THE SUPPER'S KNOCK-OUT, 12-21 (mode=spared1221; the lanes desk): a critical in melee on Doran and on Gennet, marked as the supper marks them: 1 hit point and 'yielded',
+  // where a shot, and the same blow on one not marked, still drop them
+  if (get('mode', '') === 'spared1221') {
+    var repSP = { checks: [], errors: [] }, d0SP = D.d, ASP = D.secondact;
+    var okSP = function (what, v) { repSP.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var runSP = function (g) { var r, v, n = 0; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; } while (!r.done && n++ < 20000); };
+    try {
+      // 1. the two at the supper are marked, read off the source that makes them (the beat itself is walked by walk1113)
+      var srcSP = Object.keys(ASP).map(function (k) { return typeof ASP[k] === 'function' ? String(ASP[k]) : ''; }).join(' ');
+      okSP('the supper marks Doran and Gennet', srcSP.indexOf('Y.doran.spared = true') >= 0 && srcSP.indexOf('Y.gennet.spared = true') >= 0);
+      // 2. the blow itself, through Battle.attack: a natural 20 for far more than the target has
+      ['doran', 'gennet'].forEach(function (kind) {
+        var B = D.npcFight('?npc=panther&vs=fighter:3&lvl=3', {}); D.battle = B; B.enter(); var k = 0; while (!B.order.length && k++ < 400) B.co.next();
+        var p0 = B.units.filter(function (u) { return u.kind === 'panther'; })[0], h = B.units.filter(function (u) { return u.side === 'party'; })[0];
+        D.inn.gone(B, p0); var w = D.inn.unit(B, { id: kind + 'Sup', kind: kind, at: [p0.x, p0.y], name: kind, face: [1, 0], foe: true }); // (as the supper stands them)
+        var blow = function (spared, ranged) {
+          B.units.forEach(function (u) { if (u !== w && u !== h) u.left = true; });
+          h.x = w.x + 1; h.y = w.y; w.hp = w.maxhp; w.dead = false; w.ko = false; w.conds = {}; w.ac = 5; w.yields = true; w.flees = false; w.spared = spared; D.grid.setup(D.grid.map, B.units);
+          B.active = h; D.rules.startTurn(h);
+          var atk = Object.assign({}, h.weapon, { dice: '60d6' }); if (ranged) { atk.ranged = true; atk.range = [80, 320]; }
+          D.d = function (n) { return n === 20 ? 20 : d0SP.apply(this, arguments); };
+          try { runSP(B.attack(h, w, atk)); } finally { D.d = d0SP; }
+          return { hp: w.hp, dead: !!w.dead, over: B.over() };
+        };
+        var a = blow(true, false), b = blow(false, false), c = blow(true, true);
+        okSP(kind + ', spared, a blow in melee far past what it has: 1 hit point and yielded -- ' + JSON.stringify(a), a.hp === 1 && !a.dead && a.over === 'yielded');
+        okSP(kind + ', not marked, the same blow drops it -- ' + JSON.stringify(b), b.hp === 0);
+        okSP(kind + ', spared, a shot drops it as ever -- ' + JSON.stringify(c), c.hp === 0);
+      });
+    } catch (eSP) { repSP.errors.push(String(eSP && eSP.stack || eSP).slice(0, 900)); }
+    D.d = d0SP;
+    var preSP = document.createElement('pre'); preSP.id = 'out'; preSP.textContent = 'BENCH16 ' + JSON.stringify(repSP);
+    document.body.appendChild(preSP);
+    return;
+  }
   // HIS OPEN NOTES OF 12-11 ON SÓLSKAFT AND THE INN YARD, 12-19 (mode=solskaftinn1219; the solskaft-inn seat, started by the lanes desk of 12-19 on his "Do seats for the 'open
   // from 12-11'"): 1. Asmund's niche answers a click on its face ("niche should be clickable"); 2. the ladders drawn, the catwalk's four panes ("ladder up below and ladder down
   // on this side aren't clear", "4 lit glass panes"); 3. the cistern stair reached from the stable ("not if the player can't get to it..."), the cistern room's walls and the
