@@ -58,10 +58,16 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - commits: `cd4ecf5e`; bench `road1221`
 
 ### 2026-12-21 -- road-1221 -- Ingrith sets the way
-- built: she walks her own road (to the cut seal; after it, First Lamp) and the party follows her with nothing pressed; a click or an arrow breaks off and she waits where she is; E or a click on her follows again. The king the same, toward Second Lamp (`highway.js` THE WAY IS THEIRS)
+- built: she walks her own road (to the cut seal; after it, First Lamp) and the party follows her with nothing pressed; a click or an arrow breaks off and she waits where she is; E or a click on her follows again. (`highway.js` THE WAY IS THEIRS)
 - see it: `deep16/?roam=hw_lamp1&at=19,12&hour=7&lvl=3&flags=sealCleared,ingrithMorning,ingrithWalks&guest=ingrith&fresh=1221way` -- press nothing, she sets off after about three seconds
 - judge: does she lead and the party follow; is breaking off and following again plain. His words: *"yeah, but leading shouldn't be directed by the player"* (`eyes-hw-ingrith-leads-1220`, cut)
 - commits: `cd4ecf5e`; bench `road1221`, `hwbeats1209`
+
+### 2026-12-21 -- road-1221 -- the king follows the party
+- built: Pyro walks a square behind the party on the road and sets no way; with Ingrith walking too, she leads and he comes on behind (`highway.js` THE KING FOLLOWS)
+- see it: `deep16/?roam=hw_causeway&at=21,40&face=0,-1&hour=10&lvl=6&flags=roperDead&guest=pyro&fresh=1221kf` -- walk up the bridge and back
+- judge: does he read as following and watching them. His words: *"pyro can follow rather than lead the party, he's weighing them"*
+- commits: `9541e2d5`; bench `road1221`
 
 ### 2026-12-21 -- road-1221 -- the barrack-cut's cut wall
 - built: with the party in the barrack-cut, the seal-ledger's slate goes with its cut wall and the spout keeps its basin alone; both come back outside (`highway.js` HW.sealHung)
