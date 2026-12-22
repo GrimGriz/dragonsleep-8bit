@@ -17,7 +17,7 @@
   var D = window.D16, iso = D.iso, SK = D.solskaft, M = D.mines; if (!iso || !SK || !M) return;
   var A = SK.art = {}, HW = 32, HH = 16;
   A.on = !/[?&]props=code\b/.test(typeof location !== 'undefined' ? location.search || '' : '');
-  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1', 'skworks_p1', 'skgarrison_p1', 'skorchard_p1']; // (skworks_p1, skgarrison_p1, skorchard_p1: art-wanted 139, 12-11 -- tools/sk139-sheet.py) // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
+  A.SHEETS = ['skstone_p1', 'skstreet_p1', 'skcart_p1', 'skfun_p1', 'sklodge_p1', 'skassay_p1', 'skwheels_p1', 'skweir_p1', 'skrace_p1', 'skworks_p1', 'skgarrison_p1', 'skorchard_p1', 'skfalls_p1']; // (skfalls_p1: the falls-works redrawn, 12-21 -- tools/sk1222-sheet.py) // (skworks_p1, skgarrison_p1, skorchard_p1: art-wanted 139, 12-11 -- tools/sk139-sheet.py) // (skassay_p1: ART-140, the assay house's props, 11-12; skwheels/skweir/skrace: the waterworks, art-wanted 117, 12-08 -- tools/skwater-sheet.py)
   A.USED = {}; // (every tile a floor names, by floor -- the bench's check that each has a cell on a sheet: dev/bench16.js mode=solskaft1111)
   var use = function (key, names) { A.USED[key] = (A.USED[key] || []).concat(names); return names; };
   function where(name) { for (var i = 0; i < A.SHEETS.length; i++) { var sh = D.SHEETS && D.SHEETS[A.SHEETS[i]]; if (sh && sh.tiles[name]) return A.SHEETS[i]; } return null; }
@@ -256,6 +256,10 @@
   var WA = {};
   var frames = function (base, n) { var o = []; for (var i = 1; i <= n; i++) o.push(base + '_0' + i); return o; };
   WA.FPS = { wheel: 8, water: 6, slow: 4 };
+  // the redraw's loops, frame by frame in the order each plays (skfalls_p1.json `loops`, measured by tools/sk1222-sheet.py turn): the west wheel's page comes round at frame 8, so 3
+  // to 8; the hoist's and Ragna's were drawn turning against their water, so they play backward
+  WA.PLAY = { on4: [1, 2, 3, 4], back4: [4, 3, 2, 1], back8: [8, 7, 6, 5, 4, 3, 2, 1], west: [3, 4, 5, 6, 7, 8] };
+  WA.loop = function (base, order) { return order.map(function (n) { return 'w1222_' + base + '_0' + n; }); };
   // a module drawn square to the eye (the show fall: "the curtain source is nearly frontal, so check its X alignment and the seam in a multi-cell test") sheared down the x-run's
   // slope, each column 1 px lower for each 2 across from its anchor, so a run of them joins as one sheet; laid one a square they had stood as eight pillars stepped down the screen
   var SHEAR = {};
@@ -275,7 +279,8 @@
       var fr = p[0], fps = o.fps || WA.FPS.water, ph = o.phase == null ? s.x * 0.7 + s.y * 0.3 : o.phase;
       base.draw = function (ctx) {
         if (!A.ready()) return; var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000, nm = fr[Math.floor(t * fps + ph) % fr.length], c = o.shear ? WA.sheared(nm) : A.cell(nm, opt);
-        if (!c) return; var q = iso.center(s.x + (o.ox || 0), s.y + (o.oy || 0), s.gz), sc = iso.toScreen(q.x, q.y);
+        if (!c) return; if (o.cover) base.img = c; // (cover: the frame it stands in, for the x-ray -- js/ui.js xray counts only a prop with a picture, so a party behind a turning wheel showed no outline: 12-21)
+        var q = iso.center(s.x + (o.ox || 0), s.y + (o.oy || 0), s.gz), sc = iso.toScreen(q.x, q.y);
         if (o.tall) { ctx.save(); ctx.beginPath(); ctx.rect(Math.round(sc.x - c.ax) - 2, Math.round(sc.y - o.tall), c.canvas.width + 4, c.canvas.height + o.tall); ctx.clip(); } // (tall: only so many px of it above its foot -- the orchard's falls under the glass, one storey: 12-11)
         ctx.drawImage(c.canvas, Math.round(sc.x - c.ax), Math.round(sc.y - c.ay)); if (o.tall) ctx.restore(); }; // (oy: set back toward the square's far edge -- the orchard's falls coming in, 12-11)
       m.props.push(base);
@@ -303,24 +308,23 @@
     L.push([frames('smokehouse_fire', 4), sm1[0], sm1[1], { foot: [2, 1], fps: 1000 / 150, dry: true }], [frames('smokehouse_fire', 4), sm2[0], sm2[1], { foot: [1, 2], fps: 1000 / 150, dry: true, flip: true, phase: 2 }]);
     [['crate_tall', 17, 3], ['barrel', 22, 3], ['crate_low', 22, 4]].forEach(function (p) { var j = G(p[1], p[2]); L.push([p[0], j[0], j[1], { dry: true }]); });
     for (k = 7; k <= 14; k++) L.push(['wet_stone_v' + (1 + ((k * 3) % 4)), k, 25, { floor: true }]); L.push(['wet_stone_v2', 14, 24, { floor: true }]); // (the way behind the falls, west: 12-11, his "they'd do it symmetrical")
-    // THE WORKS RE-SEATED AND RAISED (art-wanted 139 page 1, 12-11, cut to skworks_p1 by tools/sk139-sheet.py -- his "1 yes" to the head trough raised and "2 it said 'west
-    // wheel' on the walkthrough marker, northwest corner - isn't aligning to tiles properly"): every piece registered at its footprint's rear vertex; the trough, its catch and
-    // both sluices hang at 140 px over row 1 -- the catch takes the launder through the ceiling and spills from its south lip into the tail race, both falls in the one piece (117's
-    // ceiling drop, the spill, retired); each sluice pours south into its wheel's crown; both wheels fed from the north
-    L.push([frames('w139_sluice_west_open', 4), X + 3, 1, { foot: [2, 1] }], [frames('w139_sluice_east_open', 4), X + 15, 1, { foot: [2, 1] }]); // (the two sluice gates, open: both wheels turn)
-    [5, 6, 7, 8, 11, 12, 13, 14].forEach(function (x) { L.push([frames('w139_head_trough_straight_x', 4), X + x, 1]); });       // (the head trough, gate to gate, at 140 px)
-    L.push([frames('w139_head_trough_catch_x', 4), X + 9, 1, { foot: [2, 1], d: 0.7 }]);                                       // (the catch: the launder's drop into it from the ceiling, the spill out of it to the tail race)
-    L.push([frames('w139_overshot_wheel', 8), X + 3, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                 // (the west wheel, overshot)
-    L.push([frames('w139_hoist_wheel', 8), X + 15, 2, { foot: [2, 3], fps: WA.FPS.wheel }]);                                   // (the east wheel, the two-way hoist: hoisting)
-    [3, 4, 15, 16].forEach(function (x) { L.push([frames('tail_pit', 4), X + x, 5, { floor: true }]); });                       // (the tail pits under the wheels)
+    // THE WORKS REDRAWN (12-21, the cutter seat works-1222, cut to skfalls_p1 by tools/sk1222-sheet.py -- his "I started a redraw of all those fall water works in that other (not
+    // the little cistern) room"; 139's w139_ pieces retired on this floor): the head trough, its catch and both sluices at 134 px over row 1, each lip on its wheel's crown; both
+    // lift wheels on 3 x 3, their A-frames' feet on the squares (his "isn't aligning to tiles properly"), the tail pit's gratings under each wheel where its water comes down
+    L.push([WA.loop('sluice_west_open', WA.PLAY.on4), X + 3, 1, { foot: [2, 1], phase: 0 }], [WA.loop('sluice_east_open', WA.PLAY.on4), X + 15, 1, { foot: [2, 1], phase: 0 }]); // (the two sluice gates, open: both wheels turn)
+    [5, 6, 7, 8, 11, 12, 13, 14].forEach(function (x) { L.push([WA.loop('head_trough', x < 9 ? WA.PLAY.back4 : WA.PLAY.on4), X + x, 1, { phase: 0 }]); }); // (the head trough, gate to gate, its water running away from the catch both ways)
+    L.push([WA.loop('catch', WA.PLAY.on4), X + 9, 1, { foot: [2, 1], d: 0.7, phase: 0 }]);                                     // (the catch: the launder's fall in from its stone lintel, the spill out of it to the tail race)
+    L.push([WA.loop('west_wheel', WA.PLAY.west), X + 3, 2, { foot: [3, 3], fps: WA.FPS.wheel, cover: true }]);                              // (the west wheel, overshot)
+    L.push([WA.loop('east_wheel', WA.PLAY.back8), X + 14, 2, { foot: [3, 3], fps: WA.FPS.wheel, cover: true }]);                            // (the east wheel, the two-way hoist: hoisting)
+    [4, 15].forEach(function (x) { [3, 4, 5].forEach(function (yy) { L.push([frames('tail_pit', 4), X + x, yy, { floor: true }]); }); }); // (the tail pits under the wheels, along each wheel's own run)
     L.push([frames('winding_drum', 4), X + 2, 6, { fps: WA.FPS.slow }], [frames('winding_drum', 4), X + 17, 6, { fps: WA.FPS.slow }]); // (the winding drums)
     L.push(['counterweight_stone', X + 1, 7, { foot: [2, 1], flip: true }], ['counterweight_iron', X + 17, 7, { foot: [2, 1], flip: true }]); // (the counterweights in their guides, the art's y-run laid along x)
     L.push(['lift_platform', X + 3, 8, { foot: [2, 2], d: 0.2 }], ['lift_platform', X + 15, 8, { foot: [2, 2], d: 0.2 }]);      // (the lifts in the rock behind the throne room, their platforms here)
     for (y = 2; y <= 10; y++) [9, 10].forEach(function (x) { L.push([frames('race_y_v1', 4), X + x, y, { floor: true }]); });  // (the tail race down the middle, to its culvert)
-    [2, 3, 4, 5, 9, 10].forEach(function (yy) { L.push([frames('race_y_v2', 4), X + 12, yy, { floor: true }]); });              // (the covenant's channel, the old stamp-mill race, from the north wall since 12-11 -- under Ragna's wheel (y 6-8) the wheel's own race, drawn in its cell)
+    [2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(function (yy) { L.push([frames('race_y_v2', 4), X + 12, yy, { floor: true }]); });              // (the covenant's channel, the old stamp-mill race, from the north wall since 12-11 -- and on under Ragna's wheel, y 6-8, since 12-21: the redraw draws no race of its own)
     [9, 10, 12].forEach(function (x) { L.push(['footbridge_x', X + x, 5, { d: 0.3, flip: true }]); });                          // (the footbridge across both, flipped across the races: "Fit the bridge across the race along X")
     L.push([frames('conduit_mouth_x', 4), X + 12, 1]);                                                                         // (the covenant's conduit, out of the north wall under the raised trough, pouring south into the channel -- 12-11, his "where's the water north of ragna's wheel coming from?")
-    L.push([frames('w139_ragna_wheel', 8), X + 12, 6, { foot: [2, 3], fps: WA.FPS.slow }]);                                    // (Ragna's wheel IN the old race on 2 x 3 since 12-11 (art-wanted 139 page 3), the stamps idle behind it)
+    L.push([WA.loop('ragna_wheel', WA.PLAY.back8), X + 12, 6, { foot: [2, 3], fps: WA.FPS.slow, cover: true }]);                            // (Ragna's wheel over the old race on 2 x 3, its paddles in the water and going down with it, its stamps beside it on the dry square -- his "something more than 5 ft wide crammed into a 5x10 footprint")
     L.push([frames('covenant_gate_lifted', 4), X + 12, 9, { fps: WA.FPS.slow }]);                                               // (the covenant's gate below it, the cam lifting it its measure)
     return L;
   };

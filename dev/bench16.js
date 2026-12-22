@@ -11187,7 +11187,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function floorQ(q) { var B = RQ.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveQ(s.co, 2); return s; }
     D.store.get = function (k) { return memQ[k]; }; D.store.set = function (k, v) { memQ[k] = v; }; D.music = function () {};
     try {
-      var SAq = SKq.art, WAq = SAq && SAq.WA, NEW = { skwheels_p1: 1, skweir_p1: 1, skrace_p1: 1, skworks_p1: 1, skorchard_p1: 1 } /* (skworks_p1, skorchard_p1: art-wanted 139, 12-11) */, FXq = SKq.FX || 24;
+      var SAq = SKq.art, WAq = SAq && SAq.WA, NEW = { skwheels_p1: 1, skweir_p1: 1, skrace_p1: 1, skfalls_p1: 1, skorchard_p1: 1 } /* (skorchard_p1: art-wanted 139, 12-11; skfalls_p1: the falls-works redrawn, 12-21) */, FXq = SKq.FX || 24;
       okQ('the waterworks\' dress in js/skart.js: ' + !!WAq + '; the three sheets in the art\'s list ' + (SAq ? Object.keys(NEW).filter(function (k) { return SAq.SHEETS.indexOf(k) >= 0; }).length : 0) + ', registered ' + Object.keys(NEW).filter(function (k) { return D.SHEETS && D.SHEETS[k]; }).length,
         !!WAq && Object.keys(NEW).every(function (k) { return SAq.SHEETS.indexOf(k) >= 0 && D.SHEETS && D.SHEETS[k]; }));
       // (the benches fetch no images: each Sólskaft sheet stands in as a blank canvas its own size, as waterby1106's do, so the cells are made as pictures from their boxes)
@@ -11195,7 +11195,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.defineProperty(cv, 'naturalWidth', { value: W }); D.images[sh.image] = cv; });
       var imgsQ = Object.keys(NEW).map(function (k) { var sh = D.SHEETS[k], i = sh && D.images && D.images[sh.image]; return i && i.naturalWidth ? 1 : 0; }).reduce(function (a, b) { return a + b; }, 0);
       // the floors, each against the code's own look (&props=code: SAq.on off) -- every open square still open, the rows, doors and signs the same
-      var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 3, 2, 'w139_overshot_wheel'], wheelE: [FXq + 15, 2, 'w139_hoist_wheel'], ragna: [FXq + 12, 6, 'w139_ragna_wheel'], gate: [FXq + 12, 9, 'covenant_gate_lifted'], drop: [FXq + 9, 1, 'w139_head_trough_catch_x'], fall: [15, 25, 'show_fall_behind_x'] } /* (stacked 12-09, mode=stack1209; the wheels, the catch and Ragna's wheel art-wanted 139's since 12-11, mode=skworks1211) */],
+      var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 3, 2, 'w1222_west_wheel'], wheelE: [FXq + 14, 2, 'w1222_east_wheel'], ragna: [FXq + 12, 6, 'w1222_ragna_wheel'], gate: [FXq + 12, 9, 'covenant_gate_lifted'], drop: [FXq + 9, 1, 'w1222_catch'], fall: [15, 25, 'show_fall_behind_x'] } /* (stacked 12-09, mode=stack1209; the wheels, the catch and Ragna's wheel the redraw's since 12-21, mode=skfalls1222) */],
         ['solskaft_orchard', 12, { weir: [8, 23, 'weir_y'], notch: [8, 24, 'covenant_notch_head'], drop: [11, 0, 'launder_drop_x'], offtake: [18, 23, 'launder_offtake'], lift: [5, 7, 'lift_shaft_mouth'] /* (its shaft's mouth since 12-11, mode=skmap1211: his "lift looks like it goes up instead of down") */ }],
         ['solskaft_cistern', 10, { tank: [3, 1, 'header_cistern'], brick: [1, 0, 'bricked_cut_x'], conduit: [4, 0, 'conduit_mouth_x'] /* (both set into the north wall since 12-21, the mouth over the tank: mode=cistern1221) */, pipe: [3, 3, 'lead_pipe_down'] }]];
       FL.forEach(function (f) {
@@ -11343,8 +11343,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var Y = function (r) { return SKw.H - 1 - r; }, G = 'solskaft_garrison', FX = SKw.FX || 24;
       // 1. ONE FLOOR BEHIND THE FALLS
       // (STACKED 12-09, mode=stack1209: the floor behind the falls on the street's grid, the garrison turned, the works north of it -- the squares below re-read to it)
-      var Bg = floorW('?roam=' + G + '&hour=10&lvl=3'), tg = Bg.roam.token; tg.x = 27; tg.y = 20; tg.tween = null; var walk1 = RW.walkRoute(tg, [FX + 14, 3]), wh1 = '';
-      if (walk1) { tg.x = FX + 14; tg.y = 3; wh1 = SKw.where(); }
+      var Bg = floorW('?roam=' + G + '&hour=10&lvl=3'), tg = Bg.roam.token; tg.x = 27; tg.y = 20; tg.tween = null; var walk1 = RW.walkRoute(tg, [FX + 17, 3]) /* (beside the wheel, 3 x 3 since 12-21) */, wh1 = '';
+      if (walk1) { tg.x = FX + 17; tg.y = 3; wh1 = SKw.where(); }
       var beh1 = trigsW().filter(function (t) { return t.id === 'gOut' && /way behind the falls/.test(t.text || ''); }).length;
       okW('one floor behind the falls: ' + ((RW.def.rows || [])[0] || '').length + ' wide, the stair\'s head walked to the east wheel ' + !!walk1 + ' ("' + wh1 + '"); the way behind the falls\' word ' + beh1 + '; a solskaft_falls floor ' + !!D.mines.FLOORS.solskaft_falls,
         !!walk1 && wh1 === 'the falls-works, by the east wheel' && beh1 === 1 && !D.mines.FLOORS.solskaft_falls && ((RW.def.rows || [])[0] || '').length === 38);
@@ -11808,6 +11808,47 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preI9);
     return;
   }
+  // SÓLSKAFT'S FALLS-WORKS REDRAWN (mode=skfalls1222; the cutter seat works-1222, 12-21, his "I started a redraw of all those fall water works"): (1) every running piece of the works
+  // the redraw's, from skfalls_p1, none of 139's left; (2) each loop held on one anchor -- a wheel's frames within a few px of one box, its feet to the pixel -- and played in the
+  // order the sheet's own `loops` measured; (3) the water meets: each chute's lip on its wheel's crown, trough to trough, the spill in the tail race, the gratings under the wheels;
+  // (4) the wheels on their squares, solid, named, the works walked round them; (5) a party behind a turning wheel has a picture to be outlined through (RED: 139's pieces, no sheet)
+  if (get('mode', '') === 'skfalls1222') {
+    var repF2 = { checks: [], errors: [] }, memF2 = {}, stGF2 = D.store.get, stSF2 = D.store.set, muF2 = D.music, RF2 = D.roam, SKf2 = D.solskaft;
+    function okF2(what, v) { repF2.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    D.store.get = function (k) { return memF2[k]; }; D.store.set = function (k, v) { memF2[k] = v; }; D.music = function () {};
+    try {
+      var SF2 = SKf2.art, WF2 = SF2.WA, sh2 = (D.SHEETS || {}).skfalls_p1 || { tiles: {}, loops: {} }, L2 = WF2.FALLSLIST(), X2 = SKf2.FX;
+      SF2.SHEETS.forEach(function (k) { var sh = D.SHEETS[k]; if (!sh || (D.images[sh.image] && D.images[sh.image].naturalWidth)) return; var W = 1, H = 1; Object.keys(sh.tiles).forEach(function (n) { var b = sh.tiles[n].split(' ')[0].split(',').map(Number); W = Math.max(W, b[0] + b[2]); H = Math.max(H, b[1] + b[3]); });
+        var cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.defineProperty(cv, 'naturalWidth', { value: W }); D.images[sh.image] = cv; }); // (the benches fetch no images: blank stand-ins, as skwater1208's)
+      var first2 = function (p) { return typeof p[0] === 'string' ? p[0] : p[0][0]; }, of2 = function (re) { return L2.filter(function (p) { return re.test(first2(p)); }); }, new2 = of2(/^w1222_/), old2 = of2(/^(w139_|overshot_wheel|hoist_wheel|ragna_wheel|sluice_|head_trough|spill_x)/);
+      okF2('the works from the redraw: ' + new2.length + ' pieces of 14 (2 sluices, 8 troughs, the catch, 3 wheels), older ones left ' + old2.length + '; the sheet listed ' + (SF2.SHEETS.indexOf('skfalls_p1') >= 0) + ', its tiles ' + Object.keys(sh2.tiles).length, new2.length === 14 && !old2.length && SF2.SHEETS.indexOf('skfalls_p1') >= 0 && Object.keys(sh2.tiles).length === 46);
+      // 2. the loops: the order the sheet measured, one anchor
+      var bad2 = [], loops2 = {}; new2.forEach(function (p) { var b = first2(p).replace(/_\d+$/, ''), x = p[1] - X2, key = b === 'w1222_head_trough' && x < 9 ? b + '_west' : b; loops2[key] = 1; if (JSON.stringify((sh2.loops || {})[key]) !== JSON.stringify(p[0])) bad2.push(key); });
+      var jit2 = Object.keys(loops2).map(function (k) { var bs = ((sh2.loops || {})[k] || []).map(function (n) { return SF2.box(n); }), foot = bs.map(function (b) { return b.h - b.ay; }), right = bs.map(function (b) { return b.w - b.ax; }); var sp = function (a) { return Math.max.apply(null, a) - Math.min.apply(null, a); }; return [k.replace('w1222_', ''), sp(foot), sp(right)]; });
+      okF2('the loops as the sheet has them: out of order ' + JSON.stringify(bad2) + '; their foot and right edge about the anchor, spread in px ' + jit2.map(function (j) { return j.join(' '); }).join(', '), new2.length === 14 && !bad2.length && jit2.length === 8 && jit2.every(function (j) { return j[1] <= 1 && j[2] <= 1; }));
+      // 3. the water meets, on the screen's own px (a square's top vertex at ((x - y) * 32, (x + y) * 16), a cell's box about its anchor)
+      var box2 = function (p, n) { var b = SF2.box(n || first2(p)), ox = (p[1] - p[2]) * 32, oy = (p[1] + p[2]) * 16; return { l: ox - b.ax, r: ox - b.ax + b.w, t: oy - b.ay, b: oy - b.ay + b.h }; }, one2 = function (re) { return of2(re)[0]; };
+      var meet2 = function (sl, wh) { if (!sl || !wh) return null; var s = box2(sl), w = box2(wh); return { over: s.b - w.t, lip: s.l + 14 - w.l, w: w.r - w.l, s: s, wh: w }; };
+      var mw2 = meet2(one2(/^w1222_sluice_west_open/), one2(/^w1222_west_wheel/)), me2 = meet2(one2(/^w1222_sluice_east_open/), one2(/^w1222_east_wheel/)), ct2 = one2(/^w1222_catch/), cb2 = ct2 && box2(ct2);
+      var tr2 = of2(/^w1222_head_trough/).map(function (p) { return { x: p[1] - X2, b: box2(p) }; }).sort(function (a, b) { return a.x - b.x; }), gap2 = tr2.filter(function (t, i) { return i && t.x === tr2[i - 1].x + 1 && tr2[i - 1].b.r <= t.b.l; }).length;
+      var foot2 = cb2 ? (function (x, y) { var a = x / 32, b = y / 16; return [(a + b) / 2 - X2, (b - a) / 2]; })(cb2.l + SF2.box(first2(ct2)).w * 0.46, cb2.b - 4) : null; // (where the spill's splash stands, in the works' own squares)
+      var pits2 = L2.filter(function (p) { return /^tail_pit/.test(first2(p)); }).map(function (p) { return (p[1] - X2) + ',' + p[2]; }).sort().join(' ');
+      okF2('the water meets: the west chute\'s foot ' + (mw2 && mw2.over) + ' px past the top of its wheel, the east\'s ' + (me2 && me2.over) + '; troughs that miss their neighbour ' + gap2 + '; the spill lands at ' + (foot2 && foot2.map(function (v) { return v.toFixed(1); }).join(',')) + ' (the tail race 9-10); the gratings ' + pits2,
+        !!mw2 && !!me2 && mw2.over >= 0 && mw2.over < 30 && me2.over >= 0 && me2.over < 45 && mw2.lip > 0 && mw2.lip < mw2.w && me2.lip > 0 && me2.lip < me2.w && tr2.length === 8 && !gap2 && !!foot2 && foot2[0] >= 9 && foot2[0] < 11 && foot2[1] >= 1.9 && foot2[1] < 4 && pits2 === '15,3 15,4 15,5 4,3 4,4 4,5');
+      // 4. on their squares
+      var B2 = RF2.make('?roam=solskaft_garrison&hour=10&lvl=3&watch'); D.scenes.length = 0; D.push(B2); B2 = D.top(); if (B2 && B2.baking) { B2.baking = false; B2.enter(); } if (B2 && B2.roam) B2.co.next();
+      var m2 = B2.map, t2 = B2.roam.token, trg2 = ((RF2.def.src8 || {}).triggers || []), sq2 = function (x0, y0, w, h, lb) { var n = 0; for (var x = x0; x < x0 + w; x++) for (var y = y0; y < y0 + h; y++) { var s = m2.at(X2 + x, y); if (s && !RF2.walkRoute(Object.assign(t2, { x: X2 + 7, y: 6, tween: null }), [X2 + x, y]) && trg2.some(function (g) { return g.label === lb && g.rect[0] === X2 + x && g.rect[1] === y; })) n++; } return n; };
+      var on2 = [sq2(3, 2, 3, 3, 'the west wheel'), sq2(14, 2, 3, 3, 'the east wheel'), sq2(12, 6, 2, 3, 'the stamp-mill wheel')], ways2 = [[1, 3], [6, 3], [13, 3], [17, 3], [3, 5], [16, 5]].filter(function (q) { return !!RF2.walkRoute(Object.assign(t2, { x: X2 + 7, y: 6, tween: null }), [X2 + q[0], q[1]]); }).length;
+      okF2('the wheels on their squares: solid and named ' + on2.join(', ') + ' of 9, 9, 6; the ways round them walked ' + ways2 + '/6', on2.join() === '9,9,6' && ways2 === 6);
+      // 5. behind a wheel
+      var w2 = m2.props.filter(function (p) { return /^w1222_(west|east|ragna)_wheel/.test(p.skName || ''); }), cv2 = document.createElement('canvas'); cv2.width = cv2.height = 8; w2.forEach(function (p) { p.draw(cv2.getContext('2d')); });
+      okF2('a turning wheel covers who stands behind it (a picture for the x-ray): ' + w2.filter(function (p) { return p.img && p.img.canvas.width > 100; }).length + ' of 3', w2.length === 3 && w2.every(function (p) { return p.img && p.img.canvas.width > 100; }));
+    } catch (eF2) { repF2.errors.push(String(eF2 && eF2.stack || eF2).slice(0, 900)); }
+    D.store.get = stGF2; D.store.set = stSF2; D.music = muF2;
+    var preF2 = document.createElement('pre'); preF2.id = 'out'; preF2.textContent = 'BENCH16 ' + JSON.stringify(repF2);
+    document.body.appendChild(preF2);
+    return;
+  }
   if (get('mode', '') === 'skworks1211') {
     var repW1 = { checks: [], errors: [] }, memW1 = {}, stGW1 = D.store.get, stSW1 = D.store.set, muW1 = D.music, RW1 = D.roam, SKw1 = D.solskaft;
     function okW1(what, v) { repW1.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
@@ -11818,17 +11859,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var SA1 = SKw1.art || {}, J1 = SKw1.JROWS || [], FX1 = SKw1.FX || 8, B1 = floorW1('?roam=solskaft_garrison&hour=10&lvl=3'), m1 = B1.map;
       var at1 = function (nm, x, y) { return m1.props.filter(function (p) { return p.skName && p.skName.indexOf(nm) === 0 && p.sq.x === x && p.sq.y === y; }); }, under1 = function (p) { return m1.props.some(function (b) { return b.kind === 'block' && b.sq === p.sq; }); };
       // 1. THE WORKS FROM 139
-      var want1 = [['w139_sluice_west_open', 11, 1], ['w139_sluice_east_open', 23, 1], ['w139_head_trough_catch_x', 17, 1], ['w139_overshot_wheel', 11, 2], ['w139_hoist_wheel', 23, 2], ['w139_ragna_wheel', 20, 6]].concat([13, 14, 15, 16, 19, 20, 21, 22].map(function (x) { return ['w139_head_trough_straight_x', x, 1]; }));
-      var got1 = want1.filter(function (w) { return at1(w[0], w[1], w[2]).length === 1; }).length, w139 = m1.props.filter(function (p) { return /^w139_/.test(p.skName || ''); });
-      var old1 = m1.props.filter(function (p) { return /^(spill_x|overshot_wheel|hoist_wheel|sluice_open|head_trough_straight_x|ragna_wheel)_/.test(p.skName || ''); }).map(function (p) { return p.skName; });
-      var sheets1 = ['skworks_p1', 'skgarrison_p1'].filter(function (k) { return (SA1.SHEETS || []).indexOf(k) >= 0 && D.SHEETS && D.SHEETS[k]; }).length, onSheet1 = w139.filter(function (p) { var b = SA1.box && SA1.box(p.skName); return b && b.k === 'skworks_p1'; }).length;
-      okW1('the works from 139: ' + got1 + '/' + want1.length + ' pieces on their squares, ' + w139.length + ' laid, on skworks_p1 ' + onSheet1 + '; a code block under one ' + w139.filter(under1).length + '; 117\'s they replace still laid ' + JSON.stringify(old1) + '; the two sheets listed and registered ' + sheets1,
+      var want1 = [['w1222_sluice_west_open', 11, 1], ['w1222_sluice_east_open', 23, 1], ['w1222_catch', 17, 1], ['w1222_west_wheel', 11, 2], ['w1222_east_wheel', 22, 2], ['w1222_ragna_wheel', 20, 6]] /* (the redraw's since 12-21, mode=skfalls1222) */.concat([13, 14, 15, 16, 19, 20, 21, 22].map(function (x) { return ['w1222_head_trough', x, 1]; }));
+      var got1 = want1.filter(function (w) { return at1(w[0], w[1], w[2]).length === 1; }).length, w139 = m1.props.filter(function (p) { return /^w1222_/.test(p.skName || ''); });
+      var old1 = m1.props.filter(function (p) { return /^(w139_|spill_x|overshot_wheel|hoist_wheel|sluice_open|head_trough_straight_x|ragna_wheel)_/.test(p.skName || ''); }).map(function (p) { return p.skName; });
+      var sheets1 = ['skfalls_p1', 'skgarrison_p1'].filter(function (k) { return (SA1.SHEETS || []).indexOf(k) >= 0 && D.SHEETS && D.SHEETS[k]; }).length, onSheet1 = w139.filter(function (p) { var b = SA1.box && SA1.box(p.skName); return b && b.k === 'skfalls_p1'; }).length;
+      okW1('the works from the redraw: ' + got1 + '/' + want1.length + ' pieces on their squares, ' + w139.length + ' laid, on skfalls_p1 ' + onSheet1 + '; a code block under one ' + w139.filter(under1).length + '; the older pieces they replace still laid ' + JSON.stringify(old1) + '; the two sheets listed and registered ' + sheets1,
         got1 === want1.length && w139.length === want1.length && onSheet1 === w139.length && !w139.some(under1) && !old1.length && sheets1 === 2);
       // 2. THE COVENANT'S WATER OUT OF THE NORTH WALL
       var col1 = ''; for (var y1 = 1; y1 <= 10; y1++) col1 += (J1[y1] || '').charAt(20); var col21 = [6, 7, 8].map(function (y) { return (J1[y] || '').charAt(21); }).join('');
       var mouth1 = at1('conduit_mouth_x', 20, 1).length, race1 = [2, 3, 4, 5, 9, 10].filter(function (y) { return at1('race_y_v2', 20, y).length; }).length, gate1 = at1('covenant_gate_lifted', 20, 9).length;
       var tr1 = ((RW1.def.src8 || {}).triggers || []), lab1 = function (lb, x, y) { return tr1.filter(function (t) { return t.label === lb && (x == null || (t.rect[0] === x && t.rect[1] === y)); }).length; };
-      var t1 = B1.roam.token; t1.x = 13; t1.y = 3; t1.tween = null; var cross1 = !!RW1.walkRoute(t1, [22, 3]);
+      var t1 = B1.roam.token; t1.x = 9; t1.y = 3; t1.tween = null; var cross1 = !!RW1.walkRoute(t1, [25, 3]); // (east of the hoist wheel, from west of the west one: both 3 x 3 since 12-21)
       okW1('the covenant\'s water out of the north wall: the column at x 20 rows 1-10 "' + col1 + '", x 21 rows 6-8 "' + col21 + '"; the mouth at 20,1 ' + mouth1 + ', the race ' + race1 + '/6, the gate at 20,9 ' + gate1 + '; its words: the conduit at 20,1 ' + lab1('the covenant\'s conduit', 20, 1) + ', Ragna\'s wheel ' + lab1('the stamp-mill wheel') + ', the gate at 20,9 ' + lab1('the covenant\'s gate', 20, 9) + '; the works crossed west to east ' + cross1,
         col1 === 'PRRRoVVVNR' && col21 === 'VVV' && mouth1 === 1 && race1 === 6 && gate1 === 1 && lab1('the covenant\'s conduit', 20, 1) === 1 && lab1('the stamp-mill wheel') === 6 && lab1('the covenant\'s gate', 20, 9) === 1 && cross1);
       // 3. THE GARRISON FROM 139
@@ -11965,17 +12006,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var A9 = SKw9.art, upW = A9 && A9.FLOOR.solskaft.wall({ x: 28, y: Y(22) }, 'L'), Bg = floorW9('?roam=solskaft_garrison&hour=10&lvl=3'), downs = Bg.map.props.filter(function (p) { return /^stair_down_[xy]$/.test(p.skName); }).map(function (p) { return p.sq.x + ',' + p.sq.y; }).sort();
       okW9('the stairs drawn: the guardroom\'s north wall over its stair "' + upW + '"; the garrison\'s stair down, its treads at ' + (downs.join(' ') || 'none'), upW === 'stair_up_x' && downs.join(' ') === '28,19 28,20' /* (in the smokehouse since the stacking, 12-09: mode=stack1209) */);
       // 3. THE FALLS-WORKS' DROP AND BRIDGE ONTO THEIR RUNS
-      var pc = function (n) { return Bg.map.props.filter(function (p) { return p.skName === n || p.skName === n + '_01'; }); }, br = pc('footbridge_x'), sp = pc('w139_head_trough_catch_x'); // (the drop turns, frames spill_x_01..04; since 12-11 the drop and the spill are art-wanted 139's catch, drawn along the trough's run: mode=skworks1211)
-      okW9('the falls-works: the footbridge ' + br.length + ' pieces, flipped ' + br.filter(function (p) { return p.skFlip; }).length + '; the launder\'s drop (139\'s catch) ' + sp.length + ', flipped ' + sp.filter(function (p) { return p.skFlip; }).length,
+      var pc = function (n) { return Bg.map.props.filter(function (p) { return p.skName === n || p.skName === n + '_01'; }); }, br = pc('footbridge_x'), sp = pc('w1222_catch'); // (the drop turns, frames spill_x_01..04; since 12-11 the drop and the spill are art-wanted 139's catch, drawn along the trough's run: mode=skworks1211)
+      okW9('the falls-works: the footbridge ' + br.length + ' pieces, flipped ' + br.filter(function (p) { return p.skFlip; }).length + '; the launder\'s drop (the catch) ' + sp.length + ', flipped ' + sp.filter(function (p) { return p.skFlip; }).length,
         br.length === 3 && br.every(function (p) { return p.skFlip; }) && sp.length === 1 && !sp[0].skFlip);
       // 4. THE DEFAULT FOR ALL (his "3 default policy for all"): past Sólskaft too -- Jory at the Warrens' mouth camp on the open screen; Silverton's floors HELD on the counter
       // (C.OPEN_HELD: their keepers' screens a pass of their own) -- Vera on the street there (RED: Sólskaft's alone, or none); TURNED 12-10 (keepers-1210): Vera on the open screen too
       var Bw = floorW9('?roam=warrens&hour=9&lvl=3'), jo = talkW9(Bw, 'jory'), Bt = floorW9('?roam=silverton&hour=10&lvl=3'), ve = talkW9(Bt, 'vera');
       // 5. RAGNA'S WHEEL IN ITS RACE (his "the ones that came in the last prop zip that were the redraws": the page-3 redraw draws the race under its paddles along y): the wheel on
       // the covenant's channel's own squares (works 13, 8-9), no channel tile under it, its word there (RED: beside it at 14, the channel tiles running under nothing)
-      var FX9 = SKw9.FX, rg = Bg.map.props.filter(function (p) { return /^(w139_)?ragna_wheel/.test(p.skName); }).map(function (p) { return (p.sq.x - FX9) + ',' + p.sq.y; }), under9 = Bg.map.props.filter(function (p) { return /^race_y_v2/.test(p.skName) && p.sq.x === FX9 + 12 && p.sq.y >= 6 && p.sq.y <= 8; }).length;
+      var FX9 = SKw9.FX, rg = Bg.map.props.filter(function (p) { return /^w1222_ragna_wheel/.test(p.skName); }).map(function (p) { return (p.sq.x - FX9) + ',' + p.sq.y; }), under9 = Bg.map.props.filter(function (p) { return /^race_y_v2/.test(p.skName) && p.sq.x === FX9 + 12 && p.sq.y >= 6 && p.sq.y <= 8; }).length;
       var rowV = [6, 7, 8].map(function (y) { return (SKw9.JROWS[y] || '').charAt(FX9 + 12) + (SKw9.JROWS[y] || '').charAt(FX9 + 13); }).join(' ');
-      okW9('Ragna\'s wheel in its race: laid at ' + rg.join(' ') + ', channel tiles under it ' + under9 + ', its squares (12-13, 6-8) "' + rowV + '"', rg.join(' ') === '12,6' && under9 === 0 && rowV === 'VV VV VV'); // (2 x 3 since 12-11, art-wanted 139: mode=skworks1211)
+      okW9('Ragna\'s wheel in its race: laid at ' + rg.join(' ') + ', channel tiles under it ' + under9 + ', its squares (12-13, 6-8) "' + rowV + '"', rg.join(' ') === '12,6' && under9 === 3 && rowV === 'VV VV VV'); // (2 x 3 since 12-11; the redraw of 12-21 draws no race of its own, so the channel's three tiles run on under it: mode=skfalls1222)
       okW9('the default for all: Jory at the Warrens\' mouth camp ' + sh(jo) + '; in Silverton too since 12-10 (keepers-1210, mode=keepers1210): Vera ' + sh(ve) + ' (C.OPEN_HELD ' + (Object.keys(CW9.OPEN_HELD || {}).join(',') || 'none') + ')', jo.counter && jo.open && ve.counter && ve.open);
     } catch (eW9) { repW9.errors.push(String(eW9 && eW9.stack || eW9).slice(0, 900)); }
     D.store.get = stGW9; D.store.set = stSW9; D.music = muW9;

@@ -1,0 +1,489 @@
+{
+ "_note": "S\u00f3lskaft's falls-works, the redraw of 2026-12-21 (tools/sk1222-sheet.py): the two lift wheels on 3 x 3, Ragna's wheel and its stamps on 2 x 3, the head trough at 134 px, its catch, the two sluices, and the dry page; each box x,y,w,h and its anchor ax,ay -- the top vertex of its footprint's first square on the ground. `loops` is the order each plays.",
+ "image": "art/skfalls_p1.png",
+ "fw": 64,
+ "fh": 64,
+ "ax": 32,
+ "ay": 48,
+ "prop": true,
+ "anims": {},
+ "tiles": {
+  "w1222_west_wheel_01": "0,0,140,151,71,76",
+  "w1222_west_wheel_02": "141,0,140,152,71,77",
+  "w1222_west_wheel_03": "282,0,140,150,71,75",
+  "w1222_west_wheel_04": "423,0,140,149,71,74",
+  "w1222_west_wheel_05": "564,0,140,150,71,75",
+  "w1222_west_wheel_06": "705,0,140,148,71,73",
+  "w1222_west_wheel_07": "846,0,140,148,71,73",
+  "w1222_west_wheel_08": "0,153,140,148,71,73",
+  "w1222_east_wheel_01": "141,153,151,154,69,80",
+  "w1222_east_wheel_02": "293,153,151,154,69,80",
+  "w1222_east_wheel_03": "445,153,151,155,69,80",
+  "w1222_east_wheel_04": "597,153,151,154,69,80",
+  "w1222_east_wheel_05": "749,153,151,155,69,80",
+  "w1222_east_wheel_06": "0,309,151,155,69,80",
+  "w1222_east_wheel_07": "152,309,151,155,69,80",
+  "w1222_east_wheel_08": "304,309,151,155,69,80",
+  "w1222_ragna_wheel_01": "456,309,161,160,112,84",
+  "w1222_ragna_wheel_02": "618,309,163,160,113,84",
+  "w1222_ragna_wheel_03": "782,309,165,159,115,83",
+  "w1222_ragna_wheel_04": "0,470,166,157,116,81",
+  "w1222_ragna_wheel_05": "167,470,166,155,116,80",
+  "w1222_ragna_wheel_06": "334,470,164,157,114,82",
+  "w1222_ragna_wheel_07": "499,470,165,159,115,84",
+  "w1222_ragna_wheel_08": "665,470,165,159,115,84",
+  "w1222_head_trough_01": "831,470,88,67,44,149",
+  "w1222_head_trough_02": "920,470,88,67,44,149",
+  "w1222_head_trough_03": "0,630,88,67,44,149",
+  "w1222_head_trough_04": "89,630,88,67,44,149",
+  "w1222_catch_01": "178,630,115,218,41,169",
+  "w1222_catch_02": "294,630,114,218,40,169",
+  "w1222_catch_03": "409,630,114,218,40,169",
+  "w1222_catch_04": "524,630,115,218,41,169",
+  "w1222_sluice_west_open_01": "640,630,120,105,62,156",
+  "w1222_sluice_west_open_02": "761,630,119,106,61,156",
+  "w1222_sluice_west_open_03": "881,630,119,105,61,156",
+  "w1222_sluice_west_open_04": "0,849,120,105,62,156",
+  "w1222_sluice_east_open_01": "121,849,117,117,53,160",
+  "w1222_sluice_east_open_02": "239,849,116,116,52,159",
+  "w1222_sluice_east_open_03": "356,849,119,117,55,160",
+  "w1222_sluice_east_open_04": "476,849,116,116,52,160",
+  "w1222_west_wheel_stopped": "593,849,137,130,72,54",
+  "w1222_east_wheel_stopped": "731,849,164,147,71,68",
+  "w1222_ragna_wheel_stopped": "0,997,164,161,111,85",
+  "w1222_sluice_west_shut": "165,997,74,80,20,152",
+  "w1222_sluice_east_shut": "240,997,92,101,36,163",
+  "w1222_stone_pit_dry": "333,997,161,99,63,15"
+ },
+ "cells": {
+  "w1222_west_wheel_01": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_02": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_03": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_04": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_05": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_06": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_07": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_08": {
+   "page": "Wet wooden waterwheel animation sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_01": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_02": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_03": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_04": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_05": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_06": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_07": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_08": {
+   "page": "Reversible mine hoist wheel sprite sheet",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_01": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_02": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_03": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_04": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_05": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_06": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_07": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_08": {
+   "page": "Copper Waterwheel Stamp Mill Sprite Sheet",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_head_trough_01": {
+   "page": "Four-frame dwarven water trough sprite sheet",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_head_trough_02": {
+   "page": "Four-frame dwarven water trough sprite sheet",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_head_trough_03": {
+   "page": "Four-frame dwarven water trough sprite sheet",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_head_trough_04": {
+   "page": "Four-frame dwarven water trough sprite sheet",
+   "foot": [
+    1,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_catch_01": {
+   "page": "Dwarven Catch Basin Twin Cascade Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_catch_02": {
+   "page": "Dwarven Catch Basin Twin Cascade Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_catch_03": {
+   "page": "Dwarven Catch Basin Twin Cascade Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_catch_04": {
+   "page": "Dwarven Catch Basin Twin Cascade Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_west_open_01": {
+   "page": "Four-phase running flume sprite sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_west_open_02": {
+   "page": "Four-phase running flume sprite sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_west_open_03": {
+   "page": "Four-phase running flume sprite sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_west_open_04": {
+   "page": "Four-phase running flume sprite sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_east_open_01": {
+   "page": "East Sluice Four-Frame Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_east_open_02": {
+   "page": "East Sluice Four-Frame Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_east_open_03": {
+   "page": "East Sluice Four-Frame Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_east_open_04": {
+   "page": "East Sluice Four-Frame Sprite Sheet",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_west_wheel_stopped": {
+   "page": "Six Dry Dwarven Mine Machines",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_east_wheel_stopped": {
+   "page": "Six Dry Dwarven Mine Machines",
+   "foot": [
+    3,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_ragna_wheel_stopped": {
+   "page": "Six Dry Dwarven Mine Machines",
+   "foot": [
+    2,
+    3
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_west_shut": {
+   "page": "Six Dry Dwarven Mine Machines",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_sluice_east_shut": {
+   "page": "Six Dry Dwarven Mine Machines",
+   "foot": [
+    2,
+    1
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  },
+  "w1222_stone_pit_dry": {
+   "page": "Six Dry Dwarven Mine Machines",
+   "foot": [
+    3,
+    2
+   ],
+   "datum": "rear/top footprint vertex at floor z=0"
+  }
+ },
+ "loops": {
+  "w1222_west_wheel": [
+   "w1222_west_wheel_03",
+   "w1222_west_wheel_04",
+   "w1222_west_wheel_05",
+   "w1222_west_wheel_06",
+   "w1222_west_wheel_07",
+   "w1222_west_wheel_08"
+  ],
+  "w1222_east_wheel": [
+   "w1222_east_wheel_08",
+   "w1222_east_wheel_07",
+   "w1222_east_wheel_06",
+   "w1222_east_wheel_05",
+   "w1222_east_wheel_04",
+   "w1222_east_wheel_03",
+   "w1222_east_wheel_02",
+   "w1222_east_wheel_01"
+  ],
+  "w1222_ragna_wheel": [
+   "w1222_ragna_wheel_08",
+   "w1222_ragna_wheel_07",
+   "w1222_ragna_wheel_06",
+   "w1222_ragna_wheel_05",
+   "w1222_ragna_wheel_04",
+   "w1222_ragna_wheel_03",
+   "w1222_ragna_wheel_02",
+   "w1222_ragna_wheel_01"
+  ],
+  "w1222_head_trough": [
+   "w1222_head_trough_01",
+   "w1222_head_trough_02",
+   "w1222_head_trough_03",
+   "w1222_head_trough_04"
+  ],
+  "w1222_head_trough_west": [
+   "w1222_head_trough_04",
+   "w1222_head_trough_03",
+   "w1222_head_trough_02",
+   "w1222_head_trough_01"
+  ],
+  "w1222_catch": [
+   "w1222_catch_01",
+   "w1222_catch_02",
+   "w1222_catch_03",
+   "w1222_catch_04"
+  ],
+  "w1222_sluice_west_open": [
+   "w1222_sluice_west_open_01",
+   "w1222_sluice_west_open_02",
+   "w1222_sluice_west_open_03",
+   "w1222_sluice_west_open_04"
+  ],
+  "w1222_sluice_east_open": [
+   "w1222_sluice_east_open_01",
+   "w1222_sluice_east_open_02",
+   "w1222_sluice_east_open_03",
+   "w1222_sluice_east_open_04"
+  ]
+ },
+ "source": "generated by the art desk (2026-12-21, the redraw of the falls-works: deep16/_src/SOLSKAFT-FALLS-WORKS-1222), cut by tools/sk1222-sheet.py"
+}
