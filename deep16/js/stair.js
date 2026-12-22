@@ -1,4 +1,4 @@
-/* DEEP16 -- THE DRAINED STAIR AS AN INVESTIGATION: THE DRAFTED SCENES, PLAYABLE ON THE SCENE SIMULATOR AND NOWHERE ELSE (2026-12-10, the stair page seat, started
+/* DEEP16 -- THE DRAINED STAIR AS AN INVESTIGATION: THE DRAFTED SCENES, HELD OUT OF THE PLAYED GAME (2026-12-10, the stair page seat, started
    by the lanes desk; the story build lane's 12-10 sections on the drained stair and the reading page this is the code of,
    the-lab/drained-stair-investigation-2026-12-10.html). THE THIRD CUT, on his words to the seat (Griz, 2026-12-10), verbatim:
      "rather than starting with papa's runners, stair drained and council already called - we could have Hob from the warrens having left word with Mama and or other
@@ -15,7 +15,7 @@
      with better writing"; "The investigation 'role play' aspect of the table as well as we can squeeze it into game"; "I think I want to do it on a clock"; and of
      this file, "see if the scene simulator html version is in the game yet, and give the fable seat that to work with".
      A DRAFT, HELD OUT OF THE PLAYED GAME: every scene here plays only while the flag `stairDraft` is set, and NOTHING in the game sets it -- only the review shelf's
-       rows (deep16/scenes-review.js r-stair-*), a door's `&flags=stairDraft`, and the bench. No trigger, no journal, no clock, no gate: the pump's three nights are
+       rows (deep16/scenes-review.js r-stair-*), a door's `&flags=stairDraft`, the bench, and since 12-22 the cards' doors, deep16/?stairshow (js/stairshow.js: a staged game of no slot). No trigger, no journal, no clock, no gate: the pump's three nights are
        TOLD here (a row's `stairNight` picks which night the stair is found on) and nothing counts them. The catches and the ledger set none of the built scene's
        flags (crewMet, crewDealt, crewCut, warrantShield). The flags this file sets are the draft's own, read only here: stairWord (Hob is looking), stairClock (Hob
        has said the count), stairHint (the party has said Brennock's name among themselves), stairKnows (Vivian knows she carried the map), stairWhen (the wheel's
@@ -47,7 +47,10 @@
   ST.AB = { History: 'int', Insight: 'wis', Perception: 'wis', Persuasion: 'cha', Intimidation: 'cha', Arcana: 'int', Religion: 'int', Investigation: 'int' };
   ST.HEROES = ['lymen', 'aurdin', 'vivian', 'barley'];
   ST.pinned = null; // (a bench's dice)
-  ST.d20 = function () { return ST.pinned && ST.pinned.length ? ST.pinned.shift() : D.roll('1d20').total; };
+  ST.die = 0;       // (a card's door: every silent die this face -- deep16/js/stairshow.js, 12-22; 0 the dice as they fall)
+  ST.heard = null;  // (a card's door, the scene played AGAIN: { line: 1 } -- an opening, a turn's words or a close already read is not said over; an answer's reply always is)
+  ST.onAsk = null;  // (a card's door: told each answer taken -- (scene, answer id, hero))
+  ST.d20 = function () { if (ST.die) return ST.die; return ST.pinned && ST.pinned.length ? ST.pinned.shift() : D.roll('1d20').total; };
   ST.trail = function (s) { if (D.house && D.house.trail) D.house.trail('check', 'THE STAIR (draft): ' + s); };
   ST.passive = function (h, skill) { return 10 + DS.R.skill(h, skill, ST.AB[skill]); };
   ST.on = function (B) { return !!(B && B.roam && B.roam.flags && B.roam.flags[ST.FLAG]); };
@@ -65,7 +68,7 @@
   var shade = function (skill) { return function () { return skill; }; };
   var keeper = function (S) { return !S.f.keeperDone; }; // (the Keeper standing: the one in the vizard is with the crew, and somebody's money is behind them)
   var withViv = function (S) { return S.has('vivian'); };
-  var others = function (id, q, run, x) { return Object.assign({ id: id, ok: function (S, e) { return ST.HEROES.indexOf(e.key) < 0; }, say: function () { return q; }, run: run }, x || {}); };
+  var others = function (id, q, run, x) { return Object.assign({ id: id, ok: function (S, e) { return ST.HEROES.indexOf(e.key) < 0; }, say: function () { return q; }, run: run, guest: 1 }, x || {}); }; // (guest: an answer for one who is none of the four)
   // BRENNOCK, SAID BETWEEN THEM (the head of this file): once, when night hands and their maps have come up and the one they were talking to has dropped out. Lymen's
   // Insight or Vivian's, passive and silent, DC 12; it wants Vivian in the party -- he is hers to name. `where`: this place's own hint of where he is
   ST.HINT_DC = 12;
@@ -409,7 +412,7 @@
   };
 
   // ---------------------------------------------------------------- the engine: js/asdis.js A.meal, made general (the head of this file)
-  ST.four = function (B) { return (B.roam.members || []).filter(function (m) { return m.src && !m.src.guest && !m.src.dead && !m.src.ko; }).slice(0, 4).map(function (m) { var k = m.src.key || m.src.id; return { u: m, h: m.src, key: k, hero: { id: k, key: k, name: m.name } }; }); };
+  ST.four = function (B) { return (B.roam.members || []).filter(function (m) { return m.src && !m.src.guest && !m.src.dead && !m.src.ko && !(ST.out && ST.out[m.src.key || m.src.id]); }).slice(0, 4).map(function (m) { var k = m.src.key || m.src.id; return { u: m, h: m.src, key: k, hero: { id: k, key: k, name: m.name } }; }); };
   ST.talk = function* (sc, B, id, carry) {
     var C = D.counter, st = C.state(B), f = st.flags, T = ST.TALKS[id], four = ST.four(B), main = ST.WHO[T.who], i;
     var S = { f: f, id: id, asked: {}, opened: {}, cur: {}, out: [], rolls: {}, turn: 0, end: null, carry: carry || null };
@@ -418,11 +421,12 @@
     S.hero = function (k, line) { if (S.heroOf(k)) S.out.push({ by: 1, line: line, who: ST.WHO[k] }); }; // (the party among itself: a hero's line on that hero's own face)
     S.by = function (line, face, who) { S.out.push({ by: 1, line: line, face: face || undefined, who: ST.WHO[who] || main }); }; S.narr = function (line) { S.out.push({ narr: line }); };
     S.made = function (e, skill, dc) { var k = e.key + ':' + skill + ':' + dc; if (S.rolls[k] == null) { var r = ST.d20(), v = DS.R.skill(e.h, skill, ST.AB[skill]); S.rolls[k] = r + v >= dc; ST.trail(id + ': ' + e.hero.name + ' ' + skill + ' ' + r + (v >= 0 ? ' + ' : ' - ') + Math.abs(v) + ' = ' + (r + v) + ' vs DC ' + dc + (S.rolls[k] ? ', made' : ', missed') + ' (silent)'); } return S.rolls[k]; };
-    var wait = function (o) { return o.narr ? sc.narr([o.narr]) : sc.by(o.who, [o.line], o.face); };
+    var wait = function (o) { return o.narr ? sc.narr([o.narr]) : sc.by(ST.faced(B, o.who), [o.line], o.face); };
+    var told = function* (o) { var k = o.narr || o.line; if (ST.heard) { if (ST.heard[k]) return; ST.heard[k] = 1; } yield wait(o); }; // (an opening's, a turn's or a close's line)
     var lastBy = function () { for (var k = S.out.length - 1; k >= 0; k--) if (S.out[k].by && S.out[k].who === main) return S.out.splice(k, 1)[0]; return null; };
     ST.trail('scene: ' + id);
     T.open(S);
-    var prompt = lastBy() || { by: 1, line: '...', who: main }; for (i = 0; i < S.out.length; i++) yield wait(S.out[i]);
+    var prompt = lastBy() || { by: 1, line: '...', who: main }; for (i = 0; i < S.out.length; i++) yield* told(S.out[i]);
     var readOn = function (rid) { var r = T.reads[rid]; return (!r.t || r.t === S.turn) && (!r.ok || r.ok(S)); };
     var reach = function (e, rid) { return ST.passive(e.h, T.reads[rid].skill) >= T.reads[rid].dc; };
     var optsOf = function (e) {
@@ -439,7 +443,7 @@
     };
     var q = Object.keys(T.reads);
     for (S.turn = 1; S.turn <= T.turns && four.length && !S.end; S.turn++) {
-      if (S.turn > 1 && T.turn && T.turn[S.turn]) { S.out = [prompt]; T.turn[S.turn](S); prompt = lastBy() || prompt; for (i = 0; i < S.out.length; i++) yield wait(S.out[i]); }
+      if (S.turn > 1 && T.turn && T.turn[S.turn]) { S.out = [prompt]; T.turn[S.turn](S); prompt = lastBy() || prompt; for (i = 0; i < S.out.length; i++) yield* told(S.out[i]); }
       S.cur = {};
       q.filter(readOn).forEach(function (rid) { var r = T.reads[rid], best = null; four.forEach(function (e) { if (S.cur[e.key] || (r.hero && e.key !== r.hero) || !reach(e, rid)) return; var pv = ST.passive(e.h, r.skill); if (!best || pv > best.pv) best = { e: e, pv: pv }; });
         if (!best) { ST.trail(id + ': passive ' + r.skill + ' vs DC ' + r.dc + ', not read by anyone: ' + rid); return; }
@@ -451,7 +455,7 @@
       var pk = yield sc.flip(prompt.who, [prompt.line], list, at0), x = list[pk && pk.at != null ? pk.at : at0] || list[0], p = x.ops[pk && pk.k != null ? pk.k : x.ops.length - 1] || x.ops[x.ops.length - 1];
       S.lastKey = x.key;
       if (!p.o) break;
-      S.asked[p.o.id] = 1; S.out = []; sc.hero = x.hero; sc.heroSide = 'left';
+      S.asked[p.o.id] = 1; if (ST.onAsk) ST.onAsk(id, p.o.id, x.key); S.out = []; sc.hero = x.hero; sc.heroSide = 'left';
       ST.trail(id + ': ' + x.hero.name + ': ' + p.label);
       p.o.run(S, x.e);
       var last = S.turn < T.turns && !S.end ? lastBy() : null;
@@ -460,10 +464,16 @@
     }
     sc.echo = null; sc.hero = null; S.out = [];
     if (!T.turns) yield wait(prompt); // (a scene with no opening: its one word is said, not asked over)
-    T.close(S); for (i = 0; i < S.out.length; i++) yield wait(S.out[i]);
-    if (T.after) { S.out = []; T.after(S); for (i = 0; i < S.out.length; i++) yield wait(S.out[i]); } // (once the one they were talking to has dropped out: the party among itself)
+    T.close(S); for (i = 0; i < S.out.length; i++) yield* told(S.out[i]);
+    if (T.after) { S.out = []; T.after(S); for (i = 0; i < S.out.length; i++) yield* told(S.out[i]); } // (once the one they were talking to has dropped out: the party among itself)
     ST.last = { id: id, end: S.end, leads: { word: f.stairWord || 0, clock: f.stairClock || 0, hint: f.stairHint || 0, knows: f.stairKnows || 0, when: f.stairWhen || 0, who: f.stairWho || 0, how: f.stairHow || 0, paid: f.stairPaid || 0, mask: f.stairMask || 0, house: f.stairHouse || 0, fifth: f.stairFifth || 0, owned: f.stairOwned || 0 } };
     return S;
+  };
+  // one with no talking portrait drawn (the wheelwright): the face of the figure they wear on the floor, where one stands there -- the inn's way (js/counter.js C.openGeo)
+  ST.faced = function (B, who) {
+    if (!who || !who.sheet || (D.SHEETS && D.SHEETS[who.sheet])) return who;
+    var id = who.sheet.replace(/^pt_/, ''), u = (B.units || []).filter(function (q) { return q.npc === id; })[0];
+    return u ? { name: who.name, side: who.side, unit: u } : who;
   };
   // a scene on the open screen, the floor dimmed behind the words; `next` chains the catch into the ledger
   ST.play = function* (B, id, carry) {
@@ -471,7 +481,8 @@
     var sc = new C.Counter(B, { id: 'stair_' + id, name: ST.WHO[T.who].name, place: T.place || 'Silverton', what: T.what || '', room: true, open: true, bg: C.floorShot ? C.floorShot(B) : null,
       script: function (s) { return (function* () { S = yield* ST.talk(s, B, id, carry); })(); } });
     ST.sceneLast = sc; D.push(sc); while (!sc.done) yield 1;
-    var nx = S && T.next && T.next(S); if (nx) yield* ST.play(B, nx, { turned: S.turned });
+    var nx = S && T.next && T.next(S); if (nx && ST.onNext) ST.onNext(B, nx, S.turned); // (a card's door: who stands there changes)
+    if (nx) yield* ST.play(B, nx, { turned: S.turned });
   };
   // which scene a talk opens, the draft on. Marta for anyone; Mama only with Vivian (without her: her own counter, as ever); Pete; Hob in town or at the camp; the four on
   // the Rows by their own ids; any of the crew: the wheel on nights 1 and 2 (a row's stairNight), the catch at the dead otherwise

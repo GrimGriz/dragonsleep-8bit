@@ -45301,6 +45301,78 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // "an awful lot of them all random around": a farm field's one stack, three together in the far fence's line. 4. THE BARN -- "it doesn't seem party token visibility has been
   // taken into consideration": the token stood on every square of the barn it can stand on, drawn with the barn's things and without them, how much of it shows (the share of its
   // own pixels told apart on the canvas), and the stall over it see-through
+  // THE DRAINED STAIR'S DOORS, 12-22 (mode=staircards1222; the seat stair-cards-1222, his "Can this be turned into cards?"; js/stairshow.js, js/stair.js): each of the twelve
+  // beats staged by its door and walked to its end on every way it can go, AGAIN pressed until no answer is new -- every answer one of the four can give there heard, or named by
+  // the beat as another beat's (bt.never); a face or a figure for everyone who speaks, but the booth's hand; DONE raising the card's questions, and with no card the list;
+  // the draft's flag, the set dice and the lines read all gone when the show is left; the cards, one a door, dealt in the story's order
+  if (get('mode', '') === 'staircards1222') {
+    var repSc = { checks: [], errors: [] }, SSc = D.stairShow, STc = D.stair, HSc = D.house, tourSc = window.DS.TOUR;
+    var okSc = function (c, s) { repSc.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endSc = function () { if (errs.length) repSc.errors = repSc.errors.concat(errs); var p = document.createElement('pre'); p.id = 'out'; p.textContent = 'BENCH16 ' + JSON.stringify(repSc); document.body.appendChild(p); };
+    try {
+      var play0Sc = STc.play, seedSc = 1222, rndSc = function () { seedSc = (seedSc * 16807) % 2147483647; return seedSc / 2147483647; }, curSc = null, toldSc = {}, firstSc = null, saidSc = {}, noFaceSc = {}, linesSc = 0;
+      STc.play = function* (B, id, o) { curSc = id; return yield* play0Sc(B, id, o); };
+      // step the page till the floor asks, answering a talk by `pick(scene, [[hero, ids]])` -> [at, k]
+      var tillSc = function (pick) {
+        for (var n = 0; n < 6000; n++) {
+          var top = D.top(), w = top && top.o && top.o.open ? top.wait : null, B = D.battle;
+          if (w) {
+            if (w.who && w.who.name && !w.narr) { saidSc[w.who.name] = 1; var sh = w.who.sheet; if (!w.who.unit && !(sh && D.SHEETS[sh]) && !(w.who.hero || w.who.id)) noFaceSc[w.who.name] = 1; }
+            if (w.flip) { if (firstSc === null) firstSc = ''; var a = pick(curSc, w.flip.list); top.step({ at: a[0], k: a[1], seen: [a[0]] }); } else { if (w.say || w.narr) { linesSc++; var tx = [].concat(w.say || w.narr).join(' '); toldSc[tx] = (toldSc[tx] || 0) + 1; if (firstSc === null) firstSc = tx; } top.step(); }
+            continue;
+          }
+          if (B && B.sheetGate) B.sheetGate = null;
+          if (B && B.req && B.req.prompt) return B.req.prompt;
+          D.update();
+        }
+        throw new Error('no prompt in 6000 frames, at ' + (SSc.at && SSc.at.bt.id) + ' / ' + curSc + ', scenes ' + D.scenes.length);
+      };
+      var badSc = [], walksSc = 0, playsSc = 0, missSc = [], notSc = [], stageSc = [], doneSc = [], againSc = [];
+      window.DS.TOUR = Object.assign({}, tourSc, { bar: null });
+      SSc.BEATS.forEach(function (bt, bi) {
+        SSc.leave(); toldSc = {}; firstSc = null; SSc.play(bt); var pr = tillSc(null), B = D.battle, A = SSc.at, f = B.roam.flags, day = Math.floor(D.world.state().t / 24) + D.world.START_DAY, hr = D.world.state().t % 24;
+        if (!A || A.bt !== bt || pr.title.indexOf((bi + 1) + ' OF 12') !== 0 || pr.opts.length !== 1 || !f.stairDraft || day !== bt.day || Math.abs(hr - bt.hour) > 0.2 || !HSc.cur.staged) stageSc.push(bt.id + ': "' + pr.title + '" day ' + day + ' hour ' + hr + ' staged ' + HSc.cur.staged);
+        if (bt.scene !== 'booth' && !B.units.some(function (u) { return u.npc && Math.max(Math.abs(u.x - B.roam.token.x), Math.abs(u.y - B.roam.token.y)) <= (bt.wedge ? 5 : 2); })) stageSc.push(bt.id + ': nobody stands there');
+        B.answer(1); var all = SSc.answers(bt, true), opened = null;
+        bt.ways.forEach(function (way, wi) {
+          walksSc++; var dry = 0, k = 0;
+          while (dry < 12 && k++ < 90) {
+            var n0 = Object.keys(A.took).length; pr = tillSc(function (sc, list) {
+              // (an answer not heard yet, or -- one time in three, and when all are -- any but leaving and the fight: some want another said first in the same talk)
+              var un = [], any = []; list.forEach(function (e, i) { e.ids.forEach(function (id, j) { if (id === 'leave') return; if (!A.took[sc + ':' + id]) un.push([i, j]); if (id !== 'fight') any.push([i, j]); }); });
+              var from = un.length && rndSc() > 0.33 ? un : any.length ? any : un; if (from.length) return from[Math.floor(rndSc() * from.length)];
+              return [0, list[0].ids.indexOf('leave')];
+            });
+            playsSc++; if (pr.title !== 'WHAT NEXT') { badSc.push(bt.id + ' way ' + wi + ': "' + pr.title + '"'); break; }
+            if (opened === null) opened = firstSc;
+            dry = Object.keys(A.took).length > n0 ? 0 : dry + 1; if (!all.length || all.every(function (q) { return A.took[q] || (bt.never || []).indexOf(q) >= 0; })) dry = 12;
+            if (way[1].out && B.units.some(function (u) { return u.src && (u.src.key || u.src.id) === way[1].out; })) badSc.push(bt.id + ': ' + way[1].out + ' still on the floor');
+            if (dry < 12 && k < 90) B.answer('again');
+          }
+          if (wi + 1 < bt.ways.length) { var lab = pr.opts.filter(function (o) { return o.value === wi + 1; })[0]; if (!lab || !/^IF: /.test(lab.label)) badSc.push(bt.id + ' way ' + (wi + 1) + ' not offered'); B.answer(wi + 1); }
+        });
+        if (opened && toldSc[opened] !== 1) againSc.push(bt.id + ': "' + opened.slice(0, 50) + '" ' + toldSc[opened] + ' times');
+        var nv = bt.never || [], un = all.filter(function (q) { return !A.took[q]; });
+        if (un.sort().join() !== nv.slice().sort().join()) missSc.push(bt.id + ' unheard [' + un.join(' ') + '], named [' + nv.join(' ') + ']');
+        // DONE: with a card up on the page the questions; with none, the list
+        var said = []; window.DS.TOUR = Object.assign({}, tourSc, { bar: { up: false }, played: function (w) { said.push('played ' + w); return said.length === 1; }, cardUp: function () { said.push('cardUp'); return true; } });
+        B.answer('done'); var p2 = tillSc(null); B.answer('done'); var p3 = tillSc(null);
+        window.DS.TOUR = Object.assign({}, tourSc, { bar: null }); B.answer('done'); for (var q = 0; q < 30 && SSc.at; q++) D.update();
+        if (said.join() !== 'played scene,played scene,cardUp' || p2.title !== 'WHAT NEXT' || p3.title !== 'WHAT NEXT' || SSc.at || !(D.top() instanceof D.roam.WetShow)) doneSc.push(bt.id + ': ' + said.join());
+      });
+      window.DS.TOUR = tourSc; STc.play = play0Sc;
+      okSc(SSc.BEATS.length === 12 && !stageSc.length, '1 the twelve doors stage themselves: the floor, the day and hour, who stands there, the first words, BEGIN' + (stageSc.length ? ' -- ' + stageSc.join('; ') : ''));
+      okSc(walksSc === 36 && !badSc.length, '2 every way walked to its end: ' + walksSc + ' ways, ' + playsSc + ' plays, ' + linesSc + ' lines' + (badSc.length ? ' -- ' + badSc.join('; ') : ''));
+      okSc(!missSc.length, '3 every answer the four can give is heard at its beat' + (missSc.length ? ' -- ' + missSc.join('; ') : ''));
+      okSc(!againSc.length, '4 a scene\'s opening is said once, however many times it is played' + (againSc.length ? ' -- ' + againSc.join('; ') : ''));
+      okSc(Object.keys(noFaceSc).join() === 'The booth\'s hand' && Object.keys(saidSc).length >= 12, '5 a face for all who speak but the booth\'s hand: ' + Object.keys(saidSc).join(', ') + ' -- with none: ' + (Object.keys(noFaceSc).join(', ') || 'nobody'));
+      okSc(!doneSc.length, '6 DONE raises the card, again if it is laid down, and with no card goes to the list' + (doneSc.length ? ' -- ' + doneSc.join('; ') : ''));
+      var frSc = HSc.fresh(); okSc(!frSc.flags.stairDraft && !STc.die && !STc.heard && !STc.onAsk && !STc.out && !SSc.now && !D.hours.BEATS[0].due({ roam: { mode: 'walk' } }), '7 the show left: a new game has no draft flag, the dice fall as they fall, no floor beat of it is due');
+      var ESc = window.DS.EYES || {}, ordSc = tourSc.order(ESc, {}).filter(function (id) { return /^eyes-words-stair-/.test(id); }), wantSc = SSc.BEATS.map(function (b) { return 'deep16/?stairshow&beat=' + b.id + '&lvl=3'; });
+      okSc(ordSc.length === 12 && ordSc.every(function (id, i) { return ESc[id].url === wantSc[i] && ESc[id].asks.length; }) && ordSc.every(function (id) { return tourSc.playsItself(ESc[id].url); }), '8 the cards dealt in the story\'s order, a door each: ' + ordSc.map(function (id) { return id.replace('eyes-words-stair-', ''); }).join(', '));
+    } catch (eSc) { repSc.errors.push(String(eSc && eSc.stack || eSc).slice(0, 1200)); }
+    endSc(); return;
+  }
   if (get('mode', '') === 'fields1221') {
     var repF1 = { checks: [], errors: [] }, WF1 = D.world, isoF1 = D.iso, InF1 = D.inn, IPF1 = D.innprops;
     var okF1 = function (c, s) { repF1.checks.push((c ? 'ok   ' : 'FAIL ') + s); };

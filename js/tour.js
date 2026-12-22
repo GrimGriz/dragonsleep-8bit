@@ -55,7 +55,7 @@
     restshow: 'the rests and the waits', world: 'the world map', at: 'the second game\'s situations', houseshow: 'the house\'s keepers', company: 'the Company', wetshow: 'the Wet', cradle: 'the Cradle',
     ladder: 'the ladders', runes: 'the runes', gameshow: 'the Game Show', nedshow: 'Ned\'s counter', services: 'Silverton\'s services', victoryshow: 'the victory panel', wagonshow: 'the wagon',
     skyshow: 'the Skylights', mpshow: 'the Mascots', broke: 'the broken card', keeperfight: 'the Keeper', isoshow: 'the floors on the diamonds', fresh: 'the title',
-    solskaft: 'Sólskaft', survivorsshow: 'the survivors\' talk', trueshow: 'the road south', grimshow: 'General Grimlock Grim', starsshow: 'the black egg' }; // (the shows a card opens on one beat: the split seat, 11-18)
+    solskaft: 'Sólskaft', stairshow: 'the drained stair', survivorsshow: 'the survivors\' talk', trueshow: 'the road south', grimshow: 'General Grimlock Grim', starsshow: 'the black egg' }; // (the shows a card opens on one beat: the split seat, 11-18)
   var GALLERY = { gallery: 1, rows: 1, fxgallery: 1, mpgallery: 1 };
   var ROAMS = { silverton: 'Silverton', warrens: 'the Warrens', glowseep: 'the Glowseep', galleries: 'the Guano Galleries', hex: 'the Hex', wet: 'the Wet' };
   T.place = function (url) {
@@ -179,7 +179,7 @@
   T.askPut = function (s) { put(AKEY, s ? JSON.stringify(s) : null); };
   // a door that plays by itself (a show, a watched fight, the one gallery's demonstrations): the card arrives down and the scene plays first. Any other arrives up: what
   // to do, and the first question, before he goes to do it. A door that signals a `scene` is taken to play itself from then on
-  T.playsItself = function (u) { u = String(u || ''); return /[?&]watch\b/.test(u) || /^deep16\/\?(show|skyshow|parade|mpshow|gallery|rows|fxgallery|mpgallery|portraits)\b/.test(u); }; // (portraits: the faces step by themselves on a card, deep16/js/counter.js C.autoFaces)
+  T.playsItself = function (u) { u = String(u || ''); return /[?&]watch\b/.test(u) || /^deep16\/\?(show|skyshow|parade|mpshow|gallery|rows|fxgallery|mpgallery|portraits|stairshow)\b/.test(u); }; // (portraits: the faces step by themselves on a card, deep16/js/counter.js C.autoFaces; stairshow: the scene opens itself and DONE brings the questions, deep16/js/stairshow.js)
   // THE MOMENT (2026-12-04, later; Griz, watching the first cut: "so, I was thinking game-engine pop-ups, for example when it's shown me all the pushbacks, the pushback
   // pop-up, show continues, shove pop-up - and all of that as one card"; then "right, with replay taking back 10 seconds or whatever parts of the scene show that move"):
   // ONE PLAY OF THE SCENE. The engine says when it has shown every play of a move the card asks about (T.moment: deep16/js/asking.js in a show, deep16/js/onegallery.js
