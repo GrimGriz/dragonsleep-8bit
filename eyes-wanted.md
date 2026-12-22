@@ -45,6 +45,30 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-21 -- road-1221 -- the roper hangs from the roof by the bridge
+- built: the spire is gone; the roper hangs upside down out of a root of stone a pace off the deck's west edge, its tip level with the deck, before the fight and through it; dead, it drops. The west floor stays under it (`deep16/js/highway2.js` HW.hangRoper, HW.hangRoot)
+- see it: `deep16/?roam=hw_causeway&at=21,28&face=0,-1&hour=10&lvl=6&fresh=1221rp` (the stalactite, up the bridge on the left); the fight is `deep16/?roam=hw_causeway&at=21,34&face=0,-1&hour=10&lvl=6&guest=pyro&fresh=1221rf`, one step up the road and CROSS THE BRIDGE
+- judge: does it read as hanging from the ceiling; in the fight, do its tendrils read as coming from there. His words: *"I was thinking we'd hang it from the ceiling not put floor under it"* (`eyes-hw-bridge-fight-1220`, cut)
+- commits: `cd4ecf5e`; bench `road1221`, `hwbridge1219`
+
+### 2026-12-21 -- road-1221 -- the ledge from below: rope or climb
+- built: from the cavern's floor the ledges near the party are edged in gold, an arrow over the one they stand under; a click on the ledge or its wall walks them to its foot and E there is "the ledge overhead: rope or climb"; THE LEDGE offers THROW THE GRAPPLE (no roll) or CLIMB BY HAND (Athletics, DC 22 the bridge, 18 the rim; a miss is a fall). In the fight the Rope & Grapple takes the ledge or its wall under the mouse (`highway2.js` THE LEDGE, `ui.js` UI.ropePick)
+- see it: `deep16/?roam=hw_causeway&at=24,26&face=-1,0&hour=10&lvl=6&flags=roperDead&fresh=1221lg` (the bridge; E), `deep16/?roam=hw_causeway&at=38,24&face=1,0&hour=10&lvl=6&flags=roperDead&fresh=1221rm` (the rim)
+- judge: can he see the ledge and tell what to do; does the rope take them up; does the climb. His words: *"can't seem to 'see' the ledge to throw the grapple?"*, *"couldn't figure out how to do"*
+- commits: `cd4ecf5e`; bench `road1221`
+
+### 2026-12-21 -- road-1221 -- Ingrith sets the way
+- built: she walks her own road (to the cut seal; after it, First Lamp) and the party follows her with nothing pressed; a click or an arrow breaks off and she waits where she is; E or a click on her follows again. The king the same, toward Second Lamp (`highway.js` THE WAY IS THEIRS)
+- see it: `deep16/?roam=hw_lamp1&at=19,12&hour=7&lvl=3&flags=sealCleared,ingrithMorning,ingrithWalks&guest=ingrith&fresh=1221way` -- press nothing, she sets off after about three seconds
+- judge: does she lead and the party follow; is breaking off and following again plain. His words: *"yeah, but leading shouldn't be directed by the player"* (`eyes-hw-ingrith-leads-1220`, cut)
+- commits: `cd4ecf5e`; bench `road1221`, `hwbeats1209`
+
+### 2026-12-21 -- road-1221 -- the barrack-cut's cut wall
+- built: with the party in the barrack-cut, the seal-ledger's slate goes with its cut wall and the spout keeps its basin alone; both come back outside (`highway.js` HW.sealHung)
+- see it: `deep16/?roam=hw_lamp1&at=8,12&face=-1,0&hour=17&lvl=6`
+- judge: does anything still hang on no wall near 14,11. His words: *"No: 14,11"* (`eyes-hw-lamp1-kit-1219`, cut)
+- commits: `cd4ecf5e`; bench `road1221`
+
 ### 2026-12-21 -- grid-1221 -- Fireball's half-sphere, and its blast in every layer it showed
 - built: the preview draws the skin of a stepped half-sphere, each 5-ft layer by its middle (45, 45, 29, 9 squares; the top layer was 21); the blast burns the layers the preview showed, out from the point it was aimed at, up as across, on the ground and lifted. Every area with heights does the same (Web a cube; a cone on a floor of heights); a cone or a ground zone on a flat floor burns the floor as before. Who is caught did not change (`deep16/js/ui.js` areaLayers, `deep16/js/fx.js` FX.bloom, FX.skin)
 - see it: `deep16/?npc=goblin,goblin&vs=wizard:5&lvl=5`, by his hands: FIREBALL, look before casting, then cast; once on the ground, once lifted 10 ft (Shift+wheel). Not opened as a watched scene
