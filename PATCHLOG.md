@@ -4,6 +4,10 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-22
 
+- 2026-12-22 · `d92dd1e9` · the story build · General Grim's fight, off leg three: the ropes, the bridge over the clackers, the screen room, Beholda out of the screen; behind `?grimshow` till leg three has a floor; bench `generalcut1222` (the lanes desk) · *"General Grim's fight goes on leg three."*
+- 2026-12-22 · `d92dd1e9` · the story build · ruled: Beholda down, the great screen goes dark; the General down, the grimlocks left run. He is a wizard of 7th with 70 HP, was 5th with 35, off `dev/grim-probe.py` (the lanes desk) · *"that sounds good, think we need to up his level or HP tho"*
+- 2026-12-22 · `d92dd1e9` · the story build · ruled: no talking the General down (the lanes desk) · *"no"*
+- 2026-12-22 · `d92dd1e9` · the story build · The white egg, Even Broken Clocks, the eighth, under the box beside the Bucket List; and the General's Grimoire, one book of three workings a wizard copies one at a time (the lanes desk) · *"agreed"*
 - 2026-12-22 · `6465dd1b` · the story build · The drained stair's twelve drafted scenes each play from a door in the game, `?stairshow&beat=`, over their place and on the portraits, all set by the door, the other ways named; still held out of the played game; bench `staircards1222` (stair-cards-1222) · *"I have to know way more things that I actually know to simulate anything functionally. Can this be turned into cards?"*
 - 2026-12-22 · `6465dd1b` · eyes on the screen · The twelve stair cards re-cut to those doors in story order, and the other sixteen words cards off the scene simulator onto the game's own doors (stair-cards-1222) · *"the scene simulator is kind of ass (and doesn't even use portraits)"*
 - 2026-12-22 · `ead68fda` · the clock · The survivors speak in nine new voices, two or three a kind of band, picked by the save and the band, with a door each; bench `voices1222` (voices-1222) · *"i do want variant speakers, lane it"*

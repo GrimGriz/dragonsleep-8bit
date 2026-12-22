@@ -18,7 +18,7 @@
 - built: the passage and its ropes, the bridge over the clackers, the screen room, his fight and its ending, the Grimoire, the white egg (deep16/js/generalcut.js)
 - see it: `deep16/?grimshow` -- THE GENERAL'S CUT, THE BRIDGE, THE SCREEN ROOM on its list, or straight in: `&beat=cut`, `&beat=bridge`, `&beat=room` (the four at 7th, the level it is sized for)
 - judge: the ropes; the clackers from the bridge; the great screen coming on; Beholda out of it; the screen dark when she drops, the grimlocks running when he does; whether he lasts long enough (his "think we need to up his level or HP tho"); the white egg
-- commits: the branch claude/general-1222
+- commits: `d92dd1e9`
 
 ## HOW A CARD IS MADE -- the card seat's format
 
