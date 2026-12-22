@@ -429,17 +429,46 @@
   WA.CATWALKLIST = function () { var L = [], k; for (k = 8; k <= 15; k++) [0, 0.5].forEach(function (h) { if (k + h <= 15) L.push([frames('show_fall_behind_x', 4), k, 2, { /* (x 8-15 since 12-11: the ledge lengthened west, js/solskaft.js SK.CX) */ fps: WA.FPS.water, phase: [0, 2, 1, 3][(k * 2 + h * 2) % 4], shear: true, ox: h, d: 0.5 + h }]); }); return L; };
   WA.CATWALK = WA.floor(WA.CATWALKLIST);
   // THE CISTERN ROOM (SK.CIROWS): the header tank, the conduit's mouth in the west wall, the lead pipes down, the bricked cut in the north wall, the stair's head
-  WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], [frames('conduit_mouth_y', 4), 0, 1] /* (the mouth in the WEST wall pouring east into the room toward the tank -- _y since 12-11; the _x had poured south along the wall, his "the conduits mouth flows to nowhere") */, ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3],
-    ['bricked_cut_x', 3, 0], ['cistern_stair_head_x', 8, 1, { floor: true }],
-    [frames('runnel_x', 4), 1, 1, { floor: true }], [frames('runnel_x', 4), 2, 1, { floor: true }]]; // (12-19: the mouth's water runs to the tank in a runnel cut in the floor -- his "the conduits mouth flows to nowhere"; the orchard's runnel, skorchard)
-  WA.CISTERN = WA.floor(WA.CISTERNLIST);
-  // (its walls, 12-19, the solskaft-inn seat, his card note "there's something broken and half drawn above the tank": the room's rock had no faces drawn, so the bricked cut and
-  // the conduit's wall stood alone in the dark as broken stubs -- the street's plain dressed stone on every face, but the two squares whose pieces are their own wall)
-  WA.CISTERN.wall = function (s, side) { if ((side === 'L' && s.x === 3 && s.y === 0) || (side === 'R' && s.x === 0 && s.y === 1)) return null; return side === 'L' ? 'plain_x' : 'plain_y'; };
-  use('solskaft_cistern', ['plain_x', 'plain_y']);
+  // RE-CUT 12-21 (the seat solskaft-1221), his word on the stills: "that thing on the left has open black above it and it looks like it should be above the water and pouring into it";
+  // on the card, "brick cut and the other thing are low appearing and the cut is half a sprite". Both pieces were drawn on a low length of wall of their own. Now the room's wall stands
+  // whole on every face, and what is cut in it is taken out of its low piece and set into the wall: the conduit's mouth over the tank, its water falling in (no runnel in the floor);
+  // the bricked arch entire on the two squares left of the tank, 1 and 2, where nothing hides its foot
+  WA.CISTERNLIST = [[frames('header_cistern', 4), 3, 1, { foot: [3, 2], fps: WA.FPS.slow }], ['lead_pipe_down', 1, 3], ['lead_pipe_down', 3, 3], ['lead_pipe_down', 5, 3], ['cistern_stair_head_x', 8, 1, { floor: true }]];
+  // a piece of a cell drawn on the x wall, as a canvas: `keep(x)` the rows [top, foot] of each column, and `lean` the column's drop to the wall's own slope (the art's runs 0.45, the wall 0.5)
+  WA.inWall = function (name, x0, x1, keep, lean) {
+    var k = name + '|in'; if (WA.INWALL[k]) return WA.INWALL[k]; var c = A.cell(name, { first: true }); if (!c) return null;
+    var cv = document.createElement('canvas'); cv.width = x1 - x0; cv.height = c.canvas.height + 8; var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = false;
+    for (var x = x0; x < x1; x++) { var r = keep(x), a = Math.round(r[0]), b = Math.min(c.canvas.height, Math.round(r[1])); if (b > a) cx.drawImage(c.canvas, x, a, 1, b - a, x - x0, a + Math.round((x - x0) * lean), 1, b - a); }
+    return (WA.INWALL[k] = cv);
+  };
+  WA.INWALL = {};
+  WA.CUT = { at: [1, 0], x: [2, 50], dx: -29, foot: 81 };                                    // (the arch: its cell's columns, its left edge from the square's middle, the row its foot stands on)
+  WA.MOUTH = { at: [4, 0], x: [10, 50], dx: -38, up: 92, fall: [25, 29, 33, 44], lip: 32, drop: 56 }; // (the mouth under its stone hood: its columns, its place on the wall, `up` px over the floor; the thread's box in the cell, its lip, and how far it falls to the water)
+  WA.cisternWall = function (m) {
+    var cut = m.at(WA.CUT.at[0], WA.CUT.at[1]), mo = m.at(WA.MOUTH.at[0], WA.MOUTH.at[1]), fr = frames('conduit_mouth_x', 4); if (!cut || !mo) return;
+    var P = function (s) { var q = iso.center(s.x, s.y, 0); return iso.toScreen(q.x, q.y); };
+    m.props.push({ skArt: true, kind: 'sk', skName: 'bricked_cut_x', skWater: true, sq: cut, depth: cut.x + cut.y + 1.1, gz: 0, layer: 0, draw: function (ctx) {
+      if (!A.ready()) return; var C = WA.CUT, c = WA.inWall('bricked_cut_x', C.x[0], C.x[1], function (x) { return [14 + 0.47 * x, 200]; }, 0.05), p = P(cut); if (c) ctx.drawImage(c, Math.round(p.x + C.dx), Math.round(p.y + 4 - C.foot)); } });
+    m.props.push({ skArt: true, kind: 'sk', skName: 'conduit_mouth_x_01', skWater: true, sq: mo, depth: mo.x + mo.y + 3.6, gz: 0, layer: 0, draw: function (ctx) { // (over the tank, whose depth is 7.5)
+      if (!A.ready()) return; var M = WA.MOUTH, t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000, n = Math.floor(t * WA.FPS.water) % fr.length, p = P(mo), F = M.fall;
+      var c = WA.inWall(fr[0], M.x[0], M.x[1], function (x) { return [Math.max(0, 0.46 * x - 5), x >= 24 && x < 37 ? 25 + 0.46 * x : 22 + 0.46 * x]; }, 0.04), f = A.cell(fr[n], { first: true }); if (!c || !f) return;
+      var X = Math.round(p.x + M.dx), Yt = Math.round(p.y - M.up); ctx.drawImage(c, X, Yt);
+      var lx = X + F[0] - M.x[0], ly = Yt + M.lip, h = F[3] - F[2]; // (the thread of water, its own pixels run on down to the tank)
+      for (var y = 0; y < M.drop; y += h) { var k = Math.min(h, M.drop - y); ctx.drawImage(f.canvas, F[0], F[2], F[1] - F[0], k, lx, ly + y, F[1] - F[0], k); }
+      for (y = 0; y < M.drop; y++) { var w = (y * 3 - n * 7 + 84) % 12; ctx.fillStyle = w < 5 ? 'rgba(222,236,250,0.85)' : 'rgba(112,158,214,0.7)'; ctx.fillRect(lx + 1 + (w < 3 ? 1 : 0), ly + y, 2, 1); } // (the fall lit, running)
+      var bx = lx + 2, by = ly + M.drop; // (where it lands: foam, and two rings going out over the water)
+      for (var i = 0; i < 2; i++) { var g = ((t * 0.9 + i * 0.5) % 1); ctx.strokeStyle = 'rgba(150,190,232,' + (0.55 * (1 - g)).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(bx, by, 4 + g * 12, 2 + g * 6, 0, 0, 7); ctx.stroke(); }
+      ctx.fillStyle = '#c8dcf0'; [[-3, 0], [-1, 1], [2, 1], [3, -1], [0, -1]].forEach(function (q, i) { if ((i + n) % 3) ctx.fillRect(bx + q[0], by + q[1], 2, 1); });
+    } });
+  };
+  WA.CISTERN = { dress: function (m) { WA.lay(m, WA.CISTERNLIST); WA.cisternWall(m); } };
+  // (its walls, 12-19, the solskaft-inn seat, his card note "there's something broken and half drawn above the tank": the room's rock had no faces drawn -- the street's plain dressed
+  // stone on every face, the two squares of the cut and the conduit with the rest since 12-21)
+  WA.CISTERN.wall = function (s, side) { return side === 'L' ? 'plain_x' : 'plain_y'; };
+  use('solskaft_cistern', ['plain_x', 'plain_y', 'bricked_cut_x'].concat(frames('conduit_mouth_x', 4)));
   // (the street's end of the cistern stair: the stair's front cut into the rock behind the stable's trough, 34, r7 -- js/solskaft.js's door 'cistern')
   ST.THINGS.push(['cistern_stair_wall_x', 34, 7]);
-  WA.NAMES = function () { var o = {}, add = function (L) { L.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); }; add(WA.FALLSLIST()); add(WA.ORCHARDLIST()); add(WA.CISTERNLIST); return Object.keys(o); };
+  WA.NAMES = function () { var o = {}, add = function (L) { L.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); }; add(WA.FALLSLIST()); add(WA.ORCHARDLIST()); add(WA.CISTERNLIST); add([['bricked_cut_x'], [frames('conduit_mouth_x', 4)]]); return Object.keys(o); };
   use('solskaft_garrison', (function () { var o = {}; WA.FALLSLIST().forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
   use('solskaft_orchard', (function () { var o = {}; WA.ORCHARDLIST().forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());
   use('solskaft_cistern', (function () { var o = {}; WA.CISTERNLIST.forEach(function (p) { (typeof p[0] === 'string' ? [p[0]] : p[0]).forEach(function (n) { o[n] = 1; }); }); return Object.keys(o); })());

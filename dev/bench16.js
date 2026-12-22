@@ -11197,7 +11197,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // the floors, each against the code's own look (&props=code: SAq.on off) -- every open square still open, the rows, doors and signs the same
       var FL = [['solskaft_garrison', 10, { wheelW: [FXq + 3, 2, 'w139_overshot_wheel'], wheelE: [FXq + 15, 2, 'w139_hoist_wheel'], ragna: [FXq + 12, 6, 'w139_ragna_wheel'], gate: [FXq + 12, 9, 'covenant_gate_lifted'], drop: [FXq + 9, 1, 'w139_head_trough_catch_x'], fall: [15, 25, 'show_fall_behind_x'] } /* (stacked 12-09, mode=stack1209; the wheels, the catch and Ragna's wheel art-wanted 139's since 12-11, mode=skworks1211) */],
         ['solskaft_orchard', 12, { weir: [8, 23, 'weir_y'], notch: [8, 24, 'covenant_notch_head'], drop: [11, 0, 'launder_drop_x'], offtake: [18, 23, 'launder_offtake'], lift: [5, 7, 'lift_shaft_mouth'] /* (its shaft's mouth since 12-11, mode=skmap1211: his "lift looks like it goes up instead of down") */ }],
-        ['solskaft_cistern', 10, { tank: [3, 1, 'header_cistern'], brick: [3, 0, 'bricked_cut_x'], conduit: [0, 1, 'conduit_mouth_y'] /* (the west wall's mouth since 12-11, mode=skworks1211) */, pipe: [3, 3, 'lead_pipe_down'] }]];
+        ['solskaft_cistern', 10, { tank: [3, 1, 'header_cistern'], brick: [1, 0, 'bricked_cut_x'], conduit: [4, 0, 'conduit_mouth_x'] /* (both set into the north wall since 12-21, the mouth over the tank: mode=cistern1221) */, pipe: [3, 3, 'lead_pipe_down'] }]];
       FL.forEach(function (f) {
         var key = f[0], q = '?roam=' + key + '&hour=' + f[1] + '&lvl=3';
         var was = SAq.on; SAq.on = false; var Bc = floorQ(q), mc = Bc.map, openC = mc.sq.filter(function (s) { return s.open; }).map(function (s) { return s.x + ',' + s.y; }), trC = ((RQ.def.src8 || {}).triggers || []).map(function (t) { return t.id; }).join('|'), rowsC = (RQ.def.rows || []).join('/');
@@ -11372,7 +11372,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       floorW('?roam=solskaft_cistern&hour=10&lvl=3');
       var c6 = { tank: labelsW('the header tank'), fountains: labelsW('the fountains\' pipe'), trough: labelsW('the trough\'s pipe'), overflow: labelsW('the overflow'), conduit: labelsW('the conduit'), brick: trigsW().filter(function (t) { return t.text === SKw.S8.brick; }).length };
       okW('the cistern room: ' + JSON.stringify(c6) + '; saves ' + (D.mines.FLOORS.solskaft_cistern || {}).save + '; the bricked cut\'s words the first game\'s ' + /red mark cut across it/.test(SKw.S8.brick),
-        c6.tank === 6 && c6.fountains === 1 && c6.trough === 1 && c6.overflow === 1 && c6.conduit === 1 && c6.brick === 1 && (D.mines.FLOORS.solskaft_cistern || {}).save === true);
+        c6.tank === 6 && c6.fountains === 1 && c6.trough === 1 && c6.overflow === 1 && c6.conduit === 1 && c6.brick === 2 /* (the arch's two squares, 12-21) */ && (D.mines.FLOORS.solskaft_cistern || {}).save === true);
       // 8. THE COVENANT'S WATER APART (RE-CUT 12-08 later, his "Go with your cistern changes to Solskaft", on the lanes desk's answer: the covenant's water feeds the cistern by its own
       // channel, the old stamp-mill race, never the race the lift wheels drain into; Ragna's wheel still the meter, on that channel) -- the works' rows: the covenant's channel from
       // its conduit to its own culvert, a square of dry floor between it and the tail race on every row; the wheel and the gate on it; the words (RED: one race, the gate's "the rest
@@ -11394,6 +11394,32 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.store.get = stGW; D.store.set = stSW; D.music = muW;
     var preW = document.createElement('pre'); preW.id = 'out'; preW.textContent = 'BENCH16 ' + JSON.stringify(repW);
     document.body.appendChild(preW);
+    return;
+  }
+  // THE CISTERN ROOM RE-CUT, 12-21 (mode=cistern1221; the seat solskaft-1221, on his "that thing on the left has open black above it and it looks like it should be above the water and
+  // pouring into it", and his card's "brick cut and the other thing are low appearing and the cut is half a sprite"): (1) the wall whole on every face of the room (RED: two squares of
+  // it left out, black over them); (2) the conduit's mouth in the wall over the tank, drawn after it, its water landing inside it, and no runnel (RED: on the floor of the west wall);
+  // (3) the bricked arch on two squares clear of the tank, drawn over both squares' stone, its words on E from the floor before each, the conduit's from the tank's end (RED: one square,
+  // the next one's wall over half of it)
+  if (get('mode', '') === 'cistern1221') {
+    var repC21 = { checks: [], errors: [] }, memC21 = {}, stGC21 = D.store.get, stSC21 = D.store.set, muC21 = D.music;
+    D.store.get = function (k) { return memC21[k]; }; D.store.set = function (k, v) { memC21[k] = v; }; D.music = function () {};
+    try {
+      var okC21 = function (what, v) { repC21.checks.push((v ? 'ok   ' : 'FAIL ') + what); }, RC21 = D.roam, SC = D.solskaft, WC = SC.art.WA;
+      var Bc21 = RC21.make('?roam=solskaft_cistern&hour=10&lvl=3&watch'); D.scenes.length = 0; D.push(Bc21); var tpC = D.top(); if (tpC.baking) { tpC.baking = false; tpC.enter(); } for (var kC = 0; kC < 3; kC++) if (tpC.co.next().done) break;
+      var mC = tpC.map, bare = [];
+      mC.sq.forEach(function (q) { if (q.open) return; if (mC.isOpen(q.x, q.y + 1) || (q.y === 0 && q.x >= 3 && q.x <= 5)) { if (WC.CISTERN.wall(q, 'L') !== 'plain_x') bare.push('L' + q.x + ',' + q.y); } if (q.x === 0 && mC.isOpen(1, q.y) && WC.CISTERN.wall(q, 'R') !== 'plain_y') bare.push('R0,' + q.y); });
+      okC21('the wall\'s faces left bare: ' + JSON.stringify(bare), bare.length === 0);
+      var of = function (re) { return mC.props.filter(function (p) { return re.test(p.skName || ''); }); }, tank = of(/^header_cistern/)[0], mo = of(/^conduit_mouth/), M = WC.MOUTH, land = null;
+      if (M && mo.length === 1) { var X = (M.dx + M.fall[0] - M.x[0] + 2) / 32, Yp = (-M.up + M.lip + M.drop + 24) / 16; land = [M.at[0] + (Yp + X) / 2, M.at[1] + (Yp - X) / 2]; } // (where the fall meets the water, 24 px up, back on the floor's squares)
+      okC21('the conduit\'s mouth at ' + mo.map(function (p) { return p.sq.x + ',' + p.sq.y; }).join(' ') + ', depth ' + (mo[0] && mo[0].depth) + ' over the tank\'s ' + tank.depth + ', its water lands at ' + JSON.stringify(land) + '; runnels ' + of(/^runnel/).length,
+        mo.length === 1 && mo[0].depth > tank.depth && !!land && land[0] > 2.6 && land[0] < 5.4 && land[1] > 0.6 && land[1] < 2.4 && of(/^runnel/).length === 0);
+      var cu = of(/^bricked_cut/), use = function (x, y, tx, ty) { var t = tpC.roam.token; t.x = x; t.y = y; tpC.roam.fw = [tx - x, ty - y]; D.grid.setup(mC, tpC.units); var u = RC21.useNear(tpC); return u ? (u.trig.label || RC21.USE_NAME[u.trig.id]) : null; };
+      var e1 = use(1, 1, 1, 0), e2 = use(2, 1, 2, 0), e3 = use(6, 1, 6, 0);
+      okC21('the arch at ' + cu.map(function (p) { return p.sq.x + ',' + p.sq.y + ' depth ' + p.depth; }).join(' ') + '; E at 1,1 "' + e1 + '", at 2,1 "' + e2 + '", at 6,1 "' + e3 + '"', cu.length === 1 && cu[0].sq.x === 1 && cu[0].sq.y === 0 && cu[0].depth > 2 && e1 === 'the bricked cut' && e2 === 'the bricked cut' && e3 === 'the conduit');
+    } catch (eC21) { repC21.errors.push(String(eC21 && eC21.stack || eC21).slice(0, 900)); }
+    D.store.get = stGC21; D.store.set = stSC21; D.music = muC21;
+    var preC21 = document.createElement('pre'); preC21.id = 'out'; preC21.textContent = 'BENCH16 ' + JSON.stringify(repC21); document.body.appendChild(preC21);
     return;
   }
   // THE FUNERARY'S FIGHTS ON ITS OWN FLOOR, ITS TOMBS CLIMBED, ITS NICHES UNDER THE MOUSE, 12-21 (mode=solskaft1221; the seat solskaft-1221, on his "why is the garrison's fight
@@ -11745,7 +11771,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var B3 = floorI9('?roam=solskaft&hour=10&lvl=3'), t3 = B3.roam.token; t3.x = 31; t3.y = YI(0); t3.tween = null; var p3 = RI9.walkRoute(t3, [34, YI(7)]);
       var B3c = floorI9('?roam=solskaft_cistern&hour=10&lvl=3'), m3 = D.iso.map, run3 = m3.props.filter(function (p) { return /^runnel_x/.test(p.skName || ''); }).map(function (p) { return p.sq.x + ',' + p.sq.y; }).sort().join(' ');
       var WA3 = SKi9.art && SKi9.art.FLOOR && SKi9.art.FLOOR.solskaft_cistern, w3 = WA3 && WA3.wall ? [WA3.wall({ x: 5, y: 0 }, 'L'), WA3.wall({ x: 3, y: 0 }, 'L'), WA3.wall({ x: 0, y: 1 }, 'R'), WA3.wall({ x: 0, y: 3 }, 'R')].join() : '';
-      okI9('the cistern stair from the stable\'s apron: ' + (p3 ? p3.length + ' steps' : 'no way') + '; the room\'s walls "' + w3 + '"; the runnel "' + run3 + '"', !!p3 && w3 === 'plain_x,,,plain_y' && run3 === '1,1 2,1');
+      okI9('the cistern stair from the stable\'s apron: ' + (p3 ? p3.length + ' steps' : 'no way') + '; the room\'s walls "' + w3 + '"; the runnel "' + run3 + '"', !!p3 && w3 === 'plain_x,plain_x,plain_y,plain_y' && run3 === '' /* (the wall whole and no runnel since 12-21: the mouth pours into the tank, mode=cistern1221) */);
       // 4. THE ORCHARD STILLER
       var WAo = SKi9.art && SKi9.art.WA; okI9('the orchard\'s trees: frames ' + JSON.stringify(WAo && WAo.FRUITSTILL) + ' at ' + (WAo && WAo.FRUITMS) + ' ms', !!WAo && JSON.stringify(WAo.FRUITSTILL) === '[1,4]' && WAo.FRUITMS >= 1000);
       // 5. THE GARRISON STORES' COMPONENTS
@@ -11813,8 +11839,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okW1('the garrison from 139: bunk tiers ' + bunks3.length + ', made up ' + made3 + ' (the watch sleeping in ' + wantMade3 + '); mail stands ' + stands3 + '/' + (SKw1.GMAIL || []).length + ' not walked onto; the vat ' + vat3 + '; the smokehouse\'s fires ' + f3a.length + ' along x, ' + f3b.length + ' along y (turned ' + (f3b[0] && f3b[0].skFlip) + '); the code\'s campfire left on their squares ' + fireCode3 + '; the armory "' + ((SKw1.GLINES || {}).armory || '').slice(0, 60) + '"',
         bunks3.length === 6 && made3 === wantMade3 && stands3 === 3 && vat3 === 1 && f3a.length === 1 && f3b.length === 1 && !!f3b[0].skFlip && fireCode3 === 0 && /mail on its stands/.test((SKw1.GLINES || {}).armory || ''));
       // 4. THE CISTERN'S MOUTH
-      var Bc = floorW1('?roam=solskaft_cistern&hour=10&lvl=3'), mc = Bc.map, mouth4 = mc.props.filter(function (p) { return /^conduit_mouth_/.test(p.skName || '') && p.sq.x === 0 && p.sq.y === 1; }).map(function (p) { return p.skName; });
-      okW1('the cistern\'s conduit mouth in its west wall: ' + JSON.stringify(mouth4), mouth4.length === 1 && mouth4[0].indexOf('conduit_mouth_y') === 0);
+      var Bc = floorW1('?roam=solskaft_cistern&hour=10&lvl=3'), mc = Bc.map, mouth4 = mc.props.filter(function (p) { return /^conduit_mouth_/.test(p.skName || '') && p.sq.x === 4 && p.sq.y === 0; }).map(function (p) { return p.skName; }); // (over the tank since 12-21, mode=cistern1221)
+      okW1('the cistern\'s conduit mouth in the wall over its tank: ' + JSON.stringify(mouth4), mouth4.length === 1 && mouth4[0].indexOf('conduit_mouth_x') === 0);
       // 5. THE ORCHARD FROM 139 PAGE 3 (12-11 later, his "orchard is in"): the Sunshaft's two far faces over the view and the kerb's eight pieces round the hole, the code's rail
       // gone from it; the overflow's pieces on the lip's row pouring south, no pool_lip_x; the crop lift's head-frame over its shaft; every tree the art desk's by its glyph;
       // the rooms' baskets, ladder, crates, table and racks; the covenant's pipe up the gallery's west wall to the floor at its head -- every one from skorchard_p1

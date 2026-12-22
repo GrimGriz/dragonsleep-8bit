@@ -1395,9 +1395,9 @@
   // them). A header tank whose height pushes the fountains; the conduit in from the race behind the falls (the share Ragna's wheel meters); lead pipes down to Fountain Street's spouts
   // and to the stable's trough, an overflow to the cart level; the bricked cut in its north wall with the first game's words (SK.S8.brick -- in the falls-works' west wall 12-03 to 12-08,
   // moved here on the CANON). Up to it: a narrow stair from the stable's north-east corner, cut into the rock behind the trough (the street's one square carved, 34, r7). Grey-boxed.
-  SK.CIROWS = [ // (T the header tank, P a lead pipe down, c the conduit's mouth, B the bricked cut, U the stair down)
-    '###B######',
-    'c==TTT==U#',
+  SK.CIROWS = [ // (T the header tank, P a lead pipe down, U the stair down; the conduit's mouth in the north wall over the tank and the bricked cut in it left of the tank since 12-21, js/skart.js WA.cisternWall)
+    '#BB#######',
+    '#==TTT==U#',
     '#==TTT===#',
     '#P=P=P===#',
     '#========#',
@@ -1406,7 +1406,7 @@
     arrive: ['Up the narrow stair behind the stable: the cistern room, low and close, a stone tank filling most of it and the sound of water dripping into it.'],
     hello: 'The cistern room over the stable: the header tank, the conduit in from behind the falls, the lead pipes down to the fountains and the trough; the bricked cut in the north wall; the stair down to the stable.',
     tank: 'The header tank: dwarf-cut stone, lead-lined, full. It stands higher than the fountains\' spouts out front, and its height is what pushes their water up and out.',
-    conduit: 'The conduit\'s mouth: the covenant\'s water, straight from the weir\'s lowest notch by its own channel and metered at Ragna\'s wheel behind the falls, comes in here and falls into the tank.',
+    conduit: 'The conduit\'s mouth, high in the wall over the tank: the covenant\'s water, straight from the weir\'s lowest notch by its own channel and metered at Ragna\'s wheel behind the falls, comes in here and falls into the tank.',
     pipeF: 'A lead pipe out of the tank\'s foot and down through the floor: to Fountain Street, the spouts ten feet up the Edifice\'s face.',
     pipeT: 'A lead pipe down through the floor to the stable\'s trough.',
     pipeO: 'The overflow: when the tank is full the rest runs off here, down a drain to the cart level.'
@@ -1415,9 +1415,9 @@
     { id: 'ciDown', at: [[8, 1]], step: true, raw: true, title: 'THE CISTERN STAIR', say: ['Down the narrow stair to the stable.'], to: 'the street level, the guest stable.', go: ['solskaft', 34, 6, [0, 1]] }
   ];
   SK.upFloor(SK.CISTERN, { name: 'the cistern room, over the stable', sub: 'the cistern room, over the stable', rows: SK.CIROWS, lines: SK.CILINES, doors: SK.CIDOORS, at: [7, 1], face: [-1, 0],
-    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', T: 'skCistern', P: 'skPipe', c: 'skPipe', B: 'skBrick', U: 'skStair' },
+    legend: { '#': 'dwarfWall', '=': 'dwarfFloor', T: 'skCistern', P: 'skPipe', B: 'skBrick', U: 'skStair' },
     signs: [[3, 1, SK.CILINES.tank, 'the header tank'], [4, 1, SK.CILINES.tank, 'the header tank'], [5, 1, SK.CILINES.tank, 'the header tank'], [3, 2, SK.CILINES.tank, 'the header tank'], [4, 2, SK.CILINES.tank, 'the header tank'], [5, 2, SK.CILINES.tank, 'the header tank'],
-      [0, 1, SK.CILINES.conduit, 'the conduit'], [1, 3, SK.CILINES.pipeO, 'the overflow'], [3, 3, SK.CILINES.pipeF, 'the fountains\' pipe'], [5, 3, SK.CILINES.pipeT, 'the trough\'s pipe'], [3, 0, SK.S8.brick, 'the bricked cut']],
+      [6, 0, SK.CILINES.conduit, 'the conduit'] /* (12-21: read from the tank's end, the mouth over the water out of reach) */, [1, 3, SK.CILINES.pipeO, 'the overflow'], [3, 3, SK.CILINES.pipeF, 'the fountains\' pipe'], [5, 3, SK.CILINES.pipeT, 'the trough\'s pipe'], [1, 0, SK.S8.brick, 'the bricked cut'], [2, 0, SK.S8.brick, 'the bricked cut']],
     rooms: {}, dflt: 'the cistern room, over the stable',
     lights: function () { return [{ id: 'ciLamp', kind: 'map', x: 7, y: 3, bright: 5, dim: 10, color: 'fire', flame: true, seep: true }]; } });
   (function () { var d = { id: 'cistern', at: [[34, 7]], step: true, title: 'THE CISTERN STAIR', say: ['A narrow stair up into the rock behind the trough, to the cistern over the stable.'], to: 'the cistern room, over the stable.', go: [SK.CISTERN, 7, 1, [-1, 0], 'raw'] };
