@@ -1139,8 +1139,10 @@
       var one = {}; one[k] = r; var ws = []; try { ws = UI.condList({ conds: one, hp: 1 }); } catch (e) { ws = []; }
       var nm = nameOfId(host, by); if (ws.length && nm) byWord[plainOf(ws[0])] = nm;
     });
-    words.forEach(function (s) { var t = plainOf(s); if (!t) return; var cm = /^\{([a-z])\}/.exec(String(s)); out.on.push({ t: t, c: (cm && EFCOL[cm[1]]) || C.pale, by: byWord[t] || null }); });
     var L = window.D16 && window.D16.light, ls = []; try { ls = L && L.carried ? L.carried(Object.assign({ x: 0, y: 0 }, w)) : []; } catch (e) { ls = []; }
+    // (a light is named once, under "gives light", with its reach and whose it is: the condition's own word for the same light is left out -- his 12-03 "says 2 and shows light in two different ways?"; 12-22)
+    var ONCE = { light: 'light', daylight: 'daylight', flame: 'continual flame' }, given = {}; ls.forEach(function (l) { if (ONCE[l.kind]) given[ONCE[l.kind]] = true; });
+    words.forEach(function (s) { var t = plainOf(s); if (!t || given[t]) return; var cm = /^\{([a-z])\}/.exec(String(s)); out.on.push({ t: t, c: (cm && EFCOL[cm[1]]) || C.pale, by: byWord[t] || null }); });
     var KW = { torch: 'a torch in hand', lantern: 'a lantern in hand', glow: 'its own glow', light: 'the Light cantrip', mote: 'a mote of light pinned to it', daylight: 'Daylight', sacred: 'Sacred Weapon\'s glow', flame: 'a Continual Flame', weapon: 'its weapon\'s own light' };
     ls.forEach(function (l) { var mk = l.maker ? nameOfId(host, l.maker) : null; out.lights.push({ t: (KW[l.kind] || (L.word ? L.word(l) : l.kind)) + (mk && mk !== h.name ? ', from ' + mk : '') + ': bright ' + l.bright + ' ft, dim ' + l.dim + ' more' }); });
     return out;

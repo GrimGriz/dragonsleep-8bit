@@ -26205,7 +26205,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var efL12 = MNe.effectsOf(host12, hOf12('Lymen')), efB12 = MNe.effectsOf(host12, hOf12('Barley')), SP12 = new MNe.StatusPage(m12, hOf12('Lymen')), ki12 = SP12.pages.map(function (p) { return p.k; }).indexOf('effects'); SP12.p = ki12;
       var ln12 = SP12.lines().map(function (l) { return l.t; }).join(' / ');
       okE4('M EFFECTS on STATUS (page ' + ki12 + ' of ' + SP12.pages.map(function (p) { return p.g; }).join(',') + '): Lymen "' + ln12 + '"; Barley ' + JSON.stringify(efB12.on),
-        ki12 === 1 && efL12.on.some(function (e) { return e.t === 'light' && e.by === 'Aurdin'; }) && efL12.lights.some(function (l) { return /the Light cantrip, from Aurdin: bright 20 ft, dim 20 more/.test(l.t); }) && efB12.on.some(function (e) { return e.t === 'poisoned' && !!e.by; }) && /Lymen gives light/.test(ln12));
+        ki12 === 1 && !efL12.on.some(function (e) { return e.t === 'light'; }) && efL12.lights.length === 1 && efL12.on.length === 0 && efL12.lights.some(function (l) { return /the Light cantrip, from Aurdin: bright 20 ft, dim 20 more/.test(l.t); }) && efB12.on.some(function (e) { return e.t === 'poisoned' && !!e.by; }) && /Lymen gives light/.test(ln12));
       var cv12 = document.createElement('canvas'); cv12.width = D.W; cv12.height = D.H; var cx12 = cv12.getContext('2d'), err12 = null;
       try { m12.draw(cx12); m12.push(SP12); m12.draw(cx12); m12.pop(); } catch (eD12) { err12 = String(eD12 && eD12.stack || eD12).slice(0, 300); }
       okE4('M the panel and STATUS drawn with the tints and EFFECTS: ' + (err12 || 'no error'), !err12);
