@@ -4,6 +4,26 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-21
 
+- 2026-12-21 · `bce44e27` · the maps · The top-down world is cut (V on THE WORLD, `&tiles`): `js/overworld.js`, `data/world-tiles.js` and its benches' parts; art-wanted 18 to the in-hand file (the lanes desk) · *"cut the top-down world"*
+- 2026-12-21 · `bce44e27` · the grid's rules · In a SIMPLE fight a hobgoblin's Martial Advantage needs any ally standing, as Pack Tactics and Sneak Attack do; the grid as it was (mode=allysimple1221) (the lanes desk) · *"yes to martial advantage"*
+- 2026-12-21 · `bce44e27` · the grid's rules · The fight card's buttons are GRID, then SIMPLE (the road, the night's watch, the floors, Korvin's slate, Barley's bout); a fight with one way keeps FIGHT (the lanes desk) · *"instead of 'fight' or 'grid', switch to 'grid' or 'simple' with grid the first button"*
+- 2026-12-21 · `bce44e27` · the grid's rules · The snooting bands' fight is on the grid alone; it had followed OPTIONS, simple by default (mode=snootroad1114) (the lanes desk) · *"that gnoll fight doesn't get simple, it's an easter egg fight"*
+- 2026-12-21 · `bce44e27` · the grid's rules · OPTIONS' RANDOM FIGHTS row is out, and its setting: the card asks each time (mode=simple1021) (the lanes desk) · *"Take it out"*
+- 2026-12-21 · `0fc3e60a` · the story build · the roper hangs from the roof off the bridge's west edge, no spire under it (road-1221) · *"I was thinking we'd hang it from the ceiling not put floor under it"*
+- 2026-12-21 · `0fc3e60a` · the story build · from the cavern's floor the ledges show, and take a rope and grapple or a climb by hand, on the walk and in the fight (road-1221) · *"can't seem to 'see' the ledge to throw the grapple?"*, *"couldn't figure out how to do"*
+- 2026-12-21 · `f21b52e3` · the story build · ruled · Pyro follows the party on the road, a square behind, and sets no way; it replaces his 12-20 "4 yes" to the king leading (road-1221) · *"pyro can follow rather than lead the party, he's weighing them"*
+- 2026-12-21 · `0fc3e60a` · the story build · Ingrith walks her own way and the party follows (road-1221) · *"yeah, but leading shouldn't be directed by the player"*
+- 2026-12-21 · `0fc3e60a` · the story build · in the barrack-cut, what hung on a cut wall goes with it (road-1221) · *"No: 14,11"*
+- 2026-12-21 · `0fc3e60a` · the story build · five entries on the eyes list (road-1221)
+- 2026-12-21 · `9a7563aa` · the story build · The garrison's fight at Asmund's niche is fought on the funerary's own floor, its slabs climbed; bench `solskaft1221` (solskaft-1221) · *"yes - but why is the garrison's fight not a roam-fight?"*
+- 2026-12-21 · `9a7563aa` · the story build · The night crew's catch moves the view to the four, and their fight is on the funerary's own floor, the slabs climbed; bench `solskaft1221` (solskaft-1221) · *"cam could move to the crew"*; *"this should be a roam fight, climbing up stones maybe"*
+- 2026-12-21 · `9a7563aa` · the story build · A niche on the funerary's tiers answers a click only where its slab is drawn, and is named under the mouse; Audun's shield lies on his slab till it is taken; bench `solskaft1221` (solskaft-1221) · *"I don't know that I could find it - see how weird the click to move was working as well"*
+- 2026-12-21 · `ad402dbd` · eyes on the screen · Three entries on the eyes list: the garrison's fight, the night crew's catch and fight, Audun's niche found (solskaft-1221)
+- 2026-12-21 · `359736ad` · the maps · A road wagons use is three squares wide with its ruts a wagon's wheels apart, on every ground and view; a track stays narrow with none (fields1221) (fields-1221) · *"5 foot with ruts in it seems smaller than a wagon road - and if not wagons probably no ruts"*
+- 2026-12-21 · `359736ad` · the maps · Reeds stand along the edge the water is on (fields1221) (fields-1221) · *"yeah, but they are centered in their tiles not at the waters edge or anything"*
+- 2026-12-21 · `359736ad` · the maps · A farm field has one stack of three woodpiles, in its far fence (fields1221) (fields-1221) · *"yes, but there's an awful lot of them all random around in a way that doesn't make sense"*
+- 2026-12-21 · `359736ad` · the Halfway Inn and the lake · In the barn a stall or a bay goes see-through while it hides the party, and a bay holds its whole stall (fields1221) (fields-1221) · *"it doesn't seem party token visibility has been taken into consideration"*
+- 2026-12-21 · `90af45b5` · the house · The stamps rebuilt over the batch (the lanes desk)
 - 2026-12-21 · `300160e4` · the grid's rules · In a SIMPLE fight any ally still standing serves Pack Tactics and Sneak Attack, the first game's own rule; the grid still asks one within 5 ft; bench `allysimple1221` (the lanes desk) · *"1 - sure"*
 - 2026-12-21 · ruled · the bestiary · A bite that drops a hero whose hit point maximum its poison alone equals kills them outright, as built in `da7091b1` (the lanes desk) · *"we gave them max hp, what more do they want :)"*
 - 2026-12-21 · `0e962500` · eyes on the screen · The fold of his ear file of 12-22 0236Z: 36 noted rows cut, 233 to 197; the receipt in `receipts/`; his 11 fights, all from cards, read (the lanes desk) · *"there's new records, might even been under 200 cards now... fight record with it"*

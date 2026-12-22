@@ -49,62 +49,62 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: the spire is gone; the roper hangs upside down out of a root of stone a pace off the deck's west edge, its tip level with the deck, before the fight and through it; dead, it drops. The west floor stays under it (`deep16/js/highway2.js` HW.hangRoper, HW.hangRoot)
 - see it: `deep16/?roam=hw_causeway&at=21,28&face=0,-1&hour=10&lvl=6&fresh=1221rp` (the stalactite, up the bridge on the left); the fight is `deep16/?roam=hw_causeway&at=21,34&face=0,-1&hour=10&lvl=6&guest=pyro&fresh=1221rf`, one step up the road and CROSS THE BRIDGE
 - judge: does it read as hanging from the ceiling; in the fight, do its tendrils read as coming from there. His words: *"I was thinking we'd hang it from the ceiling not put floor under it"* (`eyes-hw-bridge-fight-1220`, cut)
-- commits: `cd4ecf5e`; bench `road1221`, `hwbridge1219`
+- commits: `0fc3e60a`; bench `road1221`, `hwbridge1219`
 
 ### 2026-12-21 -- road-1221 -- the ledge from below: rope or climb
 - built: from the cavern's floor the ledges near the party are edged in gold, an arrow over the one they stand under; a click on the ledge or its wall walks them to its foot and E there is "the ledge overhead: rope or climb"; THE LEDGE offers THROW THE GRAPPLE (no roll) or CLIMB BY HAND (Athletics, DC 22 the bridge, 18 the rim; a miss is a fall). In the fight the Rope & Grapple takes the ledge or its wall under the mouse (`highway2.js` THE LEDGE, `ui.js` UI.ropePick)
 - see it: `deep16/?roam=hw_causeway&at=24,26&face=-1,0&hour=10&lvl=6&flags=roperDead&fresh=1221lg` (the bridge; E), `deep16/?roam=hw_causeway&at=38,24&face=1,0&hour=10&lvl=6&flags=roperDead&fresh=1221rm` (the rim)
 - judge: can he see the ledge and tell what to do; does the rope take them up; does the climb. His words: *"can't seem to 'see' the ledge to throw the grapple?"*, *"couldn't figure out how to do"*
-- commits: `cd4ecf5e`; bench `road1221`
+- commits: `0fc3e60a`; bench `road1221`
 
 ### 2026-12-21 -- road-1221 -- Ingrith sets the way
 - built: she walks her own road (to the cut seal; after it, First Lamp) and the party follows her with nothing pressed; a click or an arrow breaks off and she waits where she is; E or a click on her follows again. (`highway.js` THE WAY IS THEIRS)
 - see it: `deep16/?roam=hw_lamp1&at=19,12&hour=7&lvl=3&flags=sealCleared,ingrithMorning,ingrithWalks&guest=ingrith&fresh=1221way` -- press nothing, she sets off after about three seconds
 - judge: does she lead and the party follow; is breaking off and following again plain. His words: *"yeah, but leading shouldn't be directed by the player"* (`eyes-hw-ingrith-leads-1220`, cut)
-- commits: `cd4ecf5e`; bench `road1221`, `hwbeats1209`
+- commits: `0fc3e60a`; bench `road1221`, `hwbeats1209`
 
 ### 2026-12-21 -- road-1221 -- the king follows the party
 - built: Pyro walks a square behind the party on the road and sets no way; with Ingrith walking too, she leads and he comes on behind (`highway.js` THE KING FOLLOWS)
 - see it: `deep16/?roam=hw_causeway&at=21,40&face=0,-1&hour=10&lvl=6&flags=roperDead&guest=pyro&fresh=1221kf` -- walk up the bridge and back
 - judge: does he read as following and watching them. His words: *"pyro can follow rather than lead the party, he's weighing them"*
-- commits: `9541e2d5`; bench `road1221`
+- commits: `f21b52e3`; bench `road1221`
 
 ### 2026-12-21 -- road-1221 -- the barrack-cut's cut wall
 - built: with the party in the barrack-cut, the seal-ledger's slate goes with its cut wall and the spout keeps its basin alone; both come back outside (`highway.js` HW.sealHung)
 - see it: `deep16/?roam=hw_lamp1&at=8,12&face=-1,0&hour=17&lvl=6`
 - judge: does anything still hang on no wall near 14,11. His words: *"No: 14,11"* (`eyes-hw-lamp1-kit-1219`, cut)
-- commits: `cd4ecf5e`; bench `road1221`
+- commits: `0fc3e60a`; bench `road1221`
 
 ### 2026-12-21 -- solskaft-1221 -- the garrison's fight on the funerary's floor
 - built: TAKE IT at Asmund's niche brings the drill-sergeant and four troopers off the stair onto the squares the party stands on; no field, no prompt. The slabs can be climbed and crossed while the fight lasts (`deep16/js/solskaft.js` SK.floorFight, SK.tombs)
 - see it: `deep16/?solskaft&beat=asmund&lvl=5`, by his hands: E, TAKE IT
 - judge: does it fight well on the tiers; do figures on the slabs read. His words: *"yes - but why is the garrison's fight not a roam-fight?"*
-- commits: branch `claude/solskaft-1221`; bench `solskaft1221` 1
+- commits: `9a7563aa`; bench `solskaft1221` 1
 
 ### 2026-12-21 -- solskaft-1221 -- the night crew caught, and fought where they stand
 - built: the view moves to the four at the pried niches for the catch, and back to the party after LEAVE; CHALLENGE THEM is fought on the funerary's floor, the slabs climbed (`deep16/js/solskaft.js` SK.crewScene, SK.camOn)
 - see it: `deep16/?solskaft&beat=nightcrew&lvl=5`, by his hands: walk south down the hallway, then CHALLENGE THEM. The narrator's box covers part of Hask, the nearest of the four
 - judge: are the four on the screen as the words come; does the climb over the stones read. His words: *"cam could move to the crew"*, *"this should be a roam fight, climbing up stones maybe"*
-- commits: branch `claude/solskaft-1221`; bench `solskaft1221` 2, 3
+- commits: `9a7563aa`; bench `solskaft1221` 2, 3
 
 ### 2026-12-21 -- solskaft-1221 -- Audun's niche found, and the clicks on the tiers
 - built: his shield lies on his slab till it is taken; a niche under the mouse is ringed and named; a click takes a niche only where its slab is drawn (before, it answered up to three walks behind the slab and sent the party there); E beside a niche names whose it is (`deep16/js/solskaft.js` SK.nicheClick, SK.drawShield)
 - see it: `deep16/?solskaft&beat=shieldkept&lvl=5`, by his hands: walk off down the tier, come back by clicks, click the shield
 - judge: can he find Audun's niche; does click-to-move go where he points. His words: *"I don't know that I could find it - see how weird the click to move was working as well"*
-- commits: branch `claude/solskaft-1221`; bench `solskaft1221` 4, 5
+- commits: `9a7563aa`; bench `solskaft1221` 4, 5
 
 ### 2026-12-21 -- the seat fields-1221 -- the road fights' roads, the bog's reeds, the farm's woodstack
 - built: a road wagons use is three squares wide with its ruts a wagon's wheels apart, on every ground, on the grid and in both simple views; a track (the Castegut road, the Galleries road, the feed track) stays narrow and has no ruts (`deep16/js/world.js` W.wagonRoad, `deep16/js/openroad.js` OR.ruts). Reeds stand along the edge the water is on (`deep16/js/plants.js` PL.edgeAt). A farm field has one stack of three woodpiles in its far fence, and no others (W.woodStack)
 - see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=woods`, then the same with `ground=bog` and `ground=farms`: FIGHT (E) is the simple fight, R the grid. On the farm the stack is on the far fence, the upper right edge of the field. The track: the woods door with `&at=8,10` added, R
 - judge: does the road read as one a wagon uses; do the reeds follow the water's edge; does the one stack make sense where it is. His words: *"5 foot with ruts in it seems smaller than a wagon road - and if not wagons probably no ruts"*, *"they are centered in their tiles not at the waters edge or anything"*, *"an awful lot of them all random around in a way that doesn't make sense"*
 - cut rows these answer: `eyes-field-woods-1204`, `eyes-field-bog-1204`, `eyes-field-farms-1204`
-- commits: branch `claude/fields-1221`; bench `fields1221` 1 to 3
+- commits: `359736ad`; bench `fields1221` 1 to 3
 
 ### 2026-12-21 -- the seat fields-1221 -- the party seen everywhere in the inn's barn
 - built: a stall goes see-through while it hides the token or the token stands in it, and so does a bay standing over it; the bays now take their whole stalls, where the token could stand inside the horse (`deep16/js/innprops.js`, `deep16/js/inn.js`, `deep16/js/ui.js`). The barn's layout is as it was
 - see it: `deep16/?innshow&beat=barn` -- walk the aisle from the door (14,6) to its west end, and into the stalls at 7,4 and 9,7. By his feet, not a glide: it shows only with the party there
 - judge: can he always see the party as it walks; is a whole stall going faint too much. His words: *"given the places the party token can move - it doesn't seem party token visibility has been taken into consideration"* (`eyes-barnstalls-1110`, cut)
-- commits: branch `claude/fields-1221`; bench `fields1221` 4
+- commits: `359736ad`; bench `fields1221` 4
 
 ### 2026-12-21 -- grid-1221 -- Fireball's half-sphere, and its blast in every layer it showed
 - built: the preview draws the skin of a stepped half-sphere, each 5-ft layer by its middle (45, 45, 29, 9 squares; the top layer was 21); the blast burns the layers the preview showed, out from the point it was aimed at, up as across, on the ground and lifted. Every area with heights does the same (Web a cube; a cone on a floor of heights); a cone or a ground zone on a flat floor burns the floor as before. Who is caught did not change (`deep16/js/ui.js` areaLayers, `deep16/js/fx.js` FX.bloom, FX.skin)
