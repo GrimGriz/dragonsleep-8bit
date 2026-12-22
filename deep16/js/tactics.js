@@ -209,7 +209,7 @@
     if (D.features && D.features.strikeBonus) d += D.features.strikeBonus(u, wp); // (a cleric's Divine Strike, 8: once a turn, and a cleric swings once)
     if (t.conds.marked && t.conds.marked.by === u.id && !(M.zoneGlobed && M.zoneGlobed(B, t.conds.marked, t))) d += 3.5; // (a mark on one inside a Globe of Invulnerability it was cast from outside of adds nothing)
     var sneak = 0;
-    if (u.cls === 'rogue' && (wp.finesse || wp.ranged) && e.net >= 0 && (e.net > 0 || B.units.some(function (w) { return w !== u && w.side === u.side && G.standing(w) && G.dist(w, t) <= 5; }))) sneak = avg(RU.sneakDice(u));
+    if (u.cls === 'rogue' && (wp.finesse || wp.ranged) && e.net >= 0 && (e.net > 0 || B.units.some(function (w) { return w !== u && w.side === u.side && G.standing(w) && RU.allyNear(w, t); }))) sneak = avg(RU.sneakDice(u));
     // a hit on one asleep or paralyzed from within 5 ft is a critical hit (SRD 5.1, unconscious and paralyzed; battle.js attack): the dice twice, the sneak too (11-14, the AI lane's
     // 11-03 item 3 -- wut threw a handaxe at a sleeping hobgoblin from long range instead of closing for the sure critical)
     if ((t.conds.asleep || t.conds.paralyzed) && G.dist(u, t, x, y) <= 5) { d += avg(wp.dice); sneak *= 2; }
@@ -1467,7 +1467,7 @@
           if (G.range(u, t, e.x, e.y) > wp.range[1]) return;
           var los = G.los(u, t, e.x, e.y); if (!los.clear) return;
           var ed = RU.edges(u, t, wp, e.x, e.y), p = TX.pHit(wp.atk + (ed.pen || 0), RU.ac(t) + los.cover, ed.net);
-          var d = avg(wp.dice) + (wp.mod || 0) + (ed.net > 0 || all.some(function (w) { return w !== u && w.side === u.side && G.dist(w, t) <= 5; }) ? avg(RU.sneakDice(u)) : 0);
+          var d = avg(wp.dice) + (wp.mod || 0) + (ed.net > 0 || all.some(function (w) { return w !== u && w.side === u.side && RU.allyNear(w, t); }) ? avg(RU.sneakDice(u)) : 0);
           out.push({ e: e, wp: wp, t: t, score: TX.worth(p * d, t) - e.cost / 40 + (e.far ? 4 : 0), p: p });
         });
       });

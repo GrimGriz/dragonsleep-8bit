@@ -361,7 +361,7 @@
     else { if (beat) lines.push('{g}' + beat + '{/}'); if (seen) lines.push('{o}' + seen + '{/}'); }
     if (ok) {
       lines.push('{g}Hidden till the end of ' + (n > 2 ? 'the turn after next' : 'the next turn') + ' or the first attack: advantage, which disadvantage cancels.{/}'); // (rules.js RU.edges: the unseen attacker's advantage and the dark's disadvantage cancel)
-      if (sneaky) lines.push('{g}Sneak Attack with advantage, or an ally by the target and no disadvantage.{/}');
+      if (sneaky) lines.push('{g}Sneak Attack with advantage, or an ally standing and no disadvantage.{/}');
     }
     this.card(lines);
     if (D.spr.anim(u.sheet, 'hide')) { u.anim = 'hide'; u.animT = this.t; }

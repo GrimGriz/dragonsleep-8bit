@@ -11440,6 +11440,41 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // the watch, the mail on its stands, the brewhouse vat, the smokehouse's two fires with the code's campfire gone from their squares; (4) the cistern's conduit mouth in its
   // west wall pouring toward the tank (his "the conduits mouth flows to nowhere") (RED: 117's wheels off their squares, the floor-level trough, the conduit's box in the floor,
   // the stock's cots, no stands, no vat, the code's fires, the mouth pouring along its wall)
+  // ANY ALLY STANDING, 12-21 (mode=allysimple1221; the lanes desk): in a SIMPLE fight Pack Tactics and Sneak Attack take any ally standing, as the first game's do; on the grid still one
+  // within 5 ft. The lineups are the simple fight's own, nobody moved
+  if (get('mode', '') === 'allysimple1221') {
+    var repAS = { checks: [], errors: [] }, d0AS = D.d, RAS = D.rules, SAS = D.simple;
+    var okAS = function (what, v) { repAS.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var runAS = function (g) { var r, v, n = 0; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[r.value.prompt.opts.length - 1].value; } while (!r.done && n++ < 20000); };
+    try {
+      var B = D.npcFight('?npc=wolf,wolf&vs=rogue:3,fighter:3&lvl=3', {}); D.battle = B; B.enter(); var k = 0; while (!B.order.length && k++ < 400) B.co.next();
+      var W = B.units.filter(function (u) { return u.kind === 'wolf'; }), ro = B.units.filter(function (u) { return u.cls === 'rogue'; })[0], fi = B.units.filter(function (u) { return u.cls === 'fighter'; })[0];
+      B.units.forEach(function (u) { u.conds = {}; u.hidTotal = null; if (W.indexOf(u) < 0 && u !== ro && u !== fi) u.left = true; });
+      B.units = B.units.filter(function (u) { return !u.left; });
+      var x0 = ro.x, put = function (u, x, y) { u.x = x; u.y = y; delete u.tween; }; // (far apart: every ally more than 5 ft from any foe)
+      put(ro, 2, 3); put(fi, 2, 5); put(W[0], 8, 3); put(W[1], 8, 5); D.grid.setup(D.grid.map, B.units);
+      var far = Math.min(D.grid.dist(W[1], ro), D.grid.dist(fi, W[0]));
+      okAS('staged: no ally within 5 ft of a target (nearest ' + far + ' ft)', far > 5);
+      var pack = function () { return JSON.stringify(RAS.edges(W[0], ro, W[0].attacks.bite || W[0].attacks[Object.keys(W[0].attacks)[0]])).indexOf('pack tactics') >= 0; };
+      var sneak = function () {
+        var c = [], c0 = B.card; B.card = function (l) { c.push(String(l && l.join ? l.join(' ') : l)); return c0.apply(this, arguments); };
+        W[0].hp = W[0].maxhp = 200; ro.sneakAt = null; B.active = ro; RAS.startTurn(ro); D.d = function (n) { return n === 20 ? 15 : d0AS.apply(this, arguments); };
+        var h = [ro.x, ro.y]; put(ro, W[0].x - 1, W[0].y); D.grid.setup(D.grid.map, B.units);
+        try { runAS(B.attack(ro, W[0], Object.assign({}, ro.weapon, { finesse: true, atk: 20 }))); } finally { D.d = d0AS; B.card = c0; put(ro, h[0], h[1]); D.grid.setup(D.grid.map, B.units); }
+        return c.join(' ').indexOf('sneak ') >= 0;
+      };
+      okAS('on the grid: no Pack Tactics', !pack()); okAS('on the grid: no Sneak Attack', !sneak());
+      B.simple = { home: {}, last: {}, m: null, act: null, cam: null, gap: Object.assign({}, SAS.GAP) }; B.units.forEach(function (u) { SAS.homeOf(B, u); });
+      okAS('SIMPLE: Pack Tactics with the other wolf standing', pack()); okAS('SIMPLE: Sneak Attack with the fighter standing', sneak());
+      W[1].conds.asleep = true; okAS('SIMPLE: none with the other wolf asleep', !pack()); W[1].conds = {};
+      W[1].hp = 0; W[1].dead = true; okAS('SIMPLE: none for the last wolf standing', !pack());
+      fi.hp = 0; fi.dead = true; okAS('SIMPLE: no Sneak Attack for the last hero standing', !sneak());
+    } catch (eAS) { repAS.errors.push(String(eAS && eAS.stack || eAS).slice(0, 900)); }
+    D.d = d0AS;
+    var preAS = document.createElement('pre'); preAS.id = 'out'; preAS.textContent = 'BENCH16 ' + JSON.stringify(repAS);
+    document.body.appendChild(preAS);
+    return;
+  }
   // THE SUPPER'S KNOCK-OUT, 12-21 (mode=spared1221; the lanes desk): a critical in melee on Doran and on Gennet, marked as the supper marks them: 1 hit point and 'yielded',
   // where a shot, and the same blow on one not marked, still drop them
   if (get('mode', '') === 'spared1221') {
