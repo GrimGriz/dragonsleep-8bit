@@ -5712,8 +5712,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // 4. A COSTUME'S OWN IDLE (his "you fixed it by turning the idle animations off? come on..."): the road's speakers keep their row, and a row with frames plays them
         var shD = D.SHEETS.pt_dwarf, rowsD = ['trooper', 'cook', 'lampkeeper'], nD = rowsD.map(function (r) { return shD.anims[r] ? shD.anims[r].frames : 0; });
         var fake6 = { anims: { idle: { frames: 6 }, trooper: { frames: 6 }, cook: { frames: 1 } } }, seq = [0, 20, 40, 60, 80, 100, 130, 299, 300, 320].map(function (t) { return HW2.costumeFrame(fake6, 'trooper', t).frame; }).join(''), still = [0, 40, 100, 320].map(function (t) { return HW2.costumeFrame(fake6, 'cook', t).frame; }).join('');
-        okH2('pt_dwarf\'s road costumes are ' + nD.join(', ') + ' frame(s) today, its one idle the plain dwarf\'s ' + shD.anims.idle.frames + ' (the art desk\'s: art-wanted 141 asks each costume its own); a costume row of six plays on the idle\'s clock and holds (' + seq + '), never the plain dwarf (' + HW2.costumeFrame(fake6, 'trooper', 50).anim + '); a row of one stands (' + still + ')',
-          nD.every(function (n) { return n >= 1; }) && seq === '0123450001' && still === '0000' && HW2.costumeFrame(fake6, 'trooper', 50).anim === 'trooper');
+        okH2('pt_dwarf\'s road costumes are ' + nD.join(', ') + ' frames, each its own idle (art-wanted 141, cut 12-21), beside the plain dwarf\'s ' + shD.anims.idle.frames + '; a costume row of six plays on the idle\'s clock and holds (' + seq + '), never the plain dwarf (' + HW2.costumeFrame(fake6, 'trooper', 50).anim + '); a row of one stands (' + still + ')',
+          nD.every(function (n) { return n === 6; }) && seq === '0123450001' && still === '0000' && HW2.costumeFrame(fake6, 'trooper', 50).anim === 'trooper');
       }
     } catch (eH2) { repH2.errors.push(String(eH2 && eH2.stack || eH2).slice(0, 900)); }
     D.rint = rnd0; HW2.sceneRun = sceneRunH2;

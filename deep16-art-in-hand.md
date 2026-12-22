@@ -5658,3 +5658,35 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a stock sheet `hwbridge_p1`, laid on the east face of `hw_causeway`'s deck (x 23, y 9-40) in place of the cave's cliff there -- piers every fourth square, spans between, the ends at 9 and 40.
+
+## 141. The road's costumes with idles of their own; the bridge's face (added 2026-12-19, the road seat road-1219, started by the lanes desk on his *"Do seats for the 'open from 12-11'"*) -- PASTE 2 (the bridge's face) IN HAND 2026-12-19 (the art desk's HWBRIDGE-P1-141-CUTTER-HANDOFF, extracted to `deep16/_src/hwbridge/`, its zip left in Fresh for the desk: cut into `hwbridge_p1` by `tools/hwbridge-sheet.py` and laid on `hw_causeway`'s east face, by the road seat bridge-1219; his *"yes to both, dwarf idles hit art desk usage ceiling - will be for next session"*) -- its block is on `deep16-art-in-hand.md`. **PASTE 1 (the three costume Idles) IN HAND 2026-12-21** (the art desk's PT-DWARF-141-CUTTER-HANDOFF, extracted to `deep16/_src/dwarf-costume-idles-141/`, its zip left in Fresh for the desk: cut into `pt_dwarf`'s `trooper`, `cook` and `lampkeeper` rows by `tools/portrait-sheet.py` -- the cook's and the lamp-keeper's six 12-02 poses replaced, cel 1 the same).
+
+His note of 12-11 on the card `eyes-hw-lamp1-rooms-1210`, verbatim: *"Does each of First Lamp's people keep his own face, first line to last? No: you fixed it by turning the idle animations off? come on..."*. It was so: the generic dwarf's talking portrait (`pt_dwarf`, ART-122 / art-wanted 109 paste 1) is one sheet with one animated row, the plain dwarf's six-frame Idle, and a one-frame still for each costume. A speaker who plays the Idle turns into the plain dwarf; a speaker held on his costume stands still. Only drawing fixes it. The engine is ready: a costume row that has frames plays them on the Idle's clock (`deep16/js/highway.js` `HW.costumeFrame`, bench `hwroad1219`), so the day these are cut into `pt_dwarf` the road's people move with no code changed.
+
+Paste 2 is the seat's own ask, from his note of 12-11 on `eyes-hw-causeway-1210`: *"the road should be a bridge"*. The bridge is built (`hw_causeway`, 12-19) and its side is the cave's raw cliff face, which reads as a bank. Strike paste 2 before it goes if it is not wanted. (His word on it, 2026-12-20: *"keep, maybe add - just got back from clearing the outbox"*. It went, came back and is in the game: see the heading.)
+
+In the zip `deep16/_src/outbox/ASK-2026-12-19-art-141-road-costume-idles-and-bridge.zip`: this text, `REF-pt_dwarf-idle-and-three-costumes.png` (the Idle's six frames over the three stills, from the sheet as cut), `REF-bridge-wide.png` and `REF-bridge-deck.png` (the bridge in the engine today).
+
+**Paste 1 -- three costume Idles for the generic dwarf's talking portrait**
+
+```
+ATTACH: REF-pt_dwarf-idle-and-three-costumes.png (top row: the approved Idle, six frames; bottom row: the approved stills of the Trooper, the Cook and the Lamp-keeper).
+
+DEEP16 talking portrait, the generic dwarf of Sólskaft's road stations. Same camera, framing, scale, shading and palette as the attached approved portrait: waist up, hands at the counter line, three-quarter view, the head's middle over the hands.
+
+HEAD: Trooper Idle
+One row of six frames, numbered 1 to 6. The Trooper exactly as his approved still shows him (his helm, his coat, his face): frame 1 is that still, unchanged. Frames 2 to 6 are the same small movement the approved Idle makes -- he turns his head a little to look aside, comes back, blinks -- with the body, the hands and the costume holding still. No change of costume, face, beard or size between frames.
+
+HEAD: Cook Idle
+The same, for the Cook as the approved still shows the Cook: frame 1 that still, frames 2 to 6 the Idle's small look aside and blink.
+
+HEAD: Lamp-keeper Idle
+The same, for the Lamp-keeper as the approved still shows the Lamp-keeper: frame 1 that still, frames 2 to 6 the Idle's small look aside and blink.
+
+Each frame the same size and on the same baseline as the attached frames, standing apart with clear space round it, nothing overlapping a neighbour or a label. Transparent PNG. If transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it; no colour of the figure near the background. No ground shadow, no gradient, glow or texture behind; frame numbers and labels outside each frame's space.
+
+```
+
+Cut as: three rows of `pt_dwarf`, `trooper`, `cook`, `lampkeeper`, six frames each in place of their one (frame 1 the still as it is now). The sheet's other costumes (sergeant, gatewatch, quartermaster and the rest) keep their stills: Sólskaft holds them still by the counter's own rule, and no note of his asks them to move.
+
+*(Paste 2, the bridge's face, came back 2026-12-19 and is cut: its block is at the end of `deep16-art-in-hand.md`.)*

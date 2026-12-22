@@ -150,9 +150,14 @@
    "fh": 159,
    "ax": 92,
    "ay": 156,
-   "frames": 1,
-   "fps": 1,
+   "frames": 6,
+   "fps": 3,
    "ledge": [
+    true,
+    true,
+    true,
+    true,
+    true,
     true
    ]
   },

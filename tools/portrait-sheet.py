@@ -338,7 +338,13 @@ PEOPLE = {
               # the blink on 4, frame 1 the held speaking pose), the idle's way, a row a costume -- appended, no existing row's index moved
               + [('dwarf-costumes/handoff/sources/%s-HEAD-01-PAGE-01-PORTRAIT-IDLE-6.png' % pg, [3, 3], [act] * 6) for pg, act in [
                   ('LAMP-KEEPER', 'lampkeeper'), ('STATION-COOK', 'cook'), ('THIRD-LAMP-SURVIVOR', 'survivor')]],
-              'avoid': {'*': ['fire', '#e8624a'], 'gatewatch': ['#e8624a'], 'lampwarden': ['#e8624a']}}),
+              'avoid': {'*': ['fire', '#e8624a'], 'gatewatch': ['#e8624a'], 'lampwarden': ['#e8624a']},
+              # the road's three costume Idles (12-21; art-wanted 141 paste 1): the art desk's PT-DWARF-141-CUTTER-HANDOFF, extracted to deep16/_src/dwarf-costume-idles-141/ --
+              # six cels a costume on this sheet's own cell and anchor, cel 1 the approved still; in place of the trooper's still and of the cook's and lamp-keeper's 12-02 poses
+              # (cels 2-6 as delivered stood off their cel 1: the cook's 7 px left and 6 high, the lamp-keeper's 1 left and 4 high, a hop on every loop -- moved back by the measure of
+              # the rest cels, 5 and 6, against cel 1; and both drawn lighter than their still, the cook's by 13 levels of 255 -- `True`: matched to cel 1's colours)
+              'strips': {act: ('dwarf-costume-idles-141/native/%s.png' % act, move, match) for act, move, match in (
+                  ('trooper', (0, 0), False), ('cook', (7, 6), True), ('lampkeeper', (1, 4), True))}}),
     # GENERAL GRIMLOCK GRIM (11-10, the cutter of 11-10, on the lanes desk's queue -- Griz: "they can churn through fresh one at a time as they complete at your discretion
     # as to next cut"; the General of the road redraft from his Beholda stream table, his 10-28 "was decided re: General Grimlock Grim beholda scripting for road redraft"):
     # the art desk's GENERAL-GRIM-PORTRAITS-A1, -A2 and -A3-MONOLOGUE, sorted to deep16/_src/generalgrim/PORTRAITS-*-1110/ -- a close dialogue bust with no counter, so
@@ -993,6 +999,31 @@ def cut_person(name):
     for act, (src, (x0, y0, x1, y1), (dy, dx)) in ov.get('restore', {}).items():
         ra, rs = order.index(act), order.index(src)
         sheet[ra * fh + y0:ra * fh + y1, x0:x1] = sheet[rs * fh + y0 + dy:rs * fh + y1 + dy, x0 + dx:x1 + dx]
+    # `strips`: {row: (a strip on the sheet's own cell and anchor, (dx, dy), match)} -- its cels take the row's place, each snapped to the palette and outlined as a cut
+    # frame is, nothing below the hands' line. Cel 1 must be the row's own first frame, pixel for pixel: it stays as cut. Cels 2 on are moved (dx, dy) px, and with
+    # `match` their figures' colours are matched to cel 1's, channel by channel (the mean and spread of all of them together, the outline left out)
+    for act, (path, (dx, dy), match) in ov.get('strips', {}).items():
+        a = np.asarray(Image.open(os.path.join(SRC, path)).convert('RGBA')).copy()
+        assert a.shape[0] == fh and a.shape[1] % fw == 0, (path, a.shape, (fw, fh))
+        r, n = order.index(act), a.shape[1] // fw
+        assert n <= cols, (path, n, cols)
+        first, cut1 = a[:, :fw], sheet[r * fh:(r + 1) * fh, :fw]
+        assert ((first[..., 3] == cut1[..., 3]) & ((first[..., 3] == 0) | (first == cut1).all(-1))).all(), '%s: cel 1 is not the first frame of the row' % path
+        if match:
+            def inside(c): return (c[..., 3] > 0) & (c[..., :3].sum(-1, dtype=np.int32) > 60)
+            ref, rest = first[..., :3][inside(first)].astype(float), a[:, fw:]
+            m = inside(rest); src = rest[..., :3][m].astype(float)
+            k = ref.std(0) / np.maximum(src.std(0), 1e-6)
+            rest[..., :3][m] = np.clip(np.round((src - src.mean(0)) * k + ref.mean(0)), 0, 255).astype(np.uint8)
+        av = ov.get('avoid'); av = av.get(act, av.get('*')) if isinstance(av, dict) else av
+        for i in range(1, n):
+            cel = Image.new('RGBA', (fw, fh))
+            cel.paste(Image.fromarray(a[:, i * fw:(i + 1) * fw], 'RGBA'), (dx, dy))
+            px = np.zeros((fh, fw, 4), np.uint8)
+            px[:ayy] = pix.pixelate(cel.crop((0, 0, fw, ayy)), 1, do_lift=False, avoid=av)
+            sheet[r * fh:(r + 1) * fh, i * fw:(i + 1) * fw] = px
+        am = meta['anims'][act]
+        am['frames'], am['fps'], am['ledge'] = n, 3, [am['ledge'][0]] * n
     os.makedirs(ART, exist_ok=True)
     Image.fromarray(sheet, 'RGBA').save(os.path.join(ART, 'pt_%s.png' % name), optimize=True)
     json.dump(meta, open(os.path.join(ART, 'pt_%s.json' % name), 'w'), indent=1)

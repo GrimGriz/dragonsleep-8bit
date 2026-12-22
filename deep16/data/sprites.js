@@ -34448,7 +34448,7 @@ false
 "source": "deep16/_src/ART-139/source (the art desk's ART-139-DORAN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
 "pt_dwarf": {
-"image": "art/pt_dwarf.png?v=e99aa1e36f",
+"image": "art/pt_dwarf.png?v=b985172a16",
 "fw": 173,
 "fh": 159,
 "ax": 92,
@@ -34599,9 +34599,14 @@ true
 "fh": 159,
 "ax": 92,
 "ay": 156,
-"frames": 1,
-"fps": 1,
+"frames": 6,
+"fps": 3,
 "ledge": [
+true,
+true,
+true,
+true,
+true,
 true
 ]
 },
