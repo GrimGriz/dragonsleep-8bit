@@ -46,9 +46,9 @@ The story four, fresh, against the General, Beholda (B5 = her at level 5) and gr
 
 To rerun a cell: `python dev/bench16.py generalgrim,beholda:7,grimlock,grimlock,grimlock,grimlock,grimlock,grimlock lvl=7 n=10`
 
-## The hesitations, each with a lean (none ruled)
+## The hesitations, each with a lean (only the first is ruled)
 
-1. **Where?** Lean: leg three, past Second Lamp, on a floor of its own: the clackers' cavern, a bridge over it, the screen's room beyond. Leg three's table makes his accusation true, and Pyro can be left behind on the way. The room and fight can be built behind `?grimshow` first and joined to the road when leg three is.
+1. **Where?** RULED 2026-12-22, Griz: *"Leg three"*. As the lean had it: leg three, past Second Lamp, on a floor of its own: the clackers' cavern, a bridge over it, the screen's room beyond. Leg three's table makes his accusation true, and Pyro can be left behind on the way. The room and fight can be built behind `?grimshow` first and joined to the road when leg three is.
 2. **What keeps him up?** Lean: he starts behind his grimlocks beside the screen, opens with a ward and comes forward when Beholda is hurt or down. If that is not enough, more HP. His call: the block is his.
 3. **What does the trance do?** Lean: story only. The party stands held through the monologue and the fight opens on ordinary initiative. The other way is a WIS save, the failed ones losing the first turn; that is a new rule, and signature.
 4. **Beholda's level?** Lean: 7, with eight grimlocks, for a party of 7.
