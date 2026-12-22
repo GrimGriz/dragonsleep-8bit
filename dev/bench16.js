@@ -22562,6 +22562,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         });
         okV('3 ?survivorsshow&beat=' + id + '&lvl=3: ' + x.s.name + ', ' + x.s.sheet + (x.s.look ? ' as ' + x.s.look : '') + ' (' + got.map(function (g) { return g.why; }).join('; ') + '): ' + got[0].words.slice(0, 420), !!bt && got[0].ok && got[1].ok && got[0].words !== got[1].words);
       });
+      // 3b. the beats of 11-14 still open on their kind's first speaker (their eyes cards ask about those words, his own line among them)
+      var oldB = ['marshfarm', 'marshroad', 'mountfarm', 'mountroad', 'snoot', 'missed'].map(function (id) {
+        HoV.playing = false; HoV.cur = null; D.scenes.length = 0; WV.scene = null; var ws = new D.roam.WetShow('?survivorsshow&lvl=3', { kind: 'survivorsshow', beats: SVV.BEATS, play: SVV.play }); ws.run(SVV.BEATS.filter(function (b) { return b.id === id; })[0]);
+        var sc = D.top(), nm = sc && sc.id === 'survivors' ? sc.o.name : '-', KS = id === 'snoot' ? SVV.SNOOT.KINDS : SVV.KINDS; return { id: id, nm: nm, ok: Object.keys(KS).some(function (k) { return KS[k].name === nm; }) && !allV.some(function (x) { return x.s.name === nm; }) };
+      });
+      okV('3b the older beats keep the first speakers: ' + oldB.map(function (o) { return o.id + ' ' + o.nm; }).join(', '), oldB.every(function (o) { return o.ok; }));
       D.sfx = sfxV; D.scenes.length = 0;
 
       // 4. at the inn after: each one's own people stand by the tent, in a kind and a figure the game has; a first speaker's band as ever

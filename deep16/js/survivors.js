@@ -491,7 +491,7 @@
     if (!f && bt.who) { as = bt.kinds[0]; f = SV.find(bt.zones, ['farm'], S); } // (no save of the 400 has a hamlet a made thing fed on: a farm's band stands in, met as one)
     if (!f) { if (W.scene) W.scene.say('No band of that ground and kind in 400 saves.'); return; }
     S.seed = f.seed; S.metRef = []; S.madeFed = {}; S.t = f.r.t0 + 3; S.today = 0; S.todayHex = 0;
-    var live = HG.refugees().filter(function (x) { return x.id === f.r.id; })[0] || f.r; if (as) { live = Object.assign({}, live, { kind: as }); SV.pinWho = bt.who; } S.at = live.hex.slice(); S.pos = null; S.from = null; S.rv = null;
+    var live = HG.refugees().filter(function (x) { return x.id === f.r.id; })[0] || f.r; if (as) live = Object.assign({}, live, { kind: as }); SV.pinWho = bt.who || 'first'; /* (the beats of 11-14 keep each kind's first speaker: their cards ask about those words) */ S.at = live.hex.slice(); S.pos = null; S.from = null; S.rv = null;
     var pt = W.hc ? W.hc(S.at[0], S.at[1]) : null; // (the party stood in the band's hex, the camera on it: THE WORLD behind the talk is the place it happened -- js/wagon.js Wg.play's way)
     if (pt) { try { var sc0 = W.scene, lk = sc0.lookAt(pt[0], pt[1]); sc0.cam.cx = lk[0]; sc0.cam.cy = lk[1]; } catch (e) { /* (the camera only) */ } }
     W.save(); if (In) In.pinned = bt.dice ? bt.dice.slice() : null;
