@@ -187,7 +187,8 @@
     if (by && by.rampage && by.turn && B.active === by && !by.turn.rampaged) by.turn.rampage = true;
     // the mirror double felled breaks like glass, as it does when he falls (TR.afterTurn) -- it no longer lies on the floor in his shape (12-08, the grid seat, his card
     // eyes-mirror-double-1008c: "dunno, double died first and lay there")
-    if (u && u.mirrorDouble && !u.left) { u.left = true; FX.sparkle(u, 'violet', 30); D.sfx('crit'); B.card(['{p}The Mirror Harbinger breaks like glass and is gone.{/}'], 240); }
+    // (its own figure stands, cracks and comes apart: FX.glass, js/fx.js -- 2026-12-21; an area's hurt lands when its blast has cleared, magic.js area0)
+    if (u && u.mirrorDouble && !u.left) { FX.glass(u); u.left = true; FX.sparkle(u, 'violet', 30); B.card(['{p}The Mirror Harbinger breaks like glass and is gone.{/}'], 240); }
   };
 
   // ------------------------------------------------------------------ before its turn: the broodmother's jaunt (bloodied, once: into the rock
@@ -495,7 +496,7 @@
       if (!h.mirrorDouble || h.dead) return;
       var m = B.units.filter(function (w) { return w.id === h.doubleOf; })[0];
       if (m && !m.dead && m.hp > 0) return;
-      h.hp = 0; h.dead = true; h.left = true; h.deadT = B.t; FX.sparkle(h, 'violet', 30); D.sfx('crit');
+      h.hp = 0; h.dead = true; h.left = true; h.deadT = B.t; FX.glass(h); FX.sparkle(h, 'violet', 30);
       B.card(['{p}The Mirror Harbinger breaks like glass and is gone.{/}'], 240);
     });
     if (B.units.some(function (w) { return w.laugh; })) yield* packLaugh(B);
@@ -838,7 +839,7 @@
           u.x = e.x; u.y = e.y; var a2 = M.breathAim(B, u); u.x = x0; u.y = y0;
           if (a2 && !a2.friends && a2.foes >= 2 && (!bestB || a2.foes > bestB.a.foes || (a2.foes === bestB.a.foes && e.cost < bestB.e.cost))) bestB = { e: e, a: a2 };
         });
-        if (bestB) { yield* B.moveAlong(u, G.path(rmB, bestB.e.x, bestB.e.y), { spend: true }); if (u.dead || u.hp <= 0 || !RU.canAct(u)) return true; aim = M.breathAim(B, u); }
+        if (bestB) { yield* B.moveAlong(u, G.path(rmB, bestB.e.x, bestB.e.y), { spend: true, toBreathe: true }); if (u.dead || u.hp <= 0 || !RU.canAct(u)) return true; aim = M.breathAim(B, u); }
       }
       if (aim && !aim.friends && (aim.foes >= 2 || !inReach)) yield* M.breathe(B, u, aim);
     }

@@ -566,7 +566,7 @@
     u.x = best ? best[0] : hx; u.y = best ? best[1] : hy;
     u.tween = { fx: hx, fy: hy, fz: 18, t: 0, dur: this.pace(12, true) };
     this.forced(u); // (set down by another's doing: the readied strikes are asked when the action is done -- readyForced, the grid's rules §2.5)
-    if (host && !u.dead && u.hp > 0) this.card(['{g}' + Battle.theName(u) + ' drops off ' + nameOf(host) + ' to the floor beside.{/}'], 220);
+    if (host && !u.dead && u.hp > 0) { var upD = G.aloft(u) ? G.upFt(u) : 0; this.card(['{g}' + Battle.theName(u) + (upD > 0 ? ' drops off ' + nameOf(host) + ' and stays in the air beside, ' + upD + ' ft up.' : ' drops off ' + nameOf(host) + ' to the floor beside.') + '{/}'], 220); } // (a flier stays aloft: his 12-19 record's stirge "to the floor beside", then `aloft 5 ft` -- 12-21)
   };
   // a creature's size where a rule names one (SRD 5.1: Tiny 0, Small 1, Medium 2, Large 3, Huge 4, Gargantuan 5): its body's squares (one Medium, two Large, three Huge,
   // four Gargantuan); a one-square body Small by its race (a halfling, a gnome) or a split ooze's `sizeClass`, Tiny a familiar; a beast's shape its own size (Wild Shape and
@@ -2460,10 +2460,12 @@
   };
   // the charge's run-in (`charge.gait`, js/traits.js: the gorgon's gallop, its `charge` row, 12-19, the bestiary seat bestiary-1219 -- Griz: "1 yes to charging gorgon", asked "Should a
   // charging gorgon (or boar) play its drawn gallop row as it runs in?"): a walk of its own turn that brings what it has walked to the charge's run-up or more, its charge not
-  // spent this turn, and that ends with a foe it can strike in reach -- the gallop, not the walk. The boar has no such row and no `gait`: it walks, as before
+  // spent this turn, and that ends with a foe it can strike in reach -- the gallop, not the walk. Only a run that ends in the blow (2026-12-21, the grid seat grid-1221, his card
+  // eyes-gorgon-trample-1220: "either it didn't do it, or the charge didn't result in damage" -- it had galloped in and breathed): none on the walk to a square to breathe from
+  // (`o.toBreathe`, js/traits.js) and none with its action spent. The boar has no such row and no `gait`: it walks, as before
   Battle.chargeGait = function (B, u, path, o) {
     var c = u.charge, T = u.turn;
-    if (!c || !c.gait || !T || T.charged || !o || !o.spend || !path || !path.length || !D.spr.anim(u.sheet, c.gait)) return null;
+    if (!c || !c.gait || !T || T.charged || !(T.action > 0) || !o || !o.spend || o.toBreathe || !path || !path.length || !D.spr.anim(u.sheet, c.gait)) return null;
     if ((T.moved || 0) + path.length * 5 < (c.ft || 20)) return null;
     var end = path[path.length - 1], units = (B && B.units) || [];
     return units.some(function (w) { return w !== u && G.hostile(u, w) && G.standing(w) && G.dist(u, w, end[0], end[1]) <= G.reachOf(u); }) ? c.gait : null;
@@ -3390,7 +3392,11 @@
       if (!cs.ok) { tgt.cursedBy = tgt.cursedBy || []; tgt.cursedBy.push(atk.curse.name); FX.sparkle(tgt, 'moss', 10); }
       yield 24;
     }
-    if (!tgt.dead && atk.save && tgt.hp > 0) {
+    // (one of ours the blow itself dropped still makes the save and takes the poison: SRD 5.1 "must succeed on ... or take", the target is a target at 0. There are no death saves on the
+    // grid, so what the poison does to one lying there is MASSIVE DAMAGE's reckoning alone -- hurt(), as any blow on one at 0; and it is not the poison that "reduces the target to 0", so
+    // `zero` holds no one the bite felled. His 12-19 record: the centipede's bite dropped Grimgriz and no save was rolled -- 12-21)
+    var fellB = tgt.hp <= 0 && tgt.ko && tgt.side === 'party';
+    if (!tgt.dead && atk.save && (tgt.hp > 0 || fellB)) {
       var pr = D.roll(atk.save.dice), s2 = RU.save(tgt, atk.save.ab, atk.save.dc, atk.save.type === 'poison' && RU.vsPoison(tgt), null, pr.total), ev2 = atk.save.half && atk.save.ab === 'dex' && RU.evasion(tgt); // (Evasion: none on a success, half on a failure -- the breath weapons too)
       var pd = ev2 ? (s2.ok ? 0 : Math.floor(pr.total / 2)) : s2.ok && atk.save.half ? Math.floor(pr.total / 2) : s2.ok ? 0 : pr.total;
       this.card(['{r}' + nameOf(tgt) + '{/}: ' + atk.save.ab.toUpperCase() + ' save  ' + RU.saveText(s2) + ' vs DC ' + s2.dc + '  ' + (s2.ok ? '{n}SAVED{/}' + (atk.save.half && !ev2 ? ' (half)' : '') : '{o}FAILED{/}'), atk.save.dice + ' ' + RU.fmtRolls(pr.rolls) + ' = ' + pr.total + ' ' + atk.save.type + '  = {r}' + pd + '{/}']);
@@ -3399,7 +3405,7 @@
       // points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way"; RULED 10-29, Griz: "notes has leans -
       // approved"): poisoned and paralyzed, no save; healed, still held; the hour on THE WORLD's clock off the fight (js/roam.js R.lasting, js/house.js H.lightsOut). One
       // ailment for Lesser Restoration (magic.js ailments), and the paralysis ends with the poison (sweep)
-      if (pd && atk.save.zero && tgt.hp <= 0 && !tgt.dead && !tgt.summon && !RU.immuneTo(tgt, 'poisoned')) {
+      if (pd && atk.save.zero && !fellB && tgt.hp <= 0 && !tgt.dead && !tgt.summon && !RU.immuneTo(tgt, 'poisoned')) {
         tgt.conds.poisoned = { paralysis: true, hour: true, by: att.id }; tgt.conds.paralyzed = { poison: true, hour: true, by: att.id };
         D.sfx('poison'); FX.sparkle(tgt, 'moss', 12);
         var cures = this.poisonCures(tgt); // (11-05, the desk's lean on his Gulch record: the card said only Lesser Restoration, and Lymen's Lay on Hands could have ended it)
@@ -3891,7 +3897,12 @@
   // what brought a blow to 0, in the card's words: an immunity, or a resistance that rounded it down (11-10, his record of 11-09, his list RULED "fix": a resisted 1 read
   // "0 after the immunity"). Battle.hurt marks the blow (immune, halved)
   Battle.zeroWhy = function (bl) { return bl && bl.immune && bl.halved ? 'immunity and resistance' : bl && bl.immune ? 'immunity' : 'resistance'; };
-  Battle.prototype.blowEnd = function (u, blow) { if (u.blowIn === blow) delete u.blowIn; if (blow && blow.took > 0 && !u.dead && u.hp > 0) D.magic.concCheck(this, u, blow.took); if (blow) blow.took = 0; };
+  Battle.prototype.blowEnd = function (u, blow) {
+    if (u.blowIn === blow) delete u.blowIn; if (blow && blow.took > 0 && !u.dead && u.hp > 0) D.magic.concCheck(this, u, blow.took); if (blow) blow.took = 0;
+    if (blow && blow.cling) { var cl = blow.cling; blow.cling = 0; if (this.clingHurt(u)) this.clingSave(u, cl); } // (and one save for its hold on a face, on the same sum: his 12-10 record, the ettercap's one Bite, "HOLDS" at its teeth and "loses its hold" at its poison -- 12-21)
+  };
+  // one clinging to a face by its hands, that a blow may shake off (not one with Spider Climb, whose hold is no check's -- 10-05 night)
+  Battle.prototype.clingHurt = function (u) { return !u.dead && u.hp > 0 && !!u.hang && !!u.hang.face && G.hanging(u) && !u.spiderClimb; };
   Battle.prototype.hurtAll = function (u, parts, src) {
     var bl = this.blow(), s = Object.assign({}, src || {}, { blow: bl });
     for (var i = 0; i < parts.length; i++) if (parts[i][0] > 0 && !u.dead) this.hurt(u, parts[i][0], parts[i][1], s);
@@ -4049,7 +4060,7 @@
       if (u.side === 'foe') { var self = this; this.units.forEach(function (w) { if (w.side === 'foe' && w.bolts && w.bolts === u.kind && !w.dead && w.hp > 0) { w.dead = true; w.fled = true; w.deadT = self.t; if (w.holding && w.holding.length) self.release(w); D.sfx('run'); self.card(['{r}' + w.name + '{/} drops what he was holding and runs for the stair. He is gone.']); } }); }
     } else conc(this);
     hooks(this); // (a laughing one's save with advantage, a pattern broken: js/grimoire.js -- the hooks above)
-    if (u.hp > 0 && u.hang && u.hang.face && G.hanging(u) && !(src && src.fall) && took > 0 && !u.spiderClimb) this.clingSave(u, took); // (a clinging climber hit: the hold, or the fall -- 10-04 night; not one with Spider Climb, whose hold is no check's -- 10-05 night)
+    if (took > 0 && !(src && src.fall) && this.clingHurt(u)) { if (src && src.blow) src.blow.cling = (src.blow.cling || 0) + took; else this.clingSave(u, took); } // (a clinging climber hit: the hold, or the fall -- 10-04 night; a blow of several parts asks once, on the sum, at its end: blowEnd, 12-21)
   };
   // FLIGHT AT A HEIGHT (the grid's rules §2.17; RULED 10-08, Griz: "Where the mousewheel becomes the vertical selection - yes"; js/grid.js u.fz, G.flyReach): the move to
   // (x, y) at the layer z -- up first, or down last, level between; a rise or a sink 5 ft of movement a 5 ft (SRD 5.1 Flying). On the ground under it again, it is on the surface

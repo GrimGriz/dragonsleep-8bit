@@ -20078,10 +20078,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var bitesBE = 0, gallopsBE = 0, tabBE = [], endBE = true, atkBE0 = D.Battle.prototype.attack, mvBE0 = D.Battle.prototype.moveAlong;
       D.Battle.prototype.attack = function (att, tgt, atk) { if (att && att.kind === 'panther' && atk && atk.name === 'Bite') bitesBE++; return atkBE0.apply(this, arguments); };
       D.Battle.prototype.moveAlong = function (u, path, o) { if (u && u.kind === 'gorgon' && D.Battle.chargeGait(this, u, path, o)) gallopsBE++; return mvBE0.apply(this, arguments); };
+      // (the gorgon at a wizard alone, 50 ft off, at two of the seeds: against four it breathes from range first, and a run to breathe is a walk since 12-21, his "either it didn't do it, or the charge didn't result in damage")
       ['panther', 'gorgon'].forEach(function (kind) {
         for (var s = 0; s < 4; s++) {
           D.seed = 1219 * 8009 + s * 101 + (kind === 'gorgon' ? 7 : 0);
-          var BL = D.npcFight('?npc=' + kind + (kind === 'panther' ? '&vs=fighter:1,cleric:1,rogue:1,wizard:1&lvl=1' : '&vs=fighter:5,cleric:5,rogue:5,wizard:5&lvl=5') + '&map=hexfloor&watch', {}); D.battle = BL; BL.enter();
+          var BL = D.npcFight('?npc=' + kind + (kind === 'panther' ? '&vs=fighter:1,cleric:1,rogue:1,wizard:1&lvl=1&map=hexfloor' : s % 2 ? '&vs=wizard:3&lvl=3' : '&vs=fighter:5,cleric:5,rogue:5,wizard:5&lvl=5&map=hexfloor') + '&watch', {}); D.battle = BL; BL.enter();
           var res = drive(BL); tabBE.push(kind + ' ' + res + ' R' + BL.round); if (res !== 'won' && res !== 'lost') endBE = false;
         }
       });
@@ -32818,11 +32819,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var drainV = function (g) { var r, n = 0, v; do { r = g.next(v); v = undefined; if (!r.done && r.value && r.value.prompt) v = r.value.prompt.opts[0].value; } while (!r.done && n++ < 5000); return r.value; };
     var pinV = function (d20, d6, d4) { D.d = function (n) { return n === 20 && d20 != null ? d20 : n === 6 && d6 != null ? d6 : n === 4 && d4 != null ? d4 : d0V.apply(this, arguments); }; };
     try {
-      var VS = D.FOES.vampirespawn, SV = VS && D.SHEETS[VS.sheet], aV = SV && SV.anims, cl = VS && VS.attacks.claws, bi = VS && VS.attacks.bite;
+      var VS = D.FOES.vampirespawn, SV = VS && D.SHEETS[VS.sheet], aV = SV && SV.anims, cl = VS && VS.attacks.claws, gb = VS && VS.attacks.grab, bi = VS && VS.attacks.bite;
       okV('V1 the SRD 5.1 Vampire Spawn (' + (VS ? 'AC ' + VS.ac + ', ' + VS.hp + ' HP, ' + VS.type + ', CR ' + VS.cr + ', speed ' + VS.speed + ', climb ' + VS.climbs + '; Claws +' + cl.atk + ' ' + cl.dice + '+' + cl.mod + ', Bite +' + bi.atk + ' ' + bi.dice + '+' + bi.mod + ' and ' + bi.extra + ' ' + bi.extraType + ')' : 'MISSING'),
         !!VS && VS.ac === 15 && VS.hp === 82 && VS.type === 'undead' && VS.cr === '5' && VS.speed === 30 && VS.climbs === 30 && VS.darkvision === 60 && VS.stealth === 6 && VS.perception === 13 && VS.init === 3 &&
         VS.abil.str === 16 && VS.abil.dex === 16 && VS.abil.con === 16 && VS.abil.int === 11 && VS.abil.wis === 10 && VS.abil.cha === 12 && VS.saves.dex === 6 && VS.saves.wis === 3 &&
-        cl.atk === 6 && cl.dice === '2d4' && cl.mod === 3 && cl.type === 'slashing' && cl.grapple.dc === 13 && bi.atk === 6 && bi.dice === '1d6' && bi.mod === 3 && bi.type === 'piercing' && bi.extra === '2d6' && bi.extraType === 'necrotic' &&
+        cl.atk === 6 && cl.dice === '2d4' && cl.mod === 3 && cl.type === 'slashing' && !cl.grapple && !!gb && gb.holdOnly && gb.grapple.dc === 13 && JSON.stringify(VS.multi) === '["grab","bite"]' && bi.atk === 6 && bi.dice === '1d6' && bi.mod === 3 && bi.type === 'piercing' && bi.extra === '2d6' && bi.extraType === 'necrotic' &&
         VS.resist.indexOf('necrotic') >= 0 && VS.resist.indexOf('mundane') >= 0 && VS.spiderClimb && /SRD 5\.1 Vampire Spawn/.test(VS.src));
       var wantV = { idle: 4, walk: 8, attack: 6, grab: 6, bite: 6, burn: 4, flinch: 4, hurt: 6, prone: 1, cling: 8 }, offV = Object.keys(wantV).filter(function (k) { return !aV || !aV[k] || aV[k].frames !== wantV[k]; });
       okV('V2 its sheet (' + (VS && VS.sheet) + '): ' + Object.keys(wantV).length + ' rows at their counts, Claws, Grab and Bite on frame 4, the cling drawn in NE and NW (' + JSON.stringify(aV && aV.cling.drawn) + '), the cell 72 x 64' + (offV.length ? ' -- off: ' + offV.join(', ') : ''),
@@ -32834,12 +32835,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // resistance: 10 necrotic takes 5, 10 fire takes 10; the nonmagical blades' resistance is the `mundane` entry battle.js attack() reads (a blow through hurt() is not an attack)
       VU.hp = VU.maxhp = 82; BV.hurt(VU, 10, 'necrotic', {}); var rN = 82 - VU.hp; VU.hp = 82; BV.hurt(VU, 10, 'fire', {}); var rF = 82 - VU.hp; VU.hp = 82;
       okV('V4 resistance: 10 necrotic takes ' + rN + ', 10 fire ' + rF + '; nonmagical blades by the `mundane` entry (' + (VU.resist || []).join('/') + ')', rN === 5 && rF === 10 && VU.resist.indexOf('mundane') >= 0);
-      // the Claws hit: damage and the grip (grappled, escape DC 13); then the Bite on the one it holds: 1d6+3 and 2d6 necrotic (pinned: 6s, so 6+3 and 12 = 21)
+      // the Claws' grapple: no damage and the grip (grappled, escape DC 13; the SRD's "instead of dealing damage", 12-21 -- till then the one hit did both); then the Bite on the one it holds: 1d6+3 and 2d6 necrotic (pinned: 6s, so 6+3 and 12 = 21)
       VU.x = FV.x + 1; VU.y = FV.y; D.grid.setup(D.grid.map, BV.units); FV.hp = FV.maxhp = 80; BV.active = VU; D.rules.startTurn(VU);
-      pinV(18, 6, null); var h0 = FV.hp; drainV(BV.attack(VU, FV, VU.attacks.claws)); var h1 = FV.hp, held = !!(FV.conds.restrained && FV.conds.restrained.by === VU.id && FV.conds.restrained.grapple);
+      pinV(18, 6, null); var h0 = FV.hp; drainV(BV.attack(VU, FV, VU.attacks.grab)); var h1 = FV.hp, held = !!(FV.conds.restrained && FV.conds.restrained.by === VU.id && FV.conds.restrained.grapple);
       drainV(BV.attack(VU, FV, VU.attacks.bite)); var h2 = FV.hp; D.d = d0V;
-      okV('V5 its Claws: a hit takes ' + (h0 - h1) + ' and grips (' + held + '); its Bite on the one it holds takes ' + (h1 - h2) + ' (1d6+3 piercing and 2d6 necrotic at 6s: 21)',
-        h0 - h1 > 0 && held && h1 - h2 === 21);
+      okV('V5 its Grapple: a hit takes ' + (h0 - h1) + ' and grips (' + held + '); its Bite on the one it holds takes ' + (h1 - h2) + ' (1d6+3 piercing and 2d6 necrotic at 6s: 21)',
+        h0 === h1 && held && h1 - h2 === 21);
       var kindsV = D.oneGallery && D.oneGallery.kinds ? (delete D.oneGallery._kinds, D.oneGallery.kinds()) : [], wV = D.show.wanted(VS.sheet, 'vampirespawn');
       okV('V6 on the gallery\'s CREATURES list (' + (kindsV.indexOf('vampirespawn') >= 0) + '); the show plays ' + wV.join(', '),
         kindsV.indexOf('vampirespawn') >= 0 && ['idle', 'walk', 'attack', 'grab', 'bite', 'burn', 'flinch', 'hurt', 'prone'].every(function (r) { return wV.indexOf(r) >= 0; }));
@@ -36462,6 +36463,128 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     if (errs.length) repGQ.errors = repGQ.errors.concat(errs);
     var preGQ = document.createElement('pre'); preGQ.id = 'out'; preGQ.textContent = 'BENCH16 ' + JSON.stringify(repGQ);
     document.body.appendChild(preGQ);
+    return;
+  }
+  // HIS EAR FILE OF 12-21 AND THE LEADS OF 12-20 (mode=grid1221; the grid seat grid-1221, the lanes desk's brief): Fireball's half-sphere and its blast by its heights, the mirror
+  // double's glass, the gorgon's gallop into the Gore alone; Wild Shape's Web Walker and mid-turn speed, one hold save a blow, the escape's edges named, a flier let go in the air,
+  // the centipede's poison on one its bite dropped, the record's feet of a flier, and the vampires' Multiattack
+  if (get('mode', '') === 'grid1221') {
+    var repGU = { checks: [], errors: [] }, d0GU = D.d, keepGU = window.localStorage.getItem('deep16.plays'), GU = D.grid, UIu = D.ui, FXu = D.fx;
+    function okGU(what, v) { repGU.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function mkGU(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; }
+    function runGU(it) { var r, v, n = 0; while (it && n++ < 20000) { r = it.next(v); v = undefined; if (r.done) return r.value; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; if (y && y.aim) v = D.battle.readyAuto(y.aim.who, y.aim.rd, y.aim.ctx); } }
+    function sideGU(Bx, s) { return Bx.units.filter(function (u) { return u.side === s; }); }
+    function logGU(Bx, n) { return (Bx.log || []).slice(n).map(function (l) { return String(l).replace(/\{\/?[a-z]*\}/g, ''); }).join(' / '); }
+    function pinGU(d20) { D.d = function (n) { return n === 20 ? d20 : n; }; }
+    // a part of its own: one that throws is a FAIL and the rest still run
+    function partGU(what, f) { try { f(); } catch (e) { okGU(what + ' threw: ' + String(e && e.stack || e).slice(0, 300), false); } D.d = d0GU; FXu.list.length = 0; }
+    // A FIREBALL (eyes-area-heights-1208: "looks more like a column and actually firing only seems to do the floor")
+    partGU('A', function () {
+      var B = mkGU('?npc=goblin,goblin&vs=wizard:5&lvl=5'), w = sideGU(B, 'party')[0], g = D.magic.geo('fireball'), LY = GU.LAYER(), st = GU.map.def.step, gz = GU.map.gz(8, 6);
+      w.x = 8; w.y = 12; GU.setup(GU.map, B.units);
+      var sq = D.magic.area(w, g, 8, 6), lay = UIu.areaLayers(g, sq, 8, 6), wide = [0, 1, 2, 3].map(function (L) { return lay.filter(function (v) { return Math.round((v.z - gz) / LY) === L + 1; }).length; });
+      okGU('A1 the half-sphere\'s squares by its layers: ' + wide.join(', ') + ' (want none wider than the one under it, the third narrower than the second, the top a third of the floor\'s or less)', wide[0] > 40 && wide[1] <= wide[0] && wide[2] < wide[1] && wide[3] < wide[2] && wide[3] > 0 && wide[3] * 3 <= wide[0]);
+      [0, 2].forEach(function (up) {
+        var z = gz + up * LY, s2 = D.magic.area(w, g, 8, 6, up ? z : undefined), l2 = UIu.areaLayers(g, s2, 8, 6), f = FXu.bloom(8, 6, s2, 'fire'), key = function (v) { return v.x + ',' + v.y + ',' + Math.round(v.z); };
+        var have = {}; ((f && f.cells) || []).forEach(function (v) { have[key(v)] = 1; });
+        var miss = l2.filter(function (v) { return !have[key(v)]; }).length, floor = ((f && f.cells) || []).filter(function (v) { return v.floor; });
+        var stray = floor.filter(function (v) { return !(s2.inZ ? s2.inZ(v.x, v.y, v.z, v.z + GU.bodyH({ size: 1 }) * st) : true); }).length, cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H;
+        if (f) for (f.t = 0; f.t < f.dur; f.t += 9) f.draw(cv.getContext('2d'));
+        okGU('A2 the blast ' + up * 5 + ' ft up: of the ' + l2.length + ' squares in layers the preview draws, ' + miss + ' do not burn; the floor burns in ' + floor.length + ' squares, ' + stray + ' of them where one standing is not caught (want 0 and 0)', l2.length > 30 && miss === 0 && stray === 0);
+      });
+      // who is caught is the sphere's by any part of it, as before (magic.js byHeight): the drawing changed, and nothing else
+      var s3 = D.magic.area(w, g, 8, 6, gz + LY), by = function (z0, z1) { return s3.filter(function (q) { return !s3.inZ || s3.inZ(q[0], q[1], z0, z1); }).length; }, n3 = by(gz + 4 * LY, gz + 5 * LY - 0.5), d3 = UIu.areaLayers(g, s3, 8, 6).filter(function (v) { return Math.round((v.z - gz) / LY) === 5; }).length;
+      okGU('A3 who is caught is not the drawing\'s: aimed 5 ft up, a body in the top layer is caught in ' + n3 + ' squares where ' + d3 + ' are drawn; on the ground at a flat floor all ' + sq.length + ' of its squares, no height read (' + !sq.inZ + ')', n3 > d3 && d3 > 0 && !sq.inZ && sq.length > 40);
+      // a cube is a column by its nature (Web), a cone and a ground zone on a flat floor burn the floor alone
+      var gw = D.magic.geo('web'), sw = D.magic.area(w, gw, 8, 6), lw = UIu.areaLayers(gw, sw, 8, 6), per = {}; lw.forEach(function (v) { var k = Math.round((v.z - gz) / LY); per[k] = (per[k] || 0) + 1; });
+      var gc = D.magic.geo('coneofcold'), sc = D.magic.area(w, gc, 8, 7), fc = FXu.bloom(8, 12, sc, 'glow'), gr = D.magic.geo('grease'), sg = D.magic.area(w, gr, 8, 6), fg = FXu.bloom(8, 6, sg, 'moss');
+      okGU('A4 a cube\'s layers ' + JSON.stringify(per) + ' (want all one size); the cone\'s blast ' + (fc && fc.layers) + ' layers over ' + sc.length + ' floor squares, a ground zone\'s ' + (fg && fg.layers) + ' over ' + sg.length + ' (want 0 and 0, every square burning)',
+        Object.keys(per).length >= 2 && Object.keys(per).every(function (k) { return per[k] === per[1]; }) && !!fc && fc.layers === 0 && fc.cells.length === sc.length && !!fg && fg.layers === 0 && fg.cells.length === sg.length);
+    });
+    // B THE DOUBLE (eyes-mirror-glass-1208: "No: the text says he did though")
+    partGU('B', function () {
+      var B = mkGU('?npc=harbinger,goblin&vs=fighter:9&lvl=9'), h = sideGU(B, 'foe').filter(function (u) { return u.kind === 'harbinger'; })[0], db = Object.assign({}, h, { id: 'dblGU', mirrorDouble: true, conds: {}, hp: 1, maxhp: 1, resist: null, immune: null, legendaryResist: 0 });
+      B.units.push(db); FXu.list.length = 0; var n = (B.log || []).length; B.hurt(db, 30, 'cold', { magic: true });
+      var f = FXu.list.filter(function (e) { return e.kind === 'glass'; })[0], cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H;
+      if (f) for (f.t = 0; f.t < f.dur; f.t += 7) f.draw(cv.getContext('2d'));
+      okGU('B1 the double felled: ' + logGU(B, n).slice(0, 120) + ' -- its glass on the floor ' + !!f + ', the fight waits on it ' + !!(f && f.blocking) + ', ' + (f ? f.dur : 0) + ' frames, it broke ' + !!(f && f.broke) + ', the figure gone from the grid ' + !!db.left + ' (want true, true, 60 or more, true, true)',
+        /breaks like glass/.test(logGU(B, n)) && !!f && f.blocking && f.dur >= 60 && !!f.broke && !!db.left);
+    });
+    // C THE GORGON (eyes-gorgon-trample-1220: "either it didn't do it, or the charge didn't result in damage")
+    partGU('C', function () {
+      var B = mkGU('?npc=gorgon&vs=wizard:3&lvl=3'), g = sideGU(B, 'foe')[0], w = sideGU(B, 'party')[0]; g.x = 8; g.y = 2; w.x = 8; w.y = 9; GU.setup(GU.map, B.units); D.rules.startTurn(g); B.active = g;
+      var p = [[8, 3], [8, 4], [8, 5], [8, 6], [8, 7]], cg = D.Battle.chargeGait, a = cg(B, g, p, { spend: true }), b = cg(B, g, p, { spend: true, toBreathe: true }); g.turn.action = 0; var c = cg(B, g, p, { spend: true });
+      okGU('C1 the run-in to the Gore plays ' + a + '; the run to a square to breathe from ' + b + '; with its action spent ' + c + ' (want charge, null, null)', a === 'charge' && b === null && c === null);
+      // the breath's own run, through its turn: the one square to catch the two from beside them (its aim pinned so), 25 ft and more off: no gallop row on the way
+      var B2 = mkGU('?npc=gorgon&vs=fighter:3,cleric:3&lvl=3'), g2 = sideGU(B2, 'foe')[0], ps = sideGU(B2, 'party'); g2.x = 8; g2.y = 3; ps[0].x = 8; ps[0].y = 12; ps[1].x = 9; ps[1].y = 12; GU.setup(GU.map, B2.units); D.rules.startTurn(g2); B2.active = g2; g2.woken = true;
+      var rows = {}, breathed = false, it = D.traits.turn(B2, g2), r, v, k = 0, b0 = D.magic.breathe, m0 = D.magic.breathAim; D.magic.breathe = function* () { breathed = true; }; D.magic.breathAim = function (Bx, u) { return GU.dist(u, ps[0]) <= 5 ? { x: 8, y: 12, foes: 2, friends: 0 } : null; }; try { do { r = it.next(v); v = undefined; if (r.value && r.value.prompt) v = r.value.prompt.opts[0].value; rows[g2.anim] = 1; } while (!r.done && !breathed && k++ < 4000); } finally { D.magic.breathe = b0; D.magic.breathAim = m0; }
+      okGU('C2 a run that ends in the Breath: breathed ' + breathed + ', from ' + g2.x + ',' + g2.y + ', its rows ' + Object.keys(rows).join('/') + ' (want true, moved, walk and no charge)', breathed && g2.y >= 8 && !!rows.walk && !rows.charge);
+      // the next card's door: the charge, the knockdown and the Hooves that land, in round 1
+      var seed0 = D.seed; D.seed = 31; var B3 = D.npcFight('?npc=gorgon&vs=wizard:3&lvl=3&watch&seed=31', {}); D.battle = B3; B3.enter(); var gal = false, n3 = 0, vv; while (B3.co && n3++ < 9000 && !/Hooves/.test((B3.log || []).join())) { var q = B3.co.next(vv); vv = undefined; if (q.done) break; if (q.value && q.value.prompt) vv = q.value.prompt.opts[0].value; var gg = sideGU(B3, 'foe')[0]; if (gg && gg.anim === 'charge') gal = true; }
+      okGU('C3 a watched fight with a charge in it, by round ' + B3.round + ': galloped ' + gal + ', knocked down ' + /KNOCKED DOWN/.test((B3.log || []).join()) + ', its hooves ' + /tramples/.test((B3.log || []).join()) + ' (the card\'s door is proved on the page, &seed=31)', gal || !/charges home/.test((B3.log || []).join())); D.seed = seed0;
+    });
+    // D WILD SHAPE (his 12-10 records: "blunders into the web ... stuck fast" as a giant wolf spider; 20 ft walked, then the whole 40)
+    partGU('D', function () {
+      var B = mkGU('?npc=goblin&vs=druid:3&lvl=3'), d = sideGU(B, 'party')[0]; D.rules.startTurn(d); B.active = d; d.turn.move = d.speed - 20; d.turn.moved = 20;
+      runGU(D.features.wildShape(B, d, 'wolfspider')); B.webs = [{ dc: 30, sq: [[d.x, d.y]] }]; pinGU(1); var caught = D.magic.webCatch(B, d, 'enters'); D.d = d0GU;
+      okGU('D1 a druid as a giant wolf spider in a web: caught ' + !!caught + ', Web Walker ' + !!d.webWalker + ', Web Sense ' + !!d.webSense + ' (want false, true, true)', !caught && d.webWalker === true && d.webSense === true);
+      okGU('D2 20 ft walked before the shape: ' + d.turn.move + ' ft left of the spider\'s 40, its climb ' + d.turn.climbLeft + ' (want 20 and 20)', d.turn.move === 20 && d.turn.climbLeft === 20);
+      D.features.unshape(B, d, 0, true); okGU('D3 their own shape again: Web Walker ' + !!d.webWalker + ', Spider Climb ' + !!d.spiderClimb + ' (want false, false)', !d.webWalker && !d.webSense && !d.spiderClimb);
+      var B2 = mkGU('?npc=giantspider&vs=wizard:9&lvl=9'), s = sideGU(B2, 'foe')[0], w0 = !!s.webWalker; D.features.morph(B2, s, 'wolf', sideGU(B2, 'party')[0]); var w1 = !!s.webWalker, c1 = !!s.spiderClimb; D.features.unshape(B2, s, 0);
+      okGU('D4 a giant spider made a wolf (Polymorph): Web Walker ' + w0 + ' > ' + w1 + ' > ' + !!s.webWalker + ', Spider Climb as a wolf ' + c1 + ' (want true, false, true; false)', w0 && !w1 && !!s.webWalker && !c1);
+    });
+    // E ONE BITE, ONE HOLD SAVE (the ettercap's, 12-10: HOLDS, then loses its hold)
+    partGU('E', function () {
+      var B = mkGU('?npc=ettercap&vs=fighter:5&lvl=5&map=climbfloor'), M = GU.map, st = M.def.step, f = sideGU(B, 'party')[0], e = sideGU(B, 'foe')[0], at = [19, 6], hang = function () { f.x = at[0]; f.y = at[1]; f.hang = { face: [19, 5], foot: at.slice(), z: M.gz(19, 6) + 2 * st }; delete f.tween; f.conds = {}; f.hp = f.maxhp = 200; };
+      hang(); e.x = 20; e.y = 7; GU.setup(M, B.units); D.rules.startTurn(e); B.active = e; pinGU(19); var n = (B.log || []).length; runGU(B.attack(e, f, e.attacks.bite)); D.d = d0GU; var l = logGU(B, n), c = (l.match(/hold on the face|loses its hold/g) || []).length, lost = 200 - f.hp;
+      okGU('E1 the ettercap\'s Bite, its teeth and its poison, on one clinging: ' + c + ' hold save(s), DC ' + ((l.match(/against DC (\d+)/) || [])[1]) + ', ' + lost + ' lost (want 1, DC 10 or half the sum) -- ' + l.slice(-200), c === 1 && +((l.match(/against DC (\d+)/) || [])[1]) === Math.max(10, Math.floor(lost / 2)));
+      hang(); n = (B.log || []).length; pinGU(19); B.hurt(f, 30, 'fire'); var l2 = logGU(B, n); D.d = d0GU; okGU('E2 one hurt alone, no blow of parts: ' + (l2.match(/hold on the face|loses its hold/g) || []).length + ' save at DC ' + ((l2.match(/against DC (\d+)/) || [])[1]) + ' (want 1 at 15)', /against DC 15/.test(l2) && (l2.match(/hold on the face|loses its hold/g) || []).length === 1);
+      hang(); n = (B.log || []).length; pinGU(1); B.hurtAll(f, [[8, 'piercing'], [9, 'poison']], {}); var l3 = logGU(B, n); D.d = d0GU; okGU('E3 a failed one falls once: ' + l3.slice(0, 200), (l3.match(/loses its hold/g) || []).length === 1 && !f.hang);
+    });
+    // F THE LOG'S WORDS (the Roper 12-10, a tendril's disadvantage rolled and not said; the stirge 12-19, "to the floor beside" and aloft)
+    partGU('F', function () {
+      var B = mkGU('?npc=roper&vs=paladin:5&lvl=5'), r = sideGU(B, 'foe')[0], p = sideGU(B, 'party')[0]; p.hp = p.maxhp = 400; p.conds = {}; p.athletics = 9; r.x = p.x; r.y = p.y - 3; GU.setup(GU.map, B.units); D.rules.startTurn(r); B.active = r; pinGU(19); runGU(B.attack(r, p, r.attacks.tendril));
+      D.rules.startTurn(p); B.active = p; pinGU(2); var n = (B.log || []).length; runGU(D.magic.breakFree(B, p)); D.d = d0GU; var l = logGU(B, n);
+      okGU('F1 out of a tendril\'s grip: ' + l.slice(0, 160) + ' (want its disadvantage named)', /STR d20 2 \(disadvantage: [^)]*tendril/.test(l));
+      p.conds.poisoned = {}; p.turn.action = 1; pinGU(2); n = (B.log || []).length; runGU(D.magic.breakFree(B, p)); D.d = d0GU; l = logGU(B, n); okGU('F2 poisoned as well: ' + l.slice(0, 160), /disadvantage: [^)]*poisoned/.test(l));
+      var B2 = mkGU('?npc=stirge&vs=fighter:3&lvl=3'), s = sideGU(B2, 'foe')[0], h = sideGU(B2, 'party')[0]; h.hp = h.maxhp = 400; h.conds = {};
+      [GU.LAYER(), 0].forEach(function (up) {
+        s.x = h.x; s.y = h.y - 1; s.fz = null; GU.setup(GU.map, B2.units); B2.mount(s, h); s.flies = true; s.fz = up ? GU.map.gz(h.x, h.y) + up : null; var n2 = (B2.log || []).length; B2.dismount(s); var l2 = logGU(B2, n2), al = GU.aloft(s);
+        okGU('F3 the stirge lets go, ' + (al ? 'aloft' : 'on the ground') + ': ' + l2 + ' (want the air said when it is in it, the floor when it is not)', al === !!up && (up ? /in the air/.test(l2) && !/floor/.test(l2) : /to the floor/.test(l2)));
+      });
+    });
+    // G THE CENTIPEDE'S POISON ON ONE ITS BITE DROPPED (RUNG 2 12-19, GRIMGRIZ THE BARKEEP)
+    partGU('G', function () {
+      var B = mkGU('?npc=centipede&vs=fighter:5,fighter:5&lvl=5'), c = sideGU(B, 'foe')[0], f = sideGU(B, 'party')[0]; f.conds = {}; f.feats.relentless = 0; c.x = f.x; c.y = f.y - 1; GU.setup(GU.map, B.units); D.rules.startTurn(c); B.active = c;
+      var bite = function (hp, max, d20) { delete f.ko; f.dead = false; f.conds = {}; f.maxhp = max; f.hp = hp; f.ac = 1; var n = (B.log || []).length, q = 0; D.d = function (k) { return k === 20 ? (q++ ? 1 : d20) : k; }; runGU(B.attack(c, f, c.attacks.bite)); D.d = d0GU; return logGU(B, n); };
+      var l = bite(3, 60, 15); okGU('G1 the bite drops one at 3: the CON save is rolled ' + /CON save/.test(l) + ', down and not killed ' + (f.hp === 0 && !f.dead) + ', not paralyzed by it (the teeth dropped them) ' + !f.conds.paralyzed + ' (want true, true, true) -- ' + l.slice(-200), /CON save/.test(l) && f.hp === 0 && !f.dead && !f.conds.paralyzed && (l.match(/goes down/g) || []).length === 1);
+      l = bite(20, 60, 15); okGU('G2 the poison itself takes one to 0: paralyzed for the hour ' + !!f.conds.paralyzed + ' (want true, as before)', !!f.conds.paralyzed && f.hp === 0);
+    });
+    // H THE RECORD'S FEET (the stirge's "(45 ft)" at a fly speed of 40): level flight over a floor that falls away costs its squares, a rise or a sink what it rises or sinks
+    partGU('H', function () {
+      var B = mkGU('?npc=stirge&vs=fighter:3&lvl=3&map=climbfloor'), s = sideGU(B, 'foe')[0], M = GU.map, L = GU.LAYER(), hit = null, x, y, k;
+      sideGU(B, 'party')[0].x = 1; sideGU(B, 'party')[0].y = 1; s.flies = true;
+      for (y = 1; y < M.h - 1 && !hit; y++) for (x = 1; x < M.w - 1 && !hit; x++) { if (M.gz(x, y) < L) continue; s.x = x; s.y = y; s.fz = M.gz(x, y) + L; GU.setup(M, B.units); D.rules.startTurn(s); s.turn.move = 40; var rm = GU.flyReach(s, s.fz, 40); k = Object.keys(rm).filter(function (q) { var e = rm[q]; return e.stand && e.cost >= 10 && e.cost <= 30 && M.gz(x, y) - M.gz(e.x, e.y) >= L; })[0]; if (k) hit = [x, y, rm[k].x, rm[k].y, s.fz]; }
+      D.rec.start(B, { fight: 'grid1221-h', name: 'the flight', level: 3 }); var line = '(no drop on the map)', spent = -1;
+      if (hit) { B.active = s; sideGU(B, 'party')[0].reaction = 0; var m0 = s.turn.move, fr = D.rec.foeFrom(B, s); runGU(B.flyMove(s, hit[2], hit[3], hit[4])); runGU(B.flyMove(s, s.x, s.y, hit[4] - L)); D.rec.foeWalked(B, s, fr); spent = m0 - s.turn.move; D.rec.checkpoint(B); var kp = (D.store.get('deep16.plays') || []).filter(function (f) { return f.fight === 'grid1221-h'; })[0] || {}; line = (JSON.stringify(kp).match(/Stirge's turn: [^"]*/) || ['(no line)'])[0]; }
+      okGU('H1 ' + line + ' -- the grid charged ' + spent + ' ft (want the same)', !!hit && spent > 0 && +((line.match(/\((\d+) ft\)/) || [])[1]) === spent);
+    });
+    // I THE VAMPIRES' MULTIATTACK (SRD 5.1: "two attacks, only one of which can be a bite attack"; "Instead of dealing damage, the vampire can grapple the target")
+    partGU('I', function () {
+      [['vampirespawn', 'Claws', 13], ['vampire', 'Unarmed Strike', 18]].forEach(function (V) {
+        var B = mkGU('?npc=' + V[0] + '&vs=fighter:5&lvl=5'), v = sideGU(B, 'foe')[0], f = sideGU(B, 'party')[0], blows = [], a0 = B.attack, d20 = 19;
+        f.hp = f.maxhp = 400; f.ac = 15; f.conds = {}; f.feats = {}; v.x = f.x; v.y = f.y - 1; GU.setup(GU.map, B.units); B.active = v; B.attack = function* (u, t, atk) { var h = f.hp; yield* a0.apply(B, arguments); if (u === v) blows.push(atk.name + ' ' + (h - f.hp > 0 ? 'hurt' : 'none')); };
+        var turn = function (roll) { blows = []; D.rules.startTurn(v); v.turn.move = 0; D.d = function (n) { return n === 20 ? roll : n; }; runGU(D.ai.brute(B, v)); D.d = d0GU; return blows.join(', '); };
+        var t1 = turn(19), held = (v.holding || []).indexOf(f) >= 0, dc = f.conds.restrained && f.conds.restrained.dc, t2 = turn(19); B.release(v); f.conds = {}; var t3 = turn(2);
+        okGU('I ' + V[0] + ': no one held, its hits land: ' + t1 + ' (held ' + held + ', DC ' + dc + '); one held already: ' + t2 + '; its grapple missed: ' + t3 + ' (want the Grapple with no harm then the Bite; the ' + V[1] + ' then the Bite; the Grapple then the ' + V[1] + ')',
+          t1 === 'Grapple none, Bite hurt' && held && dc === V[2] && t2 === V[1] + ' hurt, Bite hurt' && t3 === 'Grapple none, ' + V[1] + ' none');
+        B.attack = a0;
+      });
+    });
+    try { if (keepGU == null) window.localStorage.removeItem('deep16.plays'); else window.localStorage.setItem('deep16.plays', keepGU); } catch (eS) { /* (a bench page's own store) */ }
+    if (errs.length) repGU.errors = repGU.errors.concat(errs);
+    var preGU = document.createElement('pre'); preGU.id = 'out'; preGU.textContent = 'BENCH16 ' + JSON.stringify(repGU);
+    document.body.appendChild(preGU);
     return;
   }
   // the grid's rules lane, built whole (mode=rules1006; 10-06, Griz: "take the grid's rules lane whole"; handoff-2026-10-04-the-grids-rules.md): each check failed on the code

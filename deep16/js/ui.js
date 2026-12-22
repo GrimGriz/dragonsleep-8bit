@@ -131,14 +131,16 @@
   };
   // the layers an area fills, for its preview: [{ x, y, z }] -- z the top of each 5-ft layer of the square's column the area takes, in drawing px. By height where it reads by
   // height (sq.inZ); on a flat floor a sphere, a cube or a cylinder from the ground at its point (js/magic.js M.byHeight, for the drawing only: a flat floor's rules are as ever);
-  // a cone or a line on a flat floor, none (12-08)
+  // a cone or a line on a flat floor, none (12-08). A sphere's square is in a layer when the sphere takes the layer's MIDDLE there, not any part of it (2026-12-21, the grid seat
+  // grid-1221, his card eyes-area-heights-1208: "looks more like a column"): 20 ft of it narrows 19.8, 18.5, 15.6, 9.7 ft from its point, where any part gave 20, 19.4, 17.3, 13.2.
+  // The drawing only, here and in the blast (FX.bloom, js/fx.js): who is caught is sq.inZ's, as ever
   UI.areaLayers = function (g, sq, cx, cy) {
-    var inZ = sq.inZ, LY = G.LAYER(), out = [];
+    var inZ = sq.inZ, LY = G.LAYER(), out = [], ball = g.shape === 'sphere' && !g.tall;
     if (!inZ && /^(sphere|cube)$/.test(g.shape) && !g.ground && D.magic.byHeight) inZ = D.magic.byHeight(sq.slice(), g, cx, cy, G.map.gz(cx, cy)).inZ;
     if (!inZ || g.ground) return out;
     sq.forEach(function (q) {
       var g0 = G.map.gz(q[0], q[1]), top = G.ceilAt({ x: q[0], y: q[1], size: 1 }, q[0], q[1]);
-      for (var L = 0; L < 24; L++) { var z0 = g0 + L * LY; if (z0 + LY > top + 0.5) break; if (inZ(q[0], q[1], z0 + 0.5, z0 + LY - 0.5)) out.push({ x: q[0], y: q[1], z: z0 + LY }); }
+      for (var L = 0; L < 24; L++) { var z0 = g0 + L * LY; if (z0 + LY > top + 0.5) break; if (ball ? inZ(q[0], q[1], z0 + LY / 2, z0 + LY / 2) : inZ(q[0], q[1], z0 + 0.5, z0 + LY - 0.5)) out.push({ x: q[0], y: q[1], z: z0 + LY }); }
     });
     return out;
   };
@@ -1795,7 +1797,7 @@
           drawR(s.x, s.y);
         } });
       });
-      FX.list.forEach(function (f) { if (!f.screen) objs.push({ depth: f.depth != null ? f.depth : 1e6, gz: 0, draw: function (c) { f.draw(c); } }); }); // (f.depth: an effect that lies on the floor, FX.ripples at -1, is sorted in under the figures)
+      FX.list.forEach(function (f) { if (!f.screen) objs.push({ depth: f.depth != null ? f.depth : 1e6, gz: f.gz || 0, draw: function (c) { f.draw(c); } }); }); // (f.depth: an effect that lies on the floor, FX.ripples at -1, is sorted in under the figures)
       DEFER = objs; WCTX = wx;
       fadeFaces(B);
       D.iso.draw(wx, objs, function (c) { overlay(c, B, hero); if (B.floorMarks) B.floorMarks(c); }); // (B.floorMarks: a host's own marks on the floor, under the figures -- the roam's ORDER box, js/roam.js)
@@ -2951,7 +2953,12 @@
         // when we don't detonate in air too? - so a normal fireball will be a half-sphere made of squares"): every 5-ft layer the area fills, each square edged at the top of its
         // layer -- on the ground a half-sphere of squares, in the air the whole of it; the floor's tint is where one standing is caught, as before (UI.areaLayers)
         var vxA = UI.areaLayers(g, sqA, cx, cy);
-        vxA.forEach(function (v) { LAYERZ = v.z; lineSq(ctx, v.x, v.y, col, 0.5, 2); });
+        // (its skin, 2026-12-21: the tops with no square over them and the two sides toward the eye, FX.skin -- every square of every layer edged ran into one another, and the steps in
+        // from layer to layer that make it a half-sphere were lost: his "looks more like a column")
+        FX.skin(vxA, G.LAYER()).forEach(function (v) {
+          LAYERZ = v.z; if (v.top) { fillSq(ctx, v.x, v.y, col, 0.16); lineSq(ctx, v.x, v.y, col, 0.7, 1); }
+          if (v.se || v.sw) onSq(v.x, v.y, function (c) { c.fillStyle = col; c.globalAlpha = 0.26; if (v.se) { FX.side(c, v, G.LAYER(), 1); c.fill(); } c.globalAlpha = 0.36; if (v.sw) { FX.side(c, v, G.LAYER(), -1); c.fill(); } c.globalAlpha = 1; });
+        });
         LAYERZ = null; B.airShown = vxA.length; // (dev/bench16.js mode=grid1208b)
         shA.caught.forEach(function (w) { G.foot(w).forEach(function (q) { lineSq(ctx, q[0], q[1], G.hostile(u, w) ? R('red', 4) : R('gold', 4), 0.8, 1); }); }); // (by height, who it catches is outlined: one in the air over its squares, not)
         // (Sleep's sphere on the party said in words beside the aim: the tint alone before (the gold outline only where height matters), and by the SRD its pool takes the weakest first, friend or foe -- 11-06, the desk's read of

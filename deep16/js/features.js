@@ -423,7 +423,7 @@
     u.turn.action = 0; u.feats.wildShape--;
     var bite = d.attacks[Object.keys(d.attacks)[0]];
     var shp = F.SHAPES.filter(function (s) { return s.kind === kind; })[0];
-    u.beast = { kind: kind, hp: d.hp, maxhp: d.hp, keep: { weapon: u.weapon, alt: u.alt, baseAC: u.baseAC, speed: u.speed, walkSpeed: u.walkSpeed, sheet: u.sheet, abil: u.abil, saves: u.saves, attacks: u.attacks, attacksBase: u.attacksBase, packTactics: u.packTactics, known: u.known, flies: u.flies, blindsight: u.blindsight, climbs: u.climbs, spiderClimb: u.spiderClimb } };
+    u.beast = { kind: kind, hp: d.hp, maxhp: d.hp, keep: { weapon: u.weapon, alt: u.alt, baseAC: u.baseAC, speed: u.speed, walkSpeed: u.walkSpeed, sheet: u.sheet, abil: u.abil, saves: u.saves, attacks: u.attacks, attacksBase: u.attacksBase, packTactics: u.packTactics, known: u.known, flies: u.flies, blindsight: u.blindsight, climbs: u.climbs, spiderClimb: u.spiderClimb, webWalker: u.webWalker, webSense: u.webSense } };
     // (the whole attack, so the spider's poison and the frog's grip ride with the bite; the figure keeps its own square -- a Large shape stands in one)
     u.weapon = Object.assign({}, bite, { magic: false });
     u.alt = null; u.baseAC = d.ac; u.speed = d.speed; u.sheet = d.sheet; u.abil = Object.assign({}, u.abil, { str: d.abil.str, dex: d.abil.dex, con: d.abil.con }); u.attacks = 1; u.attacksBase = 1; u.packTactics = !!d.packTactics; u.known = [];
@@ -432,9 +432,10 @@
     u.saves = Object.assign({}, sv0, { str: d.saves ? d.saves.str : D.mod(d.abil.str), dex: d.saves ? d.saves.dex : D.mod(d.abil.dex), con: d.saves ? d.saves.con : D.mod(d.abil.con) });
     if (d.blindsight) u.blindsight = Math.max(u.blindsight || 0, d.blindsight);
     u.spiderClimb = !!d.spiderClimb; // (the beast's Spider Climb too, SRD 5.1 Wild Shape: "Your game statistics are replaced by the statistics of the beast" -- its traits with them; a druid as a wolf spider holds the face under a blow, as the spider does: 12-09)
+    u.webWalker = !!d.webWalker; u.webSense = !!d.webSense; // (its Web Walker and Web Sense with them: his 12-10 record, a druid as a giant wolf spider "blunders into the web ... stuck fast" -- 12-21)
     u.climbs = d.climbs || 0; if (u.turn && u.climbs) u.turn.climbLeft = Math.max(u.turn.climbLeft || 0, u.climbs - (u.turn.moved || 0)); // (and this turn's climb by it, less what was moved -- SRD 5.1 Movement, "switching between speeds") (the beast's climb speed too -- SRD 5.1 Wild Shape: "your game statistics are replaced by the statistics of the beast"; the wolf spider climbs 40: the grid's rules §2.18, 10-15)
     u.flies = !!(shp && shp.flies); u.walkSpeed = u.flies && d.walk != null ? d.walk : undefined; // (the bat walks 10 when it cannot fly: rules.js RU.speedNow, 10-08)
-    if (!(u.conds.restrained || u.conds.dancing)) u.turn.move = Math.max(u.turn.move, d.speed - (u.keep0 || 0)); // (a beast's stride is no use to a druid held fast -- speed 0 -- or dancing in place: SRD 5.1, Restrained; Irresistible Dance)
+    if (!(u.conds.restrained || u.conds.dancing)) u.turn.move = Math.max(u.turn.move, d.speed - Math.max(u.turn.moved || 0, (u.turn.moveFull || 0) - u.turn.move)); // (less what the turn has spent already, walked or getting up -- SRD 5.1 Movement, switching speeds: "subtract the distance you've already moved from the new speed"; his 12-10 record: 20 ft walked, then the wolf spider's whole 40 -- 12-21) // (a beast's stride is no use to a druid held fast -- speed 0 -- or dancing in place: SRD 5.1, Restrained; Irresistible Dance)
     FX.sparkle(u, 'moss', 24); D.sfx('buff');
     B.card(['{y}' + Nm(B, u) + '{/}: WILD SHAPE -- a ' + d.name.toLowerCase() + ' where the druid stood  {g}(' + d.hp + ' HP of its own){/}'], 300);
     yield 24;
@@ -443,7 +444,7 @@
   // kept behind the beast's (Battle.hurt's pool, as Wild Shape's); no spells. A foe the bestiary runs fights with the beast's own attacks; a
   // hero or a class NPC with its best one as a weapon (its turn is still its own). Its footprint stays its own (a giant made a rat keeps
   // his square; the rat is drawn in it)
-  var MORPH_KEEP = ['weapon', 'alt', 'baseAC', 'speed', 'sheet', 'abil', 'saves', 'attacks', 'attacksBase', 'multi', 'packTactics', 'known', 'flies', 'blindsight', 'darkvision', 'type', 'resist', 'immune', 'condImmune', 'web', 'slam', 'weave', 'reach', 'drawScale', 'regen', 'split', 'climbs'];
+  var MORPH_KEEP = ['weapon', 'alt', 'baseAC', 'speed', 'sheet', 'abil', 'saves', 'attacks', 'attacksBase', 'multi', 'packTactics', 'known', 'flies', 'blindsight', 'darkvision', 'type', 'resist', 'immune', 'condImmune', 'web', 'slam', 'weave', 'reach', 'drawScale', 'regen', 'split', 'climbs', 'spiderClimb', 'webWalker', 'webSense'];
   F.morph = function (B, u, kind, by) {
     var d = D.FOES[kind]; if (!d) return false;
     var keep = {}; MORPH_KEEP.forEach(function (k) { keep[k] = u[k]; });
@@ -453,6 +454,7 @@
     ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) { if (u.saves[k] == null) u.saves[k] = D.mod(u.abil[k]); });
     u.known = []; u.type = d.type || 'beast'; u.resist = d.resist || null; u.immune = d.immune || null; u.condImmune = d.condImmune || null;
     u.flies = false; u.blindsight = d.blindsight || 0; u.darkvision = d.darkvision || 0; u.packTactics = !!d.packTactics; u.climbs = d.climbs || 0; // (the beast's climb speed: a giant spider walks up a cliff, 10-04)
+    u.spiderClimb = !!d.spiderClimb; u.webWalker = !!d.webWalker; u.webSense = !!d.webSense; // (and its spider's traits, or none: a spider made a rat walks no web -- 12-21, as Wild Shape's above)
     u.web = null; u.slam = null; u.weave = null; u.reach = d.reach || 5; u.drawScale = 1; u.regen = 0; u.split = false;
     if (u.cls || u.side === 'party') { u.weapon = Object.assign({}, bite, { magic: false }); u.alt = null; u.attacks = d.multi || 1; u.attacksBase = u.attacks; }
     else { u.attacks = JSON.parse(JSON.stringify(d.attacks)); u.multi = d.multi || 1; }
@@ -465,7 +467,7 @@
     B.card(['{g}' + Nm(B, u) + (willing ? ' takes their own shape again.' : ' is thrown back into their own shape.') + '{/}'], 240);
     // (a Polymorph undone by the blow ends the spell: SRD "until the target drops to 0 hit points")
     if (mb) { var cst = B.units.filter(function (w) { return w.id === mb.by; })[0]; if (cst && cst.conc && cst.conc.id === 'polymorph' && cst.conc.t === u) delete cst.conc; }
-    if (over > 0) B.hurt(u, over, type || 'bludgeoning', { carried: true, magic: !!(src && src.magic) }); // (carried: the blow's concentration save was rolled once already, Battle.hurt -- 10-03) (SRD 5.1 Wild Shape: "any excess damage carries over to your normal form" -- the blow's own kind, not a bludgeoning one: f854491 kept the amount and lost the kind)
+    if (over > 0) B.hurt(u, over, type || 'bludgeoning', { carried: true, magic: !!(src && src.magic), blow: src && src.blow }); // (carried: the blow's concentration save was rolled once already, Battle.hurt -- 10-03) (SRD 5.1 Wild Shape: "any excess damage carries over to your normal form" -- the blow's own kind, not a bludgeoning one: f854491 kept the amount and lost the kind)
   };
   TX.ACTIONS.push(function (B, u, fs) {
     if (u.cls !== 'druid' || u.lvl < 2 || u.beast || !feat(u, 'wildShape') || !u.turn.action) return null;

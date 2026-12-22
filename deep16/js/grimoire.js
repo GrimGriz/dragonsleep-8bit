@@ -1694,7 +1694,7 @@
   // whoever ends a turn within 5 ft of it, or is rammed: DEX, 2d6 fire, half; it sheds light as a torch does (B.lights, kind 'sphere').
   // Both concentration; both take anyone in the way, friend or foe -- the AI keeps its own out of them
   function zoneOf(B, u, id) { return (B.zones || []).filter(function (z) { return z.by === u.id && z.id === id; })[0] || null; }
-  function zoneSq(z) { var sq = G.sphere(z.x, z.y, 5); return G.tall() && M.byHeight ? M.byHeight(sq, { shape: 'sphere', r: 5, tall: z.id === 'moonbeam' ? 40 : null }, z.x, z.y, G.map.gz(z.x, z.y)) : sq; } // (by height, 10-15: the beam a shaft 40 ft up from the ground, the sphere on the ground -- js/magic.js M.byHeight)
+  function zoneSq(z) { var sq = G.sphere(z.x, z.y, 5), g = { shape: 'sphere', r: 5, tall: z.id === 'moonbeam' ? 40 : null }; sq.of = { g: g, x: z.x, y: z.y }; return G.tall() && M.byHeight ? M.byHeight(sq, g, z.x, z.y, G.map.gz(z.x, z.y)) : sq; } // (by height, 10-15: the beam a shaft 40 ft up from the ground, the sphere on the ground -- js/magic.js M.byHeight)
   M.zoneSq = zoneSq;
   function zoneCaught(B, z) { var sq = zoneSq(z); return B.units.filter(function (w) { return G.standing(w) && G.inArea(w, sq); }); }
   // one save against the zone: once a turn for the beam (the round and whose turn it is name the turn); every time for a ram or a turn's end

@@ -225,7 +225,9 @@
     sq.inZ = function (x, y, lo, hi) { return lo <= b0 + h + 0.01 && hi >= b0 - 0.01; };
     return sq;
   }
-  M.area = function (u, g, cx, cy, cz) {
+  // (the squares carry what they were made of, `of`: the shape and its point, so the blast can burn the layers the preview showed -- FX.bloom, js/fx.js; 2026-12-21)
+  M.area = function (u, g, cx, cy, cz) { var sq = areaSq(u, g, cx, cy, cz); if (sq) sq.of = { g: g, x: cx, y: cy }; return sq; };
+  function areaSq(u, g, cx, cy, cz) {
     // (a point aimed up into the air counts by height on any floor -- 2026-12-08, Griz, on the SRD's "a point of origin is a point in space": "and when we detonate in air,
     // highlight the squares included in the fireball" -- the height keys lift it anywhere under the ceiling now, js/ui.js UI.aimer; a point on the ground on a flat floor reads as ever)
     var lifted = cz != null && cz > G.map.gz(cx, cy) + 0.5;
@@ -237,7 +239,7 @@
     if (g.shape === 'cone') return aimed(u, cx, cy, g.len, true, z);
     if (g.shape === 'line') return aimed(u, cx, cy, g.len, false, z, g.wide);
     return [];
-  };
+  }
   M.aimLine = function (u, cx, cy, len, tz, wide) { return aimed(u, cx, cy, len, false, tz, wide); }; // (a line that blasts from the caster while it lasts: Gust of Wind, js/grimoire.js gustSq)
   // a cube out from the caster (Thunderwave): 3 x 3 squares against the side (or the corner) of him the cursor is toward
   M.waveDir = function (u, cx, cy) {
@@ -1323,11 +1325,13 @@
       var adv = !!(s && en0 && !en0.down) || ce.adv.length > 0, dis = !!(u.conds.poisoned || u.conds.frightened || (s && r.weak) || (s && en0 && en0.down)) || ce.dis.length > 0; // (weak: the tendril's disadvantage is on STR checks -- SRD 5.1 -- not on the Acrobatics way out; it had both, 10-02)
       var own = s ? u.athletics : u.acrobatics; // (the sheet's own skill where it has one: save.js -- 10-13)
       var bonus = (own != null ? own : D.mod(u.abil[ab]) + (u.cls === 'fighter' || (!s && u.cls === 'rogue') ? u.prof : 0)) - RU.shaken(u); // (the fear scale's -2: rules.js RU.FEAR)
-      return { ce: ce, adv: adv, dis: dis, bonus: bonus, worth: bonus + (adv && !dis ? 5 : dis && !adv ? -5 : 0) };
+      return { ce: ce, adv: adv, dis: dis, bonus: bonus,
+        whyA: (s && en0 && !en0.down ? ['enlarged'] : []).concat(ce.adv), whyD: (s && r.weak ? ['the tendril saps it'] : []).concat(u.conds.poisoned ? ['poisoned'] : [], u.conds.frightened ? ['frightened'] : [], s && en0 && en0.down ? ['reduced'] : [], ce.dis), // (every edge the roll has, named on the card: 12-21, his 12-10 record of the Roper, a tendril's disadvantage rolled and not said)
+        worth: bonus + (adv && !dis ? 5 : dis && !adv ? -5 : 0) };
     };
     var ls = look('str'), ld = look('dex'), useDex = !!grip && ld.worth > ls.worth, lk = useDex ? ld : ls, ce = lk.ce, adv = lk.adv, dis = lk.dis;
     var d = (dis && !adv ? Math.min(D.d(20), D.d(20)) : adv && !dis ? Math.max(D.d(20), D.d(20)) : D.d(20)) + gd;
-    var edge = adv && !dis && ce.adv.length ? ' {n}(advantage: ' + ce.adv.join(', ') + '){/}' : dis && !adv && ce.dis.length ? ' {o}(disadvantage: ' + ce.dis.join(', ') + '){/}' : '';
+    var edge = adv && !dis ? ' {n}(advantage: ' + lk.whyA.join(', ') + '){/}' : dis && !adv ? ' {o}(disadvantage: ' + lk.whyD.join(', ') + '){/}' : '';
     var tot = d + lk.bonus;
     u.turn.action = 0; RU.spendHelp(u); // (a friend's Help on it, spent on this check -- 10-01c)
     var luck = RU.darkLuck(u, dc - tot); if (luck) tot += luck; // (Dark One's Own Luck, the Fiend's 6: a d10 on a check that falls short)

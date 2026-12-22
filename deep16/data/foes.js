@@ -130,20 +130,23 @@
   // THE VAMPIRE SPAWN (2026-12-09, the cutter seat cut-spawn-1209, on the lanes desk's brief and Griz's "start cutters for the inbox (sonnets seem fine at it)" -- art-wanted 122):
   // the SRD 5.1 Vampire Spawn (srd/monsters/v.md), built from what the engine plays today and no new system. BUILT: the block (AC 15, 82 HP, speed 30, the six scores, Dex +6 and
   // Wis +3 saves, Stealth +6, passive 13, darkvision 60, CR 5); resistance to necrotic and to nonmagical blades; Spider Climb (climbs 30 and the no-shake-off flag as the giant
-  // spider's); the Multiattack's two attacks -- Claws +6 2d4+3, then the Bite +6 1d6+3 piercing and 2d6 necrotic on the one it holds. NOT BUILT, for the lane: Regeneration (the
+  // spider's); the Multiattack's two attacks -- the Claws' grapple (`grab`: +6, no damage, escape DC 13, grappled only), then the Bite +6 1d6+3 piercing and 2d6 necrotic on the one it holds;
+  // and the Claws +6 2d4+3 in place of either that has no one to take (`instead`, js/ai.js: 12-21, the SRD's "Instead of dealing damage, the vampire can grapple the target" and "two
+  // attacks, only one of which can be a bite attack" -- till then its one hit did both, and a miss lost the second attack). NOT BUILT, for the lane: Regeneration (the
   // engine's `regen` is the troll's -- fire or acid stops it and it rises at 0; the SRD's is radiant or holy water and it does not rise), Sunlight Hypersensitivity, Harmed by Running
-  // Water, Forbiddance, Stake to the Heart, the Claws' grapple INSTEAD of damage (the Claws here grapple AND hurt, escape DC 13, grappled only), the Bite's hit-point-maximum drain and
+  // Water, Forbiddance, Stake to the Heart, the Bite's hit-point-maximum drain and
   // the heal for the same (its 2d6 necrotic is plain damage), the Bite's "willing, grappled, incapacitated or restrained" reading beyond the hold. A Pocket DM addition: IN NO FIGHT, ON NO TABLE.
   vampirespawn: {
     name: 'Vampire Spawn', type: 'undead', sheet: 'vampirespawn_p1', cr: '5', ac: 15, hp: 82, speed: 30, climbs: 30, size: 1, reach: 5, darkvision: 60,
     abil: { str: 16, dex: 16, con: 16, int: 11, wis: 10, cha: 12 }, init: 3, perception: 13, stealth: 6,
     saves: { str: 3, dex: 6, con: 3, int: 0, wis: 3, cha: 1 },
     attacks: {
-      claws: { name: 'Claws', atk: 6, dice: '2d4', mod: 3, type: 'slashing', reach: 5, row: 'attack', grapple: { dc: 13, max: 1, size: 'L', only: true } },
-      bite: { name: 'Bite', atk: 6, dice: '1d6', mod: 3, type: 'piercing', extra: '2d6', extraType: 'necrotic', reach: 5, row: 'bite', needsHeld: true }
+      claws: { name: 'Claws', atk: 6, dice: '2d4', mod: 3, type: 'slashing', reach: 5, row: 'attack' },
+      grab: { name: 'Grapple', atk: 6, dice: '1d1', mod: -1, type: 'slashing', reach: 5, row: 'grab', holdOnly: true, instead: 'claws', grapple: { dc: 13, max: 1, size: 'L', only: true } }, // (the Claws' grapple "instead of dealing damage": 1d1 - 1 = 0, as the vampire's)
+      bite: { name: 'Bite', atk: 6, dice: '1d6', mod: 3, type: 'piercing', extra: '2d6', extraType: 'necrotic', reach: 5, row: 'bite', needsHeld: true, instead: 'claws' }
     },
-    multi: ['claws', 'bite'], resist: ['necrotic', 'mundane'], spiderClimb: true,
-    src: 'SRD 5.1 Vampire Spawn (CR 5, 1,800 XP; Medium undead, neutral evil; AC 15 natural armor, 82 HP (11d8+33), speed 30; STR 16 DEX 16 CON 16 INT 11 WIS 10 CHA 12; saves Dex +6, Wis +3; Perception +3, Stealth +6, passive 13; darkvision 60; resists necrotic and bludgeoning, piercing and slashing from nonmagical attacks): Multiattack, two attacks, only one a Bite; Claws +6, 2d4+3 slashing (the grapple escape DC 13); Bite +6, 1d6+3 piercing and 2d6 necrotic; Spider Climb. The sheet the art desk\'s (2026-12-09, tools/vampirespawn-sheet.py vampirespawn_p1), its Grab, Burn and Cling rows laid and not played; Regeneration, the Weaknesses and the Bite\'s drain not built (the comment above)'
+    multi: ['grab', 'bite'], resist: ['necrotic', 'mundane'], spiderClimb: true,
+    src: 'SRD 5.1 Vampire Spawn (CR 5, 1,800 XP; Medium undead, neutral evil; AC 15 natural armor, 82 HP (11d8+33), speed 30; STR 16 DEX 16 CON 16 INT 11 WIS 10 CHA 12; saves Dex +6, Wis +3; Perception +3, Stealth +6, passive 13; darkvision 60; resists necrotic and bludgeoning, piercing and slashing from nonmagical attacks): Multiattack, two attacks, only one a Bite; Claws +6, 2d4+3 slashing, or a grapple instead of the damage (escape DC 13); Bite +6, 1d6+3 piercing and 2d6 necrotic; Spider Climb. The sheet the art desk\'s (2026-12-09, tools/vampirespawn-sheet.py vampirespawn_p1), its Burn and Cling rows laid and not played; Regeneration, the Weaknesses and the Bite\'s drain not built (the comment above)'
   },
 
   // ------------------------------------------------------------------ the expansion's set pieces (09-27, the ladder seat): content/monsters.json's
@@ -1212,7 +1215,7 @@
   // tools/vampire-sheet.py (the art desk's section 121: five views of fourteen rows, and the wall cling). A Pocket DM addition, unmet in the story, IN NO FIGHT, ON NO TABLE --
   // on the ABERRATIONS, OOZES, ETC. shelf (an undead) at CR 13. BUILT: AC 16, 144 HP, the saves and skills, darkvision 120; resistance to necrotic and to nonmagical blows
   // (`mundane`); Legendary Resistance (3/Day); Spider Climb (`spiderClimb`, climbing at its walking pace); Multiattack as the grapple and the drink (`multi`: its Grapple, which
-  // seizes instead of striking, and its Bite on the one it holds -- needsHeld, the SRD's "grappled by the vampire"); the legendary actions Unarmed Strike (1) and Bite (2).
+  // seizes instead of striking, and its Bite on the one it holds -- needsHeld, the SRD's "grappled by the vampire"; its Unarmed Strike in place of either that has no one to take: `instead`, js/ai.js, 12-21); the legendary actions Unarmed Strike (1) and Bite (2).
   // NOT BUILT (the lane's list, deep16/ handoff-2026-10-05, the 12-09 section): Regeneration (the troll's reads fire and acid, the SRD's radiant and holy water; and a vampire at 0
   // does not knit but turns to mist), Shapechanger and the bat and mist forms (their rows are on the sheet: tobat bat tomist mist), Misty Escape, Charm, Children of the Night,
   // the Bite's hit point maximum cut and the vampire's gain of the same, the Bite on a willing, incapacitated or restrained (not grappled) creature, the legendary Move,
@@ -1223,13 +1226,13 @@
     saves: { str: 4, dex: 9, con: 4, int: 3, wis: 7, cha: 9 },
     attacks: {
       strike: { name: 'Unarmed Strike', atk: 9, dice: '1d8', mod: 4, type: 'bludgeoning', reach: 5, row: 'attack' },
-      grab: { name: 'Grapple', atk: 9, dice: '1d1', mod: -1, type: 'bludgeoning', reach: 5, row: 'grab', holdOnly: true, grapple: { dc: 18, max: 1, size: 'L', only: true } }, // (the Unarmed Strike's grapple "instead of dealing damage": 1d1 - 1 = 0, as the roper's tendril; grappled and no more -- the chuul's `only`)
-      bite: { name: 'Bite', atk: 9, dice: '1d6', mod: 4, type: 'piercing', extra: '3d6', extraType: 'necrotic', reach: 5, needsHeld: true }
+      grab: { name: 'Grapple', atk: 9, dice: '1d1', mod: -1, type: 'bludgeoning', reach: 5, row: 'grab', holdOnly: true, instead: 'strike', grapple: { dc: 18, max: 1, size: 'L', only: true } }, // (the Unarmed Strike's grapple "instead of dealing damage": 1d1 - 1 = 0, as the roper's tendril; grappled and no more -- the chuul's `only`)
+      bite: { name: 'Bite', atk: 9, dice: '1d6', mod: 4, type: 'piercing', extra: '3d6', extraType: 'necrotic', reach: 5, needsHeld: true, instead: 'strike' }
     },
     multi: ['grab', 'bite'], resist: ['necrotic', 'mundane'], spiderClimb: true, legendaryResist: 3,
     legendary: { n: 3, acts: [{ name: 'Unarmed Strike', cost: 1, atk: 'strike' }, { name: 'Bite', cost: 2, atk: 'bite' }] },
     showSkip: ['charm', 'call', 'tobat', 'bat', 'tomist', 'mist', 'burn', 'cling'],
-    src: 'SRD 5.1 Vampire (CR 13, 10,000 XP; Medium undead (shapechanger), lawful evil): AC 16 (natural armor), 144 HP (17d8 + 68), speed 30; STR 18 DEX 18 CON 18 INT 17 WIS 15 CHA 18; saves Dex +9, Wis +7, Cha +9; Perception +7, Stealth +9, passive Perception 17; darkvision 120; resistant to necrotic and to bludgeoning, piercing and slashing from nonmagical attacks; Legendary Resistance (3/Day); Spider Climb; Multiattack (vampire form), two attacks, only one a Bite -- here its Unarmed Strike seizing instead of striking (+9, reach 5, escape DC 18) and then its Bite on the one it holds (+9, 1d6 + 4 piercing plus 3d6 necrotic); legendary actions (three): Unarmed Strike (1, +9, 1d8 + 4 bludgeoning) and Bite (2). Not built: see the comment above'
+    src: 'SRD 5.1 Vampire (CR 13, 10,000 XP; Medium undead (shapechanger), lawful evil): AC 16 (natural armor), 144 HP (17d8 + 68), speed 30; STR 18 DEX 18 CON 18 INT 17 WIS 15 CHA 18; saves Dex +9, Wis +7, Cha +9; Perception +7, Stealth +9, passive Perception 17; darkvision 120; resistant to necrotic and to bludgeoning, piercing and slashing from nonmagical attacks; Legendary Resistance (3/Day); Spider Climb; Multiattack (vampire form), two attacks, only one a Bite -- here its Unarmed Strike seizing instead of striking (+9, reach 5, escape DC 18) and then its Bite on the one it holds (+9, 1d6 + 4 piercing plus 3d6 necrotic), its Unarmed Strike (1d8 + 4) in place of either with no one to take; legendary actions (three): Unarmed Strike (1, +9, 1d8 + 4 bludgeoning) and Bite (2). Not built: see the comment above'
   },
   // THE DEATH DOG (2026-12-19, the cutter seat cut-1219; art-wanted 135, his "starts one sonnet cutter for the ones a sonnet can handle"): the SRD 5.1 Death Dog (srd/19-misc-creatures.md)
   // from the mechanics the grid has, its sheet tools/deathdog-sheet.py (the art desk's section 135). A Pocket DM addition, unmet in the story, IN NO FIGHT, ON NO TABLE. BUILT: AC 12,

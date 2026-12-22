@@ -1597,7 +1597,7 @@
   function dropWalk(B, u, hs, near) {
     var TX = D.tactics, T = u.turn, at = u.attacks || {}, names = Object.keys(at), routine = Array.isArray(u.multi) ? u.multi.slice() : [];
     if (!routine.length) for (var i = 0; i < (u.multi || 1); i++) routine.push(names[0]);
-    var blows = routine.map(function (k) { return at[k]; }).filter(function (a) { return a && !a.ranged && a.dice && !a.needsHeld && !a.holdOnly; }).slice(0, 4);
+    var blows = routine.map(function (k) { return at[k] && at[k].instead && at[at[k].instead] || at[k]; }).filter(function (a) { return a && !a.ranged && a.dice && !a.needsHeld && !a.holdOnly; }).slice(0, 4);
     if (!blows.length) return null;
     var hitOf = function (a, w) { return TX.pHit(a.atk || 0, RU.ac(w), 0); }, dmgOf = function (a) { return TX.avg(a.dice) + (a.mod || 0); };
     var exp = function (w) { return blows.reduce(function (s, a) { return s + hitOf(a, w) * dmgOf(a); }, 0); };
@@ -1992,6 +1992,9 @@
     for (var k = 0; k < routine.length; k++) {
       var atk = u.attacks[routine[k]];
       if (!atk) break;
+      // a blow with no one to take it, and the one its sheet makes in its place (data/foes.js `instead`: the vampire's and the spawn's Multiattack, SRD 5.1 "two attacks, only one of
+      // which can be a bite attack" -- a Grapple with its hold full or no one it can seize, a Bite with no one held, is a blow for damage; till 12-21 that attack was lost)
+      if (atk.instead && u.attacks[atk.instead] && !(atk.needsHeld ? (u.holding || []) : heroes(B, u).filter(function (w) { return usableOn(u, atk, w); })).some(function (w) { return G.standing(w) && !w.offering && G.dist(u, w) <= G.reachOf(u, atk.reach); })) atk = u.attacks[atk.instead];
       if (atk.afterHit) {
         var on = landed[atk.afterHit];
         if (!on || !G.standing(on) || G.dist(u, on) > G.reachOf(u, atk.reach)) continue;

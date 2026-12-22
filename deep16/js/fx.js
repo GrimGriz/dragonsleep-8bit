@@ -94,22 +94,48 @@
     for (var c = 0; c < Math.round(d * 0.3); c++) ctx.fillRect(x - lx * Math.round(d * 0.08) - lx * c, y - ly * Math.round(h * 0.12) + ly * (c >> 1), 1, 1);
   }
   // the fireball: the bead, then a bloom over every square of the template, square by square outward
+  // the skin of a stack of 5-ft squares [{ x, y, z }] (z each one's top): which have no other over them (`top`), and whose side toward the eye -- lower right (`se`), lower left (`sw`)
+  // -- is open; the ones with none of the three are left out. FX.side: the path of one of those sides. For an area's preview (js/ui.js) and its blast, below
+  FX.skin = function (cells, LY) {
+    var at = {}; cells.forEach(function (v) { at[v.x + ',' + v.y + ',' + Math.round(v.z)] = 1; });
+    function has(x, y, z) { return at[x + ',' + y + ',' + Math.round(z)]; }
+    return cells.map(function (v) { return { x: v.x, y: v.y, z: v.z, k: v.k, floor: v.floor, top: !has(v.x, v.y, v.z + LY), se: !v.floor && !has(v.x + 1, v.y, v.z), sw: !v.floor && !has(v.x, v.y + 1, v.z) }; })
+      .filter(function (v) { return v.top || v.se || v.sw; })
+      .sort(function (a, b) { return a.x + a.y - b.x - b.y || a.z - b.z; }); // (the far squares first, each from the floor up)
+  };
+  FX.side = function (ctx, v, LY, right) {
+    var c = D.iso.center(v.x, v.y, v.z), s = D.iso.toScreen(c.x, c.y), hw = D.iso.TW / 2 * right, hh = D.iso.TH / 2;
+    ctx.beginPath(); ctx.moveTo(s.x + hw, s.y); ctx.lineTo(s.x, s.y + hh); ctx.lineTo(s.x, s.y + hh + LY); ctx.lineTo(s.x + hw, s.y + LY); ctx.closePath();
+  };
+  // (by its heights, 2026-12-21, the grid seat grid-1221, his card eyes-area-heights-1208: "actually firing only seems to do the floor" -- the squares of an area, M.area's `of`, burn
+  // in every 5-ft layer the preview drew, UI.areaLayers, out from the point it was aimed at, up as across; the floor only where one standing there is caught. A cone or a line on a
+  // flat floor, a ground zone, and squares that are not an area's: the floor, as before)
   FX.bloom = function (cx, cy, squares, ramp, o) {
     o = o || {};
+    var map = D.iso.map, of = squares.of, inZ = squares.inZ, LY = D.grid.LAYER(), body = D.grid.bodyH({ size: 1 }) * map.def.step;
+    var mx = Math.floor(cx), my = Math.floor(cy), cz = squares.oz != null ? squares.oz : map.at(mx, my) ? map.gz(mx, my) : 0;
+    var vox = of && D.ui && D.ui.areaLayers ? D.ui.areaLayers(of.g, squares, of.x, of.y) : [], fill = vox.length ? 0.55 : 0.85;
+    var cells = squares.filter(function (q) { var lo = map.gz(q[0], q[1]); return !inZ || inZ(q[0], q[1], lo, lo + body); }).map(function (q) { return { x: q[0], y: q[1], z: map.gz(q[0], q[1]), floor: true, d: Math.hypot(q[0] - cx, q[1] - cy) }; })
+      .concat(vox.map(function (v) { return { x: v.x, y: v.y, z: v.z, d: Math.hypot(v.x - cx, v.y - cy, (v.z - LY / 2 - cz) / LY) }; }));
     var pk = function (r, i) { var rp = D.PAL.ramps[r] || D.PAL.ramps.fire; return rp[Math.max(0, Math.min(i, rp.length - 1))]; };
     var C = EL[ramp] ? EL[ramp].c : ramp === 'violet' ? [P('violet', 5), P('violet', 4), P('violet', 3), P('violet', 2)] : ramp && ramp !== 'fire' && D.PAL.ramps[ramp] ? [pk(ramp, 5), pk(ramp, 4), pk(ramp, 3), pk(ramp, 2)] : [P('fire', 2), P('fire', 1), P('fire', 0), P('red', 2)];
-    return FX.add({ kind: 'bloom', blocking: true, dur: 46, draw: function (ctx) {
+    return FX.add({ kind: 'bloom', cells: cells, layers: vox.length, blocking: true, dur: 46, draw: function (ctx) {
       var t = this.t;
-      squares.forEach(function (q) {
-        var d = Math.hypot(q[0] - cx, q[1] - cy), start = d * 3, k = t - start;
-        if (k < 0 || k > 30) return;
+      // (what burns this moment, and of a stack only its skin: a ball of fire growing out from the point, the figures in it still to be made out)
+      var lit = cells.filter(function (q) { q.k = t - q.d * 3; return q.k >= 0 && q.k <= 30; });
+      if (vox.length) lit = FX.skin(lit, LY);
+      lit.forEach(function (q) {
+        var k = q.k;
         var col = k < 6 ? C[0] : k < 14 ? C[1] : k < 22 ? C[2] : C[3];
-        ctx.globalAlpha = k < 22 ? 0.85 : 0.85 * (30 - k) / 8;
-        D.iso.rhombus(ctx, q[0], q[1], D.iso.map.gz(q[0], q[1]), 1); ctx.fillStyle = col; ctx.fill();
+        ctx.globalAlpha = k < 22 ? fill : fill * (30 - k) / 8;
+        ctx.fillStyle = col;
+        if (!vox.length || q.top) { D.iso.rhombus(ctx, q.x, q.y, q.z, 1); ctx.fill(); }
+        if (q.se) { FX.side(ctx, q, LY, 1); ctx.fill(); }
+        if (q.sw) { FX.side(ctx, q, LY, -1); ctx.fill(); }
         ctx.globalAlpha = 1;
       });
       // the burst at the heart of a sphere (not a cone's, a line's or a wave's: their heart is the caster)
-      var s = scr(cx, cy, 0);
+      var s = scr(cx, cy, cz);
       if (t < 20 && o.core !== false) {
         var k0 = t / 20, r = 6 + t * 2.2;
         glow(ctx, s.x, s.y - 10, C[2], r * 1.3, 0.3 * (1 - k0)); glow(ctx, s.x, s.y - 10, C[1], r, 0.5 * (1 - k0)); glow(ctx, s.x, s.y - 10, C[0], r * 0.45, 0.8 * (1 - k0));
@@ -146,6 +172,50 @@
         ctx.fillStyle = D.PAL.ramps[ramp][Math.min(D.PAL.ramps[ramp].length - 1, 1 + (i % 3))];
         ctx.fillRect(Math.round(s.x + q[0]), Math.round(s.y + q[1] - k), k < 10 ? 2 : 1, k < 10 ? 2 : 1);
       });
+    } });
+  };
+  // a figure that breaks like glass (the Harbinger's mirror double, js/traits.js; 2026-12-21, the grid seat grid-1221, his card eyes-mirror-glass-1208: "No: the text says he did
+  // though" -- the figure went at once, and thirty specks were all that played). As it stood it holds a moment, cracks running over it and the light catching them; then it comes
+  // apart into its own shards, which fall, glint on the floor and are gone. `blocking`: nothing that waits on an effect goes on over it. (Math.random, never the fight's dice)
+  FX.GLASS = { hold: 26, dur: 84 };
+  FX.glass = function (u) {
+    var W = 200, H = 220, FY = 184, S = D.spr, p = D.ui && D.ui.unitPos ? D.ui.unitPos(D.battle, u) : null, at = FX.at(u), face = u.facing || 0, cv = null, sh = [], cracks = [], step = 18, x, y;
+    var row = u.upright && S.anim(u.sheet, 'uprightidle') ? 'uprightidle' : 'idle', HOLD = FX.GLASS.hold, top = S.unitTop(u), L = [P('violet', 5), P('violet', 4), P('bone', 1)];
+    var pt = {}; function node(i, j) { var k = i + ',' + j; return pt[k] || (pt[k] = [i * step + (Math.random() - 0.5) * 12, j * step + (Math.random() - 0.5) * 12]); }
+    for (y = 0; y * step < H; y++) for (x = 0; x * step < W; x++) {
+      var a = node(x, y), b = node(x + 1, y), c = node(x, y + 1), d = node(x + 1, y + 1);
+      (Math.random() < 0.5 ? [[a, b, c], [b, d, c]] : [[a, b, d], [a, d, c]]).forEach(function (q) { sh.push({ q: q, cx: (q[0][0] + q[1][0] + q[2][0]) / 3, cy: (q[0][1] + q[1][1] + q[2][1]) / 3 }); });
+    }
+    sh.forEach(function (s) { var dx = s.cx - W / 2, dy = s.cy - (FY - top / 2); s.vx = dx * 0.045 + (Math.random() - 0.5) * 1.1; s.vy = dy * 0.02 - 0.9 - Math.random() * 1.1; s.w = (Math.random() - 0.5) * 0.22; s.late = Math.random() * 5; s.fl = FY + (Math.random() - 0.5) * 14; s.g = Math.random() * 20; });
+    for (x = 0; x < 7; x++) { var an = x * 0.9 + Math.random() * 0.6, ln = [[W / 2 + (Math.random() - 0.5) * 6, FY - top * 0.55]]; for (y = 0; y < 5; y++) { an += (Math.random() - 0.5) * 0.9; ln.push([ln[y][0] + Math.cos(an) * top * 0.09, ln[y][1] + Math.sin(an) * top * 0.12]); } cracks.push(ln); }
+    function shot() { // (the figure as it stood, on glass of its own: taken once its sheet is in)
+      if (!S.has(u.sheet)) return null;
+      var c = document.createElement('canvas'), k = S.scaleOf(u); c.width = W; c.height = H; var x2 = c.getContext('2d'); x2.imageSmoothingEnabled = false;
+      x2.translate(W / 2, FY); x2.scale(k, k); S.draw(x2, u.sheet, row, face, 0, 0, 0, {}); x2.setTransform(1, 0, 0, 1, 0, 0);
+      try { var px = x2.getImageData(0, 0, W, H).data; sh = sh.filter(function (s) { return s.q.concat([[s.cx, s.cy]]).some(function (v) { var X = Math.round(s.cx + (v[0] - s.cx) * 0.6), Y = Math.round(s.cy + (v[1] - s.cy) * 0.6); return X >= 0 && Y >= 0 && X < W && Y < H && px[(Y * W + X) * 4 + 3] > 40; }); }); } catch (e) {}
+      x2.globalCompositeOperation = 'source-atop'; x2.globalAlpha = 0.28; x2.fillStyle = L[1]; x2.fillRect(0, 0, W, H); // (a mirror's figure: the violet of his ripple in it)
+      return c;
+    }
+    return FX.add({ kind: 'glass', u: u, blocking: true, depth: p ? p.depth : at.gx + at.gy + 0.6, gz: at.gz, dur: FX.GLASS.dur, draw: function (ctx) {
+      var t = this.t, s = scr(at.gx, at.gy, at.gz), ox = s.x - W / 2, oy = s.y - FY; cv = cv || shot();
+      ctx.save();
+      if (t < HOLD) {
+        if (cv) ctx.drawImage(cv, ox, oy);
+        ctx.lineWidth = 1; ctx.strokeStyle = L[2]; ctx.globalAlpha = 0.95;
+        cracks.forEach(function (ln, i) { var n = Math.min(ln.length - 1, (t - 4 - i) / 3); if (n <= 0) return; ctx.beginPath(); ctx.moveTo(ox + ln[0][0], oy + ln[0][1]); for (var j = 1; j <= Math.ceil(n); j++) ctx.lineTo(ox + ln[j][0], oy + ln[j][1]); ctx.stroke(); });
+      } else {
+        if (!this.broke) { this.broke = true; D.sfx('crit'); }
+        var k = t - HOLD, end = this.dur - HOLD;
+        sh.forEach(function (g) {
+          var q = Math.max(0, k - g.late), x = g.cx + g.vx * q, y = g.cy + g.vy * q + 0.085 * q * q, down = y >= g.fl; if (down) y = g.fl;
+          ctx.save(); ctx.globalAlpha = Math.min(1, (end - k) / 14); ctx.translate(ox + x, oy + y); if (down) ctx.scale(1, 0.45); ctx.rotate(g.w * Math.min(q, 40));
+          ctx.beginPath(); g.q.forEach(function (v, i) { ctx[i ? 'lineTo' : 'moveTo'](v[0] - g.cx, v[1] - g.cy); }); ctx.closePath();
+          ctx.save(); ctx.clip(); if (cv) ctx.drawImage(cv, -g.cx, -g.cy); if ((k + g.g) % 20 < 4) { ctx.globalAlpha *= 0.8; ctx.fillStyle = L[2]; ctx.fill(); } ctx.restore();
+          ctx.lineWidth = 0.7; ctx.strokeStyle = L[0]; ctx.stroke(); ctx.restore();
+        });
+        if (k < 7) { ctx.globalAlpha = 1 - k / 7; glow(ctx, s.x, s.y - top * 0.55, L[2], 14 + k * 5, 0.5 * (1 - k / 7)); }
+      }
+      ctx.restore();
     } });
   };
   FX.ring = function (u, ramp, dur) {

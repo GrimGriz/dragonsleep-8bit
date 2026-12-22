@@ -294,7 +294,10 @@
   // (ITS HEIGHT AT EACH STOP -- 12-11, Griz: "'SQUARES and the move lines should print a flier's height. It isn't built.' - definitely, creatures are on a 3D grid really":
   // a stop is [x, y, its height in words (G.heightWord, null on its ground), its feet up]; the line says the height where it changes -- "6,7 to 9,9 aloft 10 ft (25 ft)", "9,9 aloft
   // 10 ft to 9,10 on the ground" -- and a rise or a fall in place is a walk too; the feet count the rise as the grid charges it, 5 ft a 5 ft)
-  function stop(u) { var ft = 0; try { ft = G.upFt ? G.upFt(u) : 0; } catch (e) { ft = 0; } return [u.x, u.y, upOf(u), ft]; }
+  function stop(u) { var ft = 0, z = 0; try { ft = G.upFt ? G.upFt(u) : 0; z = G.gzAt(u, u.x, u.y); } catch (e) { ft = 0; z = 0; } return [u.x, u.y, upOf(u), ft, z]; }
+  // (the feet a leg's rise or fall costs a flier or a climber: by the height it is at, G.feetUp as Battle.flyMove prices it, not by its feet over a floor that falls away under it --
+  // his 12-19 record's stirge, flown level over a drop, "(45 ft)" at a fly speed of 40; none for a walk, both ends on the ground, as ever -- 12-21)
+  function riseFt(a, b) { return (a[3] || b[3]) && G.feetUp ? G.feetUp((b[4] || 0) - (a[4] || 0)) : 0; }
   function sameStop(a, b) { return a[0] === b[0] && a[1] === b[1] && (a[2] || null) === (b[2] || null); }
   REC.foeFrom = function (B, u) { if (!B || !B.rec || B.rec.done || !u || u.side === 'party') return null; flush(B); u.recWay = []; return stop(u); };
   var moveAlong0 = D.Battle.prototype.moveAlong;
@@ -310,7 +313,7 @@
     var end = stop(u), way = [from].concat((u.recWay || []).filter(function (q, i, a) { return i < a.length - 1 || !sameStop(q, end); })).concat([end]), anc = u.recAnchor; delete u.recWay; delete u.recAnchor;
     way = way.filter(function (q, i) { return i === 0 || !sameStop(q, way[i - 1]); });
     if (!sameStop(from, end) || way.length > 2) {
-      var ft = 0; for (var wi = 1; wi < way.length; wi++) ft += Math.max(Math.abs(way[wi][0] - way[wi - 1][0]), Math.abs(way[wi][1] - way[wi - 1][1])) * 5 + Math.ceil(Math.abs((way[wi][3] || 0) - (way[wi - 1][3] || 0)) / 5) * 5;
+      var ft = 0; for (var wi = 1; wi < way.length; wi++) ft += Math.max(Math.abs(way[wi][0] - way[wi - 1][0]), Math.abs(way[wi][1] - way[wi - 1][1])) * 5 + riseFt(way[wi - 1], way[wi]);
       var at = function (q, i) { var h = q[2] || null, was = i ? (way[i - 1][2] || null) : null; return q[0] + ',' + q[1] + (h !== was ? ' ' + (h || 'on the ground') : ''); };
       var line = 'R' + B.round + ' ' + (u.name || u.id) + '\'s turn: ' + way.map(at).join(' to ') + ' (' + ft + ' ft).';
       if (anc) { if (anc.step) { var tA = anc.step.then || []; anc.step.then = tA.slice(0, anc.n).concat([line]).concat(tA.slice(anc.n)); } else { var oA = r.opening || []; r.opening = oA.slice(0, anc.n).concat([line]).concat(oA.slice(anc.n)); } } // (where its first step began: anchorOf, above)
