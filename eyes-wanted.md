@@ -75,6 +75,24 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: does anything still hang on no wall near 14,11. His words: *"No: 14,11"* (`eyes-hw-lamp1-kit-1219`, cut)
 - commits: `cd4ecf5e`; bench `road1221`
 
+### 2026-12-21 -- solskaft-1221 -- the garrison's fight on the funerary's floor
+- built: TAKE IT at Asmund's niche brings the drill-sergeant and four troopers off the stair onto the squares the party stands on; no field, no prompt. The slabs can be climbed and crossed while the fight lasts (`deep16/js/solskaft.js` SK.floorFight, SK.tombs)
+- see it: `deep16/?solskaft&beat=asmund&lvl=5`, by his hands: E, TAKE IT
+- judge: does it fight well on the tiers; do figures on the slabs read. His words: *"yes - but why is the garrison's fight not a roam-fight?"*
+- commits: branch `claude/solskaft-1221`; bench `solskaft1221` 1
+
+### 2026-12-21 -- solskaft-1221 -- the night crew caught, and fought where they stand
+- built: the view moves to the four at the pried niches for the catch, and back to the party after LEAVE; CHALLENGE THEM is fought on the funerary's floor, the slabs climbed (`deep16/js/solskaft.js` SK.crewScene, SK.camOn)
+- see it: `deep16/?solskaft&beat=nightcrew&lvl=5`, by his hands: walk south down the hallway, then CHALLENGE THEM. The narrator's box covers part of Hask, the nearest of the four
+- judge: are the four on the screen as the words come; does the climb over the stones read. His words: *"cam could move to the crew"*, *"this should be a roam fight, climbing up stones maybe"*
+- commits: branch `claude/solskaft-1221`; bench `solskaft1221` 2, 3
+
+### 2026-12-21 -- solskaft-1221 -- Audun's niche found, and the clicks on the tiers
+- built: his shield lies on his slab till it is taken; a niche under the mouse is ringed and named; a click takes a niche only where its slab is drawn (before, it answered up to three walks behind the slab and sent the party there); E beside a niche names whose it is (`deep16/js/solskaft.js` SK.nicheClick, SK.drawShield)
+- see it: `deep16/?solskaft&beat=shieldkept&lvl=5`, by his hands: walk off down the tier, come back by clicks, click the shield
+- judge: can he find Audun's niche; does click-to-move go where he points. His words: *"I don't know that I could find it - see how weird the click to move was working as well"*
+- commits: branch `claude/solskaft-1221`; bench `solskaft1221` 4, 5
+
 ### 2026-12-21 -- grid-1221 -- Fireball's half-sphere, and its blast in every layer it showed
 - built: the preview draws the skin of a stepped half-sphere, each 5-ft layer by its middle (45, 45, 29, 9 squares; the top layer was 21); the blast burns the layers the preview showed, out from the point it was aimed at, up as across, on the ground and lifted. Every area with heights does the same (Web a cube; a cone on a floor of heights); a cone or a ground zone on a flat floor burns the floor as before. Who is caught did not change (`deep16/js/ui.js` areaLayers, `deep16/js/fx.js` FX.bloom, FX.skin)
 - see it: `deep16/?npc=goblin,goblin&vs=wizard:5&lvl=5`, by his hands: FIREBALL, look before casting, then cast; once on the ground, once lifted 10 ft (Shift+wheel). Not opened as a watched scene
