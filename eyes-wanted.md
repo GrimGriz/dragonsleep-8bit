@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-21 -- solskaft-1221 -- the cistern room: the mouth over the tank, the arch whole
+- built: the conduit's mouth is high in the wall over the tank and pours into it, the runnel gone; the bricked arch shows whole, set into the full wall left of the tank; no bare black above either (`deep16/js/skart.js` WA.cisternWall)
+- see it: `deep16/?roam=solskaft_cistern&hour=10&lvl=3`; walk to 2,2 for the light on both
+- judge: does the water read as pouring from the wall into the tank; does the arch read as cut in the wall. His words: *"that thing on the left has open black above it and it looks like it should be above the water and pouring into it"*; *"brick cut and the other thing are low appearing and the cut is half a sprite?"*. The arch is the desk's lean, not his ruling
+- commits: branch `claude/solskaft2-1221`; bench `cistern1221`
+
 ### 2026-12-21 -- road-1221 -- the roper hangs from the roof by the bridge
 - built: the spire is gone; the roper hangs upside down out of a root of stone a pace off the deck's west edge, its tip level with the deck, before the fight and through it; dead, it drops. The west floor stays under it (`deep16/js/highway2.js` HW.hangRoper, HW.hangRoot)
 - see it: `deep16/?roam=hw_causeway&at=21,28&face=0,-1&hour=10&lvl=6&fresh=1221rp` (the stalactite, up the bridge on the left); the fight is `deep16/?roam=hw_causeway&at=21,34&face=0,-1&hour=10&lvl=6&guest=pyro&fresh=1221rf`, one step up the road and CROSS THE BRIDGE
