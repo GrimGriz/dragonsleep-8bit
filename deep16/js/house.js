@@ -850,10 +850,17 @@
     return [say('g.nothingHappens')];
   };
   // a sheet learned from (the first game's js/events.js EV.learnWhy): '' if this one can, else why not
+  // a book of several workings (`use.pages`: the General's Grimoire, 12-22): copied one at a time, the first this one can copy now -- the book itself is not spent; what it has given is what they know
+  FD.pageOf = function (id, h) {
+    var use = DS.DATA.items[id].use, x = sheetOf(h); if (!use.pages) return use.spell;
+    var left = use.pages.filter(function (s) { return (x.known || []).indexOf(s) < 0; });
+    return left.filter(function (s) { return (h.slotsMax || x.slotsMax || [])[(DS.DATA.spells[s].level || 1) - 1] > 0; })[0] || left[0] || null;
+  };
   FD.learnWhy = function (id, h, party) {
-    var use = DS.DATA.items[id].use, sp = DS.DATA.spells[use.spell], cls = use.cls || 'wizard', lvl = sp.level || 0, x = sheetOf(h);
+    var use = DS.DATA.items[id].use, pg = FD.pageOf(id, h), sp = DS.DATA.spells[pg || use.spell], cls = use.cls || 'wizard', lvl = sp.level || 0, x = sheetOf(h);
     if (x.cls !== cls) return h.name + ' can make nothing of it: it wants a ' + cls + '.';
-    if ((x.known || []).indexOf(use.spell) >= 0) return h.name + ' knows ' + sp.name + ' already.';
+    if (!pg) return h.name + ' has copied every working in it.';
+    if ((x.known || []).indexOf(pg) >= 0) return h.name + ' knows ' + sp.name + ' already.';
     if (lvl && !((h.slotsMax || x.slotsMax || [])[lvl - 1] > 0)) return h.name + ' cannot cast spells of its level yet.';
     return '';
   };
@@ -877,9 +884,10 @@
     if (use.effect === 'ward') { env.take(id); env.ward(60); D.sfx('magic'); return [say('g.chalk')]; }
     if (use.effect === 'learn') {
       var why = FD.learnWhy(id, h, env.party); if (why) return [why];
-      var sp0 = DS.DATA.spells[use.spell], x = sheetOf(h); x.known = x.known || []; x.known.push(use.spell); if (h !== x && Array.isArray(h.known) && h.known.indexOf(use.spell) < 0) h.known.push(use.spell);
-      env.take(id); D.sfx('magic');
-      return [h.name + ' copies ' + sp0.name + ' into the spellbook. The sheet is spent.'].concat(x.prepared ? ['New spells are prepared after a long rest.'] : []);
+      var pg0 = FD.pageOf(id, h), sp0 = DS.DATA.spells[pg0], x = sheetOf(h); x.known = x.known || []; x.known.push(pg0); if (h !== x && Array.isArray(h.known) && h.known.indexOf(pg0) < 0) h.known.push(pg0);
+      if (!use.pages) env.take(id); D.sfx('magic');
+      var more = use.pages ? use.pages.filter(function (s) { return x.known.indexOf(s) < 0; }).map(function (s) { return DS.DATA.spells[s].name; }) : [];
+      return [h.name + ' copies ' + sp0.name + ' into the spellbook. ' + (!use.pages ? 'The sheet is spent.' : more.length ? 'Still to copy: ' + more.join(', ') + '.' : 'That is every working in the book.')].concat(x.prepared ? ['New spells are prepared after a long rest.'] : []);
     }
     return null;
   };
@@ -1178,7 +1186,7 @@
   H.EGGS = [{ id: 'joke', flag: 'eggJoke', hue: 'red' }, { id: 'darkness', flag: 'eggDarkness', hue: 'violet' }, { id: 'dunk', flag: 'eggDunk', hue: 'blue' },
     { id: 'counted', flag: 'eggOrange', hue: 'orange' }, { id: 'witness', flag: 'eggWitness', hue: 'green' },
     { id: 'stars', flag: 'eggStars', hue: 'black' }, // (THE SIXTH SLOT: SOMETHING WENT BY, the black egg, deep16/js/blackegg.js -- the clock lane's third egg. RULED 11-15 night, Griz, by the lanes desk, on the black-egg seat's lean: "give it the sixth slot on his word, since it's the clock lane's own third egg. That's a one-line change." It stood under the box as an entry of its own from 9e314c6b till then)
-    { id: 'bucket', flag: 'eggBucket', hue: 'yellow' }]; // (THE BUCKET LIST, 11-13: an entry of its own, NOT the sixth slot -- whether it is the sixth egg or a seventh is Griz's to say; drawn under the box, and only once found: H.drawEggs)
+    { id: 'bucket', flag: 'eggBucket', hue: 'yellow' }, { id: 'clocks', flag: 'eggClocks', hue: 'white' }]; // (THE BUCKET LIST, 11-13: an entry of its own, NOT the sixth slot -- whether it is the sixth egg or a seventh is Griz's to say; drawn under the box, and only once found: H.drawEggs)
   H.eggsOf = function (rec) { var fl = (rec && rec.flags) || {}; return H.EGGS.map(function (e) { return e.flag && fl[e.flag] ? e.hue : null; }); };
   var EGG_ART = ['...ooo...', '..ollbo..', '.olhlbbo.', '.olhbbbo.', 'olbbbbbdo', 'olbbbbbdo', 'obbbbbddo', 'obbbbbddo', '.obbbddo.', '..odddo..', '...ooo...'];
   var EGG_HUES = { // (the NES palette's own steps, the first game's: outline, shade, body, light, shine)
@@ -1188,6 +1196,7 @@
     orange: { o: '#502000', d: '#A83C00', b: '#E45C10', l: '#FCA044', h: '#FCE0A8' },
     green: { o: '#003000', d: '#007800', b: '#00A800', l: '#58D854', h: '#B8F8B8' },
     yellow: { o: '#503000', d: '#AC7C00', b: '#F8B800', l: '#F8D878', h: '#FCFCD8' },
+    white: { o: '#5C5868', d: '#A8A4B4', b: '#D8D4E0', l: '#F0ECF4', h: '#FCFCFC' }, // (Even Broken Clocks, 12-22)
     shadow: { o: '#3C3E6C', d: '#0A0B20', b: '#0A0B20', l: '#0E1028', h: '#121430' }, // (a dim rim round a darker egg than the night behind it)
     black: { o: '#5C5E98', d: '#04040A', b: '#0C0C1C', l: '#14142C', h: '#1E1E3C', s: '#E8ECFC' }, // (the black egg, 11-15: a cold rim, the night inside, stars in it -- its own art, EGG_ART_OF)
     blackout: { o: '#5C5E98', d: '#04040A', b: '#0C0C1C', l: '#14142C', h: '#1E1E3C', s: '#0C0C1C' } // (its stars gone for a breath: H.drawEggs)
@@ -1225,7 +1234,8 @@
     counted: ['Counted Him Right', 'The Old One\'s makings counted and answered right.'],
     witness: ['Witness Him', 'The party joined GreyFang\'s as the Harbinger took the head.'],
     stars: ['Something Went By', 'The party passed near the Vessel on the road, never met.'],
-    bucket: ['Bucket List', 'The whole party asleep under Elsbeth\'s bucket at the inn.']
+    bucket: ['Bucket List', 'The whole party asleep under Elsbeth\'s bucket at the inn.'],
+    clocks: ['Even Broken Clocks', 'General Grimlock Grim beaten under his great screen.']
   };
   H.eggRects = function (eggs, b) { // (where H.drawEggs lays each egg, still: the found ones past the six only; i = the index into H.EGGS)
     var EW = 9 * EGG_K, EH = 11 * EGG_K, gap = 6, col = 3 * EH + 2 * gap, y0 = Math.round(b.y + (b.h - col) / 2), out = [];

@@ -399,7 +399,7 @@
     // stands STR 8 DEX 14 CON 15 INT 17 WIS 12 CHA 12). Claw, claw, bite one action (`combo`, STR and his proficiency); two actions a turn (`twoActions`: "can double
     // claw/claw/bite or do one combo and one spell (not casting two spells with the two actions)" -- js/tactics.js TX.turn); "we'll not mess with legendary yet". The
     // General's Grimoire (Tiny Hut, the two Scourges) he carries, never learned: the story build's reward. The max hit die a level, a boss (the seat's call)
-    generalgrim: { name: 'General Grimlock Grim', named: true, cls: 'wizard', lvl: 5, maxLvl: 5, race: 'halfelf', subclass: 'the Abjurationist', look: 'generalgrim_p1',
+    generalgrim: { name: 'General Grimlock Grim', named: true, cls: 'wizard', lvl: 7, maxLvl: 9, race: 'halfelf', subclass: 'the Abjurationist', look: 'generalgrim_p1',
       abil: { str: 16, dex: 13, con: 13, int: 9, wis: 8, cha: 8 }, asis: true, maxhp: true, specialist: 'abjuration',
       known: ['mageArmor', 'shield', 'protectionfromevilandgood', 'dispelmagic', 'counterspell', 'protectionfromenergy'],
       equip: { weapon: null, armor: null }, alt: null, grimlock: true, twoActions: true,

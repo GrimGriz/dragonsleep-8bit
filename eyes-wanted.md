@@ -14,6 +14,12 @@
 - commits: <hashes once landed, or the branch>
 ```
 
+### 2026-12-22 -- the lanes desk (general-1222) -- GENERAL GRIM'S FIGHT, off leg three
+- built: the passage and its ropes, the bridge over the clackers, the screen room, his fight and its ending, the Grimoire, the white egg (deep16/js/generalcut.js)
+- see it: `deep16/?grimshow` -- THE GENERAL'S CUT, THE BRIDGE, THE SCREEN ROOM on its list, or straight in: `&beat=cut`, `&beat=bridge`, `&beat=room` (the four at 7th, the level it is sized for)
+- judge: the ropes; the clackers from the bridge; the great screen coming on; Beholda out of it; the screen dark when she drops, the grimlocks running when he does; whether he lasts long enough (his "think we need to up his level or HP tho"); the white egg
+- commits: the branch claude/general-1222
+
 ## HOW A CARD IS MADE -- the card seat's format
 
 Set 2026-12-04 in the session that built it, on his words: *"the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) - with a notes box that pops up on "No". ..."*; *"game-engine pop-ups, for example when it's shown me all the pushbacks, the pushback pop-up, show continues, shove pop-up - and all of that as one card"*; *"right, with replay taking back 10 seconds or whatever parts of the scene show that move"*; *"we did that for only one battle and now have to apply the principle across the cardset"*; *"do the place ones too, we're setting the format for the seat that's going to build them from future eye rows"*.

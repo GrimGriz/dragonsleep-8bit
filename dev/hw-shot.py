@@ -26,7 +26,7 @@ test = """<script>
 window.onerror = function (m, s, l) { var p = document.createElement('pre'); p.textContent = 'LOADERR ' + m + ' @ ' + s + ':' + l; document.body.appendChild(p); };
 var D = window.D16; D.initCanvas(); if (D.audio) D.audio.musicVol = 0;
 (function () { D.hscale = 2; if (D.iso.setWall) D.iso.setWall(Math.round(D.iso.WALL * D.hscale)); })(); // (the heights as the game draws them: js/main.js)
-var Q = %r, AT = %r, ZS = %r, NF = %d, LAZY = %d;
+var Q = %r, AT = %r, ZS = %r, NF = %d, LAZY = %d, JS = %r;
 (LAZY ? function (l, cb) { cb(); } : D.loadImages)(LAZY ? null : D.spr.images(), function () { // (HW_LAZY=1: nothing loaded ahead, the sheets asked for as the game asks)
   var mem = {}; D.store.get = function (k) { return mem[k] ? JSON.parse(mem[k]) : null; }; D.store.set = function (k, v) { mem[k] = JSON.stringify(v); return true; }; D.music = function () { };
   var B = D.roam.make(Q); D.scenes.length = 0; D.push(B); D.battle = B;
@@ -35,12 +35,13 @@ var Q = %r, AT = %r, ZS = %r, NF = %d, LAZY = %d;
     if (B.cardT != null) B.cardT = 0; if (B.cards) B.cards.length = 0; // (the hello card off the floor)
     if (ZS !== '' && D.ui && D.ui.zooms) { var Lz = D.ui.zooms(); D.iso.zoom = Lz[Math.min(+ZS, Lz.length - 1)]; }
     var look = function () { if (AT) { var c = AT.split(',').map(Number); D.iso.lookAt(c[0], c[1], 0); } };
+    try { (new Function('B', 'D', JS))(B, D); } catch (eJ) { D.lastError = eJ; } // (HW_JS: a line run on the floor before the shot, 12-22)
     look(); D.draw();
     setTimeout(function () { for (var i = 0; i < 4; i++) D.update(); look(); D.draw(); var p = document.createElement('pre'); p.textContent = 'SHOT ' + D.canvas.toDataURL('image/png'); document.body.appendChild(p);
       var p2 = document.createElement('pre'); p2.textContent = 'DONE ' + (D.lastError || '') + ' props=' + (B.map && B.map.props ? B.map.props.length : -1) + ' fell=' + JSON.stringify((D.highway && D.highway.rockFell) || {}) + ' laid=' + ((D.highway && D.highway.rockLaid) || 0); document.body.appendChild(p2); }, 900);
   }, LAZY ? 6000 : 2500);
 });
-</script>""" % (q, at, zs, frames, 1 if os.environ.get('HW_LAZY') else 0)
+</script>""" % (q, at, zs, frames, 1 if os.environ.get('HW_LAZY') else 0, os.environ.get('HW_JS', ''))
 page = os.path.join(ROOT, 'deep16', '_hw-shot-%d.html' % os.getpid())
 open(page, 'w', encoding='utf-8').write('<!doctype html><html><head><meta charset="utf-8"></head><body>\n<canvas id="screen" width="480" height="270" tabindex="0"></canvas>\n' + '\n'.join(tags) + '\n' + test + '\n</body></html>')
 prof = os.path.join(tempfile.gettempdir(), 'deep16-hwshot-%d' % os.getpid())

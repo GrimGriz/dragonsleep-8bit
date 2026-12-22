@@ -448,12 +448,20 @@
   // The numbers below are what the build gives, for whatever reads a bestiary block; the build is what fights. CR 4 is the seat's call (a wizard's 35 HP and AC 14
   // under Mage Armor, against two claw, claw, bites a round at +6). No story fight places him yet: deep16/?show=generalgrim
   generalgrim: {
-    named: true, name: 'General Grimlock Grim', type: 'humanoid', sheet: 'generalgrim_p1', cr: '4', ac: 14, hp: 35, speed: 30, size: 1, reach: 5,
+    named: true, name: 'General Grimlock Grim', type: 'humanoid', sheet: 'generalgrim_p1', cr: '4', ac: 14, hp: 70, speed: 30, size: 1, reach: 5,
     abil: { str: 16, dex: 13, con: 13, int: 11, wis: 8, cha: 8 }, init: 1, perception: 9, darkvision: 60, blindsight: 30,
     saves: { str: 3, dex: 1, con: 1, int: 3, wis: 2, cha: -1 },
     attacks: { claw: { name: 'Claw', atk: 6, dice: '1d6', mod: 3, type: 'slashing', reach: 5 }, bite: { name: 'Bite', atk: 6, dice: '1d8', mod: 3, type: 'piercing', reach: 5 } },
     multi: ['claw', 'claw', 'bite'], build: 'generalgrim',
     src: 'ours, 11-10 (Griz: "Let\'s make him a 5th level abjurationist ... with a claw/claw/bite and whatever enhanced senses the grimlock get - start half-elf then give a grimlock twist"): js/classes.js NPC.NAMED generalgrim; the SRD 5.1 grimlock\'s scores and senses on a half-elf wizard; the Abjurationist ours; invented.json #general-grim-block -- SENSES (ours, 11-10): Stealth none, because a wizard not proficient in it (DEX +1, the grimlock\'s Stone Camouflage on his record with no mechanic); passive Perception 9, because not proficient: 10 + WIS -1 (Keen Hearing and Smell\'s advantage, as the SRD grimlock\'s block, adds nothing to the passive score)'
+  },
+  // Beholda, the General's ally (RULED 11-11: a foe beside him), out of his great screen at 7 (js/generalcut.js, 12-22): js/mpmon.js's own Beholda, built by NPC.NAMED generalbeholda;
+  // the numbers here are what that build gives, for whatever reads a bestiary block. CR 3 is the seat's call
+  generalbeholda: {
+    named: true, name: 'Beholda', type: 'fey', sheet: 'beholda_p3', cr: '3', ac: 14, hp: 64, speed: 25, size: 1, reach: 5,
+    abil: { str: 10, dex: 14, con: 14, int: 12, wis: 18, cha: 13 }, init: 2, perception: 17, darkvision: 120,
+    saves: { str: 0, dex: 2, con: 2, int: 1, wis: 4, cha: 1 }, attacks: {}, build: 'generalbeholda',
+    src: 'ours (Griz\'s Monster Party Mascot, js/mpmon.js, at 7th): the General\'s fight, 12-22 -- SENSES (ours, 11-10): Stealth none, its DEX check (+2), because an EyeGregore has no Stealth skill; passive Perception 17, because its race gives it Perception: 10 + WIS +4 + 3'
   },
   // the Harbinger (10-08, Griz: "He's yours my dude. Take the seat."): the made gnoll -- a gnoll Mr. Ripples thumbed on his walk to the Doors,
   // his mirror eyes in both sockets (TarlynsPit/wiki/the-trickster.md, the making). Ours, from SRD pieces; his kit by the seat on his leans

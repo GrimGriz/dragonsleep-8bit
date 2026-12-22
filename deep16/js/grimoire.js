@@ -756,9 +756,10 @@
   // (black: the black egg, Something Went By -- 11-15, deep16/js/blackegg.js: a night ramp with a cold sheen and a cold rim, stars laid in it by a hash that twinkle and,
   // now and then, all go out for a breath -- the egg's own image)
   var EGG_BLACK = { ramp: ['#04040a', '#0a0a16', '#121226', '#1c1c38', '#2a2c50'], sheen: ['#9aa0d0', '#4c5080', '#2a2c50'], out: '#5c5e98', star: ['#f0f4ff', '#8890c0'] };
+  var EGG_WHITE = ['#5c5868', '#8c8898', '#bcb8c4', '#e4e0e8', '#fcfcfc']; // (the white egg, Even Broken Clocks, 12-22: a cold grey to paper white)
   M.eggDraw = function (line, hue) { return function (ctx, t, W, H) { // (each egg its own line under it, and its own colour: the joke's red, the darkness's purple -- 10-02; the dunking booth's blue, the four blues and bone for the glint -- 10-05)
     var P = D.PAL.ramps, eg = eggSheet(), w = eg.w, h = eg.h, img = eg.cx.createImageData(w, h), px = img.data, V = hue === 'violet';
-    var YL = hue === 'yellow', BK = hue === 'black', RED = (BK ? EGG_BLACK.ramp : V ? P.violet.slice(1) : hue === 'blue' ? P.blue.concat([P.bone[0]]) : YL ? P.gold : P.red).map(hex), /* (yellow: the gold ramp's five -- the Bucket List, 11-13) */ WHITE = hex(BK ? EGG_BLACK.sheen[0] : P.bone[2]), CREAM = hex(BK ? EGG_BLACK.sheen[1] : P.bone[0]), PINK = hex(BK ? EGG_BLACK.sheen[2] : P.accent[0]), OUT = hex(BK ? EGG_BLACK.out : P.outline[0]);
+    var YL = hue === 'yellow', BK = hue === 'black', WT = hue === 'white', RED = (BK ? EGG_BLACK.ramp : WT ? EGG_WHITE : V ? P.violet.slice(1) : hue === 'blue' ? P.blue.concat([P.bone[0]]) : YL ? P.gold : P.red).map(hex), /* (yellow: the gold ramp's five -- the Bucket List, 11-13) */ WHITE = hex(BK ? EGG_BLACK.sheen[0] : P.bone[2]), CREAM = hex(BK ? EGG_BLACK.sheen[1] : P.bone[0]), PINK = hex(BK ? EGG_BLACK.sheen[2] : WT ? EGG_WHITE[2] : P.accent[0]), OUT = hex(BK ? EGG_BLACK.out : P.outline[0]);
     var STAR = BK ? EGG_BLACK.star.map(hex) : null, gone = BK && (t % 260) >= 200 && (t % 260) < 236; // (the black egg's stars: out for a breath every ~4 s)
     var g0 = ((t + 40) % 110) * 1.1 - 26; // (the glint's place along the diagonal: a sweep every ~2 s)
     for (var i = 0; i < w * h; i++) {
@@ -776,9 +777,9 @@
     // the fight, dim beneath; a red glow behind
     var fade = Math.min(1, t / 10);
     ctx.save();
-    ctx.fillStyle = (BK ? 'rgba(2,2,8,' : V ? 'rgba(10,6,18,' : YL ? 'rgba(14,10,4,' : 'rgba(14,4,8,') + ((BK ? 0.5 : 0.74) * fade).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); // (black: the night's stars still behind it)
+    ctx.fillStyle = (BK ? 'rgba(2,2,8,' : WT ? 'rgba(8,8,12,' : V ? 'rgba(10,6,18,' : YL ? 'rgba(14,10,4,' : 'rgba(14,4,8,') + ((BK ? 0.5 : 0.74) * fade).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); // (black: the night's stars still behind it)
     var cxs = W / 2, cys = H / 2 - 27, gr = ctx.createRadialGradient(cxs, cys, 8, cxs, cys, 160);
-    gr.addColorStop(0, (BK ? 'rgba(84,96,176,' : V ? 'rgba(138,92,180,' : YL ? 'rgba(220,162,56,' : 'rgba(184,52,40,') + (0.5 * fade).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, (BK ? 'rgba(84,96,176,' : WT ? 'rgba(190,190,210,' : V ? 'rgba(138,92,180,' : YL ? 'rgba(220,162,56,' : 'rgba(184,52,40,') + (0.5 * fade).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
     // the egg: pops in (over and back), then bobs and rocks a little
     var K = 2.5, k = K;
@@ -805,7 +806,7 @@
       var DS = window.DS, tw = DS.textWidth(line), al = Math.min(1, (t - 12) / 12);
       ctx.save(); ctx.globalAlpha = al; ctx.imageSmoothingEnabled = false;
       ctx.translate(Math.round(W / 2 - tw), Math.round(cys + h * K / 2 + 16)); ctx.scale(2, 2);
-      DS.text(ctx, line, 1, 1, BK ? '#3a3e78' : V ? P.violet[2] : YL ? P.gold[1] : P.red[1]); DS.text(ctx, line, 0, 0, P.bone[2]);
+      DS.text(ctx, line, 1, 1, BK ? '#3a3e78' : WT ? EGG_WHITE[0] : V ? P.violet[2] : YL ? P.gold[1] : P.red[1]); DS.text(ctx, line, 0, 0, P.bone[2]);
       ctx.restore();
     }
   }; };
@@ -820,7 +821,9 @@
     bucket: { flag: 'eggBucket', line: 'Bucket List', hue: 'yellow' },
     // (SOMETHING WENT BY, 11-15: the black egg -- within five miles of the Vessel on his road and never met; paid a day or more later, at a sleep or the third dawn,
     // never at the pass: deep16/js/blackegg.js keeps its flag in the save's own flags)
-    stars: { flag: 'eggStars', line: 'Something Went By', hue: 'black' } }; // (a player character rocked off the Edifice's edge into a fountain -- battle.js knockOff; 10-05, Griz: "'dunking booth' blue egg")
+    stars: { flag: 'eggStars', line: 'Something Went By', hue: 'black' },
+    // (EVEN BROKEN CLOCKS, 12-22, Griz: "3 - agreed": the General beaten in his screen room -- the white egg, an eighth, under the box beside the Bucket List: js/generalcut.js)
+    clocks: { flag: 'eggClocks', line: 'Even Broken Clocks', hue: 'white' } }; // (a player character rocked off the Edifice's edge into a fountain -- battle.js knockOff; 10-05, Griz: "'dunking booth' blue egg")
   // THE EGG SCREEN HELD LONGER (11-24, his NOTES day 12 07:10, the Halfway Inn: "text slower on egg screen"; the lean RULED on his "leans otherwise approved"): 480 frames, 8 s, where
   // it was 230; E or a click goes on after the first second as before (js/ui.js scene). The floor's egg (js/secondact.js A.bucketEgg) reads it too
   M.EGG_FRAMES = 480;

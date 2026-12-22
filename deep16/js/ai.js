@@ -183,6 +183,7 @@
     if (D.monsterRules && D.monsterRules.lured(B, u) && (yield* D.monsterRules.luredTurn(B, u))) { D.magic.endTurn(B, u); u.anim = 'idle'; return; }
     if (!RU.canAct(u) && !u.ethereal) { B.card(['{g}' + (u.side === 'foe' ? the(B, u) : u.name) + (u.conds.asleep ? ' sleeps.' : u.conds.paralyzed ? ' is held fast.' : u.conds.stunned ? ' is stunned.' : ' cannot act.') + '{/}']); yield 30; D.magic.endTurn(B, u); return; }
     if (!u.ethereal || u.under) B.focus(u); // (a burrower under the ground: the camera on its mound)
+    if (u.grimRuns && D.generalCut) { yield* D.generalCut.run(B, u); D.magic.endTurn(B, u); u.anim = 'idle'; return; } // (the General down, his grimlocks run: js/generalcut.js, 12-22)
     // (a sheet's REAR BACK -- the pegasus's, the art desk's 11-16 redraw: Griz, asked where it plays, "first sees the party". The first of its turns that it sees one
     // of the other side, it rears once, on the ground, before anything else -- a look, no action spent; first sighted while aloft it does not, the rear being a
     // standing pose. u.reared marks the first sight either way, so it never rears again in that fight)
@@ -839,6 +840,7 @@
   // was "gone" with no step, so no walk ever asked for the blow): one leaving by an exit square is leaving the reach of everyone beside it, and they get their opportunity
   // attacks first (js/battle.js provoke, its own rules of who can take one); false if that drops it, and it stays where it fell
   function* leaving(B, u) { yield* B.provoke(u, 'leaving the field'); return !(u.dead || u.hp <= 0); }
+  AI.bolt = bolt; // (the grimlocks left when the General drops: js/generalcut.js, 12-22)
   function* bolt(B, u) {
     var T = u.turn, exits = B.fight.exit || B.map.def.exit || [];
     if (!exits.length || !T.action || u.conds.restrained || u.conds.dancing) return false; // (held fast, or a dancer "must use all its movement to dance": no Dash to make for the door)

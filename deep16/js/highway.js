@@ -972,9 +972,9 @@
     if (HW.HEIGHTS[key]) def.pickFront = true; // (a click means the square the eye sees: js/roam.js R.pickZ, 12-19)
     def.exitsOnly = true; def.fightDoors = HW.endRows(def.rows); // (a fight here leaves by the road's ends alone: HW.endRows, his note of 12-09)
     def.hwSeals = HW.sealsOf(key, flags);
-    def.ft = 5; if (!HW.STATIONS[key]) def.hud = 'The Highway';
+    def.ft = 5; if (!HW.STATIONS[key]) def.hud = (D.generalCut && M.FLOORS[key] && M.FLOORS[key].place) || 'The Highway'; // (a floor off the road by its own name: the General's Cut, 12-22)
     var first = !flags['seen:' + key]; flags['seen:' + key] = 1; def.firstVisit = first;
-    def.hello = ['{y}' + M.FLOORS[key].place.toUpperCase() + '{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], HW.STATIONS[key] ? [] : [key === HW.MOUTH ? HW.LINES.hello : HW.LINES.helloOn], [ '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
+    def.hello = ['{y}' + M.FLOORS[key].place.toUpperCase() + '{/}, ' + M.FLOORS[key].sub + '.'].concat(first ? [(HW.ARRIVE && HW.ARRIVE[key]) || HW.LINES.arrive] : [], HW.STATIONS[key] ? [] : [key === HW.MOUTH ? HW.LINES.hello : (HW.HELLOS || {})[key] || HW.LINES.helloOn], [ '{g}Click to walk, or the arrows. E: a word, a door. O: the formation. L: the floor map.{/}']);
     def.where = function () { return HW.where(key); };
     return def;
   };
@@ -1001,7 +1001,7 @@
   HW.EXITS_LINE = '{g}A way out: only off the ends of the road -- its first row or its last, when one of you can reach it this turn (the pale squares). One of you out takes the party with them.{/}';
   var engage0 = D.roam.engage;
   D.roam.engage = function* (B, grp, lurk, why) { // (the fight's card names the road's ends, not the inn's grounds: the line swapped for the road's floors while the fight opens)
-    var R = D.roam, l0 = R.EXITSONLY_LINE, on = R.def && HW.isFloor(R.def.key); if (on) R.EXITSONLY_LINE = HW.EXITS_LINE;
+    var R = D.roam, l0 = R.EXITSONLY_LINE, on = R.def && HW.isFloor(R.def.key); if (on) R.EXITSONLY_LINE = (HW.EXITS_LINES || {})[R.def.key] || HW.EXITS_LINE;
     try { yield* engage0.apply(this, arguments); } finally { if (on) R.EXITSONLY_LINE = l0; }
   };
 

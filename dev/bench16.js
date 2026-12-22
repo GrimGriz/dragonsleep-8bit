@@ -98,6 +98,97 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // guests as the 8-bit game makes them (js/deep.js EV.addGuest): guests=ingrith,pyro
   var gl = get('guests', '');
   if (gl) { var fx0 = D.save.fixture; D.save.fixture = function (L2, o2) { var d0 = fx0(L2, o2); d0.guests = gl.split(',').map(function (id) { var R = window.DS.R, dd = window.DS.DATA.heroes[id], h = R.makeHero(id, dd.level); h.attacks = dd.attacks; h.resist = dd.resist; h.guest = true; h.surgeAI = !!dd.surgeAI; if (dd.healer) { h.healer = dd.healer; h.feats.heals = dd.healer; } h.key = id; return h; }); return d0; }; }
+  // GENERAL GRIM'S FIGHT ON THE FLOOR (mode=generalcut1222; js/generalcut.js): the two floors and their ropes, nothing leading there yet, the screen's line, the seats, how it ends (RULED
+  // 12-22: Beholda down the screen goes dark, the General down the grimlocks left run; no talk option), what it pays, the white egg, the doors
+  if (get('mode', '') === 'generalcut1222') {
+    var repGC = { checks: [], errors: [] }, memGC = {}, gGC0 = D.store.get, sGC0 = D.store.set, GCx = D.generalCut, RGC = D.roam, MGC = D.mines, HGC = D.highway;
+    var okGC = function (what, v) { repGC.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memGC[k] ? JSON.parse(memGC[k]) : null; }; D.store.set = function (k, v) { memGC[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { };
+    var srGC = HGC.sceneRun, saidGC = 0; HGC.sceneRun = function* () { saidGC++; };
+    var floorGC = function (q) { var B = RGC.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; };
+    var trigGC = function (id) { return ((RGC.def.src8 && RGC.def.src8.triggers) || []).filter(function (t) { return t.id === id; })[0]; };
+    // a generator on the floor run to its end: prompts by `ans`, cards and scenes kept, each hero's turn handed to `turn`
+    var runGC = function (B, g, ans, turn) {
+      var out = { cards: [], asked: [], eggs: [] }, v, k = 0, c0 = B.card; B.card = function (ls) { out.cards.push([].concat(ls).join(' ')); return c0.apply(this, arguments); };
+      try { while (k++ < 300000 && D.top() === B) {
+        var st = g.next(v), y = st.value; v = undefined; if (st.done) break;
+        if (typeof y === 'number') { B.t += Math.max(1, y); continue; } if (!y) continue;
+        if (y.scene) { out.eggs.push(y.scene.egg); continue; }
+        if (y.prompt) { out.asked.push(y.prompt.title + ': ' + y.prompt.opts.map(function (o) { return o.label; }).join('|')); v = y.prompt.opts[ans && ans.length ? ans.shift() : 0].value; continue; }
+        if (y.turn) { if (turn) turn(B, out); v = { do: 'end' }; }
+      } } finally { B.card = c0; } return out;
+    };
+    try {
+      // 1. the floors: every open square of each reached from its way in, and no road square marches there yet
+      [[GCx.CUT, GCx.MOUTH.at, GCx.SHAFT], [GCx.BRIDGE, [16, 41], [16, 12]]].forEach(function (f) {
+        var B = floorGC('?roam=' + f[0] + '&at=' + f[1].join(',') + '&hour=10&lvl=7'), t = B.roam.token, rc = RGC.flood(t, [t.x, t.y], 200), rows = HGC.ROWS[f[0]], open = 0, got = 0, pit = 0;
+        rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) !== '#') { if (f[0] === GCx.BRIDGE && GCx.pitAt(x, y)) { if (rc[x + ',' + y] != null) pit++; } else { open++; if (rc[x + ',' + y] != null) got++; } } });
+        okGC(f[0] + ': ' + got + ' of ' + open + ' open squares reached from ' + f[1] + ', ' + f[2] + ' among them; the clackers\' cavern under the bridge ' + pit + ' squares walked', got >= open - 8 && rc[f[2].join(',')] != null && pit === 0);
+      });
+      var toGC = Object.keys(HGC.NEXT).filter(function (k) { return ['north', 'south'].some(function (d) { var n = HGC.NEXT[k] && HGC.NEXT[k][d]; return n && (n.key === GCx.CUT || n.key === GCx.BRIDGE); }); });
+      okGC('nothing on the road leads there while leg three has no floor: ' + (toGC.join() || 'none'), !toGC.length);
+      // 2. the ropes: NOT NOW stays, CLIMB is the head of them, and down again
+      var Br = floorGC('?roam=' + GCx.CUT + '&at=11,6&hour=10&lvl=7'), r0 = runGC(Br, MGC.trigger(Br, trigGC('grimRopes'), GCx.SHAFT), [1]), key0 = RGC.def.key;
+      var r1 = runGC(Br, MGC.trigger(Br, trigGC('grimRopes'), GCx.SHAFT), [0]), key1 = RGC.def.key; for (var kr = 0; kr < 44; kr++) D.update(); var Bu = D.top(), tu = Bu.roam.token;
+      runGC(Bu, MGC.trigger(Bu, trigGC('grimRopesDown'), GCx.HEAD), [0]);
+      okGC('the ropes: ' + r0.asked[0] + ' (not now: ' + key0 + '), up to ' + key1 + ' at ' + tu.x + ',' + tu.y + ', down to ' + RGC.def.key, key0 === GCx.CUT && key1 === GCx.BRIDGE && tu.y === GCx.HEAD[1] - 1 && RGC.def.key === GCx.CUT);
+      // 3. the fight on the floor: seated by the set, no hero nearer than ten feet; then her fall, and his
+      var stageGC = function (first) {
+        var B = floorGC('?roam=' + GCx.BRIDGE + '&at=16,12&hour=10&lvl=7'), S = { n: 0 }, foe = function (k) { return B.units.filter(function (u) { return u.side === 'foe' && u.kind === k; }); };
+        S.B = B; S.run = runGC(B, MGC.trigger(B, trigGC('grimScreen'), [16, 12]), null, function () {
+          S.n++;
+          if (S.n === 1) {
+            S.lit0 = B.grimLit; S.kinds = GCx.last.placed.map(function (a) { return a.split('@')[0]; }).sort().join(); S.opening = GCx.last.opening; S.lvls = foe('generalbeholda').map(function (u) { return u.mpmon + ' ' + u.lvl; }).join() + ' / ' + foe('generalgrim').map(function (u) { return u.lvl + ' ' + u.maxhp; }).join();
+            B.roam.members.forEach(function (m) { m.hp = m.maxhp = 900; });
+            foe(first).forEach(function (u) { u.hp = 0; u.dead = true; }); B.sweep(); S.lit1 = B.grimLit; S.runs1 = foe('grimlock').filter(function (u) { return u.grimRuns; }).length;
+          } else if (S.n === 3) { ['generalbeholda', 'generalgrim'].forEach(function (k) { foe(k).forEach(function (u) { if (!u.dead) { u.hp = 0; u.dead = true; } }); }); S.alive2 = foe('grimlock').filter(function (u) { return !u.dead; }).length; S.all = foe('grimlock'); B.sweep(); S.lit2 = B.grimLit; S.runs2 = foe('grimlock').filter(function (u) { return u.grimRuns; }).length; }
+        });
+        S.f = B.roam.flags; S.inv = (B.inv || []).filter(function (x) { return x.id === GCx.GRIMOIRE; }).reduce(function (a, x) { return a + x.n; }, 0); S.xp = B.roam.xpBank; return S;
+      };
+      var A1 = stageGC('generalbeholda');
+      okGC('the line sets it off: the General speaks (' + saidGC + '), the screen lit ' + A1.lit0 + ', out come ' + A1.kinds + ' (' + A1.lvls + '), the nearest ' + (A1.opening && A1.opening.gap * 5) + ' ft off', saidGC === 1 && A1.lit0 === true && A1.kinds === ['generalbeholda', 'generalgrim', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock'].join() && A1.lvls === 'beholda 7 / 7 70' && A1.opening.gap >= GCx.MINGAP);
+      okGC('Beholda down: the screen ' + (A1.lit1 ? 'LIT' : 'dark') + ', ' + A1.runs1 + ' grimlocks running -- they fight on', A1.lit1 === false && A1.runs1 === 0 && A1.run.cards.some(function (c) { return /goes dark/.test(c); }));
+      var gone = (A1.all || []).filter(function (u) { return u.fled; }).length, cutGC = (A1.all || []).filter(function (u) { return u.grimRuns && u.dead && !u.fled; }).length; // (a runner may fall to the blow of one it passes)
+      okGC('then the General: ' + A1.runs2 + ' of the ' + A1.alive2 + ' left run, ' + gone + ' off by the tunnel, ' + cutGC + ' cut down on the way, the fight won ' + !!A1.f[GCx.FLAG], A1.runs2 === A1.alive2 && A1.alive2 > 0 && gone > 0 && gone + cutGC === A1.alive2 && !!A1.f[GCx.FLAG]);
+      okGC('no word of talking him down: ' + A1.run.asked.join(' / '), !A1.run.asked.some(function (a) { return /TALK|PARLEY|PERSUA|YIELD/i.test(a); }));
+      okGC('the Grimoire, one book: ' + GCx.GRIMOIRE + ' x ' + A1.inv + '; the egg ' + A1.run.eggs.join() + ', its flag ' + A1.f.eggClocks, A1.inv === 1 && A1.run.eggs.join() === 'clocks' && A1.f.eggClocks === 1);
+      var FDg = D.house.field, wz = window.DS.R.makeHero('aurdin', 7), lym = window.DS.R.makeHero('lymen', 7), took = 0, linesB = [], envB = { party: [wz, lym], take: function () { took++; } }; wz.known = (wz.known || []).filter(function (s) { return ['tinyhut', 'searingscourge', 'deathhandsscourge'].indexOf(s) < 0; });
+      for (var kb = 0; kb < 4; kb++) linesB.push(FDg.item(GCx.GRIMOIRE, wz, envB)[0]);
+      var wz3 = window.DS.R.makeHero('aurdin', 3), why3 = FDg.learnWhy(GCx.GRIMOIRE, wz3, []), pg3 = FDg.pageOf(GCx.GRIMOIRE, wz3);
+      okGC('copied one at a time: ' + linesB.join(' / ') + '; the book spent ' + took + ' times; Lymen: ' + FDg.learnWhy(GCx.GRIMOIRE, lym, []) + '; a wizard of 3rd starts on ' + pg3 + ' ' + why3,
+        ['tinyhut', 'searingscourge', 'deathhandsscourge'].every(function (s) { return wz.known.indexOf(s) >= 0; }) && /every working in it/.test(linesB[3]) && took === 0 && /wants a wizard/.test(FDg.learnWhy(GCx.GRIMOIRE, lym, [])) && pg3 === 'searingscourge' && !why3);
+      var g2 = runGC(A1.B, MGC.trigger(A1.B, { id: 'grimScreen', script: 'hw2:grimscreen' }, [16, 12]));
+      okGC('once a save: the line again, ' + g2.cards.length + ' cards, ' + g2.eggs.length + ' eggs', !g2.cards.length && !g2.eggs.length);
+      var A2 = stageGC('generalgrim');
+      okGC('the General first: ' + A2.runs1 + ' grimlocks run, the screen still lit ' + A2.lit1 + ', Beholda fights on to round 3; won ' + !!A2.f[GCx.FLAG], A2.runs1 > 0 && A2.lit1 === true && !!A2.f[GCx.FLAG]);
+      // 4. the egg beside the saves: an eighth, white, its words
+      var eGC = D.house.EGGS, rcGC = D.house.eggRects(D.house.eggsOf({ flags: { eggBucket: 1, eggClocks: 1 } }), { x: 90, y: 60, w: 300, h: 86 });
+      okGC('the eggs: ' + eGC.length + ', the eighth ' + eGC[7].id + ' ' + eGC[7].hue + ' (' + D.house.EGG_WORDS.clocks[0] + '), under the box beside the Bucket List', eGC.length === 8 && eGC[7].hue === 'white' && D.house.EGG_WORDS.clocks[0] === 'Even Broken Clocks' && D.magic.EGGS.clocks.line === 'Even Broken Clocks' && rcGC.length === 8 && rcGC[6].y === rcGC[7].y && rcGC[7].x > rcGC[6].x);
+      okGC('the doors: ' + D.general.BEATS.map(function (b) { return b.id; }).join(), D.general.BEATS.map(function (b) { return b.id; }).join() === 'monologue,cut,bridge,room');
+      okGC('what they pay: the General ' + RGC.mon8('generalgrim').xp + ' XP, Beholda ' + RGC.mon8('generalbeholda').xp, RGC.mon8('generalgrim').xp === 1100 && RGC.mon8('generalbeholda').xp === 700);
+      var zGC = RGC.pick('grimcut', {}); okGC('the passage\'s own fights: ' + (zGC && zGC.list.join()), !!zGC && zGC.list.indexOf('grimlock') >= 0);
+    } catch (eGC) { repGC.errors.push(String(eGC && eGC.stack || eGC).slice(0, 900)); }
+    HGC.sceneRun = srGC; D.store.get = gGC0; D.store.set = sGC0; if (errs.length) repGC.errors = repGC.errors.concat(errs);
+    var preGC = document.createElement('pre'); preGC.id = 'out'; preGC.textContent = 'BENCH16 ' + JSON.stringify(repGC); document.body.appendChild(preGC);
+    return;
+  }
+  // THE GENERAL'S MEASURE (2026-12-22, the lanes desk; dev/grim-probe.py): his fight (js/generalcut.js, ?fight=hwgeneral) with him at glvl and ghp (0: the build's own max hit die a level)
+  if (get('mode', '') === 'grimmeasure') {
+    var repGM = { rows: [], errors: errs }, nmGM = D.npc.NAMED.generalgrim, fGM = D.FOES.generalgrim;
+    if (+get('glvl', 0)) { nmGM.lvl = +get('glvl', 0); nmGM.maxLvl = 12; } if (get('ghp', '') !== '') fGM.hp = +get('ghp', 0) || undefined;
+    for (var iGM = 0; iGM < n; iGM++) {
+      D.seed = seed0 * 7919 + iGM * 104729;
+      var bGM = new D.Battle({ ladder: true, fight: 'hwgeneral', bench: true, level: L }); D.battle = bGM; bGM.enter();
+      bGM.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
+      var fellGM = {}, sw0GM = bGM.sweep; bGM.sweep = function () { var o = sw0GM.apply(this, arguments), s = this; s.units.forEach(function (u) { if (u.named && u.side === 'foe' && (u.dead || u.hp <= 0) && !fellGM[u.kind]) fellGM[u.kind] = s.round; }); return o; };
+      var gGM = bGM.units.filter(function (u) { return u.kind === 'generalgrim'; })[0]; repGM.hp = gGM.maxhp;
+      var rGM = drive(bGM), pGM = bGM.units.filter(function (u) { return u.side === 'party' && !u.summon; });
+      repGM.rows.push({ res: rGM, r: bGM.round, gr: fellGM.generalgrim || 0, be: fellGM.generalbeholda || 0, away: bGM.units.filter(function (u) { return u.kind === 'grimlock' && u.fled; }).length,
+        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length });
+    }
+    var preGM = document.createElement('pre'); preGM.id = 'out'; preGM.textContent = 'BENCH16 ' + JSON.stringify(repGM); document.body.appendChild(preGM);
+    return;
+  }
   // the matrix (mode=matrix&lvl=3&n=10): every class against every class, one on one, and every class as a band of four against the
   // four, at one level, in one page (thousands of fights off-screen): the table the handoff asked for (§3D)
   if (get('mode', '') === 'matrix') {
@@ -9658,7 +9749,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okWn('THE BUCKET LIST, the yellow egg: on the night above the egg ' + n22.f.eggBucket + ' and the night\'s mark ' + (cloakB ? 1 : 0) + ' (trail: ' + (n22.tr.filter(function (x) { return /BUCKET LIST/.test(x); })[0] || 'NONE') + '); ' + (n22.o.match(/All of it, over [^.]*\./) || ['no line'])[0] + '; under its plates the Cloak of the Manta Ray ' + cloakB + ' (rings of protection ' + ringB + '); asked again on that save: shown ' + !(againB.done && againB.value === false) + '; on a save without it: a scene, egg ' + (scB && scB.egg) + ', ' + (scB && scB.frames) + ' frames, its sounds ' + sfxB.join(' ') + ', then done ' + y2B.done + ' kept ' + y2B.value + ' flag ' + fakeB.roam.flags.eggBucket + '; its line "' + ME.line + '", ' + ME.hue + '; the title\'s eggs ' + JSON.stringify(eggsB) + ' (none found: ' + JSON.stringify(eggs0B) + '); a kill with NO bucket behind it: ' + idPlain + ' ' + nPlain0 + ' -> ' + nPlain1 + ', cloaks still ' + cloakPlain,
         n22.f.eggBucket === 1 && n22.tr.filter(function (x) { return /THE BUCKET LIST: the yellow egg/.test(x); }).length === 1 && /All of it, over the party\./.test(n22.o) && cloakB === 1 && againB.done === true && againB.value === false &&
         !!scB && scB.egg === 'bucket' && typeof scB.draw === 'function' && scB.frames === 480 && /* (8 s since 11-24: grimoire.js M.EGG_FRAMES) */  sfxB.join(' ') === 'rimshot shine' && y2B.done === true && y2B.value === true && fakeB.roam.flags.eggBucket === 1 && ME.line === 'Bucket List' && ME.hue === 'yellow' && ME.flag === 'eggBucket' &&
-        eggsB.length === 7 && eggsB[6] === 'yellow' && eggsB[5] === null /* (the sixth: the black egg's since 11-15 night, not found on this save) */ && eggs0B.every(function (x) { return x === null; }) && idPlain !== 'cloakmantaray' && nPlain1 === nPlain0 + 1 && cloakPlain === cloakB);
+        eggsB.length === 8 /* (the eighth, 12-22: Even Broken Clocks) */ && eggsB[6] === 'yellow' && eggsB[5] === null /* (the sixth: the black egg's since 11-15 night, not found on this save) */ && eggs0B.every(function (x) { return x === null; }) && idPlain !== 'cloakmantaray' && nPlain1 === nPlain0 + 1 && cloakPlain === cloakB);
       // A HERO OFF THE STONE, THE CHUUL WHOLE (11-13, the inn seat of 11-13; the last seat's list: the night's check above rises a chuul at 2 hit points, so the take on a hero
       // was benched only by its start). The same night with every save low -- nobody wakes on the water -- and the thing whole: it turns to the one on the stone, the grab
       // without harm, the carry through the shallows, down in the deep with him never disturbed; the cold wakes the rest; the morning says who is not with them
@@ -19578,7 +19669,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 8. the title's eggs: the black one found -- the eighth entry, under the box, its rim and its stars; the stars gone for a breath
       var e8 = HB.eggsOf({ flags: { eggStars: 1 } }), b8 = { x: 90, y: 60, w: 300, h: 86 }, px8 = function (t) { cxBK.clearRect(0, 0, D.W, D.H); HB.drawEggs(cxBK, e8, b8, t); var d = cxBK.getImageData(b8.x + b8.w + 8, b8.y, 30, b8.h).data, u = cxBK.getImageData(b8.x, b8.y + b8.h + 4, b8.w, 30).data, rim = 0, star = 0, under = 0; for (var j = 0; j < u.length; j += 4) if (u[j] === 0x5C && u[j + 1] === 0x5E && u[j + 2] === 0x98) under++; for (var i = 0; i < d.length; i += 4) { if (d[i] === 0x5C && d[i + 1] === 0x5E && d[i + 2] === 0x98) rim++; if (d[i] === 0xE8 && d[i + 1] === 0xEC && d[i + 2] === 0xFC) star++; } return [rim, star, under]; }, a8 = px8(0), o8 = px8(400);
       okBK('8 the title\'s eggs for a save with it (RULED: the sixth slot): ' + JSON.stringify(e8) + '; beside the box, the right column\'s foot, its rim ' + a8[0] + ' px, its stars ' + a8[1] + ' px; under the box ' + a8[2] + ' px of it; at the breath (t 400) the stars ' + o8[1] + ' px, the rim ' + o8[0],
-        e8.length === 7 && e8[5] === 'black' && e8.every(function (x, i) { return i === 5 || x === null; }) && a8[0] > 20 && a8[1] >= 8 && a8[2] === 0 && o8[1] === 0 && o8[0] === a8[0]);
+        e8.length === 8 && e8[5] === 'black' && e8.every(function (x, i) { return i === 5 || x === null; }) && a8[0] > 20 && a8[1] >= 8 && a8[2] === 0 && o8[1] === 0 && o8[0] === a8[0]);
       // 9. the show: deep16/?starsshow -- its three beats
       D.ctx = cxBK; var shw = BE.showDoor('?starsshow'); D.scenes.length = 0; D.push(shw); shw.draw(cxBK);
       BE.play(BE.BEATS[0]); var scS = D.top(); frames(scS, 4); var sP = rec(), ppS = WB.partyPt(), adjS = BE.hexD(WB.worldHexOf(ppS[0], ppS[1]), vAt(tp).hex);
@@ -29279,7 +29370,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var cv1 = document.createElement('canvas'); cv1.width = D.W; cv1.height = D.H; var cx1 = cv1.getContext('2d'), b1 = { x: 90, y: 90, w: 300, h: 86 };
       HHo.drawEggs(cx1, e1, b1, 0); var got1 = eggsAt(cx1, b1);
       okHo('1 a save with the darkness and dunking eggs: ' + JSON.stringify(e1) + '; drawn ' + got1.join(' ') + '; inside the box ' + pxHo(cx1, b1.x + 20, b1.y + 20) + ' (want shadow, violet, blue, three shadows; none inside)',
-        JSON.stringify(e1) === JSON.stringify([null, 'violet', 'blue', null, null, null, null]) && /* (the seventh: the Bucket List's own entry, 11-13 -- not found, not drawn; the six beside the box as they were, the sixth the black egg's since 11-15 night) */ got1.join() === [SH, '#6844FC', '#0058F8', SH, SH, SH].join() && pxHo(cx1, b1.x + 20, b1.y + 20) === 'none');
+        JSON.stringify(e1) === JSON.stringify([null, 'violet', 'blue', null, null, null, null, null]) && /* (the eighth, 12-22: Even Broken Clocks) (the seventh: the Bucket List's own entry, 11-13 -- not found, not drawn; the six beside the box as they were, the sixth the black egg's since 11-15 night) */ got1.join() === [SH, '#6844FC', '#0058F8', SH, SH, SH].join() && pxHo(cx1, b1.x + 20, b1.y + 20) === 'none');
       // ... and on CONTINUE FROM itself: a game saved to slot 1 with the laughing egg -- red first on the left
       var rec1 = HHo.fresh(); rec1.at = { town: null }; HHo.begin(rec1, 0); topHo(); HHo.cur.flags = HHo.cur.flags || {}; HHo.cur.flags.eggJoke = 1; HHo.cur.newGame = 1; HHo.cur.staged = false; var sv1 = HHo.saveTo(1);
       var sl1 = new HHo.Slots('load'); sl1.i = 0; var cv1b = document.createElement('canvas'); cv1b.width = D.W; cv1b.height = D.H; var cx1b = cv1b.getContext('2d'); sl1.draw(cx1b); var got1b = eggsAt(cx1b, sl1.box());
@@ -32361,9 +32452,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       while (nG++ < 400 && BG && BG.co) { var tp = D.top(); if (tp && tp.kind === 'counter') { scP = tp; break; } BG.co.next(); }
       var cvG = document.createElement('canvas'); cvG.width = D.W; cvG.height = D.H; var bgOk = !!(scP && scP.o.bg && scP.o.bg(cvG.getContext('2d'), 0, 0, D.W, D.H, false));
       var kP = 0; while (scP && !scP.done && kP++ < 20) scP.step();
-      var nC = 0, endG = ''; while (nC++ < 50 && BG && BG.co && !endG) { BG.co.next(); endG = (BG.cards || []).map(function (c) { return [].concat(c.lines || []).join(' '); }).concat(BG.log || []).filter(function (l) { return /fight would open/.test(l); })[0] || ''; }
+      var nC = 0, endG = ''; while (nC++ < 50 && BG && BG.co && !endG) { BG.co.next(); endG = (BG.cards || []).map(function (c) { return [].concat(c.lines || []).join(' '); }).concat(BG.log || []).filter(function (l) { return /the fight opens/.test(l); })[0] || ''; }
       okGm('the show\'s beat: a staged game (' + (HGm.cur && HGm.cur.staged) + ') on ' + GGm.BEATS[0].key + ' (a floor up ' + !!(BG && BG.roam && BG.roam.token) + '), the General\'s screen up (' + (scP && scP.id) + ', the floor drawn behind ' + bgOk + '), played through; then "' + endG.replace(/\{[a-z\/]*\}/g, '').slice(0, 70) + '"',
-        !!HGm.cur && !!HGm.cur.staged && !!scP && scP.id === 'generalgrim' && bgOk && scP.done && /fight would open/.test(endG));
+        !!HGm.cur && !!HGm.cur.staged && !!scP && scP.id === 'generalgrim' && bgOk && scP.done && /the fight opens/.test(endG));
     } catch (eGm) { repGm.errors.push(String(eGm && eGm.stack || eGm).slice(0, 900)); }
     HGm.playing = false; HGm.cur = null; D.store.get = stGGm; D.store.set = stSGm; D.music = muGm; D.scenes.length = 0;
     var preGm = document.createElement('pre'); preGm.id = 'out'; preGm.textContent = 'BENCH16 ' + JSON.stringify(repGm);
@@ -38630,10 +38721,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       var NPCg = D.npc, specG = NPCg && NPCg.NAMED && NPCg.NAMED.generalgrim, hG = specG ? NPCg.sheet(Object.assign({}, specG)) : null;
       okGn('his sheet: ' + (hG ? hG.cls + ' ' + hG.lvl + ', ' + hG.subclass + ', ' + hG.race + '; STR ' + hG.abil.str + ' DEX ' + hG.abil.dex + ' CON ' + hG.abil.con + ' INT ' + hG.abil.int + ' WIS ' + hG.abil.wis + ' CHA ' + hG.abil.cha + '; ' + hG.maxhp + ' HP' : 'NONE'),
-        !!hG && hG.cls === 'wizard' && hG.lvl === 5 && hG.subclass === 'the Abjurationist' && hG.race === 'halfelf' && JSON.stringify(hG.abil) === JSON.stringify({ str: 16, dex: 13, con: 13, int: 11, wis: 8, cha: 8 }) && hG.maxhp === 35);
+        !!hG && hG.cls === 'wizard' && hG.lvl === 7 && hG.subclass === 'the Abjurationist' && hG.race === 'halfelf' && JSON.stringify(hG.abil) === JSON.stringify({ str: 16, dex: 13, con: 13, int: 11, wis: 8, cha: 8 }) && hG.maxhp === 49 && D.FOES.generalgrim.hp === 70 /* (12-22: 7th, and 70 HP his own number -- dev/grim-probe.py) */);
       var schoolG = function (id) { var s = D.magic.data(id); return s && s.school; };
-      okGn('his slots ' + (hG && JSON.stringify(hG.slotsMax)) + ' (the class\'s 4/3/2 and one more a level, the specialist), ' + (hG && JSON.stringify(hG.slots)) + ' left after his Mage Armor; his spells ' + (hG && hG.known.join(' ')) + ' -- every one abjuration, no cantrip',
-        !!hG && JSON.stringify(hG.slotsMax) === '[5,4,3]' && JSON.stringify(hG.slots) === '[4,4,3]' && !!hG.conds.mageArmor && hG.known.length === 6 && hG.known.every(function (id) { return schoolG(id) === 'abjuration' && D.magic.data(id).level > 0; }));
+      okGn('his slots ' + (hG && JSON.stringify(hG.slotsMax)) + ' (the class\'s 4/3/3/1 and one more a level, the specialist), ' + (hG && JSON.stringify(hG.slots)) + ' left after his Mage Armor; his spells ' + (hG && hG.known.join(' ')) + ' -- every one abjuration, no cantrip',
+        !!hG && JSON.stringify(hG.slotsMax) === '[5,4,4,2]' && JSON.stringify(hG.slots) === '[4,4,4,2]' && !!hG.conds.mageArmor && hG.known.length === 6 && hG.known.every(function (id) { return schoolG(id) === 'abjuration' && D.magic.data(id).level > 0; }));
       var hW = NPCg.sheet({ cls: 'wizard', lvl: 5, race: 'halfelf' });
       okGn('a made half-elf wizard 5, for his compare: STR ' + hW.abil.str + ' DEX ' + hW.abil.dex + ' CON ' + hW.abil.con + ' INT ' + hW.abil.int + ' WIS ' + hW.abil.wis + ' CHA ' + hW.abil.cha + ', slots ' + JSON.stringify(hW.slotsMax || hW.slots), JSON.stringify(hW.slotsMax || hW.slots) === '[4,3,2]');
       var Bn = D.npcFight('?npc=generalgrim&lvl=3&vs=fighter:3', {}); D.battle = Bn; Bn.enter(); while (!Bn.order.length) Bn.co.next(); Bn.dark = false;

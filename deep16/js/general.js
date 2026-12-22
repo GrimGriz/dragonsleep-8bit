@@ -14,8 +14,8 @@
    the words' box ending short of its left edge (benched: mode=grimmono1111).
    The beats are the art desk's A3 addendum's (GENERAL-GRIM-PORTRAITS-A3-MONOLOGUE): the party pinned (Stern), the crossing (Crossing), the turn (Speaking), the
    accusation (Accusation), the fight starts (Order, held). A one-frame cue is held through its line (GG.cue), not the counter's two and a half seconds.
-   NOT BUILT, waiting on his answers (the story review lane §7.4: Beholda's side, the egg, Pyro at the mouth): the screen room, its line on the floor, the trance as a
-   rule, the fight and the reward. The show ends where the fight would open, and says so.
+   THE FIGHT, BUILT 12-22 (js/generalcut.js): the passage and its ropes, the bridge over the clackers, the screen room, the fight and what it pays, each a beat of this
+   show too. The monologue's own beat below still ends where the fight opens.
    The words are the seat's draft (the 09-24 law: drafts stand, his to replace -- invented.json #general-grim-monologue); the predator unnamed, a hook. */
 'use strict';
 (function () {
@@ -43,20 +43,19 @@
         yield GG.cue(s, s.say(W.crossing), 'crossing');
         yield GG.cue(s, s.say(W.turn), 'speaking');                   // (the turn: his Speaking, played through and held)
         yield GG.cue(s, s.say(W.accusation), 'accusation');
-        yield GG.cue(s, s.say(W.order), 'order');                     // (and here the fight -- not built: his 7.4)
+        yield GG.cue(s, s.say(W.order), 'order');                     // (and here the fight: js/generalcut.js)
       })();
     } });
   };
   GG.scene = function* (B) {
     var sc = GG.counter(B); D.sfx('popup'); D.push(sc);
     while (!sc.done) yield 1;
-    B.card(['{c}THE SHOW{/}: here the fight would open -- Beholda out of the screen, the grimlocks in. Not built yet: the screen room, the fight and its reward wait on the story review\'s 7.4 (her side, the egg, Pyro at the mouth).'], 600);
   };
 
   // ---------------------------------------------------------------- THE SHOW (deep16/?grimshow): a NEW GAME's four (js/house.js H.fresh) on the deep gallery's bare rock -- no floor
   // of his room is drawn yet; a cave the screen can snap on in -- a torch lit, then the monologue over it; &beat=<id> opens one; X back to the title
   GG.BEATS = [
-    { id: 'monologue', label: 'THE GENERAL\'S MONOLOGUE: the great screen in the dark', note: 'A NEW GAME\'s four in a cave past the bridge (the deep gallery\'s bare rock stands in for his room). The screen snaps on: the General speaks, top right over the floor -- Stern, the Crossing, the turn, the Accusation\'s claw, the Order\'s palm. Then where the fight would open.', key: 'galleries_g4', at: [9, 3] }
+    { id: 'monologue', label: 'THE GENERAL\'S MONOLOGUE: the great screen in the dark', note: 'A NEW GAME\'s four in a cave past the bridge (the deep gallery\'s bare rock stands in for his room). The screen snaps on: the General speaks, top right over the floor -- Stern, the Crossing, the turn, the Accusation\'s claw, the Order\'s palm. Then where the fight opens.', key: 'galleries_g4', at: [9, 3] }
   ];
   GG.play = function (bt) {
     var H = D.house, R = D.roam, L = D.light, rec = H.fresh(); rec.at = { town: null }; rec.flags = {};
@@ -66,9 +65,9 @@
       en.apply(this, arguments);
       var B = this, t = this.roam.token, s = (this.inv || []).filter(function (x) { return x.id === 'torch' && x.n > 0; })[0];
       if (this.dark && s && !t.torch && L && L.handForLight(t)) { s.n--; t.torch = { lit: true, kind: 'torch' }; L.regrip(t); } // (a torch in the lead's hand: the show is to be seen)
-      var co0 = this.co; this.co = (function* () { yield 40; yield* GG.scene(B); yield* co0; })();
+      var co0 = this.co; this.co = (function* () { yield 40; yield* GG.scene(B); B.card(['{c}THE SHOW{/}: here the fight opens -- Beholda out of the screen, the grimlocks in: THE SCREEN ROOM, on this show\'s list.'], 600); yield* co0; })();
     };
     D.push(nb);
   };
-  GG.show = function (q) { return new D.roam.WetShow(q, { kind: 'grimshow', beats: GG.BEATS, play: GG.play, title: '{y}GENERAL GRIMLOCK GRIM, 11-11{/} -- his monologue on the open screen (a show; the fight not built)' }); };
+  GG.show = function (q) { return new D.roam.WetShow(q, { kind: 'grimshow', beats: GG.BEATS, play: GG.play, title: '{y}GENERAL GRIMLOCK GRIM{/} -- the General\'s Cut off leg three: his monologue, the passage, the bridge, his fight (a show)' }); };
 })();
