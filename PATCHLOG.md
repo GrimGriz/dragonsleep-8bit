@@ -4,6 +4,15 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-21
 
+- 2026-12-21 · `4c94b5fd` · the story build · Sólskaft's cistern room: the conduit's mouth is in the wall over the tank and pours into it, the wall whole above it, the runnel gone; bench `cistern1221` (solskaft-1221) · *"that thing on the left has open black above it and it looks like it should be above the water and pouring into it"*
+- 2026-12-21 · `4c94b5fd` · the story build · The cistern room's bricked cut shows its whole arch, set into the full wall left of the tank, on the desk's lean; bench `cistern1221` (solskaft-1221) · *"brick cut and the other thing are low appearing and the cut is half a sprite?"*
+- 2026-12-21 · `1a8a8be8` · the story build · Sólskaft's falls-works redrawn: eight sheets cut and laid, the lift wheels on 3 x 3, the water unbroken from launder to tail race; bench `skfalls1222` (works-1222) · *"I started a redraw of all those fall water works in that other (not the little cistern) room - what came through before ceiling is in Fresh"*
+- 2026-12-21 · `1a8a8be8` · the story build · A party behind one of the falls-works' turning wheels shows its outline; bench `skfalls1222` 5 (works-1222)
+- 2026-12-21 · `a4f47548` · the story build · The roper hung by the bridge reels the ones it holds up into the air, and they fall when the grip ends, 1d6 a 10 ft and prone (bench `roadreel1221`) (road2-1221) · *"I thought it would pull things to it, up in the air, and they'd take fall damage and it'd be a giant pain in the arse"*
+- 2026-12-21 · `ed46b385` · the house · The stamps rebuilt over the batch (the lanes desk)
+- 2026-12-21 · seen · the story build · The cistern room rebuilt, from its still; its eyes entry cut (the lanes desk) · *"new cistern and waterworks look good"*
+- 2026-12-21 · seen · the story build · The falls-works redrawn, from its stills; its eyes entry keeps only the turning (the lanes desk) · *"new cistern and waterworks look good"*
+- 2026-12-21 · ruled · the Halfway Inn and the lake · The barn keeps its aisle between the two rows of stalls (the lanes desk) · *"it's good enough for % of game it is"*
 - 2026-12-21 · `bce44e27` · the maps · The top-down world is cut (V on THE WORLD, `&tiles`): `js/overworld.js`, `data/world-tiles.js` and its benches' parts; art-wanted 18 to the in-hand file (the lanes desk) · *"cut the top-down world"*
 - 2026-12-21 · `bce44e27` · the grid's rules · In a SIMPLE fight a hobgoblin's Martial Advantage needs any ally standing, as Pack Tactics and Sneak Attack do; the grid as it was (mode=allysimple1221) (the lanes desk) · *"yes to martial advantage"*
 - 2026-12-21 · `bce44e27` · the grid's rules · The fight card's buttons are GRID, then SIMPLE (the road, the night's watch, the floors, Korvin's slate, Barley's bout); a fight with one way keeps FIGHT (the lanes desk) · *"instead of 'fight' or 'grid', switch to 'grid' or 'simple' with grid the first button"*
