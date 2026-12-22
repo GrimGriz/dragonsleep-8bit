@@ -15857,7 +15857,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             else logQ('THE HEX\'S BAR wanted before ' + nx.label + ': no bartender on ' + whereQ());
           }
           var s0 = B.roam.silver, hp0 = who.hp, sl = trigK('talk:korvinSlate'); if (!sl) return 'no slate';
-          var ans = [new RegExp(nx.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))].concat(able.length > 1 ? [new RegExp('^' + who.name + ' L')] : []).concat([/^FIGHT$/]);
+          var ans = [new RegExp(nx.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))].concat(able.length > 1 ? [new RegExp('^' + who.name + ' L')] : []).concat([/^(FIGHT|SIMPLE)$/]);
           HXK.last = null; var seenC = atTrigK(B, sl, { ans: ans, quiet: 200 }), res = HXK.last && HXK.last.res, B2 = topK(), w2 = B2.roam ? B2.roam.members.filter(function (u) { return u.id === who.id; })[0] : null;
           logQ('BOUT ' + nx.label + ' (' + (nx.stake ? nx.stake + ' sp in' : 'no stake') + '): ' + who.name + ' L' + who.src.lvl + ' ' + hp0 + '/' + who.maxhp + ' takes the sand -> ' + String(res || 'NO BOUT: ' + seenC.slice(-200)).toUpperCase() + '; the purse ' + s0 + ' -> ' + (B2.roam ? B2.roam.silver : '?') + ' sp');
           if (res === 'lost') {
@@ -16222,7 +16222,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           var go = gateOutQ('west'); if (D.top() !== WK.scene) return go; // (by the west gate since 11-26: THE WORLD's road leaves by it to the fork -- his "a world-map road jiggle to make the west gate")
           var w = worldK('webgulch', {}); floorQ(); logQ('BY THE WORLD TO WEB GULCH: ' + w.slice(0, 240));
           if (!(RK.def && RK.def.key === 'webgulch')) return 'not at the gulch (' + whereQ() + ')';
-          var et = goK(topK(), [12, 87], { dflt: /^FIGHT$|^RETURN$/, until: function () { return hasQ('ettercapfangs') > 0 || !!flagQ('ettercapDone'); } }); playK({ quiet: 120 });
+          var et = goK(topK(), [12, 87], { dflt: /^(FIGHT|SIMPLE|RETURN)$/, until: function () { return hasQ('ettercapfangs') > 0 || !!flagQ('ettercapDone'); } }); playK({ quiet: 120 });
           logQ('THE STRUNG END: the fangs ' + hasQ('ettercapfangs') + ' -- ' + et.slice(-240));
           if (!hasQ('ettercapfangs')) return 'no fangs';
           if (downQ0()) breatheQ('after the ettercap');
@@ -16629,7 +16629,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // ---------------------------------------------------------------- 2. THE HEX: in at its front doors, Korvin's slate, the card bout by bout
       var hexT = trigK('hex:front'), seenHx = hexT ? atTrigK(B1, hexT, { until: function () { return !!(RK.def && RK.def.hexIn); } }) : 'no hex:front';
       var Bh = topK(); noteK('2. into the Hex: ' + (RK.def && RK.def.key) + ' hexIn ' + (RK.def && RK.def.hexIn) + ', called ' + !!Bh.roam.flags.councilCalled + ' -- ' + seenHx.slice(-300));
-      var boutK = function (re) { var B = topK(), tr = trigK('talk:korvinSlate'); if (!tr) return 'no slate'; return atTrigK(B, tr, { ans: [re, 0, /FIGHT/], res: 'won' }); };
+      var boutK = function (re) { var B = topK(), tr = trigK('talk:korvinSlate'); if (!tr) return 'no slate'; return atTrigK(B, tr, { ans: [re, 0, /^SIMPLE$/], res: 'won' }); };
       var bouts = [/BRAWL/, /FREEMAN/, /THE CARD/, /TALMOK/].map(function (re) { return boutK(re); });
       noteK('2. the bouts: ' + bouts.map(function (s) { return s.slice(-200); }).join(' || '));
       okK('renown', 'THE CONDITION: renown ' + HK.cur.renown + ' from the card (' + ['brawl', 'freeman', 'card', 'talmok'].map(function (c) { return c + ' ' + !!Bh.roam.flags['hex:' + c]; }).join(', ') + '), the fights ' + fightsK.join(' '),
@@ -16655,7 +16655,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // ---------------------------------------------------------------- 5. WEB GULCH: by THE WORLD to its door, the strung end, FIGHT, the fangs; out by the south mouth
       var toGulch = worldK('webgulch', { res: 'won' }), Bg = topK();
       okK('gulch', 'BY THE WORLD TO WEB GULCH: ' + toGulch.slice(0, 300) + ' -- on ' + (RK.def && RK.def.key) + ' at ' + (Bg.roam ? Bg.roam.token.x + ',' + Bg.roam.token.y : '-') + ', day ' + HK.day() + ' ' + HK.clockAt(HK.now()), !!Bg.roam && RK.def.key === 'webgulch');
-      var etSeen = goK(Bg, [12, 87], { dflt: /^FIGHT$/, res: 'won', until: function () { return !!topK().roam && (!!topK().roam.flags.ettercapDone || !!topK().roam.flags['trig:ettercap']) || fightsK.some(function (f) { return /^(ettercap|floor:ettercap[^:]*):/.test(f); }); } }); playK({ quiet: 120 }); Bg = topK();
+      var etSeen = goK(Bg, [12, 87], { dflt: /^(FIGHT|SIMPLE)$/, res: 'won', until: function () { return !!topK().roam && (!!topK().roam.flags.ettercapDone || !!topK().roam.flags['trig:ettercap']) || fightsK.some(function (f) { return /^(ettercap|floor:ettercap[^:]*):/.test(f); }); } }); playK({ quiet: 120 }); Bg = topK();
       var fangsK = CK.count(CK.state(Bg), 'ettercapfangs');
       okK('ettercap', 'THE STRUNG END: FIGHT, its fight in by its real door (' + fightsK.slice(-3).join(' ') + '), the fangs in the pack (' + fangsK + '), its figure gone (' + !folkK(Bg, 'ettercap8') + '), the JOURNAL step ' + JSON.stringify((CK.journal(Bg).quests.filter(function (q) { return q.id === 'ettercap'; })[0] || {}).where || '').slice(0, 120) + ' -- ' + etSeen.slice(-300),
         fangsK === 1 && !folkK(Bg, 'ettercap8') && fightsK.some(function (f) { return /^(ettercap|floor:ettercap[^:]*):won/.test(f); })); /* (its lair fought in place since 11-20: 'floor:ettercap,...:won') */
@@ -16991,8 +16991,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var followP = function (tag) {
         var B = topK(); playK({ quiet: 60 }); B = topK();
         var f0 = JSON.parse(JSON.stringify(B.roam.flags)), at0 = RK.def.key + ' ' + B.roam.token.x + ',' + B.roam.token.y + (RK.def.inside ? ' (' + RK.def.inside + ')' : ''), dw = waitFigP(B), mv = canMoveK(B), who0 = whoP(B), t0 = trailP.length, p0 = popsK.length, l0 = layBad.length, fi0 = fightsK.length, c0 = HK.day() + ' ' + HK.clockAt(HK.now());
-        var seen = goK(B, [InK.DOORS.lake[0] + 2, InK.DOORS.lake[1]], { dflt: /^FIGHT$/, res: 'won', quiet: 600, until: function () { var t = topK(); return !(t && t.roam && t.roam.flags.doranWaits); } });
-        seen += ' / ' + playK({ dflt: /^FIGHT$/, res: 'won', quiet: 600 });
+        var seen = goK(B, [InK.DOORS.lake[0] + 2, InK.DOORS.lake[1]], { dflt: /^(FIGHT|SIMPLE)$/, res: 'won', quiet: 600, until: function () { var t = topK(); return !(t && t.roam && t.roam.flags.doranWaits); } });
+        seen += ' / ' + playK({ dflt: /^(FIGHT|SIMPLE)$/, res: 'won', quiet: 600 });
         var Bn = topK(), fn = Bn.roam ? Bn.roam.flags : {}, chg = [];
         Object.keys(fn).concat(Object.keys(f0)).filter(function (k, i, a) { return a.indexOf(k) === i; }).forEach(function (k) { if (JSON.stringify(fn[k]) !== JSON.stringify(f0[k]) && !/^(nightCarry|trig:|warmup$|steps)/.test(k)) chg.push(k + '=' + String(JSON.stringify(fn[k])).slice(0, 30)); });
         return { tag: tag, at0: at0, c0: c0, dw: dw ? dw.x + ',' + dw.y : 'NOT ON THE FLOOR', who0: who0, mv: mv, seen: seen, at: RK.def.key + ' ' + (Bn.roam ? Bn.roam.token.x + ',' + Bn.roam.token.y : '-'), day: HK.day(), clock: HK.clockAt(HK.now()), chg: chg.sort(), morning: /MORNING/.test(seen),
