@@ -257,6 +257,7 @@
     if (o && o.alpha != null) ctx.globalAlpha = o.alpha;
     if (o && o.stone) ctx.filter = 'grayscale(1) brightness(1.08) contrast(0.92)'; // (a statue: its own shading in grey -- petrified, js/ui.js, 10-08)
     if (o && o.lie) { ctx.translate(x, y); ctx.rotate((o.lieTurn != null ? o.lieTurn : -Math.PI / 2) + (o.rock || 0)); ctx.translate(-x, -y + (o.lieShift != null ? o.lieShift : 6)); } // (o.lieShift: the body's middle on the square, not its feet -- a sleeper on a bed) (o.lieTurn: a sleeper turned so the head points where the scene lays it -- js/inn.js In.headNE, 12-08) // (o.rock: one down laughing shakes with it -- js/ui.js, 10-02)
+    if (o && o.flipY) { ctx.translate(0, 2 * (Math.round(y) - o.flipY)); ctx.scale(1, -1); } // (upside down about a line o.flipY over the foot: hung from the roof -- js/highway2.js, 12-21)
     if (wg && wg.under) S.wield(ctx, wg, Math.round(x), Math.round(y));
     var hd = denseOf(f, o); // (the art-density pilot: this frame cut at n x, drawn at 1/n about the foot -- S.DENSE above; null but under ?density=)
     if (hd) ctx.drawImage(hd.img, hd.sx, hd.sy, hd.fw, hd.fh, Math.round(x) - hd.ax / hd.k, Math.round(y) - hd.ay / hd.k, hd.fw / hd.k, hd.fh / hd.k);
@@ -301,6 +302,7 @@
     ctx.save();
     if (o && o.alpha != null) ctx.globalAlpha = o.alpha;
     if (o && o.scale && o.scale !== 1) { ctx.translate(x, y); ctx.scale(o.scale, o.scale); ctx.translate(-x, -y); } // (o.scale: a grown or shrunk figure, about its foot)
+    if (o && o.flipY) { ctx.translate(0, 2 * (Math.round(y) - o.flipY)); ctx.scale(1, -1); } // (hung from the roof: S.draw)
     ctx.drawImage(oc, Math.round(x - f.ax) - 1, Math.round(y - f.ay) - 1);
     ctx.restore();
   };

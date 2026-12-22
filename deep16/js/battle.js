@@ -135,6 +135,7 @@
     if (NB && this.o.runes) this.seatRunes(foes, this.o.runes, m, party); // (the DM's runes: each unit where he laid it, its posture on each -- Battle.seatRunes, js/runes.js)
     if (this.o.embed && this.o.embed.revealed) foes.forEach(function (u) { u.hidden0 = false; }); // (seen coming: the roper under the ledger-lamp)
     var lent = (F.allies || []).map(function (f) { return self.makeFoe(Object.assign({ side: 'party', ally: true }, f)); }); // (ours for the fight, the brute's to run: the Skylights' stable fighters up the south road, the garrison behind the hatch -- 10-05)
+    foes.forEach(function (u) { if (u.roofHang) u.fz = u.roofHang * (m.def.step || 10); }); // (hung from the roof: js/highway2.js HW.hangRoper)
     this.units = party.concat(foes, lent);
     if (D.constructs && D.constructs.seatOwn) D.constructs.seatOwn(this); // (a shield guardian's amulet on its master, a fight's own `master`: js/constructs.js, 12-02)
     // (11-10, his record of 11-09: Talmok on each side, and the cards read "R1 Talmok > Talmok  Battleaxe" -- a foe that has the name of one of ours is "(foe)" on every card
@@ -392,6 +393,7 @@
   Battle.prototype.makeFoe = function (f) {
     var u = Battle.prototype.makeFoe1.call(this, f); // (by the prototype: js/pocketdm.js borrows makeFoe on a reading object of its own, with makeFoe0 and isStory alone)
     if (u && Battle.prototype.drilled.call(this, f)) u.soldiering = true;
+    if (u && f.roof) u.roofHang = f.roof; // (a spot on the roof, its height in the grid's steps: seated below, where the map is there to read -- 12-21)
     return u;
   };
   Battle.prototype.makeFoe1 = function (f) {
@@ -788,6 +790,11 @@
   // the end itself is read at the turn's end as ever, below)
   Battle.prototype.overStop = function (u) { if (!this.over()) return false; u.anim = 'idle'; if (this.aiMover === u && D.ai && D.ai.TURN_OVER) throw D.ai.TURN_OVER; return true; };
   Battle.prototype.alive = function (side) { return this.units.filter(function (u) { return u.side === side && !u.dead && u.hp > 0; }); };
+  function besideHung(u, h) { // (is there a square beside the hung one u stands on or could?)
+    if (G.dist(h, u) <= 5) return true;
+    for (var y = h.y - 1; y <= h.y + (h.size || 1); y++) for (var x = h.x - 1; x <= h.x + (h.size || 1); x++) if (G.map.at(x, y) && G.canStand(u, x, y) && G.dist(h, u, null, null, x, y) <= 5) return true;
+    return false;
+  }
   Battle.prototype.over = function () {
     // a fight that must not let them go (the wagon yard: fight.noEscape): one got away, and it is lost
     if (this.fight.noEscape && !this.alive('foe').length && this.units.some(function (u) { return u.fled; })) return 'lost';
@@ -809,6 +816,10 @@
     if (this.units.some(function (u) { return u.vital && u.side === 'party' && (u.dead || u.hp <= 0); })) return 'lost';
     // one of the party killed outright in a story fight (massive damage, Battle.hurt): the game is over (RULED 10-06)
     if (this.slainLost) return 'lost';
+    // the four all down, and a guest alone left standing who cannot get beside one hung from the roof, the last of them -- on the floor under it, or every square by it taken by the
+    // fallen: it cannot come to him nor he to it, and the fight went on for good (the class bench's hwroper, 3 of 60 -- js/highway2.js HW.hangRoper, 12-21)
+    var hungF = this.alive('foe'), upP = this.alive('party').filter(function (u) { return !u.familiar && !u.summon; });
+    if (hungF.length && upP.length && hungF.every(function (u) { return u.roofHang && u.fz != null; }) && upP.every(function (u) { return u.src && u.src.guest && hungF.every(function (h) { return h.fz - G.gzAt(u, u.x, u.y) >= 4 * G.map.def.step || !besideHung(u, h); }); })) return 'lost';
     // one out, all out (a fight's `oneLeavesAll`: the Wet since 09-30e, the Keeper 10-04 -- Griz: "can we do the 'pull the rest of the party' we do with the Wet escape?"; and every
     // fight but a story's since 10-15: Battle.takesParty)
     if (this.takesParty() && this.units.some(function (u) { return u.side === 'party' && u.left && !u.familiar && !u.summon && !u.ally; })) return 'escaped';
@@ -1119,7 +1130,7 @@
         if (D.constructs) { yield* D.constructs.turnStart(this, u); if (u.dead) { this.active = null; this.sweep(); var oC = this.over(); if (oC) { yield* this.finish(oC); return; } continue; } } // (at the start of its turn: the rug's Smother on the one it holds, its air -- js/constructs.js, 11-26)
         if (u.side === 'party' && !u.guest && !u.ally) yield* this.heroTurn(u);
         else if (this.show && u.show) yield* D.show.turn(this, u); // (the test ground's director, js/show.js: the AI's turn with its nudges about it)
-        else { var fromR = null; if (this.rec && D.rec && D.rec.aiTurn) { try { D.rec.aiTurn(this, u); fromR = D.rec.foeFrom ? D.rec.foeFrom(this, u) : null; } catch (eR) { /* (the record must never stop a turn) */ } } if (G.aloft(u) && !u.floats && !(D.flightAI && D.flightAI.on(this.fight) && u.flies)) yield* this.flyTo(u, G.groundAt(u, u.x, u.y), true); yield* D.ai.turn(this, u); if (fromR) { try { D.rec.foeWalked(this, u, fromR); } catch (eR2) { /* (as above) */ } } } // (a watched fight's turns of ours are steps in its play record: js/record.js REC.aiTurn, 11-03 night; a foe's walk a line of the record's own, REC.foeWalked, 11-18) // (the AI keeps to the surface: one aloft comes down first -- flight at a height, 10-08)
+        else { var fromR = null; if (this.rec && D.rec && D.rec.aiTurn) { try { D.rec.aiTurn(this, u); fromR = D.rec.foeFrom ? D.rec.foeFrom(this, u) : null; } catch (eR) { /* (the record must never stop a turn) */ } } if (G.aloft(u) && !u.floats && !u.roofHang && !(D.flightAI && D.flightAI.on(this.fight) && u.flies)) yield* this.flyTo(u, G.groundAt(u, u.x, u.y), true); yield* D.ai.turn(this, u); if (fromR) { try { D.rec.foeWalked(this, u, fromR); } catch (eR2) { /* (as above) */ } } } // (a watched fight's turns of ours are steps in its play record: js/record.js REC.aiTurn, 11-03 night; a foe's walk a line of the record's own, REC.foeWalked, 11-18) // (the AI keeps to the surface: one aloft comes down first -- flight at a height, 10-08)
         this.active = null;
         this.flyCheck();
         this.noteSeen(); // (what each one sees of its enemies at this turn's end: where an AI that sees no one goes to look, lastSeenOf)
@@ -4113,6 +4124,7 @@
     var c = u.conds || {};
     if (u.dead || u.hp <= 0) return u.dead ? 'dead' : 'down';
     if (u.floats) return null;
+    if (u.roofHang) return null; // (hung from the roof by its base: held up while it lives, down when it dies -- 12-21)
     if (!u.flies) return 'no wings';
     if (c.prone) return 'knocked prone';
     if (c.restrained) return 'held';

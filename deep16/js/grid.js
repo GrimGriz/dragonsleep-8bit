@@ -203,6 +203,7 @@
   G.passBy = function (u, w) { var sc = D.Battle && D.Battle.sizeCat; return !!sc && (Math.abs(sc(u) - sc(w)) >= 2 || (!!u.nimble && sc(w) > sc(u))); };
   G.stepCost = function (u, x0, y0, x1, y1, o) {
     if (!G.canPass(u, x1, y1, o)) return Infinity;
+    if (u.roofHang && u.fz != null) return Infinity; // (hung from the roof by its base -- the roper over the great cavern, js/highway2.js HW.hangRoper: it keeps its place, 12-21)
     if (G.shellBars && !(o && o.ghost) && G.shellBars(u, x0, y0, x1, y1)) return Infinity; // (an Antilife Shell: js/walls.js)
     // frightened (SRD): not one step nearer the one it fears, while that one stands (o.fearless: reckoned without it -- the squares it refuses, js/ui.js fearSquares). Before
     // the fliers' returns and the ghost's walk below, so a winged or an ethereal mover is held too (10-29 later: it stood after them, and a frightened flier closed on what it

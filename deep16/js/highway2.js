@@ -27,7 +27,7 @@
     // across a cavern that is a round hole. "Squished verticals": the old floor drew twenty feet as two digits, and a digit is 2.5 ft to the grid and to the eye (js/grid.js
     // G.feetUp), so it stood 5 ft; here the rim and the deck are at 8 and the cavern's floor at 0 -- twenty feet as the grid counts it and as it is drawn. WEST of the
     // bridge is the chasm proper (HW.chasmAt: no floor, drawn as the dark, no square of it stood on); a spire of stone stands up out of it a pace off the deck (18-19,
-    // 24-25) and the roper is on the spire -- over the chasm, off the road. EAST the cavern's floor is twenty feet down and can be stood on: the rim, at the road's
+    // 24-25) and the roper is on the spire -- over the chasm, off the road (since 12-21 no spire: it hangs from the roof there, below). EAST the cavern's floor is twenty feet down and can be stood on: the rim, at the road's
     // grade, goes round it in a curve (the long way, outside the roper's squares: it avoids the fight); a scree of fallen stone comes down off the rim at each end of
     // the bridge (x 26-27, a digit a square) -- "climb up near rim"; and from down there the bridge is a wall overhead that a hand does not climb (`climb: 8`, the rim's
     // own faces `rough`, the bridge's sheer: DC 22) and a Rope & Grapple does -- "grapple-able up". WHERE HIS WORDS COULD READ ANOTHER WAY (the smaller built, the
@@ -78,6 +78,10 @@
   (function () {
     var W = HW.WEST_SCREE, rows = HW.ROWS.hw_causeway, hz = HW.HEIGHTS.hw_causeway, put = function (a, y, x, ch) { a[y] = a[y].slice(0, x) + ch + a[y].slice(x + 1); };
     for (var k = 0; k < W.steps; k++) [W.north + k, W.south - k].forEach(function (y) { W.x.forEach(function (x, i) { put(hz, y, x, String(W.steps - k)); put(rows, y, x, i === 1 && k % 3 === 1 ? 'r' : '.'); }); });
+    // THE SPIRE IS GONE (2026-12-21, the road seat road-1221). His note on the bridge's card: "I was thinking we'd hang it from the ceiling not put floor under it"; and on 12-20,
+    // "I thought he'd be hanging from the ceiling". The stone it stood on (18-19, 24-25) is taken out, the west floor runs on under it, and the roper hangs off the roof
+    // over those same squares, level with the deck: HW.ROPER.hang, HW.hangRoper
+    [24, 25].forEach(function (y) { [18, 19].forEach(function (x) { put(hz, y, x, '0'); put(rows, y, x, '.'); }); });
   })();
   // leg two's four seals (the realm: "leg two the great cavern that could not be sealed, four seals"): none in the cavern
   HW.ZONE.hw_causeway = 'hw2';
@@ -138,22 +142,44 @@
   HW.ROPER = {
     rect: [8, 15, 24, 19],   // (the bridge, and the cavern's floor either side of it within the tendrils' fifty feet: x 8-31, y 15-33 -- the rim, x 35 on at these rows, is outside it; x 8-17, the west floor, since 12-20: it was x 18 on)
     at: [18, 24], flag: 'roperDead', dc: 12, minGap: 4,
-    foes: [['roper', 18, 24], ['darkmantle', 22, 20], ['darkmantle', 21, 29]],   // (the roper on its spire off the deck's west edge, 18-19, 24-25; the darkmantles on the roof over the deck)
+    hang: 8,   // (hung from the roof a pace off the deck's west edge, its tip level with the deck: eight steps, twenty feet over the west floor -- 12-21)
+    foes: [['roper', 18, 24], ['darkmantle', 22, 20], ['darkmantle', 21, 29]],   // (the roper over 18-19, 24-25; the darkmantles on the roof over the deck)
     king: [['grick', 23, 13], ['grick', 18, 41]]   // (with the king: one on the deck ahead, one in the stone of the south landing behind)
   };
   HW.roperFoes = function (B) { return HW.ROPER.foes.concat(HW.kingWalks(B) ? HW.ROPER.king : []); };
   L2.causewayAsk = 'The rim winds the long way round, east along the cavern\'s wall, out of its reach. Or you can cross under its eye.';
   L2.rim = 'The rim: a ledge at the road\'s height, cut round the cavern\'s east wall the long way, wide enough for a cart and no wider. Below it the wall drops twenty feet to the cavern\'s floor.';
-  L2.chasm = 'The bridge stands on its arches across the cavern, and the cavern goes on both sides of it, twenty feet down: the darker half to the west, a spire of stone standing up out of it by the deck. A scree comes down to each half off the landings.'; // (12-20: the west half a floor -- it was "no floor: a chasm")
-  L2.ramp = 'A scree of fallen stone off the rim, down to the cavern\'s floor twenty feet below. From down there the bridge is a wall overhead: a rope and grapple would take it, hands would not.';
-  L2.wentRound = 'You come off the rim onto the made road again. Behind you, on its spire by the bridge, the stalagmite has not moved.';
+  L2.chasm = 'The bridge stands on its arches across the cavern, and the cavern goes on both sides of it, twenty feet down: the darker half to the west, where one long stalactite hangs out of the roof beside the deck. A scree comes down to each half off the landings.'; // (12-20: the west half a floor; 12-21: the thing hung, no spire)
+  L2.ramp = 'A scree of fallen stone off the rim, down to the cavern\'s floor twenty feet below. From down there the bridge is a wall overhead: a rope and grapple would take its ledge, or a very good climber\'s hands. The rim\'s own wall is rougher, and kinder to climb.';
+  L2.wentRound = 'You come off the rim onto the made road again. Behind you, over the bridge, the stalactite has not moved.';
   // (the fight's words re-drafted for the bridge, 12-19: the first game's deep.roper* say "a stalactite hangs low over it", and his note was "he reads as a thing on
-  // the road" -- the thing stands on a spire beside the deck now, a stalagmite; invented.json hw-bridge-1219)
-  L2.roperBridge = 'The made road runs out onto a bridge, dwarf-cut and bare, straight across the great cavern, the dark falling away either side. West of it a spire of stone stands up off the cavern\'s floor a pace from the deck, and on the spire, a stalagmite.';
-  L2.roperSeen = 'The ledger-lamp catches it just so, and it isn\'t a stalagmite. It has an eye.';
-  L2.roperAgain = 'The thing on the spire waits, pretending.';
-  L2.roperGrabs = 'The stalagmite on the spire opens an eye, and its tendrils come across the gap.';
-  L2.roperDone = 'The bridge is clear. What\'s left of it sits on its spire like a stalagmite, which is all it ever wanted anyone to think.';
+  // the road" -- a spire was put under it then; hung from the roof since 12-21, his "I was thinking we'd hang it from the ceiling", and the lines say a stalactite again;
+  // invented.json hw-roper-hangs-1221)
+  L2.roperBridge = 'The made road runs out onto a bridge, dwarf-cut and bare, straight across the great cavern, the dark falling away either side. A pace off its west edge a stalactite hangs down out of the roof, its tip level with the deck, and nothing under it but the cavern\'s floor.';
+  L2.roperSeen = 'The ledger-lamp catches it just so, and it isn\'t a stalactite. It has an eye.';
+  L2.roperAgain = 'The thing hanging by the bridge waits, pretending.';
+  L2.roperGrabs = 'The stalactite by the bridge opens an eye, and its tendrils come across the gap.';
+  L2.roperDone = 'The bridge is clear. What hung beside it lies broken on the cavern\'s floor like a stalactite, which is all it ever wanted anyone to think.';
+  // hung from the roof by its base over HW.ROPER.at, whoever stands on the floor under it: `u.roofHang` (js/battle.js Battle.flyWhy holds it up while it lives and drops it dead; js/grid.js
+  // G.stepCost keeps it in its place) at `u.fz`, its tip's height -- which every distance, reach and line of sight on the grid already reads
+  HW.hangRoper = function (B, u) { if (!u) return; var RP = HW.ROPER; u.x = RP.at[0]; u.y = RP.at[1]; u.roofHang = RP.hang; u.fz = RP.hang * ((B.map && B.map.def && B.map.def.step) || 10); };
+  // its root: the stone it grows out of, up from its base into the dark over the light (drawn by the code, no cell for it: deep16-dream-polish.md)
+  var ROOT = null;
+  HW.hangRoot = function (ctx, x, y) {
+    if (typeof document === 'undefined') return;
+    if (!ROOT) {
+      var w = 96, h = 120, c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'), P = ['#1a191c', '#29282b', '#3a393b', '#4e4c4c', '#64615f'];
+      for (var r = 0; r < h; r++) { // (r rows up from the base: wider as it goes, ragged, darker, and gone at the top)
+        var half = 28 + r * 0.17 + 2.4 * Math.sin(r * 0.31) + 1.6 * Math.sin(r * 0.83 + 2), a = Math.max(0, 1 - Math.pow(r / h, 1.6));
+        for (var px = -Math.ceil(half); px <= Math.ceil(half); px++) {
+          if (Math.abs(px) > half) continue; var k = px / half, rib = (Math.sin(px * 12.9898 + r * 78.233) * 43758.5453 % 1 + 1) % 1 > 0.72 || Math.sin(r * 0.5 + px * 0.16 + Math.sin(px * 0.4)) > 0.86 ? 1 : 0, sh = Math.abs(px) > half - 1.2 ? 0 : k < -0.45 ? 3 : k < 0.2 ? 2 : 1;
+          g.globalAlpha = a; g.fillStyle = P[Math.max(0, Math.min(P.length - 1, sh - rib - (r > 60 ? 1 : 0)))]; g.fillRect(w / 2 + px, h - 1 - r, 1, 1);
+        }
+      }
+      ROOT = c;
+    }
+    ctx.drawImage(ROOT, Math.round(x) - 48, Math.round(y) - 120);
+  };
   HW.roper = function* (B, step) {
     var R0 = B.roam, Gu = D.gulch, flags = R0.flags, RP = HW.ROPER; if (flags[RP.flag]) return;
     R0.token.anim = 'idle'; R0.token.animT = B.t;
@@ -170,12 +196,12 @@
     } else { B.card(R.wrap(lines.concat([L2.roperGrabs])), 360); yield 30; }
     flags.wentUnder = 1;
     var list = HW.roperFoes(B);
-    var set = { list: list.map(function (f) { return f[0]; }), at: RP.at.slice(), how: 'on its spire by the bridge', flag: RP.flag, trig: ['hwRoper'], music: 'boss', line: seen ? L2.roperAgain : L2.roperGrabs,
+    var set = { list: list.map(function (f) { return f[0]; }), at: RP.at.slice(), how: 'hanging by the bridge', flag: RP.flag, trig: ['hwRoper'], music: 'boss', line: seen ? L2.roperAgain : L2.roperGrabs,
       place: function (B2, placed) {
         if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, list, RP.minGap);
         placed.forEach(function (u) {
           if (!seen) { u.conds = u.conds || {}; u.conds.hidden = true; u.hidden0 = true; } // (not seen: the stalactite that is not one, and what hangs and lies round it)
-          if (u.kind === 'darkmantle' && u.flies && D.grid.flyTop) u.fz = D.grid.flyTop(u); // (up on the roof over the road, as a darkmantle lies in wait: js/roam.js R.CEILING)
+          if (u.kind === 'darkmantle' && u.flies && D.grid.flyTop) u.fz = D.grid.flyTop(u); if (u.kind === 'roper') HW.hangRoper(B2, u); // (up on the roof over the road, as a darkmantle lies in wait: js/roam.js R.CEILING)
         });
         set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; });
         set.seat = { hidden: placed.filter(function (u) { return u.hidden0; }).length, aloft: placed.filter(function (u) { return u.fz > 0; }).length, under: 0 }; // (as seated, before anyone's turn: the bench reads this, not the first hero's turn -- a foe that won initiative has moved by then)
@@ -215,22 +241,25 @@
       var n = 0;
       for (var y = 0; y < def.rows.length; y++) for (var x = 0; x < def.rows[y].length; x++) if (HW.chasmAt(key, x, y + y0)) { var s = m.at(x, y); if (s) { s.walk = false; s.chasm = true; s.stands = 'the chasm'; n++; } }
       m.hwChasmN = n;
-      // THE STALAGMITE ON THE SPIRE, seen from the road before anything wakes it (SRD 5.1 Roper, False Appearance: "indistinguishable from a normal cave formation"): its
-      // own Still row on the spire's four squares while the thing lives and no fight has it on the floor as a unit (the fight's own figure stands there then)
-      var st = def.hwStill, s0 = st && m.at(st.at[0], st.at[1] - y0), s1 = st && m.at(st.at[0] + 1, st.at[1] + 1 - y0);
-      if (s0 && s1 && m.props) m.props.push({ kind: 'hwstill', sq: s1, depth: s1.x + s1.y + 0.2, gz: s0.gz, draw: function (ctx) {
+      // THE STALACTITE BY THE BRIDGE, seen from the road before anything wakes it (SRD 5.1 Roper, False Appearance: "indistinguishable from a normal cave formation, such as a
+      // stalagmite"; hung from the roof since 12-21): its own Still row, upside down, its tip level with the deck and its root up in the dark, while the thing lives and no fight
+      // has it there as a unit (the fight's own figure hangs there then)
+      var st = def.hwStill, s0 = st && m.at(st.at[0], st.at[1] - y0), s1 = st && m.at(st.at[0] + 1, st.at[1] + 1 - y0), hz1 = st ? st.hang * (def.step || 10) : 0;
+      if (s0 && s1 && m.props) m.props.push({ kind: 'hwstill', sq: s1, depth: s1.x + s1.y + 0.2, gz: hz1, hang: hz1, draw: function (ctx) {
         var B = D.battle, f = B && B.roam && B.roam.flags; if (!f || f[HW.ROPER.flag]) return;
         if ((B.units || []).some(function (u) { return u.kind === st.kind && !u.roamAside; })) return;
-        var c = iso.center(st.at[0] + 0.5, st.at[1] - y0 + 0.5, s0.gz), a = iso.toScreen(c.x, c.y);
-        D.spr.draw(ctx, st.sheet, 'still', 0, 0, a.x, a.y, {});
+        var c = iso.center(st.at[0] + 0.5, st.at[1] - y0 + 0.5, hz1), a = iso.toScreen(c.x, c.y), g0 = iso.center(st.at[0] + 0.5, st.at[1] - y0 + 0.5, s0.gz), b = iso.toScreen(g0.x, g0.y);
+        ctx.fillStyle = 'rgba(6,5,10,.6)'; ctx.beginPath(); ctx.ellipse(b.x, b.y, 21, 9, 0, 0, 7); ctx.fill(); // (its shadow on the floor under it)
+        HW.hangRoot(ctx, a.x, a.y - 84);
+        D.spr.draw(ctx, st.sheet, 'still', 0, 0, a.x, a.y, { flipY: 44 });
       } });
       return m;
     };
   }
   // (`climb`: a hand may try a face of eight steps, twenty feet -- sheer, DC 22 by js/grid.js G.climbDC, which is the bridge's; the rim's own faces and the screes'
   // `rough`, DC 18; a Rope & Grapple set on any lip takes the check away. A fall off the deck into the cavern's floor is the grid's 20 ft)
-  HW.CLIMB = { hw_causeway: { climb: 8, faces: [[24, 6, 19, 38, 'rough'], [17, 6, 3, 3, 'rough'], [17, 41, 3, 3, 'rough'], [0, 6, 18, 38, 'rough']] } }; // (the last, 12-20: the west half's own wall and screes, x 0-17, as the east's -- the spire, x 18-19, and the bridge stay sheer)
-  HW.FLOORX.hw_causeway = function (def, flags) { def.hwChasm = HW.CAUSEWAY; if (!flags[HW.ROPER.flag]) def.hwStill = { kind: 'roper', sheet: 'roper_p1', at: HW.ROPER.at.slice() }; def.climb = HW.CLIMB.hw_causeway.climb; def.faces = HW.CLIMB.hw_causeway.faces.map(function (f) { return f.slice(); }); };
+  HW.CLIMB = { hw_causeway: { climb: 8, faces: [[24, 6, 19, 38, 'rough'], [17, 6, 3, 3, 'rough'], [17, 41, 3, 3, 'rough'], [0, 6, 18, 38, 'rough']] } }; // (the last, 12-20: the west half's own wall and screes, x 0-17, as the east's -- the bridge stays sheer)
+  HW.FLOORX.hw_causeway = function (def, flags) { def.hwChasm = HW.CAUSEWAY; if (!flags[HW.ROPER.flag]) def.hwStill = { kind: 'roper', sheet: 'roper_p1', at: HW.ROPER.at.slice(), hang: HW.ROPER.hang }; def.doorClick = HW.ledgeClick; def.climb = HW.CLIMB.hw_causeway.climb; def.faces = HW.CLIMB.hw_causeway.faces.map(function (f) { return f.slice(); }); };
   HW.MAPX.hw_causeway = function (cx) {
     var RP = HW.ROPER, f = cx.flags;
     cx.trig.push({ id: 'hwRoper', rect: RP.rect.slice(), on: 'step', script: 'hw2:roper', cond: '!flag:' + RP.flag });
@@ -925,10 +954,99 @@
   };
   HW.SCRIPTS2 = HW.SCRIPTS2 || {};
 
+  // ---------------------------------------------------------------- THE LEDGE, FROM BELOW, ON THE WALK (2026-12-21, the road seat road-1221)
+  // His notes on the bridge's card: "can't seem to 'see' the ledge to throw the grapple?" (rope and grapple from the cavern's floor to the bridge), "couldn't figure out how to do"
+  // (a climb by hand to the rim). Both ways up were a fight's alone; on the walk a click on the deck from below said "No way there from here" and the menu's rope "Nothing in
+  // reach". Now, on a floor that climbs (HW.CLIMB): a high square three steps or more over the token with a square-on foot under it is a LEDGE. The ledges near the party are
+  // edged in gold; a click on the ledge, on its face, or on the ground a little in from it walks the party to its foot; at the foot E is "the ledge", and the menu's Rope &
+  // Grapple there throws. THE LEDGE asks how: the rope, or by hand. THE ROPE: no roll (no one is fighting and it can be thrown again: the seat's call), the party up it. BY HAND:
+  // the fight's own DC for the face (G.climbDC: the bridge's sheer 22, the rim's rough 18), the best climber's Strength (Athletics), who then brings the rest up; a miss is a fall,
+  // a d6 a ten feet (SRD 5.1 Falling), never below 1 HP on the walk (as the mines' falls are), and they may try again
+  HW.LEDGE = { near: 3, steps: 3, clickSq: 10 };
+  L2.ledge = 'The {what} is {ft} feet up, over your heads.';
+  L2.ledgeRope = 'The grapple goes up over the ledge, scrapes, and holds. One after another, you go up the rope.';
+  L2.ledgeHand = '{who} finds the holds and goes up, and brings the rest of you after, hand to hand.';
+  L2.ledgeFall = '{who} gets halfway up, and a hold goes.';
+  HW.ledgeOf = function (m, fx, fy, dir) { // (the ledge square-on over a foot: the way it is faced first)
+    var z = m.gz(fx, fy), st = (m.def && m.def.step) || 10, f = m.at(fx, fy), out = null; if (!f || !f.open || f.walk === false) return null;
+    (dir ? [dir] : []).concat([[-1, 0], [0, -1], [1, 0], [0, 1]]).some(function (d) { var s = m.at(fx + d[0], fy + d[1]); if (!s || !s.open || s.walk === false || (d[0] && d[1]) || s.gz - z < HW.LEDGE.steps * st) return false; out = { lip: [fx + d[0], fy + d[1]], foot: [fx, fy], steps: Math.round((s.gz - z) / st) }; return true; });
+    return out;
+  };
+  HW.ledgeHere = function (B) { var R0 = B.roam, t = R0 && R0.token, m = B.map; return t && R0.mode === 'walk' && R.def && HW.CLIMB[R.def.key] && m && m.def && m.def.climb ? HW.ledgeOf(m, t.x, t.y, R0.fw && (!R0.fw[0] || !R0.fw[1]) ? R0.fw : null) : null; };
+  HW.ledgeTrig = function (lg) { return { id: 'hw2Ledge', on: 'use', script: 'hw2:ledge', town: 'mine', rect: lg.foot.concat([1, 1]), ledge: lg }; };
+  HW.USE_NAMES.hw2Ledge = 'the ledge overhead: rope or climb'; if (R.USE_NAME) R.USE_NAME.hw2Ledge = HW.USE_NAMES.hw2Ledge;
+  // the ledge a click means: the face under the mouse, else the high ground it is on (not ground the party can simply walk to within a click)
+  HW.ledgeClick = function (B, sx, sy) {
+    var t = B.roam.token, m = B.map, st = (m.def && m.def.step) || 10, z0 = m.gz(t.x, t.y), route = function (q) { return q[0] === t.x && q[1] === t.y ? [] : R.walkRoute(t, q); }, N = HW.LEDGE.clickSq;
+    var fc = D.ui && D.ui.lipFace ? D.ui.lipFace(sx, sy, function (x, y) { return m.gz(x, y) - z0 >= HW.LEDGE.steps * st; }) : null, q = fc ? { x: fc.lip[0], y: fc.lip[1] } : iso.pick(sx, sy, null);
+    if (!q || m.gz(q.x, q.y) - z0 < HW.LEDGE.steps * st) return null;
+    if (!fc) { var w = route([q.x, q.y]); if (w && w.length <= N) return null; }
+    var c = [];
+    for (var y = q.y - 4; y <= q.y + 4; y++) for (var x = q.x - 4; x <= q.x + 4; x++) { if (Math.max(Math.abs(x - t.x), Math.abs(y - t.y)) > N || !m.at(x, y) || !D.grid.canStand(t, x, y)) continue; var lg = HW.ledgeOf(m, x, y); if (lg && Math.abs(m.gz(lg.lip[0], lg.lip[1]) - m.gz(q.x, q.y)) <= st) c.push({ lg: lg, d: Math.abs(lg.lip[0] - q.x) + Math.abs(lg.lip[1] - q.y) + Math.max(Math.abs(x - t.x), Math.abs(y - t.y)) * 0.1 }); }
+    c.sort(function (a, b) { return a.d - b.d; });
+    for (var i = 0; i < c.length && i < 8; i++) { var p = route(c[i].lg.foot); if (p && p.length <= N) return { trig: HW.ledgeTrig(c[i].lg), sq: c[i].lg.foot }; }
+    return null;
+  };
+  HW.hasRope = function (B) { var H = D.house, hc = H && H.cur; return (B.inv || []).concat((hc && hc.inv) || []).some(function (x) { return x.n > 0 && (x.id === 'rope' || (D.Battle.ropeItem && D.Battle.ropeItem(x.id))); }); };
+  HW.ledgeName = function (lg) { return R.def.key === HW.CAUSEWAY && lg.lip[0] >= 20 && lg.lip[0] <= 23 ? 'bridge\'s deck' : 'rim'; };
+  HW.ledgeUp = function* (B, lg, rope) {
+    var R0 = B.roam, t = R0.token, rp = null, dur = 10 + lg.steps * 5;
+    if (rope) { rp = { at: lg.lip.slice(), foot: lg.foot.slice(), hp: 2, walk: true }; B.ropes = (B.ropes || []).concat([rp]); D.sfx('confirm'); yield 24; }
+    t.facing = D.spr.facingFor(lg.lip[0] - t.x, lg.lip[1] - t.y); R0.fw = R.snap ? R.snap(lg.lip[0] - t.x, lg.lip[1] - t.y, R0.fw) : R0.fw;
+    t.tween = { fx: t.x, fy: t.y, fz: B.map.gz(t.x, t.y), t: 0, dur: dur, mode: 'climb' }; t.anim = 'walk'; t.animT = B.t; t.x = lg.lip[0]; t.y = lg.lip[1];
+    B.keepInView(t); yield dur; t.anim = 'idle'; t.animT = B.t;
+    if (rp) B.ropes = B.ropes.filter(function (r) { return r !== rp; }); // (hauled up after them: it is in the pack still)
+    D.grid.setup(B.map, B.units); HW.ledgeLast = { up: true, by: rope ? 'rope' : 'hand', at: [t.x, t.y] };
+    yield* R.arrive(B);
+  };
+  HW.SCRIPTS2['hw2:ledge'] = function* (B, trig) {
+    var R0 = B.roam, t = R0.token, lg = trig.ledge; R0.path = null; t.anim = 'idle'; t.animT = B.t; if (!lg || t.x !== lg.foot[0] || t.y !== lg.foot[1]) return;
+    t.facing = D.spr.facingFor(lg.lip[0] - t.x, lg.lip[1] - t.y);
+    var dc = D.grid.climbDC(lg.steps, { size: 1 }, D.grid.faceKind(lg.lip[0], lg.lip[1])), ft = lg.steps * 2.5, rope = HW.hasRope(B), throwIt = !!R0.hwThrow && rope, a = 'rope'; R0.hwThrow = null;
+    if (!throwIt) {
+      var o = []; if (rope) o.push({ label: 'THROW THE GRAPPLE', value: 'rope' }); o.push({ label: 'CLIMB BY HAND (Athletics DC ' + dc + ')', value: 'hand' }, { label: 'LEAVE IT', value: 0 });
+      D.sfx('popup'); a = yield { prompt: { who: t, title: 'THE LEDGE', lines: R.wrap([L2.ledge.replace('{what}', HW.ledgeName(lg)).replace('{ft}', ft)].concat(rope ? [] : ['{g}No rope and grapple in the pack.{/}'])), opts: o } };
+    }
+    if (a === 'rope') { B.card(R.wrap([L2.ledgeRope]), 240); yield* HW.ledgeUp(B, lg, true); return; }
+    if (a !== 'hand') return;
+    var r = HW.bestRoll(B, 'athletics', 'str'); if (!r) return;
+    var line = '{g}Athletics ' + r.r + (r.v < 0 ? ' - ' + -r.v : ' + ' + r.v) + ' = ' + r.t + ' against DC ' + dc + '.{/}';
+    if (r.t >= dc) { B.card(R.wrap([L2.ledgeHand.replace('{who}', r.who), line]), 260); yield* HW.ledgeUp(B, lg, false); return; }
+    var u = (R0.members || []).filter(function (w) { return w.name === r.who; })[0], hurt = D.roll(Math.max(1, Math.floor(ft / 10)) + 'd6').total; HW.ledgeLast = { up: false, by: 'hand', hurt: hurt, who: r.who };
+    if (u) u.hp = Math.max(1, u.hp - hurt);
+    t.tween = { fx: t.x, fy: t.y, fz: B.map.gz(t.x, t.y), t: 0, dur: 30, mode: 'slip' }; yield 30; D.sfx('hit');
+    B.card(R.wrap([L2.ledgeFall.replace('{who}', r.who) + ' {r}' + hurt + ' from the fall{/}' + (u ? ' (' + u.hp + '/' + u.maxhp + ')' : '') + '.', line]), 300); yield 20;
+  };
+  var near2 = R.useNear, menuAct3 = R.menuAct, under2 = R.paintUnder;
+  R.useNear = function (B) { var un = near2.apply(this, arguments); if (un) return un; var lg = HW.ledgeHere(B); return lg ? { trig: HW.ledgeTrig(lg), sq: lg.foot } : null; };
+  if (menuAct3) R.menuAct = function (B, kind, a) {
+    var it = kind === 'item' && a && a.id ? DS.DATA.items[a.id] : null;
+    if (it && it.use && it.use.effect === 'grapple' && B && B.roam && !(R.floatInReach && R.def.wet && R.floatInReach(B)) && HW.ledgeHere(B)) { B.roam.hwThrow = 1; B.roam.keys.push('use'); B.menu = null; if (B.menuClosed) B.menuClosed(); return true; }
+    return menuAct3.apply(this, arguments);
+  };
+  // the ledges near the party, edged in gold on their tops with a mark over each (the one at whose foot they stand brighter)
+  HW.ledgesNear = function (B) {
+    var R0 = B.roam, t = R0 && R0.token, m = B.map; if (!t || R0.mode !== 'walk' || !R.def || !HW.CLIMB[R.def.key] || !m || !m.def || !m.def.climb) return [];
+    var k = t.x + ',' + t.y; if (m.hwLedgeKey === k) return m.hwLedges; var out = [], n = HW.LEDGE.near, z = m.gz(t.x, t.y), seen = {};
+    for (var y = t.y - n; y <= t.y + n; y++) for (var x = t.x - n; x <= t.x + n; x++) { var s = m.at(x, y); if (!s || Math.abs(s.gz - z) > ((m.def.step || 10) * 2)) continue; var lg = HW.ledgeOf(m, x, y); if (lg && !seen[lg.lip.join()]) { seen[lg.lip.join()] = 1; out.push(lg); } }
+    m.hwLedgeKey = k; m.hwLedges = out; return out;
+  };
+  R.paintUnder = function (ctx, B) {
+    under2.apply(this, arguments);
+    if (B.menu || !B.roam || !iso) return; var here = HW.ledgeHere(B), beat = 2 * Math.sin((B.t || 0) / 14);
+    HW.ledgesNear(B).forEach(function (lg) {
+      var at = here && here.lip.join() === lg.lip.join(), z = B.map.gz(lg.lip[0], lg.lip[1]), P = function (dx, dy) { var c = iso.center(lg.lip[0] + dx, lg.lip[1] + dy, z); return iso.toScreen(c.x, c.y); }, q = [P(-0.44, -0.44), P(0.44, -0.44), P(0.44, 0.44), P(-0.44, 0.44)], m0 = P(0, 0);
+      ctx.save(); ctx.globalAlpha = at ? 1 : 0.55; ctx.strokeStyle = '#f0c860'; ctx.lineWidth = at ? 2 : 1; ctx.beginPath(); q.forEach(function (p, i) { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }); ctx.closePath(); ctx.stroke();
+      if (at) { ctx.fillStyle = '#f0c860'; var yy = Math.round(m0.y - 12 + beat), xx = Math.round(m0.x); ctx.beginPath(); ctx.moveTo(xx, yy - 6); ctx.lineTo(xx + 6, yy); ctx.lineTo(xx + 2, yy); ctx.lineTo(xx + 2, yy + 6); ctx.lineTo(xx - 2, yy + 6); ctx.lineTo(xx - 2, yy); ctx.lineTo(xx - 6, yy); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+    });
+  };
+
   // ---------------------------------------------------------------- the same squares as grid maps (the class bench plays the set fights on them)
   HW.fightMap2 = function (key, y0, y1, entry) {
     var m = HW.fightMap(key, y0, y1, entry);
     if (HW.HEIGHTS[key]) { m.heights = HW.HEIGHTS[key].slice(y0, y1 + 1); m.hwChasm = key; m.hwChasmY = y0; }
+    if (HW.HEIGHTS[key]) m.pickFront = true; // (a click means the square the eye sees, in the fight as on the walk: js/ui.js UI.hoverPick, 12-21)
     if (HW.CLIMB[key]) { m.climb = HW.CLIMB[key].climb; m.faces = HW.CLIMB[key].faces.map(function (f) { return [f[0], f[1] - y0, f[2], f[3], f[4]]; }); }
     return m;
   };
@@ -938,7 +1056,7 @@
   if (D.FIGHTS) D.FIGHTS.push({ id: 'hwroper', story: true, level: 6, map: 'hw_causeway_fight', name: 'The Thing by the Bridge', sub: 'the highway, leg two: the great cavern', music: 'boss', guests: ['pyro'], measure: true,
     intro: L2.roperBridge + ' It has an eye.',
     from: 'the first game\'s S.roper (a roper and two darkmantles; four darkmantles and two gricks with the king), sized for the four at 6 and the king held back as a fifth: a roper, two darkmantles, two gricks',
-    won: 'IT SITS THERE LIKE A STALAGMITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true }; }), wave: null });
+    won: 'IT LIES THERE LIKE A STALACTITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true, roof: f[0] === 'roper' ? HW.ROPER.hang : undefined }; }), wave: null });
   // the fresh breach, y 8-32: the hole whole and the road either side of it, the party on the road south of the hole, the two under the stone
   HW.CROP.hw_delve = 8;
   if (D.MAPS) { D.MAPS.hw_delve_fight = HW.fightMap2(HW.DELVE, HW.CROP.hw_delve, 32, [[13, 24], [14, 24], [15, 24], [16, 24], [14, 25], [15, 25]]); D.MAPS.hw_delve_fight.hwArt = { key: HW.DELVE, y0: HW.CROP.hw_delve }; } // (the breach drawn on the grid map too: HW.BREACH_ART)

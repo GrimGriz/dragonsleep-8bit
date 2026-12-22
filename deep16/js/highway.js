@@ -425,7 +425,7 @@
     { id: 'runeBench', k: ASSAY, cells: ['stone_bench_x'], at: [3, 17], foot: [2, 1], stand: 'the rune-bench' }, { id: 'runeKit', k: LAMPS, cells: ['rune_bench_kit'], at: [3, 17], foot: [2, 1], over: true, off: [-2, 20] }, // (`off`: px from the cell's own vertex -- the kit drawn for a taller bench than the assay's; 12-19, his "kinda hanging off the side of the bench": it sat at [4, 12], the stamp half off the bench's back edge, and is set down toward the bench's middle)
     { id: 'cistern', k: LAMPS, cells: loop4('cistern_x_seep_'), fps: 4, at: [16, 21], foot: [2, 1], stand: 'the trough' }, // (two squares out from the west wall: the rock south-west of the bay stands between the eye and the wall's foot)
     { id: 'overflow', k: LAMPS, cells: loop4('overflow_drain_'), fps: 4, at: [18, 21], flat: true }, { id: 'grate', k: LAMPS, cells: ['drain_grate_plain'], at: [18, 22], flat: true },
-    { id: 'spout', k: LAMPS, cells: loop4('wall_spout_basin_y_'), fps: 6, at: [14, 16], stand: 'the spout' },
+    { id: 'spout', k: LAMPS, cells: loop4('wall_spout_basin_y_'), fps: 6, at: [14, 16], stand: 'the spout', basin: 30 },
     { id: 'keptLamp', k: FUNS, cells: KEPT4, fps: 5, at: [11, 16], stand: 'a kept lamp', light: 10 },
     { id: 'bracketW', k: WSTONE, cells: ['lamp_bracket_x_lit'], fps: 6, at: [17, 7], wall: true, light: 15 }, { id: 'bracketE', k: WSTONE, cells: ['lamp_bracket_x_lit'], fps: 6, at: [26, 7], wall: true, light: 15 },
     { id: 'bracketDoors', k: WSTONE, cells: ['lamp_bracket_y_lit'], fps: 6, at: [14, 14], wall: true, light: 15 }
@@ -550,28 +550,106 @@
   };
   HW.leadId = function (u) { return (u && u.src && (u.src.key || u.src.id)) || (u && u.id); };
   HW.leadWho = function (B, id) { var us = HW.leaders(B); return (id ? us.filter(function (u) { return HW.leadId(u) === id; })[0] : us[0]) || null; };
-  HW.leadSq = function (B, u, rank) { // (the square one makes for: ahead of the token, else the first free one round it, the way it faces first; `rank`: that many of them left to those ahead in the order)
+  HW.leadSq = function (B, u, rank) { // (the square one walking along makes for: the first free one round the token, behind it first; `rank`: that many of them left to those ahead in the order)
     var R0 = B.roam, t = R0.token, m = B.map, fw = R0.fw || [0, -1], G0 = D.grid, st = (m.def && m.def.step) || 10, z = m.gz(t.x, t.y);
-    var tries = [[fw[0], fw[1]], [fw[0] + fw[1], fw[1] - fw[0]], [fw[0] - fw[1], fw[1] + fw[0]], [fw[1], -fw[0]], [-fw[1], fw[0]], [-fw[0], -fw[1]]];
+    var tries = [[-fw[0], -fw[1]], [-fw[0] + fw[1], -fw[1] - fw[0]], [-fw[0] - fw[1], -fw[1] + fw[0]], [fw[1], -fw[0]], [-fw[1], fw[0]], [fw[0], fw[1]]]; // (12-21: behind the token first. One with no way to set walks along with the party and is not pushed ahead of it by where the player walks: THE WAY IS THEIRS, below)
     for (var i = 0; i < tries.length; i++) { var x = t.x + Math.sign(tries[i][0]), y = t.y + Math.sign(tries[i][1]), s = m.at(x, y); if (s && s.open && s.walk !== false && G0.canStand(u, x, y) && Math.abs(m.gz(x, y) - z) <= st) { if (!(rank > 0)) return [x, y]; rank--; } }
     return [t.x, t.y];
   };
+  // THE WAY IS THEIRS (12-21, the road seat road-1221; his note on the card, "yeah, but leading shouldn't be directed by the player"). Till now the one who leads was drawn a
+  // square ahead of wherever the player walked. Now they have a way of their own, and the party walks it after them: HW.GOALS says where each is bound (Ingrith to the cut
+  // seal, and back to First Lamp's circle once it is shut; the king up the road to Second Lamp), HW.wayRoute the walk to it on this floor -- to the place itself, or the
+  // road's end toward it -- and HW.wayTick, asked each frame the party stands idle (js/roam.js R.walkIdle), sends them out a step or two ahead and the token along behind,
+  // over the floor's own squares: every trigger, fight and road's end on the way does what it does under the player's own feet. THE PLAYER IS NOT HELD: a click, an arrow or
+  // a key breaks off, and they stop and wait; E beside them, or a click on them, and the party follows again. Walked more than six squares off, they come along behind the
+  // party and wait there. Sent back by a prompt (the bridge's GO BACK) is a breaking-off too. R0.hwWay: { who, off, at, wait, go, route, far, done }
+  HW.ROADS = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1', 'hw_causeway', 'hw_delve', 'hw_lamp2'];
+  HW.GOALS = {
+    ingrith: function (f) { return !f.ingrithWalks ? null : !f.breachSealed ? { key: 'hw_breach', rect: HW.CUT.rect, say: 'the cut seal' } : !f.lamp1circle ? { key: 'hw_lamp1', rect: HW.CIRCLE.rect, say: 'First Lamp' } : null; },
+    pyro: function (f) { return f.lamp2 ? null : { key: 'hw_lamp2', rect: null, say: 'Second Lamp' }; }
+  };
+  HW.WAY = { wait: 180, out: 16, after: 80, far: 6 }; // (frames: before they set off, their own first steps, after a word on the way; squares: how far off they will wait)
+  HW.goalOf = function (B, u) {
+    var R0 = B.roam, id = HW.leadId(u), g = HW.GOALS[id] && HW.GOALS[id](R0.flags), key = D.roam.def && D.roam.def.key, i = HW.ROADS.indexOf(key); if (!g || i < 0) return null;
+    var j = HW.ROADS.indexOf(g.key); return i === j ? (g.rect ? { rect: g.rect, say: g.say } : null) : { side: j > i ? 'north' : 'south', say: g.say };
+  };
+  HW.wayWho = function (B) { return HW.leaders(B).map(function (u) { return { u: u, id: HW.leadId(u), goal: HW.goalOf(B, u) }; }).sort(function (a, b) { return (a.id === 'ingrith' ? 0 : 1) - (b.id === 'ingrith' ? 0 : 1); }).filter(function (w) { return w.goal; })[0] || null; }; // (both walking: the breach before Second Lamp)
+  HW.wayRoute = function (B, goal) {
+    var m = B.map, t = B.roam.token, sq = [], best = null, x, y;
+    if (goal.rect) for (y = goal.rect[1]; y < goal.rect[1] + goal.rect[3]; y++) for (x = goal.rect[0]; x < goal.rect[0] + goal.rect[2]; x++) sq.push([x, y]);
+    else for (x = 0; x < m.w; x++) sq.push([x, goal.side === 'north' ? 0 : m.h - 1]);
+    if (sq.some(function (q) { return q[0] === t.x && q[1] === t.y; })) return null; // (there already)
+    sq.forEach(function (q) { if (!D.grid.canStand(t, q[0], q[1])) return; var p = D.roam.walkRoute(t, q); if (p && p.length && (!best || p.length < best.length)) best = p; });
+    return best;
+  };
+  HW.wayAt = function (B) { var W = B.roam.hwWay; return !W ? null : (HW.leadAll[W.who] && HW.leadAll[W.who].at) || W.at || null; };
+  HW.wayOff = function (B) { var W = B.roam.hwWay; if (!W || W.off) return; W.at = HW.wayAt(B) || [B.roam.token.x, B.roam.token.y]; W.off = true; if (B.roam.path && B.roam.path === W.path) B.roam.path = null; W.path = null; W.route = null; };
+  HW.wayTick = function (B, R0) {
+    var R = D.roam, def = R.def; if (!def || !HW.isFloor(def.key) || !R0.token) return;
+    var w = HW.wayWho(B), W = R0.hwWay; if (!w) { R0.hwWay = null; return; }
+    if (!W || W.who !== w.id || W.say !== w.goal.say) W = R0.hwWay = { who: w.id, say: w.goal.say, off: false, at: null, wait: HW.WAY.wait, go: 0, route: null, path: null, far: 0, done: false };
+    var h = D.input && D.input.held || {};
+    if (R0.clicks.length || R0.keys.length || h.up || h.down || h.left || h.right) { HW.wayOff(B); return; }
+    if (W.off) return;
+    var t = R0.token, on = W.route ? W.route.map(function (q) { return q.join(','); }).indexOf(t.x + ',' + t.y) : -1;
+    if (R0.path && R0.path.length) { if (R0.path !== W.path) HW.wayOff(B); else if (on > W.far) W.far = on; return; }
+    if (R.tracking(R0).length) return;
+    if (W.path) { // (the walk stopped: at its end, or by something on the way)
+      W.path = null; W.wait = HW.WAY.after;
+      if (on < W.far) { HW.wayOff(B); return; }
+      if (on === W.route.length - 1) { W.done = true; HW.wayOff(B); return; }
+      W.route = null;
+    }
+    if (W.wait > 0) { W.wait--; return; }
+    if (!W.route) {
+      W.route = HW.wayRoute(B, w.goal); if (!W.route) { W.done = true; HW.wayOff(B); return; }
+      W.go = HW.WAY.out; W.far = 0;
+      if (!R0.flags['trig:hwWayTold']) { R0.flags['trig:hwWayTold'] = 1; B.card(R.wrap(['{y}' + w.u.name + '{/} sets the way: ' + w.goal.say + '. The party follows.', '{g}Click or an arrow to walk your own way; ' + w.u.name + ' waits. E beside them, or a click on them, to follow again.{/}']), 300); }
+    }
+    if (W.go > 0) { W.go--; return; }
+    R0.path = W.path = W.route.slice();
+  };
+  HW.wayFollow = function (B) { var W = B.roam.hwWay; if (!W) return; W.off = false; W.done = false; W.wait = 0; W.go = 0; W.route = null; W.path = null; W.at = null; D.sfx('confirm'); };
+  // (where each is making for: the one who leads two squares up the way, or where they wait; the rest walking along, round the token)
+  HW.leadWant = function (B, u) {
+    var R0 = B.roam, W = R0.hwWay, t = R0.token, id = HW.leadId(u), rest = HW.leaders(B).filter(function (q) { return !(W && HW.leadId(q) === W.who && (W.route || W.at)); });
+    if (W && W.who === id) {
+      if (W.off && W.at) { if (Math.max(Math.abs(W.at[0] - t.x), Math.abs(W.at[1] - t.y)) <= HW.WAY.far && !(W.at[0] === t.x && W.at[1] === t.y)) return W.at.slice(); W.at = null; delete HW.leadAll[id]; }
+      else if (!W.off && W.route) { var i = -1; W.route.forEach(function (q, k) { if (q[0] === t.x && q[1] === t.y) i = k; }); return W.route[Math.min(W.route.length - 1, i + 2)].slice(); }
+    }
+    return HW.leadSq(B, u, Math.max(0, rest.indexOf(u)));
+  };
+  HW.wayTrig = function (B) { var W = B.roam && B.roam.hwWay, u = W && M.guestUnit(B, W.who); if (!W || !W.off || W.done || !u) return null; if (D.roam.USE_NAME) D.roam.USE_NAME.hwFollow = 'follow ' + u.name; return { id: 'hwFollow', on: 'use', script: 'hw:follow', town: 'mine', rect: [0, 0, 1, 1] }; };
+  (function () {
+    var R = D.roam; if (!R) return;
+    var idle0 = R.walkIdle, near0 = R.useNear, folk0 = R.folkAt;
+    R.walkIdle = function (B, R0) { if (idle0) idle0.apply(this, arguments); HW.wayTick(B, R0); };
+    R.useNear = function (B) {
+      var un = near0.apply(this, arguments); if (un || !B.roam || !B.roam.token) return un;
+      var tr = HW.wayTrig(B), at = tr && HW.wayAt(B), t = B.roam.token; return !tr ? null : !at || Math.max(Math.abs(at[0] - t.x), Math.abs(at[1] - t.y)) <= 2 ? { trig: tr, sq: at || [t.x, t.y] } : null;
+    };
+    R.folkAt = function (B, mx, my) {
+      var fk = folk0.apply(this, arguments); if (fk) return fk;
+      var tr = HW.wayTrig(B), L = tr && HW.leadAll[B.roam.hwWay.who], z = (D.iso && D.iso.zoom) || 1;
+      return L && L.px && Math.abs(mx - L.px[0]) <= 13 * z && my <= L.px[1] + 4 * z && my >= L.px[1] - 50 * z ? { trig: tr, sq: L.at.slice(), u: M.guestUnit(B, B.roam.hwWay.who) } : null;
+    };
+  })();
   HW.leadProp = function (m, id) {
     if (!id) return HW.LEADS.map(function (q) { return HW.leadProp(m, q); });
     var L = { x: null, y: null, facing: 0, moving: false, t: 0 };
     var p = { kind: 'hwlead', sq: m.sq[0], depth: 0, gz: 0, draw: function (ctx) {
       var B = D.battle, us = B && B.map === m ? HW.leaders(B) : [], u = us.filter(function (q) { return HW.leadId(q) === id; })[0] || null; if (!u) { L.x = null; delete HW.leadAll[id]; if (!us.length) HW.leadLast = null; return; }
-      var rank = us.indexOf(u), want = HW.leadSq(B, u, rank), tk = B.roam.token;
-      if (L.x == null || Math.max(Math.abs(L.x - tk.x), Math.abs(L.y - tk.y)) > 4) { L.x = want[0]; L.y = want[1]; L.facing = tk.facing || 0; } // (first seen, or left behind by a jump: beside them at once)
+      var rank = us.indexOf(u), want = HW.leadWant(B, u), tk = B.roam.token, wq = B.roam.hwWay, waits = !!(wq && wq.who === id && wq.off && wq.at);
+      if (L.x == null || Math.max(Math.abs(L.x - want[0]), Math.abs(L.y - want[1])) > (waits ? 99 : 9)) { L.x = want[0]; L.y = want[1]; L.facing = tk.facing || 0; } // (first seen, or left behind by a jump: beside them at once)
       var dt = L.bt == null ? 1 : Math.max(0, Math.min(30, B.t - L.bt)); L.bt = B.t; // (by the floor's own clock, not by the frames drawn)
       var dx = want[0] - L.x, dy = want[1] - L.y, d = Math.max(Math.abs(dx), Math.abs(dy)), sp = dt / 7; // (a hair quicker than the token's step, so she keeps ahead)
       if (d > 0.01) { var k = Math.min(1, sp / d); L.x += dx * k; L.y += dy * k; if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) L.facing = D.spr.facingFor(Math.abs(dx) > 0.05 ? dx : 0, Math.abs(dy) > 0.05 ? dy : 0); if (!L.moving) { L.moving = true; L.t = 0; } }
-      else { L.x = want[0]; L.y = want[1]; if (L.moving) { L.moving = false; L.t = 0; } if (tk.anim !== 'walk') L.facing = tk.facing || L.facing; }
+      else { L.x = want[0]; L.y = want[1]; if (L.moving) { L.moving = false; L.t = 0; } if (waits) L.facing = D.spr.facingFor(tk.x - L.x, tk.y - L.y); else if (tk.anim !== 'walk') L.facing = tk.facing || L.facing; }
       L.t += dt;
       var gx = Math.round(L.x), gy = Math.round(L.y), sq = m.at(gx, gy) || m.at(tk.x, tk.y), c = iso.center(L.x, L.y, sq ? sq.gz : 0), a = iso.toScreen(c.x, c.y);
       var dep = L.x + L.y + 0.05; if (Math.abs(dep - p.depth) > 0.01 || p.gz !== (sq ? sq.gz : 0)) { p.depth = dep; p.gz = sq ? sq.gz : 0; p.sq = sq || p.sq; m.sorted = null; }
       D.spr.draw(ctx, u.sheet, L.moving ? 'walk' : 'idle', L.facing, L.t, a.x, a.y, {});
-      HW.leadAll[id] = { who: id, at: [gx, gy], want: want, moving: L.moving, ahead: [gx - tk.x, gy - tk.y], rank: rank }; if (rank === 0) HW.leadLast = HW.leadAll[id];
+      HW.leadAll[id] = { who: id, at: [gx, gy], want: want, moving: L.moving, ahead: [gx - tk.x, gy - tk.y], rank: rank, px: [a.x, a.y] }; if (rank === 0) HW.leadLast = HW.leadAll[id];
     } };
     m.props.push(p); m.sorted = null; return p;
   };
@@ -993,6 +1071,9 @@
         var s = m.at(sl[0], sl[1]); if (!s || !s.open) return;
         var name = HW.sealCell(sl);
         m.props.push({ kind: 'seal', caveName: name, sq: s, depth: s.x + s.y - 0.4, gz: s.gz, draw: function (ctx) {
+          // (12-21, his "No: 14,11" to "In the barrack-cut, does what hangs on a wall hang on a wall still standing?": the seal-ledger's slate at the cut's door is a seal's cell and
+          // not one of HW.FIT's, and stood in the air when its wall was cut; a seal hangs on the rock west of its square)
+          if (!HW.sealHung(m, s)) return;
           var S = sheetOf(SEAL), b = S && S.sh.tiles[name] && S.sh.tiles[name].split(',').map(Number);
           if (!b) { if (!asked && D.spr && D.spr.load && D.SHEETS && D.SHEETS[SEAL] && !D.spr.offline) { asked = true; D.spr.load(D.SHEETS[SEAL].image); } return; }
           var c = iso.center(s.x, s.y, s.gz), a = iso.toScreen(c.x, c.y - 16);
@@ -1040,6 +1121,7 @@
     return (DKC[key] = cv);
   };
   // the rock a wall piece hangs on: a `_y` cell on the wall up x from its square (the rock at x - 1), any other on the wall up y (the rock at y - 1)
+  HW.sealHung = function (m, s) { var w = m.at(s.x - 1, s.y); return !(w && w.occCut); };
   HW.wallOf = function (m, f, s0) { return /_y(_|$)/.test(f.cells[0]) ? m.at(s0.x - 1, s0.y) : m.at(s0.x, s0.y - 1); };
   HW.dressedAt = function (key, s) { var b = HW.DRESSED[key]; return !!(b && s.x >= b[0] && s.x <= b[2] && s.y >= b[1] && s.y <= b[3]); };
   // the station's rock: js/caveart.js's own pieces by their names (CA.pieces: the far faces, the corners, the near stubs), drawn from the worked-stone sheet; a face
@@ -1114,6 +1196,8 @@
             var fr = HW.fitFrame(f, clockNow()), b = boxOf(f.k, fr[0], fr[1]); if (!b) return;
             var c = iso.center(s0.x, s0.y, s0.gz), a = iso.toScreen(c.x + (f.off ? f.off[0] : 0), c.y - HHY + (f.off ? f.off[1] : 0)), sx0 = 0, sx1 = b[2], ax = Math.max(0, Math.min(b[2], b[4]));
             if (f.wall && f.k !== WSTONE) { var dc = HW.darkCell(f.k, fr[0], fr[1], iso.WALL || 168); if (dc) { ctx.drawImage(dc, Math.round(a.x - b[4]), Math.round(a.y - b[5])); return; } } // (a wall module hung as a prop -- the hearth, its fire moving: darkened up the face as the wall is)
+            // (`basin`: the row its floor part starts at -- the spout's pipe and its water go with the wall they come out of, the basin on the floor stays: 12-21)
+            if (f.basin) { var wb = HW.wallOf(m, f, s0); if (wb && wb.occCut) { ctx.drawImage(S.im, b[0], b[1] + f.basin, b[2], b[3] - f.basin, Math.round(a.x - b[4]), Math.round(a.y - b[5]) + f.basin, b[2], b[3] - f.basin); return; } }
             // (a piece two squares long, cut at its first square's top vertex for the sort: along x the far square takes the right of it, along y the left)
             if (n > 1) { if ((fa > 1) === (i === 0)) sx1 = ax; else sx0 = ax; }
             if (f.split && sx1 > sx0) { // (the front piece alone: under its top's back edge, which runs down-right from the corner, and its short edge, down-left to the cell's left side)
@@ -1161,6 +1245,7 @@
   var trigger0 = M.trigger;
   M.trigger = function* (B, trig, at) {
     var s = trig.script; if (!/^hw:/.test(s || '')) { yield* trigger0.apply(this, arguments); return; }
+    if (s === 'hw:follow') { HW.wayFollow(B); return; }
     if (s === 'hw:sign') { D.sfx('popup'); B.card(D.roam.wrap([trig.text]), 360); yield 20; return; }
     if (s === 'hw:squad') { yield* HW.squad(B, true); return; }
     if (s === 'hw:cut') { yield* HW.cutSeal(B, true); return; }

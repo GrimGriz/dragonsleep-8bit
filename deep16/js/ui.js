@@ -899,8 +899,38 @@
   // rider -- a stirge on a shoulder, a darkmantle on a head -- is drawn over its host and its floor is the host's, so the tile under the mouse on it was never its own; and a flier aloft
   // stands on the tile at ITS height: its figure is drawn 20 px above its square, the floor diamond under it begins a few px below its feet, and the mouse on the stirge was on the tile
   // behind. The mouse on the tile at the flier's own height (D.iso.pickAt at its layer) is on it; the floor beneath it is still the floor
+  // A LEDGE UNDER THE MOUSE (12-21, the road seat road-1221; Griz on the bridge's card: "can't seem to 'see' the ledge to throw the grapple?"). The face the camera shows under a high
+  // square -- its south or its east side, from its lip down to the ground at its foot -- is that ledge to the eye. { lip, foot } of the front-most face under the mouse whose
+  // lip `ok(x, y)` takes, two steps high at the least; null for none, or where a top drawn in front of it is what the mouse is on
+  UI.lipFace = function (mx, my, ok) {
+    var m = D.iso.map, best = null, bd = -1; if (!m || m.top || !m.sq) return null;
+    var st = (m.def && m.def.step) || 10, px = mx + 0.5, py = my + 0.5, top = D.iso.pick(mx, my, null), P = function (x, y, z) { var c = D.iso.center(x, y, z); return D.iso.toScreen(c.x, c.y); };
+    for (var i = 0; i < m.sq.length; i++) {
+      var s = m.sq[i]; if (!s.open || s.walk === false || s.x + s.y <= bd) continue;
+      for (var k = 0; k < 2; k++) {
+        var fx = s.x + (k ? 0 : 1), fy = s.y + (k ? 1 : 0), f = m.at(fx, fy); if (!f || !f.open || s.gz - f.gz < 2 * st) continue;
+        var a = k ? P(s.x - 0.5, s.y + 0.5, s.gz) : P(s.x + 0.5, s.y - 0.5, s.gz), b = P(s.x + 0.5, s.y + 0.5, s.gz), lo = P(s.x + 0.5, s.y + 0.5, f.gz).y - b.y;
+        var t = (px - a.x) / (b.x - a.x); if (!(t >= 0 && t <= 1)) continue;
+        var y0 = a.y + (b.y - a.y) * t; if (py < y0 || py > y0 + lo || !ok(s.x, s.y)) continue;
+        bd = s.x + s.y; best = { lip: [s.x, s.y], foot: [fx, fy] };
+      }
+    }
+    return best && !(top && top.x + top.y > bd) ? best : null;
+  };
+  // the Rope & Grapple's pick: the lip under the mouse, or the lip of the face under it; on high ground a little in from its edge, the nearest lip it can be set on
+  UI.ropePick = function (B, u, mx, my) {
+    var ok = function (x, y) { return Math.max(Math.abs(x - u.x), Math.abs(y - u.y)) <= 10 && !!D.Battle.ropeSq(B, u, x, y, null, B.ropeWith); };
+    if (D.iso.map && D.iso.map.top) return null;
+    var t = D.iso.pick(mx, my, null); if (t && ok(t.x, t.y)) return { x: t.x, y: t.y };
+    var f = UI.lipFace(mx, my, ok); if (f) return { x: f.lip[0], y: f.lip[1] };
+    if (!t || t.gz - G.map.gz(u.x, u.y) < 2 * G.map.def.step) return null;
+    var best = null, bd = 1e9; for (var y = t.y - 3; y <= t.y + 3; y++) for (var x = t.x - 3; x <= t.x + 3; x++) { var d = Math.max(Math.abs(x - t.x), Math.abs(y - t.y)) * 10 + Math.abs(x - t.x) + Math.abs(y - t.y); if (d < bd && Math.abs(G.map.gz(x, y) - t.gz) <= G.map.def.step && ok(x, y)) { bd = d; best = { x: x, y: y }; } }
+    return best;
+  };
   UI.hoverPick = function (B, u, mx, my) {
-    var lz = UI.flyer(B) === u ? UI.layerZ(B, u) : null, tile = function () { return lz != null ? D.iso.pickAt(mx, my, lz) : D.iso.pick(mx, my, G.map.gz(B.cursor.x, B.cursor.y)); };
+    // (on ground of heights that says `pickFront` -- the road's floors -- the front-most square, the one the eye sees: the square at the cursor's own height was the cavern's floor hidden behind the bridge, 12-21)
+    var lz = UI.flyer(B) === u ? UI.layerZ(B, u) : null, tile = function () { return lz != null ? D.iso.pickAt(mx, my, lz) : D.iso.pick(mx, my, G.map.def && G.map.def.pickFront ? null : G.map.gz(B.cursor.x, B.cursor.y)); };
+    var rl = B.tool === 'rope' ? UI.ropePick(B, u, mx, my) : null; if (rl) return { unit: null, rung: null, face: null, sq: rl };
     var pu = UI.pickUnit(B, mx, my, foeWanted(B, u));
     if (pu && B.tool === 'move' && (pu !== u || lz != null) && !(pu.riding && pu.attached && G.hostile(u, pu))) {
       var s0 = pu.size || 1, onIt = function (t) { return !!t && t.x >= pu.x && t.y >= pu.y && t.x < pu.x + s0 && t.y < pu.y + s0; };
@@ -2336,7 +2366,7 @@
         if (!down && p.inside && !u.flash) { o.alpha = Math.min(o.alpha == null ? 1 : o.alpha, p.inside === 'cube' ? 0.62 : 0.6); o.tint = p.inside === 'cube' ? '#3f9c8c' : R('moss', 2); o.tintAlpha = 0.45; } // (inside it: faint, in its holder's colour -- js/engulf.js, 11-25)
         if (!u.ethereal && !clingA && !(u.dead && !has('hurt')) && !p.inside && !(u.riding && (u.perch === 'shoulder' || u.perch === 'head' || u.perch === 'over'))) {
           var s = u.size || 1, gp = p;
-          if (G.aloft(u) && !u.tween) { var gc = D.iso.center(u.x + (s - 1) / 2, u.y + (s - 1) / 2, G.groundAt(u, u.x, u.y)); gp = D.iso.toScreen(gc.x, gc.y); ctx.strokeStyle = 'rgba(214,220,232,.5)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(gp.x, gp.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]); } // (aloft: its shadow on the ground under it, a faint line up to it -- flight at a height, 10-08)
+          if (G.aloft(u) && !u.tween) { var gc = D.iso.center(u.x + (s - 1) / 2, u.y + (s - 1) / 2, G.groundAt(u, u.x, u.y)); gp = D.iso.toScreen(gc.x, gc.y); if (!u.roofHang) { ctx.strokeStyle = 'rgba(214,220,232,.5)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(gp.x, gp.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]); } } // (aloft: its shadow on the ground under it, a faint line up to it -- flight at a height, 10-08)
           ctx.fillStyle = gp !== p ? 'rgba(6,5,10,.6)' : 'rgba(10,8,16,.38)'; ctx.beginPath(); ctx.ellipse(gp.x, gp.y, 10 * s * sk + 1, 4 * s * sk + 1, 0, 0, 7); ctx.fill();
         }
         // the party sees it, the one whose turn it is does not (10-01b, the bond -- Griz: "yes 3"): a quiet dashed ring at its feet, so the
@@ -2347,6 +2377,7 @@
           ctx.beginPath(); ctx.ellipse(p.x, p.y, 10 * rs * sk + 3, 4 * rs * sk + 2, 0, 0, 7); ctx.stroke(); ctx.restore();
         }
         // a rider's body (the drider's spider half) goes dark unless something else tints it; the rider on top
+        if (u.roofHang && !down && u.fz != null) { o.flipY = 44; if (D.highway && D.highway.hangRoot) D.highway.hangRoot(ctx, p.x, p.y - 84, u.id); } // (hung from the roof: its base up in its root of stone, the figure upside down under it -- 12-21)
         var body = u.rider && !o.tint ? Object.assign({}, o, { tint: R('outline', 0), tintAlpha: 0.5 }) : o;
         if (sk !== 1) { ctx.save(); ctx.translate(p.x, p.y); ctx.scale(sk, sk); ctx.translate(-p.x, -p.y); } // (the figure and what stands behind it, grown about the foot)
         if (D.looks && (!down || oilDown) && !u.ethereal) D.looks.behind(ctx, B, u, p, anim === 'hurt' && !has('hurt') ? 'idle' : anim, t, o); // (false images, blur, haste: js/looks.js)
@@ -2437,7 +2468,7 @@
       var col = u === hero ? R('gold', 4) : u.side === 'foe' ? R('red', 4) : R('glow', 2), an = o.shown.anim === 'hurt' && !D.spr.anim(u.sheet, 'hurt') ? 'idle' : o.shown.anim;
       // the one under the mouse, hidden so: drawn whole through what hides it, see-through (his "transparency on targeting mouseover"), then its outline over that
       if (u === UI.xrayHover && u !== hero) { D.spr.draw(ctx, u.sheet, an, u.facing || 0, o.shown.t, o.shown.x, o.shown.y, { alpha: 0.6, once: o.shown.once, frame: o.shown.frame, scale: o.shown.k }); UI.xrayShown = u; }
-      D.spr.outline(ctx, u.sheet, an, u.facing || 0, o.shown.t, o.shown.x, o.shown.y, col, { alpha: 0.9, once: o.shown.once, frame: o.shown.frame, scale: o.shown.k });
+      D.spr.outline(ctx, u.sheet, an, u.facing || 0, o.shown.t, o.shown.x, o.shown.y, col, { alpha: 0.9, once: o.shown.once, frame: o.shown.frame, scale: o.shown.k, flipY: u.roofHang && u.hp > 0 && !u.dead ? 44 : 0 });
     });
   }
   UI.xray = xray;

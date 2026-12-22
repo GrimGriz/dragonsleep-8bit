@@ -217,6 +217,7 @@
         if (I.pressed('dice')) R0.keys.push('fight'); // (F: an encounter now -- the test's own key)
         if (R0.mode === 'walk' && I.pressed('a')) R0.keys.push('use'); // (E: the thing beside the token -- the mark, the stair, the bucket: the 8-bit's USE)
         R0.hover = m.inside ? D.iso.pick(m.x, m.y, R.pickZ()) : null; R0.hoverXY = m.inside ? [m.x, m.y] : null; // (the square under the mouse: ORDER's box, and the walk's path to it)
+        if (R0.mode === 'walk' && R.walkIdle) R.walkIdle(this, R0); // (one who leads the party on a road: js/highway.js HW.wayTick, 12-21)
         if (R0.mode === 'order' && m.rclick && m.inside) R0.keys.push('turn'); // (a right click in ORDER: the formation as it stands facing the next way -- Griz, 10-13: "rightclick shows the ordering in different facings")
       }
       if (R0 && I.pressed('list')) R.showMap = !R.showMap; // (L: the floor map -- the whole Wet, what they saw, the ground and its ways out)
