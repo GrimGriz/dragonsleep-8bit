@@ -144,7 +144,7 @@
 
   // a floor's dressed flags with their edges where it meets a wall (the funerary's, her room's): rows as the floor's own
   var flagsAt = function (x, y, m, worn) {
-    var rk = function (dx, dy) { var s = m.at(x + dx, y + dy); return !s || !s.open; }, v = 1 + ((x * 7 + y * 13) % 4);
+    var rk = function (dx, dy) { var s = m.at(x + dx, y + dy); return !s || !s.open || s.perch; }, v = 1 + ((x * 7 + y * 13) % 4);
     if (rk(0, -1)) return ['edge_x_' + v]; if (rk(-1, 0)) return ['edge_y_' + v]; if (rk(0, 1)) return ['edge_x_' + v, 1]; if (rk(1, 0)) return ['edge_y_' + v, 1];
     return [(worn || 'flags_') + v];
   };

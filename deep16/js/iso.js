@@ -169,7 +169,7 @@
     }
     // draw squares back to front so a raised square's faces cover the floor behind it
     // (and a square not open whose floor the map's `under` names -- a wall cut to a stub with the boards under it, js/innprops.js: the stub stands on the floor, 11-05)
-    var undr = m.def.under, order = m.sq.filter(function (s) { return s.open || (undr && undr[s.y] && (undr[s.y].charAt(s.x) || ' ') !== ' '); }).sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.gz - b.gz; });
+    var undr = m.def.under, order = m.sq.filter(function (s) { return (s.open && !s.perch) || (undr && undr[s.y] && (undr[s.y].charAt(s.x) || ' ') !== ' '); }).sort(function (a, b) { return (a.x + a.y) - (b.x + b.y) || a.gz - b.gz; });
     var dst = ctx, dx0 = 0, dy0 = 0; // (where a square's picture goes: the one floor canvas, or the page being painted, offset by its corner)
     var paintSq = function (s) {
       // the ground under it (11-05, the exteriors seat, on Griz's "the props appear to be drawn on the code-drawn dirt tile despite being inside"): a map's `under`, rows as its own,
@@ -605,9 +605,10 @@
   // a cut stub stands a little above the highest open floor around it (so a stub beside the ledge is cut at the ledge)
   function stubTop(m, s) {
     var z = 0;
-    [[-1, 0], [0, -1], [-1, -1], [1, 0], [0, 1]].forEach(function (d) { var n = m.at(s.x + d[0], s.y + d[1]); if (n && n.open) z = Math.max(z, n.gz); });
+    [[-1, 0], [0, -1], [-1, -1], [1, 0], [0, 1]].forEach(function (d) { var n = m.at(s.x + d[0], s.y + d[1]); if (n && n.open && !n.perch) z = Math.max(z, n.gz); });
     return z + STUB;
   }
+  iso.stubTop = stubTop; // (`perch`, 12-21: a stub stood on for a fight -- the funerary's tombs, js/solskaft.js SK.tombs -- is open to the rules and still drawn as the stub it is)
   // a rock square: the far wall's two faces rising into the dark, or the near wall cut to a stub with its section showing
   function rockCanvas(m, s) {
     var key = s.x + ',' + s.y;
@@ -615,7 +616,7 @@
     var stone = iso.ramp('stone'), outline = iso.ramp('outline')[0], blueR = iso.ramp('blue'), silverR = iso.ramp('silver');
     var far = s.rock === 'far';
     // a face's foot: the open neighbour's floor, or the top of a cut stub in front of it; a face toward solid rock is never seen
-    function foot(x, y) { var n = m.at(x, y); return !n ? null : n.open ? n.gz : n.rock === 'near' ? stubTop(m, n) : null; }
+    function foot(x, y) { var n = m.at(x, y); return !n ? null : n.open && !n.perch ? n.gz : n.rock === 'near' ? stubTop(m, n) : null; }
     var fR = foot(s.x + 1, s.y), fL = foot(s.x, s.y + 1);
     // (a floor of built rooms -- m.def.wallFt, Sólskaft's street, js/skart.js, 11-12, Griz: "The way we're doing transparency ... is weird - wall stub method instead?": its walls
     // stand their storey with a dressed top, not up into the dark; a wall with floor only behind it still shows its top)

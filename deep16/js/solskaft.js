@@ -298,7 +298,10 @@
     // (12-19, his note on Asmund's card, "nothing happened, niche should be clickable", and his NOTE at 15,29 "card not triggered?": the funerary's niches, shrines and signs
     // stand on solid squares, which iso.pick never picks, so a click on one walked nowhere -- each USE in a wall answers a click on its face as a door does, from the square
     // in front of it: walked onto it, then used, as E; the solskaft-inn seat)
+    // (12-21: the funerary's own niches are cut to knee-high slabs, not walls -- SK.nicheClick, below, takes them by what is drawn)
+    if (!best && def.key === SK.BELOW && SK.nicheClick) { var nk = SK.nicheClick(B, sx, sy); if (nk) return nk; }
     if (!best) trigs.forEach(function (tr) {
+      if (def.key === SK.BELOW && tr.script === 'sk:niche') return;
       if (tr.on !== 'use' || !tr.script || /^door_/.test(tr.id || '') || !tr.rect || tr.rect[2] !== 1 || tr.rect[3] !== 1) return;
       var q = tr.rect, s0 = m.at(q[0], q[1]); if (!s0 || s0.open) return;
       [[1, 0], [0, 1]].forEach(function (o) {
@@ -1630,7 +1633,7 @@
     if (a !== 1) return;
     f.asmundTaken = 1; f.blasphemy = (f.blasphemy || 0) + 1; R.give(B, 'asmundhammer', 1, 'Asmund\'s niche'); D.sfx('chest');
     B.card(R.wrap([SK.END.gearTake, SK.END.gearComes]), 300); yield 40;
-    yield* R.encounter(B, 'set', { list: SK.GARRISON_FIGHT.slice(), at: [SK.BLAND.w[0], SK.Y(SK.BLAND.w[1])], flag: 'asmundFought', line: SK.END.gearFight, how: 'down Rekknar\'s stair' });
+    yield* SK.floorFight(B, 'garrison', { seats: SK.GARRISON_SEATS, minGap: 6, flag: 'asmundFought', line: SK.END.gearFight, how: 'down Rekknar\'s stair' }); // (on the funerary's own squares since 12-21: SK.floorFight)
   };
   // the vault doors from the plaza: shut to a party Sólskaft is shut to
   var fireEnd0 = T.fire;
@@ -1670,6 +1673,7 @@
     AT: { hask: [28, 5], crewA: [28, 4], crewSkell: [28, 3], wheelwright: [28, 2] },                 // (x, r: on the top tier's walk, before Geirmund's pried niches at x 29; the wheelwright nearest the stair)
     CATCH: [[30, 2, 3, 5], [28, 6, 1, 3]],                                                           // ([x, r0, w, h]: the east hallway's south end, and the tier's walk coming down to them)
     LAMP: [28, 4],
+    CAM: [28, 3.5, 2],                                                                                   // (where the view goes for the catch: the middle of the four, held two squares low so the words' box is over them and not on them)
     D20: [],                                                                                          // (a bench pins the dice: SK.crewCheck)
     WHO: { hask: { name: 'Hask', sheet: 'pt_hask', side: 'right' }, vivian: { name: 'Vivian', sheet: 'pt_vivian', side: 'left' },
       ingrith: { name: 'Ingrith Scalebeam', sheet: 'pt_ingrith', side: 'right' } },
@@ -1708,11 +1712,11 @@
     SK.sceneLast = sc; D.push(sc); while (!sc.done) yield 1;
     return res;
   };
-  SK.crewGone = function (B) { // (off the floor: their figures, their words and the catch)
+  SK.crewGone = function (B, lampStays) { // (off the floor: their figures, their words and the catch)
     var R = D.roam, src = R.def && R.def.src8;
     B.units = B.units.filter(function (u) { return !(typeof u.npc === 'string' && SK.isCrew(u.npc)); });
     if (src) src.triggers = src.triggers.filter(function (t) { return !(t.town === 'talk' && SK.isCrew(t.npc)) && !/^ncCatch/.test(t.id || ''); });
-    if (R.def && R.def.ownLights) R.def.ownLights = R.def.ownLights.filter(function (l) { return l.id !== 'ncLamp'; });
+    if (!lampStays && R.def && R.def.ownLights) R.def.ownLights = R.def.ownLights.filter(function (l) { return l.id !== 'ncLamp'; });
     D.grid.setup(B.map, B.units);
   };
   SK.renownDown = function () { var H = D.house, C = D.counter; if (H && H.playing && H.cur) H.cur.renown = Math.max(0, (H.cur.renown || 0) - 1); else if (C) C.testRenown = Math.max(0, (C.testRenown || 0) - 1); };
@@ -1722,6 +1726,7 @@
     var st = C.state(B), up = function (h) { return h && !h.dead && h.hp > 0; };
     var viv = st.party.filter(function (h) { return (h.key || h.id) === 'vivian' && up(h); })[0], lead = C.leadOf ? C.leadOf(st) : st.party[0];
     var t = R0.token; B.units.forEach(function (u) { if (typeof u.npc === 'string' && SK.isCrew(u.npc)) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); });
+    yield* SK.camOn(B, SK.CREW.CAM); // (12-21, his "cam could move to the crew": the view goes to them, and the catch's words are over them)
     var r = yield* SK.scene(B, { name: 'Hask', what: 'at Geirmund\'s wedge' }, function* (sc, res) {
       if (!f.crewMet) { f.crewMet = 1; yield sc.narr(Lx('deep.crewCatch')); } else yield sc.narr(Lx('deep.crewAgain'));
       yield sc.by(W.hask, Lx('deep.haskSees'), 'sneer');
@@ -1756,19 +1761,15 @@
       }
     });
     SK.crewLast = { go: r.go };
-    if (r.go === 'leave') return;
-    if (r.go === 'viv') { SK.crewGone(B); yield* SK.crewAfter(B, { sack: true }); return; }
-    if (r.go === 'cut') { SK.crewGone(B); yield* SK.ingrithDown(B, true); return; }
-    // the fight: on a field of the funerary as Asmund's garrison is (js/mines.js M.fieldFight), the story's four; the wheelwright runs when Hask falls (data/foes.js bolts)
-    SK.crewGone(B); var fb = null; f.wheelwrightRan = 0; R0.pulled = null; R0.lastOutcome = null;
-    var list = SK.CREW.IDS.map(function (id) { return SK.CREW.KIND[id]; });
-    yield* D.roam.encounter(B, 'set', { list: list, at: [28, Y(4)], flag: 'crewDealt', title: 'THE NIGHT CREW', line: SK.CREW.WORDS.fight, how: 'at Geirmund\'s wedge', recName: 'Sólskaft: the night crew', enter: function (b) { fb = b; } });
-    var out = R0.pulled || R0.lastOutcome;
-    SK.crewLast.out = out;
-    if (out !== 'won' && !f.crewDealt) return; // (a run: they stand at the wedge again when the floor is laid)
-    f.crewDealt = 1;
-    if (fb && (fb.units || []).some(function (u) { return u.kind === 'wheelwright' && u.fled; })) f.wheelwrightRan = 1;
-    yield* SK.crewAfter(B, { sack: true, fought: true });
+    if (r.go === 'leave') { yield* SK.camOn(B, null); return; }
+    if (r.go === 'viv') { SK.crewGone(B); yield* SK.crewAfter(B, { sack: true }); yield* SK.camOn(B, null); return; }
+    if (r.go === 'cut') { SK.crewGone(B); yield* SK.ingrithDown(B, true); yield* SK.camOn(B, null); return; }
+    // the fight: on the funerary's own squares (12-21, his "this should be a roam fight, climbing up stones maybe" -- SK.floorFight), the story's four where they stood, by their
+    // own lamp; the wheelwright runs when Hask falls (data/foes.js bolts). Won, now or after a getaway and a chase: the sack and Ingrith (R.engage, below)
+    SK.crewGone(B, true); f.wheelwrightRan = 0; R0.lastOutcome = null;
+    var CS = SK.CREW, F0 = D.fight && D.fight('crew');
+    yield* SK.floorFight(B, 'crew', { seats: CS.IDS.map(function (id) { return [CS.KIND[id]].concat(CS.AT[id]); }), minGap: 2, flag: 'crewDealt', line: CS.WORDS.fight, how: 'at Geirmund\'s wedge', music: F0 && F0.music });
+    SK.crewLast.out = R0.lastOutcome;
   };
   // dealt with: the sack in the pack, and Ingrith down with the ledger
   SK.crewAfter = function* (B, o) {
@@ -1865,4 +1866,163 @@
     { id: 'doorshield', key: 'solskaft_below', label: 'THE DOOR-SHIELD: Audun\'s niche, by the ledger\'s warrant', note: 'On the east side\'s base tier by Audun\'s wedge, the crew dealt with and Ingrith\'s warrant given. E on the niche west of you: the shield off his chest, and the ask to put it on Lymen.', at: [24, 6], hour: 10, flags: { crewMet: 1, crewDealt: 1, warrantShield: 1 } },
     { id: 'shieldkept', key: 'solskaft_below', label: 'THE DOOR-SHIELD, THE SACK KEPT: taken with no warrant', note: 'The crew dealt with and their sack kept, no warrant given. E on Audun\'s niche west of you: LEAVE IT or TAKE IT -- taken, the first game\'s words, and the ask to put it on Lymen; Sólskaft already shut by the sack (12-10, his "letting those that kept the sack take the shield").', at: [24, 6], hour: 10, flags: { crewMet: 1, crewDealt: 1, sackKept: 1 } }
   );
+})();
+
+// ================================================================ THE FUNERARY'S FIGHTS ON ITS OWN FLOOR, ITS TOMBS CLIMBED, ITS NICHES UNDER THE MOUSE (2026-12-21, the seat
+// solskaft-1221, on his ear file of 12-22 0236Z: "yes - but why is the garrison's fight not a roam-fight?"; "cam could move to the crew", "this should be a roam fight, climbing
+// up stones maybe"; "I don't know that I could find it - see how weird the click to move was working as well"). THE FIGHTS: the garrison down Rekknar's stair for Asmund's hammer
+// and the night crew at Geirmund's wedge were pulled onto a field cut from the floor (js/mines.js M.fieldFight); they are fought where the party stands now, as the Gulch's lad
+// and the road's squad are (M.inPlace). THE TOMBS: a niche row is a wall to the walk, drawn as a slab a little over the tier behind it; while a fight is on, the slabs are ground:
+// up onto one, ten feet of movement (difficult ground), and over it to the next tier. The dead's rows are 2-18 of the tiers. After it they are walls again, and anyone left on one
+// steps down. THE CLICK: since 12-19 a niche answered a click on a wall's face, 52 px of it, from the edge in front -- but the slabs are cut to the knee, so those 52 px were the
+// slab behind, the walk behind that, and more: a click on Audun's slab, or by it, took a niche a tier up and walked the party there. A niche is clicked by what is drawn of it
+// now, reached from the nearest square beside it, and named under the mouse
+(function () {
+  var D = window.D16, SK = D.solskaft, M = D.mines, R = D.roam, G = D.grid; if (!SK || !M || !R) return;
+  var Y = function (r) { return SK.Y(r); };
+
+  // ---------------------------------------------------------------- the tombs, stood on for a fight
+  SK.TOMBS = [[8, 2, 14, 18], [23, 2, 29, 18]]; // ([x0, r0, x1, r1]: the two flights of tiers between the hallways and the chamber)
+  SK.tombSquares = function (m) {
+    var out = []; SK.TOMBS.forEach(function (b) { for (var x = b[0]; x <= b[2]; x++) for (var r = b[1]; r <= b[3]; r++) { var s = m.at(x, Y(r)); if (s && (s.perch || (!s.open && s.rock === 'near'))) out.push(s); } });
+    return out;
+  };
+  SK.tombs = function (B, on) {
+    var m = B.map, def = m && m.def; if (!def || !m.sq || !!m.tombsOn === !!on) return 0;
+    var list = SK.tombSquares(m), tops = list.map(function (s) { return D.iso.stubTop(m, s); });
+    list.forEach(function (s, i) {
+      if (on) { s.perch = { gz: s.gz, difficult: s.difficult }; s.open = s.walk = s.difficult = true; s.gz = tops[i]; }
+      else { s.gz = s.perch.gz; s.difficult = s.perch.difficult; s.open = s.walk = false; delete s.perch; }
+    });
+    m.tombsOn = !!on; if (on) { m.climb0 = def.climb; def.climb = 2; } else if (m.climb0 == null) delete def.climb; else def.climb = m.climb0; // (`climb`: from the tier below, a slab is over one step)
+    m.tallK = null; m.loZ = null; m.occKey = null; G.setup(m, B.units); B.cache = null;
+    return list.length;
+  };
+  // the fight over: anyone still up on a slab down to the nearest square beside it (the party by a step, seen)
+  SK.offTombs = function* (B) {
+    var m = B.map, R0 = B.roam; if (!m || !m.tombsOn) return;
+    var spot = function (u) {
+      for (var k = 1; k <= 3; k++) { var best = null, bd = 1e9; for (var dy = -k; dy <= k; dy++) for (var dx = -k; dx <= k; dx++) { var s = m.at(u.x + dx, u.y + dy); if (!s || !s.open || s.perch || !G.canStand(u, s.x, s.y)) continue; var d = Math.abs(dx) + Math.abs(dy) + Math.abs(s.gz - m.gz(u.x, u.y)) / 100; if (d < bd) { bd = d; best = [s.x, s.y]; } } if (best) return best; }
+      return null;
+    };
+    var ups = B.units.filter(function (u) { var s = m.at(u.x, u.y); return s && s.perch; });
+    for (var i = 0; i < ups.length; i++) { var u = ups[i], q = spot(u); if (!q) continue; if (u === R0.token) { yield* R.step(B, u, q); u.anim = 'idle'; u.animT = B.t; } else { u.x = q[0]; u.y = q[1]; u.tween = null; } }
+  };
+
+  // ---------------------------------------------------------------- a set fight on the funerary's squares: `seats` [kind, x, r] each
+  SK.GARRISON_SEATS = [['drillsergeant', 7, 10], ['trooper', 9, 10], ['trooper', 8, 10], ['trooper', 7, 11], ['trooper', 7, 9]]; // (off the stair's foot, 7,12, and onto the head of the hallway's stair to the bier, eight squares or more from Asmund's niche)
+  SK.floorFight = function* (B, why, o) {
+    var Gu = D.gulch, spec = o.seats.map(function (s) { return [s[0], s[1], Y(s[2])]; });
+    var set = { list: spec.map(function (s) { return s[0]; }), at: [spec[0][1], spec[0][2]], flag: o.flag, line: o.line, how: o.how, music: o.music,
+      place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, o.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + SK.Y(u.y); }); },
+      onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, spec, o.minGap); } };
+    SK.floorLast = set;
+    yield* M.inPlace(B, 'sk' + why, set);
+  };
+  // every fight on this floor, a chase after a getaway too: the tombs ground from the spill to the gather's end; the crew's won, the sack and Ingrith
+  var engage0 = R.engage;
+  R.engage = function* (B, grp, lurk, why) {
+    if (!R.def || R.def.key !== SK.BELOW || !grp) { yield* engage0.apply(this, arguments); return; }
+    var f = B.roam.flags, dealt0 = f.crewDealt, foes = (grp.foes || []).slice(), spill0 = grp.onSpill;
+    grp.onSpill = function (B2) { SK.tombs(B2, true); if (spill0) spill0.apply(this, arguments); };
+    try { yield* engage0.apply(this, arguments); yield* SK.offTombs(B); } finally { SK.tombs(B, false); }
+    if (foes.some(function (u) { return u.kind === 'wheelwright' && u.fled; })) f.wheelwrightRan = 1;
+    if (!dealt0 && f.crewDealt && B.roam.mode !== 'over') { SK.crewGone(B); yield* SK.crewAfter(B, { sack: true, fought: true }); }
+  };
+
+  // ---------------------------------------------------------------- the view on someone else for a scene, and back to the party (null)
+  SK.camOn = function* (B, at) {
+    var t = B.roam.token, m = B.map, dn = (at && at[2]) || 0, q = at ? { gx: at[0] - dn, gy: SK.H - 1 - at[1] - dn, gz: m.gz(Math.round(at[0]), Y(Math.round(at[1]))) } : { gx: t.x, gy: t.y, gz: m.gz(t.x, t.y) };
+    if (B.camTo) yield* B.camTo(q, D.iso.zoom, 24); if (D.ui && D.ui.clampCam) D.ui.clampCam();
+    SK.camLast = at ? at.slice() : null;
+  };
+
+  // ---------------------------------------------------------------- the niches under the mouse: a slab by its drawn top and faces, the front-most thing at the point
+  SK.nicheClick = function (B, sx, sy) {
+    var iso = D.iso, m = iso.map, trigs = (R.def && R.def.src8 && R.def.src8.triggers) || [], z = iso.inWorld ? 1 : iso.zoom, hw = iso.TW / 2 * z, hh = iso.TH / 2 * z, best = null;
+    trigs.forEach(function (tr) {
+      if (tr.script !== 'sk:niche') return; var s = m.at(tr.rect[0], tr.rect[1]); if (!s || s.open) return;
+      var c = iso.center(s.x, s.y, 0), p = iso.toScreen(c.x, c.y), k = 1 - Math.abs(sx + 0.5 - p.x) / hw; if (k < 0) return;
+      var foot = [[1, 0], [0, 1]].map(function (d) { var n = m.at(s.x + d[0], s.y + d[1]); return n && n.open ? n.gz : null; }).filter(function (v) { return v != null; });
+      var top = iso.stubTop(m, s), low = foot.length ? Math.min.apply(null, foot) : top, y = sy + 0.5;
+      if (y < p.y - top * z - hh * k || y > p.y - low * z + hh * k) return;
+      if (!best || s.x + s.y > best.s.x + best.s.y) best = { tr: tr, s: s };
+    });
+    if (!best) return null;
+    var fl = iso.pick(sx, sy, null); if (fl && fl.x + fl.y > best.s.x + best.s.y) return null; // (the floor in front of it, drawn over it)
+    var t = B.roam.token, sq = null, bl = Infinity;
+    [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(function (d) {
+      var n = m.at(best.s.x + d[0], best.s.y + d[1]); if (!n || !n.open || n.walk === false) return;
+      var l = t.x === n.x && t.y === n.y ? 0 : (R.walkRoute(t, [n.x, n.y]) || { length: 9999 }).length; if (l < bl) { bl = l; sq = [n.x, n.y]; }
+    });
+    return sq ? { trig: best.tr, sq: sq, steps: bl } : null;
+  };
+  // E ON THE NICHE BESIDE THE PARTY: the squares round it were asked corner first, so stood square on to Audun's shield (24, r6, the card's own door) E read the niche a square north
+  // of his, of his line, and at Asmund's hammer the one north of it. On this floor: what it faces, then the niche that holds something, then the four sides, then the corners
+  var use0 = R.useNear;
+  R.useNear = function (B) {
+    var R0 = B.roam, t = R0 && R0.token; if (!t || !R.def || R.def.key !== SK.BELOW) return use0.apply(this, arguments);
+    var at = function (d) { var x = t.x + d[0], y = t.y + d[1], tr = R.useAt(B, x, y); return tr ? { trig: tr, sq: [x, y] } : null; }, f = at(R0.fw); if (f && !(R0.fw[0] && R0.fw[1])) return f;
+    var four = [[-1, 0], [1, 0], [0, -1], [0, 1]].map(at).filter(Boolean), kindOf = function (h) { var n = h.trig.niche && SK.NICHE[h.trig.niche]; return !!n && (n.kind === 'gear' || n.kind === 'pried'); };
+    return four.filter(kindOf)[0] || f || four[0] || use0.apply(this, arguments);
+  };
+  // each niche by whose it is: under the mouse, and on the foot line's E (js/roam.js R.USE_NAME)
+  SK.nicheName = function (n) {
+    var fam = n && SK.BURIAL.FAM[n.wi], nm = fam && fam.name.charAt(0) + fam.name.slice(1).toLowerCase(); if (!fam) return 'the eighth place';
+    return n.kind === 'gear' ? nm + '\'s niche' + (fam.title ? ', the ' + fam.title : '') : n.kind === 'pried' ? 'a pried niche of ' + nm + '\'s line' : 'a niche of ' + nm + '\'s line';
+  };
+  Object.keys(SK.NICHE).forEach(function (k) { if (R.USE_NAME) R.USE_NAME['niche' + k.replace(',', '_')] = SK.nicheName(SK.NICHE[k]); });
+  var map0 = SK.bmap;
+  SK.bmap = M.FLOORS[SK.BELOW].map = function () { var m = map0.apply(this, arguments); m.triggers.forEach(function (t) { if (t.script === 'sk:niche') { t.label = SK.nicheName(SK.NICHE[t.niche]); if (R.USE_NAME) R.USE_NAME[t.id] = t.label; } }); return m; };
+  var floor0 = M.floor;
+  M.floor = function (key) { var def = floor0.apply(this, arguments); if (key === SK.BELOW && def) def.pickFront = true; return def; }; // (a click means the square the eye sees, on a floor of tiers: js/roam.js R.pickZ)
+  // the mouse on a niche: the slab ringed, the way to it, its name -- where the walk's ring marked the floor hidden behind it
+  var hover0 = R.hoverMarks;
+  R.hoverMarks = function (c, B) {
+    var R0 = B.roam, xy = R0.hoverXY, t = R0.token, iso = D.iso;
+    if (!R.def || R.def.key !== SK.BELOW || !xy || B.req || B.menu || (R0.path && R0.path.length)) return hover0.apply(this, arguments);
+    var hk = xy.join() + '|' + t.x + ',' + t.y + '|' + iso.cam.x + ',' + iso.cam.y + '|' + iso.zoom, h = R0.nicheHover;
+    if (!h || h.key !== hk) h = R0.nicheHover = { key: hk, hit: SK.nicheClick(B, xy[0], xy[1]) };
+    if (!h.hit) return hover0.apply(this, arguments);
+    var s = B.map.at(h.hit.trig.rect[0], h.hit.trig.rect[1]), ok = h.hit.steps * 5 <= R.clickFt(), col = ok ? 'rgba(232,208,112,0.95)' : 'rgba(160,160,170,0.85)', top = iso.stubTop(B.map, s);
+    if (ok && h.hit.steps) (R.walkRoute(t, h.hit.sq) || []).forEach(function (q) { iso.rhombus(c, q[0], q[1], G.map.gz(q[0], q[1]), 11); c.fillStyle = 'rgba(232,208,112,0.45)'; c.fill(); });
+    iso.rhombus(c, s.x, s.y, top, 2); c.strokeStyle = col; c.lineWidth = 1.5; c.stroke(); c.lineWidth = 1;
+    var p = iso.center(s.x, s.y, top), q = iso.toScreen(p.x, p.y), nm = SK.nicheName(SK.NICHE[h.hit.trig.niche]), w = D.textWidth(nm) + 8, x = Math.round(Math.max(2, Math.min(D.W - w - 2, q.x - w / 2))), y = Math.round(Math.max(14, q.y - 34 * (iso.zoom || 1)));
+    c.fillStyle = 'rgba(10,8,16,.86)'; c.fillRect(x, y, w, 12); D.text(c, nm, x + 4, y + 2, ok ? '#f8d878' : '#b8b8c8');
+  };
+
+  // ---------------------------------------------------------------- AUDUN'S SHIELD SEEN: the east tiers' niches open toward the bier, away from the eye, so nothing on the screen said
+  // which slab was his. His shield (the art desk's, off niche_gear_shield_y in skfun_p1) lies on it, till it is taken
+  SK.SHIELD_AT = [23, 6];
+  SK.pic.audunShield = function () {
+    var A = SK.art, src = A && A.cell && A.cell('niche_gear_shield_y'), cv = document.createElement('canvas'); cv.width = 24; cv.height = 24; var cx = cv.getContext('2d'); if (!src || !src.canvas) return { canvas: cv, ax: 12, ay: 20, wait: true };
+    cx.save(); cx.beginPath(); cx.ellipse(12, 12, 7.6, 8.8, 0.35, 0, 7); cx.clip(); cx.imageSmoothingEnabled = false; cx.drawImage(src.canvas, 4, 29, 24, 24, 0, 0, 24, 24); cx.restore();
+    return { canvas: cv, ax: 12, ay: 19 };
+  };
+  SK.drawShield = function (ctx, B, lit) {
+    var s = B.map.at(SK.SHIELD_AT[0], Y(SK.SHIELD_AT[1])), pic = SK.shieldPic; if (!s) return;
+    if (!pic || pic.wait) pic = SK.shieldPic = SK.pic.audunShield();
+    var iso = D.iso, z = iso.inWorld ? 1 : iso.zoom, c = iso.center(s.x, s.y, iso.stubTop(B.map, s)), p = iso.toScreen(c.x, c.y);
+    ctx.save(); ctx.imageSmoothingEnabled = false; if (lit != null) ctx.globalAlpha = lit;
+    ctx.drawImage(pic.canvas, Math.round(p.x - pic.ax * z), Math.round(p.y - pic.ay * z), 24 * z, 24 * z);
+    var k = (B.t % 150) / 24; if (lit != null && k < 1) { ctx.globalAlpha = Math.sin(k * Math.PI); ctx.fillStyle = '#f4f8ff'; var gx = Math.round(p.x + 3 * z), gy = Math.round(p.y - 13 * z); ctx.fillRect(gx - 2, gy, 5, 1); ctx.fillRect(gx, gy - 2, 1, 5); } // (the truesilver rim, catching what light there is)
+    ctx.restore();
+  };
+  SK.shieldThere = function (B) { return !!(B && B.roam && B.map && R.def && R.def.key === SK.BELOW && !(B.roam.flags || {}).shieldTaken); };
+  var props0 = D.walls && D.walls.props;
+  if (props0) D.walls.props = function (B) {
+    var out = props0.apply(this, arguments), s = SK.shieldThere(B) && B.map.at(SK.SHIELD_AT[0], Y(SK.SHIELD_AT[1])); if (!s) return out;
+    out.push({ skShield: true, depth: s.x + s.y + 0.3, gz: D.iso.stubTop(B.map, s), layer: 1, draw: function (ctx) { SK.drawShield(ctx, B); } });
+    return out;
+  };
+  // (a slab is a wall to the light, so what lies on it is drawn under the dark: on the walk his shield is laid again over it, plain within thirty feet of the party and a glimmer
+  // farther off -- not while someone stands in front of it)
+  var over0 = R.marksOver;
+  R.marksOver = function (c, B) {
+    if (SK.shieldThere(B) && B.roam.mode === 'walk') {
+      var q = SK.SHIELD_AT, y = Y(q[1]), t = B.roam.token, d = Math.max(Math.abs(t.x - q[0]), Math.abs(t.y - y)), front = B.units.some(function (u) { var a = u.x - q[0], b = u.y - y; return a + b > 1 && a + b < 6 && Math.abs(a - b) <= 1; });
+      if (!front) SK.drawShield(c, B, d <= 6 ? 0.9 : 0.4);
+    }
+    return over0.apply(this, arguments);
+  };
 })();

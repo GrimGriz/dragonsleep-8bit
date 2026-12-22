@@ -11396,6 +11396,96 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preW);
     return;
   }
+  // THE FUNERARY'S FIGHTS ON ITS OWN FLOOR, ITS TOMBS CLIMBED, ITS NICHES UNDER THE MOUSE, 12-21 (mode=solskaft1221; the seat solskaft-1221, on his "why is the garrison's fight
+  // not a roam-fight?", "cam could move to the crew", "this should be a roam fight, climbing up stones maybe", "I don't know that I could find it - see how weird the click to move
+  // was working as well"): (1) the garrison fought on the floor's own squares, six or more from the party, the slabs ground while it lasts, walls after, nobody left on one (RED:
+  // a field cut from the floor, asked for first); (2) the catch with the four of them on the screen (RED: off its edge); (3) the crew fought there too; got away from and caught
+  // again, won once: one sack, Ingrith once, the wheelwright's running kept (RED: a field); (4) a click takes a niche only on what is drawn of it, at four stands (RED: thousands of
+  // points over the walks behind); Audun's slab clicked goes to Audun; (5) his shield lies on it till it is taken, and E beside it names him (RED: neither)
+  if (get('mode', '') === 'solskaft1221') {
+    var repS21 = { checks: [], errors: [] }, memS21 = {}, stGS21 = D.store.get, stSS21 = D.store.set, muS21 = D.music, CS21 = D.counter, RS21 = D.roam, SKs = D.solskaft, fightS21 = RS21.fight;
+    function okS21(what, v) { repS21.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function floorS21(q) { var B = RS21.make(q + '&watch'); D.scenes.length = 0; D.push(B); var s = D.top(), k = 0; if (s && s.baking) { s.baking = false; s.enter(); } while (k++ < 3 && s && s.co) { var st = s.co.next(); if (st.done) break; } return s; }
+    function driveS21(g, o) { // (as nightcrew1210's: words paged on, asks and prompts answered by `ans` in turn; `ask` is called at each ask)
+      var said = [], v, k = 0, st, ans = (o.ans || []).slice();
+      while (k++ < 9000) {
+        if (o.until && o.until()) break;
+        var top = D.top();
+        if (top && CS21 && top instanceof CS21.Counter) {
+          var w = top.wait || {}, bs = top.buttons();
+          if (w.ask) { if (o.ask) o.ask(); var want = ans.length ? ans.shift() : null, ops = bs.filter(function (x) { return x.go === 'opt'; }), b = ops.filter(function (x) { return want == null || new RegExp(want).test(x.label); })[0] || ops[0] || bs[0]; said.push('> ' + (b && b.label)); top.press(b); continue; }
+          if (w.say) { said.push([].concat(w.say).join(' ')); top.press(bs[0]); continue; }
+          if (top.update) top.update(); if (top.done && D.top() === top) D.pop(); continue;
+        }
+        st = g.next(v); v = undefined; if (st.done) break;
+        if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value);
+        if (st.value && st.value.prompt) { var p = st.value.prompt, w2 = ans.length ? ans.shift() : null, oi = p.opts.filter(function (x) { return w2 == null || new RegExp(w2).test(x.label); })[0] || p.opts[0]; said.push('PROMPT > ' + oi.label); v = oi.value; }
+      }
+      return window.DS.stripCodes(said.join(' / '));
+    }
+    function putS21(B, x, y, fw) { var t = B.roam.token; t.x = x; t.y = y; t.tween = null; B.roam.fw = fw || [0, 1]; B.roam.path = null; D.grid.setup(B.map, B.units); B.cards = []; }
+    D.store.get = function (k) { return memS21[k]; }; D.store.set = function (k, v) { memS21[k] = v; }; D.music = function () {};
+    try {
+      var YS = function (r) { return SKs.H - 1 - r; }, TX21 = window.DS.DATA.text, tx21 = function (k) { return [].concat(TX21[k].t).join(' '); };
+      var slabs = function (m) { var n = 0; [[8, 14], [23, 29]].forEach(function (b) { for (var x = b[0]; x <= b[1]; x++) for (var r = 2; r <= 18; r++) { var s = m.at(x, YS(r)); if (s && s.rock === 'near' && s.open) n++; } }); return n; };
+      // each fight ends as `ends` says, in turn, and what the floor was as it began is kept
+      var seen = [], stubS21 = function (ends) {
+        seen = []; RS21.fight = function* (B, foes) {
+          var end = ends[Math.min(seen.length, ends.length - 1)], m = B.map, me = B.roam.members, gap = 1e9; foes.forEach(function (f) { me.forEach(function (u) { gap = Math.min(gap, Math.max(Math.abs(f.x - u.x), Math.abs(f.y - u.y))); }); });
+          var u0 = me.filter(function (u) { return !u.dead; })[0], from = { x: u0.x, y: u0.y }, up = null; // (the slab cheapest to climb onto on a 30-ft move, its cost, and how many squares of floor are reached over one)
+          var rm = D.grid.reach(u0, 30), over = 0; Object.keys(rm).forEach(function (k) { var e = rm[k], s = m.at(e.x, e.y); if (!s || !e.stand || (s.x === u0.x && s.y === u0.y)) return; if (s.rock === 'near') { if (!up || e.cost < up[2]) up = [s.x, s.y, e.cost]; } else if (e.prev) { var q = typeof e.prev === 'string' ? rm[e.prev] : e.prev, sp = q && m.at(q.x, q.y); if (sp && sp.rock === 'near') over++; } });
+          seen.push({ floor: RS21.def.key, map: B.map === D.iso.map, kinds: foes.map(function (u) { return u.kind; }).sort().join(','), gap: gap, slabs: slabs(m), up: up, over: over });
+          if (up) { u0.x = up[0]; u0.y = up[1]; D.grid.setup(m, B.units); } // (one of the party left standing on a slab as it ends)
+          if (end === 'escaped') { me[me.length - 1].left = true; foes.forEach(function (f) { if (f.kind === 'wheelwright') { f.fled = true; f.left = true; } }); }
+          else foes.forEach(function (f) { f.hp = 0; f.dead = true; });
+          yield 1; return end;
+        };
+      };
+      var onSlab = function (B) { return B.units.filter(function (u) { var s = B.map.at(u.x, u.y); return s && s.rock === 'near'; }).length; };
+      // 1. THE GARRISON
+      stubS21(['won']);
+      var B1 = floorS21('?roam=solskaft_below&hour=10&lvl=5&flags=crewMet,crewDealt'), fk1 = RS21.def.key, clb1 = B1.map.def.climb, sl0 = slabs(B1.map); putS21(B1, 15, YS(2), [-1, 0]); B1.roam.keys.push('use');
+      var s1 = driveS21(B1.co, { ans: ['TAKE'], until: function () { return B1.roam.flags.asmundFought && !B1.map.tombsOn; } }), g1 = seen[0] || {};
+      driveS21(B1.co, { until: (function () { var n = 0; return function () { return n++ > 120; }; })() });
+      okS21('the garrison: "' + s1 + '", ' + JSON.stringify(g1) + '; after, the flag ' + B1.roam.flags.asmundFought + ', slabs open ' + slabs(B1.map) + ', climb ' + B1.map.def.climb + ', on a slab ' + onSlab(B1),
+        g1.floor === fk1 && g1.map && g1.kinds === 'drillsergeant,trooper,trooper,trooper,trooper' && g1.gap >= 6 && g1.slabs > 60 && !!g1.up && g1.up[2] >= 10 && g1.up[2] <= 20 && !/FIGHT|SIMPLE/.test(s1) && B1.roam.flags.asmundFought === 1 && slabs(B1.map) === sl0 && B1.map.def.climb === clb1 && onSlab(B1) === 0);
+      // 2. THE CATCH ON THE SCREEN
+      var B2 = floorS21('?roam=solskaft_below&hour=2&lvl=3'), view = null; D.iso.zoom = D.iso.zoom || 1; putS21(B2, 31, YS(6), [0, 1]); B2.focus(B2.roam.token);
+      driveS21(RS21.arrive(B2), { ans: ['LEAVE'], ask: function () { if (!view) view = B2.units.filter(function (u) { return typeof u.npc === 'string' && ['hask', 'crewA', 'crewSkell', 'wheelwright'].indexOf(u.npc) >= 0; }).map(function (u) { var c = D.iso.center(u.x, u.y, B2.map.gz(u.x, u.y)), p = D.iso.toScreen(c.x, c.y); return { who: u.npc, x: Math.round(p.x), y: Math.round(p.y) }; }); } });
+      var bk = D.iso.toScreen(D.iso.center(31, YS(6), B2.map.gz(31, YS(6))).x, D.iso.center(31, YS(6), B2.map.gz(31, YS(6))).y), mid = view ? view.reduce(function (s, p) { return s + p.x; }, 0) / view.length : -1;
+      okS21('the catch: the four at ' + JSON.stringify(view) + ' of ' + D.W + 'x' + D.H + ', their middle ' + Math.round(mid) + '; after LEAVE the party at ' + Math.round(bk.x) + ',' + Math.round(bk.y),
+        !!view && view.length === 4 && view.every(function (p) { return p.x > 20 && p.x < D.W - 20 && p.y > 20 && p.y < D.H; }) && Math.abs(mid - D.W / 2) < D.W / 6 && Math.abs(bk.x - D.W / 2) < D.W / 6);
+      // 3. THE CREW: got away from, caught again, won
+      stubS21(['escaped', 'won']);
+      var B3 = floorS21('?roam=solskaft_below&hour=2&lvl=3'), fk3 = RS21.def.key; putS21(B3, 31, YS(6), [0, 1]);
+      var s3 = driveS21(RS21.arrive(B3), { ans: ['CHALLENGE'] }), fl3 = B3.roam.flags, half = { dealt: fl3.crewDealt, sack: (B3.inv || []).filter(function (x) { return x.id === 'crewsack'; }).length, slabs: slabs(B3.map) };
+      var g3 = B3.roam.groups[0], n3 = 0; if (g3) s3 += ' // ' + driveS21(RS21.engage(B3, g3, false, 'theirs'), { ans: [] });
+      var sack3 = (B3.inv || []).filter(function (x) { return x.id === 'crewsack'; }).reduce(function (a, x) { return a + x.n; }, 0), ing3 = s3.split(tx21('deep.ingrithLedger').slice(0, 30)).length - 1;
+      okS21('the crew: ' + JSON.stringify(seen) + '; got away, ' + JSON.stringify(half) + '; caught and won, crewDealt ' + fl3.crewDealt + ', the sack ' + sack3 + ', Ingrith ' + ing3 + ', the wheelwright ran ' + fl3.wheelwrightRan + ', warrantShield ' + fl3.warrantShield + ', slabs ' + slabs(B3.map) + ', on a slab ' + onSlab(B3),
+        seen.length === 2 && seen[0].floor === fk3 && seen[0].map && seen[0].kinds === 'crewman,hask,skell,wheelwright' && seen[0].gap >= 2 && seen.every(function (q) { return q.slabs > 60 && !!q.up && q.over > 0; }) && !half.dealt && half.sack === 0 && half.slabs === 0
+          && fl3.crewDealt === 1 && sack3 === 1 && ing3 === 1 && fl3.wheelwrightRan === 1 && fl3.warrantShield === 1 && slabs(B3.map) === 0 && onSlab(B3) === 0);
+      RS21.fight = fightS21;
+      // 4. THE CLICKS: a niche answers only on what is drawn of it (its slab at the height of the highest walk beside it and nine pixels), at four stands, every sixth pixel
+      var B4 = floorS21('?roam=solskaft_below&hour=10&lvl=5&flags=crewMet,crewDealt,warrantShield'), m4 = D.iso.map, z4 = D.iso.inWorld ? 1 : D.iso.zoom;
+      var topOf = function (x, y) { var g = -1e9; [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(function (d) { var s = m4.at(x + d[0], y + d[1]); if (s && s.open) g = Math.max(g, s.gz); }); var c = D.iso.center(x, y, g + 9); return D.iso.toScreen(c.x, c.y); };
+      var rows4 = [[24, 6], [28, 8], [15, 4], [24, 12]].map(function (st) {
+        putS21(B4, st[0], YS(st[1])); B4.focus(B4.roam.token); var hit = 0, off = 0;
+        for (var py = 6; py < D.H - 30; py += 6) for (var px = 6; px < D.W - 6; px += 6) { var h = RS21.def.doorClick(B4, px, py); if (!h || h.trig.script !== 'sk:niche') continue; hit++; var tp = topOf(h.trig.rect[0], h.trig.rect[1]); if (py < tp.y - D.iso.TH / 2 * z4 - 2 || Math.abs(px - tp.x) > D.iso.TW / 2 * z4 + 2) off++; }
+        return { at: st, niche: hit, off: off };
+      });
+      putS21(B4, 24, YS(10)); B4.focus(B4.roam.token); var tA = topOf(23, YS(6)), hA = RS21.def.doorClick(B4, Math.round(tA.x), Math.round(tA.y)), nA = hA && SKs.NICHE[hA.trig.niche];
+      okS21('niches clicked, and clicked off their drawing: ' + JSON.stringify(rows4) + '; Audun\'s slab clicked from the tier\'s walk: ' + JSON.stringify(hA && [hA.trig.id, hA.sq[0], YS(hA.sq[1])]) + ' ' + (nA && nA.kind),
+        rows4.every(function (r) { return r.niche > 50 && r.off === 0; }) && !!nA && hA.trig.rect[0] === 23 && hA.trig.rect[1] === YS(6) && nA.kind === 'gear' && Math.abs(hA.sq[0] - 23) + Math.abs(hA.sq[1] - YS(6)) === 1);
+      // 5. THE SHIELD ON THE SLAB, AND E
+      var shp = function (B) { return D.walls.props(B).filter(function (p) { return p.skShield; }).length; };
+      putS21(B4, 24, YS(6), [0, 1]); var u5 = RS21.useNear(B4), nm5 = u5 && (u5.trig.label || RS21.USE_NAME[u5.trig.id]), n5 = shp(B4); B4.roam.flags.shieldTaken = 1; var n5b = shp(B4); delete B4.roam.flags.shieldTaken;
+      okS21('the shield on Audun\'s slab ' + n5 + ', taken ' + n5b + '; E beside it: "' + nm5 + '" at ' + JSON.stringify(u5 && u5.sq), n5 === 1 && n5b === 0 && /Audun/.test(nm5 || '') && u5.sq[0] === 23 && u5.sq[1] === YS(6));
+    } catch (eS21) { repS21.errors.push(String(eS21 && eS21.stack || eS21).slice(0, 900)); }
+    RS21.fight = fightS21; D.store.get = stGS21; D.store.set = stSS21; D.music = muS21;
+    var preS21 = document.createElement('pre'); preS21.id = 'out'; preS21.textContent = 'BENCH16 ' + JSON.stringify(repS21);
+    document.body.appendChild(preS21);
+    return;
+  }
   // THE NIGHT CREW AT GEIRMUND'S WEDGE, AND AUDUN'S DOOR-SHIELD, 12-10 (mode=nightcrew1210; the seat nightcrew-1210, on his "we'll see if we can get the night crew in after
   // these seats are done" and "build with night crew if we have usage after these seats"): (1) the funerary laid with the crew at the pried niches -- Hask, Skell, a crewman,
   // the wheelwright, their lamp, the catch's squares -- and without them once dealt with (RED: nobody stands there); (2) THE CATCH -- a step down the east hallway: the first
