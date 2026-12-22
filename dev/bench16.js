@@ -7,6 +7,8 @@
 if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's nights are slept where the party stands unless a check asks for the room -- deep16/js/inn.js In.sleepsHere, 11-12)
 (function () {
   var D = window.D16, q = location.search;
+  // the fight card's way by name (GRID first since 12-21): pick 0 the simple fight, 1 the grid; any other prompt by its place
+  function wayOf(opts, pick) { return opts.length === 2 && opts[0].label === 'GRID' ? opts[pick ? 0 : 1] : opts[pick || 0]; }
   function get(k, d) { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(q); return m ? decodeURIComponent(m[1]) : d; }
   D.sfx = function () {}; D.music = function () {}; D.clip = function (u, done) { if (done) done(); };
   D.spr.offline = true; // (10-03, the lazy sheets: the fights here are never drawn, so no sheet is fetched and no fight waits on one -- mode=lazy1003 turns it back on)
@@ -4649,10 +4651,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // he falls, the boy's line on the VICTORY panel and the boy run to him behind it, the eight hours, the sheets whole, the crew boss up in the morning's line; 4. in the
   // house: the night, the morning's SAVE asked at the fire, and the fire's LONG REST greyed after it (one in 24 hours)
   if (get('mode', '') === 'gulchcamp1120') {
-    var repGC = { checks: [], errors: [] }, memGC = {}, stGGC = D.store.get, stSGC = D.store.set, muGC = D.music, apGC = window.DS.autoPicks, simGC = D.simple && D.simple.on, GuGC = D.gulch, RGC = D.roam, HGC = D.house, CGC = D.counter, WGC = D.world, MGC = D.mines;
+    var repGC = { checks: [], errors: [] }, memGC = {}, stGGC = D.store.get, stSGC = D.store.set, muGC = D.music, apGC = window.DS.autoPicks, GuGC = D.gulch, RGC = D.roam, HGC = D.house, CGC = D.counter, WGC = D.world, MGC = D.mines;
     function okGC(what, v) { repGC.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     D.store.get = function (k) { return memGC[k] ? JSON.parse(memGC[k]) : null; }; D.store.set = function (k, v) { memGC[k] = JSON.stringify(v); return true; };
-    window.DS.autoPicks = true; D.music = function () { }; if (D.simple) D.simple.on = function () { return false; };
+    window.DS.autoPicks = true; D.music = function () { };
     function floorGC(q) { var B = RGC.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); return B; }
     function wakeGC() { var m = D.top(); if (!(m instanceof HGC.Morning)) return ''; var ls = [], ti = (m.o && m.o.title) || 'MORNING', ln = (m.o && m.o.line) || ''; for (var k = 0; k < 24 && !m.over; k++) { if (m.phase === 'night') m.next(); else if (m.phase === 'dawn') { ls = m.dawnLines(); m.next(); } else if (m.phase === 'picks') { (m.due || []).forEach(window.DS.R.autoPicks); if (m.pm) m.pm.close(); m.update(); } else m.cancel(); } if (D.top() === m) D.pop(); return 'WOKE ' + ti + ': ' + ln + ' ' + ls.filter(Boolean).join(' '); }
     // Gu.fire run on floor B to its end: the fire's screen answered from `ans` by label (a greyed one refused, then the last), the watches begun, each fight driven (the crew
@@ -4792,7 +4794,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         GuGC.showBossHp = 0; HGC.playing = false; HGC.cur = null;
       }
     } catch (eGC) { repGC.errors.push(String(eGC && eGC.stack || eGC).slice(0, 900)); }
-    GuGC && (GuGC.watchRoll = roll0); D.store.get = stGGC; D.store.set = stSGC; D.music = muGC; window.DS.autoPicks = apGC; if (D.simple && simGC) D.simple.on = simGC;
+    GuGC && (GuGC.watchRoll = roll0); D.store.get = stGGC; D.store.set = stSGC; D.music = muGC; window.DS.autoPicks = apGC;
     if (errs.length) repGC.errors = repGC.errors.concat(errs);
     var preGC = document.createElement('pre'); preGC.id = 'out'; preGC.textContent = 'BENCH16 ' + JSON.stringify(repGC);
     document.body.appendChild(preGC);
@@ -6565,7 +6567,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         };
         var fieldA = function (B, pick, set) { // (a field fight called up where the party stands, the encounter's card answered `pick` (0 FIGHT): the field pushed, not fought)
           var g = RGA.encounter(B, 'set', set), st, v, k = 0;
-          while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[pick || 0].value; }
+          while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = wayOf(st.value.prompt.opts, pick).value; }
           var b = D.top(); if (b === B) return { b: null, g: g };
           if (b.baking) { b.baking = false; b.enter(); }
           return { b: b, g: g };
@@ -6574,7 +6576,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var turnA = function (b) { var v, r, y, k = 0; while (b.co && k++ < 20000) { r = b.co.next(v); v = undefined; if (r.done) return null; y = r.value; if (typeof y === 'number' || !y || y.fx || y.entry || y.scene) continue; if (y.prompt) { v = y.prompt.opts[0].value; continue; } if (y.turn) { if (y.turn.side === 'party') return y.turn; v = { do: 'end' }; } } return null; };
         D.store.get = function (k) { return memA[k] ? JSON.parse(memA[k]) : null; }; D.store.set = function (k, v) { memA[k] = JSON.stringify(v); return true; };
         window.DS.autoPicks = true; D.music = function () { };
-        try { skA = window.localStorage.getItem(SGA.KEY); window.localStorage.removeItem(SGA.KEY); } catch (eK) { }
+        
         try {
           D.seed = 1208;
           if (wantA(7)) {
@@ -6631,7 +6633,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             HGA.playing = false; HGA.cur = null;
           }
         } catch (eGl) { repA.errors.push('glowseep: ' + String(eGl && eGl.stack || eGl).slice(0, 900)); }
-        finally { D.store.get = stGA; D.store.set = stSA; D.music = muA; window.DS.autoPicks = apA; try { if (skA != null) window.localStorage.setItem(SGA.KEY, skA); } catch (eK2) { } if (HGA) { HGA.playing = false; HGA.cur = null; } }
+        finally { D.store.get = stGA; D.store.set = stSA; D.music = muA; window.DS.autoPicks = apA; if (HGA) { HGA.playing = false; HGA.cur = null; } }
       }
     } catch (eA) { repA.errors.push(String(eA && eA.stack || eA).slice(0, 900)); }
     D.d = d0A;
@@ -8796,7 +8798,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     // AI to its end and back on the floor, else got away from at once
     function fieldF2(B, pick, run, hook) { // (hook(b): a look at the field, or a thing done there, before it is fought)
       var R0 = B.roam, g = RF.encounter(B, 'steps'), st, v, k = 0, asked = null;
-      while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { asked = st.value.prompt; v = asked.opts[pick || 0].value; } }
+      while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { asked = st.value.prompt; v = wayOf(asked.opts, pick).value; } }
       var b = D.top(); if (b === B) return { b: null, asked: asked, units: [] };
       if (b.baking) { b.baking = false; b.enter(); }
       var out = { b: b, asked: asked, simple: !!b.o.simple, map: b.map.def, units: b.units.slice() };
@@ -8808,7 +8810,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     }
     D.store.get = function (k) { return memF2[k] ? JSON.parse(memF2[k]) : null; }; D.store.set = function (k, v) { memF2[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function (k) { mus2.push(k); };
-    try { sk0 = window.localStorage.getItem(D.simple.KEY); window.localStorage.removeItem(D.simple.KEY); } catch (eK) { } // (OPTIONS' RANDOM FIGHTS at its default: simple)
+    
     try {
       D.seed = +get('seed', 1022);
       // 1. THE WORKINGS (his "threw me straight in the wet - boss music still doesn't stop after landlord gets bucket"). The door first: the situations page's LIVE base opened
@@ -8837,8 +8839,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var BS = testF2('?roam=glowseep&hour=22'), RS = BS.roam; RS.token.x = 20; RS.token.y = 14; D.grid.setup(BS.map, BS.units); BS.focus(RS.token); // (in the bog, where its fights come)
       var crew0 = crewOf(BS), at0 = [RS.token.x, RS.token.y]; mus2.length = 0;
       var fS = fieldF2(BS, 0, true), crew1 = crewOf(BS), ourS = fS.units.filter(function (u) { return u.side === 'party' && !u.familiar; });
-      okF2('a fight on the Glowseep by night goes to a field of its own (' + (fS.b ? fS.map.name + ', ' + fS.b.map.w + ' x ' + fS.b.map.h + ', ' + (fS.simple ? 'simple' : 'the grid') : 'none') + ' by OPTIONS\' RANDOM FIGHTS), its card ' + (fS.asked ? fS.asked.opts.map(function (o) { return o.label; }).join(' / ') : 'none') + ': ' + (RS.last && RS.last.who),
-        !!fS.b && fS.b !== BS && fS.map === D.MAPS['mine-field'] && fS.simple && !!fS.asked && fS.asked.opts[0].label === 'FIGHT' && fS.asked.opts[1].label === 'ON THE GRID');
+      okF2('a fight on the Glowseep by night goes to a field of its own (' + (fS.b ? fS.map.name + ', ' + fS.b.map.w + ' x ' + fS.b.map.h + ', ' + (fS.simple ? 'simple' : 'the grid') : 'none') + ' by SIMPLE), its card ' + (fS.asked ? fS.asked.opts.map(function (o) { return o.label; }).join(' / ') : 'none') + ': ' + (RS.last && RS.last.who),
+        !!fS.b && fS.b !== BS && fS.map === D.MAPS['mine-field'] && fS.simple && !!fS.asked && fS.asked.opts[0].label === 'GRID' && fS.asked.opts[1].label === 'SIMPLE');
       okF2('the crew not in it (its side: ' + fS.units.map(function (u) { return u.npc || u.id.split('-').pop(); }).join(' ') + '), the floor\'s four in it, and on the floor the crew as they were, unhurt (' + crew1 + ')',
         !!fS.b && !fS.units.some(function (u) { return u.npc; }) && ourS.length === RS.members.length && ourS.every(function (u) { return RS.members.some(function (w) { return w.id === u.id; }); }) && crew1 === crew0 && crew0.split(' ').length === 3);
       okF2('fought to its end (' + fS.res + '): back on the floor on its square (' + RS.token.x + ',' + RS.token.y + '), the tally by the night\'s table (' + Object.keys(RS.kills).join(', ') + '), the fight counted for THE WORLD\'s hour (' + RS.fights + '), the floor\'s tune after (' + mus2.join(' > ') + ')',
@@ -8909,7 +8911,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okF2('a field fight in the house keeps its play record (' + pl6.length + ', was ' + pl1 + '; the test door\'s kept none: ' + (pl1 - pl0) + '): "' + r6.name + '", ' + r6.fight + ', ' + (r6.rounds || 0) + ' rounds, closed ' + r6.result + ' (the fight ' + f6.res + ')',
         RF.house() && pl1 === pl0 && pl6.length === pl1 + 1 && r6.fight === 'minefield' && /the dens/.test(r6.name || '') && r6.result === f6.res && !!f6.res);
     } catch (eF2) { repF2.errors.push(String(eF2 && eF2.stack || eF2).slice(0, 900)); }
-    D.store.get = stGF2; D.store.set = stSF2; D.music = mu0; try { if (sk0 != null) window.localStorage.setItem(D.simple.KEY, sk0); } catch (eK2) { }
+    D.store.get = stGF2; D.store.set = stSF2; D.music = mu0;
     var preF2 = document.createElement('pre'); preF2.id = 'out'; preF2.textContent = 'BENCH16 ' + JSON.stringify(repF2);
     document.body.appendChild(preF2);
     return;
@@ -9927,7 +9929,6 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       D.seed = +get('seed', 1104); if (InWg) InWg.stay = true;
       var xWg = new XMLHttpRequest(); xWg.open('GET', '../deep16/data/world-near.js', false); xWg.send(); (0, eval)(xWg.responseText);
-      try { var xWt = new XMLHttpRequest(); xWt.open('GET', '../deep16/data/world-tiles.js', false); xWt.send(); (0, eval)(xWt.responseText); } catch (eWt) { repWg.errors.push('world-tiles: ' + eWt); } // (the top-down view's ground, for its draw)
       WWg.index();
       // 1. THE ROAD AS ONE LINE OF MILES: the Pit to the fork to Silverton, the inn's mile on it, the cart's pace
       var RWg0 = WgB.route(), Lg0 = WgB.legs(0);
@@ -9945,8 +9946,6 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var scM = stageWg(hourWg(6, 12), RWg0.inn, {}), cvWg = document.createElement('canvas'); cvWg.width = D.W; cvWg.height = D.H; var gWg = cvWg.getContext('2d'); WgB.drawn = null;
       scM.zi = 0; scM.zpx = scM.zooms()[0]; scM.draw(gWg); var drawnM = WgB.drawn, wM = WgB.now(), mwM = WWg.map('world'), hxM = WWg.worldHexOf(wM.pt[0], wM.pt[1]), onRoadM = !!mwM.road[WWg.K(hxM[0], hxM[1])];
       okWg('the mark on the hex view at noon on WAGON DAY, the party at the inn: drawn at ' + JSON.stringify(drawnM) + ', the wagon ' + (RWg0.inn - wM.s).toFixed(1) + ' mi south of the inn on THE WORLD\'s road hex ' + hxM + ' (road ' + onRoadM + '), the party\'s map ' + WWg.M().key, !!drawnM && wM.leg === 'south' && onRoadM && WWg.M().key === 'near');
-      var okTop = true; try { if (WWg.OV) { WWg.OV.open(scM); if (scM.view === 'tiles') { scM.ov.zi = 0; scM.draw(gWg); WWg.OV.close(scM); } else okTop = false; } } catch (eT) { okTop = false; repWg.errors.push('top-down: ' + eT); }
-      okWg('the top-down view draws it too (' + okTop + ')', okTop);
       // 4. THE ROAD BY DAY: the four one hex south of the wagon at ten on WAGON DAY; a step north meets it -- the talk, the silent read, the lie heard (the dice pinned), the second look, seen through; Lymen's word; the fight
       var w10 = WgB.at(hourWg(6, 10), {}), scA = stageWg(hourWg(6, 10), w10.s - 5 * 0.95, {});
       InWg.pinned = [15, 18]; var metA = stepWg(scA, WWg.M().w), scA1 = D.top(), fA = HWg.cur.flags;
@@ -11136,7 +11135,6 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       D.seed = +get('seed', 1208);
       var xCc = new XMLHttpRequest(); xCc.open('GET', '../deep16/data/world-near.js', false); xCc.send(); (0, eval)(xCc.responseText);
-      try { var xCt = new XMLHttpRequest(); xCt.open('GET', '../deep16/data/world-tiles.js', false); xCt.send(); (0, eval)(xCt.responseText); } catch (eCt) { repCc.errors.push('world-tiles: ' + eCt); }
       WCc.index();
       // 5 THE WAGON COMING NORTH AT A WALK (eyes-wagon-mark-debug-1124): the show's mark beat, noon on WAGON DAY -- the wagon south of the inn on its south leg; two hours on (the
       // clock as a wait moves it) its mile on the road is the cart's pace further, nearer the inn, so north (the beat's own words: "South down the Pit road ... coming north at a walk")
@@ -11468,6 +11466,17 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okAS('SIMPLE: Pack Tactics with the other wolf standing', pack()); okAS('SIMPLE: Sneak Attack with the fighter standing', sneak());
       W[1].conds.asleep = true; okAS('SIMPLE: none with the other wolf asleep', !pack()); W[1].conds = {};
       W[1].hp = 0; W[1].dead = true; okAS('SIMPLE: none for the last wolf standing', !pack());
+      // Martial Advantage (his "yes to martial advantage"): the hobgoblin's 2d6, the other one off on its own line
+      var BM = D.npcFight('?npc=hobgoblin,hobgoblin&vs=fighter:3&lvl=3', {}); D.battle = BM; BM.enter(); var kM = 0; while (!BM.order.length && kM++ < 400) BM.co.next();
+      var HM = BM.units.filter(function (u) { return u.kind === 'hobgoblin'; }), fM = BM.units.filter(function (u) { return u.side === 'party'; })[0]; BM.units = [HM[0], HM[1], fM];
+      put(fM, 2, 3); put(HM[0], 3, 3); put(HM[1], 8, 5); D.grid.setup(D.grid.map, BM.units);
+      var mart = function () { var c = [], c0 = BM.card; BM.card = function (l) { c.push(String(l && l.join ? l.join(' ') : l)); return c0.apply(this, arguments); }; fM.hp = fM.maxhp = 200; fM.ac = 5; HM[0].martialAt = null; BM.active = HM[0]; RAS.startTurn(HM[0]);
+        D.d = function (n) { return n === 20 ? 15 : d0AS.apply(this, arguments); }; var at = HM[0].attacks[Object.keys(HM[0].attacks).filter(function (k) { return !HM[0].attacks[k].ranged; })[0]];
+        try { runAS(BM.attack(HM[0], fM, at)); } finally { D.d = d0AS; BM.card = c0; } return /martial/i.test(c.join(' ')); };
+      okAS('on the grid: no Martial Advantage, the other hobgoblin ' + D.grid.dist(HM[1], fM) + ' ft off', !mart());
+      BM.simple = { home: {}, last: {}, m: null, act: null, cam: null, gap: Object.assign({}, SAS.GAP) }; BM.units.forEach(function (u) { SAS.homeOf(BM, u); });
+      okAS('SIMPLE: Martial Advantage with the other hobgoblin standing', mart());
+      HM[1].hp = 0; HM[1].dead = true; okAS('SIMPLE: none for the last hobgoblin standing', !mart()); D.battle = B;
       fi.hp = 0; fi.dead = true; okAS('SIMPLE: no Sneak Attack for the last hero standing', !sneak());
     } catch (eAS) { repAS.errors.push(String(eAS && eAS.stack || eAS).slice(0, 900)); }
     D.d = d0AS;
@@ -12025,7 +12034,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var s0 = R1.silver; R1.keys.push('use');
       stepB(B, 400, function () { return D.top() instanceof CB.Counter; });
       var sc = D.top(); if (!(sc instanceof CB.Counter)) return { err: 'no word with Barley', s0: s0 };
-      answerB(sc, ['FRONT 5 SP', grid ? 'ON THE GRID' : 'SIMPLE', grid ? '' : 'FIGHT'].filter(Boolean), seen); var sPaid = R1.silver;
+      answerB(sc, ['FRONT 5 SP', grid ? 'GRID' : 'SIMPLE'], seen); var sPaid = R1.silver;
       // the bout: up on top; won by force -- the bruiser down at Barley's first turn
       stepB(B, 600, function () { var s1 = D.top(); return !!s1 && s1 !== B && !!s1.fight; });
       var b = D.top(); if (!b || b === B || !b.fight) return { err: 'no bout', s0: s0, seen: seen.join(' / ') }; if (b.baking) { b.baking = false; b.enter(); }
@@ -13358,7 +13367,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // (mode=hours1028 C3 holds it); 9. Elsbeth's nights to the due (inn.js In.nightsToDue); 10. the floor back the frame its pulled-in fight closes (roam.js R.pullIn0's home): Web
   // Gulch's camp people never on the fight's ground. The dice pinned: every d20 a 19 (a 1 where a save must fail), every other die its half
   if (get('mode', '') === 'records1108') {
-    var repRB = { checks: [], errors: [], notes: [] }, memRB = {}, stGRB = D.store.get, stSRB = D.store.set, muRB = D.music, apRB = window.DS.autoPicks, d0RB = D.d, GGr = D.grid, RUr = D.rules, MGr = D.magic, simOnRB = D.simple && D.simple.on;
+    var repRB = { checks: [], errors: [], notes: [] }, memRB = {}, stGRB = D.store.get, stSRB = D.store.set, muRB = D.music, apRB = window.DS.autoPicks, d0RB = D.d, GGr = D.grid, RUr = D.rules, MGr = D.magic;
     function okRB(what, v) { repRB.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     function runRB(g, cap) { var v, k = 0, st; while (g && k++ < (cap || 4000)) { st = g.next(v); v = undefined; if (st.done) return st.value; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
     function mkRB(q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 400) Bx.co.next(); Bx.dark = false; return Bx; }
@@ -13475,7 +13484,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 10. THE FLOOR BACK AS ITS FIGHT CLOSES (his Web Gulch, 11-08 ~03:00Z: "there's a second where a small child appears on the screen?" after the ettercap, and "a generic
       // man" after the spiders -- the gulch's drummer boy and silk-cutter drawn on the fight's ground from the fight's camera for two frames after E on the last card)
       pinRB(19);
-      if (D.simple) D.simple.on = function () { return false; };
+     
       // (the ettercap's own field fight CUT 11-20, his "4 - good cut, these are better (on roam encounters)" -- its lair is fought in place, mode=gulchlair1120; the floor back after a
       // field fight closes is read here on the ettercap's four pulled onto the field directly, as the camp's watch fights still are)
       ['spiders', 'ettercap'].forEach(function (which) {
@@ -13497,7 +13506,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       });
       } catch (eS) { repRB.errors.push('section 10: ' + String(eS && eS.stack || eS).slice(0, 500)); }
     } catch (eRB) { repRB.errors.push(String(eRB && eRB.stack || eRB).slice(0, 900)); }
-    D.d = d0RB; D.store.get = stGRB; D.store.set = stSRB; D.music = muRB; window.DS.autoPicks = apRB; if (D.simple && simOnRB) D.simple.on = simOnRB;
+    D.d = d0RB; D.store.get = stGRB; D.store.set = stSRB; D.music = muRB; window.DS.autoPicks = apRB;
     var preRB = document.createElement('pre'); preRB.id = 'out'; preRB.textContent = 'BENCH16 ' + JSON.stringify(repRB);
     document.body.appendChild(preRB);
     return;
@@ -13668,7 +13677,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function topSL() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } return s; }
     D.store.get = function (k) { return memSL[k] ? JSON.parse(memSL[k]) : null; }; D.store.set = function (k, v) { memSL[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    [SSl.KEY, SSl.VKEY, LGl.LKEY].forEach(function (k) { try { keysSL[k] = window.localStorage.getItem(k); window.localStorage.removeItem(k); } catch (eK) { } });
+    [SSl.VKEY, LGl.LKEY].forEach(function (k) { try { keysSL[k] = window.localStorage.getItem(k); window.localStorage.removeItem(k); } catch (eK) { } });
     try {
       D.seed = +get('seed', 1105);
       var wsL = WGl.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(wsL); wsL.enter(); var eL = WGl.M().hex[WGl.K(WGl.state().at[0], WGl.state().at[1])];
@@ -13744,7 +13753,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okSL('7 the picture, the simple fight by night at 8 squares: no light and no darkvision, the floor ' + n7.med + ' (' + n7.unseen + ' squares washed as unseen); no light, Lymen\'s darkvision, ' + d7.med + ' (' + d7.unseen + ' washed: he sees it all, grey); a torch lit, ' + l7.med + ' (' + l7.unseen + ' washed); DARK LOOK on the lit field DEEP ' + ld7.med + ', SOFT ' + l7.med + ', LIGHT ' + ll7.med,
         n7.unseen > 0 && d7.unseen === 0 && l7.unseen === 0 && l7.med > n7.med * 1.5 && l7.med > d7.med && ld7.med < l7.med && l7.med < ll7.med);
       // 8. THE DOORS (js/eyes.js eyes-fieldlight-road-1105): deep16/?world&night&simple=... a fight by night, no light on the field; with &torch, the first of the four's lit
-      var door8 = function (q) { var ws = WGl.make(q); D.scenes.length = 0; D.push(ws); if (ws.baking) { ws.baking = false; ws.enter(); } var kc = (ws.cards[0] && ws.cards[0].keys) || []; if (kc[0]) kc[0][1](); var b = topSL(); D.battle = b; if (b && b.o && b.o.simple && !b.simple) SSl.setup(b); var r = b && b !== ws ? { t: WGl.state().t, tod: WGl.timeOfDay(), fdark: b.fight && b.fight.dark, dark: !!b.dark, fl: flSL(b), torch: b.units.filter(function (u) { return u.torch && u.torch.lit; }).map(function (u) { return u.name; }).join(',') } : null; D.scenes.length = 0; D.push(wsL); return r; };
+      var door8 = function (q) { var ws = WGl.make(q); D.scenes.length = 0; D.push(ws); if (ws.baking) { ws.baking = false; ws.enter(); } var kc = (ws.cards[0] && ws.cards[0].keys) || []; if (kc[1]) kc[1][1](); /* SIMPLE */ var b = topSL(); D.battle = b; if (b && b.o && b.o.simple && !b.simple) SSl.setup(b); var r = b && b !== ws ? { t: WGl.state().t, tod: WGl.timeOfDay(), fdark: b.fight && b.fight.dark, dark: !!b.dark, fl: flSL(b), torch: b.units.filter(function (u) { return u.torch && u.torch.lit; }).map(function (u) { return u.name; }).join(',') } : null; D.scenes.length = 0; D.push(wsL); return r; };
       var dn8 = door8('?world&fresh&noenc&night&simple=goblin,goblin,hobgoblin'), dt8 = door8('?world&fresh&noenc&night&torch&simple=goblin,goblin,hobgoblin'), db8 = door8('?world&fresh&noenc&night&simple=goblin,goblin,bandit'); // (foes that all see in the dark since 11-13: a bandit among them brings his own torch -- deep16/js/aidark.js; db8)
       okSL('8 the doors: &night ' + JSON.stringify(dn8) + '; &night&torch ' + JSON.stringify(dt8), !!dn8 && dn8.dark && dn8.fl === 0 && !dn8.torch && !!dt8 && dt8.dark && dt8.fl === 1 && !!dt8.torch);
       okSL('8 a bandit among the goblins by night brings his own torch, and the field is lit dim for all (11-13, the AI lights up): ' + JSON.stringify(db8), !!db8 && db8.dark && db8.fl === 1 && db8.torch === 'Bandit');
@@ -13778,7 +13787,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function nmTG(Bx, w) { return w ? (w.side === 'party' ? w.name : (Bx.shortName ? Bx.shortName(w) : w.name)) : 'none'; }
     D.store.get = function (k) { return memTG[k] ? JSON.parse(memTG[k]) : null; }; D.store.set = function (k, v) { memTG[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    [SSg.KEY, SSg.VKEY, LGg.LKEY].forEach(function (k) { try { keysTG[k] = window.localStorage.getItem(k); window.localStorage.removeItem(k); } catch (eK) { } });
+    [SSg.VKEY, LGg.LKEY].forEach(function (k) { try { keysTG[k] = window.localStorage.getItem(k); window.localStorage.removeItem(k); } catch (eK) { } });
     try {
       D.seed = +get('seed', 1105);
       try { // (secTG: each section its own, so one that throws hides none after it)
@@ -14029,7 +14038,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function nearFt(b) { var ps = b.units.filter(function (u) { return u.side === 'party' && !u.familiar && GF5.standing(u); }), fs = b.units.filter(function (u) { return u.side === 'foe' && GF5.standing(u); }), lo = 1e9; ps.forEach(function (p) { fs.forEach(function (f) { lo = Math.min(lo, GF5.dist(p, f)); }); }); return lo; }
     D.store.get = function (k) { return memF5[k] ? JSON.parse(memF5[k]) : null; }; D.store.set = function (k, v) { memF5[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skF5 = window.localStorage.getItem(D.simple.KEY); window.localStorage.removeItem(D.simple.KEY); } catch (eK) { }
+    
     try {
       D.seed = +get('seed', 1105);
       try { // (secF5: each section its own, so one that throws hides none after it)
@@ -14066,7 +14075,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 3. A FLOOR'S GRID FIGHT (the Glowseep by night, his note's own ground): a random one ON THE GRID 30 to 60 ft apart, the ground between them open; a set fight keeps its 2
       var B3 = testF5('?roam=glowseep&hour=22&at=20,14'), out3 = [];
       for (var k3 = 0; k3 < 3; k3++) {
-        D.seed = 500 + k3; driveF5.pick = function (p) { var i = p.opts.map(function (o) { return o.label; }).indexOf('ON THE GRID'); return p.title === 'ENCOUNTER' && i >= 0 ? i : 0; }; // (the card's ON THE GRID; OPTIONS' default is simple)
+        D.seed = 500 + k3; driveF5.pick = function (p) { var i = p.opts.map(function (o) { return o.label; }).indexOf('GRID'); return p.title === 'ENCOUNTER' && i >= 0 ? i : 0; }; // (the card's ON THE GRID; OPTIONS' default is simple)
         var g3 = RF5.encounter(B3, 'steps'), st3, v3, n3 = 0; while (n3++ < 400 && D.top() === B3) { st3 = g3.next(v3); v3 = undefined; if (st3.done) break; if (typeof st3.value === 'number') B3.t += st3.value; if (st3.value && st3.value.prompt) v3 = st3.value.prompt.opts[driveF5.pick(st3.value.prompt)].value; }
         var b3 = D.top();
         if (b3 !== B3) { if (b3.baking) { b3.baking = false; b3.enter(); } var gp3 = b3.map.def.gap, ft3 = nearFt(b3), row3 = b3.map.def.entry[0][1], px3 = b3.map.def.entry[0][0], between3 = 0, shut3 = 0;
@@ -14200,7 +14209,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       try { // (secF5)
       // 12. THE RESCUE'S BATS BY THE RULE (RULED 11-05, Griz: "approve fight start's exception leans, including the bats at 6-12 in that one story fight"): the dens' rescue
       // (M.rescue), four giant bats, ON THE GRID -- 6 to 12 squares between the fronts; the cloaker's way (section 3) keeps its 2
-      var B12 = testF5('?roam=galleries_g3&flags=cullHired&at=20,10'), out12 = null, pk12 = function (p) { var i = p.opts.map(function (o) { return o.label; }).indexOf('ON THE GRID'); return p.title === 'ENCOUNTER' && i >= 0 ? i : 0; };
+      var B12 = testF5('?roam=galleries_g3&flags=cullHired&at=20,10'), out12 = null, pk12 = function (p) { var i = p.opts.map(function (o) { return o.label; }).indexOf('GRID'); return p.title === 'ENCOUNTER' && i >= 0 ? i : 0; };
       D.seed = 1212; var g12 = MF5.rescue(B12, null, [20, 12]), st12, v12, n12 = 0;
       while (n12++ < 800 && D.top() === B12) { st12 = g12.next(v12); v12 = undefined; if (st12.done) break; if (typeof st12.value === 'number') B12.t += st12.value; if (st12.value && st12.value.prompt) v12 = st12.value.prompt.opts[pk12(st12.value.prompt)].value; }
       var b12 = D.top();
@@ -14209,7 +14218,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         !!out12 && !out12.simple && out12.bats === 4 && out12.gap >= 6 && out12.gap <= 12 && out12.ft === out12.gap * 5 && out12.w === 13 + out12.gap);
       } catch (eS) { repF5.errors.push('section 12: ' + String(eS && eS.stack || eS).slice(0, 400)); }
     } catch (eF5) { repF5.errors.push(String(eF5 && eF5.stack || eF5).slice(0, 900)); }
-    HF5.playing = false; HF5.cur = null; D.store.get = stGF5; D.store.set = stSF5; D.music = muF5; try { if (skF5 != null) window.localStorage.setItem(D.simple.KEY, skF5); } catch (eK2) { }
+    HF5.playing = false; HF5.cur = null; D.store.get = stGF5; D.store.set = stSF5; D.music = muF5;
     var preF5 = document.createElement('pre'); preF5.id = 'out'; preF5.textContent = 'BENCH16 ' + JSON.stringify(repF5);
     document.body.appendChild(preF5);
     return;
@@ -17302,7 +17311,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okIn('THE PIT: on its hex with her, the screen ' + p1.id + ' (' + (p1.faces[0] || '').split(':')[1] + ') -- "' + p1.seen.slice(0, 420) + '"; set down: in tow ' + guestP + ', at the Pit since day ' + atP + ', the world says "' + saidP.slice(0, 60) + '"; E there again is the Pit as before (a screen ' + againP + '); a party that never camped and never saw through, by E: "' + (p2.seen.match(/That's no goblin[^/]*/) || ['nothing'])[0].slice(0, 120) + '" (broken ' + fp2.glamourBroken + ', no seven: ' + /There's a bed/.test(p2.seen) + ')',
         p1.id === 'pitHouse' && /GreyFang's house\. Back of the fighting pit/.test(p1.seen) && /wolf's head chalked/.test(p1.seen) && /That's eight, then\./.test(p1.seen) && /under GreyFang's name now/.test(p1.seen) && !/no goblin/.test(p1.seen) && guestP === undefined && atP === 15 && /GreyFang's house at the Pit/.test(saidP) && !againP && /That's no goblin/.test(p2.seen) && /girl's voice/.test(p2.seen) && /There's a bed/.test(p2.seen) && fp2.glamourBroken === 1 && fp2.childGuest === undefined && /GreyFang pays what the house owes/.test(p1.seen) && /Elvenkind Boots/.test(p1.seen) && /Each one standing gains 250 XP/.test(p1.seen) && fp1.childReward === 1 && rewP.boots === 1 && rewP.xp.every(function (x) { return x >= 250; }));
       // her figure by a camp's fire in a watch's fight on the grid, and on a floor that is not the inn's
-      var fk = beatRd('childcamp', { glamourBroken: 1, glamourSeen: 1, childGuest: 'child', childCamp: 1 }, true), Sk = WIn.state(), eK9 = WIn.M().hex[WIn.K(Sk.at[0], Sk.at[1])], pK9 = null, simK = D.simple && D.simple.on && D.simple.on();
+      var fk = beatRd('childcamp', { glamourBroken: 1, glamourSeen: 1, childGuest: 'child', childCamp: 1 }, true), Sk = WIn.state(), eK9 = WIn.M().hex[WIn.K(Sk.at[0], Sk.at[1])], pK9 = null;
       for (var tk = 0; tk < 40 && !(pK9 && pK9.list && pK9.list.length); tk++) pK9 = WIn.pick(WIn.zoneOf(eK9), true);
       var kidK = null, fireK = null, bK9 = null; if (pK9 && pK9.list.length) { WIn.scene.fight(pK9, eK9, { simple: false, camp: true, data: HIn.living(HIn.cur), dark: true, intro: 'bench', after: function () { } }); bK9 = D.top(); kidK = (bK9.units || []).filter(function (u) { return u.scripted === 'campKid'; })[0] || null; fireK = bK9.fight && bK9.fight.camp; }
       var nearK = kidK && fireK ? Math.max(Math.abs(kidK.x - fireK[0]), Math.abs(kidK.y - fireK[1])) : -1, aloneK = kidK && !bK9.units.some(function (u) { return u !== kidK && u.x === kidK.x && u.y === kidK.y; });
@@ -17694,7 +17703,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     }
     D.store.get = function (k) { return memU[k] ? JSON.parse(memU[k]) : null; }; D.store.set = function (k, v) { memU[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skU = window.localStorage.getItem(D.simple.KEY); window.localStorage.removeItem(D.simple.KEY); } catch (eK) { }
+    
     try {
       D.seed = +get('seed', 1028);
       var xu = new XMLHttpRequest(); xu.open('GET', '../deep16/data/world-near.js', false); xu.send(); (0, eval)(xu.responseText); // (the Silverton area: the benches' page leaves it out)
@@ -17741,7 +17750,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 5. A FIELD CUT FROM THE GULCH: its rim the banks' rock, open to the sky, the floor's webs in it at a giant spider's DC
       function fieldU(x, y) { // (a spider fight called up where the party stands: its field, the squares past the floor's edge and how many rock, the webs carried in)
         var B = testU('?roam=webgulch&hour=12'); at(B, x, y); var g = RU.encounter(B, 'set', { list: ['wolfspider', 'wolfspider'] }), st, v, k = 0;
-        while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) v = st.value.prompt.opts[st.value.prompt.opts.length - 1].value; }
+        while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) v = wayOf(st.value.prompt.opts, 1).value; }
         var b = D.top(); if (b && b.baking) { b.baking = false; b.enter(); }
         var md = b && b !== B && b.map && b.map.def, o = { md: md, rim: 0, n: 0, wb: b && b.webs && b.webs[0], grid: b && !b.simple };
         if (md) for (var yy = 0; yy < md.rows.length; yy++) for (var xx = 0; xx < md.rows[0].length; xx++) { var c = md.cut, fx = c.x0 + [xx, yy][c.turned], fy = c.y0 + [xx, yy][1 - c.turned]; if (fx < 0 || fy < 0 || fx >= RU.def.w || fy >= RU.def.h) { o.n++; if (md.rows[yy].charAt(xx) === '#') o.rim++; } }
@@ -17783,7 +17792,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okU('the test door out by the north mouth: ' + (w7 && w7.kind) + ', the party on ' + S7.at + ' (' + (WU.M().key) + '; the road north of the cut ' + spN.north + ')', !!w7 && w7.kind === 'world' && WU.M().key === 'near' && S7.at.join() === spN.north.join());
     } catch (eU) { repU.errors.push(String(eU && eU.stack || eU).slice(0, 900)); }
     WU.onStep = onStepU; HU.playing = false; HU.cur = null;
-    D.store.get = stGU; D.store.set = stSU; D.music = muU; try { if (skU != null) window.localStorage.setItem(D.simple.KEY, skU); } catch (eK2) { }
+    D.store.get = stGU; D.store.set = stSU; D.music = muU;
     var preU = document.createElement('pre'); preU.id = 'out'; preU.textContent = 'BENCH16 ' + JSON.stringify(repU);
     document.body.appendChild(preU);
     return;
@@ -17794,7 +17803,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   if (get('mode', '') === 'victory1029') {
     var repVc = { checks: [], errors: [] }, memVc = {}, stGVc = D.store.get, stSVc = D.store.set, MVc = D.mines, RVc = D.roam, HVc = D.house, WVc = D.world, SVc = D.simple, muVc = D.music, skVc = null;
     function okVc(what, v) { repVc.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
-    function driveVc(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } return !!(until && until()); }
+    function driveVc(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) v = wayOf(st.value.prompt.opts, 0).value; } return !!(until && until()); }
     function topVc() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveVc(s.co, null, 2); return s; }
     function testVc(q) { var B = RVc.make(q); D.scenes.length = 0; D.push(B); return topVc(); }
     function runVc(B, gen) { var co0 = B.co; B.co = (function* () { yield* gen; yield* co0; })(); }
@@ -17804,7 +17813,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function panVc() { var p = winVc.panel; winVc.panel = null; return p ? { title: p.title, lines: p.lines.map(function (l) { return window.DS.stripCodes(l); }) } : { title: '', lines: [] }; }
     D.store.get = function (k) { return memVc[k] ? JSON.parse(memVc[k]) : null; }; D.store.set = function (k, v) { memVc[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skVc = window.localStorage.getItem(SVc.KEY); window.localStorage.removeItem(SVc.KEY); } catch (eK) { }
+    
     try {
       D.seed = +get('seed', 1029);
       // 1. A FLOOR'S FIGHT (his "can we do victory (xp rewards, etc) on the fight screen instead of the roam screen after return from the fight?"): the dens, a giant bat on its field, simple;
@@ -17845,7 +17854,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var up3 = ['galleries_g3', 'galleries_g4', 'galleries', 'warrens_b'].map(function (k) { testVc('?roam=' + k); return k + ' ' + Object.keys(RVc.def.faceLadders || {}).length; });
       okVc('the other floors\' ladders as they were (' + up3.join(', ') + ')', up3.every(function (s) { return / 0$/.test(s); }));
     } catch (eVc) { repVc.errors.push(String(eVc && eVc.stack || eVc).slice(0, 900)); }
-    HVc.playing = false; HVc.cur = null; D.store.get = stGVc; D.store.set = stSVc; D.music = muVc; try { if (skVc != null) window.localStorage.setItem(SVc.KEY, skVc); } catch (eK2) { }
+    HVc.playing = false; HVc.cur = null; D.store.get = stGVc; D.store.set = stSVc; D.music = muVc;
     var preVc = document.createElement('pre'); preVc.id = 'out'; preVc.textContent = 'BENCH16 ' + JSON.stringify(repVc);
     document.body.appendChild(preVc);
     return;
@@ -17858,7 +17867,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   if (get('mode', '') === 'galleries1029') {
     var repGl = { checks: [], errors: [] }, memGl = {}, stGGl = D.store.get, stSGl = D.store.set, MGl = D.mines, RGl = D.roam, SGl = D.simple, LGl = D.light, muGl = D.music, skGl = null;
     function okGl(what, v) { repGl.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
-    function driveGl(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { driveGl.asked.push(st.value.prompt); v = st.value.prompt.opts[0].value; } } return !!(until && until()); }
+    function driveGl(g, until, cap) { var v, k = 0, st; while (k++ < (cap || 4000)) { if (until && until()) return true; st = g.next(v); v = undefined; if (st.done) return !!(until && until()); if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { driveGl.asked.push(st.value.prompt); v = wayOf(st.value.prompt.opts, 0).value; } } return !!(until && until()); }
     driveGl.asked = [];
     function topGl() { var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } if (s && s.roam) driveGl(s.co, null, 2); return s; }
     function testGl(q) { var B = RGl.make(q); D.scenes.length = 0; D.push(B); return topGl(); }
@@ -17866,7 +17875,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function lightsGl(B) { return (B.lights || []).filter(function (l) { return l.seep; }); }
     D.store.get = function (k) { return memGl[k] ? JSON.parse(memGl[k]) : null; }; D.store.set = function (k, v) { memGl[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skGl = window.localStorage.getItem(SGl.KEY); window.localStorage.removeItem(SGl.KEY); } catch (eK) { }
+    
     try {
       D.seed = +get('seed', 1029);
       // 1. THE WORKING GALLERY'S LIGHT ("lanterns and brightness seem weird here (only from cave mouth)"): dark; by day the mouth's daylight down the passage in, bright at its foot and
@@ -17962,7 +17971,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okGl('Magic Missile at the darkness only in the egg\'s fight (10-30, his "only easter egg magic missiles"): an unseen square ' + JSON.stringify(m9s && m9s.sq) + ' takes the darts with the gimmick ' + (m9s && m9s.darkOn) + ', without it ' + (m9s && m9s.darkOff) + ' (want true, false)',
         !!m9s && !!m9s.sq && m9s.darkOn && !m9s.darkOff);
     } catch (eGl) { repGl.errors.push(String(eGl && eGl.stack || eGl).slice(0, 900)); }
-    D.store.get = stGGl; D.store.set = stSGl; D.music = muGl; try { if (skGl != null) window.localStorage.setItem(SGl.KEY, skGl); } catch (eK2) { }
+    D.store.get = stGGl; D.store.set = stSGl; D.music = muGl;
     var preGl = document.createElement('pre'); preGl.id = 'out'; preGl.textContent = 'BENCH16 ' + JSON.stringify(repGl);
     document.body.appendChild(preGl);
     return;
@@ -17982,7 +17991,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function kindsI(m) { var o = {}; m.props.forEach(function (p) { o[p.kind] = (o[p.kind] || 0) + 1; }); return o; }
     D.store.get = function (k) { return memI[k] ? JSON.parse(memI[k]) : null; }; D.store.set = function (k, v) { memI[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skI = window.localStorage.getItem(SI.KEY); window.localStorage.removeItem(SI.KEY); } catch (eK) { }
+    
     try {
       D.seed = +get('seed', 1029);
       // 1. THE DEEP GALLERY ON THE DIAMONDS: no north-up view, the Wet's stone, the hello says so; &view=top north up as it was; the floors above it north up still
@@ -18038,7 +18047,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         h9 === 12 && !!cu9 && cu9.x === 13 && cu9.y === 27 && h9b === 22 && RI.def.dark && !!dr9 && Math.abs(dr9.x - GI.FIRE[0]) + Math.abs(dr9.y - GI.FIRE[1]) === 1 && !!B9b.roam.token.torch);
       HI.playing = false; HI.cur = null;
     } catch (eI) { repI.errors.push(String(eI && eI.stack || eI).slice(0, 900)); }
-    D.store.get = stGI; D.store.set = stSI; D.music = muI; try { if (skI != null) window.localStorage.setItem(SI.KEY, skI); } catch (eK2) { }
+    D.store.get = stGI; D.store.set = stSI; D.music = muI;
     var preI = document.createElement('pre'); preI.id = 'out'; preI.textContent = 'BENCH16 ' + JSON.stringify(repI);
     document.body.appendChild(preI);
     return;
@@ -18183,7 +18192,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function cardsQ(B) { return (B.cards || []).map(function (c) { return c.lines.join(' '); }).join(' / '); }
     D.store.get = function (k) { return memQ[k] ? JSON.parse(memQ[k]) : null; }; D.store.set = function (k, v) { memQ[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skQ = window.localStorage.getItem(SQ.KEY); window.localStorage.removeItem(SQ.KEY); } catch (eK) { } // (OPTIONS' RANDOM FIGHTS at its default: simple)
+    
     try {
       D.seed = +get('seed', 1028);
       var L8 = function (k) { return [].concat(CQ.L(k)).join(' '); };
@@ -18283,7 +18292,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         D.top() === WQ.scene && !(HQ.cur.guests || []).length && !HQ.cur.flags.daceWith);
       HQ.playing = false; HQ.cur = null;
     } catch (eQ) { repQ.errors.push(String(eQ && eQ.stack || eQ).slice(0, 900)); }
-    D.store.get = stGQ; D.store.set = stSQ; D.music = muQ; try { if (skQ != null) window.localStorage.setItem(SQ.KEY, skQ); } catch (eK2) { }
+    D.store.get = stGQ; D.store.set = stSQ; D.music = muQ;
     var preQ = document.createElement('pre'); preQ.id = 'out'; preQ.textContent = 'BENCH16 ' + JSON.stringify(repQ);
     document.body.appendChild(preQ);
     return;
@@ -18315,7 +18324,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     // a floor's fight called up where the party stands (`set`: its foes), the encounter's card answered `pick` (0 FIGHT, 1 the other way): the field pushed, not fought
     function fieldG(B, pick, set) {
       var g = RG.encounter(B, set ? 'set' : 'steps', set), st, v, k = 0, asked = null;
-      while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { asked = st.value.prompt; v = asked.opts[pick || 0].value; } }
+      while (k++ < 400 && D.top() === B) { st = g.next(v); v = undefined; if (st.done) break; if (typeof st.value === 'number' && D.battle) D.battle.t += Math.max(1, st.value); if (st.value && st.value.prompt) { asked = st.value.prompt; v = wayOf(asked.opts, pick).value; } }
       var b = D.top(); if (b === B) return { b: null, g: g, asked: asked };
       if (b.baking) { b.baking = false; b.enter(); }
       return { b: b, g: g, asked: asked, zoom: D.iso.zoom, units: b.units.slice() };
@@ -18325,7 +18334,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function turnG(b) { var v, r, y, k = 0; while (b.co && k++ < 20000) { r = b.co.next(v); v = undefined; if (r.done) return null; y = r.value; if (typeof y === 'number' || !y || y.fx || y.entry || y.scene) continue; if (y.prompt) { v = y.prompt.opts[0].value; continue; } if (y.turn) { if (y.turn.side === 'party') return y.turn; v = { do: 'end' }; } } return null; }
     D.store.get = function (k) { return memG[k] ? JSON.parse(memG[k]) : null; }; D.store.set = function (k, v) { memG[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skG = window.localStorage.getItem(SG.KEY); window.localStorage.removeItem(SG.KEY); } catch (eK) { } // (OPTIONS' RANDOM FIGHTS at its default: simple)
+    
     try {
       D.seed = +get('seed', 1028);
       // 1. THE SLEEP BOX (his "Use a campfire where you're waiting for an NPC portrait and "the Veterans keep Watch" is cleaner version on the sleep text box. Call sleep long
@@ -18503,7 +18512,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okG('the stalls\' hallway mouths (rock over ' + want11.filter(function (k) { return h11[k]; }).length + ' of ' + want11.length + ' named: by the shaft at rows 11 and 16, by the gate at 21), the hallways\' middles whole (' + not11.filter(function (k) { return !h11[k]; }).length + ' of ' + not11.length + '); drawn faint with the party at 17,20: ' + (D.topview.hallSeen || 0),
         want11.every(function (k) { return h11[k]; }) && not11.every(function (k) { return !h11[k]; }) && (D.topview.hallSeen || 0) > 0);
     } catch (eG) { repG.errors.push(String(eG && eG.stack || eG).slice(0, 900)); }
-    D.store.get = stGG; D.store.set = stSG; D.music = muG; try { if (skG != null) window.localStorage.setItem(SG.KEY, skG); } catch (eK2) { }
+    D.store.get = stGG; D.store.set = stSG; D.music = muG;
     var preG = document.createElement('pre'); preG.id = 'out'; preG.textContent = 'BENCH16 ' + JSON.stringify(repG);
     document.body.appendChild(preG);
     return;
@@ -18549,7 +18558,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     }
     D.store.get = function (k) { return memO[k] ? JSON.parse(memO[k]) : null; }; D.store.set = function (k, v) { memO[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true;
-    var rfO = null; try { rfO = window.localStorage.getItem(SSO.KEY); window.localStorage.removeItem(SSO.KEY); } catch (eR) { } // (OPTIONS' RANDOM FIGHTS at its default: SIMPLE)
+    var rfO = null; 
     try {
       D.seed = +get('seed', 1028);
       okO('the Company is built (deep16/js/company.js loaded: ' + !!COO + ')', !!COO && !!COO.pick);
@@ -18593,9 +18602,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       besideO(B1, [lyU.x, lyU.y]); var l1 = useO(B1, [lyU.x, lyU.y], []);
       okO('Lymen, renown ' + CCO.renownOf(CCO.state(B1)) + ': his word, then "' + LO('hire.lymenWait').slice(0, 40) + '..." -- not hired (' + l1.seen.slice(0, 100) + ')', l1.seen.indexOf(LO('hire.lymenWait')) >= 0 && l1.seen.indexOf(window.DS.DATA.npcs.lymenHex.talk[0].say[0]) >= 0 && B1.roam.members.length === 2);
       // Barley: FRONT 5 SP, he joins, and his bout at once on the sand
-      besideO(B1, [baU.x, baU.y]); var s0O = B1.roam.silver, b1 = useO(B1, [baU.x, baU.y], [0, 0]), bt = boutO(B1), baM = B1.roam.members.filter(function (u) { return u.id === 'barley'; })[0];
+      besideO(B1, [baU.x, baU.y]); var s0O = B1.roam.silver, b1 = useO(B1, [baU.x, baU.y], [0, 1]), bt = boutO(B1), baM = B1.roam.members.filter(function (u) { return u.id === 'barley'; })[0];
       var wonO = bt && bt.res === 'won';
-      okO('Barley: FRONT 5 SP -- "' + [].concat(LO('hire.barleyYes'))[0] + '", joins, "' + LO('hire.barleyBout').slice(0, 40) + '..." FIGHT: the bout on the sand (' + (bt && (bt.b.simple ? 'simple' : 'grid') + ', ' + bt.seen.hero + ' against ' + bt.seen.foe + ', the rail ' + bt.seen.mates + ', its card "' + String(bt.seen.intro).slice(0, 30) + '"') + ')',
+      okO('Barley: FRONT 5 SP -- "' + [].concat(LO('hire.barleyYes'))[0] + '", joins, "' + LO('hire.barleyBout').slice(0, 40) + '..." SIMPLE: the bout on the sand (' + (bt && (bt.b.simple ? 'simple' : 'grid') + ', ' + bt.seen.hero + ' against ' + bt.seen.foe + ', the rail ' + bt.seen.mates + ', its card "' + String(bt.seen.intro).slice(0, 30) + '"') + ')',
         b1.seen.indexOf(LO('hire.barleyAsk')) >= 0 && b1.seen.indexOf([].concat(LO('hire.barleyYes'))[0]) >= 0 && b1.seen.indexOf(LO('g.joins', { name: 'Barley', lvl: 2 })) >= 0 && b1.seen.indexOf(LO('hire.barleyBout')) >= 0 && !!bt && bt.seen.hero.join() === 'barley' && bt.seen.foe.join() === 'cardbruiser' && bt.seen.mates === 2 && bt.seen.intro === LO('hire.barleyBout') && !bt.b.takesParty());
       okO('the bout ' + (bt && bt.res) + ': his word after -- "' + (bt ? bt.word : '').slice(0, 80) + '"; Barley ' + (baM && baM.hp + '/' + baM.maxhp) + ' with the party (' + B1.roam.members.map(function (u) { return u.id; }) + '), the purse ' + s0O + ' > ' + B1.roam.silver,
         !!bt && !!baM && baM.hp >= 1 && B1.roam.members.length === 3 && (wonO ? bt.word.indexOf([].concat(LO('hire.barleyWon'))[0]) >= 0 && B1.roam.silver === s0O : bt.word.indexOf([].concat(LO('hire.barleyLost'))[0]) >= 0 && B1.roam.silver === s0O - 5) && !trigO('barleyBench') && D.top() === B1 && D.roam.def.hexIn === 1);
@@ -18624,7 +18633,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okO('its first beat, NEW GAME: the pick (' + (shN && shN.kind) + '); X back to the title (', !!shN && shN.kind === 'leadpick');
       keyO('b'); okO('X on the pick: the title (' + (D.top() && D.top().kind) + ')', !!D.top() && D.top().kind === 'housetitle');
     } catch (eO) { repO.errors.push(String(eO && eO.stack || eO).slice(0, 900)); }
-    D.store.get = stGO; D.store.set = stSO; try { if (rfO != null) window.localStorage.setItem(SSO.KEY, rfO); } catch (eR2) { }
+    D.store.get = stGO; D.store.set = stSO;
     var preO = document.createElement('pre'); preO.id = 'out'; preO.textContent = 'BENCH16 ' + JSON.stringify(repO);
     document.body.appendChild(preO);
     return;
@@ -18664,7 +18673,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     }
     D.store.get = function (k) { return memX[k] ? JSON.parse(memX[k]) : null; }; D.store.set = function (k, v) { memX[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true;
-    var rf0 = null; try { rf0 = window.localStorage.getItem(SSX.KEY); window.localStorage.removeItem(SSX.KEY); } catch (eR) { } // (OPTIONS' RANDOM FIGHTS at its default: SIMPLE)
+    var rf0 = null; 
     try {
       D.seed = +get('seed', 1022);
       var before8 = JSON.stringify(window.DS.DATA.maps.hex) + JSON.stringify(window.DS.DATA.maps.hex2);
@@ -18696,9 +18705,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var boxSq = null; d1.src8.triggers.forEach(function (t) { if (!boxSq && t.id === 'sign:boxes' && besideX.call(null, B1, t.rect.slice(0, 2))) boxSq = t.rect.slice(0, 2); });
       var wX = boxSq ? useX(B1, boxSq) : { seen: '' };
       okX('the Wall of Boxes behind the SSE bar: the first game\'s sign ("' + wX.seen.slice(0, 60) + '")', /The Wall of Boxes/.test(wX.seen));
-      // Korvin's slate: the brawl in the small sand, the first of the four, FIGHT (the simple screen by default)
+      // Korvin's slate: the brawl in the small sand, the first of the four, SIMPLE
       var R1 = B1.roam, kv = sqX('korvinSlate'); besideX(B1, kv); var s0 = R1.silver; var hero1 = R1.members[0];
-      var sl1 = useX(B1, kv, [0, 0, 0]);
+      var sl1 = useX(B1, kv, [0, 0, 1]);
       okX('Korvin at the slate on the counter screen, on his portrait (' + (sl1.sc && sl1.sc.sheet) + '): "' + LX('hex.korvin').slice(0, 40) + '..." and the card open to the brawl only (' + sl1.seen.split(' / ').filter(function (l) { return /^\[/.test(l); }).join(' ') + ')', !!sl1.sc && sl1.sc.o.name === 'Korvin' && sl1.sc.sheet === 'pt_korvin' && sl1.seen.indexOf(LX('hex.korvin')) >= 0 && /> BRAWL IN THE SMALL SAND/.test(sl1.seen) && !/FREEMAN/.test(sl1.seen) && R1.flags.heardHex === 1);
       var bt1 = boutX(B1), sn1 = boutX.seen, fd = D.MAPS['hex-sand'];
       okX('the bout on the simple screen (' + (bt1 && bt1.b.simple ? 'simple' : 'NOT simple') + ', no running: ' + (bt1 && !bt1.b.takesParty()) + ') on the Hex\'s sand (' + fd.ground + ', ' + fd.rows[SSX.C[1]].charAt(SSX.C[0]) + ' at the middle, the tiers up to ' + fd.heights[0].charAt(0) + '): ' + sn1.hero + ' against ' + sn1.foe + '; the crowd ' + sn1.crowd + ' round it, the party\'s three at the rail (' + sn1.mates + ')',
@@ -18735,12 +18744,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // since 10-28 later (his "kick the party to krenn if a fighter falls (out of the hex and at his shop door - but already serviced)": on this test door, no town under the Hex,
       // stitched where they stand -- the way out to Davos Kren's door is mode=housefix1028)
       var BL = testX('?roam=hex&flags=hex:brawl,hex:freeman,hex:card'), RL = BL.roam, hL = RL.members[0]; RL.silver = 0; hL.hp = 1;
-      var kL = sqX('korvinSlate'); besideX(BL, kL); var slL = useX(BL, kL, [3, 0, 0]);
+      var kL = sqX('korvinSlate'); besideX(BL, kL); var slL = useX(BL, kL, [3, 0, 1]);
       var btL = boutX(BL, function () { return { do: 'end' }; });
       okX('Talmok on the slate (' + slL.seen.split(' / ').filter(function (l) { return /^> /.test(l); }).join(' ') + '), no five in the purse: "' + LX('hex.fronted').slice(0, 30) + '..."; lost (' + (btL && btL.res) + '): "' + (btL ? btL.word : '').slice(0, 90) + '" -- the stitching on Davos\'s face after (since 10-29, mode=notes1029c: ' + (D.top() && D.top().o && D.top().o.id) + '); ' + hL.name + ' stitched to ' + hL.hp + '/' + hL.maxhp + ', no flag, the purse ' + RL.silver,
         /TALMOK, THE CHAMPION/.test(slL.seen) && slL.seen.indexOf(LX('hex.fronted')) >= 0 && !!btL && btL.res === 'lost' && /DOWN ON THE SAND/.test(btL.card) && btL.word.indexOf(LX('hex.lostFronted', { name: hL.name })) >= 0 && btL.word.indexOf(LX('hex.stitched', { name: hL.name })) < 0 && D.top() instanceof CXX.Counter && D.top().o.id === 'davos' && answerX(BL, D.top(), []).indexOf(LX('hex.stitched', { name: hL.name })) >= 0 && hL.hp === Math.max(1, Math.floor(hL.maxhp / 2)) && !RL.flags['hex:talmok'] && RL.silver === 0);
       // ON THE GRID: the brawl again, the grid's own fight on the same sand
-      var BG = testX('?roam=hex&watch'), kG = sqX('korvinSlate'); besideX(BG, kG); useX(BG, kG, [0, 0, 1]); var btG = boutX(BG);
+      var BG = testX('?roam=hex&watch'), kG = sqX('korvinSlate'); besideX(BG, kG); useX(BG, kG, [0, 0, 0]); var btG = boutX(BG);
       okX('ON THE GRID: the full grid on the Hex\'s sand (' + (btG && (btG.b.simple ? 'simple!' : 'the grid')) + ', ' + (btG && btG.res) + ')', !!btG && !btG.b.simple && !btG.b.o.simple && btG.b.map.def === D.MAPS['hex-sand'] && !!btG.res);
       // the third floor: the test door only (his "currently turned off for player access")
       var B3 = testX('?roam=hex&floor=3'), d3 = D.roam.def, off = [], arm = [], lng = [], shut = 0;
@@ -18753,7 +18762,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // the first game's two Hex floors untouched
       okX('the first game\'s hex and hex2 byte for byte as they were', JSON.stringify(window.DS.DATA.maps.hex) + JSON.stringify(window.DS.DATA.maps.hex2) === before8);
     } catch (eX) { repX.errors.push(String(eX && eX.stack || eX).slice(0, 900)); }
-    D.store.get = stGX; D.store.set = stSX; try { if (rf0 != null) window.localStorage.setItem(SSX.KEY, rf0); } catch (eR2) { }
+    D.store.get = stGX; D.store.set = stSX;
     var preX = document.createElement('pre'); preX.id = 'out'; preX.textContent = 'BENCH16 ' + JSON.stringify(repX);
     document.body.appendChild(preX);
     return;
@@ -18924,29 +18933,28 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function farFoe(B, u) { var h = SS.homeOf(B, u), fs = SS.foes(B, u); fs.sort(function (a, b) { var ha = SS.homeOf(B, a), hb = SS.homeOf(B, b); return (Math.abs(hb[0] - h[0]) + Math.abs(hb[1] - h[1])) - (Math.abs(ha[0] - h[0]) + Math.abs(ha[1] - h[1])); }); return fs[0] || null; }
     function cr(q, s) { s = s || 1; var x = q[0] - SS.C[0], y = q[1] - SS.C[1]; return { c: x - y, r: x + y + (s - 1) }; } // (a square's place on the screen: across, down)
     function feet(u) { return D.grid.foot(u, SS.homeOf(D.battle, u)[0], SS.homeOf(D.battle, u)[1]); }
-    try { key0 = window.localStorage.getItem(SS.KEY); window.localStorage.removeItem(SS.KEY); } catch (eK) { }
+    
     var vk0 = null; try { vk0 = window.localStorage.getItem(SS.VKEY); window.localStorage.setItem(SS.VKEY, 'across'); } catch (eV0) { } // (the ACROSS checks first; ISO, the default since 10-21, below)
     // (the lineup as it was drawn, the fronts ACROSS's 2 squares and ISO's 4 -- js/simple.js S.HELD: since 11-05 a fight's fronts are the grid's rule, 6 to 12, and its layout and
     // camera are mode=tuesgrid1105's; here the drawing's own geometry, pinned)
     var gapS0 = SS.FIXED; SS.FIXED = SS.HELD.across;
     try {
       D.seed = +get('seed', 1021);
-      // OPTIONS' RANDOM FIGHTS (js/menu.js gridRows, this game's row)
-      var rrS = window.DS.MENU.gridRows(null).filter(function (r) { return r.label === 'RANDOM FIGHTS'; })[0], r0S = rrS && rrS.get();
-      if (rrS) rrS.step(1); var r1S = rrS && rrS.get(), offS = SS.on(); if (rrS) rrS.step(1); var r2S = rrS && rrS.get();
-      okS('OPTIONS: RANDOM FIGHTS ' + r0S + ' by default, ' + r1S + ' a step on, ' + r2S + ' back', !!rrS && r0S === 'SIMPLE' && r1S === 'FULL GRID' && !offS && r2S === 'SIMPLE' && SS.on());
-      // THE WORLD's card: FIGHT the option's way, the other way its second button
+      // OPTIONS: the RANDOM FIGHTS row gone (js/menu.js gridRows)
+      var rrS = window.DS.MENU.gridRows(null).filter(function (r) { return r.label === 'RANDOM FIGHTS'; })[0];
+      okS('OPTIONS: no RANDOM FIGHTS row (his "Take it out")', !rrS && !SS.on);
+      // THE WORLD's card: GRID, then SIMPLE
       var wsS = WS.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(wsS); wsS.enter();
       var eS = WS.M().hex[WS.K(WS.state().at[0], WS.state().at[1])];
       wsS.encounter({ zone: 'north', list: ['bandit', 'bandit'], mirror: false }, eS);
       var kS = (wsS.cards[0] && wsS.cards[0].keys) || [];
-      okS('the encounter card: ' + kS.map(function (k) { return k[2]; }).join(' / '), kS.length === 2 && kS[0][2] === 'FIGHT' && kS[1][2] === 'ON THE GRID');
-      wsS.cards = []; kS[1][1](); var bG = topS();
+      okS('the encounter card: ' + kS.map(function (k) { return k[2]; }).join(' / '), kS.length === 2 && kS[0][2] === 'GRID' && kS[1][2] === 'SIMPLE');
+      wsS.cards = []; kS[0][1](); var bG = topS();
       okS('ON THE GRID: the grid\'s fight (' + (bG && bG.o && bG.o.simple ? 'simple!' : 'the grid') + ')', !!bG && bG.o && bG.o.simple === false && !bG.simple);
       D.pop();
       // the lineup across the screen: the four on their squares, each row's two a square apart (128 px), none of the foes past the front, the picture's width
       var listS = ['bandit', 'bandit', 'wolf', 'worg', 'wolf'];
-      wsS.fight({ zone: 'north', list: listS, mirror: false }, eS); var B1 = topS(); D.battle = B1;
+      wsS.fight({ zone: 'north', list: listS, mirror: false }, eS, { simple: true }); var B1 = topS(); D.battle = B1;
       if (!B1.simple) SS.setup(B1); SS.place(B1);
       var pS = B1.units.filter(function (u) { return u.side === 'party'; }), fS = B1.units.filter(function (u) { return u.side === 'foe'; });
       var pairs = pS.map(function (h) { var hc = cr(SS.homeOf(B1, h)), f = fS.filter(function (w) { var wc = cr(SS.homeOf(B1, w), w.size); return Math.abs(wc.r - hc.r) <= 0.5; })[0]; return f ? D.grid.dist(h, f) + 'ft/' + ((hc.c - cr(SS.homeOf(B1, f), f.size).c) * 32) + 'px' : '-'; });
@@ -18981,7 +18989,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okS('FIGHT to the end: ' + resS + ' in ' + B1.round + ' rounds; the hand struck the farthest foe (' + far.slice(0, 4).join(', ') + '); ' + struck.length + ' of the four struck', (resS === 'won' || resS === 'lost') && struck.length >= Math.min(4, pS.length) - 1);
       okS('no opportunity attack (' + oaS.length + '); at each of ' + snapN + ' turns\' starts every one back on its own square (' + moved0 + ' stepped off before, ' + off0 + ' off after)', !oaS.length && snapN >= 4 && moved0 > 0 && off0 === 0);
       // THE SPELL EFFECT SCALER: an area at one foe takes it and the nearest of its side -- a cone 3, a line 4, a 10 ft sphere 3, Fireball every one; none of ours
-      wsS.fight({ zone: 'north', list: ['bandit', 'bandit', 'wolf', 'wolf', 'goblin'], mirror: false }, eS); var B2 = topS();
+      wsS.fight({ zone: 'north', list: ['bandit', 'bandit', 'wolf', 'wolf', 'goblin'], mirror: false }, eS, { simple: true }); var B2 = topS();
       var t0S = driveS(B2, function () { return { do: 'end' }; }, function (y) { return !!y.turn; }), au = B2.units.filter(function (u) { return u.id === 'aurdin'; })[0], f2 = B2.units.filter(function (u) { return u.side === 'foe'; }), ft = f2[0];
       var cnt = {}, oursS = 0; ['burninghands', 'lightningbolt', 'shatter', 'fireball'].forEach(function (id) { var hit = SS.areaUnits(B2, au, D.magic.geo(id), ft.x, ft.y); cnt[id] = hit.length; oursS += hit.filter(function (w) { return w.side !== 'foe'; }).length; });
       var sqS = D.magic.area(au, D.magic.geo('fireball'), ft.x, ft.y).length;
@@ -19001,7 +19009,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var fbOurs = fbBody.filter(function (l) { return pS.some(function (h) { return l.indexOf('   ' + h.name + ':') >= 0; }); });
       okS('Fireball by the hand at one foe (' + (fbI >= 0 ? lgS[fbI].slice(0, 60) : 'not cast') + '): its card takes ' + fbBody.length + ' of the ' + upS + ' foes standing, ' + fbOurs.length + ' of ours; the fight ' + resFB, fbI >= 0 && fbBody.length === upS && !fbOurs.length);
       // a bonus action after the swing (his "yes to the simple fight leans"): Vivian's FIGHT, the menu up again with END TURN, Cunning Action's HIDE, then her turn ends by itself
-      wsS.fight({ zone: 'north', list: ['bandit', 'bandit', 'bandit', 'bandit'], mirror: false }, eS); var B5 = topS();
+      wsS.fight({ zone: 'north', list: ['bandit', 'bandit', 'bandit', 'bandit'], mirror: false }, eS, { simple: true }); var B5 = topS();
       var vv = B5.units.filter(function (u) { return u.id === 'vivian'; })[0], seenRows = null, hid = 0, afterCalls = 0;
       var planV = function (B, u) { var t = SS.foes(B, u)[0]; return t ? SS.fightCmd(B, u, t) : null; };
       planV.after = function (B, u) {
@@ -19013,7 +19021,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       driveS(B5, planV, function (y) { return !!(hid && y.turn && y.turn !== vv); });
       okS('after the swing: Vivian\'s menu up again (' + (seenRows || []).join(' ') + '), HIDE taken with the bonus action, and her turn ended by itself (' + afterCalls + ' ask)', !!seenRows && seenRows.indexOf('END TURN') >= 0 && hid === 1 && afterCalls === 1);
       // RUN: the first game's roll, the grid's escape
-      wsS.fight({ zone: 'north', list: ['bandit', 'bandit'], mirror: false }, eS); var B3 = topS();
+      wsS.fight({ zone: 'north', list: ['bandit', 'bandit'], mirror: false }, eS, { simple: true }); var B3 = topS();
       var resR = driveS(B3, function () { return { do: 'simplerun' }; }), runL = (B3.log || []).filter(function (l) { return /RUN --/.test(l); });
       okS('RUN: ' + resR + ' after ' + runL.length + ' tr' + (runL.length === 1 ? 'y' : 'ies') + ' (' + (runL[runL.length - 1] || '').slice(0, 60) + ')', resR === 'escaped' && runL.length >= 1 && /slips away/.test(runL[runL.length - 1]));
       // THE CAMP'S FIRE (his "add a campfire when the party encounters during a camp"): a light behind the party in the dark, the four in its bright light, the fire drawn
@@ -19035,11 +19043,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         HHs.cur = HHs.fresh(); HHs.playing = true; var stS = WS.state(); stS.zone = WS.zoneOf(eS); stS.count = -1;
         HHs.runNight(fake, HHs.watchDefault(HHs.cur.party));
         var nk = fake.k || [], o1 = null, o2 = null; if (nk[0]) { nk[0][1](); o1 = fake.o; } if (nk[1]) { nk[1][1](); o2 = fake.o; }
-        okS('the night\'s card: ' + nk.map(function (k) { return k[2]; }).join(' / ') + '; FIGHT simple ' + (o1 && o1.simple) + ', the other ' + (o2 && o2.simple) + ', both at the camp (' + !!(o1 && o1.camp) + ', ' + !!(o2 && o2.camp) + ')',
-          nk.length === 2 && nk[1][2] === 'ON THE GRID' && o1 && o1.simple === true && o2 && o2.simple === false && o1.camp && o2.camp);
+        okS('the night\'s card: ' + nk.map(function (k) { return k[2]; }).join(' / ') + '; GRID simple ' + (o1 && o1.simple) + ', the other ' + (o2 && o2.simple) + ', both at the camp (' + !!(o1 && o1.camp) + ', ' + !!(o2 && o2.camp) + ')',
+          nk.length === 2 && nk[0][2] === 'GRID' && nk[1][2] === 'SIMPLE' && o1 && o1.simple === false && o2 && o2.simple === true && o1.camp && o2.camp);
       } finally { HHs.cur = cur0; HHs.playing = pl0; }
       // a frame of the screen, and a foe picked by the mouse off the picture
-      wsS.fight({ zone: 'north', list: ['bandit', 'wolf'], mirror: false }, eS); var B4 = topS();
+      wsS.fight({ zone: 'north', list: ['bandit', 'wolf'], mirror: false }, eS, { simple: true }); var B4 = topS();
       var y4 = driveS(B4, function () { return { do: 'end' }; }, function (y) { return !!y.turn; }), h4 = y4 && y4.turn, cv = document.createElement('canvas'); cv.width = D.W; cv.height = D.H;
       var drew = '', got = null;
       if (h4) {
@@ -19064,7 +19072,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       try { window.localStorage.removeItem(SS.VKEY); } catch (eV) { }
       SS.FIXED = SS.HELD.iso; // (ISO's lineup as drawn: above)
       var rvS = window.DS.MENU.gridRows(null).filter(function (r) { return r.label === 'SIMPLE VIEW'; })[0], v0S = rvS && rvS.get();
-      wsS.fight({ zone: 'north', list: ['bandit', 'bandit', 'wolf', 'worg', 'goblin'], mirror: false }, eS); var B6 = topS(); D.battle = B6;
+      wsS.fight({ zone: 'north', list: ['bandit', 'bandit', 'wolf', 'worg', 'goblin'], mirror: false }, eS, { simple: true }); var B6 = topS(); D.battle = B6;
       if (!B6.simple) SS.setup(B6);
       var p6 = B6.units.filter(function (u) { return u.side === 'party'; }), f6 = B6.units.filter(function (u) { return u.side === 'foe'; });
       var iso4 = p6.slice(0, 4).every(function (u, i) { return u.x === SS.C[0] + 2 && u.y === SS.C[1] - 3 + 2 * i; }), isoF = f6.every(function (u) { return D.grid.foot(u).every(function (q) { return q[0] - SS.C[0] <= -2; }); });
@@ -19082,7 +19090,6 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.pop();
     } catch (eS2) { repS.errors.push(String(eS2 && eS2.stack || eS2).slice(0, 900)); }
     SS.FIXED = gapS0;
-    try { if (key0 == null) window.localStorage.removeItem(SS.KEY); else window.localStorage.setItem(SS.KEY, key0); } catch (eK2) { }
     try { if (vk0 == null) window.localStorage.removeItem(SS.VKEY); else window.localStorage.setItem(SS.VKEY, vk0); } catch (eV3) { }
     var preS = document.createElement('pre'); preS.id = 'out'; preS.textContent = 'BENCH16 ' + JSON.stringify(repS);
     document.body.appendChild(preS);
@@ -19484,7 +19491,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okQ2('a 2 on the die and they have seen the party first: ' + (c2 ? c2.k.map(function (k) { return k[2]; }).join(' / ') : 'no card') + ' alone', !!c2 && c2.k.length === 1 && c2.k[0][2] === 'FIGHT' && /seen the party first/.test(t2));
       // 6. the fight is the nearest hands of the band, never the war-band; what the party kills comes off it, win or run; a band with nobody left is gone
       if (c2) c2.k[0][1](); var fq = fights[0], shareQ = fq ? fq.p.list : [];
-      okQ2('the fight: ' + shareQ.join(', ') + ' (' + shareQ.length + ' of ' + xb.n + ', ' + SRq.SHARE + ' at most; a leader first)', !!fq && shareQ.length === Math.min(SRq.SHARE, xb.n) && shareQ.length <= SRq.SHARE && /^gloryseeker/.test(shareQ[0]) && !!fq.o.after && /of 18/.test(fq.o.intro));
+      okQ2('the fight: ' + shareQ.join(', ') + ' (' + shareQ.length + ' of ' + xb.n + ', ' + SRq.SHARE + ' at most; a leader first; on the grid alone)', !!fq && fq.o.simple === false && shareQ.length === Math.min(SRq.SHARE, xb.n) && shareQ.length <= SRq.SHARE && /^gloryseeker/.test(shareQ[0]) && !!fq.o.after && /of 18/.test(fq.o.intro));
       var deadK = shareQ.slice(0, 4), fakeB = { units: shareQ.map(function (k, i) { return { side: 'foe', kind: k, hp: i < 4 ? 0 : 5, dead: i < 4 }; }).concat([{ side: 'party', kind: 'fighter', hp: 0, dead: true }]) };
       if (fq) fq.o.after('escaped', fakeB); var left1 = SRq.bands(tM + 1).filter(function (x) { return x.id === xb.id; })[0];
       okQ2('the party kills four and gets clear: the band is ' + (left1 && left1.n) + ' (' + JSON.stringify(left1 && left1.left) + '), the loss kept in the save (' + JSON.stringify(SQq.snootLoss[xb.id]) + ')', !!left1 && left1.n === xb.n - 4 && !left1.gone && SQq.snootLoss[xb.id].length === 1);
@@ -21074,7 +21081,6 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         RP.here([vR.pt[0] + 2, vR.pt[1]], SK.t) === true && RP.here([vR.pt[0] + 4, vR.pt[1]], SK.t) === false && RP.here(WK.vesselAt(tRP(2, 5)).pt, tRP(2, 5)) === false);
       // (the encounter's card and the fight it opens, OPTIONS' RANDOM FIGHTS at SIMPLE)
       D.house.worldDoor('?world&fresh&noenc&far'); var scR = D.top(), S2 = WK.state(); S2.t = tRP(6, 12); S2.at = vR.hex.slice(); var M2 = WK.M(), e2 = M2.hex[WK.K(S2.at[0], S2.at[1])];
-      var simple0 = D.simple && D.simple.on();
       // (THE CAMP, his "as long as the encounter happens because he is moving that night and they're in the hex he's moving to, not 'camping nearby and he's on the random
       // encounter list'": a watch never rolls him; he comes when his walk has him in the camp's hex in that watch's hours, and then for certain)
       okRP('4 the camp: he walks at noon of day 6 (' + RP.walking(tRP(6, 12)) + '), not at 22:00 (' + RP.walking(tRP(6, 22)) + '), not before dawn of day 2 (' + RP.walking(tRP(2, 5)) + '), not once held at the Warded Fort (day 13 noon: ' + RP.walking(tRP(13, 12)) + ')',
@@ -21095,7 +21101,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okRP('4 the encounter\'s card names no one and offers one way on (' + (cdR && cdR.keys ? cdR.keys.length : 0) + ' key): ' + txtR.replace(/\{\/?[a-z]*\}/g, ''), !!cdR && cdR.keys.length === 1 && /A gnoll, alone/.test(txtR) && !/Ripples/.test(txtR));
       if (cdR) { scR.cards.length = 0; cdR.keys[0][1](); }
       var bR = D.top();
-      okRP('4 it opens on the grid with OPTIONS\' RANDOM FIGHTS at ' + (simple0 ? 'SIMPLE' : 'GRID') + ' (the fight simple: ' + (bR && bR.o && bR.o.simple) + '), him alone on the field (' + (bR && bR.units ? bR.units.filter(function (u) { return u.side === 'foe'; }).map(function (u) { return u.kind; }) : '') + '), the house\'s party across from him',
+      okRP('4 it opens on the grid alone (the fight simple: ' + (bR && bR.o && bR.o.simple) + '), him alone on the field (' + (bR && bR.units ? bR.units.filter(function (u) { return u.side === 'foe'; }).map(function (u) { return u.kind; }) : '') + '), the house\'s party across from him',
         !!bR && bR !== scR && !!bR.o && bR.o.simple === false && bR.units.filter(function (u) { return u.side === 'foe'; }).map(function (u) { return u.kind; }).join() === 'ripples' && bR.units.some(function (u) { return u.side === 'party'; }));
       if (bR && bR !== scR) {
         bR.ripplesFast = true; D.battle = bR; var drR = driveRP(bR), LR = bR.ripplesLog || [];
@@ -21107,7 +21113,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.seed = 5; var pO = WK.pick(WK.zoneOf(e3), false);
       okRP('5 an ordinary pick where the party starts (hex ' + S3.at + ', not his: ' + !RP.here() + '): ' + (pO && pO.list) + ', no word of him', !!pO && !pO.ripples && pO.list.indexOf('ripples') < 0 && !RP.here());
       scO.cards.length = 0; scO.encounter(pO, e3); var cdO = scO.cards[scO.cards.length - 1];
-      okRP('5 its card offers both ways as ever (' + (cdO && cdO.keys ? cdO.keys.map(function (k) { return k[2]; }).join(' / ') : '') + ')', !!cdO && cdO.keys.length === 2 && cdO.keys[0][2] === 'FIGHT');
+      okRP('5 its card offers both ways as ever (' + (cdO && cdO.keys ? cdO.keys.map(function (k) { return k[2]; }).join(' / ') : '') + ')', !!cdO && cdO.keys.length === 2 && cdO.keys[0][2] === 'GRID');
       scO.fight(pO, e3, { simple: false }); var bO = D.top(); D.battle = bO; var drO = driveRP(bO);
       okRP('5 its fight on the grid comes to a hero\'s menu as ever (stopped: ' + drO.stop + ', asked: ' + drO.asks.slice(-1) + '), nothing of the cut run (' + JSON.stringify(bO.ripplesLog || null) + ', ' + !bO.ripplesFight + '), nobody mirror-eyed by it',
         drO.stop === 'menu' && !bO.ripplesLog && !bO.ripplesFight && bO.units.filter(function (u) { return u.side === 'party'; }).every(function (u) { return !u.mirrorEye; }));
@@ -21157,26 +21163,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       for (var kE = 0; kE < 400 && scV.walk; kE++) scV.update();
       var trE = HV.cur.trail, lE = trE[trE.length - 1]; WTv.onStep = null; scV.arrivePend = null;
       okTv('a walk an encounter breaks is closed at once, before the fight could write its own line ("' + lE.s + '")', walksV().length === nE + 1 && lE.k === 'walk' && /: an encounter on the way$/.test(lE.s));
-      // 3b. the top-down tiles (V) and a mountain road (11-13 later, the seat's own two leftovers): tiles by the arrows one line, counted in tiles; a click there its own
-      // line; a walk there an encounter breaks closed at once; a road up or down, its days, one line
-      var xtV = new XMLHttpRequest(); xtV.open('GET', '../deep16/data/world-tiles.js', false); xtV.send(); (0, eval)(xtV.responseText);
-      scV.cards = []; SV2.today = 0; SV2.todayHex = 0; SV2.pushing = true; SV2.pos = null; scV.update(); WTv.OV.open(scV); var ovV = scV.ov, OVv = WTv.OV;
-      var tileStep = function () { var p = OVv.tileOf(SV2.pos); return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return [p[0] + d[0], p[1] + d[1]]; }).filter(function (b) { return OVv.step(p, b) && OVv.step(b, p) && !WTv.M().siteAt[WTv.K(WTv.hexOf(OVv.centre(b)[0], OVv.centre(b)[1])[0], WTv.hexOf(OVv.centre(b)[0], OVv.centre(b)[1])[1])]; })[0]; };
-      var runOv = function () { for (var k = 0; k < 400 && ovV.walk; k++) { if (scV.cards.length) scV.cards.shift(); scV.update(); } scV.cards = []; scV.update(); };
-      var nT = walksV().length, tilesV = 0;
-      for (var kT = 0; kT < 4; kT++) { var nbT = tileStep(); if (!nbT) break; ovV.walk = { path: [nbT], f: 0, arrows: true }; scV.update(); runOv(); tilesV++; }
-      var wT = walksV(), lT = wT[wT.length - 1];
-      okTv('top-down, four tiles by the arrows are one line, counted in tiles (' + scV.view + ': "' + (lT && lT.s) + '")', scV.view === 'tiles' && tilesV === 4 && wT.length === nT + 1 && /^top-down: by the arrows from \d+,\d+ -- 4 tiles to \d+,\d+ on the /.test(lT.s));
-      var p1V = OVv.tileOf(SV2.pos), nb1 = tileStep(), nC = walksV().length;
-      HV.trail('talk', 'a word between'); ovV.walk = { path: [nb1], f: 0 }; scV.clicked = { x: 100, y: 90, zi: ovV.zi, zn: OVv.ZOOMS.length, tile: nb1.slice(), hex: SV2.at.slice() }; scV.update(); runOv();
-      var wC = walksV(), lC = wC[wC.length - 1];
-      okTv('top-down, a click\'s walk is its own line: the pixel, the zoom, the tile, the tiles planned, where it stopped ("' + (lC && lC.s) + '")', wC.length === nC + 1 && lC.s.indexOf('top-down: click 100,90 at zoom ' + (ovV.zi + 1) + '/' + OVv.ZOOMS.length) === 0 && lC.s.indexOf('picked the tile ' + nb1[0] + ',' + nb1[1]) > 0 && /1 tile planned -- stopped at \d+,\d+ on the /.test(lC.s));
-      var srcOv = String(OVv.update), clickLine = /sc\.clicked = \{ x: Math\.round\(m\.x\), y: Math\.round\(m\.y\), zi: ov\.zi, zn: OV\.ZOOMS\.length, tile: hv\.slice\(\)/.test(srcOv);
-      okTv('and the view\'s own click writes that note (js/overworld.js OV.update)', clickLine);
-      HV.trail('talk', 'another word'); var nbE = tileStep(), nE2 = walksV().length; WTv.onStep = function () { return true; }; ovV.walk = { path: [nbE], f: 0, arrows: true }; scV.update(); for (var kE2 = 0; kE2 < 400 && ovV.walk; kE2++) scV.update();
-      var trE2 = HV.cur.trail, lE2 = trE2[trE2.length - 1]; WTv.onStep = null; scV.arrivePend = null; scV.cards = [];
-      okTv('top-down, a walk an encounter breaks is closed at once ("' + lE2.s + '")', walksV().length === nE2 + 1 && lE2.k === 'walk' && /^top-down: .*: an encounter on the way$/.test(lE2.s));
-      OVv.close(scV); scV.update();
+      scV.cards = []; SV2.today = 0; SV2.todayHex = 0; SV2.pushing = true; SV2.pos = null; scV.update(); // (3b, the top-down tiles' lines, went with that view, 12-21)
       var rtV = WTv.Mworld(), r0V = (rtV.routes || [])[0] || (rtV.held || [])[0]; // (the Coldridge Route is held off the map today, W.ROUTES_ON: its card is asked here by hand)
       if (r0V) {
         if (WTv.M() !== rtV) { WTv.use('world'); SV2.map = null; } SV2.at = r0V.ends[0].hex.slice(); SV2.pos = null; scV.cards = []; var nR = walksV().length, tR = SV2.t;
@@ -21539,20 +21526,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       SD.todayHex = 5; SD.today = 8.3; SD.pushing = false; var tX = SD.t; wd.cards = []; wd.walk = { path: [nX[0], n2X], f: 0 }; wd.update(); var cX = cardX(wd, /DAY'S MARCH/);
       okX('the house, the hexes: past the day\'s five THE WORLD asks (' + (cX ? cX.lines[0] : 'no card') + '), the clock where it was, no camp', !!cX && SD.t === tX && !wd.walk);
       if (cX) { wd.cards.shift(); cX.keys[0][1](); } okX('PUSH ON takes the walk up again (' + (wd.walk ? wd.walk.path.length + ' hexes' : 'none') + ')', !!wd.walk && wd.walk.path.length === 2); wd.walk = null; wd.cards = [];
-      // 5. the top-down view in the house: the march by the day's hexes, a tile its share of one; SPACE the camp's card
-      var xt = new XMLHttpRequest(); xt.open('GET', '../deep16/data/world-tiles.js', false); xt.send(); (0, eval)(xt.responseText);
-      var openX = Object.keys(MX.hex).map(function (k) { return MX.hex[k]; }).filter(function (e) { var k = WX.K(e.q, e.r); return /^(farms|plains|verge)$/.test(e.t) && !MX.siteAt[k] && !MX.road[k] && nbX([e.q, e.r]).length === 6 && nbX([e.q, e.r]).every(function (n) { return !MX.siteAt[WX.K(n[0], n[1])]; }); }).sort(function (a, b) { return Math.abs(a.q - 20) + Math.abs(a.r - 7) - Math.abs(b.q - 20) - Math.abs(b.r - 7); })[0];
-      SD.at = [openX.q, openX.r]; SD.pos = null; SD.todayHex = 0; SD.today = 0; SD.pushing = false; WX.OV.open(wd); var ovX = wd.ov;
-      okX('the top-down view opens (' + wd.view + ') on ' + MX.terr[openX.t].name + ' at ' + SD.at, wd.view === 'tiles' && !!ovX);
-      var p0X = WX.OV.tileOf(SD.pos), tbX = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return [p0X[0] + d[0], p0X[1] + d[1]]; }).filter(function (b) { return WX.OV.step(p0X, b) && WX.OV.step(b, p0X); })[0], pathX = [];
-      for (var iX = 0; iX < 10; iX++) pathX.push(iX % 2 ? p0X.slice() : tbX.slice());
-      ovX.walk = { path: pathX, f: 0 }; for (var fX = 0; fX < 400 && ovX.walk; fX++) wd.update();
-      okX('ten tiles walked: the day\'s march counts them as their share of a hex (' + (Math.round((SD.todayHex || 0) * 10) / 10) + ' hexes for ' + SD.today.toFixed(2) + ' hours)', !ovX.walk && SD.todayHex > 0.9 && Math.abs(SD.todayHex - SD.today * WX.PACE / MX.w) < 1e-6);
-      SD.todayHex = 4.95; SD.today = 8.25; SD.pushing = false; tX = SD.t; wd.cards = []; ovX.walk = { path: [tbX.slice(), p0X.slice()], f: 0 }; wd.update(); cX = cardX(wd, /DAY'S MARCH/);
-      okX('the top-down view past the day\'s march asks too (' + (cX ? cX.lines[0] : 'no card') + '): no camp on its own, the night\'s watches not skipped (the clock ' + (SD.t === tX ? 'where it was' : 'moved ' + (SD.t - tX).toFixed(1) + ' h') + ')', !!cX && SD.t === tX && !ovX.walk);
-      if (cX) { wd.cards.shift(); cX.keys[0][1](); } okX('PUSH ON there takes the top-down walk up again', !!ovX.walk && ovX.walk.path.length === 2); ovX.walk = null; wd.cards = [];
-      tX = SD.t; keyX(wd, 'end'); var pgX = !!(D.top() && D.top().kind === 'worldcamp'); if (pgX) D.pop(); okX('SPACE on the top-down view: the camp\'s page (' + pgX + '), the night not had without its watches', pgX && SD.t === tX); wd.cards = []; // (the page since 11-16, not the card: campage1116)
-      WX.OV.close(wd);
+      // (5, the top-down view in the house, went with that view, 12-21)
+      wd.cards = []; wd.walk = null;
       okX('the way\'s camps counted as the house asks them: by the day\'s hexes (W.route\'s march ' + (WX.route(SD.at, nX[0] || SD.at) || {}).march + ')', (WX.route(SD.at, nbX(SD.at)[0]) || {}).march >= 1);
       // 6. the bare door (&bare: no party): the day's walk asks; M says the menu is the game's
       HX.playing = false; HX.cur = null;
@@ -21662,7 +21637,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okH('out by ' + ((defH.wayName || {})[wayH[0] + ',' + wayH[1]] || 'a road') + ' to THE WORLD (' + (wsH && wsH.kind) + '), Vivian still ' + vW.hp + '/' + vW.maxhp, wsH && wsH.kind === 'world' && vW.hp === hurtH && !HH.cur.at.town);
       // a road fight: the save's party, wounds and all; won, its XP banked and no level yet
       var exH = HH.cur.party.map(function (h) { return h.xp; }), eH = WH.M().hex[WH.K(WH.state().at[0], WH.state().at[1])];
-      wsH.fight({ zone: 'north', list: ['goblin', 'goblin'], mirror: false }, eH); var bH = enterTop();
+      wsH.fight({ zone: 'north', list: ['goblin', 'goblin'], mirror: false }, eH, { simple: true }); var bH = enterTop();
       var vB = bH.units.filter(function (u) { return u.id === 'vivian'; })[0];
       okH('the road fight takes the save\'s party (' + bH.units.filter(function (u) { return u.side === 'party'; }).map(function (u) { return u.id + ' ' + u.hp; }).join(', ') + '), Vivian in at ' + (vB && vB.hp) + ', no loan in the pack',
         !!vB && vB.hp === hurtH && bH.o.house && !bH.canSwap && !(bH.inv || []).some(function (s) { return s.id === 'lightcrossbow'; })); // (canSwap: no "walk in as the fixture instead" for the save's party)
@@ -21722,9 +21697,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var lUp = Object.assign(JSON.parse(JSON.stringify(lN)), { lvl: 2 }), lDn = Object.assign(JSON.parse(JSON.stringify(lC)), { lvl: 2 });
       okH('Lymen at the 2nd level in a watch fight: on watch AC ' + RH.ac(lUp) + ' (chain mail, shield, Defense), woken AC ' + RH.ac(lDn) + ' (the shield alone)', RH.ac(lUp) === 19 && RH.ac(lDn) === 12);
       lN.hp = Math.max(1, lN.hp - 6); var SN = WH.state(); SN.zone = WH.zoneOf(WH.M().hex[WH.K(SN.at[0], SN.at[1])]); SN.count = 0.5; HH.runNight(wC, { vivian: 1, lymen: 2, barley: 3, aurdin: 3 });
-      var cN = wC.cards[0], okCard = !!(cN && cN.keys && /FIRST WATCH/.test(cN.lines[0]) && cN.keys[0][2] === 'FIGHT');
-      okH('the first watch\'s check finds them: ' + (cN ? cN.lines[0] : 'no card') + ' (a FIGHT button)', okCard);
-      if (okCard) { wC.cards.shift(); cN.keys[0][1](); var bN = enterTop(), lU = bN.units.filter(function (u) { return u.id === 'lymen'; })[0], lBase = lU && lU.baseAC;
+      var cN = wC.cards[0], okCard = !!(cN && cN.keys && /FIRST WATCH/.test(cN.lines[0]) && cN.keys[1][2] === 'SIMPLE');
+      okH('the first watch\'s check finds them: ' + (cN ? cN.lines[0] : 'no card') + ' (GRID and SIMPLE)', okCard);
+      if (okCard) { wC.cards.shift(); cN.keys[1][1](); var bN = enterTop(), lU = bN.units.filter(function (u) { return u.id === 'lymen'; })[0], lBase = lU && lU.baseAC;
         okH('in the fight Lymen is out of his armor (AC ' + lBase + '), Vivian in hers', !!lU && lBase < RH.ac(lN));
         bN.units.forEach(function (u) { if (u.side === 'foe') { u.hp = 0; u.dead = true; } }); D.pop(); bN.o.onDone('won'); }
       okH('after the night: Lymen\'s ' + lN.equip.armor + ' back on, everyone whole at dawn (' + HH.cur.party.map(function (h) { return h.hp + '/' + h.maxhp; }).join(', ') + '), ' + (wC.msg && wC.msg.s || '').slice(0, 60), lN.equip.armor === lArm && lN.equip.shield === lSh && HH.cur.party.every(function (h) { return h.hp === h.maxhp; }));
@@ -21765,7 +21740,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okH('a hex pushed past with every save lost: the walk held on a card till OK (' + (cdW ? cdW.lines.filter(function (l) { return l; }).slice(0, 3).join(' / ') : 'no card') + ')', !!nxW && okW && !!cdW && /FORCED MARCH/.test(cdW.lines[0]) && cdW.keys.length === 2 && cdW.keys[0][2] === 'OK' && cdW.keys[1][2] === 'CAMP HERE' && /* (the walk's last hex: OK and CAMP HERE since 11-24, js/house.js H.marchFail; mode=world1124 walks the three) */ cdW.lines.some(function (l) { return /Barley fails the march/.test(l); }) && HH.exh(bM) === exW + 1 && SM.at[0] === nxW[0] && SM.at[1] === nxW[1]);
       WH.onStep = onS0; D.roll = roll0; wC.cards = []; wC.walk = null; SM.pushing = false;
       // a loss: the title, the last save standing
-      wC.fight({ zone: 'north', list: ['goblin'], mirror: false }, WH.M().hex[WH.K(WH.state().at[0], WH.state().at[1])]); var bL = enterTop(); D.pop(); bL.o.onDone('lost');
+      wC.fight({ zone: 'north', list: ['goblin'], mirror: false }, WH.M().hex[WH.K(WH.state().at[0], WH.state().at[1])], { simple: true }); var bL = enterTop(); D.pop(); bL.o.onDone('lost');
       okH('a loss is the first game\'s game over: the title (' + (D.top() && D.top().kind) + '), the house shut, slot 3 as it was', D.top() && D.top().kind === 'housetitle' && D.top().lost && !HH.playing && memH['deep16.game.3'] === JSON.stringify(s3));
       // the bare ?world door: its own key, as before
       var wB = WH.make('?world&fresh'); D.scenes.length = 0; D.push(wB); WH.save();
@@ -25800,7 +25775,6 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         r2s.length === 1 && r2s[0].ok && B2s.fight.map === 'bog' && /Barley, blood \(true\)/.test(r2s[0].why) && B2s.party0E4.some(function (u) { return u.name === 'Aurdin'; }));
       // D3-D5: the wagon's three beats (THE WORLD, the house's NEW GAME)
       var xE4 = new XMLHttpRequest(); xE4.open('GET', '../deep16/data/world-near.js', false); xE4.send(); (0, eval)(xE4.responseText);
-      try { var xT4 = new XMLHttpRequest(); xT4.open('GET', '../deep16/data/world-tiles.js', false); xT4.send(); (0, eval)(xT4.responseText); } catch (eT4) { }
       window.DS.autoPicks = true; D.world.index(); var WgE = D.wagon, WE = D.world, HE = D.house, beatE = function (id) { return WgE.BEATS.filter(function (b) { return b.id === id; })[0]; };
       D.seed = 1124; WgE.play(beatE('roadnorth')); var scN = WE.scene, bN = null, bS = null;
       WgE.fight(scN, { leg: 'north', k: 0 }); bN = D.top(); if (bN instanceof D.Battle) D.pop();
@@ -30604,7 +30578,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function folkQ(B, id) { return B.units.filter(function (u) { return u.npc === id; })[0] || null; }
     function screenQ(u, up) { var c = D.iso.center(u.x, u.y, D.grid.map.gz(u.x, u.y)), s = D.iso.toScreen(c.x, c.y); return [Math.round(s.x), Math.round(s.y - (up || 0) * (D.iso.zoom || 1))]; }
     D.store.get = function (k) { return memQ[k] ? JSON.parse(memQ[k]) : null; }; D.store.set = function (k, v) { memQ[k] = JSON.stringify(v); return true; };
-    try { sk0Q = window.localStorage.getItem(SQ.KEY); window.localStorage.removeItem(SQ.KEY); } catch (eK) { }
+    
     window.DS.autoPicks = true;
     try {
       D.seed = +get('seed', 1028);
@@ -30753,7 +30727,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       offQ(BC); if (gVC) driveQ(gVC, null, 200);
     } catch (eQ) { repQ.errors.push(String(eQ && eQ.stack || eQ).slice(0, 900)); }
     D.store.get = stGQ; D.store.set = stSQ; window.DS.autoPicks = apQ; if (D.house) { D.house.playing = false; D.house.cur = null; }
-    try { if (sk0Q != null) window.localStorage.setItem(SQ.KEY, sk0Q); } catch (eK2) { }
+   
     var preQ = document.createElement('pre'); preQ.id = 'out'; preQ.textContent = 'BENCH16 ' + JSON.stringify(repQ);
     document.body.appendChild(preQ);
     return;
@@ -35587,11 +35561,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // should find their own if a nearby target dies"): Acid Splash at the goblin with no foe within 5 ft takes it and the nearest; the full grid keeps the SRD's 5 ft.
       // Scorching Ray and Eldritch Blast at a goblin that falls to the first: the rest go at the foe nearest it; the full grid's hand aimed each, so a ray at the fallen is lost
       var SSv = D.simple, WSv = D.world, k0v = null, v0v = null;
-      try { k0v = window.localStorage.getItem(SSv.KEY); window.localStorage.removeItem(SSv.KEY); v0v = window.localStorage.getItem(SSv.VKEY); window.localStorage.removeItem(SSv.VKEY); } catch (eV0) { }
+      try { v0v = window.localStorage.getItem(SSv.VKEY); window.localStorage.removeItem(SSv.VKEY); } catch (eV0) { }
       try {
         var wsV = WSv.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(wsV); wsV.enter();
         var eVw = WSv.M().hex[WSv.K(WSv.state().at[0], WSv.state().at[1])];
-        var simpleV = function () { wsV.fight({ zone: 'north', list: ['worg', 'goblin', 'worg', 'goblin', 'goblin'], mirror: false }, eVw, { camp: true }); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } D.battle = s; if (!s.simple) SSv.setup(s); return s; };
+        var simpleV = function () { wsV.fight({ zone: 'north', list: ['worg', 'goblin', 'worg', 'goblin', 'goblin'], mirror: false }, eVw, { camp: true, simple: true }); var s = D.top(); if (s && s.baking) { s.baking = false; s.enter(); } D.battle = s; if (!s.simple) SSv.setup(s); return s; };
         var castV = function (Bx, u, id, slot, t) { learnV(u, id); RV.startTurn(u); Bx.active = u; var e = MV.list(Bx, u, { anyTarget: true }).filter(function (x) { return x.id === id; })[0], n = (Bx.log || []).length; if (e) pinV(15, function () { runV(Bx.exec(u, SSv.spellCmd(Bx, u, e, slot, t))); }); Bx.active = null; return e ? (Bx.log || []).slice(n) : null; };
         var B3 = simpleV(), f3 = sideV(B3, 'foe'), au3 = B3.units.filter(function (w) { return w.id === 'aurdin'; })[0];
         var lone3 = f3.filter(function (w) { return w.kind === 'goblin' && !f3.some(function (x) { return x !== w && D.grid.dist(w, x) <= 5; }); })[0];
@@ -35677,7 +35651,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           eHb.dis.indexOf('unseen target') < 0 && eRb.adv.indexOf('unseen') < 0 && eHn.dis.indexOf('unseen target') >= 0 && eRn.adv.indexOf('unseen') >= 0);
         g5g[0].tremor = true; rg5.fz = 40; var aloft5 = D.grid.aloft(rg5), eHt = RV.edges(g5g[0], rg5, atk5g); delete rg5.fz; g5g[0].tremor = false; g5g[0].blindsight = 0; delete rg5.conds.hidden;
         okV('5 and a tremorsense one (blindsight 60, tremor) with the rogue aloft (' + aloft5 + '): its blow at her ' + (eHt.dis.indexOf('unseen target') >= 0 ? 'unseen' : 'plain') + ' (want true; unseen: nothing aloft is felt)', aloft5 && eHt.dis.indexOf('unseen target') >= 0);
-      } finally { try { if (k0v == null) window.localStorage.removeItem(SSv.KEY); else window.localStorage.setItem(SSv.KEY, k0v); if (v0v == null) window.localStorage.removeItem(SSv.VKEY); else window.localStorage.setItem(SSv.VKEY, v0v); } catch (eV1) { } }
+      } finally { try { if (v0v == null) window.localStorage.removeItem(SSv.VKEY); else window.localStorage.setItem(SSv.VKEY, v0v); } catch (eV1) { } }
     } catch (eV) { repV.errors.push(String(eV && eV.stack || eV).slice(0, 900)); D.d = d0V; }
     if (errs.length) repV.errors = repV.errors.concat(errs);
     var preV = document.createElement('pre'); preV.id = 'out'; preV.textContent = 'BENCH16 ' + JSON.stringify(repV);
@@ -44831,7 +44805,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okSd(draws, '3 one D.rand() a square on every field made here (' + (24 + 16) + ' fields), so a seed lines up as before');
       // 4. a mountain fight ON THE GRID: its ways out
       var W4 = Wsd.make('?world&fresh&noenc&simple=goblin,goblin,wolf&ground=gray'); D.scenes.length = 0; D.push(W4); W4.enter();
-      var cd4 = (W4.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0]; if (cd4) cd4.keys[1][1]();
+      var cd4 = (W4.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0]; if (cd4) cd4.keys[0][1]();
       var B4 = D.scenes[D.scenes.length - 1], n4 = 0; while (B4 && B4.co && !(B4.order && B4.order.length) && n4++ < 400) B4.co.next();
       var d4 = D.MAPS['world-field'], H4 = d4.rows.length, W4w = d4.rows[0].length, ex = (B4 && B4.exits) || [];
       var exN = ex.filter(function (q) { return q[1] === H4 - 1; }).length, exE = ex.filter(function (q) { return q[0] === 0 || q[0] === W4w - 1; }).length, nearOpen = d4.rows[H4 - 1].split('').filter(function (c) { return c !== '#'; }).length;
@@ -44859,7 +44833,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       [false, true].forEach(function (grid) {
         D.simple.setView('iso');
         var W7 = Wsd.make('?world&fresh&noenc&simple=stonegiant,ogre,goblin,goblin,wolf&ground=gray'); D.scenes.length = 0; D.push(W7); W7.enter();
-        var cd7 = (W7.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0]; if (!cd7) { seatBad.push('no card'); return; } cd7.keys[grid ? 1 : 0][1]();
+        var cd7 = (W7.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0]; if (!cd7) { seatBad.push('no card'); return; } cd7.keys[grid ? 0 : 1][1]();
         var B7 = D.scenes[D.scenes.length - 1], d7 = D.MAPS['world-field'], fs = (B7 && B7.o && B7.o.fightDef && B7.o.fightDef.foes) || (B7 && B7.fight && B7.fight.foes) || [];
         if (!d7.heights) { seatBad.push((grid ? 'grid' : 'simple') + ' no heights'); return; }
         seatN.push((grid ? 'grid ' : 'simple ') + fs.length);
@@ -45000,13 +44974,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           // 6. the door for his eye: deep16/?world&simple=<foes>&ground=<terrain> -- the card up on the party's hex, its FIGHT (and ON THE GRID) on a field of that ground
           var doorFd = function (gr, grid) {
             var W6 = Wfd.make('?world&fresh&noenc&simple=goblin,goblin,wolf&ground=' + gr); D.scenes.length = 0; D.push(W6); W6.enter();
-            var cd = (W6.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0], k = cd && cd.keys[grid ? 1 : 0]; if (!k) return null;
+            var cd = (W6.cards || []).filter(function (c) { return c.keys && c.keys.length; })[0], k = cd && cd.keys[grid ? 0 : 1]; if (!k) return null;
             var st6 = Wfd.state(), real = Wfd.M().hex[Wfd.K(st6.at[0], st6.at[1])].t; k[1](); var d6 = D.MAPS['world-field'], top = D.scenes[D.scenes.length - 1];
             return { real: real, name: d6.name, line: cd.lines[0], trees: d6.rows.join('').split('T').length - 1, plants: !!d6.plants, battle: top instanceof D.Battle, grid: d6.gap != null }; // (gap: the grid's W.GAP, null on the simple fight's field -- World.fight)
           };
           var dW = doorFd('woods', false), dG = doorFd('gulch', true);
           okFd(!!dW && dW.name === 'Woods' && dW.trees > 10 && dW.plants && dW.battle && !dW.grid && !!dG && dG.battle && /^Gulch/.test(dG.name) && dG.grid && Wfd.state() && dW.real === dG.real,
-            '6 the door ?world&simple=goblin,goblin,wolf&ground=<terrain>: woods -- the card "' + (dW ? dW.line.replace(/\{[a-z\/]*\}/g, '') : '-') + '", its FIGHT a simple fight on "' + (dW && dW.name) + '" (' + (dW && dW.trees) + ' trees, plants ' + (dW && dW.plants) + '); gulch, ON THE GRID, on "' + (dG && dG.name) + '" (grid ' + (dG && dG.grid) + '); the party\'s own hex still ' + (dW && dW.real));
+            '6 the door ?world&simple=goblin,goblin,wolf&ground=<terrain>: woods -- the card "' + (dW ? dW.line.replace(/\{[a-z\/]*\}/g, '') : '-') + '", its SIMPLE a simple fight on "' + (dW && dW.name) + '" (' + (dW && dW.trees) + ' trees, plants ' + (dW && dW.plants) + '); gulch, ON THE GRID, on "' + (dG && dG.name) + '" (grid ' + (dG && dG.grid) + '); the party\'s own hex still ' + (dW && dW.real));
         } catch (eFd) { repFd.errors.push(String(eFd && eFd.stack || eFd).slice(0, 900)); }
         endFd();
       }, failFd);
@@ -46210,7 +46184,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function runAe(B, gen) { var co0 = B.co; B.co = (function* () { yield* gen; yield* co0; })(); }
     D.store.get = function (k) { return memAe[k] ? JSON.parse(memAe[k]) : null; }; D.store.set = function (k, v) { memAe[k] = JSON.stringify(v); return true; };
     window.DS.autoPicks = true; D.music = function () { };
-    try { skAe = window.localStorage.getItem(SAe.KEY); window.localStorage.removeItem(SAe.KEY); } catch (eK) { }
+    
     try {
       D.seed = +get('seed', 1202);
       var STATE = { // (each turn's turnStart in the record: [x, y, hp] by id; a foe left out is down)
@@ -46273,7 +46247,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       }
       ['r2vivian', 'r2aurdin'].forEach(function (key) { var r = out[key]; okAe(key + ': AUTO END would not pass it (js/ui.js spent): ' + (r ? r.sq + ' squares to step to, and ' + r.cmds.join(',') : 'no probe'), !!r && !r.spent); });
     } catch (eAe) { repAe.errors.push(String(eAe && eAe.stack || eAe).slice(0, 900)); }
-    D.store.get = stGAe; D.store.set = stSAe; D.music = muAe; try { if (skAe != null) window.localStorage.setItem(SAe.KEY, skAe); } catch (eK2) { }
+    D.store.get = stGAe; D.store.set = stSAe; D.music = muAe;
     var preAe = document.createElement('pre'); preAe.id = 'out'; preAe.textContent = 'BENCH16 ' + JSON.stringify(repAe);
     document.body.appendChild(preAe);
     return;

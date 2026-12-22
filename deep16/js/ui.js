@@ -3544,7 +3544,7 @@
     if (u.slam) lines.push('{p}Tentacle Slam{/}: what it holds, CON DC ' + u.slam.dc + ' or ' + u.slam.dice + ' and stunned');
     if (u.bound && !own) lines.push('{p}Keeps to the water{/}: it will not leave its pool');
     if (u.packTactics) lines.push('{p}Pack Tactics{/}: advantage with an ally ' + (D.battle && D.battle.simple ? 'standing' : 'beside its target'));
-    if (u.martial) lines.push('{p}Martial Advantage{/}: +' + u.martial + ' once a turn with an ally beside its target');
+    if (u.martial) lines.push('{p}Martial Advantage{/}: +' + u.martial + ' once a turn with an ally ' + (D.battle && D.battle.simple ? 'standing' : 'beside its target'));
     if (u.surprise) lines.push('{p}Surprise Attack{/}: +' + u.surprise + ' on the first round\'s hits');
     // (Soldiering, his words for the line -- 11-25, Griz: "42 - yes", on the leveling lane's 11-22 lean; a block trained by its own `soldiering` or by the fight's flag, js/features.js F.soldiering)
     if (D.features && D.features.soldiering && D.features.soldiering(u)) { lines.push('{p}Soldiering{/}: sets shields with a trained mate'); lines.push('{p}+2 AC{/}, cover behind, the push; a pike sets behind.'); }

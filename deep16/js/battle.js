@@ -2881,7 +2881,7 @@
       if (melee && att.hang && att.hang.face && att.hang.foot && G.hanging(att) && att.anim === 'attack' && D.spr.anim(att.sheet, 'clingbite')) att.anim = 'clingbite';
       // (Martial Advantage's blow: the drilled lunge where the sheet has one, a melee blow while an ally who can act stands by the target and the
       // turn's Martial Advantage is unspent -- hit or miss, the drill shows either way; its dice are the hit's, below. The hobgoblins' sheets, 10-07)
-      if (att.martial && melee && !(att.turn && att.turn.martialUsed) && D.spr.anim(att.sheet, 'martial') && this.units.some(function (w) { return w !== att && w.side === att.side && G.standing(w) && RU.canAct(w) && G.dist(w, tgt) <= 5; })) att.anim = 'martial';
+      if (att.martial && melee && !(att.turn && att.turn.martialUsed) && D.spr.anim(att.sheet, 'martial') && this.units.some(function (w) { return w !== att && w.side === att.side && G.standing(w) && RU.canAct(w) && RU.allyNear(w, tgt); })) att.anim = 'martial';
       // (the panther's Pounce, SRD 5.1, 12-19: a claw that has moved 20 ft or more first plays the sheet's `pounce` row, the leap -- atk.proneMoved, below; the save is the knockdown's)
       if (atk.proneMoved && melee && att.turn && (att.turn.moved || 0) >= atk.proneMoved && D.spr.anim(att.sheet, 'pounce')) att.anim = 'pounce';
       // (the Harbinger's Pounce, 10-08: the first melee blow of a turn he has moved 20 ft or more is the leap -- his `pounce` row, the hit on its frame 6 (the row's `release`, below);
@@ -3168,7 +3168,7 @@
     if (atk.extra) { var ex = D.roll(atk.extra, { crit: crit }); ext += ex.total; parts.push(atk.extra + ' ' + RU.fmtRolls(ex.rolls) + ' ' + atk.extraType); }
     // Martial Advantage (the hobgoblins): once a turn, +2d6 while an ally who can act stands within 5 ft of the target
     // (Martial Advantage and a foe's Sneak Attack: "once per turn" by the SRD as hers above -- the turn in play, Battle.turnKey, 11-06)
-    if (att.martial && att.martialAt !== this.turnKey() && this.units.some(function (w) { return w !== att && w.side === att.side && G.standing(w) && RU.canAct(w) && G.dist(w, tgt) <= 5; })) {
+    if (att.martial && att.martialAt !== this.turnKey() && this.units.some(function (w) { return w !== att && w.side === att.side && G.standing(w) && RU.canAct(w) && RU.allyNear(w, tgt); })) {
       att.martialAt = this.turnKey(); if (att.turn) att.turn.martialUsed = true; var ma = D.roll(att.martial, { crit: crit }); dmg += ma.total; parts.push('{o}martial ' + att.martial + ' ' + RU.fmtRolls(ma.rolls) + '{/}');
     }
     // a foe's Sneak Attack (the sect blades): once a turn, with advantage or an ally beside the target, and not at disadvantage

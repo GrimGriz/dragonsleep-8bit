@@ -111,7 +111,7 @@
   Wg.flags = function () { return (W.house() && D.house.cur.flags) || Wg.testFlags || {}; };
   Wg.now = function () { var S = W.state && W.state(); return S ? Wg.at(S.t, Wg.flags()) : null; };
 
-  // ---------------------------------------------------------------- the mark: a wagon on the road, on the hex view and the top-down (js/world.js draw, js/overworld.js OV.draw)
+  // ---------------------------------------------------------------- the mark: a wagon on the road, on the hex view (js/world.js draw)
   function glyph(g, x, y, s, t) { // (a cart under its canvas, two wheels; s: its size, 1 at the default zoom)
     var w = Math.max(4, Math.round(7 * s)), h = Math.max(3, Math.round(4 * s)), r = Math.max(1, Math.round(1.5 * s));
     g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(x, y + 1, w * 0.8, Math.max(1, h * 0.45), 0, 0, 7); g.fill();
@@ -129,13 +129,6 @@
     glyph(g, Math.round(p[0]), Math.round(p[1]), s, t);
     if (cam.z >= 12) D.text(g, 'a wagon', Math.round(p[0]) + 6, Math.round(p[1]) - 12, '#c8bca0');
     Wg.drawn = { x: Math.round(p[0]), y: Math.round(p[1]) }; // (for the bench's eye)
-  };
-  W.drawWagonTop = function (g, sc, scr, ts, T) { // (the top-down view: the tiles' own scale -- js/overworld.js OV.draw)
-    if (!Wg.mark) return; // (as the hex view's)
-    var w = Wg.now(); if (!w || w.leg === 'inn' || !w.pt) return;
-    var px = ts / T.mi, cam = sc.ov.cam, x = Math.round((w.pt[0] - cam[0]) * px + D.W / 2), y = Math.round((w.pt[1] - cam[1]) * px + D.H / 2);
-    glyph(g, x, y, Math.max(0.6, Math.min(2.2, ts / 16)), sc.t);
-    if (ts >= 12) D.text(g, 'a wagon', x + 6, y - 12, '#c8bca0');
   };
 
   // ---------------------------------------------------------------- the meeting: where the party's hex meets the wagon's (THE WORLD's step, js/world.js W.onStep; before the

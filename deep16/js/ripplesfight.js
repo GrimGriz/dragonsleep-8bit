@@ -6,7 +6,7 @@
 
    THE ENCOUNTER (RF.pick, over js/world.js W.pick): a road's fight that the count has already brought, rolled while the party stands where his hidden road has him that hour
    (W.vesselAt: within RF.NEAR miles of his point, a hex of THE WORLD from its middle to its corner; from the dawn he sets out), is Mr. Ripples alone RF.ODDS of the time -- one D.rand(), rolled only
-   there, so every other hex's dice fall as they did. It opens ON THE GRID whatever OPTIONS' RANDOM FIGHTS says (his "grid only": no simple fight, no figure on the map,
+   there, so every other hex's dice fall as they did. It opens ON THE GRID alone (his "grid only": no simple fight, no figure on the map,
    nothing on a floor). The seat's numbers, his to tune. A CAMP never rolls him: he comes to it only when his walk brings him into its hex (RF.comes, below; his word).
    THE FIGHT: initiative as in any fight. His turn, if it comes first: nothing (RF.idleTurn; he stands in his idle, facing south). The first hero's turn: four seconds of a
    turn like any other, its menu dead (his "three to five seconds of it looking like a normal fight"), then THE CUT (RF.scene) -- the map's own camera in on him (Battle.camTo's way), cut against that hero's face coming slowly closer, the cuts shorter each time; at the top of
@@ -289,7 +289,7 @@
       this.card(['{p}On the ' + (road ? 'road' : W.groundName(e.t)) + '{/}, ' + W.timeOfDay() + ':'].concat(RF.LINES.meet).concat(['', D.keys('{g}E{/}: go on')]), null, [['a', function () { self.fight(p, e); }, 'GO ON']]);
     };
     var fight0 = W.World.prototype.fight;
-    W.World.prototype.fight = function (p, e, o) { // (on the grid, whatever OPTIONS says; his own words on its card)
+    W.World.prototype.fight = function (p, e, o) { // (on the grid alone; his own words on its card)
       if (!p || !p.ripples) return fight0.apply(this, arguments);
       return fight0.call(this, p, e, Object.assign({}, o || {}, { simple: false, intro: RF.LINES.intro }));
     };

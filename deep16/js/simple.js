@@ -24,12 +24,8 @@
   var S = D.simple = {};
   var W8 = D.WIN8, OFF = 30, RW = 112, PX0 = D.W - RW, GREY = '#7a7890'; // (OFF: the picture a band down, under two lines of words; RW: the side column's width)
 
-  // ------------------------------------------------------------------ the switch: OPTIONS' RANDOM FIGHTS, simple by default (his "yes"); a per-device convenience
-  S.KEY = 'deep16.randomfights';
-  S.on = function () { var v = null; try { v = window.localStorage.getItem(S.KEY); } catch (e) { } return v !== 'grid'; };
-  S.set = function (on) { try { window.localStorage.setItem(S.KEY, on ? 'simple' : 'grid'); } catch (e) { } };
-  var MN = window.DS && window.DS.MENU; // (the one OPTIONS page, js/menu.js: its grid rows gain this one in the second game only -- this file loads only in deep16/)
-  if (MN && MN.gridRows) { var rows0 = MN.gridRows; MN.gridRows = function () { var r = rows0.apply(this, arguments); r.push({ label: 'RANDOM FIGHTS', key: 'randomfights', get: function () { return S.on() ? 'SIMPLE' : 'FULL GRID'; }, step: function () { S.set(!S.on()); } }); return r; }; }
+  // (OPTIONS' RANDOM FIGHTS stood here from 10-21, the way a card's one FIGHT opened; out 2026-12-21, Griz: "Take it out" -- the card asks GRID or SIMPLE each time)
+  var MN = window.DS && window.DS.MENU; // (the one OPTIONS page, js/menu.js: its grid rows gain SIMPLE VIEW, below, in the second game only -- this file loads only in deep16/)
 
   // ------------------------------------------------------------------ the lineup: two views (his "keep the theme and do it better", then "can we try with
   // isometry back with the new side menu", 10-21)
@@ -135,7 +131,7 @@
       });
     return out;
   };
-  // the test doors (js/eyes.js): deep16/?world&simple=wolf,wolf,bandit -- THE WORLD with that encounter's card up at once, FIGHT and ON THE GRID on it;
+  // the test doors (js/eyes.js): deep16/?world&simple=wolf,wolf,bandit -- THE WORLD with that encounter's card up at once, GRID and SIMPLE on it;
   // &camp -- a fight in the night's watches, the camp's fire behind the party (js/world.js W.CAMP); &night -- THE WORLD's clock at 22:00 first, the fight by night; &torch -- the
   // four's first with a torch lit as it opens (11-05 night, the tuesday-grid seat: the doors for one light on the field, js/light.js L.fieldLevel); &ground=<terrain> -- the field
   // of that ground on the party's hex (12-04, below)

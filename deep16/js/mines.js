@@ -814,7 +814,7 @@
     return out;
   };
   // THE CLOAKER (the first game's S.cloaker; RULED 10-28, Griz: "all 5 leans" -- the story's own cloaker, its grip and its egg, as ruled 10-06: "Story Cloaker is riding as is for
-  // the time being, it's an easter egg one"; on the grid whatever OPTIONS' RANDOM FIGHTS says; on a field cut from the deep gallery round the party, as the floors' fights are
+  // the time being, it's an easter egg one"; on the grid alone; on a field cut from the deep gallery round the party, as the floors' fights are
   // since his "the grid in the fights should pull from the roam itself"; a getaway up the ladder to the dens, the first game's "The way out is UP"). The grid's story fight's
   // sheet (data/fights.js cloaker: its words, the boss tune, the Magic Missile at the darkness) on the floor's own ground; the cloaker hunts the one the party swore to bring
   // back (js/ai.js, RULED 10-01c). Won: the tail, and with Dace there the page of its doubles (dace.sheet) and he climbs home
@@ -876,7 +876,7 @@
 
   // ---------------------------------------------------------------- THE FLOORS' FIGHTS ON A FIELD OF THEIR OWN (10-22, his eye on the floors: the Glowseep by night, "combat turns
   // the whole zone into a fight and the stirges kill npc"; the dens, "not a grid fight"). A random fight here goes as THE WORLD's road fights go (js/world.js
-  // World.prototype.encounter and .fight): its card, FIGHT the way OPTIONS' RANDOM FIGHTS says (simple by default, js/simple.js) or the other way for this one, on a field cut
+  // World.prototype.encounter and .fight): its card, GRID or SIMPLE (js/simple.js), on a field cut
   // to the floor's ground -- the party as it walks (js/roam.js R.pullIn0's field: hit points, slots, lights, pack in and back), the floor's people not in it and unhurt -- and
   // back on the floor on the square it stood, the tally by the floor's zone (Sabeth's cull), THE WORLD's hour on the Glowseep, the floor's tune again
   M.FIELD = { // a floor's ground: [the edge's chances, the inside's] as [char, under this roll] in turn, else '.' (js/world.js FIELD's way)
@@ -1015,11 +1015,11 @@
     var cnt = {}; list.forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; });
     var who = Object.keys(cnt).map(function (k) { var nm = (D.FOES[k].name || k).toLowerCase(); return cnt[k] > 1 ? cnt[k] + ' ' + nm.replace(/y$/, 'ie').replace(/(s|x|ch|sh)$/, '$1e') + 's' : (/^[aeiou]/.test(nm) ? 'an ' : 'a ') + nm; }).join(', '); // ("An insect swarm", not "A insect swarm": the lanes desk's hygiene 11-16)
     R0.last = { why: why, who: who, kinds: list.slice(), at: [t.x, t.y], field: true }; R0.log.push(R0.last);
-    var simple = set && set.grid ? false : !D.simple || D.simple.on(); // (set.grid: a set fight on the grid alone -- Web Gulch's watches with the crew boss lent, js/gulch.js)
+    var simple = false, both = !(set && set.grid); // GRID or SIMPLE (RULED 2026-12-21, Griz: "instead of 'fight' or 'grid', switch to 'grid' or 'simple' with grid the first button") (set.grid: a set fight on the grid alone -- Web Gulch's watches with the crew boss lent, js/gulch.js)
     D.sfx('encounter'); t.anim = 'idle'; t.animT = B.t;
     var a = yield { prompt: { who: t, title: (set && set.title) || 'ENCOUNTER', lines: R.wrap([(set && set.line) || ('{r}' + who.charAt(0).toUpperCase() + who.slice(1) + '{/}, out of the dark.')]),
-      opts: [{ label: 'FIGHT', value: 0 }].concat(D.simple && !(set && set.grid) ? [{ label: simple ? 'ON THE GRID' : 'SIMPLE', value: 1 }] : []) } };
-    if (a === 1) simple = !simple; // (the other way, for this fight alone -- the road's card, RULED 10-21, Griz: "yes")
+      opts: both ? [{ label: 'GRID', value: 0 }, { label: 'SIMPLE', value: 1 }] : [{ label: 'FIGHT', value: 0 }] } };
+    if (a === 1) simple = true;
     var F = M.fieldDef(R.def, list, simple, set, [t.x, t.y]);
     if (set && set.dress) set.dress(F); // (a set fight's own additions to its field's fight: Web Gulch's crew boss lent, its victory's line -- js/gulch.js Gu.watchSet)
     R.party0.backTo = R.def.sub; R.party0.straightBack = true; // (the fight's last card: E back to the dens -- js/battle.js o.backTo)

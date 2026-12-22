@@ -145,8 +145,8 @@
       if (!(yield* joins(sc, B, h, out))) return;
       // your five puts him on the card tonight: his bout, straight away (RULED 09-24, Griz) -- on the Hex's sand as the card's bouts are, the simple screen or the
       // grid as Korvin's slate asks it (js/hex.js HX.card)
-      var simple0 = !!D.simple && D.simple.on(), how = yield sc.ask(L('hire.barleyBout'), ['FIGHT', simple0 ? 'ON THE GRID' : 'SIMPLE']);
-      out.bout = { simple: how === 1 ? !simple0 : simple0 };
+      var how = yield sc.ask(L('hire.barleyBout'), ['GRID', 'SIMPLE']);
+      out.bout = { simple: how === 1 };
     },
     aurdin: function* (sc, B, h, out) { // (S.hireAurdin)
       yield sc.say(C.words(B, out.npc));

@@ -170,7 +170,7 @@
   SR.fight = function (scene, x, e) {
     var list = SR.share(x), Z = ((window.DS || {}).DATA || {}).encounters || {};
     scene.fight({ zone: 'snoot', Z: Z.snoot || null, grp: { e: [] }, list: list, mirror: false, made: null, snoot: x.id }, e,
-      { intro: 'The nearest of the band come at the party, ' + list.length + ' of ' + x.n + '. The rest are a field away.', after: function (res, b) { var n = SR.lose(x, b); scene.afterFight(res, { zone: 'snoot' }, b); if (n && scene.say) scene.say(res === 'won' ? SR.LINES.won : SR.LINES.clear); } });
+      { simple: false, /* on the grid alone: RULED 2026-12-21, Griz: "that gnoll fight doesn't get simple, it's an easter egg fight" */ intro: 'The nearest of the band come at the party, ' + list.length + ' of ' + x.n + '. The rest are a field away.', after: function (res, b) { var n = SR.lose(x, b); scene.afterFight(res, { zone: 'snoot' }, b); if (n && scene.say) scene.say(res === 'won' ? SR.LINES.won : SR.LINES.clear); } });
   };
   var step0 = W.onStep;
   W.onStep = function (scene, st) {

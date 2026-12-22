@@ -337,7 +337,7 @@
   World.prototype.enter = function () {
     if (!W.index()) throw new Error('no world: data/world.js is not loaded (python tools/world-build.py)');
     W.load(this.q); W.scene = this; W.active = true; this.dev = /[?&]dev\b/.test(this.q);
-    this.view = 'hex'; if (/[?&]tiles\b/.test(this.q) && W.OV) W.OV.open(this); // (the top-down view, js/overworld.js: V switches)
+    this.view = 'hex'; // (the one view: the top-down tiles, V, CUT 2026-12-21, Griz: "cut the top-down world")
     this.fineDoor = !!W.FINE; if (this.fineDoor) W.FINE.start(this.q); // (THE LAND, RAISED by default since 10-22: js/worldfine.js F.start, F switches to the hex tops)
     var c = hc(S.at[0], S.at[1]); this.cam = { cx: c[0], cy: c[1] }; this.zi = M.near ? W.NEARZ : 2; this.zBasePx = this.zooms()[this.zi]; // (the area's hexes as big on the screen as THE WORLD's at its opening zoom; zBasePx: the zoom ZOOM ON APPROACH comes back to)
     try { D.music('corridor'); } catch (e) { }
@@ -411,16 +411,16 @@
   W.travel = function (sc, why) {
     var H = D.house; if (!W.house() || !H.trail || !S) return;
     var hx = function (a) { return a[0] + ',' + a[1]; }, tr = H.cur.trail || [], tw = sc.tw;
-    var td = sc.view === 'tiles', wk = td ? sc.ov && sc.ov.walk : sc.walk, un = td ? 'tile' : 'hex'; // (the top-down tiles' walk too, js/overworld.js: counted in tiles, the hex under the party named -- 11-13 later)
+    var wk = sc.walk;
     if (wk && !tw) {
-      var c = sc.clicked; sc.clicked = null; var arrows = td ? !!wk.arrows : !c && wk.path.length === 1 && !wk.goal, ta = sc.twArrows;
-      if (arrows && ta && ta.td === td && tr[tr.length - 1] === ta.e) { sc.tw = ta; return; } // (the next step by the arrows: the same line)
-      var base = (td ? 'top-down: ' : '') + (c ? 'click ' + c.x + ',' + c.y + ' at zoom ' + (c.zi + 1) + '/' + c.zn + ' on the ' + (M.near ? 'area' : 'world') + ' map: picked ' + (c.tile ? 'the tile ' + hx(c.tile) : hx(c.hex)) + (c.place ? ' (' + c.place + ')' : '') + ', from ' + hx(S.at) + ', ' + wk.path.length + ' ' + un + (wk.path.length === 1 ? '' : td ? 's' : 'es') + ' planned'
+      var c = sc.clicked; sc.clicked = null; var arrows = !c && wk.path.length === 1 && !wk.goal, ta = sc.twArrows;
+      if (arrows && ta && tr[tr.length - 1] === ta.e) { sc.tw = ta; return; } // (the next step by the arrows: the same line)
+      var base = (c ? 'click ' + c.x + ',' + c.y + ' at zoom ' + (c.zi + 1) + '/' + c.zn + ' on the ' + (M.near ? 'area' : 'world') + ' map: picked ' + hx(c.hex) + (c.place ? ' (' + c.place + ')' : '') + ', from ' + hx(S.at) + ', ' + wk.path.length + ' hex' + (wk.path.length === 1 ? '' : 'es') + ' planned'
         : arrows ? 'by the arrows from ' + hx(S.at) : 'the walk taken up again from ' + hx(S.at));
-      H.trail('walk', base); tr = H.cur.trail; sc.tw = { e: tr[tr.length - 1], base: base, t0: S.t, n: 0, arrows: arrows, td: td }; sc.twArrows = arrows ? sc.tw : null;
+      H.trail('walk', base); tr = H.cur.trail; sc.tw = { e: tr[tr.length - 1], base: base, t0: S.t, n: 0, arrows: arrows }; sc.twArrows = arrows ? sc.tw : null;
     } else if (!wk && tw) {
       var ss = (M.siteAt[K(S.at[0], S.at[1])] || []).map(function (s) { return s.name; }), hrs = Math.round((S.t - tw.t0) * 10) / 10; tw.n++;
-      tw.e.s = tw.base + ' -- ' + (tw.arrows ? tw.n + ' ' + un + (tw.n > 1 ? (td ? 's' : 'es') : '') + ' to ' : 'stopped at ') + hx(S.at) + ' on the ' + (M.near ? 'area' : 'world') + ' map' + (ss.length ? ' (' + ss.join(', ') + ')' : '') + ' after ' + hrs + ' h, ' + W.timeOfDay() +
+      tw.e.s = tw.base + ' -- ' + (tw.arrows ? tw.n + ' hex' + (tw.n > 1 ? 'es' : '') + ' to ' : 'stopped at ') + hx(S.at) + ' on the ' + (M.near ? 'area' : 'world') + ' map' + (ss.length ? ' (' + ss.join(', ') + ')' : '') + ' after ' + hrs + ' h, ' + W.timeOfDay() +
         ': ' + (why || (sc.cards.length ? 'a card up' : tw.arrows ? 'stepped' : 'the walk done'));
       sc.tw = null;
     }
@@ -444,8 +444,6 @@
     if ((this.t & 15) === 0 && W.house() && D.hours && D.hours.worldMission && D.hours.worldMission(this)) return; // (a mission opened on THE WORLD, said here at once: js/hours.js H16.worldMission, 11-24)
     // M: the party's menu -- EQUIP, ITEMS, STATUS, SAVE -- walking or not (his 10-22 "M - menu isn't available": a walk waits under it); the bare door has no party
     if (I.pressed('menu')) { if (W.house()) { D.house.openMenu(this); D.sfx('menu'); } else this.say('No party here: the menu is the game\'s (deep16/?world, or NEW GAME).'); return; }
-    if (I.pressed('verdict') && W.OV) { if (this.view === 'tiles') W.OV.close(this); else W.OV.open(this); return; } // (V: the hex view or the top-down tiles)
-    if (this.view === 'tiles') { W.OV.update(this); return; }
     if (this.fineDoor && I.pressed('dice')) { W.FINE.flip(); this.fineT = this.t; this.zi = Math.min(this.zi, this.zooms().length - 1); D.sfx('confirm'); return; } // (F: THE LAND, RAISED or the hex tops, the choice kept)
     // the camera: the wheel and -/= zoom, the middle button pans, C comes back to the party
     var ZS = this.zooms(), zi0 = this.zi;
@@ -514,7 +512,7 @@
   // (11-03, his "The two rings thing would ideally bring them to this level of zoom as they approached locations": every door's place down to the closest zoom, W.closeZ)
   W.APPROACH = { silverton: { mi: 9, z: Infinity }, mouth: { mi: 4, z: Infinity }, glowseep: { mi: 4, z: Infinity }, warrens: { mi: 4, z: Infinity } }; // (Web Gulch's own in js/gulch.js)
   W.APKEY = 'deep16.world.approach';
-  W.approachOn = function () { var v = null; try { v = window.localStorage.getItem(W.APKEY); } catch (e) { } return v !== 'off'; }; // (a per-device convenience, as RANDOM FIGHTS)
+  W.approachOn = function () { var v = null; try { v = window.localStorage.getItem(W.APKEY); } catch (e) { } return v !== 'off'; }; // (a per-device convenience)
   W.setApproach = function (on) { try { window.localStorage.setItem(W.APKEY, on ? 'on' : 'off'); } catch (e) { } };
   function nearestZ(ZS, px) { var bi = 0; for (var i = 1; i < ZS.length; i++) if (Math.abs(Math.log(ZS[i] / px)) < Math.abs(Math.log(ZS[bi] / px))) bi = i; return bi; }
   World.prototype.approach = function (tx, ty) { // (tx, ty: the token, between its hexes)
@@ -917,7 +915,6 @@
     return (S.t + hrs * w.f / STEPF) % 24;
   };
   World.prototype.draw = function (ctx) {
-    if (this.view === 'tiles') { W.OV.draw(this, ctx); return; }
     var cam = this.camObj(), hi = {};
     ctx.fillStyle = '#1b2433'; ctx.fillRect(0, 0, D.W, D.H);
     if (this.plan) this.plan.hexes.forEach(function (p) { hi[K(p[0], p[1])] = 'rgba(255,214,60,.55)'; });
@@ -960,7 +957,7 @@
       lines.forEach(function (l, i) { D.text(ctx, l, bx + 4, by + 4 + i * 10, '#e8e4d8'); });
     }
     var me = this; this.hudBtns = W.house() ? [['THE PARTY', function () { D.house.openMenu(me); }], ['CAMP', function () { me.campPage(); }], ['HERE', function () { me.here(); }]].map(function (q, i) { return { x: D.W - 4 - (3 - i) * 64, y: D.H - 50, w: 60, h: 13, label: q[0], go: q[1] }; }) : null; // (the keys as buttons: his 10-21 "playable by mouse only")
-    this.hudBottom(ctx, 'click: travel  arrows: a hex  E: here  SPACE: camp  ' + (W.house() ? 'M: the party  ' : '') + (this.fineDoor ? 'F: ' + (W.FINE.on ? 'hex tops' : 'the land') + '  ' : '') + 'V: tiles  wheel: zoom');
+    this.hudBottom(ctx, 'click: travel  arrows: a hex  E: here  SPACE: camp  ' + (W.house() ? 'M: the party  ' : '') + (this.fineDoor ? 'F: ' + (W.FINE.on ? 'hex tops' : 'the land') + '  ' : '') + 'wheel: zoom');
     if (this.fineDoor && W.FINE.showLabel(this.t - (this.fineT == null ? -999 : this.fineT))) { var fl = W.FINE.label(), fw = D.textWidth(fl) + 10; D.win8(ctx, D.W - fw - 4, 4, fw, 16); D.text(ctx, fl, D.W - fw + 1, 8, W.FINE.on ? D.WIN8.gold : D.WIN8.text); } // (the look named on screen: as it unpacks, and a moment after F)
   };
   W.button = function (ctx, b) { var mo = I.mouse, hov = mo.inside && mo.x >= b.x && mo.x < b.x + b.w && mo.y >= b.y && mo.y < b.y + b.h; ctx.fillStyle = hov ? D.WIN8.sel : 'rgba(16,18,58,.85)'; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.strokeStyle = hov ? D.WIN8.gold : D.WIN8.mid; ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1); D.text(ctx, b.label, b.x + b.w / 2, b.y + 3, b.off ? '#6c6c84' : hov ? D.WIN8.gold : D.WIN8.text, 'center'); }; // (b.off: greyed, 11-05)
@@ -980,7 +977,7 @@
         cd.btns.forEach(function (b) { W.button(ctx, b); });
       }
     }
-    if (this.hudBtns && this.view !== 'tiles' && !this.cards.length && !this.pm) this.hudBtns.forEach(function (b) { W.button(ctx, b); });
+    if (this.hudBtns && !this.cards.length && !this.pm) this.hudBtns.forEach(function (b) { W.button(ctx, b); });
   };
   // ---------------------------------------------------------------- PASS B: THE ROAD'S FIGHTS (RULED 10-20: "let's try simplified random encounters suspecting we'll
   // let players turn on a 'full grid rando' option"; the SRD has none, so these are ours). Each hex walked counts down its zone's chance, the 8-bit's own
@@ -1179,10 +1176,9 @@
     var self = this, cnt = {}; p.list.forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; });
     var who = Object.keys(cnt).map(function (k) { return (cnt[k] > 1 ? cnt[k] + ' ' : 'a ') + foeName(k, cnt[k]).toLowerCase(); }).join(', ');
     D.sfx('encounter');
-    // FIGHT the way OPTIONS' RANDOM FIGHTS says (simple, the first game's screen, by default: js/simple.js), or the other way for this fight alone (RULED 10-21, Griz: "yes")
-    var simple = !D.simple || D.simple.on(), other = simple ? 'ON THE GRID' : 'SIMPLE';
-    this.card([(p.mirror ? '{p}MIRROR-MADE{/} ' : '{r}') + 'On the ' + (M.road[K(e.q, e.r)] ? 'road' : W.groundName(e.t)) + '{/}, ' + W.timeOfDay() + ':', who + (p.mirror ? ', with the Mirror in their eyes' + (p.made && p.made.state === 'withered' ? ', and withered' : '') : '') + '.', '', D.keys('{g}E{/}: fight' + (D.simple ? '    {g}R{/}: ' + other.toLowerCase() : ''))], null,
-      [['a', function () { self.fight(p, e); }, 'FIGHT']].concat(D.simple ? [['rec', function () { self.fight(p, e, { simple: !simple }); }, other]] : []));
+    // GRID or SIMPLE, for this fight (RULED 2026-12-21, Griz: "instead of 'fight' or 'grid', switch to 'grid' or 'simple' with grid the first button")
+    this.card([(p.mirror ? '{p}MIRROR-MADE{/} ' : '{r}') + 'On the ' + (M.road[K(e.q, e.r)] ? 'road' : W.groundName(e.t)) + '{/}, ' + W.timeOfDay() + ':', who + (p.mirror ? ', with the Mirror in their eyes' + (p.made && p.made.state === 'withered' ? ', and withered' : '') : '') + '.', '', D.keys('{g}E{/}: grid    {g}R{/}: simple')], null,
+      [['a', function () { self.fight(p, e, { simple: false }); }, 'GRID'], ['rec', function () { self.fight(p, e, { simple: true }); }, 'SIMPLE']]);
   };
   // the field: 16 x 7 squares of the hex's ground, the lineup's squares kept open (x 3 to 10), the road along the middle where the hex has one
   // (o: the simple fight's own ground -- its size, the open squares its lineup stands on, the road's squares, and the party's squares with room for guests: js/simple.js S.fieldOpts)
@@ -1371,8 +1367,8 @@
   // THE CAMP'S FIRE (RULED 10-21, Griz: "add a campfire when the party encounters during a camp"): a fight in the night's watches (o.camp, js/house.js H.runNight) has the
   // camp's fire on the field behind the party -- a light as a torch's (bright 20 ft, dim 20 more: the SRD names no campfire), drawn by js/campfire.js CF.fieldFire
   W.CAMP = [10, 3]; // (the grid's road field before 11-05: behind the party's squares -- since then the fire is the lineup's own, W.lineup's camp, two behind the four, and since 11-18 W.deep's, in the field's middle)
-  World.prototype.fight = function (p, e, o) { // (o: { data: the party as it walks in, dark, intro, camp, after(res, b) } -- the night's watches, js/house.js; o.simple: this fight's way, else OPTIONS')
-    var self = this, camp = !!((o && o.camp) || p.camp), night = W.timeOfDay() === 'night' || !!(o && o.dark), simple = !!D.simple && (o && o.simple != null ? !!o.simple : D.simple.on()); // (THE SIMPLE FIGHT: js/simple.js)
+  World.prototype.fight = function (p, e, o) { // (o: { data: the party as it walks in, dark, intro, camp, after(res, b) } -- the night's watches, js/house.js; o.simple: the simple fight, else the grid)
+    var self = this, camp = !!((o && o.camp) || p.camp), night = W.timeOfDay() === 'night' || !!(o && o.dark), simple = !!(D.simple && o && o.simple); // (THE SIMPLE FIGHT: js/simple.js)
     var LU = simple ? null : W.deep(W.lineup(p.list)); // (the grid's: W.GAP squares between the fronts, 11-05, on a field 16 deep, 11-18: W.deep)
     W.field(e, simple ? D.simple.fieldOpts() : LU); D.MAPS['world-field'].gap = LU ? LU.gap : null;
     var fire = camp ? (simple ? D.simple.CAMP : LU.camp).slice() : null;
@@ -1408,10 +1404,10 @@
 
   W.make = function (q) { return new World(q); };
   W.World = World;
-  W.M = function () { return M; }; W.Mworld = function () { return MS.world || M; }; W.hexOf = function (x, y) { return at(x, y); }; W.hc = function (q, r) { return hc(q, r); }; W.K = K; W.SKY = SKY; W.icon = icon; W.RANK = RANK; W.BIG = BIG; // (for the top-down view, js/overworld.js)
+  W.M = function () { return M; }; W.Mworld = function () { return MS.world || M; }; W.hexOf = function (x, y) { return at(x, y); }; W.hc = function (q, r) { return hc(q, r); }; W.K = K; W.SKY = SKY; W.icon = icon; W.RANK = RANK; W.BIG = BIG; // (for the files that load after)
   W.proj = proj; W.tone = tone; W.HCO = HCO; W.TILT = TILT; W.lookImg = function () { return LOOK; }; // (for THE FINE LAND, js/worldfine.js)
   W.groundAt = function (cam, x, y) { return groundAt(cam, x, y); }; W.visAt = function (p, y) { return !VIS || VIS(p, y); }; // (a point on the land as this draw sees it: the wagon's mark, js/wagon.js)
-  // OPTIONS' ZOOM ON APPROACH (above), on by default: a row on the one OPTIONS page beside RANDOM FIGHTS (js/simple.js), the second game's only
+  // OPTIONS' ZOOM ON APPROACH (above), on by default: a row on the one OPTIONS page, the second game's only
   var MN = window.DS && window.DS.MENU;
   if (MN && MN.gridRows) { var rows0 = MN.gridRows; MN.gridRows = function () { var r = rows0.apply(this, arguments); r.push({ label: 'ZOOM ON APPROACH', key: 'approachzoom', get: function () { return W.approachOn() ? 'ON' : 'OFF'; }, step: function () { W.setApproach(!W.approachOn()); } }); return r; }; }
 })();

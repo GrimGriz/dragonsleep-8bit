@@ -616,8 +616,8 @@
       if (able.length > 1) { var w = yield sc.ask('WHO TAKES THE SAND?', able.map(function (u) { return u.name + ' L' + (u.src.lvl || u.lvl) + ' ' + u.hp + '/' + u.maxhp; }).concat(['NOT NOW']), 'attentive'); if (w == null || w >= able.length) return null; who = able[w]; }
       var fronted = false, paid = false;
       if (c.stake) { if (st.silver() >= c.stake) { st.silver(-c.stake); D.sfx('coin'); paid = true; } else { fronted = true; yield sc.say(L(HX.lead(B) === 'lymen' ? 'hex.frontedLymen' : 'hex.fronted'), 'skeptical'); } }
-      var simple0 = !!D.simple && D.simple.on(), how = yield sc.ask(L('hex.intro.' + c.id, { name: who.name }), ['FIGHT', simple0 ? 'ON THE GRID' : 'SIMPLE'], paid ? 'work' : 'attentive');
-      return { c: c, u: who, fronted: fronted, simple: how === 1 ? !simple0 : simple0 };
+      var how = yield sc.ask(L('hex.intro.' + c.id, { name: who.name }), ['GRID', 'SIMPLE'], paid ? 'work' : 'attentive');
+      return { c: c, u: who, fronted: fronted, simple: how === 1 };
     });
     if (!pickR) return;
     var res = yield* HX.bout(B, pickR);

@@ -268,7 +268,7 @@
   };
 
   // advantage and disadvantage for an attack, each with its reason (the card shows them)
-  // AN ALLY AT THE TARGET, for Pack Tactics and Sneak Attack: within 5 ft of it on the grid -- and in a SIMPLE fight any ally standing (RULED 2026-12-21, Griz: "1 - sure", on the lanes
+  // AN ALLY AT THE TARGET, for Pack Tactics, Sneak Attack and Martial Advantage (his "yes to martial advantage", the same day): within 5 ft of it on the grid -- and in a SIMPLE fight any ally standing (RULED 2026-12-21, Griz: "1 - sure", on the lanes
   // desk's "in simple fights, should any ally still standing count"; the first game's own rule, 10-06): each stands on its own line there, so no one was ever within 5 ft
   RU.allyNear = function (w, tgt) { return !!(D.battle && D.battle.simple) || G.dist(w, tgt) <= 5; };
   RU.edges = function (att, tgt, atk, ax, ay) {

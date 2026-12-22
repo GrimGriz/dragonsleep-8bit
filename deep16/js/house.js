@@ -76,7 +76,7 @@
     return rec;
   };
   // a game begun or loaded: THE WORLD under it (its clock and hex the save's), and the town on top if that is where they stood
-  H.begin = function (rec, slot, q) { // (q: the door's own words for THE WORLD -- &at=, &tiles, &noenc, &tops: H.worldDoor)
+  H.begin = function (rec, slot, q) { // (q: the door's own words for THE WORLD -- &at=, &noenc, &tops: H.worldDoor)
     H.cur = H.fill(rec); H.slot = slot || 0; H.playing = true;
     // (a game begun in no slot by anything but NEW GAME -- a show staged by hand, a door such as ?world, a situation from a link -- is staged: SAVE refuses, and only NEW GAME
     // and CONTINUE ever write his slots. RULED 10-30, Griz: "1 yes", to the house seat's "Should the staged shows' games ... refuse SAVE the same way?". rec.newGame: NEW GAME's own)
@@ -215,7 +215,7 @@
   // THE FORCED MARCH'S CARD, ITS CHOICES (11-24, his NOTES day 18 01:30, Silverton 40,48: "every exhaustion popup grant chance to stop and camp even if you clicked really far away...";
   // the lean RULED on his "leans otherwise approved"): a save lost on the walk stops it on the card with KEEP WALKING (the walk goes on, and the march's saves with it), CAMP HERE
   // (the rest of the way dropped, then the march's MAKE CAMP) and STAY (the rest of the way dropped); with no way left, OK and CAMP HERE. arrive(keep): the step's end, the rest of
-  // the way kept or not -- the hex view's (js/world.js World.stepWalk) and the top-down view's (js/overworld.js OV.stepWalk). Till then OK alone, and a long click walked on
+  // the way kept or not -- the hex view's (js/world.js World.stepWalk) (and the top-down view's, till it was cut 12-21). Till then OK alone, and a long click walked on
   H.marchFail = function (scene, lines, left, arrive) {
     var camp = function () { arrive(false); if (D.top() === scene && !(scene.cards && scene.cards.length) && !scene.walk && !(scene.ov && scene.ov.walk)) H.makeCamp(scene); }; // (not over a fight the step's end rolled, or a door's card)
     scene.card(H.marchCard(lines).concat(['', D.keys(left ? '{g}E{/}: keep walking    {g}R{/}: camp here    {g}X{/}: stay' : '{g}E{/}: OK    {g}R{/}: camp here')]), null,
@@ -291,9 +291,8 @@
       var names = on.map(function (id) { var h = H.cur.party.filter(function (x) { return (x.key || x.id) === id; })[0]; return h ? h.name : id; });
       var so = H.sleepersOff(H.living(H.cur), on), who = p.list.length + ' come out of ' + lit;
       D.sfx('encounter');
-      // FIGHT the way OPTIONS says, or the other way for this fight alone (RULED 10-21, Griz: "yes to the simple fight leans" -- js/simple.js); at the camp's fire either way
+      // GRID or SIMPLE, for this fight (RULED 2026-12-21, Griz: "instead of 'fight' or 'grid', switch to 'grid' or 'simple' with grid the first button"); at the camp's fire either way
       // (his "add a campfire when the party encounters during a camp": js/world.js W.CAMP)
-      var simple = !D.simple || D.simple.on(), other = simple ? 'ON THE GRID' : 'SIMPLE';
       var go = function (how) {
           scene.fight(p, e, { simple: how, camp: true, data: so.data, dark: night, intro: 'In the ' + ['first', 'second', 'third'][k - 1] + ' watch, out of ' + lit + ': ' + (names.length ? names.join(' and ') + ' standing it, the rest up from their blankets.' : 'no one standing it.'),
             after: function (res, b) {
@@ -305,8 +304,8 @@
             } });
       };
       if (p.ripples && D.ripples && D.ripples.campCard) { D.ripples.campCard(scene, k, names, function () { go(false); }); return; } // (his own card, one way on, the grid: js/ripplesfight.js)
-      scene.card(['{r}THE ' + ['FIRST', 'SECOND', 'THIRD'][k - 1] + ' WATCH{/}: ' + who + '.', (names.length ? names.join(' and ') + ' on watch' : 'no one on watch') + '; the rest wake with their armor off.', '', D.keys('{g}E{/}: fight' + (D.simple ? '    {g}R{/}: ' + other.toLowerCase() : ''))], null,
-        [['a', function () { go(simple); }, 'FIGHT']].concat(D.simple ? [['rec', function () { go(!simple); }, other]] : []));
+      scene.card(['{r}THE ' + ['FIRST', 'SECOND', 'THIRD'][k - 1] + ' WATCH{/}: ' + who + '.', (names.length ? names.join(' and ') + ' on watch' : 'no one on watch') + '; the rest wake with their armor off.', '', D.keys('{g}E{/}: grid    {g}R{/}: simple')], null,
+        [['a', function () { go(false); }, 'GRID'], ['rec', function () { go(true); }, 'SIMPLE']]);
     };
     next();
   };
