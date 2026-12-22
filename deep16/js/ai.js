@@ -208,9 +208,12 @@
     // side has come within 15 ft of it; with one that near it gives them two of its turns to come under the wall (the walk along the face and the bite from it are wallBiteSq's,
     // above), then goes for them as any clinger does. A blow that hurts it ends the wait at once. Before, a clinger with no one in its reach climbed on over the lip at its first
     // turn -- the card seat of 12-09 watched all four of the held card leave the Climbing Floor's faces so)
-    else if (u.perched && u.hang && u.hang.face && G.hanging(u) && !u.hang.down && perchHolds(B, u)) { B.card(['{r}' + the(B, u) + '{/} holds the wall, ' + Math.round((u.hang.z - G.map.gz(u.x, u.y)) / G.map.def.step * 2.5) + ' ft up.'], 200); yield 16; return; }
+    // (12-21, the seat ai-1221: only an UNSEEN one holds; one a hero sees acts that turn, and one with a web to throw throws it from the wall -- perchTurn)
+    else if (u.perched && u.hang && u.hang.face && G.hanging(u) && !u.hang.down && (yield* perchTurn(B, u))) return;
     else if (u.hang && u.hang.face && G.hanging(u)) {
-      if (u.hang.down) yield* climbRest(B, u);
+      // (DOWN THE FACE IT HANGS ON, 12-21, the seat ai-1221 -- his ear file of 12-20 on the card eyes-crawl-hold-1219: "they climb up to the top and then climb down, it's weird".
+      // It climbed on over the lip wherever its prey was, and then down the other side of the same wall; now it goes the way its road to the prey goes -- clingWay, below)
+      if (u.hang.down || clingWay(B, u) === 'down') yield* climbRest(B, u);
       else {
         var onSq = climbOnSq(u), nAtk = routineOf(u).length;
         while (!onSq && u.turn.action && (u.turn.shoves || 0) < nAtk) { var blk = blockerOf(B, u); if (!blk) break; yield* shoveOff(B, u, blk); if (u.dead || u.hp <= 0) return; onSq = climbOnSq(u); }
@@ -1365,9 +1368,33 @@
     var wp = w.weapon; if (wp && wp.ranged && wp.range && !(w.conds && w.conds.disarmed) && G.range(w, u) <= (wp.range[1] || wp.range[0] || 0)) return true;
     return !!(AI.shotsSeenBy && AI.shotsSeenBy(B, u, w));
   }
-  function perchHolds(B, u) {
-    var hp0 = u.perchHp == null ? u.hp : u.perchHp; u.perchHp = u.hp;
+  // the ones of the other side that see u where it is (its Stealth held against them: none do)
+  function seersOf(B, u) { return u.conds.hidden ? [] : B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && RU.canAct(w) && D.magic.sees(B, w, u) && G.los(w, u).clear; }); }
+  // the perched one's turn on the wall; true when the turn is spent there
+  // SEEN, IT ACTS (12-21, the seat ai-1221 -- his ear file of 12-20 2336Z on the card eyes-crawl-hold-1219, verbatim: "Sitting there not doing anything when they aren't hidden is weird
+  // too". The spawn and the vampire held the wall 10 ft up five rounds running, the fighter 20 to 30 ft off in plain sight. The lanes desk's reading, built so): one that any of the
+  // other side sees does not wait -- it comes off the wall for them this turn, down the face (clingWay). One no one sees may wait, as before
+  // ITS OWN WEB (the AI lane's 12-20 item 3: an ettercap held the wall six rounds with a druid 30 ft off and its Web never thrown): ready, and one of them in its normal range and in the
+  // clear, it throws it from the wall, seen or not. It keeps the wall that turn, unless it has evidence that one of them can shoot it (shotSeen -- his 12-19 word: "evidence the
+  // someone it is seeing has a ranged attack (it doesn't know unrevealed game mechanics)"): then it comes off as well, its move still to spend
+  function* perchTurn(B, u) {
+    var T = u.turn, hp0 = u.perchHp == null ? u.hp : u.perchHp; u.perchHp = u.hp;
     if (u.hp < hp0) { u.perched = false; return false; }
+    var seers = seersOf(B, u);
+    if (u.web && T.action) {
+      yield* webBack(B, u);
+      var aim = u.web.ready ? webAim(B, u, heroes(B, u), true) : null;
+      if (aim) {
+        yield* webShot(B, u, aim.w); if (u.dead || u.hp <= 0) return true;
+        if (!seers.some(function (w) { return shotSeen(B, u, w); })) return true;
+        u.perched = false; return false;
+      }
+    }
+    if (seers.length) { u.perched = false; return false; }
+    if (!perchHolds(B, u)) return false;
+    B.card(['{r}' + the(B, u) + '{/} holds the wall, ' + Math.round((u.hang.z - G.map.gz(u.x, u.y)) / G.map.def.step * 2.5) + ' ft up, unseen.'], 200); yield 16; return true;
+  }
+  function perchHolds(B, u) {
     // SEEN ON THE WALL, A MARK (12-19, the seat ai-1219 -- his ear file of 12-11 on the card eyes-crawl-hold-1210, verbatim: "Does holding the wall till someone comes under play
     // well? No: no, they use ranged on you if they see you on the wall"; the card's fighter carried handaxes to throw, "AI would: shoots Vampire Spawn", while the spawn and the vampire held the
     // wall 10 ft up round on round): one of the other side that sees it and that it has evidence can shoot it (below) -- and the wait
@@ -1375,11 +1402,62 @@
     // (EVIDENCE, NOT THE SHEET -- 12-19 later, Griz, relayed by the lanes desk: "I'd make it have evidence the someone it is seeing has a ranged attack (it doesn't know unrevealed game
     // mechanics)": the one it sees, and that sees it, has a bow, a crossbow or a sling in hand, or it has seen that one make a shot or a throw this fight (js/aidark.js B.shotsSeen) --
     // not the handaxes at a belt, a spell list or a pack it cannot see)
-    if (B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && RU.canAct(w) && D.magic.sees(B, w, u) && D.magic.sees(B, u, w) && G.los(w, u).clear && shotSeen(B, u, w); })) { u.perched = false; return false; }
-    var near =B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && G.dist(u, w) <= 15; });
+    // (since 12-21 being seen is enough to end the wait, shot or no shot: perchTurn, above -- the evidence is read there, by the one that has thrown its web)
+    var near = B.units.some(function (w) { return G.hostile(u, w) && G.standing(w) && !w.object && !w.bystander && G.dist(u, w) <= 15; });
     if (!near) { u.perchWait = 0; return true; }
     u.perchWait = (u.perchWait || 0) + 1; if (u.perchWait > 2) { u.perched = false; return false; }
     return true;
+  }
+  // a clinger's way off the face it hangs on: 'up', over the lip, or 'down' -- the first step of the cheapest road from where it hangs to a square it could strike its prey from (the
+  // nearest it knows of, as the brute picks it), both ways priced by the walk itself (G.reach), so it never climbs a wall to come down it again, nor turns back half way. No road:
+  // the ground if the prey is nearer the ground's height than the lip's. No prey it knows of: up, as before. The ones a fight sends up a face (the Skylights') keep their own way
+  function clingWay(B, u) {
+    if (u.mission || u.missionOnly || u.roofGuard || u.streetFirst || u.huntsClimbers || u.keepLevel) return 'up';
+    var hs = heroes(B, u).filter(function (w) { return !w.object && G.standing(w); }); if (!hs.length) return 'up';
+    var t = hs.slice().sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); })[0], rr = reachOf(u, hs), far = G.reach(u, 600, { noRope: true }), goal = null;
+    Object.keys(far).forEach(function (k) { var f = far[k], c = f.cost + (f.pen || 0) + (f.stay || 0); if (f.stand && !(f.x === u.x && f.y === u.y) && G.dist(u, t, f.x, f.y) <= rr && (!goal || c < goal.c)) goal = { c: c, e: f }; });
+    var path = goal && G.path(far, goal.e.x, goal.e.y);
+    if (path && path.length) return G.climbOn(u, path[0][0], path[0][1]) ? 'up' : 'down';
+    var zT = G.gzAt(t, t.x, t.y);
+    return Math.abs(zT - groundUnder(u, u.x, u.y)) <= Math.abs(zT - G.map.gz(u.hang.face[0], u.hang.face[1])) ? 'down' : 'up';
+  }
+  // a spent web's recharge, once a turn (a 5 or 6 at the start of its turn: SRD 5.1)
+  function* webBack(B, u) {
+    if (!u.web || u.turn.webRolled) return;
+    u.turn.webRolled = true; if (u.web.ready) return; // (one spent this turn waits for the next)
+    var rc = D.d(6);
+    if (rc >= u.web.recharge) { u.web.ready = true; B.card(['{g}' + the(B, u) + ' has web again (d6 ' + rc + ').{/}'], 200); yield 12; }
+  }
+  // who a web goes at, and from where: { w } from where it is, one in its normal range with a clear line, the nearest; else { w, e } the least walk to a square that has one so; else
+  // { w, long } the nearest at long range, at disadvantage (`near`: the first alone). (12-21, the seat ai-1221 -- the AI lane's 12-20 item 2: his Braiding Ettercap of 12-10, the
+  // giant spider's web at Barley "dis: long range", a miss, and THEN its 30 ft walk to 10 ft off him. SRD 5.1: beyond normal range, disadvantage; a turn's move may come before its action)
+  function webAim(B, u, hs, near) {
+    var R = u.web.range, T = u.turn, free = hs.filter(function (w) { return !w.object && !w.conds.restrained && D.Battle.sizeCat(w) <= D.Battle.SIZE.L; }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }); // (SRD 5.1: "one Large or smaller creature", 11-16)
+    var here = free.filter(function (w) { return G.range(u, w) <= R[0] && G.los(u, w).clear; })[0]; if (here) return { w: here };
+    if (near || !free.length) return null;
+    if (T.move > 0 && !(u.hang && G.hanging(u)) && !held(u)) {
+      var rm = G.reach(u, T.move), best = null;
+      Object.keys(rm).forEach(function (k) {
+        var e = rm[k]; if (!e.stand || (e.x === u.x && e.y === u.y)) return;
+        var s = e.cost + (e.pen || 0) + (e.stay || 0) + (G.foesNear(u, e.x, e.y, 5).length ? 30 : 0); if (best && best.s <= s) return; // (beside one of them, the shot is at disadvantage again)
+        var w = free.filter(function (q) { return G.range(u, q, e.x, e.y) <= R[0] && G.los(u, q, e.x, e.y).clear; })[0]; if (w) best = { s: s, e: e, w: w };
+      });
+      if (best) return { w: best.w, e: best.e };
+    }
+    var lng = free.filter(function (w) { return G.range(u, w) <= R[1] && G.los(u, w).clear; })[0];
+    return lng ? { w: lng, long: true } : null;
+  }
+  // no feet to walk on (js/tactics.js TX.stuck)
+  function held(u) { return !!(u.conds.restrained || u.conds.grappled || u.conds.dancing); }
+  // could it strike one of hs this turn, its action still to spend: a melee blow after a walk, or its web in normal range (12-21, the AI lane's 12-20 item 1)
+  function strikesNow(B, u, hs) {
+    if (!hs.length || u.conds.disarmed) return false;
+    if (u.web && u.web.ready) { var a = webAim(B, u, hs); if (a && !a.long) return true; }
+    if (!Object.keys(u.attacks || {}).some(function (k) { var a = u.attacks[k]; return a && !a.ranged && a.dice && !a.needsHeld; })) return false;
+    var r = reachOf(u, hs); if (hs.some(function (w) { return G.dist(u, w) <= r; })) return true;
+    if (!(u.turn.move > 0) || held(u)) return false;
+    var rm = G.reach(u, u.turn.move);
+    return Object.keys(rm).some(function (k) { var e = rm[k]; return e.stand && hs.some(function (w) { return G.dist(u, w, e.x, e.y) <= r; }); });
   }
   function wallBiteSq(B, u) {
     var T = u.turn; if (!(u.hang && u.hang.face && G.hanging(u) && u.spiderClimb && T && T.action && T.move >= 5 && G.faceReach && B.faceWalk)) return null;
@@ -1473,7 +1551,9 @@
       var h0 = u.hang; delete u.hang;
       if (!G.canStand(u, u.x, u.y)) { u.hang = h0; if (h > 2) { spendClimb(u, Math.ceil((h - 2) * 2.5 / 5) * 5); u.hang.z = zB + 2 * st; B.card(['{r}' + the(B, u) + '{/} climbs down to 5 ft above the ground and waits there: the ground below it is taken.'], 240); yield 16; } return false; }
       spendClimb(u, Math.ceil(h * 2.5 / 5) * 5); u.tween = { fx: u.x, fy: u.y, fz: z0, t: 0, dur: B.pace(12 + 2 * h, true), mode: 'climb' };
-      B.card(['{r}' + the(B, u) + '{/} climbs the last ' + h * 2.5 + ' ft down the face to the ground.'], 240); B.keepInView(u); yield 12 + 2 * h; u.anim = 'idle';
+      B.card(['{r}' + the(B, u) + '{/} climbs ' + (h0.down ? 'the last ' : '') + h * 2.5 + ' ft down the face to the ground.'], 240); B.keepInView(u);
+      // (still on the face while it climbs, so a sheet with a cling row is drawn in it, UI.clingAt: let go before the climb was drawn, it came down the wall standing -- 12-21, the seat ai-1221)
+      u.hang = h0; u.hang.z = zB; yield 12 + 2 * h; if (u.hang === h0) delete u.hang; u.anim = 'idle';
       if (B.readyArmed && B.readyArmed()) yield* B.readyHook(u, 'move');
       return true;
     }
@@ -1482,7 +1562,7 @@
     while (hN < h && hangers.some(function (w) { return G.sharesZ(w, { z: zB + hN * st, h: G.bodyH(u) }); })) hN += 2;
     if (hN >= h) return false;
     spendClimb(u, Math.ceil((h - hN) * 2.5 / 5) * 5); u.tween = { fx: u.x, fy: u.y, fz: z0, t: 0, dur: B.pace(12 + 2 * (h - hN), true), mode: 'climb' }; u.hang.z = zB + hN * st;
-    B.card(['{r}' + the(B, u) + '{/} climbs ' + (h - hN) * 2.5 + ' ft further down the face and clings there, ' + hN * 2.5 + ' ft above the ground.'], 240); B.keepInView(u); yield 12 + 2 * (h - hN); u.anim = 'idle';
+    B.card(['{r}' + the(B, u) + '{/} climbs ' + (h - hN) * 2.5 + ' ft ' + (u.hang.down ? 'further ' : '') + 'down the face and clings there, ' + hN * 2.5 + ' ft above the ground.'], 240); B.keepInView(u); yield 12 + 2 * (h - hN); u.anim = 'idle';
     if (B.readyArmed && B.readyArmed()) yield* B.readyHook(u, 'move');
     return true;
   }
@@ -1699,7 +1779,9 @@
     var bolting = !!(u.bolts && B.units.some(function (w) { return w.kind === u.bolts && w.dead; }));
     if (!grudge && !bolting && !u.conds.hidden && !u.ethereal && !u.riding && T.action > 0 && ((u.stealth || 0) > 0 || u.hidden0) && B.units.filter(function (w) { return G.hostile(u, w) && G.standing(w) && RU.canAct(w); }).every(function (w) { return B.seenBy(w, u, true) === 0; })) {
       if (u.hidden0) { u.conds.hidden = true; u.hidTotal = B.stealthRoll(u).total; B.card(['{r}' + the(B, u) + '{/} is lost to every eye: hidden again.  {g}(a natural lurker: Stealth ' + u.hidTotal + '){/}'], 200); yield 16; }
-      else if (!hs.some(function (w) { return G.dist(u, w) <= reachOf(u, hs); })) { yield* B.hide(u); hs = heroes(B, u); }
+      // (nor with one it could walk to and strike this turn: 12-21, the seat ai-1221 -- the AI lane's 12-20 item 1, his Braiding Ettercap of 12-10 22:55:42Z R1: a wolf spider, 40 ft of
+      // move and Barley 35 ft off, walked up beside him, paid its action to hide, was found at once, and never bit)
+      else if (!strikesNow(B, u, hs)) { yield* B.hide(u); hs = heroes(B, u); }
     }
     // no one it can see: it goes for where the last blow or spell against its side came from (SRD 5.1, Hiding: "you give away your location when the attack
     // hits or misses" -- battle.js noteHeard); there, one beside it is found by touch (heroes: within 5 ft) -- 10-01c, the rogue runner's find
@@ -1790,7 +1872,7 @@
     // the Leap (the bulette): into the air and down on up to two of them standing together (DEX, half on a save)
     if (u.leap && u.leap.ready && T.action && hs.length) { if (yield* leap(B, u, hs)) return; }
     // a spent Web comes back on a 5 or 6 (at the start of its turn)
-    if (u.web && !u.web.ready) { var rc = D.d(6); if (rc >= u.web.recharge) { u.web.ready = true; B.card(['{g}' + the(B, u) + ' has web again (d6 ' + rc + ').{/}'], 200); yield 12; } }
+    yield* webBack(B, u);
     // a grip it can no longer reach goes slack
     (u.holding || []).slice().forEach(function (w) { if (w.dead || w.hp <= 0 || !w.conds.restrained || w.conds.restrained.by !== u.id || G.dist(u, w) > gripReach(u)) B.release(u, w); });
     // the water elemental's held drown at the start of its turn, and it stays where it is, around them (Whelm, 10-14)
@@ -1841,12 +1923,13 @@
     var near = hs.filter(function (w) { return G.dist(u, w) <= reachOf(u, hs); }).sort(function (a, b) { return a.hp - b.hp; }); // (reachOf with hs: a tendril no one in its reach can be held by counts for nothing, and it walks in to bite -- 10-02)
     // Web: at the start, or whenever no one is in reach -- the nearest free hero it can see, in range
     if (u.web && u.web.ready && T.action && (!near.length || B.round === 1)) {
-      var free = hs.filter(function (w) { return !w.conds.restrained && D.Battle.sizeCat(w) <= D.Battle.SIZE.L && G.range(u, w) <= u.web.range[1] && G.los(u, w).clear; }).sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }); // (SRD 5.1: "one Large or smaller creature", 11-16)
-      if (free.length) {
-        yield* webShot(B, u, free[0]);
+      var aimW = webAim(B, u, hs);
+      if (aimW && aimW.e) { yield* walkTo(B, u, aimW.e); if (u.dead || u.hp <= 0) return; hs = heroes(B, u); aimW = T.action ? webAim(B, u, hs, true) || webAim(B, u, hs) : null; if (aimW && aimW.e) aimW = null; } // (into its normal range first, then the shot)
+      if (aimW) {
+        yield* webShot(B, u, aimW.w);
         if (u.dead || u.hp <= 0) return;
         // then close on whoever is caught, for next turn's bite
-        var caught = hs.filter(function (w) { return w.conds.restrained; })[0] || free[0];
+        var caught = hs.filter(function (w) { return w.conds.restrained; })[0] || aimW.w;
         if (G.dist(u, caught) > G.reachOf(u)) yield* walkTo(B, u, approach(u, caught, G.reach(u, T.move)));
         return;
       }

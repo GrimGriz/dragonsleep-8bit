@@ -834,6 +834,14 @@
       // it still sees no one, with a place to look and a hidden enemy about: the Search action, a Perception check against the hider's Stealth (SRD 5.1; battle.js search, 10-04 --
       // either side's class NPC: Griz, "oversight on my part limiting to 'foes'")
       if ((clue || B.round >= 2) && !u.dead && u.hp > 0 && T.action > 0 && !u.conds.disarmed && B.units.some(function (w) { return w.conds.hidden && G.hostile(u, w) && G.standing(w); })) yield* B.search(u);
+      // NEVER A BLANK TURN (12-21, the seat ai-1221 -- the AI lane's 12-20 item 4: his Grick Den of 12-10 21:47:24Z R1, "AI would: Aid 8.1" and not a line under it, every grick still
+      // hidden: round 1, nothing heard, so no walk and no Search, and the turn was over). The action still hers or his: the best plan that needs no foe (the Aid its own list put first),
+      // else READY for the first that shows itself (SRD 5.1 Ready), else said
+      if (T.action > 0 && !T.attacksLeft && !u.dead && u.hp > 0 && !u.ready && RU.canAct(u) && !B.over() && B.units.some(function (w) { return G.hostile(u, w) && !w.dead && w.hp > 0; })) {
+        var pN = TX.plans(B, u)[0]; if (pN && pN.score > 0.5) { yield* pN.go(); return; }
+        if (!u.conds.disarmed) yield* TX.readyUp(B, u);
+        if (T.action > 0) { B.card(['{g}' + (u.side === 'foe' ? AI.the(B, u) : u.name) + ' watches and waits: no one to go at.{/}'], 160); yield 16; }
+      }
       return;
     }
     // the rogue's own plan first -- cover, then the kite (below); the class turn for whatever they leave (TX.rogueCover and TX.rogueKite false put her back on it)
@@ -1516,6 +1524,16 @@
     }
     if (!u.conds.hidden && canHide) { // not hidden: the nearest cover with a shot from it (and, best, out of every chaser's reach), and Hide -- twice if the action is there
       var ok = safe.filter(function (e) { return shots.some(function (s2) { return s2.e === e; }); }), pool = ok.length ? ok : safe;
+      // COVER WITH NO SHOT FROM IT IS NOT WORTH A STRIKE (12-21, the seat ai-1221 -- the AI lane's 12-21 item 2: his Harbinger card of 12-21 22:49:28Z R1, "AI would: strikes Mirror
+      // Hyena 27.89", then she ran 25 ft to a corner nobody could be shot from, hid, and her action went unspent; the Braiding Ettercap's R1 the same). With no shot from any cover and a
+      // strike worth the action now: a cover she can still come out of and strike this turn, hidden, if there is one; else no hiding -- the class turn's strike
+      if (cun && !ok.length && T.action > 0 && !T.attacksLeft) {
+        var pS = TX.plans(B, u)[0];
+        if (pS && pS.score > 0.5) {
+          var armS = G.armOf(u); pool = safe.filter(function (e) { return fs.some(function (f) { return !f.under && !f.ethereal && G.dist(u, f, e.x, e.y) <= armS + T.move - (e.cost || 0); }); });
+          if (!pool.length) return false;
+        }
+      }
       pool.sort(function (a, b) { return (b.far ? 1 : 0) - (a.far ? 1 : 0) || a.cost - b.cost; });
       yield* walk(B, u, pool[0]); if (u.dead || u.hp <= 0) return true;
       yield* B.hide(u);

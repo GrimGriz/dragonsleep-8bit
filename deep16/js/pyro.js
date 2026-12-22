@@ -27,7 +27,9 @@
   var S = D.scripts = D.scripts || {};
   function tx(k) { var t = window.DS && window.DS.DATA && window.DS.DATA.text[k]; return t ? t.t : k; }
   // the party he is measuring: the player's own, not the guests, the summoned or the familiars
-  function party(B) { return B.units.filter(function (w) { return w.side === 'party' && !w.guest && !w.summon && !w.familiar && !w.dominated && !w.loose; }); }
+  // (a watched fight's four are `guest` too, the class AI's to run -- battle.js -- so none of them counted, and his second mace never came out: Aurdin down four rounds on the Roper card
+  // of 12-10 21:44:55Z and one Mace a round from him. They are the party he measures there as well -- 12-21, the seat ai-1221, the AI lane's 12-20 item 5)
+  function party(B) { return B.units.filter(function (w) { return w.side === 'party' && (!w.guest || (B.o && B.o.watch && D.Battle.isHero(w))) && !w.summon && !w.familiar && !w.dominated && !w.loose; }); }
   function kings(B) { return B.units.filter(function (w) { return w.script === 'measure'; }); }
   function foesUp(B, u) { return AI.heroes(B, u).filter(function (w) { return !w.regenDown; }); } // (a troll down and knitting is no blow's -- his maces do not burn: 10-05, the fight log -- he swung five times at one down in a round)
   function inReach(B, u, wp) { var r = G.reachOf(u, wp && wp.reach); return foesUp(B, u).filter(function (w) { return G.dist(u, w) <= r; }); }

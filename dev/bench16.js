@@ -6914,12 +6914,12 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // 5 the hold: its own first turn, the fighter far off -- it is on its face still
         var held = FOUR.map(function (k) {
           D.seed = 1211; var Bh = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bh.units.filter(function (w) { return w.kind === k; })[0], p = Bh.units.filter(function (w) { return w.side === 'party'; })[0];
-          if (!u || !ftWM(u)) return k + ' not perched'; p.x = 20; p.y = 16; var at0 = u.x + ',' + u.y;
+          if (!u || !ftWM(u)) return k + ' not perched'; p.x = 20; p.y = 16; p.conds.blinded = {}; var at0 = u.x + ',' + u.y;
           D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u)); var on1 = ftWM(u) >= 5;
           D.rules.startTurn(u); Bh.active = u; runWM(D.ai.turn(Bh, u));
           return k + ' ' + at0 + (on1 ? ' held' : ' LEFT') + (ftWM(u) >= 5 ? ' held' : ' LEFT');
         });
-        okWM('5 the hold, two turns with no one near (his handaxes at his belt are no evidence of a shot -- 12-19): ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
+        okWM('5 the hold, two turns with no one near and no one who sees it (the fighter blinded: since 12-21 one that is seen acts, mode=ai1221): ' + held.join('; ') + ' (want each held, held)', held.every(function (h) { return / held held$/.test(h); }));
         // 6 one of ours comes to the foot of the wall: it walks the face and bites from it
         var bit = ['spider', 'spiderswarm'].map(function (k) {
           D.seed = 1212; var Bb = mkWM('?npc=' + k + '&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bb.units.filter(function (w) { return w.kind === k; })[0], p = Bb.units.filter(function (w) { return w.side === 'party'; })[0];
@@ -6941,9 +6941,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           f8.length === 4 && ['spiderswarm', 'spider', 'vampirespawn', 'vampire'].every(function (k, i) { var u = B8.units.filter(function (w) { return w.kind === k; })[0]; return u && u.x + ',' + u.y + ' ' + ftWM(u) + ' ft' === want8[i]; }) && /[?&]lvl=3\b/.test(door) && /[?&]watch\b/.test(door) && /[?&]seed=\d+/.test(door));
         // 8b the door played: three rounds on, each of the four that lives is on a face (the hold is on screen long enough to judge), and no error
         // (the fighter's throws taken off first, 12-19: a throw he makes in their sight is evidence of a shot, and since his ear file of 12-11 and his "evidence" word they come off for it --
-        // mode=ailead1219 check 6 plays that; here the hold itself is judged)
-        var on8 = [], rd8 = 0; if (B8) { B8.units.forEach(function (w) { if (w.side === 'party') { w.alt = null; w.weapons = []; } }); (B8.inv || []).length = 0; playWM(B8, 3); rd8 = B8.round; on8 = f8.map(function (u) { return u.kind + (u.dead || u.hp <= 0 ? ' down' : ftWM(u) >= 5 ? ' on a face ' + ftWM(u) + ' ft' : ' OFF at ' + u.x + ',' + u.y); }); }
-        okWM('8b the door played, no shot at them, to round ' + rd8 + ': ' + on8.join('; ') + ' (want none OFF)', !!B8 && on8.length === 4 && !on8.some(function (s) { return / OFF /.test(s); }));
+        // mode=ailead1219 check 6 plays that; here the hold itself is judged) (and blinded, 12-21: one he sees does not hold -- his "Sitting there not doing anything when they aren't hidden is weird too")
+        var on8 = [], rd8 = 0; if (B8) { B8.units.forEach(function (w) { if (w.side === 'party') { w.alt = null; w.weapons = []; w.conds.blinded = {}; } }); (B8.inv || []).length = 0; playWM(B8, 3); rd8 = B8.round; on8 = f8.map(function (u) { return u.kind + (u.dead || u.hp <= 0 ? ' down' : ftWM(u) >= 5 ? ' on a face ' + ftWM(u) + ' ft' : ' OFF at ' + u.x + ',' + u.y); }); }
+        okWM('8b the door played, the fighter blinded and no shot at them, to round ' + rd8 + ': ' + on8.join('; ') + ' (want none OFF)', !!B8 && on8.length === 4 && !on8.some(function (s) { return / OFF /.test(s); }));
         // 9 a fight played out on it by the class AI: it ends, no error
         D.seed = 1214; var B9m = mkWM('?npc=giantspider,spider,spiderswarm&vs=fighter:3,cleric:3,rogue:3,wizard:3&lvl=3&map=crawlwalls&watch'); D.lastError = null; var e9 = playWM(B9m, 12);
         okWM('9 a fight played on it by the class AI, twelve rounds at the most: round ' + B9m.round + ', ' + (B9m.over() || 'not over') + ', errors ' + e9 + ' ' + (D.lastError || ''), !e9 && !D.lastError && (B9m.round > 1 || !!B9m.over()));
@@ -7073,6 +7073,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     function mkAL(q) {
       D.lastError = null; var sq = /[?&]seed=(\d+)/.exec(q); D.seed = sq ? +sq[1] | 0 : 1;
       var Bx;
+      D.RISE_NOW = /[?&]rise\b/.test(q); D.CALL_N = /[?&]callN=read\b/.test(q) ? 'read' : null; // (js/main.js's &rise and &callN=read: the Harbinger at his rise, his pack off the party -- ai-1221)
       if (/[?&]npc=/.test(q)) Bx = D.npcFight(q, D.npcRecord ? D.npcRecord(q) : undefined);
       else { var fq = /[?&]fight=([a-z0-9]+)/.exec(q)[1], lq = /[?&]lvl=(\d+)/.exec(q), fd = D.fight(fq); Bx = new D.Battle({ ladder: true, fight: fq, level: lq ? +lq[1] : undefined, watch: /[?&]watch\b/.test(q), record: { fight: fd.id, name: fd.name, level: lq ? +lq[1] : fd.level } }); }
       D.battle = Bx; Bx.enter(); return Bx;
@@ -7151,16 +7152,18 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         // evidence the someone it is seeing has a ranged attack (it doesn't know unrevealed game mechanics)"): 6a the card's own door -- the fighter's greatsword in hand, his handaxes
         // at his belt: no evidence, and in round 1 all four hold the wall
         var B6 = playAL(mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), 1), l6 = strip((B6.log || []).join(' / ')), n6 = (l6.match(/holds the wall/g) || []).length;
-        okAL('6a the crawl card, R1, a greatsword in his hand and the handaxes at his belt: all four hold the wall (' + n6 + ' holds) -- ' + l6.slice(0, 200), n6 >= 4 && !repAL.errors.length);
+        // (RE-CUT 12-21, the seat ai-1221: he sees all four, and since his ear file of 12-20, "Sitting there not doing anything when they aren't hidden is weird too", a seen one does not wait. It wanted 4 holds)
+        okAL('6a the crawl card, R1, the fighter seeing all four: none of them holds the wall (' + n6 + ' holds) -- ' + l6.slice(0, 200), n6 === 0 && !repAL.errors.length);
         // 6b a throw it saw: the vampire spawn on its perch, the fighter far off -- it holds; he throws a handaxe at it (in its sight), and at its next turn it comes off the wall
-        var stage6 = function (bow) {
+        var stage6 = function (bow, blind) {
           D.seed = 1211; var Bs = mkWM6('?npc=vampirespawn&vs=fighter:3&lvl=3&map=crawlwalls'), u = Bs.units.filter(function (w) { return w.kind === 'vampirespawn'; })[0], f = Bs.units.filter(function (w) { return w.side === 'party'; })[0];
           if (!u || !f || !u.perched) return { why: 'not perched' };
           f.x = Math.min(GA.map.w - 2, u.x + 5); f.y = Math.min(GA.map.h - 2, u.y + 3); var bx = 0; while (!GA.canStand(f, f.x, f.y) && bx++ < 40) { f.x = 1 + (f.x + 1) % (GA.map.w - 2); }
           GA.setup(GA.map, Bs.units); Bs.cache = null;
           if (bow) f.weapon = { id: 'shortbow', name: 'Shortbow', atk: 5, dice: '1d6', mod: 3, type: 'piercing', ranged: true, range: [80, 320], props: ['ammunition', 'two-handed'] };
+          if (blind) f.conds.blinded = {};
           var d = GA.dist(u, f), sees = D.magic.sees(Bs, u, f);
-          D.rules.startTurn(u); Bs.active = u; runA6(D.ai.turn(Bs, u)); var held1 = !!u.perched;
+          D.rules.startTurn(u); Bs.active = u; runA6(D.ai.turn(Bs, u)); var held1 = !!u.perched; delete f.conds.blinded;
           var threw = false;
           if (!bow && f.alt) { D.rules.startTurn(f); Bs.active = f; D.d = function (n) { return n === 20 ? 2 : d0A.apply(this, arguments); }; runA6(Bs.attack(f, u, f.alt)); D.d = d0A; threw = !!(AI6.shotsSeenBy && AI6.shotsSeenBy(Bs, u, f)); u.perchHp = u.hp; }
           D.rules.startTurn(u); Bs.active = u; runA6(D.ai.turn(Bs, u)); Bs.active = null;
@@ -7168,15 +7171,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         };
         var mkWM6 = function (q) { var Bx = D.npcFight(q, {}); D.battle = Bx; Bx.enter(); var k = 0; while (!Bx.order.length && k++ < 4000) Bx.co.next(); Bx.dark = false; return Bx; };
         var runA6 = function (it) { var r, v, n = 0; while (n++ < 20000) { r = it.next(v); v = undefined; if (r.done) break; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; } }, AI6 = D.ai;
-        var s6b = stage6(false);
+        var s6b = stage6(false, true); // (12-21: blinded for its first turn, so it holds unseen; then his eyes back, and the throw)
         okAL('6b the spawn on its perch, the fighter ' + s6b.d + ' ft off in its sight (' + s6b.sees + '): before his throw it holds (' + s6b.held1 + '); his handaxe thrown at it, seen (' + s6b.threw + '), a miss; at its next turn it comes off (' + s6b.off2 + ')', s6b.held1 === true && s6b.threw === true && s6b.off2 === true);
         // 6c a bow in his hand is evidence by itself: off the wall at its first turn
         var s6c = stage6(true);
         okAL('6c a shortbow in his hand, ' + s6c.d + ' ft off in its sight: it comes off the wall at its first turn (held ' + s6c.held1 + ')', s6c.held1 === false);
         // 6d and where no one of the other side has a shot at all (the fighter's handaxes gone), the perch is held as the 12-10 build made it
         var B6b = mkAL('?npc=spiderswarm,spider,vampirespawn,vampire&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,9&watch&seed=1210'), f6 = B6b.units.filter(function (u) { return u.side === 'party'; })[0];
-        if (f6) { f6.alt = null; f6.weapons = []; (B6b.inv || []).length = 0; } playAL(B6b, 1); var l6b = strip((B6b.log || []).join(' / '));
-        okAL('6d with no shot at all (the fighter\'s handaxes gone), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));
+        if (f6) { f6.conds.blinded = {}; f6.alt = null; f6.weapons = []; (B6b.inv || []).length = 0; } playAL(B6b, 1); var l6b = strip((B6b.log || []).join(' / '));
+        okAL('6d with no shot at all and no eyes on them (the fighter blinded, his handaxes gone -- 12-21), they hold -- ' + l6b.slice(0, 200), /holds the wall/.test(l6b));
         // 7 (outside the lane's files: js/battle.js's opportunity attack, found by vampire1209 8 after the rebase) a vampire holding no one, a fighter walking out of its reach: its
         // opportunity attack is a blow it can make -- its Unarmed Strike -- not a Bite that needs its hold (SRD 5.1), refused as "not in its grip"
         var B7 = mkWM6('?npc=vampire&vs=fighter:5&lvl=5'), vp7 = kind(B7, 'vampire'), fi7 = cls(B7, 'fighter');
@@ -7186,6 +7189,108 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       }
     } catch (eAL) { repAL.errors.push(String(eAL && eAL.stack || eAL).slice(0, 900)); }
     var preAL = document.createElement('pre'); preAL.id = 'out'; preAL.textContent = 'BENCH16 ' + JSON.stringify(repAL); document.body.appendChild(preAL);
+    return;
+  }
+  // THE AI LANE'S LEADS OF 12-20 AND 12-21 (mode=ai1221; the seat ai-1221 on the lanes desk's brief -- Griz, his ear file of 12-20 on eyes-crawl-hold-1219: "Does each one's way off the
+  // wall read right? No: they climb up to the top and then climb down, it's weird. Sitting there not doing anything when they aren't hidden is weird too"). His cards' own doors and
+  // seeds, and staged turns. (mode=ailead1219&trace=1&door=<url-encoded> prints any of the doors as his record reads)
+  if (get('mode', '') === 'ai1221') {
+    var rep21 = { checks: [], errors: [] }, G21 = D.grid;
+    var ok21 = function (what, v) { rep21.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var strip21 = function (s) { return String(s || '').replace(/\{\/?[a-z]*\}/g, ''); };
+    if (D.hscale !== 2) { D.hscale = 2; if (D.iso.setWall) D.iso.setWall(Math.round(D.iso.WALL * 2)); } // (the game's heights, as mode=wallmap1210)
+    // a door played to the end of round `cap`, as js/main.js builds it: each turn's lines by who and round
+    var door21 = function (q, cap) {
+      D.lastError = null; D.seed = +(/[?&]seed=(\d+)/.exec(q) || [0, 1])[1]; D.RISE_NOW = /[?&]rise\b/.test(q); D.CALL_N = /[?&]callN=read\b/.test(q) ? 'read' : null;
+      var B; if (/[?&]npc=/.test(q)) B = D.npcFight(q, D.npcRecord ? D.npcRecord(q) : undefined);
+      else { var id = /[?&]fight=([a-z0-9]+)/.exec(q)[1], lv = +/[?&]lvl=(\d+)/.exec(q)[1], fd = D.fight(id); B = new D.Battle({ ladder: true, fight: id, level: lv, watch: true, record: { fight: fd.id, name: fd.name, level: lv } }); }
+      D.battle = B; B.enter(); var v, k = 0, r;
+      while (B.co && k++ < 400000 && (B.round || 0) <= cap) { r = B.co.next(v); v = undefined; if (r.done) break; var y = r.value; if (y && y.prompt) v = y.prompt.opts[0].value; else if (y && y.turn) v = { do: 'end' }; }
+      D.RISE_NOW = false; D.CALL_N = null;
+      var o = { all: strip21((B.log || []).join(' / ')) };
+      ((B.rec || {}).steps || []).forEach(function (s) { if (s.turnStart) o[s.who + ' R' + s.round] = { ai: (s.turnStart.ai || []).map(function (a) { return a.why; }).join(' | '), then: (s.then || []).map(strip21).join(' / ') }; });
+      return o;
+    };
+    var mk21 = function (q) { D.seed = 1221; var B = D.npcFight(q, {}); D.battle = B; B.enter(); var k = 0; while (!B.order.length && k++ < 4000) B.co.next(); B.dark = false; return B; };
+    var kind21 = function (B, k) { return B.units.filter(function (u) { return u.kind === k; })[0]; }, our21 = function (B) { return B.units.filter(function (u) { return u.side === 'party'; })[0]; };
+    var place21 = function (B, list) { list.forEach(function (p) { p[0].x = p[1]; p[0].y = p[2]; p[0].conds = {}; p[0].fz = null; }); B.units.forEach(function (w) { if (list.every(function (p) { return p[0] !== w; })) w.left = true; }); G21.setup(G21.map, B.units.filter(function (w) { return !w.left; })); B.cache = null; };
+    // one turn of u's by its own AI: its lines, and the highest its feet were while it went
+    var turn21 = function (B, u) {
+      var n0 = (B.log || []).length, top = G21.gzAt(u, u.x, u.y), g, v, q = 0, st; D.rules.startTurn(u); B.active = u; g = D.ai.turn(B, u);
+      while (q++ < 20000) { st = g.next(v); v = undefined; top = Math.max(top, G21.gzAt(u, u.x, u.y)); if (st.done) break; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; }
+      B.active = null; return { log: strip21((B.log || []).slice(n0).join(' / ')), top: top };
+    };
+    var up21 = function (u) { return u.hang && G21.hanging(u) ? (u.hang.z - G21.map.gz(u.x, u.y)) / G21.map.def.step * 2.5 : 0; };
+    // a square on the open floor (the foot of the wall's own height) about `ft` from u, in its sight, that f can stand on
+    var floor21 = function (B, u, f, lo, hi) {
+      var z = G21.map.gz(u.x, u.y), out = null;
+      for (var y = 0; y < G21.map.h && !out; y++) for (var x = 0; x < G21.map.w && !out; x++) { if (Math.abs(G21.map.gz(x, y) - z) > 1 || !G21.canStand(f, x, y)) continue; f.x = x; f.y = y; var d = G21.dist(u, f); if (d >= lo && d <= hi && G21.los(f, u).clear && G21.los(u, f).clear) out = [x, y]; }
+      return out;
+    };
+    try {
+      var WALLS = '&vs=fighter:3&lvl=3&map=crawlwalls', CARD = '?npc=spiderswarm,spider,vampirespawn,vampire' + WALLS + '&partyat=9,9&watch&seed=1210';
+      // 1 DOWN THE FACE IT HANGS ON: each of the card's four, the fighter 20-30 ft off on the floor in its sight -- it is off the wall after its turn and was never higher than it hung
+      var way1 = ['spiderswarm', 'spider', 'vampirespawn', 'vampire'].map(function (k) {
+        var B = mk21('?npc=' + k + WALLS), u = kind21(B, k), f = our21(B), z0 = u && G21.gzAt(u, u.x, u.y), sq = u && floor21(B, u, f, 20, 30); if (!sq || !up21(u)) return k + ' NOT STAGED';
+        f.hp = f.maxhp = 300; u.perched = false; G21.setup(G21.map, B.units); B.cache = null; var d0 = G21.dist(u, f), t = turn21(B, u);
+        return k + ' ' + (t.top > z0 ? 'OVER THE LIP' : 'down') + (up21(u) ? ' still on the wall' : '') + (G21.dist(u, f) < d0 ? ' nearer' : ' NO NEARER');
+      });
+      ok21('1 its prey on the floor in front of the wall: ' + way1.join('; ') + ' (want each down, nearer)', way1.every(function (s) { return / down nearer$/.test(s); }));
+      // 10 ON THE FACE WHILE IT CLIMBS DOWN: drawn in its cling row (UI.clingAt) the whole of the climb to the ground, not standing on the air; off the wall once it is down
+      var pose10 = ['spiderswarm', 'spider', 'vampirespawn', 'vampire'].map(function (k) {
+        var B = mk21('?npc=' + k + WALLS), u = kind21(B, k), f = our21(B), sq = u && floor21(B, u, f, 20, 30); if (!sq || !up21(u)) return k + ' NOT STAGED';
+        f.hp = f.maxhp = 300; u.perched = false; G21.setup(G21.map, B.units); B.cache = null;
+        var g, v, q = 0, st, on = 0, off = 0; D.rules.startTurn(u); B.active = u; g = D.ai.turn(B, u);
+        while (q++ < 20000) { st = g.next(v); v = undefined; if (st.done) break; if (u.tween && u.tween.mode === 'climb' && u.tween.fx === u.x && u.tween.fy === u.y) { if (D.ui.clingAt(B, u)) on++; else off++; } if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; }
+        B.active = null; return k + (on && !off ? ' clings all the way' : ' STANDS on the face (' + on + ' beats clinging, ' + off + ' not)') + (u.hang ? ', NOT LET GO' : '');
+      });
+      ok21('10 the climb down drawn on the face: ' + pose10.join('; '), pose10.every(function (s) { return / clings all the way$/.test(s); }));
+      // 1b its prey on TOP of the wall: up, over the lip, and no turning back -- a slow climber (10 ft a turn) is up there within four turns
+      var B1b = mk21('?npc=vampirespawn' + WALLS), u1b = kind21(B1b, 'vampirespawn'), f1b = our21(B1b), fc = u1b.hang.face, topSq = null, zT = G21.map.gz(fc[0], fc[1]);
+      for (var ty = fc[1] - 4; ty <= fc[1] + 4; ty++) for (var tx = fc[0] - 4; tx <= fc[0] + 4; tx++) { if (!topSq && Math.abs(G21.map.gz(tx, ty) - zT) < 1 && Math.max(Math.abs(tx - fc[0]), Math.abs(ty - fc[1])) >= 2 && G21.canStand(f1b, tx, ty)) topSq = [tx, ty]; }
+      if (topSq) { f1b.x = topSq[0]; f1b.y = topSq[1]; } f1b.hp = f1b.maxhp = 300; u1b.perched = false; u1b.speed = 10; u1b.climbs = 10; G21.setup(G21.map, B1b.units); B1b.cache = null;
+      var tr1b = []; for (var i1 = 0; i1 < 4; i1++) { turn21(B1b, u1b); tr1b.push(Math.round((G21.gzAt(u1b, u1b.x, u1b.y) - zT) / G21.map.def.step * 2.5)); }
+      ok21('1b its prey on top of the wall at ' + topSq + ', ten feet of climb a turn: feet from the top after each of four turns ' + tr1b.join(', ') + ' (want never lower than the turn before, ending at 0)', !!topSq && tr1b[3] === 0 && tr1b.every(function (z, i) { return !i || z >= tr1b[i - 1]; }));
+      // 2 SEEN, IT ACTS; UNSEEN, IT MAY WAIT: the spawn perched, the fighter 20-30 ft off, a greatsword in hand and no shot shown; then the same with him blinded
+      var see2 = function (blind) { var B = mk21('?npc=vampirespawn' + WALLS), u = kind21(B, 'vampirespawn'), f = our21(B), sq = floor21(B, u, f, 20, 30); if (blind) f.conds.blinded = {}; G21.setup(G21.map, B.units); B.cache = null; var seen = D.magic.sees(B, f, u), t = turn21(B, u); return { sq: sq, seen: seen, on: up21(u) > 0, log: t.log }; };
+      var a2 = see2(false), b2 = see2(true);
+      ok21('2 perched, the fighter sees it (' + a2.seen + '): off the wall this turn (' + !a2.on + ') -- ' + a2.log.slice(0, 160), !!a2.sq && a2.seen && !a2.on && !/holds the wall/.test(a2.log));
+      ok21('2b perched, he does not (' + b2.seen + '): it holds (' + b2.on + ') -- ' + b2.log.slice(0, 160), !!b2.sq && !b2.seen && b2.on && /holds the wall/.test(b2.log));
+      // 2c his card, one round: nobody holds, and the vampire (on the floor going for no one in his record's R6) goes at the fighter
+      var c2 = door21(CARD, 1).all;
+      ok21('2c the crawl card, R1: no one holds the wall, the vampire goes at the fighter -- ' + c2.slice(0, 260), !/holds the wall/.test(c2) && /Vampire > Fighter 3/.test(c2));
+      // 3 ITS OWN WEB FROM THE WALL: an ettercap perched, the fighter 20-30 ft off -- it webs him from where it hangs, and keeps the wall; and with a throw of his seen, it webs and comes off
+      var web3 = function (shot) { var B = mk21('?npc=ettercap' + WALLS), u = kind21(B, 'ettercap'), f = our21(B), sq = floor21(B, u, f, 20, 30); f.hp = f.maxhp = 300; G21.setup(G21.map, B.units); B.cache = null; if (shot) { B.shotsSeen = {}; B.shotsSeen[u.id] = {}; B.shotsSeen[u.id][f.id] = 1; } var h = up21(u), t = turn21(B, u); return { sq: sq, h: h, on: up21(u) > 0, log: t.log }; };
+      var a3 = web3(false), b3 = web3(true);
+      ok21('3 a perched ettercap ' + a3.h + ' ft up, no shot of his seen: WEB from the wall, and it keeps it (' + a3.on + ') -- ' + a3.log.slice(0, 200), !!a3.sq && /WEB \(recharge/.test(a3.log) && !/long range/.test(a3.log) && a3.on);
+      ok21('3b the same, a throw of his seen: WEB, then off the wall (' + !b3.on + ') -- ' + b3.log.slice(0, 200), !!b3.sq && !/has web again/.test(b3.log) && /WEB \(recharge/.test(b3.log) && !b3.on);
+      // 4 NO HIDE WHERE IT COULD BITE: a wolf spider no one sees (the fighter blinded), 35 ft off him on the open floor, 40 ft of move -- it walks in and bites; out of its walk, it may hide
+      var hid4 = function (x) { var B = mk21('?npc=wolfspider&vs=fighter:3&lvl=3'), u = kind21(B, 'wolfspider'), f = our21(B); place21(B, [[f, 3, 6], [u, x, 6]]); f.conds.blinded = {}; f.hp = f.maxhp = 300; u.climbs = 0; var d = G21.dist(u, f), t = turn21(B, u); return { d: d, log: t.log }; };
+      var a4 = hid4(10), b4 = hid4(15);
+      ok21('4 a wolf spider unseen ' + a4.d + ' ft off: it bites, no Hide -- ' + a4.log.slice(0, 200), a4.d === 35 && / Bite/.test(a4.log) && !/hides/.test(a4.log));
+      ok21('4b unseen ' + b4.d + ' ft off, past its walk: the Hide still its -- ' + b4.log.slice(0, 160), b4.d === 60 && /hides/.test(b4.log));
+      // 5 INTO NORMAL RANGE, THEN THE WEB: a giant spider 50 ft off (30/60, 30 ft of move): no shot at long range
+      var B5 = mk21('?npc=giantspider&vs=fighter:3&lvl=3'), u5 = kind21(B5, 'giantspider'), f5 = our21(B5); place21(B5, [[f5, 3, 6], [u5, 13, 6]]); f5.hp = f5.maxhp = 300; var d5 = G21.range(u5, f5), t5 = turn21(B5, u5);
+      ok21('5 a giant spider ' + d5 + ' ft off: it closes first, the web in its normal range -- ' + t5.log.slice(0, 220), d5 > 30 && d5 <= 60 && /WEB \(recharge/.test(t5.log) && !/long range/.test(t5.log));
+      // 6 LYMEN'S BLANK TURN (the Grick Den card, R1, every grick hidden): the Aid his own list put first; and one with nothing on the list readies
+      var t6 = door21('?fight=hwgricks&watch&seed=1&lvl=6', 1), l6 = t6['lymen R1'] || {};
+      ok21('6 the Grick Den card, R1: Lymen [' + l6.ai + '] ' + String(l6.then).slice(0, 140), /^Aid/.test(l6.ai || '') && /Lymen: AID/.test(l6.then || ''));
+      var B6 = mk21('?npc=goblin&vs=fighter:3&lvl=3'), g6 = kind21(B6, 'goblin'), f6 = our21(B6); place21(B6, [[f6, 3, 6], [g6, 13, 6]]); g6.conds.hidden = true; g6.hidTotal = 40; f6.guest = true; f6.classAI = true; B6.round = 1; B6.heard = null; var t6b = turn21(B6, f6);
+      ok21('6b a fighter, the one goblin hidden, round 1, nothing heard: a line, never none -- ' + t6b.log.slice(0, 160), /readies|watches and waits/.test(t6b.log));
+      // 7 VIVIAN HIDES, THEN NOTHING (the Harbinger card of 12-21, R1, "strikes Mirror Hyena 27.89", and the Braiding Ettercap's R1): she strikes
+      var t7 = door21('?npc=harbinger&vs=aurdin:9,vivian:9,barley:9,lymen:9&lvl=9&watch&seed=1&callN=read&rise', 1)['p1-vivian R1'] || {}, t7b = door21('?fight=ettercap&watch&seed=1&lvl=3', 1)['vivian R1'] || {};
+      ok21('7 the Harbinger card, R1: Vivian [' + t7.ai + '] ' + String(t7.then).slice(0, 140), /strikes/.test(t7.ai || '') && /Vivian > /.test(t7.then || ''));
+      ok21('7b the Braiding Ettercap, R1: Vivian [' + t7b.ai + '] ' + String(t7b.then).slice(0, 140), /strikes/.test(t7b.ai || '') && /Vivian > /.test(t7b.then || ''));
+      // 8 PYRO'S SECOND PHASE ON A WATCHED FIGHT (the Roper card): Aurdin down in R2, the second mace drawn, two maces from R3
+      var t8 = door21('?fight=hwroper&watch&seed=1&lvl=6', 3), l8 = t8.all;
+      ok21('8 the Roper card: Aurdin down ' + /Aurdin goes down/.test(l8) + ', the second mace drawn ' + /draws the second mace/.test(l8) + ', R3 ' + String((t8['pyro R3'] || {}).then).slice(0, 140), /Aurdin goes down/.test(l8) && /draws the second mace/.test(l8) && /twin strike/.test((t8['pyro R3'] || {}).then || ''));
+      // 9 THE PIKEMAN'S TORCH (struck, no bug: his RUNG 2 of 12-19 R2): in the dark, seeing no one and seen, he strikes a light; the same with a light on the one before him, his pike
+      var pk9 = function (lit) { var B = mk21('?npc=guardpike&vs=bard:3&lvl=3'), u = kind21(B, 'guardpike'), f = our21(B); place21(B, [[f, 5, 6], [u, 8, 6]]); f.hp = f.maxhp = 300; f.darkvision = 60; B.dark = true; B.lights = []; B.lightMap = null; u.lightKit = 'torch'; if (lit) f.torch = { lit: true }; var s = D.magic.sees(B, u, f), b = D.magic.sees(B, f, u), t = turn21(B, u); return { s: s, b: b, log: t.log }; };
+      var a9 = pk9(false), b9 = pk9(true);
+      ok21('9 a pikeman in the dark who sees no one (' + a9.s + ') and is seen (' + a9.b + ') strikes a light -- ' + a9.log.slice(0, 120) + ' :: with a torch in the other\'s hand (' + b9.s + ') his pike -- ' + b9.log.slice(0, 120), !a9.s && a9.b && /strikes a light/.test(a9.log) && b9.s && / Pike/.test(b9.log) && !/strikes a light/.test(b9.log));
+      if (D.lastError) rep21.errors.push(String(D.lastError).slice(0, 600));
+    } catch (e21) { rep21.errors.push(String(e21 && e21.stack || e21).slice(0, 900)); }
+    var pre21 = document.createElement('pre'); pre21.id = 'out'; pre21.textContent = 'BENCH16 ' + JSON.stringify(rep21); document.body.appendChild(pre21);
     return;
   }
   // THE BULETTE AS A SHARK (mode=bulette1208; the seat bulette-1208 on Griz's "have the bullette combat AI reworked as you describe", after "he seems to just sit on the road
@@ -40137,14 +40242,14 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okF(repF.runs.every(function (r) { return /^done/.test(r); }), 'PLAYED THROUGH, ' + nF + ' runs by the AI\'s party, every fight on its floor with its foes as built and the rests as set: ' + repF.runs.join('; '));
         // the beats two fights share, read across both: the draggers in fights 1 and 2 (both squads carry two), the mender in 6 and 7 (she rides with those ladies) -- each seen in one
         // (11-26: the hold is a rate now, with the haul -- it goes on only where a rank can strike the netted one before its turn, js/features.js THE HOOK'S HOLD; the report's line)
-        var JOINT = [{ names: ['the NET', 'the HOOK'], fights: [0, 1], label: 'the draggers, fights 1 and 2', why: ' -- his "27 - we\'re building a module with those guys in it?"' },
+        var JOINT = [{ names: ['the NET', 'the HOOK'], fights: [0, 1], label: 'the draggers, fights 1 and 2', why: ' -- his "27 - we\'re building a module with those guys in it?"', rate: [0, 1] }, // (THE HOOK IS A RATE since 12-21, the seat ai-1221: measured `only=1 runs=24` and `only=2 runs=24`, 7 of 48 before the day's work and 4 of 48 after it -- the heroes waste fewer turns, the two fights 280 rounds to 210 -- so six fights miss it more often than not; mode=drag1126 stages the hook itself)
                      { names: ['the Doubling or the Hand on the Neck', 'Hold Person or a Healing Word'], fights: [5, 6], label: 'the mender, fights 6 and 7', why: '', rate: [0, 1] }]; // (rate: the mender's Hold Person or Healing Word is A RATE since 12-08, the soldiering seat -- measured `only=6 runs=12` and `only=7 runs=12` on the corner's build, 6 of 12 and 4 of 12: three runs of the two fights miss it about one gate in twenty-five whatever the code, and the corner's change to the walls of fights 1, 2 and 4 moved the dice to such a run; neither fight has a wall in it. It prints with its count and gates nothing, as RATE_F below)
         var jointOf = function (i, nmJ) { return JOINT.some(function (J) { return J.fights.indexOf(i) >= 0 && J.names.indexOf(nmJ) >= 0; }); };
         JOINT.forEach(function (J) {
           var sums = J.names.map(function (nmJ) { var n = 0; J.fights.forEach(function (i) { BEATS[i].forEach(function (b, j) { if (b[0] === nmJ) n += seenF[i][j]; }); }); return n; });
           okF(sums.every(function (n, k) { return n > 0 || !!(J.rate && J.rate[k]); }), J.label + ' (' + J.fights.reduce(function (a, i) { return a + reachedF[i]; }, 0) + ' fought): ' + J.names.map(function (nmJ, k) { return nmJ + ' ' + sums[k]; }).join(', ') + J.why);
         });
-        okF(rowsF.net > 0 && rowsF.hook > 0, 'the dragger\'s own rows played: NET ' + rowsF.net + 'x, HOOK ' + rowsF.hook + 'x (deep16/art/dragger_p2 net and hook, the art desk\'s ART-168)');
+        okF(rowsF.net > 0 && (rowsF.hook > 0 || !(seenF[0][1] + seenF[1][3])), 'the dragger\'s own rows played: NET ' + rowsF.net + 'x, HOOK ' + rowsF.hook + 'x (deep16/art/dragger_p2 net and hook, the art desk\'s ART-168)');
         // (A RATE, NOT A CHECK -- 2026-11-26, the window, on the full gate's RED with ABOUT FACE: two beats come in fewer than half of a fight's plays, so three runs miss
         // one about one gate in three whatever the code -- measured `only=4 runs=12` and `only=9 runs=12`: the wall broken or turned 4 of 12 before the day's work and 6 of 12
         // after it, the mound's Engulf 3 of 12 and 4 of 12. They print with the fight's line and gate nothing; `only=<n> runs=12` is the read that proves them)
