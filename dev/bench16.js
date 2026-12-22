@@ -19967,6 +19967,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 7d the bands of 400 saves: the marsh's two and the mountains' two, the four kinds, each band's words its own; 7e a band of no making's ground: its road alone
       var band = null, bs = 0; for (var s7 = 1; s7 <= 400 && !band; s7++) { SH.seed = s7; var R7 = HG.sim(tH(40, 12)); band = R7.ref.filter(function (r) { return r.arrive - r.t0 > 6; })[0] || null; bs = s7; }
       var SVh = D.survivors, CH = D.counter, InH = D.inn, HoH = D.house;
+      if (SVh) SVh.pinWho = 'first'; // (12-22: each kind has two or three speakers since -- mode=voices1222; this section reads the first's words)
       if (!band) okH('a band of survivors to meet in 400 saves', false);
       else if (!SVh || !SVh.open) okH('the survivors\' talk: js/survivors.js loaded', false);
       else {
@@ -20068,6 +20069,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         SH.t = band.arrive + 1; var atR = HG.at(band.to).filter(function (r) { return r.id === band.id; }).length; SH.t = band.arrive + HG.STAY + 1; var goneR = HG.at(band.to).filter(function (r) { return r.id === band.id; }).length;
         okH('the band at ' + band.toName + ' once it arrives (' + atR + '), gone on ' + HG.STAY + ' hours after (' + goneR + ')', atR === 1 && goneR === 0);
       }
+      if (SVh) SVh.pinWho = null;
       // 8. the wagon's mark: not drawn for a player
       var WgH = D.wagon, shown = WgH && WgH.mark; if (WgH) { WgH.drawn = null; var errW = ''; try { WH.drawWagon(null, null, 0); } catch (eW) { errW = String(eW); } okH('the wagon\'s mark is a seat\'s eye only (show ' + shown + ', drawn ' + JSON.stringify(WgH.drawn || null) + (errW ? ', ' + errW : '') + ')', shown === false && !WgH.drawn && !errW); }
       // 9. the hunger off: the makings as they were
@@ -22479,6 +22481,101 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preRB = document.createElement('pre'); preRB.id = 'out'; preRB.textContent = 'BENCH16 ' + JSON.stringify(repRB);
     document.body.appendChild(preRB);
     return;
+  }
+  // THE SURVIVORS' SPEAKERS (mode=voices1222; the seat voices-1222, 2026-12-22, Griz off his Lymen playthrough: "The only escapees I encountered during my lymen playthrough all
+  // said the same thing", "i do want variant speakers, lane it"): js/survivors.js SV.SPEAKERS, SV.SNOOT.SPEAKERS, SV.speaker, a door each in SV.BEATS (v<id>)
+  if (get('mode', '') === 'voices1222') {
+    var repV = { checks: [], errors: [] }, memV = {}, stGV = D.store.get, stSV = D.store.set, muV = D.music, WV = D.world, HGV = D.hunger, SVV = D.survivors, SRV = D.snootroad, InV = D.inn, HoV = D.house, CV = D.counter, apV = window.DS.autoPicks;
+    var okV = function (what, v) { repV.checks.push((v ? 'ok   ' : 'FAIL ') + what); }, strip = window.DS.stripCodes;
+    D.store.get = function (k) { return memV[k] ? JSON.parse(memV[k]) : null; }; D.store.set = function (k, v) { memV[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      HGV.on = true; if (SRV) SRV.on = true; D.seed = 1222; WV.index(); WV.use('world'); var SS0 = WV.load('?fresh&far'); SS0.madeFed = {}; var tV = function (d, h) { return (d - 1) * 24 + h; };
+      // 1. the bands of 200 saves by day 25: how many different openers each ground and kind has (one each till now), and each speaker's share
+      var seenV = {}, openV = {}, offV = [], moved = 0, nV = 0;
+      for (var sd = 1; sd <= 200; sd++) {
+        SS0.seed = sd; HGV.sim(tV(25, 12)).ref.concat(HGV.more(tV(25, 12))).forEach(function (r) {
+          var b = SVV.band(r), k = (b.fam || 'none') + ' ' + r.kind, id = b.K.id || b.K.name; nV++; (openV[k] = openV[k] || {})[b.K.opener] = 1; var o = seenV[k] = seenV[k] || {}; o[id] = (o[id] || 0) + 1;
+          if (SVV.band(Object.assign({}, r, { there: true, arrivedAt: r.to, pt: r.toPt })).K.opener !== b.K.opener) moved++;
+          if (id === 'lighthand' && r.zone !== 'glowseep' || id === 'hand' && r.to !== 'silverton') offV.push(id + ' at ' + r.id);
+        });
+      }
+      var cnt = function (k) { return Object.keys(openV[k] || {}).length; };
+      okV('1a the bands of 200 saves (' + nV + '), different openers: ' + Object.keys(openV).sort().map(function (k) { return k + ' ' + cnt(k); }).join(', ') + ' (want made farm 3, made road 3, made wild 2, snoot farm 3, snoot hamlet 2)',
+        cnt('made farm') === 3 && cnt('made road') === 3 && cnt('made wild') === 2 && cnt('snoot farm') === 3 && cnt('snoot hamlet') === 2);
+      okV('1b each band keeps its speaker, on the road and once it is in (' + moved + ' changed); no one off their own ground (' + offV.slice(0, 3).join(', ') + ')', !moved && !offV.length);
+      var thinV = []; Object.keys(seenV).forEach(function (k) { var ids = Object.keys(seenV[k]), t = ids.reduce(function (a, i) { return a + seenV[k][i]; }, 0); ids.forEach(function (i) { if (t >= 60 && seenV[k][i] / t < 0.6 / ids.length) thinV.push(k + ' ' + i); }); });
+      okV('1c the shares: ' + JSON.stringify(seenV) + (thinV.length ? '; too few: ' + thinV.join(', ') : ''), !thinV.length && cnt('snoot farm') > 1);
+      if (!SVV.SPEAKERS || !SVV.speaker) throw new Error('no speakers: js/survivors.js SV.SPEAKERS');
+      // the speaker does not run in step with the creature: every speaker of a farm met with each of the two its ground sends
+      var pairs = {}; for (var se = 1; se <= 200; se++) { SS0.seed = se; HGV.sim(tV(25, 12)).ref.forEach(function (r) { if (r.kind === 'farm') pairs[SVV.speaker(r).id + ':' + SVV.creature(r)] = 1; }); }
+      okV('1d a farm\'s three each tell of all four (' + Object.keys(pairs).length + ' of 12: ' + Object.keys(pairs).sort().join(' ') + ')', Object.keys(pairs).length === 12);
+
+      // 2. every speaker's words, whole: nothing unfilled, none shared with another of its kind, the engine's facts in them
+      var allV = []; ['farm', 'hamlet', 'road', 'wild'].forEach(function (k) { SVV.SPEAKERS[k].forEach(function (s) { allV.push({ s: s, kind: k, T: SVV, fam: 'made' }); }); }); ['farm', 'hamlet'].forEach(function (k) { SVV.SNOOT.SPEAKERS[k].forEach(function (s) { allV.push({ s: s, kind: k, T: SVV.SNOOT, fam: 'snoot' }); }); });
+      var linesOf = function (x, K, to, arrived, cr, tribe, left) {
+        var r = { id: 'rv', zone: x.fam === 'snoot' ? 'snoot' : cr === 'wisp' || cr === 'stirge' ? 'glowseep' : 'doors', kind: x.kind, to: to, tribe: tribe, n: 2, arrivedAt: arrived ? to : null }, b = { r: r, fam: x.fam, kind: x.kind, K: K, cr: x.fam === 'made' ? cr : null, dir: 'north-east', when: 'this morning, at first light', to: { silverton: 'Silverton', pit: 'Tarlyn\'s Pit', inn: 'the Halfway Inn' }[to], back: '9 miles', gn: 7, hy: 3, came: 'south-west', left: left || { gnoll: 5, gloryseeker: 2 } };
+        var o = { opener: [K.opener], back: [K.back], what: SVV.what(b), bound: [SVV.bound(b)], read: [SVV.readOf(b).text(b)], opens: [SVV.readOf(b).opens.back(b)], more: K.more || SVV.MORE };
+        SVV.piecesOf(b).forEach(function (p) { o[p.id + '+'] = p.made(b).map(function (q) { return q.by || q.narr; }); o[p.id + '-'] = p.missed(b).map(function (q) { return q.by || q.narr; }); });
+        Object.keys(o).forEach(function (k) { o[k] = o[k].map(function (l) { return SVV.fill(l, b); }); }); return o;
+      };
+      var badV = [], same = [], nL = {}, CRS = ['wisp', 'stirge', 'wolf', 'worg'];
+      allV.forEach(function (x) {
+        var first = Object.assign({ id: 'first' }, x.T.KINDS[x.kind]), crs = x.s.saw ? Object.keys(x.s.saw) : [null], others = [first].concat(x.T.SPEAKERS[x.kind].filter(function (s) { return s !== x.s; }));
+        if (x.fam === 'made' && crs.join() !== (x.s.only && x.s.id === 'lighthand' ? 'wisp,stirge' : CRS.join())) badV.push(x.s.id + ' tells of ' + crs);
+        crs.forEach(function (cr) { ['silverton', 'pit', 'inn'].forEach(function (to) { [false, true].forEach(function (arr) {
+          var o = linesOf(x, x.s, to, arr, cr, 'skull'), all = Object.keys(o).reduce(function (a, k) { return a.concat(o[k]); }, []);
+          all.forEach(function (l) { nL[l] = 1; if (/[{}]|undefined|null/.test(l)) badV.push(x.s.id + ' unfilled: ' + l); if (/^"/.test(l) !== /"$/.test(l) && l.indexOf('"No."') !== 0) badV.push(x.s.id + ' quote: ' + l); });
+          var op = o.opener[0]; if (op.indexOf('this morning') < 0 || op.indexOf('9 miles back') < 0 || op.indexOf(linesTo(to)) < 0) badV.push(x.s.id + ' opener: ' + op);
+          if (arr && (/\b(We're|I'm) for\b|walking the carter to|, for (Silverton|the |Tarlyn)/.test(op) || !/come to|came to/.test(op) || !/here/i.test(o.bound[0]))) badV.push(x.s.id + ' arrived: ' + op + ' / ' + o.bound[0]);
+          if (!arr && (/came to|come to (Sil|the H|Tar)/.test(op) || o.bound[0].indexOf(linesTo(to)) < 0)) badV.push(x.s.id + ' on the road: ' + op + ' / ' + o.bound[0]);
+          if (x.fam === 'made' && (o['went+'][0].indexOf('North-east') < 0 || /north-east/i.test(o['went-'][0]))) badV.push(x.s.id + ' went');
+          if (x.fam === 'snoot' && (o['count+'][0].indexOf('7') < 0 || o['count+'][0].indexOf('3') < 0 || /[73]/.test(o['count-'][0]) || o['came+'][0].indexOf('south-west') < 0 || /south-west/.test(o['came-'][0]))) badV.push(x.s.id + ' numbers');
+          others.forEach(function (f) { if (cr && f.saw && !f.saw[cr]) return; var p = linesOf(x, f, to, arr, cr, 'skull'); ['opener', 'what', 'bound', 'opens', 'more', 'read'].concat(x.fam === 'made' ? ['chose+', 'chose-', 'went+', 'went-', 'why+'] : ['count+', 'count-', 'came+', 'came-', 'tribe+', 'want+', 'want-']).forEach(function (k) { o[k].forEach(function (l) { if (/^"/.test(l) && p[k].indexOf(l) >= 0) same.push(x.s.id + '=' + f.id + ' ' + k); }); }); });
+        }); }); });
+        if (x.fam === 'snoot') { // (the colours the engine gives, whoever tells them)
+          var lk = function (tribe, left) { return linesOf(x, x.s, 'pit', false, null, tribe, left)['tribe+'][0]; }, g = lk('gray', { gnollgray: 4 }), bo = lk('skull', { gnoll: 4, gloryseeker: 2 }), rd = lk('skull', { gloryseeker: 2 }), wl = lk('wall', { gnoll: 5 }), bl = lk('skull', { gnoll: 5 });
+          if (!/gray/i.test(g) || !/blue/i.test(bo) || !/red/i.test(bo) || !/red/i.test(rd) || /blue/i.test(rd) || !/blue/i.test(wl) || !/line/.test(wl) || !/laugh/.test(wl) || /red\b/i.test(wl) || !/blue/i.test(bl) || /line|red\b/i.test(bl)) badV.push(x.s.id + ' looks');
+        }
+      });
+      function linesTo(to) { return { silverton: 'Silverton', pit: 'Tarlyn\'s Pit', inn: 'the Halfway Inn' }[to]; }
+      okV('2a ' + allV.length + ' new speakers (' + allV.map(function (x) { return x.s.id; }).join(', ') + '), ' + Object.keys(nL).length + ' lines filled; ' + (badV.length ? badV.length + ' off: ' + badV.slice(0, 5).join(' | ') : 'each whole, its facts the engine\'s, turned once the band is in'), allV.length === 9 && !badV.length);
+      okV('2b no answer shared by two of a kind (' + same.length + (same.length ? ': ' + same.slice(0, 6).join(', ') : '') + ')', !same.length);
+      var tr = { r: { id: 'x', to: 'inn' }, K: SVV.KINDS.wild, kind: 'wild' }, med = SVV.PIECES.filter(function (p) { return p.id === 'look'; })[0], m1 = med.made(tr)[0].narr, m0 = med.missed(tr)[0].narr;
+      okV('2c the trapper told of, not by himself: "' + m1 + '" / "' + m0 + '"', /No wound on him,/.test(m1) && /out of his arms/.test(m1) && /He is weak/.test(m0));
+
+      // 3. A DOOR EACH: the beat staged as deep16/?survivorsshow&beat=v<id>&lvl=3 stages it -- the talk up at once, that speaker on it, in a portrait the game has; every question
+      // asked through it, high dice and low, and what they say is theirs
+      var cvV = document.createElement('canvas'); cvV.width = D.W; cvV.height = D.H; var cx = cvV.getContext('2d'), sfxV = D.sfx; D.sfx = function () { };
+      allV.forEach(function (x) {
+        var id = 'v' + x.s.id, bt = SVV.BEATS.filter(function (b) { return b.id === id; })[0], got = [];
+        [18, 1].forEach(function (die) {
+          HoV.playing = false; HoV.cur = null; D.scenes.length = 0; WV.scene = null; var ws = new D.roam.WetShow('?survivorsshow&lvl=3', { kind: 'survivorsshow', beats: SVV.BEATS, play: SVV.play }); ws.run(Object.assign({}, bt, { dice: [die, die, die, die, die, die, die, die] }));
+          var sc = D.top(), up = !!sc && sc.id === 'survivors', nm = up && sc.o.name, w0, words = '', sp = null, guard = 0, lv = HoV.cur ? HoV.cur.party.map(function (h) { return h.lvl; }).join('') : '', drew = '';
+          var asked = {}; while (up && !sc.done && guard++ < 200) {
+            w0 = sc.wait || {}; if (w0.who) sp = w0.who; try { sc.draw(cx); } catch (eD) { drew = String(eD); }
+            if (w0.flip) { words += ' / ' + [].concat(w0.ask || []).join(' '); var L = w0.flip.list, at = -1, kk = -1; L.forEach(function (e, i) { e.reads.forEach(function (q) { words += ' / ' + q; }); e.ids.forEach(function (q, j) { if (at < 0 && q !== 'walk' && !asked[q] && (q === 'what' || asked.what || x.fam === 'snoot')) { at = i; kk = j; } }); });
+              if (at < 0) { at = 0; kk = L[0].ids.length - 1; } asked[L[at].ids[kk]] = 1; sc.flipTo(at); var bb = null; for (var pg = 0; pg < 6 && !bb; pg++) { bb = sc.buttons().filter(function (b) { return b.go === 'opt' && b.k === kk; })[0]; if (!bb) { var mb = sc.buttons().filter(function (b) { return b.go === 'more'; })[0]; if (!mb) break; sc.press(mb); } } if (!bb) break; sc.press(bb); }
+            else if (w0.say) { words += ' / ' + [].concat(w0.say).join(' '); sc.press(sc.buttons()[0]); } else break;
+          }
+          words = strip(words); var sheet = sp && D.SHEETS[sp.sheet], lookOk = !!sheet && (!x.s.look || !!sheet.anims[x.s.look] && sp.look === x.s.look), what = x.s.what || (x.s.saw && Object.keys(x.s.saw).map(function (c) { return x.s.saw[c]; }).filter(function (l) { return words.indexOf(l) >= 0; })[0]);
+          got.push({ ok: up && nm === x.s.name && sc.done && lookOk && /^3+$/.test(lv) && !drew && !!what && words.indexOf(what) >= 0 && words.indexOf(x.s.sight.split('{where}')[0]) >= 0 && words.indexOf('{') < 0 && SVV.pinWho === null, why: [up, nm, sc && sc.done, lookOk, lv, drew, !!what, Object.keys(asked).join('+')].join(' '), words: words });
+        });
+        okV('3 ?survivorsshow&beat=' + id + '&lvl=3: ' + x.s.name + ', ' + x.s.sheet + (x.s.look ? ' as ' + x.s.look : '') + ' (' + got.map(function (g) { return g.why; }).join('; ') + '): ' + got[0].words.slice(0, 420), !!bt && got[0].ok && got[1].ok && got[0].words !== got[1].words);
+      });
+      D.sfx = sfxV; D.scenes.length = 0;
+
+      // 4. at the inn after: each one's own people stand by the tent, in a kind and a figure the game has; a first speaker's band as ever
+      var at0 = HGV.at, badI = [], figs = []; HoV.playing = true; var rh0 = D.roam.house; D.roam.house = function () { return true; };
+      allV.forEach(function (x) {
+        SVV.pinWho = x.s.id; HGV.at = function () { return [{ id: 'rq', zone: x.fam === 'snoot' ? 'snoot' : 'glowseep', kind: x.kind, to: 'silverton', hex0: [1, 1] }]; }; var f = InV.bandFolk(false, 10);
+        if (f.length !== x.s.cast.length) badI.push(x.s.id + ' ' + f.length); f.forEach(function (p, j) { var c = x.s.cast[j].split(':'), fig = CV.FIG[p.id]; if (InV.KINDS[p.id] !== c[0] || !D.FOES[c[0]] || (c[1] ? fig !== c[1] || !D.SHEETS[c[1]] : !!fig)) badI.push(x.s.id + ' ' + x.s.cast[j]); if (fig) figs.push(fig); });
+      });
+      SVV.pinWho = 'first'; HGV.at = function () { return [{ id: 'rq', zone: 'glowseep', kind: 'farm', to: 'inn', hex0: [1, 1] }]; }; var f1 = InV.bandFolk(false, 10).map(function (p) { return InV.KINDS[p.id] + (CV.FIG[p.id] ? '!' : ''); }).join();
+      HGV.at = at0; D.roam.house = rh0; SVV.pinWho = null; InV.bands = []; InV.bandTents = [];
+      okV('4 at the inn: each speaker\'s own people by the tent (figures ' + figs.filter(function (f, i) { return figs.indexOf(f) === i; }).join(', ') + (badI.length ? '; off: ' + badI.join(', ') : '') + '); the farmer\'s as ever (' + f1 + ')', !badI.length && f1 === 'commoner,commonerwoman,commonerchild');
+    } catch (eV) { repV.errors.push(String(eV && eV.stack || eV).slice(0, 900)); }
+    HGV.on = false; if (SRV) SRV.on = false; if (SVV) SVV.pinWho = null; if (InV) InV.pinned = null; D.store.get = stGV; D.store.set = stSV; D.music = muV; window.DS.autoPicks = apV; if (HoV) { HoV.playing = false; HoV.cur = null; }
+    var preV = document.createElement('pre'); preV.id = 'out'; preV.textContent = 'BENCH16 ' + JSON.stringify(repV); document.body.appendChild(preV); return;
   }
   // THE BANDS' ARRIVAL TIMES (mode=arrive1118; the clock-road seat, the clock lane's 11-16 ruling, Griz: "bands should have an arrival time and arrive while the player
   // is there"): js/survivors.js SV.arriveDue / SV.arrivePlay on js/hours.js H16.BEATS. A band whose hour falls while the party is on the inn's or Silverton's floors comes in

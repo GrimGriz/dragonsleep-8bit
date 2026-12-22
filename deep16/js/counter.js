@@ -783,7 +783,7 @@
       var g = C.openGeo(this), sp = this.spk(), spL = g.side === 'left', tx = spL ? RX : O.words.x;
       if (!(w.look && w.at)) { D.text(ctx, '{y}' + (this.o.place || this.o.name) + '{/}', tx, 10, W8.text); if (this.o.what) D.text(ctx, this.o.what, tx, 21, '#9c9cb4'); } // (a look at someone: both top corners are faces)
       if (rows.length && !w.look) { D.win8(ctx, spL ? RX - O.under : RX, WY, RW + O.under, WH); typed(rows, RX + 9, WY + 6, W8.text); } // (the box runs under the one speaking's edge, whichever side)
-      var sh = g.sheet && D.SHEETS[g.sheet], fr = C.frameAt(sh, this.face, this.t); // (the one speaking, top right -- or top left, by their side -- over their box's edge)
+      var sh = g.sheet && D.SHEETS[g.sheet], fr = sp && sp.look && sh && sh.anims[sp.look] ? { anim: sp.look, frame: 0 } : C.frameAt(sh, this.face, this.t); // (the one speaking, top right -- or top left, by their side -- over their box's edge; `look`: an unnamed one in a costume, its still for the whole talk, 12-22)
       if (sh) C.drawFacing(ctx, g, fr.anim, fr.frame);
       else if (g.face) C.drawUnitFace(ctx, sp.unit, g.left + 4, g.foot - (HB.h - 20), HB.w, HB.h - 20, this.t, spL); // (no talking portrait yet: the face of the figure they wear)
       C.nameTag(ctx, sp && sp.name ? sp.name : this.o.name, g.cx, g.foot + 3);

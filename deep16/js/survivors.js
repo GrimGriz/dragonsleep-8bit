@@ -61,24 +61,25 @@
   // the pieces behind a skill: `ask` the hero's line (shaded with the skill), `made` and `missed` what comes back -- each list of { by: 'them' | narr } in order
   SV.PIECES = [
     { id: 'chose', skill: 'Insight', ask: function (b) { return b.K.self ? 'There\'s more to it than that. Why you?' : 'There\'s more to it than that. Why ' + b.K.obj + '?'; },
-      made: function (b) { return [{ by: b.K.chose }]; }, missed: function () { return [{ by: '"There\'s nothing more to it. It came, and we went."' }]; } },
+      made: function (b) { return [{ by: b.K.chose }]; }, missed: function (b) { return [{ by: b.K.nothing || '"There\'s nothing more to it. It came, and we went."' }]; } },
     { id: 'look', skill: 'Medicine', ask: function (b) { return b.K.self ? 'Hold still. Let me look at you.' : 'Let me look at ' + b.K.obj + '.'; },
-      made: function (b) { return [{ narr: '(medicine) No wound on ' + b.K.obj + ', no fever, nothing broken. Only the strength gone out of ' + b.K.pos + ' arms, the way it goes out of the very old.' }]; },
-      missed: function (b) { return [{ narr: '(medicine) ' + b.K.Subj + (b.K.self ? ' am' : ' is') + ' weak. More than that you cannot tell on the road.' }]; } },
+      made: function (b) { return [{ narr: '(medicine) No wound on ' + SV.him(b) + ', no fever, nothing broken. Only the strength gone out of ' + SV.his(b) + ' arms' + (b.K.gone || ', the way it goes out of the very old.') }]; }, // (12-22: one alone is "him" here, not the "me" of his own lines -- the trapper's read "No wound on me")
+      missed: function (b) { return [{ narr: '(medicine) ' + (b.K.self ? 'He' : b.K.Subj) + ' is weak. More than that you cannot tell on the road.' }]; } },
     { id: 'went', skill: 'Survival', ask: 'When it left you, which way did it go, and how?',
-      made: function (b) { return [{ by: '"' + b.dir.charAt(0).toUpperCase() + b.dir.slice(1) + ', at first light. Not running. Walking, like it knew where it was going."' }]; },
-      missed: function () { return [{ by: '"Off with the light. Nobody watched which way."' }]; } },
+      made: function (b) { return [{ by: (b.K.went || '"{Dir}, at first light. Not running. Walking, like it knew where it was going."').split('{Dir}').join(b.dir.charAt(0).toUpperCase() + b.dir.slice(1)) }]; },
+      missed: function (b) { return [{ by: b.K.wentNot || '"Off with the light. Nobody watched which way."' }]; } },
     { id: 'why', skill: 'Arcana', ask: function (b) { return b.K.self ? 'Have you ever had a knack you couldn\'t explain?' : 'Has ' + b.K.Subj.toLowerCase() + ' ever had a knack nobody could explain?'; },
       made: function (b) { return [{ by: b.K.magic }, { narr: '(arcana) A thing that feeds on magic would pass every sleeper with none in them. The one it stood over had a little, and never knew it.' }]; },
       missed: function (b) { return [{ by: b.K.magic }, { narr: '(arcana) Why that one and not another, you cannot say.' }]; } }
   ];
+  SV.him = function (b) { return b.K.self ? 'him' : b.K.obj; }; SV.his = function (b) { return b.K.self ? 'his' : b.K.pos; };
   // the plain asks (no check): what drove them out; where they will go; and what the read opens
   SV.ASKS = {
     what: { say: 'What drove you out?' },
     bound: { say: 'Where will you go?', back: '"{to}. There\'s people there. After that, I don\'t know."' },
     hands: { say: function (b) { return b.K.self ? 'What\'s wrong with your hands?' : 'What\'s wrong with ' + b.K.pos + ' hands?'; } }
   };
-  SV.READ = { skill: 'Perception', text: function (b) { return b.K.self ? '(perception) The trapper has not once used his hands since you came up. The snare-line is wound round his neck.' : '(perception) ' + (b.kind === 'farm' ? 'The woman on the cart' : b.kind === 'hamlet' ? 'The big man at the back' : 'The other drover') + ' has not once used ' + b.K.pos + ' hands since you came up. They hang.'; } };
+  SV.READ = { skill: 'Perception', text: function (b) { return b.K.read ? '(perception) ' + b.K.read : b.K.self ? '(perception) The trapper has not once used his hands since you came up. The snare-line is wound round his neck.' : '(perception) ' + (b.kind === 'farm' ? 'The woman on the cart' : b.kind === 'hamlet' ? 'The big man at the back' : 'The other drover') + ' has not once used ' + b.K.pos + ' hands since you came up. They hang.'; } };
   SV.MORE = ['"Ask, if you\'re asking. We\'re not stopping."', '"Walk with us, then, if you want more."', '"Is that all?"'];
   SV.GOING = 'They are making for {to}. They do not stop.';
   SV.NOTMADE = '"We\'re for {to}. Let us by."'; // (a band whose ground is no making's and is not the Snoot's: its road alone)
@@ -113,35 +114,227 @@
     },
     // what the farmer saw on them, by the band as it was that hour (SR.left): the gray, the red, the blue
     look: function (b) {
-      var L = b.left || {}, gray = (L.gnollgray || 0) + (L.gloryseekergray || 0) + (L.gnollgrayfemale || 0), red = L.gloryseeker || 0, blue = (L.gnoll || 0) + (L.gnollfemale || 0);
-      if (gray) return '"Gray. Gray rags on them, and grayer in the fur than any gnoll I ever saw."';
-      if (red && blue) return '"Blue rags on most of them. And the big ones in red, out in front."';
-      if (red) return '"Big ones, in red."';
-      return b.r.tribe === 'wall' ? '"Blue rags. They came across the field in a line, shoulder to shoulder, like a wall. And the laugh went down the line, one to the next."' : '"Blue rags, every one of them."';
+      var X = (b.K && b.K.looks) || {}, L = b.left || {}, gray = (L.gnollgray || 0) + (L.gloryseekergray || 0) + (L.gnollgrayfemale || 0), red = L.gloryseeker || 0, blue = (L.gnoll || 0) + (L.gnollfemale || 0);
+      if (gray) return X.gray || '"Gray. Gray rags on them, and grayer in the fur than any gnoll I ever saw."';
+      if (red && blue) return X.both || '"Blue rags on most of them. And the big ones in red, out in front."';
+      if (red) return X.red || '"Big ones, in red."';
+      return b.r.tribe === 'wall' ? X.wall || '"Blue rags. They came across the field in a line, shoulder to shoulder, like a wall. And the laugh went down the line, one to the next."' : X.blue || '"Blue rags, every one of them."';
     },
     PIECES: [
       { id: 'count', skill: 'Perception', ask: 'How many were there? Think. What did you see?',
-        made: function (b) { return [{ by: '"' + b.gn + ' of them. I counted them at the barley\'s edge. And ' + (b.hy ? b.hy + ' of their hyenas' : 'no hyenas') + '."' }]; },
-        missed: function () { return [{ by: '"Too many. We didn\'t stay to count them."' }]; } },
+        made: function (b) { return [{ by: b.K.count ? b.K.count(b) : '"' + b.gn + ' of them. I counted them at the barley\'s edge. And ' + (b.hy ? b.hy + ' of their hyenas' : 'no hyenas') + '."' }]; },
+        missed: function (b) { return [{ by: b.K.countNot || '"Too many. We didn\'t stay to count them."' }]; } },
       { id: 'came', skill: 'Survival', ask: 'Which way did they come at you from?',
-        made: function (b) { return [{ by: '"Out of the ' + b.came + '. Through the barley at a lope, all of them at once."' }]; },
-        missed: function () { return [{ by: '"We didn\'t see them come. We heard them."' }]; } },
+        made: function (b) { return [{ by: b.K.cameFrom ? b.K.cameFrom(b) : '"Out of the ' + b.came + '. Through the barley at a lope, all of them at once."' }]; },
+        missed: function (b) { return [{ by: b.K.cameNot || '"We didn\'t see them come. We heard them."' }]; } },
       { id: 'tribe', skill: 'History', ask: 'What were they wearing? Anything you\'d know them by again?',
         made: function (b) { return [{ by: SV.SNOOT.look(b) }, { narr: SV.SNOOT.TRIBES[b.r.tribe] || SV.SNOOT.TRIBES.skull }]; },
         missed: function (b) { return [{ by: SV.SNOOT.look(b) }, { narr: '(history) Gnolls of the hills. Which tribe, you cannot say.' }]; } },
       // (11-15, Griz on the seat's call 3: "they burned everything... and they were taking trophies, we ran as fast as we could..." -- his line, the farmer's; the narration
       // under it says nothing his line does not)
       { id: 'want', skill: 'Insight', ask: 'How did you get clear of them?',
-        made: function () { return [{ by: '"They burned everything... and they were taking trophies, we ran as fast as we could..."' }, { narr: '(insight) They got clear while the gnolls were at the burning and the trophies.' }]; },
-        missed: function () { return [{ by: '"I don\'t know. We ran."' }]; } }
+        made: function (b) { return [{ by: (b && b.K.want) || '"They burned everything... and they were taking trophies, we ran as fast as we could..."' }, { narr: '(insight) They got clear while the gnolls were at the burning and the trophies.' }]; },
+        missed: function (b) { return [{ by: b.K.wantNot || '"I don\'t know. We ran."' }]; } }
     ],
-    READ: { skill: 'Perception', text: function () { return '(perception) Soot on every one of them, and the smell of smoke in their clothes. None of them is hurt.'; } },
+    READ: { skill: 'Perception', text: function (b) { return b && b.K.read ? '(perception) ' + b.K.read : '(perception) Soot on every one of them, and the smell of smoke in their clothes. None of them is hurt.'; } },
     OPENS: { id: 'burned', say: 'What did they burn?' }
   };
   SV.SNOOT.READ.opens = SV.SNOOT.OPENS;
 
   // ---------------------------------------------------------------- the band read off the engine
   function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  // ---------------------------------------------------------------- THE SPEAKERS (voices-1222, 2026-12-22; Griz, off his Lymen playthrough: "The only escapees I encountered during my
+  // lymen playthrough all said the same thing", then "i do want variant speakers, lane it"). Each kind's first speaker is the one above, as it was; the others here, each with
+  // an opener, a telling of the thing, and answers of their own. A band's speaker is the band's own (SV.speaker: its id, the hex it happened in, the save's seed), so the same one every time
+  // that band is met, on the road or at the inn after. Every one tells the same engine's facts (the creature, the miles, the day, the way it went, the Snoot's numbers and
+  // colours): only who saw them changes. A field left out falls back on the first speaker's or the shared line.
+  //   id, name, sheet and look (the portrait and its costume, js/counter.js C.GENERIC's rows), cast (who stands at the inn: '<kind>' or '<kind>:<figure sheet>'), sight (what
+  //   the party sees), read (the Perception line), turn (the opener's road words, and what they are once the band has come in), only (a ground this speaker belongs to)
+  // Where they come from is the realm's (TarlynsPit/wiki): the farm belt on the river's south bank worked by gangs who own none of it (silverton.md, the-slave-economy.md); the
+  // Glowseep's light crews and the wisp the old hands call a dead colleague (glowseep.md); the escort market on the Pit road, unpatrolled (the-road.md); the Dominion's farms and
+  // the hands who walk off them, bound for where the riders stop, and the lantern house's thirty silver (the-road.md, castegut-as-map.md, the-slave-economy.md)
+  SV.SPEAKERS = {
+    farm: [
+      { id: 'hand', name: `The field hand`, sheet: 'pt_genhalforcwoman', cast: ['commonerwoman:folkhalforcwoman_p1', 'commoner', 'commonerwoman'], only: function (r) { return r.to === 'silverton'; }, // (Silverton's own belt)
+        who: `the overseer`, obj: 'him', pos: 'his', Subj: 'He', over: `over the overseer's cot`, inside: true,
+        sight: `A farm cart on the {where}. A man in good boots sits up on the sacks, his arms in his lap. Everyone else walks, barefoot, and a half-orc woman leads the ox.`,
+        opener: `"It came {when}, {back} back, on the master's farm. We're for {to}, him and us, because nobody's told us to stop."`, back: `"The farm's {back} back."`,
+        turn: [`We're for {to}, him and us, because nobody's told us to stop.`, `We came to {to}, him and us. Nobody told us to stop.`],
+        saw: { wisp: `"A light, the wrong colour. Violet. It went along under the eaves and in at the overseer's window, and it got big in there. We watched through the boards till sunup. It never touched him."`,
+          stirge: `"A stirge off the bog. We know stirges. They come for the field gangs. This one didn't drink. It hung over the overseer with its beak down till the sun was up, and never touched him."`,
+          wolf: `"A wolf, with the night sky in its coat, stars and all. It walked in at the overseer's door and stood over him. It didn't bite. We'd have heard."`,
+          worg: `"A worg, we'd have said, but a worg eats. It had to turn its shoulders to get in at the door. It stood over the overseer till first light and never put a tooth in him."` },
+        eyes: `"It looked round once, at the gap in our boards. I saw my own face in its eyes. Mine, looking out."`,
+        chose: `"Thirty of us asleep in the bunkhouse. It went past us to the one man with a room of his own."`,
+        nothing: `"The overseer's business is the overseer's. We don't ask."`,
+        hands: `"He locks the bunkhouse, nights. That morning he couldn't turn the key to let us out. We stood inside and listened to him try."`,
+        magic: `"Him? He counts the sacks with his eyes shut, and he's never been out by one. We thought that was only him being mean."`,
+        went: `"{Dir}, when the light came. Down between the rows, and it didn't tread on one. It wasn't hurrying."`,
+        wentNot: `"There's no gap in the boards on that side. It left with the light."`,
+        bound: `"{to}. He has a cousin there. What we are once he's set down at the door, nobody's said."`, boundIn: `"Here. He has a cousin here. What we are now he's set down at the door, nobody's said."`,
+        read: `The man in the good boots has not once used his hands since you came up. There is a key on his belt, and all the others keep looking at it.`,
+        more: [`"Ask quick. He doesn't like us standing."`, `"Is there more? Nobody's asked us this much before."`] },
+      { id: 'wife', name: `The farmer's wife`, sheet: 'pt_genwoman', cast: ['commonerwoman', 'commoner', 'commonerchild'],
+        who: `her boy`, obj: 'him', pos: 'his', Subj: 'He', over: `over the cot`, inside: true,
+        sight: `A cart on the {where}, a house's worth of things roped on in a hurry, a crate of hens on top. A woman leads the ox and does not look back. A small boy sits up by the hens, his hands in his lap.`,
+        opener: `"It came {when}. The farm's {back} back, the door standing open and the bread still in. We're for {to}."`, back: `"The farm's {back} back."`,
+        saw: { wisp: `"A light, in my kitchen. Violet. It was small as a candle when it came under the door, and tall as my husband by the time it stood at the cot. It stood there till sunup. It never touched him."`,
+          stirge: `"One of those bloodsuckers off the bog, I thought, and I went for the broom. It didn't want blood. It hung over the cot with its beak down till sunup and never touched him, and I couldn't make my feet go."`,
+          wolf: `"A wolf, in my house, and stars in its coat, as if somebody had cut it out of the night. It put its head over the cot. I waited for it to bite. It only stood there, till it was light."`,
+          worg: `"I thought the cow had got in. That size. It stood over the cot till first light, and it never bit him."` },
+        eyes: `"I looked it in the eye, to keep it on me. And it was me looking back. My own face."`,
+        chose: `"I was nearer. I was awake, and I was nearer, and I said, take me. It went round me."`,
+        nothing: `"He's my boy, and it came to him. What more is there?"`,
+        hands: `"He's six. He can't lift his spoon. I feed him, and he says sorry."`,
+        magic: `"He's six. The hens come to him. He doesn't call them. He only thinks it, and they come. I thought that was hens."`,
+        went: `"{Dir}. I watched it the whole way, to be sure of it. It didn't run. It never once looked back at us."`,
+        wentNot: `"I didn't look. I had him in my arms."`,
+        bound: `"{to}. Somebody there will know what to do for him. Somebody must."`, boundIn: `"Here, till somebody tells me what to do for him. Somebody must know."`,
+        read: `The boy by the hens has not once used his hands since you came up. One hen has got into his lap, and he only looks at it.`,
+        more: [`"What else? I'd sooner talk than think."`, `"Be quick. He's cold."`] }
+    ],
+    hamlet: [
+      { id: 'miller', name: `The miller`, sheet: 'pt_genman', look: 'hired', cast: ['commoner:folkman_hired_p1', 'commonerwoman', 'commonerchild'],
+        who: `the midwife`, obj: 'her', pos: 'her', Subj: 'She', over: `over the midwife's bed`, inside: true, gone: `, and it is not her age: she had it a week ago.`,
+        sight: `Carts on the {where}, close together, and the whole of a hamlet walking beside them. An old woman rides on the first one with a shawl tucked round her arms. Nobody will let her get down.`,
+        opener: `"It came {when}. The hamlet's {back} back, every door in it open, and every one of us on the road. We're for {to}."`, back: `"The hamlet's {back} back, every door in it open."`,
+        saw: { wisp: `"A light in the lane, violet, where there's no lamp. It got bigger the nearer it came to the midwife's door, and it stood over her till sunup. She says it never touched her."`,
+          stirge: `"I heard wings, and thought, stirge, and put the bar across. It went in at the midwife's. It hung over her with its beak down till the sun was up, and never drank a drop."`,
+          wolf: `"A wolf came down our lane with the stars in its coat. I don't mean on it. In it. It stood over the midwife's bed till it was light, and it didn't bite."`,
+          worg: `"It was too big for a wolf. It filled the lane. It stood over the midwife's bed till first light and never laid a tooth on her."` },
+        eyes: `"It looked in at my shutter, going by, and it had my face in its eyes. I didn't care for how I looked."`,
+        chose: `"It stopped at my door first, and I lay there. Then it went on to hers, and I was glad. I'll say it, so you needn't ask."`,
+        nothing: `"It came down the lane and it picked a door. That's all I'll say to it."`,
+        hands: `"She's caught every child on these carts. There's another one due any day, and she can't hold a cup."`,
+        magic: `"Her? She'd be at your door with her bag before the pains started. Forty years, every time. We called it practice."`,
+        went: `"{Dir}, once it was light. I had the shutter open a finger by then. It went out past the mill as if it had the whole day."`,
+        wentNot: `"I had the bar across and my back to it. Ask somebody braver."`,
+        bound: `"{to}. I can mill anywhere there's a wheel. It's the rest of them I don't know about."`, boundIn: `"Here, for now. I can mill anywhere there's a wheel. It's the rest of them I don't know about."`,
+        read: `The old woman on the first cart has not once used her hands since you came up. The shawl slips, and somebody else puts it back.`,
+        more: [`"Go on. I've nobody else to say it to."`, `"Was there something else?"`] }
+    ],
+    road: [
+      { id: 'lighthand', name: `A light-crew hand`, sheet: 'pt_genwoman', look: 'lightcrew', cast: ['commonerwoman:folkwoman_lightcrew_p1', 'commoner:folkman_lightcrew_p1'], only: function (r) { return r.zone === 'glowseep'; }, // (the marsh's own)
+        who: `her partner`, obj: 'him', pos: 'his', Subj: 'He', over: `over my partner where he slept`, inside: false,
+        sight: `Two of a light crew on foot on the {where}, jars of moss at their belts, still glowing a little. The woman carries both lantern-poles. The man beside her walks with his arms hanging.`,
+        opener: `"It came {when}, {back} back. We'd worked the night and lain down by the road. We're for {to}, and the moss can rot."`, back: `"We'd lain down {back} back, by the road."`,
+        turn: [`We're for {to}, and the moss can rot.`, `We came to {to}, and the moss can rot.`],
+        saw: { wisp: `"There's a light on the seep the old hands say is a dead man of ours, still working. This wasn't him. It was violet, and it grew, and it stood over my partner till sunup. It never touched him."`,
+          stirge: `"You learn stirges on the seep. Smoke, and a glove on your neck. This one came through the smoke and hung over my partner with its beak down till sunup. It never drank. I never saw one not drink."` },
+        eyes: `"I held the pole up to see it. It had my face in its eyes, one in each. Small, and looking at me."`,
+        chose: `"I sat up. I had the pole in my hand. It went by me like I was reeds, and on to him."`,
+        nothing: `"Bad luck. You get it on the seep, and now you get it off the seep."`,
+        hands: `"He can't twist the lid off a jar. He's done ten thousand of them."`,
+        magic: `"Him? His moss keeps. A jar of mine's dark in a week. He's got one at home from the spring, and you could read by it."`,
+        went: `"{Dir}, when the sun was up, and no hurry about it. I know what a thing looks like when it's hunting. It wasn't hunting. It had somewhere to be."`,
+        wentNot: `"The sun was in my eyes. I'm not used to it."`,
+        bound: `"{to}. He can sit down there. I'll find out what comes after that once he's sat down."`, boundIn: `"Here. He can sit down here. I'll find out what comes after that once he's sat down."`,
+        read: `The other one of the crew has not once used his hands since you came up. His gloves are on the wrong hands: somebody put them on for him.`,
+        more: [`"Ask. This is the middle of my night, but ask."`, `"Keep your voice down. He's only just stopped shaking."`] },
+      { id: 'guard', name: `The hired guard`, sheet: 'pt_genwoman', look: 'guard', cast: ['commonerwoman:folkwoman_guard_p1', 'commoner'],
+        who: `the carter`, obj: 'him', pos: 'his', Subj: 'He', over: `over the carter where he slept`, inside: false,
+        sight: `A man and a woman on foot on the {where}. She has a spear, and walks half a step in front. He has a set of reins looped over his shoulder and no mule at the other end of them.`,
+        opener: `"It came {when}, {back} back, on my watch. Put that first. The mules bolted. I'm walking the carter to {to}."`, back: `"It was {back} back, on my watch."`,
+        turn: [`I'm walking the carter to {to}.`, `We came to {to} on foot, the carter and me.`],
+        saw: { wisp: `"A light. Violet. I took it for a lantern and called out to it. It came on, and it got bigger, and it stood over the carter till sunup. It never touched him."`,
+          stirge: `"A stirge, and I've killed stirges. But it never went to drink, so I stood there like a fool with my spear up. It hung over the carter till sunup and never touched him."`,
+          wolf: `"A wolf. One, and wolves don't come one at a time. Stars all through its coat. It stood over the carter and waited for the light. It didn't bite."`,
+          worg: `"Too big for a wolf. It stood over the carter till first light, and it never bit. I'd have known what to do if it bit."` },
+        eyes: `"I had my spear up. Then I looked it in the eye, and it was my face in there, and I put the spear down. I don't know why I did that."`,
+        chose: `"I was the one standing. I was the one with a spear. It looked me over and went to the man asleep."`,
+        nothing: `"I had the watch, and it got by me. That's the whole of it."`,
+        hands: `"He can't hold the reins. He can't do up his own belt. He hired me to see that nothing happened to him."`,
+        magic: `"Him? He'd have the sheet over the load before there was a cloud in the sky. I never saw him wrong. I thought that was carters."`,
+        went: `"{Dir}, at first light, and not fast. It didn't look round to see if I'd follow. I didn't."`,
+        wentNot: `"I was seeing to him. I ought to have marked it, and I didn't."`,
+        bound: `"{to}. I get him there, and I give him his money back."`, boundIn: `"Here. I got him here, and I gave him his money back."`,
+        read: `The man with the reins has not once used his hands since you came up. The reins slide off his shoulder, and the woman puts them back without looking.`,
+        more: [`"Next question."`, `"Ask it. I've been asking it myself."`] }
+    ],
+    wild: [
+      { id: 'runaway', name: `A man with no pack`, sheet: 'pt_genhalforcman', look: 'shaft', cast: ['commoner:folkhalforcman_p1'],
+        who: 'me', obj: 'me', pos: 'my', Subj: 'I', self: true, over: `over me where I lay`, inside: false,
+        sight: `A half-orc alone on the {where}, no pack, no coat, keeping to the edge of it. He has seen you a long while before you see him, and he comes on anyway.`,
+        opener: `"It came {when}, {back} back, where I was lying up. I'm for {to}. If anybody asks, you never saw me."`, back: `"I was lying up {back} back."`,
+        turn: [`I'm for {to}. If anybody asks, you never saw me.`, `I've come to {to}. If anybody asks, you never saw me.`],
+        saw: { wisp: `"A light. I thought it was them, with a lantern, and I lay flat. It was violet. It came in over the grass and got big, and it stood over me till sunup. It never touched me."`,
+          stirge: `"Wings. A stirge, I thought, and I let it. I was too tired to hit it. It hung there over me with its beak down till sunup, and it never drank."`,
+          wolf: `"I heard feet, and thought, they've put the dogs on me. It was a wolf, and it had stars in its coat. It stood over me till the light came. It didn't bite."`,
+          worg: `"Too big for a dog. I was glad of that, for about a breath. It stood over me till first light, and it never bit."` },
+        eyes: `"It had eyes like a still bucket. My own face was in them. I hadn't seen it in a while."`,
+        chose: `"I thought they'd sent it. But it had no rope with it, and nobody came up behind. It wasn't there to fetch me back. It wanted something off me, and I think it got it."`,
+        nothing: `"Why anybody? I was lying there."`,
+        hands: `"Last week these could lift a plough out of wet clay. This morning I couldn't get my own boot on."`,
+        magic: `"No." He looks at the road behind him. "Locks. Locks come open, some nights, if I want it enough. I put it down to cheap locks."`,
+        went: `"{Dir}, when it got light. Not fast. I know how a thing walks off when it's done with you."`,
+        wentNot: `"I had my face in the grass. When I looked up it was day."`,
+        bound: function (b) { return b.r.to === 'silverton' ? `"{to}. There's a house there with a lantern on it, they say, and a price. Thirty, silver. I've got a shirt."` : b.r.to === 'pit' ? `"{to}. It's where their riders stop. That's all I know about it."` : `"{to}. There's a roof, and nobody's name on me under it. After that I don't know."`; },
+        boundIn: function (b) { return b.r.to === 'silverton' ? `"There's a house here with a lantern on it, they say, and a price. Thirty, silver. I've got a shirt."` : `"Here. There's a roof, and nobody's name on me under it. After that I don't know."`; },
+        read: `There is a pale band round his neck, where something sat for years. He has not once used his hands since you came up.`,
+        more: [`"What else? I don't like to stand still."`, `"You haven't asked where I walked off from. Thank you."`] }
+    ]
+  };
+  // the Snoot's burnt-out: the ones he met most (some eighteen farms a save by day 25, against nine off the made things). His own line on how they got clear stays the farmer's
+  SV.SNOOT.SPEAKERS = {
+    farm: [
+      { id: 'orchard', name: `The orchard-keeper`, sheet: 'pt_genhalforcman', cast: ['commoner:folkhalforcman_p1', 'commonerwoman', 'commonerchild'],
+        sight: `A handcart on the {where}, black with soot, and a row of young trees standing in it, their roots tied up in wet sacking. A half-orc pushes it. A woman and a boy walk behind and watch the way they came.`,
+        opener: `"Gnolls came {when}. My trees are {back} back, what were trees. We're for {to}."`, back: `"My trees are {back} back, what were trees."`,
+        what: `"Gnolls, in under the boughs. Young ones, laughing at all of it, and no chief with them to say enough."`,
+        burned: function (b) { return b.r.n > 1 ? `"Mine and the next farm over. A house I can build again. They burned the trees. That's forty years, and I haven't got another forty."` : `"The house, but a house I can build again. They burned the trees. That's forty years, and I haven't got another forty."`; },
+        count: function (b) { return `"${b.gn} of them. I count fruit for my living, I can count gnolls. And ${b.hy ? b.hy + ' of their hyenas' : 'no hyenas'}."`; }, countNot: `"More than I had trees to stand behind."`,
+        cameFrom: function (b) { return `"Out of the ${b.came}, straight down the rows, all of them together. You can see the whole way down a row. I saw them the whole way."`; }, cameNot: `"They were in the rows before I looked up from the grafting."`,
+        looks: { gray: `"Gray cloth. And gray in the fur under it, on young ones. I took it for ash, and there wasn't any ash yet."`, both: `"Blue cloth, most of them. The big ones wore red, and went first."`, red: `"Red, and big with it."`,
+          wall: `"Blue cloth. They stood in a line at the end of the rows, shoulder to shoulder, as if I'd planted them. And the laugh went along it, one to the next."`, blue: `"Blue cloth. All of them the same blue."` },
+        want: `"They lit it, and then they wanted something to carry home from it. Two of them fell out over my gatepost. We went while they were at that."`, wantNot: `"I had a tree under each arm. I don't remember the rest."`,
+        bound: `"{to}. They have dirt there, I suppose. I need some before these dry out."`, boundIn: `"Here. They have dirt here, I suppose. I need some before these dry out."`,
+        read: `Soot on all of them, and smoke in their clothes. None of them is hurt. The sacking round the roots is wet: he has been giving the trees his water.`,
+        more: [`"Ask. I've only the trees to talk to."`, `"What else do you want to know?"`] },
+      { id: 'pigman', name: `The hired man`, sheet: 'pt_genman', look: 'hired', cast: ['commoner:folkman_hired_p1', 'commonerwoman', 'commonerchild'],
+        sight: `A cart on the {where}, soot on all of it, and a farmer's wife and her boy walking beside it who will not look round. Behind them on a rope comes a pig, and a man talking to the pig.`,
+        opener: `"Gnolls came {when}. It's {back} back, the farm, or it was. We're for {to}. I've got the pig."`, back: `"It's {back} back, the farm, or it was."`,
+        what: `"Gnolls, and not one of them grown, I'd swear to it, laughing fit to burst. And no chief. You'd think there'd be somebody in charge."`,
+        burned: function (b) { return b.r.n > 1 ? `"Ours and the next one over. House, barn, stacks. I'd only just finished the stacks."` : `"The house, the barn, the stacks. I'd only just finished the stacks."`; },
+        count: function (b) { return `"${b.gn}. I was up on the stack, I had the view. ${b.gn} gnolls, and ${b.hy ? b.hy + ' of those hyenas' : 'not one hyena'}, and me with a fork."`; }, countNot: `"I don't know. It felt like all the gnolls there are."`,
+        cameFrom: function (b) { return `"Out of the ${b.came}, across the barley, running, like it was a race. I waved. I thought it was people."`; }, cameNot: `"I looked down to spit, and I looked up, and there they were."`,
+        looks: { gray: `"Gray. Gray rags, gray fur, gray all over, and they weren't old. I never saw one like it."`, both: `"Blue rags. Only the big ones had red on, and they were out in front, showing off."`, red: `"Red. Great big ones, in red."`,
+          wall: `"Blue rags, and they did this thing, they stood in a line, all touching, like a fence. And the laugh went along the fence."`, blue: `"Blue rags. That's all. Blue."` },
+        want: `"They took the scarecrow's head. For a trophy. They held it up, and they were so pleased with it, and the barn going up behind them. That's when we ran."`, wantNot: `"I went back for the pig. Don't ask me how. I went back, and I got her."`,
+        bound: `"{to}. She's walked to market before, she knows how it goes. I don't know what they'll want with me."`, boundIn: `"Here. She'll be all right, everybody wants a pig. I don't know what they'll want with me."`,
+        read: `Soot on every one of them, and none of them hurt. The man's hands shake whenever he stops talking, so he does not stop.`,
+        more: [`"Ask me another. I can't seem to stop talking."`, `"She's a good pig. What was it you wanted?"`] }
+    ],
+    hamlet: [
+      { id: 'reeve', name: `The hamlet's reeve`, sheet: 'pt_genman', look: 'clerk', cast: ['commoner:folkman_clerk_p1', 'commonerwoman', 'commonerchild'],
+        sight: `Carts nose to tail on the {where}, black with smoke. A man goes up and down the line of them with a sheet of paper, and touches each person on the shoulder as he passes.`,
+        opener: `"Gnolls came {when}. The hamlet's {back} back, and burning yet. Forty-one of us, for {to}. I have the list."`, back: `"The hamlet's {back} back, and burning yet."`,
+        turn: [`Forty-one of us, for {to}.`, `Forty-one of us came to {to}.`],
+        what: `"Gnolls. Young, all of them, and laughing. I looked for their chief, to talk to. There wasn't one."`,
+        burned: function () { return `"Eleven roofs, which is all of them. They did it in order, door to door, laughing. I could give you the names in order."`; },
+        count: function (b) { return `"${b.gn} gnolls, ${b.hy ? 'and ' + b.hy + ' hyenas' : 'and no hyenas'}. I wrote it down. Somebody will want it written down."`; }, countNot: `"I was counting ours."`,
+        cameFrom: function (b) { return `"From the ${b.came}. The dogs told us first, and then nobody needed telling."`; }, cameNot: `"From every side, it seemed. It can't have been."`,
+        looks: { gray: `"Gray cloth, gray fur. I've put down 'gray' and underlined it."`, both: `"Blue cloth on the most of them. Red on the large ones, who went ahead."`, red: `"Large, and in red."`,
+          wall: `"Blue cloth. They came on in one line, shoulder to shoulder, and passed the laugh along it like a bucket at a fire."`, blue: `"Blue cloth. Every one of them."` },
+        want: `"They were taking things. A door-knocker. The sign off the alehouse. I got everyone out past them while they argued over who had the best of it."`, wantNot: `"I read the names out, and they came. I don't know how else to say it."`,
+        bound: `"{to}. I'll hand somebody the list, and they'll tell me where forty-one people go."`, boundIn: `"Here, if I can find who to hand the list to. Somebody must know where forty-one people go."`,
+        read: `Soot on every one of them, and none of them hurt. The man with the list is counting them again while he talks to you. His lips move.`,
+        more: [`"Yes? I've lost my place. Go on."`, `"Forty-one. Sorry. What did you ask?"`] }
+    ]
+  };
+  // who speaks for a band: the band's own, by its id and the hex it happened in and the save's seed (Mr. Ripples' makings
+  // stand where they stand in every save, so a road's few bands are the same few each time: without the seed the same one spoke for them in every playthrough). The die is mixed
+  // first: a bare remainder of this hash runs in step with SV.creature's
+  SV.pinWho = null; // (a bench's: the id of the one to speak, or 'first' for each kind's first)
+  SV.speakers = function (r) { // (every one who could speak for this band, its kind's first at the head)
+    var sn = r.zone === 'snoot', T = sn ? SV.SNOOT : SV, KS = T.KINDS, kind = KS[r.kind] ? r.kind : 'farm', first = Object.assign({ id: 'first' }, KS[kind]);
+    if (!sn && !SV.MADE[r.zone]) return [first]; // (a band off no making's ground says its road alone)
+    return [first].concat((T.SPEAKERS[kind] || []).filter(function (s) { return !s.only || s.only(r); }));
+  };
+  SV.speaker = function (r) {
+    var l = SV.speakers(r), pin = SV.pinWho && l.filter(function (s) { return s.id === SV.pinWho; })[0]; if (pin) return pin;
+    var S = W.state(), h = hash(((S && S.seed) >>> 0) + '#' + r.id + '@' + (r.hex0 || []).join(',') + '#who'); h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 12; h = Math.imul(h, 0x297a2d39); h = (h ^ (h >>> 15)) >>> 0;
+    return l[h % l.length];
+  };
   SV.creature = function (r) { var two = SV.MADE[r.zone]; return two ? two[hash(r.id + '@' + (r.hex0 || []).join(',')) % two.length] : null; }; // (which of its ground's two stood over this band: the band's own and the hex it happened in -- 11-15, his "add hex it happened in to 4" -- the same every time)
   // HOW FAR BACK IT HAPPENED (11-15, Griz: "have the survivors with a 'my 'farm'(whatever) x miles back'"): the miles from the hex it happened in (the band's `from`, its
   // middle) to where the band is on its road this hour, the cart's straight line (js/hunger.js HG.refugees)
@@ -169,7 +362,7 @@
     return { gn: gn, hy: hy, came: came, left: left };
   };
   SV.band = function (r) {
-    var sn = SV.snoot(r), cr = sn ? null : SV.creature(r), K = sn ? SV.SNOOT.KINDS[r.kind] || SV.SNOOT.KINDS.farm : SV.KINDS[r.kind] || SV.KINDS.farm;
+    var sn = SV.snoot(r), cr = sn ? null : SV.creature(r), K = SV.speaker(r); // (K: the one speaking for it, 12-22)
     var b = { r: r, fam: sn ? 'snoot' : cr ? 'made' : null, kind: (sn ? SV.SNOOT.KINDS : SV.KINDS)[r.kind] ? r.kind : 'farm', K: K, cr: cr, dir: cr ? SV.went(r) : null, when: SV.when(r), to: r.toName, back: SV.miles(SV.milesBack(r)) };
     if (sn) { b.gn = sn.gn; b.hy = sn.hy; b.came = sn.came; b.left = sn.left; }
     return b;
@@ -178,7 +371,8 @@
   SV.readOf = function (b) { return b.fam === 'made' ? { skill: SV.READ.skill, text: SV.READ.text, opens: { id: 'hands', say: SV.ASKS.hands.say, back: function (bb) { return bb.K.hands; } } } : b.fam === 'snoot' ? { skill: SV.SNOOT.READ.skill, text: SV.SNOOT.READ.text, opens: { id: 'burned', say: SV.SNOOT.OPENS.say, back: function (bb) { return bb.K.burned(bb); } } } : null; };
   SV.fill = function (l, b) { return String(l).split('{back}').join(b.back).split('{to}').join(b.to).split('{when}').join(b.when).split('{over}').join(b.K.over).split('{obj}').join(b.K.obj).split('{in}').join(b.K.inside ? ' indoors' : ''); };
   SV.notMade = function (b) { var said = HG.LINES && HG.LINES.said && HG.LINES.said[b.r.zone]; return [said, b.K.back, SV.NOTMADE].filter(Boolean).join(' ').replace(/" "/g, ' '); }; // (a band off no making's ground -- the Snoot's burnt-out: js/snootroad.js gives HG.LINES.said.snoot, "Gnolls in the barley ..." -- its ground's line, the miles back, the road)
-  SV.what = function (b) { var said = HG.LINES && HG.LINES.said && HG.LINES.said.snoot; return b.cr ? [SV.fill(SV.CREATURES[b.cr], b), SV.EYES] : b.fam === 'snoot' && said ? [said] : [SV.fill(SV.notMade(b), b)]; };
+  SV.what = function (b) { var said = b.K.what || (HG.LINES && HG.LINES.said && HG.LINES.said.snoot); return b.cr ? [SV.fill((b.K.saw && b.K.saw[b.cr]) || SV.CREATURES[b.cr], b), b.K.eyes || SV.EYES] : b.fam === 'snoot' && said ? [said] : [SV.fill(SV.notMade(b), b)]; };
+  SV.bound = function (b) { var k = b.r.arrivedAt && b.K.boundIn ? 'boundIn' : 'bound', l = b.K[k]; return (typeof l === 'function' ? l(b) : l) || SV.ASKS.bound.back; }; // (where they will go: the speaker's own, turned once the band is in)
   SV.trail = function (s) { if (D.house && D.house.trail) D.house.trail('check', 'THE SURVIVORS: ' + s); };
   SV.d20 = function () { var In = D.inn; return In && In.d20 ? In.d20() : D.roll('1d20').total; }; // (the supper's die: a show's In.pinned pins it)
   SV.skill = function (h, sk) { return DS.R.skill(h, sk, SV.AB[sk]); };
@@ -186,19 +380,20 @@
 
   // ---------------------------------------------------------------- the talk (the shape of js/inn.js In.meal: the flip, one line an opening, the shaded one a hero)
   SV.talk = function* (sc, r) {
-    var st = sc.st, b = SV.band(r), sp = { name: b.K.name, sheet: b.K.sheet, side: 'right' };
+    var st = sc.st, b = SV.band(r), sp = { name: b.K.name, sheet: b.K.sheet, look: b.K.look || null, side: 'right' }, MORE = b.K.more || SV.MORE;
     var four = st.party.filter(function (h) { return h && !h.dead && !h.ko && h.hp > 0 && !h.guest; }).map(function (h) { var k = h.key || h.id; return { h: h, key: k, hero: { id: k, key: k, name: h.name }, side: 'left' }; });
+    if (D.spr && D.spr.prefetch && D.SHEETS && D.SHEETS[sp.sheet]) D.spr.prefetch([sp.sheet]); // (fetched while the sight is read: a half-orc's sheet is laid twice, for the skin's step, and came in late)
     var T = { b: b, asked: {}, rolls: {}, out: [], read: null, readSeen: false };
     var by = function (line) { T.out.push({ by: SV.fill(line, b) }); }, narr = function (line) { T.out.push({ narr: SV.fill(line, b) }); };
     var made = function (e, sk) { var k = e.key + ':' + sk; if (T.rolls[k] == null) { var d = SV.d20(), v = SV.skill(e.h, sk), need = SV.DC[sk]; T.rolls[k] = d + v >= need; SV.trail(e.hero.name + ' ' + sk + ' ' + d + (v >= 0 ? ' + ' : ' - ') + Math.abs(v) + ' = ' + (d + v) + ' vs DC ' + need + (T.rolls[k] ? ', made' : ', missed') + ' (silent)'); } return T.rolls[k]; };
     var wait = function (o) { return o.narr ? sc.narr([o.narr]) : sc.by(sp, [o.by], 'concerned'); };
-    SV.trail('the ' + b.kind + ' band of the day-' + r.day + ' making (' + (r.zone || 'no making') + ', ' + (b.cr || 'none') + '), bound for ' + r.toName + '; it went ' + (b.dir || '?') + ' at the dawn it fed');
+    SV.trail('the ' + b.kind + ' band of the day-' + r.day + ' making (' + (r.zone || 'no making') + ', ' + (b.cr || 'none') + '), ' + b.K.name + ' (' + b.K.id + ') speaking, bound for ' + r.toName + '; it went ' + (b.dir || '?') + ' at the dawn it fed');
     // the pieces this band has, each to the hero best at its skill
     var pieces = SV.piecesOf(b), owner = {}, RD = SV.readOf(b);
     pieces.forEach(function (p) { var bb = four.length ? SV.best(four, p.skill) : null; if (bb) owner[p.id] = bb.e.key; });
     // the read: the party's best passive Perception against its DC, once, shown above that hero's lines at the first opening
     if (RD && four.length) { var rb = SV.best(four, RD.skill), pv = 10 + rb.v; SV.trail('passive Perception ' + pv + ' (' + rb.e.hero.name + ') vs DC ' + SV.DC.read + (pv >= SV.DC.read ? ', read' : ', not read')); if (pv >= SV.DC.read) T.read = rb.e.key; }
-    narr((b.fam === 'snoot' ? b.K.sight : (HG.LINES[b.kind] || HG.LINES.farm)[0]).split('{where}').join(SV.where(r)));
+    narr((b.K.sight || (HG.LINES[b.kind] || HG.LINES.farm)[0]).split('{where}').join(SV.where(r)));
     var prompt = { by: SV.fill(b.fam ? b.K.opener : SV.notMade(b), b) }; // (a band off no making's ground: nothing of a made thing said)
     for (var i = 0; i < T.out.length; i++) yield wait(T.out[i]);
     var optsOf = function (e) {
@@ -225,12 +420,12 @@
       var e = x.e; T.asked[p.id] = 1; T.out = []; sc.hero = e.hero; sc.heroSide = e.side;
       SV.trail(e.hero.name + ': ' + p.label);
       if (p.id === 'what') SV.what(b).forEach(function (l) { by(l); });
-      else if (p.id === 'bound') by(SV.ASKS.bound.back);
+      else if (p.id === 'bound') by(SV.bound(b));
       else if (RD && p.id === RD.opens.id) by(RD.opens.back(b));
       else { var pc = pieces.filter(function (q) { return q.id === p.id; })[0], ok = made(e, pc.skill); (ok ? pc.made(b) : pc.missed(b)).forEach(function (o) { if (o.by) by(o.by); else narr(o.narr); }); }
       var lo = T.out[T.out.length - 1], last = turn < SV.TURNS && lo && lo.by && lo.by.length <= 150 ? T.out.pop() : null; // (the last word the next opening's question, as the supper has it)
       for (i = 0; i < T.out.length; i++) yield wait(T.out[i]);
-      prompt = last || { by: SV.MORE[k++ % SV.MORE.length] };
+      prompt = last || { by: MORE[k++ % MORE.length] };
     }
     sc.echo = null; sc.hero = null;
     yield sc.narr([SV.fill(SV.GOING, b)]);
@@ -276,9 +471,15 @@
     { id: 'town', arrive: 'silverton', label: 'A BAND IN AT SILVERTON WHILE YOU ARE THERE (11-18)', note: 'The four at level 3 on Silverton\'s street by Cassia\'s door, a little after a band bound for Silverton was due: in at the gate, a card, then their talk over the street. The dice pinned high.', dice: [18, 18, 18, 18, 18, 18] },
     { id: 'missed', label: 'EVERY CHECK MISSED: the thinner answers (a marsh band)', note: 'The first marsh band again with the dice pinned at 1: every piece still answers, thinner and never false.', zone: 'glowseep', kinds: ['farm', 'hamlet', 'road', 'wild'], dice: [1, 1, 1, 1, 1, 1] }
   ];
+  // A DOOR A SPEAKER (12-22, voices-1222): the meeting itself, a band of that speaker's staged and the talk open at once, every check made -- deep16/?survivorsshow&beat=v<id>&lvl=3
+  [['farm', 'made', ['glowseep', 'doors']], ['hamlet', 'made', ['glowseep', 'doors']], ['road', 'made', ['glowseep', 'doors']], ['wild', 'made', ['glowseep', 'doors']], ['farm', 'snoot', ['snoot']], ['hamlet', 'snoot', ['snoot']]].forEach(function (g) {
+    ((g[1] === 'snoot' ? SV.SNOOT : SV).SPEAKERS[g[0]] || []).forEach(function (s) {
+      SV.BEATS.push({ id: 'v' + s.id, who: s.id, label: 'WHO SPEAKS: ' + s.name.toUpperCase() + (g[1] === 'snoot' ? ', burned out by the Snoot' : '') + ' (12-22)', note: 'A ' + (g[0] === 'wild' ? 'traveler alone' : g[0] === 'road' ? 'band off the road' : g[0]) + (g[1] === 'snoot' ? ' the gnolls burned' : ' a made thing stood over') + ', met on THE WORLD. Ask WHAT DROVE YOU OUT first; the shaded lines come after it. The dice pinned high.', zones: g[2], kinds: [g[0]], dice: [18, 18, 18, 18, 18, 18] });
+    });
+  });
   SV.LVL = 3;
-  SV.find = function (zone, kinds, S) { // (a save's seed with a band of that ground and kind on the road: the first of 400)
-    for (var sd = 1; sd <= 400; sd++) { S.seed = sd; var tF = W.tAt(40) + 12, R = { ref: HG.sim(tF).ref.concat(HG.more ? HG.more(tF) : []) }, r = R.ref.filter(function (x) { return x.zone === zone && kinds.indexOf(x.kind) >= 0 && x.arrive - x.t0 > 6; })[0]; if (r) return { seed: sd, r: r }; }
+  SV.find = function (zone, kinds, S, who) { // (a save's seed with a band of that ground -- or grounds -- and kind on the road, and that speaker's if one is named: the first of 400)
+    for (var sd = 1; sd <= 400; sd++) { S.seed = sd; var tF = W.tAt(40) + 12, R = { ref: HG.sim(tF).ref.concat(HG.more ? HG.more(tF) : []) }, r = R.ref.filter(function (x) { return [].concat(zone).indexOf(x.zone) >= 0 && kinds.indexOf(x.kind) >= 0 && x.arrive - x.t0 > 6 && (!who || SV.speaker(x).id === who); })[0]; if (r) return { seed: sd, r: r }; }
     return null;
   };
   SV.play = function (bt) {
@@ -286,13 +487,15 @@
     var H = D.house, In = D.inn, rec = H.fresh(); rec.at = { town: null }; rec.flags = { councilNotice: 1, councilSeen: 1 }; rec.silver = Math.max(rec.silver || 0, 60);
     var RL = DS.R; rec.party.forEach(function (h) { for (var g = 0; g < 20 && h.lvl < SV.LVL; g++) { RL.levelUp(h); RL.autoPicks(h); } if (RL.XP_LEVEL && RL.XP_LEVEL[h.lvl] != null) h.xp = Math.max(h.xp || 0, RL.XP_LEVEL[h.lvl]); h.hp = h.maxhp; if (h.slotsMax) h.slots = h.slotsMax.slice(); }); // (a level 3 party on every door: RULED 11-12, js/inn.js In.SHOW_LVL)
     H.begin(rec, 0, '?world');
-    var S = W.state(), f = SV.find(bt.zone, bt.kinds, S); if (!f) { if (W.scene) W.scene.say('No band of that ground and kind in 400 saves.'); return; }
+    var S = W.state(), f = SV.find(bt.zones || bt.zone, bt.kinds, S, bt.who), as = null;
+    if (!f && bt.who) { as = bt.kinds[0]; f = SV.find(bt.zones, ['farm'], S); } // (no save of the 400 has a hamlet a made thing fed on: a farm's band stands in, met as one)
+    if (!f) { if (W.scene) W.scene.say('No band of that ground and kind in 400 saves.'); return; }
     S.seed = f.seed; S.metRef = []; S.madeFed = {}; S.t = f.r.t0 + 3; S.today = 0; S.todayHex = 0;
-    var live = HG.refugees().filter(function (x) { return x.id === f.r.id; })[0] || f.r; S.at = live.hex.slice(); S.pos = null; S.from = null; S.rv = null;
+    var live = HG.refugees().filter(function (x) { return x.id === f.r.id; })[0] || f.r; if (as) { live = Object.assign({}, live, { kind: as }); SV.pinWho = bt.who; } S.at = live.hex.slice(); S.pos = null; S.from = null; S.rv = null;
     var pt = W.hc ? W.hc(S.at[0], S.at[1]) : null; // (the party stood in the band's hex, the camera on it: THE WORLD behind the talk is the place it happened -- js/wagon.js Wg.play's way)
     if (pt) { try { var sc0 = W.scene, lk = sc0.lookAt(pt[0], pt[1]); sc0.cam.cx = lk[0]; sc0.cam.cy = lk[1]; } catch (e) { /* (the camera only) */ } }
     W.save(); if (In) In.pinned = bt.dice ? bt.dice.slice() : null;
-    HG.meet(W.scene, live);
+    HG.meet(W.scene, live); SV.pinWho = null; // (the talk's script reads its speaker as the screen opens)
   };
   // ---------------------------------------------------------------- THE BANDS' ARRIVAL TIMES (the clock-road seat, 2026-11-18; the clock lane's 11-16 section, RULED, Griz:
   // "bands should have an arrival time and arrive while the player is there", on the lanes order's find that a party inside a place rolls no road percent, so the bands
@@ -317,7 +520,7 @@
     ['They are making for {to}. They do not stop.', 'They stay on at {to}, for now.']
   ];
   var fill0 = SV.fill;
-  SV.fill = function (l, b) { if (b && b.r && b.r.arrivedAt) SV.ARRIVED.forEach(function (p) { l = String(l).split(p[0]).join(p[1]); }); return fill0(l, b); };
+  SV.fill = function (l, b) { if (b && b.r && b.r.arrivedAt) (b.K && b.K.turn ? [b.K.turn] : []).concat(SV.ARRIVED).forEach(function (p) { l = String(l).split(p[0]).join(p[1]); }); return fill0(l, b); };
   var where0 = SV.where;
   SV.where = function (r) { return r && r.arrivedAt && SV.ARRIVE[r.arrivedAt] ? SV.ARRIVE[r.arrivedAt].at : where0(r); };
   SV.siteOf = function (def) { var In = D.inn, H6 = D.hours; if (!def) return null; if (In && (def.key === In.KEY || def.key === In.UP)) return 'inn'; return H6 && H6.inSilverton && H6.inSilverton(def) ? 'silverton' : null; };

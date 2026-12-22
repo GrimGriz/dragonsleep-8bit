@@ -280,9 +280,9 @@
     var HG = D.hunger, out = []; In.bands = []; In.bandTents = []; if (!HG || !HG.at || !HG.on || !(D.roam.house && D.roam.house()) || !D.house || !D.house.playing) return out;
     var rs = []; try { rs = HG.at('inn') || []; } catch (e) { rs = []; }
     rs.slice(0, 2).forEach(function (r, k) {
-      var cast = In.BANDCAST[r.kind] || In.BANDCAST.farm, sq = In.BANDSQ.yard[k];
+      var K = D.survivors && D.survivors.speaker ? D.survivors.speaker(r) : null, cast = (K && K.cast) || In.BANDCAST[r.kind] || In.BANDCAST.farm, sq = In.BANDSQ.yard[k]; // (its speaker's own people, 12-22: js/survivors.js SV.SPEAKERS `cast`, '<kind>:<figure>' where the speaker wears a figure of their own)
       In.bandTents.push(In.BANDSQ.tent[k].slice());
-      cast.slice(0, sq.length).forEach(function (kind, j) { var id = 'band' + k + '_' + j; In.KINDS[id] = kind; In.bands.push({ id: id, r: r }); out.push({ id: id, x: sq[j][0], y: sq[j][1], look: 'worker', dir: 'down' }); });
+      cast.slice(0, sq.length).forEach(function (c, j) { var id = 'band' + k + '_' + j, kf = c.split(':'), kind = kf[0], FG = D.counter && D.counter.FIG; In.KINDS[id] = kind; if (FG) { if (kf[1]) FG[id] = kf[1]; else delete FG[id]; } In.bands.push({ id: id, r: r }); out.push({ id: id, x: sq[j][0], y: sq[j][1], look: 'worker', dir: 'down' }); });
     });
     return out;
   };
