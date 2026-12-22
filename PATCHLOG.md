@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-22
 
+- 2026-12-22 · `d92dd1e9` · the story build · ruled: General Grim's numbers, 7th level and 70 HP, are final (the lanes desk) · *"They stand"*
+- 2026-12-22 · `627547e2` · the story build · The General's show card, `?show=generalgrim`, gives his CR and hit dice; bench `generalcut1222` (the lanes desk) · *"not until finalized after fight is built and benched"*
 - 2026-12-22 · `d92dd1e9` · the story build · General Grim's fight, off leg three: the ropes, the bridge over the clackers, the screen room, Beholda out of the screen; behind `?grimshow` till leg three has a floor; bench `generalcut1222` (the lanes desk) · *"General Grim's fight goes on leg three."*
 - 2026-12-22 · `d92dd1e9` · the story build · ruled: Beholda down, the great screen goes dark; the General down, the grimlocks left run. He is a wizard of 7th with 70 HP, was 5th with 35, off `dev/grim-probe.py` (the lanes desk) · *"that sounds good, think we need to up his level or HP tho"*
 - 2026-12-22 · `d92dd1e9` · the story build · ruled: no talking the General down (the lanes desk) · *"no"*
