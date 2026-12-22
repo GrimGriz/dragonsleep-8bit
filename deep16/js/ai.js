@@ -2147,12 +2147,44 @@
   // but not its foes' (G.canPass: a friend down on the floor is no wall -- the bench's fights stalled on one, 10-01e), landing on
   // the last square on the way it can stand in; beside it, it stops. Dragged, so no opportunity attacks. (Before 10-01e each
   // tendril's hit dragged its one all the way in -- Griz: "we've often been too lenient, 4 please")
+  // THE REEL OF ONE HUNG FROM THE ROOF (12-21, the road seat; Griz: "I thought it would pull things to it, up in the air, and they'd take fall damage and it'd be a giant pain in the
+  // arse"; 12-20, "in my head the roper pulls them to itself, but they fall if broken free, etc."). SRD 5.1: "pulls each creature grappled by it up to 25 feet straight toward it" --
+  // straight is through the air: a square across and 5 ft up or down at a time along the line to it, off the bridge's edge and up off the cavern's floor, level with its tip. Where no
+  // floor is under them at that height the tendril holds them up, `w.tendrilUp` { by, x, y } at `w.fz` (js/battle.js flyWhy), till the grip ends: then they fall (release). One already
+  // beside it is not moved. What the pull did, in words; null where it could not move them
+  function reelUp(B, u, w, ft) {
+    var S = u.size || 1, L = G.LAYER(), x0 = w.x, y0 = w.y, z0 = G.gzAt(w, w.x, w.y), f0 = w.fz, x = x0, y = y0, z = z0, land = null;
+    var at = function (xx, yy, zz, f) { var k = w.fz; w.fz = zz; try { return f(); } finally { w.fz = k; } }, dist = function (xx, yy, zz) { return at(xx, yy, zz, function () { return G.dist(u, w, null, null, xx, yy); }); };
+    var clear = function (xx, yy, zz, stand) { return !!G.map.at(xx, yy) && G.groundAt(w, xx, yy) <= zz && at(xx, yy, zz, function () { return stand ? G.canStand(w, xx, yy) : G.canPass(w, xx, yy); }); };
+    for (var n = Math.floor(ft / 5); n > 0 && dist(x, y, z) > 5; n--) {
+      var tx = Math.max(u.x, Math.min(u.x + S - 1, x)), ty = Math.max(u.y, Math.min(u.y + S - 1, y)), sx = Math.sign(tx - x), sy = Math.sign(ty - y), dz = Math.max(-L, Math.min(L, u.fz - z));
+      var step = [[sx, sy, dz], [sx, 0, dz], [0, sy, dz], [0, 0, dz]].filter(function (s) { return (s[0] || s[1] || s[2]) && clear(x + s[0], y + s[1], z + s[2]); })[0];
+      if (!step) break;
+      x += step[0]; y += step[1]; z += step[2];
+      if (clear(x, y, z, true)) land = [x, y, z];
+    }
+    if (!land || dist(land[0], land[1], land[2]) > 5) { // (the line's end taken: the open square beside it nearest, the air's as well as the deck's, if the pull reaches it)
+      var bd = Infinity;
+      for (var yy = u.y - 1; yy <= u.y + S; yy++) for (var xx = u.x - 1; xx <= u.x + S; xx++) {
+        var dd = Math.max(Math.abs(xx - x0), Math.abs(yy - y0), Math.ceil(Math.abs(u.fz - z0) / L));
+        if (dd * 5 <= ft && dd < bd && clear(xx, yy, u.fz, true) && dist(xx, yy, u.fz) <= 5) { bd = dd; land = [xx, yy, u.fz]; }
+      }
+    }
+    if (!land) return null;
+    var by = 5 * Math.max(Math.abs(land[0] - x0), Math.abs(land[1] - y0), Math.round(Math.abs(land[2] - z0) / L)); if (!by) return null;
+    w.x = land[0]; w.y = land[1]; var gr = G.groundAt(w, w.x, w.y), air = land[2] > gr;
+    w.fz = air ? land[2] : null; if (air) w.tendrilUp = { by: u.id, x: w.x, y: w.y }; else delete w.tendrilUp;
+    w.tween = { fx: x0, fy: y0, fz: z0, t: 0, dur: B.pace(18, true) }; B.cache = null;
+    return by + ' ft' + (air ? ', ' + G.feetUp(land[2] - gr) + ' ft up in the air' : '') + (G.dist(u, w) <= 5 ? '' : ' (still out of its reach)');
+  }
+  AI.reelUp = reelUp; AI.reel = reel;
   function* reel(B, u, ft) {
     var held = (u.holding || []).filter(function (w) { var r = w.conds.restrained; return r && r.by === u.id && !w.dead && G.dist(u, w) > 5; });
     if (!held.length) return;
     if (D.spr.anim(u.sheet, 'reel')) { u.anim = 'reel'; u.animT = B.t; }
     var S = u.size || 1, said = [];
     held.forEach(function (w) {
+      if (u.roofHang && u.fz != null) { var up = reelUp(B, u, w, ft); if (up) said.push([w.name, up]); return; }
       var x0 = w.x, y0 = w.y, x = x0, y = y0, land = null;
       for (var n = Math.floor(ft / 5); n > 0 && G.dist(u, w, null, null, x, y) > 5; n--) {
         var tx = Math.max(u.x, Math.min(u.x + S - 1, x)), ty = Math.max(u.y, Math.min(u.y + S - 1, y)), sx = Math.sign(tx - x), sy = Math.sign(ty - y);
@@ -2175,6 +2207,7 @@
       var by = 5 * Math.max(Math.abs(w.x - x0), Math.abs(w.y - y0));
       if (by) { w.tween = { fx: x0, fy: y0, fz: 0, t: 0, dur: B.pace(18, true) }; said.push([w.name, by + ' ft' + (G.dist(u, w) <= 5 ? '' : ' (still out of its reach)')]); }
     });
+    if (said.length && u.roofHang && B.focus) { var fw = held.filter(function (w) { return w.tendrilUp && w.tween && !w.tween.t; })[0]; if (fw) B.focus(fw); } // (the camera on the ones going up, not on the roof they go to: 12-21)
     if (said.length) { B.card(['{r}' + the(B, u) + '{/} reels ' + (said.length > 1 ? 'them in: ' + said.map(function (s) { return s.join(' '); }).join(', ') : said[0][0] + ' in ' + said[0][1]) + '.']); D.sfx('run'); yield 24; }
     // (back to idle once it has reeled: left at 'reel', a roper that ended its turn reeling -- no one in reach for the bite -- never flinched
     // under a blow till its next turn, battle.js hurt reading only an idle one. The test ground's show found it, 10-02)

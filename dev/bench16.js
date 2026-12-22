@@ -5328,7 +5328,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // hwsecond1210 Second Lamp: the march, the station's floor and fittings, its people and words, the arrival with the king and without (pyroUnhappy), his third line,
   // the night's six boxes by which way they went, Gudrun's stores on the counter's screen, the journal's mission, the rooms seen into;
   // hwwheel1210 the circles' road between the lamps (a charge a spin, the warden's lot at fifty gold, NOT NOW) and the Lamp-Charge used from the pack
-  if (/^(hw(delve|second)1210|hw(bridge|wheel|road)1219|road1221)$/.test(get('mode', ''))) { // (12-19, road-1219: the causeway re-thought as a bridge -- hwcauseway1210's checks carried into hwbridge1219 and read against the new floor)
+  if (/^(hw(delve|second)1210|hw(bridge|wheel|road)1219|road1221|roadreel1221)$/.test(get('mode', ''))) { // (12-19, road-1219: the causeway re-thought as a bridge -- hwcauseway1210's checks carried into hwbridge1219 and read against the new floor)
     var modeH2 = get('mode', ''), repH2 = { checks: [], errors: [], notes: [] }, memH2 = {}, stGH2 = D.store.get, stSH2 = D.store.set, muH2 = D.music, apH2 = window.DS.autoPicks, HW2 = D.highway, RH2 = D.roam, MH2 = D.mines;
     function okH2(what, v) { repH2.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
     D.store.get = function (k) { return memH2[k] ? JSON.parse(memH2[k]) : null; }; D.store.set = function (k, v) { memH2[k] = JSON.stringify(v); return true; };
@@ -5681,6 +5681,54 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         okH2('the cut seal with the king walking: sealCleared ' + !!f11.sealCleared + ', clearedWithDwarves ' + !!f11.clearedWithDwarves + ', his measure on a leg-one floor too (' + (rw11.fight && rw11.fight.measure) + '), no Tiny Hut owed (' + !HW2.tinyHutDue(f11) + '); the four alone: clearedWithDwarves ' + !!f12.clearedWithDwarves + ', the Tiny Hut owed (' + HW2.tinyHutDue(f12) + ')',
           !!f11.sealCleared && !!f11.clearedWithDwarves && rw11.fight && rw11.fight.measure === true && !HW2.tinyHutDue(f11) && !!f12.sealCleared && !f12.clearedWithDwarves && HW2.tinyHutDue(f12) === true);
       }
+      if (modeH2 === 'roadreel1221') { // (the road seat, 12-21: the hung roper's reel -- Griz: "I thought it would pull things to it, up in the air, and they'd take fall damage and it'd be a giant pain in the arse")
+        var tryL = function (what, f) { try { f(); } catch (eL) { okH2(what + ': ' + String(eL && eL.message || eL).slice(0, 200), false); } }, GL = D.grid;
+        var stage = function (spots, o) { // (the fight, the four at `spots` each with a tendril on them, everyone else out of it)
+          var B = new D.Battle({ ladder: true, fight: 'hwroper', bench: true }); D.battle = B; B.enter(); var rp = B.units.filter(function (w) { return w.kind === 'roper'; })[0], hs = B.units.filter(function (w) { return w.side === 'party' && !(w.src && w.src.guest); }).slice(0, spots.length);
+          B.units = [rp].concat(hs); hs.forEach(function (w, i) { w.x = spots[i][0]; w.y = spots[i][1]; w.tween = null; w.fz = null; w.hp = w.maxhp = 200; w.flies = false; w.conds = o && o.free ? {} : { restrained: { dc: 15, by: rp.id, grapple: true, weak: true, tendril: { hp: 10, breakDC: 15 } } }; }); rp.holding = o && o.free ? [] : hs.slice(); rp.hidden0 = false; GL.setup(B.map, B.units); B.log = B.log || []; return { B: B, rp: rp, hs: hs };
+        };
+        var up = function (w) { return w.fz == null ? 0 : GL.feetUp(w.fz - GL.groundAt(w, w.x, w.y)); }, pull = function (q, i) { return D.ai.reelUp(q.B, q.rp, q.hs[i || 0], 25); };
+        tryL('off the bridge', function () {
+          var q = stage([[21, 28], [23, 18]]), a = pull(q), w = q.hs[0], p1 = [w.x, w.y], u1 = up(w), a2 = pull(q), p2 = [w.x, w.y], d2 = GL.dist(q.rp, w), b = pull(q, 1), e = q.hs[1], again = pull(q, 1); q.B.flyCheck();
+          okH2('off the bridge through the air: 21,28 -> ' + p1 + ', ' + u1 + ' ft up ("' + a + '"), then beside it at ' + p2 + ', ' + d2 + ' ft off, ' + up(w) + ' ft up; it holds there (' + (w.fz != null) + '); one due east stops beside it on the deck (' + e.x + ',' + e.y + ', ' + up(e) + ' up) and is not moved again (' + again + ')',
+            /^25 ft, 20 ft up in the air \(still out/.test(a || '') && u1 === 20 && p1[0] === 19 && p1[1] === 23 && d2 === 5 && w.fz === q.rp.fz && w.tendrilUp && e.x === 20 && up(e) === 0 && again === null);
+        });
+        tryL('up from the floor', function () {
+          var q = stage([[17, 24], [25, 18]]), a = pull(q), w = q.hs[0], z1 = w.fz, e = q.hs[1], ok = true, path = [], n = 0; while (n++ < 5 && GL.dist(q.rp, e) > 5) { pull(q, 1); path.push(e.x + ',' + e.y + ' ' + (e.fz == null ? GL.groundAt(e, e.x, e.y) : e.fz)); if (GL.gzAt(e, e.x, e.y) < GL.groundAt(e, e.x, e.y)) ok = false; }
+          okH2('up off the floor: from 17,24 "' + a + '", at ' + z1 + ' of its ' + q.rp.fz + '; from the far floor, past the bridge\'s wall and never through it: ' + path.join(' | '), z1 === q.rp.fz && up(w) === 20 && ok && GL.dist(q.rp, e) <= 5);
+        });
+        tryL('the grip ends', function () {
+          var end = function (how) { var q = stage([[19, 24]]), w = q.hs[0]; pull(q); var h = up(w), hp0 = w.hp; how(q, w); return { h: h, d: hp0 - w.hp, prone: !!w.conds.prone, z: w.fz, up: !!w.tendrilUp, held: !!w.conds.restrained }; };
+          var r = { cut: end(function (q, w) { q.B.tendrilGone(q.rp, w, 'cut through'); }), dead: end(function (q) { q.B.hurt(q.rp, 999, 'slashing', {}); }), slipped: end(function (q, w) { delete w.conds.restrained; q.B.sweep(); q.B.flyCheck(); }) };
+          var fine = Object.keys(r).every(function (k) { var x = r[k]; return x.h === 20 && x.d >= 2 && x.d <= 12 && x.prone && x.z == null && !x.up && !x.held; });
+          okH2('the grip ends and they fall, 2d6 and prone (SRD 5.1): ' + Object.keys(r).map(function (k) { return k + ' -' + r[k].d + (r[k].prone ? ' prone' : ''); }).join(', '), fine);
+        });
+        tryL('breaking free', function () {
+          var q = stage([[19, 24]]), w = q.hs[0], T; pull(q); D.rules.startTurn(w); q.B.active = w; T = w.turn; var hp0 = w.hp; D.rint = function (n) { return n === 20 ? 19 : rnd0(n); }; try { var c = D.magic.breakFree(q.B, w), g = 0, r = c.next(); while (!r.done && g++ < 500) r = c.next(r.value && r.value.prompt ? r.value.prompt.opts[0].value : undefined); } finally { D.rint = rnd0; }
+          okH2('broken free on their own turn, the fall comes at once and the rest of the turn is on the floor: -' + (hp0 - w.hp) + ', at height ' + up(w) + ', ' + T.move + ' ft of move left of ' + w.speed, hp0 > w.hp && w.fz == null && !w.conds.restrained && T.move < w.speed);
+        });
+        tryL('down, winged, stepped away, pushed', function () {
+          var q = stage([[19, 24]]), w = q.hs[0]; pull(q); w.hp = 0; q.B.flyCheck(); q.B.sweep(); var held = up(w); q.B.release(q.rp, w); var fell = w.fz == null;
+          var q2 = stage([[19, 24]]), v = q2.hs[0]; pull(q2); v.flies = true; var hv = v.hp; q2.B.release(q2.rp, v); var aloft = up(v), noHurt = hv === v.hp;
+          var q3 = stage([[19, 24]]), m = q3.hs[0]; pull(q3); m.x = 21; m.y = 24; var hm = m.hp; q3.B.tendrilCheck(); var stood = m.fz == null && !m.tendrilUp && m.hp === hm;
+          var q4 = stage([[19, 24]]), s = q4.hs[0]; pull(q4); s.y += 1; q4.B.forced(s); q4.B.flyCheck(); var still = up(s);
+          okH2('one down in its grip hangs there (' + held + ' ft) till it is let go (' + fell + '); one with wings stays up, unhurt (' + aloft + ', ' + noHurt + '); one gone by a Misty Step stands where it came out (' + stood + '); one pushed stays on the tendril (' + still + ' ft)', held === 20 && fell && aloft === 20 && noHurt && stood && still === 20);
+        });
+        tryL('whole fights', function () {
+          var bad = [], n = 0, fell = 0, look = function (B) { B.units.forEach(function (w) { if (w.side !== 'party') return; if (w.tendrilUp) { n++; var c = w.conds.restrained; if (!GL.aloft(w) || !c || c.by !== w.tendrilUp.by) bad.push(w.name + ' R' + B.round); } else if (w.fz != null && GL.aloft(w)) bad.push(w.name + ' left up R' + B.round); }); };
+          [3, 4, 6].forEach(function (sd) {
+            D.seed = sd * 7919; var B = new D.Battle({ ladder: true, fight: 'hwroper', bench: true }); D.battle = B; B.enter(); B.units.forEach(function (w) { if (w.side === 'party') { w.guest = true; w.classAI = true; } }); var g = 0, v, fall0 = B.flyFall, ns0 = B.noteSeen; B.noteSeen = function () { look(B); return ns0.apply(this, arguments); }; B.flyFall = function (w, why) { if (/tendril/.test(why)) fell++; return fall0.apply(this, arguments); };
+            while (B.co && g++ < 20000 && (B.round || 0) <= 40) { var r = B.co.next(v); v = undefined; if (r.done) break; if (r.value && r.value.prompt) v = r.value.prompt.opts[0].value; else if (r.value && r.value.turn) v = { do: 'end' }; }
+            if (!B.result) bad.push('no end, seed ' + sd);
+          });
+          okH2('three whole fights by the class AI, each to its end: held in the air ' + (n > 0) + ', falls from it ' + fell + ', no one up with no tendril nor let down by their own turn (' + bad.slice(0, 4).join('; ') + ')', n > 0 && fell > 0 && !bad.length);
+        });
+        tryL('a roper on the ground', function () { // (every other roper's reel is as it was)
+          var q = stage([[21, 28]]), w = q.hs[0]; q.rp.roofHang = 0; q.rp.fz = null; q.rp.x = 21; q.rp.y = 18; GL.setup(q.B.map, q.B.units); q.rp.guest = false; q.rp.attacks = {}; var bt = w.y, T;
+          D.rules.startTurn(q.rp); var c = D.ai.reel(q.B, q.rp, 25), g = 0, r = c.next(); while (!r.done && g++ < 300) r = c.next();
+          okH2('a roper that stands on the ground drags them along it, as before: ' + bt + ' -> ' + w.y + ', ' + up(w) + ' ft up', w.y === 23 && up(w) === 0 && !w.tendrilUp);
+        });
+      }
       if (modeH2 === 'road1221') { // (the road seat road-1221: his three broken cards of 12-21 -- the roper hung and the ledge seen on the bridge, Ingrith's own way, the barrack-cut's wall)
         var tryR = function (what, f) { try { f(); } catch (eR) { okH2(what + ': ' + String(eR && eR.message || eR).slice(0, 200), false); } };
         var GR = D.grid, UR = D.ui, CW = '?roam=hw_causeway&hour=10&lvl=6&flags=roperDead', scr = function (x, y, z) { var c = D.iso.center(x, y, z == null ? D.iso.map.gz(x, y) : z); return D.iso.toScreen(c.x, c.y); };
@@ -5700,13 +5748,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         tryR('hung through its own turn', function () { // (the AI's landing at a turn's start lowered it to the floor on its first turn, and everyone it reeled went down after it: 12-21)
           var B = new D.Battle({ ladder: true, fight: 'hwroper', bench: true }); D.battle = B; B.enter(); B.units.forEach(function (w) { if (w.side === 'party') { w.guest = true; w.classAI = true; } });
           var u = B.units.filter(function (w) { return w.kind === 'roper'; })[0], at = [u.x, u.y].join(), low = 1e9, g = 0, v, acted = 0, down = 0;
-          while (B.co && g++ < 20000 && (B.round || 0) <= 5 && u.hp > 0) { var r = B.co.next(v); v = undefined; if (r.done) break; if (r.value && r.value.prompt) v = r.value.prompt.opts[0].value; else if (r.value && r.value.turn) v = { do: 'end' }; if (u.acted) acted = 1; if (u.hp > 0) low = Math.min(low, u.fz == null ? 0 : u.fz); (u.holding || []).forEach(function (w) { if (w.hp > 0 && GR.dist(u, w) <= 5 && B.map.gz(w.x, w.y) < 40) down++; }); }
-          okH2('five rounds played (to round ' + B.round + ', its turns taken ' + !!acted + '): never lower than ' + low + ' while it lives, still over ' + [u.x, u.y].join() + '; no one bitten from the floor under it (' + down + ')', !!acted && low === 80 && [u.x, u.y].join() === at && down === 0);
+          while (B.co && g++ < 20000 && (B.round || 0) <= 5 && u.hp > 0) { var r = B.co.next(v); v = undefined; if (r.done) break; if (r.value && r.value.prompt) v = r.value.prompt.opts[0].value; else if (r.value && r.value.turn) v = { do: 'end' }; if (u.acted) acted = 1; if (u.hp > 0) low = Math.min(low, u.fz == null ? 0 : u.fz); (u.holding || []).forEach(function (w) { if (w.hp > 0 && GR.dist(u, w) <= 5 && B.map.gz(w.x, w.y) < 40 && !w.tendrilUp) down++; }); }
+          okH2('five rounds played (to round ' + B.round + ', its turns taken ' + !!acted + '): never lower than ' + low + ' while it lives, still over ' + [u.x, u.y].join() + '; no one bitten who stands on the floor under it, only one its tendril holds up (' + down + ')', !!acted && low === 80 && [u.x, u.y].join() === at && down === 0);
         });
         tryR('the four down', function () {
           var B = new D.Battle({ ladder: true, fight: 'hwroper', bench: true }); D.battle = B; B.enter(); var py = B.units.filter(function (w) { return w.side === 'party' && w.src && w.src.guest; })[0], ours = B.units.filter(function (w) { return w.side === 'party' && w !== py; });
-          B.units.forEach(function (w) { if (w.side === 'foe' && w.kind !== 'roper') { w.hp = 0; w.dead = true; } }); ours.forEach(function (w) { w.hp = 0; }); var x0 = py.x, y0 = py.y, onDeck = B.over(); py.x = 18; py.y = 23; var under = B.over(); py.x = 20; py.y = 21; var room = B.over(); ours.forEach(function (w, i) { w.x = 20; w.y = 17 + i; }); GR.setup(B.map, B.units); var full = B.over(); ours[0].hp = 5; var one = B.over();
-          okH2('the four down and the king alone on the floor under it: ' + under + ', and on the deck with the fallen on every square by it: ' + full + '; with room beside it he fights on (' + onDeck + ', ' + room + '), and one of the four up too (' + one + ')', under === 'lost' && full === 'lost' && !onDeck && !room && !one);
+          B.units.forEach(function (w) { if (w.side === 'foe' && w.kind !== 'roper') { w.hp = 0; w.dead = true; } }); ours.forEach(function (w) { w.hp = 0; }); var u0r = B.units.filter(function (w) { return w.kind === 'roper'; })[0], x0 = py.x, y0 = py.y, onDeck = B.over(); py.x = 18; py.y = 23; var near = B.over(); var fs = null; for (var fy = 37; fy > 30 && !fs; fy--) for (var fx = 19; fx > 12 && !fs; fx--) if (B.map.at(fx, fy) && B.map.gz(fx, fy) < 40 && GR.canStand(py, fx, fy) && Math.max(u0r.x - fx, fy - u0r.y - 1) > 10) fs = [fx, fy]; if (fs) { py.x = fs[0]; py.y = fs[1]; } var under = B.over() + ' at ' + fs; py.x = 20; py.y = 21; var room = B.over(); ours.forEach(function (w, i) { w.x = 20; w.y = 17 + i; }); py.x = 21; py.y = 31; GR.setup(B.map, B.units); var full = B.over(); ours[0].hp = 5; var one = B.over();
+          okH2('the four down and the king alone on the floor, past its tendrils\' reach: ' + under + ' (in their reach it goes on: ' + near + '), and on the deck with the fallen on every square by it: ' + full + '; with room beside it he fights on (' + onDeck + ', ' + room + '), and one of the four up too (' + one + ')', /^lost/.test(under) && !near && full === 'lost' && !onDeck && !room && !one);
         });
         // 2. THE LEDGE FROM BELOW, ON THE WALK
         var ropeIn = function (B, n) { B.inv = (B.inv || []).filter(function (x) { return x.id !== 'rope'; }); if (n) B.inv.push({ id: 'rope', n: n }); };
@@ -7392,8 +7440,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       ok21('7 the Harbinger card, R1: Vivian [' + t7.ai + '] ' + String(t7.then).slice(0, 140), /strikes/.test(t7.ai || '') && /Vivian > /.test(t7.then || ''));
       ok21('7b the Braiding Ettercap, R1: Vivian [' + t7b.ai + '] ' + String(t7b.then).slice(0, 140), /strikes/.test(t7b.ai || '') && /Vivian > /.test(t7b.then || ''));
       // 8 PYRO'S SECOND PHASE ON A WATCHED FIGHT (the Roper card): Aurdin down in R2, the second mace drawn, two maces from R3
-      var t8 = door21('?fight=hwroper&watch&seed=1&lvl=6', 3), l8 = t8.all;
-      ok21('8 the Roper card: Aurdin down ' + /Aurdin goes down/.test(l8) + ', the second mace drawn ' + /draws the second mace/.test(l8) + ', R3 ' + String((t8['pyro R3'] || {}).then).slice(0, 140), /Aurdin goes down/.test(l8) && /draws the second mace/.test(l8) && /twin strike/.test((t8['pyro R3'] || {}).then || ''));
+      var t8 = door21('?fight=hwroper&watch&seed=1&lvl=6', 12), l8 = t8.all, k8 = Object.keys(t8).filter(function (k) { return /^pyro R/.test(k) && /twin strike/.test((t8[k] || {}).then || ''); })[0];
+      ok21('8 the Roper card: Aurdin down ' + /Aurdin goes down/.test(l8) + ', the second mace drawn ' + /draws the second mace/.test(l8) + ', two maces ' + k8 + ': ' + String((t8[k8] || {}).then).slice(0, 140), /Aurdin goes down/.test(l8) && /draws the second mace/.test(l8) && !!k8); // (whichever round he is next in reach of one: the hung roper reels him about since 12-21)
       // 9 THE PIKEMAN'S TORCH (struck, no bug: his RUNG 2 of 12-19 R2): in the dark, seeing no one and seen, he strikes a light; the same with a light on the one before him, his pike
       var pk9 = function (lit) { var B = mk21('?npc=guardpike&vs=bard:3&lvl=3'), u = kind21(B, 'guardpike'), f = our21(B); place21(B, [[f, 5, 6], [u, 8, 6]]); f.hp = f.maxhp = 300; f.darkvision = 60; B.dark = true; B.lights = []; B.lightMap = null; u.lightKit = 'torch'; if (lit) f.torch = { lit: true }; var s = D.magic.sees(B, u, f), b = D.magic.sees(B, f, u), t = turn21(B, u); return { s: s, b: b, log: t.log }; };
       var a9 = pk9(false), b9 = pk9(true);

@@ -524,6 +524,21 @@
     });
     var selfR = this; this.units.forEach(function (w) { if (w.inClaws && w.inClaws.by === u.id && (!only || only === w)) selfR.clawDrop(w); }); // (out of its claws, set down beside it: Battle.clawIn, 11-06)
     u.holding = (u.holding || []).filter(function (w) { return only && w !== only && w.conds.restrained && w.conds.restrained.by === u.id; });
+    this.units.forEach(function (w) { if (w.tendrilUp && w.tendrilUp.by === u.id && (!only || only === w)) selfR.tendrilDrop(w); });
+  };
+  // the tendril that held one up in the air has let go, whatever ended it -- broken, cut, slipped, its holder dead: a fall, there and then (SRD 5.1, Falling: 1d6 a 10 ft, and prone),
+  // but for one with wings of its own (js/ai.js reelUp; Griz, 12-20: "they fall if broken free")
+  Battle.prototype.tendrilDrop = function (w) {
+    if (!w.tendrilUp) return; delete w.tendrilUp; if (w.left || w.fled) { w.fz = null; return; }
+    if (Battle.flyWhy(w)) this.flyFall(w, 'the tendril lets go'); else if (!G.aloft(w)) w.fz = null;
+  };
+  // and one it held up that is somewhere else by its own doing -- a Misty Step: it stands where it came out; or whose grip is gone with no release told of it: it falls
+  Battle.prototype.tendrilCheck = function () {
+    var self = this; this.units.forEach(function (w) {
+      var t = w.tendrilUp; if (!t) return;
+      if (t.x !== w.x || t.y !== w.y) { delete w.tendrilUp; w.fz = null; self.cache = null; return; }
+      var r = w.conds.restrained; if (!r || r.by !== t.by) self.tendrilDrop(w);
+    });
   };
   // attached (the darkmantle: SRD 5.1 Crush, "it moves with the target"; 10-01, Griz in the Fork: "it looks like it's on his head, but it's actually in
   // the square straight in front him... so when a mouse fella is trying to target it they have to find the square it's actually in"): it rides the one
@@ -816,10 +831,10 @@
     if (this.units.some(function (u) { return u.vital && u.side === 'party' && (u.dead || u.hp <= 0); })) return 'lost';
     // one of the party killed outright in a story fight (massive damage, Battle.hurt): the game is over (RULED 10-06)
     if (this.slainLost) return 'lost';
-    // the four all down, and a guest alone left standing who cannot get beside one hung from the roof, the last of them -- on the floor under it, or every square by it taken by the
-    // fallen: it cannot come to him nor he to it, and the fight went on for good (the class bench's hwroper, 3 of 60 -- js/highway2.js HW.hangRoper, 12-21)
+    // the four all down, and a guest alone left standing, out of its tendrils' reach (in it, it reels him up: js/ai.js reelUp), who cannot get beside one hung from the roof, the last
+    // of them -- on the floor under it, or every square by it taken by the fallen: it cannot come to him nor he to it, and the fight went on for good (the class bench's hwroper, 3 of 60 -- js/highway2.js HW.hangRoper, 12-21)
     var hungF = this.alive('foe'), upP = this.alive('party').filter(function (u) { return !u.familiar && !u.summon; });
-    if (hungF.length && upP.length && hungF.every(function (u) { return u.roofHang && u.fz != null; }) && upP.every(function (u) { return u.src && u.src.guest && hungF.every(function (h) { return h.fz - G.gzAt(u, u.x, u.y) >= 4 * G.map.def.step || !besideHung(u, h); }); })) return 'lost';
+    if (hungF.length && upP.length && hungF.every(function (u) { return u.roofHang && u.fz != null; }) && upP.every(function (u) { return u.src && u.src.guest && hungF.every(function (h) { return G.dist(h, u) > Battle.gripReach(h) && (h.fz - G.gzAt(u, u.x, u.y) >= 4 * G.map.def.step || !besideHung(u, h)); }); })) return 'lost';
     // one out, all out (a fight's `oneLeavesAll`: the Wet since 09-30e, the Keeper 10-04 -- Griz: "can we do the 'pull the rest of the party' we do with the Wet escape?"; and every
     // fight but a story's since 10-15: Battle.takesParty)
     if (this.takesParty() && this.units.some(function (u) { return u.side === 'party' && u.left && !u.familiar && !u.summon && !u.ally; })) return 'escaped';
@@ -1130,7 +1145,7 @@
         if (D.constructs) { yield* D.constructs.turnStart(this, u); if (u.dead) { this.active = null; this.sweep(); var oC = this.over(); if (oC) { yield* this.finish(oC); return; } continue; } } // (at the start of its turn: the rug's Smother on the one it holds, its air -- js/constructs.js, 11-26)
         if (u.side === 'party' && !u.guest && !u.ally) yield* this.heroTurn(u);
         else if (this.show && u.show) yield* D.show.turn(this, u); // (the test ground's director, js/show.js: the AI's turn with its nudges about it)
-        else { var fromR = null; if (this.rec && D.rec && D.rec.aiTurn) { try { D.rec.aiTurn(this, u); fromR = D.rec.foeFrom ? D.rec.foeFrom(this, u) : null; } catch (eR) { /* (the record must never stop a turn) */ } } if (G.aloft(u) && !u.floats && !u.roofHang && !(D.flightAI && D.flightAI.on(this.fight) && u.flies)) yield* this.flyTo(u, G.groundAt(u, u.x, u.y), true); yield* D.ai.turn(this, u); if (fromR) { try { D.rec.foeWalked(this, u, fromR); } catch (eR2) { /* (as above) */ } } } // (a watched fight's turns of ours are steps in its play record: js/record.js REC.aiTurn, 11-03 night; a foe's walk a line of the record's own, REC.foeWalked, 11-18) // (the AI keeps to the surface: one aloft comes down first -- flight at a height, 10-08)
+        else { var fromR = null; if (this.rec && D.rec && D.rec.aiTurn) { try { D.rec.aiTurn(this, u); fromR = D.rec.foeFrom ? D.rec.foeFrom(this, u) : null; } catch (eR) { /* (the record must never stop a turn) */ } } if (G.aloft(u) && !u.floats && !u.roofHang && !u.tendrilUp && !(D.flightAI && D.flightAI.on(this.fight) && u.flies)) yield* this.flyTo(u, G.groundAt(u, u.x, u.y), true); yield* D.ai.turn(this, u); if (fromR) { try { D.rec.foeWalked(this, u, fromR); } catch (eR2) { /* (as above) */ } } } // (a watched fight's turns of ours are steps in its play record: js/record.js REC.aiTurn, 11-03 night; a foe's walk a line of the record's own, REC.foeWalked, 11-18) // (the AI keeps to the surface: one aloft comes down first -- flight at a height, 10-08)
         this.active = null;
         this.flyCheck();
         this.noteSeen(); // (what each one sees of its enemies at this turn's end: where an AI that sees no one goes to look, lastSeenOf)
@@ -3811,7 +3826,7 @@
   // Wind, Repelling Blast, a shove: magic.js M.push), a rider pulled off or thrown off and dropped beside (dismount), a cushion shoved out from under a fall (landOn), one knocked over
   // a ledge (knockOff) -- goes on B.shoved where it lands, and the readied strikes are asked of it once the action that moved it is done: the end of every exec, of every attack, and
   // the AI's own shove (ai.js shoveOff). The Keeper's Wave asks the hook itself (keeper.js, the pattern this follows); asked twice, the second finds nothing new (readyHook's `had`)
-  Battle.prototype.forced = function (w) { if (w && !w.dead) { (this.shoved = this.shoved || []).push(w); if (this.harrySeen) (this.harryPushed = this.harryPushed || []).push(w); } }; // (harryPushed: "a friend harries a foe", harryTold -- 11-13)
+  Battle.prototype.forced = function (w) { if (w && w.tendrilUp) { w.tendrilUp.x = w.x; w.tendrilUp.y = w.y; } /* (pushed in the air, still on the tendril) */ if (w && !w.dead) { (this.shoved = this.shoved || []).push(w); if (this.harrySeen) (this.harryPushed = this.harryPushed || []).push(w); } }; // (harryPushed: "a friend harries a foe", harryTold -- 11-13)
   Battle.prototype.readyForced = function* () {
     var s = this.shoved; if (!s || !s.length) return;
     this.shoved = [];
@@ -3819,7 +3834,7 @@
     for (var i = 0; i < s.length; i++) if (s.indexOf(s[i]) === i && G.standing(s[i])) yield* this.readyHook(s[i]);
   };
   var exec0 = Battle.prototype.exec;
-  Battle.prototype.exec = function* (u, c) { this.harrySnap(); var r = yield* exec0.apply(this, arguments); yield* this.readyForced(); yield* this.harryTold(u); /* (a shove, a grapple, a feature that lays a condition: "a friend harries a foe", 11-13) */ if (D.features && D.features.greenAsk) yield* D.features.greenAsk(this); /* (WHAT FALLS, FEEDS, as in attack above: the command done) */ return r; };
+  Battle.prototype.exec = function* (u, c) { this.harrySnap(); var r = yield* exec0.apply(this, arguments); this.tendrilCheck(); yield* this.readyForced(); yield* this.harryTold(u); /* (a shove, a grapple, a feature that lays a condition: "a friend harries a foe", 11-13) */ if (D.features && D.features.greenAsk) yield* D.features.greenAsk(this); /* (WHAT FALLS, FEEDS, as in attack above: the command done) */ return r; };
   var cast0 = D.magic.cast, ZK = ['grounds', 'zones', 'darks', 'webs', 'walls', 'auras', 'wards', 'beads', 'lights', 'spirits', 'shells'];
   D.magic.cast = function* (B, u, id, slot, t) {
     // (what the spell does, for "you see a foe cast a spell": the creatures it hurt or marked, the squares of what it laid -- told only with a ready armed)
@@ -4120,6 +4135,7 @@
   // hover"): down or dead, wingless (a Wild Shape's bat gone back to a druid), prone, held, unable to act, no speed. A floater hovers while it stands (RULED 10-06: it floats)
   Battle.flyWhy = function (u) {
     if (u.fz == null || !G.aloft(u)) return null;
+    if (u.tendrilUp) return null; // (held up in the air by the tendril that has it, awake or down, till the grip ends: js/ai.js reelUp, 12-21)
     if (u.cine) return null; // (held up by a cutscene, whatever it is: GreyFang's end, js/trophy.js -- the Harbinger floating, GreyFang carried into the sky, 10-08)
     var c = u.conds || {};
     if (u.dead || u.hp <= 0) return u.dead ? 'dead' : 'down';
@@ -4132,7 +4148,7 @@
     if (u.speed === 0 || (RU.speedNow && RU.speedNow(u) === 0)) return 'no speed';
     return null;
   };
-  Battle.prototype.flyCheck = function () { var self = this; this.units.forEach(function (u) { if (u.fz == null) return; var why = Battle.flyWhy(u); if (why) self.flyFall(u, why); else if (!G.aloft(u) && !u.tween) u.fz = null; }); };
+  Battle.prototype.flyCheck = function () { var self = this; this.tendrilCheck(); this.units.forEach(function (u) { if (u.fz == null) return; var why = Battle.flyWhy(u); if (why) self.flyFall(u, why); else if (!G.aloft(u) && !u.tween) u.fz = null; }); };
   // the fall (SRD 5.1 Falling: 1d6 bludgeoning a 10 ft, prone), as the cling's: down the tween, onto whoever stands under (the cushion: landOn)
   Battle.prototype.flyFall = function (u, why) {
     var fz = u.fz, ft = Math.round((fz - G.groundAt(u, u.x, u.y)) / G.map.def.step) * 2.5;

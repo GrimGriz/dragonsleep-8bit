@@ -55,6 +55,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?solskaft&beat=falls&lvl=3` -- the works from 19,9; floor `solskaft_garrison`: the west wheel 11-13,2-4, the catch 17-18,1, Ragna's wheel 20-21,6-8, the hoist 22-24,2-4
 - judge: do the wheels stand on their squares; does the water run unbroken, launder to trough to chute to wheel; does each wheel turn smoothly and with its water; does Ragna's wheel fit its place. His words: *"isn't aligning to tiles properly"* (the west wheel), *"it feels like something more than 5 ft wide crammed into a 5x10 footprint"* (Ragna's), *"I'm having the art desk do a redraw based on how these were laid out"*
 - commits: the branch `claude/works-1222`; bench `skfalls1222`
+### 2026-12-21 -- road2-1221 -- the hung roper reels them up into the air, and they fall
+- built: the roper by the bridge pulls each one it holds up to 25 ft straight toward it, off the deck or up off the floor, and they hang there on the tendril; when the grip ends, however it ends, they fall, 1d6 a 10 ft and prone. The camera goes with the ones pulled (`deep16/js/ai.js` reelUp, `deep16/js/battle.js` tendrilDrop)
+- see it: `deep16/?fight=hwroper&watch&seed=1&lvl=6` (watched: three go up at the roper's turn in round 1, Barley breaks free and falls in round 2)
+- judge: does the pull read as going up into the air; do the held ones read as hanging, not standing; does the fall read as a fall. His words: *"I thought it would pull things to it, up in the air, and they'd take fall damage and it'd be a giant pain in the arse"*
+- commits: this entry's own; bench `roadreel1221`
 
 ### 2026-12-21 -- road-1221 -- the roper hangs from the roof by the bridge
 - built: the spire is gone; the roper hangs upside down out of a root of stone a pace off the deck's west edge, its tip level with the deck, before the fight and through it; dead, it drops. The west floor stays under it (`deep16/js/highway2.js` HW.hangRoper, HW.hangRoot)
