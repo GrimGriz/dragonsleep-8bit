@@ -50,6 +50,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?roam=solskaft_cistern&hour=10&lvl=3`; walk to 2,2 for the light on both
 - judge: does the water read as pouring from the wall into the tank; does the arch read as cut in the wall. His words: *"that thing on the left has open black above it and it looks like it should be above the water and pouring into it"*; *"brick cut and the other thing are low appearing and the cut is half a sprite?"*. The arch is the desk's lean, not his ruling
 - commits: branch `claude/solskaft2-1221`; bench `cistern1221`
+### 2026-12-21 -- works-1222 -- the falls-works redrawn
+- built: his eight redrawn pages in place of 139's: the head trough and its catch, the two sluices, the west wheel and the hoist on 3 x 3 squares, Ragna's wheel with its stamps beside it on 2 x 3, the tail pits' gratings under the wheels (`tools/sk1222-sheet.py`, `deep16/js/skart.js` WA.FALLSLIST, `solskaft.js` SK.WROWS). A party behind a turning wheel shows its outline
+- see it: `deep16/?solskaft&beat=falls&lvl=3` -- the works from 19,9; floor `solskaft_garrison`: the west wheel 11-13,2-4, the catch 17-18,1, Ragna's wheel 20-21,6-8, the hoist 22-24,2-4
+- judge: do the wheels stand on their squares; does the water run unbroken, launder to trough to chute to wheel; does each wheel turn smoothly and with its water; does Ragna's wheel fit its place. His words: *"isn't aligning to tiles properly"* (the west wheel), *"it feels like something more than 5 ft wide crammed into a 5x10 footprint"* (Ragna's), *"I'm having the art desk do a redraw based on how these were laid out"*
+- commits: the branch `claude/works-1222`; bench `skfalls1222`
 
 ### 2026-12-21 -- road-1221 -- the roper hangs from the roof by the bridge
 - built: the spire is gone; the roper hangs upside down out of a root of stone a pace off the deck's west edge, its tip level with the deck, before the fight and through it; dead, it drops. The west floor stays under it (`deep16/js/highway2.js` HW.hangRoper, HW.hangRoot)
