@@ -5762,13 +5762,24 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           var gl = function (q, id) { var B = floorH2(q); if (!MH2.guestUnit(B, id)) MH2.guestIn(B, id); var w = HW2.wayWho(B); return w ? w.id + ' ' + (w.goal.side || 'here') + ' ' + w.goal.say : 'none'; };
           var g = [gl('?roam=hw_cavern&at=7,20' + LQ, 'ingrith'), gl('?roam=hw_breach&at=29,24' + LQ, 'ingrith'), gl('?roam=hw_breach&at=29,24' + LQ + ',breachSealed'.replace(/^/, ''), 'ingrith'), gl('?roam=hw_causeway&at=21,40&flags=roperDead', 'pyro'), gl('?roam=hw_lamp2&at=25,26', 'pyro')];
           var gS = gl('?roam=hw_breach&at=29,24&flags=sealCleared,ingrithMorning,ingrithWalks,breachSealed', 'ingrith'); g[2] = gS;
-          okH2('where each is bound: ' + g.join('; '), g[0] === 'ingrith south the cut seal' && g[1] === 'ingrith here the cut seal' && gS === 'ingrith north First Lamp' && g[3] === 'pyro north Second Lamp' && g[4] === 'none');
+          okH2('where each is bound: ' + g.join('; '), g[0] === 'ingrith south the cut seal' && g[1] === 'ingrith here the cut seal' && gS === 'ingrith north First Lamp' && g[3] === 'none' && g[4] === 'none');
         });
-        tryR('GO BACK', function () { // (the king walking them onto the bridge, the prompt's GO BACK: he stops there and does not walk them in again)
-          D.rint = function (n) { return n === 20 ? 19 : rnd0(n); };
+        tryR('the king follows', function () { // (RULED 12-21: "pyro can follow rather than lead the party, he's weighing them")
+          var rz3 = RH2.zoneAt, B = floorH2('?roam=hw_causeway&at=21,40&face=0,-1&hour=10&lvl=6&flags=roperDead'), t = B.roam.token; MH2.guestIn(B, 'pyro'); var ky = MH2.guestUnit(B, 'pyro'), seen = []; RH2.zoneAt = function () { return null; };
+          try {
+            step1221(B, 400); var still = t.x + ',' + t.y, W3 = B.roam.hwWay, ask = HW2.wayTrig(B);
+            [['up', 0, -1], ['down', 0, 1]].forEach(function (d) { var y0 = t.y, hd3 = D.input.held; if (d[0] === 'up') { hd3.up = hd3.right = true; } else { hd3.down = hd3.left = true; } step1221(B, 40); hd3.up = hd3.right = hd3.down = hd3.left = false; step1221(B, 20); var w = HW2.leadWant(B, ky), fw = B.roam.fw; seen.push({ moved: t.x !== 21 || t.y !== y0, dot: (w[0] - t.x) * fw[0] + (w[1] - t.y) * fw[1], far: Math.max(Math.abs(w[0] - t.x), Math.abs(w[1] - t.y)) }); });
+          } finally { RH2.zoneAt = rz3; }
+          var B2 = floorH2('?roam=hw_lamp1&at=19,14' + LQ); MH2.guestIn(B2, 'pyro'); var t2 = B2.roam.token, y2 = t2.y; RH2.zoneAt = function () { return null; }; try { step1221(B2, 215); } finally { RH2.zoneAt = rz3; }
+          var iw = HW2.leadWant(B2, MH2.guestUnit(B2, 'ingrith')), kw = HW2.leadWant(B2, MH2.guestUnit(B2, 'pyro'));
+          okH2('the king follows: nothing pressed, he sets no way (' + still + ', ' + !W3 + ', no "follow Pyro" ' + !ask + '); walked up the road and back, he is a square behind each time (' + JSON.stringify(seen) + '); with Ingrith walking too she leads and he comes behind (the party ' + y2 + ' -> ' + t2.y + ', she at ' + iw + ', he at ' + kw + ')',
+            still === '21,40' && !W3 && !ask && seen.length === 2 && seen.every(function (q) { return q.moved && q.dot < 0 && q.far === 1; }) && t2.y > y2 && iw[1] > t2.y && kw[1] < t2.y && Math.abs(kw[1] - t2.y) === 1);
+        });
+        tryR('GO BACK', function () { // (a prompt's GO BACK on the way: the one who leads stops there and does not walk them in again. The bridge's ask, with a way lent to the king for the check)
+          D.rint = function (n) { return n === 20 ? 19 : rnd0(n); }; HW2.GOALS.pyro = function () { return { key: 'hw_lamp2', rect: null, say: 'Second Lamp' }; };
           var B = floorH2('?roam=hw_causeway&at=21,36&face=0,-1&hour=10&lvl=6&flags=lampGiven,pyroArrived,pyroRoad1'); MH2.guestIn(B, 'pyro'); var k = 0, asked = 0, rz2 = RH2.zoneAt; RH2.zoneAt = function () { return null; };
-          try { while (k++ < 700) { D.update(); if (B.req && B.req.prompt) { asked++; var op = B.req.prompt.opts.filter(function (o) { return o.label === 'GO BACK'; })[0]; B.req = null; var yv = B.co.next(op ? op.value : 0); if (yv && yv.value && yv.value.prompt) B.req = yv.value; } } } finally { RH2.zoneAt = rz2; D.rint = rnd0; }
-          okH2('the king walks them to the bridge\'s ask, GO BACK: asked ' + asked + ' time, he waits (' + (B.roam.hwWay && B.roam.hwWay.off) + '), the party at ' + B.roam.token.x + ',' + B.roam.token.y, asked === 1 && B.roam.hwWay && B.roam.hwWay.off === true && B.roam.token.y === 34);
+          try { while (k++ < 700) { D.update(); if (B.req && B.req.prompt) { asked++; var op = B.req.prompt.opts.filter(function (o) { return o.label === 'GO BACK'; })[0]; B.req = null; var yv = B.co.next(op ? op.value : 0); if (yv && yv.value && yv.value.prompt) B.req = yv.value; } } } finally { RH2.zoneAt = rz2; D.rint = rnd0; delete HW2.GOALS.pyro; }
+          okH2('walked to the bridge\'s ask, GO BACK: asked ' + asked + ' time, the one who leads waits (' + (B.roam.hwWay && B.roam.hwWay.off) + '), the party at ' + B.roam.token.x + ',' + B.roam.token.y, asked === 1 && B.roam.hwWay && B.roam.hwWay.off === true && B.roam.token.y === 34);
         });
         // 5. THE BARRACK-CUT: "No: 14,11"
         tryR('the barrack-cut', function () {

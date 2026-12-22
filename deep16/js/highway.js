@@ -538,9 +538,9 @@
   // a drawn companion and not a body: she blocks no square, takes no click and trips no trigger -- the party is still its token (RULED 10-14). Ahead where the square
   // ahead is floor she could stand on, a step off the token's height at most; else beside or behind it. Not drawn in a fight (she is on the floor herself then), while a
   // beat has her out as a figure (HW.figOut), or once she has gone home. HW.LEADS: who leads, by guest id.
-  // THE KING LEADS THE SAME WAY (12-20; asked "Should the king lead the same way as Ingrith once he walks with you?", his answer: "4 yes"): Pyro walking with them is
-  // drawn ahead of the token as she is. With both walking (he came through Second Lamp's wheel and she is walked to the breach after) the king takes the square ahead
-  // and Ingrith the next free one round the token -- HW.LEADS' order. Each has a prop of their own on the floor (HW.leadProp), HW.leadAll what each last did
+  // THE KING FOLLOWS (RULED 2026-12-21, Griz: "pyro can follow rather than lead the party, he's weighing them"; it replaces his 12-20 "4 yes" to the king leading as she
+  // does): Pyro walking with them is drawn on the road too, behind the token, and sets no way of his own (no HW.GOALS). With both walking (he came through Second Lamp's
+  // wheel and she is walked to the breach after) she sets the way and he comes on behind the party -- HW.LEADS' order gives him the square behind first. Each has a prop of their own on the floor (HW.leadProp), HW.leadAll what each last did
   HW.LEADS = ['pyro', 'ingrith'];
   HW.leadAll = {};
   HW.leadLast = null; // (the bench and the probes read where she was last drawn)
@@ -558,22 +558,21 @@
   };
   // THE WAY IS THEIRS (12-21, the road seat road-1221; his note on the card, "yeah, but leading shouldn't be directed by the player"). Till now the one who leads was drawn a
   // square ahead of wherever the player walked. Now they have a way of their own, and the party walks it after them: HW.GOALS says where each is bound (Ingrith to the cut
-  // seal, and back to First Lamp's circle once it is shut; the king up the road to Second Lamp), HW.wayRoute the walk to it on this floor -- to the place itself, or the
+  // seal, and back to First Lamp's circle once it is shut; the king nowhere: he follows), HW.wayRoute the walk to it on this floor -- to the place itself, or the
   // road's end toward it -- and HW.wayTick, asked each frame the party stands idle (js/roam.js R.walkIdle), sends them out a step or two ahead and the token along behind,
   // over the floor's own squares: every trigger, fight and road's end on the way does what it does under the player's own feet. THE PLAYER IS NOT HELD: a click, an arrow or
   // a key breaks off, and they stop and wait; E beside them, or a click on them, and the party follows again. Walked more than six squares off, they come along behind the
   // party and wait there. Sent back by a prompt (the bridge's GO BACK) is a breaking-off too. R0.hwWay: { who, off, at, wait, go, route, far, done }
   HW.ROADS = ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1', 'hw_causeway', 'hw_delve', 'hw_lamp2'];
   HW.GOALS = {
-    ingrith: function (f) { return !f.ingrithWalks ? null : !f.breachSealed ? { key: 'hw_breach', rect: HW.CUT.rect, say: 'the cut seal' } : !f.lamp1circle ? { key: 'hw_lamp1', rect: HW.CIRCLE.rect, say: 'First Lamp' } : null; },
-    pyro: function (f) { return f.lamp2 ? null : { key: 'hw_lamp2', rect: null, say: 'Second Lamp' }; }
+    ingrith: function (f) { return !f.ingrithWalks ? null : !f.breachSealed ? { key: 'hw_breach', rect: HW.CUT.rect, say: 'the cut seal' } : !f.lamp1circle ? { key: 'hw_lamp1', rect: HW.CIRCLE.rect, say: 'First Lamp' } : null; }
   };
   HW.WAY = { wait: 180, out: 16, after: 80, far: 6 }; // (frames: before they set off, their own first steps, after a word on the way; squares: how far off they will wait)
   HW.goalOf = function (B, u) {
     var R0 = B.roam, id = HW.leadId(u), g = HW.GOALS[id] && HW.GOALS[id](R0.flags), key = D.roam.def && D.roam.def.key, i = HW.ROADS.indexOf(key); if (!g || i < 0) return null;
     var j = HW.ROADS.indexOf(g.key); return i === j ? (g.rect ? { rect: g.rect, say: g.say } : null) : { side: j > i ? 'north' : 'south', say: g.say };
   };
-  HW.wayWho = function (B) { return HW.leaders(B).map(function (u) { return { u: u, id: HW.leadId(u), goal: HW.goalOf(B, u) }; }).sort(function (a, b) { return (a.id === 'ingrith' ? 0 : 1) - (b.id === 'ingrith' ? 0 : 1); }).filter(function (w) { return w.goal; })[0] || null; }; // (both walking: the breach before Second Lamp)
+  HW.wayWho = function (B) { return HW.leaders(B).map(function (u) { return { u: u, id: HW.leadId(u), goal: HW.goalOf(B, u) }; }).filter(function (w) { return w.goal; })[0] || null; };
   HW.wayRoute = function (B, goal) {
     var m = B.map, t = B.roam.token, sq = [], best = null, x, y;
     if (goal.rect) for (y = goal.rect[1]; y < goal.rect[1] + goal.rect[3]; y++) for (x = goal.rect[0]; x < goal.rect[0] + goal.rect[2]; x++) sq.push([x, y]);
