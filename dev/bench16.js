@@ -11444,6 +11444,23 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preW);
     return;
   }
+  // THE TOWN'S DOORS BY NAME, 12-22 (mode=doors1222; the lanes desk, on the stair seat's find): the foot line beside a door of Silverton says whose it is, at every door
+  // (RED on the old js/roam.js: "E: keeper:hessle", the trigger's id)
+  if (get('mode', '') === 'doors1222') {
+    var repD22 = { checks: [], errors: [] }, memD22 = {}, txD22 = D.text; D.store.get = function (k) { return memD22[k]; }; D.store.set = function (k, v) { memD22[k] = v; }; D.music = function () {};
+    try {
+      var RD = D.roam, BD = RD.make('?roam=silverton&hour=10&lvl=3&watch'); D.scenes.length = 0; D.push(BD); var tpD = D.top(); if (tpD.baking) { tpD.baking = false; tpD.enter(); } for (var kD = 0; kD < 3; kD++) if (tpD.co.next().done) break;
+      var said = [], bad = [], R0D = BD.roam; R0D.fw = [0, -1];
+      (RD.def.src8.triggers || []).filter(function (q) { return q.town === 'door'; }).forEach(function (q) {
+        R0D.token.x = q.rect[0]; R0D.token.y = q.rect[1]; var un = RD.useNear(BD); if (!un || un.trig.id !== q.id) return; // (stood on its threshold, facing it)
+        var got = ''; D.text = function (c, s) { var m = /   E: (.*)$/.exec(String(s)); if (m) got = m[1]; return txD22.apply(D, arguments); }; tpD.draw(D.ctx || document.createElement('canvas').getContext('2d')); D.text = txD22;
+        said.push(q.id + ' "' + got + '"'); if (RD.USE_NAME[q.id] ? got !== RD.USE_NAME[q.id] : !/^[A-Z].*'s door$/.test(got)) bad.push(q.id + ' "' + got + '"');
+      });
+      repD22.checks.push((said.length >= 20 && !bad.length ? 'ok   ' : 'FAIL ') + said.length + ' doors stood at; read wrong: ' + (bad.join(', ') || 'none') + '; ' + said.join(', '));
+    } catch (eD22) { repD22.errors.push(String(eD22 && eD22.stack || eD22).slice(0, 500)); } finally { D.text = txD22; }
+    var preD22 = document.createElement('pre'); preD22.id = 'out'; preD22.textContent = 'BENCH16 ' + JSON.stringify(repD22); document.body.appendChild(preD22);
+    return;
+  }
   // THE CISTERN ROOM RE-CUT, 12-21 (mode=cistern1221; the seat solskaft-1221, on his "that thing on the left has open black above it and it looks like it should be above the water and
   // pouring into it", and his card's "brick cut and the other thing are low appearing and the cut is half a sprite"): (1) the wall whole on every face of the room (RED: two squares of
   // it left out, black over them); (2) the conduit's mouth in the wall over the tank, drawn after it, its water landing inside it, and no runnel (RED: on the floor of the west wall);

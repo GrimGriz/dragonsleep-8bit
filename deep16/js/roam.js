@@ -834,6 +834,12 @@
   };
   R.WADE8 = [[19, 20], [19, 21], [19, 22], [19, 23]]; // (the 8-bit's squares: the drowned stair's first row, where its `stair` trigger stands)
   R.isWade = function (x, y) { var p = R.def.to8(x, y); return R.WADE8.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); };
+  // the foot line's word for what E does here: a person by name, a town door by its own name (the Hex's) or by whose it is (it read "E: keeper:hessle" at every door of Silverton -- 12-22), else R.USE_NAME's
+  R.useWord = function (B, t) {
+    var tw = t.town === 'talk' && B.units.filter(function (u) { return u.npc === t.npc; })[0]; if (tw) return 'a word with ' + tw.name;
+    if (t.town === 'door' && !R.USE_NAME[t.id] && D.town && D.town.doorName) return D.town.doorName(t.id) + '\'s door';
+    return R.USE_NAME[t.id] || t.id;
+  };
   R.USE_NAME = { chest: 'the chest', mark: 'the mark', stair: 'the flooded stair', bucket: 'the bucket', landlord: 'the deep water', deepCradle0: 'the cradle', deepCradle1: 'the cradle', deepCradle2: 'the cradle' };
   // an arrow press into a wall with a USE on it (the mark in the north wall of the landing): the square the press points at, or -- the diagonal, the tricky one (the arrows are
   // the screen's own ways, so up and left alone are the grid's diagonals) -- either of its two straight halves, so each of the three landing squares beside the mark reaches it
@@ -2340,7 +2346,7 @@
       var tlH = R.timeLine(B); // (the top line in a player's words -- the place, where in it, the hour; the map's size and squares are in his NOTES stamp: 11-04, Tuesday 11)
       var ftH = R.def.town ? (R.def.room ? R.def.hud || 'Silverton: ' + R.def.name : R.def.hud || 'Silverton') + (R.def.where ? ', ' + R.def.where(p8[0], p8[1]) : '') + (tlH ? '   ' + tlH : '') : 'The Wet, the flooded floor' + (tlH ? '   ' + tlH : '');
       D.text(ctx, ftH.charAt(0).toUpperCase() + ftH.slice(1), 6, D.H - 30, '#e8d8a0'); // (a capital to open it: "the Halfway Inn, ..." -- 11-16, the words-and-boxes seat)
-      D.text(ctx, R0.mode === 'order' ? 'ORDER (facing ' + R.faceName(R0.fw) + '): click one, then a lit square, or the leader to lead -- right click turns -- O when done' : 'click: walk   arrows: step   O: formation' + (R.tracking(R0).length ? '   F: the fight now' : R.emb || !R.def.wet ? '' : '   F: a fight now') + '   L: the floor map' + (function () { var un = R.useNear(B); if (!un) return ''; var tw = un.trig.town === 'talk' && B.units.filter(function (u) { return u.npc === un.trig.npc; })[0]; return '   E: ' + (tw ? 'a word with ' + tw.name : R.USE_NAME[un.trig.id] || un.trig.id); })(), 6, D.H - 20, '#9a94a8');
+      D.text(ctx, R0.mode === 'order' ? 'ORDER (facing ' + R.faceName(R0.fw) + '): click one, then a lit square, or the leader to lead -- right click turns -- O when done' : 'click: walk   arrows: step   O: formation' + (R.tracking(R0).length ? '   F: the fight now' : R.emb || !R.def.wet ? '' : '   F: a fight now') + '   L: the floor map' + (function () { var un = R.useNear(B); if (!un) return ''; return '   E: ' + R.useWord(B, un.trig); })(), 6, D.H - 20, '#9a94a8');
     }
     if (R.showMap) { var ms = Math.max(1, Math.min(4, Math.floor((D.W - 12) / G.map.w), Math.floor((D.H - 60) / G.map.h))); R.paintMap(ctx, B, D.W - G.map.w * ms - 6, 22, ms); } // (the town's 474 squares at a pixel each)
     if (R0.mode === 'order' && R0.sel) { var s = D.iso.center(R0.sel.x, R0.sel.y, 0), p = D.iso.toScreen(s.x, s.y); ctx.strokeStyle = '#ffe080'; ctx.strokeRect(p.x - 8, p.y - 30, 16, 32); }
