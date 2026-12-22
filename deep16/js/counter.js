@@ -1787,7 +1787,7 @@
   // the next keeper; X back to the title
   C.FACES = ['idle', 'attentive', 'welcoming', 'skeptical', 'concerned', 'work'];
   function PortraitShow(q) {
-    this.kind = 'portraitshow'; this.opaque = true; this.t = 0; this.k = -1; this.cur = null;
+    this.kind = 'portraitshow'; this.q = String(q || ''); this.opaque = true; this.t = 0; this.k = -1; this.cur = null;
     var who = /[?&]who=([A-Za-z0-9_,]+)/.exec(String(q || '')); this.ids = who ? who[1].split(',').filter(function (k) { return !!C.PT[k] || !!C.heroPt(k) || !!C.anyPt(k); }) : Object.keys(C.PT).filter(function (k) { return !C.GENERIC[k]; }); // (in the order asked; the unnamed by name only)
   }
   // (a hero's talking portrait on the same screen, by its sheet's name less pt_ -- who=vivian, aurdin_red, barley_coat, lymen -- every row the sheet has, Vivian's coin and Lymen's
@@ -1848,6 +1848,8 @@
     var hp = !C.PT[id] && C.heroPt(id), op = !C.PT[id] && !hp && C.anyPt(id); // (a hero's: the name, a line, and the sheet's own rows; or one whose face a scene names itself -- Katarina's at the inn)
     if (hp) { var hk = id.split('_')[0], hb = hp.replace(/_full$/, ''); nm = hk.charAt(0).toUpperCase() + hk.slice(1); words = ['(' + (hb !== hp ? 'at the keepers\' bust, the open screens and the hero box' : 'the hero-size cut') + ': ' + Object.keys(C.HERO_PT).filter(function (s) { return C.HERO_PT[s] === hb; }).join(', ') + ')']; faces = Object.keys(D.SHEETS[hp].anims); }
     else if (op) { hp = op; faces = Object.keys(D.SHEETS[op].anims); if (nm === id) nm = id.charAt(0).toUpperCase() + id.slice(1); } // (a name the data has none for: the sheet's, capitalised -- Doran)
+    // (&faces=trooper,cook: those rows of the sheet alone, in the order asked -- an eyes card shows the faces it asks about, not all nineteen of the generic dwarf's; 12-21, cards-1221)
+    var fq = /[?&]faces=([A-Za-z0-9_,]+)/.exec(this.q || ''), fs = fq && !g ? fq[1].split(',').filter(function (f) { return faces.indexOf(f) >= 0; }) : []; if (fs.length) faces = fs;
     // (the face's name: the expression drawn, where the sheet's row is a costume -- the generic peoples' rows carry it as `mood` (tools/portrait-sheet.py `moods`); 12-19,
     // Griz, his ear file of 12-11: "text box is showing costume names not displayed expression". recut-1219)
     var shOf = hp || C.PT[id], an = shOf && D.SHEETS && D.SHEETS[shOf] && D.SHEETS[shOf].anims;
