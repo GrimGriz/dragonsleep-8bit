@@ -49,19 +49,19 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: the preview draws the skin of a stepped half-sphere, each 5-ft layer by its middle (45, 45, 29, 9 squares; the top layer was 21); the blast burns the layers the preview showed, out from the point it was aimed at, up as across, on the ground and lifted. Every area with heights does the same (Web a cube; a cone on a floor of heights); a cone or a ground zone on a flat floor burns the floor as before. Who is caught did not change (`deep16/js/ui.js` areaLayers, `deep16/js/fx.js` FX.bloom, FX.skin)
 - see it: `deep16/?npc=goblin,goblin&vs=wizard:5&lvl=5`, by his hands: FIREBALL, look before casting, then cast; once on the ground, once lifted 10 ft (Shift+wheel). Not opened as a watched scene
 - judge: does the stack read as a half-sphere now; does the fire fill it. His words: *"looks more like a column and actually firing only seems to do the floor"* (`eyes-area-heights-1208`, cut)
-- commits: `claude/grid-1221`; bench `grid1221` A1 to A4 (the layers, the squares that burn, who is caught)
+- commits: `da7091b1`; bench `grid1221` A1 to A4 (the layers, the squares that burn, who is caught)
 
 ### 2026-12-21 -- grid-1221 -- the Harbinger's double breaks like glass
 - built: the double's own figure stands with cracks running over it, then comes apart into its shards, which fall and glint on the floor; it starts once the cone has cleared, and the fight waits on it, about a second and a half (`deep16/js/fx.js` FX.glass, `traits.js`)
 - see it: `deep16/?npc=harbinger&vs=aurdin:9,vivian:9,barley:9,lymen:9&lvl=9&watch&seed=1&callN=read&rise` -- the Cone of Cold is in round 1, about 25 s in
 - judge: does the double break like glass. His words: *"the text says he did though"* (`eyes-mirror-glass-1208`, cut)
-- commits: `claude/grid-1221`; bench `grid1221` B1
+- commits: `da7091b1`; bench `grid1221` B1
 
 ### 2026-12-21 -- grid-1221 -- the gorgon's charge, in round 1
 - built: the gallop plays only for a run that ends in the Gore; a run to a square to breathe from is a walk (`deep16/js/battle.js` Battle.chargeGait)
 - see it: `deep16/?npc=gorgon&vs=wizard:3&lvl=3&watch&seed=31` -- the gorgon acts first: the gallop about 5 s in, the Gore for 12, the wizard KNOCKED DOWN, and its Hooves on him for 21, all in its first turn
 - judge: the gallop as the charge coming; the Hooves following the knockdown as one beat. His words: *"either it didn't do it, or the charge didn't result in damage"*, *"didn't see that happen"* (`eyes-gorgon-trample-1220`, cut)
-- commits: `claude/grid-1221`; bench `grid1221` C1 to C3, `bestiary1219` J
+- commits: `da7091b1`; bench `grid1221` C1 to C3, `bestiary1219` J
 
 *(No entry for the rest of grid-1221's work: the vampires' Grapple and second attack, Wild Shape's web and speed, the hold save, the log's words, the centipede's poison and the record's feet are rules a bench reads, `grid1221` D to I.)*
 
@@ -72,13 +72,13 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
   - the web from the wall: `deep16/?npc=ettercap&vs=fighter:3&lvl=3&map=crawlwalls&partyat=9,11&watch&seed=7`: the ettercap's first act, and it lands.
 - judge: does each one's way down the wall read right; does a crawler he can see acting at once play well; does the ettercap webbing from its perch read right. His words of 12-20: *"they climb up to the top and then climb down, it's weird. Sitting there not doing anything when they aren't hidden is weird too"*
 - no card wanted (mode=ai1221 answers them): the wolf spider's bite before its hide, the web in normal range, Lymen's and Vivian's blank turns, Pyro's second mace on a watched fight.
-- commits: `claude/ai-1221`
+- commits: `d7b3c36d`
 
 ### 2026-12-21 -- the cutter cut-1221 -- the road's costumed dwarves have idles of their own
 - built: `pt_dwarf`'s `trooper`, `cook` and `lampkeeper` rows are six frames each, the art desk's 141 paste 1 (`tools/portrait-sheet.py`): the trooper looks aside and blinks, the cook snugs his apron, the lamp-keeper wipes and checks his thumb.
 - see it: First Lamp (`hw_lamp1`), E on the cook (5,10), the lamp-keeper (16,10) and a trooper (21,15), each talking on the open screen; door not tried. Or the reel / portraits show on `pt_dwarf`.
 - judge: does each keep his own face and clothes and move; any hop or colour flash when the loop comes back to its first frame. His words of 12-11: "Does each of First Lamp's people keep his own face, first line to last? No: you fixed it by turning the idle animations off? come on..."
-- commits: claude/cut-1221
+- commits: `59f07e9c`
 
 *(Nothing waiting before this note. THE CARD SEAT OF 2026-12-20 (cards-1220, before the ship of 12-20, on his "leans on the open question, cards, ship, then close") went through the 11 entries that stood here, of 12-19 and 12-20: 10 cards and no scene -- the bridge on its arches with its stone face and the west floor, glided at level 3, and the thing on its spire by his hands at level 6 (the roper's question with it, his "3 - we'll find out when I do the cards"); the wheels' crossings with the king leading, First Lamp's circle shown, Ingrith leading and the sealing, all by his hands at level 3; Ulf's word to Ingrith with her morning on the simulator (r-ulf-ingrith-1220); the gorgon on its show (seed 7) and its Trampling Charge in a watched fight (seed 2); the panther's pounce and bonus Bite on its show (seed 3); the Line Guard's shield on the reel. Benched, no card: a click on the bridge's deck and in First Lamp's bay (hwbridge1219 check 7); "any prone target" and "one already down, no save" (bestiary1219). Cut as moot: eyes-hw-bridge-1219, eyes-hw-bridge-fight-1219, eyes-panther-1219, eyes-hw-scouts-1209, eyes-words-ingrith-morning-1209 (and the REVIEW row r-ingrith-morning-1209). Each named in `the-lab/desk-1219/cards-1220-report.md`.)*
 
@@ -98,5 +98,5 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: a melee blow that would kill Doran or Gennet at the supper leaves them at 1 and yielding (`js/battle.js` hurt, `spared`; `js/secondact.js`); a shot or a spell still kills. The rule itself is benched (`spared1221`)
 - see it: the supper's fight, sacrifice night, the door of his card `eyes-sacrifice-full-1112`, won by blade
 - judge: after a yield, does Gennet's portrait face Elsbeth at the look? (asked on that card and not answered: *"killed doran with a crit..."*)
-- commits: branch `claude/desk2-1221`
+- commits: `fd53cd80`
 
