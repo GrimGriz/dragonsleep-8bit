@@ -66,7 +66,8 @@
       camp: function () { return sq(S.GAP.d + 2, 0); },
       front: function (rx, ry) { return rx - ry; }, frontMax: -2, heads: true, // (no foe's body past the foes' front; a tall one's head kept under the four's top row)
       lane: function (rx, ry) { var c = rx - ry, r = rx + ry, d = S.GAP.d; return c >= -(d + 10) && c <= d + 7 && r >= -10 && r <= 10; },
-      road: function (rx, ry) { return rx + ry === -1 || rx + ry === 0; }
+      road: function (rx, ry) { return rx + ry === -1 || rx + ry === 0; },
+      wagon: function (rx, ry) { return rx + ry >= -1 && rx + ry <= 1; } // (a wagons' road, three diagonals: js/world.js W.wagonRoad, 12-21)
     },
     iso: {
       face: [[-1, 0], [1, 0]],
@@ -74,7 +75,8 @@
       camp: function () { return [S.C[0] + S.GAP.hp + 1, S.C[1]]; },
       front: function (rx) { return rx; }, frontMax: -2, midRow: 0, // (the foes stand up the screen of the four here: by the middle rows, not the heads)
       lane: function (rx, ry) { return rx >= -(S.GAP.hf + 7) && rx <= S.GAP.hp + 5 && ry >= -6 && ry <= 6; },
-      road: function (rx, ry) { return ry === -1 || ry === 0; }
+      road: function (rx, ry) { return ry === -1 || ry === 0; },
+      wagon: function (rx, ry) { return ry >= -1 && ry <= 1; }
     }
   };
   // (OPTIONS' SIMPLE VIEW: ISO by default -- RULED 10-21, Griz: "the iso is better" -- ACROSS the other; &view=iso or &view=across in a door's address for that page)
@@ -93,6 +95,7 @@
   S.use('across');
   S.lane = function (x, y) { return x > 0 && y > 0 && x < S.W - 1 && y < S.H - 1 && S.L.lane(x - S.C[0], y - S.C[1]); };
   S.road = function (x, y) { return S.L.road(x - S.C[0], y - S.C[1]); };
+  S.wagon = function (x, y) { return S.L.wagon(x - S.C[0], y - S.C[1]); };
   // the field's size: 16 by 16 round [8, 7]; SMALL, a floor's own fight (10-27, his eye on the Glowseep: "The simple fight's grid seems like the appropriate 'grid' sized fight and
   // vice versa (simple with 6-8 width or whatever)" -- js/mines.js M.fieldDef): ISO's lineup on a strip 16 by 9 round [8, 4], its four rows every other square and a rim; ACROSS's
   // lines run on the diagonal and keep the 16 by 16. The road's fights and the Hex's sand ask the full one (no `small`). Since 11-05 (THE GAP, above) each is as wide as its gap
@@ -102,7 +105,7 @@
   S.fieldOpts = function (small, gap) {
     var v = S.view(), d = S.gapOf(v, gap), hf = Math.floor(d / 2), sz = (small && S.SMALL[v]) || { w: 16, h: 16, C: [8, 7] }, g2 = v === 'iso' ? 0 : (d - 2) / 2;
     if (v === 'iso') { S.W = 12 + d; S.H = sz.h; S.C = [6 + hf, sz.C[1]]; } else { S.W = sz.w + 2 * g2; S.H = sz.h + 2 * g2; S.C = [sz.C[0] + g2, sz.C[1] + g2]; }
-    S.use(v, d); return { w: S.W, h: S.H, lane: S.lane, road: S.road, entry: S.PARTY, gap: d };
+    S.use(v, d); return { w: S.W, h: S.H, lane: S.lane, road: S.road, wagon: S.wagon, entry: S.PARTY, gap: d };
   };
   S.seat = function (list, band) { // (band: { top, bottom } -- the rows the field keeps level for the lines, a mountain's road field since 12-05: js/world.js W.mountainSide; no foe seated off it)
     var L = S.L, taken = {}, out = [], smalls = [];

@@ -93,6 +93,19 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: can he find Audun's niche; does click-to-move go where he points. His words: *"I don't know that I could find it - see how weird the click to move was working as well"*
 - commits: branch `claude/solskaft-1221`; bench `solskaft1221` 4, 5
 
+### 2026-12-21 -- the seat fields-1221 -- the road fights' roads, the bog's reeds, the farm's woodstack
+- built: a road wagons use is three squares wide with its ruts a wagon's wheels apart, on every ground, on the grid and in both simple views; a track (the Castegut road, the Galleries road, the feed track) stays narrow and has no ruts (`deep16/js/world.js` W.wagonRoad, `deep16/js/openroad.js` OR.ruts). Reeds stand along the edge the water is on (`deep16/js/plants.js` PL.edgeAt). A farm field has one stack of three woodpiles in its far fence, and no others (W.woodStack)
+- see it: `deep16/?world&fresh&noenc&simple=goblin,goblin,wolf&ground=woods`, then the same with `ground=bog` and `ground=farms`: FIGHT (E) is the simple fight, R the grid. On the farm the stack is on the far fence, the upper right edge of the field. The track: the woods door with `&at=8,10` added, R
+- judge: does the road read as one a wagon uses; do the reeds follow the water's edge; does the one stack make sense where it is. His words: *"5 foot with ruts in it seems smaller than a wagon road - and if not wagons probably no ruts"*, *"they are centered in their tiles not at the waters edge or anything"*, *"an awful lot of them all random around in a way that doesn't make sense"*
+- cut rows these answer: `eyes-field-woods-1204`, `eyes-field-bog-1204`, `eyes-field-farms-1204`
+- commits: branch `claude/fields-1221`; bench `fields1221` 1 to 3
+
+### 2026-12-21 -- the seat fields-1221 -- the party seen everywhere in the inn's barn
+- built: a stall goes see-through while it hides the token or the token stands in it, and so does a bay standing over it; the bays now take their whole stalls, where the token could stand inside the horse (`deep16/js/innprops.js`, `deep16/js/inn.js`, `deep16/js/ui.js`). The barn's layout is as it was
+- see it: `deep16/?innshow&beat=barn` -- walk the aisle from the door (14,6) to its west end, and into the stalls at 7,4 and 9,7. By his feet, not a glide: it shows only with the party there
+- judge: can he always see the party as it walks; is a whole stall going faint too much. His words: *"given the places the party token can move - it doesn't seem party token visibility has been taken into consideration"* (`eyes-barnstalls-1110`, cut)
+- commits: branch `claude/fields-1221`; bench `fields1221` 4
+
 ### 2026-12-21 -- grid-1221 -- Fireball's half-sphere, and its blast in every layer it showed
 - built: the preview draws the skin of a stepped half-sphere, each 5-ft layer by its middle (45, 45, 29, 9 squares; the top layer was 21); the blast burns the layers the preview showed, out from the point it was aimed at, up as across, on the ground and lifted. Every area with heights does the same (Web a cube; a cone on a floor of heights); a cone or a ground zone on a flat floor burns the floor as before. Who is caught did not change (`deep16/js/ui.js` areaLayers, `deep16/js/fx.js` FX.bloom, FX.skin)
 - see it: `deep16/?npc=goblin,goblin&vs=wizard:5&lvl=5`, by his hands: FIREBALL, look before casting, then cast; once on the ground, once lifted 10 ft (Shift+wheel). Not opened as a watched scene

@@ -11,6 +11,7 @@
      low: { on: 'g', kinds: ['grass_tuft_a', ...], share: 0.5 } -- that share of the squares of those glyphs (by the square) a low plant, under anyone standing in it;
      reeds: 'r' -- each of those squares reeds (the cattail, or the plume where water is beside it), in place of the code's loose stones there;
      shore: 0.6 -- that share of the dry squares ('.', 'r') with water beside them a stand of reeds at the water's edge (the Point, 12-03 evening);
+       (12-21: a stand on a square with water beside it is at the edge the water is on, a clump toward each end of that edge -- PL.edgeAt)
        shoreOn: '.rg' -- the dry squares' glyphs the shore's reeds stand on, if not those two (THE WORLD's road fields, js/world.js W.fieldArt, 12-04: a stream through rough grass).
    Each plays its own four frames at its own rate (the cell map's playback_ms), its phase by the square, so a stand of them does not sway as one. Until the sheets have
    come the code's trees stand. `&props=code` keeps the code's. */
@@ -28,9 +29,9 @@
   var pick = function (x, y, salt, n) { return D.hash(salt + ':' + x + ',' + y) % n; };
   // a cell's frame at this moment, drawn with its anchor on the square's top vertex (at the square's height)
   PL.frameAt = function (k, name, x, y, t) { var fs = frames(k, name); if (!fs) return null; return fs.length > 1 ? fs[Math.floor((t == null ? clock() : t) / ms(k, name) + pick(x, y, 'ph', 97) / 13) % fs.length] : fs[0]; };
-  function put(ctx, k, b, sq, alpha) {
+  function put(ctx, k, b, sq, alpha, off) { // (off: a place in the square off its middle, in parts of a square)
     var S = sheet(k); if (!S || !b) { if (D.SHEETS && D.SHEETS[k] && D.spr && D.spr.load && !(D.spr.offline)) D.spr.load(D.SHEETS[k].image); return; }
-    var c = iso.center(sq.x, sq.y, sq.gz), s = iso.toScreen(c.x, c.y - iso.TH / 2);
+    var c = iso.center(sq.x + (off ? off[0] : 0), sq.y + (off ? off[1] : 0), sq.gz), s = iso.toScreen(c.x, c.y - iso.TH / 2);
     if (alpha != null && alpha < 1) ctx.globalAlpha = alpha;
     ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(s.x - b[4]), Math.round(s.y - b[5]), b[2], b[3]);
     if (alpha != null && alpha < 1) ctx.globalAlpha = 1;
@@ -64,6 +65,21 @@
     if (lo && (lo.on || 'g').indexOf(ch) >= 0 && pick(x, y, 'low', 1000) < (lo.share == null ? 0.5 : lo.share) * 1000) return lo.kinds[pick(x, y, 'lk', lo.kinds.length)];
     return null;
   };
+  // THE REEDS AT THE WATER'S EDGE (2026-12-21, the seat fields-1221; Griz on eyes-field-bog-1204: "yeah, but they are centered in their tiles not at the waters edge or anything"):
+  // where a dry square's stand of reeds grows: for each of its edges the water is on (two at most, by the square), two clumps along that edge, just on the bank, each a little
+  // off the other's line; { dx, dy: from the square's middle, plant }. None for a square with no water beside it (and a map's `reeds` squares, a bog's tussocks, keep theirs in the middle: PL.dress)
+  PL.BANK = 0.4;
+  PL.edgeAt = function (def, x, y) {
+    var wet = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(function (d) { return '~D'.indexOf((def.rows[y + d[1]] || '').charAt(x + d[0]) || '#') >= 0; }), out = [];
+    if (wet.length > 2) { var k = pick(x, y, 'we', wet.length); wet = [wet[k], wet[(k + 1) % wet.length]]; }
+    wet.forEach(function (d, i) {
+      [-1, 1].forEach(function (s, j) {
+        var along = s * (0.17 + pick(x, y, 'ea' + i + j, 14) / 100), in_ = PL.BANK - pick(x, y, 'eb' + i + j, 9) / 100;
+        out.push({ dx: d[0] ? d[0] * in_ : along, dy: d[1] ? d[1] * in_ : along, plant: pick(x, y, 'ec' + i + j, 3) === 0 ? 'reeds_cattail' : 'reeds_plume' });
+      });
+    });
+    return out;
+  };
   PL.stumpAt = function (def, x, y) { var p = def.plants || {}; return !!(p.stumps && pick(x, y, 'stump', 1000) < p.stumps * 1000); }; // (`stumps`: the share of the tree squares a felled tree's stump -- it stands in the way as the tree did)
   PL.dress = function (m, def) {
     var reed = {}, tree = {}, code = {};
@@ -85,7 +101,14 @@
       }
       if (!s.open || s.tree) return;
       var lw = PL.lowOf(def, s.x, s.y); if (!lw) return;
-      if (/^reeds/.test(lw)) reed[s.x + ',' + s.y] = 1;
+      if (/^reeds/.test(lw)) {
+        reed[s.x + ',' + s.y] = 1;
+        var eg = def.plants.reeds && def.plants.reeds.indexOf(s.ch) >= 0 ? [] : PL.edgeAt(def, s.x, s.y); // (a `reeds` square is a tussock, rough ground all over: in its middle as ever)
+        if (eg.length) { // (each clump sorted where it grows: on the near edges in front of one standing in the square, on the far ones behind)
+          eg.forEach(function (c, i) { m.props.push({ kind: 'plant', plant: c.plant, edge: [c.dx, c.dy], sq: s, depth: s.x + s.y + 0.5 + (c.dx + c.dy) * 0.45, layer: c.dx + c.dy > 0 ? 0.5 : -0.5, gz: s.gz, draw: function (ctx) { put(ctx, LOW, PL.frameAt(LOW, c.plant, s.x + i * 7, s.y, null), s, null, [c.dx, c.dy]); } }); });
+          return;
+        }
+      }
       m.props.push({ kind: 'plant', plant: lw, sq: s, depth: s.x + s.y + 0.5, layer: -0.5, gz: s.gz, draw: function (ctx) { put(ctx, LOW, PL.frameAt(LOW, lw, s.x, s.y), s); } }); // (layer -0.5: under one standing in it)
     });
     m.props = m.props.filter(function (p) { return !((p.kind === 'tree' && tree[p.sq.x + ',' + p.sq.y]) || (p.kind === 'stone' && reed[p.sq.x + ',' + p.sq.y])); }); // (the code's tree, the loose stones a reed stands for)

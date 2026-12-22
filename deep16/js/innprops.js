@@ -138,7 +138,9 @@
   // party outside within 6 squares of the front step, the house's west end goes see-through over the rows three each side of the door (y 15-21), from the door out toward the
   // road (x 13-19), as high as a figure stands -- the walls only: the west wall's stubs along the door's line, the doorway a gap in them, nothing of the room (its things and
   // its people are under the roof, IP.dress); a lantern post at the step (In.ROWS 'l' at 17,17)
-  IP.TALL = { inn_hearth: 1, up_chimney: 1, yard_wagonT: 1, yard_wagonRim: 1, yard_wagon: 1 };
+  IP.TALL = { inn_hearth: 1, up_chimney: 1, yard_wagonT: 1, yard_wagonRim: 1, yard_wagon: 1, barn_stallN: 1, barn_stallS: 1, barn_hay: 1 };
+  // (THE BARN'S STALLS AND ITS HAY, 2026-12-21, the seat fields-1221; Griz on eyes-barnstalls-1110: "given the places the party token can move - it doesn't seem party token
+  // visibility has been taken into consideration": each stall goes see-through whole, its near rails with it, while it hides one of the party or one of them stands in it (its near rails are drawn over whoever is in it) -- mode=fields1221 walks every square)
   // THE WAGON SEE-THROUGH (11-12, the inn seat; Griz to the desk, 11-11: "forgot to mention we're gonna have to transparency the wagon during the inn fight"): Amara's
   // wagon stands four squares long under its canvas in the middle of the yard's fight. In a fight on the floor it is drawn faint, as the big fire's chimney is (IP.fightOn),
   // and walking it goes faint while it hides the party (its canvas and its tail's rail together)
@@ -182,8 +184,10 @@
     var S = IP.seeing, m = iso.map; S.figs = []; S.cut = false; S.groups.forEach(function (g) { g.hide = false; });
     if (!m || !m.def || (m.def.key !== In.KEY && m.def.key !== In.UP) || !B || !B.roam) return S;
     var figs = IP.who(B).map(function (u) { return IP.fig(B, u); });
-    S.groups.forEach(function (g) { g.hide = figs.some(function (f) { return g.parts.some(function (p) { var sl = p.sl(); if (!sl || p.depth <= f.depth) return false; var o = IP.at(p.sq, sl); return IP.covers(sl.canvas, o.x, o.y, f); }); }); });
+    S.groups.forEach(function (g) { g.hide = figs.some(function (f) { return /^barn_stall/.test(g.name) && f.u.x >= g.x && f.u.x <= g.x + 1 && f.u.y >= g.y && f.u.y <= g.y + 1 || g.parts.some(function (p) { var sl = p.sl(); if (!sl || p.depth <= f.depth) return false; var o = IP.at(p.sq, sl); return IP.covers(sl.canvas, o.x, o.y, f); }); }); });
     S.figs = figs.filter(function (f) { return (m.props || []).some(function (p) { if (p.kind !== 'innhouse' || p.depth <= f.depth) return false; var o = IP.at(p.sq, p.sl); return IP.covers(p.sl.canvas, o.x, o.y, f); }); });
+    // (a bay in its stall the same, while its body is over one of the party in the aisle behind it: r.see, js/ui.js -- 12-21)
+    (B.riders || []).forEach(function (r) { if (!r.stall) return; var c = iso.center(r.x + (r.dx || 0), r.y + 0.5, 0), s = iso.toScreen(c.x, c.y); r.see = figs.some(function (f) { return r.depth > f.depth && Math.abs(f.x - s.x) < 34 && s.y - f.y > -4 && s.y - f.y < 44; }) ? IP.SEE : 0; });
     S.cut = IP.cutOn(B); PLACED.key = ''; // (placed again at the next draw)
     return S;
   };
@@ -258,7 +262,9 @@
     IP.RAIL_H = 52; // (the rails and their posts, px over the floor)
     got.pieces.filter(function (pc) { return pc[0] === 'barn_stallN' || pc[0] === 'barn_stallS'; }).forEach(function (pc) {
       var x0 = pc[1], y0 = pc[2], x1 = pc[1] + pc[3] - 1, y1 = pc[2] + pc[4] - 1;
+      var gs = IP.seeing.groups.filter(function (g) { return g.name === pc[0] && g.x === x0 && g.y === y0; })[0];
       m.props.push({ innProp: true, kind: 'innstallfront', depth: x1 + y1 + 0.57, gz: 0, draw: function (ctx) {
+        if (gs && gs.hide) return; // (the stall see-through: its near rails not drawn a second time over whoever is in it, 12-21)
         var P = function (gx, gy, gz) { var c = iso.center(gx - 0.5, gy - 0.5, gz); return iso.toScreen(c.x, c.y); }, H = IP.RAIL_H, d = 3;
         var a = P(x0, y1 + 1, 0), b = P(x1 + 1, y1 + 1, 0), c0 = P(x1 + 1, y0, 0), c1 = P(x1 + 1, y0, H), b1 = P(x1 + 1, y1 + 1, H), a1 = P(x0, y1 + 1, H);
         ctx.save(); ctx.beginPath(); ctx.moveTo(a.x, a.y + d); ctx.lineTo(b.x, b.y + d); ctx.lineTo(c0.x + d, c0.y); ctx.lineTo(c1.x + d, c1.y); ctx.lineTo(b1.x, b1.y); ctx.lineTo(a1.x, a1.y); ctx.closePath(); ctx.clip();

@@ -1824,7 +1824,9 @@
           if (f[0] > 1 || f[1] > 1) { ctx.fillStyle = 'rgba(10,8,16,.38)'; ctx.beginPath(); ctx.ellipse(s.x, s.y, 20, 7, 0, 0, 7); ctx.fill(); }
           var drawR = function (x, y) { D.spr.draw(ctx, r.sheet, a, r.facing, a === 'idle' ? B.t + r.x * 7 + r.y * 13 : B.t - r.animT, x, y, a === 'idle' ? {} : { once: true }); };
           if (r.arch && D.innprops && D.innprops.archDraw && D.innprops.archDraw(ctx, r, drawR)) return; // (the one in the wagon's back, inside its arch: js/innprops.js, 11-21)
+          if (r.see) { ctx.save(); ctx.globalAlpha = r.see; } // (the bay see-through while it hides one of the party: js/innprops.js IP.tick, 12-21)
           drawR(s.x, s.y);
+          if (r.see) ctx.restore();
         } });
       });
       FX.list.forEach(function (f) { if (!f.screen) objs.push({ depth: f.depth != null ? f.depth : 1e6, gz: f.gz || 0, draw: function (c) { f.draw(c); } }); }); // (f.depth: an effect that lies on the floor, FX.ripples at -1, is sorted in under the figures)

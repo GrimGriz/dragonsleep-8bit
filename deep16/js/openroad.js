@@ -32,15 +32,15 @@
   // on: the road fields' boulders, js/outdoorrock.js, 12-05)
   // the ground tile a square takes, by its glyph
   // (12-04, the field seat -- THE WORLD's road fields, js/world.js W.fieldArt: `along: 'x'`, a road running along the grid's x, its rows' edges the verges, one square wide
-  // its ruts; `along: 'xy'`, a road on the diagonal, the road's plain dirt; `grass`, the glyphs that stand on grass, '.TP' unless it says; `earth`, rows as the map's, an 'e'
+  // plain dirt -- a track, no ruts, since 12-21; a wagons' road has its ruts laid over its squares, OR.ruts below; `along: 'xy'`, a road on the diagonal, the road's plain dirt; `grass`, the glyphs that stand on grass, '.TP' unless it says; `earth`, rows as the map's, an 'e'
   // where the ground is bare earth, not grass -- its rough grass ('g') kept)
   OR.groundAt = function (def, x, y) {
     var o = def.openRoad, row = def.rows[y] || '', c = row.charAt(x), road = o.road || '', on = function (ch) { return !!ch && (road.indexOf(ch) >= 0 || 'WV'.indexOf(ch) >= 0); };
     if (o.ground === false && c !== '#') return null; // (`ground: false`: the bounds only, the map's own floor kept -- the Glowseep's bog, 12-03 later; grass under the bank)
     if (road && on(c) && o.along) {
       var cy = function (dy) { return on((def.rows[y + dy] || '').charAt(x)); }, up = cy(-1), dn = cy(1), bareR = !!(o.earth && (o.earth[y] || '').charAt(x) === 'e');
-      // (on bare earth no verge: the verges' edges are grass, a green stripe down a mountain road -- 12-05, seen in the field seat's shots; its first row the ruts, the rest plain road)
-      var nx = o.along === 'xy' ? 'dirt_road_x' : !up && !dn ? 'ruts_x' : bareR ? (!up ? 'ruts_x' : 'dirt_road_x') : !up ? 'verge_edge_ur' : !dn ? 'verge_edge_ll' : cy(-2) ? 'dirt_road_x' : 'ruts_x';
+      // (on bare earth no verge: the verges' edges are grass, a green stripe down a mountain road -- 12-05, seen in the field seat's shots)
+      var nx = o.along === 'xy' || bareR || up === dn ? 'dirt_road_x' : !up ? 'verge_edge_ur' : 'verge_edge_ll';
       return nx + '_' + v4(x, y, nx);
     }
     if (road && on(c)) {
@@ -61,6 +61,25 @@
     if (c === 'g' || c === 'r') return 'rough_grass_' + v4(x, y, 'r');
     if (c === '#' && OR.dressed(def, x, y)) return bare ? 'bare_earth_' + v4(x, y, 'e') : 'grass_' + v4(x, y, 'g');
     return null;
+  };
+  // THE RUTS A WAGON'S WHEELS APART (2026-12-21, the seat fields-1221; Griz: "5 foot with ruts in it seems smaller than a wagon road - and if not wagons probably no ruts" -- the
+  // art's ruts_x has both wheels inside one 5 ft square): `openRoad.ruts: { along: 'x' | 'xy', at: [a, b] }` (js/world.js W.rutLines) -- two lines in the art's own rut colour
+  // laid over the road's tiles, running on from square to square; `at` in the grid's y (along x), or in x + y (a road on the diagonal, level across the screen)
+  OR.RUT = [118, 94, 74]; OR.RUTW = 0.05; // (the rut's colour in roadfloor_p1's ruts_x; half its width, a part of a square)
+  var RT = {};
+  OR.ruts = function (def, x, y) { // the ruts that cross this square, each its place in it; null for none
+    var o = def.openRoad, r = o && o.ruts; if (!r || (o.road || '').indexOf((def.rows[y] || '').charAt(x) || '#') < 0) return null;
+    var n = r.along === 'x' ? y : x + y, span = r.along === 'x' ? 1 : 2, l = r.at.map(function (a) { return a - n; }).filter(function (a) { return a > -0.1 && a < span + 0.1; });
+    return l.length ? { along: r.along, at: l } : null;
+  };
+  OR.rutTile = function (nm, t, ru) {
+    var key = nm + '|' + ru.along + '|' + ru.at.map(function (a) { return a.toFixed(2); }).join(','); if (RT[key]) return RT[key];
+    var d = new Uint8ClampedArray(t.data), w = ru.along === 'x' ? OR.RUTW : OR.RUTW * 1.4;
+    for (var py = 0; py < t.h; py++) for (var px = 0; px < t.w; px++) {
+      var a = (px + 0.5 - t.w / 2) / t.w, b = (py + 0.5) / t.h, v = ru.along === 'x' ? b - a : 2 * b, i = (py * t.w + px) * 4; // (v: the pixel's y in the square, or its x + y)
+      if (d[i + 3] && ru.at.some(function (q) { return Math.abs(v - q) < w; })) { d[i] = OR.RUT[0]; d[i + 1] = OR.RUT[1]; d[i + 2] = OR.RUT[2]; }
+    }
+    return (RT[key] = { data: d, w: t.w, h: t.h });
   };
   // the meadow's edge against shingle (the art desk's names: a SIDE where the pebbles lie along that edge, an OUT corner the shingle's tip at that vertex, an IN corner the
   // meadow's notch at that vertex): shingle across one edge its side; across two edges that meet, the notch at the far vertex; across two facing or three, shingle; only at a
@@ -144,7 +163,7 @@
           return null;
         }
         var nm = OR.groundAt(def, x, y); if (!nm) return null;
-        var t = OR.tile(nm); if (t) return t;
+        var t = OR.tile(nm), ru = t && OR.ruts(def, x, y); if (t) return ru ? OR.rutTile(nm, t, ru) : t;
         var k = OR.sheetOf(nm); // (a tile of another sheet not come yet: the code's floor this time, baked again when it comes -- asked once a floor a sheet)
         if (k !== FLOOR && m && !sheet(k) && D.SHEETS && D.SHEETS[k] && D.spr && D.spr.load) { m.orAsked = m.orAsked || {}; if (!m.orAsked[k]) { m.orAsked[k] = 1; D.spr.load(D.SHEETS[k].image).then(function () { if (iso.map === m && sheet(k)) iso.rebake(m); }); } }
         return null;

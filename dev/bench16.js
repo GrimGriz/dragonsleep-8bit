@@ -45059,6 +45059,93 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (e0) { failSd(e0); }
     return;
   }
+  // THE ROAD FIELDS AND THE BARN AS HE SAW THEM (mode=fields1221; the seat fields-1221, 12-21, his ear file of 12-22 0236Z, four rows broken): 1. THE ROADS -- "5 foot with ruts in it
+  // seems smaller than a wagon road - and if not wagons probably no ruts": on every ground, the grid's field and the simple fight's ISO and ACROSS, a hex on a road (the map's kind
+  // 'road') has a road three squares wide with its ruts over a square apart, a hex on a track alone a narrow one with no rut; one D.rand() a square, the road's squares the only
+  // ones that differ. 2. THE REEDS -- "centered in their tiles not at the waters edge": every stand with water beside its square at the edge that water is on. 3. THE WOODPILES --
+  // "an awful lot of them all random around": a farm field's one stack, three together in the far fence's line. 4. THE BARN -- "it doesn't seem party token visibility has been
+  // taken into consideration": the token stood on every square of the barn it can stand on, drawn with the barn's things and without them, how much of it shows (the share of its
+  // own pixels told apart on the canvas), and the stall over it see-through
+  if (get('mode', '') === 'fields1221') {
+    var repF1 = { checks: [], errors: [] }, WF1 = D.world, isoF1 = D.iso, InF1 = D.inn, IPF1 = D.innprops;
+    var okF1 = function (c, s) { repF1.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var endF1 = function () { if (errs.length) repF1.errors = repF1.errors.concat(errs); var f = repF1.checks.filter(function (c) { return /^FAIL/.test(c); }).length; repF1.ok = !f && !repF1.errors.length; repF1.summary = (repF1.checks.length - f) + '/' + repF1.checks.length + ' checks'; var p = document.createElement('pre'); p.id = 'out'; p.textContent = 'BENCH16 ' + JSON.stringify(repF1); document.body.appendChild(p); };
+    var failF1 = function (e) { repF1.errors.push(String(e && e.stack || e).slice(0, 900)); endF1(); };
+    try {
+      var sF1 = WF1.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(sF1); sF1.enter(); WF1.state().t = 300;
+      var MF1 = WF1.M(), onRoadF1 = {}; MF1.paths.forEach(function (P) { if (P.kind === 'road') P.hexes.forEach(function (h) { onRoadF1[h.join(',')] = 1; }); });
+      var hexF1 = function (id) { var hs = MF1.pathById[id].hexes.filter(function (h) { return MF1.road[h.join(',')] && (id === 'pitroad' || !onRoadF1[h.join(',')]); }), h = hs[hs.length >> 1]; return MF1.hex[h.join(',')]; };
+      var ROADF1 = hexF1('pitroad'), TRACKF1 = hexF1('castegut'), HOWF1 = ['grid', 'iso', 'across'];
+      var fieldF1 = function (hx, t, how, seed) {
+        var o; if (how === 'grid') o = WF1.deep(WF1.lineup(['goblin', 'goblin', 'wolf', 'ogre'], 8)); else { D.simple.setView(how); o = D.simple.fieldOpts(); }
+        D.seed = seed; var def = JSON.parse(JSON.stringify(WF1.field({ q: hx.q, r: hx.r, t: t }, o))), after = D.seed; D.seed = seed; for (var i = 0; i < def.rows.length * def.rows[0].length; i++) D.rand();
+        return { def: def, draws: after === D.seed, o: o };
+      };
+      // 1. the roads
+      var GRF1 = ['plains', 'verge', 'farms', 'hills', 'woods', 'bog', 'town', 'lake', 'gray', 'gulch', 'rift'], badF1 = [], widF1 = {}, nF1 = 0;
+      GRF1.forEach(function (t, i) { HOWF1.forEach(function (how) {
+        var a = fieldF1(ROADF1, t, how, 1221 + i), b = fieldF1(TRACKF1, t, how, 1221 + i), id = t + '-' + how; nF1++;
+        [['road', a.def], ['track', b.def]].forEach(function (z) {
+          var d = z[1], lines = {}, r = d.openRoad.ruts;
+          d.rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ',') lines[how === 'across' ? x + y : y] = 1; });
+          var w = Object.keys(lines).length; (widF1[z[0] + ' ' + how] = widF1[z[0] + ' ' + how] || {})[w] = 1;
+          var names = d.rows.some(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === ',' && /^ruts/.test(D.openroad.groundAt(d, x, y) || '')) return true; return false; });
+          if (names) badF1.push(id + ' ' + z[0] + ' the art\'s ruts inside one square');
+          if (z[0] === 'road') { var gap = r ? (r.at[1] - r.at[0]) / (how === 'across' ? Math.SQRT2 : 1) : 0; if (w !== 3 || gap < 1 || gap > 2) badF1.push(id + ' road ' + w + ' wide, ruts ' + gap.toFixed(2) + ' apart'); }
+          else if (r || w !== (how === 'grid' ? 1 : 2)) badF1.push(id + ' track ' + w + ' wide, ruts ' + !!r);
+        });
+        if (!a.draws || !b.draws) badF1.push(id + ' draws');
+        a.o.entry.forEach(function (q) { var c = a.def.rows[q[1]].charAt(q[0]); if ('#TfkD'.indexOf(c) >= 0) badF1.push(id + ' the party\'s ' + q + ' ' + c); });
+        if (t !== 'gray' && t !== 'farms') { var oth = 0; a.def.rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) !== ',' && b.def.rows[y].charAt(x) !== ',' && row.charAt(x) !== b.def.rows[y].charAt(x)) oth++; }); if (oth) badF1.push(id + ' ' + oth + ' squares off the road changed'); }
+      }); });
+      okF1(!badF1.length, '1 the roads, ' + nF1 + ' fields a way (' + GRF1.length + ' grounds, the grid, ISO, ACROSS): ' + Object.keys(widF1).map(function (k) { return k + ' ' + Object.keys(widF1[k]).join('/'); }).join(', ') + ' squares wide; the ruts on a road only, over a square apart; one D.rand() a square; only the road\'s squares differ' + (badF1.length ? ' -- ' + badF1.length + ': ' + badF1.slice(0, 6).join('; ') : ''));
+      // 3. the woodpiles, forty seeds a view, on a farm hex; and a plains hex with farms for its second ground
+      var wBad = [], wN = {}, eF1 = { q: ROADF1.q, r: ROADF1.r, t: 'farms' };
+      HOWF1.forEach(function (how) { for (var s = 0; s < 40; s++) {
+        var hx = s % 2 ? TRACKF1 : ROADF1, f = fieldF1(hx, 'farms', how, 5000 + s), k = []; f.def.rows.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row.charAt(x) === 'k') k.push([x, y]); });
+        wN[k.length] = (wN[k.length] || 0) + 1; var r0 = f.def.rows[0], x0 = k.length ? k[0][0] : 0;
+        if (k.length !== 3 || k.some(function (q, i) { return q[1] !== 0 || q[0] !== x0 + i; }) || r0.charAt(x0 - 1) !== 'f' || r0.charAt(x0 + 3) !== 'f') wBad.push(how + ' ' + s + ': ' + k.map(function (q) { return q.join(','); }).join(' '));
+      } });
+      D.seed = 77; var oP = WF1.deep(WF1.lineup(['goblin'], 8)), pP = 0; for (var sP = 0; sP < 20; sP++) pP += WF1.field({ q: eF1.q, r: eF1.r, t: 'plains', t2: 'farms', sh2: 0.5 }, oP).rows.join('').split('k').length - 1;
+      okF1(!wBad.length && !pP, '3 the woodpiles: 120 farm fields, piles a field ' + Object.keys(wN).map(function (k) { return k + ' on ' + wN[k]; }).join(', ') + ' -- three together in the far fence\'s line, a rail at each end; in 20 plains fields patched with farms ' + pP + (wBad.length ? ' -- ' + wBad.length + ' bad: ' + wBad.slice(0, 3).join('; ') : ''));
+      // 2. the reeds, as the loaded floor holds them
+      var rBad = [], rN = 0, rMid = 0;
+      ['bog', 'verge', 'lake'].forEach(function (t, i) { HOWF1.forEach(function (how) {
+        var f = fieldF1(ROADF1, t, how, 1300 + i), m = isoF1.load(f.def);
+        m.props.forEach(function (p) {
+          if (p.kind !== 'plant' || !/^reeds/.test(p.plant)) return; var wet = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(function (d) { var q = m.at(p.sq.x + d[0], p.sq.y + d[1]); return q && '~D'.indexOf(q.ch) >= 0; });
+          rN++; var e = p.edge || [0, 0]; if (!p.edge) rMid++;
+          if (!wet.some(function (d) { return d[0] * e[0] + d[1] * e[1] >= 0.3 && d[0] * e[0] + d[1] * e[1] < 0.5; })) rBad.push(t + '-' + how + ' ' + p.sq.x + ',' + p.sq.y);
+        });
+      }); });
+      okF1(rN > 60 && !rBad.length, '2 the reeds: ' + rN + ' clumps on nine fields with water, in the middle of their square ' + rMid + ', off the edge the water is on ' + rBad.length + (rBad.length ? ' -- ' + rBad.slice(0, 4).join('; ') : ''));
+      // 4. the barn, its pictures in
+      D.spr.offline = false; Object.keys(D.SHEETS).forEach(function (k) { D.SHEETS[k].image = '../deep16/' + D.SHEETS[k].image; });
+      var bt = InF1.BEATS.filter(function (b) { return b.id === 'barn'; })[0]; D.scenes.length = 0; InF1.play(bt);
+      var BF1 = D.top(), kF1 = 0; if (BF1.baking) { BF1.baking = false; BF1.enter(); } while (kF1++ < 2 && BF1.co) BF1.co.next();
+      var tk = BF1.roam.token, want = ['innprops_p1', 'innprops_p2', 'innwalls_p1', 'horse_p1', D.spr.sheetOf ? D.spr.sheetOf(tk) : null, tk.sheet].filter(function (k) { return k && D.SHEETS[k]; });
+      if (!D.canvas) { var scF1 = document.createElement('canvas'); scF1.id = 'screen'; scF1.width = 480; scF1.height = 270; document.body.appendChild(scF1); D.initCanvas(); }
+      D.spr.ensure(want).then(function () { setTimeout(function () { try {
+        var m = isoF1.map, cv = D.canvas, cx = cv.getContext('2d'), tick0 = IPF1.tick, sqs = [], out = [], low = [], zz = isoF1.zoom;
+        var shot = function () { D.draw(); return cx.getImageData(0, 0, cv.width, cv.height).data; };
+        var diff = function (a, b) { var n = 0; for (var i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 36) n++; return n; }; // (pixels told apart by eye)
+        BF1.dark = false; BF1.lightMap = null;
+        for (var y = 4; y <= 8; y++) for (var x = 6; x <= 14; x++) { var q = m.at(x, y); if (q && q.walk) sqs.push([x, y]); }
+        sqs.forEach(function (p) {
+          tk.x = p[0]; tk.y = p[1]; tk.tween = null; tk.anim = 'idle'; D.grid.setup(m, BF1.units); BF1.cache = null; m.occKey = null; isoF1.lookAt(p[0], p[1], 0); D.roam.occlude(BF1);
+          var a = shot(), hid = IPF1.seeing.groups.filter(function (g) { return g.hide; }).map(function (g) { return g.name.replace('barn_', '') + ' ' + g.x + ',' + g.y; }), units = BF1.units, props = m.props, riders = BF1.riders;
+          IPF1.tick = function () { return IPF1.seeing; };
+          BF1.units = units.filter(function (u) { return u !== tk; }); var b = shot();
+          m.props = props.filter(function (pr) { return !pr.innProp; }); m.sorted = null; BF1.riders = []; var d = shot(); BF1.units = units; var c = shot();
+          m.props = props; m.sorted = null; BF1.riders = riders; IPF1.tick = tick0;
+          var full = diff(c, d), v = full ? diff(a, b) / full : -1; out.push(p.join(',') + ' ' + Math.round(v * 100) + '%' + (hid.length ? ' (' + hid.join(', ') + ')' : '')); if (v < 0.4) low.push(p.join(','));
+        });
+        repF1.barn = out;
+        okF1(sqs.length > 15 && !low.length, '4 the barn: the token on each of its ' + sqs.length + ' squares, how much of it shows; under 40%: ' + (low.length ? low.join(' ') : 'none') + ' -- ' + out.join('; '));
+      } catch (e2) { repF1.errors.push(String(e2 && e2.stack || e2).slice(0, 900)); } endF1(); }, 60); }, failF1);
+    } catch (e0F1) { failF1(e0F1); }
+    return;
+  }
   // THE FIELD IN THE DRAWN ART (mode=field1204; the field seat, 12-04 -- Griz: "that recent 'signature mapping' with the art hasn't been applied to the random encounter map
   // generation even though we have the art to do so now, correct?"): THE WORLD's road fields (js/world.js W.field, W.fieldArt) wear the hand-made outdoor maps' art. A field
   // of every ground kind on a pinned seed -- the grid's field (W.deep, the gap 8), and the simple fight's ISO and ACROSS -- checked: 1. its rows as main made them (the hashes
@@ -45086,7 +45173,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var made = function (c) { var o = optsOf(c.how); D.seed = c.seed; var def = Wfd.field(c.e, o), after = D.seed; D.seed = c.seed; for (var i = 0; i < def.rows.length * def.rows[0].length; i++) D.rand(); return { def: def, draws: after === D.seed, w: def.rows[0].length, h: def.rows.length }; };
       CASES.forEach(function (c) { var r = made(c); c.def = r.def; c.draws = r.draws; c.hash = D.hash(r.def.rows.join('|')); c.copy = JSON.parse(JSON.stringify(r.def)); });
       // 1. the rows as main made them, one D.rand() a square
-      var MAIN = { 'plains-grid': 3205393956, 'verge-grid': 1172209103, 'farms-grid': 234887476, 'hills-grid': 3677561995, 'woods-grid': 239336388, 'wet-grid': 146067051, 'town-grid': 2998678413, 'water-grid': 3998395715, 'mtn-grid': 1460762372, 'gulch-grid': 1990783002, 'rift-grid': 864881029, 'stream-grid': 2240048310, 'patches-grid': 568514290, 'plains-iso': 2315931379, 'plains-across': 2584185412, 'farms-iso': 3867807556, 'farms-across': 166360934, 'woods-iso': 4087536158, 'woods-across': 3029874533, 'gray-iso': 603414963, 'gray-across': 3571175932 }; // (the hashes on main 96028c7a, the old js/world.js: its run of this mode, 12-04; the three mountain fields' since 12-05, his "one side of the map being the mountain": mode=sides1205)
+      var MAIN = { 'plains-grid': 3205393956, 'verge-grid': 1172209103, 'farms-grid': 1646361520, 'hills-grid': 3677561995, 'woods-grid': 239336388, 'wet-grid': 146067051, 'town-grid': 2998678413, 'water-grid': 3998395715, 'mtn-grid': 1460762372, 'gulch-grid': 1990783002, 'rift-grid': 864881029, 'stream-grid': 2240048310, 'patches-grid': 568514290, 'plains-iso': 2315931379, 'plains-across': 2584185412, 'farms-iso': 2439846763, 'farms-across': 648665102, 'woods-iso': 4087536158, 'woods-across': 3029874533, 'gray-iso': 603414963, 'gray-across': 3571175932 }; // (the hashes on main 96028c7a, the old js/world.js: its run of this mode, 12-04; the three mountain fields' since 12-05, his "one side of the map being the mountain": mode=sides1205; the three farms' since 12-21, the one woodstack at the fence: mode=fields1221; these fields are on a track's hex, its road as narrow as it was)
       var rowBad = CASES.filter(function (c) { return MAIN[c.id] !== c.hash || !c.draws; }).map(function (c) { return c.id + ' ' + c.hash + (c.draws ? '' : ' (draws)'); });
       okFd(!rowBad.length, '1 the rows of ' + CASES.length + ' fields (every ground, the grid\'s, the simple fight\'s ISO and ACROSS, a stream, patches) as main made them, one D.rand() a square' + (rowBad.length ? ' -- ' + rowBad.join('; ') : ''));
       // what each field holds
@@ -45142,7 +45229,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
             });
           });
           var rn = function (h) { return Object.keys(roadNames[h] || {}).sort().join(','); };
-          okFd(!gBad.length && rn('grid') === 'ruts_x' && rn('grid-earth') === 'ruts_x' && rn('iso') === 'verge_edge_ll,verge_edge_ur' && rn('iso-earth') === 'dirt_road_x,ruts_x' && rn('across') === 'dirt_road_x' && rn('across-earth') === 'dirt_road_x' && earthN > 50 && grassN > 200, '5 the ground: every open square of the field the open road\'s tile on its sheet (grass ' + grassN + ', bare earth ' + earthN + '), a boulder\'s square its ground, the walls\' rock and water none; the road the grid\'s ruts (' + rn('grid') + '; on earth ' + rn('grid-earth') + '), ISO\'s two verges (' + rn('iso') + '; on earth no grass verge, 12-05: ' + rn('iso-earth') + '), ACROSS\'s diagonal plain dirt (' + rn('across') + '; ' + rn('across-earth') + ')' + (gBad.length ? ' -- ' + gBad.slice(0, 6).join('; ') : ''));
+          okFd(!gBad.length && rn('grid') === 'dirt_road_x' && rn('grid-earth') === 'dirt_road_x' && rn('iso') === 'verge_edge_ll,verge_edge_ur' && rn('iso-earth') === 'dirt_road_x' && rn('across') === 'dirt_road_x' && rn('across-earth') === 'dirt_road_x' && earthN > 50 && grassN > 200, '5 the ground: every open square of the field the open road\'s tile on its sheet (grass ' + grassN + ', bare earth ' + earthN + '), a boulder\'s square its ground, the walls\' rock and water none; the track plain dirt on the grid, no ruts since 12-21 (' + rn('grid') + '; on earth ' + rn('grid-earth') + '), ISO\'s two verges (' + rn('iso') + '; on earth no grass verge, 12-05: ' + rn('iso-earth') + '), ACROSS\'s diagonal plain dirt (' + rn('across') + '; ' + rn('across-earth') + ')' + (gBad.length ? ' -- ' + gBad.slice(0, 6).join('; ') : ''));
           var pBad = [], tally = { trees: 0, fences: 0, rails: 0, piles: 0, water: 0, reeds: 0, low: 0, cave: 0, rockArt: 0, chips: 0, rough: 0 };
           CASES.forEach(function (c) {
             var m = M2[c.id], d = m.def;

@@ -1816,7 +1816,9 @@
     In.BAY.stalls.forEach(function (s, i) {
       if (i === 1 && f && f.doranAway) return;
       B.riders.push({ x: s[0], y: s[1], dx: -0.5, sheet: In.BAY.sheet, facing: D.spr.facingFor(s[2], s[3]), gz: 0, foot: [1, 2], stall: true, anim: 'idle', animT: 0, depth: s[0] + s[1] + 1 + In.STALL_D }); // (depth: after its stall, before the stall's near rails drawn again over it -- js/innprops.js THE STALL'S NEAR RAILS, 12-08) // (dx: in the middle of its two-square stall, not against the barn's wall -- seen in a pane, 11-24)
-      for (var j = 0; j < 2; j++) { var sq = B.map.at(s[0], s[1] + j); if (sq) sq.walk = false; }
+      // (both columns of its stall, 12-21, the seat fields-1221: it is drawn down the stall's middle, and the token could stand on the column beside it, inside the horse, a tenth of
+      // it showing -- mode=fields1221; the SRD's horse is Large, its space the stall's two squares by two)
+      for (var i2 = 0; i2 < 2; i2++) for (var j = 0; j < 2; j++) { var sq = B.map.at(s[0] - i2, s[1] + j); if (sq) sq.walk = false; }
     });
   };
   // the bay out of the barn on a night the team went north with the pair (In.doranDrive's `loose`): Doran to the barn's door, the bay led out behind him at his heel, a step

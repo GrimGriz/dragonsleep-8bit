@@ -1206,13 +1206,20 @@
   var FIELD_SIDE = { mtn: { far: [['#', 0.85], ['r', 1]], open: ['near', 'end'] }, gulch: { open: ['end'] }, rift: { open: ['end'] } };
   function fieldKind(t, wet) { return /^(black|gray|coastal)$/.test(t) ? 'mtn' : t === 'woods' ? 'woods' : t === 'hills' || t === 'foothills' ? 'hills' : t === 'gulch' ? 'gulch' : wet || t === 'bog' ? 'wet' : t === 'farms' ? 'farms' : t === 'verge' ? 'verge' : t === 'town' ? 'town' : t === 'lake' || t === 'sea' ? 'water' : t === 'rift' ? 'rift' : 'plains'; }
   W.groundName = function (t) { return M.terr[t].name.replace(/^the /i, '').replace(/ \(.*\)$/, ''); }; // ("on the Verge", not "on the the Verge (grass)")
+  // A WAGON'S ROAD AND A TRACK (2026-12-21, the seat fields-1221; Griz on eyes-field-woods-1204: "sort of, 5 foot with ruts in it seems smaller than a wagon road - and if not
+  // wagons probably no ruts"): a hex on one of the map's roads (its paths of kind 'road': the Pit road, the mile, the pirate road, the way to Newland, the Coldridge Route)
+  // has a road three squares wide across its field, its outer squares half verge, the ruts a wagon's wheels apart (`openRoad.ruts`, js/openroad.js OR.ruts); a hex on a track
+  // alone (kind 'track': the Galleries road, the Castegut road, the feed track) keeps the narrow way it had, plain dirt with no ruts. On every ground, the grid's field and
+  // the simple fight's two (o.wagon: its squares)
+  W.wagonRoad = function (e) { return !!M.road[K(e.q, e.r)] && M.paths.some(function (P) { return P.kind === 'road' && (P.id === M.road[K(e.q, e.r)].id || (P.hexes || []).some(function (h) { return h[0] === e.q && h[1] === e.r; })); }); };
+  W.GAUGE = 0.6; // (a rut's distance from the road's middle, in squares: the wheels 6 ft apart under a 10 ft wagon)
   W.field = function (e, o) {
     var w = (o && o.w) || 16, h = (o && o.h) || 7, rows = [], road = !!M.road[K(e.q, e.r)], t = e.t, wet = e.wet || t === 'bog';
-    var inLane = (o && o.lane) || function (x, y) { return x >= 3 && x <= 10 && y >= 1 && y <= 5; }, onRoad = (o && o.road) || function (x, y) { return y === 3; };
+    var inLane = (o && o.lane) || function (x, y) { return x >= 3 && x <= 10 && y >= 1 && y <= 5; }, wagon = road && W.wagonRoad(e), onRoad = wagon ? (o && o.wagon) || function (x, y) { return y >= 2 && y <= 4; } : (o && o.road) || function (x, y) { return y === 3; };
     var k1 = fieldKind(t, wet), k2 = e.t2 && e.sh2 >= 0.1 && e.t2 !== t ? fieldKind(e.t2, false) : null, sh2 = k2 ? Math.min(0.5, e.sh2) : 0, salt = Math.floor(S ? S.t * 7 : 0);
     var river = M.paths.some(function (P) { return P.kind === 'river' && P.hexes && P.hexes.some(function (x) { return x[0] === e.q && x[1] === e.r; }); }), rx = -1;
     if (river) { var cols = []; for (var cx = w - 3; cx > w / 2; cx--) cols.push(cx); cols.push(w - 2, w - 1); for (var ci = 0; ci < cols.length && rx < 0; ci++) { var free = true; for (var cy = 0; cy < h; cy++) if (inLane(cols[ci], cy)) free = false; if (free) rx = cols[ci]; } } // (the stream: a column the lineup leaves free, toward the far side, else the field's edge)
-    var earth = []; // (the squares whose ground is bare earth, not grass: the mountains', a gulch's and the Rift's -- W.fieldArt)
+    var earth = [], farmPiles = k1 === 'farms'; // (the squares whose ground is bare earth, not grass: the mountains', a gulch's and the Rift's -- W.fieldArt)
     for (var y = 0; y < h; y++) {
       var row = '', er = '';
       for (var x = 0; x < w; x++) {
@@ -1223,6 +1230,7 @@
         else if (x === rx) ch = r0 < 0.75 ? '~' : 'D';
         else if (edge || !lane) {
           var FS = FIELD_SIDE[kind], P = side === 'far' && FS && FS.far || FIELD[kind][edge ? 0 : 1]; for (var pi = 0; pi < P.length; pi++) if (r0 < P[pi][1]) { ch = P[pi][0]; break; }
+          if (ch === 'k' && kind === 'farms') ch = '.'; // (no woodpile out in the crops: W.woodStack, 12-21)
           if (ch === '#' && side && FS && FS.open && FS.open.indexOf(side) >= 0) ch = 'r'; // (an open edge: no wall, rough ground -- FIELD_SIDE)
         }
         else ch = wet && r0 < 0.12 ? '~' : '.';
@@ -1230,10 +1238,32 @@
       }
       rows.push(row); earth.push(er);
     }
+    if (farmPiles) W.woodStack(rows, e.q * 1009 + e.r);
     var def = D.MAPS['world-field'] = { name: M.terr[t].name.replace(/^the /, 'The ').replace(/^./, function (c) { return c.toUpperCase(); }), sub: 'the road, ' + W.timeOfDay(), step: 10, ground: 'earth', rows: rows,
       entry: (o && o.entry) || [[8, 3], [8, 2], [8, 4], [9, 3], [9, 1], [9, 5], [8, 1], [8, 5]], foes: [], wave: null };
     if (k1 === 'mtn') W.mountainSide(def, o, inLane);
-    return W.fieldArt(def, k1, earth, t, e.q * 1009 + e.r);
+    W.fieldArt(def, k1, earth, t, e.q * 1009 + e.r);
+    if (wagon) def.openRoad.ruts = W.rutLines(rows, def.openRoad.along);
+    return def;
+  };
+  // where a wagon road's two ruts lie: along x, the grid's y of each line; on the diagonal ('xy'), the x + y of each (a square's own corner its 0)
+  W.rutLines = function (rows, along) {
+    var lo = 1e9, hi = -1e9; rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) === ',') { var n = along === 'x' ? y : x + y; lo = Math.min(lo, n); hi = Math.max(hi, n); } });
+    if (hi < 0) return null;
+    var mid = along === 'x' ? (lo + hi + 1) / 2 : (lo + hi) / 2 + 1, g = W.GAUGE * (along === 'x' ? 1 : Math.SQRT2);
+    return { along: along, at: [mid - g, mid + g] };
+  };
+  // THE FARM'S WOOD, ONE STACK AT THE FENCE (12-21, Griz on eyes-field-farms-1204's woodpiles: "yes, but there's an awful lot of them all random around in a way that doesn't
+  // make sense" -- one square in 25 of the field held one): a farm field has one stack, three piles side by side in the line of its far fence, a rail at either end of it; no
+  // pile anywhere else. By the hex, no dice (the seeds hold), clear of the road and of water. Its squares stand in the way and give half cover as a pile and a rail ever did
+  W.WOOD = 3;
+  W.woodStack = function (rows, salt) {
+    var r = rows[0], n = W.WOOD, spots = [];
+    for (var x = 2; x + n < r.length - 2; x++) if (!/[,~D]/.test(r.substr(x - 1, n + 2))) spots.push(x);
+    if (!spots.length) return null;
+    var at = spots[D.hash('wood:' + salt) % spots.length], s = 'f'; for (var i = 0; i < n; i++) s += 'k';
+    rows[0] = r.slice(0, at - 1) + s + 'f' + r.slice(at + n + 1);
+    return at;
   };
   // THE MOUNTAIN'S SIDE CLIMBS (RULED 12-05, Griz, on the field seat's three mocks for his "should the mountain roads ascend/descend instead of being flat?": "B looks
   // good" -- B, the slope across the road, not the road climbing along it): on a mountain field the rows between the lineup and the mountain's rock rise one step (2.5 ft)
@@ -1260,8 +1290,8 @@
   // THE FIELD IN THE DRAWN ART (2026-12-04, the field seat; Griz: "that recent 'signature mapping' with the art hasn't been applied to the random encounter map generation
   // even though we have the art to do so now, correct?" -- it had not): the field wears what the hand-made outdoor maps wear since 12-02 and 12-03, each a flag on its def that
   // its layer reads as the map loads --
-  //   the ground: the open road's (js/openroad.js `openRoad`): grass, rough grass on 'g' and 'r', the road along the field's x as the art's road (one square wide its ruts,
-  //     the simple fight's two its verges; ACROSS's road runs on the diagonal, plain road dirt), bare earth where the ground is the mountains', a gulch's or the Rift's
+  //   the ground: the open road's (js/openroad.js `openRoad`): grass, rough grass on 'g' and 'r', the road along the field's x as the art's road (a wagons' road
+  //     three squares, its verges and its ruts; a track plain dirt, no ruts: W.wagonRoad, 12-21; ACROSS's road runs on the diagonal, plain road dirt under its ruts), bare earth where the ground is the mountains', a gulch's or the Rift's
   //     (`earth`); the '#' kept rock (`keep`: no bank or wall stood on it, and no ring -- the maps header's rule since 12-03); the field's rails ('f') the roadside's fence;
   //   the plants (js/plants.js `plants`): every tree ('T') the art's, by the ground, bushes and stumps among them, low plants on the rough grass, reeds where water meets land;
   //   the water (js/waterart.js `waterArt`): the drawn water that moves on '~' and 'D', a stream its own loop, to the square's edge (no shore: the field's water lies in ones and twos);
@@ -1362,7 +1392,7 @@
   W.deep = function (LU) {
     var dy = W.DEEP.dy, sh = function (q) { return [q[0], q[1] + dy]; };
     return Object.assign({}, LU, { h: W.DEEP.h, dy: dy, foes: LU.foes.map(function (f) { return Object.assign({}, f, { at: sh(f.at) }); }), entry: LU.entry.map(sh), camp: sh(LU.camp),
-      lane: function (x, y) { return LU.lane(x, y - dy); }, road: function (x, y) { return y === 3 + dy; } });
+      lane: function (x, y) { return LU.lane(x, y - dy); }, road: function (x, y) { return y === 3 + dy; }, wagon: function (x, y) { return y >= 2 + dy && y <= 4 + dy; } });
   };
   // THE CAMP'S FIRE (RULED 10-21, Griz: "add a campfire when the party encounters during a camp"): a fight in the night's watches (o.camp, js/house.js H.runNight) has the
   // camp's fire on the field behind the party -- a light as a torch's (bright 20 ft, dim 20 more: the SRD names no campfire), drawn by js/campfire.js CF.fieldFire

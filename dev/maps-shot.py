@@ -1,6 +1,6 @@
 """A fight map headless (the maps seat, 12-03, after dev/solskaft-shot.py): a fight's floor as it opens, the canvas to dev/shots/map-<name>[-<tag>].png.
   python dev/maps-shot.py "<door's query>" [tag] [cx,cy] [zoom] [frames]
-    the door's query as the page takes it: "fight=stair&lvl=3", or the class floor "npc=goblin&map=cavern&lvl=3", or THE WORLD's road field "field=woods" (&how=iso|across, &river, &fseed=);
+    the door's query as the page takes it: "fight=stair&lvl=3", or the class floor "npc=goblin&map=cavern&lvl=3", or THE WORLD's road field "field=woods" (&how=iso|across, &river, &way=pitroad, &fseed=);
     cx,cy: the square the camera looks at (else the fight's own); zoom: a zoom step, 0 the closest; frames: D.update() steps before the shot (60)
 For a worktree that can't be served (dev/bench16.py's browser, the page beside deep16/index.html so its art resolves; removed after)."""
 import base64, os, re, subprocess, sys, tempfile
@@ -37,6 +37,7 @@ D.loadImages(D.spr.images(), function () {
     var Wf = D.world, WSf = Wf.make('?world&fresh&noenc'); D.scenes.length = 0; D.push(WSf); WSf.enter(); Wf.state().t = 300;
     var Mf = Wf.M(), e0f = Mf.hex[Object.keys(Mf.road).sort()[0]], hwf = /[?&]how=(iso|across)\\b/.exec(Q), fs = /[?&]fseed=(\\d+)/.exec(Q), rh = null;
     if (/[?&]river\\b/.test(Q)) Mf.paths.some(function (P) { if (P.kind === 'river' && P.hexes && P.hexes.length) { rh = P.hexes[0]; return true; } return false; });
+    var wy = /[?&]way=([a-z]+)/.exec(Q), Pw = wy && Mf.pathById[wy[1]]; if (Pw) e0f = Mf.hex[Pw.hexes[Pw.hexes.length >> 1].join(',')] || e0f; // (&way=pitroad: a hex in the middle of that way, a wagons' road; the first road hex is the Castegut track's -- 12-21)
     var ef = { q: rh ? rh[0] : e0f.q, r: rh ? rh[1] : e0f.r, t: fq[1] };
     var of = hwf ? (D.simple.setView(hwf[1]), D.simple.fieldOpts()) : Wf.deep(Wf.lineup(['goblin', 'goblin', 'wolf', 'ogre'], 8));
     D.seed = fs ? +fs[1] | 0 : 1204; D.MAPS.fieldshot = Wf.field(ef, of); if (!/[?&]map=/.test(Q)) Q += '&map=fieldshot'; if (!/[?&]npc=/.test(Q)) Q += '&npc=goblin,goblin,wolf';
