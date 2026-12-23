@@ -172,8 +172,8 @@ PATCHLOG lines, drafted:
 | The hold | a drider, two drow, two giant and three phase spiders | 12,250, a little DEADLY | 40 | 5.6 | 83 in 100 | 0.07 |
 | The giant's cut | a stone giant, six duergar | 10,250, HARD | 40 | 3.5 | 86 in 100 | 0.12 |
 
-  **Still won every time.** The bigger numbers barely moved it: at the first sizes the four kept 90, 86 and 85 in 100. What did bite, in 15 fights: two stone giants and one duergar (12,000, DEADLY), 76 in 100 left and 0.6 down a fight. A few big foes hurt this party; many small ones do not. The lists are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`; `python dev/warway-probe.py 40 8` measures them.
-- **Benches:** `roadcaves1223` (20 checks: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (15: each fight got away from and won, the stores, the giant).
+  **Fresh, all three are won every time. As the hold is really met it is not:** straight from the gallery with no bed between, wounds and spent spells carried down, the four came in with 88 in 100 and **won 37 of 40**, 7.8 rounds, 57 in 100 left, 0.85 down a fight (`python dev/warway-probe.py 40 8 GH`). That is inside the plan's 75 to 95, so nothing was added and no bed was put in the gallery. The lists are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`. For item 19: two stone giants and one duergar (12,000) left them 76 in 100 in 15 fresh fights, the only thing tried that bit a fresh party.
+- **Benches:** `roadcaves1223` (21 checks, the two blades at the pocket's rest among them: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (15: each fight got away from and won, the stores, the giant).
 - **Seat gate:** GREEN, 67 checks, on `c12e5b6`; and at the lane's close GREEN, 71 checks, on `0b1b483`, all three lanes' work in it.
 - **Seen:** still pictures of all five floors and the cut seal. **Not seen:** any of it in motion, a fight on them, or the two scenes on their faces.
 - **Stand-ins:** art-wanted 146, 147, 148.
