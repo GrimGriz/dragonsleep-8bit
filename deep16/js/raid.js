@@ -2,7 +2,8 @@
    The first game's scene (first/js/deep.js S.raid, S.captain, S.leavings), its words by R.say8, on the station's own squares (js/highway3n.js HW.LAMP3); the rest is the seat's, RD.L.
      THE WAY IN   the south hall (js/wordbelow.js WB.HALL): GO IN; CREEP UP FIRST, a Stealth check for the party at the pace of the middle of it, DC 13 (invented.json raid-creep):
                   made, every one of them is caught unaware and loses the first round; NOT YET backs them down the hall
-     THE FIGHT    the drow captain, the spell-weaver, and drow: RD.WITH of them with Brann and Hedda beside the party, RD.ALONE without. Neither of the two can die in it (`fated`).
+     THE FIGHT    the drow captain, the spell-weaver, and the first RD.WITH of the rest with Brann and Hedda beside the party (six drow and five giant spiders: 5,400 XP x 2.5 = 13,500, the top
+                  of HARD for six with the four's lines at 1.4, QUEUE item 19), RD.ALONE without (four and two: 11,750, the same for four). Neither of the two can die in it (`fated`).
                   Left by the south hall, the drow keep the lamp and it is fought again whole
      AFTER IT     raidWon: Brann lights the tower, seen; he and Hedda stay (figures of the station: she keeps the wheel in Geir's place). Alone: the four light it, and Hroar and Sif
                   come up behind them to keep it. The bed, the save and the wheel are HW.lamp3Held's. Geir lies in the barrack end with the knife. The axe is under the drow's leavings
@@ -11,8 +12,8 @@
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, WB = HW && HW.WORD, PN = HW && HW.PIN;
   if (!WB || !PN) return;
-  var KEY = HW.LAMP3, S3 = HW.STATION3, RD = HW.RAID = { WITH: 12, ALONE: 6, DC: 13, TWO: ['brann', 'hedda'],
-    FOES: [['drow', 12, 38], ['spellweaver', 12, 33], ['drowling', 10, 40], ['drowling', 13, 40], ['drowling', 8, 38], ['drowling', 14, 37], ['drowling', 6, 40], ['drowling', 18, 38], ['drowling', 8, 33], ['drowling', 14, 32], ['drowling', 5, 36], ['drowling', 18, 34], ['drowling', 7, 41], ['drowling', 17, 41], ['drowling', 10, 34], ['drowling', 14, 34], ['drowling', 6, 34], ['drowling', 19, 37]], // (the grid's `drow` is the first game's drowcaptain, its `drowling` the first game's drow: D.kind8)
+  var KEY = HW.LAMP3, S3 = HW.STATION3, RD = HW.RAID = { WITH: 11, ALONE: 6, DC: 13, TWO: ['brann', 'hedda'],
+    FOES: [['drow', 12, 38], ['spellweaver', 12, 33], ['drowling', 10, 40], ['drowling', 14, 37], ['giantspider', 6, 38], ['drowling', 8, 38], ['giantspider', 17, 36], ['drowling', 6, 34], ['drowling', 18, 38], ['giantspider', 9, 34], ['drowling', 14, 32], ['giantspider', 6, 30], ['giantspider', 17, 30]], // (the grid's `drow` is the first game's drowcaptain, its `drowling` the first game's drow: D.kind8)
     SEATS: { brann: [11, 44], hedda: [12, 44] }, BARS: [[9, 41], [10, 41], [13, 41], [14, 41]], GEIR: [7, 30], LEAVINGS: [10, 32], TOWER: [S3.tower[0], S3.tower[1] + 1] };
   var L = RD.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwrd-*-1223)
     again: 'The crates are back across the hall\'s end, and there is a gap in them that was not there before. They know what you sound like now.',

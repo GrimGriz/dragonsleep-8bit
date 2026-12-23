@@ -82,6 +82,15 @@
   };
   var setup0 = R.setup;
   R.setup = function (B) { var out = setup0.apply(this, arguments); if (R.def && WY.keeps(R.def.key)) try { WY.tend(B); } catch (e) { } return out; };
+  // THE TABLE GROWS WITH WHO WALKS (invented.json recut-ladder: "random groups grow with the guests present"; the first game's own, first/js/deep.js EV.guestWeight and EV.pickGroup, number
+  // for number, Pyro at 1.5 on his 09-30b "do 1.5, he'll likely tank a lot in that plate"): the road's floors never had it on the grid, so nine met what four met
+  RH.WEIGHT = { pyro: 1.5, halldor: 1, brann: 1, hedda: 1, ingrith: 0.5 }; // (a trooper a half; the wounded half of theirs)
+  RH.weight = function (B) { return ((B && B.roam && B.roam.members) || []).reduce(function (a, u) { if (!u.src || !u.src.guest || u.hp <= 0) return a; var w = RH.WEIGHT[u.src.key || u.src.id] || 0.5; return a + (u.src.wounded ? w / 2 : w); }, 0); };
+  var pick0 = R.pick;
+  R.pick = function (zone) {
+    var p = pick0.apply(this, arguments), B = D.battle, w = p && /^hw\d/.test(zone || '') && B && B.roam ? RH.weight(B) : 0; if (!(w > 0) || !p.list.length) return p;
+    var want = Math.round(p.list.length * (4 + w) / 4), base = p.list.slice(); for (var i = 0; p.list.length < want; i++) p.list.push(base[i % base.length]); return p;
+  };
   var paint0 = Cn.paintPin;
   Cn.paintPin = function (ctx, B) {
     paint0.apply(this, arguments); if (!B || B.menu || !B.roam || B.roam.mode !== 'walk') return; if (B.t % 60 === 0) WY.tend(B);

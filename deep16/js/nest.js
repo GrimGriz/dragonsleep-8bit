@@ -5,7 +5,7 @@
    (first/js/deep.js S.brood, S.cocoon), its words by R.say8; the rest is the seat's, NS.L.
      THE NECK opens with Halldor in the party, or once the nest is done.
      THE FIGHT, on the floor: the broodmother and NS.FOES' phase spiders. Nobody of the five can die in it (js/petition.js, `fated`). SIZED by the DMG for the nine who stand in it at
-       7, 6 and 4: her and five are 5,800 XP x 1.5 = 8,700, HARD (6,800 to 10,200); measured by dev/nest-probe.py. Left by the south, she keeps to her chamber: fought again whole.
+       7, 6 and 4: the four's lines at 1.4 for their maximum hit dice (his 12-23 word), her and six are 6,500 XP x 2 = 13,000, just at DEADLY (12,920); QUEUE item 19, dev/nest-probe.py. Left by the south, she keeps to her chamber: fought again whole.
      AFTER: the draught nobody felt before ("She was in front of it"), which is how the drow come up (PLAN, the one idea). Halldor takes his own home: nestCrushed, nestHome.
      THE COCOONS: three of them the lost patrol's gear, opened once it is done. */
 'use strict';
@@ -13,7 +13,7 @@
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, SK = D.solskaft, PT = HW && HW.PETITION, PN = HW && HW.PIN;
   if (!PT || !PN) return;
   var NS = HW.NEST = { KEY: 'hw_nest', HOURS: 0.25, TOP: 2, FLAG: 'nestCrushed',         // (TOP: the first game's row 0 is this floor's row 2)
-    HER: [10, 6], LINE: [6, 14, 12, 1], SPIDERS: 5,
+    HER: [10, 6], LINE: [6, 14, 12, 1], SPIDERS: 6,
     FOES: [['broodmother', 10, 6], ['phasespider', 6, 9], ['phasespider', 15, 9], ['phasespider', 4, 11], ['phasespider', 18, 10], ['phasespider', 10, 10], ['phasespider', 13, 8], ['phasespider', 8, 11]],
     SEATS: { halldor: [9, 13], hwst1: [7, 13], hwst2: [15, 13], hwst3: [13, 13], hwst4: [5, 13] },
     LOOT: { '3,9': 'diamond', '19,10': 'greaterpotion', '16,5': 'dwarfplate' } };
