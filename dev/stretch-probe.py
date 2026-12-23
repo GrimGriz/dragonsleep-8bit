@@ -1,18 +1,20 @@
 """A stretch of the king's road, measured from bed to bed (2026-12-23, the road seat on the road to Deepholm's door, item 19), on his word: "I think the difficulty is also about testing
 the resource management (i.e. spell slots) over multiple fights." The class tactics play the four; hit points, slots, hit dice and the pack are carried; the random fights are on.
+  python dev/stretch-probe.py [runs] [level] [stretch,stretch,...] [rest: 1 or 0] [workers] [hw4=20-34] [hut=40]
   python dev/stretch-probe.py [runs] [level] [stretch,stretch,...] [rest: 1, 0, ai, hut or hut2] [workers]
   1 Second Lamp to Halldor (the king) - 2 Second Lamp to the nest (Halldor, four) - 3 Second Lamp to the raid (Brann, Hedda) - 4 Third Lamp to the caves' pocket - 5 Third Lamp to the door"""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bench16
-A = sys.argv[1:] + [''] * 5
+X = dict(a.split('=') for a in sys.argv[1:] if '=' in a)  # (hw4=20-34: a table's rate tried; hut=40: one Tiny Hut, raised when the slots fall under that)
+A = [a for a in sys.argv[1:] if '=' not in a] + [''] * 5
 N, LVL, SS, REST, W = int(A[0] or 20), A[1] or '8', (A[2] or '1,2,3,4,5').split(','), A[3] or '1', int(A[4] or 3)
-SET = {'1': 'phasespider,phasespider,phasespider', '2': 'broodmother', '3': 'spellweaver', '4': 'drider', '5': 'earthelemental,earthelemental'}  # (the stretch's last set fight, by its foes)
+SET = {'1': 'phasespider,phasespider,phasespider', '2': 'broodmother', '3': 'spellweaver', '4': 'drider', '5': 'earthelemental'}  # (the stretch's last set fight, by its foes)
 CHUNK = 2
 def part(j):
     s, k = j
-    return s, bench16.run({'mode': 'stretchmeasure', 's': s, 'n': str(min(CHUNK, N - k)), 'seed': str(1 + k * 7), 'lvl': LVL, 'rest': REST})
+    return s, bench16.run({'mode': 'stretchmeasure', 's': s, 'n': str(min(CHUNK, N - k)), 'seed': str(1 + k * 7), 'lvl': LVL, 'rest': REST, **X})
 JOBS = [(s, k) for s in SS for k in range(0, N, CHUNK)]; got = {s: [] for s in SS}; bad = []
 with ThreadPoolExecutor(W) as ex:
     for s, r in ex.map(part, JOBS):
