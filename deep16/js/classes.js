@@ -401,7 +401,7 @@
     // General's Grimoire (Tiny Hut, the two Scourges) he carries, never learned: the story build's reward. The max hit die a level, a boss (the seat's call)
     generalgrim: { name: 'General Grimlock Grim', named: true, cls: 'wizard', lvl: 7, maxLvl: 9, race: 'halfelf', subclass: 'the Abjurationist', look: 'generalgrim_p1',
       abil: { str: 16, dex: 13, con: 13, int: 9, wis: 8, cha: 8 }, asis: true, maxhp: true, specialist: 'abjuration',
-      known: ['mageArmor', 'shield', 'protectionfromevilandgood', 'dispelmagic', 'counterspell', 'protectionfromenergy'],
+      known: ['mageArmor', 'shield', 'protectionfromevilandgood', 'dispelmagic', 'counterspell', 'protectionfromenergy', 'deathhandsscourge'], // (Garland's own out of his Grimoire, the one not abjuration: 12-23, Griz, "Garlands and back to beholda after bite attack, heals from Garlands necro hand" -- js/generalcut.js)
       equip: { weapon: null, armor: null }, alt: null, grimlock: true, twoActions: true,
       naturals: { claw: { name: 'Claw', dice: '1d6', type: 'slashing' }, bite: { name: 'Bite', dice: '1d8', type: 'piercing' } }, combo: ['claw', 'claw', 'bite'] },
     ingrith: { overlay: true, name: 'Ingrith', named: true, look: 'ingrith_p2' /* (12-03, art-wanted 112: her own drawn fight figure, the art desk's INGRITH-P2, tools/ingrith-fight-sheet.py; ingrith_p0, the LPC composite, retires) */, cls: 'cleric', lvl: 4, slots: [4, 3], subclass: 'Life Domain', race: 'dwarf', abil: { str: 12, dex: 10, con: 14, int: 13, wis: 16, cha: 13 },
@@ -758,6 +758,7 @@
       var combo = (h.combo || [Object.keys(nat)[0]]).map(function (k) { return nat[k]; });
       u.weapon = combo[0]; u.combo = combo.length > 1 ? combo : null; u.alt = null;
     }
+    if (h.id === 'generalgrim' || h.name === 'General Grimlock Grim') u.necroHand = (D.generalCut && D.generalCut.HEAL) || true; // (Garland's necrotic heals him: js/magic.js, 12-23)
     if (h.twoActions) u.twoActions = true; // (two actions a turn, never two spells: js/tactics.js TX.turn)
     u.plays = window.DS.R.playsFix(h.plays) || null; u.metamagic = h.metamagic || null; u.hunterDef = h.hunterDef || null; u.prey = h.prey || null; u.pact = h.pact || null; u.tome = h.tome || null; // (js/features.js reads them)
     // Pact of the Blade (SRD 5.1): proficient with the pact weapon while she wields it, and it counts as magical

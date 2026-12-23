@@ -19,11 +19,18 @@ SEED = int(sys.argv[4].split('=')[1]) if len(sys.argv) > 4 else 1
 WORKERS = min(6, os.cpu_count() or 4); CHUNK = 10
 
 
+OFF = {'norage': 'rage', 'nogarland': 'garland', 'noback': 'back'}  # (a cell's `+norage+nogarland+noback`: 12-23's three, each off by itself)
+
+
 def part(j):
-    c, k, n = j; v = c.split('x'); q = {'mode': 'grimmeasure', 'glvl': v[0], 'ghp': v[1], 'lvl': LVL, 'n': str(n), 'seed': str(SEED + k)}
+    c, k, n = j; v = c.split('+')[0].split('x'); q = {'mode': 'grimmeasure', 'glvl': v[0], 'ghp': v[1], 'lvl': LVL, 'n': str(n), 'seed': str(SEED + k)}
     if len(v) > 2: q['step'] = v[2]
     if len(v) > 3: q['slam'] = v[3]
     if len(v) > 4: q['old'] = '1'
+    for w in c.split('+')[1:]:  # (and `leg0`, `leg1`, `leg3`: his legendary Garland's a round; `healdealt`, `healfull`)
+        if w in OFF: q[OFF[w]] = '0'
+        elif w.startswith('leg'): q['leg'] = w[3:]
+        elif w.startswith('heal'): q['heal'] = w[4:]
     return c, bench16.run(q)
 
 
@@ -37,6 +44,7 @@ def screens(rows):
     for x in rows: did.update(x['did']); hit.update(x['hit'])
     m = max(1, len(rows))
     did_hit = ' | slams %.1f for %.1f | gazes at Lymen %.1f, held %.1f | grimlock blows %.1f, at the gazed %.1f' % tuple(hit[k] / m for k in ('slam', 'slamDmg', 'gazeLy', 'gazedLy', 'grim', 'grimGazed'))
+    did_hit += ' | his turns %.1f, ended by her %.1f, Garland\'s %.1f, healed %.1f' % tuple(hit[k] / m for k in ('gTurns', 'gBack', 'garl', 'fed'))
     return '       screens %.1f a fight: %s | turns taken %.2f, at a friend %.2f | %s' % (sum(len(x['scr']) for x in rows) / m, ', '.join(out) or 'none', sum(x['dom'][0] for x in rows) / m, sum(x['dom'][1] for x in rows) / m, ' '.join('%s %.1f' % (k, v / m) for k, v in sorted(did.items()))) + did_hit
 
 

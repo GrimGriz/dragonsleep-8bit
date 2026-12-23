@@ -876,7 +876,9 @@
       if (!caught.length && !globeLines.length) lines.push('  {g}no one in it.{/}');
       B.cardCut(lines, 7, 420, D.clog ? D.clog.area(B, u, sp, each) : undefined); // (the combat log's shorthand, each one caught from the same save and share as its line: js/clog.js, 12-02)
       yield { fx: 1 };
+      var drank = u.necroHand && sp.el2 === 'necrotic' ? hits.reduce(function (n, h) { return n + (!G.hostile(u, h[0]) ? 0 : u.necroHand === 'full' ? d2 /* (the whole of the necrotic roll for each caught, saved or not) */ : Math.min(Math.max(0, h[0].hp), B.typed(h[0], h[3] || 0, 'necrotic').n)); }, 0) : 0; // (the General's: what the necrotic took off his foes is his, below)
       hits.forEach(function (h) { B.hurtAll(h[0], [[h[1], sp.el], [h[3] || 0, sp.el2]], MAGIC); }); // (each kind its own hurt, as Flame Strike's: grimoire.js -- one concentration save on the sum, B.hurtAll)
+      if (drank > 0 && !u.dead && u.hp > 0) { var fed = B.heal(u, drank); if (fed !== 0) B.card(['{p}The death in it feeds ' + u.name + '{/}: {n}+' + drank + '{/}'], 200); }
       // Thunderwave: a failed save is pushed 10 ft straight away from the caster (stopped by a wall, a creature, the edge)
       if (g.shape === 'wave') hits.forEach(function (h) { if (!h[2]) M.push(B, u, h[0], 2); });
       // Ice Storm: "Hailstones turn the storm's area of effect into difficult terrain until the end of your next turn" (SRD 5.1 -- 10-03, the register said

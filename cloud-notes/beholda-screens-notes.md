@@ -16,7 +16,19 @@ His words: *"Up melee damage, baleful gaze ly, with grimlock weighting heavy tar
 - **His grimlocks** (`GC.gazePrey`): the gazed one in reach, or in a walk that draws no blow, the heaviest first; one a blow would drop (8 HP or less) comes before.
 - **Measured**, 80 fights: won 64, 1.07 downs, 1.43 turns taken, her slams 11 damage a fight (5 before), 2.5 gazes at Lymen and 1.1 held, 2.3 grimlock blows a fight at the gazed. The same 80 seeds after the first pass: won 69, 0.74 downs, 1.34 turns.
 
+## The General, the same day
+
+His words: *"Grimlocks get barbarian rage when he goes down. Garlands and back to beholda after bite attack, heals from Garlands necro hand"*; *"Test legendary action with that Garland since it's off script that it heals anyway, which means we can make the healing better."*; then *"Push"*, on the bench's bold row.
+
+- **Rage in place of the run** (`GC.RAGE`): his 12-22 ruling that they run is replaced.
+- **His turn** (`GC.GARLAND`, `GC.BACK`): claw, claw, bite; Deathhand's Searing Scourge (his one spell not abjuration) when it catches one of theirs and none of his own; back toward Beholda whatever blow it draws. **Legendary**, one a round, 4th-level strength, no slot (`scourge` in js/traits.js). It heals him the whole necrotic roll for each caught.
+- **Measured**, 120 fights a row: before the legendary 94 won, 1.2 downs, 4 HP healed; the bigger heal alone 92; the legendary in place of his own-turn cast 88; both, as pushed, 79 won, 1.7 downs, 3.9 casts, 16 HP healed. Three a round: 21 of 40.
+- **Bench:** `general1223`; `generalcut1222` and `general1110` brought to the new rules.
+
 PATCHLOG lines, drafted for whoever lands them (no hash yet):
+
+- 2026-12-23 · `<hash>` · the story build · General Grim casts Garland's after his bite and once a round out of turn, healing on the necrotic, and goes back to Beholda; bench `general1223` (a cloud seat) · *"Garlands and back to beholda after bite attack, heals from Garlands necro hand"*
+- 2026-12-23 · `<hash>` · the story build · ruled: the General down, the grimlocks left rage, in place of 12-22's run (a cloud seat) · *"Grimlocks get barbarian rage when he goes down"*
 
 - 2026-12-23 · `<hash>` · the story build · The General's Beholda slams for 3d8 at whoever comes to her and gazes Lymen first, and the grimlocks go for the gazed; bench `beholda1223` (a cloud seat) · *"Up melee damage, baleful gaze ly, with grimlock weighting heavy targets that been balefulled"*
 

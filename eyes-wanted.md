@@ -17,7 +17,7 @@
 ### 2026-12-22 -- the lanes desk (general-1222) -- GENERAL GRIM'S FIGHT, off leg three
 - built: the passage and its ropes, the bridge over the clackers, the screen room, his fight and its ending, the Grimoire, the white egg (deep16/js/generalcut.js)
 - see it: `deep16/?grimshow` -- THE GENERAL'S CUT, THE BRIDGE, THE SCREEN ROOM on its list, or straight in: `&beat=cut`, `&beat=bridge`, `&beat=room` (the four at 7th, the level it is sized for)
-- judge: the ropes; the clackers from the bridge; the great screen coming on; Beholda out of it; the screen dark when she drops, the grimlocks running when he does; whether he lasts long enough (his "think we need to up his level or HP tho"); the white egg
+- judge: the ropes; the clackers from the bridge; the great screen coming on; Beholda out of it; the screen dark when she drops, the grimlocks howling and raging when he does (12-23, in place of running); his Garland's after the bite and again out of turn, the heal on the card, the walk back to Beholda; whether he lasts long enough (his "think we need to up his level or HP tho"); the white egg
 - commits: `d92dd1e9`
 
 ### 2026-12-23 -- the Beholda seat (a cloud seat, claude/laughing-rubin-waieu1) -- BEHOLDA'S SCREENS IN THE GENERAL'S FIGHT

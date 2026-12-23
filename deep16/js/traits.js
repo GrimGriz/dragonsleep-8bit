@@ -709,6 +709,7 @@
     if (a.drain) return B.units.filter(function (w) { return G.standing(w) && w.conds.charmed && w.conds.charmed.by === L.id; });
     if (a.cast) return legCastTargets(B, L, a);
     if (a.call) return legCallers(B, L, a).length ? [null] : [];
+    if (a.scourge) return legScourge(B, L) ? [null] : [];
     return [];
   }
   // two kinds more (10-16, the Snoot lane on Griz's "approve 3 leans above": the Gray Keeping's Eldest a boss on the grid -- data/foes.js gnollmatriarcheldest):
@@ -719,6 +720,12 @@
   function legCastTargets(B, L, a) {
     var sp = D.SPELLS && D.SPELLS[a.cast]; if (!sp || !(L.known || []).length && !a.free) return [];
     return B.units.filter(function (w) { return G.hostile(L, w) && G.standing(w) && !w.object && G.range(L, w) <= (sp.range || 60) && M.sees(B, L, w) && G.los(L, w).clear && !RU.charmedBy(L, w); });
+  }
+  // `scourge: <slot level>` -- Deathhand's Searing Scourge round it, no slot spent (the General's, 12-23, Griz: "Test legendary action with that Garland"): when one of theirs is beside it
+  // and none of its own is; how many it would catch
+  function legScourge(B, L) {
+    var by = B.units.filter(function (w) { return w !== L && G.standing(w) && !w.object && G.dist(L, w) <= 5; });
+    return by.some(function (w) { return !G.hostile(L, w); }) ? 0 : by.length;
   }
   function legMelee(w) { if (w.weapon && !w.weapon.ranged) return w.weapon; var ks = Object.keys(w.attacks || {}).filter(function (k) { var at = w.attacks[k]; return at && !at.ranged && !at.spell; }); return ks.length ? w.attacks[ks[0]] : null; }
   function legCallers(B, L, a) {
@@ -768,6 +775,7 @@
       else if (a.drain) { t = B.units.filter(function (w) { return G.standing(w) && w.conds.charmed && w.conds.charmed.by === L.id; })[0]; if (t) v = 3 * c; }
       else if (a.cast) { t = legCastTargets(B, L, a).sort(function (p, q) { return p.hp - q.hp; })[0]; if (t) v = 1.8; } // (a cantrip a shade under a blow in reach: the staff first when it can)
       else if (a.call) { var n = legCallers(B, L, a).length; if (n >= 2) v = 1.5 * n; } // (worth its two when three or more answer it)
+      else if (a.scourge) { v = 2 * legScourge(B, L); }
       if (v > 0 && (!best || v / c > best.v / best.c)) best = { act: a, t: t, v: v, c: c };
     });
     return best;
@@ -777,6 +785,10 @@
     if (a.atk) { yield* B.attack(L, p.t, legAtk(L, a)); L.anim = 'idle'; return; }
     if (a.detect) { var a0 = L.turn ? L.turn.action : 0; yield* B.search(L); if (L.turn) L.turn.action = a0; return; }
     if (a.cast) { var ca = L.turn ? L.turn.action : 0, cb = L.turn ? L.turn.bonus : 0; yield* M.cast(B, L, a.cast, 0, p.t); if (L.turn) { L.turn.action = ca; L.turn.bonus = cb; } L.anim = 'idle'; return; }
+    if (a.scourge) { // (its own turn's action, bonus action and slots as they were)
+      var t1 = L.turn, sl = (L.slots || []).slice(); L.turn = Object.assign({}, t1); L.slots = sl.map(function (n, i) { return i === a.scourge - 1 ? n + 1 : n; });
+      try { yield* M.cast(B, L, 'deathhandsscourge', a.scourge, L); } finally { L.turn = t1; L.slots = sl; } L.anim = 'idle'; return;
+    }
     if (a.call) { yield* legCall(B, L, a); return; }
     if (a.drain) {
       var r = D.roll(a.drain.dice), was = p.t.hp; B.hurt(p.t, r.total, a.drain.type || 'psychic', { magic: true }); var took = Math.max(0, was - p.t.hp), back = took ? B.heal(L, took) : 0;

@@ -149,12 +149,39 @@
   // Eight grimlocks (SRD, CR 1/4) before him; Beholda at 7 out of the screen, a foe beside him (RULED 11-11); he starts at the back by the screen, his grimlocks between
   GC.FOES = [['generalgrim', 17, 4], ['generalbeholda', 16, 5], ['grimlock', 12, 8], ['grimlock', 14, 7], ['grimlock', 19, 7], ['grimlock', 21, 8], ['grimlock', 8, 10], ['grimlock', 25, 10], ['grimlock', 10, 6], ['grimlock', 23, 6]];
   GC.MINGAP = 2;
-  GC.watch = function (B) { // (how it ends, RULED 12-22: Beholda down, the screen goes dark; the General down, the grimlocks left run)
+  // HOW THE GENERAL FIGHTS (12-23, Griz: "Garlands and back to beholda after bite attack, heals from Garlands necro hand"): claw, claw, bite; then, his second action, Deathhand's
+  // Searing Scourge round him when it catches one of theirs and none of his own; then back to Beholda with the walk he has left, whatever blow it draws
+  GC.RAGE = true; GC.GARLAND = true; GC.BACK = true; GC.HEAL = 'full';
+  if (D.FOES.generalgrim) D.FOES.generalgrim.legendary = { n: 1, acts: [{ name: 'Garland\'s Scourge', cost: 1, scourge: 4 }] }; // (one a round, at the end of another's turn: js/traits.js)
+  var TX = D.tactics, FX = D.fx;
+  GC.scourgeSlot = function (u) { var s = u.slots || []; return s[3] > 0 ? 4 : s[2] > 1 ? 3 : s[1] > 0 ? 2 : 0; }; // (the biggest, one 3rd kept for a Counterspell)
+  if (TX) {
+    TX.ACTIONS.push(function (B, u) {
+      if (!GC.GARLAND || u.kind !== 'generalgrim' || !u.turn.twoDone || u.turn.noSpell || !u.turn.action || u.turn.attacksLeft) return null;
+      var n = GC.scourgeSlot(u), by = B.units.filter(function (w) { return w !== u && G.standing(w) && !w.object && G.dist(u, w) <= 5; });
+      if (!n || !by.some(function (w) { return G.hostile(u, w); }) || by.some(function (w) { return !G.hostile(u, w); })) return null;
+      return { kind: 'spell', why: 'GARLAND\'S SCOURGE (' + by.length + ')', score: 1000, go: function* () { yield* D.magic.cast(B, u, 'deathhandsscourge', n, u); } };
+    });
+    TX.AFTER.push(function* (B, u) {
+      if (!GC.BACK || u.kind !== 'generalgrim' || !(u.turn.move > 0) || u.conds.restrained || u.conds.grappled) return;
+      var b = B.units.filter(function (w) { return w.kind === 'generalbeholda' && w.side === u.side && G.standing(w); })[0]; if (!b || G.dist(u, b) <= 5) return;
+      var rm = G.reach(u, u.turn.move), d0 = G.dist(u, b), best = null;
+      Object.keys(rm).forEach(function (k) { var e = rm[k], d = G.dist(u, b, e.x, e.y); if (e.stand && d < d0 && (!best || d < best.d || (d === best.d && e.cost < best.e.cost))) best = { e: e, d: d }; });
+      if (best) yield* D.ai.walkTo(B, u, best.e);
+    });
+  }
+  GC.watch = function (B) { // (how it ends: Beholda down, the screen goes dark, RULED 12-22; the General down, the grimlocks left rage, RULED 12-23 in place of 12-22's run -- GC.RAGE false is the run, for dev/grim-probe.py)
     var S = B.grimFight; if (!S) return;
     var of = function (k) { return B.units.filter(function (u) { return u.side === 'foe' && u.kind === k && !u.summon; }); }, down = function (l) { return l.length && l.every(function (u) { return u.dead || u.hp <= 0; }); };
     if (!S.dark && down(of('generalbeholda'))) { S.dark = true; GC.screen(B, false); D.sfx('error'); B.card(['{c}Beholda is down.{/} The great screen goes dark.'], 300); }
     if (!S.routed && down(of('generalgrim'))) {
       S.routed = true; var left = of('grimlock').filter(function (u) { return !u.dead && u.hp > 0; });
+      // (12-23, Griz: "Grimlocks get barbarian rage when he goes down" -- in place of 12-22's run for the tunnel: +2 on their blows, blades and blows halved, a minute)
+      if (GC.RAGE) {
+        left.forEach(function (u) { u.conds.raging = { dmg: 2, till: { who: u.id, at: 'start', n: 10 }, endText: '{who}\'s rage burns out.' }; FX.ring(u, 'red', 40); });
+        if (left.length) { D.sfx('encounter'); B.card(['{c}The General is down.{/} {r}The grimlocks howl, and rage.{/}  {g}(+2 to their blows, blades and blows halved){/}'], 340); }
+        return;
+      }
       left.forEach(function (u) { u.grimRuns = true; });
       if (left.length) { D.sfx('run'); B.card(['{c}The General is down.{/} The grimlocks turn and run for the tunnel.'], 300); }
     }

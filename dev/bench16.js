@@ -99,7 +99,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   var gl = get('guests', '');
   if (gl) { var fx0 = D.save.fixture; D.save.fixture = function (L2, o2) { var d0 = fx0(L2, o2); d0.guests = gl.split(',').map(function (id) { var R = window.DS.R, dd = window.DS.DATA.heroes[id], h = R.makeHero(id, dd.level); h.attacks = dd.attacks; h.resist = dd.resist; h.guest = true; h.surgeAI = !!dd.surgeAI; if (dd.healer) { h.healer = dd.healer; h.feats.heals = dd.healer; } h.key = id; return h; }); return d0; }; }
   // GENERAL GRIM'S FIGHT ON THE FLOOR (mode=generalcut1222; js/generalcut.js): the two floors and their ropes, nothing leading there yet, the screen's line, the seats, how it ends (RULED
-  // 12-22: Beholda down the screen goes dark, the General down the grimlocks left run; no talk option), what it pays, the white egg, the doors
+  // 12-22: Beholda down the screen goes dark, the General down the grimlocks left rage, 12-23; no talk option), what it pays, the white egg, the doors
   if (get('mode', '') === 'generalcut1222') {
     var repGC = { checks: [], errors: [] }, memGC = {}, gGC0 = D.store.get, sGC0 = D.store.set, GCx = D.generalCut, RGC = D.roam, MGC = D.mines, HGC = D.highway;
     var okGC = function (what, v) { repGC.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
@@ -140,16 +140,16 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           if (S.n === 1) {
             S.lit0 = B.grimLit; S.kinds = GCx.last.placed.map(function (a) { return a.split('@')[0]; }).sort().join(); S.opening = GCx.last.opening; S.lvls = foe('generalbeholda').map(function (u) { return u.mpmon + ' ' + u.lvl; }).join() + ' / ' + foe('generalgrim').map(function (u) { return u.lvl + ' ' + u.maxhp; }).join();
             B.roam.members.forEach(function (m) { m.hp = m.maxhp = 900; });
-            foe(first).forEach(function (u) { u.hp = 0; u.dead = true; }); B.sweep(); S.lit1 = B.grimLit; S.runs1 = foe('grimlock').filter(function (u) { return u.grimRuns; }).length;
-          } else if (S.n === 3) { ['generalbeholda', 'generalgrim'].forEach(function (k) { foe(k).forEach(function (u) { if (!u.dead) { u.hp = 0; u.dead = true; } }); }); S.alive2 = foe('grimlock').filter(function (u) { return !u.dead; }).length; S.all = foe('grimlock'); B.sweep(); S.lit2 = B.grimLit; S.runs2 = foe('grimlock').filter(function (u) { return u.grimRuns; }).length; }
+            foe(first).forEach(function (u) { u.hp = 0; u.dead = true; }); B.sweep(); S.lit1 = B.grimLit; S.runs1 = foe('grimlock').filter(function (u) { return u.conds.raging; }).length;
+          } else if (S.n === 3) { ['generalbeholda', 'generalgrim'].forEach(function (k) { foe(k).forEach(function (u) { if (!u.dead) { u.hp = 0; u.dead = true; } }); }); S.alive2 = foe('grimlock').filter(function (u) { return !u.dead; }).length; S.all = foe('grimlock'); B.sweep(); S.lit2 = B.grimLit; S.runs2 = foe('grimlock').filter(function (u) { return u.conds.raging; }).length; }
         });
         S.f = B.roam.flags; S.inv = (B.inv || []).filter(function (x) { return x.id === GCx.GRIMOIRE; }).reduce(function (a, x) { return a + x.n; }, 0); S.xp = B.roam.xpBank; return S;
       };
       var A1 = stageGC('generalbeholda');
       okGC('the line sets it off: the General speaks (' + saidGC + '), the screen lit ' + A1.lit0 + ', out come ' + A1.kinds + ' (' + A1.lvls + '), the nearest ' + (A1.opening && A1.opening.gap * 5) + ' ft off', saidGC === 1 && A1.lit0 === true && A1.kinds === ['generalbeholda', 'generalgrim', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock', 'grimlock'].join() && A1.lvls === 'beholda 7 / 7 70' && A1.opening.gap >= GCx.MINGAP);
-      okGC('Beholda down: the screen ' + (A1.lit1 ? 'LIT' : 'dark') + ', ' + A1.runs1 + ' grimlocks running -- they fight on', A1.lit1 === false && A1.runs1 === 0 && A1.run.cards.some(function (c) { return /goes dark/.test(c); }));
-      var gone = (A1.all || []).filter(function (u) { return u.fled; }).length, cutGC = (A1.all || []).filter(function (u) { return u.grimRuns && u.dead && !u.fled; }).length; // (a runner may fall to the blow of one it passes)
-      okGC('then the General: ' + A1.runs2 + ' of the ' + A1.alive2 + ' left run, ' + gone + ' off by the tunnel, ' + cutGC + ' cut down on the way, the fight won ' + !!A1.f[GCx.FLAG], A1.runs2 === A1.alive2 && A1.alive2 > 0 && gone > 0 && gone + cutGC === A1.alive2 && !!A1.f[GCx.FLAG]);
+      okGC('Beholda down: the screen ' + (A1.lit1 ? 'LIT' : 'dark') + ', ' + A1.runs1 + ' grimlocks raging -- they fight on', A1.lit1 === false && A1.runs1 === 0 && A1.run.cards.some(function (c) { return /goes dark/.test(c); }));
+      okGC('then the General: ' + A1.runs2 + ' of the ' + A1.alive2 + ' left rage (12-23, Griz: "Grimlocks get barbarian rage when he goes down"), ' + (A1.all || []).filter(function (u) { return u.fled; }).length + ' fled, ' + (A1.all || []).filter(function (u) { return !u.dead && u.hp > 0; }).length + ' standing at the end, the fight won ' + !!A1.f[GCx.FLAG],
+        A1.runs2 === A1.alive2 && A1.alive2 > 0 && !(A1.all || []).some(function (u) { return u.fled || (!u.dead && u.hp > 0); }) && !!A1.f[GCx.FLAG]);
       okGC('no word of talking him down: ' + A1.run.asked.join(' / '), !A1.run.asked.some(function (a) { return /TALK|PARLEY|PERSUA|YIELD/i.test(a); }));
       okGC('the Grimoire, one book: ' + GCx.GRIMOIRE + ' x ' + A1.inv + '; the egg ' + A1.run.eggs.join() + ', its flag ' + A1.f.eggClocks, A1.inv === 1 && A1.run.eggs.join() === 'clocks' && A1.f.eggClocks === 1);
       var FDg = D.house.field, wz = window.DS.R.makeHero('aurdin', 7), lym = window.DS.R.makeHero('lymen', 7), took = 0, linesB = [], envB = { party: [wz, lym], take: function () { took++; } }; wz.known = (wz.known || []).filter(function (s) { return ['tinyhut', 'searingscourge', 'deathhandsscourge'].indexOf(s) < 0; });
@@ -160,7 +160,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var g2 = runGC(A1.B, MGC.trigger(A1.B, { id: 'grimScreen', script: 'hw2:grimscreen' }, [16, 12]));
       okGC('once a save: the line again, ' + g2.cards.length + ' cards, ' + g2.eggs.length + ' eggs', !g2.cards.length && !g2.eggs.length);
       var A2 = stageGC('generalgrim');
-      okGC('the General first: ' + A2.runs1 + ' grimlocks run, the screen still lit ' + A2.lit1 + ', Beholda fights on to round 3; won ' + !!A2.f[GCx.FLAG], A2.runs1 > 0 && A2.lit1 === true && !!A2.f[GCx.FLAG]);
+      okGC('the General first: ' + A2.runs1 + ' grimlocks rage, the screen still lit ' + A2.lit1 + ', Beholda fights on to round 3; won ' + !!A2.f[GCx.FLAG], A2.runs1 > 0 && A2.lit1 === true && !!A2.f[GCx.FLAG]);
       // 4. the egg beside the saves: an eighth, white, its words
       var eGC = D.house.EGGS, rcGC = D.house.eggRects(D.house.eggsOf({ flags: { eggBucket: 1, eggClocks: 1 } }), { x: 90, y: 60, w: 300, h: 86 });
       okGC('the eggs: ' + eGC.length + ', the eighth ' + eGC[7].id + ' ' + eGC[7].hue + ' (' + D.house.EGG_WORDS.clocks[0] + '), under the box beside the Bucket List', eGC.length === 8 && eGC[7].hue === 'white' && D.house.EGG_WORDS.clocks[0] === 'Even Broken Clocks' && D.magic.EGGS.clocks.line === 'Even Broken Clocks' && rcGC.length === 8 && rcGC[6].y === rcGC[7].y && rcGC[7].x > rcGC[6].x);
@@ -217,6 +217,32 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preBE = document.createElement('pre'); preBE.id = 'out'; preBE.textContent = 'BENCH16 ' + JSON.stringify(repBE); document.body.appendChild(preBE);
     return;
   }
+  // HOW THE GENERAL FIGHTS (mode=general1223; js/generalcut.js, js/traits.js `scourge`): claw, claw, bite, then Garland's (Deathhand's Searing Scourge) and back to Beholda; the same as a legendary
+  // action at the end of another's turn, no slot; the necrotic heals him, the whole roll for each caught; never with a grimlock of his in it; his death, and the grimlocks rage
+  if (get('mode', '') === 'general1223') {
+    var repG3 = { checks: [], errors: errs }, GC3 = D.generalCut, RU3 = D.rules, d3 = D.d, cast3 = D.magic.cast, casts3 = [], near3 = [0, 0];
+    var ok3 = function (what, v) { repG3.checks.push((v ? 'ok   ' : 'FAIL ') + what); }, run3 = function (g) { var k = 0; while (k++ < 100000 && !g.next().done) { } };
+    try {
+      D.seed = 1223; var B3 = new D.Battle({ ladder: true, fight: 'hwgeneral', bench: true, level: 7 }); D.battle = B3; B3.enter();
+      var gg = B3.units.filter(function (u) { return u.kind === 'generalgrim'; })[0], bh = B3.units.filter(function (u) { return u.kind === 'generalbeholda'; })[0], gs = B3.units.filter(function (u) { return u.kind === 'grimlock'; }), pp = B3.units.filter(function (u) { return u.side === 'party'; });
+      var put3 = function (u, x, y) { u.x = x; u.y = y; }; pp.forEach(function (u, i) { u.hp = u.maxhp = 900; u.reaction = 0; u.known = (u.known || []).filter(function (k) { return k !== 'counterspell' && k !== 'shield'; }); put3(u, 12 + i * 3, 17); });
+      gs.forEach(function (u, i) { put3(u, 9 + i * 2, 4); }); put3(bh, 16, 5); put3(gg, 16, 9); put3(pp[0], 16, 10); put3(pp[1], 17, 10); B3.cache = null;
+      D.magic.cast = function* (B, u, id, slot) { if (u === gg) { casts3.push(id + ' L' + slot); near3 = [pp, gs].map(function (l) { return l.filter(function (w) { return D.grid.standing(w) && D.grid.dist(gg, w) <= 5; }).length; }); } return yield* cast3.apply(this, arguments); };
+      gg.hp = 20; gg.maxhp = 400; RU3.startTurn(gg); B3.active = gg; var sl0 = gg.slots.join(), n3 = (B3.log || []).length;
+      run3(D.tactics.turn(B3, gg)); var lg3 = (B3.log || []).slice(n3).join(' | ').replace(/\{\/?[a-z]*\}/g, ''), nec = +((lg3.match(/\+ (\d+) necrotic/) || [])[1] || 0), fed = +((lg3.match(/feeds General Grimlock Grim: \+(\d+)/) || [])[1] || 0);
+      ok3('his turn beside two of them: ' + (lg3.match(/> \S+ +(Claw|Bite)/g) || []).length + ' blows, then ' + casts3.join() + '; the necrotic ' + nec + ' heals him ' + fed + ' for the ' + near3[0] + ' caught; slots ' + sl0 + ' -> ' + gg.slots.join() + '; he ends ' + D.grid.dist(gg, bh) + ' ft from Beholda', (lg3.match(/> \S+ +(Claw|Bite)/g) || []).length === 3 && casts3.join() === 'deathhandsscourge L4' && nec > 0 && near3[0] > 0 && fed === nec * near3[0] && gg.slots[3] === 1 && D.grid.dist(gg, bh) <= 10);
+      put3(gg, 16, 9); casts3 = []; gg.acted = true; gg.legLeft = 1; B3.cache = null; var sl1 = gg.slots.join(), act1 = gg.turn.action; B3.active = pp[0];
+      run3(D.traits.legendary(B3, pp[0])); run3(D.traits.legendary(B3, pp[1]));
+      ok3('at the end of ' + pp[0].name + '\'s turn, and ' + pp[1].name + '\'s: ' + casts3.join() + ' (want one), slots ' + sl1 + ' -> ' + gg.slots.join() + ', his action as it was ' + (gg.turn.action === act1), casts3.join() === 'deathhandsscourge L4' && sl1 === gg.slots.join() && gg.turn.action === act1);
+      casts3 = []; gg.legLeft = 1; put3(gs[0], 15, 9); B3.cache = null; run3(D.traits.legendary(B3, pp[0])); var leg3 = casts3.join(); near3 = [0, 0]; RU3.startTurn(gg); B3.active = gg; run3(D.tactics.turn(B3, gg));
+      ok3('a grimlock of his beside him: at the end of another\'s turn ' + (leg3 || 'no scourge') + '; on his own ' + (casts3.join() || 'none') + ', ' + near3[1] + ' grimlocks in it', !leg3 && near3[1] === 0);
+      gg.hp = 0; gg.dead = true; B3.sweep(); var rg = gs.filter(function (u) { return u.conds.raging; }).length, h0 = gs[1].hp = 11; B3.hurt(gs[1], 8, 'slashing');
+      ok3('his death: ' + rg + ' of ' + gs.length + ' grimlocks rage, none running; 8 slashing at one takes ' + (h0 - gs[1].hp), rg === gs.length && !gs.some(function (u) { return u.grimRuns; }) && h0 - gs[1].hp === 4);
+    } catch (e3) { repG3.errors.push(String(e3 && e3.stack || e3).slice(0, 900)); }
+    D.magic.cast = cast3; D.d = d3;
+    var pre3 = document.createElement('pre'); pre3.id = 'out'; pre3.textContent = 'BENCH16 ' + JSON.stringify(repG3); document.body.appendChild(pre3);
+    return;
+  }
   // THE GENERAL'S MEASURE (2026-12-22, the lanes desk; dev/grim-probe.py): his fight (js/generalcut.js, ?fight=hwgeneral) with him at glvl and ghp (0: the build's own max hit die a level)
   if (get('mode', '') === 'grimmeasure') {
     var repGM = { rows: [], errors: errs }, nmGM = D.npc.NAMED.generalgrim, fGM = D.FOES.generalgrim;
@@ -224,6 +250,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     if (get('step', '') !== '') D.npc.NAMED.generalbeholda.screenStep = +get('step', 0); // (0: her Big Screen as every Beholda's -- no harder save, no walk to aim it)
     if (get('slam', '')) D.npc.NAMED.generalbeholda.slam = get('slam', '');
     if (get('old', '')) { D.npc.NAMED.generalbeholda.gazeHeavy = false; D.generalCut.gazePrey = function () { return null; }; } // (old=1: her gaze and his grimlocks as before 12-23)
+    if (get('heal', '')) D.generalCut.HEAL = get('heal', ''); if (get('leg', '') !== '') { if (+get('leg', 0)) D.FOES.generalgrim.legendary.n = +get('leg', 0); else delete D.FOES.generalgrim.legendary; }
+    ['RAGE', 'GARLAND', 'BACK'].forEach(function (k) { if (get(k.toLowerCase(), '') === '0') D.generalCut[k] = false; }); // (each of 12-23's three off by itself)
     for (var iGM = 0; iGM < n; iGM++) {
       D.seed = seed0 * 7919 + iGM * 104729;
       var bGM = new D.Battle({ ladder: true, fight: 'hwgeneral', bench: true, level: L }); D.battle = bGM; bGM.enter();
@@ -235,13 +263,15 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       MPg.screen = function* (B, u, t) { var c = MPg.screenCatch(B, u, t).foes, e = { r: B.round, dc: MPg.screenDC ? MPg.screenDC(u) : u.spellDC, n: c.length, f: 0 }; scrGM.push(e); e.who = c.map(function (w) { return w.name; }); e.open = c.filter(function (w) { return !D.rules.immuneTo(w, 'charmed', u); }).length; yield* scr0GM.apply(this, arguments); e.got = c.filter(function (w) { return w.conds.dominated; }).map(function (w) { return w.name; }); e.f = e.got.length; };
       MPg.dominatedTurn = function* (B, w) { var n0 = (B.log || []).length; turnGM[0]++; var o = yield* dt0GM.apply(this, arguments); if (/it turns on/.test((B.log || []).slice(n0).join(' '))) turnGM[1]++; return o; };
       // (her slams and the damage they did; her gazes at the paladin and those that held; the grimlocks' blows, and how many went at one gazed)
+      var cast0GM = D.magic.cast; D.magic.cast = function* (B, u, id) { if (id !== 'deathhandsscourge' || u.kind !== 'generalgrim') return yield* cast0GM.apply(this, arguments); var h0 = u.hp, o; hitGM.garl = (hitGM.garl || 0) + 1; o = yield* cast0GM.apply(this, arguments); hitGM.fed = (hitGM.fed || 0) + Math.max(0, u.hp - h0); return o; };
+      var end0GM = D.magic.endTurn; D.magic.endTurn = function (B, u) { if (u && u.kind === 'generalgrim' && u.hp > 0) { hitGM.gTurns = (hitGM.gTurns || 0) + 1; if (herGM && herGM.hp > 0 && !herGM.dead && D.grid.dist(u, herGM) <= 25) hitGM.gBack = (hitGM.gBack || 0) + 1; } return end0GM.apply(this, arguments); };
       var atk0GM = bGM.attack, hitGM = { slam: 0, slamDmg: 0, gazeLy: 0, gazedLy: 0, grim: 0, grimGazed: 0 };
       bGM.attack = function* (a, t) { var hpA = t && t.hp, o; if (a && a.kind === 'grimlock' && a.side === 'foe') { hitGM.grim++; if (t.conds.gazed) hitGM.grimGazed++; } o = yield* atk0GM.apply(this, arguments); if (a === herGM && t) { hitGM.slam++; hitGM.slamDmg += Math.max(0, hpA - Math.max(0, t.hp)); } return o; };
       ['bubble', 'spotlight', 'gaze', 'gazeA'].forEach(function (k) { wrapGM[k] = MPg[k]; MPg[k] = function* (B, u) { var tG = arguments[2], lyG = u === herGM && /^gaze/.test(k) && tG && tG.cls === 'paladin'; if (u === herGM) doGM[k] = (doGM[k] || 0) + 1; yield* wrapGM[k].apply(this, arguments); if (lyG) { hitGM.gazeLy++; if (tG.conds.gazed) hitGM.gazedLy++; } }; });
       var rGM = drive(bGM), pGM = bGM.units.filter(function (u) { return u.side === 'party' && !u.summon; });
       repGM.rows.push({ res: rGM, r: bGM.round, gr: fellGM.generalgrim || 0, be: fellGM.generalbeholda || 0, away: bGM.units.filter(function (u) { return u.kind === 'grimlock' && u.fled; }).length,
         left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length, scr: scrGM, dom: turnGM, did: doGM, hit: hitGM });
-      MPg.screen = scr0GM; MPg.dominatedTurn = dt0GM; Object.keys(wrapGM).forEach(function (k) { MPg[k] = wrapGM[k]; });
+      D.magic.cast = cast0GM; D.magic.endTurn = end0GM; MPg.screen = scr0GM; MPg.dominatedTurn = dt0GM; Object.keys(wrapGM).forEach(function (k) { MPg[k] = wrapGM[k]; });
     }
     var preGM = document.createElement('pre'); preGM.id = 'out'; preGM.textContent = 'BENCH16 ' + JSON.stringify(repGM); document.body.appendChild(preGM);
     return;
@@ -38780,8 +38810,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okGn('his sheet: ' + (hG ? hG.cls + ' ' + hG.lvl + ', ' + hG.subclass + ', ' + hG.race + '; STR ' + hG.abil.str + ' DEX ' + hG.abil.dex + ' CON ' + hG.abil.con + ' INT ' + hG.abil.int + ' WIS ' + hG.abil.wis + ' CHA ' + hG.abil.cha + '; ' + hG.maxhp + ' HP' : 'NONE'),
         !!hG && hG.cls === 'wizard' && hG.lvl === 7 && hG.subclass === 'the Abjurationist' && hG.race === 'halfelf' && JSON.stringify(hG.abil) === JSON.stringify({ str: 16, dex: 13, con: 13, int: 11, wis: 8, cha: 8 }) && hG.maxhp === 49 && D.FOES.generalgrim.hp === 70 /* (12-22: 7th, and 70 HP his own number -- dev/grim-probe.py) */);
       var schoolG = function (id) { var s = D.magic.data(id); return s && s.school; };
-      okGn('his slots ' + (hG && JSON.stringify(hG.slotsMax)) + ' (the class\'s 4/3/3/1 and one more a level, the specialist), ' + (hG && JSON.stringify(hG.slots)) + ' left after his Mage Armor; his spells ' + (hG && hG.known.join(' ')) + ' -- every one abjuration, no cantrip',
-        !!hG && JSON.stringify(hG.slotsMax) === '[5,4,4,2]' && JSON.stringify(hG.slots) === '[4,4,4,2]' && !!hG.conds.mageArmor && hG.known.length === 6 && hG.known.every(function (id) { return schoolG(id) === 'abjuration' && D.magic.data(id).level > 0; }));
+      okGn('his slots ' + (hG && JSON.stringify(hG.slotsMax)) + ' (the class\'s 4/3/3/1 and one more a level, the specialist), ' + (hG && JSON.stringify(hG.slots)) + ' left after his Mage Armor; his spells ' + (hG && hG.known.join(' ')) + ' -- every one abjuration but Garland\'s own scourge (12-23), no cantrip',
+        !!hG && JSON.stringify(hG.slotsMax) === '[5,4,4,2]' && JSON.stringify(hG.slots) === '[4,4,4,2]' && !!hG.conds.mageArmor && hG.known.length === 7 && hG.known.every(function (id) { return (schoolG(id) === 'abjuration' || id === 'deathhandsscourge') && D.magic.data(id).level > 0; }));
       var hW = NPCg.sheet({ cls: 'wizard', lvl: 5, race: 'halfelf' });
       okGn('a made half-elf wizard 5, for his compare: STR ' + hW.abil.str + ' DEX ' + hW.abil.dex + ' CON ' + hW.abil.con + ' INT ' + hW.abil.int + ' WIS ' + hW.abil.wis + ' CHA ' + hW.abil.cha + ', slots ' + JSON.stringify(hW.slotsMax || hW.slots), JSON.stringify(hW.slotsMax || hW.slots) === '[4,3,2]');
       var Bn = D.npcFight('?npc=generalgrim&lvl=3&vs=fighter:3', {}); D.battle = Bn; Bn.enter(); while (!Bn.order.length) Bn.co.next(); Bn.dark = false;
