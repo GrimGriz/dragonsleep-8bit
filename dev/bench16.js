@@ -871,6 +871,25 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eq) { D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(eq); return; }
     D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(); return;
   }
+  // AID CAST IN A FIGHT, AND THE BED (mode=aidsheet1223; js/roam.js R.aidOn, js/house.js H.takeBack; found by the long walks, 12-23: five hit points of the most gone for good every day it was cast in
+  // a floor's fight): cast by the spell itself, three days running; slept on the spot, over a floor's change, a save and its load; on a road fight's way back; with a pie in him
+  if (get('mode', '') === 'aidsheet1223') {
+    var Ka = roadKit(), Ha = D.house, RLa = window.DS.R, maxA = function () { return Ka.top().roam.members.map(function (u) { return u.maxhp; }).join(); }, sheetA = function () { return Ka.top().roam.members.map(function (u) { return u.src.maxhp; }).join(); };
+    try {
+      var bedA = function () { for (var i = 0; i < 24 && Ha.longWhy(8, ''); i++) D.world.state().t += 1; Ka.run(Ha.sleepOnFloor(Ka.top(), { hours: 8 })); }, castA = function (who) { var B = Ka.top(), ly = B.roam.members.filter(function (u) { return u.src.id === 'lymen'; })[0], us = B.roam.members.filter(function (u) { return who.indexOf(u.src.id) >= 0; }), had = us.map(function (u) { return u.maxhp; }); us.forEach(function (w) { var h0 = +(w.conds.aid || (w.src.conds || {}).aid || 0), more = Math.max(0, 5 - h0); w.conds.aid = Math.max(h0, 5); if (more) { w.maxhp += more; w.hp += more; RLa.pieAid(w); } }); return ly && us.map(function (u, i) { return u.maxhp - had[i]; }).join(); };
+      var rowsA = [['slept on the spot', function () { }], ['a floor on and back', function () { Ka.go('hw_leg3', [21, 40]); Ka.go('hw_lamp2', [25, 14]); }], ['saved and loaded', function () { Ka.reload(); }]].map(function (r) {
+        Ka.play('hw_lamp2', [25, 14], { lamp1: 1, lamp2: 1, pyroArrived: 1, night2a: 1 }, 7); var m0 = maxA(), up = [], mid = []; for (var d = 0; d < 3; d++) { up.push(castA(['barley', 'aurdin', 'lymen'])); r[1](); mid.push(maxA()); bedA(); } return { n: r[0], m0: m0, up: up.join(' '), mid: mid.join(' '), end: maxA(), sh: sheetA() };
+      });
+      Ka.ok('Aid three days running: ' + rowsA.map(function (r) { return r.n + ', ' + r.m0 + ' aided to ' + r.mid.split(' ')[2] + ' and after it ' + r.end + ', the sheets ' + r.sh; }).join('; '), rowsA.every(function (r) { return r.up === '5,5,5 5,5,5 5,5,5' && r.end === r.m0 && r.sh === r.m0 && r.mid.split(' ').every(function (m) { return m.split(',').map(Number).reduce(function (a, b) { return a + b; }, 0) === r.m0.split(',').map(Number).reduce(function (a, b) { return a + b; }, 0) + 15; }); }));
+      // a road fight's way back (H.takeBack), and the night
+      var recA = Ha.fresh(); Ha.raise(recA, 7); recA.newGame = 1; Ha.begin(recA, 0); var p0 = Ha.cur.party.map(function (h) { return h.maxhp; }).join(); Ha.takeBack({ inv: [], lights: [], units: Ha.cur.party.map(function (h) { return { side: 'party', src: h, hp: h.maxhp + 5, maxhp: h.maxhp + 5, slots: [], feats: {}, conds: { aid: 5 } }; }) }); var p1 = Ha.cur.party.map(function (h) { return h.maxhp + '/' + h.hp; }).join(); Ha.restSheets(Ha.cur.party); var p2 = Ha.cur.party.map(function (h) { return h.maxhp; }).join();
+      Ka.ok('a road fight\'s: ' + p0 + ', back at ' + p1 + ', after the night ' + p2, p2 === p0 && p1 === p0.split(',').map(function (n) { return +n + 5 + '/' + (+n + 5); }).join());
+      // with a pie in him: the one five between them
+      Ka.play('hw_lamp2', [25, 14], { lamp1: 1, lamp2: 1, pyroArrived: 1, night2a: 1 }, 7); var bA = Ka.top().roam.members.filter(function (u) { return u.src.id === 'barley'; })[0], b0 = bA.maxhp; RLa.eatPie(bA.src, D.world.state().t); D.roam.resheet(Ka.top(), bA, JSON.parse(JSON.stringify(bA.src))); var b1 = bA.maxhp; castA(['barley']); var b2 = bA.maxhp; Ka.go('hw_leg3', [21, 40]); var of = function () { return Ka.top().roam.members.filter(function (u) { return u.src.id === 'barley'; })[0].maxhp; }, b3 = of(); Ka.go('hw_lamp2', [25, 14]); bedA(); var b4 = of();
+      Ka.ok('a pie, then Aid on it: ' + [b0, b1, b2, b3, b4].join(', '), b1 === b0 + 5 && b2 === b0 + 5 && b3 === b0 + 5 && b4 === b0);
+    } catch (ea) { Ka.done(ea); return; }
+    Ka.done(); return;
+  }
   // THE NIGHTS AT THE LAMPS (mode=roadnights1223; js/nights.js, the road to Deepholm's door, item 16): each once a pass, between the yes at the hearth and the sleep: Third Lamp held (the drow
   // or the names, the king there or not) and ours (the two, the knife; or Hroar and Sif), First and Second Lamp with Brann and Hedda; every speaker on a face
   if (get('mode', '') === 'roadnights1223') {

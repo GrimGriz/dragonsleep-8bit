@@ -119,7 +119,7 @@
   H.takeBack = function (B) {
     var byId = {}, last = D.roam && D.roam.lasting ? D.roam.lasting : function () { return {}; };
     B.units.filter(function (u) { return u.side === 'party' && u.src && !u.summon && !u.familiar && !u.object; }).forEach(function (u) {
-      var h = JSON.parse(JSON.stringify(u.src));
+      var h = JSON.parse(JSON.stringify(u.src)), aid0 = D.roam && D.roam.lent ? D.roam.lent(h.conds) : 0; h.conds = Object.assign({}, h.conds || {}, last(u.conds)); if (D.roam && D.roam.aidOn) D.roam.aidOn(h, aid0, u); // (Aid cast in the fight, its 5 with it: js/roam.js R.aidOn)
       h.hp = Math.max(0, Math.min(h.maxhp, u.hp)); h.ko = h.hp <= 0; h.slots = (u.slots || []).slice(); h.feats = JSON.parse(JSON.stringify(u.feats || {}));
       h.conds = Object.assign({}, h.conds || {}, last(u.conds)); if (!(u.conds && u.conds.mageArmor)) delete h.conds.mageArmor; ['light', 'daylight'].forEach(function (k) { if (!(u.conds && u.conds[k])) delete h.conds[k]; }); if (D.roam && D.roam.flameBack) D.roam.flameBack(h, u); // (a Light that ended in the fight -- cast again on another -- off the sheet too: 10-28; a Continual Flame back as its weapon, 10-28 night)
       if (u.aidDispelled && h.conds.aid) { h.maxhp = Math.max(1, h.maxhp - h.conds.aid); delete h.conds.aid; if (h.hp > h.maxhp) h.hp = h.maxhp; if (DS.R && DS.R.pieAid) DS.R.pieAid(h); } // (Aid ended by a Dispel Magic in the fight: off the sheet too -- js/grimoire.js, 11-18)

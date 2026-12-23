@@ -1072,6 +1072,7 @@
     (b.units || []).forEach(function (u) {
       var w = R0.members.filter(function (m) { return m.id === u.id; })[0]; if (!w) return;
       if (u.drained) { w.maxhp = Math.max(1, w.maxhp - u.drained); if (w.src) w.src.maxhp = Math.max(1, w.src.maxhp - u.drained); w.drained = (w.drained || 0) + u.drained; }
+      var aidG = R.lent(u.conds) - R.lent(w.conds) - (u.conds && u.conds.fortified && !(w.conds && w.conds.fortified) ? +u.conds.fortified.hp || 0 : 0); aidG = Math.min(aidG, u.maxhp + (u.hpCut || 0) - w.maxhp); if (aidG > 0) w.maxhp += aidG; // (Aid cast in there: R.aidOn; a pie's own is R.pieBack's, next)
       R.pieBack(w, u); w.hp = Math.max(0, Math.min(w.maxhp, u.hp)); w.ko = w.hp <= 0; w.conds = R.lasting(u.conds); if (w.src && w.src.conds) ['light', 'daylight'].forEach(function (k) { if (!w.conds[k]) delete w.src.conds[k]; }); if (w.src) R.flameBack(w.src, u); w.slots = (u.slots || []).slice(); w.feats = JSON.parse(JSON.stringify(u.feats || {})); // (a Light that ended in there ends on the floor's sheet too: 10-28; the slots and uses back again since 10-29 -- 18137db5's comment had swallowed them, and every field fight gave back its short-rest uses: his "short-rest stuff is recharging without the party taking a short rest (barley)")
       R.exhaustBack(w, u); // (a level of exhaustion the fight laid on, onto the sheet: R.exhaustBack)
       if (w.src && u.src && u.src.equip) ['weapon', 'shield', 'armor'].forEach(function (k) { if (k in u.src.equip) w.src.equip[k] = u.src.equip[k]; });
@@ -1218,11 +1219,16 @@
   // uses, what lasts, its EQUIP, the light in its hand; the pack as the change since the party walked on (inv0 and inv1, as a fight's -- R.handback's check said with it); the
   // flags, the kill tally and the purse as the floor left them; the 8-bit square they left by. A fall is the 8-bit's game over
   // the message itself: R.leaveFloor's at a way off the floor ('d16:roam'), R.handOut's from the middle of it ('d16:hand')
+  // AID CAST IN A FIGHT, ONTO THE SHEET (12-23, the xp seat: found on the long walks, a wizard of 8 with 7 hit points): the spell raises the figure's maximum and marks it; the sheet took the mark
+  // and not the 5, and the next long rest (js/house.js H.restSheets) took 5 off a maximum that never had them -- five gone for good, every day it was cast. `h` the sheet about to be handed back,
+  // its conds the figure's by now; `was` what was lent it before (R.lent: Aid's and the bat-wing pie's, which share the one five between them -- js/rules.js R.pieAid)
+  R.lent = function (c) { return (+(c && c.aid) || 0) + (+(c && c.fortified && c.fortified.hp) || 0); };
+  R.aidOn = function (h, was, u) { var d = Math.min(R.lent(h.conds) - (+was || 0), u.maxhp + (u.hpCut || 0) - h.maxhp); if (d > 0) h.maxhp += d; return h; }; // (never past what the figure `u` itself stands above the sheet: the two may hold one pie between them)
   R.handMsg = function (B, type, result, at) {
     var R0 = B.roam, hb = R.handback(B), inv1 = R.counts(B.inv);
     (B.lights || []).forEach(function (l) { if (l.kind === 'lantern' && l.item && R0.members.some(function (m) { return m.id === l.by; })) inv1[l.item] = (inv1[l.item] || 0) + 1; });
     var party = R0.members.filter(function (u) { return u.src; }).map(function (u) {
-      var h = JSON.parse(JSON.stringify(u.src));
+      var h = JSON.parse(JSON.stringify(u.src)), aid0 = R.lent(h.conds); h.conds = Object.assign({}, h.conds || {}, R.lasting(u.conds)); R.aidOn(h, aid0, u);
       h.hp = Math.max(0, Math.min(h.maxhp, u.hp)); h.ko = h.hp <= 0; h.slots = (u.slots || []).slice(); h.feats = JSON.parse(JSON.stringify(u.feats || {}));
       h.conds = Object.assign({}, h.conds || {}, R.lasting(u.conds)); if (!(u.conds && u.conds.mageArmor)) delete h.conds.mageArmor; ['light', 'daylight'].forEach(function (k) { if (!(u.conds && u.conds[k])) delete h.conds[k]; }); R.flameBack(h, u); // (a Light the figure no longer carries -- let go under a roost, its hour up, cast again on another -- is off the sheet too: 10-28; a Daylight's too)
       return { id: h.key || h.id, guest: !!h.guest, sheet: h, torch: u.torch && u.torch.lit !== false && u.hp > 0 ? (L.kindOf(u.torch) === 'lantern' ? (u.torch.item || 'lantern') : 'torch') : false };
