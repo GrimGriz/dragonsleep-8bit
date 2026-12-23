@@ -3,7 +3,7 @@
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` nobody (item 22 done, looked at twice, the consult too)
 `building (skylights):` nobody
-`building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
+`building (rests):` nobody
 `building (label):` nobody
 `building (caves):` nobody
 `status:` ready
@@ -61,7 +61,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 24. [x] (`4f06a446`) **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
 25. [x] (`c192eb2`) **The Skylights on the clock** [The Skylights on the road]. A seat of its own, `deep16/js/skycall.js`. Day 12, one constant; the runner for the king on any floor he walks; the way up; the `edifice` fight with its XP; back to what they left; or no runner, and it happens, at hand or away. *Done when* it is benched from each floor the king can stand on, with Halldor pinned, with him beside the party, with the king away and the party in Silverton, in Solskaft and on leg four, and across a save.
 
-26. [ ] **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
+26. [x] (`beadacfc` `48e0c505` `3bce1bfd`) **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
 
 27. [x] (`7d913cf`) **The Pocket DM's difficulty label counts real hit points.** His word, 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*, after *"The CR determination doesn't factor in max hp for the good guys"*. `PK.diff` (deep16/js/pocket.js) takes levels alone. Give it the party's own hit points: each hero's four thresholds times (their maximum hit points over the SRD's average for that class, level and CON), never under 1. A hero on average hit points reads as today; a call with levels alone reads as today. Every screen that shows the label, the threshold or the DEADLY multiple uses it, and says once, in few words, that hit points are counted. *Done when* the four at 8 read about 1.4 times, an average party reads as before, and every caller has been looked at.
 
@@ -70,6 +70,32 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 26, the rests -- 2026-12-23, the rests seat, `beadacfc` `48e0c505` `3bce1bfd`
+
+- **The rope:** Rope Trick is worked with a Rope & Grapple or a Rope of Climbing in the pack, and it is kept. With neither, a skein of Gulch Silk is spent. The menu's box says which in its first line (`js/rules.js` R.restPart). The first game keeps the silk.
+- **On the road:** both rest spells were refused on every floor. They work on the road's floors, the caves and the General's Cut, with nobody tracking the party; not in a station with beds, nor in Third Lamp while it is the drow's. Rope Trick there takes an hour. The hut's night is the house's own sleep, so the word from below comes with it; the sect's two stand outside the dome at the waking, and nobody is caught asleep.
+- **The computer** (`deep16/js/fieldai.js`, `D.fieldai.on`, `rest`): between fights it takes an hour on the hit dice, a rope, a hut or a bed, and says why. Spent (slots under 35 in 100) and slept too lately, it waits for the day's long rest if it has a whorl or a bed. It goes through the same cast and the same rests as a player's menu. It buys a whorl and a rope from a seller on the floor it stands on, keeping 50 silver. It keeps the last 2nd-level slot for the rope till a friend is down.
+- **What it costs a fight:** Aurdin's day is full at every level from 5 to 9, so Rope Trick takes a fight spell's place: Burning Hands at 5 and 6, Shatter at 7 and 9, Hold Person at 8. It is said on a card, and only with a rope or a skein in the pack. The fight day itself (`prepDefault`, his 10-05 ruling) is unchanged.
+- **The road with it,** at level 7, 20 runs a cell (60 on the last), the same seeds along a row, the slots left when the last fight starts in brackets:
+
+| Stretch | An hour when hurt, as item 19 | The computer's rests, a rope | And one Dome Whorl |
+|---|---|---|---|
+| Second Lamp to Halldor (before `3bce1bfd`) | 20 of 20 (73) | 20 (84) | 20 (84) |
+| Second Lamp to the nest | 20 of 20 (72) | 20 (81) | 20 (81) |
+| Second Lamp to the raid | 16 of 20 (64) | 18 (72) | 18 (76) |
+| Third Lamp to the caves' pocket | 18 of 20 (24) | 18 (36) | 18 (62) |
+| Third Lamp to Deepholm's door | 52 of 60 (17) | 59 (23) | 59 (88) |
+
+- **Read:** the gain is likely Arcane Recovery, which item 19's runs never took, and an hour taken sooner (not tested apart). The rope itself was climbed 0.1 to 0.3 times a run. A whorl got nobody further here; it fills the slots for the last fight, and costs 14 to 18 hours more. 52 against 59 is likely real; the 20-run rows are too few to tell 16 from 18.
+- **Found and mended:** the day the computer prepared did not reach the figure in the fight, so it could cast the spell it had left behind. Benched. Numbers from before that fix are not in the table, but for Halldor's row.
+- **Bench:** `fieldrest1223`. The runs: `python dev/stretch-probe.py 20 7 5 ai` (or `hut`, `1`). **To see it:** `deep16/?roam=hw_blackwater&at=11,20&face=0,-1&hour=20&lvl=8&hut`.
+- **Seen:** the menu's box, both casts by the keyboard, the dome and the morning, in Chromium. **Not seen:** a player's hands; the shelf and the walk to a bed on another floor are benched and named, but no measured run used them. On THE WORLD Rope Trick still takes no time, as before.
+- **Seat gate:** GREEN, 81 checks in 313 s, on `f58bcee0` (every lane's work to 17:00Z merged in).
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `beadacfc` · the story build · Rope Trick is worked with a rope in the pack, and keeps it; the Gulch Silk only with none; both rest spells work on the road's floors; bench `fieldrest1223` (a cloud seat) · *"Having a rope work for rope trick (it runs on spider web) might need built"*
+- 2026-12-23 · `beadacfc` `48e0c505` `3bce1bfd` · the story build · A party the computer plays rests between fights, by an hour, a rope, a hut or a bed, and says why; `dev/stretch-probe.py` runs with it on or off; bench `fieldrest1223` (a cloud seat) · *"the AI might have to learn it can use rope trick and tiny hut"*
 
 ### Item 20, the consult -- 2026-12-23, the caves lane, `afc47e0c`
 
