@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 21 -- the seam
+- built: a dig off the west side of the last stretch below Third Lamp, a pale seam at the back of it and the two xorns eating it, optional; `deep16/js/seam.js`
+- see it: `deep16/?roam=hw_sealroad&at=19,23&face=-1,0&hour=14&lvl=8`, spots 16,23 (told at the neck), 12,23 (the fight), 9,23 (the seam)
+- judge: does the seam read as something worth eating (it wears leg one's truesilver); is it plainly optional from the road
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 12 and 13 -- the copper scraper, and those behind him
 - built: the cleric met on the made road short of the door, every way of it; the sect's two blades at the next rest or on the way out of Third Lamp; `deep16/js/copper.js`
 - see it: `deep16/?roam=hw_madecut&at=11,11&face=0,-1&hour=22&lvl=9&flags=raidWon,elementalDone,trollsDone` (three steps north); `deep16/?roam=hw_lamp3&at=8,31&face=0,-1&hour=2&lvl=9&flags=raidWon,lamp3Met,torvaldMet,torvaldFate` (E on the hearth, SLEEP HERE; or walk out south unrested). The words: `deep16/scenes.html#r-cleric-1223`, `#r-blades-1223`
