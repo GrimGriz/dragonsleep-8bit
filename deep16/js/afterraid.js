@@ -14,7 +14,7 @@
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, SK = D.solskaft, iso = D.iso;
   if (!HW || !HW.RAID || !HW.WAR || !HW.WORD || !HW.PIN || !SK) return;
   var N3 = HW.N3, RD = HW.RAID, WR = HW.WAR, PN = HW.PIN, L3 = HW.LAMP3, L2 = HW.LAMP2, WHO = HW.WHO;
-  var AR = HW.AFTER = { H: { day1: 12, day2: 48, day3: 72, gone: 144 }, ROW: [[13, 29], [13, 30], [13, 31]], LOOSE: [[8, 40], [14, 41]], GUARDS: [[25, 22], [28, 22]], GATE: [26, 15, 3, 1], PASS: { hw_sealroad: [20, 28, 4, 1], hw_ncut: [20, 26, 4, 1] } };
+  var AR = HW.AFTER = { H: { day1: 12, day2: 48, day3: 72, gone: 144, back: 48 }, ROW: [[13, 29], [13, 30], [13, 31]], LOOSE: [[8, 40], [14, 41]], GUARDS: [[25, 22], [28, 22]], GATE: [26, 15, 3, 1], PASS: { hw_sealroad: [20, 28, 4, 1], hw_ncut: [20, 26, 4, 1] } };
   var L = AR.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwar-*-1223)
     row: 'The drow, laid side by side by the way north, their own silk drawn over them. Nobody has gone through their pockets. That waits for Ingrith and the ledger.',
     loose: 'A crate of the season\'s stores, on its side where the fight left it.',
@@ -31,7 +31,7 @@
     gate: 'Flat iron bars across the hole from wall to wall, new, with the hammer-marks still bright. It is on the latch. A crossbow puts out a hand and swings it for you.',
     see: 'There is a light coming down the road from the north, low, at a walk. Four dwarves, two and two, and two litters between them with cloaks drawn over. There is a hammer laid on the first cloak.',
     seeN: 'There is a light on the road behind you, low, at a walk. Four dwarves, two and two, and two litters between them with cloaks drawn over. There is a hammer laid on the first cloak.',
-    front: '"That\'s Geir in front. The other\'s the lad from the south watch. They found him in the cistern."',
+    front: '"That\'s Geir in front. The other\'s the lad from the south hall. He was at his post. He was facing the wrong way, that\'s all. It came from behind him."',
     pair: ['Hroar and Sif are walking behind the second one.', '"There\'s a wheel," says Hroar. "It would have been an hour. The king said no. He said the dead ride up this road, and he said it as if somebody had argued."'],
     pairSif: '"We\'re only seeing him home. Then we\'re coming back. Somebody has to tell the new ones how he liked it."',
     plain: '"There\'s a wheel. It would have been an hour. The king said no: the dead ride up this road."',
@@ -42,6 +42,7 @@
     wall: 'Dressed stone, breast high and going up, across the neck where the crates were. In the middle of it is a low iron door, hung before the wall is finished, with the bar on this side.',
     wallIn: 'A trooper lifts the bar and puts her shoulder to the door. "Knock when you want it. Three, and then one."',
     wallOut: 'Three, and then one. The bar goes up on the other side.',
+    toldHere: '"There ought to be somebody here who knew what he sounded like," says Hroar. "So that\'s us."',
     bar: ['"It\'ll be up to the roof by the week\'s end. The door was his idea. He says people will go in there whatever you build, and they ought to be able to knock."'],
     king: ['"I sent nine to that lamp." Pyro is looking at the door and not at you. "I can tell you how many of them I\'ve got left. I can tell you their names in the order they went down the road."', '"And I was at a door." He puts his hand flat on it. "It\'s a good door. Go on. I\'ll not say it twice."']
   };
@@ -50,14 +51,14 @@
   AR.stage = function (f) { return !won(f) ? 0 : d3(f) ? 4 : d2(f) ? 3 : d1(f) ? 2 : 1; };
   AR.tick = function (f) {
     if (!won(f)) return; var t = clock();
-    if (t != null) { if (f.raidT == null) f.raidT = t; var h = t - f.raidT; if (h >= AR.H.day1) f.raidDay1 = 1; if (h >= AR.H.day2) f.raidDay2 = 1; if (h >= AR.H.day3) f.raidDay3 = 1; if (h >= AR.H.gone && !f.littersMet) f.littersGone = 1; }
+    if (t != null) { if (f.raidT == null) f.raidT = t; var h = t - f.raidT; if (h >= AR.H.day1) f.raidDay1 = 1; if (h >= AR.H.day2) f.raidDay2 = 1; if (h >= AR.H.day3) f.raidDay3 = 1; if (h >= AR.H.gone && !f.littersMet) f.littersGone = 1; if (f.littersMet && f.littersT == null) f.littersT = t; if (f.littersGone || f.littersT != null && t - f.littersT >= AR.H.back) f.pairBack = 1; }
     if (f.raidDay3) f.raidDay2 = 1; if (f.raidDay2) f.raidDay1 = 1;
   };
   var floor0 = M.floor; M.floor = function (key, q, flags) { AR.tick(flags); return floor0.apply(this, arguments); };
   // the two on the road are due: from day two till they are met, or have gone by unseen
   AR.due = function (f) { return d2(f) && !f.littersMet && !f.littersGone; };
   // Hroar and Sif, once they have been told how he was found: the barracks till the relief goes, the lamp, the road with him, and the lamp again
-  AR.pairAt = function (f) { return !won(f) || f.raidAlone || !f.geirTold || !d1(f) ? null : AR.due(f) ? 'road' : 'lamp'; };
+  AR.pairAt = function (f) { return !won(f) || f.raidAlone || !f.geirTold || !d1(f) ? null : d2(f) && !f.pairBack ? 'road' : 'lamp'; }; // (away from the hour the litters leave till two days after they were met, or were due)
 
   // a long rest anywhere is a night: the relief is down by the morning (before the page's own SAVE, so the save has it)
   var H = D.house;
@@ -144,7 +145,7 @@
   };
   AR.last = null;
   AR.litters = function* (B) {
-    var R0 = B.roam, f = R0.flags, t = R0.token, key = R.def.key; if (!AR.due(f) || R0.mode !== 'walk') return; f.littersMet = 1;
+    var R0 = B.roam, f = R0.flags, t = R0.token, key = R.def.key; if (!AR.due(f) || R0.mode !== 'walk') return; if (HW.skyRunnerDue && HW.skyRunnerDue(B)) return; /* (the runner from the surface first: js/skycall.js, item 25 -- they are met on the next pass) */ f.littersMet = 1; if (clock() != null) f.littersT = clock();
     R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('popup');
     var north = !R0.fw || R0.fw[1] <= 0, pair = !!f.geirTold && !f.raidAlone, y0 = Math.max(2, t.y - 9), us = [], all, n = pair ? 6 : 4, G = D.grid;
     for (var i = 0; i < n; i++) us.push(figure(B, 'arb' + i, i < 4 ? 'trooper_p1' : 'folkdwarf_survivor_p1', i < 4 ? 'A bearer' : i === 4 ? 'Hroar' : 'Sif', [21, Math.max(0, y0 + 1 - i)].map(function (v) { return v; })));
@@ -181,8 +182,10 @@
     if (id && key === N3.SEAL && hole(id)) { face(B, id); yield* HW.scene(B, { name: WHO[id].name, what: 'at the wide seal' }, function* (sc) { yield sc.by(WHO[id], id === 'holeB' ? L.guardB : d3(f) ? L.guardGate : L.guardA, 'trooper'); }); return; }
     if (id === 'hw3sgt' && key === L3 && d2(f) && !f.knifeTaken) { // (Geir gone home before they had been to him: what he carried is kept for them)
       face(B, id); f.knifeTaken = 1; yield* HW.scene(B, { name: WHO.hw3sgt.name, what: 'at Third Lamp' }, function* (sc) { yield sc.by(WHO.hw3sgt, [L.sgtKnife], 'sergeant'); }); R.give(B, 'greyseamknife', 1, 'Geir\'s belt'); D.sfx('chest'); B.card(R.wrap(['{y}' + DS.DATA.items.greyseamknife.name + '{/} to the pack.']), 260); yield 20; return; }
+    if (id === 'hroarLamp' && key === L3 && f.raidAlone && f.knifeTaken && !f.geirTold) { // (the four won it alone, and he keeps the lamp: told there how Geir was found)
+      f.geirTold = 1; face(B, id); yield* HW.scene(B, { name: WHO.hroar.name, what: 'at Third Lamp' }, function* (sc) { yield sc.narr([RD.L.told[0]]); yield sc.by(WHO.sif, [RD.L.told[1]], 'survivor'); yield sc.by(WHO.hroar, [L.toldHere], 'survivor'); }); return; }
     if (id === 'thyra' && key === L2 && d3(f) && !f.thyraAfter) { f.thyraAfter = 1; face(B, id); yield* HW.scene(B, { name: 'Thyra Silversands', what: 'at Second Lamp' }, function* (sc) { yield sc.by(WHO.thyra, L.thyra, 'proud'); }); return; }
-    if (id === 'pyro' && SK.isFloor(key) && won(f) && !f.kingAfter && !SK.shutBy(f)) { f.kingAfter = 1; face(B, id); yield* HW.scene(B, { name: 'Pyro', what: 'at the vault doors' }, function* (sc) { yield sc.by(WHO.pyro, [L.king[0]], 'grave'); yield sc.by(WHO.pyro, [L.king[1]], 'grieved'); }); return; }
+    if (id === 'pyro' && SK.isFloor(key) && won(f) && !f.kingAfter && !(HW.skyFoughtWithout && HW.skyFoughtWithout(f)) && !SK.shutBy(f)) { f.kingAfter = 1; face(B, id); yield* HW.scene(B, { name: 'Pyro', what: 'at the vault doors' }, function* (sc) { yield sc.by(WHO.pyro, [L.king[0]], 'grave'); yield sc.by(WHO.pyro, [L.king[1]], 'grieved'); }); return; }
     yield* fire0.apply(this, arguments);
   };
 
