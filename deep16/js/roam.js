@@ -1402,7 +1402,7 @@
     (foes || []).forEach(function (u) {
       if (u.roamFell || u.summon || u.roamBorn || u.left || u.fled || !(u.dead || u.hp <= 0)) return; // (a split half pays nothing of its own: the 8-bit pays the jelly once)
       var id8 = (D.id8 ? D.id8(u.kind) : u.kind) || u.kind, m = R.mon8(id8); u.roamFell = true;
-      if (!m) return;
+      if (!m) { if (u.payCR && D.house && D.house.xpOf) R0.xpBank += D.house.xpOf(u.kind).xp; return; } // (a creature the first game never had pays nothing here unless its fight says it pays by its CR: the drider in the drow's hold, js/warway.js, 12-23)
       R0.xpBank += m.xp || 0; window.DS.R.tally(R0.kills, [id8], zone);
       out.push({ m: m, id: id8, surrendered: !!(u.surrendered || u.yielded) });
     });
@@ -1567,6 +1567,7 @@
     var R0 = B.roam, t = R0.token, t0 = (window.performance || Date).now();
     var p = set ? { list: set.list, grp: {} } : R.pick(R.zoneAt(B, t.x, t.y) || 'warrens_d', R0.flags);
     if (!p || !p.list.length) return;
+    if (!set && D.kind8) p.list = p.list.map(D.kind8); // (the table's ids are the first game's: its drow is our drowling, its drowcaptain our drow -- 12-23, leg three's drow stopped the game with "reading 'build'")
     if (p.grp.flee && D.rand() < p.grp.flee) { B.card(['{g}Something scuttles off into the dark.{/}'], 200); yield 30; return; }
     R0.fights++;
     var foes = p.list.map(function (kind, i) { var u = B.makeFoe({ id: 'roam' + R0.fights + '-' + i + '-' + kind, kind: kind }); u.anim = 'idle'; u.animT = B.t; u.reaction = 1; u.conds = u.conds || {}; if (set && set.swims) u.swims = true; return u; });
