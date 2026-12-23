@@ -67,9 +67,9 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 *(Nothing waiting before this entry. The second card seat of 2026-12-04, before the chaser ship, carded the field seat's entry: `eyes-field-woods-1204`, `eyes-field-bog-1204`, `eyes-field-farms-1204`. The first, before that day's ship, carded the seven entries that stood here: one card, `eyes-module-remove-1204`; the other six were the card system itself -- THE ASKING, THE MOMENT, the reel, the portraits, the glide, the cast and the card set -- which every card he answers now shows. PATCHLOG names them.)*
 
-### 2026-12-23 -- the songs seat -- the road's five battle songs
-- built: underroad (gricks, roper, bulettes, giant, xorns, trolls, the cut's walls), thinwalls (Pinned, the nest, the Cocoon Gallery), thirdlamp (the drow's hold, the raid, the fallback line), brokenclock (the General's Cut), skylights (the Skylights); the black water's two take undertow (js/audio.js, `music` on each fight; mode=songs1223)
-- see it: heard, not seen: `deep16/?fight=<id>&watch` with `hwroper`, `pinned`, `raid`, `hwgeneral`, `edifice`; `sound` cards, one a song, as the four of 11-25 were
+### 2026-12-23 -- the songs seat -- eight battle songs
+- built: underroad (gricks, roper, bulettes, giant, xorns, trolls, the cut's walls), thinwalls (Pinned, the nest, the Cocoon Gallery), thirdlamp (the drow's hold, the raid, the fallback line), brokenclock (the General's Cut), skylights (the Skylights); the black water's two take undertow; and one each for Torvald (openair), the Harbinger at GreyFang's Pit (mirroreyes) and the Thing in the Lake (lakething) (js/audio.js, `music` on each fight; mode=songs1223)
+- see it: heard, not seen: `deep16/?fight=<id>&watch` with `hwroper`, `pinned`, `raid`, `hwgeneral`, `edifice`, `torvald`, `greyfang`, `chuul`; `sound` cards, one a song, as the four of 11-25 were
 - judge: does each song fit its fight, and can you stand it for a long one
 - commits: branch `claude/tender-darwin-b5zn00`
 

@@ -1037,7 +1037,7 @@
       }
     }
     R0.fights++; R0.lastOutcome = null;
-    try { D.music('boss'); } catch (e) { }
+    try { D.music('lakething'); } catch (e) { }
     yield* Rm.engage(B, { foes: [Y.chuul, Y.frog].filter(Boolean), why: 'lake', zone: null }, false, 'lake');
     var o = R0.lastOutcome;
     B.hurt = hurt0; if (!ownAtk) delete B.attack; else B.attack = atk0; if (!ownExec) delete B.exec; else B.exec = exec0; if (RUx.save !== save0) RUx.save = save0;

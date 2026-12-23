@@ -232,7 +232,7 @@
     // the cleric at Deepholm's door (deep.js EV.torvald, HOLD HIM; Griz 09-28: "given the weight of the scene ... redo it in 16"):
     // a story fight (no level: off the ladder). He yields at half his hit points (foes.js torvald `yields`): the fight ends
     // 'yielded', his own words on the card (the 8-bit's yieldText), and the 8-bit game asks what you do with him
-    { id: 'torvald', story: true, map: 'threshold', name: 'He Will Not Be Held', sub: 'Deepholm\'s door, the made road\'s end', music: 'boss',
+    { id: 'torvald', story: true, map: 'threshold', name: 'He Will Not Be Held', sub: 'Deepholm\'s door, the made road\'s end', music: 'openair',
       intro: 'A dwarf in a cleric\'s coat, a pack on his back and somewhere to be, and you fill the road. He will not be held. (He yields when he is beaten.)',
       from: 'the 8-bit game: deep.js EV.torvald, HOLD HIM (the dwarf cleric; he yields at half)', won: 'THE CLERIC IS DEAD ON THE MADE ROAD.', yielded: 'HE IS ON HIS KNEES, HIS HANDS OPEN.',
       foes: [{ id: 'torvald', kind: 'torvald', at: [10, 9] }], wave: null },
@@ -284,7 +284,7 @@
       intro: 'A dwarven stair runs down into black water. At the bottom five men lie drowned. The water is a thing, and it closes. (It keeps to its water, and you cannot see it there until it moves.)',
       from: 'the 8-bit game: events.js S.stair (the Keeper; the water hand-waved: it keeps to it)', won: 'IT SINKS BACK INTO ITS STAIR.',
       foes: [{ id: 'keeper', kind: 'keeperold', at: [8, 4], hidden: true }], wave: null },
-    { id: 'chuul', story: true, level: 4, ladder: false, map: 'point', name: 'The Thing in the Lake', sub: 'the point, at night', music: 'boss',
+    { id: 'chuul', story: true, level: 4, ladder: false, map: 'point', name: 'The Thing in the Lake', sub: 'the point, at night', music: 'lakething',
       ring: { hero: 'barley', rounds: [1, 4, 7, 10], con: 0, why: 'it goes for the ring' }, // (Winters' ring, the Ring of Water Walking since 11-16: no +3, the rounds as they were -- js/secondact.js A.lakeFight)
       intro: 'The water off the point heaves. It comes up out of the deep: the size of a wagon, the colour of wet stone. It turns toward the ring before it turns toward anything else. (Barley wears the Ring of Water Walking.)',
       // inside the 8-bit game (js/embed.js): the ring on whoever wears it, or on nobody (the 8-bit S.lakeFight's lake.rises / risesNoRing)
@@ -395,7 +395,7 @@
     // intervention after apparent party victory - cutscene type Harbinger revive, obtain trophy, escape"; the body "a headless sprite falling across the screen
     // onto the grid prone". The reward his bow (content/items.json greyfangbow: "Yes"), for the 8-bit to give when it sends this fight. The map a stand-in
     // (data/maps.js greyfangpit: the town is the maps lane's)
-    { id: 'greyfang', story: true, ladder: false, level: 7, map: 'greyfangpit', name: "GreyFang's Pit", sub: "Tarlyn's Pit, the bunker yard", music: 'boss',
+    { id: 'greyfang', story: true, ladder: false, level: 7, map: 'greyfangpit', name: "GreyFang's Pit", sub: "Tarlyn's Pit, the bunker yard", music: 'mirroreyes',
       intro: 'The crowd on the tiers goes quiet. On the north rim a gnoll stands too still, and both its eyes are mirrors. It is looking at GreyFang.',
       // (the weight, 10-08, Griz: "for the story battle he has to get stomped, funner if they can have GreyFang up when he's dead": no surprise round and no hunt in
       // the fight -- the hunt is the ending's (`hunted`, js/trophy.js) -- so the four and GreyFang win 19 of 20, GreyFang standing at every one (the Harbinger as built)

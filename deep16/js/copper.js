@@ -100,7 +100,7 @@
   // HOLD HIM: the cleric's own fight (data/foes.js torvald: he yields at half), where he stands
   CP.hold = function* (B, u) {
     var f = flagsOf(B), at = [u.x, u.y], Gu = D.gulch, R0 = B.roam, st = C.state(B); gone(B, [u]);
-    var set = CP.last = { how: 'fight', list: ['torvald'], at: at, music: 'boss', line: f8('tvHold').join(' '), place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, [['torvald', at[0], at[1]]], 1); set.foe = placed[0]; } };
+    var set = CP.last = { how: 'fight', list: ['torvald'], at: at, music: 'openair', line: f8('tvHold').join(' '), place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, [['torvald', at[0], at[1]]], 1); set.foe = placed[0]; } };
     yield* M.inPlace(B, 'hw4cleric', set);
     if (R0.mode === 'over' || D.top() !== B) return;
     var o = set.out = R0.lastOutcome, w = set.foe, live = !!w && !w.dead && w.hp > 0 && B.units.indexOf(w) >= 0, kill = !live;

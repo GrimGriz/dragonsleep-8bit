@@ -875,17 +875,18 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // round late; the grid's story fights dealt theirs and the ladder's keeping `boss`; and every one of the road's fights on its own floor, its real scene run to the moment of the fight,
   // handing its song over (M.inPlace stopped there), the song a fight tune the floor's own does not replace
   if (get('mode', '') === 'songs1223') {
-    var Ks = roadKit(), AUs = window.DS.audio, SGs = AUs.SONGS, HWs = D.highway, Ms = D.mines, FIVE = ['underroad', 'thinwalls', 'thirdlamp', 'brokenclock', 'skylights'], inP0 = Ms.inPlace, STOP = {};
+    var Ks = roadKit(), AUs = window.DS.audio, SGs = AUs.SONGS, HWs = D.highway, Ms = D.mines, FIVE = ['underroad', 'thinwalls', 'thirdlamp', 'brokenclock', 'skylights', 'openair', 'mirroreyes', 'lakething'], inP0 = Ms.inPlace, STOP = {};
     try {
-      var lens = FIVE.map(function (k) { var s = SGs[k]; return s ? s.tracks.map(function (t) { return t.notes.reduce(function (a, n) { return a + n[1]; }, 0); }) : []; }), wantL = [256, 192, 384, 224, 512];
-      Ks.ok('five songs, every voice one length: ' + FIVE.map(function (k, i) { return k + ' ' + lens[i].join('/'); }).join(', '), lens.every(function (l, i) { return l.length === 4 && l.every(function (x) { return x === wantL[i]; }) && SGs[FIVE[i]].loop; }));
+      var lens = FIVE.map(function (k) { var s = SGs[k]; return s ? s.tracks.map(function (t) { return t.notes.reduce(function (a, n) { return a + n[1]; }, 0); }) : []; }), wantL = [256, 192, 384, 224, 512, 256, 256, 256];
+      Ks.ok('the songs, every voice one length: ' + FIVE.map(function (k, i) { return k + ' ' + lens[i].join('/'); }).join(', '), lens.every(function (l, i) { return l.length === 4 && l.every(function (x) { return x === wantL[i]; }) && SGs[FIVE[i]].loop; }));
       var bent = Object.keys(SGs).filter(function (k) { return SGs[k].tracks.some(function (t) { return t.notes.some(function (n) { return n[0] !== null && t.kind !== 'noise' && !(n[0] > 20 && n[0] < 110) || !(n[1] > 0); }); }); }); // (a misspelled note is null to the parser: the four before and these have rests only where written)
       Ks.ok('every note of every song a note: ' + (bent.join() || 'all ' + Object.keys(SGs).length), !bent.length);
       var line = function (t) { var o = []; t.notes.forEach(function (n) { for (var j = 0; j < n[1]; j++) o.push(n[0]); }); return o; }, tw = SGs.thinwalls ? SGs.thinwalls.tracks : null, m0 = tw ? line(tw[0]) : [], m1 = tw ? line(tw[1]) : [];
       Ks.ok('thinwalls\' second voice is its tune three 16ths late, round the loop', m0.length === 192 && m0.every(function (n, i) { return m1[(i + 3) % 192] === n; }));
+      Ks.ok('mirroreyes\' second voice is its tune upside down about D5', !!SGs.mirroreyes && line(SGs.mirroreyes.tracks[0]).every(function (n, i) { var m = line(SGs.mirroreyes.tracks[1])[i]; return n === null ? m === null : n + m === 148; }));
       Ks.ok('brokenclock stops: every voice silent the last six 16ths of its loop', !!SGs.brokenclock && SGs.brokenclock.tracks.every(function (t) { var l = line(t); return l.length === 224 && l.slice(-6).every(function (n) { return n === null; }); }));
-      var W = { hwgricks: 'underroad', hwroper: 'underroad', hwbulette: 'underroad', gricks: 'underroad', roper: 'underroad', bulette: 'underroad', giant: 'underroad', xorns: 'underroad', pinned: 'thinwalls', brood: 'thinwalls', raid: 'thirdlamp', hwgeneral: 'brokenclock', edifice: 'skylights' };
-      var offG = Object.keys(W).filter(function (id) { var F = D.fight(id); return !F || F.music !== W[id]; }), LB = ['trolls', 'fallback', 'naga', 'elementals', 'landlord', 'torvald', 'blades', 'hwsquad', 'hwcutseal', 'hwscouts'], offB = LB.filter(function (id) { return (D.fight(id) || {}).music !== 'boss'; });
+      var W = { hwgricks: 'underroad', hwroper: 'underroad', hwbulette: 'underroad', gricks: 'underroad', roper: 'underroad', bulette: 'underroad', giant: 'underroad', xorns: 'underroad', pinned: 'thinwalls', brood: 'thinwalls', raid: 'thirdlamp', hwgeneral: 'brokenclock', edifice: 'skylights', torvald: 'openair', greyfang: 'mirroreyes', chuul: 'lakething' };
+      var offG = Object.keys(W).filter(function (id) { var F = D.fight(id); return !F || F.music !== W[id]; }), LB = ['trolls', 'fallback', 'naga', 'elementals', 'landlord', 'chuul-ladder', 'blades', 'hwsquad', 'hwcutseal', 'hwscouts'], offB = LB.filter(function (id) { return (D.fight(id) || {}).music !== 'boss'; });
       Ks.ok('the grid\'s: ' + (offG.join() || Object.keys(W).length + ' dealt') + '; keeping boss: ' + (offB.join() || LB.length), !offG.length && !offB.length);
       var got = {}, grab = function (name, key, at, flags, gen) {
         Ks.play(key, at, Object.assign({ pyroArrived: 1, lamp1: 1, lamp2: 1 }, flags || {}), 7); Ms.inPlace = function* (B, why, set) { got[name] = set.music; throw STOP; };
@@ -906,7 +907,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       grab('brood', HWs.NEST.KEY, [10, 27], { captainHome: 1, captainFound: 1 }, sc('hw2:brood'));
       grab('raid', HWs.LAMP3, [11, 51], { mustered: 1, wordBelow: 1, nestCrushed: 1 }, sc('hw2:raid'));
       grab('general', D.generalCut.BRIDGE, [16, 14], {}, sc('hw2:grimscreen'));
-      var WF = { gricks: 'underroad', roper: 'underroad', bulette: 'underroad', giant: 'underroad', xorns: 'underroad', trolls: 'underroad', elementals: 'underroad', pinned: 'thinwalls', brood: 'thinwalls', gallery: 'thinwalls', hold: 'thirdlamp', raid: 'thirdlamp', fallback: 'thirdlamp', naga: 'undertow', general: 'brokenclock' };
+      grab('torvald', HWs.DOOR, [12, 20], { raidWon: 1 }, function (B) { return HWs.COPPER.hold(B, { x: 12, y: 18, id: 'x' }); });
+      var WF = { torvald: 'openair', gricks: 'underroad', roper: 'underroad', bulette: 'underroad', giant: 'underroad', xorns: 'underroad', trolls: 'underroad', elementals: 'underroad', pinned: 'thinwalls', brood: 'thinwalls', gallery: 'thinwalls', hold: 'thirdlamp', raid: 'thirdlamp', fallback: 'thirdlamp', naga: 'undertow', general: 'brokenclock' };
       Ks.ok('on their own floors: ' + Object.keys(WF).map(function (k) { return k + ' ' + (got[k] || 'NEVER CAME'); }).join(', '), Object.keys(WF).every(function (k) { return got[k] === WF[k]; }));
       var id0 = AUs.songId, kept = FIVE.map(function (k) { AUs.songId = 'dungeon'; var a = D.roam.fightTune({ music: k }); AUs.songId = k; var b = D.roam.fightTune({}); return a === k && b === k; }); AUs.songId = id0;
       Ks.ok('each a fight tune: started by its fight, kept through one with none of its own ' + kept.join(), kept.every(Boolean));

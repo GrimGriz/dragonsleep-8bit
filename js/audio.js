@@ -153,6 +153,7 @@
     // and def.second by semitones. def.second, a written line, takes the second pulse from the pad pattern; def.third takes
     // the triangle from the bass pattern and is written where it sounds (no shift). def.drumline (12-23): a DRUM pattern named for each chord, in place of one for the
     // whole song. def.echo (12-23): the second pulse is the melody itself, that many 16ths late, round the loop. def.hush (12-23): the last that many 16ths silent in the second pulse and the bass.
+    // def.mirror (12-23): the second pulse is the melody upside down about that note.
     var chords = def.chords.split(/\s+/).map(chord), n = def.bar || 16;
     var bass = [], pad = [], drums = [], kit = def.drumline ? def.drumline.split(/\s+/) : null;
     if (kit && kit.length !== chords.length) console.warn('song drumline mismatch', def.id, kit.length, chords.length);
@@ -176,6 +177,7 @@
       while (left > 0) { var nt = head.pop(), k = Math.min(nt[1], left); tail.unshift([nt[0], k]); if (nt[1] > k) head.push([nt[0], nt[1] - k]); left -= k; }
       pad = tail.concat(head);
     }
+    if (def.mirror) pad = mel.map(function (n) { return [n[0] == null ? null : 2 * noteMidi(def.mirror) - n[0], n[1]]; });
     if (def.hush) [pad, bass].forEach(function (l) { for (var left = def.hush; left > 0;) { var nt = l.pop(), k = Math.min(nt[1], left); if (nt[1] > k) l.push([nt[0], nt[1] - k]); left -= k; } l.push([null, def.hush]); });
     return {
       id: def.id, step: 60 / def.bpm / 4, loop: def.loop !== false,
@@ -368,6 +370,28 @@
         ' D5.4 F5.4 A5.6 G5.2 | E5.4 G5.4 C6.8 | D5.4 A5.4 B5.4 A5.4 | G5.4 E5.4 A4.8 | F5.4 D5.4 Bb4.4 D5.4 | E5.4 G5.4 C6.6 Bb5.2 | A5.4 G5.2 F5.2 E5.4 C5.4 | D5.12 r.4 |' +
         ' A5.4 C6.4 F6.8 | E6.6 D6.2 C6.4 G5.4 | F5.4 A5.4 D6.8 | D6.6 C6.2 Bb5.8 | C6.4 F6.4 A6.8 | G6.6 F6.2 E6.4 C6.4 | Bb5.4 D6.4 G6.4 D6.4 | C#6.4 E6.4 A5.8 |' +
         ' D6.4 F6.4 A6.6 G6.2 | E6.4 G6.4 C6.8 | D6.4 A6.4 B6.4 A6.4 | G6.4 E6.4 A5.8 | F6.4 D6.4 Bb5.4 D6.4 | E6.4 G6.4 C7.6 Bb6.2 | A6.4 G6.2 F#6.2 E6.4 C#6.4 | D6.12 r.4'
+    },
+    // AND THREE FOR ONE (2026-12-23, the same seat; Griz: "You can make custom fit anyone else you think deserves one")
+    openair: { // Torvald, who will not be held -- A minor in the soft voice, `burial`'s four notes made a man walking faster; the last bars open into the major ("let me die in the open air, not here")
+      bpm: 126, bass: 'halves', pad: 'arp8', voice: 'soft', melVol: 0.21, padVol: 0.045,
+      drumline: 'creep creep creep creep creep creep creep fall march march march march march march march creep',
+      chords: 'Am Am F E Am Am Dm E F C Dm Am F G A A',
+      melody: 'r.4 E5.8 E5.4 | A5.12 r.4 | r.4 C6.8 A5.4 | G#5.12 B5.4 | C6.8 B5.4 A5.4 | E6.12 r.4 | F6.6 E6.2 D6.4 A5.4 | G#5.8 B5.8 |' +
+        ' C6.8 A5.4 F5.4 | G5.8 C6.4 E6.4 | F6.6 E6.2 D6.8 | C6.4 B5.4 A5.8 | A5.4 C6.4 F6.8 | D6.4 G6.4 B5.8 | C#6.8 E6.8 | A5.12 r.4'
+    },
+    mirroreyes: { // GreyFang's pit: the Harbinger, whose eyes are mirrors -- D dorian, the scale that is the same upside down, and the second voice is the tune turned over about its D
+      bpm: 152, bass: 'pump', mirror: 'D5', duty: 0.25, duty2: 0.125, padVol: 0.075, melVol: 0.15,
+      drumline: 'battle battle battle battle2 battle battle battle battle2 rock rock rock rock battle battle battle2 fall',
+      chords: 'Dm Dm C C Dm Dm Am Am G G Dm Dm C Am Dm Dm',
+      melody: 'D5.2 D5.2 A5.4 D5.2 D5.2 G5.4 | F5.2 G5.2 A5.4 D5.8 | E5.2 E5.2 G5.4 C6.4 G5.4 | E5.4 C5.4 E5.8 | D5.2 D5.2 A5.4 D6.4 C6.4 | A5.2 G5.2 F5.4 D5.8 | A5.4 C6.4 E6.8 | D6.2 C6.2 A5.4 E5.8 |' +
+        ' G5.4 B5.4 D6.8 | F6.4 D6.4 B5.4 G5.4 | A5.4 D6.4 F6.8 | E6.2 D6.2 A5.4 F5.8 | G5.4 C6.4 E6.4 C6.4 | E6.4 C6.4 A5.4 E5.4 | D5.2 F5.2 A5.2 D6.2 A5.4 F5.4 | D5.12 r.4'
+    },
+    lakething: { // the Thing in the Lake -- D minor, `lake`'s own quiet tune with something the size of a wagon coming up under it
+      bpm: 134, bass: 'stomp', pad: 'arp8', duty: 0.125, padVol: 0.045, melVol: 0.16, drumVol: 0.11,
+      drumline: 'march march march march march march march fall quarry quarry quarry quarry quarry quarry quarry fall',
+      chords: 'Dm Dm Bb Bb Gm Gm A A Dm C Bb A Gm Gm A A',
+      melody: 'r.4 A5.4 A5.4 F5.4 | E5.4 F5.4 D5.8 | r.4 D5.4 D5.4 F5.4 | A5.6 Bb5.2 D6.8 | r.4 G5.4 G5.4 Bb5.4 | A5.4 G5.4 D5.8 | C#5.4 E5.4 G5.4 Bb5.4 | A5.12 r.4 |' +
+        ' D6.4 D6.2 E6.2 F6.4 D6.4 | E6.4 C6.4 G5.8 | D6.4 Bb5.4 F5.4 Bb5.4 | C#6.4 A5.4 E5.8 | G5.4 Bb5.4 D6.4 G6.4 | F6.2 D6.2 Bb5.4 G5.8 | A5.2 Bb5.2 A5.2 G5.2 E5.4 C#5.4 | E5.4 A5.4 C#6.8'
     }
   };
   var SONGS = {};
