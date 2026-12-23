@@ -5,7 +5,7 @@
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
 `building (label):` nobody
-`building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T16:29Z, item 20
+`building (caves):` nobody
 `status:` ready
 
 **His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
@@ -78,7 +78,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 - **Mine to overrule:** she sets the way to the door as she did to the breach, and the party breaks off as it did then. She cannot be lost in a fight. She will not go up into Silverton: out of the vault doors she is back at her counter. Afterwards Dagny gives the talk behind the door a week, and the king asks once whether Ingrith looked back.
 - **The journal:** `thedoor` is in it, with the marker at each step.
 - **Bench `roadconsult1223`,** 13 checks: from the king's word to the door, home on foot to Second Lamp, the morning, and a save with her along. **Seen:** stills of the open door and the counter. **Not seen:** the scene in motion.
-- **Seat gate:** GATE20
+- **Seat gate:** 79 of 80 on `b4c85aa4`. The one RED was `roadwhole1223`, which wanted no mission pinned once the road is held; the journal now goes on to the consult, so the check asks for `thedoor`. Clean after it.
 
 PATCHLOG line, drafted:
 - 2026-12-23 · `afc47e0c` · the story build · The consult at Deepholm's door: Ingrith walked down the held road, the door open the width of one dwarf, the Sunshaft Staff, and home, with no credits; bench `roadconsult1223` (a cloud seat) · *"Build to the wall"*
