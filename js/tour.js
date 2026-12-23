@@ -55,7 +55,7 @@
     restshow: 'the rests and the waits', world: 'the world map', at: 'the second game\'s situations', houseshow: 'the house\'s keepers', company: 'the Company', wetshow: 'the Wet', cradle: 'the Cradle',
     ladder: 'the ladders', runes: 'the runes', gameshow: 'the Game Show', nedshow: 'Ned\'s counter', services: 'Silverton\'s services', victoryshow: 'the victory panel', wagonshow: 'the wagon',
     skyshow: 'the Skylights', mpshow: 'the Mascots', broke: 'the broken card', keeperfight: 'the Keeper', isoshow: 'the floors on the diamonds', fresh: 'the title',
-    solskaft: 'Sólskaft', stairshow: 'the drained stair', survivorsshow: 'the survivors\' talk', trueshow: 'the road south', grimshow: 'General Grimlock Grim', starsshow: 'the black egg' }; // (the shows a card opens on one beat: the split seat, 11-18)
+    solskaft: 'Sólskaft', stairshow: 'the drained stair', stairplay: 'the drained stair, in play', survivorsshow: 'the survivors\' talk', trueshow: 'the road south', grimshow: 'General Grimlock Grim', starsshow: 'the black egg' }; // (the shows a card opens on one beat: the split seat, 11-18)
   var GALLERY = { gallery: 1, rows: 1, fxgallery: 1, mpgallery: 1 };
   var ROAMS = { silverton: 'Silverton', warrens: 'the Warrens', glowseep: 'the Glowseep', galleries: 'the Guano Galleries', hex: 'the Hex', wet: 'the Wet' };
   T.place = function (url) {

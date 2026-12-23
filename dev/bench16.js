@@ -47055,7 +47055,10 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       okSc(!doneSc.length, '6 DONE raises the card, again if it is laid down, and with no card goes to the list' + (doneSc.length ? ' -- ' + doneSc.join('; ') : ''));
       var frSc = HSc.fresh(); okSc(!frSc.flags.stairDraft && !STc.die && !STc.heard && !STc.onAsk && !STc.out && !SSc.now && !D.hours.BEATS[0].due({ roam: { mode: 'walk' } }), '7 the show left: a new game has no draft flag, the dice fall as they fall, no floor beat of it is due');
       var ESc = window.DS.EYES || {}, ordSc = tourSc.order(ESc, {}).filter(function (id) { return /^eyes-words-stair-/.test(id); }), wantSc = SSc.BEATS.map(function (b) { return 'deep16/?stairshow&beat=' + b.id + '&lvl=3'; });
-      okSc(ordSc.length === 12 && ordSc.every(function (id, i) { return ESc[id].url === wantSc[i] && ESc[id].asks.length; }) && ordSc.every(function (id) { return tourSc.playsItself(ESc[id].url); }), '8 the cards dealt in the story\'s order, a door each: ' + ordSc.map(function (id) { return id.replace('eyes-words-stair-', ''); }).join(', '));
+var atSc = ordSc.map(function (id) { return wantSc.indexOf(ESc[id].url); }), upSc = function (a) { return a.every(function (n, i) { return n >= 0 && (!i || n > a[i - 1]); }); };
+      // (12-23: nine of the twelve went when the mission itself was carded, js/stairplay.js; a card noted is cut, so what is left keeps the order and its own door, whatever the count)
+      var plSc = tourSc.order(ESc, {}).filter(function (id) { return /^eyes-stair-\d/.test(id); }), bpSc = STc.BEATS.map(function (b) { return 'deep16/?stairplay&beat=' + b.id + '&lvl=4'; });
+      okSc(upSc(atSc) && ordSc.every(function (id) { return ESc[id].asks.length && tourSc.playsItself(ESc[id].url); }) && upSc(plSc.map(function (id) { return bpSc.indexOf(ESc[id].url); })), '8 the cards dealt in the story\'s order, a door each: ' + ordSc.map(function (id) { return id.replace('eyes-words-stair-', ''); }).join(', ') + '; the mission\'s: ' + plSc.map(function (id) { return id.replace('eyes-stair-', ''); }).join(', '));
     } catch (eSc) { repSc.errors.push(String(eSc && eSc.stack || eSc).slice(0, 1200)); }
     endSc(); return;
   }
