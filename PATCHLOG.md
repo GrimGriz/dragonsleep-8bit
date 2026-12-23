@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-23
 
+- 2026-12-23 · `d3d2398d` · the story build · THE HOLIDAY BUILD to main and live: the drained stair in play, the missions' pay, the Skylights after Halldor's rescue, the Aid leak mended; GitHub's full gate GREEN at 605 (a cloud seat) · *"All is well, push it to live when green and update close"*
+- 2026-12-23 · `d0a8a80a` · the story build · THE ROAD TO DEEPHOLM'S DOOR to main and live, GitHub's full gate GREEN at 598 (a cloud seat) · *"ship it to main and live once the gate's green, archive seats and close"*
 - 2026-12-23 · `125b7ab8` · the story build · Aid cast in a fight no longer takes five hit points off a hero's maximum for good at the next long rest; bench `aidsheet1223` (a cloud seat)
 - 2026-12-23 · `69f78235` · the story build · A fight that could never end, the four down and the last troll knitting, is ended by somebody fetching fire; a Skylights won with all four down is won; bench `stall1223` (a cloud seat)
 - 2026-12-23 · `69f78235` · the story build · Ketil's word on the glass as the party arms or goes up (a cloud seat)
