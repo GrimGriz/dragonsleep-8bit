@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 15 -- the road held, and the way down it
+- built: the road held at Deepholm's door, with Dagny's slate; the journal's missions run from the north cut to the door with none missing between; the gold marker stands on the next way off each floor of the road and Sólskaft while one of them is pinned; `deep16/js/roadheld.js`
+- see it: the marker: `deep16/?roam=hw_ncut&at=21,30&face=0,-1&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome,pyroTrusts,halldorUp`; the door: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=1&lvl=9&flags=raidWon,fallbackDone,nagaDone,elementalDone`, spots 11,12
+- judge: is the marker a help or a leash; does the road held land without credits; Dagny's line through TOLL
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 16 -- the nights at the lamps
 - built: Third Lamp's two nights (Geir; then Brann and Hedda), First and Second Lamp's with Brann and Hedda along; `deep16/js/nights.js`
 - see it: words on the simulator: `deep16/scenes.html#r-night3a-1223`, `#r-night3b-1223`

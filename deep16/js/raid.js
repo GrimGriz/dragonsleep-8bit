@@ -6,7 +6,7 @@
                   Left by the south hall, the drow keep the lamp and it is fought again whole
      AFTER IT     raidWon: Brann lights the tower, seen; he and Hedda stay (figures of the station: she keeps the wheel in Geir's place). Alone: the four light it, and Hroar and Sif
                   come up behind them to keep it. The bed, the save and the wheel are HW.lamp3Held's. Geir lies in the barrack end with the knife. The axe is under the drow's leavings
-   HELD, not built: the runner from the surface and the Skylights (FOR-GRIZ 1). raidWon is the hook. */
+   The runner from the surface and the Skylights are on their own clock (his 12-23 word; QUEUE item 25, js/skycall.js), not this fight's. */
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, WB = HW && HW.WORD, PN = HW && HW.PIN;
@@ -37,7 +37,10 @@
   // ---------------------------------------------------------------- the two who walked down with them cannot be lost on the way, nor in it
   RD.set = function (B) { RD.TWO.forEach(function (k) { var u = M.guestUnit(B, k); if (u) { u.fated = true; u.raidUp = true; } }); };
   var setup0 = R.setup;
-  R.setup = function (B) { var out = setup0.apply(this, arguments), f = B.roam && B.roam.flags; if (f && f.mustered && !f.raidWon) RD.set(B); return out; };
+  R.setup = function (B) { var out = setup0.apply(this, arguments), f = B.roam && B.roam.flags; if (f && f.mustered && !f.raidWon) {
+    if (R.def && R.def.key === HW.MOUTH && !f.escortsOut && !f.noEscort && D.solskaft) { f.escortsOut = 1; D.solskaft.escortsIn(B); } // (the muster's screen shut before its end: they come after all, at the road's mouth)
+    RD.set(B);
+  } return out; };
   var into0 = R.into;
   R.into = function (B) { (B.roam ? B.roam.members : []).forEach(function (u) { if (u.raidUp && u.hp <= 0) { u.raidFell = true; u.hp = 1; u.ko = false; u.dead = false; if (u.src) u.src.ko = false; u.anim = 'idle'; u.animT = B.t; } }); return into0.apply(this, arguments); };
 

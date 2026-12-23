@@ -313,6 +313,45 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (e8) { W8.done(e8); }
     return;
   }
+  // THE WHOLE ROAD BY THE JOURNAL (mode=roadwhole1223&lvl=7; js/roadheld.js, the road to Deepholm's door, item 15): a game stood in Second Lamp's bay with the king and half a word of the north
+  // cut, and nothing else given: walked to wherever the journal's marker stands, floor by floor, the thing there done, every set fight fought by the class tactics, a bed when the four are
+  // worn, till highwaySecured. No door past the first, no flag set by the bench. What it met, slept, and stood at is the report's
+  if (get('mode', '') === 'roadwhole1223') {
+    var K5 = roadKit(), H5 = D.highway, WY5 = H5.WAY, F5 = { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp1Met: 1, night1a: 1, breachSealed: 1, lamp2: 1, lamp2Met: 1, night2a: 1, pyroArrived: 1, pyroLeads: 1, heardPinned: 1 }, log5 = [], lvl5 = +get('lvl', '9');
+    try {
+      K5.watch = true; K5.play('hw_lamp2', [25, 11], F5, lvl5); D.mines.guestIn(K5.top(), 'pyro'); D.seed = +get('seed', '5'); var t05 = D.world.state().t, n5 = 0, last5 = '', same5 = 0, beds5 = 0, fell5 = '', seen5 = {}, fights5 = [], marks5 = 0, lost5 = [], lamp5 = 0, worn5 = 0;
+      var four5 = function () { return K5.top().roam.members.filter(function (u) { return u.src && !u.src.guest; }); }, hp5 = function () { var f = four5(); return Math.round(100 * f.reduce(function (a, u) { return a + Math.max(0, u.hp); }, 0) / f.reduce(function (a, u) { return a + u.maxhp; }, 0)); };
+      var sl5 = function () { var a = 0, b = 0; four5().forEach(function (u) { var mx = window.DS.R.slotsFor ? window.DS.R.slotsFor(u.src) : u.src.slotsMax || u.src.maxSlots || []; (mx || []).forEach(function (n, i) { b += n * (i + 1); a += ((u.slots || [])[i] || 0) * (i + 1); }); }); return b ? Math.round(100 * a / b) : 100; };
+      var fs5 = function () { return ' | FIGHTS ' + fights5.map(function (x) { return x.at + ' against ' + x.n + ': in at ' + x.hp + ' in 100, slots ' + x.sl + '; ' + x.r + ' rounds, ' + (x.won ? 'won, out at ' + x.end + (x.rest ? ', ' + x.rest + ' after an hour' : '') : 'lost') + (x.who ? ', ' + x.who + ' beside them' : ''); }).join('; '); };
+      var ANS5 = ['WE COME', 'GO UP WITH THEM', 'LAY ON HANDS (LYMEN, 10)', 'CREEP UP FIRST', 'GIVE IT TO BRANN', 'SLEEP HERE', 'WALK ON'];
+      while (n5++ < 90) {
+        var f5 = K5.f(); if (f5.highwaySecured) break; WY5.tend(K5.top()); var T5 = WY5.target(K5.top()); if (!T5) { lost5.push((f5.pin || 'no pin') + ' on ' + D.roam.def.key); break; } marks5++;
+        var w5 = K5.here().split('@')[0] + '>' + f5.pin + '>' + T5.sq.join() + (T5.there ? '!' : ''); same5 = w5 === last5 ? same5 + 1 : 0; last5 = w5; if (same5 > 3) { lost5.push('stuck at ' + w5 + ' standing ' + K5.here()); break; }
+        if (!seen5[f5.pin]) { seen5[f5.pin] = 1; log5.push(f5.pin + ' from ' + D.roam.def.key + ' at ' + Math.round(D.world.state().t - t05) + 'h'); }
+        K5.ans = ANS5.slice(); var k5 = D.roam.def.key, before5 = Object.keys(f5).length; var ft5 = null; K5.walk(T5.sq, function (B) { if (B.round >= 1) { if (!ft5) { ft5 = { at: k5, hp: hp5(), sl: sl5(), n: B.units.filter(function (u) { return u.side === 'foe'; }).length, who: B.roam.members.filter(function (u) { return u.src.guest; }).length }; fights5.push(ft5); } ft5.r = B.round; ft5.end = hp5(); } }, 200000); if (ft5 && K5.top() && K5.top().roam && K5.top().roam.mode === 'walk') ft5.won = 1;
+        if (ft5 && ft5.won && ft5.end < 90) { D.mines.shortRestHere(K5.top()); ft5.rest = hp5(); } // (an hour where they stand, as a player would take it: the hit dice)
+        if (!K5.top() || !K5.top().roam || K5.top().roam.mode === 'over') log5.push('on ' + k5 + ' the top is ' + (D.top() ? (D.top().kind || (D.top().constructor || {}).name || '?') + ((D.top().roam || {}).mode || '') + ' ' + ((D.top().o || {}).id || '') : 'nothing') + ', said: ' + K5.said.slice(-3).join(' / ').slice(0, 300));
+        if (!K5.top() || !K5.top().roam) { if (D.top() && D.top().close) D.top().close(); else if (D.top()) D.pop(); K5.set(); } // (a talk on its own screen: the gate watch's, answered below)
+        if (!K5.top() || !K5.top().roam || K5.top().roam.mode === 'over') { fell5 = k5; break; }
+        if (T5.there && D.roam.def.key === k5 && T5.act) { if (T5.act === 'talk') K5.talk(T5.id, ANS5); else K5.use(T5.id, ANS5); if (T5.act === 'use') { beds5++; } }
+        // (the muster's own screen, shut as it opens: the road's mouth sees that Brann and Hedda are with them)
+        // a night at Third Lamp before Deepholm's road, waited for if the last one was too lately slept
+        if (D.roam.def.key === H5.LAMP3 && K5.f().raidWon && !lamp5) { lamp5 = 1; for (var w0 = 0; w0 < 24 && D.house.longWhy && D.house.longWhy(8, ''); w0++) D.world.state().t += 1; if (w0) log5.push('waited ' + w0 + 'h'); worn5 = 1; }
+        // worn: a night where they stand when the road has a bed there (the lamps, Sólskaft)
+        if ((worn5 || hp5() < 70 || sl5() < 50) && D.roam.def.save && !K5.f().highwaySecured && !(D.house.longWhy && D.house.longWhy(8, ''))) { var hp05 = hp5(), s05 = sl5(); K5.run(D.house.sleepOnFloor(K5.top(), { hours: 8 })); beds5++; worn5 = 0; log5.push('slept at ' + D.roam.def.key + ' at ' + Math.round(D.world.state().t - t05) + 'h (' + hp05 + ' in 100, slots ' + s05 + '; woke at level ' + four5().map(function (u) { return u.src.lvl; }).join('/') + ')'); }
+      }
+      if (!K5.top() || !K5.top().roam) { K5.ok('by the marker alone, the party fell on ' + fell5 + ': ' + log5.join('; ') + fs5(), false); K5.done(); return; }
+      var fl5 = K5.f ? (K5.top() && K5.top().roam ? K5.f() : {}) : {}, want5 = ['captainFound', 'captainHome', 'pyroTrusts', 'halldorUp', 'petition', 'nestCrushed', 'wordBelow', 'mustered', 'raidWon', 'fallbackDone', 'nagaDone', 'elementalDone', 'highwaySecured', 'roadHeld'], miss5 = want5.filter(function (k) { return !fl5[k]; });
+      K5.ok('by the marker alone, ' + n5 + ' turns of it: ' + log5.join('; ') + fs5(), !lost5.length && !fell5);
+      K5.ok('every flag earned (missing: ' + miss5.join() + ')' + (lost5.length ? '; lost: ' + lost5.join() : '') + (fell5 ? '; the party fell on ' + fell5 : ''), !miss5.length);
+      WY5.tend(K5.top()); K5.ok('at the end ' + K5.here() + ' after ' + Math.round(D.world.state().t - t05) + ' hours, ' + beds5 + ' nights, levels ' + four5().map(function (u) { return u.src.lvl; }).join('/') + ', ' + hp5() + ' in 100 hit points; the journal\'s pin ' + (fl5.pin || 'none'), /^hw_door@/.test(K5.here()) && !WY5.mine(fl5.pin));
+      // the marker itself, drawn; and a mission the player pinned left alone
+      K5.play('hw_ncut', [21, 30], Object.assign({}, F5, { captainFound: 1, captainHome: 1, pyroTrusts: 1, halldorUp: 1, petition: 1, halldorWaits: 1, pinnedWon: 1 }), 7); WY5.drawn = null; var cv5 = document.createElement('canvas'); cv5.width = D.W; cv5.height = D.H; D.counter.paintPin(cv5.getContext('2d'), K5.top()); var p5 = K5.f().pin, d5 = WY5.drawn; K5.f().pin = 'hwdrowway'; WY5.tend(K5.top()); var alone5 = K5.f().pin; K5.f().pin = 'ring'; WY5.tend(K5.top());
+      K5.ok('Halldor waiting in the yard, on the north cut: pinned ' + p5 + ', the marker on ' + (d5 && d5.sq.join()) + ' (south, home); the ring pinned by the player stays ' + K5.f().pin, p5 === 'nest' && d5 && d5.sq[1] === 43 && K5.f().pin === 'ring');
+      K5.done();
+    } catch (e5) { K5.rep.checks.push('     ' + log5.join('; ')); K5.done(e5); }
+    return;
+  }
   // THE NIGHTS AT THE LAMPS (mode=roadnights1223; js/nights.js, the road to Deepholm's door, item 16): each once a pass, between the yes at the hearth and the sleep: Third Lamp held (the drow
   // or the names, the king there or not) and ours (the two, the knife; or Hroar and Sif), First and Second Lamp with Brann and Hedda; every speaker on a face
   if (get('mode', '') === 'roadnights1223') {
