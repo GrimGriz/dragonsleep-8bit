@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building:` session_01P3PGuG9NYAwCoh2a74zVqZ, 2026-12-23T04:56Z, item 1
+`building:` session_01P3PGuG9NYAwCoh2a74zVqZ, 2026-12-23T05:08Z, item 2 (leans sent; nothing built yet)
 `status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
@@ -9,7 +9,7 @@ A builder writes its session id and the UTC time on the `building:` line and pus
 
 In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches, arrivals, random fights, plain lines. The rest hang the story on it. PLAN.md section numbers in brackets. Every item also carries BRIEF.md's rules (bench, seat gate, invented.json, PATCHLOG draft, eyes-wanted). Take the first unmarked one. If an item is too big for your session, land what stands, split the rest into `Na`, `Nb` here and push.
 
-1. [ ] (built, `62ceb4e0`; its seat gate still running) **The road north of leg three** [1, 6]. hw_leg3's north end opens; `hw_ncut` and `hw_sealroad` as floors, the side cut and the wide seal drawn and looked at, not entered. hw3's random table without its drow before `wordBelow`. *Done when* the party walks hw_leg3 to hw_sealroad's north end and back, a random fight fought in place on each.
+1. [x] (`62ceb4e0`) **The road north of leg three** [1, 6]. hw_leg3's north end opens; `hw_ncut` and `hw_sealroad` as floors, the side cut and the wide seal drawn and looked at, not entered. hw3's random table without its drow before `wordBelow`. *Done when* the party walks hw_leg3 to hw_sealroad's north end and back, a random fight fought in place on each.
 2. [ ] **Third Lamp, held** [7]. `hw_lamp3` from `lampcircle`, turned; the tower lit, the circle flush, Geir and two troopers with their first lines, a bed and a save. North end: Pyro stops there; `HW.kingWalks` false after. The circle in HW.LAMPS as 3. *Done when* the party walks in from the south, sleeps, saves, reloads there, and crosses to Second Lamp and back by the wheel.
 3. [ ] **Leg four, bare** [12, 13, 14]. `hw_deeproad`, `hw_blackwater`, `hw_madecut`, hw4's random table, no set fights; the causeway is the one way over the water. Geir's turning-back is item 6's: leave the north end open till then. *Done when* the three are walked both ways, nobody can stand in the deep water, and a fight on the causeway leaves nobody stranded.
 4. [ ] **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
@@ -44,7 +44,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 - **Pyro** says one line at the cut's mouth, once (`pyroNorthCut`), and walks on. His refusal is item 5's.
 - **Bench `roadnorth1223`:** 379 of 379 and 374 of 374 open squares reached; walked by the floor's own steps from Second Lamp's north end at 07:00 to hw_sealroad's north end at 14:00 and back by 21:00; hw3 drawn 400 times on each side of the flag; a random fight met and fought out in place on each floor by the class tactics, four of four standing.
 - **A check changed, because the ruled behaviour did:** `generalcut1222` said leg three's north end was shut ("still hw_leg3, another day"); it now says that end marches to hw_ncut 21,42, 10:00 to 12:00.
-- **Seat gate:** still running when this was written (05:06Z)
+- **Seat gate:** GREEN, 57 checks, 169 s, on `62ceb4e0`
 - **Seen:** still pictures of both floors, the cart, the marks, the wide seal and one notch. **Not seen:** Pyro's line on his face over the floor, or any of it in motion.
 - **Stand-ins:** the cart (Solskaft's, turned over) and the boot-marks (code); art-wanted 142.
 
