@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building:` session_01P3PGuG9NYAwCoh2a74zVqZ, 2026-12-23T05:08Z, item 2 (leans sent; nothing built yet)
+`building:` session_01P3PGuG9NYAwCoh2a74zVqZ, 2026-12-23T05:10Z, item 2 (built, gate running)
 `status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
@@ -10,7 +10,7 @@ A builder writes its session id and the UTC time on the `building:` line and pus
 In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches, arrivals, random fights, plain lines. The rest hang the story on it. PLAN.md section numbers in brackets. Every item also carries BRIEF.md's rules (bench, seat gate, invented.json, PATCHLOG draft, eyes-wanted). Take the first unmarked one. If an item is too big for your session, land what stands, split the rest into `Na`, `Nb` here and push.
 
 1. [x] (`62ceb4e0`) **The road north of leg three** [1, 6]. hw_leg3's north end opens; `hw_ncut` and `hw_sealroad` as floors, the side cut and the wide seal drawn and looked at, not entered. hw3's random table without its drow before `wordBelow`. *Done when* the party walks hw_leg3 to hw_sealroad's north end and back, a random fight fought in place on each.
-2. [ ] **Third Lamp, held** [7]. `hw_lamp3` from `lampcircle`, turned; the tower lit, the circle flush, Geir and two troopers with their first lines, a bed and a save. North end: Pyro stops there; `HW.kingWalks` false after. The circle in HW.LAMPS as 3. *Done when* the party walks in from the south, sleeps, saves, reloads there, and crosses to Second Lamp and back by the wheel.
+2. [ ] (built, `d1c86a63`; its seat gate still running) **Third Lamp, held** [7]. `hw_lamp3` from `lampcircle`, turned; the tower lit, the circle flush, Geir and two troopers with their first lines, a bed and a save. North end: Pyro stops there; `HW.kingWalks` false after. The circle in HW.LAMPS as 3. *Done when* the party walks in from the south, sleeps, saves, reloads there, and crosses to Second Lamp and back by the wheel.
 3. [ ] **Leg four, bare** [12, 13, 14]. `hw_deeproad`, `hw_blackwater`, `hw_madecut`, hw4's random table, no set fights; the causeway is the one way over the water. Geir's turning-back is item 6's: leave the north end open till then. *Done when* the three are walked both ways, nobody can stand in the deep water, and a fight on the causeway leaves nobody stranded.
 4. [ ] **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
 5. [ ] **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
@@ -34,6 +34,21 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 2, Third Lamp, held -- 2026-12-23, a builder seat, `d1c86a63`
+
+- **Built:** `hw_lamp3` in `deep16/js/highway3n.js`: his 10-07 station (`lampcircle`) turned onto the road by the plan's rule, square for square between its walls; eleven squares of hall south, the cavern north short of the black water; the paving narrows from four squares to two over the first squares in. Dressed from stock as Second Lamp is.
+- **People:** Geir (geir_p1, pt_geir) with the first game's own first words, a line more for the king; two of the watch. Hearth, SLEEP HERE, no night scene (item 16). It saves.
+- **The great wheel** is lamp 3 in `HW.LAMPS`: by a charge, or by Geir for 500 silver, free in the king's company. It answers E only; the road runs over it with nothing asked. `HW.spinDests` now makes the list for the wheel as well as the wardens, and leaves out a lamp whose `open(flags)` says no.
+- **The king** stops at the north end the first time (`deep.deepRoadPyro`, flag `pyroAtThird`), stands in the station, and falls in again when the party leaves south or by the wheel. The second try at the north end is the party's own march.
+- **For items 8 and 9:** `HW.lamp3Held(flags)` is the one switch (PLAN 7).
+- **Changed from his map:** five squares of cavern (x 6, y 12-16) that touch the rest only at a corner are rock.
+- **Bench `roadlamp31223`:** 475 of 475 squares walked to; walked in, slept 8 hours, saved and loaded on the square they stood on; the wheel Third-Second-Third-First-Third; paid, and free with the king; the king saved and loaded where he stands, neither lost nor doubled; bed, save, wheel, lamp and people all gone while it is not held. `roadnorth1223`'s check of hw_sealroad's shut end now reads its open one.
+- **Seat gate:** still running when this was written
+- **Seen:** still pictures from the south hall, the station and the cavern. **Not seen:** the scenes on their faces, or the wheel rising here.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `d1c86a63` · the story build · Third Lamp stands on the grid, held: his station on the road, Geir and the watch, a bed, a save, the great wheel to the other two lamps, and the king stopping at its north end; bench `roadlamp31223` (a cloud seat) · *"build us all the way to the door of deepholm"*
 
 ### Item 1, the road north of leg three -- 2026-12-23, a builder seat, `62ceb4e0`
 
