@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 9 -- the raid on Third Lamp
+- built: the station in the drow's hands, dark, the crates across the hall; GO IN / CREEP UP FIRST; the fight on the station's own floor; Brann walking to the tower and lighting it; the two staying; Geir, the knife, the axe; `deep16/js/raid.js`
+- see it: `deep16/?roam=hw_lamp3&at=11,51&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,escortsOut` (north to 11,47); after it: `deep16/?roam=hw_lamp3&at=11,42&face=0,-1&hour=16&lvl=8&flags=lamp1,lamp1circle,lamp2,lamp2Met,lamp3Met,wordBelow,mustered,raidWon`, spots 8,30 (Geir), 15,30 (Brann), 15,36 (Hedda), 10,33 (the leavings)
+- judge: does the dark station read as taken; is the captain, the weaver and eight right with Brann and Hedda beside you; does the lamp taking light land; is Geir's chalk line right, and the names being his
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 8 -- the word from below
 - built: the first long rest after the nest, anywhere, brings Hroar and Sif of Third Lamp; the muster answers it; the wide seal down on its face with two crates dragged through; Hedda reading it; Third Lamp dark; `deep16/js/wordbelow.js`
 - see it: `deep16/?roam=hw_lamp2&at=25,14&face=0,-1&hour=20&lvl=7&flags=lamp1,lamp2,lamp2Met,night2a,captainFound,captainHome,nestCrushed,nestHome` and sleep at the hearth (3,9); the seal: `deep16/?roam=hw_sealroad&at=24,22&face=1,0&hour=14&lvl=8&guest=brann,hedda&flags=wordBelow,mustered,escortsOut`, spots 21,24 (Hedda) and 27,18 (E on the seal)

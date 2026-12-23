@@ -131,7 +131,7 @@
     if (trig.script === 'hw:north' && R.def && R.def.key === N3.SEAL && WB.northShut(B.roam.flags)) { M.stepBack(B); D.sfx('popup'); B.card(R.wrap([L.gateFirst]), 420); yield 20; return; }
     yield* trigger0.apply(this, arguments);
   };
-  // the stand-in (art-wanted 146): the seal on its face, three broken slabs of pale stone across the passage's floor, and the scrape the crates left
+  // the stand-in (art-wanted 149): the seal on its face, three broken slabs of pale stone across the passage's floor, and the scrape the crates left
   if (iso && iso.load) {
     var load0 = iso.load;
     iso.load = function (def) {

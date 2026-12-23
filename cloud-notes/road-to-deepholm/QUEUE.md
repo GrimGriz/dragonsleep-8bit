@@ -60,7 +60,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 - **Bench** `roadword1223` (8 checks): Second Lamp, Sólskaft and a camp, once each; not on a night with no long rest; the save; Third Lamp's own night; the muster to hw_sealroad with Brann and Hedda.
 - **Seat gate:** GREEN, 65 checks, on the merged tree with items 6 to 7. With this item: under item 9's report.
 - **Seen:** a still of the seal. **Not seen:** the two at a bed or a camp in motion; a camp's scene has no picture behind it.
-- **Stand-ins:** the slabs (art-wanted 146).
+- **Stand-ins:** the slabs (art-wanted 149).
 
 PATCHLOG lines, drafted:
 - 2026-12-23 · `94b3fc85` · the story build · The first long rest after the nest brings two of Third Lamp's watch: the drow came out of the wide seal, from behind; the muster answers; bench `roadword1223` (a cloud seat) · *"First rest after brood, survivors of lamp 3 being taken show up"*
