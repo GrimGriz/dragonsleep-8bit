@@ -50,6 +50,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?roam=hw_lamp2&at=25,14&face=0,-1&hour=20&lvl=7&flags=lamp1,lamp2,lamp2Met,night2a,captainFound,captainHome,nestCrushed,nestHome` and sleep at the hearth (3,9); the seal: `deep16/?roam=hw_sealroad&at=24,22&face=1,0&hour=14&lvl=8&guest=brann,hedda&flags=wordBelow,mustered,escortsOut`, spots 21,24 (Hedda) and 27,18 (E on the seal)
 - judge: do the two land as the turn in the road; is "We thought they were the relief" clear; is Hedda's sum fair to the party; does the slab read as a seal on its face
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 10, 11 and 18 -- the drow's way and the caves to the Warded Fort
+- built: behind the wide seal, five floors: the Cocoon Gallery, the drow's hold, the caves between (a night in the pocket), the built wall at their end, the giant's cut; `deep16/js/warway.js`
+- see it: the whole way from `deep16/?roam=hw_sealroad&at=27,20&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow` (north, over the cut seal). Or floor by floor, the same flags: `roam=hw_gallery&at=15,24`, `roam=hw_drowhold&at=2,13&face=1,0` (the camp x 12 to 18, the bare square 15,11, the shaft 30,17), `roam=hw_deepway&at=13,35&face=-1,0` (the pocket west, the climb north at y 26), `roam=hw_fortfoot&at=13,14` (the door 12,6, the hub 19,15), `roam=hw_giantcut&at=24,10&face=-1,0`
+- judge: does the hold read as three shelves going down, and the silk as walls; does the shaft read as a hole with lines over it; is the end of the caves a wall somebody built and plainly shut; do the untouched crates and the bare square make you wonder, or just puzzle; is the giant at the wall worth walking round
+- commits: `c12e5b6` on `claude/road-to-deepholm`
 
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 12 and 13 -- the copper scraper, and those behind him
 - built: the cleric met on the made road short of the door, every way of it; the sect's two blades at the next rest or on the way out of Third Lamp; `deep16/js/copper.js`

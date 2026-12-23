@@ -795,6 +795,21 @@ Three pieces, each alone in its own space with a gap round it:
 1 THE SEAL ON ITS FACE, three squares wide along the line that runs down-right: one great plug of pale dressed stone, fallen forward onto the paving, a hand and a half thick, cracked across into three. We see its back: rough, never dressed, its edges chewed by picks. None of the signs shows, they are under it.
 2 THE HOLE IT LEFT, a wall piece three squares wide along the same line and as tall as our seals' wall: the doorway's dressed edges clean, and nothing in it but dark, with a few grey threads of old silk hanging from the top.
 3 DRAG MARKS, one square, flat on the floor: two scraped lines where a heavy crate was pulled across paving, running down-right.
+## 146. The drow's hold: silk walls, the shaft and its cut lines, the bare place (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the caves' web sheets for walls, a black hole with a shaded rim and thread drawn by the code, a pale square with four pressed corners (`deep16/js/warway.js`, floor `hw_drowhold`). Not sent.
+
+ATTACH, in this order: `deep16/art/cavescenery_p1.png`, `deep16/art/hwcavern_p1.png`, `deep16/art/hwstores_p1.png`.
+
+```text
+THE DROW'S HOLD -- props for a tactics game, one sheet. Attached: 1 our caves' webs, cocoons and stalagmites (the stone, the silk, the size); 2 our cavern's floor and chasm edges; 3 our garrison's stores. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Seven pieces, each alone in its own space with a gap round it:
+1 A SILK WALL, one square long, running down-right: a sheet of dull violet-grey spider silk hung taut from above and pegged to the floor, a little taller than a tall man, neat, made on purpose, nothing like a wild web.
+2 THE SAME WALL running down-left.
+3 A SILK WALL WITH A DOORWAY, one square, running down-right: the sheet slit and tied back.
+4 A BEDROLL, dark cloth, rolled out flat and tidy, no pillow. Two versions.
+5 A SHAFT'S EDGE, one square of cave floor whose far side breaks off into black, running down-right, with three thick silk lines going over the lip.
+6 THE SAME EDGE running down-left, with two lines.
+7 A SILK LINE HAULED UP, lying loose on the floor in a coil, its end cut clean across.
 
 16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
 Send previews for Griz's OK first; full sheets only after it.
@@ -802,3 +817,46 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwbroken_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places; the hole by whoever lays the opening (`HW.wideCut`, `deep16/js/warway.js`).
+Cut as: a prop sheet `drowhold_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/warway.js` in the stand-ins' places (HW.FIT.hw_drowhold, and the shaft's own drawing).
+
+## 147. The built wall at the end of the caves (added 2026-12-23, the same seat, the same word). Stands in now: our worked stone's wall with its sealed door, and the old marks from the second leg's seal hung on it (`deep16/js/warway.js`, floor `hw_fortfoot`). Not sent.
+
+ATTACH, in this order: `deep16/art/workedstone_p1.png`, `deep16/art/hwbreach_p1.png`, `deep16/art/cavewall_p1.png`.
+
+```text
+THE BUILT WALL -- wall pieces for a tactics game, one sheet. Attached: 1 our dwarves' worked stone (the size and the way a wall face is drawn; this wall is NOT theirs, it is older and plainer); 2 the old worn marks, the same hand that cut the signs on this wall; 3 our cave rock, which this wall is set into. Isometric view from above; a wall face is 64 pixels along the floor and 84 tall, running down-right.
+
+Five pieces, each alone in its own space with a gap round it:
+1 PLAIN WALL: very large blocks of pale grey stone, joints so close they are hairlines, no carving, worn smooth low down.
+2 THE WALL WITH SIGNS: the same, with a double row of shallow signs across it at head height, worn nearly flat. Not letters of any real alphabet.
+3 THE DOOR: a single slab of darker stone set flush in the wall, taller than a man, no handle, no keyhole, no hinge, a hairline all round it.
+4 WHERE THE WALL MEETS THE CAVE, left end: cut stone fitted tight into rough living rock.
+5 THE SAME, right end.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: cells on the worked stone's own wall phase, `fortwall_x_plain`, `_signs`, `_door`, `_end_l`, `_end_r`. Laid by `deep16/js/warway.js` (HW.FACES.hw_fortfoot).
+
+## 148. The giant's cut: the giant at rest, and the duergar's camp (added 2026-12-23, the same seat, the same word). Stands in now: the stone giant's fight figure on its idle row against the wall, the goblins' campfire and bones, the Hex's strongbox (`deep16/js/warway.js`, floor `hw_giantcut`). Not sent.
+
+ATTACH, in this order: `deep16/art/stonegiant_p1.png`, `deep16/art/stonegiantm_p1.png`, `deep16/art/duergar_p1.png`.
+
+```text
+THE GIANT AT REST -- figures and props for a tactics game, one sheet. Attached: 1 and 2 our two stone giants as they fight in our game: the same bodies, clothes and size, exactly; 3 our duergar, for size. Isometric view from above, the figures facing down-right toward the viewer.
+
+Five pieces, each alone in its own space with a gap round it:
+1 THE FIRST GIANT SITTING on the ground with the back against a wall that is not drawn, knees up, arms on the knees, club across the lap, so still they could be part of the rock. Two frames, side by side: breath in, breath out.
+2 THE SECOND GIANT, the same pose, two frames.
+3 A DUERGAR COOKING FIRE, small and nearly smokeless, a squat iron pot on it with its lid on. Four frames of the flame.
+4 THREE LOW STONE SEATS round nothing, worn.
+5 A SMALL IRON STRONGBOX, dwarf-made, shut; and the same open and empty.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `giantcut_p1`; the sitting giant three squares by three on its own anchor. Laid by `deep16/js/warway.js` (def.warGiant, HW.FIT.hw_giantcut).
