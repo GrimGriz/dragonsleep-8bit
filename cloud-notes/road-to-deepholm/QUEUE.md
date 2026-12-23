@@ -1,7 +1,7 @@
 # The queue -- the road to Deepholm's door
 
 `building (xp):` nobody
-`building (stair):` session_01P3PGuGPu9tGhRz9HSv3z72, 2026-12-23T19:17Z (item 29: the review, then the draft)
+`building (stair):` nobody (item 29 done, the review and the draft)
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` nobody (item 22 done, looked at twice, the consult too)
 `building (skylights):` nobody
@@ -157,7 +157,7 @@ They want level 4.
 
 **Door:** `deep16/?stairplay`, eleven turns of it; `&beat=word&lvl=4` is the whole mission.
 
-**Gate:** the seat gate was still running on `cb3b8ddd` when this was pushed; its result goes here.
+**Gate:** the seat gate GREEN, 87 checks in 388 s, on `cb3b8ddd` (only notes since).
 
 **Seen:** still pictures of the landing at work, Ingrith there, the fight's first round, the dry steps, the wedge's first word, Vera, the shuttered street. **Not seen:** any of it in motion, the mask-booth's square, the three without Vivian on a screen, or the whole mission by a player's hands.
 
