@@ -8,7 +8,7 @@
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, SK = D.solskaft, N4 = HW && HW.N4, Cn = D.counter;
   if (!HW || !HW.RAID || !HW.DOOR || !N4 || !Cn) return;
-  var RH = HW.HELD = {}, WY = HW.WAY = {}, L = RH.L = { // (the seat's drafts: invented.json hwrh-*-1223)
+  var RH = HW.HELD = {}, WY = HW.GUIDE = {}, L = RH.L = { // (the seat's drafts: invented.json hwrh-*-1223)
     dagny: ['"Held?" Dagny has the slate out before you have finished. "Held by who?" You tell her.', 'She writes four names on it, under DOWN. Under TOLL she looks at the space for a while, and draws a line through it.'],
     dagny2: '"There\'s been nobody to write down in seventy years. I had to sharpen the chalk."',
     door: 'Behind the door, somebody who has been walking stops walking.'
