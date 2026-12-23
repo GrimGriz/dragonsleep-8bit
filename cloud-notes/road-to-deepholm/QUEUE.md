@@ -124,7 +124,7 @@ PATCHLOG lines, drafted:
 **For the road lane, before items 7, 8 and 9:**
 - **The seal has two switches,** both in `deep16/js/warway.js`: `HW.wideCut(flags)` (wordBelow or raidWon) and `HW.warOpen(flags)` (raidWon). **The opening itself is laid:** when it is cut, the three wall squares north of `HW.N3.WIDE` are floor three deep, the plug is gone and the look at it is gone. Item 8 only dresses it (the broken plug, the crates dragged through, runes face down). Between the two flags the party is turned back at it.
 - **The nest (item 7) is joined to the giant's cut:** north out of the gap behind where she stood, half an hour, both ways, open once `nestCrushed` is set. So a party can come round behind the wide seal before the raid; it finds the gallery empty and the seal whole.
-- **Hedda (item 9):** a word with any figure at Third Lamp whose id begins `hedda` pays for the stores once the party has found them. If she speaks some other way, call `yield* HW.WAR.tellHedda(B)` when `HW.WAR.storesDue(flags)`. She should also point at the cut seal once.
+- **The five missing crates** of the raid's count are in the drow's hold; told at Third Lamp to `heddaLamp` or `hroarLamp`, `storesBack` is set and Hedda says "Forty-one" after. Nobody at the lamp yet points the party at the cut seal in words; the journal does.
 
 **For the leg four lane:** the trace in the pocket shows for every `torvaldFate` of yours but `dead` (`HW.WAR.traceDue`).
 
@@ -132,7 +132,7 @@ PATCHLOG lines, drafted:
 - **The pocket** is a real camp: a long rest when one is owed, three watches on the caves' own table (`cavesway`: cloaker, xorns, gricks, darkmantles), the sleepers out of their armour, the morning saved there. No other save on the way.
 - **Before the raid,** from the giant's side: nobody in the gallery, the back of a whole seal, and the way down hung with old silk that has not been torn.
 - **The fort's wall** opens to nothing the party can do. The signs tell a DC 20 Arcana or Religion only that they hold. No word on the floor names anyone.
-- **Pays:** a Wand of Web in the hold, 400 silver from Hedda, 300 in the giant's strongbox. The two missions are in the journal already (`hwdrowway`, `hwfortfoot`), for item 15.
+- **Pays:** a Wand of Web in the hold, 200 silver from whoever keeps Third Lamp (Hedda, or Hroar), 300 in the giant's strongbox. The two missions are in the journal already (`hwdrowway`, `hwfortfoot`), for item 15.
 - **A crash fixed, and it was live on this branch for legs three and four:** any random drow group met on foot after `wordBelow` stopped the game ("reading 'build'"). The random table uses the first game's names, and the grid's drow go by others (`deep16/js/roam.js`, one line; both roads benched).
 - **Also in `roam.js`:** a creature the first game never had pays no XP in a fight on a floor, unless its fight says `payCR`. Mine do, for the drider. **Not fixed elsewhere:** any other floor fight with a grid-only creature still pays nothing for it.
 - **Changed from the plan, the sizes.** Each is HARD by the DMG for four at 8:
@@ -150,7 +150,7 @@ PATCHLOG lines, drafted:
 - **Stand-ins:** art-wanted 146, 147, 148.
 
 PATCHLOG lines, drafted:
-- 2026-12-23 · `c12e5b6` · the story build · Behind the wide seal below Third Lamp, once the lamp is won back: the Cocoon Gallery, the drow's hold and its cut shaft, the garrison's stores counted and not opened; bench `roadhold1223` (a cloud seat) · *"the third leg leads to where the Drow that attacked the third lamp came from"*
+- 2026-12-23 · `c12e5b6` · the story build · Behind the wide seal below Third Lamp, once the lamp is won back: the Cocoon Gallery, the drow's hold and its cut shaft, the lamp's five missing crates, counted and not opened; bench `roadhold1223` (a cloud seat) · *"the third leg leads to where the Drow that attacked the third lamp came from"*
 - 2026-12-23 · `c12e5b6` · the story build · The caves from the drow's hold to the Warded Fort's foot: a climb, a night in a dry pocket, and a built wall with a door that does not open from this side; bench `roadcaves1223` (a cloud seat) · *"and leads to caves to the warded fort on the doors road, cave side"*
 - 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and five duergar, left alone or fought; it joins the nest to the gallery's back (a cloud seat)
 - 2026-12-23 · `c12e5b6` · the story build · A random drow group met on foot no longer stops the game; the table's names for them were the first game's (a cloud seat)

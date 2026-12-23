@@ -29,7 +29,7 @@
     CFOES: [['stonegiant', 13, 4], ['duergar', 10, 8], ['duergar', 16, 9], ['duergar', 13, 9], ['duergar', 9, 10], ['duergar', 17, 7]], // (the grid's `giant` and two more duergar: 2,900 + 1,000 = 3,900 x 2 = 7,800, HARD at 8)
     SHAFT: [30, 17, 2.6], BARE: [15, 11], STORES: [[13, 17], [14, 17], [15, 17], [13, 18], [14, 18]],
     LIP: 25, POCKET: [5, 33, 6, 6], RING: [7, 36], FOOTDOOR: [12, 6], CAMPAT: [17, 14], HUB: [19, 15], BOX: [18, 4],
-    WATCHP: 0.25, REST: 8, SILVER: 400, BOXSILVER: 300, LOOT: 'wandofweb' };
+    WATCHP: 0.25, REST: 8, SILVER: 200, BOXSILVER: 300, LOOT: 'wandofweb' };
   var L = WR.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hww-*-1223)
     turnedCut: 'The seal is down and the passage behind it goes on, rough, into the dark. Every mark in the dust comes out of it and turns for Third Lamp. Go in there now and they are between you and the light.',
     into: 'You go in over the broken edge of the seal. Behind it nobody dressed anything: a neck of raw rock, grey thread in every crack.',
@@ -54,13 +54,13 @@
     seeH: ['Something the size of a cart comes round the end of the silk on eight legs. From the waist up it is one of them, and it is holding a bow.', 'The two drow with it do not shout. One of them looks, once, at the bottom of the cavern, and then does not look again.'],
     againH: 'The drider has not left the middle shelf. She has moved so that she is between you and the shaft.',
     doneH: 'She goes down with all her legs under her and is a long time being still. Nobody comes up out of the shaft to see.',
-    stores: 'Forty-one crates with the garrison\'s cord on them and the weigh-house lead still whole. Third Lamp\'s stores. They have been carried an hour down a cave, stacked by size, and counted: there is a chalk tally on the end one. Not a single one has been opened.',
-    storesAfter: 'Third Lamp\'s stores, stacked and counted, with every lead still whole. Hedda will want to be told where these are.',
+    stores: 'Five crates with the garrison\'s cord on them and the weigh-house lead still whole. The five missing out of Third Lamp\'s forty-one. They have been carried an hour down a cave and stacked by size, and there is a chalk tally on the end one, up to five. Not a single one has been opened.',
+    storesAfter: 'Third Lamp\'s five, stacked and counted, with every lead still whole. Whoever keeps the lamp now will want to be told.',
     bare: 'One square of floor in the middle of the camp has no dust on it. Something stood here, four-cornered, not large, and heavy enough to mark the stone. Every bedroll was laid facing it. It was set down, and it was taken up again, and it is not here.',
     camp: 'Silk hung for walls, bedrolls behind it for a good many more than you have met. No fire, and no place for one.',
     shaft: 'A shaft, straight down. Silk lines go over the edge of it, a dozen of them, each thick enough to climb. They hang quite loose. You haul one up to look at the end, and it has been cut, and so has the next. Cut from below.',
     loot: 'In the drider\'s bedding, if it was bedding, a wand of grey horn wound with one unbroken thread.',
-    hedda: ['"All of it?" Hedda stops what she is doing. "Counted, and not opened."', 'She thinks about that for some time, and does not look as if it makes her any happier.', '"I\'ll send six down with a cart. That\'s the season\'s bread and the season\'s lamp-oil, and it was my name on the slate for it. This is the garrison\'s, and it\'s yours."'],
+    hedda: ['"All five?" {who} stops counting. "And not opened."', '{who} thinks about that for some time, and does not look any happier for it.', '"Somebody will go down with a cart. Forty-one, then. He\'d want it written up as forty-one. This is the garrison\'s, and it\'s yours."'],
     northH: 'Four hours north and east, down, and the roof comes down with you. No tool has ever touched this. You can hear water the whole way and never once see it.',
     backH: 'Four hours back, and up, until your light finds silk hung for walls.',
     helloW: 'The passage goes on north. There is water in it somewhere, under the floor or over the roof.',
@@ -341,15 +341,13 @@
     B.card(R.wrap([L.loot, '{y}' + DS.DATA.items[WR.LOOT].name + '{/}.']), 420); yield 20; yield* relay(B);
   };
   HW.SCRIPTS2['hw2:stores'] = function* (B) { var f = B.roam.flags; D.sfx('popup'); B.card(R.wrap([f.storesFound ? L.storesAfter : L.stores]), 480); f.storesFound = 1; yield 20; };
-  // told to Hedda, once Third Lamp is theirs again: a word with her there (her figure, the road lane's: any id that begins `hedda`), or WR.tellHedda from her own scene
+  // told to whoever keeps Third Lamp once it is theirs again: Hedda, or Hroar if the four won it back alone (called from js/raid.js, a word with either)
   WR.storesDue = function (f) { return !!(f && f.storesFound && f.raidWon && !f.storesBack); };
-  WR.tellHedda = function* (B) {
-    var f = B.roam.flags, who = HW.WHO.hedda || { name: 'Hedda', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }; if (!WR.storesDue(f)) return; f.storesBack = 1;
-    yield* HW.scene(B, { name: who.name, what: 'at Third Lamp' }, function* (sc) { yield sc.by(who, [L.hedda[0]], who.row || 'grave'); yield sc.narr([L.hedda[1]]); yield sc.by(who, [L.hedda[2]], who.row || 'grave'); });
-    B.roam.silver = (B.roam.silver || 0) + WR.SILVER; D.sfx('coin'); B.card(['Hedda pays ' + WR.SILVER + ' sp.'], 240); yield 20;
+  WR.tellHedda = function* (B, id) {
+    var f = B.roam.flags, who = HW.WHO[id || 'heddaLamp'] || HW.WHO.hedda || { name: 'Hedda', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, nm = who.name.split(/[ ,]/)[0], h = L.hedda.map(function (l) { return l.replace('{who}', nm); }); if (!WR.storesDue(f)) return; f.storesBack = 1;
+    yield* HW.scene(B, { name: who.name, what: 'at Third Lamp' }, function* (sc) { yield sc.by(who, [h[0]], who.row || 'grave'); yield sc.narr([h[1]]); yield sc.by(who, [h[2]], who.row || 'grave'); });
+    B.roam.silver = (B.roam.silver || 0) + WR.SILVER; D.sfx('coin'); B.card([nm + ' pays ' + WR.SILVER + ' sp.'], 240); yield 20;
   };
-  var fire0 = T.fire;
-  T.fire = function* (B, trig) { if (R.def && R.def.key === HW.LAMP3 && trig.town === 'talk' && /^hedda/i.test(trig.npc || '') && WR.storesDue(B.roam.flags)) { yield* WR.tellHedda(B); return; } yield* fire0.apply(this, arguments); };
 
   HW.SCRIPTS2['hw2:giant'] = function* (B) {
     var f = B.roam.flags, R0 = B.roam; if (f.giantWon) return; halt(B); var a = 0;
@@ -450,8 +448,8 @@
   var Cn = D.counter;
   if (Cn && Cn.OWN_QUESTS && Cn.QUESTS) {
     HW.MISSIONSW = [
-      { id: 'hwdrowway', name: 'Where They Came From', show: 'flag:raidWon', done: 'flag:storesBack', text: 'The drow did not come up the road. They came through a seal, from behind it, and some of them will have gone back.', doneText: 'Third Lamp\'s stores were an hour under the road, counted and not opened. Hedda has them back. Nobody can say what the drow came for.',
-        steps: [{ 'if': '!flag:galleryWon', where: 'Below Third Lamp, in the side passage on the east side of the road: the wide seal, cut, and what is behind it.' }, { 'if': '!flag:drowholdWon', where: 'Under the ledge at the gallery\'s east end, and an hour down.' }, { 'if': '!flag:storesFound', where: 'The camp on the middle shelf: see what they carried off.' }, { where: 'Tell Hedda, at Third Lamp, where her stores are.' }] },
+      { id: 'hwdrowway', name: 'Where They Came From', show: 'flag:raidWon', done: 'flag:storesBack', text: 'The drow did not come up the road. They came through a seal, from behind it, and some of them will have gone back.', doneText: 'Third Lamp\'s five crates were an hour under the road, counted and not opened. The lamp has its forty-one again. Nobody can say what the drow came for.',
+        steps: [{ 'if': '!flag:galleryWon', where: 'Below Third Lamp, in the side passage on the east side of the road: the wide seal, cut, and what is behind it.' }, { 'if': '!flag:drowholdWon', where: 'Under the ledge at the gallery\'s east end, and an hour down.' }, { 'if': '!flag:storesFound', where: 'The camp on the middle shelf: see what they carried off.' }, { where: 'Tell whoever keeps Third Lamp where the five are.' }] },
       { id: 'hwfortfoot', name: 'A Way Under the Mountains', show: 'flag:fortFootSeen', done: 'flag:fortFootSeen', text: '', doneText: 'There is a way under the mountains from the king\'s road to the Doors road, and it is shut at the far end: a built wall, older than Rekknar\'s seals, and a door with no handle on this side.', steps: [] }
     ];
     Cn.OWN_QUESTS = Cn.OWN_QUESTS.filter(function (q) { return q.id !== 'hwdrowway' && q.id !== 'hwfortfoot'; }).concat(HW.MISSIONSW);
