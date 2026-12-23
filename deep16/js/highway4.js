@@ -77,10 +77,10 @@
   HW.ROOMS[N4.DEEP] = N4.SEALS.map(function (q) { return [q[0], q[1], q[0] + 2, q[1], 'a seal\'s notch', 3]; });
 
   HW.ROADS.push(N4.DEEP, N4.WATER, N4.CUT);
-  [N4.DEEP, N4.WATER, N4.CUT].forEach(function (k) { HW.ZONE[k] = 'hw4'; HW.FLOORX[k] = function (def) { def.rubble = true; }; });
-  HW.FLOORX[N4.DEEP] = function (def) { def.rubble = true; def.hwDress = N4.DEEP; }; // (its crates from stock, as the lamps' are; the rock stays the cave's: no HW.DRESSED box)
+  [N4.DEEP, N4.WATER, N4.CUT].forEach(function (k) { HW.ZONE[k] = 'hw4'; HW.FLOORX[k] = function (def) { def.rubble = true; def.noBurrow = '='; }; }); // (the road is worked stone: nothing comes up through it -- his 10-29, "dwarven road should be solid stone")
+  HW.FLOORX[N4.DEEP] = function (def) { def.rubble = true; def.noBurrow = '='; def.hwDress = N4.DEEP; }; // (its crates from stock, as the lamps' are; the rock stays the cave's: no HW.DRESSED box)
   HW.FIT[N4.DEEP] = N4.CRATES.map(function (q, i) { return { id: 'crate' + i, k: 'skcart_p1', cells: [i === 1 ? 'crate_tall' : 'crate_low'], at: q }; }); // (leg four's own table; its drow wait for flag wordBelow, as hw3's do)
-  HW.FLOORX[N4.CUT] = function (def) { def.rubble = true; def.hwMade = N4.MADE; def.bones = [[5, 26], [7, 30], [4, 28]]; };
+  HW.FLOORX[N4.CUT] = function (def) { def.rubble = true; def.noBurrow = '='; def.hwMade = N4.MADE; def.bones = [[5, 26], [7, 30], [4, 28]]; };
   HW.HELLOS[N4.DEEP] = L.hello; HW.ARRIVE[N4.DEEP] = L.arrive; HW.HELLOS[N4.WATER] = L.hello2; HW.ARRIVE[N4.WATER] = L.arrive2; HW.HELLOS[N4.CUT] = L.hello3; HW.ARRIVE[N4.CUT] = L.arrive3;
   var say = function (cx, id, rect, text) { cx.trig.push({ id: id, rect: rect, on: 'step', script: 'hw:sign', text: text, once: true }); };
   HW.MAPX[N4.DEEP] = function (cx) { say(cx, 'hw4Crates', [14, 26, 2, 4], L.crates); };
@@ -144,17 +144,17 @@
   };
   N4.last = null; // (the last one laid: the benches read it)
   N4.fight = function* (B, id) {
-    var F = N4.FIGHTS[id], R0 = B.roam, f = R0.flags, t = R0.token, Gu = D.gulch; if (!F || f[F.flag] || !f.raidWon) return;
+    var F = N4.FIGHTS[id], R0 = B.roam, f = R0.flags, t = R0.token, Gu = D.gulch; if (!F || f[F.flag] || (!f.raidWon && !F.any)) return; // (F.any: a fight that waits for no raid, js/seam.js)
     R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('encounter');
     var set = N4.last = { id: id, list: F.foes.map(function (q) { return q[0]; }), at: F.at.slice(), how: F.how, flag: F.flag, trig: F.rects.map(function (r, i) { return 'hw4F_' + id + i; }), music: 'boss', swims: F.swims, line: F.line(),
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, F.foes, F.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); } };
     yield* M.inPlace(B, 'hw4' + id, set);
     if (R0.mode === 'over' || D.top() !== B) return; // (lost: the floor's own end)
-    if (f[F.flag]) { B.card(R.wrap([].concat(R.say8(F.done))), 360); yield 30; return; }
+    if (f[F.flag]) { B.card(R.wrap([].concat(R.say8(F.done))), 360); yield 30; if (F.after) yield* F.after(B); return; }
     if (!set.placed) return; // (nobody could be seated: nothing happened)
     // (got away: set down at the road's end they left by, the floor laid quiet again)
     if (R0.hour == null) R0.hour = M.hourNow(R.q, B); R.dropGroups(B); var south = R0.token.y >= F.rects[0][1];
-    yield* M.go(B, F.key, south ? [11, 42] : [11, 1], south ? [0, -1] : [0, 1], [F.keep], null, { quiet: true });
+    yield* M.go(B, F.key, south ? F.south || [11, 42] : F.north || [11, 1], south ? [0, -1] : [0, 1], [F.keep], null, { quiet: true });
   };
   HW.SCRIPTS2['hw2:legfour'] = function* (B, trig) { yield* N4.fight(B, trig.fight); };
   HW.SCRIPTS2['hw2:trollBones'] = function* (B) {

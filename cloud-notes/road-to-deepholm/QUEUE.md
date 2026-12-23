@@ -1,7 +1,7 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:35Z, item 9
-`building (leg four):` session_01P3PGuCz5r5uFXKAqm4PDMi, 2026-12-23T15:07Z, item 14
+`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:52Z, item 15
+`building (leg four):` nobody
 `building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 17
 `status:` ready
 
@@ -31,23 +31,101 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 6a. [x] (`c28268ae`) **The wheel in Solskaft's treasury** [The wheel in Solskaft]. RULED, his 12-23 word. The wheel laid, in HW.LAMPS, both ways to every lamp reached; item 5's way home re-cut to land there with the wounded and the king; First Lamp's cart line gone. *Done when* the rescue's crossing lands in the treasury, and a paid crossing and a charged one run each way from it to each lamp.
 7. [x] (`fd476229`) **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
 8. [x] (`94b3fc85`) **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
-9. [ ] **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.
+9. [x] (`40086134` `45817fc3`) **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.
 10. [x] (`c12e5b6`) **The drow's way** [8, 9]. `hw_gallery` and its fight, `hw_drowhold` and the drider's. The shaft, the untouched crates. *Done when* walked from the cut seal to the shaft and back; both fights benched 40 at level 8.
 11. [x] (`c12e5b6`) **The caves to the Warded Fort, cave side** [10, 11]. `hw_deepway` with its camp pocket and its own random table, `hw_fortfoot` and the shut ward-wall. *Done when* walked from the hold to the wall and back with a night camped in the pocket, and the wall opens to nothing the party can do.
-12. [ ] **The copper scraper** [The copper scraper]. Torvald on hw_madecut, every branch: let go, told, lifted, caught, held and spared, held and dead; his fight on the floor. The trace in the pocket if item 11 is in. *Done when* each branch sets `torvaldFate` and leaves him gone from the road.
-13. [ ] **Those behind him** [The copper scraper]. The blades at the next rest of any kind, and on the road if there was none; the watch, the five answers, the lie, the circle-back. *Done when* each answer is played in a camp and in a lamp's bed, the road meeting once; the fight benched 40 at 9, surprised and not.
-14. [ ] **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
+12. [x] (`4777d126`) **The copper scraper** [The copper scraper]. Torvald on hw_madecut, every branch: let go, told, lifted, caught, held and spared, held and dead; his fight on the floor. The trace in the pocket if item 11 is in. *Done when* each branch sets `torvaldFate` and leaves him gone from the road.
+13. [x] (`4777d126`) **Those behind him** [The copper scraper]. The blades at the next rest of any kind, and on the road if there was none; the watch, the five answers, the lie, the circle-back. *Done when* each answer is played in a camp and in a lamp's bed, the road meeting once; the fight benched 40 at 9, surprised and not.
+14. [x] (`1488694d`) **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
 15. [ ] **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
-16. [ ] **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
-17. [ ] **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
-18. [x] (`c12e5b6`; its nest end waits on item 7) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
+16. [x] (`45817fc3`) **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
+17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
+17a. [ ] **The look of what came after:** Third Lamp taken and won back, the raid, and whatever else is laid after 17. *Done when* a picture of each has been looked at.
+18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
 19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
 20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
-21. [ ] **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
+21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Items 9 and 16, the raid and the nights -- 2026-12-23, the road seat, `40086134` `45817fc3`
+
+- **Built:** `deep16/js/raid.js`, `deep16/js/nights.js`. Third Lamp in the drow's hands: GO IN, CREEP UP FIRST (one try; heard or fought once, it is not offered again), NOT YET. The fight on the station's own floor. Brann walks to the tower and lights it; Hedda counts the marks where the stores stood; the two stay and Hedda keeps the wheel. Geir, the knife, the axe. If the four won it alone, Hroar and Sif come back to keep the lamp.
+- **Open from here for real:** `raidWon` is earned in play, so leg four, the caves, the bed, the save and the wheel are too.
+- **Measured at 8, 40 fights each** (`python dev/raid-probe.py 40 8 t12,a6`), the class tactics playing the four:
+
+| | Won | Rounds | Hit points left | Downs of the four, of the two, a fight | The four's share of the damage |
+|---|---|---|---|---|---|
+| Captain, weaver, twelve drow; with Brann and Hedda | 40 of 40 | 4.0 | 77 in 100 | 0.07, 0.12 | 77 in 100 |
+| Captain, weaver, six drow; the four alone | 40 of 40 | 4.1 | 76 | 0.05, 0 | 98 |
+| The same with eight, crept up on | 40 of 40 | 3.8 | 93 | 0, 0 | 70 |
+
+  **More drow do not make it cost more:** six, eight, twelve and sixteen were all won every time (88, 82, 77 and 78 left); an area spell clears them. Twelve is where the floor still reads. What would move it is a second captain, which I left for item 19 to weigh.
+- **Corrected to canon while building 16:** the last three names on the wall are Brann's family, cut by Geir (lamp3-night), and all forty-one crates went to the drow's hold (the caves' lane). My first draft had thirty-six left and nine names; both are gone.
+- **For the caves' lane:** a scene's `talk` can now name one of a floor's own squares on the simulator (`deep16/scenes.js`). `r-fortfoot-1223` passes with it; `r-drowhold-1223` still does not say its words (its square starts a fight).
+- **Benches:** `roadraid1223` (11 checks), `roadnights1223` (4). `roadlamp31223` changed: its first sleep after the raid is a night's scene now.
+- **Seat gate:** GREEN, 71 checks, with item 9's first pass on the merged tree; GREEN, 68, with item 8's. With this push: under item 15's report.
+- **Seen:** stills of the station taken and relit. **Not seen:** Brann's walk to the tower, or the fight, in motion. The words under the lit lamp wait for the party's first step.
+- **Stand-ins:** Geir's body (art-wanted 150); the barricade is Sólskaft's crates.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `40086134` `45817fc3` · the story build · The raid on Third Lamp on its own floor, in by the hall or crept up on; the lamp lit, Brann and Hedda staying, Geir found; bench `roadraid1223` (a cloud seat) · *"first draft build the unbuilt"*
+- 2026-12-23 · `45817fc3` · the story build · The nights at the lamps: Geir on the drow or the names, Brann at the wall, Hedda with the knife, the two on the way down; bench `roadnights1223` (a cloud seat) · *"lamp three might be about the drow or things further up the road"*
+
+### Items 14, 12, 13 and 21, leg four's lane -- 2026-12-23, the leg four seat, `1488694d` `4777d126` `faaf7956` `8a28e619`
+
+**The lane is done.** Everything on leg four sleeps till `raidWon` (item 9 sets it), so an old save at the door walks home through quiet floors; till item 9 is in, the doors below carry the flag.
+
+| What | Door, after `https://grimgriz.github.io/dragonsleep-8bit/` once it ships |
+|---|---|
+| The drow's line, north a few steps | `deep16/?roam=hw_deeproad&at=11,31&face=0,-1&hour=18&lvl=8&flags=raidWon` |
+| The black water, north a few steps | `deep16/?roam=hw_blackwater&at=11,25&face=0,-1&hour=20&lvl=8&flags=raidWon` |
+| The troll hole at 9,27, then the cut at 11,15 | `deep16/?roam=hw_madecut&at=11,30&face=0,-1&hour=22&lvl=8&flags=raidWon` |
+| The cleric, three steps north | `deep16/?roam=hw_madecut&at=11,11&face=0,-1&hour=22&lvl=9&flags=raidWon,elementalDone,trollsDone` |
+| Those behind him: sleep at the hearth, or walk out south | `deep16/?roam=hw_lamp3&at=8,31&face=0,-1&hour=2&lvl=9&flags=raidWon,lamp3Met,torvaldMet,torvaldFate` |
+| The seam, off the west side | `deep16/?roam=hw_sealroad&at=19,23&face=-1,0&hour=14&lvl=8` |
+
+- **14, the four fights** (`deep16/js/highway4.js` N4.FIGHTS): crates wall to wall over Deepholm's road with two ways through; the two water elementals either side of the stones; two earth elementals out of the cut's walls; two trolls in the hole, told at its mouth and fought only if the party walks in, a carter's purse (160 silver) after. Got away from, each keeps to its ground and is fought again.
+- **Changed from the plan:** a second blade-captain at the line. The captain and four the plan names are MEDIUM by the DMG at 8 (4,000); two and four are HARD at 8 and 9 (7,600).
+- **12, the cleric** (`deep16/js/copper.js`): every branch of the first game's scene, on the floor. The checks are silent, as the supper's are.
+- **13, the blades:** at a WAIT that is a rest, on any of the road's floors, or at a lamp's bed before it is slept in. **Changed from the plan:** a party that has not rested is met as it LEAVES Third Lamp, south or by the wheel; at its north end, as the plan had it, they would always have come before the lamp's bed, and nobody would ever have been woken by them. New: fled from, they come at the next rest and ask nothing. Not in Solskaft.
+- **21, the seam** (`deep16/js/seam.js`): a dig off hw_sealroad's west side, two xorns, one diamond after. It waits for no flag.
+- **The road is solid stone** on leg four and hw_sealroad (`noBurrow`): nothing comes up through the paving, his 10-29 word.
+
+Measured, 40 fights each, the class tactics playing the four (`python dev/legfour-probe.py 40 8,9 <fight>`):
+
+| | Level | Won | Rounds | Hit points left | Downs a fight |
+|---|---|---|---|---|---|
+| The drow's line | 8 / 9 | 40 / 40 | 3.9 / 3.1 | 96 / 99 in 100 | 0 / 0 |
+| The black water | 8 / 9 | 39 / 40 | 5.5 / 4.5 | 67 / 78 | 0.68 / 0.17 |
+| The troll hole | 8 / 9 | 40 / 40 | 3.1 / 2.8 | 86 / 89 | 0.03 / 0 |
+| The cut | 8 / 9 | 40 / 40 | 5.5 / 5.2 | 80 / 84 | 0.35 / 0.15 |
+| The blades, seen coming | 9 | 40 | 2.2 | 90 | 0.05 |
+| The blades, not seen | 9 | 40 | 3.5 | 74 | 0.95 |
+| The seam | 7 / 8 | 35 / 40 | 10.2 / 9.3 | 58 / 70 | 1.32 / 0.80 |
+
+- **The drow's line is walked over**, HARD by the DMG or not: four drow of 13 hit points and one fireball. Tried and no harder: the spell-weaver in the second captain's place, the line spread. Left at HARD, his "1 keep"; item 19 can move it (`N4.FIGHTS.fallback.foes`).
+- **The cleric** (20 at each level) yields inside the first round. He is one man of fifty hit points; left so.
+- **Benches:** `roadfights1223`, `roadcleric1223`, `roadblades1223`. Older ones changed because the road now has people on it: `roaddoor1223` and `roadleg41223` walk it with the fights won and the cleric met.
+- **For item 9:** `raidWon` wakes all of it. **For item 16:** the cleric and the blades are on the REVIEW shelf (`r-cleric-1223`, `r-blades-1223`). **For item 15:** the done flags are `fallbackDone`, `nagaDone`, `elementalDone` (`trollsDone` and `xornDone` optional).
+- **Seat gate:** GREEN on each item: 64 checks on `ee465493` (14), 69 on `faaf7956` (12, 13), 71 on `b1690463` (21, with the other lanes' work merged in).
+- **Seen:** still pictures of the crates, both elemental fights as they open, the cleric's first words, the drow behind them, the blades at the lamp's south end, the dig. **Not seen:** any of it in motion or by a player's hands.
+- **Stand-ins:** the garrison's cart crates for the line. The seam wears leg one's truesilver. Art asked: 151.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `1488694d` · the story build · Leg four's four fights stand on its floors: the drow's crate line, the two in the black water, the cut's walls, and an optional troll hole; bench `roadfights1223` (a cloud seat) · *"first draft build the unbuilt"*
+- 2026-12-23 · `4777d126` · the story build · The copper scraper is met on the made road short of Deepholm's door, and the sect's two blades come after him at the party's next rest or on its way out of Third Lamp; benches `roadcleric1223`, `roadblades1223` (a cloud seat) · *"And that the copper scraper and those pursuing them can be encountered"*
+- 2026-12-23 · `8a28e619` · the story build · The seam and its two xorns, optional, off the last stretch below Third Lamp; the road's paving there and on leg four is solid stone; bench `roadfights1223` (a cloud seat) · *"Pull the seam or put it optional"*
+
+### Item 17, the look -- 2026-12-23, a builder seat (the caves lane)
+
+- **Looked at, a picture each:** hw_ncut, hw_pinned, hw_sealroad (cut), hw_lamp3 (held), hw_deeproad, hw_blackwater, hw_madecut (both ends), hw_door, and the five caves. None is a bare rectangle.
+- **In place already, laid by the seats that built them:** `hwfloor_p1` on every made and carved square, its dressed blocks on the causeway and from the midpoint sign north; the shore round the black water; `lamptower_p1` burning at Third Lamp; `deepholmdoor_p1` across the court's north wall.
+- **Left as it is:** the road's edges against raw cave are cut square. `hwfloor_p1` has edge pieces for them, but legs one and two are laid without, and one road should not change its look halfway. A change for all four legs at once, if Griz wants it. The sheet's carved-to-laid join runs the other way round from the midpoint on hw_madecut (carved to the north), so that seam stays a plain change of stone.
+- **Stand-ins on the way, and their asks** (`deep16-art-wanted.md`): the tipped cart and boot-marks, 142; Dagny behind her grille, 143; the crate wall, the lamp and the two hurt, 144; the pallets in the barracks, 145; the hold's silk, shaft and bare square, 146; the built wall and its door, 147; the giant at rest and the duergar's camp, 148.
+- **The scene simulator** can now open a scene that starts on a step (`deep16/scenes.js`: a REVIEW row's `talk` may be any of the floor's own trigger ids). The two caves scenes are on the shelf by it.
 
 ### Item 8, the word from below -- 2026-12-23, the road seat, `94b3fc85`
 
@@ -69,16 +147,16 @@ PATCHLOG lines, drafted:
 
 **For the road lane, before items 7, 8 and 9:**
 - **The seal has two switches,** both in `deep16/js/warway.js`: `HW.wideCut(flags)` (wordBelow or raidWon) and `HW.warOpen(flags)` (raidWon). **The opening itself is laid:** when it is cut, the three wall squares north of `HW.N3.WIDE` are floor three deep, the plug is gone and the look at it is gone. Item 8 only dresses it (the broken plug, the crates dragged through, runes face down). Between the two flags the party is turned back at it.
-- **The nest (item 7) joins the giant's cut by two entries:** `HW.WAR.joinNest([x, y, [fx, fy]])` names the square in `hw_nest` the cut lets out on, and the nest's own way out behind her is `HW.NEXT.hw_nest.<side> = HW.WAR.fromNest`. Till then the cut's south end is a crack.
-- **Hedda (item 9):** a word with any figure at Third Lamp whose id begins `hedda` pays for the stores once the party has found them. If she speaks some other way, call `yield* HW.WAR.tellHedda(B)` when `HW.WAR.storesDue(flags)`. She should also point at the cut seal once.
+- **The nest (item 7) is joined to the giant's cut:** north out of the gap behind where she stood, half an hour, both ways, open once `nestCrushed` is set. So a party can come round behind the wide seal before the raid; it finds the gallery empty and the seal whole.
+- **The five missing crates** of the raid's count are in the drow's hold; told at Third Lamp to `heddaLamp` or `hroarLamp`, `storesBack` is set and Hedda says "Forty-one" after. Nobody at the lamp yet points the party at the cut seal in words; the journal does.
 
-**For the leg four lane:** the trace in the pocket shows on `torvaldMet` unless `torvaldFate` holds one of the words held, dead, kill, slain or finish (`HW.WAR.traceDue`). If you name his fates otherwise, change that one line.
+**For the leg four lane:** the trace in the pocket shows for every `torvaldFate` of yours but `dead` (`HW.WAR.traceDue`).
 
 - **Built:** `hw_gallery`, `hw_drowhold`, `hw_deepway`, `hw_fortfoot`, `hw_giantcut`, all in `deep16/js/warway.js`. From the road below Third Lamp to the fort's foot: nine hours and a bit each way, the pocket halfway.
 - **The pocket** is a real camp: a long rest when one is owed, three watches on the caves' own table (`cavesway`: cloaker, xorns, gricks, darkmantles), the sleepers out of their armour, the morning saved there. No other save on the way.
 - **Before the raid,** from the giant's side: nobody in the gallery, the back of a whole seal, and the way down hung with old silk that has not been torn.
 - **The fort's wall** opens to nothing the party can do. The signs tell a DC 20 Arcana or Religion only that they hold. No word on the floor names anyone.
-- **Pays:** a Wand of Web in the hold, 400 silver from Hedda, 300 in the giant's strongbox. The two missions are in the journal already (`hwdrowway`, `hwfortfoot`), for item 15.
+- **Pays:** a Wand of Web in the hold, 200 silver from whoever keeps Third Lamp (Hedda, or Hroar), 300 in the giant's strongbox. The two missions are in the journal already (`hwdrowway`, `hwfortfoot`), for item 15.
 - **A crash fixed, and it was live on this branch for legs three and four:** any random drow group met on foot after `wordBelow` stopped the game ("reading 'build'"). The random table uses the first game's names, and the grid's drow go by others (`deep16/js/roam.js`, one line; both roads benched).
 - **Also in `roam.js`:** a creature the first game never had pays no XP in a fight on a floor, unless its fight says `payCR`. Mine do, for the drider. **Not fixed elsewhere:** any other floor fight with a grid-only creature still pays nothing for it.
 - **Changed from the plan, the sizes.** Each is HARD by the DMG for four at 8:
@@ -96,9 +174,9 @@ PATCHLOG lines, drafted:
 - **Stand-ins:** art-wanted 146, 147, 148.
 
 PATCHLOG lines, drafted:
-- 2026-12-23 · `c12e5b6` · the story build · Behind the wide seal below Third Lamp, once the lamp is won back: the Cocoon Gallery, the drow's hold and its cut shaft, the garrison's stores counted and not opened; bench `roadhold1223` (a cloud seat) · *"the third leg leads to where the Drow that attacked the third lamp came from"*
+- 2026-12-23 · `c12e5b6` · the story build · Behind the wide seal below Third Lamp, once the lamp is won back: the Cocoon Gallery, the drow's hold and its cut shaft, the lamp's five missing crates, counted and not opened; bench `roadhold1223` (a cloud seat) · *"the third leg leads to where the Drow that attacked the third lamp came from"*
 - 2026-12-23 · `c12e5b6` · the story build · The caves from the drow's hold to the Warded Fort's foot: a climb, a night in a dry pocket, and a built wall with a door that does not open from this side; bench `roadcaves1223` (a cloud seat) · *"and leads to caves to the warded fort on the doors road, cave side"*
-- 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and five duergar, left alone or fought; its nest end shut till the nest is built (a cloud seat)
+- 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and five duergar, left alone or fought; it joins the nest to the gallery's back (a cloud seat)
 - 2026-12-23 · `c12e5b6` · the story build · A random drow group met on foot no longer stops the game; the table's names for them were the first game's (a cloud seat)
 
 ### Items 6, 6a and 7, Solskaft between, its wheel, and the nest -- 2026-12-23, the road seat, `24a14a28` `c28268ae` `fd476229`

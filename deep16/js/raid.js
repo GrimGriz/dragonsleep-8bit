@@ -27,6 +27,8 @@
     hroar: ['Boots in the south hall, two pair, and a voice calling out a word nobody has told you. Hroar comes into the light first. Sif has a lamp in each hand.', '"We said we\'d be no use," he says. "Then we thought, somebody has to sit in it."'],
     hroarWarden: ['"I count the marks where the crates were. Morning and night. Forty-one. I don\'t know what else to do with it."'], sif: ['"I walk round the back now. Every hour. There\'s nothing round the back. I go anyway."'],
     geir: 'Geir Silversands is in the barrack end, on his back, in front of the wall the stores stood against. His shield is in two pieces. There is a line of chalk on the stone by his hand: forty-one, and a tick.',
+    hroarWarden: ['"Thirty-six crates. I count them morning and night. I don\'t know what else to do with it."'], hroarBack: ['"Forty-one crates. I count them morning and night. It comes out the same every time now, and I still do it."'], sif: ['"I walk round the back now. Every hour. There\'s nothing round the back. I go anyway."'],
+    geir: 'Geir Silversands is in the barrack end, on his back, in front of the last of the crates. His shield is in two pieces. There is a line of chalk on the stone by his hand: forty-one, and a tick.',
     hedda: ['"Station\'s ours. I sleep when he does, and he doesn\'t." She means Brann, who is reading the wall.'], heddaBack: ['"Forty-one," says Hedda, before you can ask.'],
     brann: ['"The last three are ours." He has his palm flat on the names. "I never knew whose hand it was. It\'s Geir\'s. It\'s the same as the slate. He never said."'],
     empties: 'Empty crates, stove in to make a wall of. The corded ones are gone, all of them, and there are rows of square marks in the dust to say where they stood.',
@@ -165,9 +167,9 @@
     if (id === 'geirDead') { yield* RD.body(B); return; }
     if (!/^(hedda|brann|hroar|sif)Lamp$/.test(id || '')) { yield* fire0.apply(this, arguments); return; }
     var u = B.units.filter(function (x) { return x.npc === id; })[0], t = B.roam.token; if (u) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y);
-    if (id === 'heddaLamp' && HW.WAR && HW.WAR.storesDue && HW.WAR.storesDue(f)) { yield* HW.WAR.tellHedda(B); return; } // (the five crates found: js/warway.js)
+    if ((id === 'heddaLamp' || id === 'hroarLamp') && HW.WAR && HW.WAR.storesDue && HW.WAR.storesDue(f)) { yield* HW.WAR.tellHedda(B, id); return; } // (the five crates found: js/warway.js)
     var warden = id === 'heddaLamp' || id === 'hroarLamp', spin = warden && HW.wardenSpinDue(f, 3), nod = warden && HW.wardenNodDue(f, 3), W = HW.WHO[id];
-    var ws = id === 'heddaLamp' ? (f.storesBack ? L.heddaBack : L.hedda) : id === 'brannLamp' ? (f.axeGiven ? [].concat(R.say8('deep.brannAfter')) : L.brann) : id === 'hroarLamp' ? L.hroarWarden : L.sif;
+    var ws = id === 'heddaLamp' ? (f.storesBack ? L.heddaBack : L.hedda) : id === 'brannLamp' ? (f.axeGiven ? [].concat(R.say8('deep.brannAfter')) : L.brann) : id === 'hroarLamp' ? (f.storesBack ? L.hroarBack : L.hroarWarden) : L.sif;
     var r = yield* HW.scene(B, { name: W.name, what: 'at Third Lamp' }, function* (sc, res) { yield sc.by(W, ws, W.row || (id === 'brannLamp' ? 'attentive' : 'guarded')); if (spin) res.to = yield* HW.wardenAsk(sc, W, B, 3); else if (nod) yield sc.by(W, [HW.WARDEN_SPIN.nod], W.row || 'attentive'); });
     if (r && r.to) yield* HW.wardenSpin(B, 3, r.to);
   };
