@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
+`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 8
 `building (leg four):` session_01P3PGuCz5r5uFXKAqm4PDMi, 2026-12-23T15:07Z, item 14
 `building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 10
 `status:` ready
@@ -27,9 +27,9 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 3. [x] (`d0ff89cf`) **Leg four, bare** [12, 13, 14]. `hw_deeproad`, `hw_blackwater`, `hw_madecut`, hw4's random table, no set fights; the causeway is the one way over the water. Geir's turning-back is item 6's: leave the north end open till then. *Done when* the three are walked both ways, nobody can stand in the deep water, and a fight on the causeway leaves nobody stranded.
 4. [x] (`9397183d` `8117aa9a` `1dab9d9a`) **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
 5. [x] (`e14358d9`) **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
-6. [ ] **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
-6a. [ ] **The wheel in Solskaft's treasury** [The wheel in Solskaft]. RULED, his 12-23 word. The wheel laid, in HW.LAMPS, both ways to every lamp reached; item 5's way home re-cut to land there with the wounded and the king; First Lamp's cart line gone. *Done when* the rescue's crossing lands in the treasury, and a paid crossing and a charged one run each way from it to each lamp.
-7. [ ] **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
+6. [x] (`24a14a28`) **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
+6a. [x] (`c28268ae`) **The wheel in Solskaft's treasury** [The wheel in Solskaft]. RULED, his 12-23 word. The wheel laid, in HW.LAMPS, both ways to every lamp reached; item 5's way home re-cut to land there with the wounded and the king; First Lamp's cart line gone. *Done when* the rescue's crossing lands in the treasury, and a paid crossing and a charged one run each way from it to each lamp.
+7. [x] (`fd476229`) **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
 8. [ ] **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
 9. [ ] **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.
 10. [ ] **The drow's way** [8, 9]. `hw_gallery` and its fight, `hw_drowhold` and the drider's. The shaft, the untouched crates. *Done when* walked from the cut seal to the shaft and back; both fights benched 40 at level 8.
@@ -48,6 +48,34 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Items 6, 6a and 7, Solskaft between, its wheel, and the nest -- 2026-12-23, the road seat, `24a14a28` `c28268ae` `fd476229`
+
+- **Now played from Halldor's rescue to the nest's end:** `deep16/js/petition.js`, `skwheel.js`, `nest.js`. The king's periapt; Halldor on the barracks floor; a night (or 24 hours); his petition in the yard; he and four in the party; the neck, the nest, the five walking home, the lost patrol's gear.
+- **His ruling, built:** the wheel is in the treasury, a fourth stop, at the lamps' price. The rescue lands there. Ingrith stands by it and takes the silver.
+- **For leg four's lane:** Geir turns the party back at Third Lamp's north end till `raidWon`. A door past it, or `&flags=raidWon`, still opens your floors. The road benches that walk north through the lamp now carry `raidWon`.
+- **For the caves' lane:** behind her is a gap, x 12 and 13, y 0 on `hw_nest`. `HW.NEXT.hw_nest.north` is null with a line in `HW.NORTH.hw_nest`; item 18 sets it. Nobody reaches it before `nestCrushed`.
+- **For item 8:** `HW.lamp3NorthShut(flags)` says 'taken' between `wordBelow` and `raidWon`, with one plain line (`PT.L.taken`). The king at his doors after the muster still says his 12-09 line ("First Lamp ... I'll be there").
+- **The nest, measured** (`python dev/nest-probe.py 40 7 5`, the class tactics playing the four): the broodmother and five phase spiders, 40 won of 40, 5.0 rounds, 92 in 100 of the four's hit points left, 0.07 of the four and 0.25 of the five down a fight. Above the plan's 75 to 95. Five is the most that is still HARD for nine; seven were won 10 of 10 too (92 left). Item 19 can move it: `NS.SPIDERS`.
+- **Leg three's random table with the five along** (`mode=petitionmeasure`, 10 fights a row at 7). The table does not grow with them; the XP is split nine ways, so each of the four gets about 4 parts in 9:
+
+| Drawn | The four alone: won, rounds, left | Nine: won, rounds, left |
+|---|---|---|
+| Duergar, 4 to 6 | 10, 2.4, 97 in 100 | 10, 1.7, 100 |
+| Duergar and grimlocks | 10, 1.7, 97 | 10, 1.3, 97 |
+| **Two xorns** | **3, 14.2, 23** | 9, 14.9, 41 |
+| A cloaker | 10, 2.6, 97 | 10, 1.8, 100 |
+
+- **Found, not fixed:** two xorns beat the four alone 7 times in 10 at level 7. They were in the table before this lane. FOR-GRIZ 12.
+- **Benches:** `roadpetition1223` (17 checks), `roadskwheel1223` (5), `roadnest1223` (10). **Changed because the ruled behaviour did:** `roaddoor1223`, `roadleg41223`, `roadlamp31223` (raidWon to pass Geir), `roadpinned1223` (the crossing lands in the treasury).
+- **Seat gate:** GREEN, 63 checks, on the merged tree with 6 and 6a. An earlier run was RED on two checks because a half-written file of mine was in the tree while it ran. With item 7: see the line under item 8's report.
+- **Seen:** still pictures of the barracks, the yard, the treasury, the nest. **Not seen:** any of it in motion or by a player's hands; Geir's walk down his station is told, not shown.
+- **Stand-ins:** the three pallets (art-wanted 145). FOR-GRIZ 12 and 13.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `24a14a28` · the story build · Solskaft between the rescue and the nest: the king's periapt, Halldor mending, his petition in the yard, he and four walking with the party; Geir turns them back from Deepholm's road till the raid is won; bench `roadpetition1223` (a cloud seat) · *"restore the halldor bit, my apologies"*
+- 2026-12-23 · `c28268ae` · the story build · A wheel in Solskaft's treasury, both ways to every lamp; the rescue lands there; bench `roadskwheel1223` (a cloud seat) · *"Solskaft gets one in the treasure room."*
+- 2026-12-23 · `fd476229` · the story build · The nest past the neck: the broodmother fought beside Halldor and his four, the lost patrol's gear, the gap behind her; bench `roadnest1223` (a cloud seat) · *"first draft build the unbuilt"*
 
 **THE PLAYABLE WALK IS DONE (2026-12-23): Second Lamp's north end to Deepholm's door, on foot, every floor in order, and home again.** Halldor's rescue stands on it since item 5; no nest, no raid, no scraper yet. Eighteen hours of marching from Second Lamp. The doors, each `https://grimgriz.github.io/dragonsleep-8bit/` once Griz ships it, on this branch's own files till then:
 
