@@ -519,7 +519,7 @@
   HW.figIn = function (B, u) { if (!u) return; u.hwFig = false; var j = B.units.indexOf(u); if (j >= 0) B.units.splice(j, 1); D.grid.setup(B.map, B.units); B.cache = null; };
   HW.figWalk = function* (B, u, to, beside) {
     var R = D.roam, G0 = D.grid, p = null, n = 0; if (!u) return 0;
-    if (beside) { var bl = Infinity; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var q = [to[0] + dx, to[1] + dy]; if ((!dx && !dy) || !G0.canStand(u, q[0], q[1])) continue; var pq = q[0] === u.x && q[1] === u.y ? [] : R.walkRoute(u, q); if (pq && pq.length < bl) { bl = pq.length; p = pq; } } }
+    if (beside) { var bl = Infinity; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var q = [to[0] + dx, to[1] + dy]; if ((!dx && !dy) || !G0.canStand(u, q[0], q[1])) continue; var pq = q[0] === u.x && q[1] === u.y ? [] : R.walkRoute(u, q); var cq = pq ? pq.length + (dx === dy ? 1.5 : 0) : Infinity; if (cq < bl) { bl = cq; p = pq; } } } // (not straight up or down the screen of them if a side is as near: one figure drawn over the other, 12-23)
     else p = R.walkRoute(u, to);
     if (!p) return 0;
     for (var i = 0; i < p.length; i++) { yield* R.step(B, u, p[i]); B.keepInView(u); n++; }
