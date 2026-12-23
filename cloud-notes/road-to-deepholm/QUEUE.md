@@ -48,6 +48,8 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
 22. [ ] **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
+23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20 and 22 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
+
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
