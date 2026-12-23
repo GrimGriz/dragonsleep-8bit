@@ -130,14 +130,14 @@
   // { rope: prepared, instead: the fight spell that went, or null }. The Tiny Hut is a ritual and takes no place
   FA.day = function (h, part) {
     if (h.cls !== 'wizard' || (h.known || []).indexOf('ropetrick') < 0) return { rope: false, instead: null };
-    var n = RU.prepCount(h), day = RU.prepDefault(h).slice(0, n), was = null;
+    var n = RU.prepCount(h), day = D.save.prepDefault(h).slice(0, n), was = null;
     if (part && day.indexOf('ropetrick') < 0) { if (day.length >= n) was = day.pop(); day.push('ropetrick'); }
     h.prepared = day; return { rope: day.indexOf('ropetrick') >= 0, instead: was };
   };
   FA.DAY = '{who} prepares Rope Trick today, and leaves {spell} in the book.';
   FA.wake = function (B) { // (only on waking: after a long rest, or by a bench that stands them rested at a bed)
     if (!FA.on) return null; var out = null;
-    FA.four(B).forEach(function (u) { if (u.src.cls !== 'wizard') return; out = FA.day(u.src, !!RU.restPart(spell('ropetrick'), has(B))); if (u.prepared) u.prepared = u.src.prepared.slice(); if (out.instead) { out.said = FA.DAY.replace('{who}', u.name).replace('{spell}', spell(out.instead).name); B.card(R.wrap([out.said]), 240); } });
+    FA.four(B).forEach(function (u) { if (u.src.cls !== 'wizard') return; out = FA.day(u.src, !!RU.restPart(spell('ropetrick'), has(B))); u.known = RU.castable(u.src, 'battle', D.save.spell); if (u.prepared) u.prepared = u.src.prepared.slice(); /* (the figure casts by its own list: js/save.js knownOf) */ if (out.instead) { out.said = FA.DAY.replace('{who}', u.name).replace('{spell}', spell(out.instead).name); B.card(R.wrap([out.said]), 240); } });
     // (and the morning's Mage Armor, as a player's morning page offers it: its slot paid)
     FA.four(B).forEach(function (u) { var h = sheet(u); if (u.hp > 0 && u.src.prepared && u.src.prepared.indexOf('mageArmor') >= 0 && !RU.armored(u.src) && !(u.conds || {}).mageArmor && RU.lowestSlot(h, 1)) H.fieldOnFloor(B, 'cast', { h: u, t: u, sp: spell('mageArmor') }, function (x) { return x; }); });
     return FA.dayLast = out;
