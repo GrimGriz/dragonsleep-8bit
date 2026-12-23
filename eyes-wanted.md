@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 7 -- the nest
+- built: `hw_nest` past the neck: the gallery of cocoons, the broodmother seen in her chamber, the fight with Halldor and four beside the party, the draught behind her, the five walking out, the lost patrol's gear; `deep16/js/nest.js`
+- see it: play it from the yard, `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,lamp1,lamp2,lamp2Met,captainFound,captainHome,halldorUp,pyroTrusts,pinnedWon` (WE COME, then down the road to the north cut). The empty nest: `deep16/?roam=hw_nest&at=11,16&face=0,-1&hour=12&lvl=7&flags=captainHome,petition,nestCrushed,nestHome`, spots 3,10 / 19,11 / 16,6 (the three with something in them), 12,0 (the gap)
+- judge: does she look the size the words give her; do nine on the floor read; is "She was in front of it" enough, or too much; do the five walking out read as going home
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 14 -- leg four's four fights
 - built: the drow's line of crates across Deepholm's road, the two that stand up either side of the causeway, the cut's walls, the troll hole off the road; `deep16/js/highway4.js`
 - see it: `deep16/?roam=hw_deeproad&at=11,31&face=0,-1&hour=18&lvl=8&flags=raidWon` (north a few steps); `deep16/?roam=hw_blackwater&at=11,25&face=0,-1&hour=20&lvl=8&flags=raidWon`; `deep16/?roam=hw_madecut&at=11,30&face=0,-1&hour=22&lvl=8&flags=raidWon`, spots 9,27 (the hole looked into), 7,27 (in it), 11,15 (the cut)
