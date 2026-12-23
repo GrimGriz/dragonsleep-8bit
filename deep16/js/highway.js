@@ -400,6 +400,7 @@
   //   two of the other file asleep on their cots (two cots' squares: the count still nine).
   var WSTONE = 'workedstone_p1', CARTS = 'skcart_p1', FUNS = 'skfun_p1', LODGE = 'sklodge_p1', STREET = 'skstreet_p1', ASSAY = 'skassay_p1', LAMPS = 'hwlamp_p1';
   HW.DRESS_SHEETS = [WSTONE, CARTS, FUNS, LODGE, STREET, ASSAY, LAMPS];
+  HW.DRESS_MORE = {}; HW.dressSheets = function (key) { return HW.DRESS_SHEETS.concat(HW.DRESS_MORE[key] || []); }; // (a floor's own sheets past the stations' seven, asked for on that floor alone: Deepholm's door, js/highway4.js, 12-23)
   HW.DRESSED = { hw_lamp1: [1, 6, 31, 23] }; // (the rock squares that are the station's: x0, y0, x1, y1)
   // a far wall's face that is something: 'L' a rock square's face toward +y (a wall along x), 'R' toward +x (along y), by the rock's own square -> [sheet, cell]
   HW.FACES = { hw_lamp1: { 'R:13,17': [WSTONE, 'wall_84_y_rune_panel'], 'R:2,17': [WSTONE, 'wall_84_y_rune_panel'], 'L:27,6': [LAMPS, 'wall_names_x_1'], 'L:28,6': [LAMPS, 'wall_names_x_2'],
@@ -1091,10 +1092,10 @@
   // the sheets asked for once a floor: when they come, the rock's pictures made again in the worked stone
   HW.askDress = function (m) {
     if (!m || m.hwDressAsked || !D.spr || !D.spr.load || D.spr.offline) return; m.hwDressAsked = true;
-    Promise.all(HW.DRESS_SHEETS.map(function (k) { return D.SHEETS && D.SHEETS[k] ? D.spr.load(D.SHEETS[k].image) : null; })).then(function () { if (iso.map === m) { m.rockImgs = {}; if (iso.rebake) iso.rebake(m); } });
+    Promise.all(HW.dressSheets(m.def && m.def.hwDress).map(function (k) { return D.SHEETS && D.SHEETS[k] ? D.spr.load(D.SHEETS[k].image) : null; })).then(function () { if (iso.map === m) { m.rockImgs = {}; if (iso.rebake) iso.rebake(m); } });
   };
   var C0 = D.circles;
-  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && def.hwDress) HW.DRESS_SHEETS.forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
+  if (C0 && C0.propSheets) { var ps0 = C0.propSheets; C0.propSheets = function (def) { var out = ps0.apply(this, arguments); if (def && def.hwDress) HW.dressSheets(def.hwDress).forEach(function (k) { if (out.indexOf(k) < 0 && D.SHEETS && D.SHEETS[k]) out.push(k); }); return out; }; }
   // a worked-stone module with black over it up the face, as the cave's is darkened (js/caveart.js CA.dark, which reads the cave's sheet alone)
   var DK = {};
   HW.dark = function (name, a0, a1) {
@@ -1130,7 +1131,7 @@
   HW.rockArt = function (key, ra0) {
     return function (cx, m, s, o) {
       var CAV = D.caveart, S = sheetOf(WSTONE), ps = S && CAV && HW.dressedAt(key, s) ? CAV.pieces(m, s, o) : null;
-      if (!HW.DRESS_SHEETS.every(function (k) { return !!sheetOf(k); })) HW.askDress(m); // (a panel's sheet not come: asked for once, the rock made again when all are in)
+      if (!HW.dressSheets(key).every(function (k) { return !!sheetOf(k); })) HW.askDress(m); // (a panel's sheet not come: asked for once, the rock made again when all are in)
       // (the cave's ledge under a stub cut beside a raised floor is the worked stone's terrace face, the same drop: ledge_20_x_outer_corner -> terrace_20_x_outer_corner)
       if (ps) ps = ps.map(function (p) { var q = p.slice(); q[0] = q[0].replace(/^ledge_(20|40)_/, 'terrace_$1_'); return q; });
       if (ps && ps.length) ps.forEach(function (p) { if (!boxOf(WSTONE, p[0])) HW.rockFell[p[0]] = (HW.rockFell[p[0]] || 0) + 1; else HW.rockLaid++; });

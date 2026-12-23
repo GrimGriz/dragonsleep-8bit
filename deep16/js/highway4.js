@@ -133,7 +133,7 @@
     return y > c[3] && x >= 9 && x <= 14 ? '.' : '#';
   }).slice(8);
   HW.STATIONS[HW.DOOR] = 1; HW.DRESSED[HW.DOOR] = [4, 3, 19, 14]; HW.ROOMS[HW.DOOR] = [DS4.court.concat(['the court'])]; HW.FACES[HW.DOOR] = {};
-  if (HW.DRESS_SHEETS.indexOf(DS4.sheet) < 0) HW.DRESS_SHEETS.push(DS4.sheet);
+  HW.DRESS_MORE[HW.DOOR] = [DS4.sheet];
   HW.FIT[HW.DOOR] = [
     { id: 'door', k: DS4.sheet, cells: ['door_closed'], at: DS4.door, foot: [3, 1], wall: true, stand: 'the door' },
     { id: 'grilleL', k: DS4.sheet, cells: ['toll_grille_left'], at: DS4.grille, wall: true, stand: 'the toll grille' }, { id: 'grilleR', k: DS4.sheet, cells: ['toll_grille_right'], at: [DS4.grille[0] + 1, DS4.grille[1]], wall: true, stand: 'the toll grille' },
