@@ -54,7 +54,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
    - **Move sizes only where a stretch falls short,** its last fight first (the nest, the raid, the hold, the cut). Numbers and places only, never a creature's own stats; spread a fight one fireball empties before growing it. What is already re-sized stands if its stretch comes out right.
    - **The way round it, answered 12-23:** *"Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."* So a night anywhere is meant to be possible, and bought: a whorl each (250 silver, Percy's and the garrison's stores). Do not block it. Measure each stretch with no hut, then say what one hut in the middle buys, and what silver the party really has by then against 250. If the road pays so much that a whorl is small change, say so for Griz; do not re-price it. A WAIT with no hut and no camp must not give the same night for nothing: check that, and one long rest in 24 hours.
    - The General's, the cleric and the blades are not re-sized. FOR-GRIZ 11 and 16 carry the before and after.
-20. [x] (`HASH20`) **The consult** [15, after it]. As built, no credits. (12-23: no longer waits for 19; the caves seat takes it after 24.) *Done when* Ingrith goes through and the party walks home.
+20. [x] (`afc47e0c`) **The consult** [15, after it]. As built, no credits. (12-23: no longer waits for 19; the caves seat takes it after 24.) *Done when* Ingrith goes through and the party walks home.
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
 22. [x] (`66e391e9` `7c317104`) **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
@@ -71,7 +71,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
 
-### Item 20, the consult -- 2026-12-23, the caves lane, `HASH20`
+### Item 20, the consult -- 2026-12-23, the caves lane, `afc47e0c`
 
 - **Built:** `deep16/js/consult.js`, the first game's scene and words. The king's word at the vault doors on `highwaySecured`; Ingrith behind the toll counter in Sólskaft; she walks down as a guest; E at the door, or a word with Dagny, plays it; the Sunshaft Staff, offered to Aurdin's hands; the one ruled milestone, 5,000 each; `expansionDone`.
 - **Left out, as asked:** the credits, THE ROAD IS HELD, the shop line. The walk home is on foot or by the wheels at their price.
@@ -81,7 +81,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 - **Seat gate:** GATE20
 
 PATCHLOG line, drafted:
-- 2026-12-23 · `HASH20` · the story build · The consult at Deepholm's door: Ingrith walked down the held road, the door open the width of one dwarf, the Sunshaft Staff, and home, with no credits; bench `roadconsult1223` (a cloud seat) · *"Build to the wall"*
+- 2026-12-23 · `afc47e0c` · the story build · The consult at Deepholm's door: Ingrith walked down the held road, the door open the width of one dwarf, the Sunshaft Staff, and home, with no credits; bench `roadconsult1223` (a cloud seat) · *"Build to the wall"*
 
 ### Item 27, the Pocket DM's label counts hit points -- 2026-12-23, the label lane, `7d913cf`
 
