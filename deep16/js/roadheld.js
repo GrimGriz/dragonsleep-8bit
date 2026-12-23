@@ -16,7 +16,7 @@
   RH.due = function (f) { return !!(f && f.raidWon && f.fallbackDone && f.nagaDone && f.elementalDone && !f.highwaySecured); };
   RH.play = function* (B) {
     var f = B.roam.flags, st = Cn.state && Cn.state(B); if (!RH.due(f)) return; f.highwaySecured = 1; f.roadHeld = 1; B.roam.path = null; D.sfx('levelup');
-    yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the road held' }, function* (sc) {
+    yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the road held', look: [17, 8] }, function* (sc) {
       yield sc.narr([].concat(R.say8('deep.roadHeld'))); yield sc.narr([L.dagny[0]]); yield sc.narr([L.dagny[1]]); yield sc.by(HW.WHO.dagny, [L.dagny2], 'remembering'); yield sc.narr([L.door]);
     });
     WY.tend(B); if (st && Cn.renown) { var rl = Cn.renown(st, 1); if (rl && rl.length) B.card(R.wrap([].concat(rl)), 260); }

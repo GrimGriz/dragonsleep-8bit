@@ -1,8 +1,10 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T16:02Z, item 19
+`building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
+`building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
+`building (label):` session_01P3PGuCudwzeysEXAFgZ1Z8, 2026-12-23T16:18Z, item 27
 `building (caves):` nobody
 `status:` ready
 
@@ -43,7 +45,8 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
 17a. [x] **The look of what came after:** Third Lamp taken, Third Lamp won back, the broken seal, the nest: a picture of each looked at.
 18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
-19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+19. [x] (`44d53143`) **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+   **Measured already, the caves (12-23):** the drow's hold met worn, straight from the gallery with no bed, 37 of 40 won at level 8, 57 in 100 left (`python dev/warway-probe.py 40 8 GH`; the caves' report). Its sizes are done.
    **For 19, his two words of 12-23** (*"The CR determination doesn't factor in max hp for the good guys"*; *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights"*):
    - **Max hit points:** the four have 1.4 times what the DMG's table assumes at 7, 8 and 9 (320 against 229 at 8). Multiply their thresholds by 1.4.
    - **The stretch is what is sized.** For each stretch between beds (PLAN.md names five), add the set fights and the random fights it really draws. The DMG's adventuring day is 5,000, 6,000 and 7,500 adjusted XP a hero at 7, 8 and 9; times four, times 1.4. Aim each stretch at two thirds of that to all of it.
@@ -51,18 +54,118 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
    - **Move sizes only where a stretch falls short,** its last fight first (the nest, the raid, the hold, the cut). Numbers and places only, never a creature's own stats; spread a fight one fireball empties before growing it. What is already re-sized stands if its stretch comes out right.
    - **The way round it, answered 12-23:** *"Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."* So a night anywhere is meant to be possible, and bought: a whorl each (250 silver, Percy's and the garrison's stores). Do not block it. Measure each stretch with no hut, then say what one hut in the middle buys, and what silver the party really has by then against 250. If the road pays so much that a whorl is small change, say so for Griz; do not re-price it. A WAIT with no hut and no camp must not give the same night for nothing: check that, and one long rest in 24 hours.
    - The General's, the cleric and the blades are not re-sized. FOR-GRIZ 11 and 16 carry the before and after.
-20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
+20. [ ] **The consult** [15, after it]. As built, no credits. (12-23: no longer waits for 19; the caves seat takes it after 24.) *Done when* Ingrith goes through and the party walks home.
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
-22. [ ] **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
+22. [x] (`66e391e9` `7c317104`) **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
-24. [ ] **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
+24. [x] (`4f06a446`) **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
 25. [ ] **The Skylights on the clock** [The Skylights on the road]. A seat of its own, `deep16/js/skycall.js`. Day 12, one constant; the runner for the king on any floor he walks; the way up; the `edifice` fight with its XP; back to what they left; or no runner, and it happens, at hand or away. *Done when* it is benched from each floor the king can stand on, with Halldor pinned, with him beside the party, with the king away and the party in Silverton, in Solskaft and on leg four, and across a save.
 
-23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20, 22, 24 and 25 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
+26. [ ] **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
+
+27. [ ] **The Pocket DM's difficulty label counts real hit points.** His word, 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*, after *"The CR determination doesn't factor in max hp for the good guys"*. `PK.diff` (deep16/js/pocket.js) takes levels alone. Give it the party's own hit points: each hero's four thresholds times (their maximum hit points over the SRD's average for that class, level and CON), never under 1. A hero on average hit points reads as today; a call with levels alone reads as today. Every screen that shows the label, the threshold or the DEADLY multiple uses it, and says once, in few words, that hit points are counted. *Done when* the four at 8 read about 1.4 times, an average party reads as before, and every caller has been looked at.
+
+23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20, 22, 24, 25, 26 and 27 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 19, the whole way, measured -- 2026-12-23, the road seat, `44d53143`
+
+**What the XP really gives: level 7, all the way down.** The whole story walked from Second Lamp at 23,000 XP, random fights on: 23,770 with Halldor home, 25,900 after the nest, 27,900 at Third Lamp's relighting. Level 8 is 34,000. The guests take their shares, so the four are paid 4 parts in 9 in the nest. The plan (recut-ladder) has 8 at the raid and 8 to 9 on leg four. The caves and the giant's cut, if walked, add about 3,000 each. FOR-GRIZ 20.
+
+**The stretches,** bed to bed, 20 runs each, the class tactics playing the four, random fights on, everything carried, an hour's rest after a fight that leaves them under three quarters (`python dev/stretch-probe.py 20 7 1,2,3,4,5`):
+
+| Stretch | Before, at 7 / 8 | Now, at 7 | Now, at 8 | Slots left when its last fight starts (7) |
+|---|---|---|---|---|
+| Second Lamp to Halldor, the king along | 20 of 20 | 20 of 20 | | 73 in 100 |
+| Second Lamp to the nest, Halldor and four | 20 of 20 | 18 | | 72 |
+| Second Lamp to the raid, Brann and Hedda | 20 (at 8) | 15 | | 61 |
+| Third Lamp through the caves to the pocket | 5 (at 7) | 18 | 20 | 24 |
+| Third Lamp to Deepholm's door | 3 / 10 | 15 | 18 | 14 |
+
+In a whole walk from Sólskaft the first three are met lower than that (52 to 79, 55 and 36 in 100 in the two walks I read), because the party comes to them by leg one and leg two.
+
+- **Moved, by numbers and places only:** the nest six spiders for five (13,000, just at DEADLY for the nine with the four at 1.4). Halldor's fight for the four alone seven for five (20 won of 20, 86 left). The raid's sixteen: captain, weaver, six drow and five giant spiders for twelve drow (13,500, the top of HARD); alone, captain, weaver, four and two. The cut one earth elemental for two, which is what the first game's own line describes. Leg four's random fights at 24 to 40 steps for 12 to 22. The gallery three phase spiders for four; the hold three giant spiders in place of two and three phase.
+- **Not moved:** the drow's line, the black water (it is still the one that kills: 5 of 20 at 7), the trolls, the giant's cut, the General, the cleric, the blades.
+- **A ruled thing the grid never had:** random groups grow with the guests present, the first game's own sum (Pyro 1.5, "do 1.5"). On the road's floors now.
+- **Resting, as it really is:** WAIT gives an hour's rest and never a night. **The three lamps' hearths gave a long rest as often as they were asked;** they keep the 24 hours now and offer to wait till then, and so does the barracks' bunk.
+- **The Tiny Hut did not work on the road:** every floor said "nowhere a tent could go". The rests seat and I both built it at the same hour; theirs is fuller (`deep16/js/fieldai.js`, item 26) and is the one kept. `roadnights1223` benches it too. **What one buys:** on Deepholm's road at 7, before the sizes moved, the last fight was met with 78 in 100 of the slots instead of 14, and still 7 of 20 got through instead of 3: what was short there was levels.
+- **The purse:** the whole road paid about 440 silver by Third Lamp. A whorl is 250. Pricey stands.
+- **For the caves' seat:** I changed your two lists (`GFOES`, `HFOES`) and the two counts in `roadhold1223`; the reasons are in the comment over them.
+- **Broken by me and mended:** the journal's marker had taken `HW.WAY`, Ingrith's leading of the party; it was on the branch from `c85b55d2` to `d7ddd1f0`. The gate caught it.
+- **Bench:** `roadnights1223` gains the hearths' 24 hours and the hut (6 checks).
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `44d53143` · the story build · The road's fights sized by the stretch between beds, with hit points and spell slots carried (`dev/stretch-probe.py`); random groups grow with the guests (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
+- 2026-12-23 · `44d53143` · the story build · The lamps' hearths keep one long rest in 24 hours; bench `roadnights1223` (a cloud seat) · *"testing the resource management (i.e. spell slots) over multiple fights"*
+
+### Item 22, the road seen in motion -- 2026-12-23, the eyes seat, `66e391e9` `7c317104`
+
+**How:** the doors opened in Chromium on the game's own page, its loop stepped by a script, every scene paged through on its faces, the set fights watched for their opening turns with `&watch` (the computer plays the four). Some hundreds of frames looked at. **Not a hand on it:** nobody played it by mouse or pad, no sound was heard, and each stop was opened by its door with flags, never as one walk from a save. Twelve frames: `seen/`.
+
+**Two scenes were never said in the played game,** and every bench had passed them: the words under Third Lamp's lit tower after the raid, and Sif's word at the broken seal. A big floor bakes first and starts a frame later; the mark that called the scene was put on it too early and lost. A bench bakes nothing. `HW.onLaid` (js/highway.js) waits for the floor: **use it for anything marked on a floor right after `M.go`.**
+
+**The commonest fault was the camera:** it stayed on the party while the words told of something off the screen. A road scene now takes `look: [x, y]`, and `cast: [[kind, x, y]]` to stand creatures there while it is told.
+
+| Stop | What was seen |
+|---|---|
+| hw_ncut, the king's refusal | Right. |
+| hw_pinned, the talk | **Fixed:** nobody behind the crates was on the screen while Halldor talked. |
+| hw_pinned, the fight, with the king and without | Right. **Fixed:** a long order of turns ran over the square's numbers in the corner (every fight, js/ui.js); names past the edge are still not shown. |
+| The relief at the cut's mouth | **Fixed:** the sergeant spoke from off the screen. |
+| Second Lamp, the six counted in; the wheel | **Fixed:** Thyra spoke from off the screen. The wheel right. |
+| The treasury | Right. Ingrith turns to the party. |
+| The king's chest | Right. |
+| The barracks, Halldor on the floor | Right. **Fixed:** "The captain's up", said in the morning, was wiped off within a second. |
+| The yard, the petition | **Fixed:** Halldor put the north cut "just short of Second Lamp"; it is past it (RULED 10-14). **Left:** once they join, he and his four are not seen with the party until the highway. |
+| hw_nest | **Fixed:** "She turns all her eyes on you" was said over an empty floor. The fight and the five walking out right. |
+| The survivors, at Second Lamp and at Third | The talk right. **Fixed:** Sif at the seal, above. **Left:** Sif is "she" and wears the same bearded face as Hroar; "The lamp is out" is said in a lit room. |
+| hw_sealroad, cut; Hedda's sum | **Fixed:** the camera goes to the fallen seal. |
+| hw_lamp3, held; Geir at the north end; his night | Right. |
+| hw_lamp3, taken | **Fixed:** the arrival said a tower burns there. The drow are now seen in the dark while Brann and Hedda speak. |
+| The raid | Right for what was watched. Between the drow's darkness and the unlit station it is hard to follow. |
+| Brann's walk; the lamp lit | The walk right. **Fixed:** the words under it, above, and the camera on the tower. |
+| Third Lamp, ours: Geir, Brann, Hedda, the axe, the night | **Fixed:** a nameplate reading "Third Lamp" hung in the air at the axe. **Left:** Geir is told "on his back" and drawn face down (art-wanted 150). |
+| hw_gallery | The fight right. **Left:** the two drow on the ledge cannot be seen when the words point at them; it is black up there. |
+| hw_drowhold | **Fixed:** the drider and her two are there while they are told, and her description is not said twice. The shaft was not looked at. |
+| hw_giantcut | **Fixed:** the same two things. |
+| hw_deepway, the pocket, the night in it | Right. The climb was not looked at. |
+| hw_fortfoot | **Fixed:** the camera shows the wall. The door shows only from close by. |
+| hw_deeproad, the drow's line | Right. |
+| hw_blackwater | Right, and the best-looking fight on the road. |
+| hw_madecut: the trolls, the two in the walls | Right. In the cut the near elemental stands in front of the party and hides some of them. |
+| The cleric: let go, and held then let go | Right. **Fixed:** the card of him arriving outlasted him. **Left:** "on his knees" is told of a figure standing. The other answers were not played here. |
+| The blades: on the road, at a bed, in the caves' pocket | Right, on HE WENT UP. The other answers were not played here. |
+| hw_sealroad, the seam | Right. |
+| hw_door | **Fixed:** the great door was told while the camera was down the court. |
+| After the raid (24): day one, the litters, the gate, the neck's wall | Right. **Fixed:** the litters were told before they could be seen. |
+| The road held (15) | **Fixed:** Dagny was off the screen while she wrote. **Left:** a party that has not talked to her first hears her introduce herself after it. |
+
+- **Also left, everywhere on the road:** the journal's gold marker is drawn over the arrival card's words when it points that way.
+- **Changed:** `raid.js`, `wordbelow.js`, `pinned.js`, `petition.js`, `nest.js`, `warway.js`, `highway4.js`, `copper.js`, `afterraid.js`, `roadheld.js`, a line or a few each; the machinery in `highway.js`; one line in `counter.js`, two in `ui.js`.
+- **Bench `roadseen1223`,** 9 checks: the camera and the figures at six scenes, the lost mark, the morning's word. `roadpetition1223` reads that word on the new floor now.
+- **Seat gate:** still running at this commit; the result is in the next one.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `66e391e9` · the story build · The words under Third Lamp's relit tower and Sif's at the broken seal are said in the played game; both were lost when a big floor was laid; bench `roadseen1223` (a cloud seat)
+- 2026-12-23 · `66e391e9` `7c317104` · the story build · The road's scenes show what they tell of: Halldor's crates, the broodmother, the drow in the dark station, the lamp lit, the litters, Deepholm's door; bench `roadseen1223` (a cloud seat)
+
+### Item 24, after the raid, what Pyro orders -- 2026-12-23, the caves lane, `4f06a446`
+
+- **Built:** `deep16/js/afterraid.js`, all of the plan's table. The clock is `raidT`; `raidDay1` (12 hours or a long sleep), `raidDay2` (48) and `raidDay3` (72) follow it and can be set on a test door. A save from before this file starts its clock at its next floor.
+- **The litters** are met once, on `hw_sealroad` or `hw_ncut`, between two and six days after the raid. If nobody walks there in that time they are simply home. They wait for the Skylights' runner if both fall together (`HW.skyRunnerDue`, item 25's to name), and the king's line waits if the Skylights were fought without him (`HW.skyFoughtWithout`).
+- **The gate is a drawing.** It shuts no square, and it stands open when the party is within three. Benched: into the caves and out again at every stage.
+- **Changed from the plan:** the neck's wall has a barred door in it, opened for the party. A solid wall would have cut the loop by the nest and stranded what hangs in it.
+- **Mended in js/raid.js's words:** "Five days" is now "They said five days. The king's made it one." Hroar and Sif walk with the litters and are back at the lamp two days after they are met. If the four won it alone, those two keep the lamp and do not walk.
+- **Geir's knife** cannot be lost: the relief's sergeant keeps it for a party that never searched him.
+- **Bench `roadafter1223`,** 18 checks. **A check changed, because the behaviour did:** `roadraid1223` counted three people at the lamp after a night there; the relief is in by then, so it counts six. **Seen:** stills of each state and the litters on the road. **Not seen:** any of it by a player's hands.
+- **Seat gate:** GATE24
+- **Stand-ins:** art-wanted 153.
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `4f06a446` · the story build · After the raid the lamp changes by the day: the relief, two crossbows and then a gate at the broken seal, Second Lamp made up, and Geir carried home up the king's road; bench `roadafter1223` (a cloud seat) · *"consider what pyro would order done in response to the raid and how much of that a player would see"*
 
 ### Item 15, the road held -- 2026-12-23, the road seat, `c85b55d2`
 

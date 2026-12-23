@@ -23,7 +23,6 @@
     alone: ['Sif has brought every blanket in the station to the hearth and is not using any of them.', '"It used to be louder," she says. "You\'d never have said it was loud."'],
     aloneH: '"I\'ll do the tower," says Hroar. "He did the tower."',
     second: 'She does. Each time you wake she is in the same place, with the hammer across her knees, looking at the road.',
-    hut: 'The dome goes out like a breath on glass. The road is where it was, and something with a good many feet has walked all the way round where you slept, and gone.',
     hour: 'An hour by the fire, boots off, and nobody asks you anything.',
     first: 'Brann is asleep before he has finished sitting down. Hedda puts a blanket over him as if she were covering a cart.'
   };
@@ -59,28 +58,6 @@
   HW.hearth = function* (B) { if (yield* NT.closed(B, HW.LINES.hearth)) return; yield* h1.apply(this, arguments); };
   HW.hearth2 = function* (B) { if (yield* NT.closed(B, HW.LINES2 && HW.LINES2.hearth2 || 'The hearth, and cots by it.')) return; yield* h2.apply(this, arguments); };
   HW.SCRIPTS2['hw2:hearth3'] = function* (B) { if (yield* NT.closed(B, HW.LINES3N.hearth3)) return; yield* h3.apply(this, arguments); };
-  // THE TINY HUT ON THE ROAD (his 12-23 word: "Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."): on every floor the house's field cast said "nowhere a tent could
-  // go" (js/house.js H.fieldOnFloor, tent: false). On the road's floors and the caves' it is raised: the spell's own checks (the whorl, one long rest a day -- nothing spent on a no), the whorl
-  // broken, and the night slept where they stand, by the house's one sleep for a floor, so everything that waits for a night (the word from below) has it. Not with anyone coming
-  var H = D.house, H6 = D.hours, G8 = function (k, o) { var t = [].concat(R.say8(k)).join(' '); Object.keys(o || {}).forEach(function (x) { t = t.replace('{' + x + '}', o[x]); }); return t; };
-  NT.hutFloor = function () { return !!(R.def && HW.isFloor(R.def.key)); };
-  if (H && H.fieldOnFloor && H6) {
-    var field0 = H.fieldOnFloor;
-    H.fieldOnFloor = function (B, kind, a) {
-      var sp = a && a.sp; if (!(kind === 'cast' && sp && sp.kind === 'rest' && sp.rest === 'long' && NT.hutFloor())) return field0.apply(this, arguments);
-      var DS = window.DS, w = sp.component && (B.inv || []).filter(function (s) { return s.id === sp.component && s.n > 0; })[0];
-      if (R.tracking && R.tracking(B.roam).length) return ['{g}Not with them coming.{/}'];
-      if (sp.component && !w) return [G8('g.noComponent', { item: DS.DATA.items[sp.component].name })];
-      if (!H.longOpen(H.LONG_HOURS)) return [H.longWhy(H.LONG_HOURS)];
-      if (w) { w.n--; if (w.n <= 0) B.inv.splice(B.inv.indexOf(w), 1); } B.roam.hutNight = 1; D.sfx('magic'); return [G8('g.tinyHut')];
-    };
-    NT.hutDue = function (B) { return !!(B && B.roam && B.roam.hutNight && B.roam.mode === 'walk'); };
-    NT.hutPlay = function* (B) {
-      B.roam.hutNight = 0; B.roam.path = null; B.roam.token.anim = 'idle'; NT.huts = (NT.huts || 0) + 1;
-      yield* H.sleepOnFloor(B, { hours: H.LONG_HOURS, line: L.hut, title: M.wakeAt ? M.wakeAt((M.hourNow(R.q, B) + H.LONG_HOURS) % 24).title : 'MORNING', music: 'inn', before: function () { M.lightNow(B); } });
-    };
-    if (H6.BEATS) H6.BEATS.unshift({ due: NT.hutDue, play: NT.hutPlay }); // (js/hours.js: what a floor's walk plays between two steps, WAIT's own way)
-  }
   var withTwo = function (B) { return M.hasGuest(B, 'brann') && M.hasGuest(B, 'hedda'); };
   var n2 = HW.night2;
   HW.night2 = function* (B) { // (with the two along their night takes the first one's place: one scene a night)

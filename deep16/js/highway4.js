@@ -235,7 +235,7 @@
   HW.SCRIPTS2['hw2:dagny'] = function* (B) { yield* HW.dagnySays(B); };
   // (the first E on it is a look, the thing they walked four days to; every E after is a hand on it)
   HW.SCRIPTS2['hw2:deepDoor'] = function* (B) { D.sfx('popup'); var f = B.roam.flags; if (!f.deepDoorLooked) { f.deepDoorLooked = 1; B.card(R.wrap([L.lookDoor]), 420); yield 20; return; } yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'shut' }, function* (sc) { yield sc.narr([L.tryDoor]); yield sc.by(HW.WHO.dagny, [L.notTonight], 'firm'); }); };
-  HW.SCRIPTS2['hw2:doorSee'] = function* (B) { var f = B.roam.flags; if (f.deepDoorSeen) return; f.deepDoorSeen = 1; D.sfx('popup'); yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the end of the road' }, function* (sc) { yield sc.narr([].concat(R.say8('deep.doorSee'))); }); };
+  HW.SCRIPTS2['hw2:doorSee'] = function* (B) { var f = B.roam.flags; if (f.deepDoorSeen) return; f.deepDoorSeen = 1; D.sfx('popup'); yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the end of the road', look: [DS4.door[0] + 3, DS4.door[1] + 4] }, function* (sc) { yield sc.narr([].concat(R.say8('deep.doorSee'))); }); };
   var T = D.town, people4 = T.people, fire4 = T.fire;
   T.people = function (B) {
     people4.apply(this, arguments); if (!R.def || R.def.key !== HW.DOOR) return;

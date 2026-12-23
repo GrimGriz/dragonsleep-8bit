@@ -33,6 +33,7 @@
     bunkNight: 'You sleep behind a waterfall. The garrison comes and goes all night in its socks.',
     up: 'There is a trooper at the door with a helm under one arm. "The captain\'s up. He\'s in the yard, by the highway gate. He\'d like a word, he says, if it\'s no trouble." A pause. "He\'s been up since four."',
     yardSee: 'Halldor is standing in the lane inside the gate with four of the garrison behind him, packed for the road. He is standing on both legs, with some care.',
+    go: '"The north cut, off the road just past Second Lamp, and past the neck. We\'re with you."', // (deep.halldorGo has it short of the lamp, the first game's place for it; RULED 10-14, past it)
     yardKing: '"The king wants you first. Vault doors. He\'s something in a chest that\'ll matter, against what those things carry in their teeth. Then come back to me."',
     joinAgain: 'Halldor sees you coming down the lane and has his shield on his arm before you reach him. The four fall in.',
     waitYard: '"I\'m no use to you up there in the sunshine." Halldor stops short of the vault doors, and his four with him. "We\'ll be in the yard when you want the road."',
@@ -93,8 +94,10 @@
       if (!(o && o.noLong)) PT.rested(B); // (before it too: the save takes the guests as they stand)
       yield* sleep0.apply(this, arguments);
       if (!due) return;
-      D.sfx('popup'); B.card(R.wrap([L.up]), 420); yield 40;
-      if (R.def && (R.def.key === SK.GARRISON || R.def.key === SK.CART)) yield* SK.relay(B); // (his pallet empty, or the yard filled)
+      D.sfx('popup');
+      if (!(R.def && (R.def.key === SK.GARRISON || R.def.key === SK.CART))) { B.card(R.wrap([L.up]), 420); yield 40; return; }
+      var tU = B.roam.token; yield* M.go(B, R.def.key, [tU.x, tU.y], B.roam.fw || [0, 1], [L.up], null, { quiet: true }); // (said on the floor laid again: a card on the old one went with it)
+      // (his pallet empty, or the yard filled)
     };
   }
 
@@ -177,7 +180,7 @@
       if (first) yield sc.by(WHO.halldor, f8(f.captainTended ? 'deep.petitionTended' : 'deep.petition'), f.captainTended ? 'grateful' : 'grim');
       res.a = yield sc.askBy(WHO.halldor, f8('deep.petitionAsk'), ['WE COME', 'NOT YET'], 'idle');
       if (res.a !== 0) { yield sc.by(WHO.halldor, f8('deep.petitionWait'), 'grim'); return; }
-      yield sc.by(WHO.halldor, f8('deep.halldorGo'), 'amused'); yield sc.narr(f8('deep.petitionJoin'));
+      yield sc.by(WHO.halldor, [L.go], 'amused'); yield sc.narr(f8('deep.petitionJoin'));
     });
     if (r.a === 0) { f.petition = 1; PT.join(B); D.sfx('levelup'); }
     yield* SK.relay(B); // (the yard laid again: empty of them, or its step taken up)

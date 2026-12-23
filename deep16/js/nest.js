@@ -86,7 +86,7 @@
     if (f.broodWon) { yield* HW.broodAfter(B); return; }
     R0.path = null; R0.token.anim = 'idle'; R0.token.animT = B.t; D.sfx('popup'); PT.set(B);
     var first = !f.broodSeen, hall = M.hasGuest(B, 'halldor'); f.broodSeen = 1;
-    yield* HW.scene(B, { name: 'The broodmother', what: 'in her chamber' }, function* (sc) {
+    yield* HW.scene(B, { name: 'The broodmother', what: 'in her chamber', look: NS.HER, cast: [NS.FOES[0]], fight: true }, function* (sc) {
       if (first) { yield sc.narr([].concat(R.say8('deep.broodSee'))); if (hall) yield sc.by(HW.WHO.halldor, [R.say8('deep.broodHalldor')], 'grim'); }
       else if (hall) yield sc.by(HW.WHO.halldor, [L.again], 'grim');
     });

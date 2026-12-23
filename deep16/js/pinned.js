@@ -139,7 +139,7 @@
     if (f.pinnedWon) { yield* HW.pinnedAfter(B); return; }
     R0.path = null; R0.token.anim = 'idle'; R0.token.animT = B.t; D.sfx('popup');
     var first = !f.pinnedSeen; f.pinnedSeen = 1; f.heardPinned = 1;
-    yield* HW.scene(B, { name: 'Halldor Silversands', what: 'at the neck' }, function* (sc) {
+    yield* HW.scene(B, { name: 'Halldor Silversands', what: 'at the neck', look: PN.GAP, fight: true }, function* (sc) {
       if (first) {
         yield sc.narr([].concat(R.say8('deep.pinnedSee'))); var h1 = [].concat(R.say8('deep.halldor1'));
         yield sc.by(WHO.halldor, [king ? h1[0] : L.alone1], 'wounded'); yield sc.by(WHO.halldor, h1.slice(1), 'hushed');
@@ -218,7 +218,7 @@
     var us = [], tos = []; for (var i = 0; i < PN.COLUMN; i++) { us.push(figure(B, 'hwcol' + i, i ? 'trooper_p1' : 'drillsergeant_p1', i ? 'A trooper of the relief' : 'The drill-sergeant', [21 + (i % 2), 33 + Math.ceil(i / 2)])); tos.push([21 + (i % 2), 23 + Math.ceil(i / 2)]); }
     D.grid.setup(B.map, B.units); if (D.spr && D.spr.prefetch) D.spr.prefetch(['trooper_p1', 'drillsergeant_p1']);
     PN.walked = yield* PN.file(B, us, tos, 0, false); us[0].facing = D.spr.facingFor(t.x - us[0].x, t.y - us[0].y);
-    yield* HW.scene(B, { name: 'The relief', what: 'on the made road' }, function* (sc) {
+    yield* HW.scene(B, { name: 'The relief', what: 'on the made road', look: [us[0].x, us[0].y] }, function* (sc) {
       yield sc.by(WHO.hwsgt, [king ? R.say8('deep.reliefSgt') : L.sgtAlone], 'sergeant');
       if (king) yield sc.by(WHO.pyro, [R.say8('deep.reliefPyro')], 'stern'); else yield sc.by(WHO.halldor, [R.say8('deep.reliefPyro')], 'grim');
       yield sc.narr([L.column]);
@@ -234,7 +234,7 @@
     R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('popup');
     var kingCame = !HW.kingWalks(B); // (he had stopped at Third Lamp: he comes by the wheel)
     f.lamp2Met = 1; f.pyroArrived = 1; f.pyroLeads = 1; f.lamp2circle = 1; delete f.pyroAtThird;
-    yield* HW.scene(B, { name: 'Thyra Silversands', what: 'in the bay' }, function* (sc) { yield sc.by(WHO.thyra, [L.bayThyra], 'proud'); });
+    yield* HW.scene(B, { name: 'Thyra Silversands', what: 'in the bay', look: [Math.round((t.x + 21) / 2), 12] }, function* (sc) { yield sc.by(WHO.thyra, [L.bayThyra], 'proud'); });
     var py = null;
     if (kingCame) { py = M.guestIn(B, 'pyro'); if (py) { py.hwHold = true; yield* HW.wheelWake(B); HW.figOut(B, py, D.grid.canStand(py, hub[0], hub[1]) ? hub : [hub[0] - 1, hub[1]]); yield* HW.figWalk(B, py, [t.x, t.y], true); } }
     res = yield* HW.scene(B, { name: 'Halldor Silversands', what: 'in the bay' }, function* (sc, r) {
