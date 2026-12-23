@@ -559,6 +559,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         ['the circle, and Pyro through it', function () { if (!to6(H6.LAMP1)) return false; var c = H6.CIRCLE.rect; walk6([c[0], c[1]], function () { return !!K6.f().lamp1circle; }); quiet6(200); return true; }, ['lamp1circle', 'pyroArrived']]]);
       seg6('a night, leg two', [['a night', function () { bed6(); return true; }], ['Second Lamp', function () { if (!to6(H6.LAMP2)) return false; walk6([25, 11], function () { return !!K6.f().heardPinned; }); quiet6(200); return true; }, ['lamp2', 'heardPinned']]]);
       K6.ok('a save and a load at Second Lamp', !seg6.off && load6('Second Lamp'));
+      if (!seg6.off && pc6() < 50) { var pcL = pc6(); bed6(); log6.push('a bed at Second Lamp first, ' + pcL + ' in 100 to ' + pc6()); } // (in at 0 with the king alone on his feet, a party was marched straight out again thirteen times: a player lies down)
       K6.ok('fell ' + falls6.length + ' times (' + falls6.join() + '); ' + log6.join('; ') + '; ' + nights6 + ' nights; fights ' + fights6.map(function (x) { return x.at + ' against ' + x.foes + ', in at ' + x.hp + ', ' + x.r + ' rounds, out at ' + x.end; }).join('; '), !seg6.off);
       if (!seg6.off && get('on', '') === '1') { window.ROADON = K6; } else { K6.done(); return; }
     } catch (e6) { K6.done(e6); return; }
