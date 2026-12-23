@@ -23,6 +23,7 @@
     alone: ['Sif has brought every blanket in the station to the hearth and is not using any of them.', '"It used to be louder," she says. "You\'d never have said it was loud."'],
     aloneH: '"I\'ll do the tower," says Hroar. "He did the tower."',
     second: 'She does. Each time you wake she is in the same place, with the hammer across her knees, looking at the road.',
+    hour: 'An hour by the fire, boots off, and nobody asks you anything.',
     first: 'Brann is asleep before he has finished sitting down. Hedda puts a blanket over him as if she were covering a cart.'
   };
   var say8 = function (k) { return [].concat(R.say8(k)); }, there = function (B, id) { return B.units.some(function (u) { return u.npc === id; }); };
@@ -44,6 +45,19 @@
     if (!(yield* NT.night3(B))) { B.card(R.wrap([L3.night3]), 300); yield 40; }
     yield* M.sleep(B);
   };
+  // ONE LONG REST IN 24 HOURS AT THE LAMPS TOO (12-23; his 11-18 "only one long rest per 24 hour implementation not included in this sleep place", said of Ásdís's cot, and his 12-23 word on
+  // the road, "testing the resource management (i.e. spell slots) over multiple fights"): the three hearths never asked it. Inside the 24 hours the sleep stands greyed, the line says the hour
+  // a long rest opens at, and waiting till then or an hour by the fire is offered in its place
+  NT.closed = function* (B, line) { // (true: asked and answered here)
+    var why = M.longWhy ? M.longWhy(M.BUNK.restHours) : ''; if (!why) return false;
+    var a = yield { prompt: { who: B.roam.token, title: 'THE HEARTH', lines: R.wrap([line, why]), opts: [{ label: 'SLEEP HERE', value: 0, off: true }, { label: 'WAIT TILL THEN', value: 3 }, { label: 'AN HOUR BY THE FIRE', value: 2 }, { label: 'NOT YET', value: 1 }] } };
+    if (a === 3) { M.clockOn(B, D.house.longWait(M.BUNK.restHours) + 0.01); M.lightNow(B); return false; } // (the hours let go by where they sit, and the hearth asked again: js/hours.js H16.restOffers' own way)
+    if (a === 2) B.card(R.wrap([L.hour].concat(M.shortRestHere(B))), 300); return true;
+  };
+  var h1 = HW.hearth, h2 = HW.hearth2, h3 = HW.SCRIPTS2['hw2:hearth3'];
+  HW.hearth = function* (B) { if (yield* NT.closed(B, HW.LINES.hearth)) return; yield* h1.apply(this, arguments); };
+  HW.hearth2 = function* (B) { if (yield* NT.closed(B, HW.LINES2 && HW.LINES2.hearth2 || 'The hearth, and cots by it.')) return; yield* h2.apply(this, arguments); };
+  HW.SCRIPTS2['hw2:hearth3'] = function* (B) { if (yield* NT.closed(B, HW.LINES3N.hearth3)) return; yield* h3.apply(this, arguments); };
   var withTwo = function (B) { return M.hasGuest(B, 'brann') && M.hasGuest(B, 'hedda'); };
   var n2 = HW.night2;
   HW.night2 = function* (B) { // (with the two along their night takes the first one's place: one scene a night)

@@ -792,10 +792,34 @@
   HW.scene = function* (B, what, fn) {
     var res = {}, run = function (sc) { return fn(sc, res); }, C = D.counter;
     if (HW.sceneRun) { yield* HW.sceneRun(B, what, run, res); return res; }
+    var seen = what.look ? yield* HW.showAt(B, what.look, what.cast) : null;
     var key = D.roam.def && D.roam.def.key, F = key && M.FLOORS[key];
     var sc = new C.Counter(B, { id: 'hwscene', name: what.name, place: (F && F.place) || 'The Highway', what: what.what || '', room: true, open: true, bg: HW.shot(B), script: run });
     HW.sceneLast = sc; D.push(sc); while (!sc.done) yield 1;
+    if (seen) yield* HW.showOff(B, seen, !!what.fight);
     return res;
+  };
+  // WHAT THE WORDS ARE ABOUT, ON THE SCREEN (12-23, the eyes seat, item 22): a scene's `look`, a square: the camera goes there before the words and back to the party after; its
+  // `cast`, [[kind, x, y], ...]: those creatures stood there while it is said, figures only, gone before anything else happens (`fight`: the fight's own camera takes over)
+  HW.showAt = function* (B, at, cast) {
+    var S = { zoom: D.iso.zoom, cast: [] };
+    (cast || []).forEach(function (q, i) {
+      var u = B.makeFoe({ id: 'hwseen' + i, kind: q[0], at: [q[1], q[2]] }); u.npc = 'hwseen' + i; u.look = true; u.bystander = true; u.noArea = true; u.onCounter = true; u.attacks = {}; u.anim = 'idle'; u.animT = B.t;
+      u.facing = D.spr.facingFor(B.roam.token.x - u.x, B.roam.token.y - u.y); S.cast.push(u);
+    });
+    if (S.cast.length) { if (D.spr.prefetch) D.spr.prefetch(S.cast.map(function (u) { return u.sheet; }).filter(Boolean)); B.units = B.units.concat(S.cast); D.grid.setup(B.map, B.units); B.cache = null; }
+    yield* B.camTo({ x: at[0], y: at[1], size: 1 }, S.zoom, 30); if (D.ui && D.ui.clampCam) D.ui.clampCam();
+    return S;
+  };
+  // something marked on the floor a march has just laid: a big floor bakes first and enters a frame later (js/core.js D.push), with no `roam` on it yet when M.go comes back, and in the
+  // played game the mark was lost (12-23: the words under Third Lamp's lit tower, Sif's at the seal; a bench has no canvas, bakes nothing, and heard them)
+  HW.onLaid = function (B, fn) {
+    var nb = D.top(); if (!nb || nb === B || !nb.enter) return; if (nb.roam) { fn(nb); return; }
+    var en = nb.enter; nb.enter = function () { en.apply(this, arguments); if (this.roam) fn(this); };
+  };
+  HW.showOff = function* (B, S, fight) {
+    if (S.cast.length) { B.units = B.units.filter(function (u) { return S.cast.indexOf(u) < 0; }); D.grid.setup(B.map, B.units); B.cache = null; }
+    if (!fight) yield* B.camTo(B.roam.token, S.zoom, 20); if (!fight) B.focus(B.roam.token);
   };
   HW.ingrithDue = function (flags) { return !!(flags[HW.CUT.flag] && !flags.breachSealed); };
   HW.morning = function* (B) {

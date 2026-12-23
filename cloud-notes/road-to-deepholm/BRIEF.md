@@ -11,6 +11,9 @@ Branch: `claude/road-to-deepholm`, off `main`. Everything the seats need is in t
 - 2026-12-23, to the briefing seat: *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
 - The same message: *"Put an art request somewhere for during raid and after raid third lamp and consider what pyro would order done in response to the raid and how much of that a player would see"*
 - The same message: *"Skylights is on a clock trigger so we have to be ready for it to happen any time pyro with party. Happens without runner if pyro not with them on happen clock"*
+- 2026-12-23, on resting on the road: *"Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."*
+- 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*
+- 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*
 - 2026-12-23, to the briefing seat, on FOR-GRIZ 10 (no wheel in Solskaft yet): *"Solskaft gets one in the treasure room."* RULED.
 - 2026-10-14 (invented.json coldridge-cave): *"Between lamps one and two will be the entrance to the cave system that leads to the warded place on the coldridge route."* His 12-23 word moves that entrance to the third leg.
 - 2026-10-14: *"lamp three might be about the drow or things further up the road"*

@@ -66,7 +66,7 @@
   WB.fled = function* (B) {
     var f = B.roam.flags; yield* HW.scene(B, { name: 'Geir Silversands', what: 'in the dark' }, function* (sc) { yield sc.narr([L.lampWake]); yield sc.by(HW.WHO.geir, L.lampGeir, 'grave'); });
     WB.told(f, 'third'); yield* M.pass(B, N3.MARCH); yield* M.go(B, N3.SEAL, WB.SAFE.slice(0, 2), WB.SAFE[2].slice(), [L.lampOut]);
-    var nb = D.top(); if (nb && nb !== B && nb.roam) nb.roam.wordSeal = true; // (Sif's word at the seal, as they stand there: the new floor's first step)
+    HW.onLaid(B, function (nb) { nb.roam.wordSeal = true; }); // (Sif's word at the seal, as they stand there: the new floor's first step)
   };
   WB.camp = function () { // (THE WORLD's camp: no floor under it, the words on the open screen)
     var H = D.house, f = H && H.cur && H.cur.flags, C = D.counter; if (!WB.due(f)) return;
@@ -101,7 +101,7 @@
   R.arrive = function* (B) {
     var f = B.roam && B.roam.flags;
     if (f && f.wordDue && WB.due(f) && B.roam.mode === 'walk') { B.roam.steps++; yield* WB.play(B); return 'word'; }
-    if (B.roam && B.roam.wordSeal) { B.roam.wordSeal = false; B.roam.path = null; yield* HW.scene(B, { name: 'Sif', what: 'by the wide seal' }, function* (sc) { yield sc.by(HW.WHO.sif, L.lampSif, 'survivor'); }); return 'word'; }
+    if (B.roam && B.roam.wordSeal) { B.roam.wordSeal = false; B.roam.path = null; yield* HW.scene(B, { name: 'Sif', what: 'by the wide seal', look: [WB.SLAB[0], WB.SLAB[1] + 1] }, function* (sc) { yield sc.by(HW.WHO.sif, L.lampSif, 'survivor'); }); return 'word'; }
     return yield* arrive0.apply(this, arguments);
   };
 
@@ -121,7 +121,7 @@
   HW.SCRIPTS2['hw2:wideSeal'] = function* (B) { if (!WB.cut(B.roam.flags)) { yield* wide0.apply(this, arguments); return; } D.sfx('popup'); B.card(R.wrap([HW.hasLamp(B) ? L.sealLamp : L.seal]), 420); yield 20; };
   HW.SCRIPTS2['hw2:heddaSum'] = function* (B) {
     var f = B.roam.flags; if (f.heddaSum || !M.hasGuest(B, 'hedda')) return; f.heddaSum = 1; B.roam.path = null; D.sfx('popup');
-    yield* HW.scene(B, { name: 'Hedda Greyseam', what: 'by the wide seal' }, function* (sc) { yield sc.narr([L.sum1]); yield sc.by(HW.WHO.hedda, [L.sum2[0]], 'watchful'); yield sc.by(HW.WHO.hedda, [L.sum2[1]], 'grim'); });
+    yield* HW.scene(B, { name: 'Hedda Greyseam', what: 'by the wide seal', look: [WB.SLAB[0], WB.SLAB[1] + 1] }, function* (sc) { yield sc.narr([L.sum1]); yield sc.by(HW.WHO.hedda, [L.sum2[0]], 'watchful'); yield sc.by(HW.WHO.hedda, [L.sum2[1]], 'grim'); });
   };
   HW.USE_NAMES.hwSlab = 'the broken seal';
   if (!HW.WHO.hedda) Object.assign(HW.WHO, { hedda: SK.MUSTER.hedda, brann: SK.MUSTER.brann });

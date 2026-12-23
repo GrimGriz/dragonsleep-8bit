@@ -42,7 +42,7 @@
     arriveG: 'The neck opens out. Stalagmites, a pool with no ripple on it, and along the far wall a row of cocoons, old ones, the size of people.',
     seeG: 'Two drow on the ledge, one of them already pointing. They are not looking at the stalagmites. They want you to not look at them either.',
     againG: 'They have not gone after you. They are back on the ledge, and the stalagmites are very still.',
-    doneG: ['The last of them folds up among the stalagmites with its legs drawn in, and the pool settles.', 'They were left here to watch the neck. They were facing the wrong way for that: they were watching the road down, behind them, as well.'],
+    doneG: ['The last of them folds up among the stalagmites with its legs drawn in, and the pool settles. There is a silk collar on it, plaited, with a hand\'s length of lead still tied on.', 'They were left here to watch the neck. They were facing the wrong way for that: they were watching the road down, behind them, as well.'],
     cocoons: 'Old silk, gone grey and hard. A boot shows through one of them, of a make nobody has worn for fifty years. There is nothing here to bring home.',
     pool: 'The water is still, clear and very cold. A line of narrow boot-marks stops at the edge of it and goes round.',
     silkShut: 'The way on under the ledge is hung from top to bottom with old silk, thick as a blanket and grey with dust. There is not a tear in it. Whatever is down there, nothing has come up this way in years.',
@@ -53,6 +53,7 @@
     helloHDone: 'The camp stands as they left it. The way back up is west, on the top shelf. On the bottom shelf, north, the rock goes on.',
     arriveH: 'The passage lets you out high up. The floor goes down in three broad shelves, and on the middle one there are walls, made of silk, with nobody\'s fire behind them.',
     seeH: ['Something the size of a cart comes round the end of the silk on eight legs. From the waist up it is one of them, and it is holding a bow.', 'The two drow with it do not shout. One of them looks, once, at the bottom of the cavern, and then does not look again.'],
+    upH: 'The bow comes up.', // (over the fight: what she looks like has just been said)
     againH: 'The drider has not left the middle shelf. She has moved so that she is between you and the shaft.',
     doneH: 'She goes down with all her legs under her and is a long time being still. Nobody comes up out of the shaft to see.',
     stores: 'Five crates with the garrison\'s cord on them and the weigh-house lead still whole. The five missing out of Third Lamp\'s forty-one. They have been carried an hour down a cave and stacked by size, and there is a chalk tally on the end one, up to five. Not a single one has been opened.',
@@ -93,6 +94,7 @@
     helloC: 'Rock on both sides, and a cut that somebody widened by hand. The gallery is east.',
     helloCWest: 'Rock on both sides, and a cut that somebody widened by hand.',
     arriveC: 'The passage opens into a cut with a camp in it. There is cooking, and then there is not: someone has put a lid on it.',
+    upC: 'Now they pick something up.', // (over the fight: who they are has just been said)
     seeC: 'Duergar, grey and quiet, getting up without hurry. Behind them something is leaning on the wall as if it were part of it, a giant made of the same stone.',
     askC: 'They have not picked anything up yet. They are waiting to see what you do.',
     leaveC: 'You go back the way you came, and nobody follows. Behind you the lid comes off the pot.',
@@ -333,9 +335,9 @@
   };
   HW.SCRIPTS2['hw2:hold'] = function* (B) {
     var f = B.roam.flags; if (f.drowholdWon) return; halt(B);
-    if (!f.drowholdSeen) { f.drowholdSeen = 1; yield* HW.scene(B, { name: 'The drow\'s hold', what: 'on the middle shelf' }, function* (sc) { yield sc.narr(L.seeH); }); }
+    if (!f.drowholdSeen) { f.drowholdSeen = 1; yield* HW.scene(B, { name: 'The drow\'s hold', what: 'on the middle shelf', look: WR.HFOES[0].slice(1), cast: WR.HFOES.slice(0, 3), fight: true }, function* (sc) { yield sc.narr(L.seeH); }); }
     else { B.card(R.wrap([L.againH]), 300); yield 30; }
-    if ((yield* WR.fight(B, { why: 'hwdrowhold', flag: 'drowholdWon', foes: WR.HFOES, line: L.seeH[0], back: function () { return [1, 13, [1, 0]]; } }))) { B.card(R.wrap([L.doneH]), 420); yield 30; yield* relay(B); } // (laid again: her bedding to look in, the way on in the hello)
+    if ((yield* WR.fight(B, { why: 'hwdrowhold', flag: 'drowholdWon', foes: WR.HFOES, line: L.upH, back: function () { return [1, 13, [1, 0]]; } }))) { B.card(R.wrap([L.doneH]), 420); yield 30; yield* relay(B); } // (laid again: her bedding to look in, the way on in the hello)
   };
   HW.SCRIPTS2['hw2:holdLoot'] = function* (B) {
     var f = B.roam.flags; if (f.drowholdLoot) return; f.drowholdLoot = 1; R.give(B, WR.LOOT, 1, 'the drider\'s'); D.sfx('chest');
@@ -351,9 +353,9 @@
   };
 
   HW.SCRIPTS2['hw2:giant'] = function* (B) {
-    var f = B.roam.flags, R0 = B.roam; if (f.giantWon) return; halt(B); var a = 0;
-    if (!f.giantFought) { a = yield { prompt: { who: R0.token, title: 'THE GIANT\'S CUT', lines: R.wrap([L.seeC, L.askC]), opts: [{ label: 'FIGHT', value: 0 }, { label: 'BACK AWAY', value: 1 }] } }; if (a !== 0) { M.stepBack(B); B.card(R.wrap([L.leaveC]), 300); yield 20; return; } }
-    var ln = f.giantFought ? L.againC : L.seeC; f.giantFought = 1; if (!f.giantLook) f.giantLook = D.rand() < 0.5 ? 1 : 2; // (her or him: his 10-04 "2 yes", a coin once a game)
+    var f = B.roam.flags, R0 = B.roam; if (f.giantWon) return; halt(B); var a = 0, sC;
+    if (!f.giantFought) { if (!f.giantLook) f.giantLook = D.rand() < 0.5 ? 1 : 2; if (!HW.sceneRun) { sC = yield* HW.showAt(B, [13, 7], WR.CFOES); if (f.giantLook === 2) sC.cast[0].sheet = 'stonegiantm_p1'; } a = yield { prompt: { who: R0.token, title: 'THE GIANT\'S CUT', lines: R.wrap([L.seeC, L.askC]), opts: [{ label: 'FIGHT', value: 0 }, { label: 'BACK AWAY', value: 1 }] } }; if (sC) yield* HW.showOff(B, sC, a === 0); if (a !== 0) { M.stepBack(B); B.card(R.wrap([L.leaveC]), 300); yield 20; return; } }
+    var ln = f.giantFought ? L.againC : L.upC; f.giantFought = 1; if (!f.giantLook) f.giantLook = D.rand() < 0.5 ? 1 : 2; // (her or him: his 10-04 "2 yes", a coin once a game)
     if ((yield* WR.fight(B, { why: 'hwgiant', flag: 'giantWon', foes: WR.CFOES, line: ln, dress: function (u) { if (u.kind === 'stonegiant' && f.giantLook === 2) u.sheet = 'stonegiantm_p1'; }, back: function (t) { return t.x > 14 ? [26, 10, [-1, 0]] : [8, 22, [0, -1]]; } }))) { B.card(R.wrap([[].concat(R.say8('deep.giantDone')).join(' ')]), 420); yield 30; yield* relay(B); }
   };
   HW.SCRIPTS2['hw2:giantBox'] = function* (B) {
@@ -405,7 +407,7 @@
   // ================================================================ THE FORT'S FOOT: a look, the signs, no way through
   HW.SCRIPTS2['hw2:fortSee'] = function* (B) {
     var f = B.roam.flags; if (f.fortFootSeen) return; f.fortFootSeen = 1; halt(B);
-    yield* HW.scene(B, { name: 'The end of the caves', what: 'a wall somebody built' }, function* (sc) { yield sc.narr(L.seeF); if (f['seen:hw_delve']) yield sc.narr([L.seeFOld]); });
+    yield* HW.scene(B, { name: 'The end of the caves', what: 'a wall somebody built', look: [WR.FOOTDOOR[0] + 2, WR.FOOTDOOR[1] + 3] }, function* (sc) { yield sc.narr(L.seeF); if (f['seen:hw_delve']) yield sc.narr([L.seeFOld]); });
   };
   HW.SCRIPTS2['hw2:wards'] = function* (B) {
     D.sfx('popup'); var a = HW.bestRoll(B, 'arcana', 'int'), b = HW.bestRoll(B, 'religion', 'int'), r = !a || (b && b.t > a.t) ? b : a, sk = r === a ? 'Arcana' : 'Religion'; if (!r) return;

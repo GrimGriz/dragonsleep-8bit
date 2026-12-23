@@ -3041,6 +3041,7 @@
     if (!B.order.length) return;
     var x = 4;
     x += D.text(ctx, 'R' + B.round, x, 3, R('gold', 3)) + 6;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, D.W - 34, 14); ctx.clip(); // (a long order stops short of the square's numbers in the corner, 12-23)
     var list = []; // (a familiar right after its caster: it has no initiative of its own, RULED 09-30)
     B.order.forEach(function (u) { list.push(u); var f = D.familiar && D.familiar.of(B, u); if (f && !f.away) list.push(f); });
     list.forEach(function (u) {
@@ -3051,6 +3052,7 @@
       if (u.dead) { ctx.fillStyle = R('accent', 2); ctx.fillRect(x + 1, 7, w - 4, 1); }
       x += w + 2;
     });
+    ctx.restore();
   }
   function cards(ctx, B) {
     var y = 15, logOn = D.clog && D.clog.on(B);
