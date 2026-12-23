@@ -419,11 +419,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     KS.watch = true; KS.rand = get('rand', '1') === '1'; ['hw3', 'hw4', 'cavesway'].forEach(function (z) { var r = get(z, ''); if (r) window.DS.DATA.encounters[z].rate = r.split('-').map(Number); }); var hutS5 = +get('hut', '0'); // (hut=40: one Tiny Hut, raised after the first fight that leaves the four with less than that much of their slots)
     try {
       for (var iS = 0; iS < nS; iS++) {
-<<<<<<< HEAD
-        KS.play(ST.at[0], ST.at[1], Object.assign.apply(null, [{}].concat(ST.f)), lvS); if (ST.in) ST.in(KS.top()); D.seed = s0S + iS; if (ST.pins) KS.f().pin = ST.pins[0]; var tS = D.world.state().t, fgS = [], res = 'lost its way', gS = 0, restS = 0, sameS = 0, lastS = '', hutN = 0;
-=======
-        KS.play(ST.at[0], ST.at[1], Object.assign.apply(null, [{}].concat(ST.f)), lvS); if (ST.in) ST.in(KS.top()); D.seed = s0S + iS; if (ST.pins) KS.f().pin = ST.pins[0]; D.house.cur.restEnd = D.world.state().t; if (aiS) { D.fieldai.on = true; D.fieldai.log = []; ['rope', 'domewhorl', 'gulchsilk', 'ropeclimbing'].forEach(function (k) { KS.top().inv = KS.top().inv.filter(function (x) { return x.id !== k; }); }); KS.top().inv.push({ id: 'rope', n: 1 }); if (aiS !== 'ai') KS.top().inv.push({ id: 'domewhorl', n: +aiS.slice(3) || 1 }); D.fieldai.wake(KS.top()); } var tS = D.world.state().t, fgS = [], res = 'lost its way', gS = 0, restS = 0, sameS = 0, lastS = '';
->>>>>>> cdca912d377d12732c2ffb2ef6972dc3774d163d
+        KS.play(ST.at[0], ST.at[1], Object.assign.apply(null, [{}].concat(ST.f)), lvS); if (ST.in) ST.in(KS.top()); D.seed = s0S + iS; if (ST.pins) KS.f().pin = ST.pins[0]; D.house.cur.restEnd = D.world.state().t; if (aiS) { D.fieldai.on = true; D.fieldai.log = []; ['rope', 'domewhorl', 'gulchsilk', 'ropeclimbing'].forEach(function (k) { KS.top().inv = KS.top().inv.filter(function (x) { return x.id !== k; }); }); KS.top().inv.push({ id: 'rope', n: 1 }); if (aiS !== 'ai') KS.top().inv.push({ id: 'domewhorl', n: +aiS.slice(3) || 1 }); D.fieldai.wake(KS.top()); } var tS = D.world.state().t, fgS = [], res = 'lost its way', gS = 0, restS = 0, sameS = 0, lastS = '', hutN = 0;
         var fourS = function () { return KS.top().roam.members.filter(function (u) { return u.src && !u.src.guest; }); }, hpS = function () { var f = fourS(); return Math.round(100 * f.reduce(function (a, u) { return a + Math.max(0, u.hp); }, 0) / f.reduce(function (a, u) { return a + u.maxhp; }, 0)); };
         var slS = function () { var a = [], b = []; fourS().forEach(function (u) { (window.DS.R.slotsFor(u.src) || []).forEach(function (n, i) { b[i] = (b[i] || 0) + n; a[i] = (a[i] || 0) + ((u.slots || [])[i] || 0); }); }); return [a, b]; }, pctS = function (q) { var x = 0, y = 0; q[1].forEach(function (n, i) { y += n * (i + 1); x += q[0][i] * (i + 1); }); return y ? Math.round(100 * x / y) : 100; };
         while (gS++ < 60) {
@@ -432,12 +428,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
           var cur = null, idle = 1; KS.ans = ['GO IN', 'LET HIM WALK']; KS.stop = function (B) { return cur && B.roam.mode === 'walk' && !(B.roam.groups || []).length; };
           KS.walk(TS.sq, function (B) { if (B.round >= 1 && !cur) { var q = slS(); cur = { at: D.roam.def.key, foes: B.units.filter(function (u) { return u.side === 'foe'; }).map(function (u) { return u.kind; }).join(), hp: hpS(), sl: pctS(q), by: q[0].join('/') + ' of ' + q[1].join('/') }; fgS.push(cur); } if (cur) cur.r = B.round; }, 250000); KS.stop = null;
           if (!KS.top() || !KS.top().roam || KS.top().roam.mode === 'over') { res = 'fell on ' + (cur ? cur.at : '?'); break; }
-<<<<<<< HEAD
-          if (cur) { cur.out = hpS(); if (rsS && cur.out < 75 && fourS().some(function (u) { return (u.src.hdLeft != null ? u.src.hdLeft : u.src.lvl) > 0; })) { D.mines.shortRestHere(KS.top()); restS++; cur.hour = hpS(); } if (hutS5 && !hutN && pctS(slS()) < hutS5) { hutN = 1; D.world.state().t += Math.max(0, D.house.longWait(8)) + 0.01; KS.top().roam.hutNight = 1; KS.set(); KS.set(); cur.hut = pctS(slS()); } }
-=======
           if (cur && aiS) { cur.out = hpS(); KS.run(D.fieldai.rest(KS.top(), { ahead: true, stay: true })); cur.did = D.fieldai.last.map(function (x) { return x.do; }).join(); restS += D.fieldai.last.length; if (D.fieldai.last.length) cur.why = D.fieldai.last[0].why; }
-          if (cur && !aiS) { cur.out = hpS(); if (rsS && cur.out < 75 && fourS().some(function (u) { return (u.src.hdLeft != null ? u.src.hdLeft : u.src.lvl) > 0; })) { D.mines.shortRestHere(KS.top()); restS++; cur.hour = hpS(); } }
->>>>>>> cdca912d377d12732c2ffb2ef6972dc3774d163d
+          if (cur && !aiS) { cur.out = hpS(); if (rsS && cur.out < 75 && fourS().some(function (u) { return (u.src.hdLeft != null ? u.src.hdLeft : u.src.lvl) > 0; })) { D.mines.shortRestHere(KS.top()); restS++; cur.hour = hpS(); } if (hutS5 && !hutN && pctS(slS()) < hutS5) { hutN = 1; D.world.state().t += Math.max(0, D.house.longWait(8)) + 0.01; KS.top().roam.hutNight = 1; KS.set(); KS.set(); cur.hut = pctS(slS()); } }
         }
         var eS = KS.top() && KS.top().roam ? { hp: hpS(), sl: pctS(slS()), by: slS()[0].join('/') } : null; outS.push({ res: res, hours: Math.round(D.world.state().t - tS), rests: restS, fights: fgS, end: eS });
       }
