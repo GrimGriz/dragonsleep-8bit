@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:52Z, item 15
+`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T16:02Z, item 19
 `building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (caves):` nobody
@@ -38,7 +38,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 12. [x] (`4777d126`) **The copper scraper** [The copper scraper]. Torvald on hw_madecut, every branch: let go, told, lifted, caught, held and spared, held and dead; his fight on the floor. The trace in the pocket if item 11 is in. *Done when* each branch sets `torvaldFate` and leaves him gone from the road.
 13. [x] (`4777d126`) **Those behind him** [The copper scraper]. The blades at the next rest of any kind, and on the road if there was none; the watch, the five answers, the lie, the circle-back. *Done when* each answer is played in a camp and in a lamp's bed, the road meeting once; the fight benched 40 at 9, surprised and not.
 14. [x] (`1488694d`) **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
-15. [ ] **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
+15. [x] (`c85b55d2`) **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
 16. [x] (`45817fc3`) **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
 17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
 17a. [x] **The look of what came after:** Third Lamp taken, Third Lamp won back, the broken seal, the nest: a picture of each looked at.
@@ -63,6 +63,20 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 15, the road held -- 2026-12-23, the road seat, `c85b55d2`
+
+- **The whole story now walks by the journal alone.** Bench `roadwhole1223` stands a game in Second Lamp's bay with the king and half a word about the north cut, and then only goes where the journal's marker stands. It finds Halldor, brings him home by the wheel, takes the king's periapt, sleeps, hears the petition, clears the nest, hears the word from below, is mustered, wins the raid, sleeps at Third Lamp, breaks the drow's line, crosses the black water, passes the cut and the cleric, and holds the road at Deepholm's door: about 130 hours, four nights, no door past the first and no flag set by the bench. Seeds 5 and 17 at level 9.
+- **Built:** `deep16/js/roadheld.js`. `highwaySecured` and `roadHeld` at the door, with Dagny's slate. The missions run in one line with nothing missing between: the captain, bring them home, the halls, the nest (it now says to sleep once she is dead), Third Lamp, the road to the door. A finished one hands its pin on; a mission the player pinned is left alone. The caves' two are the player's to pin.
+- **The marker:** gold, as the town's: the next way off this floor by the shortest road, over the marches, Sólskaft's ramps and stair, the north cut and the neck. It never points at a wheel, since a crossing costs.
+- **For item 20:** the consult opens on `highwaySecured`; `thedoor` in content/quests.json is not in the journal's list yet.
+- **Mended on the way:** a party whose muster screen was shut before its end walked down without Brann and Hedda. They join at the road's mouth now.
+- **Found for item 19:** at level 8, two runs of three fell at the black water on their way from Third Lamp's bed, with a third of their slots spent on the drow's line, before the bench took an hour's rest after a costly fight. Fresh, the same fight was won 39 of 40.
+- **Seat gate:** GREEN, 71 checks, on the tree with item 9. Two later runs were stopped by me: one read a bad merge of mine, one hung when I ran three whole-road walks beside it and the machine ran out of memory. With this item: under item 19's report.
+- **Not seen:** the marker in motion; Dagny's scene on her face.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `c85b55d2` · the story build · The road is held at Deepholm's door, and the journal and its marker lead all the way down to it; bench `roadwhole1223` walks the whole story by the marker (a cloud seat) · *"build us all the way to the door of deepholm"*
 
 ### Items 9 and 16, the raid and the nights -- 2026-12-23, the road seat, `40086134` `45817fc3`
 

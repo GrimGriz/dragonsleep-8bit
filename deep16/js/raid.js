@@ -6,7 +6,7 @@
                   Left by the south hall, the drow keep the lamp and it is fought again whole
      AFTER IT     raidWon: Brann lights the tower, seen; he and Hedda stay (figures of the station: she keeps the wheel in Geir's place). Alone: the four light it, and Hroar and Sif
                   come up behind them to keep it. The bed, the save and the wheel are HW.lamp3Held's. Geir lies in the barrack end with the knife. The axe is under the drow's leavings
-   HELD, not built: the runner from the surface and the Skylights (FOR-GRIZ 1). raidWon is the hook. */
+   The runner from the surface and the Skylights are on their own clock (his 12-23 word; QUEUE item 25, js/skycall.js), not this fight's. */
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, WB = HW && HW.WORD, PN = HW && HW.PIN;
