@@ -13,7 +13,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 2. [x] (`d1c86a60`) **Third Lamp, held** [7]. `hw_lamp3` from `lampcircle`, turned; the tower lit, the circle flush, Geir and two troopers with their first lines, a bed and a save. North end: Pyro stops there; `HW.kingWalks` false after. The circle in HW.LAMPS as 3. *Done when* the party walks in from the south, sleeps, saves, reloads there, and crosses to Second Lamp and back by the wheel.
 3. [x] (`d0ff89cf`) **Leg four, bare** [12, 13, 14]. `hw_deeproad`, `hw_blackwater`, `hw_madecut`, hw4's random table, no set fights; the causeway is the one way over the water. Geir's turning-back is item 6's: leave the north end open till then. *Done when* the three are walked both ways, nobody can stand in the deep water, and a fight on the causeway leaves nobody stranded.
 4. [x] (`9397183d` `8117aa9a` `1dab9d9a`) **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
-5. [ ] **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
+5. [x] (`e14358d9`) **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
 6. [ ] **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
 7. [ ] **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
 8. [ ] **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
@@ -35,18 +35,44 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
 
-**THE PLAYABLE WALK IS DONE (2026-12-23): Second Lamp's north end to Deepholm's door, on foot, every floor in order, and home again.** Bare past the General's Cut: no Halldor, no nest, no raid, no scraper yet. Eighteen hours of marching from Second Lamp. The doors, each `https://grimgriz.github.io/dragonsleep-8bit/` once Griz ships it, on this branch's own files till then:
+**THE PLAYABLE WALK IS DONE (2026-12-23): Second Lamp's north end to Deepholm's door, on foot, every floor in order, and home again.** Halldor's rescue stands on it since item 5; no nest, no raid, no scraper yet. Eighteen hours of marching from Second Lamp. The doors, each `https://grimgriz.github.io/dragonsleep-8bit/` once Griz ships it, on this branch's own files till then:
 
 | Stop | Door |
 |---|---|
 | The third leg, by the opening | `deep16/?roam=hw_leg3&at=21,42&face=0,-1&hour=10&lvl=7` |
 | The north cut | `deep16/?roam=hw_ncut&at=21,42&face=0,-1&hour=12&lvl=7` |
+| Halldor, pinned, up the north cut | `deep16/?roam=hw_pinned&at=11,26&face=0,-1&hour=12&lvl=7&guest=pyro` |
 | Below Third Lamp, the wide seal | `deep16/?roam=hw_sealroad&at=21,42&face=0,-1&hour=14&lvl=7` |
 | Third Lamp (add `&guest=pyro` for the king) | `deep16/?roam=hw_lamp3&at=11,52&face=0,-1&hour=16&lvl=7&flags=lamp1,lamp1circle,lamp2,lamp2Met` |
 | Deepholm's road | `deep16/?roam=hw_deeproad&at=11,42&face=0,-1&hour=18&lvl=8` |
 | The black water | `deep16/?roam=hw_blackwater&at=11,42&face=0,-1&hour=20&lvl=8` |
 | The made road and the cut | `deep16/?roam=hw_madecut&at=11,42&face=0,-1&hour=22&lvl=8` |
 | Deepholm's door | `deep16/?roam=hw_door&at=11,34&face=0,-1&hour=1&lvl=8` |
+
+### Item 5, Halldor, pinned -- 2026-12-23, a builder seat, `e14358d9`
+
+- **Built:** `deep16/js/pinned.js` (its own file, not highway3n.js: the nest will want room there). `hw_pinned` opens at the north cut's turn. Halldor in the one gap of the crate wall, two troopers and one more on their feet, two lying down. The first game's words, the fight, his leg (kit, ten of Lymen's pool, or he walks), the relief column walking in past the party, five hours home on one card, Second Lamp's wheel.
+- **The king** will not go north off hw_ncut till `captainHome`. At Second Lamp he, Halldor and the wounded go up by the wheel: **his walk with the party ends there.** If he had stopped at Third Lamp he steps off the wheel to meet them. A new game no longer sees item 2's stop at Third Lamp.
+- **Changed from the plan, the fight's size:** seven phase spiders with the king, five without. The five and three it named are MEDIUM by the DMG for all who stand in it, and were won 40 of 40 with 90 and 96 in 100 of the four's hit points left.
+- **Measured at level 7, 40 fights each** (`python dev/pinned-probe.py 40 7 k7,a5`), the class tactics playing the four:
+
+| | Won | Rounds | Hit points left | The four's downs a fight | Halldor down | The king's second mace |
+|---|---|---|---|---|---|---|
+| Seven, with the king | 40 of 40 | 5.5 | 86 in 100 | 0.17 | 12 | 5 (those pay half XP); 35 won on the first mace |
+| Five, without him | 40 of 40 | 3.8 | 90 in 100 | 0 | 5 | |
+
+  Still above the plan's 75 to 95. HARD is his rule ("1 keep"), so I stopped there; item 19 can move it. The levers are `PN.FOES` and `PN.ALONE`.
+- **For item 6:** `captainHome` is set at Second Lamp's wheel, and the king has promised "just the thing", in a chest in Sólskaft. Unsaid and waiting for Sólskaft: `pyroTrusts`, `deep.homeCome`, `halldorHome` / `halldorHomeTended`. `captainTended` is 'kit' or 'lay'. The party rides up free that once, to First Lamp, or stays; after it a crossing costs as before.
+- **For item 7:** the neck is two squares wide and turns the party back at `HW.PIN.NECK` (y 5); the floor's rows end at y 2. The relief (a drill-sergeant, two troopers) holds the neck and says something is still in there.
+- **Bench `roadpinned1223`,** 18 checks: the beat door to door with the king and without, all three ways with the leg, Halldor down at the end, got away and come back, the wheel taken and not, home without going in, north refused with the wounded, saved with the captain along and loaded.
+- **Checks changed, because the ruled behaviour did:** `roadnorth1223` (the cut's turn goes up now; the king passes it only with his captain home) and `roaddoor1223` (the king's walk to Third Lamp starts with his captain home).
+- **Also run:** the other road, General's Cut and Sólskaft benches, and the scene simulator's probe with three new rows on the REVIEW shelf: clean.
+- **Seat gate:** still running on `e14358d`
+- **Seen:** still pictures of the cavern, the first words, the fight's first round, the column on the road, Halldor on the wheel. **Not seen:** any of it in motion or by a player's hands.
+- **Stand-ins:** the crates, the lamp and the two hurt (art-wanted 144). FOR-GRIZ 10 and 11.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `e14358d9` · the story build · Halldor's six got out of the north cut: phase spiders fought beside him at the neck, the relief met, the wounded and the king sent up by Second Lamp's wheel; the king will not pass the cut before it; bench `roadpinned1223` (a cloud seat) · *"rescue, lantern out wounded - wounded tell about Brood mother, pyro has 'just the thing' in Solskaft"*
 
 ### Item 4, Deepholm's door, bare -- 2026-12-23, a builder seat, `9397183d` `8117aa9a`
 
