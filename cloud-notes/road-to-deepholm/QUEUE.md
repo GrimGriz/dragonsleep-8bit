@@ -39,8 +39,9 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 14. [ ] **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
 15. [ ] **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
 16. [ ] **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
-17. [ ] **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
-18. [x] (`c12e5b6`; its nest end waits on item 7) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
+17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
+17a. [ ] **The look of what came after:** Third Lamp taken and won back, the raid, and whatever else is laid after 17. *Done when* a picture of each has been looked at.
+18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
 19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
 20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
 21. [ ] **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
@@ -48,6 +49,14 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 17, the look -- 2026-12-23, a builder seat (the caves lane)
+
+- **Looked at, a picture each:** hw_ncut, hw_pinned, hw_sealroad (cut), hw_lamp3 (held), hw_deeproad, hw_blackwater, hw_madecut (both ends), hw_door, and the five caves. None is a bare rectangle.
+- **In place already, laid by the seats that built them:** `hwfloor_p1` on every made and carved square, its dressed blocks on the causeway and from the midpoint sign north; the shore round the black water; `lamptower_p1` burning at Third Lamp; `deepholmdoor_p1` across the court's north wall.
+- **Left as it is:** the road's edges against raw cave are cut square. `hwfloor_p1` has edge pieces for them, but legs one and two are laid without, and one road should not change its look halfway. A change for all four legs at once, if Griz wants it. The sheet's carved-to-laid join runs the other way round from the midpoint on hw_madecut (carved to the north), so that seam stays a plain change of stone.
+- **Stand-ins on the way, and their asks** (`deep16-art-wanted.md`): the tipped cart and boot-marks, 142; Dagny behind her grille, 143; the crate wall, the lamp and the two hurt, 144; the pallets in the barracks, 145; the hold's silk, shaft and bare square, 146; the built wall and its door, 147; the giant at rest and the duergar's camp, 148.
+- **The scene simulator** can now open a scene that starts on a step (`deep16/scenes.js`: a REVIEW row's `talk` may be any of the floor's own trigger ids). The two caves scenes are on the shelf by it.
 
 ### Item 8, the word from below -- 2026-12-23, the road seat, `94b3fc85`
 
@@ -69,10 +78,10 @@ PATCHLOG lines, drafted:
 
 **For the road lane, before items 7, 8 and 9:**
 - **The seal has two switches,** both in `deep16/js/warway.js`: `HW.wideCut(flags)` (wordBelow or raidWon) and `HW.warOpen(flags)` (raidWon). **The opening itself is laid:** when it is cut, the three wall squares north of `HW.N3.WIDE` are floor three deep, the plug is gone and the look at it is gone. Item 8 only dresses it (the broken plug, the crates dragged through, runes face down). Between the two flags the party is turned back at it.
-- **The nest (item 7) joins the giant's cut by two entries:** `HW.WAR.joinNest([x, y, [fx, fy]])` names the square in `hw_nest` the cut lets out on, and the nest's own way out behind her is `HW.NEXT.hw_nest.<side> = HW.WAR.fromNest`. Till then the cut's south end is a crack.
+- **The nest (item 7) is joined to the giant's cut:** north out of the gap behind where she stood, half an hour, both ways, open once `nestCrushed` is set. So a party can come round behind the wide seal before the raid; it finds the gallery empty and the seal whole.
 - **Hedda (item 9):** a word with any figure at Third Lamp whose id begins `hedda` pays for the stores once the party has found them. If she speaks some other way, call `yield* HW.WAR.tellHedda(B)` when `HW.WAR.storesDue(flags)`. She should also point at the cut seal once.
 
-**For the leg four lane:** the trace in the pocket shows on `torvaldMet` unless `torvaldFate` holds one of the words held, dead, kill, slain or finish (`HW.WAR.traceDue`). If you name his fates otherwise, change that one line.
+**For the leg four lane:** the trace in the pocket shows for every `torvaldFate` of yours but `dead` (`HW.WAR.traceDue`).
 
 - **Built:** `hw_gallery`, `hw_drowhold`, `hw_deepway`, `hw_fortfoot`, `hw_giantcut`, all in `deep16/js/warway.js`. From the road below Third Lamp to the fort's foot: nine hours and a bit each way, the pocket halfway.
 - **The pocket** is a real camp: a long rest when one is owed, three watches on the caves' own table (`cavesway`: cloaker, xorns, gricks, darkmantles), the sleepers out of their armour, the morning saved there. No other save on the way.
@@ -98,7 +107,7 @@ PATCHLOG lines, drafted:
 PATCHLOG lines, drafted:
 - 2026-12-23 · `c12e5b6` · the story build · Behind the wide seal below Third Lamp, once the lamp is won back: the Cocoon Gallery, the drow's hold and its cut shaft, the garrison's stores counted and not opened; bench `roadhold1223` (a cloud seat) · *"the third leg leads to where the Drow that attacked the third lamp came from"*
 - 2026-12-23 · `c12e5b6` · the story build · The caves from the drow's hold to the Warded Fort's foot: a climb, a night in a dry pocket, and a built wall with a door that does not open from this side; bench `roadcaves1223` (a cloud seat) · *"and leads to caves to the warded fort on the doors road, cave side"*
-- 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and five duergar, left alone or fought; its nest end shut till the nest is built (a cloud seat)
+- 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and five duergar, left alone or fought; it joins the nest to the gallery's back (a cloud seat)
 - 2026-12-23 · `c12e5b6` · the story build · A random drow group met on foot no longer stops the game; the table's names for them were the first game's (a cloud seat)
 
 ### Items 6, 6a and 7, Solskaft between, its wheel, and the nest -- 2026-12-23, the road seat, `24a14a28` `c28268ae` `fd476229`

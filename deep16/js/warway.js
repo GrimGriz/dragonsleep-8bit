@@ -272,8 +272,7 @@
   HW.NEXT[WR.FOOT] = { south: { key: WR.WAY, at: [14, 1, [0, 1]], hours: 4, lines: [L.southF] }, north: null };
   HW.NEXT[WR.CUT] = { east: { key: WR.GALLERY, at: [1, 17, [1, 0]], hours: 0.5, lines: [L.toG] }, south: null, north: null }; // (south: the nest, WR.joinNest)
   HW.NORTH[WR.CUT] = L.nestShut; HW.NORTH[WR.FOOT] = L.door;
-  // THE NEST'S END (QUEUE item 7, the road lane's hw_nest): once that floor stands, WR.joinNest([x, y, face]) names the square in it the cut lets out on; the nest's own way here is
-  // HW.NEXT.hw_nest.<side> = HW.WAR.fromNest. Till then the cut's south end is a crack
+  // THE NEST'S END (js/nest.js calls WR.joinNest and takes WR.fromNest as it loads, after this file): the gap behind where she stood, open once the nest is done; with no such floor, the cut's south end is a crack
   WR.fromNest = { key: WR.CUT, at: [8, 22, [0, -1]], hours: 0.5, lines: ['Behind her, up the draught: a crack, and a passage, and a cut that somebody widened by hand.'] };
   WR.joinNest = function (at) { HW.NEXT[WR.CUT].south = { key: WR.NEST, at: at, hours: 0.5, lines: [L.toNest] }; };
 
@@ -309,6 +308,7 @@
   M.trigger = function* (B, trig, at) {
     var f = B.roam && B.roam.flags, key = R.def && R.def.key;
     if (key === WR.GALLERY && trig.script === 'hw:back' && f && !HW.warOpen(f)) { yield* turn(B, HW.wideCut(f) ? L.sealCutInside : L.sealWhole); return; }
+    if (key === WR.NEST && trig.script === 'hw:north' && f && !f.nestCrushed) { M.stepBack(B); return; } // (she is in front of it)
     yield* trigger0.apply(this, arguments);
   };
 
@@ -367,8 +367,8 @@
     var t = B.roam.token, x = t.x, y = WR.LIP + 1; if (t.y !== WR.LIP || !D.grid.canStand(t, x, y)) return; halt(B);
     B.card(R.wrap([L.lipDown]), 260); t.facing = D.spr.facingFor(0, 1); B.roam.fw = [0, 1]; t.tween = { fx: t.x, fy: t.y, fz: B.map.gz(t.x, t.y), t: 0, dur: 30, mode: 'climb' }; t.y = y; yield 30; t.anim = 'idle'; t.animT = B.t; D.grid.setup(B.map, B.units); yield* R.arrive(B);
   };
-  // (the road lane's Torvald, js/copper.js: met, and let go or got clear of them -- never when he was held or killed)
-  WR.traceDue = function (f) { return !!(f && f.torvaldMet && !f.torvaldTrace && !/held|dead|kill|slain|finish/i.test(String(f.torvaldFate || ''))); };
+  // (js/copper.js: met, and on his way again, however he got clear of them -- never when he was killed)
+  WR.traceDue = function (f) { return !!(f && f.torvaldMet && !f.torvaldTrace && !!f.torvaldFate && f.torvaldFate !== 'dead'); };
   HW.SCRIPTS2['hw2:warTrace'] = function* (B) { var f = B.roam.flags; if (!WR.traceDue(f)) return; f.torvaldTrace = 1; halt(B); B.card(R.wrap(L.trace), 520); yield 40; };
   // THE POCKET A CAMP: the hours' own offers (js/hours.js restOffers: a long rest only when one is owed), three watches as the silk-cutters' fire has them (js/gulch.js Gu.night: who stands
   // which, the sleepers' armour off), each a roll on the caves' table, fought where they lie; then the eight hours and the morning, saved there
