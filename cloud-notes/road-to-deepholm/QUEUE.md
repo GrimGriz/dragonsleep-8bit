@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building (xp):` session_01P3PGuFKcQqL4j6hU6dtxoj, 2026-12-23 19:45Z (item 30)
+`building (xp):` nobody
 `building (stair):` nobody (item 29 done, the review and the draft)
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` the eyes and card seat, 2026-12-23 20:31Z (the stair in motion, the cards, the PATCHLOG; for item 31)
@@ -74,13 +74,57 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 28. [x] (`7685017a`) **Every mission pays.** His words, 2026-12-23: *"Return to pyro's cut to the party, normal cut for two mace case, and ingrith seal xp lever as well"*; *"Everything that is completed gets a mission reward and is valid lever. Downed heroes fall behind as now"*; before them, *"What's a tweak to mission rewards that puts a 5 at the gate to 6 after reseal with ingrith? What's completing pyro's walk need to give to halfway a 6 to 7?"* (a) Pyro takes no share of a fight's XP while he fights on one mace; when he draws the second he takes a guest's ordinary share, and the halving goes, its words with it (js/highway2.js R.fallen, content/text.json pyro.m2Xp). (b) Each of the road's missions pays XP to the four at its close, each figure one number in one table: Walk Ingrith to the Breach 6,500; Second Lamp with Pyro 2,500; Halldor home 3,500; the nest 3,000; Third Lamp won back 4,000; the drow's way 2,000; the fort's foot 2,000; the road held 5,000; the consult 5,000 (ruled, recut-ladder). The journal says what a mission pays. (c) The four who are down at a fight's end get none of that fight's, as now. *Done when* `roadstart1223` with `on=1&rand=1` from level 5, on several seeds, says what level they are at each stop and whether they reach the door; the figures moved till a 5 at the gate is 6 after the reseal and about half way to 7 at Second Lamp; FOR-GRIZ 20 answered with the table.
 29. [x] (`601fed4b` `dc8f278f` `8adcbde9` `cb3b8ddd`) **The drained stair: the scripts reviewed, then the draft built.** His words, 2026-12-23: *"Same seat review of scripting of the stairs then build draft"*; *"I'm holding the timing loose as I'm planning on moving start backward a week"*. One seat, in that order. First the twelve scenes (deep16/js/stair.js, js/stairshow.js, his words at their head) read against his words and against the game as it stands now, and mended where they do not hold. Then the mission in play: Marta's, Mama's or Pete's word opens it, the journal, the three nights counted from Hob's count, the wheel and the catch, Ingrith on the stair, the way to Solskaft's doors and Pyro; and the too-late task he approved to be built after. No date pinned: the first day it can happen is one setting, the rest counts from the word. *Done when* a new game goes from Marta to Pyro at the vault doors by the journal alone, in time and too late, with Vivian and without her.
 
-30. [ ] **The holiday build: the Skylights fall between Halldor's rescue and the nest.** The xp seat. His words, 2026-12-23, in order: *"For these purposes assume trolls land when he meets them at first lamp"*; asked whether that should be the real rule, *"Just for this holiday build, we can revise once I'm back in the home office"*; then, told the fight would meet a party of 5 there, *"Good point, let's put it after the wounded guy before they clear den?"*. **The last word stands.** One switch in js/skycall.js (`SC.CLOCK`): the holiday build's moment is after `captainHome` and before the nest; the other setting is day 12 as it was, kept whole and benched. Leans: it comes on the waking after their first night in Solskaft (Halldor mending, the king at his doors, the party rested and its new level in), by the bells and Ketil, no runner needed; a party that does not sleep there gets it when it comes to Halldor in the yard, before his petition; so it is always before the nest and never on the road. The save is offered first. Halldor is up after it, and has something to say of having lain through it. *Done when* it plays from the rescue through the night, the fight and on to the petition, a save across it, slept and unslept; both settings benched; the fight measured, 40 each, at 6 and at 7, rested and not. Its XP goes into item 28's sums. The fight's own numbers are his and are not touched.
+30. [x] (`a0c3f482` `bb50c6d0` `25ae6665`) **The holiday build: the Skylights fall between Halldor's rescue and the nest.** The xp seat. His words, 2026-12-23, in order: *"For these purposes assume trolls land when he meets them at first lamp"*; asked whether that should be the real rule, *"Just for this holiday build, we can revise once I'm back in the home office"*; then, told the fight would meet a party of 5 there, *"Good point, let's put it after the wounded guy before they clear den?"*. **The last word stands.** One switch in js/skycall.js (`SC.CLOCK`): the holiday build's moment is after `captainHome` and before the nest; the other setting is day 12 as it was, kept whole and benched. Leans: it comes on the waking after their first night in Solskaft (Halldor mending, the king at his doors, the party rested and its new level in), by the bells and Ketil, no runner needed; a party that does not sleep there gets it when it comes to Halldor in the yard, before his petition; so it is always before the nest and never on the road. The save is offered first. Halldor is up after it, and has something to say of having lain through it. *Done when* it plays from the rescue through the night, the fight and on to the petition, a save across it, slept and unslept; both settings benched; the fight measured, 40 each, at 6 and at 7, rested and not. Its XP goes into item 28's sums. The fight's own numbers are his and are not touched.
 
 31. [ ] **The holiday build's ship** (the briefing seat's alone). His word, 2026-12-23, told of the drained stair's draft, the missions' pay and the Skylights' odds (27 of 40 at 7): *"All is well, push it to live when green and update close"*. So the leans in FOR-GRIZ 25 to 30 and the Skylights stand as built. All in means 28, 29 and 30 marked, the stair seen in motion, the cards made, every drafted PATCHLOG line written; then GitHub's full gate GREEN on that one commit; main, then live, no force; the seats archived; closed.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 30, the holiday build's Skylights -- 2026-12-23, the xp seat, `a0c3f482`
+
+- **The moment:** the waking after the party's first night in Sólskaft with Halldor home, before the nest, whatever the day. The bells, and Ketil down from the vault doors to say it; RUN TO IT, ARM FIRST or STAY; the save; the fight; then Halldor is up, and in the yard he has a word on having lain through it before he asks for the nest. If they stay, it is fought without them, as it was.
+- **The switch:** `SC.CLOCK.when` in `deep16/js/skycall.js`: `'home'` as it ships, `'day'` for day 12 as it was, whole. A game already past his petition with the fight not yet come keeps day 12.
+- **The lean I did not build:** the yard, for a party that has not slept. Worn as they come home, the fight was not won once in 40, and a loss is the title. So Halldor does not get up till they have slept there; and a save with him in the yard already has him send them to the bunks.
+
+**The odds,** the class tactics playing the four in the story's gear, the king there, the fight's numbers untouched:
+
+| The four | Won | In the wins | Lost to |
+|---|---|---|---|
+| Level 7, rested | 27 of 40 | 13 rounds, 67 in 100 hit points left, the glass at 47 of 120 | the glass 10, the king down 3 |
+| Level 6, rested | 17 of 36 | 14 rounds, 62 in 100, the glass at 42 | the king down 10, the glass 9 |
+| Level 7, worn (31 in 100 hit points, 14 in 100 slots) | 0 of 20 | | the glass 11, the king 9 |
+| Level 6, worn | 0 of 20 | | the glass 11, the king 9 |
+
+- Worn is what six walks showed when Halldor got home. The four at 6 not counted were on two pages that ran out of time; the one looked at was not stuck: all four down, and the king and the last troll trading blows, the troll healing 10 a round with nobody left to burn it.
+- **What the winning runs did about the glass** (the 40 at 7, traced): they killed both giants, every time. In the ten lost to the glass the woman, Hallvör, was still up in seven and the man in four, and hers is the difference: 40 of the glass's 120 against 11 in a win. The trolls fell as fast in the lost runs as in the won. So the hint, if he wants to give one: the trolls are not what breaks the glass; both giants are.
+- **A second try is a fair one.** The save is offered as they run to it, rested, and loads with the choice whole. The choice has a third answer in the same box, ARM FIRST: the bells wait an hour of the clock, or till the party speaks to the king or goes to the vault doors, and the halls, the forge and the stores are theirs meanwhile. The day's spells: whatever the M menu lets them change; there is no new morning.
+- **A hero still 6 at that waking:** none of the 24. The bells would not wait for one.
+- **In the whole walks it goes worse:** 6 won and 9 lost, at 7 and rested. Those parties carry a new game's pack, with no potions and no oil; the table's carry what `SV.fixture` gives them. That may be why; not tested apart.
+
+**The walk from level 5 with it in,** six seeds, `&kit=1`, random fights on; this is the table that stands:
+
+| Stop | XP each, average | Lowest to highest of the 24 | Widest gap inside one party | Level |
+|---|---|---|---|---|
+| After the reseal | 14,835 | 14,522 to 15,022 | 500 | 6, at that night's bed in First Lamp |
+| Second Lamp | 18,526 | 17,172 to 19,902 | 2,166 | 6, half way to 7 |
+| Halldor home | 25,481 | 23,172 to 27,778 | 3,255 | 7 for all, at the bed in Sólskaft: the morning of the bells |
+| After the Skylights, his petition | 28,606 | 25,224 to 31,728 | 6,066 | 7 |
+| The nest done | 32,178 | 28,238 to 35,083 | 6,634 | 7, six of the 24 at 8 at the next bed |
+| Third Lamp won back | 37,618 | 33,362 to 41,526 | 8,164 | 8, at Third Lamp's bed: 23 of the 24 |
+| The door, the road held | 46,718 | 40,062 to 52,231 | 10,764 | 8 for all |
+
+- **All six reach the door.** Falls from Second Lamp on: 3, 1, 2, 2, 6 and 2, nine of those sixteen at the Skylights. No party stopped.
+- **The gap** is mostly the Skylights: 13,125 XP shared by whoever is up at the end and the king, so 2,625 each with all four up and nothing for one who is down.
+- The stair's 3,800 and 500 (item 29) come before the gate or beside the road and are not in these.
+- **Bench:** `skyhome1223`, new, 13 checks. **Changed because the setting did:** `skycall1223` and `skyfight1223` set the switch to day 12 before they start; their checks are as they were. `roadpetition1223` and `roadnest1223` are staged with the Skylights already won (`skylightsWon` in their first flags), which is how a game now comes to the petition; no check of theirs changed. `roadstart1223` and `roadwhole1223` fight the Skylights when they come. The REVIEW shelf has the morning (`r-skywake-1223`).
+- **Seen:** Ketil's scene in the barracks, in Chromium. **Not seen:** the fight from that morning with a player's hands; Halldor's new words on screen.
+- **To see it:** `deep16/?roam=solskaft_garrison&at=27,14&face=0,1&hour=8&lvl=7&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,captainFound,captainHome,pyroTrusts&skycall`
+- **Gate:** the seat gate GREEN, 88 checks in 335 s, on `25ae6665` (the stair's lane merged in). Its first run was RED on three benches: a slip of this seat's (a test door kept Halldor in bed for good), mended, and the two staged anew above.
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `a0c3f482` · the story build · The holiday build's Skylights come the morning after the first night in Sólskaft, Halldor home and the nest not yet walked; day 12 kept whole behind one switch; the road's missions re-weighed so the party is 7 for it and 8 on Deepholm's road; bench `skyhome1223` (a cloud seat) · *"Good point, let's put it after the wounded guy before they clear den?"*
 
 ### Item 29, the drained stair -- 2026-12-23, the stair seat, `601fed4b` `dc8f278f` `8adcbde9` `cb3b8ddd`
 
@@ -142,17 +186,17 @@ PATCHLOG lines, drafted:
 | Meet Pyro at First Lamp | 500 | he comes through the circle |
 | Walk Ingrith to the Breach | 6,500 | the seal is whole |
 | Walk the King's Road to Second Lamp | 2,500 | they reach it |
-| The Captain in the North Cut | 1,500 | Halldor is out |
-| Bring Them Home | 2,000 | counted in at Second Lamp |
+| The Captain in the North Cut | 2,500 (1,500 till item 30) | Halldor is out |
+| Bring Them Home | 3,500 (2,000) | counted in at Second Lamp |
 | The Halls Are Yours | 500 | his petition is answered |
-| The Nest | 3,000 | she is dead |
-| Third Lamp | 4,000 | it is lit |
+| The Nest | 2,000 (3,000) | she is dead |
+| Third Lamp | 3,500 (4,000) | it is lit |
 | Where They Came From (the drow's way) | 2,000 | Third Lamp is told of the crates |
 | A Way Under the Mountains (the fort's foot) | 2,000 | the wall is seen |
 | The Road to the Door | 5,000 | the road is held |
 | Deepholm's Door (the consult) | 5,000 | Ingrith goes through; as ruled |
 
-The queue's nine figures, not moved, but Halldor's 3,500 split over his two missions; the two 500s are for missions the list had not named.
+The queue's nine figures, but Halldor's 3,500 split over his two missions, and four moved since for the Skylights (item 30, whose table is the one that stands; the walk below is from before them); the two 500s are for missions the list had not named.
 
 **The king's share:** none of a fight on one mace; one share, as any guest, once the second is out. Nothing is halved and no word says so.
 
@@ -177,7 +221,7 @@ The queue's nine figures, not moved, but Halldor's 3,500 split over his two miss
 - **For another mission** (the stair's): `D.highway.PAY.add('<JOURNAL id>', <XP>, '<the flag it is done by>')`, in a file loaded after `roadpay.js`; it pays on any floor.
 - **Benches:** `roadpay1223`, new, 9 checks. **Changed because the ruling did:** `hwbridge1219`, its two checks on the king's measure (the XP whole; the XP halved, and said), now his share and nothing halved. `roadstart1223` and `roadwhole1223` print all four heroes' XP. No fight was changed.
 - **Seen:** the card at First Lamp and the JOURNAL's page, in Chromium. **Not seen:** a player's hands on it; the king's second-mace card with its new line.
-- **Gate:** the seat gate GREEN, 84 checks in 336 s, on `ea3cfc7f` (the stair seat's first piece merged in). The older road and Sólskaft benches, and GitHub's full gate, were still running when this was pushed.
+- **Gate:** the seat gate GREEN, 84 checks in 336 s, on `ea3cfc7f` (the stair seat's first piece merged in). The 48 older road and Sólskaft benches clean after it.
 
 PATCHLOG lines, drafted:
 - 2026-12-23 · `7685017a` · the story build · Every mission of the road pays XP at its close, the whole figure to each of the four, and the JOURNAL says what; from 5 at the gate, 6 after the reseal and half way to 7 at Second Lamp; bench `roadpay1223` (a cloud seat) · *"Everything that is completed gets a mission reward and is valid lever. Downed heroes fall behind as now"*

@@ -55,7 +55,8 @@
   PT.inYard = function (f) { return PT.home(f) && (!!f.halldorUp && !f.petition || PT.walking(f) && !!f.halldorWaits); };
   PT.nightCounts = function (B) { return !!(B && B.roam && R.def && SK.isFloor(R.def.key) && PT.mending(B.roam.flags)); };
   // (the day's clock: from the first Sólskaft floor laid after captainHome)
-  PT.tick = function (f) { var t = clock(); if (!PT.mending(f) || t == null) return; if (!f.halldorHomeT) { f.halldorHomeT = Math.max(1, t); return; } if (t - f.halldorHomeT >= PT.DAY) f.halldorUp = 1; };
+  PT.held = function (f) { return !!(HW.SKYCALL && HW.SKYCALL.holds(f)); }; // (the holiday build: he does not get up till they have slept there, and the giants come with that waking -- js/skycall.js)
+  PT.tick = function (f) { var t = clock(); if (!PT.mending(f) || PT.held(f) || t == null) return; if (!f.halldorHomeT) { f.halldorHomeT = Math.max(1, t); return; } if (t - f.halldorHomeT >= PT.DAY) f.halldorUp = 1; };
 
   // ---------------------------------------------------------------- THE FIVE in the token
   PT.set = function (B) { // (what a sheet does not carry: that they cannot die here, and the garrison's own figure)
@@ -91,7 +92,7 @@
   if (H && H.sleepOnFloor) {
     var sleep0 = H.sleepOnFloor;
     H.sleepOnFloor = function* (B, o) {
-      var due = !(o && o.noLong) && PT.nightCounts(B); if (due) B.roam.flags.halldorUp = 1; // (before the morning's own SAVE, so the save has it)
+      var due = !(o && o.noLong) && PT.nightCounts(B) && !PT.held(B.roam.flags); if (due) B.roam.flags.halldorUp = 1; // (before the morning's own SAVE, so the save has it)
       if (!(o && o.noLong)) PT.rested(B); // (before it too: the save takes the guests as they stand)
       yield* sleep0.apply(this, arguments);
       if (!due) return;
