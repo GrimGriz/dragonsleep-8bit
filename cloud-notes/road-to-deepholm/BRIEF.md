@@ -14,6 +14,8 @@ Branch: `claude/road-to-deepholm`, off `main`. Everything the seats need is in t
 - 2026-12-23, on resting on the road: *"Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."*
 - 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*
 - 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*
+- 2026-12-23, on the drained stair's first day: *"Day five seems early, like would catch them fighting the elemental when they went to recover the five... Based on my memory of old playtests. / For these purposes assume trolls land when he meets them at first lamp"* (the stair's timing; the Skylights on live are still on day 12).
+- 2026-12-23, asked whether the Skylights falling when Pyro meets them at First Lamp should be the real rule: *"Just for this holiday build, we can revise once I'm back in the home office"*
 - 2026-12-23, to the briefing seat, on FOR-GRIZ 10 (no wheel in Solskaft yet): *"Solskaft gets one in the treasure room."* RULED.
 - 2026-10-14 (invented.json coldridge-cave): *"Between lamps one and two will be the entrance to the cave system that leads to the warded place on the coldridge route."* His 12-23 word moves that entrance to the third leg.
 - 2026-10-14: *"lamp three might be about the drow or things further up the road"*
