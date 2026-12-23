@@ -1735,7 +1735,7 @@
     else sq = def.marks && def.marks.doors && def.marks.doors[p.door];
     if (!sq) return;
     var iso = D.iso, c = iso.center(sq[0], sq[1], (B.map && B.map.gz ? B.map.gz(sq[0], sq[1]) : 0) + 30), s = iso.toScreen(c.x, c.y);
-    var m = 14, x = Math.max(m, Math.min(D.W - m, s.x)), y = Math.max(m + 14, Math.min(D.H - 40, s.y)), off = x !== s.x || y !== s.y, bob = Math.sin(B.t / 10) * 2;
+    var m = 14, x = Math.max(m, Math.min(D.W - m, s.x)), y = Math.max(m + 14, (B.cardsFoot || 0) + 12, Math.min(D.H - 40, s.y)), off = x !== s.x || y !== s.y, bob = Math.sin(B.t / 10) * 2;
     ctx.save(); ctx.translate(Math.round(x), Math.round(y + (off ? 0 : bob)));
     if (off) ctx.rotate(Math.atan2(s.y - y, s.x - x) - Math.PI / 2);
     ctx.fillStyle = '#1a1206'; ctx.beginPath(); ctx.moveTo(-7, -9); ctx.lineTo(7, -9); ctx.lineTo(0, 3); ctx.closePath(); ctx.fill();

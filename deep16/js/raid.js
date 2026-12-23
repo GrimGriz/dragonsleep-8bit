@@ -62,7 +62,7 @@
   HW.FOLK3.forEach(function (p) { if (/^(geir|hw3trooper)/.test(p.id)) { var w0 = p.when; p.when = function (f) { return !won(f) && (!w0 || w0(f)); }; } });
   var two = function (f) { return won(f) && !f.raidAlone; }, alone = function (f) { return won(f) && !!f.raidAlone; };
   HW.FOLK3.push({ id: 'heddaLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'hedda_p1', job: 'Hedda Greyseam', when: two }, { id: 'brannLamp', at: [15, 29], dir: 'up', kind: 'trooper', sheet: 'brann_p1', job: 'Brann Silversands', when: two },
-    { id: 'hroarLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: alone }, { id: 'sifLamp', at: [9, 33], dir: 'up', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Sif, of Third Lamp', when: alone },
+    { id: 'hroarLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: alone }, { id: 'sifLamp', at: [9, 33], dir: 'up', kind: 'trooper', sheet: 'folkdwarf_p1', job: 'Sif, of Third Lamp', when: alone },
     { id: 'geirDead', at: RD.GEIR.slice(), dir: 'left', kind: 'trooper', sheet: 'trooper_p2', job: 'Geir Silversands', when: won });
   var mapL = HW.MAPX[KEY];
   HW.MAPX[KEY] = function (cx) {
@@ -100,7 +100,7 @@
     f.raidHeard = 1; RD.set(B); var spec = RD.FOES.slice(0, 2 + (br || he ? RD.WITH : RD.ALONE));
     var set = RD.last = { list: spec.map(function (q) { return q[0]; }), at: RD.FOES[0].slice(1), how: 'in the station', flag: 'raidFought', trig: ['hw3Raid'], music: 'boss', line: R.say8('deep.raidIntro'), crept: crept, with: br || he,
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, 3); if (crept && crept.ok) placed.forEach(function (u) { u.conds = u.conds || {}; u.conds.surprised = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
-      onSpill: function (B2) { RD.TWO.forEach(function (k) { var u = M.guestUnit(B2, k), q = RD.SEATS[k]; if (!u || !D.grid.canStand(u, q[0], q[1])) return; u.x = q[0]; u.y = q[1]; u.tween = null; u.facing = D.spr.facingFor(0, -1); }); D.grid.setup(B2.map, B2.units); B2.cache = null; } };
+      onSpill: function (B2) { B2.edgeFoes = true; RD.TWO.forEach(function (k) { var u = M.guestUnit(B2, k), q = RD.SEATS[k]; if (!u || !D.grid.canStand(u, q[0], q[1])) return; u.x = q[0]; u.y = q[1]; u.tween = null; u.facing = D.spr.facingFor(0, -1); }); D.grid.setup(B2.map, B2.units); B2.cache = null; } };
     yield* M.inPlace(B, 'hwraid', set);
     if (R0.mode === 'over') return;
     if (!f.raidFought) { R.dropGroups(B); B.card(R.wrap([L.keepBack]), 360); yield 60; yield* M.go(B, KEY, [11, 51], [0, 1], [], null, { quiet: true }); return; }
@@ -136,12 +136,12 @@
   // Hroar and Sif in the east barracks behind the falls, from the word they brought; told how Geir was found, once he has been
   var PT = HW.PETITION, SK = D.solskaft, bunk = function (f) { return !!(f && f.wordBelow && !f.raidAlone); };
   PT.PALLETS.hroarBunk = [26, 14]; PT.PALLETS.sifBunk = [26, 16];
-  ['hroar', 'sif'].forEach(function (k) { PT.FOLK[k + 'Bunk'] = { key: SK.GARRISON, dir: 'left', sheet: 'folkdwarf_survivor_p1', job: HW.WHO[k].name, when: bunk }; });
+  ['hroar', 'sif'].forEach(function (k) { PT.FOLK[k + 'Bunk'] = { key: SK.GARRISON, dir: 'left', sheet: k === 'sif' ? 'folkdwarf_p1' : 'folkdwarf_survivor_p1', job: HW.WHO[k].name, when: bunk }; });
   RD.tell = function* (B, k) {
     var f = B.roam.flags, news = won(f) && f.knifeTaken && !f.geirTold;
     yield* HW.scene(B, { name: HW.WHO[k].name, what: 'in the east barracks' }, function* (sc) {
-      if (news) { yield sc.narr([L.told[0]]); yield sc.by(HW.WHO.sif, [L.told[1]], 'survivor'); yield sc.by(HW.WHO.hroar, [L.told[2]], 'survivor'); f.geirTold = 1; return; }
-      if (f.geirTold) yield sc.by(HW.WHO.hroar, L.after, 'survivor'); else yield sc.by(HW.WHO[k], L.waits[k], 'survivor');
+      if (news) { yield sc.narr([L.told[0]]); yield sc.by(HW.WHO.sif, [L.told[1]], 'roadpatrol'); yield sc.by(HW.WHO.hroar, [L.told[2]], 'survivor'); f.geirTold = 1; return; }
+      if (f.geirTold) yield sc.by(HW.WHO.hroar, L.after, 'survivor'); else yield sc.by(HW.WHO[k], L.waits[k], HW.WHO[k].row);
     });
   };
   // ---------------------------------------------------------------- the people of it after

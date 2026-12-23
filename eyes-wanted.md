@@ -74,6 +74,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: is the marker a help or a leash; does the road held land without credits; Dagny's line through TOLL
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 25 -- the Skylights on the clock
+- built: day 12, four in the afternoon; a runner for the king wherever he walks, the way up by the nearest lamp's wheel, the fight, the way back; without him, the bells in Silverton or the word of it after; Korvin on Talmok; `deep16/js/skycall.js`
+- see it: `deep16/?roam=hw_leg3&at=21,30&face=0,-1&hour=12&lvl=7&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,heardPinned&skycall` (comes by itself, his hands for the fight); `deep16/?roam=silverton&hour=16&lvl=7&skycall`; words: `deep16/scenes.html#r-skyrunner-1223`, `#r-skytold-1223`
+- judge: does the king leaving read as urgent; is the walk back to the lamp, told on one card, enough; is Talmok's end said right
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 16 -- the nights at the lamps
 - built: Third Lamp's two nights (Geir; then Brann and Hedda), First and Second Lamp's with Brann and Hedda along; `deep16/js/nights.js`
 - see it: words on the simulator: `deep16/scenes.html#r-night3a-1223`, `#r-night3b-1223`
