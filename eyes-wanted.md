@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 12 and 13 -- the copper scraper, and those behind him
+- built: the cleric met on the made road short of the door, every way of it; the sect's two blades at the next rest or on the way out of Third Lamp; `deep16/js/copper.js`
+- see it: `deep16/?roam=hw_madecut&at=11,11&face=0,-1&hour=22&lvl=9&flags=raidWon,elementalDone,trollsDone` (three steps north); `deep16/?roam=hw_lamp3&at=8,31&face=0,-1&hour=2&lvl=9&flags=raidWon,lamp3Met,torvaldMet,torvaldFate` (E on the hearth, SLEEP HERE; or walk out south unrested). The words: `deep16/scenes.html#r-cleric-1223`, `#r-blades-1223`
+- judge: does he read as a man in a hurry with something behind him; is it frightening to be woken by them; does it matter that nobody ever says what the curl is
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 14 -- leg four's four fights
 - built: the drow's line of crates across Deepholm's road, the two that stand up either side of the causeway, the cut's walls, the troll hole off the road; `deep16/js/highway4.js`
 - see it: `deep16/?roam=hw_deeproad&at=11,31&face=0,-1&hour=18&lvl=8&flags=raidWon` (north a few steps); `deep16/?roam=hw_blackwater&at=11,25&face=0,-1&hour=20&lvl=8&flags=raidWon`; `deep16/?roam=hw_madecut&at=11,30&face=0,-1&hour=22&lvl=8&flags=raidWon`, spots 9,27 (the hole looked into), 7,27 (in it), 11,15 (the cut)
