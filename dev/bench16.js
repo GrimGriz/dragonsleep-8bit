@@ -871,6 +871,48 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eq) { D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(eq); return; }
     D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(); return;
   }
+  // THE ROAD'S FIVE SONGS (mode=songs1223; js/audio.js underroad, thinwalls, thirdlamp, brokenclock, skylights): each whole, every voice a loop of one length, the echo the tune come
+  // round late; the grid's story fights dealt theirs and the ladder's keeping `boss`; and every one of the road's fights on its own floor, its real scene run to the moment of the fight,
+  // handing its song over (M.inPlace stopped there), the song a fight tune the floor's own does not replace
+  if (get('mode', '') === 'songs1223') {
+    var Ks = roadKit(), AUs = window.DS.audio, SGs = AUs.SONGS, HWs = D.highway, Ms = D.mines, FIVE = ['underroad', 'thinwalls', 'thirdlamp', 'brokenclock', 'skylights'], inP0 = Ms.inPlace, STOP = {};
+    try {
+      var lens = FIVE.map(function (k) { var s = SGs[k]; return s ? s.tracks.map(function (t) { return t.notes.reduce(function (a, n) { return a + n[1]; }, 0); }) : []; }), wantL = [256, 192, 384, 224, 512];
+      Ks.ok('five songs, every voice one length: ' + FIVE.map(function (k, i) { return k + ' ' + lens[i].join('/'); }).join(', '), lens.every(function (l, i) { return l.length === 4 && l.every(function (x) { return x === wantL[i]; }) && SGs[FIVE[i]].loop; }));
+      var bent = Object.keys(SGs).filter(function (k) { return SGs[k].tracks.some(function (t) { return t.notes.some(function (n) { return n[0] !== null && t.kind !== 'noise' && !(n[0] > 20 && n[0] < 110) || !(n[1] > 0); }); }); }); // (a misspelled note is null to the parser: the four before and these have rests only where written)
+      Ks.ok('every note of every song a note: ' + (bent.join() || 'all ' + Object.keys(SGs).length), !bent.length);
+      var line = function (t) { var o = []; t.notes.forEach(function (n) { for (var j = 0; j < n[1]; j++) o.push(n[0]); }); return o; }, tw = SGs.thinwalls ? SGs.thinwalls.tracks : null, m0 = tw ? line(tw[0]) : [], m1 = tw ? line(tw[1]) : [];
+      Ks.ok('thinwalls\' second voice is its tune three 16ths late, round the loop', m0.length === 192 && m0.every(function (n, i) { return m1[(i + 3) % 192] === n; }));
+      Ks.ok('brokenclock stops: every voice silent the last six 16ths of its loop', !!SGs.brokenclock && SGs.brokenclock.tracks.every(function (t) { var l = line(t); return l.length === 224 && l.slice(-6).every(function (n) { return n === null; }); }));
+      var W = { hwgricks: 'underroad', hwroper: 'underroad', hwbulette: 'underroad', gricks: 'underroad', roper: 'underroad', bulette: 'underroad', giant: 'underroad', xorns: 'underroad', pinned: 'thinwalls', brood: 'thinwalls', raid: 'thirdlamp', hwgeneral: 'brokenclock', edifice: 'skylights' };
+      var offG = Object.keys(W).filter(function (id) { var F = D.fight(id); return !F || F.music !== W[id]; }), LB = ['trolls', 'fallback', 'naga', 'elementals', 'landlord', 'torvald', 'blades', 'hwsquad', 'hwcutseal', 'hwscouts'], offB = LB.filter(function (id) { return (D.fight(id) || {}).music !== 'boss'; });
+      Ks.ok('the grid\'s: ' + (offG.join() || Object.keys(W).length + ' dealt') + '; keeping boss: ' + (offB.join() || LB.length), !offG.length && !offB.length);
+      var got = {}, grab = function (name, key, at, flags, gen) {
+        Ks.play(key, at, Object.assign({ pyroArrived: 1, lamp1: 1, lamp2: 1 }, flags || {}), 7); Ms.inPlace = function* (B, why, set) { got[name] = set.music; throw STOP; };
+        try { Ks.run(gen(Ks.top()), ['GO IN', 'FIGHT', 'CROSS THE BRIDGE']); } catch (e) { if (e !== STOP) got[name] = 'THREW ' + (e && e.message); } finally { Ms.inPlace = inP0; } };
+      var N4s = HWs.N4, sc = function (k) { return function (B) { return HWs.SCRIPTS2[k](B, {}); }; }, n4 = function (id) { return function (B) { return N4s.fight(B, id); }; };
+      grab('gricks', HWs.DEN, [14, 20], {}, function (B) { return HWs.gricks(B); });
+      grab('roper', 'hw_causeway', [16, 30], {}, function (B) { return HWs.roper(B, true); });
+      grab('bulette', 'hw_delve', [12, 24], {}, function (B) { return HWs.bulette(B, true); });
+      grab('giant', HWs.WAR.CUT, [13, 14], {}, sc('hw2:giant'));
+      grab('gallery', HWs.WAR.GALLERY, [15, 28], {}, sc('hw2:gallery'));
+      grab('hold', HWs.WAR.HOLD, [2, 13], {}, sc('hw2:hold'));
+      grab('xorns', N4s.FIGHTS.xorns.key, [13, 22], {}, n4('xorns'));
+      grab('trolls', N4s.FIGHTS.trolls.key, N4s.FIGHTS.trolls.rects[0].slice(0, 2), { raidWon: 1 }, n4('trolls'));
+      grab('elementals', N4s.FIGHTS.elementals.key, N4s.FIGHTS.elementals.rects[0].slice(0, 2), { raidWon: 1 }, n4('elementals'));
+      grab('fallback', N4s.FIGHTS.fallback.key, N4s.FIGHTS.fallback.rects[0].slice(0, 2), { raidWon: 1 }, n4('fallback'));
+      grab('naga', N4s.FIGHTS.naga.key, N4s.FIGHTS.naga.rects[0].slice(0, 2), { raidWon: 1 }, n4('naga'));
+      grab('pinned', HWs.PIN.KEY, [11, 33], {}, sc('hw2:pinned'));
+      grab('brood', HWs.NEST.KEY, [10, 27], { captainHome: 1, captainFound: 1 }, sc('hw2:brood'));
+      grab('raid', HWs.LAMP3, [11, 51], { mustered: 1, wordBelow: 1, nestCrushed: 1 }, sc('hw2:raid'));
+      grab('general', D.generalCut.BRIDGE, [16, 14], {}, sc('hw2:grimscreen'));
+      var WF = { gricks: 'underroad', roper: 'underroad', bulette: 'underroad', giant: 'underroad', xorns: 'underroad', trolls: 'underroad', elementals: 'underroad', pinned: 'thinwalls', brood: 'thinwalls', gallery: 'thinwalls', hold: 'thirdlamp', raid: 'thirdlamp', fallback: 'thirdlamp', naga: 'undertow', general: 'brokenclock' };
+      Ks.ok('on their own floors: ' + Object.keys(WF).map(function (k) { return k + ' ' + (got[k] || 'NEVER CAME'); }).join(', '), Object.keys(WF).every(function (k) { return got[k] === WF[k]; }));
+      var id0 = AUs.songId, kept = FIVE.map(function (k) { AUs.songId = 'dungeon'; var a = D.roam.fightTune({ music: k }); AUs.songId = k; var b = D.roam.fightTune({}); return a === k && b === k; }); AUs.songId = id0;
+      Ks.ok('each a fight tune: started by its fight, kept through one with none of its own ' + kept.join(), kept.every(Boolean));
+    } catch (es) { Ms.inPlace = inP0; Ks.done(es); return; }
+    Ks.done(); return;
+  }
   // AID CAST IN A FIGHT, AND THE BED (mode=aidsheet1223; js/roam.js R.aidOn, js/house.js H.takeBack; found by the long walks, 12-23: five hit points of the most gone for good every day it was cast in
   // a floor's fight): cast by the spell itself, three days running; slept on the spot, over a floor's change, a save and its load; on a road fight's way back; with a pie in him
   if (get('mode', '') === 'aidsheet1223') {

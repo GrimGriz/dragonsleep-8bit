@@ -98,7 +98,7 @@
     });
     if (r.a !== 0 && r.a !== 1) { yield* M.go(B, KEY, [11, 51], [0, 1], [], null, { quiet: true }); return; }
     f.raidHeard = 1; RD.set(B); var spec = RD.FOES.slice(0, 2 + (br || he ? RD.WITH : RD.ALONE));
-    var set = RD.last = { list: spec.map(function (q) { return q[0]; }), at: RD.FOES[0].slice(1), how: 'in the station', flag: 'raidFought', trig: ['hw3Raid'], music: 'boss', line: R.say8('deep.raidIntro'), crept: crept, with: br || he,
+    var set = RD.last = { list: spec.map(function (q) { return q[0]; }), at: RD.FOES[0].slice(1), how: 'in the station', flag: 'raidFought', trig: ['hw3Raid'], music: 'thirdlamp', line: R.say8('deep.raidIntro'), crept: crept, with: br || he,
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, 3); if (crept && crept.ok) placed.forEach(function (u) { u.conds = u.conds || {}; u.conds.surprised = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
       onSpill: function (B2) { B2.edgeFoes = true; RD.TWO.forEach(function (k) { var u = M.guestUnit(B2, k), q = RD.SEATS[k]; if (!u || !D.grid.canStand(u, q[0], q[1])) return; u.x = q[0]; u.y = q[1]; u.tween = null; u.facing = D.spr.facingFor(0, -1); }); D.grid.setup(B2.map, B2.units); B2.cache = null; } };
     yield* M.inPlace(B, 'hwraid', set);

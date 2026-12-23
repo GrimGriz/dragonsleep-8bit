@@ -324,7 +324,7 @@
   // o: { why, flag, foes, line, back(token): the square and facing they come away to } -- true when it is won
   WR.fight = function* (B, o) {
     var R0 = B.roam, f = R0.flags, Gu = D.gulch, t0 = { x: R0.token.x, y: R0.token.y };
-    var st = WR.last = { why: o.why, list: o.foes.map(function (q) { return q[0]; }), at: o.foes[0].slice(1), how: 'where they stood', flag: o.flag, music: 'boss', line: o.line,
+    var st = WR.last = { why: o.why, list: o.foes.map(function (q) { return q[0]; }), at: o.foes[0].slice(1), how: 'where they stood', flag: o.flag, music: o.music || 'boss', line: o.line,
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, o.foes, WR.minGap); placed.forEach(function (u) { u.payCR = true; if (u.kind === 'phasespider') u.ethereal = true; if (o.dress) o.dress(u); }); st.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); } };
     yield* M.inPlace(B, o.why, st);
     if (D.top && B.roam.mode === 'over') return false; // (lost: the floor's own end)
@@ -335,13 +335,13 @@
   HW.SCRIPTS2['hw2:gallery'] = function* (B) {
     var f = B.roam.flags; if (f.galleryWon) return; halt(B); var first = !f.gallerySeen; f.gallerySeen = 1;
     if (first && !HW.sceneRun) { var sG = yield* HW.showAt(B, [WR.GFOES[0][1], WR.GFOES[0][2] + 1], WR.GFOES.slice(0, 2), { id: 'ledgeglow', kind: 'map', x: WR.GFOES[0][1] - 1, y: WR.GFOES[0][2], bright: 10, dim: 15, color: 'violet' }); B.card(R.wrap([L.seeG]), 220); yield 130; yield* HW.showOff(B, sG, true); }
-    if ((yield* WR.fight(B, { why: 'hwgallery', flag: 'galleryWon', foes: WR.GFOES, line: first ? (HW.sceneRun ? L.seeG : L.stirG) : L.againG, back: function (t) { return t.y >= 19 && t.x > 6 ? [15, 28, [0, -1]] : t.x < 13 ? [1, 17, [1, 0]] : [30, 7, [-1, 0]]; } }))) { B.card(R.wrap(L.doneG), 480); yield 40; }
+    if ((yield* WR.fight(B, { why: 'hwgallery', flag: 'galleryWon', music: 'thinwalls', foes: WR.GFOES, line: first ? (HW.sceneRun ? L.seeG : L.stirG) : L.againG, back: function (t) { return t.y >= 19 && t.x > 6 ? [15, 28, [0, -1]] : t.x < 13 ? [1, 17, [1, 0]] : [30, 7, [-1, 0]]; } }))) { B.card(R.wrap(L.doneG), 480); yield 40; }
   };
   HW.SCRIPTS2['hw2:hold'] = function* (B) {
     var f = B.roam.flags; if (f.drowholdWon) return; halt(B);
     if (!f.drowholdSeen) { f.drowholdSeen = 1; yield* HW.scene(B, { name: 'The drow\'s hold', what: 'on the middle shelf', look: WR.HFOES[0].slice(1), cast: WR.HFOES.slice(0, 3), fight: true }, function* (sc) { yield sc.narr(L.seeH); }); }
     else { B.card(R.wrap([L.againH]), 300); yield 30; }
-    if ((yield* WR.fight(B, { why: 'hwdrowhold', flag: 'drowholdWon', foes: WR.HFOES, line: L.upH, back: function () { return [1, 13, [1, 0]]; } }))) { B.card(R.wrap([L.doneH]), 420); yield 30; yield* relay(B); } // (laid again: her bedding to look in, the way on in the hello)
+    if ((yield* WR.fight(B, { why: 'hwdrowhold', flag: 'drowholdWon', music: 'thirdlamp', foes: WR.HFOES, line: L.upH, back: function () { return [1, 13, [1, 0]]; } }))) { B.card(R.wrap([L.doneH]), 420); yield 30; yield* relay(B); } // (laid again: her bedding to look in, the way on in the hello)
   };
   HW.SCRIPTS2['hw2:holdLoot'] = function* (B) {
     var f = B.roam.flags; if (f.drowholdLoot) return; f.drowholdLoot = 1; R.give(B, WR.LOOT, 1, 'the drider\'s'); D.sfx('chest');
@@ -360,7 +360,7 @@
     var f = B.roam.flags, R0 = B.roam; if (f.giantWon) return; halt(B); var a = 0, sC;
     if (!f.giantFought) { if (!f.giantLook) f.giantLook = D.rand() < 0.5 ? 1 : 2; if (!HW.sceneRun) { sC = yield* HW.showAt(B, [13, 7], WR.CFOES); if (f.giantLook === 2) sC.cast[0].sheet = 'stonegiantm_p1'; } a = yield { prompt: { who: R0.token, title: 'THE GIANT\'S CUT', lines: R.wrap([L.seeC, L.askC]), opts: [{ label: 'FIGHT', value: 0 }, { label: 'BACK AWAY', value: 1 }] } }; if (sC) yield* HW.showOff(B, sC, a === 0); if (a !== 0) { M.stepBack(B); B.card(R.wrap([L.leaveC]), 300); yield 20; return; } }
     var ln = f.giantFought ? L.againC : L.upC; f.giantFought = 1; if (!f.giantLook) f.giantLook = D.rand() < 0.5 ? 1 : 2; // (her or him: his 10-04 "2 yes", a coin once a game)
-    if ((yield* WR.fight(B, { why: 'hwgiant', flag: 'giantWon', foes: WR.CFOES, line: ln, dress: function (u) { if (u.kind === 'stonegiant' && f.giantLook === 2) u.sheet = 'stonegiantm_p1'; }, back: function (t) { return t.x > 14 ? [26, 10, [-1, 0]] : [8, 22, [0, -1]]; } }))) { B.card(R.wrap([[].concat(R.say8('deep.giantDone')).join(' ')]), 420); yield 30; yield* relay(B); }
+    if ((yield* WR.fight(B, { why: 'hwgiant', flag: 'giantWon', music: 'underroad', foes: WR.CFOES, line: ln, dress: function (u) { if (u.kind === 'stonegiant' && f.giantLook === 2) u.sheet = 'stonegiantm_p1'; }, back: function (t) { return t.x > 14 ? [26, 10, [-1, 0]] : [8, 22, [0, -1]]; } }))) { B.card(R.wrap([[].concat(R.say8('deep.giantDone')).join(' ')]), 420); yield 30; yield* relay(B); }
   };
   HW.SCRIPTS2['hw2:giantBox'] = function* (B) {
     var f = B.roam.flags; D.sfx('popup'); if (f.giantBox || !f.giantWon) { B.card(R.wrap([L.boxDone]), 200); yield 20; return; }

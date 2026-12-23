@@ -338,7 +338,7 @@
   HW.LINES.cleft = 'A cleft in the road\'s west wall, unsealed and too broad to have been missed: past it, a broken cave of standing stone. Nothing in it moves. Yet.';
   HW.gricks = function* (B) {
     var R0 = B.roam, Gu = D.gulch; if (R0.flags[HW.GRICKS.flag]) return;
-    var set = { list: HW.GRICKS.foes.map(function (f) { return f[0]; }), at: [7, 20], how: 'out of the stone', flag: HW.GRICKS.flag, trig: ['hwGricks'], music: 'boss', line: HW.LINES.gricks,
+    var set = { list: HW.GRICKS.foes.map(function (f) { return f[0]; }), at: [7, 20], how: 'out of the stone', flag: HW.GRICKS.flag, trig: ['hwGricks'], music: 'underroad', line: HW.LINES.gricks,
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, HW.GRICKS.foes, HW.GRICKS.minGap); placed.forEach(function (u) { u.conds = u.conds || {}; u.conds.hidden = true; u.hidden0 = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
       onSpill: function (B2) { if (Gu && Gu.seatOn) set.opening = Gu.seatOn(B2, HW.GRICKS.foes, HW.GRICKS.minGap); } };
     HW.grickLast = set;
@@ -1344,7 +1344,7 @@
     foes: HW.SCOUTS.foes.map(function (f, i) { return { id: 'sc' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_breach] }; }), wave: null });
   // the Grick Den, y 3-36: the cave whole, the party out of the cleft, the gricks hidden in the stone as the floor's are
   if (D.MAPS) D.MAPS.hw_grickden_fight = HW.fightMap(HW.DEN, HW.CROP.hw_grickden, 36, [[15, 20], [16, 20], [15, 21], [16, 21], [17, 20], [17, 21]]);
-  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwgricks', story: true, level: 6, map: 'hw_grickden_fight', name: 'The Grick Den', sub: 'the highway, leg one: off the road', music: 'boss',
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwgricks', story: true, level: 6, map: 'hw_grickden_fight', name: 'The Grick Den', sub: 'the highway, leg one: off the road', music: 'underroad',
     intro: HW.LINES.gricks, from: 'the first game\'s S.grickDen (three gricks; five with the king), sized for four at 6 (his 12-02): five', won: 'THE DARK IS ONLY DARK AGAIN.',
     foes: HW.GRICKS.foes.map(function (f, i) { return { id: 'gr' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_grickden], hidden: true }; }), wave: null });
 })();

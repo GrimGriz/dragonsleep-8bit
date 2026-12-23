@@ -1426,7 +1426,7 @@
   // unless its caller has already set a fight tune (the yard's, the barn's, the path's and the lake's `boss`); R.after puts the floor's tune back for every end but a loss.
   // (The gulch lane's 11-22 find: "no fight in the gulch starts a tune. Fights in place never call one" -- his "with music on i note fight music didn't start when this was
   // triggered"; and the inn's 11-24, his "the music should change after willem and amara escape": the boss tune ran on past every floor fight, R.after had no R.tune)
-  R.FIGHT_TUNES = { battle: 1, boss: 1, hex: 1, silk: 1, undertow: 1, gallery: 1, glory: 1 }; // (the story battles' four since 11-25: js/audio.js, odds-1125)
+  R.FIGHT_TUNES = { battle: 1, boss: 1, hex: 1, silk: 1, undertow: 1, gallery: 1, glory: 1, underroad: 1, thinwalls: 1, thirdlamp: 1, brokenclock: 1, skylights: 1 }; // (the story battles' four since 11-25: js/audio.js, odds-1125; the road's five since 12-23, songs1223)
   R.fightTune = function (grp) {
     var A = window.DS && window.DS.audio, cur = A && A.songId;
     if (grp && grp.music) { D.music(grp.music); return grp.music; }

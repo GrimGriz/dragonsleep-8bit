@@ -202,7 +202,7 @@
     } else { B.card(R.wrap(lines.concat([L2.roperGrabs])), 360); yield 30; }
     flags.wentUnder = 1;
     var list = HW.roperFoes(B);
-    var set = { list: list.map(function (f) { return f[0]; }), at: RP.at.slice(), how: 'hanging by the bridge', flag: RP.flag, trig: ['hwRoper'], music: 'boss', line: seen ? L2.roperAgain : L2.roperGrabs,
+    var set = { list: list.map(function (f) { return f[0]; }), at: RP.at.slice(), how: 'hanging by the bridge', flag: RP.flag, trig: ['hwRoper'], music: 'underroad', line: seen ? L2.roperAgain : L2.roperGrabs,
       place: function (B2, placed) {
         if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, list, RP.minGap);
         placed.forEach(function (u) {
@@ -331,7 +331,7 @@
   HW.bulette = function* (B, step) {
     var R0 = B.roam, Gu = D.gulch, flags = R0.flags, BU = HW.BULETTE; if (flags[BU.flag]) return;
     D.sfx('encounter'); R0.token.anim = 'idle'; R0.token.animT = B.t;
-    var set = { list: BU.foes.map(function (f) { return f[0]; }), at: BU.at.slice(), how: 'up through the stone', flag: BU.flag, trig: ['hwBulette0', 'hwBulette1'], music: 'boss', line: L2.bulette,
+    var set = { list: BU.foes.map(function (f) { return f[0]; }), at: BU.at.slice(), how: 'up through the stone', flag: BU.flag, trig: ['hwBulette0', 'hwBulette1'], music: 'underroad', line: L2.bulette,
       place: function (B2, placed) {
         if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, BU.foes, BU.minGap);
         placed.forEach(function (u) { u.under = true; u.ethereal = true; }); // (under the stone till it comes up: js/battle.js makeFoe's `under`, js/ai.js burrower)
@@ -1059,14 +1059,14 @@
   HW.CROP.hw_causeway = 6;
   if (D.MAPS) { D.MAPS.hw_causeway_fight = HW.fightMap2(HW.CAUSEWAY, HW.CROP.hw_causeway, 43, [[20, 34], [21, 34], [22, 34], [23, 34], [21, 35], [22, 35]]); D.MAPS.hw_causeway_fight.hwBridge = { key: HW.CAUSEWAY, y0: HW.CROP.hw_causeway }; } // (the bridge's stone face on the grid map too: HW.BRIDGE_ART)
   // (the bench's fight is the one with the king: he stands with the four, held back -- `measure`, js/pyro.js)
-  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwroper', story: true, level: 6, map: 'hw_causeway_fight', name: 'The Thing by the Bridge', sub: 'the highway, leg two: the great cavern', music: 'boss', guests: ['pyro'], measure: true,
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwroper', story: true, level: 6, map: 'hw_causeway_fight', name: 'The Thing by the Bridge', sub: 'the highway, leg two: the great cavern', music: 'underroad', guests: ['pyro'], measure: true,
     intro: L2.roperBridge + ' It has an eye.',
     from: 'the first game\'s S.roper (a roper and two darkmantles; four darkmantles and two gricks with the king), sized for the four at 6 and the king held back as a fifth: a roper, two darkmantles, two gricks',
     won: 'IT LIES THERE LIKE A STALACTITE.', foes: HW.ROPER.foes.concat(HW.ROPER.king).map(function (f, i) { return { id: 'rp' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_causeway], hidden: true, roof: f[0] === 'roper' ? HW.ROPER.hang : undefined }; }), wave: null });
   // the fresh breach, y 8-32: the hole whole and the road either side of it, the party on the road south of the hole, the two under the stone
   HW.CROP.hw_delve = 8;
   if (D.MAPS) { D.MAPS.hw_delve_fight = HW.fightMap2(HW.DELVE, HW.CROP.hw_delve, 32, [[13, 24], [14, 24], [15, 24], [16, 24], [14, 25], [15, 25]]); D.MAPS.hw_delve_fight.hwArt = { key: HW.DELVE, y0: HW.CROP.hw_delve }; } // (the breach drawn on the grid map too: HW.BREACH_ART)
-  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwbulette', story: true, level: 6, map: 'hw_delve_fight', name: 'The Fresh Breach', sub: 'the highway, leg two: a hole a beast dug', music: 'boss', guests: ['pyro'], measure: true,
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwbulette', story: true, level: 6, map: 'hw_delve_fight', name: 'The Fresh Breach', sub: 'the highway, leg two: a hole a beast dug', music: 'underroad', guests: ['pyro'], measure: true,
     intro: L2.bulette, from: 'the first game\'s S.bulette (one bulette; two with the king), sized for the four at 6 and the king held back as a fifth: two',
     won: 'THERE IS NO RUNE FOR A HOLE A BEAST DUG.', foes: HW.BULETTE.foes.map(function (f, i) { return { id: 'bu' + i, kind: f[0], at: [f[1], f[2] - HW.CROP.hw_delve], under: true }; }), wave: null });
 })();

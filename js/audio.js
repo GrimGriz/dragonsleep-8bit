@@ -116,19 +116,26 @@
     arp: function (c) { return [[at(c, 0, 2), 2], [at(c, 2, 2), 2], [at(c, 0, 3), 2], [at(c, 1, 3), 2], [at(c, 2, 3), 2], [at(c, 1, 3), 2], [at(c, 0, 3), 2], [at(c, 2, 2), 2]]; },
     halves: function (c) { return [[at(c, 0, 2), 8], [at(c, 2, 2), 8]]; },
     whole: function (c) { return [[at(c, 0, 2), 16]]; },
-    gallop: function (c) { return [[at(c, 0, 2), 3], [at(c, 0, 2), 1], [at(c, 0, 3), 4], [at(c, 2, 2), 3], [at(c, 2, 2), 1], [at(c, 0, 3), 4]]; }
+    gallop: function (c) { return [[at(c, 0, 2), 3], [at(c, 0, 2), 1], [at(c, 0, 3), 4], [at(c, 2, 2), 3], [at(c, 2, 2), 1], [at(c, 0, 3), 4]]; },
+    stomp: function (c) { return [[at(c, 0, 2), 6], [at(c, 0, 2), 2], [at(c, 2, 2), 4], [at(c, 0, 2), 4]]; }, // (12-23, the road's five: a tread)
+    scuttle: function (c) { return [0, 3, 2, 3, 1, 3].map(function (d) { return [at(c, d, 2), 2]; }); }, // (a bar of 12: the same)
+    seven: function (c) { return [0, 0, 3, 0, 0, 2, 3].map(function (d) { return [at(c, d, 2), 2]; }); } // (a bar of 14: the same)
   };
   var PAD = {
     hold: function (c) { return [[at(c, 1, 4), 16]]; },
     stab: function (c) { return [[null, 4], [at(c, 1, 4), 2], [null, 2], [null, 4], [at(c, 1, 4), 2], [null, 2]]; },
     arp16: function (c) { var r = [], seq = [0, 1, 2, 3, 2, 1]; for (var i = 0; i < 16; i++) r.push([at(c, seq[i % seq.length], 4), 1]); return r; },
     arp8: function (c) { var r = []; for (var i = 0; i < 8; i++) r.push([at(c, [0, 1, 2, 1][i % 4], 4), 2]); return r; },
+    tick: function (c) { return [2, 1, 2, 1, 2, 1, 1].map(function (d) { return [at(c, d, 5), 2]; }); }, // (a bar of 14: tick, tock, and the beat it drops)
     none: function () { return [[null, 16]]; }
   };
   var DRUM = { // k kick, s snare, h hat, - rest (each char = one 16th)
     rock: 'k-h-s-h-k-k-s-h-', battle: 'k-hkshk-k-hksh-h', battle2: 'khhkshkhkkhkshsh', march: 'k---s---k-k-s---',
     light: 'k-------s---h---', drip: '--------h-------', none: '----------------',
     anvil: 'k-----h-k-----hh', // Solskaft: a hammer somewhere below, always
+    quarry: 'k--kh-s---k-h-s-', fall: 'k-s-ssk-s-ssssss', creep: 'k-----h-----k-h-', // (12-23, the road's five; these three a bar of 16)
+    skitter: 'k--h-hs--h-h', skitter2: 'k--h-ks--hhh', skitter3: 'k--s--s-ssss', // (a bar of 12)
+    clock: 'k-h-k-h-s-h-h-', clock2: 'k-hhk-hhs-hhs-', stopped: 'k-h-k-hs------', // (a bar of 14)
     footfall: 'k-----' // the corridor's 3/8: one soft step a bar (the hats went, 09-29: Griz didn't like them)
   };
   function parseMel(str, shift) {
@@ -144,13 +151,15 @@
   function buildSong(def) {
     // def.bar: 16ths to a chord (16, a 4/4 bar, unless the song says; the corridor is 3/8, so 6). def.shift moves the melody
     // and def.second by semitones. def.second, a written line, takes the second pulse from the pad pattern; def.third takes
-    // the triangle from the bass pattern and is written where it sounds (no shift).
+    // the triangle from the bass pattern and is written where it sounds (no shift). def.drumline (12-23): a DRUM pattern named for each chord, in place of one for the
+    // whole song. def.echo (12-23): the second pulse is the melody itself, that many 16ths late, round the loop. def.hush (12-23): the last that many 16ths silent in the second pulse and the bass.
     var chords = def.chords.split(/\s+/).map(chord), n = def.bar || 16;
-    var bass = [], pad = [], drums = [];
-    chords.forEach(function (c) {
+    var bass = [], pad = [], drums = [], kit = def.drumline ? def.drumline.split(/\s+/) : null;
+    if (kit && kit.length !== chords.length) console.warn('song drumline mismatch', def.id, kit.length, chords.length);
+    chords.forEach(function (c, ci) {
       bass = bass.concat((BASS[def.bass] || BASS.walk)(c, n));
       pad = pad.concat((PAD[def.pad] || PAD.none)(c, n));
-      var pat = DRUM[def.drums || 'none'];
+      var pat = DRUM[(kit && kit[ci]) || def.drums || 'none'];
       for (var i = 0; i < n; i++) drums.push([pat[i % pat.length] === '-' ? null : pat[i % pat.length], 1]);
     });
     var mel = parseMel(def.melody, def.shift);
@@ -162,6 +171,12 @@
       if (t !== chords.length * n) console.warn('song length mismatch (' + w[0] + ' line)', def.id, t, chords.length * n);
       if (w[0] === 'second') pad = line; else bass = line;
     });
+    if (def.echo) { // (the melody turned round by def.echo: its tail comes first, a note across the seam cut in two)
+      var left = def.echo, tail = [], head = mel.slice();
+      while (left > 0) { var nt = head.pop(), k = Math.min(nt[1], left); tail.unshift([nt[0], k]); if (nt[1] > k) head.push([nt[0], nt[1] - k]); left -= k; }
+      pad = tail.concat(head);
+    }
+    if (def.hush) [pad, bass].forEach(function (l) { for (var left = def.hush; left > 0;) { var nt = l.pop(), k = Math.min(nt[1], left); if (nt[1] > k) l.push([nt[0], nt[1] - k]); left -= k; } l.push([null, def.hush]); });
     return {
       id: def.id, step: 60 / def.bpm / 4, loop: def.loop !== false,
       tracks: [
@@ -311,6 +326,48 @@
       chords: 'Gm Gm Eb F Gm Gm Cm D Eb F Gm Gm Eb F D D',
       melody: 'G5.2 G5.2 D6.4 Bb5.2 A5.2 G5.4 | D5.4 G5.4 Bb5.8 | Eb6.2 D6.2 C6.2 Bb5.2 G5.8 | A5.4 C6.4 F6.8 | G5.2 G5.2 D6.4 Bb5.2 C6.2 D6.4 | G6.4 F6.4 D6.8 | Eb6.4 D6.4 C6.4 G5.4 | F#5.4 A5.4 D6.8 |' +
         ' Bb5.4 Eb6.4 G6.8 | F6.4 Eb6.4 C6.8 | D6.2 D6.2 Bb5.2 G5.2 D6.4 G6.4 | F6.2 Eb6.2 D6.2 C6.2 Bb5.8 | G5.4 Bb5.4 Eb6.4 G6.4 | F6.4 C6.4 A5.8 | A5.2 D6.2 F#6.2 A6.2 F#6.4 D6.4 | A5.8 F#5.8'
+    },
+    // THE ROAD'S FIVE (2026-12-23, songs1223 -- Griz: "I wanna do s fancy latest model check on flight soundtrack, i think the new ones need customization we've given previous
+    // flights", read as the fights'): the story battles built since the four above, by the same rule of 11-22 ("not all unique but maybe four varieties"), a song a place. Two are
+    // the game's own tunes turned to fight: `underroad` the highway's, `skylights` Solskaft's. The goblins at the cut seal, the squad, Torvald, the sect's blades and the rest keep
+    // `boss`. The tunes the seat's own, invented.json road-battle-songs-1223
+    underroad: { // what lives in the road's rock: gricks, roper, bulette, giant, xorns, the cut's walls, the trolls -- `highway` at a run (its eight bars, up an octave), then the rock's answer, low and heavy
+      bpm: 138, bass: 'stomp', pad: 'stab', duty: 0.25, padVol: 0.06, melVol: 0.15, drumVol: 0.11,
+      drumline: 'quarry quarry quarry quarry quarry quarry quarry fall quarry quarry quarry fall quarry quarry quarry fall',
+      chords: 'Am G F E Am G F E Dm Dm Am Am Bb Bb E E',
+      melody: 'A5.4 C6.4 E6.4 D6.4 | B5.4 D6.4 G5.8 | A5.4 C6.4 F6.6 E6.2 | G#5.8 B5.8 | E6.4 D6.4 C6.4 B5.4 | D6.6 C6.2 B5.8 | C6.4 A5.4 F5.4 A5.4 | E5.12 r.4 |' +
+        ' D5.2 D5.2 F5.4 D5.2 D5.2 A5.4 | G5.2 F5.2 E5.4 D5.8 | E5.2 E5.2 A5.4 E5.2 E5.2 C6.4 | B5.2 A5.2 G5.4 A5.8 | D6.4 Bb5.4 F5.4 D5.4 | F5.4 Bb5.4 D6.4 F6.4 | E6.4 B5.4 G#5.4 E5.4 | G#5.4 B5.4 E6.8'
+    },
+    thinwalls: { // the spiders that come through stone: Halldor's neck of rock, the nest, the Cocoon Gallery -- G minor in three, and the second voice is the tune itself come round again three 16ths late, from the other side
+      bpm: 144, bar: 12, bass: 'scuttle', echo: 3, duty: 0.25, duty2: 0.125, padVol: 0.07, melVol: 0.15,
+      drumline: 'skitter skitter2 skitter skitter2 skitter skitter2 skitter skitter2 skitter skitter2 skitter skitter2 skitter skitter2 skitter skitter3',
+      chords: 'Gm Gm Ebm Ebm Gm Gm Adim D Cm Cm Gm Gm Eb Adim D D',
+      melody: 'G5.3 Bb5.3 D6.6 | C#6.3 D6.3 Bb5.3 G5.3 | Gb5.3 Bb5.3 Eb6.6 | D6.3 Eb6.3 Bb5.3 Gb5.3 | G5.3 Bb5.3 D6.3 G6.3 | F#6.3 G6.3 D6.6 | Eb6.3 C6.3 A5.3 Eb5.3 | D5.3 F#5.3 A5.6 |' +
+        ' C6.6 Eb6.3 G6.3 | F6.3 Eb6.3 C6.6 | Bb5.6 D6.3 G6.3 | F6.3 D6.3 Bb5.6 | G5.3 Bb5.3 Eb6.3 G6.3 | A6.3 Eb6.3 C6.3 A5.3 | F#6.6 D6.3 A5.3 | F#5.3 A5.3 D6.6'
+    },
+    thirdlamp: { // the drow: their hold, the raid on Third Lamp, the fallback line -- F# minor, the tune off the beat like steps between footfalls; its last eight bars find the major, the lamp they came for
+      bpm: 148, bass: 'gallop', pad: 'arp16', duty: 0.125, padVol: 0.045, melVol: 0.17,
+      drumline: 'creep creep creep creep creep creep creep battle battle battle battle battle battle battle battle battle2 rock rock rock rock rock rock rock battle2',
+      chords: 'F#m F#m D C# F#m F#m Bm C# Bm Bm F#m F#m G G C# C# A E F#m D A E D C#',
+      melody: 'r.2 F#5.2 r.2 F#5.2 A5.2 G#5.2 F#5.4 | r.2 C#6.2 r.2 C#6.2 A5.2 G#5.2 F#5.4 | r.2 D6.2 r.2 D6.2 C#6.2 A5.2 F#5.4 | F5.6 G#5.2 C#6.8 | r.2 F#5.2 r.2 A5.2 C#6.2 D6.2 C#6.4 | F#6.6 E6.2 C#6.8 | D6.4 B5.4 F#5.4 B5.4 | G#5.4 F5.4 C#5.8 |' +
+        ' B5.6 C#6.2 D6.8 | F#6.6 E6.2 D6.4 B5.4 | C#6.6 D6.2 C#6.4 A5.4 | F#5.4 A5.4 C#6.8 | D6.4 B5.4 G5.4 B5.4 | G6.6 F#6.2 D6.8 | F6.4 G#6.4 F6.4 C#6.4 | B5.4 G#5.4 F5.8 |' +
+        ' C#6.8 E6.8 | B5.6 C#6.2 B5.4 G#5.4 | A5.4 C#6.4 F#6.8 | F#6.4 E6.2 D6.2 A5.8 | C#6.4 E6.4 A6.8 | G#6.6 F#6.2 E6.4 B5.4 | A5.4 D6.4 F#6.4 D6.4 | F6.8 G#5.8'
+    },
+    brokenclock: { // the General's Cut -- E minor in seven, a clock that drops a tick every bar over the clackers' hammers; the last bar the clock stops
+      bpm: 160, bar: 14, bass: 'seven', pad: 'tick', hush: 6, duty: 0.25, duty2: 0.125, padVol: 0.05, melVol: 0.16,
+      drumline: 'clock clock clock clock clock clock clock clock clock2 clock2 clock2 clock2 clock2 clock2 clock2 stopped',
+      chords: 'Em Em F F Em Em C B Am Am Em Em F F B B',
+      melody: 'E5.4 B5.4 Bb5.6 | A5.4 G5.4 E5.6 | F5.4 C6.4 B5.6 | A5.4 F5.4 C5.6 | E5.4 B5.4 Bb5.6 | G5.2 A5.2 B5.4 E6.6 | E6.4 C6.4 G5.6 | F#5.4 D#5.4 B4.6 |' +
+        ' C6.4 E6.4 A5.6 | C6.2 B5.2 A5.4 E5.6 | B5.4 E6.4 G6.6 | F#6.2 E6.2 D6.4 B5.6 | C6.4 F6.4 A6.6 | G6.2 F6.2 C6.4 A5.6 | D#6.4 F#6.4 B6.6 | A6.2 F#6.2 D#6.2 B5.2 r.6'
+    },
+    skylights: { // the Skylights: the glass over Solskaft held -- D minor, 32 bars: the giants at the wall, `solskaft` at a run, the street, and Solskaft's tune again an octave up, home in the major
+      bpm: 156, bass: 'pump', pad: 'arp16', duty: 0.25, padVol: 0.045, melVol: 0.15,
+      drumline: 'march march march march march march march fall battle battle battle battle battle battle battle battle2 rock rock rock rock rock rock rock battle2 battle battle battle battle battle battle battle2 fall',
+      chords: 'Dm Dm Bb Bb Gm Gm A A Dm C Dm Am Bb C Dm Dm F C Dm Bb F C Gm A Dm C Dm Am Bb C A D',
+      melody: 'D5.2 D5.2 r.2 D5.2 F5.4 D5.4 | A5.2 A5.2 r.2 A5.2 G5.4 F5.4 | D5.2 D5.2 r.2 D5.2 F5.4 Bb5.4 | D6.6 C6.2 Bb5.8 | G5.2 G5.2 r.2 G5.2 Bb5.4 D6.4 | G6.6 F6.2 D6.8 | E6.4 C#6.4 A5.4 E5.4 | A5.2 C#6.2 E6.2 G6.2 A6.8 |' +
+        ' D5.4 F5.4 A5.6 G5.2 | E5.4 G5.4 C6.8 | D5.4 A5.4 B5.4 A5.4 | G5.4 E5.4 A4.8 | F5.4 D5.4 Bb4.4 D5.4 | E5.4 G5.4 C6.6 Bb5.2 | A5.4 G5.2 F5.2 E5.4 C5.4 | D5.12 r.4 |' +
+        ' A5.4 C6.4 F6.8 | E6.6 D6.2 C6.4 G5.4 | F5.4 A5.4 D6.8 | D6.6 C6.2 Bb5.8 | C6.4 F6.4 A6.8 | G6.6 F6.2 E6.4 C6.4 | Bb5.4 D6.4 G6.4 D6.4 | C#6.4 E6.4 A5.8 |' +
+        ' D6.4 F6.4 A6.6 G6.2 | E6.4 G6.4 C6.8 | D6.4 A6.4 B6.4 A6.4 | G6.4 E6.4 A5.8 | F6.4 D6.4 Bb5.4 D6.4 | E6.4 G6.4 C7.6 Bb6.2 | A6.4 G6.2 F#6.2 E6.4 C#6.4 | D6.12 r.4'
     }
   };
   var SONGS = {};

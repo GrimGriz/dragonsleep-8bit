@@ -251,7 +251,7 @@
     if (B.camTo && !HW.sceneRun) yield* B.camTo({ gx: GC.SCREEN[0] + 1, gy: GC.SCREEN[1] + 4, gz: G.map.at(16, 7).gz }, D.iso.zoom, 40); // (the eye goes to the screen, and the General speaks over it)
     yield 24;
     if (!f[GC.SEEN]) { f[GC.SEEN] = 1; if (HW.sceneRun) yield* HW.sceneRun(B, { name: 'General Grimlock Grim' }, function () { return (function* () { yield { say: GG.WORDS.order }; })(); }, {}); else yield* GG.scene(B); }
-    var set = { list: GC.FOES.map(function (x) { return x[0]; }), at: [17, 5], how: 'out of the great screen', flag: GC.FLAG, trig: ['grimScreen'], music: 'boss', line: L.out,
+    var set = { list: GC.FOES.map(function (x) { return x[0]; }), at: [17, 5], how: 'out of the great screen', flag: GC.FLAG, trig: ['grimScreen'], music: 'brokenclock', line: L.out,
       place: function (B2, placed) { Gu.placeOn(B2, placed, GC.FOES, GC.MINGAP); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); GC.panesUp(B2); },
       onSpill: function (B2) { set.opening = Gu.seatOn(B2, GC.FOES, GC.MINGAP); } };
     GC.last = set; B.grimFight = { dark: false, routed: false };
@@ -272,7 +272,7 @@
   // ---------------------------------------------------------------- the same squares as a grid map, for the benches and a watched fight (data/fights.js's shape)
   if (D.MAPS) { var fm = D.MAPS.hw_grim_fight = HW.fightMap(GC.BRIDGE, 0, 24, [[15, 13], [16, 13], [17, 13], [18, 13], [16, 14], [17, 14]]);
     fm.name = 'The General\'s Cut'; fm.heights = HW.HEIGHTS[GC.BRIDGE].slice(0, 25); fm.grimPit = true; fm.grimScreen = GC.SCREEN.slice(); fm.lights = [[GC.SCREEN[0] + 2, GC.SCREEN[1] + 1, 40, 'violet']]; fm.exitName = 'into the tunnel, west'; }
-  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwgeneral', story: true, level: 7, map: 'hw_grim_fight', name: 'The General\'s Cut', sub: 'off the highway, leg three', music: 'boss',
+  if (D.FIGHTS) D.FIGHTS.push({ id: 'hwgeneral', story: true, level: 7, map: 'hw_grim_fight', name: 'The General\'s Cut', sub: 'off the highway, leg three', music: 'brokenclock',
     intro: 'The great screen snaps on, bright as noon. Beholda steps down out of it, and the stone round the walls gets up and is grimlocks.',
     from: 'the story build lane\'s M; his 10-18 pour and his 12-22 answers', won: 'THE SCREEN IS DARK.', foes: GC.FOES.map(function (f, i) { return { id: 'gc' + i, kind: f[0], at: [f[1], f[2]] }; }), wave: null });
   var enter0 = BP && BP.enter;

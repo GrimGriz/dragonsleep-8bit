@@ -92,7 +92,7 @@
     });
     unseen(B);
     var spec = NS.FOES.slice(0, 1 + NS.SPIDERS);
-    var set = NS.last = { list: spec.map(function (q) { return q[0]; }), at: NS.HER.slice(), how: 'out of the walls', flag: 'broodWon', trig: ['hwBrood'], music: 'boss', line: R.say8('deep.broodIntro'),
+    var set = NS.last = { list: spec.map(function (q) { return q[0]; }), at: NS.HER.slice(), how: 'out of the walls', flag: 'broodWon', trig: ['hwBrood'], music: 'thinwalls', line: R.say8('deep.broodIntro'),
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, 3); placed.forEach(function (u) { if (u.kind === 'phasespider') u.ethereal = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
       onSpill: function (B2) { // (Halldor and his four fan out along the chamber's mouth, in front of the party)
         Object.keys(NS.SEATS).forEach(function (k) { var u = M.guestUnit(B2, k), q = NS.SEATS[k]; if (!u || !D.grid.canStand(u, q[0], q[1])) return; u.x = q[0]; u.y = q[1]; u.tween = null; u.facing = D.spr.facingFor(0, -1); }); D.grid.setup(B2.map, B2.units); B2.cache = null;

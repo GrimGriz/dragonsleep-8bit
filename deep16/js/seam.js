@@ -24,7 +24,7 @@
   });
   HW.SEALS[KEY] = HW.SEALS[KEY].concat(SM.WALL.map(function (q) { return [q[0], q[1], 'seam']; }));
   HW.ROOMS[KEY] = HW.ROOMS[KEY].concat([[SM.BOX[0], SM.BOX[1], SM.NECK[0] + 1, SM.BOX[1] + SM.BOX[3] - 1, 'the dig']]);
-  N4.FIGHTS.xorns = { key: KEY, flag: 'xornDone', any: true, rects: [[13, 19, 1, 9]], at: [10, 22], how: 'out of the wall', minGap: 2, keep: L.keep, done: 'deep.xornDone', line: function () { return R.say8('deep.xorn'); },
+  N4.FIGHTS.xorns = { key: KEY, flag: 'xornDone', any: true, music: 'underroad', rects: [[13, 19, 1, 9]], at: [10, 22], how: 'out of the wall', minGap: 2, keep: L.keep, done: 'deep.xornDone', line: function () { return R.say8('deep.xorn'); },
     foes: [['xorn', 10, 21], ['xorn', 10, 25]], from: [[18, 23], [13, 23]], south: [21, 42], north: [21, 1],
     after: function* (B) { C.give(C.state(B), 'diamond', 1); D.sfx('chest'); B.card(R.wrap([L.gem, R.say8('g.got', { item: DS.DATA.items.diamond.name }).replace('{item}', DS.DATA.items.diamond.name)]), 360); yield 30; } };
   var map0 = HW.MAPX[KEY], where0 = HW.WHEREX[KEY], flo0 = HW.FLOORX[KEY];

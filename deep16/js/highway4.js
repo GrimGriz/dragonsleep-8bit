@@ -134,19 +134,19 @@
   HW.FIT[N4.LINED] = HW.FIT[N4.DEEP].concat(N4.wall.map(function (x, i) { return { id: 'line' + i, k: 'skcart_p1', cells: [i % 3 === 1 ? 'crate_low' : 'crate_tall'], at: [x, N4.LINE[1]], stand: 'the crates' }; }));
   N4.lined = function (f) { return !!(f && f.raidWon); };
   N4.FIGHTS = {
-    fallback: { key: N4.DEEP, flag: 'fallbackDone', rects: [[5, 27, 11, 1], [5, 12, 13, 1]], at: [12, 18], how: 'over the crates', minGap: 3, keep: L.lineKeep, done: 'deep.fallbackDone',
+    fallback: { key: N4.DEEP, flag: 'fallbackDone', music: 'thirdlamp', rects: [[5, 27, 11, 1], [5, 12, 13, 1]], at: [12, 18], how: 'over the crates', minGap: 3, keep: L.lineKeep, done: 'deep.fallbackDone',
       line: function () { return R.say8('deep.fallback') + ' ' + R.say8('deep.fallbackIntro'); },
       foes: [['drow', 12, 17]].concat([[9, 19], [10, 19], [11, 19], [13, 19], [14, 19], [15, 19], [9, 17], [14, 17]].map(function (q) { return ['drowling', q[0], q[1]]; })) }, // (one captain, "a captain's voice", and eight: 5,500 by the DMG, a hair under HARD at 8)
-    naga: { key: N4.WATER, flag: 'nagaDone', rects: [[11, 21, 2, 1]], at: N4.RISE[0], how: 'out of the water', minGap: 1, swims: true, keep: L.waterKeep, done: 'deep.nagaDone',
+    naga: { key: N4.WATER, flag: 'nagaDone', music: 'undertow', rects: [[11, 21, 2, 1]], at: N4.RISE[0], how: 'out of the water', minGap: 1, swims: true, keep: L.waterKeep, done: 'deep.nagaDone',
       line: function () { return [].concat(R.say8('deep.naga')).join(' '); }, foes: N4.RISE.map(function (q) { return ['waterelemental', q[0], q[1]]; }) },
-    trolls: { key: N4.CUT, flag: 'trollsDone', rects: [[8, 21, 1, 14]], at: [4, 27], how: 'from the back of the hole', minGap: 2, keep: L.trollKeep, done: 'deep.trollsDone', line: function () { return L.trollsUp; }, foes: [['troll', 4, 25], ['troll', 4, 29]] },
-    elementals: { key: N4.CUT, flag: 'elementalDone', rects: [[8, 15, 8, 1]], at: [8, 13], how: 'out of the walls', minGap: 2, keep: L.cutKeep, done: 'deep.elementalDone', line: function () { return R.say8('deep.elemental'); }, foes: [['earthelemental', 8, 12]] } // (one, as the first game's words have it, "the rock stands up on legs of rock"; two till 12-23, QUEUE item 19: it is the last fight of a bedless stretch, met with a seventh of the slots left)
+    trolls: { key: N4.CUT, flag: 'trollsDone', music: 'underroad', rects: [[8, 21, 1, 14]], at: [4, 27], how: 'from the back of the hole', minGap: 2, keep: L.trollKeep, done: 'deep.trollsDone', line: function () { return L.trollsUp; }, foes: [['troll', 4, 25], ['troll', 4, 29]] },
+    elementals: { key: N4.CUT, flag: 'elementalDone', music: 'underroad', rects: [[8, 15, 8, 1]], at: [8, 13], how: 'out of the walls', minGap: 2, keep: L.cutKeep, done: 'deep.elementalDone', line: function () { return R.say8('deep.elemental'); }, foes: [['earthelemental', 8, 12]] } // (one, as the first game's words have it, "the rock stands up on legs of rock"; two till 12-23, QUEUE item 19: it is the last fight of a bedless stretch, met with a seventh of the slots left)
   };
   N4.last = null; // (the last one laid: the benches read it)
   N4.fight = function* (B, id) {
     var F = N4.FIGHTS[id], R0 = B.roam, f = R0.flags, t = R0.token, Gu = D.gulch; if (!F || f[F.flag] || (!f.raidWon && !F.any)) return; // (F.any: a fight that waits for no raid, js/seam.js)
     R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('encounter');
-    var set = N4.last = { id: id, list: F.foes.map(function (q) { return q[0]; }), at: F.at.slice(), how: F.how, flag: F.flag, trig: F.rects.map(function (r, i) { return 'hw4F_' + id + i; }), music: 'boss', swims: F.swims, line: F.line(),
+    var set = N4.last = { id: id, list: F.foes.map(function (q) { return q[0]; }), at: F.at.slice(), how: F.how, flag: F.flag, trig: F.rects.map(function (r, i) { return 'hw4F_' + id + i; }), music: F.music || 'boss', swims: F.swims, line: F.line(),
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, F.foes, F.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); } };
     yield* M.inPlace(B, 'hw4' + id, set);
     if (R0.mode === 'over' || D.top() !== B) return; // (lost: the floor's own end)

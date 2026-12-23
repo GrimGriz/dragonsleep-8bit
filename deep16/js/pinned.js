@@ -149,7 +149,7 @@
     });
     clearNpc(B, ['halldorPin', 'pinA', 'pinB']); PN.guestsIn(B);
     var spec = PN.FOES.slice(0, king ? PN.FOES.length : PN.ALONE);
-    var set = PN.last = { king: king, list: spec.map(function (q) { return q[0]; }), at: PN.FOES[0].slice(1), how: 'out of the walls', flag: 'pinnedWon', trig: ['hwPinned'], music: 'boss', line: R.say8('deep.spidersIntro'),
+    var set = PN.last = { king: king, list: spec.map(function (q) { return q[0]; }), at: PN.FOES[0].slice(1), how: 'out of the walls', flag: 'pinnedWon', trig: ['hwPinned'], music: 'thinwalls', line: R.say8('deep.spidersIntro'),
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, PN.minGap); placed.forEach(function (u) { u.ethereal = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); }, // (in the rock till they step out of it: js/ai.js spider)
       onSpill: function (B2) { // (the garrison's three on their own side of the cavern, not round the party)
         Object.keys(PN.SEATS).forEach(function (k) { var u = M.guestUnit(B2, k), q = PN.SEATS[k]; if (!u) return; u.x = q[0]; u.y = q[1]; u.tween = null; u.facing = D.spr.facingFor(0, 1); }); D.grid.setup(B2.map, B2.units); B2.cache = null;
