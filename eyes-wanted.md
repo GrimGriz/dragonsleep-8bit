@@ -45,6 +45,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 20 -- the consult
+- built: the king's word, Ingrith at the toll counter and walking down with the four, the door open the width of one dwarf, the Sunshaft Staff, no credits, the walk home; `deep16/js/consult.js`
+- see it: the door, `deep16/?roam=hw_door&at=11,10&face=0,-1&hour=12&lvl=9&guest=ingrith&flags=pyroMet,captainHome,raidWon,wordBelow,fallbackDone,nagaDone,elementalDone,deepDoorSeen,deepDoorLooked,highwaySecured,roadHeld,pyroConsent,ingrithEscort` (E at the door). Her ask, `deep16/?roam=solskaft&at=9,28&face=0,-1&hour=12&lvl=9&flags=pyroMet,pyroArrived,captainHome,raidWon,wordBelow,mustered,highwaySecured,roadHeld,pyroConsent`
+- judge: does the door opening and shutting land; does the end sit right with no credits after it; is Ingrith easy to find behind the counter; the king's "Did she look back?"
+
 ### 2026-12-23 -- the rests seat, the road to Deepholm's door, item 26 -- a rest where they stand
 - built: Rope Trick by a rope that is kept, and both rest spells on the road's floors (`deep16/js/fieldai.js`, `js/menu.js`); the two blades stand outside the dome at the waking (`deep16/js/copper.js`)
 - see it: the game itself, on a road floor with a rope or a Dome Whorl in the pack: M, MAGIC, Aurdin, L2 Rope Trick or L3 Tiny Hut. No door shows it: `?roam=` floors keep no game, so the card seat needs a staged one
@@ -61,7 +66,8 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: a road scene moves the camera to its subject, and stands the creatures there while it is told; the words under Third Lamp's relit tower play at last (js/highway.js HW.showAt, HW.onLaid)
 - see it: the raid, `deep16/?roam=hw_lamp3&at=11,49&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,nestCrushed`, north a few steps (add `&watch` and it fights itself); the nest, `deep16/?roam=hw_nest&at=10,18&face=0,-1&hour=12&lvl=7&guest=halldor&flags=captainFound,captainHome,petition,pyroTrusts,nestNames`; Deepholm's door, `deep16/?roam=hw_door&at=11,14&face=0,-1&hour=1&lvl=8`
 - judge: does the camera's move help or get in the way; is the raid too dark to follow; does Brann lighting the lamp land
-- commits: `66e391e9` and the one after it, branch `claude/road-to-deepholm`
+- and since: Halldor and his four walking with the party; violet edges on the drow in the raid; the Tiny Hut's dome, drawn in code (cast on a road floor). Judge: five dwarves round the party, good or a crowd; do the edges help
+- commits: `66e391e9`, `7c317104`, `ae594740`, `9b1145d5`, branch `claude/road-to-deepholm`
 
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 24 -- after the raid, what Pyro orders
 - built: Third Lamp's three states after it, the two crossbows and the gate at the wide seal, Geir going home on the road, Second Lamp's two, the neck being walled, the king's one line; `deep16/js/afterraid.js`

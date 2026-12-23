@@ -1,7 +1,7 @@
 # The queue -- the road to Deepholm's door
 
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
-`building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
+`building (eyes):` nobody (item 22 looked at twice; the consult, 20, is still to be looked at once it lands)
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
 `building (label):` nobody
@@ -54,9 +54,9 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
    - **Move sizes only where a stretch falls short,** its last fight first (the nest, the raid, the hold, the cut). Numbers and places only, never a creature's own stats; spread a fight one fireball empties before growing it. What is already re-sized stands if its stretch comes out right.
    - **The way round it, answered 12-23:** *"Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."* So a night anywhere is meant to be possible, and bought: a whorl each (250 silver, Percy's and the garrison's stores). Do not block it. Measure each stretch with no hut, then say what one hut in the middle buys, and what silver the party really has by then against 250. If the road pays so much that a whorl is small change, say so for Griz; do not re-price it. A WAIT with no hut and no camp must not give the same night for nothing: check that, and one long rest in 24 hours.
    - The General's, the cleric and the blades are not re-sized. FOR-GRIZ 11 and 16 carry the before and after.
-20. [ ] **The consult** [15, after it]. As built, no credits. (12-23: no longer waits for 19; the caves seat takes it after 24.) *Done when* Ingrith goes through and the party walks home.
+20. [x] (`afc47e0c`) **The consult** [15, after it]. As built, no credits. (12-23: no longer waits for 19; the caves seat takes it after 24.) *Done when* Ingrith goes through and the party walks home.
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
-22. [x] (`66e391e9` `7c317104`) **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
+22. [x] (`66e391e9` `7c317104`, again `ae594740` `9b1145d5`) **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
 24. [x] (`4f06a446`) **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
 25. [ ] **The Skylights on the clock** [The Skylights on the road]. A seat of its own, `deep16/js/skycall.js`. Day 12, one constant; the runner for the king on any floor he walks; the way up; the `edifice` fight with its XP; back to what they left; or no runner, and it happens, at hand or away. *Done when* it is benched from each floor the king can stand on, with Halldor pinned, with him beside the party, with the king away and the party in Silverton, in Solskaft and on leg four, and across a save.
@@ -70,6 +70,18 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 20, the consult -- 2026-12-23, the caves lane, `afc47e0c`
+
+- **Built:** `deep16/js/consult.js`, the first game's scene and words. The king's word at the vault doors on `highwaySecured`; Ingrith behind the toll counter in Sólskaft; she walks down as a guest; E at the door, or a word with Dagny, plays it; the Sunshaft Staff, offered to Aurdin's hands; the one ruled milestone, 5,000 each; `expansionDone`.
+- **Left out, as asked:** the credits, THE ROAD IS HELD, the shop line. The walk home is on foot or by the wheels at their price.
+- **Mine to overrule:** she sets the way to the door as she did to the breach, and the party breaks off as it did then. She cannot be lost in a fight. She will not go up into Silverton: out of the vault doors she is back at her counter. Afterwards Dagny gives the talk behind the door a week, and the king asks once whether Ingrith looked back.
+- **The journal:** `thedoor` is in it, with the marker at each step.
+- **Bench `roadconsult1223`,** 13 checks: from the king's word to the door, home on foot to Second Lamp, the morning, and a save with her along. **Seen:** stills of the open door and the counter. **Not seen:** the scene in motion.
+- **Seat gate:** GATE20
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `afc47e0c` · the story build · The consult at Deepholm's door: Ingrith walked down the held road, the door open the width of one dwarf, the Sunshaft Staff, and home, with no credits; bench `roadconsult1223` (a cloud seat) · *"Build to the wall"*
 
 ### Item 27, the Pocket DM's label counts hit points -- 2026-12-23, the label lane, `7d913cf`
 
@@ -113,6 +125,36 @@ In a whole walk from Sólskaft the first three are met lower than that (52 to 79
 PATCHLOG lines, drafted:
 - 2026-12-23 · `44d53143` · the story build · The road's fights sized by the stretch between beds, with hit points and spell slots carried (`dev/stretch-probe.py`); random groups grow with the guests (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
 - 2026-12-23 · `44d53143` · the story build · The lamps' hearths keep one long rest in 24 hours; bench `roadnights1223` (a cloud seat) · *"testing the resource management (i.e. spell slots) over multiple fights"*
+
+### Item 22 again, the second look -- 2026-12-23, the eyes seat, `ae594740` `9b1145d5`
+
+What the first report left, where code could settle it; the answers nobody had played; the Skylights' call and a hut night.
+
+| Stop | What was seen |
+|---|---|
+| Halldor and his four | **Fixed:** all five walk with the party, seen, from the yard on, in Sólskaft and on the road. |
+| Sif | **Fixed as far as stock goes:** another cloak and another figure than Hroar's. Her face is still the bearded one, the only dwarf face in stock: art-wanted 154. |
+| "The lamp is out" | **Fixed:** said in a dark room. |
+| The gallery's ledge | **Fixed:** a violet light on the two drow while the words point at them; the fight opens on "Then the stalagmites move." |
+| The raid | **Fixed in part:** every foe has a violet edge, a look only, no rule touched. The drow's own darkness still hides the party when it falls on them. |
+| The cleric, yielding | **Fixed:** he goes down, on his own drawn row. |
+| The cleric, asked (all four questions), killed | Right. Vivian lifting the paper, and his catching her, were not played here; the bench has them. |
+| The blades: HE WENT DOWN, NOTHING TO SAY, ASK THEM | Right. **Fixed:** an answer ran past its button (it reads "THEY ARE TWO. YOU ARE NOT." now), and "The camp is very quiet" was said on a road. |
+| The hold's shaft and bare square; the climb down | Right. The climb up was not looked at. |
+| The gold marker | **Fixed:** it keeps under the floor's cards. |
+| Dagny | **Fixed:** she says who she is before she writes them down. |
+| The Skylights, with the king | The runner and his words right. **Fixed:** he stood on top of the party. The one fight watched, the computer playing at 7, was lost to the glass in round 13. |
+| The Skylights, in Silverton, and told after by Thyra | Right. The fight there was watched to round 7. |
+| A hut night on the road, and the blades outside it | Right. **Fixed:** the morning said the dome thinned and went, and no dome was ever drawn. There is one now, in code. |
+| The consult (20) | Not landed when this was written. Not looked at. |
+
+- **Checks changed because the behaviour did:** `roaddoor1223` reads Dagny's three lines from wherever the road held left her.
+- **Benches run on the merged tree, all clean:** `roadseen`, `roadpetition`, `roadword`, `roadafter`, `roadnest`, `roadhold`, `roadcleric`, `roadblades`, `roaddoor`, `roadraid`, `roadpinned`, `skycall`, `skyfight`, `fieldrest`.
+- **Seat gate, for the gate seat:** my one full run was RED on `roadraid1223` alone (74 other checks ok, 313 s), on the relief not being counted; it was RED without my commits too, and is mended since. No full run of mine on this tree.
+- **A bench that fails by chance:** `roadraid1223` wants Brann to walk more than two squares to the tower; one run in a few, the fight ends beside it and he walks one or two. The game is right.
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `ae594740` `9b1145d5` · the story build · The road's second look: Halldor and his four seen walking with the party, the cleric down when he yields, the drow edged in the dark raid, the Tiny Hut's dome drawn (a cloud seat) · *"Build to the wall"*
 
 ### Item 22, the road seen in motion -- 2026-12-23, the eyes seat, `66e391e9` `7c317104`
 
@@ -159,7 +201,7 @@ PATCHLOG lines, drafted:
 - **Also left, everywhere on the road:** the journal's gold marker is drawn over the arrival card's words when it points that way.
 - **Changed:** `raid.js`, `wordbelow.js`, `pinned.js`, `petition.js`, `nest.js`, `warway.js`, `highway4.js`, `copper.js`, `afterraid.js`, `roadheld.js`, a line or a few each; the machinery in `highway.js`; one line in `counter.js`, two in `ui.js`.
 - **Bench `roadseen1223`,** 9 checks: the camera and the figures at six scenes, the lost mark, the morning's word. `roadpetition1223` reads that word on the new floor now.
-- **Seat gate:** still running at this commit; the result is in the next one.
+- **Seat gate:** RED on `roadraid1223` alone, not from this item; see the second look, above.
 
 PATCHLOG lines, drafted:
 - 2026-12-23 · `66e391e9` · the story build · The words under Third Lamp's relit tower and Sif's at the broken seal are said in the played game; both were lost when a big floor was laid; bench `roadseen1223` (a cloud seat)
