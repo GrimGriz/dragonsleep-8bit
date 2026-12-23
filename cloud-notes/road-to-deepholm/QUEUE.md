@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building:` nobody
+`building:` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
 `status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
