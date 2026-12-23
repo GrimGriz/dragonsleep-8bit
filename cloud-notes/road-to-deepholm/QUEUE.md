@@ -3,7 +3,7 @@
 `building (xp):` nobody
 `building (stair):` nobody (item 29 done, the review and the draft)
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
-`building (eyes):` nobody (item 22 done, looked at twice, the consult too)
+`building (eyes):` the eyes and card seat, 2026-12-23 20:31Z (the stair in motion, the cards, the PATCHLOG; for item 31)
 `building (skylights):` nobody
 `building (rests):` nobody
 `building (label):` nobody

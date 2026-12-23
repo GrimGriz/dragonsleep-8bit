@@ -187,7 +187,7 @@
         S.by(`"It saw a crew go up with three things, and it saw ${c} surface hand${c === 'one' ? '' : 's'} bring three things down. That is a line it has not had to write in seventy years."`); // (its end KEPT)
         S.by(S.f.stairIn ? ST.doorFor(S) : `"Our front door opens for you: ${c === 'one' ? 'you' : 'the ' + c + ' of you'}, and nobody else. Not the town. Not the council. You."`);
         if (!S.f.shieldTaken) {
-          S.by(`"One more line tonight. The door-warden Audun's line ended at the Third Lamp, and his shield is still on his bones, at the foot of the second wedge."`); // KEPT (deep.ingrithWarrant)
+          S.by(`"One more line ${ST.dark(ST.now()) ? 'tonight' : 'today'}. The door-warden Audun's line ended at the Third Lamp, and his shield is still on his bones, at the foot of the second wedge."`); // KEPT (deep.ingrithWarrant), but for the hour
           S.by(`"The ledger releases it to you. Take it off him yourself. Nobody hands the dead's gear across; that is the law."`);
         }
       },
@@ -270,7 +270,7 @@
     if (!ST.inPlay(B)) { if (next0) next0.apply(this, arguments); return; }
     var f = B.roam.flags;
     if (id === 'ingrithStair') { ST.clear(B); ST.stopped(B); ST.herAt(B, [[21, 23], [20, 22], [22, 23], [23, 22]]); }
-    if (id === 'ingrith') { f.crewMet = 1; if (!f.crewDealt) { f.crewDealt = 1; ST.sackUp(B, 'deep.sackDropped'); } SK.crewGone(B); if (turned) ST.stand(B, 'wheelwright', [[28, SK.Y(2)]]); ST.herAt(B, [[28, SK.Y(6)], [28, SK.Y(5)], [30, SK.Y(6)]]); }
+    if (id === 'ingrith') { f.crewMet = 1; if (!f.crewDealt) { f.crewDealt = 1; ST.sackUp(B, 'deep.sackDropped'); } SK.crewGone(B); if (turned) ST.stand(B, 'wheelwright', [[28, SK.Y(2)]]); ST.herAt(B, [[28, SK.Y(6)], [28, SK.Y(5)], [30, SK.Y(6)]]); ST.herTwo(B); }
   };
   ST.stopped = function (B) { var f = B.roam.flags; f.stairStopped = 1; f.crewDealt = 1; };
   ST.sackUp = function (B, key) { if (SK.packHas(B, 'crewsack')) return; R.give(B, 'crewsack', 1, 'the night crew'); D.sfx('chest'); B.card(R.wrap([].concat(C.L(key), C.L('g.got', { item: DS.DATA.items.crewsack.name }))), 300); };
@@ -279,6 +279,8 @@
     var u = D.stairShow.figure(B, id, q, [t.x - q[0], t.y - q[1]]); u.stairFig = 1; u.bystander = true; u.noArea = true; B.units.push(u); D.grid.setup(B.map, B.units); B.cache = null; return u;
   };
   ST.herAt = function (B, sqs) { return ST.stand(B, 'ingrith', sqs); };
+  // the two of the garrison told behind her, up the tier from her: the troopers' own figure
+  ST.herTwo = function (B) { var h = B.units.filter(function (u) { return u.stairFig && u.npc === 'ingrith'; })[0]; if (!h) return; [1, 2].forEach(function (n) { var sq = [[h.x, h.y - n], [h.x, h.y - n - 1], [h.x + 1, h.y - n], [h.x - 1, h.y - n]].filter(function (q) { return D.grid.canStand(h, q[0], q[1]); }), u = ST.stand(B, 'garrison' + n, sq); if (u) { u.name = 'A trooper of the garrison'; if (D.SHEETS.trooper_p1) u.sheet = 'trooper_p1'; } }); };
   ST.clear = function (B, id) { B.units = B.units.filter(function (u) { return !(u.stairFig && (!id || u.npc === id)); }); D.grid.setup(B.map, B.units); B.cache = null; };
   ST.trailBeat = function (s) { if (H.trail) H.trail('beat', 'the drained stair: ' + s); };
   // settled: the door, the shield's warrant, and what it pays
@@ -303,7 +305,7 @@
     if (id === 'catch') {
       f.crewMet = 1; if (S.asked.viv && S.end === 'dealt') f.crewOwed = 1;
       if (S.end === 'left') f.crewLeft = 1;
-      if (S.end === 'cut') { ST.paidOff(B); f.crewCut = 1; SK.crewGone(B); yield 30; ST.herAt(B, [[28, SK.Y(5)], [30, SK.Y(5)], [28, SK.Y(6)]]); yield* ST.play(B, 'ingrithLate'); return; }
+      if (S.end === 'cut') { ST.paidOff(B); f.crewCut = 1; SK.crewGone(B); yield 30; ST.herAt(B, [[28, SK.Y(5)], [30, SK.Y(5)], [28, SK.Y(6)]]); yield* ST.camHer(B); yield* ST.play(B, 'ingrithLate'); return; }
       if (S.end === 'fight') {
         ST.turned = !!S.turned; SK.crewGone(B, true); f.wheelwrightRan = 0; B.roam.lastOutcome = null;
         var CS = SK.CREW, F0 = D.fight && D.fight('crew'), ids = CS.IDS.filter(function (k) { return !(S.turned && k === 'wheelwright'); });
@@ -312,40 +314,51 @@
       return;
     }
     if (id === 'ingrith') { ST.settle(B, 'caught'); ST.clear(B); return; }
-    if (id === 'ingrithLate') { ST.taskOn(B); ST.clear(B); return; }
+    if (id === 'ingrithLate') { ST.taskOn(B); ST.clear(B); ST.herAt(B, [[28, SK.Y(4)], [28, SK.Y(5)], [28, SK.Y(3)]]); return; } // (she said she would sit there, and is there till they are off the floor)
     if (id === 'ingrithBack') { ST.settle(B, f.crewCut ? 'paid, and put back' : 'late, and put back'); ST.clear(B); return; }
     if (id === 'solved' || id === 'solvedHalls') { SK.packTake(B, 'crewsack'); f.stairSolved = 1; f.sackReturned = 1; SK.renownDown(); B.card(R.wrap([].concat(C.L('deep.renownDown'))), 240); ST.settle(B, 'solved'); return; }
     if (th && f.thingMail && f.thingHammer && f.thingRing && !SK.packHas(B, 'crewsack')) { R.give(B, 'crewsack', 1, 'bought back'); D.sfx('chest'); B.card(R.wrap([L.sack]), 360); }
   };
   ST.kindOf = function (id) { return id === 'crewSkell' ? 'crewman' : SK.CREW.KIND[id]; }; // (Skell waits: no scene names him -- the review, 12-23. The built crew of data/fights.js keeps him)
 
+  ST.onTold = function (B, id, o, S) {
+    var n = o.narr || ''; if (!ST.live) return;
+    if (id === 'wheel' && /Then there is nobody there/.test(n)) ST.clear(B, 'fifth');
+    if (id === 'wheel' && /They go up the daytime way/.test(n)) ST.clear(B);
+    if (id === 'catch' && /They go up the stair/.test(n)) { var stays = S && S.turned; B.units = B.units.filter(function (u) { return !(typeof u.npc === 'string' && SK.isCrew(u.npc) && !(stays && u.npc === 'wheelwright')); }); D.grid.setup(B.map, B.units); B.cache = null; } // (the wheelwright who came over has a line to her yet)
+  }; // (the floor is drawn live behind the words: he goes as he is said to)
+
   // ---------------------------------------------------------------- THE WHEEL ON THE LANDING (grid squares of the Wet)
   ST.WHEEL = { AT: { hask: [21, 22], wheelwright: [20, 23], crewA: [22, 23], crewSkell: [23, 23] }, FIFTH: [23, 22], IN: [20, 17, 23, 23], LAMP: [21, 23], PROP: [20, 24] };
   ST.near = function (t) { var a = ST.WHEEL.IN; return t.x >= a[0] && t.x <= a[2] && t.y >= a[1] && t.y <= a[3]; };
   ST.lay = function (B) { // (the four stood there, their lamp lit, and the fifth while the Keeper is in the water)
     var f = B.roam.flags, WH = ST.WHEEL, R0 = B.roam; if (R0.stairLaid) return; R0.stairLaid = 1;
-    Object.keys(WH.AT).forEach(function (id) { ST.stand(B, id, [WH.AT[id]]); });
+    Object.keys(WH.AT).forEach(function (id) { ST.stand(B, id === 'crewSkell' ? 'crewA' : id, [WH.AT[id]]); }); // (the second hand as the fight has him, a crewman: in Skell's hood he was the masked man's double)
     if (!f.keeperDone) { var u = ST.stand(B, 'crewA', [WH.FIFTH]); if (u) { u.npc = 'fifth'; u.name = 'A man in a vizard'; u.id = 'ss_fifth'; if (D.SHEETS.bandit_p1) u.sheet = 'bandit_p1'; u.facing = D.spr.facingFor(0, 1); } }
     ST.lampOn(true);
   };
   ST.lampOn = function (on) { var d = R.def; if (!d || !d.wet) return; d.ownLights = (d.ownLights || []).filter(function (l) { return l.id !== 'stairLamp'; }); if (on) d.ownLights.push({ id: 'stairLamp', kind: 'map', x: ST.WHEEL.LAMP[0], y: ST.WHEEL.LAMP[1], bright: 10, dim: 20, color: 'fire', flame: true, seep: true }); };
   ST.lift = function (B) { B.roam.stairLaid = 0; ST.clear(B); ST.lampOn(false); };
   ST.cam = function* (B, at) { var t = B.roam.token, q = at || [t.x, t.y]; if (B.camTo) yield* B.camTo({ gx: q[0], gy: q[1], gz: B.map.gz(q[0], q[1]) }, D.iso.zoom, 24); if (D.ui && D.ui.clampCam) D.ui.clampCam(); }; // (as js/solskaft.js SK.camOn: the view to them and back)
+  ST.LOW = 2; // (squares: the view held that far over what is told of, so a narration's box is above it and not on it -- 12-23, seen in play)
+  ST.camLow = function* (B, x, y) { var n = ST.LOW, m = B.map; if (B.camTo) yield* B.camTo({ gx: x - n, gy: y - n, gz: m.gz(Math.round(x), Math.round(y)) }, D.iso.zoom, 24); if (D.ui && D.ui.clampCam) D.ui.clampCam(); };
+  ST.camHer = function* (B) { var t = B.roam.token, u = B.units.filter(function (w) { return w.stairFig && w.npc === 'ingrith'; })[0]; if (u) yield* ST.camLow(B, (t.x + u.x) / 2, (t.y + u.y) / 2); };
   ST.wheelScene = function* (B) {
     var R0 = B.roam, t = R0.token; R0.path = null; t.anim = 'idle'; t.animT = B.t; ST.lay(B);
     B.units.forEach(function (u) { if (u.stairFig) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); });
-    yield* ST.cam(B, [21, 21]); yield 20;
+    yield* ST.camLow(B, 21, 22); yield 20;
     yield* ST.play(B, 'wheel');
     if (D.top() === B && R.def && R.def.wet) { ST.clear(B, 'fifth'); yield* ST.cam(B, null); }
   };
   ST.wheelFight = function* (B, S) {
     var R0 = B.roam, f = R0.flags, Gu = D.gulch, WH = ST.WHEEL, F0 = D.fight && D.fight('crew'), spec = SK.CREW.IDS.map(function (id) { return [ST.kindOf(id)].concat(WH.AT[id]); });
-    ST.clear(B); R0.stairLaid = 0; R0.lastOutcome = null;
+    ST.clear(B); R0.stairLaid = 0; R0.lastOutcome = null; R0.stairFight = 1; // (while it is fought: the gather after a win stands the party on the landing, and the crew's scene played again from its first word -- 12-23, seen in play)
     yield* R.encounter(B, 'set', { list: spec.map(function (s) { return s[0]; }), at: spec[0].slice(1), line: L.fight, how: 'on the landing', music: F0 && F0.music,
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, 1); }, onSpill: function (B2) { if (Gu && Gu.seatOn) Gu.seatOn(B2, spec, 1); } });
+    R0.stairFight = 0;
     if (R0.lastOutcome !== 'won' || R0.mode === 'over' || D.top() !== B) { R0.stairLeft = 1; return; } // (away from it: they are at the wheel still, tonight or tomorrow)
     if (!f.keeperDone) { f.stairMask = 1; B.card(R.wrap([L.mask]), 260); yield 60; }
-    ST.lampOn(false); ST.stopped(B); ST.herAt(B, [[21, 23], [20, 22], [22, 23], [23, 22], [22, 21]]); yield* ST.play(B, 'ingrithStair', {});
+    ST.lampOn(false); ST.stopped(B); ST.herAt(B, [[21, 23], [20, 22], [22, 23], [23, 22], [22, 21]]); yield* ST.camHer(B); yield* ST.play(B, 'ingrithStair', {});
   };
   // through the door with her: the five not left, the water back behind them, and the mission's end is up in the street
   ST.through = function* (B) {
@@ -362,9 +375,9 @@
     if (!ST.inPlay(B) || !B.roam.flags.stairClock) { yield* scene0.apply(this, arguments); return; }
     if (!SK.crewHere(B.roam.flags)) return; var t = B.roam.token;
     B.units.forEach(function (u) { if (typeof u.npc === 'string' && SK.isCrew(u.npc)) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); });
-    yield* SK.camOn(B, SK.CREW.CAM); yield* ST.play(B, 'catch'); if (D.top() === B && R.def && R.def.key === SK.BELOW) yield* SK.camOn(B, null);
+    yield* SK.camOn(B, [SK.CREW.CAM[0], SK.CREW.CAM[1], ST.LOW]); yield* ST.play(B, 'catch'); if (D.top() === B && R.def && R.def.key === SK.BELOW) yield* SK.camOn(B, null);
   };
-  SK.ingrithDown = function* (B, cut) { if (!ST.inPlay(B) || !B.roam.flags.stairClock || cut) { yield* down0.apply(this, arguments); return; } if (ST.turned) ST.stand(B, 'wheelwright', [[28, SK.Y(2)], [28, SK.Y(3)]]); ST.herAt(B, [[28, SK.Y(6)], [28, SK.Y(5)], [30, SK.Y(6)], [30, SK.Y(4)]]); yield* ST.play(B, 'ingrith', { turned: ST.turned }); ST.turned = false; };
+  SK.ingrithDown = function* (B, cut) { if (!ST.inPlay(B) || !B.roam.flags.stairClock || cut) { yield* down0.apply(this, arguments); return; } if (ST.turned) ST.stand(B, 'wheelwright', [[28, SK.Y(2)], [28, SK.Y(3)]]); ST.herAt(B, [[28, SK.Y(6)], [28, SK.Y(5)], [30, SK.Y(6)], [30, SK.Y(4)]]); ST.herTwo(B); yield* ST.camHer(B); yield* ST.play(B, 'ingrith', { turned: ST.turned }); ST.turned = false; if (D.top() === B) yield* SK.camOn(B, null); };
   // the wedge before it is robbed, and one that never was: a family in its row
   ST.unrobbed = function (f) { return inGame(f) && !f.crewMet && !f.crewCut && !f.stairLate && !f.stairTask && !f.sackReturned && !ST.atDead(f); };
   SK.nicheSay = function (n) { var B = D.battle, f = B && B.roam && B.roam.flags; if (n && n.kind === 'pried' && f && ST.unrobbed(f)) return [SK.stone8(n.key8, [n.wi, n.ti, n.kind]), SK.L(SK.BT8.dead)]; return niche0.apply(this, arguments); };
@@ -390,10 +403,10 @@
     B.card(R.wrap([R.say8(f.keeperDone ? 'deep.puddleStill' : 'deep.puddle'), L.whole]), 420); yield 60;
   };
   // (the crew first: nobody puts a hand on the mark or wades past four men and a wheel)
-  ['markScene', 'stairScene'].forEach(function (k) { var s0 = R[k]; R[k] = function* (B) { if (ST.inPlay(B) && ST.atWheel(B.roam.flags)) { yield* ST.wheelScene(B); return; } yield* s0.apply(this, arguments); }; });
+  ['markScene', 'stairScene'].forEach(function (k) { var s0 = R[k]; R[k] = function* (B) { if (B.roam.stairFight) return; if (ST.inPlay(B) && ST.atWheel(B.roam.flags)) { yield* ST.wheelScene(B); return; } yield* s0.apply(this, arguments); }; });
   var landed0 = R.landed;
   R.landed = function* (B) {
-    var f = B.roam.flags;
+    var f = B.roam.flags; if (B.roam.stairFight) return null;
     if (R.def && R.def.wet && ST.inPlay(B)) {
       var nr = ST.near(B.roam.token); if (!nr) B.roam.stairLeft = 0; // (walked off from it: they ask again)
       if (nr && !B.roam.stairLeft && ST.atWheel(f)) { yield* ST.wheelScene(B); return 'trigger'; }
@@ -424,8 +437,8 @@
     if (k === 'lift') { ST.lift(B); if (ST.near(B.roam.token) && !f.stairStopped) { B.card(R.wrap([L.gone]), 260); yield 30; } return; }
     if (k === 'crewIn') { yield* SK.relay(B); return; }
     if (k === 'crewOff') { SK.crewGone(B); return; }
-    if (k === 'ingrithLate' || k === 'ingrithBack') { var t = B.roam.token; ST.herAt(B, [[t.x, t.y + 1], [t.x, t.y - 1], [t.x + 1, t.y], [t.x - 1, t.y]].filter(function (q) { return D.grid.canStand(t, q[0], q[1], { ghost: true }); })); }
-    yield* ST.play(B, k);
+    if (k === 'ingrithLate' || k === 'ingrithBack') { var t = B.roam.token; ST.clear(B); ST.herAt(B, [[t.x, t.y + 1], [t.x, t.y - 1], [t.x + 1, t.y], [t.x - 1, t.y]].filter(function (q) { return D.grid.canStand(t, q[0], q[1], { ghost: true }); })); yield* ST.camHer(B); }
+    yield* ST.play(B, k); if (/^ingrith/.test(k) && D.top() === B) yield* SK.camOn(B, null);
   };
   H16.BEATS.unshift({ due: function (B) { return !!ST.kind(B); }, play: ST.beat });
 
