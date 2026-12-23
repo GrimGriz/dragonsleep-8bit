@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building:` nobody
+`building:` session_01P3PGuG9NYAwCoh2a74zVqZ, 2026-12-23T06:11Z, a fix to item 4 (GitHub's gate, hwbay1210); item 5 is free
 `status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
