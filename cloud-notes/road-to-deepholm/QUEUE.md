@@ -34,9 +34,9 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 9. [ ] **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.
 10. [x] (`c12e5b6`) **The drow's way** [8, 9]. `hw_gallery` and its fight, `hw_drowhold` and the drider's. The shaft, the untouched crates. *Done when* walked from the cut seal to the shaft and back; both fights benched 40 at level 8.
 11. [x] (`c12e5b6`) **The caves to the Warded Fort, cave side** [10, 11]. `hw_deepway` with its camp pocket and its own random table, `hw_fortfoot` and the shut ward-wall. *Done when* walked from the hold to the wall and back with a night camped in the pocket, and the wall opens to nothing the party can do.
-12. [x] (`4777d12c`) **The copper scraper** [The copper scraper]. Torvald on hw_madecut, every branch: let go, told, lifted, caught, held and spared, held and dead; his fight on the floor. The trace in the pocket if item 11 is in. *Done when* each branch sets `torvaldFate` and leaves him gone from the road.
-13. [x] (`4777d12c`) **Those behind him** [The copper scraper]. The blades at the next rest of any kind, and on the road if there was none; the watch, the five answers, the lie, the circle-back. *Done when* each answer is played in a camp and in a lamp's bed, the road meeting once; the fight benched 40 at 9, surprised and not.
-14. [x] (`14886949`) **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
+12. [x] (`4777d126`) **The copper scraper** [The copper scraper]. Torvald on hw_madecut, every branch: let go, told, lifted, caught, held and spared, held and dead; his fight on the floor. The trace in the pocket if item 11 is in. *Done when* each branch sets `torvaldFate` and leaves him gone from the road.
+13. [x] (`4777d126`) **Those behind him** [The copper scraper]. The blades at the next rest of any kind, and on the road if there was none; the watch, the five answers, the lie, the circle-back. *Done when* each answer is played in a camp and in a lamp's bed, the road meeting once; the fight benched 40 at 9, surprised and not.
+14. [x] (`1488694d`) **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
 15. [ ] **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
 16. [ ] **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
 17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
@@ -50,7 +50,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
 
-### Items 14, 12, 13 and 21, leg four's lane -- 2026-12-23, the leg four seat, `14886949` `4777d12c` `faaf7956` `8a28e619`
+### Items 14, 12, 13 and 21, leg four's lane -- 2026-12-23, the leg four seat, `1488694d` `4777d126` `faaf7956` `8a28e619`
 
 **The lane is done.** Everything on leg four sleeps till `raidWon` (item 9 sets it), so an old save at the door walks home through quiet floors; till item 9 is in, the doors below carry the flag.
 
@@ -91,8 +91,8 @@ Measured, 40 fights each, the class tactics playing the four (`python dev/legfou
 - **Stand-ins:** the garrison's cart crates for the line. The seam wears leg one's truesilver. Art asked: 151.
 
 PATCHLOG lines, drafted:
-- 2026-12-23 · `14886949` · the story build · Leg four's four fights stand on its floors: the drow's crate line, the two in the black water, the cut's walls, and an optional troll hole; bench `roadfights1223` (a cloud seat) · *"first draft build the unbuilt"*
-- 2026-12-23 · `4777d12c` · the story build · The copper scraper is met on the made road short of Deepholm's door, and the sect's two blades come after him at the party's next rest or on its way out of Third Lamp; benches `roadcleric1223`, `roadblades1223` (a cloud seat) · *"And that the copper scraper and those pursuing them can be encountered"*
+- 2026-12-23 · `1488694d` · the story build · Leg four's four fights stand on its floors: the drow's crate line, the two in the black water, the cut's walls, and an optional troll hole; bench `roadfights1223` (a cloud seat) · *"first draft build the unbuilt"*
+- 2026-12-23 · `4777d126` · the story build · The copper scraper is met on the made road short of Deepholm's door, and the sect's two blades come after him at the party's next rest or on its way out of Third Lamp; benches `roadcleric1223`, `roadblades1223` (a cloud seat) · *"And that the copper scraper and those pursuing them can be encountered"*
 - 2026-12-23 · `8a28e619` · the story build · The seam and its two xorns, optional, off the last stretch below Third Lamp; the road's paving there and on leg four is solid stone; bench `roadfights1223` (a cloud seat) · *"Pull the seam or put it optional"*
 
 ### Item 17, the look -- 2026-12-23, a builder seat (the caves lane)
