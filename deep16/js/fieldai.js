@@ -40,7 +40,9 @@
     } };
     m.props.push(p); m.sorted = null; return { p: p, off: function () { if (end == null) end = B.t; } };
   };
-  FA.hutDue = function (B) { return !!(B && B.roam && B.roam.hutNight && B.roam.mode === 'walk' && !B.menu); };
+  // THE DOOR TO SEE IT (an eyes card's; ?roam=<a road floor>&hut): the hut's night the floor's next beat, once, nothing cast and nothing carried
+  FA.door = function (B) { var q = String(R.q || ''); if (!/[?&]roam=/.test(q) || !/[?&]hut(&|=|$)/.test(q) || FA.doorDone === q || !B || !B.roam || B.roam.mode !== 'walk' || B.t < 60 || FA.tentWhy(B)) return; FA.doorDone = q; B.roam.hutNight = 1; B.card(R.wrap([DS.DATA.text['g.tinyHut'].t]), 260); };
+  FA.hutDue = function (B) { FA.door(B); return !!(B && B.roam && B.roam.hutNight && B.roam.mode === 'walk' && !B.menu); };
   FA.hutPlay = function* (B) {
     B.roam.hutNight = 0; B.roam.path = null; H.trail('rest', 'the Tiny Hut, on ' + R.def.key); var dm = FA.dome(B); yield 90; // (the whorl's words read before the dark, the dome over them)
     var hrs = H.LONG_HOURS, h1 = (M.hourNow(R.q, B) + hrs) % 24, def = R.def, s0 = def.save; if (!(R.house() && H.playing)) B.roam.hour = h1;
