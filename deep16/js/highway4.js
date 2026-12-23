@@ -6,6 +6,7 @@
      hw_blackwater  the black water whole, and the causeway over it: deep both sides, nothing stands in it, the two squares of stones the one way across (item 14: what stands up)
      hw_madecut     the paving changes under your feet; the troll hole off the west side, nobody home (item 14); the cut (item 14); then N4.MEET, the made road where a man
                     comes the other way (item 12)
+     hw_door        Deepholm's door (its own head, below)
    Two hours a march and three to the door: nine for the leg (the briefing seat). The king does not walk it (js/highway3n.js). No saves here. */
 'use strict';
 (function () {
@@ -35,8 +36,7 @@
     hello3: 'The road runs on north, laid now and not carved. In the west wall the rock stands open.',
     mid: 'Here the carved road ends and a made road begins: dressed stone, laid, not cut. The first since Sólskaft.',
     hole: 'A cavern off the west side of the road, and a smell in it like a butcher\'s yard in summer. Gnawed bones, some of them carters\'. Whatever lives here is out.',
-    cut: 'The made road goes into a cut with sheer walls. Nobody has dressed them. They look less like something dug than like something that moved over to let the road by.',
-    north: 'The made road runs on, dressed stone all the way, and at the far end of it there is a light that is not a lamp. That is the last march, and not this one.'
+    cut: 'The made road goes into a cut with sheer walls. Nobody has dressed them. They look less like something dug than like something that moved over to let the road by.'
   };
   function noise(x, y) { var s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return s - Math.floor(s); }
   function inR(r, x, y) { return x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]; }
@@ -81,7 +81,7 @@
   HW.FLOORX[N4.DEEP] = function (def) { def.rubble = true; def.hwDress = N4.DEEP; }; // (its crates from stock, as the lamps' are; the rock stays the cave's: no HW.DRESSED box)
   HW.FIT[N4.DEEP] = N4.CRATES.map(function (q, i) { return { id: 'crate' + i, k: 'skcart_p1', cells: [i === 1 ? 'crate_tall' : 'crate_low'], at: q }; }); // (leg four's own table; its drow wait for flag wordBelow, as hw3's do)
   HW.FLOORX[N4.CUT] = function (def) { def.rubble = true; def.hwMade = N4.MADE; def.bones = [[5, 26], [7, 30], [4, 28]]; };
-  HW.HELLOS[N4.DEEP] = L.hello; HW.ARRIVE[N4.DEEP] = L.arrive; HW.HELLOS[N4.WATER] = L.hello2; HW.ARRIVE[N4.WATER] = L.arrive2; HW.HELLOS[N4.CUT] = L.hello3; HW.ARRIVE[N4.CUT] = L.arrive3; HW.NORTH[N4.CUT] = L.north;
+  HW.HELLOS[N4.DEEP] = L.hello; HW.ARRIVE[N4.DEEP] = L.arrive; HW.HELLOS[N4.WATER] = L.hello2; HW.ARRIVE[N4.WATER] = L.arrive2; HW.HELLOS[N4.CUT] = L.hello3; HW.ARRIVE[N4.CUT] = L.arrive3;
   var say = function (cx, id, rect, text) { cx.trig.push({ id: id, rect: rect, on: 'step', script: 'hw:sign', text: text, once: true }); };
   HW.MAPX[N4.DEEP] = function (cx) { say(cx, 'hw4Crates', [14, 26, 2, 4], L.crates); };
   HW.MAPX[N4.WATER] = function (cx) { say(cx, 'hw4StonesS', [11, N4.POOL[1], 2, 1], L.stones); say(cx, 'hw4StonesN', [11, N4.POOL[0], 2, 1], L.stones); };
@@ -98,7 +98,7 @@
   HW.NEXT[HW.LAMP3].north = to(N4.DEEP, UP, L.marchN);
   HW.NEXT[N4.DEEP] = { south: to(HW.LAMP3, DOWN, L.marchS), north: to(N4.WATER, UP, L.marchN2) };
   HW.NEXT[N4.WATER] = { south: to(N4.DEEP, DOWN, L.marchS2), north: to(N4.CUT, UP, L.marchN3) };
-  HW.NEXT[N4.CUT] = { south: to(N4.WATER, DOWN, L.marchS3), north: null }; // (Deepholm's door: QUEUE item 4)
+  HW.NEXT[N4.CUT] = { south: to(N4.WATER, DOWN, L.marchS3), north: null }; // (north: Deepholm's door, below)
 
   // THE MADE ROAD LOOKS LAID: the highway sheet's own paving (hwfloor_p1 block_y, its dressed blocks, the causeway's -- pave_y was tried and reads as dirt at the game's size) on every '=' from def.hwMade north
   if (iso && iso.load) {
@@ -108,4 +108,75 @@
       return load0.apply(this, arguments);
     };
   }
+
+  // ================================================================ DEEPHOLM'S DOOR (PLAN 15, QUEUE item 4): the end of the road, bare
+  // The first game's threshold (content/maps/threshold.json) turned onto the road: the made road into a small paved court, the bench, the weigh-station, the tariff board, the toll
+  // grille and Dagny Scalebeam, and across the north wall the door. The art desk's own pieces, drawn 12-02 and laid nowhere till now (deepholmdoor_p1): its wall pieces run along x,
+  // so they all stand on the north wall, the one the eye sees. Dagny stands in the court beside her grille (the sheet shows nothing through the bars). It does not open here: the
+  // consult is item 20's, roadHeld and highwaySecured item 15's. It saves; no bed, no random fights
+  var DS4 = N4.DOORAT = { sheet: 'deepholmdoor_p1', court: [5, 4, 18, 13], door: [10, 4], grille: [14, 4], board: [8, 4], weigh: [15, 12], bench: [5, 8], dagny: [15, 6] };
+  HW.DOOR = 'hw_door';
+  Object.assign(L, { // (the seat's drafts: invented.json hw4-door-1223; the first game's own by their keys)
+    marchN4: 'Three hours north on dressed stone. The light at the end of it grows until it has a floor and a lintel, and then it is a line of gold under something shut.',
+    marchS4: 'Three hours back down the made road, south, with the gold line going small behind you.',
+    arrive4: 'The paving opens into a court swept so clean that you look back at your own boot-marks. It is warm here. It has not been warm since Sólskaft.',
+    lookDoor: 'Deepholm\'s door. Three dwarves tall and wider than the road, timber banded in iron, set in dressed stone with not a rune on it. Along the foot of it, all the way across, a line of gold light.',
+    tryDoor: 'The door is timber as thick as you are deep, and iron over that, and when you put a hand to it you feel it hum: wheels, water, a great many feet. A city, going about its evening.',
+    notTonight: '"Deepholm. Not tonight."',
+    weigh: 'The weigh-station. The weights are honest. Nobody here would know how to make them otherwise.',
+    bench: 'A stone bench, worn in the middle by four days\' worth of the tired.'
+  });
+  HW.ROWS[HW.DOOR] = road(91, function (x, y0) {
+    var y = y0 - 8, c = DS4.court; if (y < 0) return '#'; if (y > 16) return '';
+    if (y >= c[1] && y <= c[3] && x >= c[0] && x <= c[2]) return '=';
+    if (y > c[3] && x === 11 || y > c[3] && x === 12) return '=';
+    return y > c[3] && x >= 9 && x <= 14 ? '.' : '#';
+  }).slice(8);
+  HW.STATIONS[HW.DOOR] = 1; HW.DRESSED[HW.DOOR] = [4, 3, 19, 14]; HW.ROOMS[HW.DOOR] = [DS4.court.concat(['the court'])]; HW.FACES[HW.DOOR] = {};
+  if (HW.DRESS_SHEETS.indexOf(DS4.sheet) < 0) HW.DRESS_SHEETS.push(DS4.sheet);
+  HW.FIT[HW.DOOR] = [
+    { id: 'door', k: DS4.sheet, cells: ['door_closed'], at: DS4.door, foot: [3, 1], wall: true, stand: 'the door' },
+    { id: 'grilleL', k: DS4.sheet, cells: ['toll_grille_left'], at: DS4.grille, wall: true, stand: 'the toll grille' }, { id: 'grilleR', k: DS4.sheet, cells: ['toll_grille_right'], at: [DS4.grille[0] + 1, DS4.grille[1]], wall: true, stand: 'the toll grille' },
+    { id: 'board', k: DS4.sheet, cells: ['tariff_board'], at: DS4.board, wall: true, stand: 'the tariff board' },
+    { id: 'weigh', k: DS4.sheet, cells: ['weigh_station_x'], at: DS4.weigh, foot: [2, 1], stand: 'the weigh-station' }, { id: 'bench', k: DS4.sheet, cells: ['bench_y'], at: DS4.bench, foot: [1, 2], stand: 'a stone bench' }
+  ];
+  HW.FOLK4 = [{ id: 'dagny', at: DS4.dagny, dir: 'left', kind: 'trooper', sheet: 'dagny_p1', job: 'Dagny Scalebeam, at the grille' }];
+  HW.folk4Of = function (id) { return HW.FOLK4.filter(function (p) { return p.id === id; })[0] || null; };
+  HW.WHO.dagny = { name: 'Dagny Scalebeam', sheet: 'pt_dagny', side: 'right' };
+  HW.FLOORX[HW.DOOR] = function (def) { def.hud = 'Deepholm\'s Door'; def.hwDress = HW.DOOR; def.hwMade = 99; (def.people || []).forEach(function (p) { var f = HW.folk4Of(p.id); if (f) p.kind = f.kind; }); };
+  HW.MAPX[HW.DOOR] = function (cx) {
+    var t = cx.trig, use = function (id, rect, text) { t.push({ id: id, rect: rect, on: 'use', script: 'hw:sign', text: text }); };
+    t.push({ id: 'hw4Door', rect: DS4.door.concat([3, 1]), on: 'use', script: 'hw2:deepDoor' }, { id: 'hw4Grille', rect: DS4.grille.concat([2, 1]), on: 'use', script: 'hw2:dagny' });
+    use('hw4Board', DS4.board.concat([1, 1]), [].concat(R.say8('deep.tariffRead')).join(' ')); use('hw4Weigh', DS4.weigh.concat([2, 1]), L.weigh); use('hw4Bench', DS4.bench.concat([1, 2]), L.bench);
+    if (!cx.flags.deepDoorSeen) t.push({ id: 'hw4DoorSee', rect: [5, 12, 14, 1], on: 'step', script: 'hw2:doorSee' });
+    cx.lights.push({ id: 'doorglow', kind: 'map', x: DS4.door[0] + 1, y: DS4.door[1], bright: 10, dim: 15, color: 'fire' }, { id: 'grillelamp', kind: 'map', x: DS4.grille[0], y: DS4.grille[1], bright: 15, dim: 15, color: 'fire' });
+    cx.npcs = HW.FOLK4.map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
+  };
+  Object.assign(HW.USE_NAMES, { hw4Door: 'Deepholm\'s door', hw4Grille: 'the toll grille', hw4Board: 'the tariff board', hw4Weigh: 'the weigh-station', hw4Bench: 'the bench' });
+  HW.WHEREX[HW.DOOR] = function (t) { return t.y <= DS4.court[3] ? 'the court before the door' : 'the end of the made road'; };
+  HW.HELLOS[HW.DOOR] = ''; HW.ARRIVE[HW.DOOR] = L.arrive4; HW.ROADS.push(HW.DOOR);
+  M.FLOORS[HW.DOOR] = { src: HW.DOOR, own: true, map: HW.map(HW.DOOR), door: HW.DOOR, place: 'Deepholm\'s Door', sub: 'the end of the road', save: true, clock: true, iso: true,
+    rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; }, gates: { south: [11, 34, [0, -1]], bay: [11, 10, [0, -1]] } };
+  var W4 = D.world;
+  if (W4 && W4.DOORS) { W4.DOORS[HW.DOOR] = { roam: HW.DOOR, gates: { bay: [0, 1] } }; if (W4.APPROACH) W4.APPROACH[HW.DOOR] = { mi: 4, z: Infinity }; } // (a door with no site of its own, as the lamps')
+  HW.NEXT[N4.CUT].north = { key: HW.DOOR, at: [11, 34, [0, -1]], hours: 3, lines: [L.marchN4] };
+  HW.NEXT[HW.DOOR] = { south: { key: N4.CUT, at: DOWN, hours: 3, lines: [L.marchS4] }, north: null };
+  // her three lines in turn (the first game's dagnyIdx), and the door in her mouth
+  HW.dagnySays = function* (B) {
+    var f = B.roam.flags, i = f.dagnyIdx || 0; f.dagnyIdx = i + 1;
+    yield* HW.scene(B, { name: 'Dagny Scalebeam', what: 'at the grille' }, function* (sc) { yield sc.by(HW.WHO.dagny, [].concat(R.say8('deep.dagny' + (1 + i % 3))), ['attentive', 'counting', 'remembering'][i % 3]); });
+  };
+  HW.SCRIPTS2['hw2:dagny'] = function* (B) { yield* HW.dagnySays(B); };
+  // (the first E on it is a look, the thing they walked four days to; every E after is a hand on it)
+  HW.SCRIPTS2['hw2:deepDoor'] = function* (B) { D.sfx('popup'); var f = B.roam.flags; if (!f.deepDoorLooked) { f.deepDoorLooked = 1; B.card(R.wrap([L.lookDoor]), 420); yield 20; return; } yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'shut' }, function* (sc) { yield sc.narr([L.tryDoor]); yield sc.by(HW.WHO.dagny, [L.notTonight], 'firm'); }); };
+  HW.SCRIPTS2['hw2:doorSee'] = function* (B) { var f = B.roam.flags; if (f.deepDoorSeen) return; f.deepDoorSeen = 1; D.sfx('popup'); yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the end of the road' }, function* (sc) { yield sc.narr([].concat(R.say8('deep.doorSee'))); }); };
+  var T = D.town, people4 = T.people, fire4 = T.fire;
+  T.people = function (B) {
+    people4.apply(this, arguments); if (!R.def || R.def.key !== HW.DOOR) return;
+    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && HW.folk4Of(u.npc); if (f) { u.sheet = f.sheet; u.name = f.job; if (D.spr && D.spr.prefetch) D.spr.prefetch([f.sheet]); } });
+  };
+  T.fire = function* (B, trig) {
+    if (!(R.def && R.def.key === HW.DOOR && trig.town === 'talk' && trig.npc === 'dagny')) { yield* fire4.apply(this, arguments); return; }
+    var u = B.units.filter(function (x) { return x.npc === 'dagny'; })[0], t = B.roam.token; if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); yield* HW.dagnySays(B);
+  };
 })();

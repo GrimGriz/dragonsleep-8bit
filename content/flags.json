@@ -147,6 +147,8 @@
     "pyroAtThird": "set and cleared, read: deep16/js/highway3n.js (the king stopped at Third Lamp, the edge of Deepholm's road: he stands in the station till the party leaves south or by the wheel, 12-23)",
     "lamp3Met": "set, read: deep16/js/highway3n.js (Third Lamp's arrival played, Geir's first words, 12-23)",
     "lamp3circle": "set: deep16/js/highway2.js (Third Lamp's great wheel woken by the first crossing to or from it, HW.LAMPS[3].lit); read: deep16/js/highway2.js, deep16/js/highway3n.js (12-23)",
+    "deepDoorSeen": "set, read: deep16/js/highway4.js (Deepholm's door come upon, deep.doorSee said, 12-23)",
+    "deepDoorLooked": "set, read: deep16/js/highway4.js (the first E on Deepholm's door, a look; the next is a try, 12-23)",
     "pyroNorthCut": "set, read: deep16/js/highway3n.js (the king's one line at the north cut's mouth, said once, 12-23)",
     "pyroWaits": "set and cleared: deep16/js/highway3.js (the king waits on the king's road at the mouth of the General's Cut while the four are in it, 12-23)",
     "measureDrawn": "set: deep16/js/highway2.js (the road's fights in which the king drew the second mace, a count -- that fight's XP halved, his 09-30b); read: deep16/js/highway2.js (Second Lamp's night)",

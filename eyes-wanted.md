@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 4 -- Deepholm's door, bare
+- built: `hw_door`, the made road's end: the court, Dagny, the grille, the board, the weigh-station, the bench, the door in the art desk's own pieces; a save; the walk from Second Lamp to it whole; `deep16/js/highway4.js`
+- see it: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=20&lvl=8`, spots 11,12 (the door come upon), 11,5 (E: a look; E again: a try), 14,5 (E: Dagny), 8,5 (the board)
+- judge: is the door as big as four days' walk deserves; does Dagny read as keeping the grille from where she stands; is "Deepholm. Not tonight." right with nothing after it
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 3 -- leg four, bare
 - built: three floors past Third Lamp, `hw_deeproad`, `hw_blackwater`, `hw_madecut`; random fights only, no set fights or people yet; `deep16/js/highway4.js`
 - see it: `deep16/?roam=hw_blackwater&at=11,34&face=0,-1&hour=12&lvl=8`, spots 11,27 (the first of the stones), 11,21 (the middle of the causeway); `deep16/?roam=hw_madecut&at=11,41&face=0,-1&hour=12&lvl=8`, spots 11,34 (the paving changes), 6,27 (the troll hole, empty), 11,15 (the cut); `deep16/?roam=hw_deeproad&at=11,42&face=0,-1&hour=12&lvl=8`, spot 14,28 (the crates)

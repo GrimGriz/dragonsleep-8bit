@@ -721,3 +721,24 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwncut_p1`, six cells, each anchored at the top vertex of its first square. Laid by `deep16/js/highway3n.js` in the stand-ins' places.
+
+## 143. Dagny behind her toll grille (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: `deepholmdoor_p1`'s two grilles with nothing behind the bars, and Dagny (`dagny_p1`) standing in the court beside them (`deep16/js/highway4.js`, floor `hw_door`). Not sent.
+
+ATTACH, in this order: `deep16/art/deepholmdoor_p1.png`, `deep16/art/dagny_p1.png`, `deep16/art/pt_dagny.png`.
+
+```text
+DAGNY AT HER GRILLE -- a wall piece for a tactics game, one sheet. Attached: 1 our great door's pieces: the two narrow toll grilles in it are the stone, the bars, the angle and the size to match; 2 the woman as she walks in our game; 3 her face, close. Isometric view from above; the wall runs down to the right, and one floor square is a flat diamond 64 pixels wide and 32 tall.
+
+THE TOLL GRILLE, two squares wide: one dressed-stone wall piece the height of the attached grilles, with a single wide barred window at a dwarf's chest height, a stone counter under it worn smooth at the front edge, and a shallow tray cut in the counter for coin. Behind the bars a small lit office: shelves of ledgers, a lamp, warm yellow light.
+
+Three versions of the same piece, the stone and the bars the same in all three, pixel for pixel:
+1 EMPTY: the office lit and nobody in it.
+2 DAGNY AT THE GRILLE: the dwarf woman of the attached pictures seated behind the bars, seen from the chest up: braided hair streaked with grey, dark green coat, a round steel brooch with a level balance beam across it, an open ledger before her. Four frames, side by side: she writes, writes, looks up, looks down.
+3 SHUT: a wooden shutter closed behind the bars, no light.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: cells `toll_grille_wide_empty`, `toll_grille_wide_dagny` (4 frames) and `toll_grille_wide_shut` added to `deepholmdoor_p1`, each two squares along x on the sheet's own anchor. Laid by `deep16/js/highway4.js` where the two narrow grilles stand.
