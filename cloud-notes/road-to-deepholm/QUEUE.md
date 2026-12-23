@@ -2,7 +2,7 @@
 
 `building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:35Z, item 9
 `building (leg four):` session_01P3PGuCz5r5uFXKAqm4PDMi, 2026-12-23T15:07Z, item 14
-`building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 17
+`building (caves):` nobody
 `status:` ready
 
 **His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
@@ -40,7 +40,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 15. [ ] **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
 16. [ ] **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
 17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
-17a. [ ] **The look of what came after:** Third Lamp taken and won back, the raid, and whatever else is laid after 17. *Done when* a picture of each has been looked at.
+17a. [x] **The look of what came after:** Third Lamp taken, Third Lamp won back, the broken seal, the nest: a picture of each looked at.
 18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
 19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
 20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
@@ -52,7 +52,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 ### Item 17, the look -- 2026-12-23, a builder seat (the caves lane)
 
-- **Looked at, a picture each:** hw_ncut, hw_pinned, hw_sealroad (cut), hw_lamp3 (held), hw_deeproad, hw_blackwater, hw_madecut (both ends), hw_door, and the five caves. None is a bare rectangle.
+- **Looked at, a picture each:** hw_ncut, hw_pinned, hw_sealroad (cut), hw_lamp3 (held), hw_deeproad, hw_blackwater, hw_madecut (both ends), hw_door, hw_nest, the five caves, and since the raid landed Third Lamp dark and Third Lamp relit. None is a bare rectangle.
 - **In place already, laid by the seats that built them:** `hwfloor_p1` on every made and carved square, its dressed blocks on the causeway and from the midpoint sign north; the shore round the black water; `lamptower_p1` burning at Third Lamp; `deepholmdoor_p1` across the court's north wall.
 - **Left as it is:** the road's edges against raw cave are cut square. `hwfloor_p1` has edge pieces for them, but legs one and two are laid without, and one road should not change its look halfway. A change for all four legs at once, if Griz wants it. The sheet's carved-to-laid join runs the other way round from the midpoint on hw_madecut (carved to the north), so that seam stays a plain change of stone.
 - **Stand-ins on the way, and their asks** (`deep16-art-wanted.md`): the tipped cart and boot-marks, 142; Dagny behind her grille, 143; the crate wall, the lamp and the two hurt, 144; the pallets in the barracks, 145; the hold's silk, shaft and bare square, 146; the built wall and its door, 147; the giant at rest and the duergar's camp, 148.
@@ -100,7 +100,7 @@ PATCHLOG lines, drafted:
 
   Won every time, as Halldor's was, and above the plan's 75 to 95. They come one after another with no bed between, which the table does not show. HARD is his rule, so I stopped there. The levers are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`; `python dev/warway-probe.py 40 8` measures them.
 - **Benches:** `roadcaves1223` (20 checks: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (14: each fight got away from and won, the stores, the giant).
-- **Seat gate:** GREEN, 67 checks, 273 s, on `c12e5b6` with the records.
+- **Seat gate:** GREEN, 67 checks, on `c12e5b6`; and at the lane's close not finished when this was written, on `0b1b483`, all three lanes' work in it.
 - **Seen:** still pictures of all five floors and the cut seal. **Not seen:** any of it in motion, a fight on them, or the two scenes on their faces.
 - **Stand-ins:** art-wanted 146, 147, 148.
 
