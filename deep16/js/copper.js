@@ -17,7 +17,8 @@
   if (!HW || !M || !R || !H || !C || !HW.N4 || !HW.LAMP3) return;
   var N4 = HW.N4, CP = HW.COPPER = { from: [11, 1], gap: 2, off: 13, last: null,
     STEALTH: 9, LIE: 15, SKILL: '#9cc8e8' };
-  var L = CP.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json cs-*-1223)
+  var L = CP.L = { goneRoad: 'They go. The road is very quiet after.', // (met on it: the first game's line is a camp's)
+    // (the seat's drafts, RULED 09-24 the drafts stand: invented.json cs-*-1223)
     away: 'You leave him the road, and he takes it. When you look back there is nobody on it.',
     lampCome: 'There are two of the garrison\'s own on watch out there, and neither of them has made a sound. They would swear, after, that nobody came by.',
     roadCome: 'Two shapes come down the length of the station behind you, hooded, side by side, in step. They have not hurried and they have not slowed, and nobody on watch has looked round.',
@@ -105,7 +106,7 @@
     var o = set.out = R0.lastOutcome, w = set.foe, live = !!w && !w.dead && w.hp > 0 && B.units.indexOf(w) >= 0, kill = !live;
     if (o === 'escaped') { R.dropGroups(B); if (live) gone(B, [w]); f.torvaldFate = 'gone'; B.card(R.wrap([L.away]), 300); yield 30; return; }
     if (live) {
-      face(B, [w]);
+      face(B, [w]); if (D.spr.anim(w.sheet, 'sit')) { w.anim = 'sit'; w.animT = B.t; } // (down, as he yields: his Sit row, js/battle.js Battle.sitYielded)
       yield* HW.scene(B, { name: 'The cleric', what: 'on his knees' }, function* (sc) { yield sc.by(WHO.cleric, f8('tvYield'), 'afraid'); kill = (yield sc.askBy(WHO.cleric, f8('tvYieldAsk'), ['LET HIM GO', 'FINISH IT'], 'afraid')) === 1; yield sc.narr(f8(kill ? 'tvDead' : 'tvSpared')); });
       gone(B, [w]);
     }
@@ -141,7 +142,7 @@
       if (hunt) { yield sc.narr([L.huntCome]); fate = 'fight'; return; }
       yield sc.by(WHO.blade, f8('as1'), 'polite');
       var curl = function () { return C.count(st, 'copperscraping') > 0; }, went = f.torvaldFate !== 'dead';
-      var ROWS = [['religion', 'THE ETCHING ON THE BLADES (Religion)', 'Religion', 'int', 12], ['insight', 'WHAT THEY ACTUALLY WANT (Insight)', 'Insight', 'wis', 14], ['intimidate', 'THEY ARE TWO, AND YOU ARE NOT A PARTY TO TRIFLE WITH (Intimidation)', 'Intimidation', 'cha', 16]];
+      var ROWS = [['religion', 'THE ETCHING ON THE BLADES (Religion)', 'Religion', 'int', 12], ['insight', 'WHAT THEY ACTUALLY WANT (Insight)', 'Insight', 'wis', 14], ['intimidate', 'THEY ARE TWO. YOU ARE NOT. (Intimidation)', 'Intimidation', 'cha', 16]];
       while (!fate) {
         var a = yield sc.askBy(WHO.blade, f8('asAsk'), ['HE WENT UP', 'HE WENT DOWN', 'NOTHING TO SAY', 'ASK THEM', 'FIGHT'], 'attentive');
         if (a === 3) { yield* CP.asks(B, sc, WHO.blade, f8('asAsk')[0], ROWS, asked, function* (id, ok) { var said = f8('as.' + id + (ok ? 'Yes' : 'No')); yield id === 'intimidate' && ok ? sc.by(WHO.blade, said, 'suspicious') : sc.narr(said); if (id === 'intimidate' && ok) f.assassinsTold = 1; return null; }); continue; }
@@ -151,7 +152,7 @@
           yield sc.by(WHO.blade, f8('asLieNo'), 'contempt'); fate = 'fight'; spotted = awake; break; // (caught in it, and they move first; on the road everybody has a hand on something already)
         }
         if (a === 2) {
-          if (!curl() && f.torvaldFate !== 'dead') { yield sc.by(WHO.blade, f8('asNoBusiness'), 'polite'); fate = second ? 'gone' : 'circle'; yield sc.narr(f8('asGone')); break; }
+          if (!curl() && f.torvaldFate !== 'dead') { yield sc.by(WHO.blade, f8('asNoBusiness'), 'polite'); fate = second ? 'gone' : 'circle'; yield sc.narr(awake && !dome ? [L.goneRoad] : f8('asGone')); break; }
           yield sc.by(WHO.blade, f8('asCarry'), 'threat'); var b = yield sc.askBy(WHO.blade, f8('asAsk'), curl() ? ['GIVE IT', 'KEEP IT'] : ['STAND YOUR GROUND'], 'threat');
           if (b === 0 && curl()) { C.take(st, 'copperscraping', 1); fate = 'paid'; yield sc.narr(f8('asPaid')); break; }
         }

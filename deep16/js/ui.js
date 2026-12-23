@@ -2461,6 +2461,7 @@
     shown.forEach(function (o) {
       var u = o.unit, b = o.shown.box, hid = 0;
       var over = cover.filter(function (c) { return c.o !== o && drawnAfter(o, c.o) && c.box[0] < b[2] && c.box[2] > b[0] && c.box[1] < b[3] && c.box[3] > b[1]; });
+      if (B.edgeFoes && u.side === 'foe' && u.hp > 0 && !u.dead) D.spr.outline(ctx, u.sheet, o.shown.anim === 'hurt' && !D.spr.anim(u.sheet, 'hurt') ? 'idle' : o.shown.anim, u.facing || 0, o.shown.t, o.shown.x, o.shown.y, R('violet', 4), { alpha: 0.7, once: o.shown.once, frame: o.shown.frame, scale: o.shown.k }); // (a fight in the dark: each foe's edge, a look only -- js/raid.js)
       if (!over.length) return;
       for (var i = 0; i < 5; i++) for (var j = 0; j < 8; j++) {
         var x = b[0] + (b[2] - b[0]) * (i + 0.5) / 5, y = b[1] + (b[3] - b[1]) * (j + 0.5) / 8;
@@ -3072,6 +3073,7 @@
       ctx.globalAlpha = 1;
       y += h + 2;
     });
+    B.cardsFoot = B.cards.length ? y : 0; // (what they cover: the gold marker keeps under it, js/counter.js C.paintPin)
   }
   // the tooltip's word on a foe in reach: "in reach" while a blow is left this turn, and "in reach, no attack left" once the action is spent (12-19, the grid seat grid-1219:
   // the menus lane's 12-11 lead, "REFUSED: No attack left this turn" six times in his records of 12-09 -- the hover said a green "in reach" after the one blow, and the big
@@ -3550,6 +3552,8 @@
     var F = B.fight;
     ctx.save(); ctx.translate(D.W / 2, 92); ctx.scale(2, 2); D.text(ctx, (F.name || B.map.def.name).toUpperCase(), 0, 0, R('gold', 4), 'center'); ctx.restore();
     D.text(ctx, F.sub || B.map.def.sub, D.W / 2, 116, R('silver', 5), 'center');
+    // (a story fight called from a floor whose party is still behind a door: the words alone, wrapped -- js/skycall.js, 12-23; the line under it reads who is on the field, and nobody is)
+    if (B.storyCard) { B.storyCard.forEach(function (l, k) { D.text(ctx, l, D.W / 2, 136 + k * 11, R('accent', 2), 'center'); }); if ((B.t >> 5) & 1) D.hint(ctx, 'E to begin', D.W / 2, 194, R('glow', 2), 'center'); return; }
     if (from.from === 'the ladder') D.text(ctx, names.join(', ') + ' at level ' + F.level + ': the ladder.', D.W / 2, 136, R('bone', 1), 'center');
     else if (B.o.embed) D.text(ctx, names.join(', ') + (B.reserve.length ? ', alone in the yard. The others are on their way out of the inn.' : '.'), D.W / 2, 136, R('bone', 1), 'center');
     else D.text(ctx, names.join(', ') + ' come in from ' + (from.from === 'the fixture' ? (B.o.fixture ? 'the fixture' : 'the fixture (no first game\'s save found)') : from.from + (ago ? ', saved ' + (ago < 120 ? ago + ' min' : Math.round(ago / 60) + ' h') + ' ago' : '')) + '.', D.W / 2, 136, R('bone', 1), 'center');
