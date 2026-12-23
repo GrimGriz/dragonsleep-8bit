@@ -2,7 +2,7 @@
 
 `building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
 `building (leg four):` nobody
-`building (caves):` nobody
+`building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 10
 `status:` ready
 
 **His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
