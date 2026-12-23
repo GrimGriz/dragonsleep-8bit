@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 14 -- leg four's four fights
+- built: the drow's line of crates across Deepholm's road, the two that stand up either side of the causeway, the cut's walls, the troll hole off the road; `deep16/js/highway4.js`
+- see it: `deep16/?roam=hw_deeproad&at=11,31&face=0,-1&hour=18&lvl=8&flags=raidWon` (north a few steps); `deep16/?roam=hw_blackwater&at=11,25&face=0,-1&hour=20&lvl=8&flags=raidWon`; `deep16/?roam=hw_madecut&at=11,30&face=0,-1&hour=22&lvl=8&flags=raidWon`, spots 9,27 (the hole looked into), 7,27 (in it), 11,15 (the cut)
+- judge: does the line read as a barricade; do the two in the water come as a surprise from both sides; is the hole plainly optional; are the drow too easy (the bench loses nothing to them)
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 5 -- Halldor, pinned
 - built: `hw_pinned`, the cavern up the north cut, Halldor and five behind a crate wall; the phase spiders fought beside him and two of his; his leg; the relief column walking in past the party; home to Second Lamp, the wheel, the king and the captain gone up by it; the king stopping at the cut till then; `deep16/js/pinned.js`
 - see it: `deep16/?roam=hw_pinned&at=11,26&face=0,-1&hour=12&lvl=7&guest=pyro`, spots 8,19 (they are come upon; the fight), 8,14 (after it), 11,34 (down the cut again), then on hw_ncut 24,20 (the relief) and in Second Lamp's bay (the wheel); by his hands. The king stopping: `deep16/?roam=hw_ncut&at=21,6&face=0,-1&hour=12&lvl=7&guest=pyro&flags=lamp2Met,heardPinned`, spot 21,1. Words on the simulator: `deep16/scenes.html#r-pinned-1223`, `#r-pinned-after-1223`, `#r-bringhome-1223`
