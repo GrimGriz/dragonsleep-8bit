@@ -764,3 +764,22 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwpinned_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/pinned.js` in the stand-ins' places.
+
+## 145. Halldor and the two hurt on the barracks floor (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: `halldor_p2` and `trooper_p2` on their fight sheets' lying frame, on a flat blanket drawn by the code (`deep16/js/petition.js`, floor `solskaft_garrison`). Not sent.
+
+ATTACH, in this order: `deep16/art/halldor_p2.png`, `deep16/art/trooper_p2.png`, `deep16/art/skgarrison_p1.png`.
+
+```text
+MENDING -- three figures for a tactics game, one sheet. Attached: 1 Captain Halldor Silversands as he fights in our game (his face, beard, hair and mail are his: keep them); 2 the garrison trooper: the two hurt men here are troopers like him; 3 our garrison's bunks and stores, for the blankets' cloth and the wood. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels). Everyone is a dwarf.
+
+Three pieces, each alone in its own space with a gap round it, each in two frames side by side (he breathes in, he breathes out):
+1 HALLDOR half sitting on three folded grey blankets, propped on one elbow, one leg out straight in splints and clean linen, out of his mail and in a padded shirt, his warhammer on the floor within reach. Awake, and annoyed to be there.
+2 A HURT TROOPER lying on his back on one folded blanket, a bandaged head, his hands folded on his chest, eyes open, listening.
+3 A HURT TROOPER sitting on one folded blanket with his bound leg out in front of him and his back very straight, a tin cup in his hand.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. No blood. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwmending_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/petition.js` in the stand-ins' places.

@@ -49,6 +49,16 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: the drow's line of crates across Deepholm's road, the two that stand up either side of the causeway, the cut's walls, the troll hole off the road; `deep16/js/highway4.js`
 - see it: `deep16/?roam=hw_deeproad&at=11,31&face=0,-1&hour=18&lvl=8&flags=raidWon` (north a few steps); `deep16/?roam=hw_blackwater&at=11,25&face=0,-1&hour=20&lvl=8&flags=raidWon`; `deep16/?roam=hw_madecut&at=11,30&face=0,-1&hour=22&lvl=8&flags=raidWon`, spots 9,27 (the hole looked into), 7,27 (in it), 11,15 (the cut)
 - judge: does the line read as a barricade; do the two in the water come as a surprise from both sides; is the hole plainly optional; are the drow too easy (the bench loses nothing to them)
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 6a -- the wheel in Solskaft's treasury
+- built: his *"Solskaft gets one in the treasure room"*: the small wheel in the strongroom's floor, a fourth stop for every crossing; Ingrith beside it; the rescue's wounded, the captain and the king come up out of it; `deep16/js/skwheel.js`
+- see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome`, spots 7,3 (the wheel, E), 8,2 (Ingrith); the landing from Second Lamp: `deep16/?roam=hw_lamp2&at=22,12&face=-1,0&hour=17&lvl=7&guest=pyro,halldor&flags=lamp2,lamp2Met,captainFound`, a word with Thyra, GO UP WITH THEM
+- judge: does the wheel sit right in that room; is Ingrith the one to pay; does coming up under the throne room feel like arriving
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 6 -- Solskaft between, and Geir's gate
+- built: the king back at his vault doors with the periapt; Halldor and two hurt on the east barracks' floor; a night; his petition in the yard inside the highway's gate; he and four walking in the party; Geir turning the party back at Third Lamp's north end till the raid is won; `deep16/js/petition.js`
+- see it: the king `deep16/?roam=solskaft&at=17,28&face=0,1&hour=12&lvl=7&flags=pyroArrived,captainFound,captainHome`; the barracks `deep16/?roam=solskaft_garrison&at=24,15&face=1,0&hour=12&lvl=7&flags=captainFound,captainHome,captainTended`; the yard `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,captainFound,captainHome,halldorUp,pyroTrusts`; Geir `deep16/?roam=hw_lamp3&at=11,4&face=0,-1&hour=12&lvl=8&flags=lamp1,lamp2,lamp2Met,lamp3Met,captainHome,pyroTrusts`, spot 11,0. Words on the simulator: `deep16/scenes.html#r-kingchest-1223`, `#r-halldorbunk-1223`, `#r-petition-1223`
+- judge: is the periapt "just the thing"; does the barracks floor read as men mending; does the yard read as five waiting for you; is one night too quick for Halldor's leg; is Geir's no a no you would take
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 5 -- Halldor, pinned

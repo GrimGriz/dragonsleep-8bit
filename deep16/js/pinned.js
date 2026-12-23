@@ -46,8 +46,8 @@
     wheelKing2: '"I was at the wrong lamp." He says it to Halldor. "I\'ll not be again."',
     mother: ['One of the two on the litters has hold of Lymen\'s sleeve. Lymen lets him.', '"There\'s a big one. We never saw it. We heard it turn over, back in there, and all the little ones went quiet."'],
     just: ['"A mother to them." The king is a moment about it. "I know what that is, then, and I\'ve just the thing for it. In a chest in Sólskaft that I\'ve told Ingrith is empty."', '"This is as far as I walk with you. You did it well enough. Come up to Sólskaft when you\'re ready, and I\'ll put it in your hands."'],
-    askGo: '"Thyra\'s spinning it for these. It lands at First Lamp, and there\'s a cart there for the rest of the way. There\'s room on it for four more, this once. Coming up?"',
-    go: 'First Lamp. The garrison\'s cart is standing ready on the road with blankets in it. They lift the two in, Halldor gets in on his own and is told to lie down, and the king walks beside the wheel. "Sólskaft," he says to you. "Don\'t be long."',
+    askGo: '"Thyra\'s spinning it for these. It comes up in my treasury, which will be the most that room has held in seventy years. There\'s space on it for four more, this once. Coming up?"',
+    go: 'A strongroom, swept and bare, and the door of it standing open on a throne. Two of the garrison come in at a run and take the wounded between them. Halldor walks out on his own and is told to lie down. "Vault doors," the king says to you, over his shoulder. "When you\'ve got your stomachs back."', // (Sólskaft's treasury, RULED 12-23: js/skwheel.js; it was First Lamp and a cart)
     stay: 'The bay is quiet after the wheel. Thyra takes a cloth and wipes the chalk off it, slowly, all the way round.',
     cartAfter: 'The garrison\'s cart is back on its wheels and drawn in against the wall, its load roped. A chalk mark on the tailboard: HELD.',
     bootsAfter: 'Boot-marks, nailed, a great many now: in, and out, and in again. These ones are in step.',
@@ -246,8 +246,9 @@
     f.captainHome = 1; PN.homeLast = { king: !kingCame, went: !!(res && res.go) };
     if (py) { HW.figIn(B, py); py.hwHold = false; }
     if (res && res.go) {
-      yield* HW.crossShow(B, 2, 1, true); M.guestOut(B, 'halldor'); M.guestOut(B, 'pyro');
-      yield* M.go(B, HW.LAMPS[1].key, HW.LAMPS[1].at.slice(), HW.LAMPS[1].face.slice(), [L.go]); return;
+      var up = HW.LAMPS[4] && !(D.solskaft && D.solskaft.shutBy(f)) ? 4 : 1; f[HW.LAMPS[up].lit] = 1; // (Sólskaft's own wheel, RULED 12-23, js/skwheel.js; First Lamp's if Sólskaft is shut to them)
+      yield* HW.crossShow(B, 2, up, true); M.guestOut(B, 'halldor'); M.guestOut(B, 'pyro');
+      yield* M.go(B, HW.LAMPS[up].key, HW.LAMPS[up].at.slice(), HW.LAMPS[up].face.slice(), up === 4 ? [L.go] : []); return;
     }
     // (shown: the captain onto the hub and gone, then the king)
     var ids = ['halldor', 'pyro']; for (var i = 0; i < ids.length; i++) {
