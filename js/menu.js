@@ -156,9 +156,9 @@
     }
     DLAST = { owner: OWNER, st: st, g: g };
   }
-  function descBox(ctx, s, extra) {
+  function descBox(ctx, s, extra, first) { // (first: a line over the words, seen before they are read on)
     win(ctx, DBOX.x, DBOX.y, DBOX.w, DBOX.h);
-    scrollBox(ctx, DBOX, [[s, C.tan], [extra, C.green]], s || '');
+    scrollBox(ctx, DBOX, [[first, C.green], [s, C.tan], [extra, C.green]], s || '');
   }
   MN.descOf = function (page) { return page && page._desc || null; }; // (dev/bench16.js mode=descbox1105)
   function footer(ctx, s, y) { DS.textCenter(ctx, DS.keys ? DS.keys(s) : s, 128, y || 228, C.dim); }
@@ -520,7 +520,7 @@
   }
   function spellCat(sp) { if (sp.ritual) return 'ritual'; if (sp.kind === 'rest' || sp.component) return 'rest'; if (sp.field && sp.buff) return 'lasting'; if (sp.field) return 'field'; return 'battle'; }
   var CAT = { ritual: { c: C.green, w: 'ritual' }, rest: { c: C.orange, w: 'rest' }, lasting: { c: C.magic, w: 'lasting' }, field: { c: C.white, w: 'field' }, battle: { c: C.pale, w: 'fight' } };
-  MN.spellCat = spellCat;
+  MN.spellCat = spellCat; MN.MagicPage = MagicPage; // (dev/bench16.js mode=fieldrest1223 draws it)
   // readied today: one who prepares, the day's and the always-ready; anyone else, all he knows
   function readied(h, id) { if (!h.prepared) return true; return R().castable(h, 'field').concat(R().castable(h, 'battle')).indexOf(id) >= 0; }
   function levelsOf(h) { var ls = []; bookOf(h).forEach(function (id) { var lv = spell(id).level || 0; if (ls.indexOf(lv) < 0) ls.push(lv); }); return ls.sort(function (a, b) { return a - b; }); }
@@ -600,6 +600,12 @@
       m.act('cast', { h: h, sp: sp }, function () { self.refresh(); });
     }
   };
+  // what a rest spell would be worked with now, from the pack (js/rules.js R.restPart -- 2026-12-23, Rope Trick by a rope): kept, spent, or missing
+  MagicPage.prototype.partSaid = function (sp) {
+    if (!sp || sp.kind !== 'rest' || !sp.component || !this.m.host.pack) return '';
+    var pack = this.m.host.pack(), p = R().restPart(sp, function (id) { return pack.some(function (s) { return s.id === id && s.n > 0; }); });
+    return !p ? 'None in the pack: ' + (sp.tools ? 'no rope and no ' : 'no ') + item(sp.component).name + '.' : item(p.id).name + (p.kept ? ': used, and kept.' : ': one is spent.');
+  };
   MagicPage.prototype.draw = function (ctx, active) {
     var h = this.h, self = this;
     win(ctx, 2, 2, 252, 184);
@@ -610,7 +616,7 @@
     if (this.ring) costKey(ctx, 10, 174); else legend(ctx, 174); // (one row up for the description box's fourth line, 11-05)
     var cur = this.list.cur();
     if (cur && cur.ring) descBox(ctx, cur.desc, cur.disabled ? 'Not now: ' + (cur.value.why || 'not now') + '.' : 'E: cast it -- aimed as the ring aims.');
-    else descBox(ctx, cur ? (cur.value.desc || '') : '', cur && !cur.ready ? 'Not prepared today.' : '');
+    else descBox(ctx, cur ? (cur.value.desc || '') : '', cur && !cur.ready ? 'Not prepared today.' : '', cur && cur.ready ? this.partSaid(cur.value) : '');
   };
 
   // ------------------------------------------------------------------ THE PICK: what a level gives that the player chooses (10-14, the level-up pick lane; Griz: "this
