@@ -10,7 +10,7 @@
 
    Phase 1: one swing of the plain mace, then his turn is over; the Mace of Disruption hangs at his belt, unlit.
    Phase 2 (he is at half his HP, or one of the party is down): he draws it -- two swings a turn, one a hand -- and says his piece;
-     the party loses half its XP (the 8-bit side takes it: js/pyro.js, off B.pyro through the seam).
+     on the road he takes a guest's share of that fight's XP, and none while he keeps to one mace (js/highway2.js HIS SHARE; RULED 12-23, in place of half the XP).
    Phase 3 (one of the party has left the fight, out the way they came in: battle.js leave): the white mace into his main hand,
      and full level 12 to the end -- Extra Attack's three, one off-hand strike in the Attack action (Hammer and Tongs, our style at
      his 10th, invented.json #hammer-and-tongs), the off-hand's own bonus-action strike, Action Surge, Second Wind; then the

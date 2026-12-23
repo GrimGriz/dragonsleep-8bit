@@ -566,7 +566,7 @@
   "pyro.m2Down": {"t": "Up, you. Winters never lay down in a fight he could still lose.", "src": "RULED 09-30/09-30b (Griz: 'him say something (he's taking the measure of the party)'); the seat's draft (RULED 09-24: no [GRIZ] stubs), invented.json#pyro-measure"},
   "pyro.m2Hurt": {"t": "You let an old dwarf take all that? Then watch. Once.", "src": "RULED 09-30/09-30b (his measure, at half his HP); the seat's draft, invented.json#pyro-measure"},
   "pyro.m2Draw": {"t": "The king draws the second mace from his belt. It burns white in his hand.", "src": "RULED 09-30 (the Mace of Disruption, 'clearly magical'; he 'start[s] using' it at the second phase)"},
-  "pyro.m2Xp": {"t": "He has taken your measure. This fight's XP will be halved.", "src": "RULED 09-30b (Griz: 'end of fight rewards /2 if pyro gets the disruptor out' -- 'that fight's xp')"},
+  "pyro.m2Xp": {"t": "He has taken your measure. He takes a share of this fight's XP.", "src": "RULED 12-23 (Griz: 'Return to pyro's cut to the party, normal cut for two mace case'); it replaces the halving of 09-30b"},
   "pyro.m3": {"t": "Run, then. I'll finish it. I always do.", "src": "RULED 09-30/09-30b (a character exits the fight: full level 12 to the end, then the save); the seat's draft, invented.json#pyro-measure"},
   "pyro.m3Flip": {"t": "He turns the white mace into his right hand.", "src": "RULED 09-30b (Griz: 'he flips the mace of disruption to main hand if a party character has exited the fight')"},
   "fail.pyroTitle": {"t": ["FOUND", "WANTING"], "src": "RULED 09-30b ('it goes so bad they have to reload'); the seat's draft, invented.json#pyro-measure"},
