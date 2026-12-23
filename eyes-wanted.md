@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- the label seat (road item 27) -- the Pocket DM's difficulty label counts hit points
+- built: the thresholds rise with each hero's own maximum hit points; "HP counted" beside the number (deep16/js/pocket.js). The numbers are benched (`pocketlabel1223`)
+- see it: `deep16/?pocket&try=label8` (and `label5`), THE FOES at once; THE MODULES from the title
+- judge: only whether "HP counted" reads clearly where it stands. His word: *"yes, fix the Pocket DM difficulty label too"*
+- commits: 7d913cf on claude/road-to-deepholm
+
 ### 2026-12-23 -- the eyes seat, the road to Deepholm's door, item 22 -- the camera on what the words describe
 - built: a road scene moves the camera to its subject, and stands the creatures there while it is told; the words under Third Lamp's relit tower play at last (js/highway.js HW.showAt, HW.onLaid)
 - see it: the raid, `deep16/?roam=hw_lamp3&at=11,49&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,nestCrushed`, north a few steps (add `&watch` and it fights itself); the nest, `deep16/?roam=hw_nest&at=10,18&face=0,-1&hour=12&lvl=7&guest=halldor&flags=captainFound,captainHome,petition,pyroTrusts,nestNames`; Deepholm's door, `deep16/?roam=hw_door&at=11,14&face=0,-1&hour=1&lvl=8`

@@ -21,7 +21,7 @@
     GAP: [10, 12], NECK: [10, 5, 2, 1],         // (the one gap in the crates; where the neck turns them back)
     LINE: [1, 19, 13, 1],                       // (across the cavern: a step on it and they are seen)
     SEATS: { halldor: [10, 13], hwpinA: [9, 13], hwpinB: [12, 13] }, // (the three who come out over the crates)
-    FOES: [['phasespider', 6, 14], ['phasespider', 12, 15], ['phasespider', 2, 17], ['phasespider', 11, 20], ['phasespider', 3, 20], ['phasespider', 9, 15], ['phasespider', 5, 18]], ALONE: 5, // (with the king all seven, without him the first five)
+    FOES: [['phasespider', 6, 14], ['phasespider', 12, 15], ['phasespider', 2, 17], ['phasespider', 11, 20], ['phasespider', 3, 20], ['phasespider', 9, 15], ['phasespider', 5, 18]], ALONE: 7, // (with the king all seven, without him the first five)
     minGap: 3,
     LAMP: [13, 11], COLUMN: 7 };
   var L = HW.LINESP = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwp-*-1223)

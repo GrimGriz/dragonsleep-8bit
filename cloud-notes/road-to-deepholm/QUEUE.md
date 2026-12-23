@@ -1,10 +1,10 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T16:02Z, item 19
+`building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
-`building (label):` session_01P3PGuCudwzeysEXAFgZ1Z8, 2026-12-23T16:18Z, item 27
+`building (label):` nobody
 `building (caves):` nobody
 `status:` ready
 
@@ -45,7 +45,8 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
 17a. [x] **The look of what came after:** Third Lamp taken, Third Lamp won back, the broken seal, the nest: a picture of each looked at.
 18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
-19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+19. [x] (`44d53143`) **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+   **Measured already, the caves (12-23):** the drow's hold met worn, straight from the gallery with no bed, 37 of 40 won at level 8, 57 in 100 left (`python dev/warway-probe.py 40 8 GH`; the caves' report). Its sizes are done.
    **For 19, his two words of 12-23** (*"The CR determination doesn't factor in max hp for the good guys"*; *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights"*):
    - **Max hit points:** the four have 1.4 times what the DMG's table assumes at 7, 8 and 9 (320 against 229 at 8). Multiply their thresholds by 1.4.
    - **The stretch is what is sized.** For each stretch between beds (PLAN.md names five), add the set fights and the random fights it really draws. The DMG's adventuring day is 5,000, 6,000 and 7,500 adjusted XP a hero at 7, 8 and 9; times four, times 1.4. Aim each stretch at two thirds of that to all of it.
@@ -62,13 +63,56 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 26. [ ] **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
 
-27. [ ] **The Pocket DM's difficulty label counts real hit points.** His word, 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*, after *"The CR determination doesn't factor in max hp for the good guys"*. `PK.diff` (deep16/js/pocket.js) takes levels alone. Give it the party's own hit points: each hero's four thresholds times (their maximum hit points over the SRD's average for that class, level and CON), never under 1. A hero on average hit points reads as today; a call with levels alone reads as today. Every screen that shows the label, the threshold or the DEADLY multiple uses it, and says once, in few words, that hit points are counted. *Done when* the four at 8 read about 1.4 times, an average party reads as before, and every caller has been looked at.
+27. [x] (`7d913cf`) **The Pocket DM's difficulty label counts real hit points.** His word, 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*, after *"The CR determination doesn't factor in max hp for the good guys"*. `PK.diff` (deep16/js/pocket.js) takes levels alone. Give it the party's own hit points: each hero's four thresholds times (their maximum hit points over the SRD's average for that class, level and CON), never under 1. A hero on average hit points reads as today; a call with levels alone reads as today. Every screen that shows the label, the threshold or the DEADLY multiple uses it, and says once, in few words, that hit points are counted. *Done when* the four at 8 read about 1.4 times, an average party reads as before, and every caller has been looked at.
 
 23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20, 22, 24, 25, 26 and 27 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 27, the Pocket DM's label counts hit points -- 2026-12-23, the label lane, `7d913cf`
+
+- **Built** (`deep16/js/pocket.js`): each hero's four DMG thresholds times their own maximum over the SRD's average for that class, level and CON, never under 1 (`PK.hpAvg`, `PK.hpOver`, `Pocket.heads`). Aid is taken off; what a fight or the camp did to the maximum is not read. A race's or a subclass's extra hit point a level is the hero's own and counts, so a dwarf on average dice reads a little over 1. The foes' side and the crowd's multiplier are untouched. `PK.diff` given levels alone reads as before, so the road's older benches keep their numbers.
+- **The four, deadly at:** level 5, 4,400 before and 5,959 now (x1.35; 200 hit points against 148). Level 8, 8,400 before and 11,694 now (x1.39; 328 against 237). At 1, no change. Four ogres against the four at 8: MEDIUM before, EASY now.
+- **Every caller looked at:** THE FOES, THE MODULES, the long rest card before the trial, the next-fight line between a module's fights (these four say "HP counted" once each); the fight's opening card and the play record take the same label without the note. The ladder's rungs show on THE FOES. The DM's builder has no call to it.
+- **Rolled fights are bigger for the four,** as the briefing seat leaned: the dial starts at the first CR that reads HARD, the ladder's rungs climb from there, and the trial is the first table at twice deadly. Means of 12 rolls, before and after: at 3, dial CR 2.7 and 3.3, trial CR 5.9 and 6.8; at 5, 6.5 and 7.8, 12.2 and 14.8; at 7, 7.8 and 10.8, 16.3 and 22.7; at 8, 10.7 and 12, 20.7 and 25.3. Not played: whether the four still win that trial.
+- **Stored modules keep their foes; labels that moved,** for the four at each one's own level: The Fare Home (3), fight 3 MEDIUM to EASY, fight 9 DEADLY x1.1 to HARD; The Feast (5), fight 2 MEDIUM to EASY, fight 3 HARD to MEDIUM, fight 4 DEADLY x1.4 to DEADLY; The Wagon Road (1), none.
+- **No old bench's expectation was changed.** New bench `pocketlabel1223`, 13 checks. Against the old file it stops at its first check (the new function is not there), so its later checks were not each proved RED.
+- **See it:** `deep16/?pocket&try=label5` and `deep16/?pocket&try=label8`, THE FOES at once on a test table; your own table is not touched.
+- **Gate:** the seat gate was still running on the merged tree when this was pushed; its result follows here.
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `7d913cf` · the road (item 27) · The Pocket DM's difficulty label counts the party's own hit points: each hero's DMG thresholds times their maximum over the SRD's average, never under 1; the dial's first setting and the trial follow it, modules keep their foes. Griz: *"The CR determination doesn't factor in max hp for the good guys"*; *"yes, fix the Pocket DM difficulty label too"*.
+### Item 19, the whole way, measured -- 2026-12-23, the road seat, `44d53143`
+
+**What the XP really gives: level 7, all the way down.** The whole story walked from Second Lamp at 23,000 XP, random fights on: 23,770 with Halldor home, 25,900 after the nest, 27,900 at Third Lamp's relighting. Level 8 is 34,000. The guests take their shares, so the four are paid 4 parts in 9 in the nest. The plan (recut-ladder) has 8 at the raid and 8 to 9 on leg four. The caves and the giant's cut, if walked, add about 3,000 each. FOR-GRIZ 20.
+
+**The stretches,** bed to bed, 20 runs each, the class tactics playing the four, random fights on, everything carried, an hour's rest after a fight that leaves them under three quarters (`python dev/stretch-probe.py 20 7 1,2,3,4,5`):
+
+| Stretch | Before, at 7 / 8 | Now, at 7 | Now, at 8 | Slots left when its last fight starts (7) |
+|---|---|---|---|---|
+| Second Lamp to Halldor, the king along | 20 of 20 | 20 of 20 | | 73 in 100 |
+| Second Lamp to the nest, Halldor and four | 20 of 20 | 18 | | 72 |
+| Second Lamp to the raid, Brann and Hedda | 20 (at 8) | 15 | | 61 |
+| Third Lamp through the caves to the pocket | 5 (at 7) | 18 | 20 | 24 |
+| Third Lamp to Deepholm's door | 3 / 10 | 15 | 18 | 14 |
+
+In a whole walk from Sólskaft the first three are met lower than that (52 to 79, 55 and 36 in 100 in the two walks I read), because the party comes to them by leg one and leg two.
+
+- **Moved, by numbers and places only:** the nest six spiders for five (13,000, just at DEADLY for the nine with the four at 1.4). Halldor's fight for the four alone seven for five (20 won of 20, 86 left). The raid's sixteen: captain, weaver, six drow and five giant spiders for twelve drow (13,500, the top of HARD); alone, captain, weaver, four and two. The cut one earth elemental for two, which is what the first game's own line describes. Leg four's random fights at 24 to 40 steps for 12 to 22. The gallery three phase spiders for four; the hold three giant spiders in place of two and three phase.
+- **Not moved:** the drow's line, the black water (it is still the one that kills: 5 of 20 at 7), the trolls, the giant's cut, the General, the cleric, the blades.
+- **A ruled thing the grid never had:** random groups grow with the guests present, the first game's own sum (Pyro 1.5, "do 1.5"). On the road's floors now.
+- **Resting, as it really is:** WAIT gives an hour's rest and never a night. **The three lamps' hearths gave a long rest as often as they were asked;** they keep the 24 hours now and offer to wait till then, and so does the barracks' bunk.
+- **The Tiny Hut did not work on the road:** every floor said "nowhere a tent could go". The rests seat and I both built it at the same hour; theirs is fuller (`deep16/js/fieldai.js`, item 26) and is the one kept. `roadnights1223` benches it too. **What one buys:** on Deepholm's road at 7, before the sizes moved, the last fight was met with 78 in 100 of the slots instead of 14, and still 7 of 20 got through instead of 3: what was short there was levels.
+- **The purse:** the whole road paid about 440 silver by Third Lamp. A whorl is 250. Pricey stands.
+- **For the caves' seat:** I changed your two lists (`GFOES`, `HFOES`) and the two counts in `roadhold1223`; the reasons are in the comment over them.
+- **Broken by me and mended:** the journal's marker had taken `HW.WAY`, Ingrith's leading of the party; it was on the branch from `c85b55d2` to `d7ddd1f0`. The gate caught it.
+- **Bench:** `roadnights1223` gains the hearths' 24 hours and the hut (6 checks).
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `44d53143` · the story build · The road's fights sized by the stretch between beds, with hit points and spell slots carried (`dev/stretch-probe.py`); random groups grow with the guests (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
+- 2026-12-23 · `44d53143` · the story build · The lamps' hearths keep one long rest in 24 hours; bench `roadnights1223` (a cloud seat) · *"testing the resource management (i.e. spell slots) over multiple fights"*
 
 ### Item 22, the road seen in motion -- 2026-12-23, the eyes seat, `66e391e9` `7c317104`
 
@@ -124,12 +168,12 @@ PATCHLOG lines, drafted:
 ### Item 24, after the raid, what Pyro orders -- 2026-12-23, the caves lane, `4f06a446`
 
 - **Built:** `deep16/js/afterraid.js`, all of the plan's table. The clock is `raidT`; `raidDay1` (12 hours or a long sleep), `raidDay2` (48) and `raidDay3` (72) follow it and can be set on a test door. A save from before this file starts its clock at its next floor.
-- **The litters** are met once, on `hw_sealroad` or `hw_ncut`, between two and six days after the raid. If nobody walks there in that time they have gone by, and Thyra says so.
+- **The litters** are met once, on `hw_sealroad` or `hw_ncut`, between two and six days after the raid. If nobody walks there in that time they are simply home. They wait for the Skylights' runner if both fall together (`HW.skyRunnerDue`, item 25's to name), and the king's line waits if the Skylights were fought without him (`HW.skyFoughtWithout`).
 - **The gate is a drawing.** It shuts no square, and it stands open when the party is within three. Benched: into the caves and out again at every stage.
 - **Changed from the plan:** the neck's wall has a barred door in it, opened for the party. A solid wall would have cut the loop by the nest and stranded what hangs in it.
-- **Mended in js/raid.js's words:** "Five days" is now "They said five days. The king's made it one." Hroar and Sif walk with the litters and are at the lamp after. If the four won it alone, those two keep the lamp and do not walk.
+- **Mended in js/raid.js's words:** "Five days" is now "They said five days. The king's made it one." Hroar and Sif walk with the litters and are back at the lamp two days after they are met. If the four won it alone, those two keep the lamp and do not walk.
 - **Geir's knife** cannot be lost: the relief's sergeant keeps it for a party that never searched him.
-- **Bench `roadafter1223`,** 16 checks. **Seen:** stills of each state and the litters on the road. **Not seen:** any of it by a player's hands.
+- **Bench `roadafter1223`,** 18 checks. **A check changed, because the behaviour did:** `roadraid1223` counted three people at the lamp after a night there; the relief is in by then, so it counts six. **Seen:** stills of each state and the litters on the road. **Not seen:** any of it by a player's hands.
 - **Seat gate:** GATE24
 - **Stand-ins:** art-wanted 153.
 
