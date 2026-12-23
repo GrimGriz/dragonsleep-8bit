@@ -45,39 +45,10 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 20 -- the consult
-- built: the king's word, Ingrith at the toll counter and walking down with the four, the door open the width of one dwarf, the Sunshaft Staff, no credits, the walk home; `deep16/js/consult.js`
-- see it: the door, `deep16/?roam=hw_door&at=11,10&face=0,-1&hour=12&lvl=9&guest=ingrith&flags=pyroMet,captainHome,raidWon,wordBelow,fallbackDone,nagaDone,elementalDone,deepDoorSeen,deepDoorLooked,highwaySecured,roadHeld,pyroConsent,ingrithEscort` (E at the door). Her ask, `deep16/?roam=solskaft&at=9,28&face=0,-1&hour=12&lvl=9&flags=pyroMet,pyroArrived,captainHome,raidWon,wordBelow,mustered,highwaySecured,roadHeld,pyroConsent`
-- judge: does the door opening and shutting land; does the end sit right with no credits after it; is Ingrith easy to find behind the counter; the king's "Did she look back?"
-
 ### 2026-12-23 -- the rests seat, the road to Deepholm's door, item 26 -- a rest where they stand
 - built: Rope Trick by a rope that is kept, and both rest spells on the road's floors (`deep16/js/fieldai.js`, `js/menu.js`); the two blades stand outside the dome at the waking (`deep16/js/copper.js`)
-- see it: the game itself, on a road floor with a rope or a Dome Whorl in the pack: M, MAGIC, Aurdin, L2 Rope Trick or L3 Tiny Hut. No door shows it: `?roam=` floors keep no game, so the card seat needs a staged one
-- judge: does the box say plainly what the spell will take; is there time to read the whorl's words before the dark
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- the label seat (road item 27) -- the Pocket DM's difficulty label counts hit points
-- built: the thresholds rise with each hero's own maximum hit points; "HP counted" beside the number (deep16/js/pocket.js). The numbers are benched (`pocketlabel1223`)
-- see it: `deep16/?pocket&try=label8` (and `label5`), THE FOES at once; THE MODULES from the title
-- judge: only whether "HP counted" reads clearly where it stands. His word: *"yes, fix the Pocket DM difficulty label too"*
-- commits: 7d913cf on claude/road-to-deepholm
-
-### 2026-12-23 -- the eyes seat, the road to Deepholm's door, item 22 -- the camera on what the words describe
-- built: a road scene moves the camera to its subject, and stands the creatures there while it is told; the words under Third Lamp's relit tower play at last (js/highway.js HW.showAt, HW.onLaid)
-- see it: the raid, `deep16/?roam=hw_lamp3&at=11,49&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,nestCrushed`, north a few steps (add `&watch` and it fights itself); the nest, `deep16/?roam=hw_nest&at=10,18&face=0,-1&hour=12&lvl=7&guest=halldor&flags=captainFound,captainHome,petition,pyroTrusts,nestNames`; Deepholm's door, `deep16/?roam=hw_door&at=11,14&face=0,-1&hour=1&lvl=8`
-- judge: does the camera's move help or get in the way; is the raid too dark to follow; does Brann lighting the lamp land
-- and since: Halldor and his four walking with the party; violet edges on the drow in the raid; the Tiny Hut's dome, drawn in code (cast on a road floor). Judge: five dwarves round the party, good or a crowd; do the edges help
-- commits: `66e391e9`, `7c317104`, `ae594740`, `9b1145d5`, branch `claude/road-to-deepholm`
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 24 -- after the raid, what Pyro orders
-- built: Third Lamp's three states after it, the two crossbows and the gate at the wide seal, Geir going home on the road, Second Lamp's two, the neck being walled, the king's one line; `deep16/js/afterraid.js`
-- see it: the litters, `deep16/?roam=hw_sealroad&at=21,34&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow,geirTold,knifeTaken,raidDay2` (walk north a few steps). The same hour, `deep16/?roam=hw_lamp3&at=11,36&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow,knifeTaken`; the next day, the same with `,raidDay1`. The gate, `deep16/?roam=hw_sealroad&at=22,24&face=1,0&hour=12&lvl=8&flags=raidWon,wordBelow,raidDay3,littersMet` (walk at it: it opens)
-- judge: is giving them the road the right size for Geir; do the litters read as carried; does the gate plainly open for you; is the row of drow enough, or too much
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 15 -- the road held, and the way down it
-- built: the road held at Deepholm's door, with Dagny's slate; the journal's missions run from the north cut to the door with none missing between; the gold marker stands on the next way off each floor of the road and Sólskaft while one of them is pinned; `deep16/js/roadheld.js`
-- see it: the marker: `deep16/?roam=hw_ncut&at=21,30&face=0,-1&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome,pyroTrusts,halldorUp`; the door: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=1&lvl=9&flags=raidWon,fallbackDone,nagaDone,elementalDone`, spots 11,12
-- judge: is the marker a help or a leash; does the road held land without credits; Dagny's line through TOLL
+- see it: `deep16/?roam=hw_blackwater&at=11,20&face=0,-1&hour=20&lvl=8&hut`: the hut's night by itself, once, nothing to cast or carry (E past the dark and the morning's OK). The menu's box and the rope kept are the bench `fieldrest1223`'s, no card
+- judge: does the dome read as a shelter over the party; is there time to read the whorl's words before the dark
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 25 -- the Skylights on the clock
@@ -86,87 +57,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: does the king leaving read as urgent; is the walk back to the lamp, told on one card, enough; is Talmok's end said right
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 16 -- the nights at the lamps
-- built: Third Lamp's two nights (Geir; then Brann and Hedda), First and Second Lamp's with Brann and Hedda along; `deep16/js/nights.js`
-- see it: words on the simulator: `deep16/scenes.html#r-night3a-1223`, `#r-night3b-1223`
-- judge: words only: is Geir's "They don't raid for crates" enough of a question; is Brann saying his own name after the three right
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 21 -- the seam
-- built: a dig off the west side of the last stretch below Third Lamp, a pale seam at the back of it and the two xorns eating it, optional; `deep16/js/seam.js`
-- see it: `deep16/?roam=hw_sealroad&at=19,23&face=-1,0&hour=14&lvl=8`, spots 16,23 (told at the neck), 12,23 (the fight), 9,23 (the seam)
-- judge: does the seam read as something worth eating (it wears leg one's truesilver); is it plainly optional from the road
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 9 -- the raid on Third Lamp
-- built: the station in the drow's hands, dark, the crates across the hall; GO IN / CREEP UP FIRST; the fight on the station's own floor; Brann walking to the tower and lighting it; the two staying; Geir, the knife, the axe; `deep16/js/raid.js`
-- see it: `deep16/?roam=hw_lamp3&at=11,51&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,escortsOut` (north to 11,47); after it: `deep16/?roam=hw_lamp3&at=11,42&face=0,-1&hour=16&lvl=8&flags=lamp1,lamp1circle,lamp2,lamp2Met,lamp3Met,wordBelow,mustered,raidWon`, spots 8,30 (Geir), 15,30 (Brann), 15,36 (Hedda), 10,33 (the leavings)
-- judge: does the dark station read as taken; is the captain, the weaver and twelve right with Brann and Hedda beside you; does the lamp taking light land; is Geir's chalk line right, and the names being his
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-- judge: does the dark station read as taken; is the captain, the weaver and eight right with Brann and Hedda beside you; does the lamp taking light land; is Geir's chalk line right, and the names being his
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 8 -- the word from below
-- built: the first long rest after the nest, anywhere, brings Hroar and Sif of Third Lamp; the muster answers it; the wide seal down on its face with two crates dragged through; Hedda reading it; Third Lamp dark; `deep16/js/wordbelow.js`
-- see it: `deep16/?roam=hw_lamp2&at=25,14&face=0,-1&hour=20&lvl=7&flags=lamp1,lamp2,lamp2Met,night2a,captainFound,captainHome,nestCrushed,nestHome` and sleep at the hearth (3,9); the seal: `deep16/?roam=hw_sealroad&at=24,22&face=1,0&hour=14&lvl=8&guest=brann,hedda&flags=wordBelow,mustered,escortsOut`, spots 21,24 (Hedda) and 27,18 (E on the seal)
-- judge: do the two land as the turn in the road; is "We thought they were the relief" clear; is Hedda's sum fair to the party; does the slab read as a seal on its face
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 10, 11 and 18 -- the drow's way and the caves to the Warded Fort
-- built: behind the wide seal, five floors: the Cocoon Gallery, the drow's hold, the caves between (a night in the pocket), the built wall at their end, the giant's cut; `deep16/js/warway.js`
-- see it: the whole way from `deep16/?roam=hw_sealroad&at=27,20&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow` (north, over the cut seal). Or floor by floor, the same flags: `roam=hw_gallery&at=15,24`, `roam=hw_drowhold&at=2,13&face=1,0` (the camp x 12 to 18, the bare square 15,11, the shaft 30,17), `roam=hw_deepway&at=13,35&face=-1,0` (the pocket west, the climb north at y 26), `roam=hw_fortfoot&at=13,14` (the door 12,6, the hub 19,15), `roam=hw_giantcut&at=24,10&face=-1,0`
-- judge: does the hold read as three shelves going down, and the silk as walls; does the shaft read as a hole with lines over it; is the end of the caves a wall somebody built and plainly shut; do the untouched crates and the bare square make you wonder, or just puzzle; is the giant at the wall worth walking round
-- commits: `c12e5b6` on `claude/road-to-deepholm`
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 12 and 13 -- the copper scraper, and those behind him
-- built: the cleric met on the made road short of the door, every way of it; the sect's two blades at the next rest or on the way out of Third Lamp; `deep16/js/copper.js`
-- see it: `deep16/?roam=hw_madecut&at=11,11&face=0,-1&hour=22&lvl=9&flags=raidWon,elementalDone,trollsDone` (three steps north); `deep16/?roam=hw_lamp3&at=8,31&face=0,-1&hour=2&lvl=9&flags=raidWon,lamp3Met,torvaldMet,torvaldFate` (E on the hearth, SLEEP HERE; or walk out south unrested). The words: `deep16/scenes.html#r-cleric-1223`, `#r-blades-1223`
-- judge: does he read as a man in a hurry with something behind him; is it frightening to be woken by them; does it matter that nobody ever says what the curl is
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 7 -- the nest
-- built: `hw_nest` past the neck: the gallery of cocoons, the broodmother seen in her chamber, the fight with Halldor and four beside the party, the draught behind her, the five walking out, the lost patrol's gear; `deep16/js/nest.js`
-- see it: play it from the yard, `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,lamp1,lamp2,lamp2Met,captainFound,captainHome,halldorUp,pyroTrusts,pinnedWon` (WE COME, then down the road to the north cut). The empty nest: `deep16/?roam=hw_nest&at=11,16&face=0,-1&hour=12&lvl=7&flags=captainHome,petition,nestCrushed,nestHome`, spots 3,10 / 19,11 / 16,6 (the three with something in them), 12,0 (the gap)
-- judge: does she look the size the words give her; do nine on the floor read; is "She was in front of it" enough, or too much; do the five walking out read as going home
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 14 -- leg four's four fights
-- built: the drow's line of crates across Deepholm's road, the two that stand up either side of the causeway, the cut's walls, the troll hole off the road; `deep16/js/highway4.js`
-- see it: `deep16/?roam=hw_deeproad&at=11,31&face=0,-1&hour=18&lvl=8&flags=raidWon` (north a few steps); `deep16/?roam=hw_blackwater&at=11,25&face=0,-1&hour=20&lvl=8&flags=raidWon`; `deep16/?roam=hw_madecut&at=11,30&face=0,-1&hour=22&lvl=8&flags=raidWon`, spots 9,27 (the hole looked into), 7,27 (in it), 11,15 (the cut)
-- judge: does the line read as a barricade; do the two in the water come as a surprise from both sides; is the hole plainly optional; are the drow too easy (the bench loses nothing to them)
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 6a -- the wheel in Solskaft's treasury
-- built: his *"Solskaft gets one in the treasure room"*: the small wheel in the strongroom's floor, a fourth stop for every crossing; Ingrith beside it; the rescue's wounded, the captain and the king come up out of it; `deep16/js/skwheel.js`
-- see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome`, spots 7,3 (the wheel, E), 8,2 (Ingrith); the landing from Second Lamp: `deep16/?roam=hw_lamp2&at=22,12&face=-1,0&hour=17&lvl=7&guest=pyro,halldor&flags=lamp2,lamp2Met,captainFound`, a word with Thyra, GO UP WITH THEM
-- judge: does the wheel sit right in that room; is Ingrith the one to pay; does coming up under the throne room feel like arriving
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 6 -- Solskaft between, and Geir's gate
-- built: the king back at his vault doors with the periapt; Halldor and two hurt on the east barracks' floor; a night; his petition in the yard inside the highway's gate; he and four walking in the party; Geir turning the party back at Third Lamp's north end till the raid is won; `deep16/js/petition.js`
-- see it: the king `deep16/?roam=solskaft&at=17,28&face=0,1&hour=12&lvl=7&flags=pyroArrived,captainFound,captainHome`; the barracks `deep16/?roam=solskaft_garrison&at=24,15&face=1,0&hour=12&lvl=7&flags=captainFound,captainHome,captainTended`; the yard `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,captainFound,captainHome,halldorUp,pyroTrusts`; Geir `deep16/?roam=hw_lamp3&at=11,4&face=0,-1&hour=12&lvl=8&flags=lamp1,lamp2,lamp2Met,lamp3Met,captainHome,pyroTrusts`, spot 11,0. Words on the simulator: `deep16/scenes.html#r-kingchest-1223`, `#r-halldorbunk-1223`, `#r-petition-1223`
-- judge: is the periapt "just the thing"; does the barracks floor read as men mending; does the yard read as five waiting for you; is one night too quick for Halldor's leg; is Geir's no a no you would take
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 5 -- Halldor, pinned
-- built: `hw_pinned`, the cavern up the north cut, Halldor and five behind a crate wall; the phase spiders fought beside him and two of his; his leg; the relief column walking in past the party; home to Second Lamp, the wheel, the king and the captain gone up by it; the king stopping at the cut till then; `deep16/js/pinned.js`
-- see it: `deep16/?roam=hw_pinned&at=11,26&face=0,-1&hour=12&lvl=7&guest=pyro`, spots 8,19 (they are come upon; the fight), 8,14 (after it), 11,34 (down the cut again), then on hw_ncut 24,20 (the relief) and in Second Lamp's bay (the wheel); by his hands. The king stopping: `deep16/?roam=hw_ncut&at=21,6&face=0,-1&hour=12&lvl=7&guest=pyro&flags=lamp2Met,heardPinned`, spot 21,1. Words on the simulator: `deep16/scenes.html#r-pinned-1223`, `#r-pinned-after-1223`, `#r-bringhome-1223`
-- judge: is seven spiders with the king, five without, the right fight; do the crates and the two on the floor read as people pinned; does the column read as a column; is the king leaving them here right, and is "just the thing" a promise you would follow
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 4 -- Deepholm's door, bare
-- built: `hw_door`, the made road's end: the court, Dagny, the grille, the board, the weigh-station, the bench, the door in the art desk's own pieces; a save; the walk from Second Lamp to it whole; `deep16/js/highway4.js`
-- see it: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=20&lvl=8`, spots 11,12 (the door come upon), 11,5 (E: a look; E again: a try), 14,5 (E: Dagny), 8,5 (the board)
-- judge: is the door as big as four days' walk deserves; does Dagny read as keeping the grille from where she stands; is "Deepholm. Not tonight." right with nothing after it
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 3 -- leg four, bare
-- built: three floors past Third Lamp, `hw_deeproad`, `hw_blackwater`, `hw_madecut`; random fights only, no set fights or people yet; `deep16/js/highway4.js`
-- see it: `deep16/?roam=hw_blackwater&at=11,34&face=0,-1&hour=12&lvl=8`, spots 11,27 (the first of the stones), 11,21 (the middle of the causeway); `deep16/?roam=hw_madecut&at=11,41&face=0,-1&hour=12&lvl=8`, spots 11,34 (the paving changes), 6,27 (the troll hole, empty), 11,15 (the cut); `deep16/?roam=hw_deeproad&at=11,42&face=0,-1&hour=12&lvl=8`, spot 14,28 (the crates)
-- judge: does the causeway read as the one way over; can you tell where the carved road turns into a laid one; does the cut read as a cut
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 2 -- Third Lamp, held
-- built: `hw_lamp3`, his 10-07 station turned onto the road, dressed from stock; Geir and two of the watch, a hearth to sleep at, a save, the great wheel to the other two lamps; the king stops at its north end and waits; `deep16/js/highway3n.js`
-- see it: `deep16/?roam=hw_lamp3&at=11,44&face=0,-1&hour=16&lvl=7&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met`, spots 11,40 (Geir's first words), 12,38 (the great wheel), 6,30 (the hearth and cots), 11,1 (the king stops); saved and slept by his hands
-- judge: does the station read as his map; is the wheel right lying across the road; do Geir's and the king's words fit them; does the king waiting there make sense
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
-### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 1 -- the road north of leg three
-- built: hw_leg3's north end marches on, to the north cut (`hw_ncut`: a tipped cart, boot-marks going in) and the last stretch below Third Lamp (`hw_sealroad`: the wide seal in a side passage); `deep16/js/highway3n.js`
-- see it: `deep16/?roam=hw_ncut&at=21,32&face=0,-1&hour=12&lvl=7&guest=pyro`, spots 22,27 (the boot-marks), 25,20 (the cart, the cut's mouth); `deep16/?roam=hw_sealroad&at=22,26&face=0,-1&hour=14&lvl=7`, spots 27,18 (the wide seal; E reads it), 18,9 (a seal in its notch)
-- judge: does the cart read as tipped over; do the marks read as boots going in; does the wide seal read as one great seal; is Pyro's one line at the cut right. The cart and the marks are stand-ins, art-wanted 142
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+*(Nothing waiting before this note but what stands above it. THE CARD SEAT OF 2026-12-23 (a cloud seat, before the ship, on his "Push to main then live when it's all in") went through the 20 entries of the road to Deepholm's door that stood here: 20 cards and no scene, eighteen of them the road in the order it is walked (`eyes-road-*-1223`) and two in Solskaft (`eyes-solskaft-kingchest-1223`, `-petition-1223`). Every door opened headless and driven to its moment. Words cards on the game's own doors, not the simulator's: his 12-22 "the scene simulator is kind of ass (and doesn't even use portraits)" is later than the format above. No card, each named in the card seat's report: leg four bare and Third Lamp held (the later cards stand on them), the nights, the gallery, the giant's cut, the pocket camp, the troll hole and the cut's walls, the seam, the gate and the station by the day, Geir's no, the barracks, "HP counted". Benched, no card: the label's numbers (pocketlabel1223), the gate letting the party through (roadafter1223), every flag, price and path the entries named. Cut as moot: `eyes-leg3-walk-1223`.)*
 
 *(Nothing waiting before this note. THE CARDS OF 2026-12-23 (a cloud seat, before the ship of 12-23, on his "can we push to main and build the leg to it and get in on live before i get back to the desktop?") went through the 3 entries that stood here: 12 cards and no scene -- General Grim's fight with Beholda's entry folded in, leg three, the bridge and the screen, by his hands at level 7; the nine survivors' voices, a door each. Benched, no card: the panes' saves, the gaze, the rage, Garland's and its heal, the king waiting (beholda1223, general1223, generalcut1222); a band keeping its speaker and the pronouns (voices1222). Nothing cut as moot.)*
 
