@@ -374,7 +374,7 @@ the pages beside the game, the Discord) and THE 8-BIT GAME; the 8-bit title has 
   look but for their lamps), or the **?**, a random one.
 - **The dial and the roll** (his: *"give them a CR slider and a re-roll button, and have a subroutine randomly put in monsters we have in
   existence that add up to that CR"*): the CR is **the sum of theirs**, 1/8 to 40; beside it the DMG's reading for this party (the adjusted XP, the
-  crowd multiplier, EASY / MEDIUM / HARD / DEADLY xN); REROLL draws again. The pot is the bestiary less the story's named (Talmok, Torvald, Hask,
+  crowd multiplier, EASY / MEDIUM / HARD / DEADLY xN; since 12-23 each hero's thresholds times his own maximum hit points over the SRD's average for his class, level and CON, never under 1: `PK.hpOver`); REROLL draws again. The pot is the bestiary less the story's named (Talmok, Torvald, Hask,
   the Keeper), CR 0 and the familiars; **Willem and Amara in it when not in the party** (his word); a thing bound to water only where the map
   has water; no more heads than the map has room for. The dial starts where the party reads HARD. WATCH hands your side to the class AI.
 - **The ladder** (his: *"a button that auto-fill the next map with a reasonable increase in CR (randomly generated 4-rung ladder) where they get

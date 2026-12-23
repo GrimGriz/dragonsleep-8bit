@@ -89,7 +89,10 @@
     // eyes-pocketmade-1126: the four at 3 and Fennick, a wizard of the player's own at 1, in a fifth seat; LEVEL-UPS: EDIT
     made: function () { return { open: 'party', st: { party: seatsAt(['barley', 'aurdin', 'vivian', 'lymen'], 3).concat([{ custom: 0 }]), roster: [PK.tryMade('wizard', 1, 'Fennick')], editLevels: true } }; },
     // eyes-pocketcampsix-1126: six seats at THE CAMP -- the menu's party panel
-    six: function () { return { open: 'hub', st: { party: seatsAt(['barley', 'aurdin', 'vivian', 'lymen', 'brann', 'hedda'], 5) } }; }
+    six: function () { return { open: 'hub', st: { party: seatsAt(['barley', 'aurdin', 'vivian', 'lymen', 'brann', 'hedda'], 5) } }; },
+    // the label with hit points counted (12-23): the four at 5 and at 8, on THE FOES
+    label5: function () { return { open: 'cr', st: { party: seatsAt(['barley', 'aurdin', 'vivian', 'lymen'], 5) } }; },
+    label8: function () { return { open: 'cr', st: { party: seatsAt(['barley', 'aurdin', 'vivian', 'lymen'], 8) } }; }
   };
   // the word a slot makes (js/classes.js NPC.spec reads it): 'barley:3+dagger1', 'talmok:5:grown', '~fighter.5....'
   PK.wordOf = function (st, slot) {
@@ -154,12 +157,20 @@
     return (vcache[kind] = f);
   };
   PK.xpOf = function (kind) { var f = PK.foe(kind); return f ? (R.CR_XP[String(f.cr)] || 0) : 0; };
-  // how the fight reads for this party: the adjusted XP against the party's four thresholds
-  PK.diff = function (levels, kinds) {
+  // THE HERO'S OWN HIT POINTS (12-23, Griz: "The CR determination doesn't factor in max hp for the good guys", then "yes, fix the Pocket DM difficulty label too"): the DMG's
+  // thresholds take a character on average hit dice, and the four take a max hit die every level (RULED 09-25). PK.hpAvg is the SRD's average for a class, level and CON (the
+  // whole die at 1st, half the die and one after); PK.hpOver a sheet's own maximum over it, never under 1. Aid is not his own and comes off; hit points a level from a
+  // race or a subclass are, and count
+  PK.hpAvg = function (cls, lvl, con) { var hd = (R.CLASSES[cls] || { hd: 8 }).hd; return Math.max(1, hd + con) + (lvl - 1) * Math.max(1, hd / 2 + 1 + con); };
+  PK.hpOver = function (h) { var own = h.maxhp - ((h.conds && h.conds.aid) || 0); return Math.max(1, own / PK.hpAvg(h.cls, h.lvl, DS.mod((h.abil || {}).con || 10))); };
+  // how the fight reads for this party: the adjusted XP against the party's four thresholds, each hero's times his hit points over the average. `party`: each a level alone
+  // (average hit points), or { lvl, hp } with hp from PK.hpOver (Pocket.heads)
+  PK.diff = function (party, kinds) {
     var th = [0, 0, 0, 0];
-    levels.forEach(function (L) { var t = PK.THRESH[Math.max(1, Math.min(12, L))]; for (var i = 0; i < 4; i++) th[i] += t[i]; });
+    party.forEach(function (p) { var L = p.lvl || p, by = p.hp || 1, t = PK.THRESH[Math.max(1, Math.min(12, L))]; for (var i = 0; i < 4; i++) th[i] += t[i] * by; });
+    th = th.map(Math.round);
     var xp = 0; kinds.forEach(function (k) { xp += PK.xpOf(k); });
-    var mult = PK.mult(kinds.length, levels.length), adj = Math.round(xp * mult);
+    var mult = PK.mult(kinds.length, party.length), adj = Math.round(xp * mult);
     var label = adj < th[0] ? 'TRIVIAL' : adj < th[1] ? 'EASY' : adj < th[2] ? 'MEDIUM' : adj < th[3] ? 'HARD' : 'DEADLY';
     var ratio = th[3] ? adj / th[3] : 0;
     return { xp: xp, adj: adj, mult: mult, thresh: th, label: label, ratio: ratio, deadlyX: ratio >= 1 ? Math.round(ratio * 10) / 10 : 0 };
@@ -758,6 +769,7 @@
     return out;
   };
   Pocket.prototype.levels = function () { return this.sheets().filter(function (s) { return s.h; }).map(function (s) { return s.h.lvl; }); };
+  Pocket.prototype.heads = function () { return this.sheets().filter(function (s) { return s.h; }).map(function (s) { return { lvl: s.h.lvl, hp: PK.hpOver(s.h) }; }); }; // (the party as PK.diff reads it, hit points counted: 12-23)
   Pocket.prototype.words = function () { var self = this; return this.st.party.map(function (slot) { return PK.wordOf(self.st, slot); }).filter(Boolean); };
   Pocket.prototype.ready = function () { var self = this; return this.st.party.length > 0 && this.st.party.every(function (slot) { if (slot.custom != null) { var c = self.st.roster[slot.custom]; return !!c && !(c.dm && !self.st.dm); } var e = PK.STOCK.filter(function (x) { return x.w === slot.w; })[0]; return !!e && !(e.king && !PK.kingOpen(self.st)) && !(e.dm && !self.st.dm); }); };
   Pocket.prototype.topLevel = function () { var L = 1; this.levels().forEach(function (x) { L = Math.max(L, x); }); return Math.min(12, L); };
@@ -782,8 +794,8 @@
   Pocket.prototype.setCR = function (i) { this.crI = Math.max(0, Math.min(PK.VALUES.length - 1, i)); this.reroll(); D.sfx('cursor'); };
   // the dial's first setting for this party: the smallest stop that reads HARD
   Pocket.prototype.defaultCR = function () {
-    var levels = this.levels(), mapId = this.mapFor() || 'hexfloor', pot = PK.pot(this.words(), mapId, this.st.dm), room = PK.roomOn(mapId);
-    for (var i = 0; i < PK.VALUES.length; i++) { var kinds = PK.roll(PK.VALUES[i], pot, room); var d = PK.diff(levels, kinds); if (d.label === 'HARD' || d.label === 'DEADLY') return i; }
+    var heads = this.heads(), mapId = this.mapFor() || 'hexfloor', pot = PK.pot(this.words(), mapId, this.st.dm), room = PK.roomOn(mapId);
+    for (var i = 0; i < PK.VALUES.length; i++) { var kinds = PK.roll(PK.VALUES[i], pot, room); var d = PK.diff(heads, kinds); if (d.label === 'HARD' || d.label === 'DEADLY') return i; }
     return 5;
   };
 
@@ -823,7 +835,7 @@
     var self = this, run = this.st.run, mapId = this.fightMap || this.mapFor() || this.randomMap(), L = this.topLevel();
     if (!this.foes || !this.foes.length) this.reroll();
     this.fightMap = mapId;
-    var words = this.words(), kinds = this.foes.slice(), d = PK.diff(this.levels(), kinds), kn = this.knobs() || {};
+    var words = this.words(), kinds = this.foes.slice(), d = PK.diff(this.heads(), kinds), kn = this.knobs() || {};
     var q = PK.query(kinds, words, L, mapId, this.watch, kn);
     var slot = this.slotOf(run), lastM = !!(slot && run.rung >= run.plan.length); // (a module's fight: its own name and line, the last its boss music -- 10-17)
     var rn = D.runes && slot ? D.runes.atPlay(slot, kinds, mapId) : null; // (the DM's runes: each unit where he laid it, with its posture, and the party's way in where he moved it -- js/runes.js, js/battle.js seatRunes)
@@ -937,8 +949,8 @@
     run.trial = true; run.carry = null; run.drafts = null; run.hd = this.levels().map(function (L) { return L; }); run.arcane = run.hd.map(function () { return false; });
     if (this.planRung(run)) { this.keep(); return; }
     this.fightMap = run.map = this.randomMap();
-    var pot = PK.pot(this.words(), run.map, this.st.dm), levels = this.levels(), room = Math.max(PK.roomOn(run.map), 6), kinds = null;
-    for (var i = 0; i < PK.VALUES.length && !kinds; i++) { for (var t = 0; t < 6 && !kinds; t++) { var k = PK.roll(PK.VALUES[i], pot, room); if (PK.diff(levels, k).ratio >= 2) kinds = k; } }
+    var pot = PK.pot(this.words(), run.map, this.st.dm), heads = this.heads(), room = Math.max(PK.roomOn(run.map), 6), kinds = null;
+    for (var i = 0; i < PK.VALUES.length && !kinds; i++) { for (var t = 0; t < 6 && !kinds; t++) { var k = PK.roll(PK.VALUES[i], pot, room); if (PK.diff(heads, k).ratio >= 2) kinds = k; } }
     this.foes = run.foes = this.ladderFoes(kinds || PK.roll(PK.VALUES[PK.VALUES.length - 1], pot, room), run.map);
     this.keep();
   };
@@ -2344,7 +2356,7 @@
   };
   // the dial, the roll, the reading, and the ways in
   Pocket.prototype.drawCR = function (ctx) {
-    var self = this, run = this.st.run, levels = this.levels(), kinds = this.foes || [], d = PK.diff(levels, kinds), mapId = this.fightMap || this.mapFor() || '?';
+    var self = this, run = this.st.run, levels = this.levels(), kinds = this.foes || [], d = PK.diff(this.heads(), kinds), mapId = this.fightMap || this.mapFor() || '?';
     if (this.crI < 0) this.crI = this.defaultCR();
     if (!this.foes) this.reroll();
     var fk = (this.foes || []).join(); if (this.foesAsked !== fk) { this.foesAsked = fk; D.spr.prefetch((this.foes || []).map(function (k) { if (D.FOES[k]) return D.FOES[k].sheet; var vf = PK.foe(k); if (!vf) return null; var vs = null; try { vs = NPC.spec(k); } catch (e) { vs = null; } return PK.lookOf(vs); }).filter(Boolean)); } // (a villain's word: its class's figure, 10-17) // (the table's foes fetched behind while it is set: js/sprites.js, 10-03)
@@ -2364,7 +2376,7 @@
     ctx.save(); ctx.translate(60, 60); ctx.scale(2, 2); D.text(ctx, 'CR ' + PK.fmt8(PK.sum8(kinds)), 0, 0, P('gold', 4)); ctx.restore();
     var col = d.label === 'DEADLY' ? P('red', 4) : d.label === 'HARD' ? P('fire', 1) : d.label === 'MEDIUM' ? P('gold', 4) : P('moss', 2);
     D.text(ctx, '{y}' + d.label + (d.deadlyX > 1 ? ' x' + d.deadlyX : '') + '{/}  for ' + levels.length + ' at level' + (levels.length === 1 ? ' ' : 's ') + levels.join('/'), 180, 58, col);
-    D.text(ctx, 'adjusted XP ' + d.adj + ' (' + d.xp + ' x ' + d.mult + ')  ·  deadly at ' + d.thresh[3], 180, 68, P('silver', 5));
+    D.text(ctx, 'adjusted XP ' + d.adj + ' (' + d.xp + ' x ' + d.mult + ')  ·  deadly at ' + d.thresh[3] + ', HP counted', 180, 68, P('silver', 5));
     D.text(ctx, 'on ' + ((D.MAPS[mapId] || {}).name || 'a random map') + ((D.MAPS[mapId] || {}).dark ? '  {p}DARK{/}' : ''), 180, 78, P('silver', 5));
     // the roll
     var cnt = PK.countKinds(kinds), y = 90;
@@ -2460,7 +2472,7 @@
       D.text(ctx, 'A night of it. Hit points, slots and hit dice back; every feature ready.', D.W / 2, yy, P('bone', 1), 'center'); yy += 12;
       ((this.rest && this.rest.levels) || []).forEach(function (l) { D.text(ctx, '{y}' + l + '{/}', D.W / 2, yy, P('gold', 4), 'center'); yy += 10; }); // (the XP's levels, 10-17)
       D.text(ctx, 'Then the trial: ' + PK.foesText(run.foes) + ' on ' + ((D.MAPS[run.map] || {}).name || run.map) + '.', D.W / 2, yy, P('bone', 1), 'center'); yy += 12;
-      var dd = PK.diff(this.levels(), run.foes); D.text(ctx, '{r}' + dd.label + (dd.deadlyX > 1 ? ' x' + dd.deadlyX : '') + '{/}  adjusted XP ' + dd.adj + ' against deadly at ' + dd.thresh[3], D.W / 2, yy, P('red', 4), 'center');
+      var dd = PK.diff(this.heads(), run.foes); D.text(ctx, '{r}' + dd.label + (dd.deadlyX > 1 ? ' x' + dd.deadlyX : '') + '{/}  adjusted XP ' + dd.adj + ' against deadly at ' + dd.thresh[3] + ', HP counted', D.W / 2, yy, P('red', 4), 'center');
     } else {
       D.text(ctx, 'An hour. The fallen are up first (the DM\'s hand), then hit dice till whole or out (SRD 5.1).', D.W / 2, yy, P('silver', 5), 'center'); yy += 12;
       (this.rest.lines || []).forEach(function (l) { D.wrap('{y}' + l.name + '{/} ' + l.hp + '/' + l.maxhp + ': ' + l.text + ' {g}(' + l.hd + ' hit dice left){/}', w - 30).forEach(function (t) { D.text(ctx, t, x + 15, yy, P('bone', 1)); yy += 10; }); });
@@ -2494,9 +2506,9 @@
       if (rs.lines) { this.draftBtns(ctx, x + 15, yy + 2); yy += 16; } // (SECOND DRAFT: 10-31)
     }
     if (nx) {
-      var dd = PK.diff(this.levels(), nx.foes); yy += 6;
+      var dd = PK.diff(this.heads(), nx.foes); yy += 6;
       D.text(ctx, fitText('{y}NEXT, FIGHT ' + (run.rung + 1) + ' OF ' + run.plan.length + (nx.name ? ': ' + nx.name : '') + '{/}', w - 20), D.W / 2, yy, P('gold', 4), 'center'); yy += 11;
-      D.text(ctx, fitText(PK.foesText(nx.foes) + ' on ' + ((D.MAPS[nx.map] || {}).name || nx.map) + '  {g}' + dd.label + '{/}', w - 20), D.W / 2, yy, P('bone', 1), 'center');
+      D.text(ctx, fitText(PK.foesText(nx.foes) + ' on ' + ((D.MAPS[nx.map] || {}).name || nx.map) + '  {g}' + dd.label + ', HP counted{/}', w - 20), D.W / 2, yy, P('bone', 1), 'center');
     }
     this.restBtns(ctx, x, y, w, h); // (back to the fire, or on: 11-05 -- FIGHT n, THE MARKET, THE CAMP and QUIT were the card's own till then)
   };
@@ -3041,11 +3053,11 @@
     this.pager(ctx, 14, 36 + per * 17, list.length, per, from);
     var m = list.filter(function (x) { return x.key === self.modSel; })[0], px = 162, py = 34, pw = D.W - px - 10, ph = 196;
     ctx.fillStyle = 'rgba(10,8,16,.9)'; ctx.fillRect(px, py, pw, ph); ctx.strokeStyle = P('stone', 3); ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
-    var levels = this.levels(), off = false;
+    var levels = this.levels(), heads = this.heads(), off = false;
     if (m) {
       var yy = py + 5;
       D.text(ctx, fitText('{y}' + m.name + '{/}' + (m.builtin ? '  {c}comes with the game{/}' : m.inFolder ? '  {g}' + m.file + '{/}' : m.mine ? '  {g}this table\'s{/}' : ''), pw - 72), px + 6, yy, P('gold', 4)); yy += 10; // (held clear of REMOVE, 12-04)
-      if (m.party) { off = levels.length !== m.party.n || levels.some(function (L) { return L !== m.party.lvl; }); D.text(ctx, 'made for ' + m.party.n + ' at level ' + m.party.lvl + (off ? '  {o}yours: ' + levels.length + ' at ' + levels.join('/') + '{/}' : '  {n}yours fit{/}'), px + 6, yy, P('silver', 5)); yy += 10; }
+      if (m.party) { off = levels.length !== m.party.n || levels.some(function (L) { return L !== m.party.lvl; }); D.text(ctx, 'made for ' + m.party.n + ' at level ' + m.party.lvl + (off ? '  {o}yours: ' + levels.length + ' at ' + levels.join('/') + '{/}' : '  {n}yours fit{/}') + '  {g}HP counted{/}', px + 6, yy, P('silver', 5)); yy += 10; }
       D.wrap(m.about || '', pw - 12).slice(0, 3).forEach(function (t) { D.text(ctx, t, px + 6, yy, P('bone', 1)); yy += 9; });
       yy += 3;
       // (a module of up to PK.MODULE_MAX fights, 20 since 11-25: what fits under the words shows, and past that they page -- ^ v above the folder's row, which runs
@@ -3053,7 +3065,7 @@
       var foot = py + ph - 14, room = foot - yy, nS = m.slots.length, per2 = nS * 19 <= room ? nS : Math.max(1, Math.floor((room - 14) / 19));
       var from2 = Math.min(this.scroll2For('modules:' + m.key), Math.max(0, nS - per2)); this.scroll2 = from2;
       m.slots.slice(from2, from2 + per2).forEach(function (s, k) {
-        var i = from2 + k, d = PK.diff(levels, s.foes), col = d.label === 'DEADLY' ? '{r}' : d.label === 'HARD' ? '{o}' : '{g}';
+        var i = from2 + k, d = PK.diff(heads, s.foes), col = d.label === 'DEADLY' ? '{r}' : d.label === 'HARD' ? '{o}' : '{g}';
         D.text(ctx, fitText('{y}' + (i + 1) + '{/} ' + (s.name || PK.foesText(s.foes)) + '  ' + col + d.label + (d.deadlyX > 1 ? ' x' + d.deadlyX : '') + '{/}', pw - 12), px + 6, yy, P('bone', 1)); yy += 9;
         D.text(ctx, fitText(PK.foesText(s.foes) + ', ' + ((D.MAPS[s.map] || {}).name || s.map) + (i < m.slots.length - 1 ? '  ·  then ' + PK.restText(s.rest) : ''), pw - 20), px + 14, yy, P('stone', 5)); yy += 10;
       });
