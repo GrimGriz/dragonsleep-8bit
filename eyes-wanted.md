@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 10, 11 and 18 -- the drow's way and the caves to the Warded Fort
+- built: behind the wide seal, five floors: the Cocoon Gallery, the drow's hold, the caves between (a night in the pocket), the built wall at their end, the giant's cut; `deep16/js/warway.js`
+- see it: the whole way from `deep16/?roam=hw_sealroad&at=27,20&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow` (north, over the cut seal). Or floor by floor, the same flags: `roam=hw_gallery&at=15,24`, `roam=hw_drowhold&at=2,13&face=1,0` (the camp x 12 to 18, the bare square 15,11, the shaft 30,17), `roam=hw_deepway&at=13,35&face=-1,0` (the pocket west, the climb north at y 26), `roam=hw_fortfoot&at=13,14` (the door 12,6, the hub 19,15), `roam=hw_giantcut&at=24,10&face=-1,0`
+- judge: does the hold read as three shelves going down, and the silk as walls; does the shaft read as a hole with lines over it; is the end of the caves a wall somebody built and plainly shut; do the untouched crates and the bare square make you wonder, or just puzzle; is the giant at the wall worth walking round
+- commits: `c12e5b6` on `claude/road-to-deepholm`
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 7 -- the nest
 - built: `hw_nest` past the neck: the gallery of cocoons, the broodmother seen in her chamber, the fight with Halldor and four beside the party, the draught behind her, the five walking out, the lost patrol's gear; `deep16/js/nest.js`
 - see it: play it from the yard, `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,lamp1,lamp2,lamp2Met,captainFound,captainHome,halldorUp,pyroTrusts,pinnedWon` (WE COME, then down the road to the north cut). The empty nest: `deep16/?roam=hw_nest&at=11,16&face=0,-1&hour=12&lvl=7&flags=captainHome,petition,nestCrushed,nestHome`, spots 3,10 / 19,11 / 16,6 (the three with something in them), 12,0 (the gap)
