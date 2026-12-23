@@ -1,16 +1,16 @@
 # The queue -- the road to Deepholm's door
 
 `building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:52Z, item 15
-`building (leg four):` nobody
+`building (eyes):` nobody (the leg four lane is done; this one is item 22)
 `building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 17
 `status:` ready
 
 **His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
 
 - **road:** 6, 6a, 7, 8, 9, then 16, 15.
-- **leg four:** 14, 12, 13, then 21.
+- **leg four:** done. Its place is taken by **eyes:** 22.
 - **caves:** 10, 11, 18, then 17.
-- **last, one seat, when the three are in:** 19, 20.
+- **last:** 19 by the road seat after 15; 20 by whichever seat is free once 19 is in.
 
 A lane that needs a flag another lane has not built yet (`raidWon`, `nestCrushed`, `torvaldMet`) reads the flag, tests by a door with `&flags=`, and says so in its report.
 
@@ -43,8 +43,10 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 17a. [ ] **The look of what came after:** Third Lamp taken and won back, the raid, and whatever else is laid after 17. *Done when* a picture of each has been looked at.
 18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
 19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+   **For 19 (the briefing seat, 12-23):** nearly every set fight is won 40 of 40 with 85 to 99 in 100 left, fresh. Measure them as they are really met: in order, at the level the XP really gives, spells and hit points carried from one to the next, beds only where the road has them. Then: the raid, the broodmother and the drow's hold may be raised as far as the DMG's DEADLY line, by numbers and places, never by a creature's own stats. Every other set fight stays HARD (his "1 keep"). A fight that is easy because one fireball empties it is spread out before it is grown. FOR-GRIZ 11 and 16 carry the before and after.
 20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
+22. [ ] **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
 ## Reports
 
