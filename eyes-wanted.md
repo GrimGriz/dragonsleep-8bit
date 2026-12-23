@@ -85,4 +85,4 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - see it: `deep16/?roam=solskaft_garrison&at=27,14&face=0,1&hour=8&lvl=7&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,captainFound,captainHome,pyroTrusts&skycall`; the words alone, `deep16/scenes.html#r-skywake-1223`
 - judge: does it read as the giants coming while Halldor lies there; is his word after it right
 - his words: *"Good point, let's put it after the wounded guy before they clear den?"*
-- commits: `a0c3f482` on `claude/road-to-deepholm`
+- commits: `a0c3f482` `bb50c6d0` `25ae6665` on `claude/road-to-deepholm`
