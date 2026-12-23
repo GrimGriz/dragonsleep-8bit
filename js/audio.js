@@ -1,6 +1,6 @@
 /* DRAGONSLEEP — a four-voice chip synth (2 pulse, triangle, noise) and the game's music.
    Every tune here is an original composition written for this game, except the corridor's: that one is transcribed
-   from a sheet Griz brought (09-29). */
+   from a sheet Griz brought (09-29), and the ballad's is the same tune again (12-23). */
 'use strict';
 (function () {
   var DS = window.DS;
@@ -119,6 +119,7 @@
     gallop: function (c) { return [[at(c, 0, 2), 3], [at(c, 0, 2), 1], [at(c, 0, 3), 4], [at(c, 2, 2), 3], [at(c, 2, 2), 1], [at(c, 0, 3), 4]]; },
     stomp: function (c) { return [[at(c, 0, 2), 6], [at(c, 0, 2), 2], [at(c, 2, 2), 4], [at(c, 0, 2), 4]]; }, // (12-23, the road's five: a tread)
     scuttle: function (c) { return [0, 3, 2, 3, 1, 3].map(function (d) { return [at(c, d, 2), 2]; }); }, // (a bar of 12: the same)
+    club: function (c) { return [[at(c, 0, 2), 2], [at(c, 0, 2), 1], [at(c, 0, 2), 1], [at(c, 2, 2), 2]]; }, // (a bar of 6: the same)
     seven: function (c) { return [0, 0, 3, 0, 0, 2, 3].map(function (d) { return [at(c, d, 2), 2]; }); } // (a bar of 14: the same)
   };
   var PAD = {
@@ -135,6 +136,7 @@
     anvil: 'k-----h-k-----hh', // Solskaft: a hammer somewhere below, always
     quarry: 'k--kh-s---k-h-s-', fall: 'k-s-ssk-s-ssssss', creep: 'k-----h-----k-h-', // (12-23, the road's five; these three a bar of 16)
     skitter: 'k--h-hs--h-h', skitter2: 'k--h-ks--hhh', skitter3: 'k--s--s-ssss', // (a bar of 12)
+    tramp0: 'k--k--', tramp1: 'k-hk-h', tramp2: 's-hk-h', tramp3: 's-ssss', club1: 'k-kk--', club2: 's--k-h', hush6: '------', // (a bar of 6)
     clock: 'k-h-k-h-s-h-h-', clock2: 'k-hhk-hhs-hhs-', stopped: 'k-h-k-hs------', // (a bar of 14)
     footfall: 'k-----' // the corridor's 3/8: one soft step a bar (the hats went, 09-29: Griz didn't like them)
   };
@@ -355,12 +357,34 @@
         ' B5.6 C#6.2 D6.8 | F#6.6 E6.2 D6.4 B5.4 | C#6.6 D6.2 C#6.4 A5.4 | F#5.4 A5.4 C#6.8 | D6.4 B5.4 G5.4 B5.4 | G6.6 F#6.2 D6.8 | F6.4 G#6.4 F6.4 C#6.4 | B5.4 G#5.4 F5.8 |' +
         ' C#6.8 E6.8 | B5.6 C#6.2 B5.4 G#5.4 | A5.4 C#6.4 F#6.8 | F#6.4 E6.2 D6.2 A5.8 | C#6.4 E6.4 A6.8 | G#6.6 F#6.2 E6.4 B5.4 | A5.4 D6.4 F#6.4 D6.4 | F6.8 G#5.8'
     },
-    brokenclock: { // the General's Cut -- E minor in seven, a clock that drops a tick every bar over the clackers' hammers; the last bar the clock stops
+    brokenclock: { // (written for the General's Cut, whose song is `ballad` since later that day; no fight plays it now) E minor in seven, a clock that drops a tick every bar over the clackers' hammers; the last bar the clock stops
       bpm: 160, bar: 14, bass: 'seven', pad: 'tick', hush: 6, duty: 0.25, duty2: 0.125, padVol: 0.05, melVol: 0.16,
       drumline: 'clock clock clock clock clock clock clock clock clock2 clock2 clock2 clock2 clock2 clock2 clock2 stopped',
       chords: 'Em Em F F Em Em C B Am Am Em Em F F B B',
       melody: 'E5.4 B5.4 Bb5.6 | A5.4 G5.4 E5.6 | F5.4 C6.4 B5.6 | A5.4 F5.4 C5.6 | E5.4 B5.4 Bb5.6 | G5.2 A5.2 B5.4 E6.6 | E6.4 C6.4 G5.6 | F#5.4 D#5.4 B4.6 |' +
         ' C6.4 E6.4 A5.6 | C6.2 B5.2 A5.4 E5.6 | B5.4 E6.4 G6.6 | F#6.2 E6.2 D6.4 B5.6 | C6.4 F6.4 A6.6 | G6.2 F6.2 C6.4 A5.6 | D#6.4 F#6.4 B6.6 | A6.2 F#6.2 D#6.2 B5.2 r.6'
+    },
+    ballad: { // General Grimlock Grim and Beholda: THE BALLAD OF GRIZWALD GAIUS GRIM, a grimlock's fight version (12-23, Griz: "aim for a grimlock right version", "Fight version", "Base it off the
+      // world soundtrack") -- `corridor`'s own tune and riffs, the sheet he brought 09-29, at twice the pace: "Grizwald Gaius Grim" its first five notes, "at the start of your journey the
+      // mystery begins" the thirteen after. Once through as sung, the riff grunted back from under it; again an octave down and clubbed, every held note struck on the eighth, the high
+      // line over it; up for the answer, and one bar of nothing, the clock stopped
+      bpm: 158, bar: 6, bass: 'club', duty: 0.25, duty2: 0.5, padVol: 0.09, melVol: 0.17, drumVol: 0.11, hush: 6,
+      drumline: 'tramp0 tramp0 tramp0 tramp0 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp3 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp3 club1 club2 club1 club2 club1 club2 club1 club2 tramp3 club2 club1 club2 club1 club2 club1 club2 club1 tramp3 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp2 tramp1 tramp3 hush6',
+      chords: 'Em Bm Bm Bm Bm Em Em Em Em Em Bm Bm Bm Bm Em Em Em Em Em Em Bm Bm Bm Em Em Em Em Em Em Bm Bm Bm Em Em Em Em Em Em Bm Bm Bm Bm Em Em Em Em Em Bm Bm Bm Bm Em Em Em Em Em Em Bm Bm Bm Em Em Em Em Em Em Bm Bm Bm Em Em Em Em Em',
+      melody: 'r.2 D5.2 C#5.2 | D5.6 | B4.2 B4.4 | r.6 | r.4 F#5.2 | F#5.2 E5.1 E5.3 | E5.2 D5.1 D5.2 D5.1 | D5.2 C#5.2 r.1 C#5.1 | C#5.1 C#5.3 r.2 |' +
+        ' r.2 C#5.2 C#5.2 | C#5.2 D5.2 C#5.2 | B4.2 B4.4 | r.6 | r.4 F#5.2 | F#5.2 E5.1 E5.3 | E5.2 D5.2 r.2 | D5.2 C#5.1 D5.3 | C#5.2 r.4 |' +
+        ' r.6 | r.2 G5.2 G5.2 | G5.4 F#5.2 | F#5.2 r.4 | r.2 F#5.1 F#5.3 | F#5.2 E5.2 E5.1 E5.3 E5.2 F#5.2 | F#5.1 E5.3 F#5.2 | G5.2 r.4 | r.6 |' +
+        ' r.2 G4.2 G4.2 | G4.4 F#4.2 | F#4.2 r.4 | r.4 F#5.2 | F#5.4 E5.2 | E5.2 D5.1 D5.1 D5.2 | D5.2 C#5.2 D5.2 | D5.2 C#5.4 | r.6 |' +
+        ' r.2 D4.2 C#4.2 | D4.2 D4.2 D4.2 | B3.2 B3.2 B3.2 | r.6 | r.4 F#4.2 | F#4.2 E4.1 E4.3 | E4.2 D4.1 D4.2 D4.1 | D4.2 C#4.2 r.1 C#4.1 | C#4.1 C#4.3 r.2 |' +
+        ' r.2 C#4.2 C#4.2 | C#4.2 D4.2 C#4.2 | B3.2 B3.2 B3.2 | r.6 | r.4 F#4.2 | F#4.2 E4.1 E4.3 | E4.2 D4.2 r.2 | D4.2 C#4.1 D4.3 | C#4.2 r.4 |' +
+        ' r.6 | r.2 G5.2 G5.2 | G5.2 G5.2 F#5.2 | F#5.2 r.4 | r.2 F#5.1 F#5.3 | F#5.2 E5.2 E5.1 E5.3 E5.2 F#5.2 | F#5.1 E5.3 F#5.2 | G5.2 r.4 | r.6 |' +
+        ' r.2 G4.2 G4.2 | G4.2 G4.2 F#4.2 | F#4.2 r.4 | r.4 F#5.2 | F#5.2 F#5.2 E5.2 | E5.2 D5.1 D5.1 D5.2 | D5.2 C#5.2 D5.2 | D5.2 C#5.2 C#5.2 | r.6',
+      second: 'r.18 | r.2 D3.1 C#3.1 D3.2 | r.24 | r.2 G3.1 F#3.1 G3.2 | r.18 | r.2 D3.1 C#3.1 D3.2 | r.24 | r.2 G3.1 F#3.1 G3.2 | r.2 G3.1 F#3.1 G3.2 |' +
+        ' r.12 | r.2 D3.1 C#3.1 D3.2 | r.24 | r.2 G3.1 F#3.1 G3.2 | r.2 G3.1 F#3.1 G3.2 | r.12 | r.2 D3.1 C#3.1 D3.2 | r.30 | r.2 G3.1 F#3.1 G3.2 |' +
+        ' r.18 | r.2 F#5.2 D5.2 | C#5.2 B4.2 r.2 | r.24 | r.2 E5.4 | E5.2 F#5.2 E5.2 | D5.6 | r.2 F#5.2 D5.2 | C#5.2 B4.2 r.2 |' +
+        ' D5.2 C#5.4 | C#5.2 B4.2 D5.2 | B4.2 A4.1 B4.3 | A4.2 r.4 | r.6 | r.2 B4.2 B4.2 | B4.4 A4.2 | A4.2 r.4 | r.2 D5.4 |' +
+        ' D5.2 C#5.4 | B4.4 D5.2 | D5.1 C#5.3 D5.2 | E5.2 r.4 | r.6 | r.2 B4.2 B4.2 | B4.4 A4.2 | A4.2 r.4 | r.6 |' +
+        ' D5.4 C#5.2 | C#5.2 B4.4 | B4.2 A4.2 B4.2 | B4.2 A4.4 | r.6'
     },
     skylights: { // the Skylights: the glass over Solskaft held -- D minor, 32 bars: the giants at the wall, `solskaft` at a run, the street, and Solskaft's tune again an octave up, home in the major
       bpm: 156, bass: 'pump', pad: 'arp16', duty: 0.25, padVol: 0.045, melVol: 0.15,
