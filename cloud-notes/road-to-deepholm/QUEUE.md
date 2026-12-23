@@ -3,7 +3,7 @@
 `building (xp):` nobody
 `building (stair):` nobody (item 29 done, the review and the draft)
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
-`building (eyes):` the eyes and card seat, 2026-12-23 20:31Z (the stair in motion, the cards, the PATCHLOG; for item 31)
+`building (eyes):` nobody (the stair seen in motion, the cards and the PATCHLOG done, for item 31)
 `building (skylights):` nobody
 `building (rests):` nobody
 `building (label):` nobody
@@ -81,6 +81,39 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### The stair in motion, and the cards for the holiday build -- 2026-12-23, the eyes and card seat, `2e6bc7a9` `f5f96ea3` `d72ea141`
+
+**How:** every beat of `deep16/?stairplay` played in Chromium on the game's own page, its loop stepped by a script, every scene paged through on its faces, both fights watched for their opening turns, with Vivian and without her; some four hundred frames looked at. The bells' door was opened with the loop running by itself and real keys. **Not a hand on it:** no person has played it, and no sound was heard.
+
+| Beat | What was seen |
+|---|---|
+| Marta, the party after her, Hob | Right. |
+| Gull, Kess, Brennan, Brennock, the booth | Right. |
+| The wheel, fought and won | **Fixed, a real fault:** the party gathered on the landing, and the crew's scene played again from its first word, the dead back at the wheel. Every such win did it; the benches read the scenes' order and not their number. |
+| The wheel, the words | **Fixed:** the box sat over the wheel, the crew and the masked man. **Fixed:** the masked man stood there after "Then there is nobody there", and the crew after "They go up the daytime way". **Fixed:** the second hand wore the masked man's own hood. |
+| Ingrith on the stair | **Fixed:** the box was over her. |
+| The third day, the dry steps, the door | Right. |
+| The crew at the wedge, talked down, fought, paid | **Fixed:** the view a little lower, the four seen while they are told. The fight right. |
+| Ingrith after it | **Fixed:** she was off the screen or behind the box; "the two of the garrison behind her" were not there, and are. |
+| Too late: Ingrith's asking | **Fixed:** she said she would sit at the wedge and vanished. She is there till the party leaves the floor. |
+| Vera, Brennan, Kess; the three put back | Right. **Fixed:** "One more line tonight" was said at one in the afternoon. |
+| The third dawn gone by; Pyro; the mask to Ingrith | Right. |
+| Any of them, with a hero down after the fight | **Fixed:** a hero at 0 hit points did the talking. |
+
+**Left, one line each, matters of taste or not the stair's:**
+- A hero at 0 who is first in the order lies down on the next floor and leads the party so. Every floor does it, not the stair's.
+- In the other clock setting (day 12), a party the king has not met yet can hear his word about the giants before he has turned his head to them. The holiday build cannot come to it.
+- "The four of you and nobody else", in the JOURNAL's line for First Lamp, is said to three as well.
+- Ingrith's lamp is told and not drawn.
+- Ketil, at the bells, stands behind a bunk and shows as an outline.
+
+**The cards:** ten, all doors opened with `dev/card-door.py`. The stair, `eyes-stair-1-word-1223` to `eyes-stair-9-house-1223`, in the order it is played; the ninth ends on a mission paying. The bells, `eyes-road-bells-1223`, between the road's cards 4 and 5. **Cut as moot:** `eyes-road-skylights-1223`; and marta, hob, gull, brennan, kess, brennock, wheel, catch and leads of `eyes-words-stair-*-1222`, which asked the same of the same words. Mama, Pete and the mask-booth stay: no door of the mission stages them. The road's twenty others stand.
+
+**Benches:** `stairhold1223` 12 and 13, new, both RED on the old files. `stairplay1223` and `stairlate1223` now fail on any scene said twice. `staircards1222` check 8 wanted exactly twelve cards; it now wants whatever is left in the story's order, each on its own door, and the mission's nine the same.
+
+**Gate:** the seat gate GREEN, 88 checks in 433 s, on `d72ea141` (only notes since). The card checks (`eyes-obj.py check`, `eyes-probe.py`, `castall1204`, `asking1204`, `moment1204`) GREEN.
+Pictures: `seen/13` to `seen/15`.
 
 ### Item 30, the holiday build's Skylights -- 2026-12-23, the xp seat, `a0c3f482`
 
