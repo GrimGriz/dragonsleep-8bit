@@ -17,10 +17,10 @@
   var D = window.D16, DS = window.DS, ST = D.stair, R = D.roam, C = D.counter, H16 = D.hours, SK = D.solskaft; if (!ST || !R || !R.WetShow || !C || !H16) return;
   var SS = D.stairShow = {};
   // what a party has learned by each point, laid on in the order the story gives it
-  var WORD = { stairWord: 1, stairHint: 1 }, CLOCK = Object.assign({ stairClock: 1 }, WORD);
-  var ALL = Object.assign({ stairWho: 1, stairHow: 2, stairPaid: 1, stairKnows: 1, stairWhen: 1 }, CLOCK), BEAT = 'THE KEEPER ALREADY BEATEN', DICE = 'THE DICE AGAINST THEM';
+  var WORD = { stairWord: 1, stairHint: 1 }, CLOCK = Object.assign({ stairClock: 1, stairRing: 1 }, WORD); // (stairRing: Aurdin asked Hob about the thing in the water, 12-23)
+  var ALL = Object.assign({ stairWho: 1, stairWhoBy: 'gull', stairHow: 2, stairPaid: 1, stairPaidBy: 'brennock', stairKnows: 1, stairWhen: 1 }, CLOCK), BEAT = 'THE KEEPER ALREADY BEATEN', DICE = 'THE DICE AGAINST THEM';
   var plus = function (a, b) { return Object.assign({}, a, b); };
-  var beaten = function (f) { var o = plus(f, { keeperDone: 1 }); delete o.stairPaid; delete o.stairHouse; delete o.stairMask; return o; }; // (nobody paid, no vizard: js/stair.js's head)
+  var beaten = function (f) { var o = plus(f, { keeperDone: 1 }); delete o.stairPaid; delete o.stairPaidBy; delete o.stairRing; delete o.stairHouse; delete o.stairMask; return o; }; // (nobody paid, no vizard: js/stair.js's head)
   // never: answers of its scenes this beat cannot come to -- the two third nights have each other's; the house at the stair, which only the booth names, and the booth wants the
   //   vizard, which is left at the wheel in the same scene that goes straight on to Ingrith (told to the lanes desk 12-22, his to rule)
   // the beats, in the order a player meets them. where: said before it. ways: [the button's words, what differs -- f the flags, out who is not along, die 1 every check missed]
@@ -55,7 +55,7 @@
     { id: 'booth', scene: 'booth', sq: [35, 47], face: '0,-1', day: 19, hour: 11, label: 'THE MASK-BOOTH: the house behind the crew',
       where: ['With the Keeper still standing. The party has the vizard that was left at the wheel, and wants to know who hired the man in it.', 'The best the asking can do: the house behind the crew. (Nobody is drawn at the booth yet.)'],
       ways: [[null, { f: plus(ALL, { stairMask: 1 }) }], ['BEFORE THE WHEEL, no vizard in hand', { f: plus(CLOCK, {}) }], ['NO VIZARD, and ' + DICE, { f: CLOCK, die: 1 }]] },
-    { id: 'catch', scene: 'catch', never: ['catch:who', 'catch:how', 'catch:paid', 'ingrith:house', 'ingrith:fifth', 'ingrith:mine', 'ingrith:names', 'ingrith:town'], wedge: true, day: 20, hour: 2, label: 'NIGHT THREE, nothing learned: the crew at the dead',
+    { id: 'catch', scene: 'catch', never: ['catch:who', 'catch:how', 'catch:paid', 'ingrith:house', 'ingrith:fifth', 'ingrith:mine', 'ingrith:names', 'ingrith:town', 'ingrith:reader'], wedge: true, day: 20, hour: 2, label: 'NIGHT THREE, nothing learned: the crew at the dead',
       where: ['The third night. The stair is dry, the seal is cut, and the crew is at Sólskaft\'s dead.', 'The party only heard Hob, and learned nothing in town.'],
       ways: [[null, { f: CLOCK }], [DICE, { f: CLOCK, die: 1 }], [BEAT, { f: beaten(CLOCK) }]] },
     { id: 'leads', scene: 'catch', never: ['ingrith:hands', 'ingrith:maps'], wedge: true, day: 20, hour: 2, label: 'NIGHT THREE, everything learned: the crew, then Ingrith and the house',
