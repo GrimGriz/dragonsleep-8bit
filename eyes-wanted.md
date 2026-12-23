@@ -45,10 +45,16 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 16 -- the nights at the lamps
+- built: Third Lamp's two nights (Geir; then Brann and Hedda), First and Second Lamp's with Brann and Hedda along; `deep16/js/nights.js`
+- see it: words on the simulator: `deep16/scenes.html#r-night3a-1223`, `#r-night3b-1223`
+- judge: words only: is Geir's "They don't raid for crates" enough of a question; is Brann saying his own name after the three right
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 9 -- the raid on Third Lamp
 - built: the station in the drow's hands, dark, the crates across the hall; GO IN / CREEP UP FIRST; the fight on the station's own floor; Brann walking to the tower and lighting it; the two staying; Geir, the knife, the axe; `deep16/js/raid.js`
 - see it: `deep16/?roam=hw_lamp3&at=11,51&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,escortsOut` (north to 11,47); after it: `deep16/?roam=hw_lamp3&at=11,42&face=0,-1&hour=16&lvl=8&flags=lamp1,lamp1circle,lamp2,lamp2Met,lamp3Met,wordBelow,mustered,raidWon`, spots 8,30 (Geir), 15,30 (Brann), 15,36 (Hedda), 10,33 (the leavings)
-- judge: does the dark station read as taken; is the captain, the weaver and eight right with Brann and Hedda beside you; does the lamp taking light land; is Geir's chalk line right, and the names being his
+- judge: does the dark station read as taken; is the captain, the weaver and twelve right with Brann and Hedda beside you; does the lamp taking light land; is Geir's chalk line right, and the names being his
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 8 -- the word from below

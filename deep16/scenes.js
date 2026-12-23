@@ -501,6 +501,7 @@
     var bk = SIM.flush();
     if (s.msg && s.msg !== msg0) addLine('say', nameOf(s, null), strip(s.msg), marks(s.msg, nameOf(s, null), bk));
   }
+  var WANTID = null;
   function trigsHere(B) {
     var tr = ((R.def && R.def.src8 && R.def.src8.triggers) || []).slice(), t = B.roam.token, units = B.units || [];
     var out = [];
@@ -508,6 +509,7 @@
       if (!g.rect) return; var who = null;
       if (g.town === 'talk' || /^talk:/.test(g.id || '')) { var u = units.filter(function (x) { return x.npc && (x.npc === g.npc || 'talk:' + x.npc === g.id) && !x.dead && x.hp !== 0; })[0]; if (!u) return; who = strip(u.name || g.npc || g.id); }
       else if (/^(keeper|shop|inn|chapel|leech|warp|vault|hex)\b/.test(String(g.town || '')) || /^(keeper|shop|inn|chapel|leech|warp|vault|hex):/.test(g.id || '')) { var dn = D.town && D.town.doorName ? D.town.doorName(g.id) : null; who = strip((g.name || dn || g.id)) + (/^(warp|vault|hex):/.test(g.id || '') || g.town === 'warp' ? ' (the door)' : ''); }
+      else if (WANTID && g.id === WANTID) who = (R.USE_NAME && R.USE_NAME[g.id]) || g.id; // (a scene's `talk` naming one of the floor's own squares: a lamp's hearth, a step -- 12-23, the road's)
       else return;
       var d = Math.max(Math.abs(g.rect[0] - t.x), Math.abs(g.rect[1] - t.y));
       out.push({ g: g, who: who, d: d, door: !(g.town === 'talk' || /^talk:/.test(g.id || '')) });
@@ -590,7 +592,7 @@
             quiet = 0; REC = false;
             if (!fired && o.talk === '@near') { fired = true; var nr = trigsHere(s).filter(function (p) { return p.d <= 1 && !p.door; }); if (nr.length === 1) { sys('E on ' + nr[0].who + ' (the one the stage stood you beside)'); fire(s, nr[0].g); continue; } }
             if (!fired) { // (the scene's own talk; through a door first, then the talk on the floor beyond it -- Winters' counter, in at his door): done once a screen of words has come up
-              var want = String(o.talk).split('|'), tried = (o.tried = o.tried || []), tgs = trigsHere(s).filter(function (p) { return want.some(function (w) { return p.g.npc === w || p.g.id === w || p.g.id === 'talk:' + w || String(p.g.id).indexOf(':' + w) > 0 || (w.indexOf(':') > 0 && String(p.g.id).indexOf(w.split(':')[1]) >= 0); }) && !tried.some(function (t) { return t[0] === s && t[1] === p.g; }); });
+              var want = String(o.talk).split('|'); WANTID = o.talk; var tried = (o.tried = o.tried || []), tgs = trigsHere(s).filter(function (p) { return want.some(function (w) { return p.g.npc === w || p.g.id === w || p.g.id === 'talk:' + w || String(p.g.id).indexOf(':' + w) > 0 || (w.indexOf(':') > 0 && String(p.g.id).indexOf(w.split(':')[1]) >= 0); }) && !tried.some(function (t) { return t[0] === s && t[1] === p.g; }); });
               var tg = tgs.filter(function (p) { return !p.door; })[0] || tgs[0];
               if (tg) { tried.push([s, tg.g]); o.pending = true; sys('E on ' + tg.who + ' (the scene\'s own talk)'); fire(s, tg.g); continue; }
               fired = true; if (!o.pending) sys('(' + o.talk + ' is not standing here on this stage)');

@@ -185,7 +185,7 @@
     north3: 'North of the lamp the cavern opens out and the road goes on across it, into a dark with a draught in it. Water, somewhere. That is another day\'s road.',
     slate3: 'The seal-ledger: a slate with the leg\'s seals chalked on it, each one with a tick beside it and this week\'s date. One of them has two ticks.',
     tower3: 'The lamp tower. The biggest on the road and the last: it throws its light a bowshot out over the cavern, north, where there is nobody to use it.',
-    names3: 'A line of names cut in the station\'s wall, and it is the longest on the road. The last nine are in one hand. The cuts are still pale.',
+    names3: 'A line of names cut in the station\'s wall, and it is the longest on the road. The last nine are still pale, and the last three of those are in another hand.',
     litters3: 'Litters, racked, and the poles oiled. Somebody here expects to need them and would rather not be asked.',
     cistern3: 'The cistern, two pools of it cut square, black and quite still. The cold comes up off it.',
     stores3: 'The season\'s stores, crated and corded, each cord sealed with the weigh-house\'s lead. The tally chalked on the nearest has been counted twice today.',

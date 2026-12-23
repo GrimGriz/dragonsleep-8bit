@@ -11,20 +11,25 @@
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, WB = HW && HW.WORD, PN = HW && HW.PIN;
   if (!WB || !PN) return;
-  var KEY = HW.LAMP3, S3 = HW.STATION3, RD = HW.RAID = { WITH: 8, ALONE: 2, DC: 13, TWO: ['brann', 'hedda'],
-    FOES: [['drow', 12, 38], ['spellweaver', 16, 34], ['drowling', 10, 40], ['drowling', 13, 40], ['drowling', 8, 38], ['drowling', 14, 37], ['drowling', 6, 40], ['drowling', 18, 38], ['drowling', 8, 33], ['drowling', 13, 32]], // (the grid's `drow` is the first game's drowcaptain, its `drowling` the first game's drow: D.kind8)
+  var KEY = HW.LAMP3, S3 = HW.STATION3, RD = HW.RAID = { WITH: 12, ALONE: 6, DC: 13, TWO: ['brann', 'hedda'],
+    FOES: [['drow', 12, 38], ['spellweaver', 12, 33], ['drowling', 10, 40], ['drowling', 13, 40], ['drowling', 8, 38], ['drowling', 14, 37], ['drowling', 6, 40], ['drowling', 18, 38], ['drowling', 8, 33], ['drowling', 14, 32], ['drowling', 5, 36], ['drowling', 18, 34], ['drowling', 7, 41], ['drowling', 17, 41], ['drowling', 10, 34], ['drowling', 14, 34], ['drowling', 6, 34], ['drowling', 19, 37]], // (the grid's `drow` is the first game's drowcaptain, its `drowling` the first game's drow: D.kind8)
     SEATS: { brann: [11, 44], hedda: [12, 44] }, BARS: [[9, 41], [10, 41], [13, 41], [14, 41]], GEIR: [7, 30], LEAVINGS: [10, 32], TOWER: [S3.tower[0], S3.tower[1] + 1] };
   var L = RD.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwrd-*-1223)
     again: 'The crates are back across the hall\'s end, and there is a gap in them that was not there before. They know what you sound like now.',
     notYet: 'You go back down the hall without a light, one hand each on the wall.',
     keepBack: 'Nobody comes after you. They have what they came up for, and they are standing in it.',
     lit3: 'The tower takes. The light goes up it, and out over the cavern, and south down the hall as far as anybody can see, and for a moment nobody in the station says anything at all.',
-    count: ['Hedda has been along the crates with one finger. She goes along them again.', '"Thirty-six." She looks at the gaps. "He\'d have known which five."'],
+    late: 'It took him three tries to stand, and he crossed the station with most of his weight on her shoulder. Neither of them is going to mention it.',
+    waits: { hroar: ['"They\'ve given us a bunk. I keep getting up to see who\'s on watch."'], sif: ['"Has anybody gone? Is anybody going?"'] },
+    told: ['You tell them where he was, and what he was standing in front of, and about the chalk.', '"A tick," says Sif. She laughs, and it goes wrong halfway. "He\'d ticked it."', '"There\'ll want to be somebody up there who knew what he sounded like," says Hroar. "We\'ll go up with the relief."'],
+    after: ['"With the relief," says Hroar. "Five days. We\'ve packed."'],
+    count: ['Hedda has gone along the wall where the season\'s stores stood. There are square marks in the dust, in rows. She counts the marks.', '"Forty-one. They took every one, and left the empties." She looks at that for a while. "Nobody comes this far for tallow."'],
     hroar: ['Boots in the south hall, two pair, and a voice calling out a word nobody has told you. Hroar comes into the light first. Sif has a lamp in each hand.', '"We said we\'d be no use," he says. "Then we thought, somebody has to sit in it."'],
-    hroarWarden: ['"Thirty-six crates. I count them morning and night. I don\'t know what else to do with it."'], sif: ['"I walk round the back now. Every hour. There\'s nothing round the back. I go anyway."'],
-    geir: 'Geir Silversands is in the barrack end, on his back, in front of the last of the crates. His shield is in two pieces. There is a line of chalk on the stone by his hand: forty-one, and a tick.',
+    hroarWarden: ['"I count the marks where the crates were. Morning and night. Forty-one. I don\'t know what else to do with it."'], sif: ['"I walk round the back now. Every hour. There\'s nothing round the back. I go anyway."'],
+    geir: 'Geir Silversands is in the barrack end, on his back, in front of the wall the stores stood against. His shield is in two pieces. There is a line of chalk on the stone by his hand: forty-one, and a tick.',
     hedda: ['"Station\'s ours. I sleep when he does, and he doesn\'t." She means Brann, who is reading the wall.'], heddaBack: ['"Forty-one," says Hedda, before you can ask.'],
-    brann: ['"The last nine are cut in one hand. I never knew whose." He has his palm flat on the names. "It\'s Geir\'s. He did them himself, the winter after. He never said."'],
+    brann: ['"The last three are ours." He has his palm flat on the names. "I never knew whose hand it was. It\'s Geir\'s. It\'s the same as the slate. He never said."'],
+    empties: 'Empty crates, stove in to make a wall of. The corded ones are gone, all of them, and there are rows of square marks in the dust to say where they stood.',
     slate: 'The seal-ledger. Geir\'s ticks stop in the middle of a line. Under them, in another hand, in letters a good deal bigger than they need to be: OURS.'
   };
   var who = function (f) { return f.raidAlone ? 'alone' : 'two'; }, won = function (f) { return !!(f && f.raidWon); };
@@ -34,7 +39,7 @@
   var setup0 = R.setup;
   R.setup = function (B) { var out = setup0.apply(this, arguments), f = B.roam && B.roam.flags; if (f && f.mustered && !f.raidWon) RD.set(B); return out; };
   var into0 = R.into;
-  R.into = function (B) { (B.roam ? B.roam.members : []).forEach(function (u) { if (u.raidUp && u.hp <= 0) { u.hp = 1; u.ko = false; u.dead = false; if (u.src) u.src.ko = false; u.anim = 'idle'; u.animT = B.t; } }); return into0.apply(this, arguments); };
+  R.into = function (B) { (B.roam ? B.roam.members : []).forEach(function (u) { if (u.raidUp && u.hp <= 0) { u.raidFell = true; u.hp = 1; u.ko = false; u.dead = false; if (u.src) u.src.ko = false; u.anim = 'idle'; u.animT = B.t; } }); return into0.apply(this, arguments); };
 
   // ---------------------------------------------------------------- the station by its three states: Geir's, theirs, ours
   var base = HW.FIT[KEY].slice(), alias = function (k, fit) { HW.FIT[k] = fit; ['FACES', 'DRESSED', 'DRESS_MORE'].forEach(function (t) { if (HW[t] && HW[t][KEY]) HW[t][k] = HW[t][KEY]; }); };
@@ -55,10 +60,10 @@
   var mapL = HW.MAPX[KEY];
   HW.MAPX[KEY] = function (cx) {
     mapL.apply(this, arguments); var f = cx.flags || {};
-    if (!HW.lamp3Held(f)) { cx.lights.push({ id: 'weaverglow', kind: 'map', x: 16, y: 34, bright: 0, dim: 20, color: 'violet' }); return; }
+    if (!HW.lamp3Held(f)) { cx.lights.push({ id: 'weaverglow', kind: 'map', x: 12, y: 33, bright: 0, dim: 20, color: 'violet' }); return; }
     if (!won(f)) return;
     for (var i = cx.trig.length - 1; i >= 0; i--) if (cx.trig[i].id === 'hw3Arrive') cx.trig.splice(i, 1);
-    cx.trig.forEach(function (t) { if (t.id === 'hw3Slate') t.text = L.slate; });
+    cx.trig.forEach(function (t) { if (t.id === 'hw3Slate') t.text = L.slate; if (/^hw3Stores/.test(t.id) && !f.storesBack) t.text = L.empties; });
     cx.trig.push({ id: 'hw3Leavings', rect: RD.LEAVINGS.concat([1, 1]), on: 'use', script: 'hw2:leavings' });
   };
   HW.USE_NAMES.hw3Leavings = 'the drow\'s leavings';
@@ -80,12 +85,12 @@
     var r = yield* HW.scene(B, { name: 'Third Lamp', what: 'in the south hall' }, function* (sc, res) {
       if (first) { yield sc.narr([].concat(R.say8('deep.raidSee'))); if (br) yield sc.by(HW.WHO.brann, [R.say8('deep.raidBrann')], 'fierce'); if (he) yield sc.by(HW.WHO.hedda, [R.say8('deep.raidHedda')], 'command'); }
       else yield sc.narr([L.again]);
-      var ask = [R.say8('deep.raidAsk')], opts = ['GO IN', 'CREEP UP FIRST', 'NOT YET']; res.a = he ? yield sc.askBy(HW.WHO.hedda, ask, opts, 'watchful') : yield sc.ask(ask, opts);
+      var ask = [R.say8('deep.raidAsk')], opts = f.raidHeard ? ['GO IN', 'NOT YET'] : ['GO IN', 'CREEP UP FIRST', 'NOT YET']; res.a = he ? yield sc.askBy(HW.WHO.hedda, ask, opts, 'watchful') : yield sc.ask(ask, opts); if (f.raidHeard && res.a === 1) res.a = 2; // (creeping is one try: heard once, or fought once, they listen)
       if (res.a === 1) { crept = RD.creep(B); yield sc.narr([R.say8(crept.ok ? 'deep.raidCrept' : 'deep.raidSpotted')]); }
       if (res.a === 2) yield sc.narr([L.notYet]);
     });
     if (r.a !== 0 && r.a !== 1) { yield* M.go(B, KEY, [11, 51], [0, 1], [], null, { quiet: true }); return; }
-    RD.set(B); var spec = RD.FOES.slice(0, 2 + (br || he ? RD.WITH : RD.ALONE));
+    f.raidHeard = 1; RD.set(B); var spec = RD.FOES.slice(0, 2 + (br || he ? RD.WITH : RD.ALONE));
     var set = RD.last = { list: spec.map(function (q) { return q[0]; }), at: RD.FOES[0].slice(1), how: 'in the station', flag: 'raidFought', trig: ['hw3Raid'], music: 'boss', line: R.say8('deep.raidIntro'), crept: crept, with: br || he,
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, spec, 3); if (crept && crept.ok) placed.forEach(function (u) { u.conds = u.conds || {}; u.conds.surprised = true; }); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
       onSpill: function (B2) { RD.TWO.forEach(function (k) { var u = M.guestUnit(B2, k), q = RD.SEATS[k]; if (!u || !D.grid.canStand(u, q[0], q[1])) return; u.x = q[0]; u.y = q[1]; u.tween = null; u.facing = D.spr.facingFor(0, -1); }); D.grid.setup(B2.map, B2.units); B2.cache = null; } };
@@ -99,6 +104,7 @@
   HW.raidAfter = function* (B) {
     var f = B.roam.flags, t = B.roam.token, br = M.guestUnit(B, 'brann'), he = M.guestUnit(B, 'hedda'), both = !!(br || he), sq = R.flood(t, [t.x, t.y], 400);
     yield* HW.scene(B, { name: 'Third Lamp', what: 'in the dark' }, function* (sc) { yield sc.narr([R.say8('deep.raidWon')]); });
+    RD.late = !!(br && he && br.raidFell && he.raidFell);
     if (br && sq[RD.TOWER.join()] != null) { br.hwFig = true; HW.figOut(B, br, HW.leadSq ? HW.leadSq(B, br, 0) : [t.x, t.y]); RD.walked = yield* HW.figWalk(B, br, RD.TOWER); br.facing = D.spr.facingFor(0, -1); yield 30; }
     else if (!both && sq[RD.TOWER.join()] != null) { var p = R.walkRoute(t, RD.TOWER) || []; for (var i = 0; i < p.length; i++) yield* R.step(B, t, p[i]); t.anim = 'idle'; RD.walked = p.length; }
     f.raidWon = 1; f.lamp3 = 1; f.lamp3Met = 1; delete f.escortsOut; if (!both) f.raidAlone = 1; D.sfx('magic');
@@ -112,7 +118,7 @@
     var how = B.roam.raidLit; if (!how) return false; B.roam.raidLit = null; B.roam.path = null; B.roam.flags.raidSaid = 1;
     yield* HW.scene(B, { name: 'Third Lamp', what: 'lit' }, function* (sc) {
       yield sc.narr([R.say8(how === 'two' ? 'deep.lamp3Lit' : 'deep.lamp3LitAlone'), L.lit3]);
-      if (how === 'two') { yield sc.narr([L.count[0]]); yield sc.by(HW.WHO.hedda, [L.count[1]], 'grim'); yield sc.by(HW.WHO.hedda, [].concat(R.say8('deep.escortsStay')), 'command'); }
+      if (how === 'two') { if (RD.late) yield sc.narr([L.late]); yield sc.narr([L.count[0]]); yield sc.by(HW.WHO.hedda, [L.count[1]], 'grim'); yield sc.by(HW.WHO.hedda, [].concat(R.say8('deep.escortsStay')), 'command'); }
       else { yield sc.narr([L.hroar[0]]); yield sc.by(HW.WHO.hroar, [L.hroar[1]], 'survivor'); }
     });
     return true;
@@ -120,6 +126,17 @@
   var arr0 = R.arrive;
   R.arrive = function* (B) { if (B.roam && B.roam.raidLit && R.def && R.def.key === KEY) { yield* RD.said(B); return 'word'; } return yield* arr0.apply(this, arguments); };
 
+  // Hroar and Sif in the east barracks behind the falls, from the word they brought; told how Geir was found, once he has been
+  var PT = HW.PETITION, SK = D.solskaft, bunk = function (f) { return !!(f && f.wordBelow && !f.raidAlone); };
+  PT.PALLETS.hroarBunk = [26, 14]; PT.PALLETS.sifBunk = [26, 16];
+  ['hroar', 'sif'].forEach(function (k) { PT.FOLK[k + 'Bunk'] = { key: SK.GARRISON, dir: 'left', sheet: 'folkdwarf_survivor_p1', job: HW.WHO[k].name, when: bunk }; });
+  RD.tell = function* (B, k) {
+    var f = B.roam.flags, news = won(f) && f.knifeTaken && !f.geirTold;
+    yield* HW.scene(B, { name: HW.WHO[k].name, what: 'in the east barracks' }, function* (sc) {
+      if (news) { yield sc.narr([L.told[0]]); yield sc.by(HW.WHO.sif, [L.told[1]], 'survivor'); yield sc.by(HW.WHO.hroar, [L.told[2]], 'survivor'); f.geirTold = 1; return; }
+      if (f.geirTold) yield sc.by(HW.WHO.hroar, L.after, 'survivor'); else yield sc.by(HW.WHO[k], L.waits[k], 'survivor');
+    });
+  };
   // ---------------------------------------------------------------- the people of it after
   var people0 = T.people;
   T.people = function (B) { people0.apply(this, arguments); if (!R.def || R.def.key !== KEY) return; B.units.forEach(function (u) { if (u.npc === 'geirDead') { u.anim = 'prone'; u.holdFacing = true; u.bystander = true; u.noArea = true; u.onCounter = true; } }); };
@@ -143,6 +160,7 @@
   var fire0 = T.fire;
   T.fire = function* (B, trig) {
     var id = R.def && R.def.key === KEY && trig && trig.town === 'talk' ? trig.npc : null, f = B.roam && B.roam.flags;
+    if (trig && trig.town === 'talk' && /^(hroar|sif)Bunk$/.test(trig.npc || '')) { yield* RD.tell(B, trig.npc.replace('Bunk', '')); return; }
     if (id && B.roam.raidLit) { yield* RD.said(B); return; }
     if (id === 'geirDead') { yield* RD.body(B); return; }
     if (!/^(hedda|brann|hroar|sif)Lamp$/.test(id || '')) { yield* fire0.apply(this, arguments); return; }
