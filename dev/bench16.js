@@ -98,6 +98,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // guests as the 8-bit game makes them (js/deep.js EV.addGuest): guests=ingrith,pyro
   var gl = get('guests', '');
   if (gl) { var fx0 = D.save.fixture; D.save.fixture = function (L2, o2) { var d0 = fx0(L2, o2); d0.guests = gl.split(',').map(function (id) { var R = window.DS.R, dd = window.DS.DATA.heroes[id], h = R.makeHero(id, dd.level); h.attacks = dd.attacks; h.resist = dd.resist; h.guest = true; h.surgeAI = !!dd.surgeAI; if (dd.healer) { h.healer = dd.healer; h.feats.heals = dd.healer; } h.key = id; return h; }); return d0; }; }
+  // (THE ROAD'S BENCHES ON FIXED DICE, 12-23, the gate seat: js/core.js seeds by the clock, so a check that stood on a roll went RED one gate in twenty and passed again; &seed=2 is another set of dice)
+  if (/122[23]$/.test(get('mode', ''))) D.seed = +get('seed', '1') * 7919;
   // GENERAL GRIM'S FIGHT ON THE FLOOR (mode=generalcut1222; js/generalcut.js): the two floors and their ropes, nothing leading there yet, the screen's line, the seats, how it ends (RULED
   // 12-22: Beholda down the screen goes dark, the General down the grimlocks left rage, 12-23; no talk option), what it pays, the white egg, the doors
   if (get('mode', '') === 'generalcut1222') {
