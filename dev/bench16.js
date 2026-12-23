@@ -305,7 +305,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       // 2. walked in from the last stretch, through the length of it over the wheel with nothing asked, to its north end
       floorL3('?roam=hw_sealroad&at=21,3&face=0,-1&hour=14&lvl=7&flags=lamp1,lamp1circle,lamp2,lamp2Met'); var in3 = walkL3([21, 0]) + ' ' + R3.def.hour + 'h', through = walkL3([11, 1]), f3 = D.top().roam.flags;
       okL3('walked in: ' + in3 + '; on over the wheel to ' + through + ', Geir met on the way ' + !!f3.lamp3Met + ' ("' + (outL3.join(' ').match(/Geir Silversands, Third Lamp/) || [''])[0] + '"), no king\'s line ' + !/My king/.test(outL3.join(' ')) + ', nothing asked ' + (asked3.length === 0), in3 === 'hw_lamp3@11,52 16h' && through === 'hw_lamp3@11,1' && !!f3.lamp3Met && /Geir Silversands, Third Lamp/.test(outL3.join(' ')) && !/My king/.test(outL3.join(' ')) && !asked3.length);
-      var back3 = walkL3([11, 0]); okL3('its north end, not built: ' + back3, back3 === 'hw_lamp3@11,1');
+      var on3 = walkL3([11, 0]); walkL3([11, 43]); okL3('its north end marches on (js/highway4.js), and back: ' + on3 + ', ' + hereL3(), on3 === 'hw_deeproad@11,42' && hereL3() === 'hw_lamp3@11,1');
       // 3. the hearth
       B = D.top(); var hs = fireL3(B, 'hw3Hearth', [5, 29], ['SLEEP HERE']); okL3('the hearth: ' + asked3.join() + ', slept ' + slept3 + ' hours', asked3.join() === 'SLEEP HERE|NOT YET' && slept3 >= 4 && /lamp burning over you/.test(hs));
       // 4. the wheel: by a charge to Second and back, to First and back; by Geir for the lot
@@ -333,6 +333,68 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.store.get = sgL3; D.store.set = ssL3; D.music = muL3; window.DS.autoPicks = apL3; H3.sceneRun = srL3; HS.sleepOnFloor = slL3;
     if (errs.length) repL3.errors = repL3.errors.concat(errs);
     var preL3 = document.createElement('pre'); preL3.id = 'out'; preL3.textContent = 'BENCH16 ' + JSON.stringify(repL3); document.body.appendChild(preL3); return;
+  }
+  // LEG FOUR, BARE (mode=roadleg41223; js/highway4.js, the road to Deepholm's door, item 3): the three floors, walked by the floor's own steps from Third Lamp's north end to the made
+  // road's and back, the hours counted, the king staying behind; the deep water stood on by nobody, walked or pushed; hw4 without its drow till wordBelow; twelve random fights on the
+  // causeway fought out by the class tactics, nobody seated in the water nor left in it, the road off both ends walked after; Large foes and the naga on every floor
+  if (get('mode', '') === 'roadleg41223') {
+    var rep4 = { checks: [], errors: [] }, mem4 = {}, sg4 = D.store.get, ss4 = D.store.set, mu4 = D.music, ap4 = window.DS.autoPicks, R4 = D.roam, M4 = D.mines, H4 = D.highway, N4 = H4.N4, G4 = D.grid, sr4 = H4.sceneRun, pk4 = R4.pick, said4 = [];
+    var ok4 = function (what, v) { rep4.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return mem4[k] ? JSON.parse(mem4[k]) : null; }; D.store.set = function (k, v) { mem4[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { };
+    H4.sceneRun = function* (B, what, run) { var g = run({ by: function (w, l) { return w.name + ': ' + [].concat(l).join(' '); }, narr: function (l) { return [].concat(l).join(' '); } }), s; while (!(s = g.next()).done) said4.push(s.value); };
+    var floor4 = function (q) { var B = R4.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; };
+    var walk4 = function (sq) { var key = R4.def.key, B = D.top(), k = 0; while (k++ < 20000 && D.top() === B && R4.def.key === key) { var R0 = B.roam, t = R0.token; R0.encIn = 1e9; if (t.x === sq[0] && t.y === sq[1] && !(R0.path && R0.path.length)) break; if (!(R0.path && R0.path.length)) { var p = R4.walkRoute(t, sq); if (!p || !p.length) break; R0.path = p.slice(0, 10); } D.update(); } for (var j = 0; j < 60; j++) D.update(); D.battle = D.top(); return R4.def.key + '@' + D.top().roam.token.x + ',' + D.top().roam.token.y + ' ' + R4.def.hour + 'h'; };
+    // a fight met on the walk at `sq` and played to its end: who, where they were seated, who is in the water, who won
+    var fight4 = function (key, sq, seed, list) {
+      if (list) R4.pick = function (z) { return { Z: window.DS.DATA.encounters[z], grp: {}, list: list.slice() }; };
+      try {
+        var B = floor4('?roam=' + key + '&at=' + sq.join(',') + '&face=0,-1&hour=12&lvl=8&watch&seed=' + seed), R0 = B.roam, k = 0, on = false, out = { over: false, wet: [], seat: [], moved: 0 }; R0.encIn = 1; R0.path = [[sq[0], sq[1] - 1]];
+        var deep = function (u) { return G4.foot(u).some(function (q) { var s = B.map.at(q[0], q[1]); return s && s.deep; }) && !(u.flies || u.swims || (u.fz > 0)); };
+        while (k++ < 400000 && D.top() === B) {
+          D.update(); if (R0.fights) R0.encIn = 1e9;
+          if (R0.fights && !out.kinds) { out.kinds = (R0.last || {}).kinds; out.foes = B.units.filter(function (u) { return u.side === 'foe'; }); out.foes.forEach(function (u) { if (deep(u)) out.seat.push(u.kind); u.x00 = u.x; u.y00 = u.y; }); }
+          if (R0.mode === 'fight') { on = true; if (k % 20 === 0) B.units.forEach(function (u) { if (!u.dead && deep(u) && out.wet.indexOf(u.name || u.kind) < 0) out.wet.push(u.name || u.kind); }); if (out.foes) out.foes.forEach(function (u) { if (!u.stepped && (u.x !== u.x00 || u.y !== u.y00)) u.stepped = true; }); }
+          if (on && R0.mode !== 'fight' && !(R0.groups || []).length) { out.over = true; break; }
+        }
+        out.won = R0.mode === 'walk'; out.round = B.round; out.moved = (out.foes || []).filter(function (u) { return u.stepped; }).length; out.B = B; return out;
+      } finally { R4.pick = pk4; }
+    };
+    try {
+      var part = get('part', ''); // (part=water: the causeway's twelve alone; part=big: the Large ones alone)
+      if (!part) {
+        // 1. the floors
+        [[N4.DEEP, [[8, 12], [8, 36], [16, 26]]], [N4.WATER, []], [N4.CUT, [[5, 24], [8, 27]]]].forEach(function (f) {
+          var B = floor4('?roam=' + f[0] + '&at=11,42&face=0,-1&hour=12&lvl=8'), rc = R4.flood(B.roam.token, [11, 42], 400), open = 0, not = [], wet = 0;
+          H4.ROWS[f[0]].forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var c = r.charAt(x); if (c === 'D') { wet++; if (rc[x + ',' + y] != null || G4.canStand(B.roam.token, x, y)) not.push('wet ' + x + ',' + y); } else if ('.=r'.indexOf(c) >= 0) { open++; if (rc[x + ',' + y] == null) not.push(x + ',' + y); } } });
+          var wide = 99; for (var y = 0; y < 44; y++) wide = Math.min(wide, H4.ROWS[f[0]][y].replace(/[^=]/g, '').length);
+          ok4(f[0] + ': ' + R4.def.w + ' x ' + R4.def.h + ', ' + open + ' open squares all walked to, ' + wet + ' of deep water none (wrong: ' + not.join(' ') + '); the road ' + wide + ' wide end to end; zone ' + R4.def.zone8 + ', saves ' + M4.FLOORS[f[0]].save, !not.length && wide === 2 && rc['11,0'] != null && f[1].every(function (q) { return rc[q.join(',')] != null; }) && R4.def.zone8 === 'hw4' && M4.FLOORS[f[0]].save === false && (wet > 0) === (f[0] === N4.WATER));
+        });
+        var rD = H4.ROWS[N4.DEEP], rC = H4.ROWS[N4.CUT], lineOK = [0, 1, 2, 3, 4, 5, 6, 7].every(function (i) { return '.='.indexOf(rD[N4.LINE[1]].charAt(N4.LINE[0] + i)) >= 0; }) && rD[N4.LINE[1]].charAt(7) === '#' && rD[N4.LINE[1]].charAt(16) === '#';
+        ok4('kept for item 14: the crate line x ' + N4.LINE[0] + '-15, y ' + N4.LINE[1] + ' open and wall to wall ' + lineOK + '; the two that rise by the stones at ' + N4.RISE.join(' and ') + ', deep: ' + N4.RISE.every(function (q) { return H4.ROWS[N4.WATER][q[1]].charAt(q[0]) === 'D'; }) + '; for item 12: ' + N4.MEET[3] + ' squares of made road north of the cut', lineOK && N4.RISE.every(function (q) { return H4.ROWS[N4.WATER][q[1]].charAt(q[0]) === 'D' && H4.ROWS[N4.WATER][q[1] + 1].charAt(q[0] + 1) === 'D'; }) && N4.WALLS[1] >= 10);
+        // 2. walked, and the king
+        floor4('?roam=hw_lamp3&at=11,4&face=0,-1&hour=7&lvl=8&flags=lamp1,lamp2,lamp3Met'); M4.guestIn(D.top(), 'pyro'); var k1 = walk4([11, 0]), k2 = walk4([11, 0]), kg = M4.hasGuest(D.top(), 'pyro');
+        var way = [walk4([11, 0]), walk4([11, 0])], end = walk4([11, 0]), back = [walk4([11, 43]), walk4([11, 43]), walk4([11, 43])], kb = D.top().units.filter(function (u) { return u.npc === 'king3'; }).length;
+        ok4('the king stops (' + k1 + '), the party goes on without him (' + k2 + ', ' + kg + '); ' + way.join(', ') + '; the end, not built: ' + end + '; back: ' + back.join(', ') + ', and he is there (' + kb + ')', /^hw_lamp3/.test(k1) && k2 === 'hw_deeproad@11,42 9h' && !kg && way.join() === 'hw_blackwater@11,42 11h,hw_madecut@11,42 13h' && /^hw_madecut@11,1 /.test(end) && back.join() === 'hw_blackwater@11,1 15h,hw_deeproad@11,1 17h,hw_lamp3@11,1 19h' && kb === 1);
+        // 3. a push toward the water
+        var Bp = floor4('?roam=' + N4.WATER + '&at=11,20&face=0,-1&hour=12&lvl=8'), tk = Bp.roam.token, fl = [], ff = D.fx && D.fx.float; if (ff) D.fx.float = function (s) { fl.push(s); return ff.apply(this, arguments); };
+        D.magic.push(Bp, { x: 12, y: 20 }, tk, 2); var p1 = tk.x + ',' + tk.y; D.magic.push(Bp, { x: 11, y: 21 }, tk, 2); var p2 = tk.x + ',' + tk.y; if (ff) D.fx.float = ff;
+        ok4('pushed at the water: stays on ' + p1 + ', "' + fl[0] + '"; pushed along the stones: ' + p2, p1 === '11,20' && fl[0] === 'stopped at the water' && p2 === '11,18');
+        // 4. the table
+        var draw = function (f) { var s = {}; for (var i = 0; i < 400; i++) R4.pick('hw4', f).list.forEach(function (k) { s[k] = 1; }); return Object.keys(s).sort().join(); }, t0 = draw({}), t1 = draw({ wordBelow: 1 }); ok4('hw4 before the word: ' + t0 + '; after: ' + t1, !/drow|weaver/.test(t0) && /naga/.test(t0) && /troll/.test(t0) && /drowcaptain/.test(t1) && /spellweaver/.test(t1));
+      }
+      // 5. the causeway's twelve
+      if (!part || part === 'water') {
+        var res = [], bad = []; for (var s = 1; s <= 12; s++) { var F = fight4(N4.WATER, [11, 22], 100 + s); res.push((F.kinds || []).join('+') + (F.won ? '' : ' LOST')); if (!F.over || F.seat.length || F.wet.length) bad.push(s + ':' + F.over + ' seated ' + F.seat + ' wet ' + F.wet); if (F.won) { var tF = F.B.roam.token, a = R4.walkRoute(tF, [11, 1]), b = R4.walkRoute(tF, [11, 42]); if (!((a && a.length) && (b && b.length))) bad.push(s + ': cannot walk off from ' + tF.x + ',' + tF.y); } }
+        ok4('twelve random fights on the causeway, level 8: ' + res.join('; ') + ' -- wrong: ' + bad.join(' | '), !bad.length);
+      }
+      // 6. the big ones, and the naga, on each
+      if (!part || part === 'big') [[N4.DEEP, [11, 34]], [N4.WATER, [11, 24]], [N4.CUT, [11, 20]]].forEach(function (f) {
+        [['troll', 'troll'], ['stonegiant'], ['earthelemental'], ['naga']].forEach(function (l, i) { var F = fight4(f[0], f[1], 7 + i, l); ok4(f[0] + ', ' + l.join('+') + ': seated ' + (F.foes || []).length + ', ' + F.moved + ' moved, over in ' + F.round + ' rounds, ' + (F.won ? 'won' : 'lost') + '; in the water ' + F.seat.concat(F.wet).join(), F.over && (F.foes || []).length === l.length && !F.seat.length && !F.wet.length); });
+      });
+    } catch (e4) { rep4.errors.push(String(e4 && e4.stack || e4).slice(0, 900)); }
+    D.store.get = sg4; D.store.set = ss4; D.music = mu4; window.DS.autoPicks = ap4; H4.sceneRun = sr4; R4.pick = pk4;
+    if (errs.length) rep4.errors = rep4.errors.concat(errs);
+    var pre4 = document.createElement('pre'); pre4.id = 'out'; pre4.textContent = 'BENCH16 ' + JSON.stringify(rep4); document.body.appendChild(pre4); return;
   }
   // HOW THE GENERAL FIGHTS (mode=general1223; js/generalcut.js, js/traits.js `scourge`): claw, claw, bite, then Garland's (Deathhand's Searing Scourge) and back to Beholda; the same as a legendary
   // action at the end of another's turn, no slot; the necrotic heals him, the whole roll for each caught; never with a grimlock of his in it; his death, and the grimlocks rage

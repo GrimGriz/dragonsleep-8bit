@@ -1277,7 +1277,7 @@
     for (var i = 0; i < n; i++) {
       // Ooze Cube (SRD 5.1: "Other creatures can enter the space, but a creature that does so is subjected to the cube's Engulf and has disadvantage on the saving throw"):
       // pushed on into a gelatinous cube with room for it -- the Engulf, after the push (js/engulf.js, 11-25)
-      if (!G.canStand(w, w.x + dx, w.y + dy)) { if (D.engulf && !w.object) oozeH = D.engulf.oozeAt(B, w.x + dx, w.y + dy, w); break; }
+      if (!G.canStand(w, w.x + dx, w.y + dy)) { var dq = G.map.at(w.x + dx, w.y + dy); if (dq && dq.deep) FX.float('stopped at the water', w, D.PAL.ramps.silver[5]); /* (the black water's edge, 12-23: a push toward the deep ends on the stones, and says so) */ if (D.engulf && !w.object) oozeH = D.engulf.oozeAt(B, w.x + dx, w.y + dy, w); break; }
       var dz = G.gzAt(w, w.x, w.y) - G.gzAt(w, w.x + dx, w.y + dy);
       w.x += dx; w.y += dy; moved++;
       if (!aloft && dz >= 4 * st) { fell = dz; break; }

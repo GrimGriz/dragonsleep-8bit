@@ -301,7 +301,7 @@
       if (trig.script === 'hw:north' && HW.kingWalks(B)) {
         M.stepBack(B); B.roam.flags.pyroAtThird = 1;
         yield* HW.scene(B, { name: 'Pyro', what: 'at the edge of the light' }, function* (sc) { yield sc.narr([L.kingStops]); yield sc.by(HW.WHO.pyro, [R.say8('deep.deepRoadPyro')], 'grave'); });
-        M.guestOut(B, 'pyro'); var t = B.roam.token; yield* M.go(B, HW.LAMP3, [t.x, t.y], [0, -1], [], null, { quiet: true }); return; // (the floor laid again, and he stands on it)
+        M.guestOut(B, 'pyro'); var t = B.roam.token; if (B.roam.hour == null) B.roam.hour = M.hourNow(R.q, B); /* (a test door's hour kept over the relaying: M.go carries it once the floor has one) */ yield* M.go(B, HW.LAMP3, [t.x, t.y], [0, -1], [], null, { quiet: true }); return; // (the floor laid again, and he stands on it)
       }
       if (trig.script === 'hw:back' && HW.kingRejoins(B)) yield 30;
     }

@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 3 -- leg four, bare
+- built: three floors past Third Lamp, `hw_deeproad`, `hw_blackwater`, `hw_madecut`; random fights only, no set fights or people yet; `deep16/js/highway4.js`
+- see it: `deep16/?roam=hw_blackwater&at=11,34&face=0,-1&hour=12&lvl=8`, spots 11,27 (the first of the stones), 11,21 (the middle of the causeway); `deep16/?roam=hw_madecut&at=11,41&face=0,-1&hour=12&lvl=8`, spots 11,34 (the paving changes), 6,27 (the troll hole, empty), 11,15 (the cut); `deep16/?roam=hw_deeproad&at=11,42&face=0,-1&hour=12&lvl=8`, spot 14,28 (the crates)
+- judge: does the causeway read as the one way over; can you tell where the carved road turns into a laid one; does the cut read as a cut
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 2 -- Third Lamp, held
 - built: `hw_lamp3`, his 10-07 station turned onto the road, dressed from stock; Geir and two of the watch, a hearth to sleep at, a save, the great wheel to the other two lamps; the king stops at its north end and waits; `deep16/js/highway3n.js`
 - see it: `deep16/?roam=hw_lamp3&at=11,44&face=0,-1&hour=16&lvl=7&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met`, spots 11,40 (Geir's first words), 12,38 (the great wheel), 6,30 (the hearth and cots), 11,1 (the king stops); saved and slept by his hands
