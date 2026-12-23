@@ -37,9 +37,10 @@ Second Lamp
 - **Floor:** the grid's `cut` map as a floor (content/maps/pinned.json is its source): a cavern, a neck of rock two dwarves wide at the back, a wall of crates across it.
 - **Who:** Halldor Silversands and five of the garrison, two of them lying down. Six went up and he with them, one ran back with "pinned": six behind the crates.
 - **Beat:** `deep.pinnedSee`, `halldor1`, `pyroHalldor`, `spidersCome`; the fight; `spidersGone`, `halldor2`; his leg mended by a kit or 10 of Lymen's Lay on Hands (`captainTended`), or not.
-- **Fight:** phase spiders out of the walls, music boss. Party 7. Five spiders with the king holding back and Halldor wounded beside them (recut-halldor), three if the four came alone. Bench both.
+- **Fight:** phase spiders out of the walls, music boss. Party 7. Built (item 5, js/pinned.js): seven spiders with the king holding back and Halldor wounded beside them, five if the four came alone; both won 40 of 40.
 - **Pyro:** fights by his measure (js/highway2.js), then jokes the captain onto his feet.
 - **The way home (RULED 10-14, "lantern out wounded"):** back down to Second Lamp's circle, Pyro's spin free (HW.spinsFree). A march, played as one card with the wounded walked; not a floor by floor escort (lean). The relief column (`deep.reliefCome`) is met at the cut's mouth.
+- **As built:** the king and the wounded go up by the wheel at Second Lamp, and his walk with the party ends there. The spiders' numbers and the way home are FOR-GRIZ 10 and 11.
 - **Rulings:** recut-halldor, recut-pinned-nest, his 10-14 order.
 
 ### 3. Solskaft between: the king's trust, the gift, the petition
@@ -50,7 +51,7 @@ Second Lamp
 ### 4. hw_nest -- the broodmother
 - **Floor:** the grid's `nest` map as a floor, past the neck: a gallery of cocoons, then her chamber. Shut till `petition` (`deep.neckLater`).
 - **Beat:** `broodSee`, `broodHalldor`, the fight, `broodDone`; the cocoons cut open for the lost patrol's gear on Halldor's word (a diamond, a greater potion, dwarven plate); `nestHome`: Halldor takes his own home.
-- **Fight:** the broodmother and phase spiders. Party 7 to 8, Halldor (6) and four troopers beside them. Built (8-bit): her and four. The grid's own fight, for the four alone, is her and one. Bench with the allies.
+- **Fight:** the broodmother and phase spiders. Party 7 to 8, Halldor (6) and four troopers beside them. Built (8-bit): her and four. The grid's own fight, for the four alone, is her and one. Bench with the allies, and start above the 8-bit's count: allies on the floor count for the DMG, and item 5's first sizes were walked over.
 - **After (new):** behind her a draught, cold, from further in. "That was not there before," says Halldor. "She was in front of it." Lean.
 
 ### 5. The survivors, and the word
