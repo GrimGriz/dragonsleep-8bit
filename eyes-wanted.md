@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 7 -- the nest
+- built: `hw_nest` past the neck: the gallery of cocoons, the broodmother seen in her chamber, the fight with Halldor and four beside the party, the draught behind her, the five walking out, the lost patrol's gear; `deep16/js/nest.js`
+- see it: play it from the yard, `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,lamp1,lamp2,lamp2Met,captainFound,captainHome,halldorUp,pyroTrusts,pinnedWon` (WE COME, then down the road to the north cut). The empty nest: `deep16/?roam=hw_nest&at=11,16&face=0,-1&hour=12&lvl=7&flags=captainHome,petition,nestCrushed,nestHome`, spots 3,10 / 19,11 / 16,6 (the three with something in them), 12,0 (the gap)
+- judge: does she look the size the words give her; do nine on the floor read; is "She was in front of it" enough, or too much; do the five walking out read as going home
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 6a -- the wheel in Solskaft's treasury
 - built: his *"Solskaft gets one in the treasure room"*: the small wheel in the strongroom's floor, a fourth stop for every crossing; Ingrith beside it; the rescue's wounded, the captain and the king come up out of it; `deep16/js/skwheel.js`
 - see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome`, spots 7,3 (the wheel, E), 8,2 (Ingrith); the landing from Second Lamp: `deep16/?roam=hw_lamp2&at=22,12&face=-1,0&hour=17&lvl=7&guest=pyro,halldor&flags=lamp2,lamp2Met,captainFound`, a word with Thyra, GO UP WITH THEM
