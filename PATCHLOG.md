@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-23
 
+- 2026-12-23 · `5c2c40f6` · the second game's house · The General's Cut plays his Ballad, the world map's tune at twice the pace, clubbed the second time round; bench `songs1223` (a cloud seat) · *"aim for a grimlock right version"*; *"Fight version"*; *"Base it off the world soundtrack"*
 - 2026-12-23 · `b335d8ad` · the second game's house · Torvald, the Harbinger in GreyFang's Pit and the Thing in the Lake get a song each in place of `boss`; bench `songs1223` (a cloud seat) · *"You can make custom fit anyone else you think deserves one"*
 - 2026-12-23 · `57189301` · the second game's house · The road's fights get five songs of their own in place of `boss`, a song a place, the black water's two on `undertow`; bench `songs1223`; nobody has heard them in a fight (a cloud seat) · *"I wanna do s fancy latest model check on flight soundtrack, i think the new ones need customization we've given previous flights"*
 - 2026-12-23 · `d3d2398d` · the story build · THE HOLIDAY BUILD to main and live: the drained stair in play, the missions' pay, the Skylights after Halldor's rescue, the Aid leak mended; GitHub's full gate GREEN at 605 (a cloud seat) · *"All is well, push it to live when green and update close"*
