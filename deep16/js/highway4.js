@@ -136,7 +136,7 @@
   N4.FIGHTS = {
     fallback: { key: N4.DEEP, flag: 'fallbackDone', rects: [[5, 27, 11, 1], [5, 12, 13, 1]], at: [12, 18], how: 'over the crates', minGap: 3, keep: L.lineKeep, done: 'deep.fallbackDone',
       line: function () { return R.say8('deep.fallback') + ' ' + R.say8('deep.fallbackIntro'); },
-      foes: [['drow', 12, 17], ['drow', 9, 18], ['drowling', 9, 19], ['drowling', 11, 19], ['drowling', 13, 19], ['drowling', 15, 19]] },
+      foes: [['drow', 12, 17]].concat([[9, 19], [10, 19], [11, 19], [13, 19], [14, 19], [15, 19], [9, 17], [14, 17]].map(function (q) { return ['drowling', q[0], q[1]]; })) }, // (one captain, "a captain's voice", and eight: 5,500 by the DMG, a hair under HARD at 8)
     naga: { key: N4.WATER, flag: 'nagaDone', rects: [[11, 21, 2, 1]], at: N4.RISE[0], how: 'out of the water', minGap: 1, swims: true, keep: L.waterKeep, done: 'deep.nagaDone',
       line: function () { return [].concat(R.say8('deep.naga')).join(' '); }, foes: N4.RISE.map(function (q) { return ['waterelemental', q[0], q[1]]; }) },
     trolls: { key: N4.CUT, flag: 'trollsDone', rects: [[8, 21, 1, 14]], at: [4, 27], how: 'from the back of the hole', minGap: 2, keep: L.trollKeep, done: 'deep.trollsDone', line: function () { return L.trollsUp; }, foes: [['troll', 4, 25], ['troll', 4, 29]] },

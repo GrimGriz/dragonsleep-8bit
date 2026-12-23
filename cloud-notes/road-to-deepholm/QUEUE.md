@@ -43,7 +43,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 17a. [x] **The look of what came after:** Third Lamp taken, Third Lamp won back, the broken seal, the nest: a picture of each looked at.
 18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
 19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
-   **For 19 (the briefing seat, 12-23):** nearly every set fight is won 40 of 40 with 85 to 99 in 100 left, fresh. Measure them as they are really met: in order, at the level the XP really gives, spells and hit points carried from one to the next, beds only where the road has them. Then: the raid, the broodmother and the drow's hold may be raised as far as the DMG's DEADLY line, by numbers and places, never by a creature's own stats. Every other set fight stays HARD (his "1 keep"). A fight that is easy because one fireball empties it is spread out before it is grown. FOR-GRIZ 11 and 16 carry the before and after.
+   **For 19, RE-CUT 12-23 on his word** (*"The CR determination doesn't factor in max hp for the good guys"*): the DMG's thresholds are for average hit points, and the four take the maximum (RULED 09-25): 320 at level 8 against 229, 1.4 times as many at 7, 8 and 9 alike. **So for this road multiply the four's DMG thresholds by 1.4** (a guest's too if the sheet is on max hit dice; not a trooper's). HARD at 8 is then 7,840 to 11,760 adjusted, DEADLY from 11,760. Every set fight so far was sized to the bare table, so most of them are MEDIUM or only just HARD. Re-size ALL the road's set fights: the ordinary ones into the middle of the corrected HARD, the raid, the broodmother and the drow's hold to its top or a little into DEADLY. By numbers and places, never by a creature's own stats. A fight that one fireball empties is spread out before it is grown. Then measure them as they are really met: in order, at the level the XP really gives, spells and hit points carried, beds only where the road has them. Aim 75 to 95 won, 60 at the least for the three. Not re-sized: the General's (his own numbers) and the two blades and the cleric (as ruled). FOR-GRIZ 11 and 16 carry the before and after.
 20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
 22. [ ] **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
@@ -56,7 +56,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 ### Items 9 and 16, the raid and the nights -- 2026-12-23, the road seat, `40086134` `45817fc3`
 
-- **Built:** `deep16/js/raid.js`, `deep16/js/nights.js`. Third Lamp in the drow's hands: GO IN, CREEP UP FIRST (one try; heard or fought once, it is not offered again), NOT YET. The fight on the station's own floor. Brann walks to the tower and lights it; Hedda counts the marks where the stores stood; the two stay and Hedda keeps the wheel. Geir, the knife, the axe. If the four won it alone, Hroar and Sif come back to keep the lamp.
+- **Built:** `deep16/js/raid.js`, `deep16/js/nights.js`. Third Lamp in the drow's hands: GO IN, CREEP UP FIRST (one try; heard or fought once, it is not offered again), NOT YET. The fight on the station's own floor. Brann walks to the tower and lights it; Hedda counts the crates and finds thirty-six; the two stay and Hedda keeps the wheel. Geir, the knife, the axe. If the four won it alone, Hroar and Sif come back to keep the lamp.
 - **Open from here for real:** `raidWon` is earned in play, so leg four, the caves, the bed, the save and the wheel are too.
 - **Measured at 8, 40 fights each** (`python dev/raid-probe.py 40 8 t12,a6`), the class tactics playing the four:
 
@@ -67,7 +67,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 | The same with eight, crept up on | 40 of 40 | 3.8 | 93 | 0, 0 | 70 |
 
   **More drow do not make it cost more:** six, eight, twelve and sixteen were all won every time (88, 82, 77 and 78 left); an area spell clears them. Twelve is where the floor still reads. What would move it is a second captain, which I left for item 19 to weigh.
-- **Corrected to canon while building 16:** the last three names on the wall are Brann's family, cut by Geir (lamp3-night), and all forty-one crates went to the drow's hold (the caves' lane). My first draft had thirty-six left and nine names; both are gone.
+- **Corrected to canon while building 16:** the last three names on the wall are Brann's family, cut by Geir (lamp3-night), not nine; the first draft had nine. Five of the forty-one crates are gone, to the drow's hold (the caves' lane).
 - **For the caves' lane:** a scene's `talk` can now name one of a floor's own squares on the simulator (`deep16/scenes.js`). `r-fortfoot-1223` passes with it; `r-drowhold-1223` still does not say its words (its square starts a fight).
 - **Benches:** `roadraid1223` (11 checks), `roadnights1223` (4). `roadlamp31223` changed: its first sleep after the raid is a night's scene now.
 - **Seat gate:** GREEN, 71 checks, with item 9's first pass on the merged tree; GREEN, 68, with item 8's. With this push: under item 15's report.
@@ -92,7 +92,7 @@ PATCHLOG lines, drafted:
 | The seam, off the west side | `deep16/?roam=hw_sealroad&at=19,23&face=-1,0&hour=14&lvl=8` |
 
 - **14, the four fights** (`deep16/js/highway4.js` N4.FIGHTS): crates wall to wall over Deepholm's road with two ways through; the two water elementals either side of the stones; two earth elementals out of the cut's walls; two trolls in the hole, told at its mouth and fought only if the party walks in, a carter's purse (160 silver) after. Got away from, each keeps to its ground and is fought again.
-- **Changed from the plan:** a second blade-captain at the line. The captain and four the plan names are MEDIUM by the DMG at 8 (4,000); two and four are HARD at 8 and 9 (7,600).
+- **Changed from the plan:** a captain and eight drow at the line, where it named four (the briefing seat's word, after this seat had built two captains and four: equally easy, and the words have one captain's voice). 5,500 by the DMG, a hair under HARD at 8.
 - **12, the cleric** (`deep16/js/copper.js`): every branch of the first game's scene, on the floor. The checks are silent, as the supper's are.
 - **13, the blades:** at a WAIT that is a rest, on any of the road's floors, or at a lamp's bed before it is slept in. **Changed from the plan:** a party that has not rested is met as it LEAVES Third Lamp, south or by the wheel; at its north end, as the plan had it, they would always have come before the lamp's bed, and nobody would ever have been woken by them. New: fled from, they come at the next rest and ask nothing. Not in Solskaft.
 - **21, the seam** (`deep16/js/seam.js`): a dig off hw_sealroad's west side, two xorns, one diamond after. It waits for no flag.
@@ -102,7 +102,7 @@ Measured, 40 fights each, the class tactics playing the four (`python dev/legfou
 
 | | Level | Won | Rounds | Hit points left | Downs a fight |
 |---|---|---|---|---|---|
-| The drow's line | 8 / 9 | 40 / 40 | 3.9 / 3.1 | 96 / 99 in 100 | 0 / 0 |
+| The drow's line | 8 / 9 | 40 / 40 | 3.5 / 2.6 | 96 / 99 in 100 | 0 / 0 |
 | The black water | 8 / 9 | 39 / 40 | 5.5 / 4.5 | 67 / 78 | 0.68 / 0.17 |
 | The troll hole | 8 / 9 | 40 / 40 | 3.1 / 2.8 | 86 / 89 | 0.03 / 0 |
 | The cut | 8 / 9 | 40 / 40 | 5.5 / 5.2 | 80 / 84 | 0.35 / 0.15 |
@@ -110,7 +110,8 @@ Measured, 40 fights each, the class tactics playing the four (`python dev/legfou
 | The blades, not seen | 9 | 40 | 3.5 | 74 | 0.95 |
 | The seam | 7 / 8 | 35 / 40 | 10.2 / 9.3 | 58 / 70 | 1.32 / 0.80 |
 
-- **The drow's line is walked over**, HARD by the DMG or not: four drow of 13 hit points and one fireball. Tried and no harder: the spell-weaver in the second captain's place, the line spread. Left at HARD, his "1 keep"; item 19 can move it (`N4.FIGHTS.fallback.foes`).
+- **The drow's line is walked over:** drow of 13 hit points and one fireball. Two captains and four (HARD, 7,600) came out the same, 96 in 100 left at 8; so did a weaver beside the captain. Item 19 can move it (`N4.FIGHTS.fallback.foes`).
+- **The water costs nobody a swim:** in the bench none of the four was ever in it; a push stops at the edge, and the elementals' Whelm holds its catch on the stones.
 - **The cleric** (20 at each level) yields inside the first round. He is one man of fifty hit points; left so.
 - **Benches:** `roadfights1223`, `roadcleric1223`, `roadblades1223`. Older ones changed because the road now has people on it: `roaddoor1223` and `roadleg41223` walk it with the fights won and the cleric met.
 - **For item 9:** `raidWon` wakes all of it. **For item 16:** the cleric and the blades are on the REVIEW shelf (`r-cleric-1223`, `r-blades-1223`). **For item 15:** the done flags are `fallbackDone`, `nagaDone`, `elementalDone` (`trollsDone` and `xornDone` optional).

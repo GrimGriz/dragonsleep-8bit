@@ -133,7 +133,7 @@ The lampcircle's black water, whole: a causeway of dressed blocks two squares wi
 
 ## Levels and sizes
 
-recut-ladder: 7 at Halldor, 7 to 8 at the nest, 8 at the raid and the drow's hold, 8 to 9 on leg four, 9 at the door. No milestone XP at lamps. Sizing law: his 12-09 "1 keep" (a set fight HARD by the DMG stays HARD); the blades alone are DEADLY, as built. Bench 40 or more, by class AI, and write won, rounds, downs, hit points left. Aim for the party winning 75 to 95 in 100; the raid and the blades may sit lower, not under 60.
+recut-ladder: 7 at Halldor, 7 to 8 at the nest, 8 at the raid and the drow's hold, 8 to 9 on leg four, 9 at the door. No milestone XP at lamps. **The four's DMG thresholds count 1.4 times on this road** (their max hit dice, his 12-23 word; QUEUE item 19). Sizing law: his 12-09 "1 keep" (a set fight HARD by the DMG stays HARD); the blades alone are DEADLY, as built. Bench 40 or more, by class AI, and write won, rounds, downs, hit points left. Aim for the party winning 75 to 95 in 100; the raid and the blades may sit lower, not under 60.
 
 ## Where two rulings pull apart
 
