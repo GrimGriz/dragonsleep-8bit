@@ -784,6 +784,17 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: a prop sheet `hwmending_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/petition.js` in the stand-ins' places.
 
+## 149. The wide seal, broken from behind (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: three pale slabs drawn by the code and two of Solskaft's crates (`deep16/js/wordbelow.js`, floor `hw_sealroad`). Not sent.
+
+ATTACH, in this order: `deep16/art/hwseal_p1.png`, `deep16/art/skcart_p1.png`.
+
+```text
+THE BROKEN SEAL -- props for a tactics game, one sheet. Attached: 1 our road's seals, Rekknar's sign cut in pale stone: the same stone, the same sign; 2 our garrison's crates. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Three pieces, each alone in its own space with a gap round it:
+1 THE SEAL ON ITS FACE, three squares wide along the line that runs down-right: one great plug of pale dressed stone, fallen forward onto the paving, a hand and a half thick, cracked across into three. We see its back: rough, never dressed, its edges chewed by picks. None of the signs shows, they are under it.
+2 THE HOLE IT LEFT, a wall piece three squares wide along the same line and as tall as our seals' wall: the doorway's dressed edges clean, and nothing in it but dark, with a few grey threads of old silk hanging from the top.
+3 DRAG MARKS, one square, flat on the floor: two scraped lines where a heavy crate was pulled across paving, running down-right.
 ## 146. The drow's hold: silk walls, the shaft and its cut lines, the bare place (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the caves' web sheets for walls, a black hole with a shaded rim and thread drawn by the code, a pale square with four pressed corners (`deep16/js/warway.js`, floor `hw_drowhold`). Not sent.
 
 ATTACH, in this order: `deep16/art/cavescenery_p1.png`, `deep16/art/hwcavern_p1.png`, `deep16/art/hwstores_p1.png`.
@@ -805,6 +816,7 @@ Send previews for Griz's OK first; full sheets only after it.
 Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
 ```
 
+Cut as: a prop sheet `hwbroken_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places; the hole by whoever lays the opening (`HW.wideCut`, `deep16/js/warway.js`).
 Cut as: a prop sheet `drowhold_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/warway.js` in the stand-ins' places (HW.FIT.hw_drowhold, and the shaft's own drawing).
 
 ## 147. The built wall at the end of the caves (added 2026-12-23, the same seat, the same word). Stands in now: our worked stone's wall with its sealed door, and the old marks from the second leg's seal hung on it (`deep16/js/warway.js`, floor `hw_fortfoot`). Not sent.
@@ -848,3 +860,21 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `giantcut_p1`; the sitting giant three squares by three on its own anchor. Laid by `deep16/js/warway.js` (def.warGiant, HW.FIT.hw_giantcut).
+
+## 150. Geir Silversands, fallen (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a garrison trooper on his fight sheet's lying frame (`deep16/js/raid.js`, floor `hw_lamp3` once the raid is won). Not sent.
+
+ATTACH, in this order: `deep16/art/geir_p1.png`, `deep16/art/trooper_p2.png`.
+
+```text
+GEIR, FALLEN -- one figure for a tactics game, one sheet. Attached: 1 Geir Silversands, the warden of our last lamp station, as he stands in our game: his face, his beard, his coat and his height are his, keep them; 2 a garrison trooper lying down, for the size and the way a figure lies on our floor. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels). He is a dwarf.
+
+Two pieces, each alone in its own space with a gap round it:
+1 GEIR lying on his back along the line that runs down-right, eyes closed, one hand open on the floor beside him, a stub of chalk by the fingers. A garrison knife and a second, narrower knife on his belt. Laid out quietly: he could be asleep. No blood, no wound shown.
+2 HIS SHIELD beside him, a round garrison shield split across the middle in two halves, flat on the floor.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwgeir_p1`, each cell anchored at the top vertex of its square. Worn by `deep16/js/raid.js`'s `geirDead`.

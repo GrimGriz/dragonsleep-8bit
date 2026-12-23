@@ -22,4 +22,7 @@ for c in CELLS:
     g = got[c]; n = max(1, len(g))
     print('her and %s, level %s: won %d of %d, rounds %.1f, left %d%%, downs of the four %.2f, of the five %.2f, XP each %d, updates %d' % (c, LVL, sum(x['res'] == 'won' for x in g), len(g),
           sum(x['r'] for x in g) / n, 100 * sum(x['left'] for x in g) / n, sum(len([d for d in x['downs'] if d in four]) for x in g) / n, sum(len([d for d in x['downs'] if d not in four]) for x in g) / n, sum(x['xp'] for x in g) / n, sum(x['upd'] for x in g) / n))
+for c in CELLS:
+    t = {k: sum(x['dm'][k] for x in got[c]) for k in ('four', 'five', 'other')}; a = max(1, sum(t.values()))
+    print('  her and %s: the foes\' hit points taken on the four\'s turns %d%%, on the five\'s %d%%, out of turn %d%%' % (c, 100 * t['four'] / a, 100 * t['five'] / a, 100 * t['other'] / a))
 print('\n'.join(bad[:4]))
