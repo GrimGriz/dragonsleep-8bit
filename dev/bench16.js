@@ -356,7 +356,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   // THE NEST (mode=roadnest1223; js/nest.js, the road to Deepholm's door, item 7): from the petition's yes in the yard, down the road's last floors to the neck, the gallery, her, the
   // fight, the way out; the neck without Halldor; got away and come back; the cocoons; the yard and the king after; an old party back in the empty nest
   if (get('mode', '') === 'roadnest1223') {
-    var N7 = roadKit(), HN7 = D.highway, NS7 = HN7.NEST, FL7 = { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp2: 1, lamp2circle: 1, lamp2Met: 1, pyroArrived: 1, pyroLeads: 1, heardPinned: 1, pinnedWon: 1, captainFound: 1, captainHome: 1, reliefSeen: 1, pyroTrusts: 1, halldorUp: 1 }, FIVE7 = 'halldor,hwst1,hwst2,hwst3,hwst4', FOUR7 = 'barley,aurdin,vivian,lymen', Y7 = D.solskaft.Y;
+    var N7 = roadKit(), HN7 = D.highway, NS7 = HN7.NEST, FL7 = { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp2: 1, lamp2circle: 1, lamp2Met: 1, pyroArrived: 1, pyroLeads: 1, heardPinned: 1, pinnedWon: 1, captainFound: 1, captainHome: 1, reliefSeen: 1, pyroTrusts: 1, halldorUp: 1, skylightsWon: 1 /* (behind them: the holiday build has them come before this, mode=skyhome1223) */ }, FIVE7 = 'halldor,hwst1,hwst2,hwst3,hwst4', FOUR7 = 'barley,aurdin,vivian,lymen', Y7 = D.solskaft.Y;
     try {
       N7.watch = true;
       N7.play(D.solskaft.CART, [32, 16], FL7, 7); N7.ans = ['WE COME']; N7.walk([32, Y7(22)]); var w1 = N7.who();
@@ -994,7 +994,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var goT = function (key, at, fw) { runT(MT.go(D.top(), key, at, fw || [0, -1])); return hereT(); };
     var walkT = function (sq) { var B = D.top(), k = 0, n = 0; while (k++ < 60000 && D.top() === B) { var R0 = B.roam, t = R0.token; R0.encIn = 1e9; if (R0.mode === 'over') break; if (R0.mode === 'walk') { if (R0.path && R0.path.length) n = 0; else if (t.x === sq[0] && t.y === sq[1]) { if (n++ > 160) break; } else { var p = RT.walkRoute(t, sq); if (n++ > 60 || !p || !p.length) { if (n > 160) break; } if (p && p.length && n % 60 === 1) R0.path = p.slice(0, 10); } } D.update(); } if (D.top() !== B) setT(); return hereT(); };
     var bagT = function () { return (D.top().inv.filter(function (x) { return x.id === 'periaptpoison'; })[0] || {}).n || 0; }, hoursT = function (h) { D.world.state().t += h; }, FIVE = 'halldor,hwst1,hwst2,hwst3,hwst4', FOUR = 'barley,aurdin,vivian,lymen';
-    var RF = { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp2: 1, lamp2circle: 1, lamp2Met: 1, pyroArrived: 1, pyroLeads: 1, heardPinned: 1, pinnedWon: 1, captainFound: 1, reliefSeen: 1, hwSquad: 1 }, home = function (x) { return Object.assign({}, RF, { captainHome: 1 }, x || {}); }, YT = ST.Y;
+    var RF = { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp2: 1, lamp2circle: 1, lamp2Met: 1, pyroArrived: 1, pyroLeads: 1, heardPinned: 1, pinnedWon: 1, captainFound: 1, reliefSeen: 1, hwSquad: 1 }, home = function (x) { return Object.assign({}, RF, { captainHome: 1, skylightsWon: 1 /* (behind them: the holiday build has them come before this, mode=skyhome1223) */ }, x || {}); }, YT = ST.Y;
     var play = function (key, at, fl) { D.scenes.length = 0; HoT.playing = false; HoT.cur = null; ST.play({ key: key, at: at, hour: 12, flags: fl }); return setT(); };
     try {
       // 1. never two of the king

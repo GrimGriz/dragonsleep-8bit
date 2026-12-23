@@ -82,6 +82,7 @@
   // the switch: which of the two this game keeps ('home' | 'day'), and the holiday build's moment: Halldor home, his petition not yet answered
   SC.when = function (f) { return SC.CLOCK.when === 'home' && !(f && f.petition) ? 'home' : 'day'; };
   SC.homeDue = function (f) { return !!(f && SC.when(f) === 'home' && f.captainHome && !SC.settled(f)); };
+  SC.holds = function (f) { return house() && SC.homeDue(f); }; // (js/petition.js: Halldor kept down till it is over -- in a game; a test door keeps no day, and he is up by a night there as ever)
   SC.at = function (f) { return SC.when(f) === 'home' ? Infinity : W.tAt((f && f.skyDay) || SC.CLOCK.day, SC.CLOCK.hour); };
   SC.door = function () { var m = !house() && /[?&]skycall(?:=([a-z]+))?/.exec(R.q || ''); return m ? m[1] || 'now' : null; }; // (a test door keeps no day: only its own word calls it)
   SC.now = function () { var S = W.state && W.state(); return house() && S && S.t != null ? S.t : null; };

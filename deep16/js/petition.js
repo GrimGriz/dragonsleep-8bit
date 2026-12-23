@@ -55,7 +55,7 @@
   PT.inYard = function (f) { return PT.home(f) && (!!f.halldorUp && !f.petition || PT.walking(f) && !!f.halldorWaits); };
   PT.nightCounts = function (B) { return !!(B && B.roam && R.def && SK.isFloor(R.def.key) && PT.mending(B.roam.flags)); };
   // (the day's clock: from the first Sólskaft floor laid after captainHome)
-  PT.held = function (f) { return !!(HW.SKYCALL && HW.SKYCALL.homeDue(f)); }; // (the holiday build: he does not get up till they have slept there, and the giants come with that waking -- js/skycall.js)
+  PT.held = function (f) { return !!(HW.SKYCALL && HW.SKYCALL.holds(f)); }; // (the holiday build: he does not get up till they have slept there, and the giants come with that waking -- js/skycall.js)
   PT.tick = function (f) { var t = clock(); if (!PT.mending(f) || PT.held(f) || t == null) return; if (!f.halldorHomeT) { f.halldorHomeT = Math.max(1, t); return; } if (t - f.halldorHomeT >= PT.DAY) f.halldorUp = 1; };
 
   // ---------------------------------------------------------------- THE FIVE in the token
