@@ -5,7 +5,7 @@
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
 `building (label):` nobody
-`building (caves):` nobody
+`building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T16:29Z, item 20
 `status:` ready
 
 **His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
@@ -174,7 +174,7 @@ PATCHLOG lines, drafted:
 - **Mended in js/raid.js's words:** "Five days" is now "They said five days. The king's made it one." Hroar and Sif walk with the litters and are back at the lamp two days after they are met. If the four won it alone, those two keep the lamp and do not walk.
 - **Geir's knife** cannot be lost: the relief's sergeant keeps it for a party that never searched him.
 - **Bench `roadafter1223`,** 18 checks. **A check changed, because the behaviour did:** `roadraid1223` counted three people at the lamp after a night there; the relief is in by then, so it counts six. **Seen:** stills of each state and the litters on the road. **Not seen:** any of it by a player's hands.
-- **Seat gate:** GATE24
+- **Seat gate:** 75 of 76 on `e33a930a`, the scene probe GREEN (103). The one RED was `pages-probe`, on a file of item 20's that lay unfinished in the folder and is in no commit.
 - **Stand-ins:** art-wanted 153.
 
 PATCHLOG line, drafted:
