@@ -138,6 +138,22 @@ In a whole walk from Sólskaft the first three are met lower than that (52 to 79
 - **Bench:** `roadleave1223` (2 checks, both RED on the old files).
 - **Left as it is:** the first three stretches start their last fight with more slots than the quarter to a half aimed at. They are measured from a full bed; walked in from legs one and two they are met lower. A whorl still buys slots and not survival (stretches 3 to 5, before the changes: the same runs got through with one as without).
 
+### From a new game to the door -- 2026-12-23, the road seat, on Griz's question whether a live game can be played all the way
+
+`mode=roadstart1223` (`&on=1` for the whole road, `&rand=1` the random fights, `&plvl=` the level): NEW GAME's four on Silverton's Gate Plaza, none of the road's flags given, no door past the first. E at the vault doors, the king, the gate, leg one, First Lamp's night, Ingrith to the breach and back, the circle, leg two, Second Lamp, then the journal's marker. Saved and loaded at both lamps; a fall loads the last save.
+
+| Start | Random fights | How far |
+|---|---|---|
+| 7 | on | The door, every flag earned, 3 falls |
+| 7 | off | The door, 3 falls |
+| 6 | off | The door, 1 fall |
+| 6 | on, two runs | Every step to the black water, and 12 falls before the bench gave up; one of the two beat the water once, and was then killed asleep in the cut by the two blades |
+| 5 | on, off | The same |
+
+- **No step is broken.** What stops a lower party is the black water's two elementals.
+- **The road alone does not raise them a level:** in at 5, still 5 past Third Lamp. The squad at the mouth, sized for 6, beat a party of 5 in 3 tries of 5.
+- **Limits:** one run a row but the one that says two; the computer plays the fights; the four together at the chosen level, not hired one by one; the road's scenes run as words, not on their own screens.
+
 PATCHLOG lines, drafted:
 - 2026-12-23 · `44d53143` · the story build · The road's fights sized by the stretch between beds, with hit points and spell slots carried (`dev/stretch-probe.py`); random groups grow with the guests (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
 - 2026-12-23 · `44d53143` · the story build · The lamps' hearths keep one long rest in 24 hours; bench `roadnights1223` (a cloud seat) · *"testing the resource management (i.e. spell slots) over multiple fights"*
