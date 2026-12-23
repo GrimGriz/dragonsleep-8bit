@@ -900,3 +900,54 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwline_p1`, the line and the leavings anchored at the top vertex of their square, the seam's parts as `hwseal_p1`'s `_y` cells are.
+
+## 152. Third Lamp during the raid: the station as the drow hold it (added 2026-12-23, the briefing seat on the road to Deepholm's door, on his *"Put an art request somewhere for during raid and after raid third lamp"*). Stands in now: the garrison's cart crates for a barricade, the dark tower, no fire (`deep16/js/raid.js`, floor `hw_lamp3`). Not sent.
+
+ATTACH, in this order: `deep16/art/lamptower_p1.png`, `deep16/art/hwstores_p1.png`, `deep16/art/hwlamp_p1.png`, `deep16/art/cavescenery_p1.png`.
+
+```text
+THIRD LAMP, TAKEN -- props for a tactics game, one sheet. Attached: 1 our lamp tower, lit and dark (the tower and its size, exactly); 2 our garrison's stores; 3 our lamp station's fittings (the hearth, the cots, the cistern); 4 our caves' webs (the silk's colour and thickness). A dwarf garrison's station has been taken in the night by drow: quick, quiet, tidy people who dislike light. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Ten pieces, each alone in its own space with a gap round it:
+1 THE LAMP TOWER PUT OUT ON PURPOSE: the same tower, its iron cage wrapped round and round in dull violet-grey silk, a dead black wick inside.
+2 A BARRICADE OF STORES, one square long, running down-right: corded crates and sacks pulled into a wall chest high to a dwarf, a crossbow's gap left in it.
+3 THE SAME BARRICADE running down-left.
+4 THE BARRICADE'S END, one square, one crate split and grain run out of it.
+5 A SMALL VIOLET LIGHT, a glass bead the size of a fist hung on a thread from nothing drawn, barely bright. Four frames, a slow pulse.
+6 THE HEARTH SMOTHERED: the station's hearth with wet sacking thrown on it, one thread of smoke. Four frames.
+7 A COT OVERTURNED, its blanket dragged.
+8 THE CISTERN COVERED, a sheet of silk pegged tight across it.
+9 A DWARF'S ROUND SHIELD IN TWO PIECES on the floor.
+10 A RACK OF THREE HAND CROSSBOWS leaning against a crate, slim and dark.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `lamp3taken_p1`, each cell anchored at the top vertex of its square, piece 1 as `lamptower_p1`'s own cell. Laid by `deep16/js/raid.js` in the state `hw_lamp3_taken`.
+
+## 153. Third Lamp after the raid, in the days that follow (added 2026-12-23, the same seat, the same word; what Pyro orders is `cloud-notes/road-to-deepholm/PLAN.md`, "After the raid"). Stands in now: the held station's own fittings, one crate for the drow's leavings, a trooper lying for Geir (150 asks for Geir himself). Not sent.
+
+ATTACH, in this order: `deep16/art/hwlamp_p1.png`, `deep16/art/hwstores_p1.png`, `deep16/art/hwseal_p1.png`, `deep16/art/trooper_p1.png`.
+
+```text
+THIRD LAMP, WON BACK -- figures and props for a tactics game, one sheet. Attached: 1 our lamp station's fittings (the litters and the wall of names are ours: keep them); 2 our garrison's stores; 3 our seals in the road's wall; 4 our garrison trooper, for the dwarves' size, armour and colours. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Nine pieces, each alone in its own space with a gap round it:
+1 THE DEAD UNDER A CLOAK: a dwarf's shape on his back beneath a garrison cloak, boots showing, a small lit lamp on the floor at his head. Plain, not bloody.
+2 THREE DROW LAID IN A ROW, covered with their own dark silk, only the shapes. One square and a half long.
+3 A LOADED LITTER: our empty litter with a covered dwarf on it, a hammer laid along the cloth.
+4 THE LITTER CARRIED: two garrison dwarves, one at each end, walking down-right, the covered litter between them. Six frames of the walk.
+5 THE SAME PAIR walking up-right, seen from behind. Six frames.
+6 THE STORES PUT BACK: crates in a straight stack two high, corded, a chalk tick on each.
+7 AN IRON GATE set across a rough hole in cut stone, one square, running down-right: heavy flat bars, a dwarf's work, new. Shut.
+8 THE SAME GATE standing open.
+9 A CREW'S MASONRY HALF DONE: a low course of new dressed blocks, a mortar trough, a trowel, one block with a few runes just begun on it.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `lamp3after_p1`, each cell anchored at the top vertex of its square; pieces 4 and 5 as walk rows, the other two facings mirrored. Laid by item 24's seat.
