@@ -223,6 +223,9 @@
     yield* SC.scene(B, { name: w.who.name, what: 'the news' }, function* (sc) { yield sc.by(w.who, [w.lines[0]], w.who.row || 'grave'); yield sc.by(w.who, [w.lines[1]], w.who.row || 'grave'); });
   };
   SC.beat = function* (B) { var k = SC.kind(B); if (k === 'tell') yield* SC.tell(B); else if (k) yield* SC.play(B, k); };
+  // (for js/afterraid.js, which gives way to both: his runner about to come on this floor, within the hour; and fought without them, till the king has said his piece)
+  HW.skyRunnerDue = function (B) { var f = B && B.roam && B.roam.flags, t = SC.now(); return !!(f && R.def && !SC.settled(f) && t != null && SC.king(B) && t >= SC.callAt(B) - 1); };
+  HW.skyFoughtWithout = function (f) { return !!(f && f.skylightsAway && !f.skylightsKing); };
   H16.BEATS.unshift({ due: function (B) { return !!SC.kind(B); }, play: SC.beat });
 
   // ---------------------------------------------------------------- the clock's jumps, cut at the hour
