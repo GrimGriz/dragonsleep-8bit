@@ -32,7 +32,7 @@
   };
   FA.hutDue = function (B) { return !!(B && B.roam && B.roam.hutNight && B.roam.mode === 'walk' && !B.menu); };
   FA.hutPlay = function* (B) {
-    B.roam.hutNight = 0; H.trail('rest', 'the Tiny Hut, on ' + R.def.key);
+    B.roam.hutNight = 0; B.roam.path = null; H.trail('rest', 'the Tiny Hut, on ' + R.def.key); yield 90; // (the whorl's words read before the dark)
     var hrs = H.LONG_HOURS, h1 = (M.hourNow(R.q, B) + hrs) % 24, def = R.def, s0 = def.save; if (!(R.house() && H.playing)) B.roam.hour = h1;
     def.save = true; try { yield* H.sleepOnFloor(B, { line: FA.LINES.wake, title: M.wakeAt(h1).title, music: 'inn', hours: hrs, dome: true, before: function () { M.lightNow(B); } }); } finally { def.save = s0; } // (the save asked, as in the caves' pocket: his 09-28 "allow saves")
   };

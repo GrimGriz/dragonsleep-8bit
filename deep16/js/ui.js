@@ -3552,6 +3552,8 @@
     var F = B.fight;
     ctx.save(); ctx.translate(D.W / 2, 92); ctx.scale(2, 2); D.text(ctx, (F.name || B.map.def.name).toUpperCase(), 0, 0, R('gold', 4), 'center'); ctx.restore();
     D.text(ctx, F.sub || B.map.def.sub, D.W / 2, 116, R('silver', 5), 'center');
+    // (a story fight called from a floor whose party is still behind a door: the words alone, wrapped -- js/skycall.js, 12-23; the line under it reads who is on the field, and nobody is)
+    if (B.storyCard) { B.storyCard.forEach(function (l, k) { D.text(ctx, l, D.W / 2, 136 + k * 11, R('accent', 2), 'center'); }); if ((B.t >> 5) & 1) D.hint(ctx, 'E to begin', D.W / 2, 194, R('glow', 2), 'center'); return; }
     if (from.from === 'the ladder') D.text(ctx, names.join(', ') + ' at level ' + F.level + ': the ladder.', D.W / 2, 136, R('bone', 1), 'center');
     else if (B.o.embed) D.text(ctx, names.join(', ') + (B.reserve.length ? ', alone in the yard. The others are on their way out of the inn.' : '.'), D.W / 2, 136, R('bone', 1), 'center');
     else D.text(ctx, names.join(', ') + ' come in from ' + (from.from === 'the fixture' ? (B.o.fixture ? 'the fixture' : 'the fixture (no first game\'s save found)') : from.from + (ago ? ', saved ' + (ago < 120 ? ago + ' min' : Math.round(ago / 60) + ' h') + ' ago' : '')) + '.', D.W / 2, 136, R('bone', 1), 'center');

@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- the rests seat, the road to Deepholm's door, item 26 -- a rest where they stand
+- built: Rope Trick by a rope that is kept, and both rest spells on the road's floors (`deep16/js/fieldai.js`, `js/menu.js`); the two blades stand outside the dome at the waking (`deep16/js/copper.js`)
+- see it: the game itself, on a road floor with a rope or a Dome Whorl in the pack: M, MAGIC, Aurdin, L2 Rope Trick or L3 Tiny Hut. No door shows it: `?roam=` floors keep no game, so the card seat needs a staged one
+- judge: does the box say plainly what the spell will take; is there time to read the whorl's words before the dark
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- the label seat (road item 27) -- the Pocket DM's difficulty label counts hit points
 - built: the thresholds rise with each hero's own maximum hit points; "HP counted" beside the number (deep16/js/pocket.js). The numbers are benched (`pocketlabel1223`)
 - see it: `deep16/?pocket&try=label8` (and `label5`), THE FOES at once; THE MODULES from the title
@@ -66,6 +72,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: the road held at Deepholm's door, with Dagny's slate; the journal's missions run from the north cut to the door with none missing between; the gold marker stands on the next way off each floor of the road and Sólskaft while one of them is pinned; `deep16/js/roadheld.js`
 - see it: the marker: `deep16/?roam=hw_ncut&at=21,30&face=0,-1&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome,pyroTrusts,halldorUp`; the door: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=1&lvl=9&flags=raidWon,fallbackDone,nagaDone,elementalDone`, spots 11,12
 - judge: is the marker a help or a leash; does the road held land without credits; Dagny's line through TOLL
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 25 -- the Skylights on the clock
+- built: day 12, four in the afternoon; a runner for the king wherever he walks, the way up by the nearest lamp's wheel, the fight, the way back; without him, the bells in Silverton or the word of it after; Korvin on Talmok; `deep16/js/skycall.js`
+- see it: `deep16/?roam=hw_leg3&at=21,30&face=0,-1&hour=12&lvl=7&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,heardPinned&skycall` (comes by itself, his hands for the fight); `deep16/?roam=silverton&hour=16&lvl=7&skycall`; words: `deep16/scenes.html#r-skyrunner-1223`, `#r-skytold-1223`
+- judge: does the king leaving read as urgent; is the walk back to the lamp, told on one card, enough; is Talmok's end said right
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 16 -- the nights at the lamps
