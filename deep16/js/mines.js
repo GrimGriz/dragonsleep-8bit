@@ -394,7 +394,7 @@
     D.sfx('popup');
     yield { prompt: { who: R0.token, title: fall.title, lines: D.roam.wrap(fall.lines), opts: [{ label: 'OK', value: 0 }] } };
   };
-  M.off = function (B) { while (D.scenes.length && D.top() !== B) D.pop(); if (D.top() === B) D.pop(); }; // (the floor and anything over it)
+  M.off = function (B) { while (D.scenes.length && D.top() !== B) D.pop(); if (D.top() === B) D.pop(); if (B && B.roam) B.roam.groups = []; }; // (the floor and anything over it; what was coming stays behind -- the old floor's script runs on to its next yield, and one that had caught up began its fight over the new floor, with nobody able to walk after: 12-23)
   // the test door's next floor (no house): a fresh four, the floor's flags carried over whole (js/roam.js R.flags0) and the floor laid again by them, its pack and purse with it
   M.testMake = function (B, key, q) {
     var R = D.roam, fl = JSON.parse(JSON.stringify(B.roam.flags || {})), inv = JSON.parse(JSON.stringify(B.inv || [])), sp = B.roam.silver || 0, watch = /[?&]watch\b/.test(R.q || '') ? '&watch' : '';

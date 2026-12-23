@@ -88,7 +88,7 @@
   RH.weight = function (B) { return ((B && B.roam && B.roam.members) || []).reduce(function (a, u) { if (!u.src || !u.src.guest || u.hp <= 0) return a; var w = RH.WEIGHT[u.src.key || u.src.id] || 0.5; return a + (u.src.wounded ? w / 2 : w); }, 0); };
   var pick0 = R.pick;
   R.pick = function (zone) {
-    var p = pick0.apply(this, arguments), B = D.battle, w = p && /^hw\d/.test(zone || '') && B && B.roam ? RH.weight(B) : 0; if (!(w > 0) || !p.list.length) return p;
+    var p = pick0.apply(this, arguments), B = D.battle, w = p && /^hw\d/.test(zone || '') && B && B.roam ? RH.weight(B) : 0; if (!(w > 0) || p.list.length < 2) return p; // (a creature that comes alone stays alone: a second xorn is twice the fight, not half again)
     var want = Math.round(p.list.length * (4 + w) / 4), base = p.list.slice(); for (var i = 0; p.list.length < want; i++) p.list.push(base[i % base.length]); return p;
   };
   var paint0 = Cn.paintPin;

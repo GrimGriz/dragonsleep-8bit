@@ -437,6 +437,21 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eS5) { D.fieldai.on = false; KS.rep.rows = outS; KS.done(eS5); }
     return;
   }
+  // OFF A FLOOR WITH SOMETHING COMING (mode=roadleave1223; js/mines.js M.off, js/roadheld.js R.pick, the road to Deepholm's door, item 19's left): a creature that catches the party on the very
+  // step off a floor stays behind -- the old floor's script ran on and began its fight over the new floor, and nobody could walk after; and a creature that comes alone comes alone, whoever walks
+  if (get('mode', '') === 'roadleave1223') {
+    var KL = roadKit(), ML = D.mines, HL = D.highway, goL = ML.go, FL = { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp1Met: 1, lamp2: 1, lamp2Met: 1, night1a: 1, night2a: 1, breachSealed: 1, pyroArrived: 1, pyroLeads: 1, captainFound: 1, captainHome: 1, pyroTrusts: 1, halldorUp: 1, petition: 1, broodWon: 1, nestCrushed: 1, nestHome: 1, wordBelow: 1, mustered: 1, escortsOut: 1, heddaSum: 1 };
+    try {
+      KL.play('hw_ncut', [HL.ROWS.hw_ncut[2].indexOf('=') + 1, 2], FL, 8); var B0L = KL.top(), n0L = 0;
+      ML.go = function* (B) { if (B === B0L) { var t = B.roam.token, u = B.makeFoe({ id: 'leave', kind: 'cloaker' }); u.x = t.x; u.y = t.y + 1; u.anim = 'idle'; u.animT = B.t; u.reaction = 1; u.conds = u.conds || {}; B.units.push(u); B.roam.groups.push({ foes: [u], why: 'random', mode: 'approach', t: B.t, stall: 0 }); n0L++; } yield* goL.apply(this, arguments); };
+      var x0L = B0L.roam.token.x, a0L = KL.walk([x0L, 0]); ML.go = goL; for (var iL = 0; iL < 240; iL++) D.update();
+      var a1L = KL.here(), tL = KL.top().roam.token, toL = [tL.x, tL.y - 5], a2L = KL.walk(toL, null, 4000);
+      KL.ok('off hw_ncut with a cloaker at their heels (' + n0L + '): to ' + a1L + ', a fight begun behind them ' + /THE FIGHT/.test(KL.said.join(' ')) + ', and on up it to ' + a2L, n0L === 1 && a1L.indexOf('hw_ncut') < 0 && !/THE FIGHT/.test(KL.said.join(' ')) && a2L !== a1L && KL.top().roam.mode === 'walk');
+      ['pyro', 'halldor'].forEach(function (k) { ML.guestIn(KL.top(), k); }); KL.set(); D.seed = 5; var szL = {}; D.battle = KL.top(); for (var jL = 0; jL < 400; jL++) { var pL = D.roam.pick('hw3', KL.f()); if (pL && pL.list.length) { var kL = pL.list[0]; if (kL === 'xorn') szL[pL.list.length] = (szL[pL.list.length] || 0) + 1; } }
+      KL.ok('with ' + HL.HELD.weight(KL.top()) + ' of guests a xorn comes as: ' + JSON.stringify(szL), HL.HELD.weight(KL.top()) > 0 && Object.keys(szL).join() === '1'); KL.done();
+    } catch (eL) { ML.go = goL; KL.done(eL); }
+    return;
+  }
   // THE WHOLE ROAD BY THE JOURNAL (mode=roadwhole1223&plvl=9; js/roadheld.js, the road to Deepholm's door, item 15): a game stood in Second Lamp's bay with the king and half a word of the north
   // cut, and nothing else given: walked to wherever the journal's marker stands, floor by floor, the thing there done, every set fight fought by the class tactics, a bed when the four are
   // worn, till highwaySecured. No door past the first, no flag set by the bench. What it met, slept, and stood at is the report's

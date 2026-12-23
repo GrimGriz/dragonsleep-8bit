@@ -16,7 +16,7 @@
     LINE: [8, 20, 8, 1],        // (hw_deeproad: the crates' line across the road and its shoulders, item 14)
     CRATES: [[16, 27], [17, 27], [17, 28]], ALCOVE: [16, 26, 3, 4],
     POOL: [15, 27],             // (hw_blackwater: the causeway's first and last rows over the water)
-    RISE: [[8, 21], [14, 21]],  // (either side of the stones, halfway: item 14's two)
+    RISE: [[8, 17], [14, 17]],  // (either side of the stones, four squares ahead of where the four are met: item 14's two. At their elbows, on row 21, they had both grips on before anybody moved -- at level 7, 27 of 30 won and half the hit points left; from here 30 and three quarters: item 19)
     MADE: 34,                   // (hw_madecut: the made road's last row south; carved road under it)
     HOLE: [3, 23, 7, 10], CLEFT: [9, 26, 2, 3], WALLS: [8, 12, 8, 7], MEET: [11, 2, 2, 8] };
   var L = HW.LINES4 = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hw4-legfour-1223; deep.naga's black water and highway_4's own sign quoted)
