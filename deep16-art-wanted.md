@@ -878,3 +878,25 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwgeir_p1`, each cell anchored at the top vertex of its square. Worn by `deep16/js/raid.js`'s `geirDead`.
+
+## 151. The drow's line, and the eaten seam (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the garrison's cart crates in a row across Deepholm's road (`deep16/js/highway4.js` N4.LINED, floor `hw_deeproad`), and leg one's truesilver on the wall of the dig (`deep16/js/seam.js`, floor `hw_sealroad`). Not sent.
+
+ATTACH, in this order: `deep16/art/skcart_p1.png`, `deep16/art/hwseal_p1.png`.
+
+```text
+THE LINE AND THE SEAM -- props for a tactics game, one sheet. Attached: 1 our dwarves' crates and carts (the wood, the iron, the size); 2 our road's seals and ore veins as they hang on a rock wall (the angle, the size). Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Six pieces, each alone in its own space with a gap round it:
+1 THE LINE, LEFT PART, one square: dwarven garrison crates dragged into a barricade by somebody who is not a dwarf: tipped on end, wedged with their own lids, a dark cloth pulled over the top edge. Chest high to a grown person.
+2 THE LINE, MIDDLE PART, one square, the same height, a gap between two lids just wide enough to shoot a small crossbow through. Parts stand side by side along the line that runs down-right and read as one barricade.
+3 THE LINE, RIGHT PART, one square, lower, one crate split open and its cord cut.
+4 THE SEAM, LEFT PART, on a rock wall: a pale, glassy vein as thick as a wrist, small rough stones showing in it, the lower edge chewed ragged and wet.
+5 THE SEAM, MIDDLE PART, on a rock wall, the same vein with a bite out of it the size of a barrel.
+6 THE SEAM'S LEAVINGS, one floor square: a low heap of ground pale sand with a few small rough stones in it.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwline_p1`, the line and the leavings anchored at the top vertex of their square, the seam's parts as `hwseal_p1`'s `_y` cells are.

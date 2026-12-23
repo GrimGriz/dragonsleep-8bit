@@ -17,3 +17,5 @@
 13. **Halldor's leg.** The first game had him up after two errands; most of those are not on the grid. *Until you answer:* one night slept in Sólskaft, or a day gone by, and he is in the yard.
 14. **The drow's hold.** Is it good that nothing down there says what they came for? *Until you answer:* the crates are untouched and counted, one bare square shows where something heavy stood and was taken up again, and the lines down the shaft are cut from below.
 15. **The wheel's hub at the fort's foot.** It has a thorn-twig burned in it, a hint that the Thorne caravan came down this way. Too much? *Until you answer:* it lies there, and nobody says whose it is.
+16. **The drow's line on Deepholm's road.** Two blade-captains and four drow behind crates is HARD by the DMG at 8 and 9, and the computer's own tactics still walk over it with nearly every hit point left. *Until you answer:* it stays HARD; making it bite means going to DEADLY.
+17. **Where the two blades find a party that never rests.** *Until you answer:* as it walks out of Third Lamp, south or by the wheel, so that a party that does sleep at the lamp is woken by them there.

@@ -6,6 +6,7 @@ Branch: `claude/road-to-deepholm`, off `main`. Everything the seats need is in t
 
 - 2026-12-23: *"Can you start seats that pick back up every 5 hour limit with creative freedom in line with a briefing a special seat creates and build us all the way to the door of deepholm, with art asks assumed and code drawn stand-ins, with leans one-passed with the briefing seat then built as leaned?"*
 - 2026-12-23: *"If you start the power bar from here I'll be impressed. Just run with that the third leg leads to where the Drow that attacked the third lamp came from and leads to caves to the warded fort on the doors road, cave side. And that the copper scraper and those pursuing them can be encountered"*
+- 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. The briefing seat does it, as QUEUE item 23; the rule below still binds every builder.
 - 2026-12-23, to the briefing seat, on FOR-GRIZ 10 (no wheel in Solskaft yet): *"Solskaft gets one in the treasure room."* RULED.
 - 2026-10-14 (invented.json coldridge-cave): *"Between lamps one and two will be the entrance to the cave system that leads to the warded place on the coldridge route."* His 12-23 word moves that entrance to the third leg.
 - 2026-10-14: *"lamp three might be about the drow or things further up the road"*

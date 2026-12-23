@@ -123,7 +123,7 @@
     PT.BUNKS.forEach(function (q, i) { m.triggers = m.triggers.filter(function (t) { return !(t.rect && t.rect[1] === q[1] && (t.rect[0] === q[0] || t.rect[0] === q[0] + 1) && /^gsign/.test(t.id)); }); m.triggers.push({ id: 'gBunk' + i, rect: [q[0], q[1], 2, 1], on: 'use', script: 'sk:bunk', label: 'a made-up bunk' }); R.USE_NAME['gBunk' + i] = 'a made-up bunk'; });
   });
   var floor0 = M.floor;
-  M.floor = function (key) { var def = floor0.apply(this, arguments); if (def && SK.isFloor(key)) { (def.people || []).forEach(function (p) { if (PT.FOLK[p.id]) p.kind = 'trooper'; }); def.hwPallets = (def.people || []).filter(function (p) { return PT.PALLETS[p.id]; }).map(function (p) { return p.at.slice(); }); } return def; };
+  M.floor = function (key) { var def = floor0.apply(this, arguments); if (def && SK.isFloor(key)) { (def.people || []).forEach(function (p) { if (PT.FOLK[p.id]) p.kind = 'trooper'; }); def.hwPallets = (def.people || []).filter(function (p) { return PT.PALLETS[p.id] && PT.FOLK[p.id] && PT.FOLK[p.id].down; }).map(function (p) { return p.at.slice(); }); } return def; };
   var people0 = T.people;
   T.people = function (B) {
     people0.apply(this, arguments); if (!R.def || !SK.isFloor(R.def.key)) return; var want = [];
