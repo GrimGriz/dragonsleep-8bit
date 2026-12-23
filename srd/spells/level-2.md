@@ -791,7 +791,7 @@ At the end of each of the target’s turns, it can make a Constitution saving th
 
 *2nd-level transmutation*
 
-> **The game:** A rope up into a hidden space for the party: a short rest anywhere a tent could go. A Rope & Grapple or a Rope of Climbing in the pack does it, and is kept; with neither, it takes a skein of Gulch Silk.
+> **The game:** A rope up into a hidden space for the party: a short rest anywhere a tent could go. It takes a rope, and keeps it; with none, a skein of Gulch Silk.
 
 **Casting Time:** 1 action
 

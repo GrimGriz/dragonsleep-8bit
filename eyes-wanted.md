@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- the rests seat, the road to Deepholm's door, item 26 -- a rest where they stand
+- built: Rope Trick by a rope that is kept, and both rest spells on the road's floors (`deep16/js/fieldai.js`, `js/menu.js`); the two blades stand outside the dome at the waking (`deep16/js/copper.js`)
+- see it: the game itself, on a road floor with a rope or a Dome Whorl in the pack: M, MAGIC, Aurdin, L2 Rope Trick or L3 Tiny Hut. No door shows it: `?roam=` floors keep no game, so the card seat needs a staged one
+- judge: does the box say plainly what the spell will take; is there time to read the whorl's words before the dark
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- the label seat (road item 27) -- the Pocket DM's difficulty label counts hit points
 - built: the thresholds rise with each hero's own maximum hit points; "HP counted" beside the number (deep16/js/pocket.js). The numbers are benched (`pocketlabel1223`)
 - see it: `deep16/?pocket&try=label8` (and `label5`), THE FOES at once; THE MODULES from the title
