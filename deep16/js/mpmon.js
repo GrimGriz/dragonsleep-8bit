@@ -88,7 +88,7 @@
   // by name, at any level (as Higertha stands): ?npc=denny:5, the Pocket DM's seats
   NPC.NAMED.denny = { name: 'Denny', cls: 'mpmon', build: 'denny', named: true, look: 'denny_p3' };
   NPC.NAMED.beholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3' };
-  NPC.NAMED.generalbeholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3', lvl: 7 }; // (hers out of the General's screen, a foe at 7: data/foes.js generalbeholda, js/generalcut.js, 12-22)
+  NPC.NAMED.generalbeholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3', lvl: 7, screenStep: 2 }; // (screenStep: each Big Screen she has shown makes the next one's save harder, MP.screenDC, 12-22) (hers out of the General's screen, a foe at 7: data/foes.js generalbeholda, js/generalcut.js, 12-22)
   NPC.NAMED.rascal = { name: 'Rascal', cls: 'mpmon', build: 'rascal', named: true, look: 'rascal_p2' };
   NPC.NAMED.goose = { name: 'Goose', cls: 'mpmon', build: 'goose', named: true, look: 'goose_p1' };
 
@@ -106,6 +106,7 @@
       subclass: MP.SUBS[b.sub].name, mpSub: b.sub, saveProf: b.saves.slice(), style: null, skills: {}, expertise: [], race: b.kind, npc: true, named: true, alt: null, slots: [], slotsMax: [],
       attacks: b.extraAttack && lvl >= b.extraAttack ? 2 : 1
     };
+    if (spec.screenStep) h.screenStep = spec.screenStep;
     MP.refill(h); // (the specials, and the fight's uses of the passives and the reactions)
     var rs = MP.RACES[b.kind].skill; if (rs) h.skills[rs] = mod(abil[rs === 'Perception' ? 'wis' : 'str']) + 2; // (the race's: an eye proficient in Perception, a lobstamonkee in Athletics)
     if (spec.loot) NPC.wear(h, spec.loot);
@@ -119,6 +120,7 @@
     var b = MP.BUILDS[h.build], k = MP.RACES[b.kind];
     u.kind = 'npcmpmon'; u.mpmon = h.build; u.mpSub = b.sub; u.race = b.kind; u.type = k.type; u.speed = k.speed;
     u.sheet = (o && o.sheet) || b.look;
+    if (h.screenStep) { u.screenStep = h.screenStep; u.screens = 0; }
     if (k.floats) { u.flies = true; u.floats = true; } // (the grid's flier, js/grid.js stepCost; `floats`: no higher than 5 ft, for flight at a height)
     if (k.climbs) u.climbs = k.climbs === true ? k.speed : k.climbs; // (a climb speed in feet, its walk's -- `true` read as 1 ft made the turn's climb 0, and no face could be climbed at all: the grid's rules, 10-15)
     if (k.noHands) u.noHands = true;
@@ -354,6 +356,37 @@
   // above, MP.screenDice psychic (4d8 at 5th, 6d8 at 9th), set against a Fireball's 8d6 twice a day, with the domination on top
   MP.gazeTargets = function (B, u) { return MP.foes(B, u, MP.gazeRange(u.lvl), true); };
   MP.screenTargets = function (B, u) { return MP.foes(B, u, MP.screenLen(u.lvl), true); };
+  // EACH SCREEN PULLS HARDER (12-22, Griz, on the General's fight: "try each screen makes her dominate save harder"): the General's Beholda alone (NPC.NAMED generalbeholda
+  // screenStep) -- the save against a Big Screen is her DC and screenStep more for every one she has shown this fight; every other Beholda's is her DC, as before
+  MP.screenDC = function (u) { return u.spellDC + (u.screenStep || 0) * (u.screens || 0); };
+  // HOW SHE AIMS IT (12-22, his "tweak her dominate use"): the same Beholda walks to the square whose cone holds the most minds she can take. A mind in a Devotion paladin's aura is
+  // proof, one in his Aura of Protection saves the better, and each is weighed so; one taken is worth its own turn, and its blow too with a friend in its reach. It is minds she
+  // counts, not the dice: with the 5d8 weighed in too she opened with it on everyone in place of her bubble, and the four at 7th won 20 of 40 (dev/grim-probe.py)
+  // { e: the square, t: the one aimed at, foes, open: the minds not proof, v } or null
+  MP.screenWorth = function (B, u, foes) {
+    var dc = MP.screenDC(u), v = 0, open = 0;
+    foes.forEach(function (w) {
+      if (RU.immuneTo(w, 'charmed', u)) return;
+      var pf = TX.pFail(w, 'wis', dc - RU.aura(w)), hit = TX.dpr(w);
+      open++; v += pf * hit * (B.units.some(function (x) { return x !== w && x.side === w.side && standing(x) && G.dist(w, x) <= (w.speed || 30) + 5; }) ? 2 : 1);
+    });
+    return { v: v, open: open };
+  };
+  MP.screenPlan = function (B, u) {
+    var rm = u.turn.move > 0 && !u.conds.restrained && !u.conds.grappled ? G.reach(u, u.turn.move) : {}, best = null, len = MP.screenLen(u.lvl), near = MP.foes(B, u, 5).length;
+    var here = { x: u.x, y: u.y, cost: 0, stand: true }, all = B.units.filter(function (w) { return G.hostile(u, w) && standing(w); });
+    [here].concat(Object.keys(rm).map(function (k) { return rm[k]; })).forEach(function (e) {
+      if (!e.stand) return;
+      var stay = e.x === u.x && e.y === u.y, at = stay ? u : Object.assign(Object.create(u), { x: e.x, y: e.y });
+      all.forEach(function (t) {
+        if (G.dist(at, t) > len || !M.sees(B, at, t)) return;
+        var sq = M.area(at, MP.screenGeo(u.lvl), t.x, t.y, t.z), foes = all.filter(function (w) { return G.inArea(w, sq); }); if (!foes.length) return;
+        var w = MP.screenWorth(B, u, foes), s = w.v - e.cost / 50 - (stay ? 0 : near * 5) - (e.pen || 0); // (a step away from a foe on her gives it a blow)
+        if (!best || s > best.s) best = { e: stay ? null : e, t: t, foes: foes, open: w.open, v: w.v, s: s };
+      });
+    });
+    return best;
+  };
   MP.screenCatch = function (B, u, t) {
     var sq = M.area(u, MP.screenGeo(u.lvl), t.x, t.y, t.z);
     return { sq: sq, foes: B.units.filter(function (w) { return G.hostile(u, w) && standing(w) && G.inArea(w, sq); }) };
@@ -361,8 +394,8 @@
   function gazeRow(u) { return D.spr.anim(u.sheet, 'gaze') ? 'gaze' : D.spr.anim(u.sheet, 'cast') ? 'cast' : 'attack'; }
   MP.gazeAC = function (L) { return 1 + Math.floor((L || 1) / 3); };
   // the stare: the dice once, a WIS save each -- `mark` 'dominate' (the Big Screen) or 'gaze' (Baleful Gaze: the AC down till a save at its turn's end)
-  function* stare(B, u, list, dexpr, head, mark) {
-    var r = D.roll(dexpr), dc = u.spellDC, hits = [], doms = [], gaze = mark === 'gaze';
+  function* stare(B, u, list, dexpr, head, mark, dc0) {
+    var r = D.roll(dexpr), dc = dc0 || u.spellDC, hits = [], doms = [], gaze = mark === 'gaze';
     var lines = [head + '  ' + dexpr + ' ' + RU.fmtRolls(r.rolls) + ' = {o}' + r.total + '{/} psychic  WIS DC ' + dc + '  {g}(' + leftText(u) + '){/}'];
     list.forEach(function (w) {
       var proof = !gaze && RU.immuneTo(w, 'charmed', u), sv = RU.save(w, 'wis', dc, false, gaze || proof ? null : 'charmed', r.total), n = sv.ok ? Math.floor(r.total / 2) : r.total;
@@ -394,12 +427,13 @@
   // disabled for bonus use"): u.turn.gazed shuts the other, and her bonus action goes to Eye On It
   MP.gazeA = function* (B, u, t) { spend(u); u.turn.action = 0; u.turn.gazed = true; yield* gazeAt(B, u, t); };
   MP.screen = function* (B, u, t) {
-    var c = MP.screenCatch(B, u, t);
+    var c = MP.screenCatch(B, u, t), dc = MP.screenDC(u);
+    if (u.screenStep) u.screens = (u.screens || 0) + 1;
     spend(u); u.turn.action = 0;
     u.facing = B.faceTo(u, t); u.anim = gazeRow(u); u.animT = B.t; D.sfx('charm');
     if (FX.stream) FX.stream(u, c.sq, 'psychic'); else FX.beam(u, t, 'psychic');
     yield 24;
-    yield* stare(B, u, c.foes, MP.screenDice(u.lvl), '{y}' + u.name + '{/}: THE BIG SCREEN!  {p}(the projection: a ' + MP.screenLen(u.lvl) + '-ft cone){/}', 'dominate');
+    yield* stare(B, u, c.foes, MP.screenDice(u.lvl), '{y}' + u.name + '{/}: THE BIG SCREEN!  {p}(the projection: a ' + MP.screenLen(u.lvl) + '-ft cone){/}' + (dc > u.spellDC ? '  {p}(it pulls harder: +' + (dc - u.spellDC) + '){/}' : ''), 'dominate', dc);
     u.anim = 'idle';
   };
 
@@ -1092,7 +1126,10 @@
         var soon = MP.AI2 && MP.foes(B, u, 60).length > 0 && B.units.filter(function (w) { return w.side === u.side && standing(w) && (w === u || G.dist(u, w) <= rB + 10); }).length >= 2;
         if ((inB.length >= 2 && vB > 0) || soon) plans.push({ kind: 'special', why: 'VNA BUBBLE (' + inB.length + ' inside)', score: soon ? Math.max(vB, 40) : vB, go: function* () { if (MP.AI2) { var sq = bubbleSquare(B, u, rB); if (sq && (sq.x !== u.x || sq.y !== u.y)) yield* AI.walkTo(B, u, sq); } if (standing(u) && u.turn.action) yield* MP.bubble(B, u); } });
       }
-      if (u.lvl >= 5) MP.screenTargets(B, u).forEach(function (t) {
+      if (u.lvl >= 5 && u.screenStep) { // (the General's: she moves to aim it)
+        var sPl = MP.screenPlan(B, u);
+        if (sPl && sPl.open) plans.push({ kind: 'special', why: 'THE BIG SCREEN at ' + sPl.t.name + ' (' + sPl.foes.length + ', ' + sPl.open + ' open, DC ' + MP.screenDC(u) + ')', score: sPl.v, go: function* () { if (sPl.e) yield* AI.walkTo(B, u, sPl.e); if (standing(u) && u.turn.action && standing(sPl.t)) yield* MP.screen(B, u, sPl.t); } });
+      } else if (u.lvl >= 5) MP.screenTargets(B, u).forEach(function (t) {
         var c = MP.screenCatch(B, u, t), d = TX.avg(MP.screenDice(u.lvl)), v = 0;
         if (c.foes.length < 2) return;
         c.foes.forEach(function (w) { var pf = TX.pFail(w, 'wis', dc); v += TX.worth(pf * d + (1 - pf) * d / 2, w) + (RU.immuneTo(w, 'charmed', u) ? 0 : pf * TX.dpr(w) * 1.5); });
@@ -1299,7 +1336,7 @@
     { id: 'lucky', who: 'beholda', sub: 'buffs', name: 'Lucky Dice', at: 3, kind: 'passive' },
     { id: 'screen', button: 'mp-screen', key: 'screen', who: 'beholda', sub: 'buffs', name: 'The Big Screen', at: 5, kind: 'special', cost: 'A', pool: 'A', icon: 'screen', pick: 'point',
       targets: function (B, u) { return MP.screenTargets(B, u); }, nobody: function (L) { return 'no foe you see within ' + MP.screenLen(L) + ' ft'; },
-      note: function (L, u) { return 'a ' + MP.screenLen(L) + '-ft cone: each foe in it WIS DC ' + u.spellDC + ' or ' + MP.screenDice(L) + ' psychic and DOMINATED; half on a save'; },
+      note: function (L, u) { return 'a ' + MP.screenLen(L) + '-ft cone: each foe in it WIS DC ' + MP.screenDC(u) + ' or ' + MP.screenDice(L) + ' psychic and DOMINATED; half on a save'; },
       aim: function (L) { return { shape: 'cone', len: MP.screenLen(L), kind: 'save', el: 'psychic' }; }, aimText: function (L) { return 'a ' + MP.screenLen(L) + '-ft cone'; }, ready: { range: function (L) { return MP.screenLen(L); }, see: true } },
     { id: 'eyecontact', who: 'beholda', sub: 'buffs', name: 'Eye Contact', at: 6, kind: 'reaction' },
     { id: 'spotlight', button: 'mp-spotlight', key: 'spotlight', who: 'beholda', sub: 'buffs', name: 'Spotlight', at: 7, kind: 'special', cost: 'A', pool: 'A', icon: 'spotlight', pick: 'units',

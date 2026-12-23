@@ -174,19 +174,56 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preGC = document.createElement('pre'); preGC.id = 'out'; preGC.textContent = 'BENCH16 ' + JSON.stringify(repGC); document.body.appendChild(preGC);
     return;
   }
+  // HER BIG SCREEN IN THE GENERAL'S FIGHT (mode=beholda1223; js/mpmon.js MP.screenDC, MP.screenPlan): each one's save harder than the last, the General's Beholda alone; she walks to aim it at
+  // minds she can take, and leaves the proof ones (Lymen's Aura of Devotion) be
+  if (get('mode', '') === 'beholda1223') {
+    var repBE = { checks: [], errors: errs }, MPB = D.mpmon, RUB = D.rules, GB = D.grid, dBE = D.d;
+    var okBE = function (what, v) { repBE.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var runBE = function (g) { var k = 0; while (k++ < 100000 && !g.next().done) { } };
+    try {
+      D.seed = 1223; var BB = new D.Battle({ ladder: true, fight: 'hwgeneral', bench: true, level: 7 }); D.battle = BB; BB.enter();
+      var her = BB.units.filter(function (u) { return u.kind === 'generalbeholda'; })[0], pt = BB.units.filter(function (u) { return u.side === 'party'; }), lyB = pt.filter(function (u) { return u.cls === 'paladin'; })[0], restB = pt.filter(function (u) { return u !== lyB; });
+      BB.units.forEach(function (u) { if (u.kind === 'grimlock' || u.kind === 'generalgrim') { u.hp = 0; u.dead = true; } }); pt.forEach(function (u) { u.hp = u.maxhp = 900; });
+      var put = function (u, x, y) { u.x = x; u.y = y; };
+      // three of them before her, the paladin out of the way: every save a 1
+      put(her, 16, 8); put(restB[0], 16, 11); put(restB[1], 15, 11); put(restB[2], 17, 11); put(lyB, 16, 17); BB.cache = null;
+      var dcs = [], doms = []; D.d = function () { return 1; };
+      for (var kb1 = 0; kb1 < 3; kb1++) { RUB.startTurn(her); dcs.push(MPB.screenDC(her)); var nB = (BB.log || []).length; runBE(MPB.screen(BB, her, restB[0])); var lgB = (BB.log || []).slice(nB).join(' '); doms.push(restB.filter(function (u) { return u.conds.dominated; }).length + (lgB.indexOf('WIS DC ' + dcs[kb1]) >= 0 ? '' : ' (the card says another DC)')); restB.forEach(function (u) { delete u.conds.dominated; u.hp = 900; }); }
+      D.d = dBE;
+      okBE('the save against each Big Screen: DC ' + dcs.join(', ') + ' (want her ' + her.spellDC + ', then 2 harder each), dominated ' + doms.join(', '), dcs.join() === [her.spellDC, her.spellDC + 2, her.spellDC + 4].join() && doms.join() === '3,3,3');
+      var gz = MPB.gazeTargets(BB, her)[0], nG = (BB.log || []).length; RUB.startTurn(her); runBE(MPB.gaze(BB, her, gz)); okBE('her Baleful Gaze after them is still DC ' + her.spellDC, (BB.log || []).slice(nG).join(' ').indexOf('WIS DC ' + her.spellDC) >= 0);
+      // the paladin among them: all proof within his 10 ft, and she has no screen for them; one stands off, and she walks to him
+      delete her.conds.vnaBubble; her.feats.specialsA = 3; RUB.startTurn(her);
+      put(lyB, 16, 12); put(restB[0], 15, 12); put(restB[1], 17, 12); put(restB[2], 16, 13); BB.cache = null;
+      var p0B = MPB.screenPlan(BB, her); okBE('all within Lymen\'s 10 ft: ' + (p0B ? p0B.open + ' open minds of ' + p0B.foes.length : 'no cone'), !p0B || p0B.open === 0);
+      put(her, 16, 4); put(restB[2], 22, 11); BB.cache = null; RUB.startTurn(her);
+      var p1B = MPB.screenPlan(BB, her); okBE('one stands off, ' + GB.dist(her, restB[2]) + ' ft from her: she aims at ' + (p1B && p1B.t.name) + ' (want ' + restB[2].name + '), open ' + (p1B && p1B.open) + ', from ' + (p1B && p1B.e ? p1B.e.x + ',' + p1B.e.y : 'where she is'), !!p1B && p1B.open === 1 && p1B.foes.indexOf(restB[2]) >= 0);
+      // any other Beholda: her DC, however many
+      var mine = D.npc.build('beholda:7', 7, 'party', { id: 'mineB' }); mine.screens = 3; okBE('any other Beholda of 7th: DC ' + MPB.screenDC(mine) + ', her own ' + mine.spellDC, !mine.screenStep && MPB.screenDC(mine) === mine.spellDC);
+    } catch (eBE) { D.d = dBE; repBE.errors.push(String(eBE && eBE.stack || eBE).slice(0, 900)); }
+    var preBE = document.createElement('pre'); preBE.id = 'out'; preBE.textContent = 'BENCH16 ' + JSON.stringify(repBE); document.body.appendChild(preBE);
+    return;
+  }
   // THE GENERAL'S MEASURE (2026-12-22, the lanes desk; dev/grim-probe.py): his fight (js/generalcut.js, ?fight=hwgeneral) with him at glvl and ghp (0: the build's own max hit die a level)
   if (get('mode', '') === 'grimmeasure') {
     var repGM = { rows: [], errors: errs }, nmGM = D.npc.NAMED.generalgrim, fGM = D.FOES.generalgrim;
     if (+get('glvl', 0)) { nmGM.lvl = +get('glvl', 0); nmGM.maxLvl = 12; } if (get('ghp', '') !== '') fGM.hp = +get('ghp', 0) || undefined;
+    if (get('step', '') !== '') D.npc.NAMED.generalbeholda.screenStep = +get('step', 0); // (0: her Big Screen as every Beholda's -- no harder save, no walk to aim it)
     for (var iGM = 0; iGM < n; iGM++) {
       D.seed = seed0 * 7919 + iGM * 104729;
       var bGM = new D.Battle({ ladder: true, fight: 'hwgeneral', bench: true, level: L }); D.battle = bGM; bGM.enter();
       bGM.units.forEach(function (u) { if (u.side === 'party') { u.guest = true; u.classAI = true; } });
       var fellGM = {}, sw0GM = bGM.sweep; bGM.sweep = function () { var o = sw0GM.apply(this, arguments), s = this; s.units.forEach(function (u) { if (u.named && u.side === 'foe' && (u.dead || u.hp <= 0) && !fellGM[u.kind]) fellGM[u.kind] = s.round; }); return o; };
       var gGM = bGM.units.filter(function (u) { return u.kind === 'generalgrim'; })[0]; repGM.hp = gGM.maxhp;
+      // (her Big Screen, 12-22: each one's round, DC, caught and failed; the turns it took, and how many of them had a friend to go at; what else her actions went to)
+      var scrGM = [], turnGM = [0, 0], doGM = {}, MPg = D.mpmon, scr0GM = MPg.screen, dt0GM = MPg.dominatedTurn, herGM = bGM.units.filter(function (u) { return u.kind === 'generalbeholda'; })[0], wrapGM = {};
+      MPg.screen = function* (B, u, t) { var c = MPg.screenCatch(B, u, t).foes, e = { r: B.round, dc: MPg.screenDC ? MPg.screenDC(u) : u.spellDC, n: c.length, f: 0 }; scrGM.push(e); e.who = c.map(function (w) { return w.name; }); e.open = c.filter(function (w) { return !D.rules.immuneTo(w, 'charmed', u); }).length; yield* scr0GM.apply(this, arguments); e.got = c.filter(function (w) { return w.conds.dominated; }).map(function (w) { return w.name; }); e.f = e.got.length; };
+      MPg.dominatedTurn = function* (B, w) { var n0 = (B.log || []).length; turnGM[0]++; var o = yield* dt0GM.apply(this, arguments); if (/it turns on/.test((B.log || []).slice(n0).join(' '))) turnGM[1]++; return o; };
+      ['bubble', 'spotlight', 'gaze', 'gazeA'].forEach(function (k) { wrapGM[k] = MPg[k]; MPg[k] = function* (B, u) { if (u === herGM) doGM[k] = (doGM[k] || 0) + 1; yield* wrapGM[k].apply(this, arguments); }; });
       var rGM = drive(bGM), pGM = bGM.units.filter(function (u) { return u.side === 'party' && !u.summon; });
       repGM.rows.push({ res: rGM, r: bGM.round, gr: fellGM.generalgrim || 0, be: fellGM.generalbeholda || 0, away: bGM.units.filter(function (u) { return u.kind === 'grimlock' && u.fled; }).length,
-        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length });
+        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length, scr: scrGM, dom: turnGM, did: doGM });
+      MPg.screen = scr0GM; MPg.dominatedTurn = dt0GM; Object.keys(wrapGM).forEach(function (k) { MPg[k] = wrapGM[k]; });
     }
     var preGM = document.createElement('pre'); preGM.id = 'out'; preGM.textContent = 'BENCH16 ' + JSON.stringify(repGM); document.body.appendChild(preGM);
     return;

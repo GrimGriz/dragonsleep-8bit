@@ -20,6 +20,12 @@
 - judge: the ropes; the clackers from the bridge; the great screen coming on; Beholda out of it; the screen dark when she drops, the grimlocks running when he does; whether he lasts long enough (his "think we need to up his level or HP tho"); the white egg
 - commits: `d92dd1e9`
 
+### 2026-12-23 -- the Beholda seat (a cloud seat, claude/laughing-rubin-waieu1) -- BEHOLDA'S SCREENS IN THE GENERAL'S FIGHT
+- built: each Big Screen's save 2 harder than the last (DC 15, 17, 19, 21), and she floats to aim it at whoever stands outside Lymen's aura (deep16/js/mpmon.js)
+- see it: `deep16/?grimshow&beat=room`, or watched, `deep16/?fight=hwgeneral`
+- judge: whether the rising save reads on the card ("it pulls harder: +2"); whether standing by Lymen feels like the answer to her; his "try each screen makes her dominate save harder"
+- commits: on the branch
+
 ## HOW A CARD IS MADE -- the card seat's format
 
 Set 2026-12-04 in the session that built it, on his words: *"the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) - with a notes box that pops up on "No". ..."*; *"game-engine pop-ups, for example when it's shown me all the pushbacks, the pushback pop-up, show continues, shove pop-up - and all of that as one card"*; *"right, with replay taking back 10 seconds or whatever parts of the scene show that move"*; *"we did that for only one battle and now have to apply the principle across the cardset"*; *"do the place ones too, we're setting the format for the seat that's going to build them from future eye rows"*.
