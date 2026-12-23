@@ -45,23 +45,25 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 21 -- the seam
+- built: a dig off the west side of the last stretch below Third Lamp, a pale seam at the back of it and the two xorns eating it, optional; `deep16/js/seam.js`
+- see it: `deep16/?roam=hw_sealroad&at=19,23&face=-1,0&hour=14&lvl=8`, spots 16,23 (told at the neck), 12,23 (the fight), 9,23 (the seam)
+- judge: does the seam read as something worth eating (it wears leg one's truesilver); is it plainly optional from the road
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 9 -- the raid on Third Lamp
 - built: the station in the drow's hands, dark, the crates across the hall; GO IN / CREEP UP FIRST; the fight on the station's own floor; Brann walking to the tower and lighting it; the two staying; Geir, the knife, the axe; `deep16/js/raid.js`
 - see it: `deep16/?roam=hw_lamp3&at=11,51&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,escortsOut` (north to 11,47); after it: `deep16/?roam=hw_lamp3&at=11,42&face=0,-1&hour=16&lvl=8&flags=lamp1,lamp1circle,lamp2,lamp2Met,lamp3Met,wordBelow,mustered,raidWon`, spots 8,30 (Geir), 15,30 (Brann), 15,36 (Hedda), 10,33 (the leavings)
 - judge: does the dark station read as taken; is the captain, the weaver and eight right with Brann and Hedda beside you; does the lamp taking light land; is Geir's chalk line right, and the names being his
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
-
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 8 -- the word from below
 - built: the first long rest after the nest, anywhere, brings Hroar and Sif of Third Lamp; the muster answers it; the wide seal down on its face with two crates dragged through; Hedda reading it; Third Lamp dark; `deep16/js/wordbelow.js`
 - see it: `deep16/?roam=hw_lamp2&at=25,14&face=0,-1&hour=20&lvl=7&flags=lamp1,lamp2,lamp2Met,night2a,captainFound,captainHome,nestCrushed,nestHome` and sleep at the hearth (3,9); the seal: `deep16/?roam=hw_sealroad&at=24,22&face=1,0&hour=14&lvl=8&guest=brann,hedda&flags=wordBelow,mustered,escortsOut`, spots 21,24 (Hedda) and 27,18 (E on the seal)
 - judge: do the two land as the turn in the road; is "We thought they were the relief" clear; is Hedda's sum fair to the party; does the slab read as a seal on its face
-- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 10, 11 and 18 -- the drow's way and the caves to the Warded Fort
 - built: behind the wide seal, five floors: the Cocoon Gallery, the drow's hold, the caves between (a night in the pocket), the built wall at their end, the giant's cut; `deep16/js/warway.js`
 - see it: the whole way from `deep16/?roam=hw_sealroad&at=27,20&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow` (north, over the cut seal). Or floor by floor, the same flags: `roam=hw_gallery&at=15,24`, `roam=hw_drowhold&at=2,13&face=1,0` (the camp x 12 to 18, the bare square 15,11, the shaft 30,17), `roam=hw_deepway&at=13,35&face=-1,0` (the pocket west, the climb north at y 26), `roam=hw_fortfoot&at=13,14` (the door 12,6, the hub 19,15), `roam=hw_giantcut&at=24,10&face=-1,0`
 - judge: does the hold read as three shelves going down, and the silk as walls; does the shaft read as a hole with lines over it; is the end of the caves a wall somebody built and plainly shut; do the untouched crates and the bare square make you wonder, or just puzzle; is the giant at the wall worth walking round
 - commits: `c12e5b6` on `claude/road-to-deepholm`
-
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 12 and 13 -- the copper scraper, and those behind him
 - built: the cleric met on the made road short of the door, every way of it; the sect's two blades at the next rest or on the way out of Third Lamp; `deep16/js/copper.js`
 - see it: `deep16/?roam=hw_madecut&at=11,11&face=0,-1&hour=22&lvl=9&flags=raidWon,elementalDone,trollsDone` (three steps north); `deep16/?roam=hw_lamp3&at=8,31&face=0,-1&hour=2&lvl=9&flags=raidWon,lamp3Met,torvaldMet,torvaldFate` (E on the hearth, SLEEP HERE; or walk out south unrested). The words: `deep16/scenes.html#r-cleric-1223`, `#r-blades-1223`
