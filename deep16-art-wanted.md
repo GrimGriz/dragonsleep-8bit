@@ -783,3 +783,22 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwmending_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/petition.js` in the stand-ins' places.
+
+## 146. The wide seal, broken from behind (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: three pale slabs drawn by the code and two of Solskaft's crates (`deep16/js/wordbelow.js`, floor `hw_sealroad`). Not sent.
+
+ATTACH, in this order: `deep16/art/hwseal_p1.png`, `deep16/art/skcart_p1.png`.
+
+```text
+THE BROKEN SEAL -- props for a tactics game, one sheet. Attached: 1 our road's seals, Rekknar's sign cut in pale stone: the same stone, the same sign; 2 our garrison's crates. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Three pieces, each alone in its own space with a gap round it:
+1 THE SEAL ON ITS FACE, three squares wide along the line that runs down-right: one great plug of pale dressed stone, fallen forward onto the paving, a hand and a half thick, cracked across into three. We see its back: rough, never dressed, its edges chewed by picks. None of the signs shows, they are under it.
+2 THE HOLE IT LEFT, a wall piece three squares wide along the same line and as tall as our seals' wall: the doorway's dressed edges clean, and nothing in it but dark, with a few grey threads of old silk hanging from the top.
+3 DRAG MARKS, one square, flat on the floor: two scraped lines where a heavy crate was pulled across paving, running down-right.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwbroken_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places; the hole by whoever lays the opening (`HW.wideCut`, `deep16/js/warway.js`).

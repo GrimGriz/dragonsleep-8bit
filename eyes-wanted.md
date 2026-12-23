@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 8 -- the word from below
+- built: the first long rest after the nest, anywhere, brings Hroar and Sif of Third Lamp; the muster answers it; the wide seal down on its face with two crates dragged through; Hedda reading it; Third Lamp dark; `deep16/js/wordbelow.js`
+- see it: `deep16/?roam=hw_lamp2&at=25,14&face=0,-1&hour=20&lvl=7&flags=lamp1,lamp2,lamp2Met,night2a,captainFound,captainHome,nestCrushed,nestHome` and sleep at the hearth (3,9); the seal: `deep16/?roam=hw_sealroad&at=24,22&face=1,0&hour=14&lvl=8&guest=brann,hedda&flags=wordBelow,mustered,escortsOut`, spots 21,24 (Hedda) and 27,18 (E on the seal)
+- judge: do the two land as the turn in the road; is "We thought they were the relief" clear; is Hedda's sum fair to the party; does the slab read as a seal on its face
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 7 -- the nest
 - built: `hw_nest` past the neck: the gallery of cocoons, the broodmother seen in her chamber, the fight with Halldor and four beside the party, the draught behind her, the five walking out, the lost patrol's gear; `deep16/js/nest.js`
 - see it: play it from the yard, `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,lamp1,lamp2,lamp2Met,captainFound,captainHome,halldorUp,pyroTrusts,pinnedWon` (WE COME, then down the road to the north cut). The empty nest: `deep16/?roam=hw_nest&at=11,16&face=0,-1&hour=12&lvl=7&flags=captainHome,petition,nestCrushed,nestHome`, spots 3,10 / 19,11 / 16,6 (the three with something in them), 12,0 (the gap)

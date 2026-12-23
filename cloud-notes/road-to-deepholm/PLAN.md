@@ -56,6 +56,7 @@ It lies in the treasury, the strongroom off the throne room (js/solskaft.js SK.T
 - **Floor:** the grid's `nest` map as a floor, past the neck: a gallery of cocoons, then her chamber. Shut till `petition` (`deep.neckLater`).
 - **Beat:** `broodSee`, `broodHalldor`, the fight, `broodDone`; the cocoons cut open for the lost patrol's gear on Halldor's word (a diamond, a greater potion, dwarven plate); `nestHome`: Halldor takes his own home.
 - **Fight:** the broodmother and phase spiders. Party 7 to 8, Halldor (6) and four troopers beside them. Built (8-bit): her and four. The grid's own fight, for the four alone, is her and one. Bench with the allies, and start above the 8-bit's count: allies on the floor count for the DMG, and item 5's first sizes were walked over.
+- **North, for item 18 (built, item 7):** the gap behind her is `HW.NEXT.hw_nest.north`, x 12 and 13, y 0; null till the giant's cut sets it, with a line in `HW.NORTH.hw_nest`.
 - **After (new):** behind her a draught, cold, from further in. "That was not there before," says Halldor. "She was in front of it." Lean.
 
 ### 5. The survivors, and the word
