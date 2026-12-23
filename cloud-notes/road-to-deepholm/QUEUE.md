@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building:` session_01P3PGuFoce7kf45FKiNZ2r8, item 5, since 2026-12-23T09:56Z
+`building:` nobody
 `status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
@@ -67,7 +67,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 - **Bench `roadpinned1223`,** 18 checks: the beat door to door with the king and without, all three ways with the leg, Halldor down at the end, got away and come back, the wheel taken and not, home without going in, north refused with the wounded, saved with the captain along and loaded.
 - **Checks changed, because the ruled behaviour did:** `roadnorth1223` (the cut's turn goes up now; the king passes it only with his captain home) and `roaddoor1223` (the king's walk to Third Lamp starts with his captain home).
 - **Also run:** the other road, General's Cut and Sólskaft benches, and the scene simulator's probe with three new rows on the REVIEW shelf: clean.
-- **Seat gate:** still running on `e14358d`
+- **Seat gate:** GREEN, 61 checks, on `e14358d9`. (The first run was RED on four probes for want of `pillow` and `numpy` in the gate's venv: install them beside `playwright`.)
 - **Seen:** still pictures of the cavern, the first words, the fight's first round, the column on the road, Halldor on the wheel. **Not seen:** any of it in motion or by a player's hands.
 - **Stand-ins:** the crates, the lamp and the two hurt (art-wanted 144). FOR-GRIZ 10 and 11.
 
