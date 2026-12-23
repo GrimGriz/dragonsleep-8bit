@@ -2,6 +2,17 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-23
+
+- 2026-12-23 · `3fe36b21` · the story build · Leg three opens: Second Lamp's north end marches to a new floor and its opening to the General's Cut, Pyro waiting at the mouth; the road past it not built; bench `generalcut1222` (a cloud seat) · *"build the leg to it"*
+- 2026-12-23 · `3fe36b21` · the story build · The great screen in three breakable panes, each +1 to the save against Beholda's Big Screen; the General's Counterspell for 3rd and up; bench `beholda1223`, `general1223` (a cloud seat) · *"Yes to breakable panes and counterspell v lvl 3"*
+- 2026-12-23 · `3fe36b21` · eyes on the screen · The eyes list's 3 entries as 12 cards before the ship: the General's fight, leg three, the bridge; the nine survivors' voices (a cloud seat) · *"get in on live before i get back to the desktop"*
+- 2026-12-23 · `3fe36b21` · the house · The General's trailer, made from the game's own frames and synth: `dev/trailer/` (a cloud seat) · *"You can store them in the repo"*
+- 2026-12-23 · `0c4282d2` · the story build · General Grim casts Garland's after his bite and once a round out of turn, healing on the necrotic, and goes back to Beholda; bench `general1223` (a cloud seat) · *"Garlands and back to beholda after bite attack, heals from Garlands necro hand"*
+- 2026-12-23 · `0c4282d2` · the story build · ruled: the General down, the grimlocks left rage, in place of 12-22's run (a cloud seat) · *"Grimlocks get barbarian rage when he goes down"*
+- 2026-12-23 · `77a3b136` · the story build · The General's Beholda slams for 3d8 at whoever comes to her and gazes Lymen first, and the grimlocks go for the gazed; bench `beholda1223` (a cloud seat) · *"Up melee damage, baleful gaze ly, with grimlock weighting heavy targets that been balefulled"*
+- 2026-12-23 · `94a5a891` · the story build · The General's Beholda floats to aim her Big Screen at minds outside Lymen's aura (a cloud seat) · *"tweak her dominate use vs 7th level party"*
+
 ## 2026-12-22
 
 - 2026-12-22 · `d92dd1e9` · the story build · ruled: General Grim's numbers, 7th level and 70 HP, are final (the lanes desk) · *"They stand"*
