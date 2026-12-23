@@ -114,7 +114,7 @@
   // grille and Dagny Scalebeam, and across the north wall the door. The art desk's own pieces, drawn 12-02 and laid nowhere till now (deepholmdoor_p1): its wall pieces run along x,
   // so they all stand on the north wall, the one the eye sees. Dagny stands in the court beside her grille (the sheet shows nothing through the bars). It does not open here: the
   // consult is item 20's, roadHeld and highwaySecured item 15's. It saves; no bed, no random fights
-  var DS4 = N4.DOORAT = { sheet: 'deepholmdoor_p1', court: [5, 4, 18, 13], door: [10, 4], grille: [14, 4], board: [8, 4], weigh: [15, 12], bench: [5, 8], dagny: [15, 6] };
+  var DS4 = N4.DOORAT = { sheet: 'deepholmdoor_p1', court: [5, 4, 18, 13], door: [10, 4], grille: [14, 4], board: [8, 4], weigh: [15, 12], bench: [5, 8], dagny: [15, 5] };
   HW.DOOR = 'hw_door';
   Object.assign(L, { // (the seat's drafts: invented.json hw4-door-1223; the first game's own by their keys)
     marchN4: 'Three hours north on dressed stone. The light at the end of it grows until it has a floor and a lintel, and then it is a line of gold under something shut.',
