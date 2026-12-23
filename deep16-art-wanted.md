@@ -742,3 +742,25 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: cells `toll_grille_wide_empty`, `toll_grille_wide_dagny` (4 frames) and `toll_grille_wide_shut` added to `deepholmdoor_p1`, each two squares along x on the sheet's own anchor. Laid by `deep16/js/highway4.js` where the two narrow grilles stand.
+
+## 144. The neck in the north cut: the crate wall and the two hurt (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: Sólskaft's cart crates in a row, a kept lamp from the funerary, and two troopers on their fight sheet's lying frame (`deep16/js/pinned.js`, floor `hw_pinned`). Not sent.
+
+ATTACH, in this order: `deep16/art/skcart_p1.png`, `deep16/art/trooper_p2.png`, `deep16/art/hwlamp_p1.png`.
+
+```text
+THE NECK -- props for a tactics game, one sheet. Attached: 1 our dwarves' crates and carts (the wood, the iron, the size); 2 the garrison trooper as he fights in our game: the two hurt dwarves here are troopers like him, the same mail, helm and beard; 3 our lamp station's things, the litters and the lamps among them. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Six pieces, each alone in its own space with a gap round it:
+1 THE CRATE WALL, LEFT PART, one square: garrison crates and full packs stacked to a dwarf's chin, wedged and roped, a shield jammed in as a shutter. It was built in a hurry by people who know how to stack.
+2 THE CRATE WALL, MIDDLE PART, one square, the same height, so that parts stand side by side along the line that runs down-right and read as one wall.
+3 THE CRATE WALL, RIGHT PART, one square, lower, its last crate broken open and empty.
+4 A HURT TROOPER lying on a spread cloak, on his back, a splinted leg, his helm beside him, awake. Two frames, side by side: he breathes in, he breathes out.
+5 A HURT TROOPER lying on his side on a spread cloak, his arm bound across his chest, eyes shut. Two frames, the same.
+6 A GARRISON LAMP on the ground, squat iron, four small panes, burning low. Four frames of its flame.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. No blood. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwpinned_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/pinned.js` in the stand-ins' places.

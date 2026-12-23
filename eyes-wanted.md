@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 5 -- Halldor, pinned
+- built: `hw_pinned`, the cavern up the north cut, Halldor and five behind a crate wall; the phase spiders fought beside him and two of his; his leg; the relief column walking in past the party; home to Second Lamp, the wheel, the king and the captain gone up by it; the king stopping at the cut till then; `deep16/js/pinned.js`
+- see it: `deep16/?roam=hw_pinned&at=11,26&face=0,-1&hour=12&lvl=7&guest=pyro`, spots 8,19 (they are come upon; the fight), 8,14 (after it), 11,34 (down the cut again), then on hw_ncut 24,20 (the relief) and in Second Lamp's bay (the wheel); by his hands. The king stopping: `deep16/?roam=hw_ncut&at=21,6&face=0,-1&hour=12&lvl=7&guest=pyro&flags=lamp2Met,heardPinned`, spot 21,1. Words on the simulator: `deep16/scenes.html#r-pinned-1223`, `#r-pinned-after-1223`, `#r-bringhome-1223`
+- judge: is seven spiders with the king, five without, the right fight; do the crates and the two on the floor read as people pinned; does the column read as a column; is the king leaving them here right, and is "just the thing" a promise you would follow
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 4 -- Deepholm's door, bare
 - built: `hw_door`, the made road's end: the court, Dagny, the grille, the board, the weigh-station, the bench, the door in the art desk's own pieces; a save; the walk from Second Lamp to it whole; `deep16/js/highway4.js`
 - see it: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=20&lvl=8`, spots 11,12 (the door come upon), 11,5 (E: a look; E again: a try), 14,5 (E: Dagny), 8,5 (the board)

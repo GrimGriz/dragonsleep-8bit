@@ -1,7 +1,7 @@
 /* DEEP16 -- THE HIGHWAY, LEG THREE, NORTH: the road past the General's opening, to the last stretch below Third Lamp (2026-12-23, a builder seat on the road to Deepholm's door;
    cloud-notes/road-to-deepholm/PLAN.md 1 and 6). Griz, 12-23: "build us all the way to the door of deepholm, with art asks assumed and code drawn stand-ins".
      hw_ncut      the made road by the NORTH CUT (RULED 10-14, "the north cut past Second Lamp"): a rough side cut in the east wall, a hand cart tipped at its mouth, a garrison's
-                  boot-marks going in and none coming out. Walked into as far as its turn; Halldor and his six are QUEUE item 5's (hw_pinned opens at N3.TURN)
+                  boot-marks going in and none coming out. Its turn goes on up to hw_pinned, Halldor and his five: js/pinned.js
      hw_lamp3     Third Lamp, held (its own head, below)
      hw_sealroad  the last stretch below Third Lamp: the leg's seals, whole, and one of them three paces wide across the neck of a side passage. The drow come through it later
                   (QUEUE item 8, flag wordBelow; the Cocoon Gallery behind it, item 10, opens at N3.WIDE)
@@ -13,7 +13,7 @@
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, iso = D.iso;
   if (!HW || !M || !R || !HW.LEG3) return;
   var N3 = HW.N3 = { NCUT: 'hw_ncut', SEAL: 'hw_sealroad', MARCH: 2,
-    TURN: [27, 13, 2, 1],                     // (the north cut's turn: as far in as the party goes till item 5)
+    TURN: [27, 13, 2, 1],                     // (the north cut's turn: a step on it is the way up to hw_pinned, js/pinned.js)
     CART: [25, 22],                           // (the tipped cart: two squares along y, at the south side of the cut's mouth)
     BOOTS: [[21, 30], [22, 28], [22, 26], [23, 24], [24, 22], [25, 20], [26, 19], [27, 17], [27, 15]], // (the boot-marks' line, off the paving and in)
     WIDE: [26, 17, 3, 1] };                   // (the wide seal: the three squares before it, the wall north of them)
@@ -25,7 +25,6 @@
     boots: 'Boot-marks in the dust, nailed, short in the stride: dwarves, half a dozen, walking close and not in step. They turn off the paving to the east. None of them comes back.',
     mouth: 'The north cut. No seal was ever set here; it was picked out in a hurry by people looking for something, and left rough. Cold air comes down it, and no sound.',
     cart: 'A garrison hand cart, tipped on its side to clear the cut\'s mouth. Rope, a split cask of lamp-tallow, a crate of bandage-linen, unopened. They meant to come back for it.',
-    turn: 'Past the turn the cut goes on, lower and rougher, and nothing answers when you stand and listen. That climb wants a whole day in hand and rested legs under it. Not now.',
     pyro: '"Halldor\'s boots. He walks on the outsides of them, always has." Pyro looks up the cut for as long as the light holds on it. "He\'ll have found himself a wall to stand behind."',
     marchN2: 'Two hours on the made road, north. The seals start again, one and then another, pale in the wall as you go by.',
     marchS2: 'Two hours back down the made road, south, to the cart on its side and the cut in the wall.',
@@ -106,10 +105,9 @@
 
   HW.SCRIPTS2['hw2:ncutMouth'] = function* (B) {
     D.sfx('popup'); B.card(R.wrap([L.mouth]), 360); yield 20;
-    // (the king does not go by his own captain without a word; his refusal to go by at all is item 5's, when there is a way in)
+    // (the king does not go by his own captain without a word; he will not go by at all, js/pinned.js)
     if (HW.kingWalks(B) && !B.roam.flags.captainFound && !B.roam.flags.pyroNorthCut) { B.roam.flags.pyroNorthCut = 1; yield* HW.scene(B, { name: 'Pyro', what: 'at the north cut' }, function* (sc) { yield sc.by(HW.WHO.pyro, [L.pyro], 'grave'); }); }
   };
-  HW.SCRIPTS2['hw2:ncutTurn'] = function* (B) { M.stepBack(B); D.sfx('popup'); B.card(R.wrap([L.turn]), 360); yield 20; };
   HW.SCRIPTS2['hw2:wideSeal'] = function* (B) { D.sfx('popup'); B.card(R.wrap([HW.hasLamp(B) ? L.wideLamp : L.wide]), 420); yield 20; };
 
   // ---------------------------------------------------------------- the stand-ins (art-wanted 142): the boot-marks, and the cart tipped over (Sólskaft's own cart, turned)
