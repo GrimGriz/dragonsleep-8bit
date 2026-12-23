@@ -37,7 +37,10 @@
   // ---------------------------------------------------------------- the two who walked down with them cannot be lost on the way, nor in it
   RD.set = function (B) { RD.TWO.forEach(function (k) { var u = M.guestUnit(B, k); if (u) { u.fated = true; u.raidUp = true; } }); };
   var setup0 = R.setup;
-  R.setup = function (B) { var out = setup0.apply(this, arguments), f = B.roam && B.roam.flags; if (f && f.mustered && !f.raidWon) RD.set(B); return out; };
+  R.setup = function (B) { var out = setup0.apply(this, arguments), f = B.roam && B.roam.flags; if (f && f.mustered && !f.raidWon) {
+    if (R.def && R.def.key === HW.MOUTH && !f.escortsOut && !f.noEscort && D.solskaft) { f.escortsOut = 1; D.solskaft.escortsIn(B); } // (the muster's screen shut before its end: they come after all, at the road's mouth)
+    RD.set(B);
+  } return out; };
   var into0 = R.into;
   R.into = function (B) { (B.roam ? B.roam.members : []).forEach(function (u) { if (u.raidUp && u.hp <= 0) { u.raidFell = true; u.hp = 1; u.ko = false; u.dead = false; if (u.src) u.src.ko = false; u.anim = 'idle'; u.animT = B.t; } }); return into0.apply(this, arguments); };
 
