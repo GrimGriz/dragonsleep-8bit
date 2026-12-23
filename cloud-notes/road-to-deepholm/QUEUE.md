@@ -122,9 +122,26 @@ In a whole walk from Sólskaft the first three are met lower than that (52 to 79
 - **Broken by me and mended:** the journal's marker had taken `HW.WAY`, Ingrith's leading of the party; it was on the branch from `c85b55d2` to `d7ddd1f0`. The gate caught it.
 - **Bench:** `roadnights1223` gains the hearths' 24 hours and the hut (6 checks).
 
+**Measured again with the computer's own rests on** (`python dev/stretch-probe.py 20 7 1,2,3,4,5 ai`: `js/fieldai.js`, a rope and no whorl), after the three changes under the table. Level 7, 20 runs each:
+
+| Stretch | First pass, no rests of its own | Its rests on, before the changes | Now | Slots left when its last fight starts |
+|---|---|---|---|---|
+| Second Lamp to Halldor | 20 | | 20 | 84 in 100 |
+| Second Lamp to the nest | 18 | | 20 | 81 |
+| Second Lamp to the raid | 15 | 16 | 18 | 72 |
+| Third Lamp to the pocket | 18 | 18 | 18 | 36 |
+| Third Lamp to Deepholm's door | 15 | 12 | 20 | 21 |
+
+- **The black water's two elementals rise four squares ahead of the four, not at their elbows.** Alone at level 7: 27 of 30 won with half the hit points left, now 30 of 30 with three quarters. Still two, as he ruled 10-14. It was where all 8 of the lost runs on that stretch ended. With only the plain hour's rest of the first table the stretch is 17 of 20 now, and the 3 lost are still lost here: arriving worn, it is the one to be rested for.
+- **A creature that comes alone stays alone.** The sum that grows random groups with the guests made one xorn two, which FOR-GRIZ 12 had ruled out.
+- **A soft-lock, found by the runs and mended:** walk off a floor with a creature on the party's heels and the old floor began its fight over the new one; nobody could walk after. `js/mines.js` `M.off` leaves what was coming behind. Any floor could do it, not the road's alone.
+- **Bench:** `roadleave1223` (2 checks, both RED on the old files).
+- **Left as it is:** the first three stretches start their last fight with more slots than the quarter to a half aimed at. They are measured from a full bed; walked in from legs one and two they are met lower. A whorl still buys slots and not survival (stretches 3 to 5, before the changes: the same runs got through with one as without).
+
 PATCHLOG lines, drafted:
 - 2026-12-23 · `44d53143` · the story build · The road's fights sized by the stretch between beds, with hit points and spell slots carried (`dev/stretch-probe.py`); random groups grow with the guests (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
 - 2026-12-23 · `44d53143` · the story build · The lamps' hearths keep one long rest in 24 hours; bench `roadnights1223` (a cloud seat) · *"testing the resource management (i.e. spell slots) over multiple fights"*
+- 2026-12-23 · `5f07d215` · the story build · A party that walks off a floor with something at its heels no longer finds itself unable to walk; the black water's two rise ahead of the party; a lone creature stays alone whoever walks along; bench `roadleave1223` (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
 
 ### Item 22 again, the second look -- 2026-12-23, the eyes seat, `ae594740` `9b1145d5`
 
