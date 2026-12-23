@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- the rests seat, the road to Deepholm's door, item 26 -- a rest where they stand
+- built: Rope Trick by a rope that is kept, and both rest spells on the road's floors (`deep16/js/fieldai.js`, `js/menu.js`); the two blades stand outside the dome at the waking (`deep16/js/copper.js`)
+- see it: the game itself, on a road floor with a rope or a Dome Whorl in the pack: M, MAGIC, Aurdin, L2 Rope Trick or L3 Tiny Hut. No door shows it: `?roam=` floors keep no game, so the card seat needs a staged one
+- judge: does the box say plainly what the spell will take; is there time to read the whorl's words before the dark
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- the eyes seat, the road to Deepholm's door, item 22 -- the camera on what the words describe
 - built: a road scene moves the camera to its subject, and stands the creatures there while it is told; the words under Third Lamp's relit tower play at last (js/highway.js HW.showAt, HW.onLaid)
 - see it: the raid, `deep16/?roam=hw_lamp3&at=11,49&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,nestCrushed`, north a few steps (add `&watch` and it fights itself); the nest, `deep16/?roam=hw_nest&at=10,18&face=0,-1&hour=12&lvl=7&guest=halldor&flags=captainFound,captainHome,petition,pyroTrusts,nestNames`; Deepholm's door, `deep16/?roam=hw_door&at=11,14&face=0,-1&hour=1&lvl=8`
