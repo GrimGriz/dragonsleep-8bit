@@ -17,6 +17,7 @@ Branch: `claude/road-to-deepholm`, off `main`. Everything the seats need is in t
 - 2026-12-23, on the drained stair's first day: *"Day five seems early, like would catch them fighting the elemental when they went to recover the five... Based on my memory of old playtests. / For these purposes assume trolls land when he meets them at first lamp"* (the stair's timing; the Skylights on live are still on day 12).
 - 2026-12-23, asked whether the Skylights falling when Pyro meets them at First Lamp should be the real rule: *"Just for this holiday build, we can revise once I'm back in the home office"*
 - 2026-12-23, then, on the Skylights in the holiday build: *"Good point, let's put it after the wounded guy before they clear den?"* (after Halldor is home, before the nest; this stands over First Lamp).
+- 2026-12-23, on the holiday build: *"All is well, push it to live when green and update close"*
 - 2026-12-23, to the briefing seat, on FOR-GRIZ 10 (no wheel in Solskaft yet): *"Solskaft gets one in the treasure room."* RULED.
 - 2026-10-14 (invented.json coldridge-cave): *"Between lamps one and two will be the entrance to the cave system that leads to the warded place on the coldridge route."* His 12-23 word moves that entrance to the third leg.
 - 2026-10-14: *"lamp three might be about the drow or things further up the road"*
