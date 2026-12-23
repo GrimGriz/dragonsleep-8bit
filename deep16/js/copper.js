@@ -67,7 +67,7 @@
     var f = flagsOf(B), t, st = C.state(B), asked = {}, any = false, done = null; if (!CP.due(f)) return;
     still(B); f.torvaldMet = 1; t = B.roam.token; D.sfx('popup');
     var u = fig(B, 'cleric', 'torvald_p1', 'The cleric', CP.from), viv = function () { return up(B).some(function (m) { return (m.src.key || m.src.id) === 'vivian'; }); };
-    B.card(R.wrap(f8('tvCome')), 420); yield* HW.figWalk(B, u, [t.x, Math.max(CP.from[1], t.y - CP.gap)]); face(B, [u]);
+    B.card(R.wrap(f8('tvCome')), 260); yield* HW.figWalk(B, u, [t.x, Math.max(CP.from[1], t.y - CP.gap)]); face(B, [u]);
     var ROWS = [['insight', 'WHICH WAY HE KEEPS LOOKING (Insight)', 'Insight', 'wis', 13], ['religion', 'THE SYMBOL AT HIS THROAT (Religion)', 'Religion', 'int', 12], ['medicine', 'WHAT IS IN THE WAX-PAPER (Medicine)', 'Medicine', 'wis', 14],
       ['persuade', 'ASK HIM STRAIGHT (Persuasion)', 'Persuasion', 'cha', 15, function () { return any; }], ['lift', 'VIVIAN: THE WAX-PAPER, WHILE HE TALKS (Sleight of Hand)', 'Sleight of Hand', 'dex', 15, viv, 'vivian']];
     yield* HW.scene(B, { name: 'A dwarf in a hurry', what: 'on the made road' }, function* (sc) {
