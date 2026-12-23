@@ -21,6 +21,7 @@
     away: 'You leave him the road, and he takes it. When you look back there is nobody on it.',
     lampCome: 'There are two of the garrison\'s own on watch out there, and neither of them has made a sound. They would swear, after, that nobody came by.',
     roadCome: 'Two shapes come down the length of the station behind you, hooded, side by side, in step. They have not hurried and they have not slowed, and nobody on watch has looked round.',
+    domeCome: 'When the dome goes there are two people standing at the edge of where it was, hooded, side by side. There is no telling how long they have been there.',
     waitCome: 'The hour is nearly up when the dark beside the road turns out to have somebody standing in it.',
     huntCome: 'No question this time. They have asked it.',
     lost: 'You are clear of them. You can\'t hear them behind you. You hadn\'t heard them in front of you, either.',
@@ -121,15 +122,16 @@
     var t = B.roam.token, out = []; [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [1, -1], [-1, 1], [-1, 0], [1, 0], [0, -1], [0, 1], [-2, -2], [2, 2], [2, -2], [-2, 2]].forEach(function (d) { var x = t.x + d[0], y = t.y + d[1]; if (out.length < 2 && D.grid.canStand(u, x, y) && !D.grid.occupant(x, y, u) && R.walkRoute(t, [x, y])) out.push([x, y]); });
     return out;
   };
-  // how: 'bed' | 'wait' | 'road'. True when the party may lie down after it
+  // how: 'bed' | 'wait' | 'road' | 'dome'. True when the party may lie down after it
   HW.blades = function* (B, how) {
-    var f = flagsOf(B), second = !!f.assassinsCircle, hunt = !!f.assassinsHunt, st = C.state(B), R0 = B.roam, t = R0.token, awake = how === 'road', spotted = true, w = null, fate = null, asked = {}; if (!CP.bladesDue(f)) return true;
+    var f = flagsOf(B), second = !!f.assassinsCircle, hunt = !!f.assassinsHunt, st = C.state(B), R0 = B.roam, t = R0.token, dome = how === 'dome', awake = how === 'road' || dome, spotted = true, w = null, fate = null, asked = {}; if (!CP.bladesDue(f)) return true;
     function arrive() { us = sq.map(function (q, i) { return fig(B, 'blade' + i, 'sectblade_p1', 'A hooded dwarf', q); }); face(B, us); }
     still(B); f.assassinsMet = 1; delete f.assassinsCircle; D.sfx('popup');
-    var us = [], sq = awake ? [[11, Math.max(1, t.y - 9)], [12, Math.max(1, t.y - 9)]] : CP.beside(B, t);
-    if (awake) { arrive(); B.card(R.wrap([L.roadCome]), 420); yield* HW.figWalk(B, us[0], [t.x, t.y], true); yield* HW.figWalk(B, us[1], [t.x, t.y], true); face(B, us); }
+    var us = [], sq = awake && !dome ? [[11, Math.max(1, t.y - 9)], [12, Math.max(1, t.y - 9)]] : CP.beside(B, t);
+    if (dome) { if (!sq.length) sq = [[t.x + 1, t.y]]; arrive(); B.card(R.wrap([L.domeCome]), 420); yield 30; } // (the Tiny Hut kept them out: stood there as it goes, and nobody caught asleep -- js/fieldai.js, 2026-12-23)
+    else if (awake) { arrive(); B.card(R.wrap([L.roadCome]), 420); yield* HW.figWalk(B, us[0], [t.x, t.y], true); yield* HW.figWalk(B, us[1], [t.x, t.y], true); face(B, us); }
     var rec = CP.last = { blades: true, how: how, second: second, hunt: hunt };
-    yield* HW.scene(B, { name: second ? 'Two of them, again' : 'Two of them', what: awake ? 'on the road' : 'in the watch' }, function* (sc) {
+    yield* HW.scene(B, { name: second ? 'Two of them, again' : 'Two of them', what: dome ? 'outside the dome' : awake ? 'on the road' : 'in the watch' }, function* (sc) {
       if (!awake) {
         yield sc.narr(f8(second ? 'asBack' : 'asNight'));
         var ps = up(B), pn = function (m) { return 10 + DS.R.skill(m.src, 'Perception', 'wis'); }, k = ps.length < 2 ? 0 : yield sc.askBy({ name: 'The watch', unit: t, side: 'right' }, f8('asWatch'), ps.map(function (m) { return L.watchOf.replace('{name}', m.name).replace('{n}', pn(m)); }));
@@ -175,7 +177,9 @@
   };
   // A BED on the road: they come before it is slept in; and it is slept in after, by whoever can
   var sleep0 = H.sleepOnFloor;
-  H.sleepOnFloor = function* (B) { if (CP.restHere(B) && !(yield* HW.blades(B, 'bed'))) return; yield* sleep0.apply(this, arguments); };
+  H.sleepOnFloor = function* (B, o) {
+    if (o && o.dome) { yield* sleep0.apply(this, arguments); if (D.top() === B && B.roam.mode === 'walk' && CP.restHere(B)) yield* HW.blades(B, 'dome'); return; } // (a night in the Tiny Hut: they are waiting when it goes)
+    if (CP.restHere(B) && !(yield* HW.blades(B, 'bed'))) return; yield* sleep0.apply(this, arguments); };
   // A WAIT that is a rest (js/hours.js H16.waitPlay): they come as it ends
   var short0 = H.shortRestOnFloor, H16 = D.hours;
   H.shortRestOnFloor = function (B) { if (B && B.roam) B.roam.cpRest = 1; return short0.apply(this, arguments); };

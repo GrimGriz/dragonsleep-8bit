@@ -15,11 +15,13 @@
   var spell = function (id) { return DS.DATA.spells[id]; }, itemName = function (id) { return (DS.DATA.items[id] || {}).name || id; };
 
   // ---------------------------------------------------------------- THE FLOOR
-  FA.LINES = { coming: 'Not with them coming.', wake: 'The dome thins, and goes. The road is as you left it.' }; // (the seat's drafts: invented.json fieldrest-1223)
+  FA.LINES = { coming: 'Not with them coming.', bed: 'There are beds here, and a hearth. No need of it.', wake: 'The dome thins, and goes. The road is as you left it.' }; // (the seat's drafts: invented.json fieldrest-1223)
   FA.tentWhy = function (B) { // ('' where a rest spell may be cast on a floor now; else why not)
     if (!B || !B.roam || !R.def || !HW.isFloor(R.def.key) || R.def.room || B.roam.mode !== 'walk') return DS.DATA.text['g.noRestHere'].t;
+    if (FA.STATIONS.indexOf(R.def.key) >= 0) return FA.BEDS[R.def.key](B.roam.flags || {}) ? FA.LINES.bed : DS.DATA.text['g.noRestHere'].t; // (a station with its own beds; and Third Lamp while the drow have it)
     return R.tracking(B.roam).length ? FA.LINES.coming : '';
   };
+  FA.STATIONS = [HW.LAMP1, HW.LAMP2, HW.LAMP3];
   FD.floorRest = function (B, env) { // (js/house.js H.fieldOnFloor hands its env over)
     env.tentWhy = FA.tentWhy(B); env.tent = !env.tentWhy; if (!env.tent) return;
     env.shortRest = function () { return FA.ropeRest(B); };
@@ -32,7 +34,7 @@
   FA.hutPlay = function* (B) {
     B.roam.hutNight = 0; H.trail('rest', 'the Tiny Hut, on ' + R.def.key);
     var hrs = H.LONG_HOURS, h1 = (M.hourNow(R.q, B) + hrs) % 24, def = R.def, s0 = def.save; if (!(R.house() && H.playing)) B.roam.hour = h1;
-    def.save = true; try { yield* H.sleepOnFloor(B, { line: FA.LINES.wake, title: M.wakeAt(h1).title, music: 'inn', hours: hrs, before: function () { M.lightNow(B); } }); } finally { def.save = s0; } // (the save asked, as in the caves' pocket: his 09-28 "allow saves")
+    def.save = true; try { yield* H.sleepOnFloor(B, { line: FA.LINES.wake, title: M.wakeAt(h1).title, music: 'inn', hours: hrs, dome: true, before: function () { M.lightNow(B); } }); } finally { def.save = s0; } // (the save asked, as in the caves' pocket: his 09-28 "allow saves")
   };
   if (H16 && H16.BEATS) H16.BEATS.push({ due: FA.hutDue, play: FA.hutPlay });
 
@@ -59,7 +61,7 @@
     return { hp: pct(hp, mx), slots: pct(sl, sm), dice: pct(dice, mx), rope: pct(rope, mx), arcane: wz, spent: spent, down: f.filter(function (u) { return u.hp <= 0; }).length, long: H.longOpen(H.LONG_HOURS) };
   };
   // the beds of the road: where one is open now, and how many floors off (the journal's own ways: js/roadheld.js WY.ways)
-  FA.BEDS = {}; FA.BEDS[HW.LAMP1] = FA.BEDS[HW.LAMP2] = function () { return true; }; FA.BEDS[HW.LAMP3] = function (f) { return !!f.lamp3 && HW.lamp3Held(f); }; if (D.solskaft) FA.BEDS[D.solskaft.GARRISON] = function (f) { return !!f.captainHome; };
+  FA.BEDS = {}; FA.BEDS[HW.LAMP1] = FA.BEDS[HW.LAMP2] = function () { return true; }; FA.BEDS[HW.LAMP3] = function (f) { return HW.lamp3Held(f) && (!!f.lamp3 || R.def.key === HW.LAMP3); }; if (D.solskaft) FA.BEDS[D.solskaft.GARRISON] = function (f) { return !!f.captainHome; };
   if (HW.WAR) FA.BEDS['hw_deepway'] = function (f) { return !!f['seen:hw_deepway']; };
   FA.bed = function (B) {
     var f = B.roam.flags || {}, q = [[R.def.key, 0, null]], seen = {}, W = HW.GUIDE; seen[R.def.key] = 1;
@@ -68,8 +70,8 @@
   };
   FA.setAhead = function (B) { var W = HW.GUIDE, f = B.roam.flags || {}; return !!(W && W.mine(f.pin) && !/^(halls|hwbringhome)$/.test(f.pin)); }; // (the journal's pinned mission still has its fight to come)
 
-  // ---------------------------------------------------------------- THE PLAN: { do: 'hour' | 'rope' | 'hut' | 'bed' | 'go' | null, why }. o.ahead: a set fight ahead (else the journal's word)
-  FA.HURT = 75; FA.WORN = 50; FA.NEAR = 1; FA.FAR = 3;
+  // ---------------------------------------------------------------- THE PLAN: { do: 'hour' | 'rope' | 'hut' | 'bed' | 'wait' | 'go' | null, why }. o.ahead: a set fight ahead (else the journal's word)
+  FA.HURT = 75; FA.WORN = 50; FA.SPENT = 35; FA.NEAR = 1; FA.FAR = 3; FA.WAIT = 16; // (FA.WAIT: the longest it will wait, by the menu's own TILL A LONG REST, for the day's long rest to come round)
   FA.plan = function (B, o) {
     o = o || {}; var s = FA.look(B), ahead = o.ahead != null ? !!o.ahead : FA.setAhead(B), bed = FA.bed(B), st = s.hp + ' in 100 hit points, ' + s.slots + ' of the slots', no = function (w) { return { do: null, why: w, saw: s }; }, yes = function (d, w, x) { return Object.assign({ do: d, why: w, saw: s }, x || {}); };
     if (B.roam.mode !== 'walk' || R.tracking(B.roam).length) return no('not now');
@@ -87,6 +89,9 @@
       if (s.dice) return yes('hour', 'hurt, and the last of the hit dice: ' + st);
     }
     if (s.arcane) return yes('hour', s.arcane.name + '\'s Arcane Recovery is worth an hour: ' + st);
+    if (!s.long && (s.slots < FA.SPENT || s.hp + s.dice < FA.WORN) && H.longWait(H.LONG_HOURS) <= FA.WAIT && !o.hurry) { // (slept too lately, and the short rests have given what they can: the wait, then the bed here or the hut -- a short rest goes with it, as the menu's does)
+      if (here || (ahead && !FA.tentWhy(B) && FA.caster(B, 'tinyhut'))) return yes('wait', 'too worn to go on, and ' + Math.round(H.longWait(H.LONG_HOURS) * 10) / 10 + ' hours till the day\'s long rest, with ' + (here ? 'a bed here' : 'a ' + itemName('domewhorl') + ' for it') + ': ' + st);
+    }
     if (s.long && worn && bed && bed.off <= FA.FAR && !o.stay) return yes('go', 'no hut to be had, and a bed ' + bed.off + ' floors off: ' + st, { to: bed });
     return no('fit to go on: ' + st);
   };
@@ -95,13 +100,15 @@
   // 'go' is not walked here: the caller walks to `to.way`, floor by floor, and asks again there. o: { ahead, stay: never ask for the walk to a bed }
   FA.rest = function* (B, o) {
     var did = FA.last = []; if (!FA.on || !B || !B.roam) return did;
-    for (var k = 0; k < 4; k++) {
+    for (var k = 0; k < 5; k++) {
       var p = FA.plan(B, o), id = p.do === 'rope' ? 'ropetrick' : 'tinyhut', t0 = H.now(); if (!p.do) { FA.why = p.why; break; }
       var rec = { do: p.do, why: p.why, at: R.def.key, to: p.to }; did.push(rec); FA.log.push(rec); if (p.do === 'go') break;
       if (p.do === 'hour') B.card(R.wrap(M.shortRestHere(B)), 240);
+      else if (p.do === 'wait') B.card(R.wrap(H16.placeTill(B, H.LONG_HOURS)), 240); // (M > WAIT > TILL A LONG REST: js/hours.js)
       else if (p.do === 'bed') yield* H.sleepOnFloor(B, { hours: H.LONG_HOURS });
       else { var said = H.fieldOnFloor(B, 'cast', { h: p.by, sp: spell(id) }, function (u) { return u; }); B.card(R.wrap(said), 240); if (FA.hutDue(B)) yield* FA.hutPlay(B); else if (H.now() === t0) { rec.refused = said.join(' '); break; } }
-      if (p.do === 'hour' || p.do === 'rope') FA.arcane(B, rec); else FA.wake(B);
+      if (B.roam.mode !== 'walk' || D.top() !== B) break; // (the night brought somebody, and it went badly)
+      if (p.do === 'bed' || p.do === 'hut') FA.wake(B); else FA.arcane(B, rec);
       yield 20;
     }
     return did;
