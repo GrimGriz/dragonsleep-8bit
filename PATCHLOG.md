@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-23
 
+- 2026-12-23 · `b5f58e3c` · the story build · A new game's own save walked from Silverton's Gate Plaza to Deepholm's door, no flag given, both lamps saved and loaded; a party of 7 gets there; bench `roadstart1223` (a cloud seat)
 - 2026-12-23 · `28180689` · eyes on the screen · Two cards more, for the Skylights on the clock and a night under the Tiny Hut: 22 for the road, the eyes list empty (a cloud seat) · *"Push to main then live when it's all in"*
 - 2026-12-23 · `5f07d215` · the story build · A party that walks off a floor with something at its heels no longer finds itself unable to walk; the black water's two rise ahead of the party; a lone creature stays alone whoever walks along; bench `roadleave1223` (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
 - 2026-12-23 · `beadacfc` · the story build · Rope Trick is worked with a rope in the pack, and keeps it; the Gulch Silk only with none; both rest spells work on the road's floors; bench `fieldrest1223` (a cloud seat) · *"Having a rope work for rope trick (it runs on spider web) might need built"*
