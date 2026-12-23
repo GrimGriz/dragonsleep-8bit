@@ -1,9 +1,22 @@
 # The queue -- the road to Deepholm's door
 
-`building:` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
+`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
+`building (leg four):` nobody
+`building (caves):` nobody
 `status:` ready
 
-A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
+**His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
+
+- **road:** 6, 6a, 7, 8, 9, then 16, 15.
+- **leg four:** 14, 12, 13, then 21.
+- **caves:** 10, 11, 18, then 17.
+- **last, one seat, when the three are in:** 19, 20.
+
+A lane that needs a flag another lane has not built yet (`raidWon`, `nestCrushed`, `torvaldMet`) reads the flag, tests by a door with `&flags=`, and says so in its report.
+
+A builder writes its session id and the UTC time on ITS lane's `building` line, pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
+
+**Three seats push one branch.** Work in your own new file; touch the shared ones (dev/bench16.js, dev/check.py, content/flags.json, invented.json, deep16/index.html, this file) by adding lines, never by moving or reformatting them. Before each push: `git fetch origin claude/road-to-deepholm && git merge --no-edit FETCH_HEAD`; in a conflict keep both sides' lines, and settle the `?v=` stamps and data/data.js by running the build scripts again, never by hand. Then your own new bench again on the merged tree before the push; the seat gate at each item's close, on the merged tree too. Never force-push, never undo another lane's work: a conflict you cannot read goes to the briefing seat.
 
 ## Items
 
