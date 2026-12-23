@@ -1,3 +1,12 @@
 # For Griz -- questions the seats kept, each with what was built meanwhile
 
 (Newest first. One line a question, one line on what stands until he answers.)
+
+1. **The Skylights call.** You ruled a runner comes "after lamp 3 is clear" with an attack on the surface; its day was never chosen. Does he come the moment the raid is won, or after the door? *Until you answer:* he does not come. The raid leaves its flag for him and the road goes on to the door.
+2. **How the drow got to Third Lamp.** The plan says the broodmother was in the way of their caves, and killing her let them up. Right, or too much on the party? *Until you answer:* it is built so, said once and quietly by Halldor or Hedda.
+3. **What the drow wanted.** Geir says they don't raid for crates. *Until you answer:* their camp has the crates untouched, a bare place in the dust where something was set down, and no one explains it.
+4. **"Just the thing".** Which item does Pyro give for the broodmother? *Until you answer:* the Periapt of Proof against Poison.
+5. **Geir.** The survivors mean somebody did not run. *Until you answer:* Geir stayed and is the dead captain with the ward-knotted knife, as the first game's captain was.
+6. **The Warded Fort from below.** *Until you answer:* a warded wall with a door that does not open from the cave side, nothing heard behind it, and no word of Mr. Ripples.
+7. **Is the copper scraper Torvald, the cleric with the copper curl, and are the pursuers the two sect blades?** *Until you answer:* yes. He is met on the made road a little short of the door; they come at the party's next rest, or on the road if it takes none.
+8. **Deepholm's door.** *Until you answer:* the walk ends at the door, shut. The consult with Ingrith, as the first game had it but with no credits, is near the end of the queue.

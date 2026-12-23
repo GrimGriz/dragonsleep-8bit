@@ -1,13 +1,35 @@
 # The queue -- the road to Deepholm's door
 
 `building:` nobody
-`status:` waiting for the briefing seat's PLAN.md
+`status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
 
 ## Items
 
-(The briefing seat fills this in from PLAN.md: numbered, in the order the party walks, each one session's work or less, ending at Deepholm's door. Each: what, where, done when. Mark `[x]` with its commits.)
+In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches, arrivals, random fights, plain lines. The rest hang the story on it. PLAN.md section numbers in brackets. Every item also carries BRIEF.md's rules (bench, seat gate, invented.json, PATCHLOG draft, eyes-wanted). Take the first unmarked one. If an item is too big for your session, land what stands, split the rest into `Na`, `Nb` here and push.
+
+1. [ ] **The road north of leg three** [1, 6]. hw_leg3's north end opens; `hw_ncut` and `hw_sealroad` as floors, the side cut and the wide seal drawn and looked at, not entered. hw3's random table without its drow before `wordBelow`. *Done when* the party walks hw_leg3 to hw_sealroad's north end and back, a random fight fought in place on each.
+2. [ ] **Third Lamp, held** [7]. `hw_lamp3` from `lampcircle`, turned; the tower lit, the circle flush, Geir and two troopers with their first lines, a bed and a save. North end: Pyro stops there; `HW.kingWalks` false after. The circle in HW.LAMPS as 3. *Done when* the party walks in from the south, sleeps, saves, reloads there, and crosses to Second Lamp and back by the wheel.
+3. [ ] **Leg four, bare** [12, 13, 14]. `hw_deeproad`, `hw_blackwater`, `hw_madecut`, hw4's random table, no set fights; the causeway is the one way over the water. Geir's turning-back is item 6's: leave the north end open till then. *Done when* the three are walked both ways, nobody can stand in the deep water, and a fight on the causeway leaves nobody stranded.
+4. [ ] **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
+5. [ ] **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
+6. [ ] **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
+7. [ ] **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
+8. [ ] **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
+9. [ ] **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.
+10. [ ] **The drow's way** [8, 9]. `hw_gallery` and its fight, `hw_drowhold` and the drider's. The shaft, the untouched crates. *Done when* walked from the cut seal to the shaft and back; both fights benched 40 at level 8.
+11. [ ] **The caves to the Warded Fort, cave side** [10, 11]. `hw_deepway` with its camp pocket and its own random table, `hw_fortfoot` and the shut ward-wall. *Done when* walked from the hold to the wall and back with a night camped in the pocket, and the wall opens to nothing the party can do.
+12. [ ] **The copper scraper** [The copper scraper]. Torvald on hw_madecut, every branch: let go, told, lifted, caught, held and spared, held and dead; his fight on the floor. The trace in the pocket if item 11 is in. *Done when* each branch sets `torvaldFate` and leaves him gone from the road.
+13. [ ] **Those behind him** [The copper scraper]. The blades at the next rest of any kind, and on the road if there was none; the watch, the five answers, the lie, the circle-back. *Done when* each answer is played in a camp and in a lamp's bed, the road meeting once; the fight benched 40 at 9, surprised and not.
+14. [ ] **Leg four's fights** [12, 13, 14]. The fallback line, the black water, the cut; the troll hole off the road. Split a/b if long. *Done when* each is fought on its own floor and benched 40 at 8 and at 9.
+15. [ ] **The road held** [15]. `highwaySecured` at the door, `deep.roadHeld`, the journal's missions for the whole way (escort, nest, thedoor's names from content/quests.json; the drow's way and the fort's foot as their own), arrows that follow the open way. *Done when* one bench walks the whole story, Second Lamp to `highwaySecured`, by the journal alone.
+16. [ ] **The nights and the voices** [7]. Third Lamp's two nights, Second Lamp's with Brann and Hedda (`deep.lamp2Brann`, `lamp2Hedda`), portraits on every speaker, new scenes on the REVIEW shelf. *Done when* each plays once a pass.
+17. [ ] **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
+18. [ ] **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
+19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
+21. [ ] **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
 
 ## Reports
 
