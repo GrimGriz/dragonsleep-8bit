@@ -89,10 +89,11 @@
   // ---------------------------------------------------------------- THE KING ON THE ROAD: his measure, in every fight he walks into (RULED 09-30b, above)
   // js/pyro.js holds back only where it is told to (inside the 8-bit game, or a fight that says `measure`): on the grid's own floors he fought at full. On the road's
   // floors, with the king in the party token, a fight -- set or random -- says so (B.o.measure) and his measure starts fresh (B.pyro): one swing of the plain mace a turn;
-  // at half his HP or one of the four down he draws the Mace of Disruption and says his piece (js/pyro.js watch, at the top of his own turn), and THAT FIGHT'S XP IS
-  // HALVED (content/text.json pyro.m2Xp, "This fight's XP will be halved" -- on the grid nothing took it till now: R.fallen's bank, below); his fall ends it (B.over
+  // at half his HP or one of the four down he draws the Mace of Disruption and says his piece (js/pyro.js watch, at the top of his own turn); his fall ends it (B.over
   // 'pyro'), the reload. A hero out of the fight takes the party and the king with them, as every floor's fight does (js/roam.js R.fight: 'escaped') -- his third
   // phase, "RUN, THEN.", is not reached on a floor: asked. What the leg's measure came to is kept for Second Lamp's night: flags.measureFights, flags.measureDrawn
+  // HIS SHARE (RULED 12-23, Griz: "Return to pyro's cut to the party, normal cut for two mace case"; it replaces the halving of his 09-30b): on one mace the whole fight he takes no
+  // share of its XP and the party's is split among themselves; the second mace out, he takes one share as any guest does (R.pay, below). The Skylights' fight, at full, is not a measure
   L2.kingFalls = 'The king of Sólskaft is down on his own road, and the road goes no further with him on it. Walk it again from your last save.';
   HW.kingWalks = function (B) { return !!(B && B.roam && M.hasGuest(B, 'pyro')); };
   var R = D.roam, engage2 = R.engage, fallen2 = R.fallen, after2 = R.after;
@@ -104,13 +105,18 @@
   };
   R.fallen = function (B, foes, zone) {
     var R0 = B.roam, P = B.pyro, on = HW.measuring && P && P.held, b0 = R0.xpBank || 0, out = fallen2.apply(this, arguments);
+    R0.kingFree = !!(HW.measuring && (!P || P.held && P.phase < 2)); // (no P: over before he had a turn)
     if (on) {
-      var f = R0.flags, got = (R0.xpBank || 0) - b0, cut = P.phase >= 2 ? Math.floor(got / 2) : 0;
-      f.measureFights = (f.measureFights || 0) + 1; if (P.phase >= 2) f.measureDrawn = (f.measureDrawn || 0) + 1;
-      R0.xpBank -= cut; HW.measureLast = { phase: P.phase, why: P.why, xp: got, cut: cut, down: !!P.down };
-      if (cut > 0) B.card(['{r}The king had the second mace out. This fight\'s XP is halved: ' + (got - cut) + ' of ' + got + '.{/}'], 300);
+      var f = R0.flags; f.measureFights = (f.measureFights || 0) + 1; if (P.phase >= 2) f.measureDrawn = (f.measureDrawn || 0) + 1;
+      HW.measureLast = { phase: P.phase, why: P.why, xp: (R0.xpBank || 0) - b0, share: P.phase >= 2, down: !!P.down };
     }
     return out;
+  };
+  var pay2 = R.pay;
+  R.pay = function (B, pool, line, opt) { // (a fight's bank alone: a pool handed in is no fight's)
+    var R0 = B.roam, free = pool == null && R0.kingFree; if (pool == null) R0.kingFree = false;
+    if (free) opt = Object.assign({}, opt, { up: ((opt && opt.up) || R.standing(R0)).filter(function (u) { return !(u.src && u.src.guest && (u.src.key || u.src.id) === 'pyro'); }) });
+    return pay2.call(this, B, pool, line, opt);
   };
   R.after = function* (B, o, grp, foes) {
     if (o === 'pyro' && R.def && HW.isFloor(R.def.key)) { B.card(['{r}THE KING FALLS.{/}', L2.kingFalls], 420); D.sfx('ko'); yield 60; o = 'lost'; }

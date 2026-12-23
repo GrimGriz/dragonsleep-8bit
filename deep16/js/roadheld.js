@@ -28,6 +28,11 @@
   var mapD = HW.MAPX[HW.DOOR];
   HW.MAPX[HW.DOOR] = function (cx) { mapD.apply(this, arguments); if (cx.flags && cx.flags.deepDoorSeen && RH.due(cx.flags)) cx.trig.push({ id: 'hw4Held', rect: [5, 11, 14, 1], on: 'step', script: 'hw2:roadHeld' }); };
 
+  // (past that row without a step on it -- the sect's blades met in a night at the door, the fight's gather in the court, 12-23 -- they would stand at a door that never says the road is held:
+  // asked from wherever they stand in the court, at their first free moment)
+  RH.inCourt = function (B) { var R0 = B && B.roam, t = R0 && R0.token; return !!(t && R0.mode === 'walk' && R.def && R.def.key === HW.DOOR && t.y <= 12 && RH.due(R0.flags) && !R.tracking(R0).length); };
+  if (D.hours && D.hours.BEATS) D.hours.BEATS.unshift({ due: RH.inCourt, play: function* (B) { yield* HW.SCRIPTS2['hw2:doorSee'](B); if (RH.due(B.roam.flags)) yield* RH.play(B); } });
+
   // ---------------------------------------------------------------- the last mission: the road past the lamp, to the door
   RH.MISSION = { id: 'hwroaddoor', name: 'The Road to the Door', show: 'flag:raidWon', done: 'flag:highwaySecured', text: 'Third Lamp is lit. Past it is Deepholm\'s road, and Ingrith wants it held all the way to the door, so she can go down it and ask her clan for the trade.',
     doneText: 'Four days of road, three lamps, and a door at the end of it. Held.',

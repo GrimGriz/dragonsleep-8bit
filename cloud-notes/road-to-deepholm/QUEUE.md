@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building (xp):` session_01P3PGuFKcQqL4j6hU6dtxoj, 2026-12-23 19:17Z (item 28)
+`building (xp):` session_01P3PGuFKcQqL4j6hU6dtxoj, 2026-12-23 19:45Z (item 30)
 `building (stair):` session_01P3PGuGPu9tGhRz9HSv3z72, 2026-12-23T19:17Z (item 29: the review, then the draft)
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` nobody (item 22 done, looked at twice, the consult too)
@@ -71,14 +71,65 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 **AFTER THE SHIP.** Lanes now: **xp** (28) and **stair** (29), a seat each, on this branch by the head's rules. The scheduled start is off and the road's seats are archived. main and live are the briefing seat's, on Griz's word only.
 
-28. [ ] **Every mission pays.** His words, 2026-12-23: *"Return to pyro's cut to the party, normal cut for two mace case, and ingrith seal xp lever as well"*; *"Everything that is completed gets a mission reward and is valid lever. Downed heroes fall behind as now"*; before them, *"What's a tweak to mission rewards that puts a 5 at the gate to 6 after reseal with ingrith? What's completing pyro's walk need to give to halfway a 6 to 7?"* (a) Pyro takes no share of a fight's XP while he fights on one mace; when he draws the second he takes a guest's ordinary share, and the halving goes, its words with it (js/highway2.js R.fallen, content/text.json pyro.m2Xp). (b) Each of the road's missions pays XP to the four at its close, each figure one number in one table: Walk Ingrith to the Breach 6,500; Second Lamp with Pyro 2,500; Halldor home 3,500; the nest 3,000; Third Lamp won back 4,000; the drow's way 2,000; the fort's foot 2,000; the road held 5,000; the consult 5,000 (ruled, recut-ladder). The journal says what a mission pays. (c) The four who are down at a fight's end get none of that fight's, as now. *Done when* `roadstart1223` with `on=1&rand=1` from level 5, on several seeds, says what level they are at each stop and whether they reach the door; the figures moved till a 5 at the gate is 6 after the reseal and about half way to 7 at Second Lamp; FOR-GRIZ 20 answered with the table.
+28. [x] (`7685017a`) **Every mission pays.** His words, 2026-12-23: *"Return to pyro's cut to the party, normal cut for two mace case, and ingrith seal xp lever as well"*; *"Everything that is completed gets a mission reward and is valid lever. Downed heroes fall behind as now"*; before them, *"What's a tweak to mission rewards that puts a 5 at the gate to 6 after reseal with ingrith? What's completing pyro's walk need to give to halfway a 6 to 7?"* (a) Pyro takes no share of a fight's XP while he fights on one mace; when he draws the second he takes a guest's ordinary share, and the halving goes, its words with it (js/highway2.js R.fallen, content/text.json pyro.m2Xp). (b) Each of the road's missions pays XP to the four at its close, each figure one number in one table: Walk Ingrith to the Breach 6,500; Second Lamp with Pyro 2,500; Halldor home 3,500; the nest 3,000; Third Lamp won back 4,000; the drow's way 2,000; the fort's foot 2,000; the road held 5,000; the consult 5,000 (ruled, recut-ladder). The journal says what a mission pays. (c) The four who are down at a fight's end get none of that fight's, as now. *Done when* `roadstart1223` with `on=1&rand=1` from level 5, on several seeds, says what level they are at each stop and whether they reach the door; the figures moved till a 5 at the gate is 6 after the reseal and about half way to 7 at Second Lamp; FOR-GRIZ 20 answered with the table.
 29. [ ] **The drained stair: the scripts reviewed, then the draft built.** His words, 2026-12-23: *"Same seat review of scripting of the stairs then build draft"*; *"I'm holding the timing loose as I'm planning on moving start backward a week"*. One seat, in that order. First the twelve scenes (deep16/js/stair.js, js/stairshow.js, his words at their head) read against his words and against the game as it stands now, and mended where they do not hold. Then the mission in play: Marta's, Mama's or Pete's word opens it, the journal, the three nights counted from Hob's count, the wheel and the catch, Ingrith on the stair, the way to Solskaft's doors and Pyro; and the too-late task he approved to be built after. No date pinned: the first day it can happen is one setting, the rest counts from the word. *Done when* a new game goes from Marta to Pyro at the vault doors by the journal alone, in time and too late, with Vivian and without her.
 
-30. [ ] **The holiday build: the Skylights fall when Pyro meets them at First Lamp.** The xp seat. His words, 2026-12-23: *"For these purposes assume trolls land when he meets them at first lamp"*, and asked whether that should be the real rule, *"Just for this holiday build, we can revise once I'm back in the home office"*. One switch in js/skycall.js (`SC.CLOCK`): the holiday build's moment is Pyro's coming through First Lamp's circle (`pyroArrived`); the other setting is day 12 as it was, kept whole and benched, so he can turn it back. The giants are seen that day whatever day it is; the runner comes out of the circle after the king's first words are done; the save is offered; First Lamp's own wheel is the way up. A party that never meets him there (`pyroUnhappy`, Second Lamp) gets it when he comes to them there. The away ending stays for the day-12 setting. *Done when* it plays from the circle to the fight and back to First Lamp with the king, a save across it, both settings benched; and the fight is measured, 40 each, at the level and with the slots the party really has at that moment, at 5 and at 6, and again after a night's sleep at the lamp. Its XP goes into item 28's sums. The fight's own numbers are his and are not touched.
+30. [ ] **The holiday build: the Skylights fall between Halldor's rescue and the nest.** The xp seat. His words, 2026-12-23, in order: *"For these purposes assume trolls land when he meets them at first lamp"*; asked whether that should be the real rule, *"Just for this holiday build, we can revise once I'm back in the home office"*; then, told the fight would meet a party of 5 there, *"Good point, let's put it after the wounded guy before they clear den?"*. **The last word stands.** One switch in js/skycall.js (`SC.CLOCK`): the holiday build's moment is after `captainHome` and before the nest; the other setting is day 12 as it was, kept whole and benched. Leans: it comes on the waking after their first night in Solskaft (Halldor mending, the king at his doors, the party rested and its new level in), by the bells and Ketil, no runner needed; a party that does not sleep there gets it when it comes to Halldor in the yard, before his petition; so it is always before the nest and never on the road. The save is offered first. Halldor is up after it, and has something to say of having lain through it. *Done when* it plays from the rescue through the night, the fight and on to the petition, a save across it, slept and unslept; both settings benched; the fight measured, 40 each, at 6 and at 7, rested and not. Its XP goes into item 28's sums. The fight's own numbers are his and are not touched.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 28, every mission pays -- 2026-12-23, the xp seat, `7685017a`
+
+**What each pays,** the whole figure to each of the four, once, on a card, banked for the next long rest (`deep16/js/roadpay.js`, one table):
+
+| Mission | XP each | Paid when |
+|---|---|---|
+| Meet Pyro at First Lamp | 500 | he comes through the circle |
+| Walk Ingrith to the Breach | 6,500 | the seal is whole |
+| Walk the King's Road to Second Lamp | 2,500 | they reach it |
+| The Captain in the North Cut | 1,500 | Halldor is out |
+| Bring Them Home | 2,000 | counted in at Second Lamp |
+| The Halls Are Yours | 500 | his petition is answered |
+| The Nest | 3,000 | she is dead |
+| Third Lamp | 4,000 | it is lit |
+| Where They Came From (the drow's way) | 2,000 | Third Lamp is told of the crates |
+| A Way Under the Mountains (the fort's foot) | 2,000 | the wall is seen |
+| The Road to the Door | 5,000 | the road is held |
+| Deepholm's Door (the consult) | 5,000 | Ingrith goes through; as ruled |
+
+The queue's nine figures, not moved, but Halldor's 3,500 split over his two missions; the two 500s are for missions the list had not named.
+
+**The king's share:** none of a fight on one mace; one share, as any guest, once the second is out. Nothing is halved and no word says so.
+
+**The walk, from level 5,** `roadstart1223&on=1&rand=1`, six seeds in the story's gear (`&kit=1`). XP is each hero's, the average and the lowest and highest of the 24:
+
+| Stop | Average | Lowest to highest | Widest gap inside one party | Level |
+|---|---|---|---|---|
+| First Lamp, first time | 7,551 | 7,262 to 7,762 | 500 | 5 |
+| After the reseal, the king met | 14,835 | 14,522 to 15,022 | 500 | 6 for all, at that night's bed in First Lamp |
+| Second Lamp | 18,526 | 17,172 to 19,902 | 2,166 | 6, half way to 7 |
+| Halldor home | 22,981 | 20,672 to 25,278 | 3,255 | 6, some 7 at Second Lamp's next bed |
+| The nest done | 28,071 | 25,210 to 30,461 | 3,717 | 7 for all, by Second Lamp's bed after it |
+| Third Lamp won back | 33,772 | 30,530 to 36,813 | 4,595 | 7 or 8, at Third Lamp's bed: 12 of the 24 at 8 |
+| The door, the road held | 42,872 | 37,230 to 52,476 | 13,295 | 8, two of the 24 still 7, at the bed there |
+
+- **All six reach the door,** every flag earned. Falls, the save loaded each time: 0, 0, 0, 0, 4 and 4 from Second Lamp on, six of those eight on leg four; and four more in all on leg two.
+- **The gap at the door** is the fights' own rule: at the black water one hero is sometimes the last one up, and takes the whole fight.
+- **Not walked:** the caves' two missions and the consult. By sum, the consult takes an average party to about 47,900, a level 9 being 48,000; the caves would put them past it.
+- **The earlier walks were of a party with next to nothing on.** A NEW GAME's own Barley has no armour (AC 11), and Aurdin's prepared spells stayed those of a low level, whatever his. `&kit=1` gives them what `SV.fixture` says the four wear at 5, and the casters' day made again at each level. In the bare gear the same missions pay the same: four seeds, 14,891 after the reseal and 18,794 at Second Lamp; three of the four reach the door. So the levels alone get a bare party past the black water, where it stopped before; what the gear changes is Third Lamp, lost 25 times in those four walks (one never won it before the bench gave up) and not once in the six.
+- **Found and mended:** a party caught by the sect's blades in a night at the door could stand in the court past the one row that says the road is held, and never be told (two of the first six walks). It is asked from anywhere in the court now (`js/roadheld.js`).
+- **A long rest pays what is owed first,** so a hut cast where the raid was won gives the level that night.
+- **For another mission** (the stair's): `D.highway.PAY.add('<JOURNAL id>', <XP>, '<the flag it is done by>')`, in a file loaded after `roadpay.js`; it pays on any floor.
+- **Benches:** `roadpay1223`, new, 9 checks. **Changed because the ruling did:** `hwbridge1219`, its two checks on the king's measure (the XP whole; the XP halved, and said), now his share and nothing halved. `roadstart1223` and `roadwhole1223` print all four heroes' XP. No fight was changed.
+- **Seen:** the card at First Lamp and the JOURNAL's page, in Chromium. **Not seen:** a player's hands on it; the king's second-mace card with its new line.
+- **Gate:** the seat gate GREEN, 84 checks in 336 s, on `ea3cfc7f` (the stair seat's first piece merged in). The older road and Sólskaft benches, and GitHub's full gate, were still running when this was pushed.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `7685017a` · the story build · Every mission of the road pays XP at its close, the whole figure to each of the four, and the JOURNAL says what; from 5 at the gate, 6 after the reseal and half way to 7 at Second Lamp; bench `roadpay1223` (a cloud seat) · *"Everything that is completed gets a mission reward and is valid lever. Downed heroes fall behind as now"*
+- 2026-12-23 · `7685017a` · the story build · Pyro takes no share of a fight's XP on one mace and a guest's share on two; the halving is gone (a cloud seat) · *"Return to pyro's cut to the party, normal cut for two mace case, and ingrith seal xp lever as well"*
+- 2026-12-23 · `7685017a` · the story build · The road is marked held from anywhere in the court before Deepholm's door; a night fight there could leave the party past the one row that said it (a cloud seat)
 
 ### Item 26, the rests -- 2026-12-23, the rests seat, `beadacfc` `48e0c505` `3bce1bfd`
 

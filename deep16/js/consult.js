@@ -4,13 +4,13 @@
      THE WORD   the king at his vault doors, once the road is held to the door (highwaySecured, js/roadheld.js): pyroConsent
      THE WALK   Ingrith at her ledger in the tollhouse: she comes down with them as a guest (ingrithEscort), sets the way to the door as she did to the breach (HW.GOALS), and cannot be
                 lost on it. She does not go up into Silverton: out of the vault doors she is back at her ledger, and they ask her again
-     THE DOOR   it opens the width of one dwarf, and she goes through. Dagny's toll: the Sunshaft Staff. The one milestone that stands (RULED 09-26d): 5,000 each. expansionDone
+     THE DOOR   it opens the width of one dwarf, and she goes through. Dagny's toll: the Sunshaft Staff. The milestone (RULED 09-26d): 5,000 each, in the road's table since 12-23 (js/roadpay.js). expansionDone
      HOME       the king asks once; a night in Sólskaft has the first game's morning */
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, SK = D.solskaft, Cn = D.counter, PT = HW && HW.PETITION;
   if (!HW || !HW.DOOR || !HW.HELD || !HW.GUIDE || !PT || !SK || !Cn) return;
-  var WY = HW.GUIDE, WHO = HW.WHO, CS = HW.CONSULT = { XP: 5000, DESK: [5, 4], AT: [11, 5], STAFF: 'sunshaftstaff',
+  var WY = HW.GUIDE, WHO = HW.WHO, CS = HW.CONSULT = { DESK: [5, 4], AT: [11, 5], STAFF: 'sunshaftstaff',
     ROAD: ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1', 'hw_causeway', 'hw_delve', 'hw_lamp2', HW.LEG3, HW.N3.NCUT, HW.N3.SEAL, HW.LAMP3, HW.N4.DEEP, HW.N4.WATER, HW.N4.CUT, HW.DOOR] };
   var L = CS.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwcs-*-1223)
     waitTown: '"I\'ve no business up there." Ingrith stops short of the vault doors. "You\'ll find me at the ledger when you want the road."',
@@ -79,7 +79,7 @@
     });
     if (r && r.eq) CS.equip(B, au);
     B.card(R.wrap(['{y}' + nm + '{/}' + (r && r.eq ? ', in ' + au.src.name + '\'s hands.' : ' to the pack.')]), 280);
-    var n = R.standing(B.roam).filter(function (m) { return m.src && !m.src.guest; }).length, xp = R.pay(B, CS.XP * n, 'The road, and Deepholm\'s door: {n} XP each.'); D.sfx('levelup'); if (xp.length) B.card(R.wrap(xp), 320); yield 40;
+    HW.PAY.pay(B, 'thedoor'); yield 40;
     yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'shut' }, function* (sc) { yield sc.narr([].concat(R.say8('deep.consultEnd'))); });
     WY.tend(B);
   };
