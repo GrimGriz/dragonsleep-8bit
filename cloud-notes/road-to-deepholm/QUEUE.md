@@ -72,13 +72,64 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 **AFTER THE SHIP.** Lanes now: **xp** (28) and **stair** (29), a seat each, on this branch by the head's rules. The scheduled start is off and the road's seats are archived. main and live are the briefing seat's, on Griz's word only.
 
 28. [x] (`7685017a`) **Every mission pays.** His words, 2026-12-23: *"Return to pyro's cut to the party, normal cut for two mace case, and ingrith seal xp lever as well"*; *"Everything that is completed gets a mission reward and is valid lever. Downed heroes fall behind as now"*; before them, *"What's a tweak to mission rewards that puts a 5 at the gate to 6 after reseal with ingrith? What's completing pyro's walk need to give to halfway a 6 to 7?"* (a) Pyro takes no share of a fight's XP while he fights on one mace; when he draws the second he takes a guest's ordinary share, and the halving goes, its words with it (js/highway2.js R.fallen, content/text.json pyro.m2Xp). (b) Each of the road's missions pays XP to the four at its close, each figure one number in one table: Walk Ingrith to the Breach 6,500; Second Lamp with Pyro 2,500; Halldor home 3,500; the nest 3,000; Third Lamp won back 4,000; the drow's way 2,000; the fort's foot 2,000; the road held 5,000; the consult 5,000 (ruled, recut-ladder). The journal says what a mission pays. (c) The four who are down at a fight's end get none of that fight's, as now. *Done when* `roadstart1223` with `on=1&rand=1` from level 5, on several seeds, says what level they are at each stop and whether they reach the door; the figures moved till a 5 at the gate is 6 after the reseal and about half way to 7 at Second Lamp; FOR-GRIZ 20 answered with the table.
-29. [ ] **The drained stair: the scripts reviewed, then the draft built.** His words, 2026-12-23: *"Same seat review of scripting of the stairs then build draft"*; *"I'm holding the timing loose as I'm planning on moving start backward a week"*. One seat, in that order. First the twelve scenes (deep16/js/stair.js, js/stairshow.js, his words at their head) read against his words and against the game as it stands now, and mended where they do not hold. Then the mission in play: Marta's, Mama's or Pete's word opens it, the journal, the three nights counted from Hob's count, the wheel and the catch, Ingrith on the stair, the way to Solskaft's doors and Pyro; and the too-late task he approved to be built after. No date pinned: the first day it can happen is one setting, the rest counts from the word. *Done when* a new game goes from Marta to Pyro at the vault doors by the journal alone, in time and too late, with Vivian and without her.
+29. [x] (`601fed4b` `dc8f278f` `8adcbde9` `cb3b8ddd`) **The drained stair: the scripts reviewed, then the draft built.** His words, 2026-12-23: *"Same seat review of scripting of the stairs then build draft"*; *"I'm holding the timing loose as I'm planning on moving start backward a week"*. One seat, in that order. First the twelve scenes (deep16/js/stair.js, js/stairshow.js, his words at their head) read against his words and against the game as it stands now, and mended where they do not hold. Then the mission in play: Marta's, Mama's or Pete's word opens it, the journal, the three nights counted from Hob's count, the wheel and the catch, Ingrith on the stair, the way to Solskaft's doors and Pyro; and the too-late task he approved to be built after. No date pinned: the first day it can happen is one setting, the rest counts from the word. *Done when* a new game goes from Marta to Pyro at the vault doors by the journal alone, in time and too late, with Vivian and without her.
 
 30. [ ] **The holiday build: the Skylights fall between Halldor's rescue and the nest.** The xp seat. His words, 2026-12-23, in order: *"For these purposes assume trolls land when he meets them at first lamp"*; asked whether that should be the real rule, *"Just for this holiday build, we can revise once I'm back in the home office"*; then, told the fight would meet a party of 5 there, *"Good point, let's put it after the wounded guy before they clear den?"*. **The last word stands.** One switch in js/skycall.js (`SC.CLOCK`): the holiday build's moment is after `captainHome` and before the nest; the other setting is day 12 as it was, kept whole and benched. Leans: it comes on the waking after their first night in Solskaft (Halldor mending, the king at his doors, the party rested and its new level in), by the bells and Ketil, no runner needed; a party that does not sleep there gets it when it comes to Halldor in the yard, before his petition; so it is always before the nest and never on the road. The save is offered first. Halldor is up after it, and has something to say of having lain through it. *Done when* it plays from the rescue through the night, the fight and on to the petition, a save across it, slept and unslept; both settings benched; the fight measured, 40 each, at 6 and at 7, rested and not. Its XP goes into item 28's sums. The fight's own numbers are his and are not touched.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 29, the drained stair -- 2026-12-23, the stair seat, `601fed4b` `dc8f278f` `8adcbde9` `cb3b8ddd`
+
+**The review** is `cloud-notes/drained-stair-review-2026-12-23.md`: some thirty lines mended, most of them for one fault, a line saying something the party had not been told. Mama's line was not touched.
+
+**The mission, from Marta to Pyro** (`deep16/js/stairplay.js`; the scenes stay in `js/stair.js`):
+
+1. From day 10 (`ST.FIRST_DAY`) Marta says Old Hob is looking for them. So does Mama, to Vivian alone, or Pete, or Kess. Not while they have Pete's five to bring up.
+2. Hob, at the mouth camp, says the count. The nights run from there.
+3. Gull, Brennan, Kess and Brennock can be asked, one sitting a day each, and their shops work as ever after it. The mask-booth on vice row opens while the Keeper stands.
+4. **Nights one and two, after dark:** the crew at the wheel on the Flooded Stair's landing. Talked down or beaten, Ingrith comes up the stair, and the party goes through the door with her. By day the wheel stands still and says when to come back.
+5. **The third day** the stair is dry and its door whole. **After dark** the seal is cut and the crew are at Geirmund's wedge: the catch, the sack, Ingrith and her warrant, the iron bar.
+6. **Too late, or paid to go:** Ingrith asks for the three things by the third dawn. Vera has the mail, Brennan the hammer, Kess the ring; then back in the niches by the party's hand. Past the third dawn Pyro has been up himself.
+7. Every ending leaves "The King at the Door" in the JOURNAL, and Pyro's meeting as built, with one line of his about how they came.
+
+**Walked by the JOURNAL's own marker,** floor by floor, `stairplay1223` (8) and `stairlate1223` (6): the wheel talked down and fought, the catch talked down and fought, paid off, late, and the third dawn missed, each with Vivian and without her. All fourteen reach Pyro. The bench moves the clock where a player would press WAIT, and turns random fights off.
+
+**What holds round it,** `stairhold1223`, 11: the five first, days 2 to 9 and still down there on day 10; the wedge empty and unrobbed for an early walker and on the count's first two nights; the king met first; an old save left as it was; the gate off and on; a save on the count and on the dawns; the giants' day given back to the dawns; one sitting a day; the wheel by day; the mask's house to Ingrith; whose word each lead was. Broken on purpose, the five and the wedge go RED.
+
+**The fights,** 40 each on the class tactics, three of the crew and the wheelwright:
+
+| Level | At the wheel | At the dead |
+|---|---|---|
+| 3 | 28 won | 27 won |
+| 4 | 38 won, 68 in 100 left | 40 won, 58 in 100 left |
+| 5 | 40 won, 84 in 100 left | 40 won, 85 in 100 left |
+
+They want level 4.
+
+**Pay:** 3,800 to each, in the xp seat's table, the same at every end. A party new at 4 has the 6,500 for 5 when it is paid, and is 5 after its next long rest: so a 4 that goes straight up to the king is 5 the morning after, not at the doors. The mask's house pays 500.
+
+**Skell** is not in these fights: no scene names him. The built crew in `data/fights.js`, the Pocket DM's, still has him as the fourth, and so does a save that had already met them.
+
+**The vault doors** stay open. `ST.GATE`, built and off, shuts them till the stair opens them.
+
+**Door:** `deep16/?stairplay`, eleven turns of it; `&beat=word&lvl=4` is the whole mission.
+
+**Gate:** the seat gate was still running on `cb3b8ddd` when this was pushed; its result goes here.
+
+**Seen:** still pictures of the landing at work, Ingrith there, the fight's first round, the dry steps, the wedge's first word, Vera, the shuttered street. **Not seen:** any of it in motion, the mask-booth's square, the three without Vivian on a screen, or the whole mission by a player's hands.
+
+**Stand-ins:** the wheel, the pipe and the ring drawn by the code, a hooded bandit for the masked man; art-wanted 155. The booth's hand has no face, as before.
+
+**Not built:** what comes of the house behind the crew; Ragna's giving the stair its water back (the first game's, on `waterAsked`, which nothing in the second game sets).
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `601fed4b` · the story build · The drained stair's twelve scenes read against his words and the game: some thirty lines mended so nobody says what they have not heard, Brennock's yard at the west end, the dwarves coming down and not up; `cloud-notes/drained-stair-review-2026-12-23.md` (a cloud seat) · *"Same seat review of scripting of the stairs then build draft"*
+- 2026-12-23 · `dc8f278f` · the story build · The drained stair in play, a first draft: Marta to Pyro by the JOURNAL, the nights from Hob's count, the wheel, the catch, and three things in three dawns when they are too late; benches `stairplay1223`, `stairlate1223`, `stairhold1223` (a cloud seat) · *"Same seat review of scripting of the stairs then build draft"*
+- 2026-12-23 · `8adcbde9` · the story build · The stair's first day is one number, day 10, and the word waits while they are going down for Pete's five (a cloud seat) · *"Day five seems early, like would catch them fighting the elemental when they went to recover the five... Based on my memory of old playtests."*
+- 2026-12-23 · `dc8f278f` · the story build · The night crew stand at Geirmund's wedge on the count's third night alone; the vault doors still open, their gate built and off (a cloud seat) · *"solskaft's open doors are for testing, they'll have to get in through the stair mission before 'release release'"*
+- 2026-12-23 · `8adcbde9` · the story build · The drained stair pays 3,800 XP to each at every end, the mask's house 500 (a cloud seat) · *"Everything that is completed gets a mission reward and is valid lever"*
 
 ### Item 28, every mission pays -- 2026-12-23, the xp seat, `7685017a`
 
