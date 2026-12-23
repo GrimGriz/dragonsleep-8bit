@@ -542,7 +542,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var on6 = function (key) { return function () { return to6(key); }; }, spot6 = function (key, sq, flag) { return function () { if (!to6(key)) return false; walk6(sq, function () { return !!K6.f()[flag]; }); quiet6(120); if (stand6()) hour6(); return true; }; };
     try {
       K6.watch = true; K6.rand = get('rand', '0') === '1';
-      var rec6 = Ho6.fresh(); Ho6.raise(rec6, +get('plvl', '5'));
+      var rec6 = Ho6.fresh(); Ho6.raise(rec6, +get('plvl', '5')); if (get('xp', '')) rec6.party.forEach(function (h) { h.xp = (h.xp || 0) + +get('xp', '0'); }); // (&xp=3800: banked and not slept on -- a party of 4 straight up from the drained stair, item 29's pay)
       // (&kit=1: what the story's four wear by that level, js/save.js SV.fixture -- a NEW GAME's own has Barley in no armour, AC 11, and Aurdin's day of level 2 kept for good -- and the casters'
       // day made again at each new level, as a player would at a bed)
       if (get('kit', '') === '1') { var fx6 = D.save.fixture(+get('plvl', '5')).party; rec6.party.forEach(function (h) { var x = fx6.filter(function (q) { return q.id === h.id; })[0]; if (x) h.equip = JSON.parse(JSON.stringify(x.equip)); }); K6.day = function () { var B = D.top(); if (B && B.roam && B.roam.mode === 'walk') B.roam.members.forEach(function (u) { var h = u.src; if (h && !h.guest && window.DS.R.prepCount(h) && h.dayLvl !== h.lvl) { h.dayLvl = h.lvl; h.prepared = D.save.prepDefault(h); } }); }; } rec6.newGame = 1; rec6.at = { town: 'silverton', gate: 'south', sq: S6.vaultOut(), dir: 'up' }; Ho6.begin(rec6, 0); K6.set(); D.seed = +get('seed', '1') * 7919; t06 = D.world.state().t; K6.said = []; quiet6(60);
@@ -843,6 +843,25 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       Kh.ok('past the petition and not yet fought: day 12 has it ' + n7h + '; the switch on the day: a night in the barracks ' + n7i + ', and Halldor up by it as before ' + up7, n7h === 1 && n7i === 0 && up7 === 1);
     } catch (eh) { SCh.fight = fightH; SCh.CLOCK.when = whenH; Kh.done(eh); return; }
     SCh.fight = fightH; SCh.CLOCK.when = whenH; Kh.done(); return;
+  }
+  // A FIGHT THAT CANNOT END (mode=stall1223; js/stall.js, found at the Skylights, item 30: the four down, the last troll knitting, nobody left with fire, 524 rounds of it): the rule's place and
+  // where it has none; then that very fight, seed 1 at 6, whole: it ends, it is won, the four are got up at 1 with none of its XP, and the game goes on
+  if (get('mode', '') === 'stall1223') {
+    var Kq = roadKit(), STq = D.stall, SCq = D.highway.SKYCALL, wakeq = D.highway.wheelWake, whenq = SCq.CLOCK.when;
+    try {
+      var uq = function (o) { return Object.assign({ side: 'party', hp: 10, maxhp: 10, conds: {}, src: { id: 'barley' } }, o); }, trq = function (o) { return Object.assign({ side: 'foe', kind: 'troll', hp: 40, maxhp: 84, regen: 10, conds: {} }, o); }, kgq = uq({ hp: 90, src: { id: 'pyro', key: 'pyro', guest: true } }), dnq = uq({ hp: 0 });
+      var Sq = function (us) { return STq.sign({ units: us }) != null; }, casesq = [Sq([dnq, kgq, trq()]), Sq([dnq, kgq, trq({ hp: 0, regenDown: true })]), Sq([uq({}), kgq, trq()]), Sq([dnq, trq()]), Sq([dnq, kgq, trq(), trq({ kind: 'ogre', regen: 0 })]), Sq([dnq, kgq]), Sq([uq({ hp: 5, left: true }), kgq, trq()])];
+      Kq.ok('the rule has a place with the four down, an ally up and a troll left, up or knitting (' + casesq.slice(0, 2) + '); none with one of the four up, no ally, a foe that does not knit, no foe, or one of them got away (' + casesq.slice(2) + ')', casesq.join() === 'true,true,false,false,false,false,false');
+      D.highway.wheelWake = function* () { return true; }; SCq.CLOCK.when = 'day'; STq.last = null;
+      Kq.play(D.solskaft.KEY, [18, 6], { pyroSends1: 1, gateBarUp: 1, lamp1: 1, lamp1circle: 1, lamp2: 1, lamp2circle: 1, lamp2Met: 1, pyroArrived: 1, pyroLeads: 1, breachSealed: 1, heardPinned: 1, captainFound: 1, captainHome: 1, pinnedWon: 1, reliefSeen: 1, night1a: 1, night2a: 1, qSeen: 1 }, 6); Kq.top().inv = JSON.parse(JSON.stringify(D.save.fixture(6).inv));
+      var x0q = D.house.cur.party.map(function (h) { return h.xp || 0; }).join(), resq = null, rdq = 0, kq = 0, ansq = function (t) { var o = t.req.prompt.opts, g = o.filter(function (q) { return q.label === 'RUN TO IT' || q.label === 'GO'; })[0]; t.answer((g || o[o.length - 1]).value); };
+      D.seed = 7919; D.world.state().t = D.world.tAt(12, 16); SCq.onFight = function (b) { b.arriving.ours.forEach(function (u) { u.guest = true; u.classAI = true; }); }; Kq.ans = ['RUN TO IT', 'GO'];
+      while (kq++ < 60000 && !resq) { var tq = D.top(); if (tq.roam) { Kq.hook(); if (tq.req && tq.req.prompt) ansq(tq); D.update(); } else if (tq instanceof D.Battle) { D.battle = tq; drive(tq); resq = tq.result; rdq = tq.round; D.pop(); tq.o.onDone(resq); } else D.update(); }
+      for (var zq = 0; zq < 2000 && D.top().roam && !Kq.f().skylightsWon; zq++) { if (D.top().req && D.top().req.victory) D.top().answer(true); D.update(); } var onq = !!D.top().roam, meq = onq ? D.top().roam.members : [];
+      Kq.ok('the fight itself: ' + resq + ' in ' + rdq + ' rounds, fire fetched ' + JSON.stringify(STq.last) + '; the game goes on ' + (onq && D.house.playing) + ', won ' + (onq && Kq.f().skylightsWon) + ', the four at ' + meq.map(function (u) { return u.hp; }).join() + ', their XP ' + x0q + ' still ' + meq.map(function (u) { return u.src.xp || 0; }).join(),
+        resq === 'won' && rdq < 60 && onq && D.house.playing && Kq.f().skylightsWon === 1 && (!STq.last || (meq.every(function (u) { return u.hp === 1; }) && meq.map(function (u) { return u.src.xp || 0; }).join() === x0q)));
+    } catch (eq) { D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(eq); return; }
+    D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(); return;
   }
   // THE NIGHTS AT THE LAMPS (mode=roadnights1223; js/nights.js, the road to Deepholm's door, item 16): each once a pass, between the yes at the hearth and the sleep: Third Lamp held (the drow
   // or the names, the king there or not) and ours (the two, the knife; or Hroar and Sif), First and Second Lamp with Brann and Hedda; every speaker on a face

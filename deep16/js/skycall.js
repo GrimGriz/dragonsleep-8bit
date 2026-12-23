@@ -57,6 +57,8 @@
     intro: 'Giants on Silverton\'s north road, trolls at their heels, and they have not come for the street. The king is at the vault doors with both maces out, and he does not ask what kept you.',
     won: 'Fountain Street is full of people looking up. The glass is whole.',
     wonCracked: 'Fountain Street is full of people looking up. One pane is starred from corner to corner, and somebody has already gone for boards. The glass held.',
+    raised: 'You come round on the stones of Fountain Street with a dwarf\'s knee under your head. It is finished. It was finished without you, and nobody says so.',
+    arm2: '"It\'s good glass. It\'ll not see the hour out if there\'s a giant of either sort up there with a stone in its hand."',
     fell: 'They have laid Talmok\'s axe along him, and nobody from the Hex has said a word yet.',
     lives: 'Talmok is sitting on the rim of a fountain having his arm wrapped, and complaining about the water.',
     after: '"They\'d no interest in the town. Somebody pointed them at my roof." Pyro looks up the north road for a while. "That wants thinking about. Not today."',
@@ -176,6 +178,9 @@
     var enter = function (b) { // (the party is held behind the vault doors till its round, js/battle.js Battle.offstage, so R.pullIn's own hand-over does not find it: done here, the same)
       fb = b; var ours = (b.arriving && b.arriving.ours) || [], watch = /[?&]watch\b/.test(R.q || '') || (B.o && B.o.watch);
       ours.forEach(function (u) { var h = was[u.id]; if (watch) { u.guest = true; u.classAI = true; } if (!h) return; u.hp = Math.min(u.maxhp, h.hp); if (u.hp <= 0) u.ko = true; u.slots = h.slots.slice(); u.feats = JSON.parse(JSON.stringify(h.feats)); Object.assign(u.conds, h.conds); if (h.torch) u.torch = JSON.parse(JSON.stringify(h.torch)); else delete u.torch; D.light.regrip(u); });
+      // (won with all four of them down -- the king and the garrison finished it: it is won, and they are got up at 1 once the pay is told, which is nobody's of theirs. Till 12-23 the way back read
+      // an empty street, "The party has fallen", and the title)
+      SC.raised = false; var od = b.o.onDone; if (od) b.o.onDone = function (r) { var four = ours.filter(function (u) { return !(u.src && (u.src.guest || (u.src.key || u.src.id) === 'pyro')); }); if (r === 'won' && four.length && !four.some(function (u) { return u.hp > 0 && !u.dead; })) { SC.raised = true; four.forEach(function (u) { u.hp = 1; u.ko = false; u.dead = false; if (u.src) { u.src.ko = false; u.src.dead = false; } }); } return od.apply(this, arguments); };
       b.canSwap = false; b.storyCard = R.wrap([b.intro || F.intro]);
       if (SC.onFight) SC.onFight(b);
     };
@@ -202,7 +207,7 @@
       if (!hand) run = yield* SC.runner(B);
       var r = yield* SC.scene(B, hand ? { name: SC.halls() ? 'Sólskaft' : 'Fountain Street', what: 'the alarm' } : { name: 'A runner of the garrison', what: cut ? 'from the road' : 'out of breath' }, function* (sc, res) {
         if (hand && home) { var lh = L.wake; if (f.skyArm) { yield sc.narr([L.armed]); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
-          yield sc.narr([lh[0]]); yield sc.by(HW.WHO.skketil, [lh[1]], 'stern'); var hw = yield sc.ask([L.ask], ['RUN TO IT', 'ARM FIRST', 'STAY']); res.go = hw === 0; res.arm = hw === 1; if (res.arm) yield sc.by(HW.WHO.skketil, [L.arm], 'stern'); return; }
+          yield sc.narr([lh[0]]); yield sc.by(HW.WHO.skketil, [lh[1]], 'stern'); var hw = yield sc.ask([L.ask], ['RUN TO IT', 'ARM FIRST', 'STAY']); res.go = hw === 0; res.arm = hw === 1; if (hw !== 2) yield sc.by(HW.WHO.skketil, [L.arm2], 'dry'); if (res.arm) yield sc.by(HW.WHO.skketil, [L.arm], 'stern'); return; }
         if (hand) { var ls = SC.halls() ? L.shout : L.bell; yield sc.narr([ls[0]]); yield sc.by(SC.halls() ? HW.WHO.skwatch : HW.WHO.sktown, [ls[1]], SC.halls() ? 'gatewatch' : 'attentive'); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
         yield sc.narr([cut ? L.seeCut : L.see]); res.go = true;
         if (cut) { yield sc.by(HW.WHO.skrunner, L.runCut, 'trooper'); return; }
@@ -229,7 +234,7 @@
         if (res === 'won') { f.skylightsWon = 1; f.skyGlass = SC.glass || 'whole'; if (SC.fallen(f)) f.talmokFell = 1; } else SC.away(f);
         yield* SC.scene(B, { name: 'Pyro', what: 'on Fountain Street' }, function* (sc) {
           if (res !== 'won') { yield sc.narr([L.left]); if (!hand) yield sc.narr([L.leftKing]); return; }
-          yield sc.narr([f.skyGlass === 'cracked' ? L.wonCracked : L.won, f.talmokFell ? L.fell : L.lives]); yield sc.by(HW.WHO.pyro, [L.after], 'grave'); yield sc.by(HW.WHO.pyro, [hand || SC.home(B) ? L.afterHand : pinned ? L.afterPinned : L.afterRoad], hand ? 'welcoming' : 'stern');
+          if (SC.raised) yield sc.narr([L.raised]); yield sc.narr([f.skyGlass === 'cracked' ? L.wonCracked : L.won, f.talmokFell ? L.fell : L.lives]); yield sc.by(HW.WHO.pyro, [L.after], 'grave'); yield sc.by(HW.WHO.pyro, [hand || SC.home(B) ? L.afterHand : pinned ? L.afterPinned : L.afterRoad], hand ? 'welcoming' : 'stern');
         });
         if (!hand) f.skylightsTold = 1;
         if (H.trail) H.trail('beat', 'the Skylights: ' + res);
