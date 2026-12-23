@@ -402,7 +402,7 @@
     generalgrim: { name: 'General Grimlock Grim', named: true, cls: 'wizard', lvl: 7, maxLvl: 9, race: 'halfelf', subclass: 'the Abjurationist', look: 'generalgrim_p1',
       abil: { str: 16, dex: 13, con: 13, int: 9, wis: 8, cha: 8 }, asis: true, maxhp: true, specialist: 'abjuration',
       known: ['mageArmor', 'shield', 'protectionfromevilandgood', 'dispelmagic', 'counterspell', 'protectionfromenergy', 'deathhandsscourge'], // (Garland's own out of his Grimoire, the one not abjuration: 12-23, Griz, "Garlands and back to beholda after bite attack, heals from Garlands necro hand" -- js/generalcut.js)
-      equip: { weapon: null, armor: null }, alt: null, grimlock: true, twoActions: true,
+      equip: { weapon: null, armor: null }, alt: null, grimlock: true, twoActions: true, counterMin: 3, // (counterMin: his Counterspell kept for a spell of 3rd or higher -- 12-23, Griz: "Yes to ... counterspell v lvl 3")
       naturals: { claw: { name: 'Claw', dice: '1d6', type: 'slashing' }, bite: { name: 'Bite', dice: '1d8', type: 'piercing' } }, combo: ['claw', 'claw', 'bite'] },
     ingrith: { overlay: true, name: 'Ingrith', named: true, look: 'ingrith_p2' /* (12-03, art-wanted 112: her own drawn fight figure, the art desk's INGRITH-P2, tools/ingrith-fight-sheet.py; ingrith_p0, the LPC composite, retires) */, cls: 'cleric', lvl: 4, slots: [4, 3], subclass: 'Life Domain', race: 'dwarf', abil: { str: 12, dex: 10, con: 14, int: 13, wis: 16, cha: 13 },
       equip: { weapon: 'mace', armor: 'chainmail', shield: 'shield' }, hp: 31,
@@ -518,7 +518,7 @@
       asiAt: asiAt, // (each level's ability increase as it was taken: the Pocket DM's pick page marks it, 10-14)
       featIds: featsW.length || spec.feats ? featsW.concat((spec.feats || []).filter(function (f) { return featsW.indexOf(f) < 0; })) : undefined, // (the feats a word's picks took: R.hasFeat, 10-15) (spec.feats: a named one's own -- Pyro's Symmetric Fighting, 11-12)
       script: spec.script || null, // (a named one's own turn: js/pyro.js)
-      grimlock: !!spec.grimlock, twoActions: !!spec.twoActions, naturals: spec.naturals || null, combo: spec.combo || null // (the General's, 11-10: NPC.unit reads them)
+      grimlock: !!spec.grimlock, twoActions: !!spec.twoActions, counterMin: spec.counterMin || 0, naturals: spec.naturals || null, combo: spec.combo || null // (the General's, 11-10: NPC.unit reads them)
     };
     // a druid in a word's metal armour (one made or won before 10-21's ruling: R.canEquip) wears its kit's instead -- the Pocket DM puts the metal one in the pack (PK.druidMetal)
     if (cls === 'druid' && h.equip.armor && !R.canEquip(h, DS.DATA.items[h.equip.armor])) h.equip.armor = c.kit.armor || null;
@@ -759,6 +759,7 @@
       u.weapon = combo[0]; u.combo = combo.length > 1 ? combo : null; u.alt = null;
     }
     if (h.id === 'generalgrim' || h.name === 'General Grimlock Grim') u.necroHand = (D.generalCut && D.generalCut.HEAL) || true; // (Garland's necrotic heals him: js/magic.js, 12-23)
+    if (h.counterMin) u.counterMin = h.counterMin; // (js/grimoire.js M.counterAsk)
     if (h.twoActions) u.twoActions = true; // (two actions a turn, never two spells: js/tactics.js TX.turn)
     u.plays = window.DS.R.playsFix(h.plays) || null; u.metamagic = h.metamagic || null; u.hunterDef = h.hunterDef || null; u.prey = h.prey || null; u.pact = h.pact || null; u.tome = h.tome || null; // (js/features.js reads them)
     // Pact of the Blade (SRD 5.1): proficient with the pact weapon while she wields it, and it counts as magical

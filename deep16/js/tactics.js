@@ -82,6 +82,7 @@
   // a kill is worth its HP and the rounds it will not act; a wound, its share
   TX.worth = function (dmg, w, burns) {
     if (!w || dmg <= 0) return 0;
+    if (w.screenPane) return D.generalCut.paneWorth(dmg, w); // (the great screen's glass: js/generalcut.js, 12-23)
     var hp = Math.max(1, w.hp), got = Math.min(dmg, hp), base = got * (0.6 + TX.dpr(w) / Math.max(8, w.maxhp || hp) * 3);
     // a troll not yet burned (10-05, Griz: "troll regen is common world knowledge - a.i. parties would know"; SRD 5.1 Regeneration): a drop that does not burn is undone at its turn --
     // half, and no kill; fire or acid on it (burns) stops the knitting, and a drop with it is the kill. Burned already this round, any drop is the kill (as below)

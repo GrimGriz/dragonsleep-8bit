@@ -1468,7 +1468,7 @@
         pick = yield { prompt: { who: w, title: w.name + ': COUNTERSPELL?', lines: [cn + ' is casting ' + sp.name + (lv ? ' (' + ordinal(lv) + ')' : ' (a cantrip)') + '.'], opts: lvls.map(function (s) { return { label: 'COUNTERSPELL (L' + s + ')' + (lv <= s ? ': it fails' : ': a check, DC ' + (10 + lv)), value: s }; }).concat([{ label: 'LET IT GO', value: 0 }]) } };
       } else {
         var friendly = /^(buff|cure|heal)$/.test(sp.kind) && g && g.side === 'ally';
-        if (lv >= 1 && !friendly) pick = lvls.filter(function (s) { return s >= lv; })[0] || lvls[lvls.length - 1];
+        if (lv >= Math.max(1, w.counterMin || 0) && !friendly) pick = lvls.filter(function (s) { return s >= lv; })[0] || lvls[lvls.length - 1];
       }
       if (!pick) continue;
       w.reaction = 0; w.slots[pick - 1]--; D.sfx('magic'); FX.ring(w, 'silver', 30); FX.ring(u, 'silver', 24);

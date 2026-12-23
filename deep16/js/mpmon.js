@@ -88,7 +88,7 @@
   // by name, at any level (as Higertha stands): ?npc=denny:5, the Pocket DM's seats
   NPC.NAMED.denny = { name: 'Denny', cls: 'mpmon', build: 'denny', named: true, look: 'denny_p3' };
   NPC.NAMED.beholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3' };
-  NPC.NAMED.generalbeholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3', lvl: 7, screenStep: 2, slam: '3d8', gazeHeavy: true }; // (screenStep: each Big Screen she has shown makes the next one's save harder, MP.screenDC, 12-22; slam: her Dice Slam's dice, and gazeHeavy: her gaze at the heavy one first, gazeMark, 12-23) (hers out of the General's screen, a foe at 7: data/foes.js generalbeholda, js/generalcut.js, 12-22)
+  NPC.NAMED.generalbeholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3', lvl: 7, screenStep: 1, slam: '3d8', gazeHeavy: true }; // (screenStep: each whole pane of the great screen makes her Big Screen's save that much harder, MP.screenDC, 12-23; slam: her Dice Slam's dice, and gazeHeavy: her gaze at the heavy one first, gazeMark, 12-23) (hers out of the General's screen, a foe at 7: data/foes.js generalbeholda, js/generalcut.js, 12-22)
   NPC.NAMED.rascal = { name: 'Rascal', cls: 'mpmon', build: 'rascal', named: true, look: 'rascal_p2' };
   NPC.NAMED.goose = { name: 'Goose', cls: 'mpmon', build: 'goose', named: true, look: 'goose_p1' };
 
@@ -121,7 +121,7 @@
     var b = MP.BUILDS[h.build], k = MP.RACES[b.kind];
     u.kind = 'npcmpmon'; u.mpmon = h.build; u.mpSub = b.sub; u.race = b.kind; u.type = k.type; u.speed = k.speed;
     u.sheet = (o && o.sheet) || b.look;
-    if (h.screenStep) { u.screenStep = h.screenStep; u.screens = 0; }
+    if (h.screenStep) u.screenStep = h.screenStep;
     if (h.slam && u.weapon) u.weapon = Object.assign({}, u.weapon, { dice: h.slam }); // (all three of her dice land: 12-23, Griz, "Up melee damage" -- the General's Beholda alone)
     if (h.gazeHeavy) { u.gazeHeavy = true; u.standSlam = true; } // (standSlam: she does not walk in to swing -- with the heavier dice she did, and was down sooner for it: dev/grim-probe.py)
     if (k.floats) { u.flies = true; u.floats = true; } // (the grid's flier, js/grid.js stepCost; `floats`: no higher than 5 ft, for flight at a height)
@@ -359,9 +359,10 @@
   // above, MP.screenDice psychic (4d8 at 5th, 6d8 at 9th), set against a Fireball's 8d6 twice a day, with the domination on top
   MP.gazeTargets = function (B, u) { return MP.foes(B, u, MP.gazeRange(u.lvl), true); };
   MP.screenTargets = function (B, u) { return MP.foes(B, u, MP.screenLen(u.lvl), true); };
-  // EACH SCREEN PULLS HARDER (12-22, Griz, on the General's fight: "try each screen makes her dominate save harder"): the General's Beholda alone (NPC.NAMED generalbeholda
-  // screenStep) -- the save against a Big Screen is her DC and screenStep more for every one she has shown this fight; every other Beholda's is her DC, as before
-  MP.screenDC = function (u) { return u.spellDC + (u.screenStep || 0) * (u.screens || 0); };
+  // EACH SCREEN PULLS HARDER (12-22, Griz, on the General's fight: "try each screen makes her dominate save harder"; 12-23, on the seat's reading it as each one she shows, "I'm seeing
+  // one big screens, which unless we break into components is one bonus?", then "Yes to breakable panes"): the General's Beholda alone (NPC.NAMED generalbeholda screenStep) -- the save
+  // against her Big Screen is her DC and screenStep more for every pane of the great screen still whole (js/generalcut.js GC.panes); every other Beholda's is her DC
+  MP.screenDC = function (u) { return u.spellDC + (u.screenStep ? u.screenStep * (D.generalCut && D.battle ? D.generalCut.panes(D.battle).length : 0) : 0); };
   // HOW SHE AIMS IT (12-22, his "tweak her dominate use"): the same Beholda walks to the square whose cone holds the most minds she can take. A mind in a Devotion paladin's aura is
   // proof, one in his Aura of Protection saves the better, and each is weighed so; one taken is worth its own turn, and its blow too with a friend in its reach. It is minds she
   // counts, not the dice: with the 5d8 weighed in too she opened with it on everyone in place of her bubble, and the four at 7th won 20 of 40 (dev/grim-probe.py)
@@ -431,12 +432,11 @@
   MP.gazeA = function* (B, u, t) { spend(u); u.turn.action = 0; u.turn.gazed = true; yield* gazeAt(B, u, t); };
   MP.screen = function* (B, u, t) {
     var c = MP.screenCatch(B, u, t), dc = MP.screenDC(u);
-    if (u.screenStep) u.screens = (u.screens || 0) + 1;
     spend(u); u.turn.action = 0;
     u.facing = B.faceTo(u, t); u.anim = gazeRow(u); u.animT = B.t; D.sfx('charm');
     if (FX.stream) FX.stream(u, c.sq, 'psychic'); else FX.beam(u, t, 'psychic');
     yield 24;
-    yield* stare(B, u, c.foes, MP.screenDice(u.lvl), '{y}' + u.name + '{/}: THE BIG SCREEN!  {p}(the projection: a ' + MP.screenLen(u.lvl) + '-ft cone){/}' + (dc > u.spellDC ? '  {p}(it pulls harder: +' + (dc - u.spellDC) + '){/}' : ''), 'dominate', dc);
+    yield* stare(B, u, c.foes, MP.screenDice(u.lvl), '{y}' + u.name + '{/}: THE BIG SCREEN!  {p}(the projection: a ' + MP.screenLen(u.lvl) + '-ft cone){/}' + (dc > u.spellDC ? '  {p}(the great screen behind her: +' + (dc - u.spellDC) + '){/}' : ''), 'dominate', dc);
     u.anim = 'idle';
   };
 

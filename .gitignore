@@ -3,6 +3,12 @@
 dev/*
 !dev/*.py
 !dev/*.js
+!dev/trailer/
+dev/trailer/frames/
+dev/trailer/seq/
+dev/trailer/*.raw
+dev/trailer/*.mp4
+dev/trailer/*.jpg
 !dev/play-main.bat
 __pycache__/
 *.pyc

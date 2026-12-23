@@ -30,6 +30,8 @@ def part(j):
     for w in c.split('+')[1:]:  # (and `leg0`, `leg1`, `leg3`: his legendary Garland's a round; `healdealt`, `healfull`)
         if w in OFF: q[OFF[w]] = '0'
         elif w.startswith('leg'): q['leg'] = w[3:]
+        elif w.startswith('pw'): q['pw'] = w[2:]  # (what a pane is worth to the four: 12 in the game)
+        elif w.startswith('cmin'): q['cmin'] = w[4:]  # (his Counterspell's least level)
         elif w.startswith('heal'): q['heal'] = w[4:]
     return c, bench16.run(q)
 
@@ -44,6 +46,7 @@ def screens(rows):
     for x in rows: did.update(x['did']); hit.update(x['hit'])
     m = max(1, len(rows))
     did_hit = ' | slams %.1f for %.1f | gazes at Lymen %.1f, held %.1f | grimlock blows %.1f, at the gazed %.1f' % tuple(hit[k] / m for k in ('slam', 'slamDmg', 'gazeLy', 'gazedLy', 'grim', 'grimGazed'))
+    did_hit += ' | panes broken %.1f' % (sum(x.get('pane', 0) for x in rows) / m)
     did_hit += ' | his turns %.1f, ended by her %.1f, Garland\'s %.1f, healed %.1f' % tuple(hit[k] / m for k in ('gTurns', 'gBack', 'garl', 'fed'))
     return '       screens %.1f a fight: %s | turns taken %.2f, at a friend %.2f | %s' % (sum(len(x['scr']) for x in rows) / m, ', '.join(out) or 'none', sum(x['dom'][0] for x in rows) / m, sum(x['dom'][1] for x in rows) / m, ' '.join('%s %.1f' % (k, v / m) for k, v in sorted(did.items()))) + did_hit
 

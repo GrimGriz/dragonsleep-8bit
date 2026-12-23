@@ -125,8 +125,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) !== '#') { if (f[0] === GCx.BRIDGE && GCx.pitAt(x, y)) { if (rc[x + ',' + y] != null) pit++; } else { open++; if (rc[x + ',' + y] != null) got++; } } });
         okGC(f[0] + ': ' + got + ' of ' + open + ' open squares reached from ' + f[1] + ', ' + f[2] + ' among them; the clackers\' cavern under the bridge ' + pit + ' squares walked', got >= open - 8 && rc[f[2].join(',')] != null && pit === 0);
       });
-      var toGC = Object.keys(HGC.NEXT).filter(function (k) { return ['north', 'south'].some(function (d) { var n = HGC.NEXT[k] && HGC.NEXT[k][d]; return n && (n.key === GCx.CUT || n.key === GCx.BRIDGE); }); });
-      okGC('nothing on the road leads there while leg three has no floor: ' + (toGC.join() || 'none'), !toGC.length);
+      // LEG THREE (12-23, js/highway3.js): Second Lamp's north end to it, every open square of it walked, its opening to the Cut and back, its own north end not built; the king waits at the opening
+      var stepGC = function (q, id, sq, guest) { var B = floorGC(q); if (guest) MGC.guestIn(B, 'pyro'); var g = runGC(B, MGC.trigger(B, trigGC(id), sq)); for (var k = 0; k < 60; k++) D.update(); var T = D.top(); D.battle = T; return { B: T, key: RGC.def.key, at: T.roam.token.x + ',' + T.roam.token.y, cards: g.cards.join(' '), king: MGC.hasGuest(T, 'pyro'), waits: !!T.roam.flags.pyroWaits, hour: RGC.def.hour }; };
+      var B3g = floorGC('?roam=hw_leg3&at=21,42&face=0,-1&hour=10&lvl=7'), rc3 = RGC.flood(B3g.roam.token, [21, 42], 400), op3 = 0, got3 = 0; HGC.ROWS.hw_leg3.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if ('.=r'.indexOf(r.charAt(x)) >= 0) { op3++; if (rc3[x + ',' + y] != null) got3++; } });
+      okGC('leg three: ' + got3 + ' of ' + op3 + ' open squares reached from its south end, the opening among them ' + (rc3['5,21'] != null) + '; its random fights ' + RGC.def.zone8, got3 >= op3 - 6 && rc3['5,21'] != null);
+      var m1g = stepGC('?roam=hw_lamp2&at=25,0&face=0,-1&hour=7&lvl=7&flags=lamp2Met', 'hwnorth25', [25, 0]);
+      okGC('Second Lamp north: ' + m1g.key + ' ' + m1g.at + ', 07:00 to ' + m1g.hour + ':00', m1g.key === 'hw_leg3' && m1g.at === '21,42' && m1g.hour === 10);
+      var m2g = stepGC('?roam=hw_leg3&at=6,21&face=-1,0&hour=10&lvl=7', 'hw3Cut', [5, 21], true);
+      okGC('the opening, the king with them: ' + m2g.key + ' ' + m2g.at + ', the king along ' + m2g.king + ', waiting ' + m2g.waits, m2g.key === GCx.CUT && m2g.at === '12,32' && !m2g.king && m2g.waits && /holds the road/.test(m2g.cards));
+      var bkG = runGC(m2g.B, MGC.trigger(m2g.B, trigGC('hwback12'), [12, 34])); for (var kb3 = 0; kb3 < 60; kb3++) D.update(); var T3g = D.top(); D.battle = T3g;
+      okGC('out again: ' + RGC.def.key + ' ' + T3g.roam.token.x + ',' + T3g.roam.token.y + ', the king along ' + MGC.hasGuest(T3g, 'pyro') + ', still waiting ' + !!T3g.roam.flags.pyroWaits, RGC.def.key === 'hw_leg3' && T3g.roam.token.x === 7 && MGC.hasGuest(T3g, 'pyro') && !T3g.roam.flags.pyroWaits && /counts you/.test(bkG.cards.join(' ')));
+      var m4g = stepGC('?roam=hw_leg3&at=21,0&face=0,-1&hour=10&lvl=7', 'hwnorth21', [21, 0]);
+      okGC('leg three\'s north end, not built: still ' + m4g.key + ', "' + m4g.cards.slice(0, 60) + '..."', m4g.key === 'hw_leg3' && /another day/.test(m4g.cards));
+      var z3g = RGC.pick('hw3cut', {}); okGC('the fights by the opening: ' + (z3g && z3g.list.join()), !!z3g && z3g.list.some(function (k) { return k === 'grimlock' || k === 'duergar'; }));
       // 2. the ropes: NOT NOW stays, CLIMB is the head of them, and down again
       var Br = floorGC('?roam=' + GCx.CUT + '&at=11,6&hour=10&lvl=7'), r0 = runGC(Br, MGC.trigger(Br, trigGC('grimRopes'), GCx.SHAFT), [1]), key0 = RGC.def.key;
       var r1 = runGC(Br, MGC.trigger(Br, trigGC('grimRopes'), GCx.SHAFT), [0]), key1 = RGC.def.key; for (var kr = 0; kr < 44; kr++) D.update(); var Bu = D.top(), tu = Bu.roam.token;
@@ -187,10 +198,11 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var put = function (u, x, y) { u.x = x; u.y = y; };
       // three of them before her, the paladin out of the way: every save a 1
       put(her, 16, 8); put(restB[0], 16, 11); put(restB[1], 15, 11); put(restB[2], 17, 11); put(lyB, 16, 17); BB.cache = null;
-      var dcs = [], doms = []; D.d = function () { return 1; };
-      for (var kb1 = 0; kb1 < 3; kb1++) { RUB.startTurn(her); dcs.push(MPB.screenDC(her)); var nB = (BB.log || []).length; runBE(MPB.screen(BB, her, restB[0])); var lgB = (BB.log || []).slice(nB).join(' '); doms.push(restB.filter(function (u) { return u.conds.dominated; }).length + (lgB.indexOf('WIS DC ' + dcs[kb1]) >= 0 ? '' : ' (the card says another DC)')); restB.forEach(function (u) { delete u.conds.dominated; u.hp = 900; }); }
+      var dcs = [], doms = [], panesB = D.generalCut.panes(BB); D.d = function () { return 1; };
+      for (var kb1 = 0; kb1 < 3; kb1++) { RUB.startTurn(her); dcs.push(MPB.screenDC(her)); var nB = (BB.log || []).length; runBE(MPB.screen(BB, her, restB[0])); if (panesB[kb1]) BB.hurt(panesB[kb1], 5, 'slashing'); var lgB = (BB.log || []).slice(nB).join(' '); doms.push(restB.filter(function (u) { return u.conds.dominated; }).length + (lgB.indexOf('WIS DC ' + dcs[kb1]) >= 0 ? '' : ' (the card says another DC)')); restB.forEach(function (u) { delete u.conds.dominated; u.hp = 900; }); }
       D.d = dBE;
-      okBE('the save against each Big Screen: DC ' + dcs.join(', ') + ' (want her ' + her.spellDC + ', then 2 harder each), dominated ' + doms.join(', '), dcs.join() === [her.spellDC, her.spellDC + 2, her.spellDC + 4].join() && doms.join() === '3,3,3');
+      okBE('three panes whole, then one broken after each Big Screen (5 slashing): DC ' + dcs.join(', ') + ' (want ' + her.spellDC + ' and one more a pane), then ' + MPB.screenDC(her) + ' with ' + D.generalCut.panes(BB).length + ' left; dominated ' + doms.join(', '), panesB.length === 3 && dcs.join() === [her.spellDC + 3, her.spellDC + 2, her.spellDC + 1].join() && MPB.screenDC(her) === her.spellDC && doms.join() === '3,3,3');
+      okBE('glass is no opponent: the fight over with her and the grimlocks down and a pane standing', (function () { var h0 = her.hp; panesB[0].hp = 5; panesB[0].dead = false; her.hp = 0; her.dead = true; var o = BB.over(); her.hp = h0; her.dead = false; panesB[0].hp = 0; panesB[0].dead = true; return o === 'won'; })());
       var gz = MPB.gazeTargets(BB, her)[0], nG = (BB.log || []).length; RUB.startTurn(her); runBE(MPB.gaze(BB, her, gz)); okBE('her Baleful Gaze after them is still DC ' + her.spellDC, (BB.log || []).slice(nG).join(' ').indexOf('WIS DC ' + her.spellDC) >= 0);
       // the paladin among them: all proof within his 10 ft, and she has no screen for them; one stands off, and she walks to him
       delete her.conds.vnaBubble; her.feats.specialsA = 3; RUB.startTurn(her);
@@ -199,7 +211,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       put(her, 16, 4); put(restB[2], 22, 11); BB.cache = null; RUB.startTurn(her);
       var p1B = MPB.screenPlan(BB, her); okBE('one stands off, ' + GB.dist(her, restB[2]) + ' ft from her: she aims at ' + (p1B && p1B.t.name) + ' (want ' + restB[2].name + '), open ' + (p1B && p1B.open) + ', from ' + (p1B && p1B.e ? p1B.e.x + ',' + p1B.e.y : 'where she is'), !!p1B && p1B.open === 1 && p1B.foes.indexOf(restB[2]) >= 0);
       // any other Beholda: her DC, however many
-      var mine = D.npc.build('beholda:7', 7, 'party', { id: 'mineB' }); mine.screens = 3; okBE('any other Beholda of 7th: DC ' + MPB.screenDC(mine) + ', her own ' + mine.spellDC, !mine.screenStep && MPB.screenDC(mine) === mine.spellDC);
+      var mine = D.npc.build('beholda:7', 7, 'party', { id: 'mineB' }); okBE('any other Beholda of 7th: DC ' + MPB.screenDC(mine) + ', her own ' + mine.spellDC, !mine.screenStep && MPB.screenDC(mine) === mine.spellDC);
       // 12-23, Griz: "Up melee damage, baleful gaze ly, with grimlock weighting heavy targets that been balefulled"
       okBE('her Dice Slam here ' + her.weapon.dice + ', any other Beholda\'s ' + mine.weapon.dice, her.weapon.dice === '3d8' && mine.weapon.dice === '1d8');
       pt.forEach(function (u) { delete u.conds.dominated; delete u.conds.gazed; }); her.feats.specialsA = 0; her.feats.specialsB = 3;
@@ -234,6 +246,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       put3(gg, 16, 9); casts3 = []; gg.acted = true; gg.legLeft = 1; B3.cache = null; var sl1 = gg.slots.join(), act1 = gg.turn.action; B3.active = pp[0];
       run3(D.traits.legendary(B3, pp[0])); run3(D.traits.legendary(B3, pp[1]));
       ok3('at the end of ' + pp[0].name + '\'s turn, and ' + pp[1].name + '\'s: ' + casts3.join() + ' (want one), slots ' + sl1 + ' -> ' + gg.slots.join() + ', his action as it was ' + (gg.turn.action === act1), casts3.join() === 'deathhandsscourge L4' && sl1 === gg.slots.join() && gg.turn.action === act1);
+      var cs3 = function (id, lv) { gg.reaction = 1; var had = (gg.slots || []).slice(), st, g = D.magic.counterAsk(B3, pp[1], id, lv, D.magic.geo(id)); do { st = g.next(); } while (!st.done); gg.slots = had; return !!st.value; }, cF = cs3('fireball', 3), cM = cs3('magicmissile', 1), cW = cs3('web', 2);
+      ok3('his Counterspell kept for 3rd and up: Fireball countered ' + cF + ', Web ' + cW + ', Magic Missile ' + cM, cF && !cW && !cM);
       casts3 = []; gg.legLeft = 1; put3(gs[0], 15, 9); B3.cache = null; run3(D.traits.legendary(B3, pp[0])); var leg3 = casts3.join(); near3 = [0, 0]; RU3.startTurn(gg); B3.active = gg; run3(D.tactics.turn(B3, gg));
       ok3('a grimlock of his beside him: at the end of another\'s turn ' + (leg3 || 'no scourge') + '; on his own ' + (casts3.join() || 'none') + ', ' + near3[1] + ' grimlocks in it', !leg3 && near3[1] === 0);
       gg.hp = 0; gg.dead = true; B3.sweep(); var rg = gs.filter(function (u) { return u.conds.raging; }).length, h0 = gs[1].hp = 11; B3.hurt(gs[1], 8, 'slashing');
@@ -251,6 +265,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     if (get('slam', '')) D.npc.NAMED.generalbeholda.slam = get('slam', '');
     if (get('old', '')) { D.npc.NAMED.generalbeholda.gazeHeavy = false; D.generalCut.gazePrey = function () { return null; }; } // (old=1: her gaze and his grimlocks as before 12-23)
     if (get('heal', '')) D.generalCut.HEAL = get('heal', ''); if (get('leg', '') !== '') { if (+get('leg', 0)) D.FOES.generalgrim.legendary.n = +get('leg', 0); else delete D.FOES.generalgrim.legendary; }
+    if (get('pw', '') !== '') D.generalCut.PANEWORTH = +get('pw', 0);
+    if (get('cmin', '') !== '') D.npc.NAMED.generalgrim.counterMin = +get('cmin', 0);
     ['RAGE', 'GARLAND', 'BACK'].forEach(function (k) { if (get(k.toLowerCase(), '') === '0') D.generalCut[k] = false; }); // (each of 12-23's three off by itself)
     for (var iGM = 0; iGM < n; iGM++) {
       D.seed = seed0 * 7919 + iGM * 104729;
@@ -270,7 +286,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       ['bubble', 'spotlight', 'gaze', 'gazeA'].forEach(function (k) { wrapGM[k] = MPg[k]; MPg[k] = function* (B, u) { var tG = arguments[2], lyG = u === herGM && /^gaze/.test(k) && tG && tG.cls === 'paladin'; if (u === herGM) doGM[k] = (doGM[k] || 0) + 1; yield* wrapGM[k].apply(this, arguments); if (lyG) { hitGM.gazeLy++; if (tG.conds.gazed) hitGM.gazedLy++; } }; });
       var rGM = drive(bGM), pGM = bGM.units.filter(function (u) { return u.side === 'party' && !u.summon; });
       repGM.rows.push({ res: rGM, r: bGM.round, gr: fellGM.generalgrim || 0, be: fellGM.generalbeholda || 0, away: bGM.units.filter(function (u) { return u.kind === 'grimlock' && u.fled; }).length,
-        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length, scr: scrGM, dom: turnGM, did: doGM, hit: hitGM });
+        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length, pane: 3 - bGM.units.filter(function (u) { return u.screenPane && !(u.dead && u.deadT != null); }).length, scr: scrGM, dom: turnGM, did: doGM, hit: hitGM });
       D.magic.cast = cast0GM; D.magic.endTurn = end0GM; MPg.screen = scr0GM; MPg.dominatedTurn = dt0GM; Object.keys(wrapGM).forEach(function (k) { MPg[k] = wrapGM[k]; });
     }
     var preGM = document.createElement('pre'); preGM.id = 'out'; preGM.textContent = 'BENCH16 ' + JSON.stringify(repGM); document.body.appendChild(preGM);
@@ -5720,8 +5736,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var said = function (r) { return r.cards.join(' '); };
         // 1. THE MARCHES
         var s1 = walk2('?roam=hw_delve&at=14,0&face=0,-1&hour=14', 'hwnorth14', [14, 0]), s2 = walk2('?roam=hw_lamp2&at=25,33&face=0,1&hour=7', 'hwback25', [25, 33]), s3 = walk2('?roam=hw_lamp2&at=25,0&face=0,-1&hour=7', 'hwnorth25', [25, 0]);
-        okH2('the marches: the breach north -> ' + s1.key + ' ' + s1.at + ', 14:00 to ' + s1.hour + ':00; Second Lamp south -> ' + s2.key + ' ' + s2.at + ' ' + s2.hour + ':00; its north end leg three\'s, not built (still ' + s3.key + ', "' + (s3.r.cards[0] || '').slice(0, 44) + '...")',
-          s1.key === 'hw_lamp2' && s1.at === '25,32' && s1.hour === 17 && s2.key === 'hw_delve' && s2.at === '14,1' && s2.hour === 10 && s3.key === 'hw_lamp2' && /third leg/.test(s3.r.cards[0] || ''));
+        okH2('the marches: the breach north -> ' + s1.key + ' ' + s1.at + ', 14:00 to ' + s1.hour + ':00; Second Lamp south -> ' + s2.key + ' ' + s2.at + ' ' + s2.hour + ':00; its north end leg three, ' + s3.key + ' ' + s3.at + ' ' + s3.hour + ':00',
+          s1.key === 'hw_lamp2' && s1.at === '25,32' && s1.hour === 17 && s2.key === 'hw_delve' && s2.at === '14,1' && s2.hour === 10 && s3.key === 'hw_leg3' && s3.at === '21,42' && s3.hour === 10);
         // 2. THE STATION'S FLOOR
         var Bs = floorH2('?roam=hw_lamp2&at=25,16&face=0,-1&hour=17'), ms = Bs.map, ds = RH2.def, FL = MH2.FLOORS.hw_lamp2, cots = ms.sq.filter(function (q) { return q.ch === 'y'; }).length, sls = ds.hwSeals || [];
         okH2('Second Lamp: ' + ds.w + ' x ' + ds.h + ', the hud ' + ds.hud + ', "' + (ds.hello[0] || '') + '"; no random fights (zone ' + ds.zone8 + '); saved here (' + FL.save + ', THE WORLD\'s door ' + !!(D.world.DOORS && D.world.DOORS.hw_lamp2) + '); lamp2 ' + !!Bs.roam.flags.lamp2,

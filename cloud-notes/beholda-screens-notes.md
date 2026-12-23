@@ -25,16 +25,19 @@ His words: *"Grimlocks get barbarian rage when he goes down. Garlands and back t
 - **Measured**, 120 fights a row: before the legendary 94 won, 1.2 downs, 4 HP healed; the bigger heal alone 92; the legendary in place of his own-turn cast 88; both, as pushed, 79 won, 1.7 downs, 3.9 casts, 16 HP healed. Three a round: 21 of 40.
 - **Bench:** `general1223`; `generalcut1222` and `general1110` brought to the new rules.
 
-PATCHLOG lines, drafted for whoever lands them (no hash yet):
+## The panes, leg three, the ship (12-23)
 
-- 2026-12-23 · `<hash>` · the story build · General Grim casts Garland's after his bite and once a round out of turn, healing on the necrotic, and goes back to Beholda; bench `general1223` (a cloud seat) · *"Garlands and back to beholda after bite attack, heals from Garlands necro hand"*
-- 2026-12-23 · `<hash>` · the story build · ruled: the General down, the grimlocks left rage, in place of 12-22's run (a cloud seat) · *"Grimlocks get barbarian rage when he goes down"*
+His words: *"Yes to breakable panes and counterspell v lvl 3"*; *"No more changes re 1"* (the panes at +1); *"53% at lvl 7 is worth a playtest, can we push to main and build the leg to it and get in on live before i get back to the desktop?"*
 
-- 2026-12-23 · `<hash>` · the story build · The General's Beholda slams for 3d8 at whoever comes to her and gazes Lymen first, and the grimlocks go for the gazed; bench `beholda1223` (a cloud seat) · *"Up melee damage, baleful gaze ly, with grimlock weighting heavy targets that been balefulled"*
-
-- 2026-12-23 · `<hash>` · the story build · Beholda in the General's fight: each Big Screen's save 2 harder than the last, and she floats to aim it at minds outside Lymen's aura; bench `beholda1223` (a cloud seat) · *"try each screen makes her dominate save harder and tweak her dominate use vs 7th level party"*
+- **The panes** (`GC.PANE`, `MP.screenDC`): three, AC 13 and 5 HP, +1 each to her Big Screen's save, in place of the per-shot climb. At 15 HP the four lost more by going for them. Measured, 40 fights a row: +1 won 21, and 24 with the four going for the glass; +2 won 21 and 19.
+- **Counterspell** from 3rd up (`counterMin`).
+- **Leg three's first floor**, `hw_leg3` (`deep16/js/highway3.js`): off Second Lamp's north end, the opening on its west side into the Cut, its own zone `hw3cut`. Pyro waits at the mouth (`pyroWaits`). Its north end is not built: the north cut (the story build's E) and Third Lamp.
+- **The cards:** 12, the eyes list emptied.
+- **The trailer:** `dev/trailer/` makes it again; the mp4 is his, not committed.
 
 ## For the next seat
 
 - A dominated hero swings once, whatever its Extra Attack (`MP.dominatedTurn`, every Beholda's): left as it was. It is the next lever if she wants more teeth.
-- Not seen on a screen: the walk and the card's "it pulls harder" were read in the benches, not watched.
+- Leg three from its north end on: the north cut and Halldor's six, then Third Lamp.
+- The fight has not been played by a hand yet: his playtest is the next word on it.
+- The lane, the todo, the daily and the bolt are outside this repo: a desk folds them from here.

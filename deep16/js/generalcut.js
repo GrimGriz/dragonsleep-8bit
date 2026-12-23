@@ -8,7 +8,7 @@
      12-22: "Leg three"; how it ends (Beholda down, the screen goes dark; the General down, the grimlocks left run), "1 - that sounds good, think we need to up his level or HP
        tho"; talking him down, "2 - no"; the egg an eighth, white, under the box, Even Broken Clocks, "3 - agreed".
    Settled before: the trance a cutscene, no save, no turn (the story review 7.3.4); Pyro not along (7.4); the clackers a sight, never a fight (10-01).
-   Leg three has no floor yet, so nothing on the road leads here: GC.MOUTH is the square leg three's opening will march to (HW.NEXT), and till then the doors are
+   Leg three's first floor opens on it since 12-23 (js/highway3.js, at GC.MOUTH); the doors still are
      deep16/?grimshow&beat=cut | bridge | room      a NEW GAME's four at level 7 at the passage's mouth, on the bridge, at the screen room's edge
    The floors are the highway's own kind (js/highway.js HW.ROWS and its tables), laid by its code. */
 'use strict';
@@ -98,6 +98,21 @@
   if (R.USE_NAME) { R.USE_NAME.grimRopes = 'the grimlocks\' ropes'; R.USE_NAME.grimRopesDown = 'the ropes down'; R.USE_NAME.grimDark = 'the great screen'; }
 
   // ---------------------------------------------------------------- WHAT STANDS ON THEM: the ropes, the colony under the bridge, the great screen (effects, drawn by the engine)
+  // THE GREAT SCREEN'S PANES (12-23, Griz: "unless we break into components is one bonus?", then "Yes to breakable panes"): three of them side by side, two squares of wall each, a thing of
+  // the foes' to be struck -- AC 13, 5 HP (the SRD's glass, and its Large fragile object: one good blow; at 15 the four lost more by going for them -- dev/grim-probe.py), nothing to it but blows, and Shatter. Each whole adds screenStep to the save against
+  // Beholda's Big Screen (js/mpmon.js MP.screenDC); one broken is dark; they go dark with her
+  GC.PANE = { n: 3, ac: 13, hp: 5 };
+  GC.panesUp = function (B) {
+    var y0 = GC.SCREEN[1] - ((B.map && B.map.def && B.map.def.grimY) || 0);
+    for (var i = 0; i < GC.PANE.n; i++) B.units.push({ id: 'pane' + i, pane: i, name: ['the left pane', 'the middle pane', 'the right pane'][i], kind: 'object', object: true, screenPane: true, spellProof: true, side: 'foe', x: GC.SCREEN[0] + i * 2 + (i ? 1 : 0), y: y0, size: 1,
+      hp: GC.PANE.hp, maxhp: GC.PANE.hp, ac: GC.PANE.ac, baseAC: GC.PANE.ac, threshold: 0, immune: ['poison', 'psychic'], condImmune: { all: true }, abil: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }, saves: {}, conds: {}, attacks: {}, speed: 0, init: 0, initRoll: -99, lvl: 1, prof: 0, sheet: null, facing: 0 });
+    G.setup(G.map, B.units); B.cache = null;
+  };
+  GC.panes = function (B) { return (B.units || []).filter(function (u) { return u.screenPane && !u.dead && u.hp > 0; }); };
+  GC.paneDown = function (B, u) { var n = GC.panes(B).length; D.sfx('crit'); B.card(['{c}' + u.name.charAt(0).toUpperCase() + u.name.slice(1) + ' of the great screen bursts and goes dark.{/}  {g}(' + (n ? 'Beholda\'s pull is weaker: ' + n + ' left' : 'none left: her pull is her own') + '){/}'], 320); };
+  // what breaking one is worth to the AI's four: the blow's share of it, by the turns her screens would take -- nothing once she is down
+  GC.PANEWORTH = 12;
+  GC.paneWorth = function (dmg, w) { var B = D.battle, up = B && B.units.some(function (u) { return u.kind === 'generalbeholda' && !u.dead && u.hp > 0; }); return up ? GC.PANEWORTH * Math.min(dmg, w.hp) / w.maxhp : 0; };
   GC.lit = function (B) { return !!(B && B.grimLit); };
   function at(x, y, z) { var c = D.iso.center(x, y, z || 0); return D.iso.toScreen(c.x, c.y); }
   GC.drawScreen = function (ctx, gz, n) { // (n: the one square's strip of it, so each is painted with its own square's wall)
@@ -106,7 +121,13 @@
     var quad = function (i0, i1, j0, j1) { var X = function (i) { return a.x + (b.x - a.x) * i; }, Y = function (i, j) { return a.y + (b.y - a.y) * i - 4 - h * j; }; ctx.beginPath(); ctx.moveTo(X(i0), Y(i0, j0)); ctx.lineTo(X(i1), Y(i1, j0)); ctx.lineTo(X(i1), Y(i1, j1)); ctx.lineTo(X(i0), Y(i0, j1)); ctx.closePath(); };
     ctx.save(); quad(n / S[2] - 0.004, (n + 1) / S[2] + 0.004, -0.1, 1.1); ctx.clip();
     ctx.fillStyle = '#2a2630'; quad(0, 1, 0, 1); ctx.fill();
+    var ps = B ? B.units.filter(function (u) { return u.screenPane; }) : [], pane = ps[Math.floor(n / (S[2] / GC.PANE.n))], broken = !!pane && (pane.dead || pane.hp <= 0);
+    if (broken) on = false;
     ctx.fillStyle = on ? '#4a2c78' : '#08080d'; quad(0.03, 0.97, 0.06, 0.94); ctx.fill();
+    if (broken) { // (the cracks, run out from where it was struck)
+      var c0 = (Math.floor(n / 2) * 2 + 1) / S[2]; ctx.strokeStyle = '#4a4658'; ctx.lineWidth = 1;
+      [[-0.15, 0.9], [-0.13, 0.3], [-0.05, 0.08], [0.06, 0.93], [0.14, 0.62], [0.12, 0.12]].forEach(function (q) { ctx.beginPath(); ctx.moveTo(a.x + (b.x - a.x) * c0, a.y + (b.y - a.y) * c0 - 4 - h * 0.5); ctx.lineTo(a.x + (b.x - a.x) * (c0 + q[0]), a.y + (b.y - a.y) * (c0 + q[0]) - 4 - h * q[1]); ctx.stroke(); });
+    }
     if (on) {
       quad(0.03, 0.97, 0.06, 0.94); ctx.clip();
       var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 4 - h / 2, dx = (b.x - a.x) / 2, dy = (b.y - a.y) / 2;
@@ -114,6 +135,7 @@
         var g = k / 150, an = g * 19 - t / 9, rr = g * 0.95, u = Math.cos(an) * rr, v = Math.sin(an) * rr;
         ctx.fillStyle = k % 3 ? '#e8dcf8' : '#b48cf0'; ctx.fillRect(Math.round(mx + dx * u), Math.round(my + dy * u + h * 0.46 * v), 2, 2);
       }
+      if (n % 2 === 0 && n) { ctx.fillStyle = '#2a2630'; quad(n / S[2] - 0.006, n / S[2] + 0.006, 0, 1); ctx.fill(); } // (the frame between two panes)
       ctx.fillStyle = 'rgba(255,255,255,' + (0.05 + 0.04 * Math.sin(t / 3)).toFixed(3) + ')'; quad(0.03, 0.97, 0.06, 0.94); ctx.fill();
     }
     ctx.restore();
@@ -173,7 +195,7 @@
   GC.watch = function (B) { // (how it ends: Beholda down, the screen goes dark, RULED 12-22; the General down, the grimlocks left rage, RULED 12-23 in place of 12-22's run -- GC.RAGE false is the run, for dev/grim-probe.py)
     var S = B.grimFight; if (!S) return;
     var of = function (k) { return B.units.filter(function (u) { return u.side === 'foe' && u.kind === k && !u.summon; }); }, down = function (l) { return l.length && l.every(function (u) { return u.dead || u.hp <= 0; }); };
-    if (!S.dark && down(of('generalbeholda'))) { S.dark = true; GC.screen(B, false); D.sfx('error'); B.card(['{c}Beholda is down.{/} The great screen goes dark.'], 300); }
+    if (!S.dark && down(of('generalbeholda'))) { S.dark = true; GC.screen(B, false); B.units.forEach(function (u) { if (u.screenPane) { u.hp = 0; u.dead = true; } }); D.sfx('error'); B.card(['{c}Beholda is down.{/} The great screen goes dark.'], 300); }
     if (!S.routed && down(of('generalgrim'))) {
       S.routed = true; var left = of('grimlock').filter(function (u) { return !u.dead && u.hp > 0; });
       // (12-23, Griz: "Grimlocks get barbarian rage when he goes down" -- in place of 12-22's run for the tunnel: +2 on their blows, blades and blows halved, a minute)
@@ -230,7 +252,7 @@
     yield 24;
     if (!f[GC.SEEN]) { f[GC.SEEN] = 1; if (HW.sceneRun) yield* HW.sceneRun(B, { name: 'General Grimlock Grim' }, function () { return (function* () { yield { say: GG.WORDS.order }; })(); }, {}); else yield* GG.scene(B); }
     var set = { list: GC.FOES.map(function (x) { return x[0]; }), at: [17, 5], how: 'out of the great screen', flag: GC.FLAG, trig: ['grimScreen'], music: 'boss', line: L.out,
-      place: function (B2, placed) { Gu.placeOn(B2, placed, GC.FOES, GC.MINGAP); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
+      place: function (B2, placed) { Gu.placeOn(B2, placed, GC.FOES, GC.MINGAP); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); GC.panesUp(B2); },
       onSpill: function (B2) { set.opening = Gu.seatOn(B2, GC.FOES, GC.MINGAP); } };
     GC.last = set; B.grimFight = { dark: false, routed: false };
     try { yield* M.inPlace(B, 'grimscreen', set); } finally { GC.lastEnd = B.grimFight; B.grimFight = null; }
@@ -254,7 +276,7 @@
     intro: 'The great screen snaps on, bright as noon. Beholda steps down out of it, and the stone round the walls gets up and is grimlocks.',
     from: 'the story build lane\'s M; his 10-18 pour and his 12-22 answers', won: 'THE SCREEN IS DARK.', foes: GC.FOES.map(function (f, i) { return { id: 'gc' + i, kind: f[0], at: [f[1], f[2]] }; }), wave: null });
   var enter0 = BP && BP.enter;
-  if (enter0) BP.enter = function () { var o = enter0.apply(this, arguments); if (this.fight && this.fight.id === 'hwgeneral' && !this.grimFight) { this.grimFight = { dark: false, routed: false }; this.grimLit = true; } return o; };
+  if (enter0) BP.enter = function () { var o = enter0.apply(this, arguments); if (this.fight && this.fight.id === 'hwgeneral' && !this.grimFight) { this.grimFight = { dark: false, routed: false }; this.grimLit = true; GC.panesUp(this); } return o; };
 
   // ---------------------------------------------------------------- THE DOORS (?grimshow, js/general.js GG.BEATS): his floors walked by a NEW GAME's four at level 7
   GC.LVL = 7;
