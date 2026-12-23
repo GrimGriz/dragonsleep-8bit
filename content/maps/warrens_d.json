@@ -136,7 +136,7 @@
 "tx": 2,
 "ty": 5,
 "dir": "right",
-"cond": "flag:stairHook & !flag:frontDoor & !flag:keeperWater",
+"cond": "flag:stairHook & !flag:frontDoor & !flag:keeperWater & !flag:stairSeal",
 "sfx": "stairs"
 }
 ],
@@ -559,13 +559,13 @@
 "x": 8,
 "y": 21,
 "tile": "sealCut",
-"cond": "flag:stairHook & !flag:keeperWater"
+"cond": "flag:stairHook & !flag:keeperWater & !flag:stairSeal"
 },
 {
 "x": 8,
 "y": 21,
 "tile": "ironBars",
-"cond": "flag:frontDoor & !flag:keeperWater"
+"cond": "flag:frontDoor & flag:stairHook & !flag:keeperWater"
 }
 ]
 }
