@@ -1726,6 +1726,7 @@
     // F.hookPrey: in its reach where it stands, or within its walk if it holds no line and no one else stands in its reach). A sergeant, built by its class, weighs the same in
     // js/tactics.js weaponPlans
     if (!grudge && D.features && D.features.hookPrey) { var hkP = D.features.hookPrey(B, u, hs); if (hkP) hs = [hkP]; }
+    if (!grudge && B.grimFight && !u.conds.taunted) { var gzP = D.generalCut.gazePrey(B, u, hs); if (gzP) hs = [gzP]; } // (the General's grimlocks at the gazed: js/generalcut.js, 12-23)
     // her man down (10-05, Griz: "and lady giant (rages?) and goes for window if her man goes down"): the roof guard takes up his work -- the glass hers now, whoever stands in her reach
     // on the way struck first (the mission's own rule, below), and the trolls that guarded him guard no one. Said once. And she rages (Griz, the same evening: "yeah, regular rage she
     // shouldn't have - storyline can cite unknown deific intervention or lady giant hormones"): the barbarian's Rage the grid already runs (features.js F.rageCond's shape) -- +2 on her
@@ -2100,6 +2101,7 @@
       // (THE RANKS FINISH WHAT THE HOOK HOLDS, 11-26: a footman's blow goes to the one on a fellow dragger's hook in this attack's reach, over the weakest -- js/features.js
       // F.hookHeldFor; the turn's own walk to that one is above, F.hookPrey)
       if (!atk.needsHeld && D.features && D.features.hookHeldFor) { var hkQ = pool.filter(function (w) { return D.features.hookHeldFor(B, u, w) && G.dist(u, w) <= G.reachOf(u, atk.reach); }); if (hkQ.length) pool = hkQ; }
+      if (!atk.needsHeld && B.grimFight && !u.conds.taunted) { var gzQ = D.generalCut.gazePrey(B, u, pool); if (gzQ && G.dist(u, gzQ) <= G.reachOf(u, atk.reach)) pool = [gzQ]; }
       if (grudgeP.length) pool = grudgeP;
       // (attached and riding -- the SRD's cloaker once its bite takes hold, the darkmantle: "can attack no other creature except the target", SRD 5.1 -- the rest of the
       // routine at the one it rides, nobody else: the bench of 11-08 had its tail at a wizard 10 ft off the turn its bite fastened on the rogue)

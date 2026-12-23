@@ -88,7 +88,7 @@
   // by name, at any level (as Higertha stands): ?npc=denny:5, the Pocket DM's seats
   NPC.NAMED.denny = { name: 'Denny', cls: 'mpmon', build: 'denny', named: true, look: 'denny_p3' };
   NPC.NAMED.beholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3' };
-  NPC.NAMED.generalbeholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3', lvl: 7, screenStep: 2 }; // (screenStep: each Big Screen she has shown makes the next one's save harder, MP.screenDC, 12-22) (hers out of the General's screen, a foe at 7: data/foes.js generalbeholda, js/generalcut.js, 12-22)
+  NPC.NAMED.generalbeholda = { name: 'Beholda', cls: 'mpmon', build: 'beholda', named: true, look: 'beholda_p3', lvl: 7, screenStep: 2, slam: '3d8', gazeHeavy: true }; // (screenStep: each Big Screen she has shown makes the next one's save harder, MP.screenDC, 12-22; slam: her Dice Slam's dice, and gazeHeavy: her gaze at the heavy one first, gazeMark, 12-23) (hers out of the General's screen, a foe at 7: data/foes.js generalbeholda, js/generalcut.js, 12-22)
   NPC.NAMED.rascal = { name: 'Rascal', cls: 'mpmon', build: 'rascal', named: true, look: 'rascal_p2' };
   NPC.NAMED.goose = { name: 'Goose', cls: 'mpmon', build: 'goose', named: true, look: 'goose_p1' };
 
@@ -107,6 +107,7 @@
       attacks: b.extraAttack && lvl >= b.extraAttack ? 2 : 1
     };
     if (spec.screenStep) h.screenStep = spec.screenStep;
+    if (spec.slam) h.slam = spec.slam; if (spec.gazeHeavy) h.gazeHeavy = true;
     MP.refill(h); // (the specials, and the fight's uses of the passives and the reactions)
     var rs = MP.RACES[b.kind].skill; if (rs) h.skills[rs] = mod(abil[rs === 'Perception' ? 'wis' : 'str']) + 2; // (the race's: an eye proficient in Perception, a lobstamonkee in Athletics)
     if (spec.loot) NPC.wear(h, spec.loot);
@@ -121,6 +122,8 @@
     u.kind = 'npcmpmon'; u.mpmon = h.build; u.mpSub = b.sub; u.race = b.kind; u.type = k.type; u.speed = k.speed;
     u.sheet = (o && o.sheet) || b.look;
     if (h.screenStep) { u.screenStep = h.screenStep; u.screens = 0; }
+    if (h.slam && u.weapon) u.weapon = Object.assign({}, u.weapon, { dice: h.slam }); // (all three of her dice land: 12-23, Griz, "Up melee damage" -- the General's Beholda alone)
+    if (h.gazeHeavy) { u.gazeHeavy = true; u.standSlam = true; } // (standSlam: she does not walk in to swing -- with the heavier dice she did, and was down sooner for it: dev/grim-probe.py)
     if (k.floats) { u.flies = true; u.floats = true; } // (the grid's flier, js/grid.js stepCost; `floats`: no higher than 5 ft, for flight at a height)
     if (k.climbs) u.climbs = k.climbs === true ? k.speed : k.climbs; // (a climb speed in feet, its walk's -- `true` read as 1 ft made the turn's climb 0, and no face could be climbed at all: the grid's rules, 10-15)
     if (k.noHands) u.noHands = true;
@@ -1073,7 +1076,7 @@
     if (!near) return false;
     var b = beholdaOf(B, u);
     if (u.mpSub === 'tank' && (bubbleOn(B, u) || !b || MP.left(b, 'A') <= 0)) return false;
-    var e = u.turn.move > 0 && !u.conds.restrained ? holdSquare(B, u, near) : null;
+    var e = u.turn.move > 0 && !u.conds.restrained && !u.standSlam ? holdSquare(B, u, near) : null; // (standSlam: the General's Beholda holds where she is, 12-23)
     if (e && (e.x !== u.x || e.y !== u.y)) yield* AI.walkTo(B, u, e);
     if (u.dead || u.hp <= 0 || B.over() || !u.turn.action) return true;
     var p = TX.plans(B, u)[0]; if (p && p.score > 0.5) { yield* p.go(); return true; } // (the walk may have brought something into reach)
@@ -1219,6 +1222,9 @@
   function gazeMark(B, u) {
     if (MP.left(u, 'B') <= 0 || u.turn.gazed) return null; // (one gaze a turn: her action took it)
     var ts = MP.gazeTargets(B, u).filter(function (w) { return !(w.conds.gazed && w.conds.gazed.ac >= MP.gazeAC(u.lvl)); });
+    // (the General's, 12-23, Griz: "baleful gaze ly": the Devotion paladin whose aura shuts her screen out -- the gaze is no charm, and it takes his AC -- till it holds; then the
+    // hardest to hit, and his grimlocks go for whoever wears it: js/generalcut.js GC.gazePrey)
+    if (u.gazeHeavy) return ts.sort(function (a, b) { var p = function (w) { var x = RU.auraOf(w); return x && x.devotion ? 1 : 0; }; return p(b) - p(a) || RU.ac(b) - RU.ac(a); })[0] || null;
     var on = ts.filter(function (w) { return nearFriends(B, u, w, 5); }).sort(function (a, b) { return b.hp - a.hp; })[0];
     return on || (MP.left(u, 'B') >= 2 ? ts.sort(function (a, b) { return TX.dpr(b) - TX.dpr(a); })[0] || null : null);
   }

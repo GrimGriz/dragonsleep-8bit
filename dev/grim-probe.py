@@ -4,7 +4,8 @@ levels and hit points, against the four. Griz: "think we need to up his level or
 Each row: won, the rounds, what the four had left, downs a fight, the round he fell in (counts by round), the round Beholda fell in, the grimlocks that got away; then her
 Big Screen: how many a fight, and for the 1st, 2nd ... the DC and the failed saves of those caught, the turns it took off the party and how many went at a friend, her other specials a fight.
 The fights of a cell run in several browsers at once, each on its own seeds; `seed=<n>` as a fourth argument starts from other dice.
-A cell may carry a third number, her screenStep (each screen's save that much harder than the last): 7x70x0,7x70x2; without it the game's own; 0 is every other Beholda's screen."""
+A cell may carry a third number, her screenStep (each screen's save that much harder than the last): 7x70x0,7x70x2; without it the game's own; 0 is every other Beholda's screen.
+A fourth, her slam's dice (7x70x2x3d8); a fifth, `old`, her gaze and his grimlocks as before 12-23."""
 import collections, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -21,6 +22,8 @@ WORKERS = min(6, os.cpu_count() or 4); CHUNK = 10
 def part(j):
     c, k, n = j; v = c.split('x'); q = {'mode': 'grimmeasure', 'glvl': v[0], 'ghp': v[1], 'lvl': LVL, 'n': str(n), 'seed': str(SEED + k)}
     if len(v) > 2: q['step'] = v[2]
+    if len(v) > 3: q['slam'] = v[3]
+    if len(v) > 4: q['old'] = '1'
     return c, bench16.run(q)
 
 
@@ -30,9 +33,11 @@ def screens(rows):
         e = [x['scr'][i] for x in rows if len(x['scr']) > i]; n = sum(a['n'] for a in e)
         out.append('#%d x%d DC %s failed %d/%d (%d open)' % (i + 1, len(e), '/'.join(str(d) for d in sorted(set(a['dc'] for a in e))), sum(a['f'] for a in e), n, sum(a['open'] for a in e)))
     did = collections.Counter()
-    for x in rows: did.update(x['did'])
+    hit = collections.Counter()
+    for x in rows: did.update(x['did']); hit.update(x['hit'])
     m = max(1, len(rows))
-    return '       screens %.1f a fight: %s | turns taken %.2f, at a friend %.2f | %s' % (sum(len(x['scr']) for x in rows) / m, ', '.join(out) or 'none', sum(x['dom'][0] for x in rows) / m, sum(x['dom'][1] for x in rows) / m, ' '.join('%s %.1f' % (k, v / m) for k, v in sorted(did.items())))
+    did_hit = ' | slams %.1f for %.1f | gazes at Lymen %.1f, held %.1f | grimlock blows %.1f, at the gazed %.1f' % tuple(hit[k] / m for k in ('slam', 'slamDmg', 'gazeLy', 'gazedLy', 'grim', 'grimGazed'))
+    return '       screens %.1f a fight: %s | turns taken %.2f, at a friend %.2f | %s' % (sum(len(x['scr']) for x in rows) / m, ', '.join(out) or 'none', sum(x['dom'][0] for x in rows) / m, sum(x['dom'][1] for x in rows) / m, ' '.join('%s %.1f' % (k, v / m) for k, v in sorted(did.items()))) + did_hit
 
 
 JOBS = [(c, k, min(CHUNK, N - k * CHUNK)) for c in CELLS for k in range((N + CHUNK - 1) // CHUNK)]

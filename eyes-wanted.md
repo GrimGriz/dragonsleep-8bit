@@ -21,9 +21,9 @@
 - commits: `d92dd1e9`
 
 ### 2026-12-23 -- the Beholda seat (a cloud seat, claude/laughing-rubin-waieu1) -- BEHOLDA'S SCREENS IN THE GENERAL'S FIGHT
-- built: each Big Screen's save 2 harder than the last (DC 15, 17, 19, 21), and she floats to aim it at whoever stands outside Lymen's aura (deep16/js/mpmon.js)
+- built: each Big Screen's save 2 harder than the last (DC 15, 17, 19, 21), and she floats to aim it at whoever stands outside Lymen's aura; her Dice Slam 3d8, at whoever comes to her; her gaze at Lymen first; the grimlocks go for the gazed (deep16/js/mpmon.js, deep16/js/generalcut.js)
 - see it: `deep16/?grimshow&beat=room`, or watched, `deep16/?fight=hwgeneral`
-- judge: whether the rising save reads on the card ("it pulls harder: +2"); whether standing by Lymen feels like the answer to her; his "try each screen makes her dominate save harder"
+- judge: whether the rising save reads on the card ("it pulls harder: +2"); whether standing by Lymen feels like the answer to her; his "try each screen makes her dominate save harder"; whether the grimlocks turning on a gazed Lymen shows, his "grimlock weighting heavy targets that been balefulled"
 - commits: on the branch
 
 ## HOW A CARD IS MADE -- the card seat's format

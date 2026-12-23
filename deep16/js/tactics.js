@@ -294,7 +294,7 @@
       return TX.dpr(t) * (fr.some(function (w) { return w.hp < w.maxhp * 0.6; }) ? 0.25 : 0.125) + 1;
     } : null;
     var squares = [here];
-    Object.keys(rm).forEach(function (k) { var e = rm[k]; if (e.stand && !(e.x === u.x && e.y === u.y) && !(M.globeLeaveHarm && M.globeLeaveHarm(B, u, e.x, e.y))) squares.push(e); }); // (never out of the globe that freed it: what it holds off takes hold again -- 11-14, the AI lane §2.8)
+    Object.keys(rm).forEach(function (k) { var e = rm[k]; if (e.stand && !(e.x === u.x && e.y === u.y) && !(M.globeLeaveHarm && M.globeLeaveHarm(B, u, e.x, e.y))) squares.push(e); }); if (u.standSlam) squares = [here]; // (the General's Beholda swings at who comes to her, and floats to nobody to do it: js/mpmon.js, 12-23) // (never out of the globe that freed it: what it holds off takes hold again -- 11-14, the AI lane §2.8)
     weapons(u).forEach(function (wp) {
       var n = attacksWith(u, wp), rng = wp.ranged ? wp.range[1] : G.reachOf(u, wp.reach);
       var best = null;

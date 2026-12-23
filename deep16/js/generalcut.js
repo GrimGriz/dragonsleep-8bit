@@ -161,6 +161,18 @@
   };
   var BP = D.Battle && D.Battle.prototype, sweep0 = BP && BP.sweep;
   if (sweep0) BP.sweep = function () { var o = sweep0.apply(this, arguments); if (this.grimFight) GC.watch(this); return o; };
+  // HIS GRIMLOCKS GO FOR THE GAZED (12-23, Griz: "with grimlock weighting heavy targets that been balefulled"): one of the other side wearing Beholda's Baleful Gaze, its AC down, in this
+  // grimlock's reach -- or in its walk, where the walk draws no blow (TX.walkToll: a blow is most of its 11 HP) -- is its prey, the heaviest armoured first.
+  // One beside it that a blow would likely drop comes before
+  GC.gazePrey = function (B, u, hs) {
+    if (!B.grimFight || u.kind !== 'grimlock' || u.side !== 'foe') return null;
+    var rch = G.reachOf(u), near = hs.filter(function (w) { return G.dist(u, w) <= rch; });
+    if (near.some(function (w) { return w.hp <= 8 && !w.object; })) return null;
+    var heavy = function (l) { return l.filter(function (w) { return w.conds && w.conds.gazed; }).sort(function (a, b) { return D.rules.ac(b) - D.rules.ac(a); })[0] || null; };
+    var on = heavy(near); if (on || !u.turn || !(u.turn.move > 0)) return on;
+    var rm = G.reach(u, u.turn.move);
+    return heavy(hs.filter(function (w) { var e = D.ai.approach(u, w, rm, rch); return e && G.dist(u, w, e.x, e.y) <= rch && !(near.length && D.tactics.walkToll(B, u, rm, e) > 0); }));
+  };
   // one who runs: the Dash for the tunnel, the blows of those beside it taken as it goes (js/ai.js bolt; its turn calls here); held, or the way shut, it cowers -- it does not fight on
   GC.run = function* (B, u) {
     var ex0 = B.fight.exit; B.fight.exit = GC.exitOf(B);

@@ -200,6 +200,19 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var p1B = MPB.screenPlan(BB, her); okBE('one stands off, ' + GB.dist(her, restB[2]) + ' ft from her: she aims at ' + (p1B && p1B.t.name) + ' (want ' + restB[2].name + '), open ' + (p1B && p1B.open) + ', from ' + (p1B && p1B.e ? p1B.e.x + ',' + p1B.e.y : 'where she is'), !!p1B && p1B.open === 1 && p1B.foes.indexOf(restB[2]) >= 0);
       // any other Beholda: her DC, however many
       var mine = D.npc.build('beholda:7', 7, 'party', { id: 'mineB' }); mine.screens = 3; okBE('any other Beholda of 7th: DC ' + MPB.screenDC(mine) + ', her own ' + mine.spellDC, !mine.screenStep && MPB.screenDC(mine) === mine.spellDC);
+      // 12-23, Griz: "Up melee damage, baleful gaze ly, with grimlock weighting heavy targets that been balefulled"
+      okBE('her Dice Slam here ' + her.weapon.dice + ', any other Beholda\'s ' + mine.weapon.dice, her.weapon.dice === '3d8' && mine.weapon.dice === '1d8');
+      pt.forEach(function (u) { delete u.conds.dominated; delete u.conds.gazed; }); her.feats.specialsA = 0; her.feats.specialsB = 3;
+      put(her, 16, 5); put(restB[0], 16, 9); put(restB[1], 14, 9); put(restB[2], 18, 9); put(lyB, 16, 14); BB.cache = null; RUB.startTurn(her); BB.active = her;
+      D.d = function () { return 1; }; runBE(D.ai.turn(BB, her)); D.d = dBE;
+      okBE('her turn, Lymen the farthest off: gazed ' + pt.filter(function (u) { return u.conds.gazed; }).map(function (u) { return u.name; }).join() + '; she walked in to no one (' + restB.concat([lyB]).filter(function (u) { return GB.dist(her, u) <= 5; }).length + ' beside her)', !!lyB.conds.gazed && !restB.some(function (u) { return u.conds.gazed; }) && !pt.some(function (u) { return GB.dist(her, u) <= 5; }));
+      var gr = BB.units.filter(function (u) { return u.kind === 'grimlock'; })[0]; gr.hp = gr.maxhp; gr.dead = false; BB.grimFight = BB.grimFight || { dark: false, routed: false };
+      var GCb = D.generalCut, prey = function () { BB.cache = null; RUB.startTurn(gr); var w = GCb.gazePrey(BB, gr, pt); return w ? w.name : 'none'; };
+      put(gr, 16, 10); put(restB[0], 15, 10); put(lyB, 17, 10); put(restB[1], 10, 14); put(restB[2], 22, 14);
+      var w1 = prey(); restB[0].hp = 6; var w2 = prey(); restB[0].hp = 900; put(lyB, 20, 10); var w3 = prey(); put(restB[0], 10, 13); var w4 = prey(); delete lyB.conds.gazed; var w5 = prey();
+      okBE('a grimlock\'s prey, Lymen gazed: both beside it ' + w1 + '; ' + restB[0].name + ' at 6 HP beside it ' + w2 + ' (its own way); Lymen past a walk that draws a blow ' + w3 + '; the way clear ' + w4 + '; no one gazed ' + w5, w1 === lyB.name && w2 === 'none' && w3 === 'none' && w4 === lyB.name && w5 === 'none');
+      lyB.conds.gazed = { by: her.id, name: her.name, ac: 3, dc: 15 }; put(restB[0], 15, 10); put(lyB, 17, 10); restB[0].hp = 100; lyB.hp = 900; BB.cache = null; RUB.startTurn(gr); BB.active = gr; var nGr = (BB.log || []).length; runBE(D.ai.turn(BB, gr));
+      var lgGr = (BB.log || []).slice(nGr).join(' | '); okBE('and its blow goes there, over the weaker one beside it: ' + (lgGr.match(/Grimlock[^|]*?> *\S+/) || [lgGr.slice(0, 160)])[0].replace(/\{\/?[a-z]*\}/g, ''), new RegExp('> *(\\{[a-z]\\})?' + lyB.name).test(lgGr));
     } catch (eBE) { D.d = dBE; repBE.errors.push(String(eBE && eBE.stack || eBE).slice(0, 900)); }
     var preBE = document.createElement('pre'); preBE.id = 'out'; preBE.textContent = 'BENCH16 ' + JSON.stringify(repBE); document.body.appendChild(preBE);
     return;
@@ -209,6 +222,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var repGM = { rows: [], errors: errs }, nmGM = D.npc.NAMED.generalgrim, fGM = D.FOES.generalgrim;
     if (+get('glvl', 0)) { nmGM.lvl = +get('glvl', 0); nmGM.maxLvl = 12; } if (get('ghp', '') !== '') fGM.hp = +get('ghp', 0) || undefined;
     if (get('step', '') !== '') D.npc.NAMED.generalbeholda.screenStep = +get('step', 0); // (0: her Big Screen as every Beholda's -- no harder save, no walk to aim it)
+    if (get('slam', '')) D.npc.NAMED.generalbeholda.slam = get('slam', '');
+    if (get('old', '')) { D.npc.NAMED.generalbeholda.gazeHeavy = false; D.generalCut.gazePrey = function () { return null; }; } // (old=1: her gaze and his grimlocks as before 12-23)
     for (var iGM = 0; iGM < n; iGM++) {
       D.seed = seed0 * 7919 + iGM * 104729;
       var bGM = new D.Battle({ ladder: true, fight: 'hwgeneral', bench: true, level: L }); D.battle = bGM; bGM.enter();
@@ -219,10 +234,13 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var scrGM = [], turnGM = [0, 0], doGM = {}, MPg = D.mpmon, scr0GM = MPg.screen, dt0GM = MPg.dominatedTurn, herGM = bGM.units.filter(function (u) { return u.kind === 'generalbeholda'; })[0], wrapGM = {};
       MPg.screen = function* (B, u, t) { var c = MPg.screenCatch(B, u, t).foes, e = { r: B.round, dc: MPg.screenDC ? MPg.screenDC(u) : u.spellDC, n: c.length, f: 0 }; scrGM.push(e); e.who = c.map(function (w) { return w.name; }); e.open = c.filter(function (w) { return !D.rules.immuneTo(w, 'charmed', u); }).length; yield* scr0GM.apply(this, arguments); e.got = c.filter(function (w) { return w.conds.dominated; }).map(function (w) { return w.name; }); e.f = e.got.length; };
       MPg.dominatedTurn = function* (B, w) { var n0 = (B.log || []).length; turnGM[0]++; var o = yield* dt0GM.apply(this, arguments); if (/it turns on/.test((B.log || []).slice(n0).join(' '))) turnGM[1]++; return o; };
-      ['bubble', 'spotlight', 'gaze', 'gazeA'].forEach(function (k) { wrapGM[k] = MPg[k]; MPg[k] = function* (B, u) { if (u === herGM) doGM[k] = (doGM[k] || 0) + 1; yield* wrapGM[k].apply(this, arguments); }; });
+      // (her slams and the damage they did; her gazes at the paladin and those that held; the grimlocks' blows, and how many went at one gazed)
+      var atk0GM = bGM.attack, hitGM = { slam: 0, slamDmg: 0, gazeLy: 0, gazedLy: 0, grim: 0, grimGazed: 0 };
+      bGM.attack = function* (a, t) { var hpA = t && t.hp, o; if (a && a.kind === 'grimlock' && a.side === 'foe') { hitGM.grim++; if (t.conds.gazed) hitGM.grimGazed++; } o = yield* atk0GM.apply(this, arguments); if (a === herGM && t) { hitGM.slam++; hitGM.slamDmg += Math.max(0, hpA - Math.max(0, t.hp)); } return o; };
+      ['bubble', 'spotlight', 'gaze', 'gazeA'].forEach(function (k) { wrapGM[k] = MPg[k]; MPg[k] = function* (B, u) { var tG = arguments[2], lyG = u === herGM && /^gaze/.test(k) && tG && tG.cls === 'paladin'; if (u === herGM) doGM[k] = (doGM[k] || 0) + 1; yield* wrapGM[k].apply(this, arguments); if (lyG) { hitGM.gazeLy++; if (tG.conds.gazed) hitGM.gazedLy++; } }; });
       var rGM = drive(bGM), pGM = bGM.units.filter(function (u) { return u.side === 'party' && !u.summon; });
       repGM.rows.push({ res: rGM, r: bGM.round, gr: fellGM.generalgrim || 0, be: fellGM.generalbeholda || 0, away: bGM.units.filter(function (u) { return u.kind === 'grimlock' && u.fled; }).length,
-        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length, scr: scrGM, dom: turnGM, did: doGM });
+        left: pGM.reduce(function (s, u) { return s + Math.max(0, u.hp); }, 0) / pGM.reduce(function (s, u) { return s + u.maxhp; }, 0), downs: pGM.filter(function (u) { return u.hp <= 0; }).length, scr: scrGM, dom: turnGM, did: doGM, hit: hitGM });
       MPg.screen = scr0GM; MPg.dominatedTurn = dt0GM; Object.keys(wrapGM).forEach(function (k) { MPg[k] = wrapGM[k]; });
     }
     var preGM = document.createElement('pre'); preGM.id = 'out'; preGM.textContent = 'BENCH16 ' + JSON.stringify(repGM); document.body.appendChild(preGM);
