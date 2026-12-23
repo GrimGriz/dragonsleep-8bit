@@ -66,6 +66,7 @@ It lies in the treasury, the strongroom off the throne room (js/solskaft.js SK.T
 
 ### 6. hw_sealroad -- the last stretch below Third Lamp
 - **Floor:** 30 x 44, road x 20-23; the third leg's seals in the walls, whole; one of them, in the EAST wall, is a gallery's neck wide.
+- **The switches (built, js/warway.js):** `HW.wideCut(flags)`, the seal is cut (`wordBelow` or `raidWon`); `HW.warOpen(flags)`, the way behind it may be walked (`raidWon`).
 - **Two states:** before `wordBelow` that seal is whole and there is nothing to do but look (a Ledger-Lamp shows it white; rough stone behind it, old silk in the cracks). After, it is cut FROM INSIDE, its runes face down on the paving, crates dragged through it. The cut is the mouth of the Cocoon Gallery, "off the road below Third Lamp" (cocoon-gallery).
 - **Optional:** the seam and its two xorns (RULED 10-14: "Pull the seam or put it optional"). Left out of the queue's first run; an item at the end if there is time.
 
