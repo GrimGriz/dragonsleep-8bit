@@ -270,7 +270,7 @@
     // ================================================================ NIGHTS 1 AND 2: the crew at the wheel on the daytime way, the seal not yet cut. With the Keeper
     // standing, the one in the vizard is at the water's edge (the head of this file). Stopped here, nothing leaves the tomb. No figures stand at a wheel on the
     // grid: the row plays this over Geirmund's wedge (ST.sceneFor, stairNight)
-    wheel: { who: 'hask', what: 'at the wheel, on the daytime way', turns: 6, leave: 'LEAVE', place: 'The Warrens',
+    wheel: { who: 'hask', what: 'at the wheel, on the landing', turns: 6, leave: 'LEAVE', place: 'The Warrens',
       open: function (S) {
         S.narr(`A wheel is turning on the landing, over the drowned stair: a man at the bar, a man on the bellows, and pipe running back out of the water and up the way you came. Four of them, and one lamp.`);
         if (keeper(S)) { S.f.stairRing = 1; S.narr(`At the water's edge beyond them stands a fifth, quite still, in a crude vizard off vice row. A ring of grey filings is poured on the stone round the stair's mouth, and the water inside it does not move.`); }

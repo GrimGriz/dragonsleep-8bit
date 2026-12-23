@@ -59,7 +59,7 @@
   ST.crewOut = function (f) { return ST.open(f) && !f.crewDealt && !f.crewCut; };
   ST.atWheel = function (f) { return ST.crewOut(f) && ST.phase(f) === 'pump' && ST.dark(ST.now()); };
   ST.atDead = function (f) { return ST.crewOut(f) && ST.phase(f) === 'dead'; };
-  ST.wheelStands = function (f) { return !!f.stairClock && !f.stairStopped && !f.keeperWater; };
+  ST.wheelStands = function (f) { return !!f.stairClock && !(f.stairStopped && f.stairDone) && !f.keeperWater; }; // (till they are through the door with her)
   ST.leftSaid = function (f) { return Math.max(0, 3 - ST.nights(f)); };
   ST.solved = function (f) { var t = ST.now(); return !!(f.stairTask && f.stairDue != null && t != null && t > f.stairDue && !f.sackReturned && !f.stairDone); };
   ST.dawnsLeft = function (f) { return Math.max(0, Math.ceil((f.stairDue - ST.now()) / 24)); };
@@ -283,9 +283,9 @@
   ST.trailBeat = function (s) { if (H.trail) H.trail('beat', 'the drained stair: ' + s); };
   // settled: the door, the shield's warrant, and what it pays
   ST.settle = function (B, how) {
-    var f = B.roam.flags; if (f.stairDone) return; f.stairDone = 1; f.stairHow2 = how; f.frontDoor = 1; delete f.stairLate; delete f.stairSeal;
+    var f = B.roam.flags; if (f.stairDone) return; f.stairDone = 1; f.stairHow2 = how; f.frontDoor = 1; if (f.pin === 'onelaw' && !f.pyroSends1) f.pin = 'theking'; delete f.stairLate; delete f.stairSeal;
     if (how !== 'solved' && !f.shieldTaken) f.warrantShield = 1;
-    ST.trailBeat(how); if (ST.pay) ST.pay(B, how);
+    ST.trailBeat(how);
   };
   ST.taskOn = function (B) { var f = B.roam.flags, t = ST.now(); f.stairTask = 1; delete f.stairLate; f.stairDue = (ST.nightOf(t) + ST.DAWNS) * 24 + 5; if (f.skylightsWon || f.skylightsAway) f.stairSky = 1; ST.trailBeat('three things, three dawns'); };
   ST.paidOff = function (B, first) { var f = B.roam.flags; C.state(B).silver(ST.CUT_SILVER); f.stairCut = 1; D.sfx('coin'); SK.renownDown(); B.card(R.wrap([L.cut[0]].concat(C.L('deep.renownDown'), first ? [L.cut[1]] : [])), 260); };
@@ -325,16 +325,18 @@
   ST.lay = function (B) { // (the four stood there, their lamp lit, and the fifth while the Keeper is in the water)
     var f = B.roam.flags, WH = ST.WHEEL, R0 = B.roam; if (R0.stairLaid) return; R0.stairLaid = 1;
     Object.keys(WH.AT).forEach(function (id) { ST.stand(B, id, [WH.AT[id]]); });
-    if (!f.keeperDone) { var u = ST.stand(B, 'crewA', [WH.FIFTH]); if (u) { u.npc = 'fifth'; u.name = 'A man in a vizard'; u.id = 'ss_fifth'; if (D.SHEETS.eldermage_p1) u.sheet = 'eldermage_p1'; u.facing = D.spr.facingFor(0, 1); } }
+    if (!f.keeperDone) { var u = ST.stand(B, 'crewA', [WH.FIFTH]); if (u) { u.npc = 'fifth'; u.name = 'A man in a vizard'; u.id = 'ss_fifth'; if (D.SHEETS.bandit_p1) u.sheet = 'bandit_p1'; u.facing = D.spr.facingFor(0, 1); } }
     ST.lampOn(true);
   };
   ST.lampOn = function (on) { var d = R.def; if (!d || !d.wet) return; d.ownLights = (d.ownLights || []).filter(function (l) { return l.id !== 'stairLamp'; }); if (on) d.ownLights.push({ id: 'stairLamp', kind: 'map', x: ST.WHEEL.LAMP[0], y: ST.WHEEL.LAMP[1], bright: 10, dim: 20, color: 'fire', flame: true, seep: true }); };
   ST.lift = function (B) { B.roam.stairLaid = 0; ST.clear(B); ST.lampOn(false); };
+  ST.cam = function* (B, at) { var t = B.roam.token, q = at || [t.x, t.y]; if (B.camTo) yield* B.camTo({ gx: q[0], gy: q[1], gz: B.map.gz(q[0], q[1]) }, D.iso.zoom, 24); if (D.ui && D.ui.clampCam) D.ui.clampCam(); }; // (as js/solskaft.js SK.camOn: the view to them and back)
   ST.wheelScene = function* (B) {
     var R0 = B.roam, t = R0.token; R0.path = null; t.anim = 'idle'; t.animT = B.t; ST.lay(B);
     B.units.forEach(function (u) { if (u.stairFig) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); });
+    yield* ST.cam(B, [21, 21]); yield 20;
     yield* ST.play(B, 'wheel');
-    if (R.def && R.def.wet && B.roam === R0) ST.clear(B, 'fifth');
+    if (D.top() === B && R.def && R.def.wet) { ST.clear(B, 'fifth'); yield* ST.cam(B, null); }
   };
   ST.wheelFight = function* (B, S) {
     var R0 = B.roam, f = R0.flags, Gu = D.gulch, WH = ST.WHEEL, F0 = D.fight && D.fight('crew'), spec = SK.CREW.IDS.map(function (id) { return [ST.kindOf(id)].concat(WH.AT[id]); });
@@ -453,19 +455,17 @@
 
   // ================================================================ THE JOURNAL: the whole way by it alone
   var CAMP = 'the Warrens\' mouth camp: off Silverton\'s east edge by the feed track, over the bridge.', DOWN = 'Through Skarn\'s gate at the mouth camp, up the drift, the daytime way down, past the wet to the landing with the mark.';
-  ST.MISSION = { id: 'onelaw', show: 'flag:stairWord|flag:stairClock', done: 'flag:stairDone & flag:pyroSends1|flag:sackKept|flag:asmundTaken',
+  ST.MISSION = { id: 'onelaw', show: 'flag:stairWord & !flag:asmundTaken|flag:stairClock & !flag:asmundTaken|flag:stairDone', done: 'flag:stairDone', // (what it pays: ST.PAY, below)
     name: function (st) { return st && st.flags.stairClock ? 'The Drained Stair' : 'Old Hob Is Asking'; },
     text: function (st) {
       var f = st.flags; if (!f.stairClock) return 'Old Hob at the Warrens has sent word round the town that he is looking for you. Hob does not ask for anybody.';
-      if (f.stairDone) return f.stairSolved ? 'The king of Sólskaft went up for the dead\'s three things himself.' : 'The ledger has written you in, and Sólskaft\'s front door opens for you.';
       if (f.stairTask) return 'The night crew cut the door and sold what they took off Geirmund\'s dead: Thora\'s mail, Ari\'s hammer, Svala\'s ring. Ingrith reads the count to her king on the third dawn. ' + ST.dawnsSaid(f);
       return 'Somebody is pumping the water off the Flooded Stair by night, and there is a dwarven door at the bottom of it. Gull, Brennan, Kess' + (st.party.some(function (h) { return (h.key || h.id) === 'vivian'; }) ? ' and Brennock' : '') + ' on the Shaft Rows and at the forge may know who, and how, and for whom. ' + ST.nightsSaid(f);
     },
-    doneText: function (st) { var f = st.flags; return SK.shutBy(f) ? 'Sólskaft is shut to you.' : f.stairSolved ? 'The king fetched them himself. He has seen who kept him waiting.' : 'The ledger has a line for surface folk who kept a promise that was not theirs.'; },
+    doneText: function (st) { var f = st.flags; return f.stairSolved ? 'The king fetched them himself. He has seen who kept him waiting.' : 'The ledger has a line for surface folk who kept a promise that was not theirs.'; },
     steps: function (st) {
       var f = st.flags, p = ST.phase(f), first = !f.skarnOk ? [{ map: 'warrens_a', npc: 'skarn', where: 'Skarn, the Warrener, at the mouth camp: the way down is behind his gate. Ask him for work past the pens. ' + ST.nightsSaid(f) }] : [];
       if (!f.stairClock) return [{ map: 'warrens_a', npc: 'hobCamp', where: 'Old Hob, by the kitchen at ' + CAMP }];
-      if (f.stairDone) return [].concat(SK.packKeeps && SK.packKeeps(st) ? [{ key: 'sack', sk: 'wedge', where: 'The crew\'s sack goes back on the bodies it came off: the pried niches, at the near end of the top tier in the tombs.' }] : [], [{ key: 'king', sk: 'king', npc: 'pyro', where: 'The king, at the vault doors: up Rekknar\'s stair out of the tombs, or in off the Gate Plaza at the foot of the Edifice.' }]);
       if (f.stairTask) {
         var out = [], d = ' ' + ST.dawnsSaid(f);
         if (!f.thingMail) out.push({ key: 'things', sk: 'town', npc: 'vera', where: 'Vera, on the Shaft Rows, buys what nobody asks about. Then Brennan\'s forge, and Kess\'s door.' + d });
@@ -479,10 +479,19 @@
   ST.nightsSaid = function (f) { var n = ST.nights(f), dark = ST.dark(ST.now()); return n <= 1 ? (dark ? 'Tonight, and one night more.' : 'Two nights left: tonight and tomorrow. WAIT, in the menu, passes the hours.') : n === 2 ? (dark ? 'Tonight is the last of it.' : 'One night left: tonight.') : ''; };
   ST.dawnsSaid = function (f) { var d = ST.dawnsLeft(f); return d <= 0 ? 'The third dawn has come.' : d === 1 ? 'The next dawn is the third.' : (d === 2 ? 'Two' : d === 3 ? 'Three' : 'Four') + ' dawns left.'; };
   SK.packKeeps = function (st) { return C.count(st, 'crewsack') > 0 && !st.flags.sackReturned; };
+  // and the king, where it leaves them (the first game's mission of that name, content/quests.json theking): the sack back first, if they have it
+  ST.KING = { id: 'theking', name: 'The King at the Door', show: 'flag:stairDone', done: 'flag:pyroSends1|flag:sackKept|flag:asmundTaken',
+    text: function (st) { return st.flags.stairSolved ? 'The king of Sólskaft went up for the dead\'s three things himself. He says he will see the ones he waited for.' : 'The ledger has written you in, and Sólskaft\'s front door opens for you. Go and see the king.'; },
+    doneText: function (st) { return SK.shutBy(st.flags) ? 'Sólskaft is shut to you.' : 'He has seen you. He walks nobody down his road he has not looked in the eye.'; },
+    steps: function (st) { return [].concat(SK.packKeeps(st) ? [{ key: 'sack', sk: 'wedge', where: 'The crew\'s sack goes back on the bodies it came off: the pried niches, at the near end of the top tier in the tombs.' }] : [], [{ sk: 'king', npc: 'pyro', where: 'The king, at the vault doors: up Rekknar\'s stair out of the tombs, or in off the Gate Plaza at the foot of the Edifice.' }]); } };
   ST.HOUSE = { id: 'stairhouse', name: 'The Face by the Water', show: 'flag:stairMask & flag:stairDone', done: 'flag:stairFifth',
     text: 'A vizard off vice row, left on the landing by the man who held the Keeper\'s water still. Somebody hired it by the night.', doneText: 'The ledger has ruled a column for a purse.',
     steps: [{ 'if': '!flag:stairHouse', sk: 'booth', where: 'The Vizardry mask-booth, on vice row in Silverton: show them their own mask.' }, { key: 'house', where: 'Tell Ingrith whose mask it was, the next time she is in front of you: at First Lamp, or by the wheel in Sólskaft\'s treasury.' }] };
-  C.OWN_QUESTS = C.OWN_QUESTS.filter(function (q) { return q.id !== 'onelaw' && q.id !== 'stairhouse'; }).concat([ST.MISSION, ST.HOUSE]); ['onelaw', 'stairhouse'].forEach(function (id) { if (C.QUESTS.indexOf(id) < 0) C.QUESTS.push(id); });
+  C.OWN_QUESTS = C.OWN_QUESTS.filter(function (q) { return ['onelaw', 'theking', 'stairhouse'].indexOf(q.id) < 0; }).concat([ST.MISSION, ST.KING, ST.HOUSE]); ['onelaw', 'theking', 'stairhouse'].forEach(function (id) { if (C.QUESTS.indexOf(id) < 0) C.QUESTS.push(id); });
+  // WHAT THEY PAY each of the four (Griz, 12-23: "Everything that is completed gets a mission reward"): js/roadpay.js's one table. Sized so a party that comes to it new at 4 leaves it at 5, by
+  // whichever end: too late pays the same, once its task is done or the king has done it for them
+  ST.PAY = { onelaw: [3800, 'stairDone'], stairhouse: [500, 'stairFifth'] };
+  if (HW && HW.PAY && HW.PAY.add) Object.keys(ST.PAY).forEach(function (id) { HW.PAY.add(id, ST.PAY[id][0], ST.PAY[id][1]); });
   // its marks: the booth and the vault doors on the street, the camp's Hob, the wedge and the king in the halls
   H16.SITE_OF.hobCamp = 'warrens';
   var pin0 = H16.pinSq;
@@ -502,6 +511,7 @@
       if (f.stairTask && !sack) return R.def && R.def.key === SK.BELOW ? [SK.BELOW, 31, SK.Y(1)] : [SK.KEY, 18, SK.Y(0)]; // (up to the town, by the way they came in)
       return sack || f.stairLate || ST.atDead(f) ? [SK.BELOW, 29, SK.Y(4), 'use', 'niche'] : null;
     };
+    WY.WANT.theking = WY.WANT.onelaw;
     WY.TOWN[SK.BELOW] = [[SK.KEY, [7, SK.Y(13)]]]; WY.TOWN[SK.KEY].push([SK.BELOW, [7, SK.Y(13)]]);
   }
 
@@ -522,4 +532,33 @@
     } };
   };
   if (props0) D.walls.props = function (B) { var out = props0.apply(this, arguments); if (B && B.roam && B.map && R.def && R.def.wet && B.roam.flags && (ST.wheelStands(B.roam.flags) && ST.inPlay(B))) out.push(ST.wheelProp(B)); return out; };
+
+  // ================================================================ THE MISSION'S DOORS: deep16/?stairplay (&beat=<id>): a NEW GAME staged at a turn of it and then the player's, the real mission on its own flags
+  var KNOW = { stairWord: 1, stairClock: 1, stairHint: 1, stairRing: 1 }, ALL = Object.assign({ stairWho: 1, stairWhoBy: 'gull', stairHow: 2, stairPaid: 1, stairPaidBy: 'brennock', stairKnows: 1, stairWhen: 1 }, KNOW), WET = [31, 22]; // (the first game's square: the passage's middle, 22,12 on the grid)
+  ST.BEATS = [ // (day: the count's own day when `n`, the night of it they stand in)
+    { id: 'word', near: 'marta', hour: 9, label: 'THE WORD: Marta, on the first morning it can be heard', note: 'Beside Marta\'s stall on day 10. E on her. The whole mission from here, by the journal.', flags: {} },
+    { id: 'count', near: 'gull', n: 1, hour: 15, label: 'THE COUNT RUNNING: the first afternoon, two nights left', note: 'On the Shaft Rows, Hob\'s count had. Ask Gull, Brennan, Kess, Brennock, then WAIT for dark and go down.', flags: KNOW },
+    { id: 'wheel', wet: WET, n: 1, hour: 21, label: 'THE WHEEL: the first night, a few steps from the landing', note: 'The Wet after dark, everything asked in town. Walk down the passage to the landing.', flags: ALL },
+    { id: 'cold', wet: WET, n: 2, hour: 22, label: 'THE WHEEL, NOTHING ASKED: the second night', note: 'The same passage, the last night of it, with only Hob\'s word.', flags: KNOW },
+    { id: 'dry', wet: WET, n: 3, hour: 14, label: 'THE THIRD DAY: the stair dry, its door still whole', note: 'By day. Down the passage and onto the dry steps. WAIT for dark and the door is cut.', flags: KNOW },
+    { id: 'dead', below: [31, 9], n: 3, hour: 22, label: 'THE THIRD NIGHT: the crew at Geirmund\'s wedge', note: 'In the tombs\' east hallway, everything asked. Walk south toward the Warrens\' stair.', flags: ALL },
+    { id: 'late', below: [31, 9], n: 5, hour: 11, label: 'TOO LATE: the wedge robbed and nobody there but Ingrith', note: 'Two days after the third night. She comes to them: three things, three dawns.', flags: KNOW },
+    { id: 'things', near: 'vera', n: 5, hour: 13, task: 3, label: 'THREE THINGS, THREE DAWNS: Vera, Brennan, Kess', note: 'Beside Vera with Ingrith\'s asking had. Get the three back, then down to the wedge.', flags: Object.assign({ stairTask: 1 }, KNOW) },
+    { id: 'solved', near: 'marta', n: 8, hour: 11, task: 0, label: 'THE THIRD DAWN GONE BY: the king has been up', note: 'On the street the morning after. Then the vault doors, and Pyro.', flags: Object.assign({ stairTask: 1 }, KNOW) },
+    { id: 'king', key: SK.KEY, at: [18, 4], n: 2, hour: 9, label: 'PYRO, to the ones the ledger wrote down', note: 'Inside the vault doors, the stair saved. E on the king.', flags: Object.assign({}, ALL, { stairDone: 1, stairStopped: 1, frontDoor: 1, crewDealt: 1, warrantShield: 1, stairMask: 1, fiveRecovered: 1 }) },
+    { id: 'house', key: SK.KEY, at: [9, 30], n: 6, hour: 12, label: 'THE HOUSE BEHIND THE CREW, brought to Ingrith', note: 'In the treasury, the booth\'s word had. E on Ingrith.', flags: Object.assign({}, ALL, { stairDone: 1, stairStopped: 1, frontDoor: 1, crewDealt: 1, warrantShield: 1, stairMask: 1, stairHouse: 1, pyroSends1: 1, captainHome: 1, pyroArrived: 1 }) }
+  ];
+  ST.stage = function (bt) {
+    var rec = bt.near ? C.serviceStage({ near: bt.near }) : H.fresh(), at = bt.near ? rec.at : null, day = ST.FIRST_DAY + (bt.n ? bt.n - 1 : 0), S;
+    Object.assign(rec.flags, { councilNotice: 1, councilSeen: 1, tallyMet: 1, hobMet: 1, skarnOk: 1, skarnGateOpen: 1, fiveRecovered: 1, fiveDone: 1, shifts: 1, reachedInn: 1, skylightsTold: 1, stairSky: 1 }, bt.flags); rec.renown = Math.max(3, rec.renown || 0);
+    if (bt.n) { rec.flags.stairT = W.tAt(ST.FIRST_DAY, 12); rec.flags.pin = bt.flags.stairDone ? 'theking' : 'onelaw'; }
+    if (bt.task != null) rec.flags.stairDue = bt.task ? (ST.nightOf(W.tAt(day, bt.hour)) + bt.task) * 24 + 5 : W.tAt(day, 5);
+    rec.at = { town: null }; rec.world = null; H.begin(rec, 0, null); S = W.state && W.state(); if (S) S.t = W.tAt(day, bt.hour); ST.sync(H.cur.flags);
+    if (at && at.town) { H.toTown(at.town, at.gate || 'west', at.sq, at.dir); return; }
+    if (bt.wet || bt.below) H.add(H.cur.inv, 'torch', 2);
+    var key = bt.wet ? 'wet' : bt.below ? SK.BELOW : bt.key, sq = bt.wet ? bt.wet : bt.below || bt.at, nb = R.make('?roam=' + key + '&hour=' + bt.hour, { save: H.living(H.cur), opts: bt.wet ? { at8: bt.wet.slice(), dir: 'left' } : { at8: [sq[0], SK.Y(sq[1])] }, house: true }), en = nb.enter;
+    nb.enter = function () { en.apply(this, arguments); var L16 = D.light, tk = this.roam.token; if (this.dark && L16 && (bt.wet || bt.below) && !this.roam.members.some(function (u) { return u.torch; })) { tk.torch = { lit: true, kind: 'torch' }; L16.regrip(tk); } }; // (a torch in a hand, as the drafts' door does: js/stairshow.js)
+    D.push(nb);
+  };
+  ST.show = function (q) { return new R.WetShow(q, { kind: 'stairplay', beats: ST.BEATS, play: ST.stage, title: '{y}THE DRAINED STAIR, IN PLAY{/} -- a new game set down at each turn of the mission (a show)' }); };
 })();
