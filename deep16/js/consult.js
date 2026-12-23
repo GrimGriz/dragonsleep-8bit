@@ -36,7 +36,8 @@
       res.go = (yield sc.askBy(WHO.ingrith, [R.say8('deep.ingrithWaits')], ['WALK HER DOWN', 'NOT YET'], 'attentive')) === 0;
     });
     f.ingrithAsked = 1; if (!r || !r.go) return;
-    f.ingrithEscort = 1; B.units = B.units.filter(function (u) { return u.npc !== 'ingrithToll'; }); D.grid.setup(B.map, B.units); B.cache = null;
+    f.ingrithEscort = 1; B.units = B.units.filter(function (u) { return u.npc !== 'ingrithToll'; }); R.def.src8.triggers = (R.def.src8.triggers || []).filter(function (t) { return t.npc !== 'ingrithToll' && t.id !== 'talk:ingrithToll'; }); // (nor a word to have with nobody: the hint read "talk:ingrithToll")
+    D.grid.setup(B.map, B.units); B.cache = null;
     M.guestIn(B, 'ingrith'); CS.set(B); D.sfx('levelup'); B.card(R.wrap([R.say8('deep.ingrithJoins')]), 320); WY.tend(B); yield 30;
   };
   // she cannot be lost on the way: down at 0, up at 1 when it is over

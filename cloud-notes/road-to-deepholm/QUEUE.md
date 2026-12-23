@@ -1,7 +1,7 @@
 # The queue -- the road to Deepholm's door
 
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
-`building (eyes):` nobody (item 22 looked at twice; the consult, 20, is still to be looked at once it lands)
+`building (eyes):` nobody (item 22 done, looked at twice, the consult too)
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
 `building (label):` nobody
@@ -146,7 +146,7 @@ What the first report left, where code could settle it; the answers nobody had p
 | The Skylights, with the king | The runner and his words right. **Fixed:** he stood on top of the party. The one fight watched, the computer playing at 7, was lost to the glass in round 13. |
 | The Skylights, in Silverton, and told after by Thyra | Right. The fight there was watched to round 7. |
 | A hut night on the road, and the blades outside it | Right. **Fixed:** the morning said the dome thinned and went, and no dome was ever drawn. There is one now, in code. |
-| The consult (20) | Not landed when this was written. Not looked at. |
+| The consult (20): the king's word, Ingrith at the counter, the door, the toll, the king after | Right, and the open door is the best picture on the road. **Fixed:** with her gone from the counter, the hint line read "E: talk:ingrithToll". The walk down with her, floor by floor, was not looked at. |
 
 - **Checks changed because the behaviour did:** `roaddoor1223` reads Dagny's three lines from wherever the road held left her.
 - **Benches run on the merged tree, all clean:** `roadseen`, `roadpetition`, `roadword`, `roadafter`, `roadnest`, `roadhold`, `roadcleric`, `roadblades`, `roaddoor`, `roadraid`, `roadpinned`, `skycall`, `skyfight`, `fieldrest`.
