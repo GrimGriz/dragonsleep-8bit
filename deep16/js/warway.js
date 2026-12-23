@@ -42,6 +42,7 @@
     helloG: 'The neck is south, and the king\'s road past it. Ahead there is a ledge, and a way on under its east end.',
     helloGEmpty: 'The gallery is empty. The neck is at the south end, the giant\'s cut comes in on the west side, and there is a way on under the ledge, east.',
     arriveG: 'The neck opens out. Stalagmites, a pool with no ripple on it, and along the far wall a row of cocoons, old ones, the size of people.',
+    stirG: 'Then the stalagmites move.', // (over the fight, once the two have been shown)
     seeG: 'Two drow on the ledge, one of them already pointing. They are not looking at the stalagmites. They want you to not look at them either.',
     againG: 'They have not gone after you. They are back on the ledge, and the stalagmites are very still.',
     doneG: ['The last of them folds up among the stalagmites with its legs drawn in, and the pool settles. There is a silk collar on it, plaited, with a hand\'s length of lead still tied on.', 'They were left here to watch the neck. They were facing the wrong way for that: they were watching the road down, behind them, as well.'],
@@ -333,7 +334,8 @@
   var halt = function (B) { var t = B.roam.token; B.roam.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('popup'); };
   HW.SCRIPTS2['hw2:gallery'] = function* (B) {
     var f = B.roam.flags; if (f.galleryWon) return; halt(B); var first = !f.gallerySeen; f.gallerySeen = 1;
-    if ((yield* WR.fight(B, { why: 'hwgallery', flag: 'galleryWon', foes: WR.GFOES, line: first ? L.seeG : L.againG, back: function (t) { return t.y >= 19 && t.x > 6 ? [15, 28, [0, -1]] : t.x < 13 ? [1, 17, [1, 0]] : [30, 7, [-1, 0]]; } }))) { B.card(R.wrap(L.doneG), 480); yield 40; }
+    if (first && !HW.sceneRun) { var sG = yield* HW.showAt(B, [WR.GFOES[0][1], WR.GFOES[0][2] + 1], WR.GFOES.slice(0, 2), { id: 'ledgeglow', kind: 'map', x: WR.GFOES[0][1] - 1, y: WR.GFOES[0][2], bright: 10, dim: 15, color: 'violet' }); B.card(R.wrap([L.seeG]), 220); yield 130; yield* HW.showOff(B, sG, true); }
+    if ((yield* WR.fight(B, { why: 'hwgallery', flag: 'galleryWon', foes: WR.GFOES, line: first ? (HW.sceneRun ? L.seeG : L.stirG) : L.againG, back: function (t) { return t.y >= 19 && t.x > 6 ? [15, 28, [0, -1]] : t.x < 13 ? [1, 17, [1, 0]] : [30, 7, [-1, 0]]; } }))) { B.card(R.wrap(L.doneG), 480); yield 40; }
   };
   HW.SCRIPTS2['hw2:hold'] = function* (B) {
     var f = B.roam.flags; if (f.drowholdWon) return; halt(B);
