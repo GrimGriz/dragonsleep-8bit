@@ -736,17 +736,20 @@
   function healed(t, hf) { return [say('g.healed', { name: t.name, n: hf.n })].concat(hf.woke ? [say('g.comesRound', { name: t.name })] : []); }
   var ILLS = ['poisoned', 'paralyzed', 'blinded', 'deafened'];
   function cure(t) { var cc = t.conds || {}, ills = ILLS.filter(function (k) { return cc[k]; }); ills.forEach(function (k) { delete cc[k]; }); Object.keys(cc).forEach(function (k) { var v = cc[k]; if (v && typeof v === 'object' && v.linked === 'poisoned') delete cc[k]; }); return ills.length; }
+  FD.tentRest = function (party) { party.forEach(function (x) { if (!down(x)) x.hp = Math.min(x.maxhp, x.hp + Math.ceil(x.maxhp / 2)); DS.R.refresh(x, false); }); return [say('g.tentRest')]; }; // (the tent's short rest, RULED 09-28 for Rope Trick)
   FD.cast = function (c, sp, t, env) {
     var R = DS.R, slot = sp.level && !sp.ritual ? R.lowestSlot(c, sp.level) : 0, spend = function () { if (slot) c.slots[slot - 1]--; };
     if (sp.level && !sp.ritual && !slot) return [say('g.noSlots')];
     if (sp.kind === 'rest') { // (Rope Trick a short rest, the Tiny Hut a long one: only where a tent could go, each spending its component -- the first game's rule)
-      if (!env.tent) return [say('g.noRestHere')];
-      if (sp.component && !env.has(sp.component)) return [say('g.noComponent', { item: DS.DATA.items[sp.component].name })];
+      if (!env.tent) return [env.tentWhy || say('g.noRestHere')];
+      var part = R.restPart(sp, env.has), partName = DS.DATA.items[(part && part.id) || sp.component]; partName = partName ? partName.name : ''; // (Rope Trick by a rope in the pack, kept, or by the silk, spent: 2026-12-23)
+      if (!part) return [say(sp.tools ? 'g.noRope' : 'g.noComponent', { item: partName })];
       if (sp.rest === 'long' && !H.longOpen(H.LONG_HOURS)) return [H.longWhy(H.LONG_HOURS)]; // (the Tiny Hut's night is a long rest too: one a day, 11-05 -- nothing spent)
-      if (sp.component) env.take(sp.component); spend(); D.sfx('magic');
+      if (part.id && !part.kept) env.take(part.id); spend(); D.sfx('magic');
       if (sp.rest === 'long') return [say('g.tinyHut')].concat(env.longRest() || []);
-      env.party.forEach(function (x) { if (!down(x)) x.hp = Math.min(x.maxhp, x.hp + Math.ceil(x.maxhp / 2)); R.refresh(x, false); });
-      return [say('g.ropeTrick'), say('g.tentRest')];
+      var upR = [say('g.ropeTrick'), say(part.kept ? 'g.ropeKept' : 'g.ropeSilk', { item: partName })];
+      if (env.shortRest) return upR.concat(env.shortRest()); // (on a floor: the clock and the figures, deep16/js/fieldai.js)
+      return upR.concat(FD.tentRest(env.party));
     }
     if (sp.kind === 'heal' || sp.kind === 'cure' || (sp.kind === 'buff' && sp.target !== 'allies')) {
       var ma = sp.buff === 'mageArmor', armored = function (x) { return R.armored(sheetOf(x)); };
@@ -918,7 +921,7 @@
     var R = D.roam, R0 = B.roam, house = !!(R.house() && H.playing), sheets;
     if (house) { H.fromFloor(B); sheets = H.cur.party; }
     else sheets = R0.members.filter(function (u) { return u.src; }).map(function (u) { var sh = JSON.parse(JSON.stringify(u.src)); sh.hp = Math.max(0, u.hp); sh.slots = (u.slots || sh.slots || []).slice(); return sh; });
-    var lines = H.shortRest(sheets.filter(function (h) { return !h.dead; }), o.head), byKey = {};
+    var lines = (o.rest || H.shortRest)(sheets.filter(function (h) { return !h.dead; }), o.head), byKey = {}; // (o.rest: another rest than the hit dice's -- Rope Trick's, deep16/js/fieldai.js)
     sheets.forEach(function (h) { byKey[h.key || h.id] = h; });
     R0.members.forEach(function (u) { var sh = u.src && byKey[u.src.key || u.src.id]; if (sh) { u.src.conds = JSON.parse(JSON.stringify(sh.conds || {})); R.resheet(B, u, sh); } }); R.regear(B);
     return lines;
@@ -965,6 +968,7 @@
     var R0 = B.roam, RR = D.roam, c = a.h ? unitOf(a.h) || null : null, t = a.t ? unitOf(a.t) || null : null;
     var env = { where: 'floor', party: R0.members, tent: false, form: a.form, flags: (R0.flags = R0.flags || {}), B: B, has: function (id) { return (B.inv || []).some(function (s) { return s.id === id && s.n > 0; }); },
       take: function (id) { var s = (B.inv || []).filter(function (x) { return x.id === id; })[0]; if (s) s.n--; }, give: function (id, n) { add(B.inv = B.inv || [], id, n || 1); }, ward: function (steps) { R0.encIn += steps * RR.RATE; }, longRest: function () { return []; } };
+    if (FD.floorRest) FD.floorRest(B, env); // (the road's floors: a rest spell may be cast there -- deep16/js/fieldai.js, 2026-12-23)
     if (kind === 'cast' && c && a.sp) { var lnC = FD.cast(c, a.sp, t, env); if (a.sp.kind === 'familiar') famNow(B, c); return lnC; }
     if (kind === 'skill' && c) return FD.skill(c, a.s, t);
     if (kind === 'item' && a.id) return FD.item(a.id, c || R0.token, env);

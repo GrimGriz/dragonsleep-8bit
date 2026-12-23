@@ -1009,6 +1009,10 @@
   R.champion = function (h) { return h.cls === 'fighter' && ['the Threshing Floor', 'the Drillyard'].indexOf(h.subclass) < 0; };
   R.attacksPerTurn = function (h) { if (h.attacks) return h.attacks; if (h.cls === 'fighter' && h.lvl >= 11) return 3; return (/^(fighter|paladin|barbarian|ranger|monk)$/.test(h.cls) && h.lvl >= 5) ? 2 : 1; }; // Extra Attack at 5; the fighter's second at 11 (SRD 5.1; the named past 9, 09-30)
   R.maxSlotLevel = function (h) { var m = 0; (h.slotsMax || []).forEach(function (n, i) { if (n > 0) m = i + 1; }); return m; };
+  // what a rest spell is worked with (2026-12-23, Griz: "Having a rope work for rope trick (it runs on spider web) might need built"; SRD 5.1, Rope Trick: "You touch a length of rope"):
+  // a tool of the spell's in the pack, used and kept, else its component, spent; null with neither. has(id): is it in the pack. The cast (deep16/js/house.js FD.cast) and the menu's
+  // box (js/menu.js) both read it
+  R.restPart = function (sp, has) { var t = ((sp && sp.tools) || []).filter(has)[0]; if (t) return { id: t, kept: true }; return !sp || !sp.component ? { id: null, kept: true } : has(sp.component) ? { id: sp.component, kept: false } : null; };
   R.lowestSlot = function (h, min) { for (var i = (min || 1) - 1; i < (h.slots || []).length; i++) if (h.slots[i] > 0) return i + 1; return 0; };
   R.cantripDice = function (sp, h) {
     var d = sp.dmg; if (!sp.scale) return d;

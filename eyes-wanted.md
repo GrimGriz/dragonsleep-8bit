@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- the eyes seat, the road to Deepholm's door, item 22 -- the camera on what the words describe
+- built: a road scene moves the camera to its subject, and stands the creatures there while it is told; the words under Third Lamp's relit tower play at last (js/highway.js HW.showAt, HW.onLaid)
+- see it: the raid, `deep16/?roam=hw_lamp3&at=11,49&face=0,-1&hour=16&lvl=8&guest=brann,hedda&flags=lamp1,lamp2,lamp2Met,wordBelow,mustered,nestCrushed`, north a few steps (add `&watch` and it fights itself); the nest, `deep16/?roam=hw_nest&at=10,18&face=0,-1&hour=12&lvl=7&guest=halldor&flags=captainFound,captainHome,petition,pyroTrusts,nestNames`; Deepholm's door, `deep16/?roam=hw_door&at=11,14&face=0,-1&hour=1&lvl=8`
+- judge: does the camera's move help or get in the way; is the raid too dark to follow; does Brann lighting the lamp land
+- commits: `66e391e9` and the one after it, branch `claude/road-to-deepholm`
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 24 -- after the raid, what Pyro orders
 - built: Third Lamp's three states after it, the two crossbows and the gate at the wide seal, Geir going home on the road, Second Lamp's two, the neck being walled, the king's one line; `deep16/js/afterraid.js`
 - see it: the litters, `deep16/?roam=hw_sealroad&at=21,34&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow,geirTold,knifeTaken,raidDay2` (walk north a few steps). The same hour, `deep16/?roam=hw_lamp3&at=11,36&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow,knifeTaken`; the next day, the same with `,raidDay1`. The gate, `deep16/?roam=hw_sealroad&at=22,24&face=1,0&hour=12&lvl=8&flags=raidWon,wordBelow,raidDay3,littersMet` (walk at it: it opens)

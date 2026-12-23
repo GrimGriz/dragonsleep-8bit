@@ -16,6 +16,7 @@
     SEATS: { brann: [11, 44], hedda: [12, 44] }, BARS: [[9, 41], [10, 41], [13, 41], [14, 41]], GEIR: [7, 30], LEAVINGS: [10, 32], TOWER: [S3.tower[0], S3.tower[1] + 1] };
   var L = RD.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwrd-*-1223)
     again: 'The crates are back across the hall\'s end, and there is a gap in them that was not there before. They know what you sound like now.',
+    arriveDark: 'The paving draws in from four carts\' width to two. Past it the rock has been cut square, and in the middle of it, where a tower ought to be burning, there is nothing.',
     notYet: 'You go back down the hall without a light, one hand each on the wall.',
     keepBack: 'Nobody comes after you. They have what they came up for, and they are standing in it.',
     lit3: 'The tower takes. The light goes up it, and out over the cavern, and south down the hall as far as anybody can see, and for a moment nobody in the station says anything at all.',
@@ -49,9 +50,11 @@
   alias('hw_lamp3_taken', base.filter(function (f) { return !f.light && f.id !== 'hearth'; }).concat([{ id: 'hearth', k: 'sklodge_p1', cells: ['hearth_x_lit_01'], at: [5, 28], wall: true, stand: 'the hearth' }]).filter(function (f) { return f.id !== 'hearth'; })
     .concat(RD.BARS.map(function (q, i) { return { id: 'bar' + i, k: 'skcart_p1', cells: [i % 3 ? 'crate_tall' : 'crate_low'], at: q.slice(), stand: 'the barricade' }; })));
   alias('hw_lamp3_ours', base.concat([{ id: 'leavings', k: 'skcart_p1', cells: ['crate_low'], at: RD.LEAVINGS.slice(), stand: 'the drow\'s leavings' }]));
+  RD.arrive0 = HW.ARRIVE[KEY];
   var floorx = HW.FLOORX[KEY];
   HW.FLOORX[KEY] = function (def, flags) {
     floorx.apply(this, arguments); var held = HW.lamp3Held(flags), W3 = HW.LAMPS[3];
+    HW.ARRIVE[KEY] = held || won(flags) ? RD.arrive0 : L.arriveDark; // (read just after this, for the hello: no tower burns while they have it)
     if (!held) def.hwDress = 'hw_lamp3_taken'; else if (won(flags)) def.hwDress = 'hw_lamp3_ours';
     W3.warden = !won(flags) ? 'Geir' : flags.raidAlone ? 'Hroar' : 'Hedda'; W3.npc = !won(flags) ? 'geir' : flags.raidAlone ? 'hroarLamp' : 'heddaLamp';
   };
@@ -85,7 +88,7 @@
     if (f.raidFought) { yield* HW.raidAfter(B); return; }
     R0.path = null; R0.token.anim = 'idle'; R0.token.animT = B.t; D.sfx('popup');
     var first = !f.raidSeen, br = M.hasGuest(B, 'brann'), he = M.hasGuest(B, 'hedda'), crept = null; f.raidSeen = 1;
-    var r = yield* HW.scene(B, { name: 'Third Lamp', what: 'in the south hall' }, function* (sc, res) {
+    var r = yield* HW.scene(B, { name: 'Third Lamp', what: 'in the south hall', look: [12, 40], cast: RD.FOES.slice(0, 2 + (br || he ? RD.WITH : RD.ALONE)) }, function* (sc, res) {
       if (first) { yield sc.narr([].concat(R.say8('deep.raidSee'))); if (br) yield sc.by(HW.WHO.brann, [R.say8('deep.raidBrann')], 'fierce'); if (he) yield sc.by(HW.WHO.hedda, [R.say8('deep.raidHedda')], 'command'); }
       else yield sc.narr([L.again]);
       var ask = [R.say8('deep.raidAsk')], opts = f.raidHeard ? ['GO IN', 'NOT YET'] : ['GO IN', 'CREEP UP FIRST', 'NOT YET']; res.a = he ? yield sc.askBy(HW.WHO.hedda, ask, opts, 'watchful') : yield sc.ask(ask, opts); if (f.raidHeard && res.a === 1) res.a = 2; // (creeping is one try: heard once, or fought once, they listen)
@@ -114,12 +117,12 @@
     if (br) HW.figIn(B, br); RD.TWO.forEach(function (k) { M.guestOut(B, k); });
     if (B.roam.hour == null) B.roam.hour = M.hourNow(R.q, B);
     B.roam.raidLit = both ? 'two' : 'alone'; var tk = B.roam.token, gen = M.go(B, KEY, [tk.x, tk.y], [0, -1], [], null, { quiet: true }); yield* gen;
-    var nb = D.top(); if (nb && nb.roam && nb !== B) { nb.roam.raidLit = both ? 'two' : 'alone'; }
+    HW.onLaid(B, function (nb) { nb.roam.raidLit = both ? 'two' : 'alone'; });
   };
   // (what is said under the light: the new floor's own first words, asked for by its first step or by a word with any of them)
   RD.said = function* (B) {
     var how = B.roam.raidLit; if (!how) return false; B.roam.raidLit = null; B.roam.path = null; B.roam.flags.raidSaid = 1;
-    yield* HW.scene(B, { name: 'Third Lamp', what: 'lit' }, function* (sc) {
+    yield* HW.scene(B, { name: 'Third Lamp', what: 'lit', look: RD.TOWER }, function* (sc) {
       yield sc.narr([R.say8(how === 'two' ? 'deep.lamp3Lit' : 'deep.lamp3LitAlone'), L.lit3]);
       if (how === 'two') { if (RD.late) yield sc.narr([L.late]); yield sc.narr([L.count[0]]); yield sc.by(HW.WHO.hedda, [L.count[1]], 'grim'); yield sc.by(HW.WHO.hedda, [].concat(R.say8('deep.escortsStay')), 'command'); }
       else { yield sc.narr([L.hroar[0]]); yield sc.by(HW.WHO.hroar, [L.hroar[1]], 'survivor'); }
