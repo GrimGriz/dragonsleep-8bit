@@ -21,11 +21,13 @@
   HW.warOpen = function (f) { return !!(f && f.raidWon); };
   var WR = HW.WAR = { GALLERY: 'hw_gallery', HOLD: 'hw_drowhold', WAY: 'hw_deepway', FOOT: 'hw_fortfoot', CUT: 'hw_giantcut', NEST: 'hw_nest', minGap: 3,
     // SIZED for the four at 8 with their maximum hit dice, his 12-23 word: the DMG's lines count 1.4 times, HARD 7,840 to 11,760 (PLAN, Levels and sizes); dev/warway-probe.py
-    // the gallery: a captain and one of his on the ledge, four phase spiders in the stalagmites: 1,800 + 50 + 2,800 = 4,650 XP x 2 = 9,300, HARD. (The grid's own `gallery` has two
+    // RE-SIZED 12-23 (QUEUE item 19, dev/stretch-probe.py 4) as a STRETCH from Third Lamp's bed, for the party that really comes: level 7 by the XP the road pays, not 8.
+    // the gallery: a captain and one of his on the ledge, three phase spiders in the stalagmites (four till item 19): 3,950 XP x 2 = 7,900, HARD at 7 (6,160 to 9,520). (The grid's own `gallery` has two
     // captains and a spider and then a drider; she keeps the hold here)
-    GFOES: [['drow', 17, 4], ['drowling', 14, 4], ['phasespider', 12, 11], ['phasespider', 19, 12], ['phasespider', 9, 14], ['phasespider', 22, 10]],
-    // the hold: a drider, two drow, two giant spiders and three phase spiders: 2,300 + 100 + 400 + 2,100 = 4,900 x 2.5 = 12,250, a little into DEADLY (QUEUE item 19's word for the hold)
-    HFOES: [['drider', 17, 11], ['drowling', 19, 8], ['drowling', 19, 15], ['giantspider', 14, 14], ['giantspider', 15, 6], ['phasespider', 17, 19], ['phasespider', 18, 5], ['phasespider', 12, 11]],
+    GFOES: [['drow', 17, 4], ['drowling', 14, 4], ['phasespider', 12, 11], ['phasespider', 19, 12], ['phasespider', 9, 14]],
+    // the hold: a drider, two drow and three giant spiders: 3,000 x 2 = 6,000, met with a quarter of the slots: 18 of 20 runs through at 7, 20 of 20 at 8 (with three phase spiders in
+    // place of one giant one, 12,250, 5 of 20 at 7)
+    HFOES: [['drider', 17, 11], ['drowling', 19, 8], ['drowling', 19, 15], ['giantspider', 14, 14], ['giantspider', 15, 6], ['giantspider', 17, 19]],
     // the giant's cut: the grid's `giant` and three more duergar: 2,900 + 1,200 = 4,100 x 2.5 = 10,250, HARD
     CFOES: [['stonegiant', 13, 4], ['duergar', 10, 8], ['duergar', 16, 9], ['duergar', 13, 9], ['duergar', 9, 10], ['duergar', 17, 7], ['duergar', 8, 6]],
     SHAFT: [30, 17, 2.6], BARE: [15, 11], STORES: [[13, 17], [14, 17], [15, 17], [13, 18], [14, 18]],

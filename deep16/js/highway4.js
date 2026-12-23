@@ -115,7 +115,7 @@
   //   fallback    the crates wall to wall across the road at N4.LINE, two ways through; the captain's line behind them. Sprung a move short of it, from either side
   //   naga        two water elementals, either side of the stones at N4.RISE, sprung halfway over (the id is the first game's; the elementals are his 10-14 swap: "two of it")
   //   trolls      optional: the smell and the shapes are told at the cleft, and only a step further in is the fight. A carter's purse in the bones after
-  //   elementals  the cut's own walls, one ahead on the west side and one behind on the east
+  //   elementals  the cut's own walls: one, ahead on the west side (two till item 19)
   // Got away by a road's end, they keep to their ground and are fought again from the start (as js/pinned.js's spiders). SIZED: see N4.FIGHTS and dev/legfour-probe.py
   Object.assign(L, { // (the seat's drafts: invented.json hw4-fights-1223)
     lineKeep: 'Nobody comes after you. A line is only a line while somebody stands behind it, and they know it. Up the road you can hear the crates being put straight.',
@@ -140,7 +140,7 @@
     naga: { key: N4.WATER, flag: 'nagaDone', rects: [[11, 21, 2, 1]], at: N4.RISE[0], how: 'out of the water', minGap: 1, swims: true, keep: L.waterKeep, done: 'deep.nagaDone',
       line: function () { return [].concat(R.say8('deep.naga')).join(' '); }, foes: N4.RISE.map(function (q) { return ['waterelemental', q[0], q[1]]; }) },
     trolls: { key: N4.CUT, flag: 'trollsDone', rects: [[8, 21, 1, 14]], at: [4, 27], how: 'from the back of the hole', minGap: 2, keep: L.trollKeep, done: 'deep.trollsDone', line: function () { return L.trollsUp; }, foes: [['troll', 4, 25], ['troll', 4, 29]] },
-    elementals: { key: N4.CUT, flag: 'elementalDone', rects: [[8, 15, 8, 1]], at: [8, 13], how: 'out of the walls', minGap: 2, keep: L.cutKeep, done: 'deep.elementalDone', line: function () { return R.say8('deep.elemental'); }, foes: [['earthelemental', 8, 12], ['earthelemental', 14, 17]] }
+    elementals: { key: N4.CUT, flag: 'elementalDone', rects: [[8, 15, 8, 1]], at: [8, 13], how: 'out of the walls', minGap: 2, keep: L.cutKeep, done: 'deep.elementalDone', line: function () { return R.say8('deep.elemental'); }, foes: [['earthelemental', 8, 12]] } // (one, as the first game's words have it, "the rock stands up on legs of rock"; two till 12-23, QUEUE item 19: it is the last fight of a bedless stretch, met with a seventh of the slots left)
   };
   N4.last = null; // (the last one laid: the benches read it)
   N4.fight = function* (B, id) {

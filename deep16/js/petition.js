@@ -186,6 +186,7 @@
     yield* SK.relay(B); // (the yard laid again: empty of them, or its step taken up)
   };
   PT.bunk = function* (B) {
+    if (HW.NIGHTS && HW.NIGHTS.closed && (yield* HW.NIGHTS.closed(B, L.bunk))) return; // (inside the 24 hours: wait till then, or an hour -- js/nights.js)
     var why = M.longWhy ? M.longWhy(M.BUNK.restHours) : '';
     var a = yield { prompt: { who: B.roam.token, title: 'A MADE-UP BUNK', lines: R.wrap([L.bunk].concat(f8('deep.sleeperOffer'), why ? [why] : [])), opts: [{ label: 'SLEEP HERE', value: 0, off: !!why }, { label: 'NOT YET', value: 1 }] } };
     if (a !== 0 || why) return; B.card(R.wrap([L.bunkNight]), 300); yield 40; yield* M.sleep(B);

@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T16:02Z, item 19
+`building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
@@ -45,7 +45,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 17. [x] (every floor built by 2026-12-23 17:00Z; 17a the rest) **The look.** hwfloor_p1 laid where the road is made and where it meets water, lamptower_p1 and deepholmdoor_p1 checked in place, every stand-in on the way listed and its art asked in deep16-art-wanted.md. *Done when* a picture of each floor has been looked at, and no floor is a bare rectangle.
 17a. [x] **The look of what came after:** Third Lamp taken, Third Lamp won back, the broken seal, the nest: a picture of each looked at.
 18. [x] (`c12e5b6`; joined to the nest since) **The giant's cut** [8]. `hw_giantcut` from the nest to the gallery's back, the duergar and the giant, the strongbox. *Done when* the loop hw_ncut, nest, gallery, hw_sealroad is walked round both ways after the raid, and dead-ends at the seal before it.
-19. [ ] **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
+19. [x] (`44d53143`) **The whole way, measured.** One playthrough by the bench at the levels the XP really gives, Second Lamp to the door; levels on arrival, beds used, fights lost; sizes corrected. *Done when* the table is in Reports and PLAN.md's levels are right.
    **Measured already, the caves (12-23):** the drow's hold met worn, straight from the gallery with no bed, 37 of 40 won at level 8, 57 in 100 left (`python dev/warway-probe.py 40 8 GH`; the caves' report). Its sizes are done.
    **For 19, his two words of 12-23** (*"The CR determination doesn't factor in max hp for the good guys"*; *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights"*):
    - **Max hit points:** the four have 1.4 times what the DMG's table assumes at 7, 8 and 9 (320 against 229 at 8). Multiply their thresholds by 1.4.
@@ -84,6 +84,35 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 PATCHLOG line, drafted:
 - 2026-12-23 · `7d913cf` · the road (item 27) · The Pocket DM's difficulty label counts the party's own hit points: each hero's DMG thresholds times their maximum over the SRD's average, never under 1; the dial's first setting and the trial follow it, modules keep their foes. Griz: *"The CR determination doesn't factor in max hp for the good guys"*; *"yes, fix the Pocket DM difficulty label too"*.
+### Item 19, the whole way, measured -- 2026-12-23, the road seat, `44d53143`
+
+**What the XP really gives: level 7, all the way down.** The whole story walked from Second Lamp at 23,000 XP, random fights on: 23,770 with Halldor home, 25,900 after the nest, 27,900 at Third Lamp's relighting. Level 8 is 34,000. The guests take their shares, so the four are paid 4 parts in 9 in the nest. The plan (recut-ladder) has 8 at the raid and 8 to 9 on leg four. The caves and the giant's cut, if walked, add about 3,000 each. FOR-GRIZ 20.
+
+**The stretches,** bed to bed, 20 runs each, the class tactics playing the four, random fights on, everything carried, an hour's rest after a fight that leaves them under three quarters (`python dev/stretch-probe.py 20 7 1,2,3,4,5`):
+
+| Stretch | Before, at 7 / 8 | Now, at 7 | Now, at 8 | Slots left when its last fight starts (7) |
+|---|---|---|---|---|
+| Second Lamp to Halldor, the king along | 20 of 20 | 20 of 20 | | 73 in 100 |
+| Second Lamp to the nest, Halldor and four | 20 of 20 | 18 | | 72 |
+| Second Lamp to the raid, Brann and Hedda | 20 (at 8) | 15 | | 61 |
+| Third Lamp through the caves to the pocket | 5 (at 7) | 18 | 20 | 24 |
+| Third Lamp to Deepholm's door | 3 / 10 | 15 | 18 | 14 |
+
+In a whole walk from Sólskaft the first three are met lower than that (52 to 79, 55 and 36 in 100 in the two walks I read), because the party comes to them by leg one and leg two.
+
+- **Moved, by numbers and places only:** the nest six spiders for five (13,000, just at DEADLY for the nine with the four at 1.4). Halldor's fight for the four alone seven for five (20 won of 20, 86 left). The raid's sixteen: captain, weaver, six drow and five giant spiders for twelve drow (13,500, the top of HARD); alone, captain, weaver, four and two. The cut one earth elemental for two, which is what the first game's own line describes. Leg four's random fights at 24 to 40 steps for 12 to 22. The gallery three phase spiders for four; the hold three giant spiders in place of two and three phase.
+- **Not moved:** the drow's line, the black water (it is still the one that kills: 5 of 20 at 7), the trolls, the giant's cut, the General, the cleric, the blades.
+- **A ruled thing the grid never had:** random groups grow with the guests present, the first game's own sum (Pyro 1.5, "do 1.5"). On the road's floors now.
+- **Resting, as it really is:** WAIT gives an hour's rest and never a night. **The three lamps' hearths gave a long rest as often as they were asked;** they keep the 24 hours now and offer to wait till then, and so does the barracks' bunk.
+- **The Tiny Hut did not work on the road:** every floor said "nowhere a tent could go". The rests seat and I both built it at the same hour; theirs is fuller (`deep16/js/fieldai.js`, item 26) and is the one kept. `roadnights1223` benches it too. **What one buys:** on Deepholm's road at 7, before the sizes moved, the last fight was met with 78 in 100 of the slots instead of 14, and still 7 of 20 got through instead of 3: what was short there was levels.
+- **The purse:** the whole road paid about 440 silver by Third Lamp. A whorl is 250. Pricey stands.
+- **For the caves' seat:** I changed your two lists (`GFOES`, `HFOES`) and the two counts in `roadhold1223`; the reasons are in the comment over them.
+- **Broken by me and mended:** the journal's marker had taken `HW.WAY`, Ingrith's leading of the party; it was on the branch from `c85b55d2` to `d7ddd1f0`. The gate caught it.
+- **Bench:** `roadnights1223` gains the hearths' 24 hours and the hut (6 checks).
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `44d53143` · the story build · The road's fights sized by the stretch between beds, with hit points and spell slots carried (`dev/stretch-probe.py`); random groups grow with the guests (a cloud seat) · *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
+- 2026-12-23 · `44d53143` · the story build · The lamps' hearths keep one long rest in 24 hours; bench `roadnights1223` (a cloud seat) · *"testing the resource management (i.e. spell slots) over multiple fights"*
 
 ### Item 22, the road seen in motion -- 2026-12-23, the eyes seat, `66e391e9` `7c317104`
 
