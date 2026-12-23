@@ -115,6 +115,16 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 **Gate:** the seat gate GREEN, 88 checks in 433 s, on `d72ea141` (only notes since). The card checks (`eyes-obj.py check`, `eyes-probe.py`, `castall1204`, `asking1204`, `moment1204`) GREEN.
 Pictures: `seen/13` to `seen/15`.
 
+### What the walks turned up, before the ship -- 2026-12-23, the xp seat, `69f78235` `125b7ab8`
+
+- **Aid cost five hit points for good, and it is on live as this is written.** Cast in a fight on a floor or the road, it raised the figure's maximum and marked it; the sheet got the mark and not the five, and the next long rest took five off a maximum that never had them. Every day it was cast. One walk came to the black water with Aurdin at 8 and a maximum of 7. Mended in `js/roam.js` (R.aidOn) and `js/house.js`; bench `aidsheet1223`, RED on the old files.
+- **Every long walk and stretch measured before this ran with it,** item 19's sizes and "a party at 5 stops at the black water" among them. The road is kinder than those tables say. Nothing was re-sized.
+- **A save already hurt: can it be told by arithmetic?** Yes for the size of it: each of the four should have level times (a full hit die and CON), Aid's and a pie's set aside; the game's own `R.migrate` does that sum. No for the cause: the crawlers in the Wet take the maximum for good too, and the save writes that nowhere but in the lowered number. So it is safe only for a party whose save shows it never fought in the Wet. Not built.
+- **A fight that cannot end** (`js/stall.js`): with the four down, an ally up and only knitting foes left, five rounds in which nothing changes bring fire. At the Skylights it is Ketil with a bucket of lamp oil and a lantern. Both endless fights end, in 24 and 21 rounds. And a Skylights won with all four down is won: they are got up at 1 with none of its XP; it had read as a fallen party, and the title. Bench `stall1223`.
+- **Ketil's line,** as they arm or go up: *"It's good glass. It'll not see the hour out if there's a giant of either sort up there with a stone in its hand."*
+- **Not seen on a screen:** Ketil's fire and the coming round after; his new line. Benched only.
+- **Gate:** the seat gate GREEN, 90 checks in 371 s, on `aafc89f8` (every lane's work to 21:07Z merged in); after it only markdown. The older road benches and GitHub's full gate follow the push.
+
 ### Item 30, the holiday build's Skylights -- 2026-12-23, the xp seat, `a0c3f482`
 
 - **The moment:** the waking after the party's first night in Sólskaft with Halldor home, before the nest, whatever the day. The bells, and Ketil down from the vault doors to say it; RUN TO IT, ARM FIRST or STAY; the save; the fight; then Halldor is up, and in the yard he has a word on having lain through it before he asks for the nest. If they stay, it is fought without them, as it was.
@@ -130,25 +140,26 @@ Pictures: `seen/13` to `seen/15`.
 | Level 7, worn (31 in 100 hit points, 14 in 100 slots) | 0 of 20 | | the glass 11, the king 9 |
 | Level 6, worn | 0 of 20 | | the glass 11, the king 9 |
 
-- Worn is what six walks showed when Halldor got home. The four at 6 not counted were on two pages that ran out of time; the one looked at was not stuck: all four down, and the king and the last troll trading blows, the troll healing 10 a round with nobody left to burn it.
+- Worn is what six walks showed when Halldor got home. The four at 6 not counted were on two pages that never finished, and **that was a stopped game, not a slow page**: all four down, and the last troll climbing, knocked off and healing with nobody left who had fire, 524 rounds of one and 357 of the other. Mended: `js/stall.js`, next section.
 - **What the winning runs did about the glass** (the 40 at 7, traced): they killed both giants, every time. In the ten lost to the glass the woman, Hallvör, was still up in seven and the man in four, and hers is the difference: 40 of the glass's 120 against 11 in a win. The trolls fell as fast in the lost runs as in the won. So the hint, if he wants to give one: the trolls are not what breaks the glass; both giants are.
 - **A second try is a fair one.** The save is offered as they run to it, rested, and loads with the choice whole. The choice has a third answer in the same box, ARM FIRST: the bells wait an hour of the clock, or till the party speaks to the king or goes to the vault doors, and the halls, the forge and the stores are theirs meanwhile. The day's spells: whatever the M menu lets them change; there is no new morning.
 - **A hero still 6 at that waking:** none of the 24. The bells would not wait for one.
-- **In the whole walks it goes worse:** 6 won and 9 lost, at 7 and rested. Those parties carry a new game's pack, with no potions and no oil; the table's carry what `SV.fixture` gives them. That may be why; not tested apart.
+- **The pack is not what decides it.** The walks' party at 7, 20 fights each on the same seeds: with a new game's bare pack 13 won, with potions, oil and the rest 13, with Mage Armor cast 13; the table's party 15. So Ketil says nothing of the stores.
 
-**The walk from level 5 with it in,** six seeds, `&kit=1`, random fights on; this is the table that stands:
+**The walk from level 5 with it in,** six seeds, `&kit=1`, random fights on, run again on the mended tree (the Aid leak, below); this is the table that stands:
 
 | Stop | XP each, average | Lowest to highest of the 24 | Widest gap inside one party | Level |
 |---|---|---|---|---|
-| After the reseal | 14,835 | 14,522 to 15,022 | 500 | 6, at that night's bed in First Lamp |
-| Second Lamp | 18,526 | 17,172 to 19,902 | 2,166 | 6, half way to 7 |
-| Halldor home | 25,481 | 23,172 to 27,778 | 3,255 | 7 for all, at the bed in Sólskaft: the morning of the bells |
-| After the Skylights, his petition | 28,606 | 25,224 to 31,728 | 6,066 | 7 |
-| The nest done | 32,178 | 28,238 to 35,083 | 6,634 | 7, six of the 24 at 8 at the next bed |
-| Third Lamp won back | 37,618 | 33,362 to 41,526 | 8,164 | 8, at Third Lamp's bed: 23 of the 24 |
-| The door, the road held | 46,718 | 40,062 to 52,231 | 10,764 | 8 for all |
+| After the reseal | 14,841 | 14,422 to 15,162 | 500 | 6, at that night's bed in First Lamp |
+| Second Lamp | 18,700 | 17,160 to 20,047 | 2,616 | 6, half way to 7 |
+| Halldor home | 25,462 | 23,172 to 27,034 | 3,091 | 7 for all, at the bed in Sólskaft: the morning of the bells |
+| After the Skylights, his petition | 28,587 | 26,297 to 30,159 | 3,091 | 7 |
+| The nest done | 32,211 | 28,941 to 33,768 | 4,127 | 7, the first of them 8 at the beds after |
+| Third Lamp won back | 37,749 | 34,757 to 39,740 | 4,983 | 8 for all, at Third Lamp's bed |
+| The door, the road held | 46,849 | 42,607 to 50,638 | 8,000 | 8 for all |
 
-- **All six reach the door.** Falls from Second Lamp on: 3, 1, 2, 2, 6 and 2, nine of those sixteen at the Skylights. No party stopped.
+- **All six reach the door, and fall twice between them,** both at the Skylights (won 6, lost 2). The same walks before the Aid leak was mended fell sixteen times from Second Lamp on, and one of them jammed for good.
+- **From a new 4 off the stair** (its 3,800 banked and not slept on, `plvl=4&xp=3800`): 5 after the first night in Sólskaft, then the same levels as above at every stop, 7 at the bells and 8 at the door. Six seeds, all six at the door; 5 falls at the Skylights, 4 more after them, and 7 at the squad by the highway's mouth, met at 4 before a night has been slept, which is sized for 6.
 - **The gap** is mostly the Skylights: 13,125 XP shared by whoever is up at the end and the king, so 2,625 each with all four up and nothing for one who is down.
 - The stair's 3,800 and 500 (item 29) come before the gate or beside the road and are not in these.
 - **Bench:** `skyhome1223`, new, 13 checks. **Changed because the setting did:** `skycall1223` and `skyfight1223` set the switch to day 12 before they start; their checks are as they were. `roadpetition1223` and `roadnest1223` are staged with the Skylights already won (`skylightsWon` in their first flags), which is how a game now comes to the petition; no check of theirs changed. `roadstart1223` and `roadwhole1223` fight the Skylights when they come. The REVIEW shelf has the morning (`r-skywake-1223`).

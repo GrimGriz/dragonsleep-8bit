@@ -4,6 +4,9 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-23
 
+- 2026-12-23 · `125b7ab8` · the story build · Aid cast in a fight no longer takes five hit points off a hero's maximum for good at the next long rest; bench `aidsheet1223` (a cloud seat)
+- 2026-12-23 · `69f78235` · the story build · A fight that could never end, the four down and the last troll knitting, is ended by somebody fetching fire; a Skylights won with all four down is won; bench `stall1223` (a cloud seat)
+- 2026-12-23 · `69f78235` · the story build · Ketil's word on the glass as the party arms or goes up (a cloud seat)
 - 2026-12-23 · `f5f96ea3` · eyes on the screen · THE CARD SEAT of 12-23, before the holiday build: the drained stair as nine cards in the order it is played, the ninth a mission paying, and the bells at Sólskaft; the eyes list empty (a cloud seat) · *"All is well, push it to live when green and update close"*
 - 2026-12-23 · `f5f96ea3` · eyes on the screen · Ten cards cut as moot: `eyes-road-skylights-1223` (the bells now), and of `eyes-words-stair-*-1222` marta, hob, gull, brennan, kess, brennock, wheel, catch, leads; mama, pete and booth stay (a cloud seat)
 - 2026-12-23 · `2e6bc7a9` `d72ea141` · the story build · The drained stair seen in motion: a fight won at the wheel no longer plays the crew's scene again; the masked man goes, the garrison's two stand there, one who is down says nothing; bench `stairhold1223` 12, 13 (a cloud seat) · *"All is well, push it to live when green and update close"*
