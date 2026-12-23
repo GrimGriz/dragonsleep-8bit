@@ -164,24 +164,24 @@ PATCHLOG lines, drafted:
 - **Pays:** a Wand of Web in the hold, 200 silver from whoever keeps Third Lamp (Hedda, or Hroar), 300 in the giant's strongbox. The two missions are in the journal already (`hwdrowway`, `hwfortfoot`), for item 15.
 - **A crash fixed, and it was live on this branch for legs three and four:** any random drow group met on foot after `wordBelow` stopped the game ("reading 'build'"). The random table uses the first game's names, and the grid's drow go by others (`deep16/js/roam.js`, one line; both roads benched).
 - **Also in `roam.js`:** a creature the first game never had pays no XP in a fight on a floor, unless its fight says `payCR`. Mine do, for the drider. **Not fixed elsewhere:** any other floor fight with a grid-only creature still pays nothing for it.
-- **Changed from the plan, the sizes.** Each is HARD by the DMG for four at 8:
+- **The sizes, raised at the lane's close on his hit-point word** (HARD at 8 is 7,840 to 11,760 on this road). Item 19 need not size these three again, only measure them in order:
 
 | 40 fights each, level 8, fresh | Foes | Adjusted XP | Won | Rounds | Hit points left | Downs a fight |
 |---|---|---|---|---|---|---|
-| The gallery | a drow captain, a drow, three phase spiders | 7,900 | 40 | 5.3 | 90 in 100 | 0.03 |
-| The hold | a drider, two drow, four giant spiders | 8,000 | 40 | 4.5 | 86 in 100 | 0 |
-| The giant's cut | a stone giant, five duergar | 7,800 | 40 | 3.4 | 85 in 100 | 0.07 |
+| The gallery | a drow captain, a drow, four phase spiders | 9,300, HARD | 40 | 6.2 | 90 in 100 | 0.12 |
+| The hold | a drider, two drow, two giant and three phase spiders | 12,250, a little DEADLY | 40 | 5.6 | 83 in 100 | 0.07 |
+| The giant's cut | a stone giant, six duergar | 10,250, HARD | 40 | 3.5 | 86 in 100 | 0.12 |
 
-  Won every time, as Halldor's was, and above the plan's 75 to 95. They come one after another with no bed between, which the table does not show. HARD is his rule, so I stopped there. The levers are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`; `python dev/warway-probe.py 40 8` measures them.
-- **Benches:** `roadcaves1223` (20 checks: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (14: each fight got away from and won, the stores, the giant).
-- **Seat gate:** GREEN, 67 checks, on `c12e5b6`; and at the lane's close not finished when this was written, on `0b1b483`, all three lanes' work in it.
+  **Still won every time.** The bigger numbers barely moved it: at the first sizes the four kept 90, 86 and 85 in 100. What did bite, in 15 fights: two stone giants and one duergar (12,000, DEADLY), 76 in 100 left and 0.6 down a fight. A few big foes hurt this party; many small ones do not. The lists are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`; `python dev/warway-probe.py 40 8` measures them.
+- **Benches:** `roadcaves1223` (20 checks: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (15: each fight got away from and won, the stores, the giant).
+- **Seat gate:** GREEN, 67 checks, on `c12e5b6`; and at the lane's close GREEN, 71 checks, on `0b1b483`, all three lanes' work in it.
 - **Seen:** still pictures of all five floors and the cut seal. **Not seen:** any of it in motion, a fight on them, or the two scenes on their faces.
 - **Stand-ins:** art-wanted 146, 147, 148.
 
 PATCHLOG lines, drafted:
 - 2026-12-23 · `c12e5b6` · the story build · Behind the wide seal below Third Lamp, once the lamp is won back: the Cocoon Gallery, the drow's hold and its cut shaft, the lamp's five missing crates, counted and not opened; bench `roadhold1223` (a cloud seat) · *"the third leg leads to where the Drow that attacked the third lamp came from"*
 - 2026-12-23 · `c12e5b6` · the story build · The caves from the drow's hold to the Warded Fort's foot: a climb, a night in a dry pocket, and a built wall with a door that does not open from this side; bench `roadcaves1223` (a cloud seat) · *"and leads to caves to the warded fort on the doors road, cave side"*
-- 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and five duergar, left alone or fought; it joins the nest to the gallery's back (a cloud seat)
+- 2026-12-23 · `c12e5b6` · the story build · The giant's cut between the nest and the gallery's back: a stone giant and six duergar, left alone or fought; it joins the nest to the gallery's back (a cloud seat)
 - 2026-12-23 · `c12e5b6` · the story build · A random drow group met on foot no longer stops the game; the table's names for them were the first game's (a cloud seat)
 
 ### Items 6, 6a and 7, Solskaft between, its wheel, and the nest -- 2026-12-23, the road seat, `24a14a28` `c28268ae` `fd476229`
