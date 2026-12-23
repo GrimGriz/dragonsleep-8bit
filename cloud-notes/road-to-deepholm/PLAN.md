@@ -79,7 +79,7 @@ It lies in the treasury, the strongroom off the throne room (js/solskaft.js SK.T
 - **The raid (built, 8-bit):** `raidSee`, Brann's "Our lamp.", Hedda's weaver; CREEP UP FIRST, a group Stealth check DC 13 (raid-creep). A captain, the spell-weaver and six drow against the four with Brann and Hedda; the grid's version for the four alone has two drow. Party 8.
 - **After:** `raidWon`, the lamp lit by Brann's hand (`lamp3Lit`), or by theirs; Geir's body in the barrack-cut with the ward-knotted knife (`captainSee`, `heddaKnife`: the Greyseam knife); the Silversands axe under the drow's leavings; Brann and Hedda stay (`escortsStay`); the circle joins HW.LAMPS as lamp 3. A new warden is not named: Hedda keeps the lamp and spins the wheel.
 - **Third Lamp's nights** (lamp3-night, RULED ask 10-14): held, Geir and the litters; ours, Brann reading the names, Hedda and the knife.
-- **HELD, not built: the runner from the surface and the Skylights** (skylights-call). Ruled for "after lamp 3 is clear", but it takes the party off the road to a fight whose day he has not chosen (PATCHLOG 11-15). `raidWon` is the hook. FOR-GRIZ 1.
+- **The Skylights** are on their own clock now, not the raid's (below, his 12-23 word).
 
 ## The drow's way, and the caves to the Warded Fort (his 12-23 word)
 
@@ -136,6 +136,31 @@ The lampcircle's black water, whole: a causeway of dressed blocks two squares wi
 
 recut-ladder: 7 at Halldor, 7 to 8 at the nest, 8 at the raid and the drow's hold, 8 to 9 on leg four, 9 at the door. No milestone XP at lamps. **The four's DMG thresholds count 1.4 times on this road** (their max hit dice, his 12-23 word; QUEUE item 19). Sizing law: his 12-09 "1 keep" (a set fight HARD by the DMG stays HARD); the blades alone are DEADLY, as built. Bench 40 or more, by class AI, and write won, rounds, downs, hit points left. Aim for the party winning 75 to 95 in 100; the raid and the blades may sit lower, not under 60.
 
+**Difficulty is the stretch, not the fight (his 12-23 word, on spell slots over multiple fights).** A stretch is what lies between two beds: Second Lamp to the north cut; Solskaft to the nest; Second Lamp's bed to the raid; Third Lamp through the gallery and the hold to the pocket; Third Lamp to the door. Sizes are judged by what the four have left at the END of a stretch (QUEUE 19).
+
+## After the raid: what Pyro orders, and what a player sees
+
+He holds the vault door, so his orders go down the road and he does not. The leans, by when:
+
+| When | He orders | A player sees |
+|---|---|---|
+| The same hour | Word up by the wheel. Nobody touches the dead till Ingrith has written them. The lamp stays lit whoever has to stand by it | The station as the fight left it: drow laid in a row at the north wall, crates everywhere, Geir under a cloak with a lamp by him |
+| The next day they come through, or after a night | A file of six and a sergeant down by the wheel: the relief he promises in five days comes in one. The crates back in rows and counted. Two on the cut seal, facing it, always | Three new faces, the crates stacked, two crossbows trained on the hole. They let the party through and count them back |
+| Two days on | Geir and the dead home on litters, up the road and not by the wheel: "The dead ride up this road" (`deep.pyroRoad1`) | **Met once on hw_sealroad or hw_ncut: four dwarves, two litters, Hroar and Sif walking. The road is given to them.** The one scene of the set |
+| Three days on | Ingrith to the seal. She does not close it on anyone the ledger has written down as inside: a barred gate now, the runes after | A gate in the hole that opens for the party. **It never shuts them out of the caves, or in** |
+| The same days | Second Lamp made up to strength (his 10-14 note, "properly restaff second lamp"). Watches by fours. The neck in the north cut walled in stone | Two more at Second Lamp and a line of Thyra's; the neck's crates gone, a wall. Patrol talk; no patrols walked |
+| Always | Geir's name cut | On the wall at Third Lamp, last line; the king says one thing in Solskaft, short: he sent nine, he knows how many are left, he was at a door |
+
+Not shown and only said: who is made warden after (Hedda keeps the lamp; no one new is named), what the season's change becomes, any reprisal against the drow (he orders none: "Don't chase anything into a wall").
+
+## The Skylights on the road (his 12-23 word)
+
+- **The clock:** day 12, his pencil of 11-18 (*"Day 12 feels right"*). The hour is a lean: four in the afternoon. One constant.
+- **Pyro with the party at that hour, on any floor:** a runner finds them, at the first moment that is not a fight, a scene or a crossing. The save is offered (ruled 10-05). The king goes, and they go with him: the nearest wheel, to the treasury, up through the halls to the vault doors, and the grid's `edifice` fight as built. Spent slots stay spent. After it, the king walks back down with them to what they left.
+- **He is with them from First Lamp to the captain's rescue,** so the runner must work in the middle of leg two, in the General's Cut's mouth (he waits there), at the north cut with Halldor still pinned, and beside the wounded on the way home. A captain left pinned is still there after.
+- **Pyro not with them: no runner.** It happens at its hour. If they are in Silverton or Solskaft at that hour they are at hand, and it is theirs to run to (lean). Anywhere else it is fought without them and they learn of it from the first person who would say so: the glass held, at a cost (lean): Talmok fallen (ruled 11-19, he falls there), two of the garrison, one skylight boarded.
+- **Lost:** as ruled, the end of the game and the save the runner offered. The raid no longer calls it; `raidWon` is not its hook.
+
 ## Where two rulings pull apart
 
 | The pull | Followed |
@@ -146,7 +171,7 @@ recut-ladder: 7 at Halldor, 7 to 8 at the nest, 8 at the raid and the drow's hol
 | Brann and Hedda to the nest ("and brann and hedda go?", 10-14); from the muster (as built) | The muster, where the grid has them already |
 | The giant's cut on leg three (built); beyond the broodmother (RULED 10-14) | 10-14 |
 | A spirit naga (recut-leg-four); water elementals (his 10-14 swap) | The elementals |
-| The surface call right after the raid (10-05); the Skylights' day not chosen (11-15) | Held, FOR-GRIZ 1 |
+| The surface call right after the raid (10-05); day 12 (11-18); a clock, with a runner only for the king (12-23) | The clock |
 
 ## For every builder
 
