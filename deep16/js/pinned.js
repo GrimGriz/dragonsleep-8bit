@@ -218,7 +218,7 @@
     var us = [], tos = []; for (var i = 0; i < PN.COLUMN; i++) { us.push(figure(B, 'hwcol' + i, i ? 'trooper_p1' : 'drillsergeant_p1', i ? 'A trooper of the relief' : 'The drill-sergeant', [21 + (i % 2), 33 + Math.ceil(i / 2)])); tos.push([21 + (i % 2), 23 + Math.ceil(i / 2)]); }
     D.grid.setup(B.map, B.units); if (D.spr && D.spr.prefetch) D.spr.prefetch(['trooper_p1', 'drillsergeant_p1']);
     PN.walked = yield* PN.file(B, us, tos, 0, false); us[0].facing = D.spr.facingFor(t.x - us[0].x, t.y - us[0].y);
-    yield* HW.scene(B, { name: 'The relief', what: 'on the made road' }, function* (sc) {
+    yield* HW.scene(B, { name: 'The relief', what: 'on the made road', look: [us[0].x, us[0].y] }, function* (sc) {
       yield sc.by(WHO.hwsgt, [king ? R.say8('deep.reliefSgt') : L.sgtAlone], 'sergeant');
       if (king) yield sc.by(WHO.pyro, [R.say8('deep.reliefPyro')], 'stern'); else yield sc.by(WHO.halldor, [R.say8('deep.reliefPyro')], 'grim');
       yield sc.narr([L.column]);

@@ -154,7 +154,7 @@
     var frame = function () { props.forEach(function (p, j) { var a = all[j * 2]; p.depth = a.x + a.y - 0.4; p.sq = B.map.at(a.x, a.y) || p.sq; }); B.map.sorted = null; lamp.x = all[0].x; lamp.y = all[0].y; };
     B.map.props = B.map.props.concat(props); B.lights = (B.lights || []).concat([lamp]); frame(); G.setup(B.map, B.units); B.cache = null; if (D.spr && D.spr.prefetch) D.spr.prefetch(['trooper_p1', 'folkdwarf_survivor_p1']);
     yield 30;
-    yield* HW.scene(B, { name: 'On the king\'s road', what: 'a light, coming down it' }, function* (sc) {
+    yield* HW.scene(B, { name: 'On the king\'s road', what: 'a light, coming down it', look: [us[0].x, Math.min(t.y, us[0].y + 2)] }, function* (sc) {
       yield sc.narr([north ? L.see : L.seeN]); yield sc.by(WHO.bearer, [L.front], 'trooper');
       if (pair) { yield sc.narr([L.pair[0]]); yield sc.by(WHO.hroar, [L.pair[1]], 'survivor'); yield sc.by(WHO.sif, [L.pairSif], 'survivor'); } else yield sc.by(WHO.bearer, [L.plain], 'trooper');
       yield sc.narr([L.aside]);
