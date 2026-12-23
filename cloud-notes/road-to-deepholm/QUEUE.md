@@ -4,7 +4,7 @@
 `building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
-`building (label):` session_01P3PGuCudwzeysEXAFgZ1Z8, 2026-12-23T16:18Z, item 27
+`building (label):` nobody
 `building (caves):` nobody
 `status:` ready
 
@@ -63,13 +63,27 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 26. [ ] **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
 
-27. [ ] **The Pocket DM's difficulty label counts real hit points.** His word, 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*, after *"The CR determination doesn't factor in max hp for the good guys"*. `PK.diff` (deep16/js/pocket.js) takes levels alone. Give it the party's own hit points: each hero's four thresholds times (their maximum hit points over the SRD's average for that class, level and CON), never under 1. A hero on average hit points reads as today; a call with levels alone reads as today. Every screen that shows the label, the threshold or the DEADLY multiple uses it, and says once, in few words, that hit points are counted. *Done when* the four at 8 read about 1.4 times, an average party reads as before, and every caller has been looked at.
+27. [x] (`7d913cf`) **The Pocket DM's difficulty label counts real hit points.** His word, 2026-12-23: *"yes, fix the Pocket DM difficulty label too"*, after *"The CR determination doesn't factor in max hp for the good guys"*. `PK.diff` (deep16/js/pocket.js) takes levels alone. Give it the party's own hit points: each hero's four thresholds times (their maximum hit points over the SRD's average for that class, level and CON), never under 1. A hero on average hit points reads as today; a call with levels alone reads as today. Every screen that shows the label, the threshold or the DEADLY multiple uses it, and says once, in few words, that hit points are counted. *Done when* the four at 8 read about 1.4 times, an average party reads as before, and every caller has been looked at.
 
 23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20, 22, 24, 25, 26 and 27 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 27, the Pocket DM's label counts hit points -- 2026-12-23, the label lane, `7d913cf`
+
+- **Built** (`deep16/js/pocket.js`): each hero's four DMG thresholds times their own maximum over the SRD's average for that class, level and CON, never under 1 (`PK.hpAvg`, `PK.hpOver`, `Pocket.heads`). Aid is taken off; what a fight or the camp did to the maximum is not read. A race's or a subclass's extra hit point a level is the hero's own and counts, so a dwarf on average dice reads a little over 1. The foes' side and the crowd's multiplier are untouched. `PK.diff` given levels alone reads as before, so the road's older benches keep their numbers.
+- **The four, deadly at:** level 5, 4,400 before and 5,959 now (x1.35; 200 hit points against 148). Level 8, 8,400 before and 11,694 now (x1.39; 328 against 237). At 1, no change. Four ogres against the four at 8: MEDIUM before, EASY now.
+- **Every caller looked at:** THE FOES, THE MODULES, the long rest card before the trial, the next-fight line between a module's fights (these four say "HP counted" once each); the fight's opening card and the play record take the same label without the note. The ladder's rungs show on THE FOES. The DM's builder has no call to it.
+- **Rolled fights are bigger for the four,** as the briefing seat leaned: the dial starts at the first CR that reads HARD, the ladder's rungs climb from there, and the trial is the first table at twice deadly. Means of 12 rolls, before and after: at 3, dial CR 2.7 and 3.3, trial CR 5.9 and 6.8; at 5, 6.5 and 7.8, 12.2 and 14.8; at 7, 7.8 and 10.8, 16.3 and 22.7; at 8, 10.7 and 12, 20.7 and 25.3. Not played: whether the four still win that trial.
+- **Stored modules keep their foes; labels that moved,** for the four at each one's own level: The Fare Home (3), fight 3 MEDIUM to EASY, fight 9 DEADLY x1.1 to HARD; The Feast (5), fight 2 MEDIUM to EASY, fight 3 HARD to MEDIUM, fight 4 DEADLY x1.4 to DEADLY; The Wagon Road (1), none.
+- **No old bench's expectation was changed.** New bench `pocketlabel1223`, 13 checks. Against the old file it stops at its first check (the new function is not there), so its later checks were not each proved RED.
+- **See it:** `deep16/?pocket&try=label5` and `deep16/?pocket&try=label8`, THE FOES at once on a test table; your own table is not touched.
+- **Gate:** the seat gate was still running on the merged tree when this was pushed; its result follows here.
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `7d913cf` · the road (item 27) · The Pocket DM's difficulty label counts the party's own hit points: each hero's DMG thresholds times their maximum over the SRD's average, never under 1; the dial's first setting and the trial follow it, modules keep their foes. Griz: *"The CR determination doesn't factor in max hp for the good guys"*; *"yes, fix the Pocket DM difficulty label too"*.
 
 ### Item 22, the road seen in motion -- 2026-12-23, the eyes seat, `66e391e9` `7c317104`
 
