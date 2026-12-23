@@ -80,7 +80,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 - **Stored modules keep their foes; labels that moved,** for the four at each one's own level: The Fare Home (3), fight 3 MEDIUM to EASY, fight 9 DEADLY x1.1 to HARD; The Feast (5), fight 2 MEDIUM to EASY, fight 3 HARD to MEDIUM, fight 4 DEADLY x1.4 to DEADLY; The Wagon Road (1), none.
 - **No old bench's expectation was changed.** New bench `pocketlabel1223`, 13 checks. Against the old file it stops at its first check (the new function is not there), so its later checks were not each proved RED.
 - **See it:** `deep16/?pocket&try=label5` and `deep16/?pocket&try=label8`, THE FOES at once on a test table; your own table is not touched.
-- **Gate:** the seat gate was still running on the merged tree when this was pushed; its result follows here.
+- **Gate:** the seat gate GREEN, 77 checks, 307 s, on `6c14938` (its first run was RED on this bench alone: averages of two random rolls; it draws the same tables for both now). Another merge came after it, with this bench run again and not the seat gate.
 
 PATCHLOG line, drafted:
 - 2026-12-23 · `7d913cf` · the road (item 27) · The Pocket DM's difficulty label counts the party's own hit points: each hero's DMG thresholds times their maximum over the SRD's average, never under 1; the dial's first setting and the trial follow it, modules keep their foes. Griz: *"The CR determination doesn't factor in max hp for the good guys"*; *"yes, fix the Pocket DM difficulty label too"*.
