@@ -51,6 +51,10 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: do the two land as the turn in the road; is "We thought they were the relief" clear; is Hedda's sum fair to the party; does the slab read as a seal on its face
 - commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, items 12 and 13 -- the copper scraper, and those behind him
+- built: the cleric met on the made road short of the door, every way of it; the sect's two blades at the next rest or on the way out of Third Lamp; `deep16/js/copper.js`
+- see it: `deep16/?roam=hw_madecut&at=11,11&face=0,-1&hour=22&lvl=9&flags=raidWon,elementalDone,trollsDone` (three steps north); `deep16/?roam=hw_lamp3&at=8,31&face=0,-1&hour=2&lvl=9&flags=raidWon,lamp3Met,torvaldMet,torvaldFate` (E on the hearth, SLEEP HERE; or walk out south unrested). The words: `deep16/scenes.html#r-cleric-1223`, `#r-blades-1223`
+- judge: does he read as a man in a hurry with something behind him; is it frightening to be woken by them; does it matter that nobody ever says what the curl is
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 7 -- the nest
 - built: `hw_nest` past the neck: the gallery of cocoons, the broodmother seen in her chamber, the fight with Halldor and four beside the party, the draught behind her, the five walking out, the lost patrol's gear; `deep16/js/nest.js`
 - see it: play it from the yard, `deep16/?roam=solskaft_cart&at=33,12&face=0,-1&hour=12&lvl=7&flags=pyroSends1,gateBarUp,pyroArrived,lamp1,lamp2,lamp2Met,captainFound,captainHome,halldorUp,pyroTrusts,pinnedWon` (WE COME, then down the road to the north cut). The empty nest: `deep16/?roam=hw_nest&at=11,16&face=0,-1&hour=12&lvl=7&flags=captainHome,petition,nestCrushed,nestHome`, spots 3,10 / 19,11 / 16,6 (the three with something in them), 12,0 (the gap)

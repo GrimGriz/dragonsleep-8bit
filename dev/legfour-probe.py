@@ -1,5 +1,6 @@
 """Leg four's set fights, measured (2026-12-23, a builder seat on the road to Deepholm's door): js/highway4.js N4.FIGHTS on their own floors by the class tactics.
   python dev/legfour-probe.py [fights a cell] [levels, 8,9] [fight,fight,...] [foes, kind:x:y,...]
+  (and js/copper.js's: blades, seen coming; unaware, not seen; cleric, held)
 Each row: won, the rounds, the hit points left, how many of the four went down a fight, the XP each."""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +12,7 @@ CHUNK = 5
 def part(j):
     f, l, k = j; o = {'mode': 'legfourmeasure', 'n': str(min(CHUNK, N - k)), 'seed': str(1 + k * 7), 'fight': f, 'lvl': l}
     if FOES: o['foes'] = FOES
+    if f in ('blades', 'unaware', 'cleric'): o.update(mode='coppermeasure', who=f)
     return (f, l), bench16.run(o)
 JOBS = [(f, l, k) for f in IDS for l in LVLS for k in range(0, N, CHUNK)]; got = {}; bad = []
 with ThreadPoolExecutor(min(4, os.cpu_count() or 2)) as ex:
