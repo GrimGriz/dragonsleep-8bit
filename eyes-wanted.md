@@ -45,6 +45,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 20 -- the consult
+- built: the king's word, Ingrith at the toll counter and walking down with the four, the door open the width of one dwarf, the Sunshaft Staff, no credits, the walk home; `deep16/js/consult.js`
+- see it: the door, `deep16/?roam=hw_door&at=11,10&face=0,-1&hour=12&lvl=9&guest=ingrith&flags=pyroMet,captainHome,raidWon,wordBelow,fallbackDone,nagaDone,elementalDone,deepDoorSeen,deepDoorLooked,highwaySecured,roadHeld,pyroConsent,ingrithEscort` (E at the door). Her ask, `deep16/?roam=solskaft&at=9,28&face=0,-1&hour=12&lvl=9&flags=pyroMet,pyroArrived,captainHome,raidWon,wordBelow,mustered,highwaySecured,roadHeld,pyroConsent`
+- judge: does the door opening and shutting land; does the end sit right with no credits after it; is Ingrith easy to find behind the counter; the king's "Did she look back?"
+
 ### 2026-12-23 -- the rests seat, the road to Deepholm's door, item 26 -- a rest where they stand
 - built: Rope Trick by a rope that is kept, and both rest spells on the road's floors (`deep16/js/fieldai.js`, `js/menu.js`); the two blades stand outside the dome at the waking (`deep16/js/copper.js`)
 - see it: the game itself, on a road floor with a rope or a Dome Whorl in the pack: M, MAGIC, Aurdin, L2 Rope Trick or L3 Tiny Hut. No door shows it: `?roam=` floors keep no game, so the card seat needs a staged one
