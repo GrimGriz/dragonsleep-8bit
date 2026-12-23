@@ -951,3 +951,23 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `lamp3after_p1`, each cell anchored at the top vertex of its square; pieces 4 and 5 as walk rows, the other two facings mirrored. Laid by item 24's seat.
+
+## 154. Sif of Third Lamp: her own face (added 2026-12-23, the eyes seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the garrison dwarf's portrait in the road patrol's cloak (`pt_dwarf`, row `roadpatrol`), a bearded man, for somebody the words call "she". Not sent.
+
+ATTACH, in this order: `deep16/art/pt_dwarf.png`, `deep16/art/pt_thyra.png`.
+
+```text
+SIF, OF THIRD LAMP -- one talking portrait for a game, one sheet. Attached: 1 a dwarf of the same garrison, for the size, the crop at the belt, the light and the finish; 2 Thyra Silversands, another woman of the garrison, for how we draw a dwarf woman: do not copy her face. Sif is a trooper of the last lamp station on an underground road. The drow took it, her warden told her to run, and she ran, and has walked two hours in the dark to tell somebody. A dwarf woman, no beard, broad and strong, hair come out of its braid. The garrison's mail shirt with a torn cloak pulled round it, no helm, no weapon. She laughs at the wrong moments.
+
+Three busts in one row, the same size, facing left as in 1, each alone in its own space with a gap round it:
+1 SHAKEN: she has just stopped walking, looking at whoever is in front of her.
+2 LOOKING AT HER HANDS, both held open at her belt.
+3 A LAUGH THAT HAS GONE WRONG halfway, mouth still in it, eyes not.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: `pt_sif`, rows `idle`, `hands`, `laugh`. Worn by `HW.WHO.sif` (`deep16/js/wordbelow.js`).
+

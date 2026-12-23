@@ -2471,7 +2471,7 @@
     if (long) {
       D.text(ctx, 'A night of it. Hit points, slots and hit dice back; every feature ready.', D.W / 2, yy, P('bone', 1), 'center'); yy += 12;
       ((this.rest && this.rest.levels) || []).forEach(function (l) { D.text(ctx, '{y}' + l + '{/}', D.W / 2, yy, P('gold', 4), 'center'); yy += 10; }); // (the XP's levels, 10-17)
-      D.text(ctx, 'Then the trial: ' + PK.foesText(run.foes) + ' on ' + ((D.MAPS[run.map] || {}).name || run.map) + '.', D.W / 2, yy, P('bone', 1), 'center'); yy += 12;
+      D.text(ctx, fitText('Then the trial: ' + PK.foesText(run.foes) + ' on ' + ((D.MAPS[run.map] || {}).name || run.map) + '.', w - 20), D.W / 2, yy, P('bone', 1), 'center'); yy += 12;
       var dd = PK.diff(this.heads(), run.foes); D.text(ctx, '{r}' + dd.label + (dd.deadlyX > 1 ? ' x' + dd.deadlyX : '') + '{/}  adjusted XP ' + dd.adj + ' against deadly at ' + dd.thresh[3] + ', HP counted', D.W / 2, yy, P('red', 4), 'center');
     } else {
       D.text(ctx, 'An hour. The fallen are up first (the DM\'s hand), then hit dice till whole or out (SRD 5.1).', D.W / 2, yy, P('silver', 5), 'center'); yy += 12;
@@ -2508,7 +2508,7 @@
     if (nx) {
       var dd = PK.diff(this.heads(), nx.foes); yy += 6;
       D.text(ctx, fitText('{y}NEXT, FIGHT ' + (run.rung + 1) + ' OF ' + run.plan.length + (nx.name ? ': ' + nx.name : '') + '{/}', w - 20), D.W / 2, yy, P('gold', 4), 'center'); yy += 11;
-      D.text(ctx, fitText(PK.foesText(nx.foes) + ' on ' + ((D.MAPS[nx.map] || {}).name || nx.map) + '  {g}' + dd.label + ', HP counted{/}', w - 20), D.W / 2, yy, P('bone', 1), 'center');
+      var tail = '  {g}' + dd.label + ', HP counted{/}'; D.text(ctx, fitText(PK.foesText(nx.foes) + ' on ' + ((D.MAPS[nx.map] || {}).name || nx.map), w - 20 - D.textWidth(tail)) + tail, D.W / 2, yy, P('bone', 1), 'center'); // (the foes cut to fit, never the label)
     }
     this.restBtns(ctx, x, y, w, h); // (back to the fire, or on: 11-05 -- FIGHT n, THE MARKET, THE CAMP and QUIT were the card's own till then)
   };

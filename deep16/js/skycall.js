@@ -72,6 +72,10 @@
   SC.at = function (f) { return W.tAt((f && f.skyDay) || SC.CLOCK.day, SC.CLOCK.hour); };
   SC.door = function () { var m = !house() && /[?&]skycall(?:=([a-z]+))?/.exec(R.q || ''); return m ? m[1] || 'now' : null; }; // (a test door keeps no day: only its own word calls it)
   SC.now = function () { var S = W.state && W.state(); return house() && S && S.t != null ? S.t : null; };
+  // what is being played, and the march under way, each held with the floor it is on: left for the title half way (the script dropped, nothing after it run) it is nobody's, and a load is called again
+  var live = function (x) { return !!(x && D.scenes.indexOf(x.B) >= 0); };
+  SC.playing = function () { return live(SC.busy); };
+  SC.bound = function () { return live(SC.to) ? SC.to.key : null; };
   SC.settled = function (f) { return !!(f.skylightsWon || f.skylightsAway); };
   SC.inCut = function (f) { var k = R.def && R.def.key; return !!(f.pyroWaits && GC && (k === GC.CUT || k === GC.BRIDGE || k === HW.LEG3)); }; // (he waits on the road at its mouth: js/highway3.js)
   SC.king = function (B) { var f = B.roam.flags; return HW.kingWalks(B) || SC.inCut(f) || !!(f.pyroAtThird && R.def && R.def.key === HW.LAMP3); };
@@ -88,10 +92,10 @@
   };
   // the hours from now to the call, where a jump of `hrs` would pass it with the party somewhere it can find them; else null. SC.to: the floor a march is bound for
   SC.cutAt = function (B, hrs) {
-    if (!B || !B.roam || !R.def || !house() || SC.busy || SC.settled(B.roam.flags)) return null; var t = SC.now(); if (t == null || !SC.callable(B)) return null; SC.late(B);
+    if (!B || !B.roam || !R.def || !house() || SC.playing() || SC.settled(B.roam.flags)) return null; var t = SC.now(); if (t == null || !SC.callable(B)) return null; SC.late(B);
     var left = SC.callAt(B) - t, a, b, k = 1; if (left < 1e-6) return null;
-    if (SC.to && SC.king(B) && !SC.home(B)) { a = SC.road(B).h; b = SC.road(B, SC.to).h; k = 1 + (b - a) / hrs; if (k < 1e-6) return null; }
-    var d = left / k; if (hrs <= d + 1e-6) return null; SC.on = SC.to && a != null ? a + (b - a) * d / hrs : null; return d;
+    var to = SC.bound(); if (to && SC.king(B) && !SC.home(B)) { a = SC.road(B).h; b = SC.road(B, to).h; k = 1 + (b - a) / hrs; if (k < 1e-6) return null; }
+    var d = left / k; if (hrs <= d + 1e-6) return null; SC.on = to && a != null ? a + (b - a) * d / hrs : null; return d;
   };
   // who says it to them, if they were not there: { who, lines } or null
   SC.teller = function (B) {
@@ -101,7 +105,7 @@
     for (var n in HW.LAMPS) { var lp = HW.LAMPS[n]; if (lp.key === k) return here(lp.npc) && HW.WHO[lp.npc] ? { who: HW.WHO[lp.npc], lines: L.toldLamp } : null; } return null;
   };
   SC.kind = function (B) { // (what this floor's idle beat owes: 'runner' | 'bell' | 'tell' | null)
-    var R0 = B && B.roam, f = R0 && R0.flags; if (!f || !R.def || SC.to || SC.busy || R0.mode !== 'walk' || R.walking(R0) || R.tracking(R0).length || D.top() !== B) return null;
+    var R0 = B && B.roam, f = R0 && R0.flags; if (!f || !R.def || SC.bound() || SC.playing() || R0.mode !== 'walk' || R.walking(R0) || R.tracking(R0).length || D.top() !== B) return null;
     if (!SC.settled(f)) {
       var dr = SC.door(), t = SC.now(); if (dr === 'away') SC.away(f); else if (dr) return SC.king(B) ? 'runner' : SC.callable(B) ? 'bell' : null;
       else { if (t == null || t < SC.at(f) - 12) return null; SC.late(B); if (t < SC.callAt(B) - 1e-6) return null; if (SC.king(B)) return 'runner'; if (t <= SC.at(f) + SC.GRACE + 1e-6) return SC.callable(B) ? 'bell' : null; SC.away(f); }
@@ -175,7 +179,7 @@
     var R0 = B.roam, f = R0.flags, t = R0.token, hand = kind === 'bell', cut = !hand && !HW.kingWalks(B) && SC.inCut(f), lamp = hand ? 0 : SC.lampHere(), pinned = !!(f.heardPinned && !f.captainFound), escort = !!(M.hasGuest(B, 'halldor') && HW.escortDue(f)), at = SC.at(f), run = null, go = true;
     var rd = hand ? { h: 0, n: 0 } : SC.road(B), nm = SC.lampName(rd.n), told = function (l) { return l.replace('{lamp}', nm).replace('{n}', SC.said(rd.h).replace(/^./, function (c) { return c.toUpperCase(); })); }; if (SC.on != null) rd.h = SC.on; SC.on = null;
     var others = R0.members.filter(function (u) { return u.src && u.src.guest && (u.src.key || u.src.id) !== 'pyro'; });
-    if (SC.busy) return; SC.busy = true; SC.last = { kind: kind, at: R.def.key, cut: cut, lamp: lamp, t: SC.now(), back: rd.h, to: rd.n };
+    if (SC.playing()) return; SC.busy = { B: B }; SC.last = { kind: kind, at: R.def.key, cut: cut, lamp: lamp, t: SC.now(), back: rd.h, to: rd.n };
     try {
       R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('encounter');
       if (!hand) run = yield* SC.runner(B);
@@ -210,12 +214,12 @@
         if (!hand) f.skylightsTold = 1;
         if (H.trail) H.trail('beat', 'the Skylights: ' + res);
         if (!hand && escort) { // (the litters went on with the relief: they are all at Second Lamp, and the bay counts them in: js/pinned.js HW.bringHome)
-          f.reliefSeen = 1; SC.last.back = 0; SC.busy = false; yield* M.go(B, HW.LAMP2, [31, 20], [-1, 0], [L.back[2]], null, { quiet: true }); return;
+          f.reliefSeen = 1; SC.last.back = 0; SC.busy = null; yield* M.go(B, HW.LAMP2, [31, 20], [-1, 0], [L.back[2]], null, { quiet: true }); return;
         }
         if (!hand && !SC.home(B)) { if (rd.h) M.clockOn(B, rd.h); B.card(R.wrap([rd.h ? L.back[1].replace('{lamp}', nm).replace('{n}', SC.said(rd.h)) : L.back[0]]), 300); }
         var ln = M.lightNow(B); if (ln) B.card(R.wrap([ln]), 240);
       } else { SC.away(f); M.clockOn(B, SC.FIGHT); B.card(R.wrap([L.stay]), 420); yield 60; }
-    } finally { if (run) { B.units = B.units.filter(function (u) { return u !== run; }); D.grid.setup(B.map, B.units); B.cache = null; } SC.busy = false; }
+    } finally { if (run) { B.units = B.units.filter(function (u) { return u !== run; }); D.grid.setup(B.map, B.units); B.cache = null; } SC.busy = null; }
   };
   SC.fallen = function (f) { var s = (((f.allies || {}).edifice || {}).sent || {}).talmok; return !!(s && s.came && !s.out); };
   SC.tell = function* (B) {
@@ -236,8 +240,8 @@
   };
   // (a march knows where it is bound; so does the relief's column)
   var march0 = HW.march, relief0 = HW.relief;
-  HW.march = function* (B, key, side) { var nx = (HW.NEXT[key] || {})[side]; SC.to = nx && nx.key; try { yield* march0.apply(this, arguments); } finally { SC.to = null; } };
-  if (relief0) HW.relief = function* (B) { SC.to = HW.LAMP2; try { yield* relief0.apply(this, arguments); } finally { SC.to = null; } };
+  HW.march = function* (B, key, side) { var nx = (HW.NEXT[key] || {})[side]; SC.to = nx ? { B: B, key: nx.key } : null; try { yield* march0.apply(this, arguments); } finally { SC.to = null; } };
+  if (relief0) HW.relief = function* (B) { SC.to = { B: B, key: HW.LAMP2 }; try { yield* relief0.apply(this, arguments); } finally { SC.to = null; } };
   H16.waitHours = function (a, h) { var n = hours0.apply(this, arguments), B = D.battle, d = a !== 2 && B && B.roam && D.top() === B ? SC.cutAt(B, n) : null; return d == null ? n : d; }; // (a SHORT REST keeps its hour: the beat after it)
   H.sleepOnFloor = function* (B, o) {
     var hrs = (o && o.hours) || (H16.toDawn ? H16.toDawn(H16.hourNow(R.q, B)) + 2 : 8), d = SC.cutAt(B, hrs);

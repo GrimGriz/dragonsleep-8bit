@@ -17,6 +17,7 @@
   RH.play = function* (B) {
     var f = B.roam.flags, st = Cn.state && Cn.state(B); if (!RH.due(f)) return; f.highwaySecured = 1; f.roadHeld = 1; B.roam.path = null; D.sfx('levelup');
     yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the road held', look: [17, 8] }, function* (sc) {
+      if (!f.dagnyIdx) { f.dagnyIdx = 1; yield sc.by(HW.WHO.dagny, [].concat(R.say8('deep.dagny1')), 'attentive'); } // (who she is, before she writes them down)
       yield sc.narr([].concat(R.say8('deep.roadHeld'))); yield sc.narr([L.dagny[0]]); yield sc.narr([L.dagny[1]]); yield sc.by(HW.WHO.dagny, [L.dagny2], 'remembering'); yield sc.narr([L.door]);
     });
     WY.tend(B); if (st && Cn.renown) { var rl = Cn.renown(st, 1); if (rl && rl.length) B.card(R.wrap([].concat(rl)), 260); }
@@ -95,7 +96,7 @@
   Cn.paintPin = function (ctx, B) {
     paint0.apply(this, arguments); if (!B || B.menu || !B.roam || B.roam.mode !== 'walk') return; if (B.t % 60 === 0) WY.tend(B);
     var T = WY.target(B); if (!T) return; var iso = D.iso, c = iso.center(T.sq[0], T.sq[1], (B.map && B.map.gz ? B.map.gz(T.sq[0], T.sq[1]) : 0) + 30), s = iso.toScreen(c.x, c.y);
-    var m = 14, x = Math.max(m, Math.min(D.W - m, s.x)), y = Math.max(m + 14, Math.min(D.H - 40, s.y)), off = x !== s.x || y !== s.y, bob = Math.sin(B.t / 10) * 2; WY.drawn = { sq: T.sq, off: off };
+    var m = 14, x = Math.max(m, Math.min(D.W - m, s.x)), y = Math.max(m + 14, (B.cardsFoot || 0) + 12, Math.min(D.H - 40, s.y)), off = x !== s.x || y !== s.y, bob = Math.sin(B.t / 10) * 2; WY.drawn = { sq: T.sq, off: off };
     ctx.save(); ctx.translate(Math.round(x), Math.round(y + (off ? 0 : bob))); if (off) ctx.rotate(Math.atan2(s.y - y, s.x - x) - Math.PI / 2);
     ctx.fillStyle = '#1a1206'; ctx.beginPath(); ctx.moveTo(-7, -9); ctx.lineTo(7, -9); ctx.lineTo(0, 3); ctx.closePath(); ctx.fill(); ctx.fillStyle = D.WIN8.gold; ctx.beginPath(); ctx.moveTo(-5, -8); ctx.lineTo(5, -8); ctx.lineTo(0, 1); ctx.closePath(); ctx.fill(); ctx.restore();
   };

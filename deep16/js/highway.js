@@ -519,7 +519,7 @@
   HW.figIn = function (B, u) { if (!u) return; u.hwFig = false; var j = B.units.indexOf(u); if (j >= 0) B.units.splice(j, 1); D.grid.setup(B.map, B.units); B.cache = null; };
   HW.figWalk = function* (B, u, to, beside) {
     var R = D.roam, G0 = D.grid, p = null, n = 0; if (!u) return 0;
-    if (beside) { var bl = Infinity; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var q = [to[0] + dx, to[1] + dy]; if ((!dx && !dy) || !G0.canStand(u, q[0], q[1])) continue; var pq = q[0] === u.x && q[1] === u.y ? [] : R.walkRoute(u, q); if (pq && pq.length < bl) { bl = pq.length; p = pq; } } }
+    if (beside) { var bl = Infinity; for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var q = [to[0] + dx, to[1] + dy]; if ((!dx && !dy) || !G0.canStand(u, q[0], q[1])) continue; var pq = q[0] === u.x && q[1] === u.y ? [] : R.walkRoute(u, q); var cq = pq ? pq.length + (dx === dy ? 1.5 : 0) : Infinity; if (cq < bl) { bl = cq; p = pq; } } } // (not straight up or down the screen of them if a side is as near: one figure drawn over the other, 12-23)
     else p = R.walkRoute(u, to);
     if (!p) return 0;
     for (var i = 0; i < p.length; i++) { yield* R.step(B, u, p[i]); B.keepInView(u); n++; }
@@ -584,7 +584,13 @@
   };
   HW.wayAt = function (B) { var W = B.roam.hwWay; return !W ? null : (HW.leadAll[W.who] && HW.leadAll[W.who].at) || W.at || null; };
   HW.wayOff = function (B) { var W = B.roam.hwWay; if (!W || W.off) return; W.at = HW.wayAt(B) || [B.roam.token.x, B.roam.token.y]; W.off = true; if (B.roam.path && B.roam.path === W.path) B.roam.path = null; W.path = null; W.route = null; };
+  // (a floor laid in pages, as Sólskaft is, draws only what stands near the view by its depth: one walking along is kept at the party's till it has been drawn once -- 12-23)
+  HW.leadKeep = function (B, R0) {
+    var m = B.map, t = R0.token; if (!m || !m.hwLeads || !t || !m.bake || !m.bake.paged) return;
+    m.hwLeads.forEach(function (p) { if (Math.abs(p.depth - t.x - t.y) > 12) { p.depth = t.x + t.y; m.sorted = null; } });
+  };
   HW.wayTick = function (B, R0) {
+    HW.leadKeep(B, R0);
     var R = D.roam, def = R.def; if (!def || !HW.isFloor(def.key) || !R0.token) return;
     var w = HW.wayWho(B), W = R0.hwWay; if (!w) { R0.hwWay = null; return; }
     if (!W || W.who !== w.id || W.say !== w.goal.say) W = R0.hwWay = { who: w.id, say: w.goal.say, off: false, at: null, wait: HW.WAY.wait, go: 0, route: null, path: null, far: 0, done: false };
@@ -650,7 +656,7 @@
       var dep = L.x + L.y + 0.05; if (Math.abs(dep - p.depth) > 0.01 || p.gz !== (sq ? sq.gz : 0)) { p.depth = dep; p.gz = sq ? sq.gz : 0; p.sq = sq || p.sq; m.sorted = null; }
       D.spr.draw(ctx, u.sheet, L.moving ? 'walk' : 'idle', L.facing, L.t, a.x, a.y, {});
       HW.leadAll[id] = { who: id, at: [gx, gy], want: want, moving: L.moving, ahead: [gx - tk.x, gy - tk.y], rank: rank, px: [a.x, a.y] }; if (rank === 0) HW.leadLast = HW.leadAll[id];
-    } };
+    } }; (m.hwLeads = m.hwLeads || []).push(p);
     m.props.push(p); m.sorted = null; return p;
   };
   HW.circleSpin = function* (B) {
@@ -801,8 +807,8 @@
   };
   // WHAT THE WORDS ARE ABOUT, ON THE SCREEN (12-23, the eyes seat, item 22): a scene's `look`, a square: the camera goes there before the words and back to the party after; its
   // `cast`, [[kind, x, y], ...]: those creatures stood there while it is said, figures only, gone before anything else happens (`fight`: the fight's own camera takes over)
-  HW.showAt = function* (B, at, cast) {
-    var S = { zoom: D.iso.zoom, cast: [] };
+  HW.showAt = function* (B, at, cast, light) { // (`light`: a floor light lent while it is looked at)
+    var S = { zoom: D.iso.zoom, cast: [], light: light || null }; if (light) { B.lights = (B.lights || []).concat([light]); B.cache = null; }
     (cast || []).forEach(function (q, i) {
       var u = B.makeFoe({ id: 'hwseen' + i, kind: q[0], at: [q[1], q[2]] }); u.npc = 'hwseen' + i; u.look = true; u.bystander = true; u.noArea = true; u.onCounter = true; u.attacks = {}; u.anim = 'idle'; u.animT = B.t;
       u.facing = D.spr.facingFor(B.roam.token.x - u.x, B.roam.token.y - u.y); S.cast.push(u);
@@ -818,6 +824,7 @@
     var en = nb.enter; nb.enter = function () { en.apply(this, arguments); if (this.roam) fn(this); };
   };
   HW.showOff = function* (B, S, fight) {
+    if (S.light) { B.lights = B.lights.filter(function (l) { return l !== S.light; }); B.cache = null; }
     if (S.cast.length) { B.units = B.units.filter(function (u) { return S.cast.indexOf(u) < 0; }); D.grid.setup(B.map, B.units); B.cache = null; }
     if (!fight) yield* B.camTo(B.roam.token, S.zoom, 20); if (!fight) B.focus(B.roam.token);
   };
@@ -1077,7 +1084,7 @@
     var load0 = iso.load;
     iso.load = function (def) {
       var m = load0.apply(this, arguments);
-      if (def && m && m.props && def.key && HW.ROWS[def.key]) HW.leadProp(m);
+      if (def && m && m.props && def.key && (HW.ROWS[def.key] || D.solskaft && D.solskaft.isFloor && D.solskaft.isFloor(def.key))) HW.leadProp(m); // (and in Sólskaft: Halldor and his four, from the yard)
       if (!def || !m || !m.props || !(def.hwSeals || def.hwRug)) return m;
       var asked = false;
       // THE RUG (B: "a rug tile `R` on the floor at the back wall"; the art desk's rug is in 108 paste 3, HELD on his "code-build the stations and look/test before

@@ -30,11 +30,21 @@
   FA.ropeRest = function (B) { // (the hour, the tent's rest on every sheet, the figures again)
     var lo = M.clockOn(B, 1), ls = H.shortRestOnFloor(B, { rest: function (party) { H.trail('rest', 'Rope Trick: a short rest'); return FD.tentRest(party); } }), ln = M.lightNow(B); return ls.concat(lo, ln ? [ln] : []);
   };
+  // the dome, seen (12-23, the eyes seat: the morning said it thinned and went, and there had never been one on the screen): a stand-in drawn in code, over the party's five squares, up over a third of a second and thinned out after
+  FA.dome = function (B) {
+    var t = B.roam.token, m = B.map, iso = D.iso, s = m.at(t.x, t.y), t0 = B.t, end = null, p = { kind: 'hutdome', sq: s, depth: t.x + t.y + 2.6, gz: s ? s.gz : 0, draw: function (ctx) {
+      var a = Math.min(1, (B.t - t0) / 20) * (end == null ? 1 : Math.max(0, 1 - (B.t - end) / 45)), c = iso.center(t.x, t.y, p.gz), q = iso.toScreen(c.x, c.y), rx = 100, ry = 48, h = 92;
+      if (end != null && a <= 0) { m.props = m.props.filter(function (w) { return w !== p; }); m.sorted = null; return; }
+      ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.ellipse(q.x, q.y, rx, h, 0, Math.PI, 0); ctx.ellipse(q.x, q.y, rx, ry, 0, 0, Math.PI); ctx.closePath(); ctx.fillStyle = 'rgba(96,120,200,0.26)'; ctx.fill(); ctx.strokeStyle = 'rgba(176,200,255,0.75)'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(176,200,255,0.22)'; [0.35, 0.7].forEach(function (k) { ctx.beginPath(); ctx.ellipse(q.x, q.y, rx * k, h, 0, Math.PI, 0); ctx.stroke(); }); ctx.beginPath(); ctx.ellipse(q.x, q.y - h * 0.5, rx * 0.86, ry * 0.8, 0, 0, Math.PI); ctx.stroke(); ctx.restore();
+    } };
+    m.props.push(p); m.sorted = null; return { p: p, off: function () { if (end == null) end = B.t; } };
+  };
   FA.hutDue = function (B) { return !!(B && B.roam && B.roam.hutNight && B.roam.mode === 'walk' && !B.menu); };
   FA.hutPlay = function* (B) {
-    B.roam.hutNight = 0; B.roam.path = null; H.trail('rest', 'the Tiny Hut, on ' + R.def.key); yield 90; // (the whorl's words read before the dark)
+    B.roam.hutNight = 0; B.roam.path = null; H.trail('rest', 'the Tiny Hut, on ' + R.def.key); var dm = FA.dome(B); yield 90; // (the whorl's words read before the dark, the dome over them)
     var hrs = H.LONG_HOURS, h1 = (M.hourNow(R.q, B) + hrs) % 24, def = R.def, s0 = def.save; if (!(R.house() && H.playing)) B.roam.hour = h1;
-    def.save = true; try { yield* H.sleepOnFloor(B, { line: FA.LINES.wake, title: M.wakeAt(h1).title, music: 'inn', hours: hrs, dome: true, before: function () { M.lightNow(B); } }); } finally { def.save = s0; } // (the save asked, as in the caves' pocket: his 09-28 "allow saves")
+    def.save = true; try { yield* H.sleepOnFloor(B, { line: FA.LINES.wake, title: M.wakeAt(h1).title, music: 'inn', hours: hrs, dome: true, before: function () { M.lightNow(B); } }); } finally { def.save = s0; dm.off(); } // (the save asked, as in the caves' pocket: his 09-28 "allow saves")
   };
   if (H16 && H16.BEATS) H16.BEATS.push({ due: FA.hutDue, play: FA.hutPlay });
 

@@ -18,6 +18,7 @@
     PALLETS: { halldorBunk: [25, 15], hwmendA: [25, 13], hwmendB: [25, 17] },             // (solskaft_garrison, raw squares: the east barracks' floor)
     BUNKS: [[28, 13], [28, 15]],                                                           // (its two made-up tiers, their near ends)
     YARD: { halldorYard: [33, 20], hwst1: [31, 21], hwst2: [34, 22], hwst3: [31, 17], hwst4: [34, 17] }, STEP: 19 }; // (the cart level: x, r)
+  PT.FOUR.forEach(function (k) { if (HW.LEADS.indexOf(k) < 0) HW.LEADS.push(k); }); // (seen behind the party with him, on the road and in Sólskaft)
   var L = PT.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwpt-*-1223)
     kingBack: 'The king is at the vault doors as if he had never been anywhere else. There is road dust to his knees.',
     chest: 'He has a small iron chest under one boot. He opens it without bending, with the toe of the other.',
