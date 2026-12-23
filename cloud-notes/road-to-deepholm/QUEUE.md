@@ -3,6 +3,7 @@
 `building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T16:02Z, item 19
 `building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
+`building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
 `building (caves):` nobody
 `status:` ready
 
@@ -49,20 +50,37 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
    - **The stretch is what is sized.** For each stretch between beds (PLAN.md names five), add the set fights and the random fights it really draws. The DMG's adventuring day is 5,000, 6,000 and 7,500 adjusted XP a hero at 7, 8 and 9; times four, times 1.4. Aim each stretch at two thirds of that to all of it.
    - **Measure it as a run,** not a fight at a time: the four carry hit points, spell slots, Lay on Hands, hit dice (a short rest where the road's hours allow one) and items through it, 20 runs a stretch. Report at each fight's start the slots left by level, and at the end what is left. **The aim: they reach the stretch's last fight with a quarter to a half of their slots, and 75 to 95 of 100 runs get through.** A single fight won 40 of 40 is fine if it cost something the next one misses.
    - **Move sizes only where a stretch falls short,** its last fight first (the nest, the raid, the hold, the cut). Numbers and places only, never a creature's own stats; spread a fight one fireball empties before growing it. What is already re-sized stands if its stretch comes out right.
-   - **Check the way round it:** if the party can take a long rest anywhere by waiting, the slots test nothing. One long rest in 24 hours is the rule; say what the road really allows.
+   - **The way round it, answered 12-23:** *"Tiny hut let's them sleep anywhere on the road but dome whorls are pricey."* So a night anywhere is meant to be possible, and bought: a whorl each (250 silver, Percy's and the garrison's stores). Do not block it. Measure each stretch with no hut, then say what one hut in the middle buys, and what silver the party really has by then against 250. If the road pays so much that a whorl is small change, say so for Griz; do not re-price it. A WAIT with no hut and no camp must not give the same night for nothing: check that, and one long rest in 24 hours.
    - The General's, the cleric and the blades are not re-sized. FOR-GRIZ 11 and 16 carry the before and after.
-20. [ ] **The consult** [15, after it]. As built, no credits, only once 1 to 19 are in. *Done when* Ingrith goes through and the party walks home.
+20. [ ] **The consult** [15, after it]. As built, no credits. (12-23: no longer waits for 19; the caves seat takes it after 24.) *Done when* Ingrith goes through and the party walks home.
 21. [x] (`8a28e619`) **The seam** [6]. Two xorns, optional, off hw_sealroad. Only if there is time.
 22. [ ] **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
-24. [ ] **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
+24. [x] (`4f06a446`) **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
 25. [ ] **The Skylights on the clock** [The Skylights on the road]. A seat of its own, `deep16/js/skycall.js`. Day 12, one constant; the runner for the king on any floor he walks; the way up; the `edifice` fight with its XP; back to what they left; or no runner, and it happens, at hand or away. *Done when* it is benched from each floor the king can stand on, with Halldor pinned, with him beside the party, with the king away and the party in Silverton, in Solskaft and on leg four, and across a save.
 
-23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20, 22, 24 and 25 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
+26. [ ] **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
+
+23. [ ] **The ship** (the briefing seat's alone; no builder pushes main or live). His word, 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. All in means 15, 17a, 19, 20, 22, 24, 25 and 26 marked. Then, in the house's order: the branch brought level with origin/main; every PATCHLOG line drafted here written into PATCHLOG.md with its hash; the card seat turns eyes-wanted.md into cards in js/eyes.js (CLAUDE.md, THE CLOSE); the full gate GREEN on that tree, by GitHub's run on this branch; main fast-forwarded, then live, both without force. A RED stops the ship and is fixed first.
 
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 24, after the raid, what Pyro orders -- 2026-12-23, the caves lane, `4f06a446`
+
+- **Built:** `deep16/js/afterraid.js`, all of the plan's table. The clock is `raidT`; `raidDay1` (12 hours or a long sleep), `raidDay2` (48) and `raidDay3` (72) follow it and can be set on a test door. A save from before this file starts its clock at its next floor.
+- **The litters** are met once, on `hw_sealroad` or `hw_ncut`, between two and six days after the raid. If nobody walks there in that time they have gone by, and Thyra says so.
+- **The gate is a drawing.** It shuts no square, and it stands open when the party is within three. Benched: into the caves and out again at every stage.
+- **Changed from the plan:** the neck's wall has a barred door in it, opened for the party. A solid wall would have cut the loop by the nest and stranded what hangs in it.
+- **Mended in js/raid.js's words:** "Five days" is now "They said five days. The king's made it one." Hroar and Sif walk with the litters and are at the lamp after. If the four won it alone, those two keep the lamp and do not walk.
+- **Geir's knife** cannot be lost: the relief's sergeant keeps it for a party that never searched him.
+- **Bench `roadafter1223`,** 16 checks. **Seen:** stills of each state and the litters on the road. **Not seen:** any of it by a player's hands.
+- **Seat gate:** GATE24
+- **Stand-ins:** art-wanted 153.
+
+PATCHLOG line, drafted:
+- 2026-12-23 · `4f06a446` · the story build · After the raid the lamp changes by the day: the relief, two crossbows and then a gate at the broken seal, Second Lamp made up, and Geir carried home up the king's road; bench `roadafter1223` (a cloud seat) · *"consider what pyro would order done in response to the raid and how much of that a player would see"*
 
 ### Item 15, the road held -- 2026-12-23, the road seat, `c85b55d2`
 
@@ -196,8 +214,8 @@ PATCHLOG lines, drafted:
 | The hold | a drider, two drow, two giant and three phase spiders | 12,250, a little DEADLY | 40 | 5.6 | 83 in 100 | 0.07 |
 | The giant's cut | a stone giant, six duergar | 10,250, HARD | 40 | 3.5 | 86 in 100 | 0.12 |
 
-  **Still won every time.** The bigger numbers barely moved it: at the first sizes the four kept 90, 86 and 85 in 100. What did bite, in 15 fights: two stone giants and one duergar (12,000, DEADLY), 76 in 100 left and 0.6 down a fight. A few big foes hurt this party; many small ones do not. The lists are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`; `python dev/warway-probe.py 40 8` measures them.
-- **Benches:** `roadcaves1223` (20 checks: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (15: each fight got away from and won, the stores, the giant).
+  **Fresh, all three are won every time. As the hold is really met it is not:** straight from the gallery with no bed between, wounds and spent spells carried down, the four came in with 88 in 100 and **won 37 of 40**, 7.8 rounds, 57 in 100 left, 0.85 down a fight (`python dev/warway-probe.py 40 8 GH`). That is inside the plan's 75 to 95, so nothing was added and no bed was put in the gallery. The lists are `WR.GFOES`, `WR.HFOES`, `WR.CFOES`. For item 19: two stone giants and one duergar (12,000) left them 76 in 100 in 15 fresh fights, the only thing tried that bit a fresh party.
+- **Benches:** `roadcaves1223` (21 checks, the two blades at the pocket's rest among them: the switches, every open square, the walk there and home, the climb, the night, the save, the wall) and `roadhold1223` (15: each fight got away from and won, the stores, the giant).
 - **Seat gate:** GREEN, 67 checks, on `c12e5b6`; and at the lane's close GREEN, 71 checks, on `0b1b483`, all three lanes' work in it.
 - **Seen:** still pictures of all five floors and the cut seal. **Not seen:** any of it in motion, a fight on them, or the two scenes on their faces.
 - **Stand-ins:** art-wanted 146, 147, 148.

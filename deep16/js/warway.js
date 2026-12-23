@@ -42,7 +42,7 @@
     arriveG: 'The neck opens out. Stalagmites, a pool with no ripple on it, and along the far wall a row of cocoons, old ones, the size of people.',
     seeG: 'Two drow on the ledge, one of them already pointing. They are not looking at the stalagmites. They want you to not look at them either.',
     againG: 'They have not gone after you. They are back on the ledge, and the stalagmites are very still.',
-    doneG: ['The last of them folds up among the stalagmites with its legs drawn in, and the pool settles.', 'They were left here to watch the neck. They were facing the wrong way for that: they were watching the road down, behind them, as well.'],
+    doneG: ['The last of them folds up among the stalagmites with its legs drawn in, and the pool settles. There is a silk collar on it, plaited, with a hand\'s length of lead still tied on.', 'They were left here to watch the neck. They were facing the wrong way for that: they were watching the road down, behind them, as well.'],
     cocoons: 'Old silk, gone grey and hard. A boot shows through one of them, of a make nobody has worn for fifty years. There is nothing here to bring home.',
     pool: 'The water is still, clear and very cold. A line of narrow boot-marks stops at the edge of it and goes round.',
     silkShut: 'The way on under the ledge is hung from top to bottom with old silk, thick as a blanket and grey with dust. There is not a tear in it. Whatever is down there, nothing has come up this way in years.',

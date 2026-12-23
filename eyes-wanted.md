@@ -45,6 +45,11 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 24 -- after the raid, what Pyro orders
+- built: Third Lamp's three states after it, the two crossbows and the gate at the wide seal, Geir going home on the road, Second Lamp's two, the neck being walled, the king's one line; `deep16/js/afterraid.js`
+- see it: the litters, `deep16/?roam=hw_sealroad&at=21,34&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow,geirTold,knifeTaken,raidDay2` (walk north a few steps). The same hour, `deep16/?roam=hw_lamp3&at=11,36&face=0,-1&hour=12&lvl=8&flags=raidWon,wordBelow,knifeTaken`; the next day, the same with `,raidDay1`. The gate, `deep16/?roam=hw_sealroad&at=22,24&face=1,0&hour=12&lvl=8&flags=raidWon,wordBelow,raidDay3,littersMet` (walk at it: it opens)
+- judge: is giving them the road the right size for Geir; do the litters read as carried; does the gate plainly open for you; is the row of drow enough, or too much
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 15 -- the road held, and the way down it
 - built: the road held at Deepholm's door, with Dagny's slate; the journal's missions run from the north cut to the door with none missing between; the gold marker stands on the next way off each floor of the road and Sólskaft while one of them is pinned; `deep16/js/roadheld.js`
 - see it: the marker: `deep16/?roam=hw_ncut&at=21,30&face=0,-1&hour=12&lvl=7&flags=lamp1,lamp2,lamp2Met,pyroArrived,captainFound,captainHome,pyroTrusts,halldorUp`; the door: `deep16/?roam=hw_door&at=11,20&face=0,-1&hour=1&lvl=9&flags=raidWon,fallbackDone,nagaDone,elementalDone`, spots 11,12
