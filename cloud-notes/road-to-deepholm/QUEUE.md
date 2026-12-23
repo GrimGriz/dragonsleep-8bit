@@ -2,7 +2,7 @@
 
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` nobody (item 22 done, looked at twice, the consult too)
-`building (skylights):` session_01P3PGuCRUJCnWdtVvuHDhrM, 2026-12-23T15:59Z, item 25
+`building (skylights):` nobody
 `building (rests):` session_01P3PGuFspQ92jhFAZsYYmAo, 2026-12-23T16:16Z, item 26
 `building (label):` nobody
 `building (caves):` nobody
@@ -59,7 +59,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 22. [x] (`66e391e9` `7c317104`, again `ae594740` `9b1145d5`) **Seen in motion.** Every report says "not seen: in motion or by a player's hands". Play the road in Chromium, by its doors, with real frames running: each scene opened and clicked through on its faces, each set fight watched for its first rounds, each floor walked. Take frames, LOOK at them, and fix what is plainly broken: figures through walls or on top of each other, words over faces or off the card, someone facing away from who they speak to, a stand-in that reads as something else, a prompt that comes up twice, a camera left somewhere. *Done when* a table in Reports has a line for each floor and scene (seen, broken and fixed, broken and left with why), and a few of the best frames are in cloud-notes/road-to-deepholm/seen/ (small PNGs, twelve at most) for Griz.
 
 24. [x] (`4f06a446`) **After the raid: what Pyro orders** [After the raid]. The caves seat. The table in PLAN.md, first draft: the station's states by hours since `raidWon`, the litters met once on the road, the gate in the seal that never shuts the party out or in, Second Lamp's two, the neck's wall, the king's one line. Art asked already: deep16-art-wanted.md 152 and 153. *Done when* each state is reached by the clock on one save, and the party can go into the caves and come out in every one of them.
-25. [ ] **The Skylights on the clock** [The Skylights on the road]. A seat of its own, `deep16/js/skycall.js`. Day 12, one constant; the runner for the king on any floor he walks; the way up; the `edifice` fight with its XP; back to what they left; or no runner, and it happens, at hand or away. *Done when* it is benched from each floor the king can stand on, with Halldor pinned, with him beside the party, with the king away and the party in Silverton, in Solskaft and on leg four, and across a save.
+25. [x] (`c192eb2`) **The Skylights on the clock** [The Skylights on the road]. A seat of its own, `deep16/js/skycall.js`. Day 12, one constant; the runner for the king on any floor he walks; the way up; the `edifice` fight with its XP; back to what they left; or no runner, and it happens, at hand or away. *Done when* it is benched from each floor the king can stand on, with Halldor pinned, with him beside the party, with the king away and the party in Silverton, in Solskaft and on leg four, and across a save.
 
 26. [ ] **Rope Trick by a rope, and the AI that rests.** His word, 2026-12-23: *"Build to the wall, the AI might have to learn it can use rope trick and tiny hut. Having a rope work for rope trick (it runs on spider web) might need built"*. A seat of its own, `deep16/js/fieldai.js`. (a) **The rope:** Rope Trick takes a rope in the pack (Rope & Grapple, Rope of Climbing) and does not use it up, as the SRD's touches a length of rope; with no rope, a skein of Gulch Silk is spent as now. The menu and the words say which. (b) **The AI's rests:** one planner between fights for a party the computer plays: a short rest by Rope Trick when hit points or Arcane Recovery and the like are worth more than the slot it costs, a hut night when the day's long rest is owed, a whorl is in the pack and the slots are low with a set fight ahead, a bed when one is near enough; and a caster who carries the two keeps the slot for them. Whorls are bought where they are sold, with the silver the party has. It reads the same rules a player's menu does, and never cheats them. (c) The road seat's runs (item 19) use it: agree one function with that seat. *Done when* the rope is benched on the first draw of the menu, a computer party on the road is seen to choose each of the four rests for a stated reason, and item 19's runs can be played with it on or off.
 
@@ -172,6 +172,28 @@ What the first report left, where code could settle it; the answers nobody had p
 
 PATCHLOG line, drafted:
 - 2026-12-23 · `ae594740` `9b1145d5` · the story build · The road's second look: Halldor and his four seen walking with the party, the cleric down when he yields, the drow edged in the dark raid, the Tiny Hut's dome drawn (a cloud seat) · *"Build to the wall"*
+
+### Item 25, the Skylights on the clock -- 2026-12-23, the skylights seat, `c192eb2`
+
+- **Built:** `deep16/js/skycall.js`. Day 12, the fight at 16:00 (`SC.CLOCK`). It calls `edifice` as it stands; nothing in the fight was changed.
+- **With the king:** a runner comes before the hour, by the road from that floor back to the nearest lamp reached: 15:30 at a lamp, 12:30 on leg two or leg three, 10:30 at the north cut. Save offered, the walk to the lamp on one card, the fight, the same hours back to the square they left. Halldor pinned stays pinned. With the wounded along, the relief takes the litters and the party comes down at Second Lamp, where Thyra counts them in as built. In the General's Cut the runner comes in after them.
+- **How the clock reaches the floors:** by marches, waits, beds and a fight's quarter hour, all able to jump the hour. A march is cut where the runner would meet them and its rest walked after; a WAIT stops at his moment; a bed waits till it is over. An hour's rest or a talk can run past by an hour at most.
+- **Without him:** in Silverton or Solskaft within the hour, RUN TO IT or STAY. Anywhere else no word at the time; the first who would know says it after, once. Talmok fallen, two of the garrison, one pane boarded.
+- **After:** Talmok, if he fell, is off the Hex's floor and card, and Korvin says so. The glass whole or cracked is read off the fight.
+- **Lost:** the game over and the save, as ruled.
+- **A game already past day 12 with the king on the road** (an older save): the giants come on the next day that can be reached.
+- **Changed outside its own file:** a road floor can now be loaded from a save (each has a door in `W.DOORS`), and the fight's title card wraps its words when a floor calls it (`js/ui.js` `B.storyCard`).
+- **Found by the scene check and mended** (`e87b45ad`): a player who left for the title in the middle of the call would not have been called again from the save.
+- **For item 24:** `HW.skyRunnerDue(B)` and `HW.skyFoughtWithout(f)`, as that lane asked.
+- **Benched:** `skycall1223`, the call on all 13 of the king's road floors and both of the General's Cut's, the march both ways, the wait, the bed, Halldor pinned and Halldor on the way home, the save and its load, Solskaft, Silverton, leg four, fled, lost, the Hex. The fight is stood in for there; `skyfight1223` fights one whole from the north cut and brings them back.
+- **The odds, measured:** at 7, called from the north cut with one spell slot spent and the class tactics playing the four, won 6 of 9; two of the three losses were the king going down. A small sample. The fight's own bench, everyone fresh, won 32 of 40 (it gave the same rows at 6 and at 7, so it may not take the level). A party nearer 5 on day 12 is not measured. With the bare pack of a new game (no oil, no torches) the first three tries were all lost.
+- **Seat gate:** GREEN, 80 checks, 385 s, on `722ce2b4`. The run before it was RED once on item 27's `pocketlabel1223` (the trial's number at 3); it passed twice with this file and twice without, so it looks like that bench's own dice. Its lane should pin them.
+- **Seen:** frames of the running game: the runner and the king on leg three and at Second Lamp, the lamp's wheel turning, the fight's opening, the bells in Silverton, Thyra with the news. **Not seen:** a fight played by hand from the call; the scene after it; the words in the General's Cut.
+- **Left for polish:** no boarded pane is drawn on the Edifice or in the orchard; the walk back to the lamp is a card, not walked.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `c192eb2` · the story build · The Skylights come on the clock: day 12 at four; a runner finds the king on any floor of the road in time to be there, and without him it is Silverton's bells or the word of it after; benches `skycall1223`, `skyfight1223` (a cloud seat) · *"Skylights is on a clock trigger so we have to be ready for it to happen any time pyro with party. Happens without runner if pyro not with them on happen clock"*
+- 2026-12-23 · `c192eb2` · the story build · Talmok fallen at the Skylights is off the Hex's floor and its card, and Korvin has a line on him, alive or not; bench `skycall1223` (a cloud seat) · *"all four leans stand, archive the talmok seat"* (11-19)
 
 ### Item 22, the road seen in motion -- 2026-12-23, the eyes seat, `66e391e9` `7c317104`
 
