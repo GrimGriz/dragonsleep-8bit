@@ -1,10 +1,10 @@
 /* DEEP16 -- THE HIGHWAY, LEG FOUR: past Third Lamp, Deepholm's own road, as far as the light at its end (2026-12-23, a builder seat on the road to Deepholm's door;
-   cloud-notes/road-to-deepholm/PLAN.md 12, 13, 14, QUEUE item 3: bare -- floors, marches, the random fights, plain words). Griz, 12-23: "build us all the way to the door of
+   cloud-notes/road-to-deepholm/PLAN.md 12, 13, 14, QUEUE item 3: floors, marches, the random fights, plain words; item 14: the four set fights, N4.FIGHTS below). Griz, 12-23: "build us all the way to the door of
    deepholm". The first game's own road (content/maps/highway_4.json) turned onto the grid by the plan's rule, x = 23 - row, y = 79 - column: its road rows 11 and 12 are x 12 and
    11 here, two squares wide as Third Lamp's north end has it; its south side is the WEST. Shoulders wider than the 8-bit's, for a fight.
-     hw_deeproad    the carved road, two seals in the west wall, a few of the garrison's crates in a cut. N4.LINE is the drow's line across the road (item 14): kept clear, not laid
-     hw_blackwater  the black water whole, and the causeway over it: deep both sides, nothing stands in it, the two squares of stones the one way across (item 14: what stands up)
-     hw_madecut     the paving changes under your feet; the troll hole off the west side, nobody home (item 14); the cut (item 14); then N4.MEET, the made road where a man
+     hw_deeproad    the carved road, two seals in the west wall, a few of the garrison's crates in a cut. N4.LINE is the drow's line across the road, laid once raidWon (item 14)
+     hw_blackwater  the black water whole, and the causeway over it: deep both sides, nothing stands in it, the two squares of stones the one way across, and what stands up halfway
+     hw_madecut     the paving changes under your feet; the troll hole off the west side; the cut and its walls; then N4.MEET, the made road where a man
                     comes the other way (item 12)
      hw_door        Deepholm's door (its own head, below)
    Two hours a march and three to the door: nine for the leg (the briefing seat). The king does not walk it (js/highway3n.js). No saves here. */
@@ -108,6 +108,72 @@
       return load0.apply(this, arguments);
     };
   }
+
+  // ================================================================ LEG FOUR'S FOUR FIGHTS (PLAN 12 to 14, QUEUE item 14), each on its own floor
+  // The first game's (first/js/deep.js S.fallback, S.naga, S.trolls, S.elemental, their words by R.say8), and what is this floor's. ALL OF THEM SLEEP TILL raidWon: the drow are the
+  // ones the raid drove up the road, and a save made at the door before the raid walks home through quiet floors.
+  //   fallback    the crates wall to wall across the road at N4.LINE, two ways through; the captain's line behind them. Sprung a move short of it, from either side
+  //   naga        two water elementals, either side of the stones at N4.RISE, sprung halfway over (the id is the first game's; the elementals are his 10-14 swap: "two of it")
+  //   trolls      optional: the smell and the shapes are told at the cleft, and only a step further in is the fight. A carter's purse in the bones after
+  //   elementals  the cut's own walls, one ahead on the west side and one behind on the east
+  // Got away by a road's end, they keep to their ground and are fought again from the start (as js/pinned.js's spiders). SIZED: see N4.FIGHTS and dev/legfour-probe.py
+  Object.assign(L, { // (the seat's drafts: invented.json hw4-fights-1223)
+    lineKeep: 'Nobody comes after you. A line is only a line while somebody stands behind it, and they know it. Up the road you can hear the crates being put straight.',
+    waterKeep: 'Off the stones the water does not follow. It lies down flat behind you, and waits, as water does.',
+    trollKeep: 'They come as far as the paving and stop there, swaying, and then go back in to where the bones are.',
+    cutKeep: 'The walls of the cut are walls again by the time you look back. They are not quite where they were.',
+    holeIn: 'A cavern off the west side of the road, and a smell in it like a butcher\'s yard in summer. Big grey-green shapes, a lot of arms. They haven\'t looked round yet. The road goes on past, if you do.',
+    trollsUp: 'They look round.',
+    holeAfter: 'Ash, and the bones. Some of them were carters\', and somebody ought to go through what is left for a name.',
+    purse: 'Under the bones, a carter\'s purse with the drawstring bitten through. {n} silver in it, and a tally-stick notched for four trips up this road and three back.',
+    purseGone: 'Gnawed bones, and nothing left among them that would tell anybody who they were.'
+  });
+  N4.GAPS = [8, 12]; // (the line's two ways through: one short of the west wall, one on the paving)
+  N4.LINED = 'hw_deeproad_line'; // (the floor's fittings with the line laid: HW.FIT read by def.hwDress)
+  N4.wall = [8, 9, 10, 11, 12, 13, 14, 15].filter(function (x) { return N4.GAPS.indexOf(x) < 0; });
+  HW.FIT[N4.LINED] = HW.FIT[N4.DEEP].concat(N4.wall.map(function (x, i) { return { id: 'line' + i, k: 'skcart_p1', cells: [i % 3 === 1 ? 'crate_low' : 'crate_tall'], at: [x, N4.LINE[1]], stand: 'the crates' }; }));
+  N4.lined = function (f) { return !!(f && f.raidWon); };
+  N4.FIGHTS = {
+    fallback: { key: N4.DEEP, flag: 'fallbackDone', rects: [[5, 27, 11, 1], [5, 12, 13, 1]], at: [12, 18], how: 'over the crates', minGap: 3, keep: L.lineKeep, done: 'deep.fallbackDone',
+      line: function () { return R.say8('deep.fallback') + ' ' + R.say8('deep.fallbackIntro'); },
+      foes: [['drow', 12, 17], ['drow', 9, 18], ['drowling', 9, 19], ['drowling', 11, 19], ['drowling', 13, 19], ['drowling', 15, 19]] },
+    naga: { key: N4.WATER, flag: 'nagaDone', rects: [[11, 21, 2, 1]], at: N4.RISE[0], how: 'out of the water', minGap: 1, swims: true, keep: L.waterKeep, done: 'deep.nagaDone',
+      line: function () { return [].concat(R.say8('deep.naga')).join(' '); }, foes: N4.RISE.map(function (q) { return ['waterelemental', q[0], q[1]]; }) },
+    trolls: { key: N4.CUT, flag: 'trollsDone', rects: [[8, 21, 1, 14]], at: [4, 27], how: 'from the back of the hole', minGap: 2, keep: L.trollKeep, done: 'deep.trollsDone', line: function () { return L.trollsUp; }, foes: [['troll', 4, 25], ['troll', 4, 29]] },
+    elementals: { key: N4.CUT, flag: 'elementalDone', rects: [[8, 15, 8, 1]], at: [8, 13], how: 'out of the walls', minGap: 2, keep: L.cutKeep, done: 'deep.elementalDone', line: function () { return R.say8('deep.elemental'); }, foes: [['earthelemental', 8, 12], ['earthelemental', 14, 17]] }
+  };
+  N4.last = null; // (the last one laid: the benches read it)
+  N4.fight = function* (B, id) {
+    var F = N4.FIGHTS[id], R0 = B.roam, f = R0.flags, t = R0.token, Gu = D.gulch; if (!F || f[F.flag] || !f.raidWon) return;
+    R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('encounter');
+    var set = N4.last = { id: id, list: F.foes.map(function (q) { return q[0]; }), at: F.at.slice(), how: F.how, flag: F.flag, trig: F.rects.map(function (r, i) { return 'hw4F_' + id + i; }), music: 'boss', swims: F.swims, line: F.line(),
+      place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, F.foes, F.minGap); set.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); } };
+    yield* M.inPlace(B, 'hw4' + id, set);
+    if (R0.mode === 'over' || D.top() !== B) return; // (lost: the floor's own end)
+    if (f[F.flag]) { B.card(R.wrap([].concat(R.say8(F.done))), 360); yield 30; return; }
+    if (!set.placed) return; // (nobody could be seated: nothing happened)
+    // (got away: set down at the road's end they left by, the floor laid quiet again)
+    if (R0.hour == null) R0.hour = M.hourNow(R.q, B); R.dropGroups(B); var south = R0.token.y >= F.rects[0][1];
+    yield* M.go(B, F.key, south ? [11, 42] : [11, 1], south ? [0, -1] : [0, 1], [F.keep], null, { quiet: true });
+  };
+  HW.SCRIPTS2['hw2:legfour'] = function* (B, trig) { yield* N4.fight(B, trig.fight); };
+  HW.SCRIPTS2['hw2:trollBones'] = function* (B) {
+    var f = B.roam.flags, C = D.counter; D.sfx('popup'); if (f.trollPurse) { B.card(R.wrap([L.purseGone]), 300); yield 20; return; }
+    f.trollPurse = 1; if (C && C.state) C.state(B).silver(N4.PURSE); D.sfx('coin'); B.card(R.wrap([L.purse.replace('{n}', N4.PURSE)]), 360); yield 20;
+  };
+  N4.PURSE = 160; HW.USE_NAMES.hw4Bones = 'the bones';
+  Object.keys(N4.FIGHTS).forEach(function (id) {
+    var F = N4.FIGHTS[id], map0 = HW.MAPX[F.key];
+    HW.MAPX[F.key] = function (cx) {
+      map0.apply(this, arguments); if (!cx.flags.raidWon) return;
+      F.rects.forEach(function (r, i) { cx.trig.push({ id: 'hw4F_' + id + i, rect: r.slice(), on: 'step', script: 'hw2:legfour', fight: id, cond: '!flag:' + F.flag }); });
+      if (id !== 'trolls') return;
+      for (var j = cx.trig.length - 1; j >= 0; j--) if (cx.trig[j].id === 'hw4Hole') cx.trig.splice(j, 1); // (somebody is home now)
+      if (cx.flags.trollsDone) say(cx, 'hw4HoleAfter', [9, 26, 1, 3], L.holeAfter); else say(cx, 'hw4HoleIn', [9, 26, 1, 3], L.holeIn);
+      cx.trig.push({ id: 'hw4Bones', rect: [5, 26, 1, 1], on: 'use', script: 'hw2:trollBones', cond: 'flag:trollsDone' });
+    };
+  });
+  var deepX = HW.FLOORX[N4.DEEP]; HW.FLOORX[N4.DEEP] = function (def, flags) { deepX.apply(this, arguments); if (N4.lined(flags)) def.hwDress = N4.LINED; };
 
   // ================================================================ DEEPHOLM'S DOOR (PLAN 15, QUEUE item 4): the end of the road, bare
   // The first game's threshold (content/maps/threshold.json) turned onto the road: the made road into a small paved court, the bench, the weigh-station, the tariff board, the toll

@@ -618,7 +618,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       var up = 'hw_leg3@21,42 10h,hw_ncut@21,42 12h,hw_sealroad@21,42 14h,hw_lamp3@11,52 16h,hw_deeproad@11,42 18h,hw_blackwater@11,42 20h,hw_madecut@11,42 22h,hw_door@11,34 1h';
       [false, true].forEach(function (king) {
-        floorD('?roam=hw_lamp2&at=25,4&face=0,-1&hour=7&lvl=8&flags=lamp1,lamp1circle,lamp2,lamp2Met,raidWon'); if (king) { MD.guestIn(D.top(), 'pyro'); D.top().roam.flags.captainFound = D.top().roam.flags.captainHome = 1; } // (his captain home: till then he will not pass the north cut, mode=roadpinned1223)
+        floorD('?roam=hw_lamp2&at=25,4&face=0,-1&hour=7&lvl=8&flags=lamp1,lamp1circle,lamp2,lamp2Met,raidWon,fallbackDone,nagaDone,trollsDone,elementalDone'); if (king) { MD.guestIn(D.top(), 'pyro'); D.top().roam.flags.captainFound = D.top().roam.flags.captainHome = 1; } // (his captain home: till then he will not pass the north cut, mode=roadpinned1223)
         var way = [], stops = 0, g = 0; while (RD.def.key !== 'hw_door' && g++ < 12) { var k0 = RD.def.key, w = walkD(ends[k0][0]); if (RD.def.key === k0) { stops++; continue; } way.push(w); }
         var kingAt = !!D.top().roam.flags.pyroAtThird, kw = MD.hasGuest(D.top(), 'pyro'); saidD = []; walkD([11, 6]); var see = saidD.join(' ');
         okD((king ? 'with the king' : 'the four alone') + ', Second Lamp to Deepholm\'s door: ' + way.join(', ') + '; stopped ' + stops + ' time (the king\'s), he waits at Third Lamp ' + kingAt + '; "' + see.slice(0, 40) + '..."', way.join() === up && stops === (king ? 1 : 0) && kingAt === king && !kw && /a door the height of three men/.test(see));
@@ -637,7 +637,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.scenes.length = 0; HsD.playing = false; HsD.cur = null; var rec = HsD.read(1); HsD.begin(rec, 1); setD(); var s1 = hereD().split(' ')[0], out = walkD(ends.hw_door[1]).split(' ')[0]; okD('saved at the door (' + can + ') as ' + rec.at.town + ' ' + s0 + ', loaded ' + s1 + ', and walks away: ' + out, can === true && rec.at.town === 'hw_door' && s0 === 'hw_door@7,11' && s1 === s0 && out === 'hw_madecut@11,1'); HsD.playing = false; HsD.cur = null;
       // the fights on, Third Lamp to the door
       [11, 23, 37, 41].forEach(function (seed, i) {
-        var q = '?roam=hw_lamp3&at=11,4&face=0,-1&hour=7&lvl=8&watch&seed=' + seed + '&flags=lamp1,lamp2,lamp2Met,lamp3Met,raidWon'; floorD(q); var met = [], g2 = 0, over = false, full = D.top().roam.members.reduce(function (a, u) { return a + u.maxhp; }, 0);
+        var q = '?roam=hw_lamp3&at=11,4&face=0,-1&hour=7&lvl=8&watch&seed=' + seed + '&flags=lamp1,lamp2,lamp2Met,lamp3Met,raidWon,fallbackDone,nagaDone,trollsDone,elementalDone'; floorD(q); var met = [], g2 = 0, over = false, full = D.top().roam.members.reduce(function (a, u) { return a + u.maxhp; }, 0);
         while (RD.def.key !== 'hw_door' && g2++ < 8 && !over) { var Bf = D.top(), log0 = Bf.roam.log, kf = RD.def.key.slice(3); walkD(ends[RD.def.key][0], true); if (Bf !== D.top() || Bf.roam.mode === 'over') (log0 || []).forEach(function (l) { met.push(l.who + ' on ' + kf); }); over = Bf === D.top() && Bf.roam.mode === 'over'; }
         var T = D.top().roam.members; okD('the fights on, seed ' + seed + ': ' + met.length + ' met (' + met.join('; ') + '), ' + (over ? 'the party fell on ' : 'came to ') + RD.def.key + ' with ' + T.reduce(function (a, u) { return a + Math.max(0, u.hp); }, 0) + ' of ' + full + ' hit points, ' + T.filter(function (u) { return u.hp > 0; }).length + ' of 4 up, spell slots ' + T.map(function (u) { return (u.slots || []).reduce(function (a, b) { return a + b; }, 0); }).join('/'), over || RD.def.key === 'hw_door');
       });
@@ -645,6 +645,60 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.store.get = sgD; D.store.set = ssD; D.music = muD; window.DS.autoPicks = apD; HD.sceneRun = srD;
     if (errs.length) repD.errors = repD.errors.concat(errs);
     var preD = document.createElement('pre'); preD.id = 'out'; preD.textContent = 'BENCH16 ' + JSON.stringify(repD); document.body.appendChild(preD); return;
+  }
+  // LEG FOUR'S FIGHTS (mode=roadfights1223; js/highway4.js N4.FIGHTS, the road to Deepholm's door, item 14): asleep before the raid; the line laid with two ways through it; each walked
+  // into by the floor's own steps, won by the class tactics, its last word said, the road walked off both ends after and nothing met twice; the hole passed by; got away and come back
+  if (get('mode', '') === 'roadfights1223') {
+    var repF = { checks: [], errors: [] }, memF = {}, sgF = D.store.get, ssF = D.store.set, muF = D.music, apF = window.DS.autoPicks, RF = D.roam, HF = D.highway, NF = HF.N4, GF = D.grid;
+    var okF = function (what, v) { repF.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memF[k] ? JSON.parse(memF[k]) : null; }; D.store.set = function (k, v) { memF[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { };
+    var cardsF = [], floorF = function (q) { var B = RF.make(q); D.scenes.length = 0; D.push(B); return setF(); }, setF = function () { for (var j = 0; j < 60; j++) D.update(); var B = D.battle = D.top(); if (!B.cardF) { B.cardF = B.card; B.card = function (l) { cardsF.push([].concat(l).join(' ')); return this.cardF.apply(this, arguments); }; } return B; };
+    var hereF = function () { var t = D.top().roam.token; return RF.def.key + '@' + t.x + ',' + t.y; }, flF = function () { return D.top().roam.flags; };
+    var walkF = function (sq, turn) { var B = D.top(), k = 0, n = 0; B.fought = 0; while (k++ < 400000 && D.top() === B) { var R0 = B.roam, t = R0.token; R0.encIn = 1e9; if (R0.mode === 'over') break; if (B.req && B.req.victory) { B.answer(true); continue; } if (R0.mode === 'fight') { B.fought = 1; if (turn) turn(B); } if (R0.mode === 'walk') { if (R0.path && R0.path.length) n = 0; else if (t.x === sq[0] && t.y === sq[1]) { if (n++ > 160) break; } else { var p = RF.walkRoute(t, sq); if (n++ > 60 || !p || !p.length) { if (n > 160) break; } if (p && p.length && n % 60 === 1) R0.path = p.slice(0, 10); } } D.update(); } var f = B.fought; if (D.top() !== B) setF(); return hereF() + (f ? ' fought' : ''); };
+    var Q = function (key, at, fl, seed) { return '?roam=' + key + '&at=' + at + '&face=0,-1&hour=12&lvl=8&watch&seed=' + (seed || 3) + '&flags=' + fl; }, plain = function (l) { return l.replace(/\{\/?[a-z]*\}/g, ''); };
+    try {
+      // 1. asleep before the raid, and the line
+      var z1 = [NF.DEEP, NF.WATER, NF.CUT].map(function (k) { floorF(Q(k, '11,42', 'lamp3')); var n = RF.def.src8.triggers.filter(function (t) { return /^hw4F_/.test(t.id); }).length, open = NF.wall.every(function (x) { return D.top().map.at(x, NF.LINE[1]).walk !== false; }); return n + (k === NF.DEEP ? '/' + open : '') + ' ' + walkF([11, 1]); });
+      okF('before the raid nobody is there: ' + z1.join('; '), z1.join('; ') === '0/true hw_deeproad@11,1; 0 hw_blackwater@11,1; 0 hw_madecut@11,1');
+      var B1 = floorF(Q(NF.DEEP, '11,42', 'raidWon,fallbackDone')), laid = NF.wall.filter(function (x) { return B1.map.at(x, NF.LINE[1]).walk === false; }).length, rc = RF.flood(B1.roam.token, [11, 42], 400), gaps = NF.GAPS.map(function (x) { return rc[x + ',' + NF.LINE[1]] != null; });
+      okF('the raid won: ' + laid + ' of ' + NF.wall.length + ' crates across the road, through it at ' + NF.GAPS.join(' and ') + ' (' + gaps.join() + '), the road\'s north end reached ' + (rc['11,0'] != null) + '; cover: ' + B1.map.at(NF.wall[0], NF.LINE[1]).stands, laid === NF.wall.length && laid === 6 && gaps.join() === 'true,true' && rc['11,0'] != null);
+      // 2. each fought where it stands
+      var RUN = { fallback: { to: [11, 18], say: /line is broken/ }, naga: { to: [11, 18], say: /water lies down again/ }, trolls: { from: '11,27', to: [6, 27], say: /burn them/ }, elementals: { from: '11,21', to: [11, 11], say: /only rock again/ } };
+      Object.keys(RUN).forEach(function (id, i) {
+        var F = NF.FIGHTS[id], o = RUN[id]; cardsF = []; floorF(Q(F.key, o.from || '11,36', 'raidWon' + (id === 'trolls' ? ',elementalDone' : ''), 20 + i)); var wet = [], a = walkF(o.to, function (B) { if (id === 'naga') B.units.forEach(function (u) { if (u.side === 'party' && !u.dead && GF.foot(u).some(function (q) { var s = B.map.at(q[0], q[1]); return s && s.deep; }) && wet.indexOf(u.name) < 0) wet.push(u.name); }); });
+        var B = D.top(), set = NF.last, said = cardsF.map(plain).join(' '), foes = B.units.filter(function (u) { return u.side === 'foe' && !u.dead; }).length, won = !!flF()[F.flag], n = walkF([11, 1]), s = won && /@11,1$/.test(n) ? walkF([11, 42]) : '', want = F.foes.map(function (q) { return q[0] + '@' + q[1] + ',' + q[2]; });
+        okF(id + ': ' + a + ', ' + set.placed.join(' ') + ', won ' + won + '; "' + (said.match(o.say) || [''])[0] + '"; then ' + n + ', ' + s + (id === 'naga' ? '; of ours in the water ' + wet.length : ''), set.id === id && / fought$/.test(a) && set.placed.join() === want.join() && won && !foes && o.say.test(said) && n === F.key + '@11,1' && s === F.key + '@11,42' && !wet.length);
+      });
+      // 3. the hole passed by, and what is in it after
+      cardsF = []; floorF(Q(NF.CUT, '11,42', 'raidWon,elementalDone')); var by = walkF([11, 1]), look = walkF([9, 27]); okF('the hole left alone: ' + by + '; looked at from the cleft: ' + look + ', "' + (cardsF.map(plain).join(' ').match(/They haven't looked round yet/) || [''])[0] + '"', by === 'hw_madecut@11,1' && look === 'hw_madecut@9,27' && /They haven't looked round yet/.test(cardsF.map(plain).join(' ')));
+      var B3 = floorF(Q(NF.CUT, '11,27', 'raidWon,elementalDone,trollsDone')), st3 = D.counter.state(B3), s0 = st3.silver(); walkF([5, 27]); var tr = RF.def.src8.triggers.filter(function (t) { return t.id === 'hw4Bones'; })[0], pull = function () { var g = D.mines.trigger(B3, tr, [5, 26]), k = 0; while (k++ < 500 && !g.next().done) { } }; pull(); var s1 = D.counter.state(B3).silver(); pull(); var s2 = D.counter.state(B3).silver();
+      okF('the bones after: ' + hereF() + ', ' + (s1 - s0) + ' silver, and once (' + (s2 - s1) + ')', hereF() === 'hw_madecut@5,27' && s1 - s0 === NF.PURSE && s2 === s1);
+      // 4. got away by the south end, and back
+      cardsF = []; floorF(Q(NF.DEEP, '11,34', 'raidWon', 8)); var out = 0, w4 = walkF([11, 18], function (Bf) { if (out || !Bf.active || Bf.round < 1) return; var v = Bf.roam.members.filter(function (u) { return u.src.id === 'vivian'; })[0]; if (v && v.hp > 0) { v.x = 11; v.y = 43; v.left = true; out = Bf.round; } }), T4 = D.top();
+      var at4 = hereF(), left4 = T4.units.filter(function (u) { return u.side === 'foe'; }).length + T4.roam.groups.length, f4 = !!flF().fallbackDone;
+      okF('away in round ' + out + ': ' + w4 + ', at ' + at4 + ', nobody after them (' + left4 + '), the line not broken ' + !f4, out > 0 && /^hw_deeproad@/.test(at4) && !left4 && !f4 && T4.roam.token.y > 27);
+      var w5 = walkF([11, 18]); okF('and back at it: ' + w5 + ', won ' + !!flF().fallbackDone, / fought$/.test(w5) && !!flF().fallbackDone);
+    } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
+    D.store.get = sgF; D.store.set = ssF; D.music = muF; window.DS.autoPicks = apF;
+    if (errs.length) repF.errors = repF.errors.concat(errs);
+    var preF = document.createElement('pre'); preF.id = 'out'; preF.textContent = 'BENCH16 ' + JSON.stringify(repF); document.body.appendChild(preF); return;
+  }
+  // LEG FOUR'S FIGHTS, MEASURED (mode=legfourmeasure&fight=fallback&lvl=8&n=5&seed=1&foes=drow:12:17,drowling:9:19; js/highway4.js N4.FIGHTS): each on its own floor by the class tactics,
+  // the four alone; a row a fight: how it ended, the rounds, the hit points left, who went down, the XP each. dev/legfour-probe.py runs it
+  if (get('mode', '') === 'legfourmeasure') {
+    var outL4 = { rows: [], errors: [] }, RL = D.roam, NL = D.highway.N4, idL = get('fight', 'fallback'), FL = NL.FIGHTS[idL] || (D.highway.FIGHTSX || {})[idL], memL = {}, sL = +get('seed', '1');
+    D.store.get = function (k) { return memL[k] ? JSON.parse(memL[k]) : null; }; D.store.set = function (k, v) { memL[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { };
+    if (get('foes', '')) FL.foes = get('foes', '').split(',').map(function (q) { var a = q.split(':'); return [a[0], +a[1], +a[2]]; });
+    var fromL = FL.from || { fallback: [[11, 29], [11, 27]], naga: [[11, 23], [11, 21]], trolls: [[10, 27], [8, 27]], elementals: [[11, 17], [11, 15]] }[idL];
+    try {
+      for (var iL = 0; iL < +get('n', '5'); iL++) {
+        var BL4 = RL.make('?roam=' + FL.key + '&at=' + fromL[0].join(',') + '&face=0,-1&hour=12&lvl=' + get('lvl', '8') + '&watch&seed=' + (sL + iL) + '&flags=raidWon' + (FL.flags ? ',' + FL.flags : '')), rL, downL = {}, kL = 0, rdL = 0; D.scenes.length = 0; D.push(BL4); D.battle = BL4; BL4.o = Object.assign({}, BL4.o, { watch: true });
+        for (var jL = 0; jL < 44; jL++) D.update(); D.seed = sL + iL; rL = BL4.roam; rL.encIn = 1e9; rL.path = RL.walkRoute(rL.token, fromL[1]).slice(); var began = false;
+        while (kL++ < 600000 && D.top() === BL4 && rL.mode !== 'over' && !(began && rL.mode === 'walk' && !(rL.groups || []).length)) { D.update(); if (BL4.req && BL4.req.victory) BL4.answer(true); if (!began && rL.mode === 'walk' && !(rL.path || []).length && kL % 90 === 0 && kL < 9000) rL.path = (RL.walkRoute(rL.token, fromL[1]) || []).slice(); if (rL.mode === 'fight') { began = true; rdL = BL4.round || rdL; rL.members.forEach(function (u) { if (u.hp <= 0) downL[u.src.key || u.src.id] = 1; }); } }
+        outL4.rows.push({ res: rL.flags[FL.flag] ? 'won' : rL.mode === 'over' ? 'lost' : D.top() !== BL4 ? 'escaped' : String(rL.lastOutcome), r: rdL, left: rL.members.reduce(function (a, u) { return a + Math.max(0, u.hp); }, 0) / rL.members.reduce(function (a, u) { return a + u.maxhp; }, 0), downs: Object.keys(downL), xp: rL.xpPaid || 0, foes: ((NL.last || {}).placed || []) });
+      }
+    } catch (eL4) { outL4.errors.push(String(eL4 && eL4.stack || eL4).slice(0, 900)); }
+    outL4.errors = outL4.errors.concat(errs); var preL4 = document.createElement('pre'); preL4.id = 'out'; preL4.textContent = 'BENCH16 ' + JSON.stringify(outL4); document.body.appendChild(preL4); return;
   }
   // LEG FOUR, BARE (mode=roadleg41223; js/highway4.js, the road to Deepholm's door, item 3): the three floors, walked by the floor's own steps from Third Lamp's north end to the made
   // road's and back, the hours counted, the king staying behind; the deep water stood on by nobody, walked or pushed; hw4 without its drow till wordBelow; twelve random fights on the
@@ -684,7 +738,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         var rD = H4.ROWS[N4.DEEP], rC = H4.ROWS[N4.CUT], lineOK = [0, 1, 2, 3, 4, 5, 6, 7].every(function (i) { return '.='.indexOf(rD[N4.LINE[1]].charAt(N4.LINE[0] + i)) >= 0; }) && rD[N4.LINE[1]].charAt(7) === '#' && rD[N4.LINE[1]].charAt(16) === '#';
         ok4('kept for item 14: the crate line x ' + N4.LINE[0] + '-15, y ' + N4.LINE[1] + ' open and wall to wall ' + lineOK + '; the two that rise by the stones at ' + N4.RISE.join(' and ') + ', deep: ' + N4.RISE.every(function (q) { return H4.ROWS[N4.WATER][q[1]].charAt(q[0]) === 'D'; }) + '; for item 12: ' + N4.MEET[3] + ' squares of made road north of the cut', lineOK && N4.RISE.every(function (q) { return H4.ROWS[N4.WATER][q[1]].charAt(q[0]) === 'D' && H4.ROWS[N4.WATER][q[1] + 1].charAt(q[0] + 1) === 'D'; }) && N4.WALLS[1] >= 10);
         // 2. walked, and the king
-        floor4('?roam=hw_lamp3&at=11,4&face=0,-1&hour=7&lvl=8&flags=lamp1,lamp2,lamp3Met,raidWon'); M4.guestIn(D.top(), 'pyro'); var k1 = walk4([11, 0]), k2 = walk4([11, 0]), kg = M4.hasGuest(D.top(), 'pyro');
+        floor4('?roam=hw_lamp3&at=11,4&face=0,-1&hour=7&lvl=8&flags=lamp1,lamp2,lamp3Met,raidWon,fallbackDone,nagaDone,trollsDone,elementalDone'); M4.guestIn(D.top(), 'pyro'); var k1 = walk4([11, 0]), k2 = walk4([11, 0]), kg = M4.hasGuest(D.top(), 'pyro');
         var way = [walk4([11, 0]), walk4([11, 0])], end = walk4([11, 1]), back = [walk4([11, 43]), walk4([11, 43]), walk4([11, 43])], kb = D.top().units.filter(function (u) { return u.npc === 'king3'; }).length;
         ok4('the king stops (' + k1 + '), the party goes on without him (' + k2 + ', ' + kg + '); ' + way.join(', ') + ' to its north end ' + end + '; back: ' + back.join(', ') + ', and he is there (' + kb + ')', /^hw_lamp3/.test(k1) && k2 === 'hw_deeproad@11,42 9h' && !kg && way.join() === 'hw_blackwater@11,42 11h,hw_madecut@11,42 13h' && /^hw_madecut@11,1 /.test(end) && back.join() === 'hw_blackwater@11,1 15h,hw_deeproad@11,1 17h,hw_lamp3@11,1 19h' && kb === 1);
         // 3. a push toward the water
