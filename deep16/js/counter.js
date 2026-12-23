@@ -786,7 +786,7 @@
       var sh = g.sheet && D.SHEETS[g.sheet], fr = sp && sp.look && sh && sh.anims[sp.look] ? { anim: sp.look, frame: 0 } : C.frameAt(sh, this.face, this.t); // (the one speaking, top right -- or top left, by their side -- over their box's edge; `look`: an unnamed one in a costume, its still for the whole talk, 12-22)
       if (sh) C.drawFacing(ctx, g, fr.anim, fr.frame);
       else if (g.face) C.drawUnitFace(ctx, sp.unit, g.left + 4, g.foot - (HB.h - 20), HB.w, HB.h - 20, this.t, spL); // (no talking portrait yet: the face of the figure they wear)
-      C.nameTag(ctx, sp && sp.name ? sp.name : this.o.name, g.cx, g.foot + 3);
+      if (sp || sh || g.face) C.nameTag(ctx, sp && sp.name ? sp.name : this.o.name, g.cx, g.foot + 3); // (nobody drawn, nobody named: a place's name hung in the air, 12-23)
       if (w.look) { // (THE LOOK: the one looked at on the other side, the caption along the foot)
         if (w.at) {
           var who0 = w.who, at2 = {}; Object.keys(w.at).forEach(function (k) { at2[k] = w.at[k]; }); at2.side = g.side === 'left' ? 'right' : 'left'; w.who = at2;
