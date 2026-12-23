@@ -41634,6 +41634,61 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preP);
     return;
   }
+  // THE LABEL COUNTS HIT POINTS (mode=pocketlabel1223; the road's item 27, 12-23, Griz: "The CR determination doesn't factor in max hp for the good guys", "yes, fix the Pocket
+  // DM difficulty label too"): each hero's thresholds times his own maximum over the SRD's average; levels alone, an average hero and one under the average read as before; Aid
+  // off; every screen with the label reads the corrected number and says so once; the dial and the trial follow it; a module's foes stay. `n=` rolls the before and after
+  if (get('mode', '') === 'pocketlabel1223') {
+    var repL = { checks: [], errors: [], table: [] }, okL = function (c, s) { repL.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var memL = {}, stGL = D.store.get, stSL = D.store.set, sc0L = D.scenes.slice(), txt0L = D.text, PKL = D.pocket, NPL = D.npc, try0L = PKL.TRY, heads0L = D.Pocket.prototype.heads;
+    D.store.get = function (k) { return memL[k] ? JSON.parse(memL[k]) : null; }; D.store.set = function (k, v) { memL[k] = JSON.stringify(v); return true; };
+    try {
+      var cvL = document.createElement('canvas'); cvL.width = D.W; cvL.height = D.H; var cxL = cvL.getContext('2d'), four = ['barley', 'aurdin', 'vivian', 'lymen'], foesL = ['ogre', 'ogre', 'ogre', 'ogre'];
+      var tableL = function (ws, L) { memL = {}; var p = new D.Pocket(); p.enter(); p.st.party = ws.map(function (w) { return { w: w, lvl: L, loot: [] }; }); p.st.run = null; p.cache = {}; return p; };
+      var wordsL = function (p) { var got = []; D.text = function (ctx, s) { got.push(String(s)); return txt0L.apply(this, arguments); }; try { p.btns = []; p.draw(cxL); } finally { D.text = txt0L; } return got; };
+      var levelsOnly = function () { return this.levels(); };
+      // 1. the average, by hand: a fighter 5 with CON 14 is 12 + 4 x 8 = 44; the four's at 5 and 8
+      okL(PKL.hpAvg('fighter', 5, 2) === 44 && PKL.hpAvg('wizard', 1, 1) === 7 && PKL.hpAvg('wizard', 3, -4) === 4, 'the SRD\'s average: fighter 5 CON +2 is ' + PKL.hpAvg('fighter', 5, 2) + ', wizard 1 CON +1 is ' + PKL.hpAvg('wizard', 1, 1) + ', never under 1 a level (' + PKL.hpAvg('wizard', 3, -4) + ')');
+      [5, 8].forEach(function (L) {
+        var p = tableL(four, L), hs = p.sheets().map(function (s) { return s.h; }), own = 0, avg = 0, want = 0; hs.forEach(function (h) { var a = PKL.hpAvg(h.cls, h.lvl, D.mod(h.abil.con)); own += h.maxhp; avg += a; want += PKL.THRESH[L][3] * h.maxhp / a; });
+        var o = PKL.diff(p.levels(), foesL), n = PKL.diff(p.heads(), foesL);
+        okL(n.thresh[3] === Math.round(want) && n.thresh[3] / o.thresh[3] > 1.25 && n.thresh[3] / o.thresh[3] < 1.5 && n.adj === o.adj && n.mult === o.mult, 'the four at ' + L + ' (' + hs.map(function (h) { return h.name + ' ' + h.maxhp; }).join(', ') + '; ' + own + ' against ' + avg + '): thresholds ' + o.thresh.join('/') + ' -> ' + n.thresh.join('/') + ', x' + (n.thresh[3] / o.thresh[3]).toFixed(2) + '; the foes\' side as it was');
+      });
+      // 2. who reads as before: levels alone, class NPCs on the average, one under it; Aid off; a level-1 party
+      var avgH = ['fighter:8', 'cleric:8', 'wizard:8', 'rogue:8'].map(function (w) { var h = NPL.sheet(NPL.spec(w)); return { lvl: h.lvl, hp: PKL.hpOver(h) }; });
+      okL(avgH.every(function (h) { return h.hp === 1; }) && JSON.stringify(PKL.diff(avgH, foesL)) === JSON.stringify(PKL.diff([8, 8, 8, 8], foesL)), 'four class NPCs at 8 on the SRD\'s average read as levels alone do: deadly at ' + PKL.diff(avgH, foesL).thresh[3]);
+      var hB = NPL.sheet(NPL.spec('fighter:8')), base = hB.maxhp; hB.maxhp = base - 20; var low = PKL.hpOver(hB); hB.maxhp = base + 10; hB.conds.aid = 10; var aid = PKL.hpOver(hB);
+      okL(low === 1 && aid === 1, 'under the average is never under 1 (' + low + '); Aid\'s ten are not his own (' + aid + ')');
+      var one = tableL(four, 1); okL(one.heads().every(function (h) { return h.hp >= 1 && h.hp < 1.2; }), 'the four at 1, a whole die for everyone: ' + one.heads().map(function (h) { return h.hp.toFixed(2); }).join(', '));
+      // 3. the screens, each on the corrected number, and said once
+      var P8 = tableL(four, 8), n8 = PKL.diff(P8.heads(), foesL), o8 = PKL.diff(P8.levels(), foesL), saidL = function (g) { return g.filter(function (s) { return /HP counted/.test(s); }).length; };
+      P8.crI = 5; P8.fightMap = 'hexfloor'; P8.foes = foesL.slice(); P8.go('cr'); P8.foes = foesL.slice(); var g1 = wordsL(P8);
+      okL(g1.some(function (s) { return s.indexOf('deadly at ' + n8.thresh[3]) >= 0; }) && g1.some(function (s) { return s.indexOf('{y}' + n8.label) === 0; }) && saidL(g1) === 1, 'THE FOES: ' + n8.label + ', deadly at ' + n8.thresh[3] + ' (levels alone: ' + o8.label + ', ' + o8.thresh[3] + ')');
+      var wide = g1.filter(function (s) { return /HP counted/.test(s); })[0]; var worst = wide.replace(/^.*?deadly at \d+/, 'adjusted XP 99999 (25000 x 4)  \u00b7  deadly at 37800'); okL(180 + D.textWidth(worst) <= D.W, 'the line fits the screen: ends at ' + (180 + D.textWidth(wide)) + ', six at 12 against the most at ' + (180 + D.textWidth(worst)) + ', of ' + D.W);
+      P8.go('modules'); var g2 = wordsL(P8), lab = g2.filter(function (s) { return /\{[rog]\}(TRIVIAL|EASY|MEDIUM|HARD|DEADLY)/.test(s); });
+      okL(lab.length > 0 && saidL(g2) === 1, 'THE MODULES: ' + lab.length + ' fights labelled, said once');
+      // 4. the dial's first setting and the trial, levels alone against hit points counted
+      var N = +get('n', '') || 6;
+      [3, 5, 7, 8].forEach(function (L) {
+        var row = { lvl: L };
+        [['before', levelsOnly], ['after', heads0L]].forEach(function (w) {
+          D.Pocket.prototype.heads = w[1]; var dial = 0, tCR = 0, tAdj = 0, min = 99;
+          try { for (var i = 0; i < N; i++) { D.seed = 100 + i; var p = tableL(four, L); p.st.map = 'hexfloor'; dial += PKL.VALUES[p.defaultCR()] / 8; p.st.run = { rung: 4, won: 4, base8: 8, hd: [], arcane: [] }; p.setTrial(); var d = PKL.diff(p.heads(), p.st.run.foes); tCR += PKL.sum8(p.st.run.foes) / 8; tAdj += d.adj; min = Math.min(min, d.ratio); } } finally { D.Pocket.prototype.heads = heads0L; }
+          row[w[0]] = { dialCR: +(dial / N).toFixed(1), trialCR: +(tCR / N).toFixed(1), trialAdj: Math.round(tAdj / N), least: +min.toFixed(2) };
+        });
+        repL.table.push(row);
+      });
+      okL(repL.table.every(function (r) { return r.after.dialCR >= r.before.dialCR && r.after.trialAdj > r.before.trialAdj; }), 'the dial and the trial follow the corrected number: ' + repL.table.map(function (r) { return 'at ' + r.lvl + ' the dial CR ' + r.before.dialCR + ' -> ' + r.after.dialCR + ', the trial CR ' + r.before.trialCR + ' -> ' + r.after.trialCR + ' (' + r.before.trialAdj + ' -> ' + r.after.trialAdj + ' XP, x' + r.after.least + ' at least)'; }).join('; '));
+      // the game's own modules, each at the level it is made for: which labels moved (the foes are the file's)
+      var movedL = [], cntL = 0; (D.MODULES || []).forEach(function (m) { var x = PKL.moduleOf(Object.assign({ game: 'DRAGONSLEEP', builtin: true }, m)); if (!x) return; var L = (x.party || {}).lvl || 5, p = tableL(four, L), hs = p.heads(), ls = p.levels(), ch = []; x.slots.forEach(function (s, i) { cntL++; var o = PKL.diff(ls, s.foes), w = PKL.diff(hs, s.foes), say = function (d) { return d.label + (d.deadlyX > 1 ? ' x' + d.deadlyX : ''); }; if (say(o) !== say(w)) ch.push((i + 1) + ' ' + say(o) + ' > ' + say(w)); }); movedL.push(x.name + ' (at ' + L + '): ' + (ch.join(', ') || 'none')); });
+      okL(cntL > 0, 'the game\'s modules, ' + cntL + ' fights, the labels that moved for the four: ' + movedL.join(' | '));
+      // 5. the doors to see it
+      ['label5', 'label8'].forEach(function (k) { memL = {}; PKL.TRY = k; PKL.tryLaid = null; var p = new D.Pocket(); p.enter(); wordsL(p); var g = wordsL(p); okL(p.screen === 'cr' && p.levels().join() === Array(4).fill(k.slice(5)).join() && g.some(function (s) { return /HP counted/.test(s); }) && (p.foes || []).length > 0, '?pocket&try=' + k + ': THE FOES at once, ' + (g.filter(function (s) { return /deadly at/.test(s); })[0] || '')); });
+    } catch (eL) { repL.errors.push(String(eL && eL.stack || eL).slice(0, 900)); }
+    finally { D.text = txt0L; D.Pocket.prototype.heads = heads0L; PKL.TRY = try0L; PKL.tryLaid = null; D.store.get = stGL; D.store.set = stSL; D.scenes.length = 0; sc0L.forEach(function (s) { D.scenes.push(s); }); }
+    var preL = document.createElement('pre'); preL.id = 'out'; preL.textContent = 'BENCH16 ' + JSON.stringify(repL);
+    document.body.appendChild(preL);
+    return;
+  }
   // A MADE CARD LIKE THE REST OF THE ROSTER (mode=pocketmade1112; the Pocket DM lane, 11-12, Griz: "can we force 'made' spell entry into a box that let's us fix the guess for
   // anything made after today? it'd be really handy to have one interface once the characters are in the roster, I say build"): a made card's level arrows; the box (r.got)
   // written by a level's defaults, by its page and by the maker's save, and a level given back taking exactly it; the guess for a card with no box; EDIT and DROP on THE
