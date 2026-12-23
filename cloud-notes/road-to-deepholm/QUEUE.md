@@ -1,7 +1,7 @@
 # The queue -- the road to Deepholm's door
 
 `building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:52Z, item 15
-`building (eyes):` nobody (the leg four lane is done; this one is item 22)
+`building (eyes):` session_01P3PGuGWrcNzrc76qNfK83p, 2026-12-23T15:50Z, item 22
 `building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 17
 `status:` ready
 
