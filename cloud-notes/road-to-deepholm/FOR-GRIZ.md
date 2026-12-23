@@ -10,3 +10,4 @@
 6. **The Warded Fort from below.** *Until you answer:* a warded wall with a door that does not open from the cave side, nothing heard behind it, and no word of Mr. Ripples.
 7. **Is the copper scraper Torvald, the cleric with the copper curl, and are the pursuers the two sect blades?** *Until you answer:* yes. He is met on the made road a little short of the door; they come at the party's next rest, or on the road if it takes none.
 8. **Deepholm's door.** *Until you answer:* the walk ends at the door, shut. The consult with Ingrith, as the first game had it but with no credits, is near the end of the queue.
+9. **The king at Third Lamp.** The first game has him say he doesn't walk Deepholm's road, and nothing on where he goes then. *Until you answer:* he waits in the station with Geir, and falls in with the party again when they come back through.

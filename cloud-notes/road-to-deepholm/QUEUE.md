@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building:` session_01P3PGuG9NYAwCoh2a74zVqZ,,, 2026-12-23T05:21Z, item 4 (built, its gate running)
+`building:` nobody
 `status:` ready
 
 A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
@@ -12,7 +12,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 1. [x] (`62ceb4e9`) **The road north of leg three** [1, 6]. hw_leg3's north end opens; `hw_ncut` and `hw_sealroad` as floors, the side cut and the wide seal drawn and looked at, not entered. hw3's random table without its drow before `wordBelow`. *Done when* the party walks hw_leg3 to hw_sealroad's north end and back, a random fight fought in place on each.
 2. [x] (`d1c86a60`) **Third Lamp, held** [7]. `hw_lamp3` from `lampcircle`, turned; the tower lit, the circle flush, Geir and two troopers with their first lines, a bed and a save. North end: Pyro stops there; `HW.kingWalks` false after. The circle in HW.LAMPS as 3. *Done when* the party walks in from the south, sleeps, saves, reloads there, and crosses to Second Lamp and back by the wheel.
 3. [x] (`d0ff89cf`) **Leg four, bare** [12, 13, 14]. `hw_deeproad`, `hw_blackwater`, `hw_madecut`, hw4's random table, no set fights; the causeway is the one way over the water. Geir's turning-back is item 6's: leave the north end open till then. *Done when* the three are walked both ways, nobody can stand in the deep water, and a fight on the causeway leaves nobody stranded.
-4. [ ] **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
+4. [x] (`9397183d` `8117aa9a`) **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
 5. [ ] **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
 6. [ ] **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
 7. [ ] **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
@@ -34,6 +34,33 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+**THE PLAYABLE WALK IS DONE (2026-12-23): Second Lamp's north end to Deepholm's door, on foot, every floor in order, and home again.** Bare past the General's Cut: no Halldor, no nest, no raid, no scraper yet. Eighteen hours of marching from Second Lamp. The doors, each `https://grimgriz.github.io/dragonsleep-8bit/` once Griz ships it, on this branch's own files till then:
+
+| Stop | Door |
+|---|---|
+| The third leg, by the opening | `deep16/?roam=hw_leg3&at=21,42&face=0,-1&hour=10&lvl=7` |
+| The north cut | `deep16/?roam=hw_ncut&at=21,42&face=0,-1&hour=12&lvl=7` |
+| Below Third Lamp, the wide seal | `deep16/?roam=hw_sealroad&at=21,42&face=0,-1&hour=14&lvl=7` |
+| Third Lamp (add `&guest=pyro` for the king) | `deep16/?roam=hw_lamp3&at=11,52&face=0,-1&hour=16&lvl=7&flags=lamp1,lamp1circle,lamp2,lamp2Met` |
+| Deepholm's road | `deep16/?roam=hw_deeproad&at=11,42&face=0,-1&hour=18&lvl=8` |
+| The black water | `deep16/?roam=hw_blackwater&at=11,42&face=0,-1&hour=20&lvl=8` |
+| The made road and the cut | `deep16/?roam=hw_madecut&at=11,42&face=0,-1&hour=22&lvl=8` |
+| Deepholm's door | `deep16/?roam=hw_door&at=11,34&face=0,-1&hour=1&lvl=8` |
+
+### Item 4, Deepholm's door, bare -- 2026-12-23, a builder seat, `9397183d` `8117aa9a`
+
+- **Built:** `hw_door` in `deep16/js/highway4.js`: the court, the door in `deepholmdoor_p1` across the north wall with light under it, the grilles, the tariff board (it reads the caravan's line, for item 11), the weigh-station, the bench, Dagny (dagny_p1, pt_dagny) a step from her grille. The first E on the door is a look, every one after a try: "Deepholm. Not tonight." No shop, no ending words, no `roadHeld`, no `highwaySecured` (item 15). A save, no bed.
+- **For item 6:** a save made here is floor `hw_door`, on the square they stand on (benched at 7,11). It loads and walks south to hw_madecut. Whatever item 6 gates must let that party walk home.
+- **Bench `roaddoor1223`:** walked by the floors' own steps, the four alone and with the king. From Second Lamp at 07:00: hw_leg3 10:00, hw_ncut 12:00, hw_sealroad 14:00, hw_lamp3 16:00, hw_deeproad 18:00, hw_blackwater 20:00, hw_madecut 22:00, hw_door 01:00. The king stops once, at Third Lamp, and is with them again on the way home (Second Lamp at 19:00).
+- **With the random fights on,** level 8, the class tactics fighting, Third Lamp to the door with no bed, four seeds: two fights each time; all four parties reached the door, with 320, 260, 225 and 220 of 328 hit points, the last with one of the four down; first-to-last caster slots mostly spent. Four walks is a look, not a measure (item 19).
+- **Seat gate:** GREEN, 60 checks, 215 s, on `8117aa9a`.
+- **GitHub's gate:** not finished on any of this seat's pushes when this was written; a full run there takes about 40 minutes (the three before this seat, on the plan alone, ended success).
+- **Seen:** still pictures of the court. **Not seen:** Dagny's face over it, or the scenes in motion.
+- **Art asked:** 143, Dagny behind her grille.
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `9397183d` `8117aa9a` · the story build · Deepholm's door stands at the end of the road, shut: Dagny at her grille, the tariff board, a save, and the whole walk from Second Lamp to it; bench `roaddoor1223` (a cloud seat) · *"build us all the way to the door of deepholm"*
 
 ### Item 3, leg four, bare -- 2026-12-23, a builder seat, `d0ff89cf`
 
