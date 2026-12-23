@@ -1,9 +1,22 @@
 # The queue -- the road to Deepholm's door
 
-`building:` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
+`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 6
+`building (leg four):` nobody
+`building (caves):` nobody
 `status:` ready
 
-A builder writes its session id and the UTC time on the `building:` line and pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
+**His word, 2026-12-23, to the briefing seat:** *"I'm afk and trying not to lose usage, first draft build the unbuilt"*. So: three lanes at once, each its own seat, each taking its next item as soon as the last one stands. First draft means the whole item playable and gated, with stand-ins and plain staging; polish goes in the report as a line. Lanes:
+
+- **road:** 6, 6a, 7, 8, 9, then 16, 15.
+- **leg four:** 14, 12, 13, then 21.
+- **caves:** 10, 11, 18, then 17.
+- **last, one seat, when the three are in:** 19, 20.
+
+A lane that needs a flag another lane has not built yet (`raidWon`, `nestCrushed`, `torvaldMet`) reads the flag, tests by a door with `&flags=`, and says so in its report.
+
+A builder writes its session id and the UTC time on ITS lane's `building` line, pushes that before it builds, and sets it back to `nobody` at its close. A line older than five hours is stale: take it.
+
+**Three seats push one branch.** Work in your own new file; touch the shared ones (dev/bench16.js, dev/check.py, content/flags.json, invented.json, deep16/index.html, this file) by adding lines, never by moving or reformatting them. Before each push: `git fetch origin claude/road-to-deepholm && git merge --no-edit FETCH_HEAD`; in a conflict keep both sides' lines, and settle the `?v=` stamps and data/data.js by running the build scripts again, never by hand. Then your own new bench again on the merged tree before the push; the seat gate at each item's close, on the merged tree too. Never force-push, never undo another lane's work: a conflict you cannot read goes to the briefing seat.
 
 ## Items
 
@@ -15,6 +28,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 4. [x] (`9397183d` `8117aa9a` `1dab9d9a`) **Deepholm's door, bare** [15]. `hw_door` with deepholmdoor_p1, Dagny at the grille, the board, the weigh-station, the bench, the door that does not open, a save; the place card. *Done when* one bench, `roaddoor<date>`, walks Second Lamp's north end to the door and tries it, every floor in order. **The playable walk to the door is then done: say so at the top of Reports.**
 5. [x] (`e14358d9`) **Halldor, pinned** [2]. `hw_pinned`, the scene, the fight sized with the king and without, the leg mended or not, the relief column, home by Second Lamp's circle (`captainFound`, `captainHome`). Pyro will not pass the cut. *Done when* the beat plays door to door both ways (king, no king), each fight benched 40.
 6. [ ] **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
+6a. [ ] **The wheel in Solskaft's treasury** [The wheel in Solskaft]. RULED, his 12-23 word. The wheel laid, in HW.LAMPS, both ways to every lamp reached; item 5's way home re-cut to land there with the wounded and the king; First Lamp's cart line gone. *Done when* the rescue's crossing lands in the treasury, and a paid crossing and a charged one run each way from it to each lamp.
 7. [ ] **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
 8. [ ] **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
 9. [ ] **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.

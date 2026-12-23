@@ -23,6 +23,10 @@ Second Lamp
 
 **The one idea the new pieces hang on (lean).** The nest, the giant's cut, the Cocoon Gallery and the drow's way are ONE cave system behind the road's north wall. The broodmother sat in the middle of it, and nothing came past her. The party kills her, the way stands open, and the drow come up it: Third Lamp falls that night. Nobody says it to the party's shame. One survivor says the drow came through the wall, and Halldor or Hedda does the sum once. It joins his 12-23 word (leg three leads to where the drow came from), his 10-14 "deep in back broodmother ... maybe those two connected", and the ruled timing (survivors at the first rest after the brood).
 
+## The wheel in Solskaft (RULED 2026-12-23, "Solskaft gets one in the treasure room.")
+
+It lies in the treasury, the strongroom off the throne room (js/solskaft.js SK.TREASURY, 6 x 5 squares: the small wheel, three across). A fourth stop in HW.LAMPS, both ways, open to the party from `captainHome`: the wounded and the king land there and not at First Lamp, and the garrison's cart goes. It costs what the others cost ("no free ride"). Leans: the treasury's "Open, and empty" stays true of the silver and gains the wheel; the king came to First Lamp by it; with no charge, the 500 silver is paid to Ingrith, whose ledger it is.
+
 ## Leg three
 
 ### 1. hw_ncut -- the made road by the north cut
