@@ -321,7 +321,12 @@
   };
   ST.kindOf = function (id) { return id === 'crewSkell' ? 'crewman' : SK.CREW.KIND[id]; }; // (Skell waits: no scene names him -- the review, 12-23. The built crew of data/fights.js keeps him)
 
-  ST.onTold = function (B, id, o) { if (id === 'wheel' && ST.live && /Then there is nobody there/.test(o.narr || '')) ST.clear(B, 'fifth'); }; // (the floor is drawn live behind the words: he goes as he is said to)
+  ST.onTold = function (B, id, o, S) {
+    var n = o.narr || ''; if (!ST.live) return;
+    if (id === 'wheel' && /Then there is nobody there/.test(n)) ST.clear(B, 'fifth');
+    if (id === 'wheel' && /They go up the daytime way/.test(n)) ST.clear(B);
+    if (id === 'catch' && /They go up the stair/.test(n)) { var stays = S && S.turned; B.units = B.units.filter(function (u) { return !(typeof u.npc === 'string' && SK.isCrew(u.npc) && !(stays && u.npc === 'wheelwright')); }); D.grid.setup(B.map, B.units); B.cache = null; } // (the wheelwright who came over has a line to her yet)
+  }; // (the floor is drawn live behind the words: he goes as he is said to)
 
   // ---------------------------------------------------------------- THE WHEEL ON THE LANDING (grid squares of the Wet)
   ST.WHEEL = { AT: { hask: [21, 22], wheelwright: [20, 23], crewA: [22, 23], crewSkell: [23, 23] }, FIFTH: [23, 22], IN: [20, 17, 23, 23], LAMP: [21, 23], PROP: [20, 24] };

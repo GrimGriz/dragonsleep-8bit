@@ -441,7 +441,7 @@
     S.by = function (line, face, who) { S.out.push({ by: 1, line: line, face: face || undefined, who: ST.WHO[who] || main }); }; S.narr = function (line) { S.out.push({ narr: line }); };
     S.made = function (e, skill, dc) { var k = e.key + ':' + skill + ':' + dc; if (S.rolls[k] == null) { var r = ST.d20(), v = DS.R.skill(e.h, skill, ST.AB[skill]); S.rolls[k] = r + v >= dc; ST.trail(id + ': ' + e.hero.name + ' ' + skill + ' ' + r + (v >= 0 ? ' + ' : ' - ') + Math.abs(v) + ' = ' + (r + v) + ' vs DC ' + dc + (S.rolls[k] ? ', made' : ', missed') + ' (silent)'); } return S.rolls[k]; };
     var wait = function (o) { return o.narr ? sc.narr([o.narr]) : sc.by(ST.faced(B, o.who), [o.line], o.face); };
-    var told = function* (o) { var k = o.narr || o.line; if (ST.heard) { if (ST.heard[k]) return; ST.heard[k] = 1; } yield wait(o); if (ST.onTold) ST.onTold(B, id, o); }; // (an opening's, a turn's or a close's line)
+    var told = function* (o) { var k = o.narr || o.line; if (ST.heard) { if (ST.heard[k]) return; ST.heard[k] = 1; } yield wait(o); if (ST.onTold) ST.onTold(B, id, o, S); }; // (an opening's, a turn's or a close's line)
     var lastBy = function () { for (var k = S.out.length - 1; k >= 0; k--) if (S.out[k].by && S.out[k].who === main) return S.out.splice(k, 1)[0]; return null; };
     ST.trail('scene: ' + id);
     T.open(S);
@@ -479,7 +479,7 @@
       ST.trail(id + ': ' + x.hero.name + ': ' + p.label);
       p.o.run(S, x.e);
       var last = S.turn < T.turns && !S.end ? lastBy() : null;
-      for (i = 0; i < S.out.length; i++) yield wait(S.out[i]);
+      for (i = 0; i < S.out.length; i++) { yield wait(S.out[i]); if (ST.onTold) ST.onTold(B, id, S.out[i], S); }
       prompt = last || prompt;
     }
     sc.echo = null; sc.hero = null; S.out = [];
