@@ -272,10 +272,9 @@
   HW.NEXT[WR.FOOT] = { south: { key: WR.WAY, at: [14, 1, [0, 1]], hours: 4, lines: [L.southF] }, north: null };
   HW.NEXT[WR.CUT] = { east: { key: WR.GALLERY, at: [1, 17, [1, 0]], hours: 0.5, lines: [L.toG] }, south: null, north: null }; // (south: the nest, WR.joinNest)
   HW.NORTH[WR.CUT] = L.nestShut; HW.NORTH[WR.FOOT] = L.door;
-  // THE NEST'S END (js/nest.js, QUEUE item 7): the gap behind where she stood, open once the nest is done; with no such floor, the cut's south end is a crack
+  // THE NEST'S END (js/nest.js calls WR.joinNest and takes WR.fromNest as it loads, after this file): the gap behind where she stood, open once the nest is done; with no such floor, the cut's south end is a crack
   WR.fromNest = { key: WR.CUT, at: [8, 22, [0, -1]], hours: 0.5, lines: ['Behind her, up the draught: a crack, and a passage, and a cut that somebody widened by hand.'] };
   WR.joinNest = function (at) { HW.NEXT[WR.CUT].south = { key: WR.NEST, at: at, hours: 0.5, lines: [L.toNest] }; };
-  if (M.FLOORS[WR.NEST] && HW.NEXT[WR.NEST]) { WR.joinNest(M.FLOORS[WR.NEST].gates.back.slice()); HW.NEXT[WR.NEST].north = WR.fromNest; }
 
   // a fight leaves by every way out of the floor, not its ends alone
   var floor0 = M.floor;
