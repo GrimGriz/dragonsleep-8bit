@@ -41667,17 +41667,22 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       P8.go('modules'); var g2 = wordsL(P8), lab = g2.filter(function (s) { return /\{[rog]\}(TRIVIAL|EASY|MEDIUM|HARD|DEADLY)/.test(s); });
       okL(lab.length > 0 && saidL(g2) === 1, 'THE MODULES: ' + lab.length + ' fights labelled, said once');
       // 4. the dial's first setting and the trial, levels alone against hit points counted
-      var N = +get('n', '') || 6;
+      // (the same tables for both: each CR's draw a fixed one by the try, so only the reading differs; the gate's n=2 is not enough rolls to compare averages)
+      var N = Math.max(6, +get('n', '') || 6), roll0L = PKL.roll, map0L = D.Pocket.prototype.randomMap, tryL = 0, callL = {};
+      PKL.roll = function (t, pot, room) { callL[t] = (callL[t] || 0) + 1; var x = (t * 7919 + callL[t] * 104729 + tryL * 1299709) % 2147483647 || 1; return roll0L(t, pot, room, function () { x = (x * 16807) % 2147483647; return x / 2147483647; }); };
+      D.Pocket.prototype.randomMap = function () { return 'hexfloor'; };
+      try {
       [3, 5, 7, 8].forEach(function (L) {
         var row = { lvl: L };
         [['before', levelsOnly], ['after', heads0L]].forEach(function (w) {
           D.Pocket.prototype.heads = w[1]; var dial = 0, tCR = 0, tAdj = 0, min = 99;
-          try { for (var i = 0; i < N; i++) { D.seed = 100 + i; var p = tableL(four, L); p.st.map = 'hexfloor'; dial += PKL.VALUES[p.defaultCR()] / 8; p.st.run = { rung: 4, won: 4, base8: 8, hd: [], arcane: [] }; p.setTrial(); var d = PKL.diff(p.heads(), p.st.run.foes); tCR += PKL.sum8(p.st.run.foes) / 8; tAdj += d.adj; min = Math.min(min, d.ratio); } } finally { D.Pocket.prototype.heads = heads0L; }
+          try { for (var i = 0; i < N; i++) { tryL = i; callL = {}; var p = tableL(four, L); p.mapFor = function () { return 'hexfloor'; }; dial += PKL.VALUES[p.defaultCR()] / 8; callL = {}; p.st.run = { rung: 4, won: 4, base8: 8, hd: [], arcane: [] }; p.setTrial(); var d = PKL.diff(p.heads(), p.st.run.foes); tCR += PKL.sum8(p.st.run.foes) / 8; tAdj += d.adj; min = Math.min(min, d.ratio); } } finally { D.Pocket.prototype.heads = heads0L; }
           row[w[0]] = { dialCR: +(dial / N).toFixed(1), trialCR: +(tCR / N).toFixed(1), trialAdj: Math.round(tAdj / N), least: +min.toFixed(2) };
         });
         repL.table.push(row);
       });
-      okL(repL.table.every(function (r) { return r.after.dialCR >= r.before.dialCR && r.after.trialAdj > r.before.trialAdj; }), 'the dial and the trial follow the corrected number: ' + repL.table.map(function (r) { return 'at ' + r.lvl + ' the dial CR ' + r.before.dialCR + ' -> ' + r.after.dialCR + ', the trial CR ' + r.before.trialCR + ' -> ' + r.after.trialCR + ' (' + r.before.trialAdj + ' -> ' + r.after.trialAdj + ' XP, x' + r.after.least + ' at least)'; }).join('; '));
+      } finally { PKL.roll = roll0L; D.Pocket.prototype.randomMap = map0L; }
+      okL(repL.table.every(function (r) { return r.after.dialCR >= r.before.dialCR && r.after.trialCR >= r.before.trialCR && r.after.least >= 2; }) && repL.table.some(function (r) { return r.after.dialCR > r.before.dialCR; }) && repL.table.some(function (r) { return r.after.trialCR > r.before.trialCR; }), 'the dial and the trial follow the corrected number: ' + repL.table.map(function (r) { return 'at ' + r.lvl + ' the dial CR ' + r.before.dialCR + ' -> ' + r.after.dialCR + ', the trial CR ' + r.before.trialCR + ' -> ' + r.after.trialCR + ' (' + r.before.trialAdj + ' -> ' + r.after.trialAdj + ' XP, x' + r.after.least + ' at least)'; }).join('; '));
       // the game's own modules, each at the level it is made for: which labels moved (the foes are the file's)
       var movedL = [], cntL = 0; (D.MODULES || []).forEach(function (m) { var x = PKL.moduleOf(Object.assign({ game: 'DRAGONSLEEP', builtin: true }, m)); if (!x) return; var L = (x.party || {}).lvl || 5, p = tableL(four, L), hs = p.heads(), ls = p.levels(), ch = []; x.slots.forEach(function (s, i) { cntL++; var o = PKL.diff(ls, s.foes), w = PKL.diff(hs, s.foes), say = function (d) { return d.label + (d.deadlyX > 1 ? ' x' + d.deadlyX : ''); }; if (say(o) !== say(w)) ch.push((i + 1) + ' ' + say(o) + ' > ' + say(w)); }); movedL.push(x.name + ' (at ' + L + '): ' + (ch.join(', ') || 'none')); });
       okL(cntL > 0, 'the game\'s modules, ' + cntL + ' fights, the labels that moved for the four: ' + movedL.join(' | '));
