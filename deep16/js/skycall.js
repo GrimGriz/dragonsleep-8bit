@@ -16,12 +16,17 @@
    is met at the lamp; the rest of the march is walked after. A WAIT stops at his hour. A bed is not lain down in till it is over. What is left (an hour's rest, a talk in town) runs past by
    an hour at most, and the floor's next idle beat has it (js/hours.js H16.BEATS). THE WORLD's own walk is not a floor: the king is not on it.
    TALMOK goes out to it whoever is there (js/battle.js Battle.allyRecord, flags.allies.edifice): fallen, he is off the Hex's floor and its card, and Korvin says so; alive, Korvin says that.
+   THE HOLIDAY BUILD (RULED 12-23, Griz: "Good point, let's put it after the wounded guy before they clear den?"; "Just for this holiday build, we can revise once I'm back in the home office"):
+   one switch, SC.CLOCK.when. 'home': the giants come once Halldor is home and before the nest, whatever the day -- at the waking from the party's first long rest in Sólskaft. Till they
+   have slept there he does not get up and does not ask (the fight measured, 12-23: rested at 7 it is won about four times in five, and worn, as they come home with him, never). The king is at his
+   doors, so there is no runner: the bells, and Ketil (SC.homeDue, below). Halldor is up after it.
+   'day': day 12 and everything above, as it was. (A game already past his petition with the glass not yet come for keeps the day: it is owed the fight, and is past this one's place for it.)
    Doors: &skycall on a floor's address (&guest=pyro: with the king), &skycall=away: the word of it after. */
 'use strict';
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, SK = D.solskaft, W = D.world, H = D.house, H16 = D.hours, HX = D.hex, GC = D.generalCut;
   if (!HW || !HW.LAMPS || !HW.WHO || !M || !R || !T || !SK || !W || !H || !H16 || !H16.BEATS) return;
-  var SC = HW.SKYCALL = { CLOCK: { day: 12, hour: 16 }, LATE: 18, GRACE: 1, UP: 0.5, FIGHT: 0.25, last: null };
+  var SC = HW.SKYCALL = { CLOCK: { when: 'home', day: 12, hour: 16 }, LATE: 18, GRACE: 1, UP: 0.5, FIGHT: 0.25, last: null };
   var L = SC.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json skycall-*-1223)
     see: 'Boots, running, and a lamp swinging with them. Nobody runs on this road.',
     seeCut: 'A light comes in after you from the road, fast, and a dwarf\'s voice with it, saying your names one after another.',
@@ -41,6 +46,11 @@
     wheel: 'The lamp\'s wheel is up and turning, and nobody writes anything in the ledger.',
     bell: ['The bells start at the wrong hour, and they don\'t stop at the count. Doors bang the length of Fountain Street. People are running south, and looking back, and up.', '"Giants! On the north road! They\'re going for the Edifice!"'],
     shout: ['A trooper goes through at a run, shouting it in at every door he passes.', '"Giants on the north road! They want the glass! The king\'s at the vault doors. Anyone with a blade!"'],
+    wake: ['You wake to bells, at the wrong hour for them, and feet going by outside at a run. The door opens without a knock.', '"Giants, on the north road." Ketil has come down from the vault doors to say it himself. "Trolls at their heels. It\'s the glass they want. The king\'s out there now, with both his maces in his hands."'],
+    up: 'There is a trooper looking for you, with a helm under one arm. "The captain\'s up. Nobody told him he could be. He\'s in the yard, by the highway gate, and he\'d like a word."',
+    halldorLay: '"Bells, and then the glass." Halldor has his weight on the good leg. "I lay on that floor and listened to you do my work. I had one boot on when it stopped."',
+    halldorBed: '"You\'ve slept less than I have," says Halldor, "and I\'ve been on a floor." He tips his head at the falls. "There\'s a bunk made up in the east barracks. I\'ll not ask you a thing till you\'ve been in it."',
+    halldorStay: '"I lay and listened to it," says Halldor. "So did you, I\'m told." He does not make anything more of it.',
     ask: 'The king will be first out of the vault doors. There is room beside him.',
     intro: 'Giants on Silverton\'s north road, trolls at their heels, and they have not come for the street. The king is at the vault doors with both maces out, and he does not ask what kept you.',
     won: 'Fountain Street is full of people looking up. The glass is whole.',
@@ -65,11 +75,14 @@
     korvinFell: '"Talmok\'s off the card." Korvin has not wiped the name. "Never once brought that axe onto my sand. He took it out there. The slate\'s a name shorter, and I\'m in no hurry about it."',
     korvinLives: '"Talmok fought giants in the street, for nothing. I\'ve told him what I think of that as a business. He\'s back on the card."'
   };
-  Object.assign(HW.WHO, { skrunner: { name: 'A runner of the garrison', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, skwatch: { name: 'A trooper of the gate watch', sheet: 'pt_dwarf', side: 'right', row: 'gatewatch' }, sktown: { name: 'A woman of the street', sheet: 'pt_genwoman', side: 'right' } });
+  Object.assign(HW.WHO, { skrunner: { name: 'A runner of the garrison', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }, skwatch: { name: 'A trooper of the gate watch', sheet: 'pt_dwarf', side: 'right', row: 'gatewatch' }, sktown: { name: 'A woman of the street', sheet: 'pt_genwoman', side: 'right' }, skketil: { name: 'Ketil', sheet: 'pt_ketil', side: 'right' } });
 
   // ---------------------------------------------------------------- when, and who is where
   var house = function () { return !!(R.house() && H.playing); };
-  SC.at = function (f) { return W.tAt((f && f.skyDay) || SC.CLOCK.day, SC.CLOCK.hour); };
+  // the switch: which of the two this game keeps ('home' | 'day'), and the holiday build's moment: Halldor home, his petition not yet answered
+  SC.when = function (f) { return SC.CLOCK.when === 'home' && !(f && f.petition) ? 'home' : 'day'; };
+  SC.homeDue = function (f) { return !!(f && SC.when(f) === 'home' && f.captainHome && !SC.settled(f)); };
+  SC.at = function (f) { return SC.when(f) === 'home' ? Infinity : W.tAt((f && f.skyDay) || SC.CLOCK.day, SC.CLOCK.hour); };
   SC.door = function () { var m = !house() && /[?&]skycall(?:=([a-z]+))?/.exec(R.q || ''); return m ? m[1] || 'now' : null; }; // (a test door keeps no day: only its own word calls it)
   SC.now = function () { var S = W.state && W.state(); return house() && S && S.t != null ? S.t : null; };
   // what is being played, and the march under way, each held with the floor it is on: left for the title half way (the script dropped, nothing after it run) it is nobody's, and a load is called again
@@ -87,7 +100,7 @@
   SC.road = function (B, key) { return SC.home(B) ? { h: 0, n: 0 } : SC.backHours(key || R.def.key, B.roam.flags); };
   SC.callAt = function (B) { var f = B.roam.flags; return SC.at(f) - (SC.king(B) && !SC.home(B) ? SC.UP + SC.road(B).h : 0); };
   SC.late = function (B) { // (the king with them and the day gone by, or too late in it to be there by SC.LATE: the giants are the next day that can be)
-    var f = B.roam.flags, t = SC.now(); if (t == null || !SC.king(B) || SC.settled(f)) return; var need = t + (SC.home(B) ? 0 : SC.UP + SC.road(B).h), day = W.dayAt(SC.at(f));
+    var f = B.roam.flags, t = SC.now(); if (t == null || SC.when(f) === 'home' || !SC.king(B) || SC.settled(f)) return; var need = t + (SC.home(B) ? 0 : SC.UP + SC.road(B).h), day = W.dayAt(SC.at(f));
     while (need > W.tAt(day, SC.LATE) + 1e-6) day++; if (day !== W.dayAt(SC.at(f))) f.skyDay = day;
   };
   // the hours from now to the call, where a jump of `hrs` would pass it with the party somewhere it can find them; else null. SC.to: the floor a march is bound for
@@ -108,6 +121,7 @@
     var R0 = B && B.roam, f = R0 && R0.flags; if (!f || !R.def || SC.bound() || SC.playing() || R0.mode !== 'walk' || R.walking(R0) || R.tracking(R0).length || D.top() !== B) return null;
     if (!SC.settled(f)) {
       var dr = SC.door(), t = SC.now(); if (dr === 'away') SC.away(f); else if (dr) return SC.king(B) ? 'runner' : SC.callable(B) ? 'bell' : null;
+      else if (SC.when(f) === 'home') return f.skyDue && SC.homeDue(f) && SC.halls() ? 'bell' : null;
       else { if (t == null || t < SC.at(f) - 12) return null; SC.late(B); if (t < SC.callAt(B) - 1e-6) return null; if (SC.king(B)) return 'runner'; if (t <= SC.at(f) + SC.GRACE + 1e-6) return SC.callable(B) ? 'bell' : null; SC.away(f); }
     }
     return f.skylightsAway && !f.skylightsTold && SC.teller(B) ? 'tell' : null;
@@ -176,7 +190,7 @@
 
   // ---------------------------------------------------------------- THE CALL
   SC.play = function* (B, kind) {
-    var R0 = B.roam, f = R0.flags, t = R0.token, hand = kind === 'bell', cut = !hand && !HW.kingWalks(B) && SC.inCut(f), lamp = hand ? 0 : SC.lampHere(), pinned = !!(f.heardPinned && !f.captainFound), escort = !!(M.hasGuest(B, 'halldor') && HW.escortDue(f)), at = SC.at(f), run = null, go = true;
+    var R0 = B.roam, f = R0.flags, t = R0.token, hand = kind === 'bell', cut = !hand && !HW.kingWalks(B) && SC.inCut(f), lamp = hand ? 0 : SC.lampHere(), pinned = !!(f.heardPinned && !f.captainFound), escort = !!(M.hasGuest(B, 'halldor') && HW.escortDue(f)), at = SC.at(f), run = null, go = true, home = hand && SC.homeDue(f);
     var rd = hand ? { h: 0, n: 0 } : SC.road(B), nm = SC.lampName(rd.n), told = function (l) { return l.replace('{lamp}', nm).replace('{n}', SC.said(rd.h).replace(/^./, function (c) { return c.toUpperCase(); })); }; if (SC.on != null) rd.h = SC.on; SC.on = null;
     var others = R0.members.filter(function (u) { return u.src && u.src.guest && (u.src.key || u.src.id) !== 'pyro'; });
     if (SC.playing()) return; SC.busy = { B: B }; SC.last = { kind: kind, at: R.def.key, cut: cut, lamp: lamp, t: SC.now(), back: rd.h, to: rd.n };
@@ -184,6 +198,7 @@
       R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('encounter');
       if (!hand) run = yield* SC.runner(B);
       var r = yield* SC.scene(B, hand ? { name: SC.halls() ? 'Sólskaft' : 'Fountain Street', what: 'the alarm' } : { name: 'A runner of the garrison', what: cut ? 'from the road' : 'out of breath' }, function* (sc, res) {
+        if (hand && home) { var lh = L.wake; yield sc.narr([lh[0]]); yield sc.by(HW.WHO.skketil, [lh[1]], 'stern'); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
         if (hand) { var ls = SC.halls() ? L.shout : L.bell; yield sc.narr([ls[0]]); yield sc.by(SC.halls() ? HW.WHO.skwatch : HW.WHO.sktown, [ls[1]], SC.halls() ? 'gatewatch' : 'attentive'); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
         yield sc.narr([cut ? L.seeCut : L.see]); res.go = true;
         if (cut) { yield sc.by(HW.WHO.skrunner, L.runCut, 'trooper'); return; }
@@ -219,7 +234,13 @@
         if (!hand && !SC.home(B)) { if (rd.h) M.clockOn(B, rd.h); B.card(R.wrap([rd.h ? L.back[1].replace('{lamp}', nm).replace('{n}', SC.said(rd.h)) : L.back[0]]), 300); }
         var ln = M.lightNow(B); if (ln) B.card(R.wrap([ln]), 240);
       } else { SC.away(f); M.clockOn(B, SC.FIGHT); B.card(R.wrap([L.stay]), 420); yield 60; }
+      if (home) { SC.busy = null; yield* SC.captainUp(B); }
     } finally { if (run) { B.units = B.units.filter(function (u) { return u !== run; }); D.grid.setup(B.map, B.units); B.cache = null; } SC.busy = null; }
+  };
+  // Halldor on his feet once it is over (js/petition.js holds the morning's word of him till then), the floor laid again: his pallet empty, or the yard filled
+  SC.captainUp = function* (B) {
+    var f = B.roam.flags, t = B.roam.token, k = R.def && R.def.key; f.halldorUp = 1; if (k !== SK.GARRISON && k !== SK.CART) { B.card(R.wrap([L.up]), 420); yield 40; return; }
+    yield* M.go(B, k, [t.x, t.y], B.roam.fw || [0, 1], [L.up], null, { quiet: true });
   };
   SC.fallen = function (f) { var s = (((f.allies || {}).edifice || {}).sent || {}).talmok; return !!(s && s.came && !s.out); };
   SC.tell = function* (B) {
@@ -250,6 +271,16 @@
       if (o && o.title && o.hours) { var wk = M.wakeAt((M.hourNow(R.q, B) + o.hours) % 24); o = Object.assign({}, o, { title: wk.title, line: wk.title === 'MORNING' ? o.line : M.LINES.bunk.wake[wk.title] || o.line }); } // (they wake later than the bed thought)
     }
     yield* sleep0.call(this, B, o);
+  };
+  // THE HOLIDAY BUILD'S MOMENT: owed before they lie down, so the morning's own SAVE carries it, and the first free moment after the waking has it (SC.kind). A game that has him in the yard
+  // already and has not slept there (a save from before): he sends them to the bunks
+  var sleepH = H.sleepOnFloor, PT = HW.PETITION, yard0 = PT && PT.yard;
+  H.sleepOnFloor = function* (B, o) { var f = B && B.roam && B.roam.flags; if (f && house() && !(o && o.noLong) && SC.halls() && SC.homeDue(f)) f.skyDue = 1; yield* sleepH.apply(this, arguments); };
+  if (yard0) PT.yard = function* (B, stepped) {
+    var f = B.roam.flags; if (!PT.inYard(f)) return;
+    if (house() && SC.homeDue(f)) { if (stepped && f.halldorBed) return; f.halldorBed = 1; B.roam.path = null; yield* SC.scene(B, { name: 'Halldor Silversands', what: 'in the yard' }, function* (sc) { yield sc.by(HW.WHO.halldor, [L.halldorBed], 'grim'); }); return; }
+    if (f.skyDue && SC.settled(f) && !f.halldorSky && !PT.walking(f)) { f.halldorSky = 1; yield* SC.scene(B, { name: 'Halldor Silversands', what: 'in the yard' }, function* (sc) { yield sc.by(HW.WHO.halldor, [f.skylightsWon ? L.halldorLay : L.halldorStay], 'grim'); }); }
+    yield* yard0.apply(this, arguments);
   };
   // a save made on the road where the runner stood: every floor of it has a door for the load, as the lamps have
   Object.keys(HW.ROWS).forEach(function (k) { var F = M.FLOORS[k]; if (!F || W.DOORS[k]) return; W.DOORS[k] = { roam: k, gates: {} }; Object.keys(F.gates || {}).forEach(function (g) { W.DOORS[k].gates[g] = [0, 1]; }); if (W.APPROACH) W.APPROACH[k] = { mi: 4, z: Infinity }; });

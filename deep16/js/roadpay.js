@@ -12,7 +12,7 @@
   var D = window.D16, HW = D.highway, R = D.roam, Cn = D.counter, H16 = D.hours;
   if (!HW || !HW.GUIDE || !Cn || !H16 || !H16.BEATS) return;
   var RP = HW.PAY = {
-    XP: { meetpyro: 500, walkingrith: 6500, kingsmeasure: 2500, hwunpin: 1500, hwbringhome: 2000, halls: 500, nest: 3000, solskaft: 4000, hwdrowway: 2000, hwfortfoot: 2000, hwroaddoor: 5000, thedoor: 5000 },
+    XP: { meetpyro: 500, walkingrith: 6500, kingsmeasure: 2500, hwunpin: 2500, hwbringhome: 3500, halls: 500, nest: 2000, solskaft: 3500, hwdrowway: 2000, hwfortfoot: 2000, hwroaddoor: 5000, thedoor: 5000 },
     // (the flag each is done by; the nest at her fall, though its line stays in the JOURNAL till the word from below: js/roadheld.js)
     FLAG: { meetpyro: 'pyroArrived', walkingrith: 'breachSealed', kingsmeasure: 'lamp2', hwunpin: 'captainFound', hwbringhome: 'captainHome', halls: 'petition', nest: 'nestCrushed', solskaft: 'raidWon', hwdrowway: 'storesBack',
       hwfortfoot: 'fortFootSeen', hwroaddoor: 'highwaySecured', thedoor: 'expansionDone' },
