@@ -29,7 +29,8 @@ Second Lamp
 - **Floor:** 30 x 44, the road's four squares x 20-23 as hw_leg3; sound paving; boot-marks turning off it, dwarven, none coming back; a rough side cut in the EAST wall with a hand-cart tipped at its mouth.
 - **Who, what:** nobody. Random: hw3's table without its drow till the lamp has fallen (lean: the drow are not on this leg before then).
 - **Pyro:** he will not pass the cut with his captain in it. Walk north with him before `captainFound` and he turns the party (lean, from "Then we go and unpin him"). Without him the party may walk on.
-- **Three hours** north of hw_leg3, as every march of this leg.
+- **The leg's hours:** nine, as leg two's: three to hw_leg3 (built), then two each to hw_ncut, hw_sealroad and Third Lamp. (Re-cut 12-23: three hours a march over four marches made it twelve.)
+- Pyro's refusal is built with item 5, when the cut can be entered; before that he walks on.
 - **Rulings:** the north cut is PAST Second Lamp (RULED 10-14).
 
 ### 2. hw_pinned -- the north cut: Halldor
