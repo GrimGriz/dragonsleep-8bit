@@ -52,7 +52,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 
 ### Items 9 and 16, the raid and the nights -- 2026-12-23, the road seat, `40086134` `45817fc3`
 
-- **Built:** `deep16/js/raid.js`, `deep16/js/nights.js`. Third Lamp in the drow's hands: GO IN, CREEP UP FIRST (one try; heard or fought once, it is not offered again), NOT YET. The fight on the station's own floor. Brann walks to the tower and lights it; Hedda counts the marks where the stores stood; the two stay and Hedda keeps the wheel. Geir, the knife, the axe. If the four won it alone, Hroar and Sif come back to keep the lamp.
+- **Built:** `deep16/js/raid.js`, `deep16/js/nights.js`. Third Lamp in the drow's hands: GO IN, CREEP UP FIRST (one try; heard or fought once, it is not offered again), NOT YET. The fight on the station's own floor. Brann walks to the tower and lights it; Hedda counts the crates and finds thirty-six; the two stay and Hedda keeps the wheel. Geir, the knife, the axe. If the four won it alone, Hroar and Sif come back to keep the lamp.
 - **Open from here for real:** `raidWon` is earned in play, so leg four, the caves, the bed, the save and the wheel are too.
 - **Measured at 8, 40 fights each** (`python dev/raid-probe.py 40 8 t12,a6`), the class tactics playing the four:
 
@@ -63,7 +63,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 | The same with eight, crept up on | 40 of 40 | 3.8 | 93 | 0, 0 | 70 |
 
   **More drow do not make it cost more:** six, eight, twelve and sixteen were all won every time (88, 82, 77 and 78 left); an area spell clears them. Twelve is where the floor still reads. What would move it is a second captain, which I left for item 19 to weigh.
-- **Corrected to canon while building 16:** the last three names on the wall are Brann's family, cut by Geir (lamp3-night), and all forty-one crates went to the drow's hold (the caves' lane). My first draft had thirty-six left and nine names; both are gone.
+- **Corrected to canon while building 16:** the last three names on the wall are Brann's family, cut by Geir (lamp3-night), not nine; the first draft had nine. Five of the forty-one crates are gone, to the drow's hold (the caves' lane).
 - **For the caves' lane:** a scene's `talk` can now name one of a floor's own squares on the simulator (`deep16/scenes.js`). `r-fortfoot-1223` passes with it; `r-drowhold-1223` still does not say its words (its square starts a fight).
 - **Benches:** `roadraid1223` (11 checks), `roadnights1223` (4). `roadlamp31223` changed: its first sleep after the raid is a night's scene now.
 - **Seat gate:** GREEN, 71 checks, with item 9's first pass on the merged tree; GREEN, 68, with item 8's. With this push: under item 15's report.
