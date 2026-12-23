@@ -699,3 +699,25 @@ Cut as: a fight sheet `wight_p1` in all eight facings (SW W NW mirrored), the ro
 ## 138. The Gorgon (SRD 5.1 Gorgon, CR 5, Large monstrosity): a fight sheet in all five views (added 2026-12-10, a seat he opened, on his *"Please find 12 creatures in the SRD not already in the pocket DM and make art requests for them in the outbox"*) -- SENT 2026-12-10, his *"art desk has all the creature asks"* (`deep16/_src/art-desk/sent/ASK-2026-12-10-srd-gorgon.zip`). The look is the seat's draft from the SRD's traits (`srd/monsters/g.md`); no realm page names it. Nothing plays it yet: its foe block is not built. -- IN HAND 2026-12-19 (the art desk's GORGON-P1-138-CUTTER-HANDOFF, extracted to `deep16/_src/gorgon/`, its zip left in Fresh for the desk: cut into `gorgon_p1` by `tools/gorgon-sheet.py` -- the Pocket DM's stores, by the cutter seat cut2-1219; his *"Start the cutter"*) -- the block is on `deep16-art-in-hand.md`
 
 ## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too. -- IN HAND 2026-12-19 (the art desk's GUARD-P2-140-CUTTER-HANDOFF, extracted to `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/`, its zip left in Fresh for the desk: put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py`, by the cutter seat cut2-1219; his *"Start the cutter"*) -- the block is on `deep16-art-in-hand.md`
+
+## 142. The north cut's mouth: the tipped cart and the boot-marks (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: Sólskaft's own hand cart turned over by the code, and boot-marks drawn by the code (`deep16/js/highway3n.js`, floor `hw_ncut`). Not sent.
+
+ATTACH, in this order: `deep16/art/skcart_p1.png`, `deep16/art/hwbreach_p1.png`.
+
+```text
+THE NORTH CUT'S MOUTH -- floor props for a tactics game, one sheet. Attached: 1 the dwarves' hand cart as our game draws it (the same cart, the same wood and iron); 2 loose pieces lying on our road's paving (the style, the size and the angle of things on the floor). Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Six pieces, each alone in its own space with a gap round it:
+1 THE TIPPED CART, two squares long, lying along the line that runs down-left: the hand cart on its side, the bed's boards facing the viewer, both wheels standing up in the air behind, the two shafts pointing up-left.
+2 THE SAME CART tipped the same way, lying along the line that runs down-right.
+3 THE SPILL, one square: a coil of rope, a small split cask with pale tallow showing in the split, a shut wooden crate.
+4 BOOT-MARKS, one square, walking up-right: the dusty prints of three or four dwarves' nailed boots, short in the stride, flat on the floor, dark and faint.
+5 BOOT-MARKS, one square, walking up-left, the same.
+6 BOOT-MARKS, one square, turning from the first way to the second.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline on pieces 1 to 3 and no outline on the marks, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No ground shadow, no floor drawn under the pieces, no glow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwncut_p1`, six cells, each anchored at the top vertex of its first square. Laid by `deep16/js/highway3n.js` in the stand-ins' places.

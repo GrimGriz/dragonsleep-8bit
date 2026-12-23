@@ -4,8 +4,8 @@
      12-22: "Leg three".
    Three hours on from Second Lamp the made road passes a broad natural opening in its west wall (the road's south-side caves stand west of it on every floor: the goblins', the
    gricks'), and the opening is the General's Cut (js/generalcut.js GC.MOUTH). THE KING walks leg three with the four and waits at the opening: he is not in the General's fight
-   (the story review 7.4) -- his guest's place given up at the way in and taken back at the way out. The road's far end is not built: the north cut (Halldor's six, pinned) and
-   Third Lamp are past it, and it says so and turns the party back, as Second Lamp's north end did till today. No save here; the last bed is Second Lamp's. */
+   (the story review 7.4) -- his guest's place given up at the way in and taken back at the way out. The road goes on past it: the north cut (Halldor's six, pinned) and
+   the last stretch below Third Lamp, js/highway3n.js. No save here; the last bed is Second Lamp's. */
 'use strict';
 (function () {
   var D = window.D16, M = D.mines, HW = D.highway, GC = D.generalCut, R = D.roam;
@@ -18,7 +18,6 @@
     hello: 'The road runs on north. In the west wall, a little way up, the rock stands open.',
     tracks: 'Bare footprints in the road\'s dust, broad, long-toed, some of them small. They come out of the opening and they go back into it.',
     mouth: 'No seal, and no dwarf ever cut this. A cavern\'s throat opens off the south side of the road, broad enough for a wagon, and the air that comes out of it is warm.',
-    north: 'The road goes on north, to the cut where Halldor\'s six are pinned, and Third Lamp past that. That is another day\'s march, and not this one.',
     into: 'You leave the paving, and the king\'s road goes quiet behind you.',
     out: 'The dark lets go of you, and there is paving under your feet again.',
     kingStays: 'Pyro stops where the paving does. "Someone holds the road behind you, or you\'ve no road to come back to. I\'ll be here."',
@@ -40,7 +39,7 @@
   })();
   HW.ROADS.push(HW.LEG3);
   HW.ZONE[HW.LEG3] = 'hw3cut'; // ("near the opening, random encounters with grimlocks increases": content/encounters.json)
-  HW.HELLOS[HW.LEG3] = L3.hello; HW.ARRIVE[HW.LEG3] = L3.arrive; HW.NORTH[HW.LEG3] = L3.north;
+  HW.HELLOS[HW.LEG3] = L3.hello; HW.ARRIVE[HW.LEG3] = L3.arrive;
   HW.MAPX[HW.LEG3] = function (cx) {
     cx.trig.push({ id: 'hw3Tracks', rect: [20, 30, 4, 1], on: 'step', script: 'hw:sign', text: L3.tracks, once: true });
     cx.trig.push({ id: 'hw3Mouth', rect: [16, 17, 1, 9], on: 'step', script: 'hw:sign', text: L3.mouth, once: true });
@@ -52,7 +51,7 @@
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; },
     gates: { south: [21, 42, [0, -1]], cut: [7, 21, [1, 0]], north: [21, 1, [0, 1]] } };
   HW.NEXT[HW.LAMP2].north = { key: HW.LEG3, at: [21, 42, [0, -1]], hours: HW.MARCH2, lines: [L3.marchN] };
-  HW.NEXT[HW.LEG3] = { south: { key: HW.LAMP2, at: [25, 1, [0, 1]], hours: HW.MARCH2, lines: [L3.marchS] }, north: null }; // (the north cut and Third Lamp: another day)
+  HW.NEXT[HW.LEG3] = { south: { key: HW.LAMP2, at: [25, 1, [0, 1]], hours: HW.MARCH2, lines: [L3.marchS] }, north: null }; // (north: js/highway3n.js lays it)
   HW.NEXT[GC.CUT] = { south: { key: HW.LEG3, at: [7, 21, [1, 0]], hours: 0.1, lines: [L3.out] }, north: null };
   HW.SCRIPTS2['hw2:grimin'] = function* (B) {
     if (HW.kingWalks(B)) { B.roam.flags.pyroWaits = 1; D.sfx('popup'); B.card(R.wrap([L3.kingStays]), 360); yield 60; M.guestOut(B, 'pyro'); }

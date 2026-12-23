@@ -125,7 +125,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r.charAt(x) !== '#') { if (f[0] === GCx.BRIDGE && GCx.pitAt(x, y)) { if (rc[x + ',' + y] != null) pit++; } else { open++; if (rc[x + ',' + y] != null) got++; } } });
         okGC(f[0] + ': ' + got + ' of ' + open + ' open squares reached from ' + f[1] + ', ' + f[2] + ' among them; the clackers\' cavern under the bridge ' + pit + ' squares walked', got >= open - 8 && rc[f[2].join(',')] != null && pit === 0);
       });
-      // LEG THREE (12-23, js/highway3.js): Second Lamp's north end to it, every open square of it walked, its opening to the Cut and back, its own north end not built; the king waits at the opening
+      // LEG THREE (12-23, js/highway3.js): Second Lamp's north end to it, every open square of it walked, its opening to the Cut and back, its north end the next march (mode=roadnorth1223); the king waits at the opening
       var stepGC = function (q, id, sq, guest) { var B = floorGC(q); if (guest) MGC.guestIn(B, 'pyro'); var g = runGC(B, MGC.trigger(B, trigGC(id), sq)); for (var k = 0; k < 60; k++) D.update(); var T = D.top(); D.battle = T; return { B: T, key: RGC.def.key, at: T.roam.token.x + ',' + T.roam.token.y, cards: g.cards.join(' '), king: MGC.hasGuest(T, 'pyro'), waits: !!T.roam.flags.pyroWaits, hour: RGC.def.hour }; };
       var B3g = floorGC('?roam=hw_leg3&at=21,42&face=0,-1&hour=10&lvl=7'), rc3 = RGC.flood(B3g.roam.token, [21, 42], 400), op3 = 0, got3 = 0; HGC.ROWS.hw_leg3.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if ('.=r'.indexOf(r.charAt(x)) >= 0) { op3++; if (rc3[x + ',' + y] != null) got3++; } });
       okGC('leg three: ' + got3 + ' of ' + op3 + ' open squares reached from its south end, the opening among them ' + (rc3['5,21'] != null) + '; its random fights ' + RGC.def.zone8, got3 >= op3 - 6 && rc3['5,21'] != null);
@@ -136,7 +136,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var bkG = runGC(m2g.B, MGC.trigger(m2g.B, trigGC('hwback12'), [12, 34])); for (var kb3 = 0; kb3 < 60; kb3++) D.update(); var T3g = D.top(); D.battle = T3g;
       okGC('out again: ' + RGC.def.key + ' ' + T3g.roam.token.x + ',' + T3g.roam.token.y + ', the king along ' + MGC.hasGuest(T3g, 'pyro') + ', still waiting ' + !!T3g.roam.flags.pyroWaits, RGC.def.key === 'hw_leg3' && T3g.roam.token.x === 7 && MGC.hasGuest(T3g, 'pyro') && !T3g.roam.flags.pyroWaits && /counts you/.test(bkG.cards.join(' ')));
       var m4g = stepGC('?roam=hw_leg3&at=21,0&face=0,-1&hour=10&lvl=7', 'hwnorth21', [21, 0]);
-      okGC('leg three\'s north end, not built: still ' + m4g.key + ', "' + m4g.cards.slice(0, 60) + '..."', m4g.key === 'hw_leg3' && /another day/.test(m4g.cards));
+      okGC('leg three\'s north end marches on (js/highway3n.js, 12-23): ' + m4g.key + ' ' + m4g.at + ', 10:00 to ' + m4g.hour + ':00', m4g.key === 'hw_ncut' && m4g.at === '21,42' && m4g.hour === 12);
       var z3g = RGC.pick('hw3cut', {}); okGC('the fights by the opening: ' + (z3g && z3g.list.join()), !!z3g && z3g.list.some(function (k) { return k === 'grimlock' || k === 'duergar'; }));
       // 2. the ropes: NOT NOW stays, CLIMB is the head of them, and down again
       var Br = floorGC('?roam=' + GCx.CUT + '&at=11,6&hour=10&lvl=7'), r0 = runGC(Br, MGC.trigger(Br, trigGC('grimRopes'), GCx.SHAFT), [1]), key0 = RGC.def.key;
@@ -228,6 +228,53 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eBE) { D.d = dBE; repBE.errors.push(String(eBE && eBE.stack || eBE).slice(0, 900)); }
     var preBE = document.createElement('pre'); preBE.id = 'out'; preBE.textContent = 'BENCH16 ' + JSON.stringify(repBE); document.body.appendChild(preBE);
     return;
+  }
+  // THE ROAD NORTH OF LEG THREE (mode=roadnorth1223; js/highway3n.js, the road to Deepholm's door, item 1): the north cut's floor and the last stretch below Third Lamp, every open
+  // square reached; walked by the floor's own steps from Second Lamp's north end to the shut end and back, the hours counted; what is looked at (the boots, the cart, the cut's
+  // turn, the wide seal without a Ledger-Lamp and with one), the king's one line; the table without its drow till wordBelow; a random fight met and fought out in place on each
+  if (get('mode', '') === 'roadnorth1223') {
+    var repRN = { checks: [], errors: [] }, memRN = {}, sgRN = D.store.get, ssRN = D.store.set, muRN = D.music, apRN = window.DS.autoPicks, RR = D.roam, MR = D.mines, HR = D.highway, N3 = HR.N3, srRN = HR.sceneRun, saidRN = [];
+    var okRN = function (what, v) { repRN.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memRN[k] ? JSON.parse(memRN[k]) : null; }; D.store.set = function (k, v) { memRN[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { };
+    HR.sceneRun = function* (B, what, run) { var g = run({ by: function (w, l) { return w.name + ': ' + [].concat(l).join(' '); }, narr: function (l) { return [].concat(l).join(' '); } }), s; while (!(s = g.next()).done) saidRN.push(s.value); };
+    var floorRN = function (q) { var B = RR.make(q); D.scenes.length = 0; D.push(B); for (var k = 0; k < 44; k++) D.update(); D.battle = B; return B; };
+    var trigRN = function (id) { return ((RR.def.src8 && RR.def.src8.triggers) || []).filter(function (t) { return t.id === id; })[0]; };
+    var fireRN = function (B, id, sq) { var out = [], c0 = B.card, g = MR.trigger(B, trigRN(id), sq), s, k = 0; B.card = function (ls) { out.push([].concat(ls).join(' ')); return c0.apply(this, arguments); }; try { while (k++ < 5000 && !(s = g.next()).done) B.t += typeof s.value === 'number' ? s.value : 1; } finally { B.card = c0; } return out.join(' '); };
+    // the token walked by the floor's own loop, a click's length at a time, till the floor changes or it stands there
+    var walkRN = function (sq) { var B = D.top(), key = RR.def.key, k = 0; while (k++ < 20000 && D.top() === B && RR.def.key === key) { var R0 = B.roam, t = R0.token; R0.encIn = 1e9; if (t.x === sq[0] && t.y === sq[1] && !(R0.path && R0.path.length)) break; if (!(R0.path && R0.path.length)) { var p = RR.walkRoute(t, sq); if (!p || !p.length) break; R0.path = p.slice(0, 10); } D.update(); } for (var j = 0; j < 60; j++) D.update(); D.battle = D.top(); return RR.def.key + '@' + D.top().roam.token.x + ',' + D.top().roam.token.y + ' ' + RR.def.hour + 'h'; };
+    try {
+      // 1. the floors
+      [[N3.NCUT, [[27, 14], [25, 19]]], [N3.SEAL, [N3.WIDE.slice(0, 2), [28, 17], [16, N3.NOTCH[0]], [16, N3.NOTCH[1]]]]].forEach(function (f) {
+        var B = floorRN('?roam=' + f[0] + '&at=21,42&face=0,-1&hour=12&lvl=7'), rc = RR.flood(B.roam.token, [21, 42], 400), open = 0, got = 0, not = [];
+        HR.ROWS[f[0]].forEach(function (r, y) { for (var x = 0; x < r.length; x++) if ('.=r'.indexOf(r.charAt(x)) >= 0 && B.map.at(x, y).walk !== false) { open++; if (rc[x + ',' + y] != null) got++; else not.push(x + ',' + y); } });
+        okRN(f[0] + ': ' + RR.def.w + ' x ' + RR.def.h + ', ' + got + ' of ' + open + ' open squares reached (not: ' + not.join(' ') + '), the road through ' + (rc['21,0'] != null) + ', what is off it ' + f[1].map(function (q) { return rc[q.join(',')] != null; }).join() + '; zone ' + RR.def.zone8 + ', saves ' + MR.FLOORS[f[0]].save,
+          RR.def.w === 30 && RR.def.h === 44 && got === open && rc['21,0'] != null && f[1].every(function (q) { return rc[q.join(',')] != null; }) && RR.def.zone8 === 'hw3' && MR.FLOORS[f[0]].save === false);
+      });
+      // 2. walked, Second Lamp's north end to the shut end and back
+      floorRN('?roam=hw_lamp2&at=25,4&face=0,-1&hour=7&lvl=7&flags=lamp2Met'); var way = [walkRN([25, 0]), walkRN([21, 0]), walkRN([21, 0])], shut = walkRN([21, 0]), back = [walkRN([21, 43]), walkRN([21, 43]), walkRN([21, 43])];
+      okRN('walked north: ' + way.join(', ') + '; the shut end: ' + shut + '; and back: ' + back.join(', '), way.join() === 'hw_leg3@21,42 10h,hw_ncut@21,42 12h,hw_sealroad@21,42 14h' && /^hw_sealroad@21,1 /.test(shut) && back[0].indexOf('hw_ncut@21,1 16h') === 0 && back[1].indexOf('hw_leg3@21,1 18h') === 0 && /^hw_lamp2@25,1 21h/.test(back[2]));
+      // 3. what is looked at
+      var B3 = floorRN('?roam=' + N3.NCUT + '&at=26,14&face=0,-1&hour=12&lvl=7'), m3 = B3.map, cart = [m3.at(N3.CART[0], N3.CART[1]), m3.at(N3.CART[0], N3.CART[1] + 1)], c3 = fireRN(B3, 'hw3nCart', N3.CART), b3 = fireRN(B3, 'hw3nBoots', [21, 28]);
+      okRN('the tipped cart stands on its two squares (' + cart.map(function (s) { return s.walk === false; }) + ') and is looked at, the boot-marks on ' + m3.props.filter(function (p) { return p.kind === 'hwboots'; }).length + ' squares', cart.every(function (s) { return s.walk === false; }) && /bandage-linen/.test(c3) && /None of them comes back/.test(b3) && m3.props.filter(function (p) { return p.kind === 'hwboots'; }).length >= 12);
+      var alone = fireRN(B3, 'hw3nMouth', [24, 20]), n0 = saidRN.length; var Bt = floorRN('?roam=' + N3.NCUT + '&at=27,15&face=0,-1&hour=12&lvl=7'), at3 = walkRN([27, 13]);
+      okRN('the cut\'s turn goes no further: ' + at3 + ', the king not along, his line not said (' + n0 + ')', /^hw_ncut@27,14 /.test(at3) && n0 === 0 && /The north cut/.test(alone));
+      var Bk = floorRN('?roam=' + N3.NCUT + '&at=23,20&face=1,0&hour=12&lvl=7'); MR.guestIn(Bk, 'pyro'); fireRN(Bk, 'hw3nMouth', [24, 20]); fireRN(Bk, 'hw3nMouth', [24, 20]);
+      okRN('the king along: "' + (saidRN[0] || '').slice(0, 50) + '...", once (' + saidRN.length + '), and the road is not shut to him: ' + walkRN([21, 0]), saidRN.length === 1 && /Halldor/.test(saidRN[0]) && RR.def.key === N3.SEAL && MR.hasGuest(D.top(), 'pyro'));
+      var Bs = floorRN('?roam=' + N3.SEAL + '&at=27,18&face=0,-1&hour=14&lvl=7'), wd = (RR.def.hwSeals || []).filter(function (q) { return q[2] === 'wide'; }), backed = wd.every(function (q) { return Bs.map.at(q[0], q[1]).open && !Bs.map.at(q[0], q[1] - 1).open; }), had = HR.hasLamp(Bs), w0 = fireRN(Bs, 'hw3nWide', [27, 17]); Bs.roam.flags.lampGiven = 1; var w1 = fireRN(Bs, 'hw3nWide', [27, 17]);
+      okRN('the wide seal, ' + wd.length + ' squares across the neck, the rock whole behind it (' + backed + '): by eye "' + w0.slice(0, 34) + '...", by the Ledger-Lamp "' + w1.slice(0, 34) + '..."', wd.length === 3 && backed && !had && /widest on the road/.test(w0) && !/silk/i.test(w0) && /white/.test(w1) && /Old silk/.test(w1));
+      // 4. the table: its drow only once the word has come down
+      var draw = function (fl) { var s = {}; for (var i = 0; i < 400; i++) RR.pick('hw3', fl).list.forEach(function (k) { s[k] = (s[k] || 0) + 1; }); return s; }, k0 = draw({}), k1 = draw({ wordBelow: 1 });
+      okRN('hw3 drawn 400 times: before the word ' + Object.keys(k0).sort().join() + '; after it ' + Object.keys(k1).sort().join(), !k0.drow && !k0.drowcaptain && k0.duergar > 0 && k0.xorn > 0 && k1.drow > 0 && k1.drowcaptain > 0);
+      // 5. a random fight met on the walk and fought out in place by the class tactics, on each
+      [[N3.NCUT, [21, 30]], [N3.SEAL, [21, 30]]].forEach(function (f) {
+        var B = floorRN('?roam=' + f[0] + '&at=' + f[1].join(',') + '&face=0,-1&hour=12&lvl=7&watch&seed=3'), R0 = B.roam, k = 0, on = false, over = false; R0.encIn = 1; R0.path = [[f[1][0], f[1][1] - 1]];
+        while (k++ < 400000 && D.top() === B) { D.update(); if (R0.mode === 'fight') on = on || (D.grid.map === B.map && RR.def.key === f[0]); if (R0.fights && on && R0.mode !== 'fight') { over = true; break; } if (!on) R0.encIn = R0.fights ? 1e9 : R0.encIn; }
+        var L = R0.last || {}; okRN(f[0] + ', a random fight: ' + L.who + ', ' + L.how + ', on the floor\'s own squares ' + on + ', fought to its end ' + over + ' (' + R0.mode + '), ' + R0.members.filter(function (u) { return u.hp > 0 && !u.dead; }).length + ' of 4 standing', L.why === 'steps' && !L.field && on && over && R0.mode === 'walk');
+      });
+    } catch (eRN) { repRN.errors.push(String(eRN && eRN.stack || eRN).slice(0, 900)); }
+    D.store.get = sgRN; D.store.set = ssRN; D.music = muRN; window.DS.autoPicks = apRN; HR.sceneRun = srRN;
+    if (errs.length) repRN.errors = repRN.errors.concat(errs);
+    var preRN = document.createElement('pre'); preRN.id = 'out'; preRN.textContent = 'BENCH16 ' + JSON.stringify(repRN); document.body.appendChild(preRN); return;
   }
   // HOW THE GENERAL FIGHTS (mode=general1223; js/generalcut.js, js/traits.js `scourge`): claw, claw, bite, then Garland's (Deathhand's Searing Scourge) and back to Beholda; the same as a legendary
   // action at the end of another's turn, no slot; the necrotic heals him, the whole roll for each caught; never with a grimlock of his in it; his death, and the grimlocks rage
