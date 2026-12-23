@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 2 -- Third Lamp, held
+- built: `hw_lamp3`, his 10-07 station turned onto the road, dressed from stock; Geir and two of the watch, a hearth to sleep at, a save, the great wheel to the other two lamps; the king stops at its north end and waits; `deep16/js/highway3n.js`
+- see it: `deep16/?roam=hw_lamp3&at=11,44&face=0,-1&hour=16&lvl=7&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met`, spots 11,40 (Geir's first words), 12,38 (the great wheel), 6,30 (the hearth and cots), 11,1 (the king stops); saved and slept by his hands
+- judge: does the station read as his map; is the wheel right lying across the road; do Geir's and the king's words fit them; does the king waiting there make sense
+- commits: on `claude/road-to-deepholm` (cloud-notes/road-to-deepholm/QUEUE.md names them)
+
 ### 2026-12-23 -- a builder seat, the road to Deepholm's door, item 1 -- the road north of leg three
 - built: hw_leg3's north end marches on, to the north cut (`hw_ncut`: a tipped cart, boot-marks going in) and the last stretch below Third Lamp (`hw_sealroad`: the wide seal in a side passage); `deep16/js/highway3n.js`
 - see it: `deep16/?roam=hw_ncut&at=21,32&face=0,-1&hour=12&lvl=7&guest=pyro`, spots 22,27 (the boot-marks), 25,20 (the cart, the cut's mouth); `deep16/?roam=hw_sealroad&at=22,26&face=0,-1&hour=14&lvl=7`, spots 27,18 (the wide seal; E reads it), 18,9 (a seal in its notch)

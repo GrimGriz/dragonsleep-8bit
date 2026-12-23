@@ -594,7 +594,7 @@
   };
   HW.spinsFree = function (B) { return !!(M.hasGuest(B, 'pyro') || M.hasGuest(B, 'ingrith')); };
   HW.wardenNodDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) > 0 && HW.spinDests(flags, n).length > 0; };
-  HW.spinDests = function (flags, n) { return Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); }); };
+  HW.spinDests = function (flags, n) { return Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]) && (!d.open || d.open(flags)); }); }; // (`open`: a lamp that can be lost -- Third Lamp's, js/highway3n.js HW.lamp3Held)
   HW.wardenSpinDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) <= 0 && HW.spinDests(flags, n).length > 0; };
   // (the ask, inside the warden's own talk on the open screen: `who` the speaker's face -- HW.WHO -- or null on a screen that is one speaker's already, Ulf's)
   HW.wardenAsk = function* (sc, who, B, n) {
@@ -617,9 +617,9 @@
   HW.charges = function (flags) { return flags.lampGiven ? Math.max(0, flags.ledgerCharges || 0) : 0; };
   HW.wheel = function* (B, n) {
     var flags = B.roam.flags, here = HW.LAMPS[n], st = Cn && Cn.state ? Cn.state(B) : null, silver = st ? st.silver() : 0;
-    var lit = !!flags[here.lit], state = n === 1 ? (lit ? L2.wheel1Lit : HW.LINES.circle) : (lit ? L2.wheel2Lit : L2.wheel2);
+    var lit = !!flags[here.lit], state = here.text ? (lit ? here.textLit : here.text) : n === 1 ? (lit ? L2.wheel1Lit : HW.LINES.circle) : (lit ? L2.wheel2Lit : L2.wheel2);
     if (here.needsLit && !lit) { D.sfx('popup'); B.card(R.wrap([state]), 300); yield 20; return; }
-    var dests = Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]); });
+    var dests = HW.spinDests(flags, n);
     if (!dests.length) { D.sfx('popup'); B.card(R.wrap([state, L2.wheelNowhere]), 360); yield 20; return; }
     var ch = HW.charges(flags), lines = [state], opts = [];
     // (no charge: the wheel is the warden's to spin, and the asking and the paying are in the warden's talk -- THE WARDEN SPINS IT, above)

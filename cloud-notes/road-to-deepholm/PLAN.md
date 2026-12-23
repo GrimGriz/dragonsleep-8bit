@@ -65,6 +65,7 @@ Second Lamp
 
 ### 7. hw_lamp3 -- Third Lamp
 - **Floor:** THIRD LAMP STATION (`lampcircle`, his 10-07: the 8-bit's lamp square for square, the big circle five across between the north and south rooms), turned onto the road by the rule above; the hall south shortened to what a floor wants, the cavern north kept, stopping short of the black water (its own floor). lamptower_p1 and its light. A bed and a save when it is held or ours.
+- **The one switch (built, item 2):** `HW.lamp3Held(flags)` in `deep16/js/highway3n.js` -- true before `wordBelow` and after `raidWon`. The bed, the save, the wheel (and any crossing to it), the lights, the tower's flame and the people all ask it.
 - **Held (before `wordBelow`):** Geir Silversands, two troopers, the season's stores. `deep.lamp3Arrive`, `geir1`. He turns the party back from Deepholm's road (`deep.deepRoad`).
 - **Taken (`wordBelow`, not `raidWon`):** dark, no bed, no circle, the crates a barricade.
 - **The raid (built, 8-bit):** `raidSee`, Brann's "Our lamp.", Hedda's weaver; CREEP UP FIRST, a group Stealth check DC 13 (raid-creep). A captain, the spell-weaver and six drow against the four with Brann and Hedda; the grid's version for the four alone has two drow. Party 8.
