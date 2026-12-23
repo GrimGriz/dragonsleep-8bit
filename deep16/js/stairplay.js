@@ -515,7 +515,7 @@
     WY.TOWN[SK.BELOW] = [[SK.KEY, [7, SK.Y(13)]]]; WY.TOWN[SK.KEY].push([SK.BELOW, [7, SK.Y(13)]]);
   }
 
-  // ---------------------------------------------------------------- THE WHEEL, drawn (a stand-in: deep16-art-wanted.md 154). A wheel on its post over the stair's first step, a bellows, pipe up the passage
+  // ---------------------------------------------------------------- THE WHEEL, drawn (a stand-in: deep16-art-wanted.md 155). A wheel on its post over the stair's first step, a bellows, pipe up the passage
   var props0 = D.walls && D.walls.props;
   ST.wheelProp = function (B) {
     var f = B.roam.flags, turning = ST.atWheel(f), q = ST.WHEEL.PROP, gz = B.map.gz(q[0], q[1] - 1), at = function (x, y, z) { var c = D.iso.center(x, y, gz + (z || 0)); return D.iso.toScreen(c.x, c.y); };

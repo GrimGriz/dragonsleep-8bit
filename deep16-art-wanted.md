@@ -971,3 +971,25 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: `pt_sif`, rows `idle`, `hands`, `laugh`. Worn by `HW.WHO.sif` (`deep16/js/wordbelow.js`).
 
+## 155. The wheel on the Flooded Stair, and the man in the vizard (added 2026-12-23, the stair seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a wheel, a post and a pipe drawn by the code, a dotted ring for the filings, and a hooded bandit for the masked man (`deep16/js/stairplay.js`, the Wet's landing). Not sent.
+
+ATTACH, in this order: `deep16/art/skwheels_p1.png`, `deep16/art/hask_p0.png`, `deep16/art/wheelwright_p1.png`.
+
+```text
+THE PUMP ON THE DROWNED STAIR -- props and one figure for a tactics game, one sheet. Attached: 1 our dwarven water wheels, for the view, the light and the finish: this one is NOT dwarven work; 2 a night-crew boss and 3 the wheelwright who built it, for size and colours. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Seven pieces, each alone in its own space with a gap round it:
+1 THE WHEEL, turned by hand: a rough new timber wheel as tall as a man on two stout posts, an iron crank bar through it, a leather hose going down in front. Made in a hurry by a good carpenter. Eight frames of one turn, the last leading back to the first.
+2 THE SAME WHEEL standing still, a wooden pin through it.
+3 A BELLOWS beside it, as big as a barrel: closed, half open, open.
+4 A LENGTH OF PIPE lying on the floor, one square long, running down-right, wrapped at the joint. It must tile end to end.
+5 THE SAME PIPE turning a corner.
+6 A RING OF GREY METAL FILINGS poured on stone, two squares across, thin, a little uneven, and the same ring with one gap scuffed in it.
+7 A MAN IN A CRUDE CARNIVAL MASK, standing: a long plain dark coat, gloves, a painted wooden face that is not his, hands folded. No weapon, no staff. Standing in five views: down, down-right, right, up-right, up. Two frames each, hardly moving.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `stairpump_p1`, each cell anchored at the top vertex of its square; piece 7 as `vizard_p1`, the other three facings mirrored. Laid by `ST.wheelProp` and `ST.lay` (`deep16/js/stairplay.js`).
