@@ -254,6 +254,40 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     K.done = function (e) { if (e) K.rep.errors.push(String(e && e.stack || e).slice(0, 900)); Ho.playing = false; Ho.cur = null; D.store.get = was[0]; D.store.set = was[1]; D.music = was[2]; window.DS.autoPicks = was[3]; Hk.sceneRun = was[4]; Ho.morning = was[5]; if (errs.length) K.rep.errors = K.rep.errors.concat(errs); var pre = document.createElement('pre'); pre.id = 'out'; pre.textContent = 'BENCH16 ' + JSON.stringify(K.rep); document.body.appendChild(pre); };
     return K;
   };
+  // WHAT THE WORDS ARE ABOUT, ON THE SCREEN (mode=roadseen1223; the eyes seat, item 22): the road's scenes played on their own counter screen, the camera read at the first words and after
+  // the last; who is stood there for the words gone after them; the dark lamp's hello; the morning's word in the barracks; Halldor's way told as the road lies
+  if (get('mode', '') === 'roadseen1223') {
+    var repE = { checks: [], errors: [] }, memE = {}, sgE = D.store.get, ssE = D.store.set, muE = D.music, apE = window.DS.autoPicks, RE = D.roam, HE = D.highway, srE = HE.sceneRun, okE = function (w, v) { repE.checks.push((v ? 'ok   ' : 'FAIL ') + w); };
+    D.store.get = function (k) { return memE[k] ? JSON.parse(memE[k]) : null; }; D.store.set = function (k, v) { memE[k] = JSON.stringify(v); return true; }; window.DS.autoPicks = true; D.music = function () { }; HE.sceneRun = null;
+    var stE = function (n) { for (var i = 0; i < n; i++) D.update(); }, cards = function (B) { return JSON.stringify(B.cards || []).replace(/","/g, ' '); };
+    var offE = function (q) { var c = D.iso.center(q[0], q[1], 0), dx = c.x - D.iso.cam.x, dy = c.y - D.iso.cam.y; return Math.round(Math.sqrt(dx * dx + dy * dy)); }; // (px of the floor's drawing between the camera and a square)
+    var play = function (q, sq, pick) { // (walked to the square by the floor's own loop; every screen paged on; what the camera saw at the first words, and who stood there)
+      var B = RE.make(q), o = { said: [] }, k = 0; D.scenes.length = 0; D.push(B); stE(60); D.battle = B; o.hello = cards(B);
+      while (k++ < 6000) {
+        var s = D.top(); if (s.kind === 'counter') { var w = s.wait || {}; if (o.cam == null) { o.cam = pick ? offE(pick) : 0; o.cast = D.battle.units.filter(function (u) { return /^hwseen/.test(u.npc || ''); }).map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); } o.said.push([].concat(w.say || w.ask || []).join(' ')); if (w.opts) s.step(w.opts.length - 1); else s.step(); continue; }
+        var R0 = s.roam; if (!R0) break; R0.encIn = 1e9; if (R0.mode === 'fight') { o.fight = true; break; } if (o.said.length && R0.mode === 'walk' && o.idle++ > 500) break; if (!o.said.length) { o.idle = 0; if (R0.mode === 'walk' && !(R0.path && R0.path.length)) { var p = RE.walkRoute(R0.token, sq); if (p && p.length) R0.path = p.slice(0, 10); } } D.update();
+      }
+      o.B = D.top(); o.left = (o.B.units || []).filter(function (u) { return /^hwseen/.test(u.npc || ''); }).length; o.home = o.B.roam ? offE([o.B.roam.token.x, o.B.roam.token.y]) : -1; return o;
+    };
+    try {
+      var LL = 'lamp1,lamp2,lamp2Met,', e1 = play('?roam=hw_pinned&at=11,24&face=0,-1&hour=12&lvl=7&seed=3', [8, 17], HE.PIN.GAP);
+      okE('Halldor pinned: the camera on the gap in the crates at the first words (' + e1.cam + ' px off), then the fight ' + !!e1.fight, e1.cam < 40 && e1.fight);
+      var e2 = play('?roam=hw_nest&at=10,18&face=0,-1&hour=12&lvl=7&seed=3&flags=captainFound,captainHome,petition,nestNames', [11, 12], HE.NEST.HER); okE('the nest: she stands in her chamber while it is told (' + e2.cast.join() + ', ' + e2.cam + ' px off), and is not there twice in the fight ' + e2.left, e2.cam < 40 && /^broodmother@10,6$/.test(e2.cast.join()) && e2.fight && !e2.left);
+      var e3 = play('?roam=hw_lamp3&at=11,49&face=0,-1&hour=16&lvl=8&flags=' + LL + 'wordBelow,mustered', [11, 45], [12, 40]); okE('Third Lamp taken: no tower burning in its hello ' + !/tower burns/.test(e3.hello) + '; ' + e3.cast.length + ' shapes in the station while it is told (' + e3.cam + ' px off); NOT YET, and none of them left ' + e3.left + ', the camera home (' + e3.home + ')', !/tower burns/.test(e3.hello) && /ought to be burning/.test(e3.hello) && e3.cast.length === 8 && e3.cam < 40 && !e3.fight && !e3.left && e3.home < 60);
+      var e4 = play('?roam=hw_lamp3&at=11,52&face=0,-1&hour=16&lvl=7&flags=' + LL, [11, 45]); okE('and held, it burns again ' + /tower burns/.test(e4.hello), /tower burns/.test(e4.hello));
+      var e5 = play('?roam=hw_door&at=11,16&face=0,-1&hour=1&lvl=8', [11, 10], [13, 8]); okE('Deepholm\'s door: the camera up the court to it (' + e5.cam + ' px off), and home (' + e5.home + ')', e5.cam < 40 && e5.home < 60 && e5.said.length === 1);
+      var e6 = play('?roam=hw_drowhold&at=3,13&face=1,0&hour=12&lvl=8&seed=3&flags=raidWon,wordBelow,galleryWon', [12, 13], HE.WAR.HFOES[0].slice(1)); okE('the hold: ' + e6.cast.join() + ' (' + e6.cam + ' px off); the fight\'s own line is not her description again ' + !/size of a cart/.test(cards(e6.B)), e6.cast.length === 3 && e6.cam < 70 && e6.fight && !e6.left && !/size of a cart/.test(cards(e6.B)));
+      // the morning's word in the barracks, on the floor laid again; Halldor's way
+      D.scenes.length = 0; var B7 = RE.make('?roam=solskaft_garrison&at=27,14&face=0,1&hour=20&lvl=7&flags=captainFound,captainHome,pyroTrusts'); D.push(B7); stE(60); var co7 = B7.co, up7 = false; B7.co = (function* () { yield* D.house.sleepOnFloor(B7, {}); yield* co7; })();
+      for (var i7 = 0; i7 < 2500 && !(up7 && D.top().roam); i7++) { var s7 = D.top(); if (!s7.roam) { D.input.press('a'); D.update(); D.input.release('a'); } else D.update(); if (D.top().roam && D.top() !== B7 && /captain's up/.test(cards(D.top()))) up7 = true; }
+      stE(60); okE('a night in the barracks: "The captain\'s up" still on the screen of the floor laid again a second later ' + /captain's up/.test(cards(D.top())), up7 && /captain's up/.test(cards(D.top())));
+      var laid = null, late = { enter: function () { this.roam = {}; } }, topE = D.top; D.top = function () { return late; }; HE.onLaid({}, function (nb) { laid = nb; }); var before = laid; late.enter(); D.top = topE;
+      okE('a word left on a floor that bakes first waits for it to be laid: nothing before it enters ' + (before === null) + ', there after ' + (laid === late), before === null && laid === late);
+      okE('Halldor in the yard tells the cut past Second Lamp, where it lies', /just past Second Lamp/.test(HE.PETITION.L.go));
+    } catch (eE) { repE.errors.push(String(eE && eE.stack || eE).slice(0, 900)); }
+    D.store.get = sgE; D.store.set = ssE; D.music = muE; window.DS.autoPicks = apE; HE.sceneRun = srE; if (errs.length) repE.errors = repE.errors.concat(errs);
+    var preE = document.createElement('pre'); preE.id = 'out'; preE.textContent = 'BENCH16 ' + JSON.stringify(repE); document.body.appendChild(preE); return;
+  }
   // THE NEST (mode=roadnest1223; js/nest.js, the road to Deepholm's door, item 7): from the petition's yes in the yard, down the road's last floors to the neck, the gallery, her, the
   // fight, the way out; the neck without Halldor; got away and come back; the cocoons; the yard and the king after; an old party back in the empty nest
   if (get('mode', '') === 'roadnest1223') {
@@ -548,7 +582,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       goT(ST.GARRISON, [24, 15], [1, 0]); var dn = D.top().units.filter(function (u) { return PT6.PALLETS[u.npc]; }).map(function (u) { return u.npc + ' ' + u.anim + '@' + u.x + ',' + u.y; }), sq3 = Object.keys(PT6.PALLETS).every(function (id) { var q = PT6.PALLETS[id], s = D.top().map.at(q[0], q[1]); return s && s.open; });
       var h1 = talkT('halldorBunk'), h2 = talkT('halldorBunk'), ma = talkT('hwmendA'), mb = talkT('hwmendB'), near = walkT([26, 15]);
       okT('the east barracks: ' + dn.join('; ') + '; his first word the tended one ' + /That's your doing/.test(h1) + ', then "' + h2.slice(21, 44) + '..."; the two speak; walked to beside him ' + near, dn.length === 3 && dn.every(function (d) { return / prone@/.test(d); }) && sq3 && /That's your doing/.test(h1) && /Not dead. Not up/.test(h2) && /quiet I can't get used to/.test(ma) && /Orm/.test(mb) && near === ST.GARRISON + '@26,15');
-      D.top().roam.members[0].hp = 9; savedUp = null; var t3 = D.world.state().t, sl = useT('gBunk1', ['SLEEP HERE']);
+      D.top().roam.members[0].hp = 9; savedUp = null; var t3 = D.world.state().t, sl = useT('gBunk1', ['SLEEP HERE']); sl += ' ' + JSON.stringify(D.top().cards || []); // (his word is said on the floor laid again since the eyes seat's 12-23: on the one before it, it went with it)
       okT('a made-up bunk: ' + askT.join() + ', ' + (D.world.state().t - t3) + ' hours, hurts mended ' + (D.top().roam.members[0].hp > 9) + '; halldorUp ' + fT().halldorUp + ', in the morning\'s own save ' + savedUp + '; "' + (sl.match(/The captain's up/) || [''])[0] + '"; his pallet empty ' + !has('halldorBunk') + ', the hurt still there ' + has('hwmendA'), /^SLEEP HERE\|NOT YET/.test(askT.join()) && D.world.state().t - t3 >= 4 && D.top().roam.members[0].hp > 9 && fT().halldorUp === 1 && savedUp === true && /The captain's up/.test(sl) && !has('halldorBunk') && has('hwmendA'));
       // 4. the yard: not yet, then yes
       goT(ST.CART, [32, YT(15)], [0, -1]); var y0 = npcT().filter(function (n) { return PT6.FOLK[n]; }).length; saidT = []; askT = []; ansT = ['NOT YET']; walkT([32, YT(23)]); var y1 = saidT.join(' '), a4 = askT.join(), p1 = !!fT().petition; saidT = []; askT = []; walkT([32, YT(16)]); var quiet = !askT.length; ansT = ['WE COME']; var y2 = talkT('hwst2', ['WE COME']);
