@@ -26,7 +26,7 @@
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, SK = D.solskaft, W = D.world, H = D.house, H16 = D.hours, HX = D.hex, GC = D.generalCut;
   if (!HW || !HW.LAMPS || !HW.WHO || !M || !R || !T || !SK || !W || !H || !H16 || !H16.BEATS) return;
-  var SC = HW.SKYCALL = { CLOCK: { when: 'home', day: 12, hour: 16 }, LATE: 18, GRACE: 1, UP: 0.5, FIGHT: 0.25, last: null };
+  var SC = HW.SKYCALL = { CLOCK: { when: 'home', day: 12, hour: 16 }, LATE: 18, GRACE: 1, UP: 0.5, FIGHT: 0.25, ARM: 1, last: null };
   var L = SC.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json skycall-*-1223)
     see: 'Boots, running, and a lamp swinging with them. Nobody runs on this road.',
     seeCut: 'A light comes in after you from the road, fast, and a dwarf\'s voice with it, saying your names one after another.',
@@ -47,6 +47,8 @@
     bell: ['The bells start at the wrong hour, and they don\'t stop at the count. Doors bang the length of Fountain Street. People are running south, and looking back, and up.', '"Giants! On the north road! They\'re going for the Edifice!"'],
     shout: ['A trooper goes through at a run, shouting it in at every door he passes.', '"Giants on the north road! They want the glass! The king\'s at the vault doors. Anyone with a blade!"'],
     wake: ['You wake to bells, at the wrong hour for them, and feet going by outside at a run. The door opens without a knock.', '"Giants, on the north road." Ketil has come down from the vault doors to say it himself. "Trolls at their heels. It\'s the glass they want. The king\'s out there now, with both his maces in his hands."'],
+    arm: '"Then be quick." Ketil already has his back to you. "They\'re at the last farm but one. You\'ve an hour, and I\'ll be at the doors with him."',
+    armed: 'The bells again, all of them at once.',
     up: 'There is a trooper looking for you, with a helm under one arm. "The captain\'s up. Nobody told him he could be. He\'s in the yard, by the highway gate, and he\'d like a word."',
     halldorLay: '"Bells, and then the glass." Halldor has his weight on the good leg. "I lay on that floor and listened to you do my work. I had one boot on when it stopped."',
     halldorBed: '"You\'ve slept less than I have," says Halldor, "and I\'ve been on a floor." He tips his head at the falls. "There\'s a bunk made up in the east barracks. I\'ll not ask you a thing till you\'ve been in it."',
@@ -122,7 +124,7 @@
     var R0 = B && B.roam, f = R0 && R0.flags; if (!f || !R.def || SC.bound() || SC.playing() || R0.mode !== 'walk' || R.walking(R0) || R.tracking(R0).length || D.top() !== B) return null;
     if (!SC.settled(f)) {
       var dr = SC.door(), t = SC.now(); if (dr === 'away') SC.away(f); else if (dr) return SC.king(B) ? 'runner' : SC.callable(B) ? 'bell' : null;
-      else if (SC.when(f) === 'home') return f.skyDue && SC.homeDue(f) && SC.halls() ? 'bell' : null;
+      else if (SC.when(f) === 'home') return f.skyDue && SC.homeDue(f) && SC.halls() && !(f.skyArm && t != null && t < f.skyArm - 1e-6) ? 'bell' : null;
       else { if (t == null || t < SC.at(f) - 12) return null; SC.late(B); if (t < SC.callAt(B) - 1e-6) return null; if (SC.king(B)) return 'runner'; if (t <= SC.at(f) + SC.GRACE + 1e-6) return SC.callable(B) ? 'bell' : null; SC.away(f); }
     }
     return f.skylightsAway && !f.skylightsTold && SC.teller(B) ? 'tell' : null;
@@ -199,7 +201,8 @@
       R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('encounter');
       if (!hand) run = yield* SC.runner(B);
       var r = yield* SC.scene(B, hand ? { name: SC.halls() ? 'Sólskaft' : 'Fountain Street', what: 'the alarm' } : { name: 'A runner of the garrison', what: cut ? 'from the road' : 'out of breath' }, function* (sc, res) {
-        if (hand && home) { var lh = L.wake; yield sc.narr([lh[0]]); yield sc.by(HW.WHO.skketil, [lh[1]], 'stern'); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
+        if (hand && home) { var lh = L.wake; if (f.skyArm) { yield sc.narr([L.armed]); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
+          yield sc.narr([lh[0]]); yield sc.by(HW.WHO.skketil, [lh[1]], 'stern'); var hw = yield sc.ask([L.ask], ['RUN TO IT', 'ARM FIRST', 'STAY']); res.go = hw === 0; res.arm = hw === 1; if (res.arm) yield sc.by(HW.WHO.skketil, [L.arm], 'stern'); return; }
         if (hand) { var ls = SC.halls() ? L.shout : L.bell; yield sc.narr([ls[0]]); yield sc.by(SC.halls() ? HW.WHO.skwatch : HW.WHO.sktown, [ls[1]], SC.halls() ? 'gatewatch' : 'attentive'); res.go = (yield sc.ask([L.ask], ['RUN TO IT', 'STAY'])) === 0; return; }
         yield sc.narr([cut ? L.seeCut : L.see]); res.go = true;
         if (cut) { yield sc.by(HW.WHO.skrunner, L.runCut, 'trooper'); return; }
@@ -208,7 +211,8 @@
         if (escort) { yield sc.by(HW.WHO.skrunner, [L.relief], 'trooper'); yield sc.by(HW.WHO.halldor, [L.escort], 'grim'); } else if (others.length) yield sc.narr([L.others]);
         yield sc.by(HW.WHO.pyro, [L.kingAsk], 'stern');
       });
-      go = r.go !== false;
+      if (r.arm) { f.skyArm = (SC.now() || 0) + SC.ARM; return; } // (the bells wait on them: SC.kind, and the vault doors)
+      go = r.go !== false; if (home) delete f.skyArm; // (so the save about to be offered, loaded after a loss, has the whole choice again)
       if (go && house() && (R.def.save !== false || HW.isFloor(R.def.key))) { // (the save, RULED 10-05: a load stands them here with the hour come, and the runner comes again)
         var a = yield { prompt: { who: t, title: 'THE SKYLIGHTS', lines: R.wrap([L.save]), opts: [{ label: 'SAVE', value: 1 }, { label: 'GO', value: 0 }] } };
         if (a === 1) yield* R.save(B);
@@ -283,6 +287,10 @@
     if (f.skyDue && SC.settled(f) && !f.halldorSky && !PT.walking(f)) { f.halldorSky = 1; yield* SC.scene(B, { name: 'Halldor Silversands', what: 'in the yard' }, function* (sc) { yield sc.by(HW.WHO.halldor, [f.skylightsWon ? L.halldorLay : L.halldorStay], 'grim'); }); }
     yield* yard0.apply(this, arguments);
   };
+  // (ARM FIRST: an hour by the clock, or till they come to the king or go to walk out of the vault doors, whichever is first)
+  var townA = SK.toTown, fireA = T.fire, armed = function (B) { var f = B.roam && B.roam.flags; return !!(f && f.skyArm && f.skyDue && house() && SC.homeDue(f) && SC.halls()); };
+  SK.toTown = function* (B) { if (armed(B)) { M.stepBack(B); yield* SC.play(B, 'bell'); return; } yield* townA.apply(this, arguments); };
+  T.fire = function* (B, trig) { if (trig && trig.town === 'talk' && trig.npc === 'pyro' && armed(B)) { yield* SC.play(B, 'bell'); return; } yield* fireA.apply(this, arguments); };
   // a save made on the road where the runner stood: every floor of it has a door for the load, as the lamps have
   Object.keys(HW.ROWS).forEach(function (k) { var F = M.FLOORS[k]; if (!F || W.DOORS[k]) return; W.DOORS[k] = { roam: k, gates: {} }; Object.keys(F.gates || {}).forEach(function (g) { W.DOORS[k].gates[g] = [0, 1]; }); if (W.APPROACH) W.APPROACH[k] = { mi: 4, z: Infinity }; });
 
