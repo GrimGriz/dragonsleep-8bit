@@ -8,6 +8,9 @@ Branch: `claude/road-to-deepholm`, off `main`. Everything the seats need is in t
 - 2026-12-23: *"If you start the power bar from here I'll be impressed. Just run with that the third leg leads to where the Drow that attacked the third lamp came from and leads to caves to the warded fort on the doors road, cave side. And that the copper scraper and those pursuing them can be encountered"*
 - 2026-12-23, to the briefing seat: *"Push to main then live when it's all in"*. The briefing seat does it, as QUEUE item 23; the rule below still binds every builder.
 - 2026-12-23, to the briefing seat, on the road's set fights being too easy: *"The CR determination doesn't factor in max hp for the good guys"*. The four take a max hit die every level (RULED 09-25); the DMG's table assumes the average.
+- 2026-12-23, to the briefing seat: *"I think the difficulty is also about testing the resource management (i.e. spell slots) over multiple fights."*
+- The same message: *"Put an art request somewhere for during raid and after raid third lamp and consider what pyro would order done in response to the raid and how much of that a player would see"*
+- The same message: *"Skylights is on a clock trigger so we have to be ready for it to happen any time pyro with party. Happens without runner if pyro not with them on happen clock"*
 - 2026-12-23, to the briefing seat, on FOR-GRIZ 10 (no wheel in Solskaft yet): *"Solskaft gets one in the treasure room."* RULED.
 - 2026-10-14 (invented.json coldridge-cave): *"Between lamps one and two will be the entrance to the cave system that leads to the warded place on the coldridge route."* His 12-23 word moves that entrance to the third leg.
 - 2026-10-14: *"lamp three might be about the drow or things further up the road"*

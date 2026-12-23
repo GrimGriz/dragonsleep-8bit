@@ -2,7 +2,7 @@
 
 (Newest first. One line a question, one line on what stands until he answers.)
 
-1. **The Skylights call.** You ruled a runner comes "after lamp 3 is clear" with an attack on the surface; its day was never chosen. Does he come the moment the raid is won, or after the door? *Until you answer:* he does not come. The raid leaves its flag for him and the road goes on to the door.
+1. **The Skylights call.** ANSWERED 2026-12-23: *"Skylights is on a clock trigger so we have to be ready for it to happen any time pyro with party. Happens without runner if pyro not with them on happen clock"*. In the queue as 25, on day 12 (your 11-18 pencil). Still open, built as leaned: the hour (four in the afternoon); away from Silverton and Solskaft without the king, it is fought without them and held at a cost.
 2. **How the drow got to Third Lamp.** The plan says the broodmother was in the way of their caves, and killing her let them up. Right, or too much on the party? *Until you answer:* it is built so, said once and quietly by Halldor or Hedda.
 3. **What the drow wanted.** Geir says they don't raid for crates. *Until you answer:* their camp has the crates untouched, a bare place in the dust where something was set down, and no one explains it.
 4. **"Just the thing".** Which item does Pyro give for the broodmother? *Until you answer:* the Periapt of Proof against Poison.
@@ -20,3 +20,4 @@
 16. **The drow's line on Deepholm's road.** A captain and eight behind crates, about HARD by the DMG at 8, and the computer's own tactics still walk over it with nearly every hit point left; two captains and four came out the same. *Until you answer:* it stays there; making it bite means going to DEADLY.
 17. **Where the two blades find a party that never rests.** *Until you answer:* as it walks out of Third Lamp, south or by the wheel, so that a party that does sleep at the lamp is woken by them there.
 18. **Max hit points and the Pocket DM's label.** You said the CR sum leaves out the good guys' max hit points. On the road the four's thresholds now count 1.4 times. The Pocket DM's EASY to DEADLY label (deep16/js/pocket.js PK.diff) uses the bare table too. *Until you answer:* the label is left alone; the lean is to raise it by each hero's own hit points over the average.
+19. **What Pyro orders after the raid.** The table is in PLAN.md, "After the raid". *Until you answer:* the player sees the relief, the crates back in rows, a gate in the broken seal, Second Lamp made up to strength, Geir's name cut, and once, on the road, the dead going home on litters. Pyro orders no reprisal.
