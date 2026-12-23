@@ -1,7 +1,7 @@
 # The queue -- the road to Deepholm's door
 
 `building (xp):` session_01P3PGuFKcQqL4j6hU6dtxoj, 2026-12-23 19:17Z (item 28)
-`building (stair):` nobody
+`building (stair):` session_01P3PGuGPu9tGhRz9HSv3z72, 2026-12-23T19:17Z (item 29: the review, then the draft)
 `building (road):` nobody (the lane is done: 6, 6a, 7, 8, 9, 15, 16, 19)
 `building (eyes):` nobody (item 22 done, looked at twice, the consult too)
 `building (skylights):` nobody
