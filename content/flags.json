@@ -109,6 +109,8 @@
     "glamourBroken": "set: js/events.js; read: js/events.js",
     "glamourSeen": "set: js/events.js; read: js/events.js",
     "grickDone": "set: js/deep.js, js/situations.js; read: maps/highway_1.json",
+    "skWheelLit": "set: deep16/js/highway2.js and pinned.js (a crossing to or from it, HW.LAMPS[4].lit), read: deep16/js/skwheel.js (the treasury's wheel awake, 12-23)",
+    "skIngrithMet": "set, read: deep16/js/skwheel.js (Ingrith by the treasury's wheel: her first word said, 12-23)",
     "halldorHomeT": "set, read: deep16/js/petition.js (THE WORLD's clock when the party first came back into Solskaft with the captain home: he is up 24 hours after it, 12-23)",
     "halldorVisited": "set, read: deep16/js/petition.js (his first word on the barracks floor said, 12-23)",
     "halldorSentUp": "set, read: deep16/js/petition.js (Halldor in the yard has sent them up to the king, once on the lane, 12-23)",
