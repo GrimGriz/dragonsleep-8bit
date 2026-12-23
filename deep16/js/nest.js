@@ -55,7 +55,8 @@
   HW.WHEREX[NS.KEY] = function (t) { return t.y <= 2 ? 'the gap behind her chamber' : t.y <= 14 ? 'the nest' : 'the gallery of cocoons'; };
   M.FLOORS[NS.KEY] = { src: NS.KEY, own: true, map: HW.map(NS.KEY), door: NS.KEY, place: 'The Nest', sub: 'past the neck of the north cut', save: false, clock: true, iso: true,
     rate: { squaresPerHour: 500, fightHours: 0.25 }, phase: function () { return 'dark'; }, phaseLine: function () { return ''; }, gates: { south: [10, 28, [0, -1]], back: [12, 1, [0, 1]] } };
-  HW.NEXT[NS.KEY] = { south: { key: PN.KEY, at: [10, 6, [0, 1]], hours: NS.HOURS, lines: [L.down] }, north: null }; // (north: QUEUE item 18)
+  HW.NEXT[NS.KEY] = { south: { key: PN.KEY, at: [10, 6, [0, 1]], hours: NS.HOURS, lines: [L.down] }, north: null }; // (north: the giant's cut, item 18, js/warway.js)
+  if (HW.WAR && HW.WAR.fromNest && HW.WAR.joinNest) { HW.NEXT[NS.KEY].north = HW.WAR.fromNest; HW.WAR.joinNest([12, 1, [0, 1]]); } // (the gap behind her and the cut's south end, one way: the caves lane's hooks)
   // the neck, open
   NS.open = function (B) { var f = B.roam.flags; return done(f) || PT.walking(f) && M.hasGuest(B, 'halldor'); };
   var neck0 = HW.SCRIPTS2['hw2:neck'];

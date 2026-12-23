@@ -114,6 +114,7 @@
   var mapS = HW.MAPX[N3.SEAL];
   HW.MAPX[N3.SEAL] = function (cx) {
     mapS.apply(this, arguments); var f = cx.flags || {};
+    if (WB.cut(f)) cx.trig.push({ id: 'hwSlab', rect: [WB.SLAB[0], WB.SLAB[1], 3, 1], on: 'use', script: 'hw2:wideSeal' }); // (the seal where it lies; js/warway.js takes the wall's own look away)
     if (WB.cut(f) && !f.heddaSum && !f.raidWon) cx.trig.push({ id: 'hwSum', rect: WB.SUM.slice(), on: 'step', script: 'hw2:heddaSum' });
   };
   var wide0 = HW.SCRIPTS2['hw2:wideSeal'];
@@ -122,6 +123,7 @@
     var f = B.roam.flags; if (f.heddaSum || !M.hasGuest(B, 'hedda')) return; f.heddaSum = 1; B.roam.path = null; D.sfx('popup');
     yield* HW.scene(B, { name: 'Hedda Greyseam', what: 'by the wide seal' }, function* (sc) { yield sc.narr([L.sum1]); yield sc.by(HW.WHO.hedda, [L.sum2[0]], 'watchful'); yield sc.by(HW.WHO.hedda, [L.sum2[1]], 'grim'); });
   };
+  HW.USE_NAMES.hwSlab = 'the broken seal';
   if (!HW.WHO.hedda) Object.assign(HW.WHO, { hedda: SK.MUSTER.hedda, brann: SK.MUSTER.brann });
   WB.northShut = function (f) { return !!(f && f.wordBelow && !f.mustered && !f.raidWon); };
   var trigger0 = M.trigger;

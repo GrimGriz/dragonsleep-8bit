@@ -1,6 +1,6 @@
 # The queue -- the road to Deepholm's door
 
-`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T14:56Z, item 8
+`building (road):` session_01P3PGuCoVcpdPbSB1cLbfQx, 2026-12-23T15:35Z, item 9
 `building (leg four):` session_01P3PGuCz5r5uFXKAqm4PDMi, 2026-12-23T15:07Z, item 14
 `building (caves):` session_01P3PGuDnFEvNh5jYLnR4jX8, 2026-12-23T15:07Z, item 10
 `status:` ready
@@ -30,7 +30,7 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 6. [x] (`24a14a28`) **Solskaft between; Third Lamp's gate** [3, 7]. The wounded home, `pyroTrusts`, the periapt, a night, Halldor's petition, he and four walk with them. Geir turns the party back from Deepholm's road; leg four opens on `raidWon`. *Done when* the flags run captainHome to petition in play, and a save made at the door before this item still loads and can walk home.
 6a. [x] (`c28268ae`) **The wheel in Solskaft's treasury** [The wheel in Solskaft]. RULED, his 12-23 word. The wheel laid, in HW.LAMPS, both ways to every lamp reached; item 5's way home re-cut to land there with the wounded and the king; First Lamp's cart line gone. *Done when* the rescue's crossing lands in the treasury, and a paid crossing and a charged one run each way from it to each lamp.
 7. [x] (`fd476229`) **The nest** [4]. `hw_nest`, the broodmother with the allies, the cocoons' gear, the draught behind her, Halldor home (`nestCrushed`). *Done when* played from the petition to the way out; benched 40 with allies.
-8. [ ] **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
+8. [x] (`94b3fc85`) **The survivors and the muster** [5, 6, 7]. The first rest after the nest, anywhere: the two survivors, `wordBelow`; the built muster answers; the seal cut from inside; Third Lamp dark, no bed, no circle, no Geir. *Done when* a rest in each of three places (Second Lamp, Solskaft, a camp) brings them once and only once, and Brann and Hedda walk from the muster to hw_sealroad.
 9. [ ] **The raid on Third Lamp** [7]. CREEP UP FIRST or not, the fight with and without Brann and Hedda, the lamp lit, Geir and the knife, the axe, the escorts staying, bed, save and circle back. *Done when* both ways in are played to `raidWon`; benched 40 each.
 10. [ ] **The drow's way** [8, 9]. `hw_gallery` and its fight, `hw_drowhold` and the drider's. The shaft, the untouched crates. *Done when* walked from the cut seal to the shaft and back; both fights benched 40 at level 8.
 11. [ ] **The caves to the Warded Fort, cave side** [10, 11]. `hw_deepway` with its camp pocket and its own random table, `hw_fortfoot` and the shut ward-wall. *Done when* walked from the hold to the wall and back with a night camped in the pocket, and the wall opens to nothing the party can do.
@@ -48,6 +48,23 @@ In the order to build. Items 1 to 4 are the playable walk, bare: floors, marches
 ## Reports
 
 (Newest first, one block a builder: what was built, its commits, the bench's numbers, what was not seen, the PATCHLOG lines drafted with his words.)
+
+### Item 8, the word from below -- 2026-12-23, the road seat, `94b3fc85`
+
+- **Built:** `deep16/js/wordbelow.js`. The first long rest after `nestCrushed`, in any bed or at a camp, brings Hroar and Sif of Geir's watch; `wordBelow`; the built muster answers. A morning's save carries `wordDue` and they come at the first step after it is loaded.
+- **Slept at Third Lamp:** the night's rest is theirs, then Geir gets them out by the south and stays. They stand on hw_sealroad.
+- **The road after it:** north of hw_sealroad is shut till the muster, with the reason. The wide seal is on its face; Hedda reads it once. Third Lamp is dark, and its south hall stops them: item 9 replaces the script `hw2:raid` on the trigger `hw3Raid`.
+- **For the caves' lane:** this reads `HW.wideCut` if it is there, and plain `wordBelow` till then. The opening behind the seal is yours to lay; the rock stands whole behind it here.
+- **The random tables:** one xorn on leg three in place of two: 40 won of 40 by the four at 7, 11.7 rounds, 69 in 100 left (two: 3 won of 10, 23 left). Leg four's earth elemental with one xorn, at 8: 40 of 40, 6.1 rounds, 84 left; not changed.
+- **The nest, the four's own share:** 63 in 100 of the foes' hit points go on the four's turns, 29 on the five's, the rest out of turn.
+- **Bench** `roadword1223` (8 checks): Second Lamp, Sólskaft and a camp, once each; not on a night with no long rest; the save; Third Lamp's own night; the muster to hw_sealroad with Brann and Hedda.
+- **Seat gate:** GREEN, 65 checks, on the merged tree with items 6 to 7. With this item: under item 9's report.
+- **Seen:** a still of the seal. **Not seen:** the two at a bed or a camp in motion; a camp's scene has no picture behind it.
+- **Stand-ins:** the slabs (art-wanted 146).
+
+PATCHLOG lines, drafted:
+- 2026-12-23 · `94b3fc85` · the story build · The first long rest after the nest brings two of Third Lamp's watch: the drow came out of the wide seal, from behind; the muster answers; bench `roadword1223` (a cloud seat) · *"First rest after brood, survivors of lamp 3 being taken show up"*
+- 2026-12-23 · `94b3fc85` · the story build · Leg three's random table draws one xorn, not two (a cloud seat) · *"first draft build the unbuilt"*
 
 ### Items 6, 6a and 7, Solskaft between, its wheel, and the nest -- 2026-12-23, the road seat, `24a14a28` `c28268ae` `fd476229`
 
