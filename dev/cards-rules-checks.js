@@ -42,6 +42,14 @@ window.cardChecks = async function (L) {
   S = table([[13, 2, 3, 4]]); ok(L.owner(S) === 0, 'the only king takes the pot'); S.claim = 1; ok(L.owner(S) === 0, 'over a joker\'s claim');
   S.P[1].front[0] = 13 + H; ok(L.owner(S) == null, 'two kings: nobody'); S.P[0].front[0] = S.P[1].front[0] = 5; ok(L.owner(S) === 1, 'no king: the joker\'s claim'); S.claim = null; ok(L.owner(S) == null, 'no king and no joker: it carries');
 
+  S = table([[13, 2, 3, 4], [5, 6, 7, 8], [11, 2, 3, 4]]); S.pot = 3; e = L.court(S, 0, 0);
+  ok(e && e.paid.length === 1 && e.paid[0][0] === 1 && S.P[1].silver === 19 && S.P[2].silver === 20 && S.P[0].silver === 20 && S.pot === 4, 'a king comes out and holds court: the one with no face card pays the ante again, a jack gets you in, the king\'s owner pays nothing');
+  S.P[1].silver = 0; e = L.court(S, 0, 0); ok(e.paid[0][1] === 0 && S.P[1].silver === 0 && S.pot === 4, 'a peasant with nothing left pays nothing, and never goes below it');
+  ok(L.court(S, 0, 1) === null && L.court(S, 1, 0) === null, 'no court for a king who already stood, nor for a row without one');
+  var tl = { t: 0.9, f: 0.1 }, sh = [0, 0]; for (var z = 0; z < 2000; z++) { S = table([[2, 3, 4, 5]], [[], z % 2 ? [1, 5] : [6, 5]]); S.seed = z * 37; S.round = 1 + z % 20; if (L.shows(S, 1, tl)) sh[z % 2]++; }
+  ok(sh[1] > 850 && sh[1] < 950 && sh[0] > 60 && sh[0] < 140, 'a tell shows as often as it says: ' + sh[1] + ' of 1000 with an ace, ' + sh[0] + ' without');
+  ok(L.shows(S, 1, tl) === L.shows(S, 1, tl) && !L.shows(S, 1, null) && !L.TABLES[3].seats[1].tell, 'and the same each time it is looked at; Papa has none');
+
   S = table([[2, null, 5, null]], [[14, 6, 7, 8]]);
   ok(/stays/.test(L.layBad(S.P[0], [6, 7, 5, 8])) && !L.layBad(S.P[0], [6, 7, 5, 8], true), 'a refill keeps what stands; a joker\'s swap may move it');
   ok(/all four/.test(L.layBad(S.P[0], [2, 6, 5, null])) && /never laid/.test(L.layBad(S.P[0], [2, 6, 5, 14])) && /not your/.test(L.layBad(S.P[0], [2, 6, 5, 6])), 'all four filled, no joker laid, no card twice');

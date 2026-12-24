@@ -31,7 +31,7 @@
 
   // seats: [{ id, name }]
   L.deal = function (seats, base, seed) {
-    var S = { v: 1, rng: seed | 0, base: base, round: 0, lead: 0, pot: 0, deck: [], disc: [], burnt: 0, claim: null, limbo: [], turn: null, dealt: false, end: null };
+    var S = { v: 1, seed: seed | 0, rng: seed | 0, base: base, round: 0, lead: 0, pot: 0, deck: [], disc: [], burnt: 0, claim: null, limbo: [], turn: null, dealt: false, end: null };
     for (var d = 0; d < 2; d++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) S.deck.push(r + 16 * s);
     S.deck.push(14, 14 + 16); shuffle(S, S.deck);
     S.P = seats.map(function (q) { return { id: q.id, name: q.name, hand: [], front: [null, null, null, null], silver: base * L.BUY, out: false, hitBy: null, aces: 0 }; });
@@ -112,6 +112,25 @@
     return ev;
   };
 
+  /* HOLDING COURT (2026-12-24, Griz: "What would 'put another ante' if a king comes out and you don't have one on deck. Holding court and peasant tax if you can't come to
+     the ball"; then "Have at least a face card on deck"; "Yes, build Holding Court and the tells, then ship"): a king comes out -- laid, or brought out by a joker's swap;
+     the opening deal calls none -- and everyone else with no face card on deck pays the ante again into the pot, or what they have left. */
+  L.dressed = function (p) { return p.front.some(function (c) { return c != null && L.isFace(c); }); };
+  L.court = function (S, i, kings0) {
+    if (L.kings(S.P[i]) <= kings0) return null;
+    var a = L.ante(S), ev = { t: 'court', i: i, ante: a, paid: [] };
+    S.P.forEach(function (p, j) { if (j === i || p.out || L.dressed(p)) return; var n = Math.min(p.silver, a); p.silver -= n; S.pot += n; ev.paid.push([j, n]); });
+    return ev;
+  };
+
+  /* THE TELLS (the same day, his "Yes" on the seat's lean): a gambler holding an ace may show it, and one with none may seem to. `t` is how often it shows with an ace held,
+     `f` how often without; the bigger the table the less it is worth, and Papa has none. One showing a round, the same however often it is looked at. */
+  L.shows = function (S, i, tell) {
+    if (!tell || S.P[i].out) return false;
+    var ace = L.has(S.P[i].hand, 1), x = { rng: (Math.imul((S.seed || 0) ^ (S.round * 7919), 31) + i * 104729 + (ace ? 17 : 0)) | 0 }; rnd(x);
+    return rnd(x) < (ace ? tell.t : tell.f);
+  };
+
   // who the pot goes to as the table stands: the only king's owner; no king at all, the joker's; else nobody
   L.owner = function (S) {
     var ks = S.P.map(L.kings), n = ks.reduce(function (a, b) { return a + b; }, 0);
@@ -167,7 +186,8 @@
       for (var q = 0; q < o.length; q++) {
         i = o[q]; S.turn = { i: i, tapped: [], queen: false };
         await tell({ t: 'turn', i: i }, S);
-        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S)); await tell({ t: 'laid', i: i }, S); }
+        var k0 = L.kings(S.P[i]);
+        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S)); await tell({ t: 'laid', i: i }, S); if ((ev = L.court(S, i, k0))) await tell(ev, S); }
         L.draw(S, S.P[i]);
         while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
       }
@@ -180,8 +200,8 @@
     return S;
     async function playJoker(j) {
       await tell(L.joker(S, j), S);
-      var row = await ask('swap', j, S);
-      if (row) { L.lay(S.P[j], row, true); await tell({ t: 'swapped', i: j }, S); }
+      var row = await ask('swap', j, S), was = L.kings(S.P[j]), c;
+      if (row) { L.lay(S.P[j], row, true); await tell({ t: 'swapped', i: j }, S); if ((c = L.court(S, j, was))) await tell(c, S); }
     }
   };
 
@@ -215,6 +235,7 @@
       if (v.claim === v.me && rk === 0) return false;             // his own joker is down: he sits on his king
       if (v.claim != null && v.claim !== v.me) return true;       // another's joker: any king stops it
       if (w.king === 'now') return true;
+      if (v.P.filter(function (p, i) { return i !== v.me && !p.out && !L.dressed(p); }).length >= 2) return true; // (two peasants at the table: the tax pays for him)
       if (rk === 1) return true;                                  // a king alone: a second blocks him
       return v.after <= 1;                                        // 'late': when at most one is left to answer
     }
@@ -224,7 +245,7 @@
         if (row[k] != null || !pool.length) continue;
         var ace = L.has(pool, 1), go = layKing(v, row.filter(function (c) { return c != null; }), pool), best = null, bs = -1e9;
         pool.forEach(function (c) {
-          var r = R(c), s = r === 1 ? -5 : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
+          var r = R(c), s = r === 1 ? -5 : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace && row.some(function (x) { return x != null && L.isFace(x); }) ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
           s += die() * w.wild * 2; if (s > bs) { bs = s; best = c; }
         });
         row[k] = best; pool.splice(pool.indexOf(best), 1);
@@ -260,9 +281,10 @@
             }
             if (R(c) === 11) {
               if (L.has(o.front, 13) && total - sum >= 10 && (!w.read || now === i || ks[v.me])) s += w.hunt * 0.8;  // (the king behind him is in reach)
-              var p = o.aces ? 1 : Math.min(0.75, o.held * 0.075);
+              var p = o.read != null ? o.read : o.aces ? 1 : Math.min(0.75, o.held * 0.075);
               s -= w.fear * p * (1 + mine.length + (mine.indexOf(13) >= 0 ? 2 : 0));
             }
+            if (L.isFace(c) && L.has(v.hand, 13) && o.front.filter(function (x) { return x != null && L.isFace(x); }).length === 1) s += 0.5; // (a king in hand: their last face card down, they pay at his court)
             if (o.silver === top) s += w.rich;
             if (me.hitBy === i) s += w.grudge;
             s += w.weak * (4 - o.front.filter(function (x) { return x != null; }).length) * 0.5;
@@ -281,21 +303,21 @@
   // views as opponents and not card royalty"). Who sits where and how each one plays are drafts (invented.json lone-king-tables).
   L.TABLES = [
     { ante: 1, name: 'THE RAIL', seats: [
-      { id: 'casper', name: 'Casper Venn', face: 'casper', style: 'miser', how: 'Hates to spend a card.' },
-      { id: 'oldhob', name: 'Old Hob', face: 'oldhob', style: 'drunk', how: 'Plays whatever comes to hand.' },
-      { id: 'vilar', name: 'Vilar', face: 'vilar', style: 'ambusher', how: 'That jack is never alone.' }] },
+      { id: 'casper', name: 'Casper Venn', face: 'casper', style: 'miser', how: 'Hates to spend a card.', tell: { look: 'attentive', say: 'glances down', t: 0.85, f: 0.08 } },
+      { id: 'oldhob', name: 'Old Hob', face: 'oldhob', style: 'drunk', how: 'Plays whatever comes to hand.', tell: { look: 'welcoming', say: 'grins at nothing', t: 0.9, f: 0.2 } },
+      { id: 'vilar', name: 'Vilar', face: 'vilar', style: 'ambusher', how: 'That jack is never alone.', tell: { look: 'concerned', say: 'rubs at his jaw', t: 0.8, f: 0.12 } }] },
     { ante: 2, name: 'THE RED RUG', seats: [
-      { id: 'tam', name: 'Tam Vere', face: 'tam', style: 'grudge', how: 'Remembers who hit her last.' },
-      { id: 'idony', name: 'Idony Fell', face: 'idony', style: 'kinghunter', how: 'Only ever looks at the kings.' },
-      { id: 'vera', name: 'Vera', face: 'vera', style: 'vulture', how: 'Goes for whoever is thinnest.' }] },
+      { id: 'tam', name: 'Tam Vere', face: 'tam', style: 'grudge', how: 'Remembers who hit her last.', tell: { look: 'welcoming', say: 'almost smiles', t: 0.75, f: 0.15 } },
+      { id: 'idony', name: 'Idony Fell', face: 'idony', style: 'kinghunter', how: 'Only ever looks at the kings.', tell: { look: 'concerned', say: 'rereads her cards', t: 0.75, f: 0.18 } },
+      { id: 'vera', name: 'Vera', face: 'vera', style: 'vulture', how: 'Goes for whoever is thinnest.', tell: { look: 'attentive', say: 'taps the table', t: 0.7, f: 0.2 } }] },
     { ante: 5, name: 'THE OWNERS\u2019 BENCH', seats: [
-      { id: 'falstaff', name: 'Falstaff', face: 'falstaff', style: 'leveller', how: 'Drags down whoever is ahead.' },
-      { id: 'talmok', name: 'Talmok', face: 'talmok', style: 'brawler', how: 'Hits anything he can reach.' },
-      { id: 'merrick', name: 'Merrick', face: 'merrick', style: 'sitter', how: 'Waits. Then does not.' }] },
+      { id: 'falstaff', name: 'Falstaff', face: 'falstaff', style: 'leveller', how: 'Drags down whoever is ahead.', tell: { look: 'welcoming', say: 'looks pleased', t: 0.65, f: 0.22 } },
+      { id: 'talmok', name: 'Talmok', face: 'talmok', style: 'brawler', how: 'Hits anything he can reach.', tell: { look: 'concerned', say: 'sits very still', t: 0.95, f: 0.05 } },
+      { id: 'merrick', name: 'Merrick', face: 'merrick', style: 'sitter', how: 'Waits. Then does not.', tell: { look: 'attentive', say: 'stops fidgeting', t: 0.6, f: 0.22 } }] },
     { ante: 20, name: 'PAPA\u2019S TABLE', seats: [
-      { id: 'venhale', name: 'Venn Hale', face: 'venhale', style: 'brawler', how: 'Clears the way for the old man.' },
+      { id: 'venhale', name: 'Venn Hale', face: 'venhale', style: 'brawler', how: 'Clears the way for the old man.', tell: { look: 'concerned', say: 'cracks a knuckle', t: 0.6, f: 0.28 } },
       { id: 'papa', name: 'Papa Urtusk', face: 'papa', style: 'papa', how: 'He doesn\u2019t need to say anything.' },
-      { id: 'korvin', name: 'Korvin', face: 'korvin', style: 'counter', how: 'Counts every king.' }] }
+      { id: 'korvin', name: 'Korvin', face: 'korvin', style: 'counter', how: 'Counts every king.', tell: { look: 'attentive', say: 'checks his cards', t: 0.6, f: 0.45 } }] }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.LoneKing = L;
 })(this);

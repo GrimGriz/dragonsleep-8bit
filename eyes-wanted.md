@@ -45,11 +45,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
-### 2026-12-24 -- a cloud seat -- LONE KING, the card game by itself, and its way into the realm
-- built: the gambling floor's card game on a page of its own, four tables up to Papa Urtusk (deep16/cards.html, cards.js, cards-rules.js); `?purse=<n>&lead=<who>`, a NEW GAME with the silver won (deep16/js/company.js, main.js)
-- see it: deep16/cards.html; deep16/?purse=1600&lead=lymen
-- judge: do the faces and the table read well, is each gambler's way of playing felt, is the ace worth bluffing (his "bots that use different strategies"; "portraits with skeptical views as opponents")
-- commits: branch claude/sleepy-cori-yrlfjw
+*(Nothing waiting before this note. THE CARD OF 2026-12-24, the second (a cloud seat, before the ship, on his "Yes, build Holding Court and the tells, then ship") went through the 1 entry that stood here: `eyes-lone-king-1224`, by his hands. Benched, no card: the rules, the tells' odds, the court's tax (dev/cards-probe.py), the purse into a NEW GAME (purse1224). Nothing cut as moot.)*
 
 *(Nothing waiting before this note. THE CARDS OF 2026-12-24 (a cloud seat, before the ship, on his "live when you're done") went through the 2 entries that stood here: nine cards, a song each, `eyes-song-*-1224`, every one its own fight watched; and Ketil's word at the bells, a fourth question on `eyes-road-bells-1223`, unseen and at the same door. Benched, no card: which fight plays which song (songs1223), the fire at the last troll (stall1223). Nothing cut as moot.)*
 

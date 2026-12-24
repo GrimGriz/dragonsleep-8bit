@@ -13,6 +13,11 @@ His words are quoted. Everything marked **draft** is the seat's and waits for hi
 
 The card rules are the built game's, unchanged: `deep16/cards-rules.js`. The game version loads that file and does not copy it.
 
+Since later the same day the card game has two more things, both built, and the game version takes them as they are:
+
+- **Holding Court:** *"Holding court and peasant tax if you can't come to the ball"*; *"Have at least a face card on deck"*. A king comes out, and everyone else with no face card on deck pays the ante again into the pot.
+- **The tells:** eleven of the twelve have a habit that may mean an ace in hand. READ THEM should then be worth more than a free look at a face: it answers for certain. Papa has no tell, so at his table it is the only way to know.
+
 ## Sitting down
 
 - **Where:** the six felt tables on the Hex's second floor (`HX.FELT`, `deep16/js/hex.js`). E at a table opens it. Vair's empty chair stays empty.
