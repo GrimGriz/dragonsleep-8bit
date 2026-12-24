@@ -43,6 +43,9 @@ def main():
         shutil.rmtree(d, ignore_errors=True)
     if r is None: ok(False, 'no result from the rules\' checks')
     for line in r or []: ok(line.startswith('ok'), line[6:])
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); stamp = __import__('importlib').import_module('deep16-build').stamp_hash
+    tags = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(os.path.join(ROOT, 'deep16', 'cards.html'), encoding='utf-8').read())
+    ok(len(tags) == 2 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the page\'s two scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
     for t in (0, 3):
         r = found(dom(os.path.join(ROOT, 'deep16', 'cards.html'), '?probe=%d' % t))
         ok(bool(r) and not r['errs'], 'the page plays table %d to an end by its own buttons: %s' % (t + 1, r if r else 'no result'))

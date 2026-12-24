@@ -39,6 +39,11 @@ window.cardChecks = async function (L) {
   ok(e.second && S.claim === 2 && L.has(S.P[2].hand, 1) && S.P[2].aces === 4 && !S.limbo.length && S.burnt === 2, 'the second takes the claim and the four aces; both jokers are gone');
   S = table([[2, 3, 5, 4]], [[14, 14 + H]]); L.joker(S, 0); var threw = false; try { L.joker(S, 0); } catch (x) { threw = true; } ok(threw, 'one joker a player a round: nobody answers his own');
 
+  S = table([[2, 3, 5, 4]], [[14], [14 + H], []]); S.round = 5; S.pot = 6; S.P[2].silver = 1; e = L.joker(S, 0);
+  ok(e.mult === 2 && L.ante(S) === 4 && S.P[0].silver === 18 && S.P[1].silver === 18 && S.P[2].silver === 0 && S.pot === 11, 'a joker doubles the round\'s ante: everyone pays the difference, its player too, and one who cannot pays what is left');
+  L.joker(S, 1); ok(L.ante(S) === 6 && S.P[0].silver === 16 && S.pot === 15, 'the second triples it');
+  S.P[1].front = [13, 2, 3, 4]; S.P[0].front = [2, 3, 4, 5]; e = L.court(S, 1, 0); ok(e.ante === 6 && S.P[0].silver === 10, 'the peasant tax that round is the raised ante');
+
   S = table([[13, 2, 3, 4]]); ok(L.owner(S) === 0, 'the only king takes the pot'); S.claim = 1; ok(L.owner(S) === 0, 'over a joker\'s claim');
   S.P[1].front[0] = 13 + H; ok(L.owner(S) == null, 'two kings: nobody'); S.P[0].front[0] = S.P[1].front[0] = 5; ok(L.owner(S) === 1, 'no king: the joker\'s claim'); S.claim = null; ok(L.owner(S) == null, 'no king and no joker: it carries');
 

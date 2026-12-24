@@ -108,7 +108,7 @@
       q.stat.innerHTML = p.out ? 'out of silver' : '<b>' + p.silver + '</b> silver' + (i ? ' <span>' + p.hand.length + ' in hand</span>' : '');
       q.tags.textContent = '';
       var tag = function (t, k) { var s = document.createElement('span'); s.className = 'tag' + (k ? ' k' : ''); s.textContent = t; q.tags.append(s, ' '); };
-      if (!p.out) { if (S.claim === i) tag('joker\u2019s claim', 1); if (S.round && !L.dressed(p)) tag('peasant'); if (i && p.aces) tag('took ' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); }
+      if (!p.out) { if (S.claim === i) tag('claim', 1); if (S.round && !L.dressed(p)) tag('peasant'); if (i && p.aces) tag('+' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); }
       var tl = tellOf(i); q.habit.textContent = tl ? tl.say : '';
       q.row.textContent = '';
       for (var k = 0; k < 4; k++) q.row.appendChild(slotFor(i, k, p, (ghosts[i] || {})[k]));
@@ -181,7 +181,7 @@
     if (!mode) return;
     if (mode.kind === 'lay') say(S.dealt ? 'Your turn. Fill the gaps in your row from your hand.' : 'Lay four cards in front of you to open.');
     else if (mode.kind === 'swap') say('Rearrange your row if you like: any card back to hand, any card out.');
-    else if (mode.kind === 'joker') say(S.claim != null ? nm(S.claim) + ' played a joker. Answer with yours, and the claim and the ' + S.limbo.length + ' burned ace' + (S.limbo.length === 1 ? '' : 's') + ' are yours.' : 'You hold a joker. Play it before the turns begin?');
+    else if (mode.kind === 'joker') say(S.claim != null ? 'Answer with your joker? You take the claim and ' + S.limbo.length + (S.limbo.length === 1 ? ' ace' : ' aces') + '. The ante triples: ' + L.ante(S) / (S.mult || 1) + ' more each.' : 'Play your joker? The ante doubles: ' + L.ante(S) + ' more each.');
     else { var n = sel.reduce(function (t, k) { return t + L.rank(S.P[0].front[k]); }, 0); say(sel.length ? 'Attacking with ' + n + '. Pick what to knock out.' : 'Attack: pick your cards, then a target. Or pick a target first.'); }
   }
   function answer(v) { var m = mode; if (!m) return; mode = null; clearTimeout(fidgetT); S.P.forEach(function (p, k) { if (k) look(k, 'skeptical'); }); draft = null; sel = []; m.ok(v); }
@@ -203,9 +203,10 @@
     if (ev.t === 'laid') { beep(SND.lay); draw(); if (i) await pause(450); return; }
     if (ev.t === 'joker') {
       beep(SND.joker);
-      t = ev.second ? vb(i, 'answer', 'answers') + ' with the other joker: ' + (ev.over === 0 ? 'yours' : nm(ev.over) + '\u2019s') + ' is burned, and ' + (i ? nm(i) + ' takes' : 'you take') + ' its claim and ' + ev.aces + (ev.aces === 1 ? ' ace.' : ' aces.')
-        : vb(i, 'play', 'plays') + ' a joker. Every ace in hand burns: ' + ev.aces + '. No king by the round\u2019s end and the pot is ' + (i ? nm(i) + '\u2019s.' : 'yours.');
-      say(t); log(t, 'big'); if (i) look(i, 'welcoming'); draw(); await pause(2300); return;
+      var n = ev.aces + (ev.aces === 1 ? ' ace' : ' aces');
+      t = (ev.second ? vb(i, 'answer', 'answers') + ' with the other joker, and ' + (i ? 'takes' : 'take') + ' the claim and ' + n + '. ' : vb(i, 'play', 'plays') + ' a joker: ' + n + ' burned. No king by the end, and the pot is ' + (i ? nm(i) + '\u2019s. ' : 'yours. ')) +
+        'The ante ' + (ev.mult === 2 ? 'doubles' : 'triples') + ': ' + ev.each + ' more each.';
+      say(t); log(t, 'big'); if (i) look(i, 'welcoming'); draw(); await pause(3000); return;
     }
     if (ev.t === 'court') {
       var who = ev.paid.map(function (q) { return q[0] === 0 ? 'you' : nm(q[0]); }), some = who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0];
@@ -308,7 +309,7 @@
       '<h3>A round</h3><ol><li>Everyone pays the ante. It goes up every four rounds.</li><li>Anyone holding a joker may play it.</li><li>Each player in turn fills their row back to four, draws up to seven, and attacks.</li><li>If exactly one king is on the table, his owner takes the pot. If not, it carries over.</li><li>The lead passes on.</li></ol>' +
       '<h3>Attacking</h3><p>Number cards attack, and add together. A number costs its value to knock out; a face card costs 10. Cards you attack with are spent.</p>' +
       '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> once a turn she keeps your best attacker on the table. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. Laid in your row, it is only a 1.</li>' +
-      '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li></ul>' +
+      '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li><li><b>The stakes:</b> one joker doubles the ante for that round, and a second triples it. Everyone pays the difference at once, and the peasant tax goes up with it. If you can\u2019t cover it, you pay what you have left.</li></ul>' +
       '<h3>Faces</h3><p>Everyone at the table has a habit, and some of them mean an ace in hand. Some mean nothing. The better the table, the less it shows.</p>' +
       '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. You may leave after any round with the silver in front of you, but only winning the table opens the next.</p><div class="end"></div>';
     d.querySelector('.end').appendChild(btn('Close', function () { d.close(); })); d.showModal(); d.scrollTop = 0;

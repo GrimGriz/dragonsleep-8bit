@@ -108,7 +108,7 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  .rivals{gap:4px}.me{grid-template-columns:78px minmax(0,1fr);gap:4px 8px;--card:clamp(48px,15.5vw,76px)}
  .hand{gap:4px;padding:8px 0 2px}.hand .card{--card:clamp(38px,11.4vw,66px)}.intro{grid-template-columns:minmax(0,1fr)}.heroes{gap:6px}.heroes button{width:calc(25% - 5px);padding:6px 2px}.heroes canvas{height:70px}
  header{padding:8px 10px;gap:6px 8px}header button{padding:6px 9px;font-size:14px}.seat .stat span{display:block}.seat .stat span::before{content:none}header strong{display:none}
- .seat{padding:2px}.seat .pic{height:58px}.habit{font-size:13px;min-height:17px;line-height:17px;white-space:nowrap}.row{margin-top:2px}.mid{gap:4px 12px;margin:4px auto}.word{min-height:5.6em}.word .say{font-size:16px}.word .own{font-size:14px}.lbl{margin-top:2px}.acts{margin-top:4px;padding:6px 4px}.under{grid-template-columns:minmax(0,1fr)}header strong{font-size:19px}
+ .seat{padding:2px}.seat .pic{height:58px}.habit{font-size:13px;min-height:17px;line-height:17px;white-space:nowrap}.row{margin-top:2px}.mid{gap:4px 12px;margin:4px auto}.pot{width:92px}.word{min-height:5.6em}.tags .tag{font-size:12px;padding:2px 5px}.word .say{font-size:16px}.word .own{font-size:14px}.lbl{margin-top:2px}.acts{margin-top:4px;padding:6px 4px}.under{grid-template-columns:minmax(0,1fr)}header strong{font-size:19px}
  .acts button{padding:10px 14px}
 }
 /* a wide screen that is not tall (a laptop's): faces, cards and gaps drawn in, so the whole table and the hand stand over the buttons */
@@ -138,11 +138,11 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  </div>
  <div class="leave" id="leave"></div>
  <div class="under"><ul class="log" id="log" aria-label="What has happened"></ul>
-  <div class="help"><b>Jack</b> guards his row: hit him first. <b>Queen</b> keeps one of your attackers a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards. <b>Joker</b> burns every ace in hand and claims the pot if no king is out. Face cards cost 10 and never attack.</div></div>
+  <div class="help"><b>Jack</b> guards his row: hit him first. <b>Queen</b> keeps one of your attackers a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the round; a second triples it. Face cards cost 10 and never attack.</div></div>
 </section>
 </main>
 <dialog id="dlg"></dialog>
-<script src="cards-rules.js"></script>
-<script src="cards.js"></script>
+<script src="cards-rules.js?v=43f183cd2c"></script>
+<script src="cards.js?v=a7406a118a"></script>
 </body>
 </html>

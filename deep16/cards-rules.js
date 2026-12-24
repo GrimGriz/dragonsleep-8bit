@@ -25,7 +25,7 @@
   L.kings = function (p) { return p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length; };
   L.has = function (cards, r) { return ranks(cards).indexOf(r) >= 0; };
   L.gaps = function (p) { return p.front.filter(function (c) { return c == null; }).length; };
-  L.ante = function (S) { return S.base * (1 + Math.floor((S.round - 1) / L.RISE)); };
+  L.ante = function (S) { return S.base * (1 + Math.floor((S.round - 1) / L.RISE)) * (S.mult || 1); }; // (mult: the jokers down this round, L.joker)
   L.alive = function (S) { return S.P.map(function (p, i) { return i; }).filter(function (i) { return !S.P[i].out; }); };
   L.order = function (S) { var n = S.P.length, o = []; for (var k = 0; k < n; k++) { var i = (S.lead + k) % n; if (!S.P[i].out) o.push(i); } return o; };
 
@@ -98,7 +98,9 @@
   };
   function ranksAt(row, r) { for (var k = 0; k < 4; k++) if (row[k] != null && R(row[k]) === r) return k; return -1; }
 
-  // THE JOKER: the first burns every ace held and claims the pot; the second burns the first, takes those aces and the claim
+  /* THE JOKER: the first burns every ace held and claims the pot; the second burns the first, takes those aces and the claim.
+     Its stakes (2026-12-24, Griz: "What about a joker doubles the ante, with two tripling it"; "Jokers in"): the round's ante is doubled, and tripled by the second,
+     and everyone, whoever played it too, pays the difference there and then, or what they have left; the peasant tax that round is the raised ante. */
   L.joker = function (S, i) {
     var p = S.P[i], c = p.hand.filter(function (q) { return R(q) === 14; })[0], second = S.claim != null;
     if (c == null) throw new Error('joker: none held');
@@ -108,6 +110,8 @@
     if (!second) S.P.forEach(function (q) { if (q.out) return; q.hand = q.hand.filter(function (x) { if (R(x) !== 1) return true; S.limbo.push(x); return false; }); q.aces = 0; });
     else { p.hand = p.hand.concat(S.limbo); p.aces = S.limbo.length; }
     ev.aces = S.limbo.length; if (second) S.limbo = [];
+    var one = L.ante(S) / (S.mult || 1); S.mult = (S.mult || 1) + 1; ev.mult = S.mult; ev.each = one;
+    S.P.forEach(function (q) { if (q.out) return; var n = Math.min(q.silver, one); q.silver -= n; S.pot += n; });
     S.claim = i;
     return ev;
   };
@@ -156,7 +160,7 @@
     }
     while (!S.end) {
       if (hooks.round && await hooks.round(S)) return S;
-      S.round++;
+      S.round++; S.mult = 1;
       if (S.round > 1) { do { S.lead = (S.lead + 1) % S.P.length; } while (S.P[S.lead].out); }
       var ante = L.ante(S), gone = L.alive(S).filter(function (q) { return S.P[q].silver < ante; });
       for (k = 0; k < gone.length; k++) {
