@@ -116,6 +116,15 @@ The seat's lean is 2: it uses a number the game has, and Papa doesn't sit down w
 
 Benches: the tricks each made and missed with the die pinned; caught, saved; caught, fought, won, back at the same round with the same cards; caught, fought, lost, the silver in the pot; the party's silver before and after to the coin.
 
+## The bots people send, and the chairs beside Papa
+
+*"We have X number of NPC slots to fill, the "winners" get the two slots next to urtusk, we might make them portraits."* *"They'll compete internally to determine those two."* (2026-12-24)
+
+- **How they come:** the workshop's button opens a GitHub issue titled `Bot: <name>` with the code in it. A person reads each one before anybody runs it.
+- **How it is decided:** each accepted bot saved as one `.js` file in a folder, then `python dev/cards-cup.py <folder>`. A check at the door, tables drawn by lot, and a final of the best four; the first two take the chairs. It says when second and third are closer than luck.
+- **What the winners replace:** Venn Hale and Korvin at Papa's table (`L.TABLES[3]`, `deep16/cards-rules.js`). Until there is a portrait they need a face from the ones in the game.
+- **Not decided:** how many other slots there are (his X), when entries close, whether one person may send several, whether the winners sit at Papa's table inside the game or only in the card game by itself.
+
 ## Open questions, his to answer
 
 Asked 2026-12-24 and stored here on his word: *"Store the in game questions with the spec."* None is answered yet. The seat's leans are leans, not rulings.
