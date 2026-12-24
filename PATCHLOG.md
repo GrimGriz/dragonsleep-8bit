@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-24
 
+- 2026-12-24 · `efa105b6` · the second game's house · LONE KING, the gambling floor's card game by itself, `deep16/cards.html`: 100 silver, four tables up to Papa Urtusk; `dev/cards-probe.py`; its version in the game a spec in `cloud-notes/` (a cloud seat) · *"Build a version that is just the card game that starts you with 100 silver, progressing from the 1 silver ante, to 2 then 5 then 20 to play against papa urtusk. Use game portraits and bots that use different strategies"*
+- 2026-12-24 · `efa105b6` · the second game's house · Beating Papa links to `deep16/?purse=<n>&lead=<who>`, a NEW GAME that starts with the silver won; bench `purse1224` (a cloud seat) · *"Beating the urtusk table congratulations and link to start the realm game with that silver?"*
 - 2026-12-24 · `e1de5145` · the second game's house · The sect's blades fight to Broken Clock; the Ballad of Grizwald Gaius Grim, the world map's tune and the General's, is credited to its author (a cloud seat) · *"yes, give Broken Clock to the sect's blades, live when you're done"*; *"Neal Daedalus"*
 - 2026-12-24 · `e1de5145` · eyes on the screen · The cards before the ship: nine songs, `eyes-song-*-1224`, each its own fight watched; Ketil's word a fourth question on `eyes-road-bells-1223`; the eyes list empty (a cloud seat) · *"live when you're done"*
 
