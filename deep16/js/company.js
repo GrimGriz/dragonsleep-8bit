@@ -259,7 +259,7 @@
     this.box = function (k) { return { x: BX + k * (BW + BG), y: BY, w: BW, h: BH }; };
   }
   Pick.prototype.enter = function () { try { D.music('title'); } catch (e) { } };
-  Pick.prototype.prompt = function () { var d = DS.DATA.heroes[CO.IDS[this.i]]; return 'Begin as ' + d.name + '? The other three can be found in play, and hired.'; }; // (js/scenes.js LeadSelect, its own words)
+  Pick.prototype.prompt = function () { var d = DS.DATA.heroes[CO.IDS[this.i]]; return 'Begin as ' + d.name + '? The other three can be found in play, and hired.' + (CO.purse ? ' You carry ' + CO.purse + ' silver from the card tables.' : ''); }; // (js/scenes.js LeadSelect, its own words)
   Pick.prototype.askBox = function () { var w = 300, ls = D.wrap(this.prompt(), w - 20), h = 20 + ls.length * 10 + 26, x = (D.W - w) / 2, y = (D.H - h) / 2; return { x: x, y: y, w: w, h: h, ls: ls, bs: [{ x: x + w / 2 - 96, y: y + h - 22, w: 88, h: 15, label: 'BEGIN', k: 0 }, { x: x + w / 2 + 8, y: y + h - 22, w: 88, h: 15, label: 'BACK', k: 1 }] }; };
   // BEGIN: the lead's first two levels' choices first (RULED 10-31, Griz: "... they can be made at 'start with that character' ..."; the leveling lane item 13, 11-03 --
   // js/rules.js R.askStart: Aurdin's tradition, nothing marked; Barley's or Lymen's fighting style, the sheet's marked) on the one pick page over this screen, then the
@@ -287,7 +287,7 @@
     if (I.repeat('right') || I.repeat('down')) { this.i = (this.i + 1) % 4; D.sfx('cursor'); }
     if (I.repeat('left') || I.repeat('up')) { this.i = (this.i + 3) % 4; D.sfx('cursor'); }
     if (m.inside) for (var k = 0; k < 4; k++) { var b = this.box(k); if (m.x >= b.x && m.x < b.x + b.w && m.y >= b.y && m.y < b.y + b.h) { if (m.moved && this.i !== k) { this.i = k; D.sfx('cursor'); } if (m.click) { this.i = k; this.choose(); return; } } }
-    if (I.pressed('b') || m.rclick) { D.sfx('cancel'); D.scenes.length = 0; D.push(new H.Title()); return; }
+    if (I.pressed('b') || m.rclick) { D.sfx('cancel'); CO.purse = null; D.scenes.length = 0; D.push(new H.Title()); return; }
     if (I.pressed('a')) this.choose();
   };
   Pick.prototype.choose = function () { D.sfx('confirm'); this.ask = true; this.ah = 0; };
@@ -320,6 +320,12 @@
     D.hint(ctx, this.ask ? 'click a choice · arrows choose · E pick · X back' : 'click one · arrows choose · E confirm · X back', D.W / 2, D.H - 11, '#9a96a8', 'center');
     if (this.pm) { ctx.fillStyle = 'rgba(4,3,10,.6)'; ctx.fillRect(0, 0, D.W, D.H); D.ui.drawMenu(ctx, this.pm); }
   };
+  // A PURSE WON AT CARDS (2026-12-24, Griz: "Beating the urtusk table congratulations and link to start the realm game with that silver?"): deep16/?purse=<silver>&lead=<who>,
+  // the link LONE KING gives whoever clears Papa's table (deep16/cards.js) -- CHOOSE WHO YOU ARE at once, and the NEW GAME begun from it holds that silver in place of the
+  // start's ten. Once: back at the title, or begun, it is spent
+  CO.PURSE_MAX = 99999; CO.purse = null;
+  CO.purseOf = function (q) { var m = /[?&]purse=(\d{1,9})(?=&|#|$)/.exec(q || ''); return m && +m[1] > 0 ? Math.min(CO.PURSE_MAX, +m[1]) : null; };
+  CO.purseDoor = function (q) { CO.purse = CO.purseOf(q); return new Pick(); };
   CO.Pick = Pick;
   CO.pick = function () { return new Pick(); };
 
@@ -333,7 +339,7 @@
   }
   Opening.prototype.box = function () { var w = 340, x = (D.W - w) / 2; return { x: x, y: 56, w: w, h: 150 }; }; // (narrow enough that the lead stands whole in the margin on its own page)
   Opening.prototype.btn = function () { var b = this.box(); return { x: b.x + b.w - 78, y: b.y + b.h - 22, w: 70, h: 15 }; };
-  Opening.prototype.go = function () { D.sfx('confirm'); var nr = CO.startAt(H.fresh(this.lead, this.made)); nr.newGame = 1; H.begin(nr, 0); }; // (NEW GAME's own: its SAVE writes his slots -- js/house.js H.begin's staged)
+  Opening.prototype.go = function () { D.sfx('confirm'); var nr = CO.startAt(H.fresh(this.lead, this.made)); nr.newGame = 1; if (CO.purse) { nr.silver = CO.purse; CO.purse = null; } H.begin(nr, 0); }; // (NEW GAME's own: its SAVE writes his slots -- js/house.js H.begin's staged)
   // where the lead starts: where their page puts them, not the west gate (10-28, Griz: "Aurdin should start near where the story says he slept. Vivian should start near her
   // mom's stall. Lymen in front of Urtusk and Barley near kess."): Aurdin where he stands outside Aldwin's chapel ("Aldwin's chapel floor was free"), Vivian before Marta's
   // stall, Lymen before Papa Urtusk at the Hex's front, Barley at the door of Kess's flop-cellars on the Shaft Rows -- each facing them (CO.stage's way: rec.at.sq)

@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-24 -- a cloud seat -- LONE KING, the card game by itself, and its way into the realm
+- built: the gambling floor's card game on a page of its own, four tables up to Papa Urtusk (deep16/cards.html, cards.js, cards-rules.js); `?purse=<n>&lead=<who>`, a NEW GAME with the silver won (deep16/js/company.js, main.js)
+- see it: deep16/cards.html; deep16/?purse=1600&lead=lymen
+- judge: do the faces and the table read well, is each gambler's way of playing felt, is the ace worth bluffing (his "bots that use different strategies"; "portraits with skeptical views as opponents")
+- commits: branch claude/sleepy-cori-yrlfjw
+
 *(Nothing waiting before this note. THE CARDS OF 2026-12-24 (a cloud seat, before the ship, on his "live when you're done") went through the 2 entries that stood here: nine cards, a song each, `eyes-song-*-1224`, every one its own fight watched; and Ketil's word at the bells, a fourth question on `eyes-road-bells-1223`, unseen and at the same door. Benched, no card: which fight plays which song (songs1223), the fire at the last troll (stall1223). Nothing cut as moot.)*
 
 *(Nothing waiting before this note. THE CARD SEAT OF 2026-12-23, the second (a cloud seat, before the holiday build's ship, on his "All is well, push it to live when green and update close") went through the 3 entries that stood here: 10 cards and no scene -- the drained stair as nine, `eyes-stair-1-word-1223` to `eyes-stair-9-house-1223`, dealt in the order it is played, the ninth with a mission paying; and the bells at Sólskaft, `eyes-road-bells-1223`. Every door opened headless and its scenes watched. No card, each named in the seat's report: the king's word to a party in time (its other line is asked in the eighth), Halldor's word after the bells. Benched, no card: every flag, price, night and amount the entries named (stairplay1223, stairlate1223, stairhold1223, roadpay1223, skyhome1223). Cut as moot: `eyes-road-skylights-1223`, and nine of the twelve `eyes-words-stair-*-1222`: marta, hob, gull, brennan, kess, brennock, wheel, catch, leads. Mama, Pete and the mask-booth stay: no door of the mission stages them.)*

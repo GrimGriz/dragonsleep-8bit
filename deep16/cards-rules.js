@@ -1,0 +1,301 @@
+/* THE CARD GAME of the Hex's gambling floor: the rules and the gamblers, no page in it (deep16/cards.js draws it; dev/cards-probe.py checks it).
+   Griz, 2026-12-24: "I got 4 cards in the front that a player has to replenish at the start of their turn. Using the cards to knock out those in front of
+   others."; "solo king on deck at end of round takes the pot"; the joker, "burns any aces in hands, let's you swap anything on deck to in hand or vice versa for all
+   four slots and steals the pot if a king doesn't come out before the end of the round. Is burnt and not in reshuffle"; "Takes over the steal, swap is own hand
+   and optional, one joker per player per ante"; "bots that use different strategies".
+   A card is a number: its rank (1 ace, 11 jack, 12 queen, 13 king, 14 joker) in the low four bits, its suit above them. A gambler is handed a VIEW, never the
+   state: what a person in that chair could see. */
+'use strict';
+(function (root) {
+  var L = {};
+  var R = L.rank = function (c) { return c & 15; };
+  L.suit = function (c) { return c >> 4; };
+  L.isFace = function (c) { return R(c) > 10 && R(c) < 14; };
+  L.cost = function (c) { return R(c) > 10 ? 10 : R(c); };
+  L.NAMES = { 1: 'ace', 11: 'jack', 12: 'queen', 13: 'king', 14: 'joker' };
+  L.say = function (c) { return L.NAMES[R(c)] || String(R(c)); };
+  L.RISE = 4;      // the ante goes up by the table's own ante every four rounds
+  L.BUY = 20;      // the buy-in, in antes
+  L.HAND = 7;
+
+  function rnd(S) { var t = S.rng = (S.rng + 0x6D2B79F5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+  L.rnd = rnd;
+  function shuffle(S, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd(S) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var ranks = function (a) { return a.filter(function (c) { return c != null; }).map(R); };
+  L.kings = function (p) { return p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length; };
+  L.has = function (cards, r) { return ranks(cards).indexOf(r) >= 0; };
+  L.gaps = function (p) { return p.front.filter(function (c) { return c == null; }).length; };
+  L.ante = function (S) { return S.base * (1 + Math.floor((S.round - 1) / L.RISE)); };
+  L.alive = function (S) { return S.P.map(function (p, i) { return i; }).filter(function (i) { return !S.P[i].out; }); };
+  L.order = function (S) { var n = S.P.length, o = []; for (var k = 0; k < n; k++) { var i = (S.lead + k) % n; if (!S.P[i].out) o.push(i); } return o; };
+
+  // seats: [{ id, name }]
+  L.deal = function (seats, base, seed) {
+    var S = { v: 1, rng: seed | 0, base: base, round: 0, lead: 0, pot: 0, deck: [], disc: [], burnt: 0, claim: null, limbo: [], turn: null, dealt: false, end: null };
+    for (var d = 0; d < 2; d++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) S.deck.push(r + 16 * s);
+    S.deck.push(14, 14 + 16); shuffle(S, S.deck);
+    S.P = seats.map(function (q) { return { id: q.id, name: q.name, hand: [], front: [null, null, null, null], silver: base * L.BUY, out: false, hitBy: null, aces: 0 }; });
+    S.lead = Math.floor(rnd(S) * S.P.length);
+    S.P.forEach(function (p) { L.draw(S, p); });
+    return S;
+  };
+  L.draw = function (S, p) {
+    var n = 0;
+    while (p.hand.length < L.HAND) {
+      if (!S.deck.length) { if (!S.disc.length) break; S.deck = shuffle(S, S.disc); S.disc = []; }
+      p.hand.push(S.deck.pop()); n++;
+    }
+    return n;
+  };
+
+  // THE LAY. `row` is the four slots as the player wants them. A refill keeps what stands; a joker's swap (free) may move anything. Returns a word when it is refused.
+  L.layBad = function (p, row, free) {
+    if (!row || row.length !== 4) return 'four slots';
+    var pool = p.hand.concat(p.front.filter(function (c) { return c != null; })), used = 0;
+    for (var i = 0; i < 4; i++) {
+      if (!free && p.front[i] != null && row[i] !== p.front[i]) return 'a card on deck stays';
+      if (row[i] == null) continue;
+      if (R(row[i]) === 14) return 'a joker is never laid';
+      var k = pool.indexOf(row[i]); if (k < 0) return 'not your card';
+      pool.splice(k, 1); used++;
+    }
+    if (used < 4 && pool.some(function (c) { return R(c) !== 14; })) return 'fill all four';
+    return null;
+  };
+  L.lay = function (p, row, free) {
+    var bad = L.layBad(p, row, free); if (bad) throw new Error('lay: ' + bad);
+    var pool = p.hand.concat(p.front.filter(function (c) { return c != null; }));
+    row.forEach(function (c) { if (c != null) pool.splice(pool.indexOf(c), 1); });
+    p.front = row.slice(); p.hand = pool;
+  };
+
+  // THE ATTACK. a = { from: [slots], to: seat, at: slot, queen: bool }
+  L.ready = function (S, i) { var p = S.P[i], t = S.turn && S.turn.i === i ? S.turn.tapped : []; return [0, 1, 2, 3].filter(function (k) { return p.front[k] != null && R(p.front[k]) <= 10 && t.indexOf(k) < 0; }); };
+  L.hitBad = function (S, i, a) {
+    var p = S.P[i], o = S.P[a.to], rd = L.ready(S, i), sum = 0;
+    if (!o || o.out || a.to === i || o.front[a.at] == null) return 'nothing there';
+    if (!a.from.length) return 'choose your cards';
+    for (var k = 0; k < a.from.length; k++) { if (rd.indexOf(a.from[k]) < 0 || a.from.indexOf(a.from[k]) !== k) return 'that card cannot attack'; sum += R(p.front[a.from[k]]); }
+    if (L.has(o.front, 11) && R(o.front[a.at]) !== 11) return 'the jack stands in the way';
+    if (sum < L.cost(o.front[a.at])) return 'costs ' + L.cost(o.front[a.at]) + ', you have ' + sum;
+    if (a.queen && (S.turn.queen || !L.has(p.front, 12))) return 'no queen to keep one';
+    return null;
+  };
+  L.hit = function (S, i, a) {
+    var bad = L.hitBad(S, i, a); if (bad) throw new Error('hit: ' + bad);
+    var p = S.P[i], o = S.P[a.to], ev = { t: 'hit', i: i, to: a.to, at: a.at, from: a.from.slice(), card: o.front[a.at], used: a.from.map(function (k) { return p.front[k]; }), kept: null, ace: false, slain: null };
+    var keep = null;
+    if (a.queen) { keep = a.from.slice().sort(function (x, y) { return R(p.front[y]) - R(p.front[x]); })[0]; S.turn.queen = true; S.turn.tapped.push(keep); ev.kept = p.front[keep]; }
+    a.from.forEach(function (k) { if (k !== keep) { S.disc.push(p.front[k]); p.front[k] = null; } });
+    o.front[a.at] = null; o.hitBy = i;
+    var ace = R(ev.card) === 11 ? o.hand.filter(function (c) { return R(c) === 1; })[0] : null;
+    if (ace != null) {
+      o.hand.splice(o.hand.indexOf(ace), 1); o.front[a.at] = ace; o.hand.push(ev.card); ev.ace = true; if (o.aces) o.aces--;
+      var f = [13, 12, 11].map(function (r) { return ranksAt(p.front, r); }).filter(function (k) { return k >= 0; })[0]; // (the king first, then the queen, then the jack)
+      if (f != null) { ev.slain = p.front[f]; S.disc.push(p.front[f]); p.front[f] = null; }
+    } else S.disc.push(ev.card);
+    return ev;
+  };
+  function ranksAt(row, r) { for (var k = 0; k < 4; k++) if (row[k] != null && R(row[k]) === r) return k; return -1; }
+
+  // THE JOKER: the first burns every ace held and claims the pot; the second burns the first, takes those aces and the claim
+  L.joker = function (S, i) {
+    var p = S.P[i], c = p.hand.filter(function (q) { return R(q) === 14; })[0], second = S.claim != null;
+    if (c == null) throw new Error('joker: none held');
+    if (S.claim === i) throw new Error('joker: one a player a round');
+    p.hand.splice(p.hand.indexOf(c), 1); S.burnt++;
+    var ev = { t: 'joker', i: i, second: second, over: S.claim, aces: 0 };
+    if (!second) S.P.forEach(function (q) { if (q.out) return; q.hand = q.hand.filter(function (x) { if (R(x) !== 1) return true; S.limbo.push(x); return false; }); q.aces = 0; });
+    else { p.hand = p.hand.concat(S.limbo); p.aces = S.limbo.length; }
+    ev.aces = S.limbo.length; if (second) S.limbo = [];
+    S.claim = i;
+    return ev;
+  };
+
+  // who the pot goes to as the table stands: the only king's owner; no king at all, the joker's; else nobody
+  L.owner = function (S) {
+    var ks = S.P.map(L.kings), n = ks.reduce(function (a, b) { return a + b; }, 0);
+    if (n === 1) return ks.indexOf(1);
+    if (n === 0 && S.claim != null && !S.P[S.claim].out) return S.claim;
+    return null;
+  };
+
+  L.view = function (S, i) {
+    var o = L.order(S), at = o.indexOf(i);
+    return { me: i, hand: S.P[i].hand.slice(), pot: S.pot, ante: S.round ? L.ante(S) : S.base, base: S.base, round: S.round, claim: S.claim, burnt: S.burnt, order: o, after: at < 0 ? 0 : o.length - 1 - at, last: at === o.length - 1,
+      queenUsed: !!(S.turn && S.turn.queen), ready: S.turn && S.turn.i === i ? L.ready(S, i) : [],
+      P: S.P.map(function (p) { return { name: p.name, front: p.front.slice(), held: p.hand.length, silver: p.silver, out: p.out, hitBy: p.hitBy, aces: p.aces }; }) };
+  };
+
+  /* THE TABLE. hooks: ask(kind, i, S) -> the answer (or a promise): 'lay' a row, 'swap' a row or null, 'joker' true/false, 'hit' an attack or null;
+     tell(ev, S) -> shown (or a promise); round(S) -> true stops the game there (the player walks); left(S), once somebody is out, the same. Plays from S as it stands at a round's start. */
+  L.play = async function (S, hooks) {
+    var ask = hooks.ask, tell = hooks.tell || function () {}, i, k, a, ev;
+    if (!S.dealt) {
+      for (i = 0; i < S.P.length; i++) { L.lay(S.P[i], await ask('lay', i, S)); L.draw(S, S.P[i]); }
+      S.dealt = true; await tell({ t: 'dealt' }, S);
+    }
+    while (!S.end) {
+      if (hooks.round && await hooks.round(S)) return S;
+      S.round++;
+      if (S.round > 1) { do { S.lead = (S.lead + 1) % S.P.length; } while (S.P[S.lead].out); }
+      var ante = L.ante(S), gone = L.alive(S).filter(function (q) { return S.P[q].silver < ante; });
+      for (k = 0; k < gone.length; k++) {
+        var g = S.P[gone[k]]; g.out = true;
+        S.disc = S.disc.concat(g.hand, g.front.filter(function (c) { return c != null; })); g.hand = []; g.front = [null, null, null, null];
+        await tell({ t: 'out', i: gone[k], left: g.silver }, S);
+      }
+      var A = L.alive(S);
+      if (A.length < 2) {
+        S.end = { win: A.length ? A[0] : null, pot: S.pot };
+        if (A.length) S.P[A[0]].silver += S.pot; // (the last one sitting takes what is in the middle; nobody left, the house does)
+        S.pot = 0; await tell({ t: 'end', win: S.end.win, pot: S.end.pot }, S); break;
+      }
+      if (gone.length && hooks.left && await hooks.left(S)) return S; // (the player is out: the rest is not played for nobody)
+      if (S.P[S.lead].out) { do { S.lead = (S.lead + 1) % S.P.length; } while (S.P[S.lead].out); }
+      A.forEach(function (q) { S.P[q].silver -= ante; S.pot += ante; });
+      S.claim = null; S.limbo = []; S.turn = null;
+      await tell({ t: 'ante', ante: ante }, S);
+      // the jokers, before anybody's turn: round from the lead; once one is down, the others round from that chair get one chance to answer
+      var o = L.order(S), first = null;
+      for (k = 0; k < o.length && first == null; k++) if (L.has(S.P[o[k]].hand, 14) && await ask('joker', o[k], S)) first = k;
+      if (first != null) {
+        await playJoker(o[first]);
+        for (k = 1; k < o.length; k++) { i = o[(first + k) % o.length]; if (L.has(S.P[i].hand, 14) && await ask('joker', i, S)) { await playJoker(i); break; } }
+        if (S.limbo.length) { await tell({ t: 'burnt', n: S.limbo.length }, S); S.limbo = []; }
+      }
+      for (var q = 0; q < o.length; q++) {
+        i = o[q]; S.turn = { i: i, tapped: [], queen: false };
+        await tell({ t: 'turn', i: i }, S);
+        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S)); await tell({ t: 'laid', i: i }, S); }
+        L.draw(S, S.P[i]);
+        while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
+      }
+      S.turn = null;
+      var w = L.owner(S), pot = S.pot, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0);
+      if (w != null) { S.P[w].silver += pot; S.pot = 0; }
+      await tell({ t: 'pot', win: w, pot: pot, kings: nk, joker: w != null && nk === 0, claim: S.claim }, S);
+      S.claim = null;
+    }
+    return S;
+    async function playJoker(j) {
+      await tell(L.joker(S, j), S);
+      var row = await ask('swap', j, S);
+      if (row) { L.lay(S.P[j], row, true); await tell({ t: 'swapped', i: j }, S); }
+    }
+  };
+
+  /* THE GAMBLERS. Each is a set of weights over one way of looking at the table; what they weigh is what makes them different.
+     king: 'now' lays a king when there is room, 'late' holds him till few are left to answer; jackAce: lays a jack only with an ace behind him; low: spends the small cards first;
+     hunt: what a king's fall is worth; read: knows when a king's fall hands the pot to somebody else; face, kill: what any face, any card is worth; cost: what a spent card costs;
+     fear: of the ace behind a jack; rich: at the one with the most silver; grudge: at whoever hit them last; weak: at a row with little left; wild: chance; pot: the pot, in antes, worth a joker;
+     wait: holds the joker to answer another's, till the pot is that many antes. */
+  var base = { king: 'now', jackAce: false, low: false, hunt: 3, read: false, face: 1, kill: 1.2, cost: 1, waste: 0.08, fear: 0.3, rich: 0, grudge: 0, weak: 0, wild: 0.1, pot: 8, wait: 0 };
+  L.STYLE = {
+    brawler: { kill: 2.4, face: 0.6, cost: 0.8, fear: 0, pot: 4 },
+    miser: { kill: 0.6, face: 0.3, cost: 1.3, hunt: 2.4, fear: 0.9, king: 'late', low: true, pot: 14 },
+    drunk: { kill: 1.6, wild: 2.6, fear: 0, pot: 1, hunt: 1.4 },
+    grudge: { grudge: 2.2, kill: 0.7, fear: 0.2 },
+    ambusher: { jackAce: true, fear: 1.3, kill: 1.1, pot: 12 },
+    vulture: { weak: 1.4, rich: -0.4, kill: 0.9, fear: 0.5 },
+    leveller: { rich: 1.5, kill: 1, fear: 0.3 },
+    kinghunter: { hunt: 5.5, kill: 0.5, face: 0.2, fear: 0.2 },
+    sitter: { king: 'late', wait: 26, kill: 1.1, read: true, fear: 0.6, pot: 20 },
+    counter: { read: true, hunt: 4, kill: 1.3, fear: 0.8, pot: 10, wild: 0 },
+    papa: { read: true, king: 'late', hunt: 5, kill: 2.2, face: 0.9, cost: 0.9, fear: 0.7, rich: 0.35, pot: 9, wait: 0, wild: 0 }
+  };
+  L.gambler = function (style, die) {
+    var w = Object.assign({}, base, L.STYLE[style]); die = die || Math.random;
+    var B = { style: style, w: w };
+    function rivalKings(v) { return v.P.reduce(function (n, p, i) { return n + (i === v.me || p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length); }, 0); }
+    // who would hold the pot with these kings: kings is a list, one count a seat
+    function holds(v, ks) { var n = ks.reduce(function (a, b) { return a + b; }, 0); return n === 1 ? ks.indexOf(1) : n === 0 ? v.claim : null; }
+    function layKing(v, row, hand) {
+      var rk = rivalKings(v);
+      if (v.claim === v.me && rk === 0) return false;             // his own joker is down: he sits on his king
+      if (v.claim != null && v.claim !== v.me) return true;       // another's joker: any king stops it
+      if (w.king === 'now') return true;
+      if (rk === 1) return true;                                  // a king alone: a second blocks him
+      return v.after <= 1;                                        // 'late': when at most one is left to answer
+    }
+    B.row = function (v, free) {
+      var old = v.P[v.me].front, row = free ? [null, null, null, null] : old.slice(), pool = v.hand.concat(free ? old.filter(function (c) { return c != null; }) : []).filter(function (c) { return R(c) !== 14; });
+      for (var k = 0; k < 4; k++) {
+        if (row[k] != null || !pool.length) continue;
+        var ace = L.has(pool, 1), go = layKing(v, row.filter(function (c) { return c != null; }), pool), best = null, bs = -1e9;
+        pool.forEach(function (c) {
+          var r = R(c), s = r === 1 ? -5 : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
+          s += die() * w.wild * 2; if (s > bs) { bs = s; best = c; }
+        });
+        row[k] = best; pool.splice(pool.indexOf(best), 1);
+      }
+      return row;
+    };
+    B.lay = function (v) { return B.row(v, false); };
+    B.swap = function (v) { return B.row(v, true); };
+    B.joker = function (v) {
+      var rk = rivalKings(v), po = v.pot / v.ante;
+      if (v.claim != null) return true;                           // somebody's joker is down: answer it
+      if (rk > 0 && !(style === 'drunk')) return false;
+      if (w.wait && v.burnt === 0) return po >= w.wait;
+      return po >= w.pot;
+    };
+    B.hit = function (v) {
+      var me = v.P[v.me], n = v.ready.length, best = null, bs = 0, queen = !v.queenUsed && L.has(me.front, 12);
+      var ks = v.P.map(function (p) { return p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length; }), now = holds(v, ks);
+      var live = v.P.filter(function (p, i) { return i !== v.me && !p.out; }), top = Math.max.apply(null, live.map(function (p) { return p.silver; }));
+      var total = v.ready.reduce(function (s, k) { return s + R(me.front[k]); }, 0), mine = ranks(me.front).filter(function (r) { return r > 10; });
+      v.P.forEach(function (o, i) {
+        if (i === v.me || o.out) return;
+        var jack = L.has(o.front, 11);
+        o.front.forEach(function (c, at) {
+          if (c == null || (jack && R(c) !== 11)) return;
+          for (var m = 1; m < 1 << n; m++) {
+            var from = [], sum = 0; for (var b = 0; b < n; b++) if (m >> b & 1) { from.push(v.ready[b]); sum += R(me.front[v.ready[b]]); }
+            if (sum < L.cost(c)) continue;
+            var s = w.kill + (L.isFace(c) ? w.face : 0) - w.cost * (from.length - (queen ? 1 : 0)) - w.waste * (sum - L.cost(c));
+            if (R(c) === 13) {
+              var k2 = ks.slice(); k2[i]--; var then = holds(v, k2);
+              s += !w.read ? w.hunt : then === v.me ? w.hunt * 1.4 : then != null && then !== now ? -w.hunt : now === i ? w.hunt : 0.3;
+            }
+            if (R(c) === 11) {
+              if (L.has(o.front, 13) && total - sum >= 10 && (!w.read || now === i || ks[v.me])) s += w.hunt * 0.8;  // (the king behind him is in reach)
+              var p = o.aces ? 1 : Math.min(0.75, o.held * 0.075);
+              s -= w.fear * p * (1 + mine.length + (mine.indexOf(13) >= 0 ? 2 : 0));
+            }
+            if (o.silver === top) s += w.rich;
+            if (me.hitBy === i) s += w.grudge;
+            s += w.weak * (4 - o.front.filter(function (x) { return x != null; }).length) * 0.5;
+            s += (die() - 0.5) * w.wild;
+            if (s > bs) { bs = s; best = { from: from, to: i, at: at, queen: queen }; }
+          }
+        });
+      });
+      return best;
+    };
+    B.ask = function (kind, i, S) { return B[kind](L.view(S, i)); };
+    return B;
+  };
+
+  // THE FOUR TABLES: the town's own people, on the portraits that have a skeptical look (Griz, 12-24: "This is me checking you're using the portraits with skeptical
+  // views as opponents and not card royalty"). Who sits where and how each one plays are drafts (invented.json lone-king-tables).
+  L.TABLES = [
+    { ante: 1, name: 'THE RAIL', seats: [
+      { id: 'casper', name: 'Casper Venn', face: 'casper', style: 'miser', how: 'Hates to spend a card.' },
+      { id: 'oldhob', name: 'Old Hob', face: 'oldhob', style: 'drunk', how: 'Plays whatever comes to hand.' },
+      { id: 'vilar', name: 'Vilar', face: 'vilar', style: 'ambusher', how: 'That jack is never alone.' }] },
+    { ante: 2, name: 'THE RED RUG', seats: [
+      { id: 'tam', name: 'Tam Vere', face: 'tam', style: 'grudge', how: 'Remembers who hit her last.' },
+      { id: 'idony', name: 'Idony Fell', face: 'idony', style: 'kinghunter', how: 'Only ever looks at the kings.' },
+      { id: 'vera', name: 'Vera', face: 'vera', style: 'vulture', how: 'Goes for whoever is thinnest.' }] },
+    { ante: 5, name: 'THE OWNERS\u2019 BENCH', seats: [
+      { id: 'falstaff', name: 'Falstaff', face: 'falstaff', style: 'leveller', how: 'Drags down whoever is ahead.' },
+      { id: 'talmok', name: 'Talmok', face: 'talmok', style: 'brawler', how: 'Hits anything he can reach.' },
+      { id: 'merrick', name: 'Merrick', face: 'merrick', style: 'sitter', how: 'Waits. Then does not.' }] },
+    { ante: 20, name: 'PAPA\u2019S TABLE', seats: [
+      { id: 'venhale', name: 'Venn Hale', face: 'venhale', style: 'brawler', how: 'Clears the way for the old man.' },
+      { id: 'papa', name: 'Papa Urtusk', face: 'papa', style: 'papa', how: 'He doesn\u2019t need to say anything.' },
+      { id: 'korvin', name: 'Korvin', face: 'korvin', style: 'counter', how: 'Counts every king.' }] }
+  ];
+  if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.LoneKing = L;
+})(this);

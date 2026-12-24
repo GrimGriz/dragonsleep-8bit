@@ -26,6 +26,8 @@ Base: **https://grimgriz.github.io/dragonsleep-8bit/deep16/**. One mode per URL:
 | Link | What it does |
 |---|---|
 | [`deep16/`](https://grimgriz.github.io/dragonsleep-8bit/deep16/) | The Cocoon Gallery: two drow captains and a phase spider. Your party comes from the save you walked through the door with, else your newest save slot, else the level-9 fixture. |
+| [`cards.html`](https://grimgriz.github.io/dragonsleep-8bit/deep16/cards.html) | **new 12-24:** LONE KING, the gambling floor's card game by itself: 100 silver, four tables (antes 1, 2, 5, 20), Papa Urtusk at the last. Its own purse; no save of the game is touched. |
+| [`?purse=1600&lead=lymen`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?purse=1600&lead=lymen) | **new 12-24:** a NEW GAME that starts with that much silver, the cursor on that hero: the link the card game gives whoever beats Papa. |
 | [`?ladder`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?ladder) | The ladder, a levelling simulator: the story's fights, rung by rung up the levels. |
 | [`?ladder&party=ours`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?ladder&party=ours) | The tester ladder: Talmok, Willem, Katarina and Torvald at each rung's level, both sides run by the AI, and you watch. It has its own test camp. |
 | [`?ladder&party=ours&play`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?ladder&party=ours&play) | The same, except you run our four, and the fight is recorded. |

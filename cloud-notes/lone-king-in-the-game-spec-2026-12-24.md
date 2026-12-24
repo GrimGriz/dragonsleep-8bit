@@ -1,0 +1,119 @@
+# LONE KING in the game: skill checks, cheating and the sand
+
+A spec, not built. 2026-12-24, a cloud seat Griz opened. The card game by itself is built (`deep16/cards.html`); this is the version that lives on the Hex's gambling floor in the second game.
+
+His words are quoted. Everything marked **draft** is the seat's and waits for his word.
+
+## What he has ruled
+
+- *"Aim for a table of four and options where skill check rolls from players might apply"*
+- *"For the game game, cheating = fighting a fighting slave in the sand (persuasion save first caught)"*
+- *"Solo knockout"*
+- *"Spec the game version with skill check and cheating etc"*
+
+The card rules are the built game's, unchanged: `deep16/cards-rules.js`. The game version loads that file and does not copy it.
+
+## Sitting down
+
+- **Where:** the six felt tables on the Hex's second floor (`HX.FELT`, `deep16/js/hex.js`). E at a table opens it. Vair's empty chair stays empty.
+- **Who plays:** one hero, picked as Korvin's card picks one (WHO SITS DOWN?). The other three stand behind the chair. They can't be asked for help mid-game (**draft**).
+- **Stakes:** the same four tables, antes 1, 2, 5 and 20. The buy-in is 20 antes, out of the party's silver. Each table opens when the one before it is won, as a flag.
+- **Papa's table** (**draft**): one sitting a day, so 1,200 silver of winnings can't be farmed between two rests. See "The silver".
+- **Time** (**draft**): a game takes one hour on the town's clock, win or lose.
+- **The screen:** the table drawn over the gambling floor, by his 12-09 ruling that a dialog plays over the game. The portraits are the same twelve, with the same six looks.
+
+## The tricks
+
+**One trick a game, whichever it is.** The hero's own skill rolls it, one d20, against the number shown. The button says the skill, and is shaded as the supper's skill answers are.
+
+| Trick | When | Roll | Made | Missed |
+|---|---|---|---|---|
+| **READ THEM** | before you hit a jack | Insight | you learn whether that player holds an ace | nothing, and the trick is used |
+| **COUNT THE DECK** | start of your turn | Investigation | you learn how many kings and aces are still in the pile | nothing, and the trick is used |
+| **STARE THEM DOWN** | end of your turn | Intimidation | one player can't attack you till your next turn | that player goes for you first |
+| **PALM A CARD** | before you fill your row | Sleight of Hand | swap a number card in hand for an ace or a 10 from the discard | **you are caught** |
+
+Only PALM A CARD is cheating. The other three are lawful, and a miss costs only the trick.
+
+Each hero has one they are good at (the sheets at level 2, `data/data.js`):
+
+| Hero | Best trick | Bonus | Chance against the first table (12) | Chance against Papa's (17) |
+|---|---|---|---|---|
+| Vivian | PALM A CARD | +7 | 80% | 55% |
+| Aurdin | COUNT THE DECK | +5 | 70% | 45% |
+| Lymen | STARE THEM DOWN | +4 | 65% | 40% |
+| Barley | READ THEM | +4 | 65% | 40% |
+
+**The numbers to beat** (**draft**): 12 at the Rail, 13 at the Red Rug, 15 at the Owners' Bench, 17 at Papa's table.
+
+### Why one trick, and why never a king
+
+Measured with the built game's own gamblers, 1,500 games a row, a 75% success rate, a fine of one ante for a miss. The player is a careful bot.
+
+| Palming | Wins at the Rail | Wins at Papa's |
+|---|---|---|
+| none | 27% | 21% |
+| an ace or a 10, once | 30% | 21% |
+| an ace or a 10, every turn | 34% | 23% |
+| **a king, once** | 33% | 27% |
+| **a king, every turn** | **67%** | **55%** |
+
+A king from the discard, every turn, breaks the game. An ace or a 10 once is a small edge, about the size of the noise (a couple of points either way).
+
+**That may be too small** for what being caught costs. If it feels that way in play, let the palm take a king, still once a game: about 6 points.
+
+The other three tricks are not measured. A bot can't use what it learns from READ THEM or COUNT THE DECK.
+
+## Caught
+
+1. **The first time in a game: a Persuasion save**, against the same number as the table's. Made: pay one ante into the pot, the palmed card goes back, play on. Missed: the sand.
+2. **The second time: no save.** This can only happen once something grants a second trick; with one trick a game it is a rule in waiting. **Draft:** carry the count for the day instead, so being caught twice in a day goes straight to the sand.
+
+No hero is trained in Persuasion at level 2, so it is the bare Charisma: Lymen +2, Aurdin and Vivian +1, Barley +0. At the Rail that is 55% for Lymen and 45% for Barley.
+
+## The sand
+
+- **Solo, to a knockout.** The hero who cheated goes down alone. Nobody dies.
+- **It is mostly built.** `HX.bout` already puts one hero on the Hex's sand with the others at the rail, no running, a crowd, GRID or SIMPLE, and brings a fallen hero up afterwards.
+- **The fighter:** `stablefighter`, already in the game: *"a stable's man the owner wants bled"* (CR 1/2, 32 HP, two spear attacks). At Papa's table, **draft:** the `merc` from Korvin's card.
+- **The table waits.** The cards stand as they were.
+
+| Bout | What happens |
+|---|---|
+| **Won** | back to the chair with your silver, the game goes on from the same round, no trick left |
+| **Lost** | your silver in front of you goes into the pot, you lose the chair, and Davos stitches you up as after any lost bout |
+
+- **No purse, no renown** (**draft**), so cheating is never a way to farm the bout. Its XP is paid as Korvin's are.
+- **The fighter doesn't choose this** (**draft**). He says one line before the bout, and it should not be a joke. The line is Griz's or a drafted one he sees first.
+
+## The silver
+
+The start's purse is 10 silver, so the Rail is out of reach until the party has 20.
+
+Winning all four tables pays up to 60, 120, 300 and 1,200 silver over the buy-ins, **about 1,680 in all**. Korvin's bouts pay 5 each. That is a great deal of money early on. Three ways to hold it, **pick one**:
+
+1. **Leave it.** A player who beats Papa at cards has earned it.
+2. **Renown gates the tables:** the Red Rug at 1, the Owners' Bench at 2, Papa's at 3.
+3. **Each table pays its full pot once,** and after that plays for a tenth.
+
+The seat's lean is 2: it uses a number the game has, and Papa doesn't sit down with strangers.
+
+**The link from the card game by itself** (built: `deep16/?purse=<silver>&lead=<who>`) skips all of this. A NEW GAME started from it holds the silver won, usually 1,600 or more. That is the reward he asked for, and it does make the early shops trivial.
+
+## What to build, in order
+
+1. **The table on the floor:** E at a felt table, the hero, the buy-in, the game over the floor, the silver back. No tricks.
+2. **The four tricks** and their numbers.
+3. **Caught:** the save, the bout, the way back to the chair. `HX.bout` needs a door that isn't Korvin's: no stake, no win, no first-time renown.
+4. **The gate on the bigger tables,** as he rules it.
+5. **The save:** a game in progress is not saved (**draft**); the buy-in is spent when you sit, as the page has it.
+
+Benches: the tricks each made and missed with the die pinned; caught, saved; caught, fought, won, back at the same round with the same cards; caught, fought, lost, the silver in the pot; the party's silver before and after to the coin.
+
+## His calls
+
+1. The silver: leave it, renown, or pay once?
+2. PALM A CARD: an ace or a 10, or may it take a king?
+3. Caught twice in a day goes straight to the sand?
+4. The fighter's line: his, or drafted for him to see?
+5. The name. LONE KING is the seat's.

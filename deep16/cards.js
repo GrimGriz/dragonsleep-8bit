@@ -1,0 +1,322 @@
+/* LONE KING, the page (deep16/cards.html, whose head has Griz's words): the lobby, the four tables, the player's hand. The rules are cards-rules.js's; nothing here
+   decides what is lawful. The state is saved at every round's start, so a page closed mid-table comes back to that round. */
+'use strict';
+(function () {
+  var L = window.LoneKing, $ = function (id) { return document.getElementById(id); }, KEY = 'deep16.loneking.v1';
+  var PROBE = /[?&]probe\b/.test(location.search);
+  // a portrait's cell: every row of a sheet is one look, the first (idle) six frames (deep16/art/pt_*.json)
+  var CELL = { lymen_full: [150, 155], vivian_full: [134, 155], aurdin_ochre_full: [117, 155], barley_coat_full: [133, 154], casper: [186, 158], oldhob: [183, 156], vilar: [224, 155], tam: [172, 156], idony: [208, 156],
+    vera: [187, 156], falstaff: [181, 155], talmok: [194, 155], merrick: [166, 156], venhale: [191, 155], papa: [217, 156], korvin: [225, 160] };
+  var LOOK = { idle: 0, attentive: 1, welcoming: 2, skeptical: 3, concerned: 4, work: 5 };
+  var HEROES = [['vivian_full', 'Vivian'], ['lymen_full', 'Lymen'], ['aurdin_ochre_full', 'Aurdin'], ['barley_coat_full', 'Barley']];
+  var fresh = function () { return { v: 1, purse: 100, open: 1, hero: 0, fast: false, sound: true, best: 100, beat: false, table: null }; };
+  var st = fresh();
+  try { var got = PROBE ? null : JSON.parse(localStorage.getItem(KEY)); if (got && got.v === 1) st = Object.assign(st, got); } catch (e) { /* no storage: play without it */ }
+  function save() { if (PROBE) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* the same */ } }
+
+  // ------------------------------------------------------------ the pictures
+  var imgs = {};
+  function img(face) { return imgs[face] || (imgs[face] = new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = 'art/pt_' + face + '.png'; })); }
+  // drawn at three times its cell with hard pixels, so the browser only ever scales it down
+  function paint(cv, face, look, flip, frame) {
+    var c = CELL[face], r = LOOK[look] || 0, k = 3;
+    if (cv.width !== c[0] * k) { cv.width = c[0] * k; cv.height = c[1] * k; } cv.setAttribute('aria-hidden', 'true'); cv.dataset.look = look || 'idle';
+    var want = cv.dataset.look; img(face).then(function (im) { if (!im || cv.dataset.look !== want) return; var x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingEnabled = false; if (flip) { x.translate(cv.width, 0); x.scale(-1, 1); } x.drawImage(im, (frame || 0) * c[0], r * c[1], c[0], c[1], 0, 0, cv.width, cv.height); });
+    return cv;
+  }
+  var SUIT = ['M12 2C9 7 3 10 3 15a4.4 4.4 0 0 0 8 2.6L9.500 22h5L13 17.600A4.400 4.400 0 0 0 21 15c0-5-6-8-9-13z', 'M12 21C5 15 2 11.500 2 7.800A5 5 0 0 1 12 5.500 5 5 0 0 1 22 7.800C22 11.500 19 15 12 21z',
+    'M12 2l8 10-8 10L4 12z', 'M12 2a4.600 4.600 0 0 1 4 7 4.600 4.600 0 1 1-2.800 8.300L14.500 22h-5l1.300-4.700A4.600 4.600 0 1 1 8 9a4.600 4.600 0 0 1 4-7z'];
+  var PIC = { // drawn for this page: what each card does, not who it is
+    13: '<path d="M6 44 2 14l14 12L30 5l14 21 14-12-4 30z" fill="#b5381f"/><path d="M6 44h48v9H6z" fill="#5a1712"/><g fill="#fff3c4"><circle cx="30" cy="5" r="4"/><circle cx="3" cy="14" r="3"/><circle cx="57" cy="14" r="3"/><circle cx="30" cy="36" r="5"/></g>',
+    12: '<path d="M8 6h44c0 18-8 28-19 30v10h11v7H16v-7h11V36C16 34 8 24 8 6z" fill="#5b3a86"/><path d="M14 11h32c-1 8-4 14-8 17 1-6 0-11-2-17z" fill="#b79ae0"/><circle cx="30" cy="20" r="5" fill="#ffe9a8"/>',
+    11: '<path d="M30 3l24 8c1 22-6 36-24 46C12 47 5 33 6 11z" fill="#28548f"/><path d="M30 9l18 6c0 17-5 27-18 35z" fill="#5d8fd0"/><path d="M27 14h6v30h-6z M16 23h28v6H16z" fill="#f4ead4"/>',
+    1: '<path d="M30 2l7 10v24H23V12z" fill="#7f8ca3"/><path d="M30 2l7 10v24h-7z" fill="#c3cede"/><path d="M12 36h36v6H12z" fill="#8a5a1c"/><path d="M26 42h8v11h-8z" fill="#3e2612"/><circle cx="30" cy="55" r="4" fill="#dca238"/>',
+    14: '<path d="M8 40C2 24 6 10 16 12c6 1 9 8 11 14C28 12 34 3 42 5c9 2 14 16 10 35z" fill="#c83c30"/><path d="M27 26C28 12 34 3 42 5c9 2 14 16 10 35H27z" fill="#e8b33c"/><path d="M6 40h48v9H6z" fill="#fcfcf4"/><g fill="#f8d67a"><circle cx="13" cy="13" r="4"/><circle cx="43" cy="5" r="4"/><circle cx="55" cy="33" r="4"/></g>'
+  };
+  function cardHTML(c) {
+    var r = L.rank(c), s = L.suit(c), n = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K', 14: '\u2605' }[r] || r;
+    return '<span class="n">' + n + '</span>' + (r === 14 ? '' : '<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + SUIT[s] + '"/></svg>') +
+      (PIC[r] ? '<svg class="g" viewBox="0 0 60 60" aria-hidden="true">' + PIC[r] + '</svg>' : '<span class="big" aria-hidden="true">' + n + '</span>');
+  }
+  function cardEl(c, o) {
+    o = o || {}; var e = document.createElement(o.click ? 'button' : 'div'), r = L.rank(c), s = L.suit(c);
+    e.className = 'card' + (r === 14 ? ' joker' : r > 10 ? ' face' : '') + ((s === 1 || s === 2) && r !== 14 ? ' r' : '') + (o.cls ? ' ' + o.cls : '');
+    e.innerHTML = cardHTML(c); e.setAttribute('aria-label', L.say(c) + (o.note ? ', ' + o.note : '')); if (!o.click) e.setAttribute('role', 'img');
+    if (o.click) { e.type = 'button'; e.onclick = o.click; if (o.pressed != null) e.setAttribute('aria-pressed', o.pressed); }
+    return e;
+  }
+  var slotEl = function () { var d = document.createElement('div'); d.className = 'slot'; return d; };
+  var btn = function (t, fn, quiet) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = fn; if (quiet) b.className = 'quiet'; return b; };
+
+  // ------------------------------------------------------------ the sound: a few short notes, no file
+  var AC = null;
+  function beep(list) {
+    if (!st.sound || PROBE) return;
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); var t = AC.currentTime;
+      list.forEach(function (n) { var o = AC.createOscillator(), g = AC.createGain(); o.type = n[2] || 'triangle'; o.frequency.value = n[0]; g.gain.setValueAtTime(0.09, t + n[1]); g.gain.exponentialRampToValueAtTime(0.001, t + n[1] + 0.16); o.connect(g); g.connect(AC.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.18); });
+    } catch (e) { /* no sound here */ }
+  }
+  var SND = { lay: [[330, 0]], hit: [[180, 0, 'square'], [120, 0.06, 'square']], ace: [[880, 0], [1320, 0.07], [220, 0.16, 'square']], joker: [[523, 0], [415, 0.1], [622, 0.2], [311, 0.3]], pot: [[660, 0], [880, 0.09], [1100, 0.18]], out: [[220, 0], [165, 0.14], [110, 0.28]] };
+
+  // ------------------------------------------------------------ the table on the screen
+  var S = null, T = null, bots = null, mode = null, sel = [], draft = null, keep = true, leaving = false, seatEls = [], run = 0;
+  var pause = function (ms) { return PROBE ? Promise.resolve() : new Promise(function (ok) { setTimeout(ok, st.fast ? ms * 0.35 : ms); }); };
+  var nm = function (i) { return i === 0 ? 'You' : S.P[i].name; }, vb = function (i, a, b) { return nm(i) + ' ' + (i === 0 ? a : b); };
+  function say(t) { $('say').textContent = t; }
+  function log(t, cls) { var li = document.createElement('li'); li.textContent = t; if (cls) li.className = cls; $('log').appendChild(li); while ($('log').children.length > 90) $('log').firstChild.remove(); $('log').scrollTop = 1e6; }
+
+  function seatsUp() {
+    seatEls = []; $('rivals').textContent = ''; $('me').textContent = '';
+    S.P.forEach(function (p, i) {
+      var d = document.createElement('div'), face = i ? T.seats[i - 1].face : HEROES[st.hero][0], f = document.createElement('div'), cv = document.createElement('canvas');
+      f.className = 'pic'; f.appendChild(cv); paint(cv, face, i ? 'skeptical' : 'idle', i === 0 || i === 1); // (the painted faces look to our left: the left-hand chair is turned to the table)
+      var who = document.createElement('div'); who.className = 'who'; who.textContent = i ? p.name : HEROES[st.hero][1];
+      var stat = document.createElement('div'); stat.className = 'stat'; var tags = document.createElement('div'); tags.className = 'tags'; var row = document.createElement('div'); row.className = 'row';
+      if (i) { d.className = 'seat'; d.append(f, who, stat, tags, row); $('rivals').appendChild(d); }
+      else { d.className = 'seat mine'; d.append(f, who, stat, tags); var r = document.createElement('div'); r.append(row); $('me').append(d, r); }
+      seatEls.push({ d: d, cv: cv, stat: stat, tags: tags, row: row, face: face, flip: i === 0 || i === 1 });
+    });
+  }
+  function look(i, l) { var q = seatEls[i]; if (q && q.cv.dataset.look !== l) paint(q.cv, q.face, l, q.flip); }
+
+  // the sixth look, `work` (Griz, 12-24: "a lot have 6 expressions"): while the table waits on the player, one of the others goes back to what they do -- Papa his mug,
+  // Casper his scales, Talmok his wraps -- six frames, then the skeptical look again
+  var STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, fidgetT = 0;
+  function fidget() {
+    clearTimeout(fidgetT); if (PROBE || STILL) return;
+    fidgetT = setTimeout(function () {
+      var up = S ? L.alive(S).filter(function (i) { return i; }) : []; if (!mode || !up.length) return;
+      var q = seatEls[up[Math.floor(Math.random() * up.length)]], n = 0;
+      (function step() {
+        if (!mode) { paint(q.cv, q.face, 'skeptical', q.flip); return; }
+        if (n < 12) { paint(q.cv, q.face, 'work', q.flip, n % 6); n++; fidgetT = setTimeout(step, 260); } else { paint(q.cv, q.face, 'skeptical', q.flip); fidget(); }
+      })();
+    }, 2600);
+  }
+
+  // ghosts: { seat: { slot: [card, class] } }, what an attack just took off the table, shown leaving it
+  function draw(ghosts) {
+    if (!S) return;
+    ghosts = ghosts || {};
+    S.P.forEach(function (p, i) {
+      var q = seatEls[i], on = (S.turn && S.turn.i === i) || (mode && mode.kind !== 'hit' && i === 0);
+      q.d.className = 'seat' + (i ? '' : ' mine') + (on ? ' on' : '') + (p.out ? ' gone' : '');
+      q.stat.innerHTML = p.out ? 'out of silver' : '<b>' + p.silver + '</b> silver' + (i ? ' <span>' + p.hand.length + ' in hand</span>' : '');
+      q.tags.textContent = '';
+      var tag = function (t, k) { var s = document.createElement('span'); s.className = 'tag' + (k ? ' k' : ''); s.textContent = t; q.tags.append(s, ' '); };
+      if (!p.out) { if (S.claim === i) tag('joker\u2019s claim', 1); if (i && p.aces) tag('took ' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); }
+      q.row.textContent = '';
+      for (var k = 0; k < 4; k++) q.row.appendChild(slotFor(i, k, p, (ghosts[i] || {})[k]));
+    });
+    $('pot').textContent = S.pot;
+    $('ante').textContent = S.round ? 'in the pot \u00b7 round ' + S.round + ', ante ' + L.ante(S) : 'in the pot';
+    var up = S.round ? L.RISE - ((S.round - 1) % L.RISE) : 0, w = S.round ? L.owner(S) : null, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0);
+    $('own').textContent = !S.round ? '' : (w != null ? 'As it stands, ' + (w === 0 ? 'you take' : nm(w) + ' takes') + ' the pot.' : nk > 1 ? nk + ' kings are out: as it stands, nobody takes the pot.' : 'No king is out: as it stands, the pot carries over.') +
+      ' The ante rises ' + (up === 1 ? 'next round.' : 'in ' + up + ' rounds.');
+    hand(); acts();
+    $('purse').textContent = 'Purse: ' + st.purse + ' silver';
+  }
+  function slotFor(i, k, p, ghost) {
+    if (ghost) return cardEl(ghost[0], { cls: ghost[1] });
+    var c = p.front[k];
+    if (i === 0 && draft) {
+      c = draft[k]; if (c == null) return slotEl();
+      var free = mode.kind === 'swap', mine = free || p.front[k] == null;
+      return cardEl(c, mine ? { cls: p.front[k] === c ? '' : 'new', note: 'take it back', click: function () { draft[k] = null; beep(SND.lay); draw(); } } : {});
+    }
+    if (c == null) return slotEl();
+    var tapped = S.turn && S.turn.i === i && S.turn.tapped.indexOf(k) >= 0;
+    if (mode && mode.kind === 'hit') {
+      if (i === 0) { if (L.ready(S, 0).indexOf(k) < 0) return cardEl(c, { cls: tapped ? 'tap' : '' }); return cardEl(c, { cls: sel.indexOf(k) >= 0 ? 'sel' : '', pressed: sel.indexOf(k) >= 0, note: 'attack with it', click: function () { var at = sel.indexOf(k); if (at >= 0) sel.splice(at, 1); else sel.push(k); prompt(); draw(); } }); }
+      var a = { from: sel, to: i, at: k, queen: false }, ok = sel.length ? !L.hitBad(S, 0, a) : !!cheapest(i, k);
+      return cardEl(c, { cls: ok ? (sel.length ? 'can' : 'no') : 'no', note: S.P[i].name + '\u2019s, costs ' + L.cost(c), click: function () { target(i, k); } });
+    }
+    return cardEl(c, { cls: tapped ? 'tap' : '' });
+  }
+  // the fewest cards, then the least over, that knock this one out
+  function cheapest(to, at) {
+    var rd = L.ready(S, 0), best = null, bs = 1e9;
+    for (var m = 1; m < 1 << rd.length; m++) { var f = rd.filter(function (x, b) { return m >> b & 1; }); if (L.hitBad(S, 0, { from: f, to: to, at: at, queen: false })) continue;
+      var s = f.length * 100 + f.reduce(function (n, x) { return n + L.rank(S.P[0].front[x]); }, 0); if (s < bs) { bs = s; best = f; } }
+    return best;
+  }
+  function target(i, k) {
+    if (!sel.length) { var f = cheapest(i, k); if (f) { sel = f; prompt(); draw(); return; } }
+    var a = { from: sel.slice(), to: i, at: k, queen: false }, bad = L.hitBad(S, 0, a);
+    if (bad) { say(/^costs/.test(bad) ? 'That one ' + bad + '.' : bad.charAt(0).toUpperCase() + bad.slice(1) + '.'); return; }
+    if (keep && !S.turn.queen && L.has(S.P[0].front, 12)) a.queen = true;
+    answer(a);
+  }
+  function hand() {
+    var h = $('hand'), p = S.P[0]; h.textContent = '';
+    var left = draft ? pool().slice() : p.hand.slice(); left.sort(function (a, b) { return L.rank(a) - L.rank(b) || a - b; });
+    $('handLbl').textContent = p.out ? '' : 'Your hand';
+    left.forEach(function (c) {
+      var can = draft && L.rank(c) !== 14 && draft.indexOf(null) >= 0;
+      h.appendChild(cardEl(c, can ? { note: 'lay it', click: function () { draft[draft.indexOf(null)] = c; beep(SND.lay); draw(); } } : {}));
+    });
+  }
+  // what is left to lay from while a row is being made
+  function pool() { var p = S.P[0], a = p.hand.concat(p.front.filter(function (c) { return c != null; })); draft.forEach(function (c) { if (c != null) a.splice(a.indexOf(c), 1); }); return a; }
+  function acts() {
+    var a = $('acts'); a.textContent = '';
+    if (mode) {
+      if (mode.kind === 'lay' || mode.kind === 'swap') {
+        var b = btn(mode.kind === 'lay' ? 'Lay these' : 'Done', function () { answer(draft.slice()); }); b.disabled = !!L.layBad(S.P[0], draft, mode.kind === 'swap'); b.id = 'go'; a.appendChild(b);
+        if (mode.kind === 'swap') a.appendChild(btn('Keep my row as it was', function () { answer(null); }, true));
+      } else if (mode.kind === 'joker') { var j = btn('Play the joker', function () { answer(true); }); j.id = 'go'; a.append(j, btn('Hold it', function () { answer(false); }, true)); }
+      else if (mode.kind === 'hit') {
+        if (L.has(S.P[0].front, 12) && !S.turn.queen) { var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.id = 'queen'; c.checked = keep; c.onchange = function () { keep = c.checked; }; l.append(c, 'Queen keeps my best attacker'); a.appendChild(l); }
+        var e = btn('End my turn', function () { answer(null); }); e.id = 'go'; a.appendChild(e);
+      }
+    }
+    if (S && !S.end) { var w = btn(leaving ? 'Leaving after this round' : 'Leave the table', function () { leaving = !leaving; draw(); }, true); w.setAttribute('aria-pressed', leaving); a.appendChild(w); }
+  }
+  function prompt() {
+    if (!mode) return;
+    if (mode.kind === 'lay') say(S.dealt ? 'Your turn. Fill the gaps in your row from your hand.' : 'Lay four cards in front of you to open.');
+    else if (mode.kind === 'swap') say('Rearrange your row if you like: any card back to hand, any card out.');
+    else if (mode.kind === 'joker') say(S.claim != null ? nm(S.claim) + ' played a joker. Answer with yours, and the claim and the ' + S.limbo.length + ' burned ace' + (S.limbo.length === 1 ? '' : 's') + ' are yours.' : 'You hold a joker. Play it before the turns begin?');
+    else { var n = sel.reduce(function (t, k) { return t + L.rank(S.P[0].front[k]); }, 0); say(sel.length ? 'Attacking with ' + n + '. Pick what to knock out.' : 'Attack: pick your cards, then a target. Or pick a target first.'); }
+  }
+  function answer(v) { var m = mode; if (!m) return; mode = null; clearTimeout(fidgetT); S.P.forEach(function (p, k) { if (k) look(k, 'skeptical'); }); draft = null; sel = []; m.ok(v); }
+  function askMe(kind) {
+    return new Promise(function (ok) {
+      mode = { kind: kind, ok: ok }; sel = []; draft = kind === 'lay' || kind === 'swap' ? S.P[0].front.slice() : null;
+      prompt(); draw(); fidget();
+      if (PROBE) setTimeout(function () { probeAnswer(kind); }, 0);
+    });
+  }
+
+  // ------------------------------------------------------------ what happened, shown
+  async function tell(ev) {
+    var i = ev.i, t;
+    if (ev.t === 'dealt') { draw(); return; }
+    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (S.lead === 0 ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, k ? 'skeptical' : 'idle'); }); draw(); await pause(1000); return; }
+    if (ev.t === 'turn') { S.P.forEach(function (p, k) { look(k, k === i ? 'attentive' : k ? 'skeptical' : 'idle'); }); if (i) { say(nm(i) + '\u2019s turn.'); draw(); await pause(450); } return; }
+    if (ev.t === 'laid') { beep(SND.lay); draw(); if (i) await pause(450); return; }
+    if (ev.t === 'joker') {
+      beep(SND.joker);
+      t = ev.second ? vb(i, 'answer', 'answers') + ' with the other joker: ' + (ev.over === 0 ? 'yours' : nm(ev.over) + '\u2019s') + ' is burned, and ' + (i ? nm(i) + ' takes' : 'you take') + ' its claim and ' + ev.aces + (ev.aces === 1 ? ' ace.' : ' aces.')
+        : vb(i, 'play', 'plays') + ' a joker. Every ace in hand burns: ' + ev.aces + '. No king by the round\u2019s end and the pot is ' + (i ? nm(i) + '\u2019s.' : 'yours.');
+      say(t); log(t, 'big'); if (i) look(i, 'welcoming'); draw(); await pause(2300); return;
+    }
+    if (ev.t === 'swapped') { t = vb(i, 'rearrange your', 'rearranges the') + ' row.'; log(t); if (i) say(t); draw(); await pause(700); return; }
+    if (ev.t === 'burnt') { log(ev.n + (ev.n === 1 ? ' ace is' : ' aces are') + ' gone from the game.'); return; }
+    if (ev.t === 'hit') {
+      var g = {}, a = g[i] = {}, d = g[ev.to] = {};
+      ev.from.forEach(function (k, n) { if (ev.used[n] !== ev.kept) a[k] = [ev.used[n], 'spent']; }); d[ev.at] = [ev.card, 'dead'];
+      var tgt = ev.to === 0 ? 'your ' : nm(ev.to) + '\u2019s ';
+      t = vb(i, 'spend ', 'spends ').replace(/ $/, '') + ' ' + ev.used.map(L.say).join(' + ') + ' on ' + tgt + L.say(ev.card) + (ev.kept != null ? '; the queen keeps the ' + L.say(ev.kept) : '') + '.';
+      say(t); log(t); beep(SND.hit); look(ev.to, 'concerned'); draw(g); await pause(ev.ace ? 750 : i ? 1050 : 750);
+      if (ev.ace) {
+        t = (ev.to === 0 ? 'Your ace' : nm(ev.to) + '\u2019s ace') + ' steps in for the jack' + (ev.slain != null ? ' and kills ' + (i === 0 ? 'your ' : nm(i) + '\u2019s ') + L.say(ev.slain) : '') + '!';
+        g = {}; if (ev.slain != null) { g[i] = {}; var gap = [0, 1, 2, 3].filter(function (k) { return S.P[i].front[k] == null && ev.from.indexOf(k) < 0; }); g[i][gap[0]] = [ev.slain, 'dead']; }
+        say(t); log(t, 'big'); beep(SND.ace); look(ev.to, 'welcoming'); look(i, 'concerned'); draw(g); await pause(1700);
+      }
+      draw(); return;
+    }
+    if (ev.t === 'pot') {
+      t = ev.win == null ? (ev.kings > 1 ? ev.kings + ' kings standing. Nobody takes it: ' : 'No king standing. ') + ev.pot + ' silver carries over.' : (ev.joker ? 'No king came out. ' + vb(ev.win, 'steal', 'steals') : vb(ev.win, 'hold', 'holds') + ' the only king and ' + (ev.win ? 'takes' : 'take')) + ' the pot: ' + ev.pot + ' silver.';
+      say(t); log(t, ev.win == null ? '' : 'big'); if (ev.win != null) { beep(SND.pot); look(ev.win, 'welcoming'); S.P.forEach(function (p, k) { if (k !== ev.win) look(k, 'skeptical'); }); }
+      draw(); await pause(ev.win == null ? 1300 : 2100); return;
+    }
+    if (ev.t === 'out') { t = vb(ev.i, 'can\u2019t', 'can\u2019t') + ' make the ante, and ' + (ev.i ? 'leaves' : 'leave') + ' the table.'; say(t); log(t, 'big'); beep(SND.out); draw(); await pause(1400); }
+  }
+
+  async function sit(ti, back) {
+    var me = ++run; T = L.TABLES[ti]; leaving = false; mode = null; draft = null; sel = [];
+    if (back) S = back;
+    else {
+      var cost = T.ante * L.BUY; if (st.purse < cost) return; st.purse -= cost;
+      S = L.deal([{ id: 'you', name: 'You' }].concat(T.seats.map(function (q) { return { id: q.id, name: q.name }; })), T.ante, (Math.random() * 4294967296) | 0);
+      st.table = { ti: ti, S: JSON.parse(JSON.stringify(S)) }; save();
+    }
+    bots = T.seats.map(function (q) { return L.gambler(q.style); });
+    $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw(); window.scrollTo(0, 0);
+    var walked = false;
+    await L.play(S, {
+      ask: function (k, i) { return i === 0 ? askMe(k) : bots[i - 1].ask(k, i, S); },
+      tell: tell,
+      left: function () { return S.P[0].out; },
+      round: function () {
+        if (leaving) { walked = true; return true; }
+        st.table = { ti: ti, S: JSON.parse(JSON.stringify(S)) }; save(); return false;
+      }
+    });
+    if (me !== run) return;
+    settle(ti, walked);
+  }
+  // THE WAY INTO THE REALM (Griz, 12-24: "Beating the urtusk table congratulations and link to start the realm game with that silver?"): the second game's NEW GAME, the purse
+  // and whoever sat down carried in the link (js/company.js CO.purseDoor). Off the game's own site the link is the live game's
+  function realm() {
+    var a = document.createElement('a'), home = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) || location.protocol === 'file:' ? 'index.html' : 'https://grimgriz.github.io/dragonsleep-8bit/deep16/';
+    a.className = 'go'; a.id = 'realm'; a.href = home + '?purse=' + st.purse + '&lead=' + HEROES[st.hero][1].toLowerCase(); a.textContent = 'Start Dragonsleep as ' + HEROES[st.hero][1] + ' with ' + st.purse + ' silver';
+    if (home !== 'index.html') a.target = '_blank'; return a;
+  }
+  function settle(ti, walked) {
+    var won = S.end && S.end.win === 0, back = S.P[0].silver, next = L.TABLES[ti + 1], first = won && st.open === ti + 1 && next, papa = won && !next;
+    st.purse += back; st.table = null; st.best = Math.max(st.best, st.purse); if (first) st.open = ti + 2; if (papa) st.beat = true; save();
+    var broke = st.purse < L.TABLES[0].ante * L.BUY, d = $('dlg'); d.textContent = '';
+    var h = document.createElement('h2'), p = document.createElement('p'), e = document.createElement('div'); e.className = 'end';
+    h.textContent = papa ? 'Congratulations! You beat Papa Urtusk' : won ? 'You clear the table' : walked ? 'You walk away' : S.end && S.end.win == null ? 'The house takes the pot' : 'You are out';
+    p.textContent = papa ? 'Papa Urtusk looks at you for a long moment and says nothing, which from Papa is a great deal. You leave his table with ' + back + ' silver, ' + st.purse + ' in all. It spends in the realm, too.'
+      : won ? 'The last chair is yours: ' + back + ' silver. Your purse holds ' + st.purse + '.' + (first ? ' There is a seat for you at a bigger table now, ' + next.ante + ' silver a hand.' : '')
+      : broke ? 'Your purse is down to ' + st.purse + ' silver, and the cheapest chair costs ' + L.BUY + '.' : 'You bring ' + back + ' silver back from the table. Your purse holds ' + st.purse + '.';
+    if (papa) { var cv = document.createElement('canvas'); paint(cv, 'papa', 'welcoming'); d.appendChild(cv); }
+    if (papa) e.appendChild(realm());
+    if (broke) e.appendChild(btn('Start again with 100 silver', function () { var o = st; st = fresh(); st.hero = o.hero; st.fast = o.fast; st.sound = o.sound; st.best = o.best; save(); d.close(); }));
+    else e.appendChild(btn('Back to the floor', function () { d.close(); }));
+    d.append(h, p, e); S.end = S.end || {}; d.onclose = lobby; if (PROBE) { window.PROBED = { won: won, purse: st.purse, open: st.open, back: back, title: h.textContent, rounds: S.round, errs: window.PROBE_ERR || [] }; var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify(window.PROBED); document.body.appendChild(pr); } if (!d.open) d.showModal();
+  }
+
+  // ------------------------------------------------------------ the lobby
+  function lobby() {
+    run++; S = null; mode = null; $('game').hidden = true; var b = $('lobby'); b.hidden = false; b.textContent = '';
+    if (st.purse < L.BUY && !st.table) { var o = st; st = fresh(); st.hero = o.hero; st.fast = o.fast; st.sound = o.sound; st.best = o.best; save(); }
+    $('purse').textContent = 'Purse: ' + st.purse + ' silver';
+    var h = document.createElement('h1'); h.textContent = 'The gambling floor'; var p = document.createElement('p');
+    p.textContent = 'Four chairs, two decks, one pot. Keep the only king on the table when the round ends and the pot is yours. Be the last one able to pay the ante, and the next table opens.' + (st.best > 100 ? ' Your best purse: ' + st.best + ' silver.' : '') + (st.beat ? ' You have beaten Papa Urtusk.' : '');
+    var hs = document.createElement('div'); hs.className = 'heroes'; hs.setAttribute('role', 'group'); hs.setAttribute('aria-label', 'Who sits down');
+    HEROES.forEach(function (q, i) { var c = btn('', function () { st.hero = i; save(); lobby(); }); c.setAttribute('aria-pressed', st.hero === i); c.append(paint(document.createElement('canvas'), q[0], 'idle'), q[1]); hs.appendChild(c); });
+    var g = document.createElement('div'); g.className = 'tables';
+    L.TABLES.forEach(function (t, i) {
+      var c = document.createElement('article'), open = i < st.open, cost = t.ante * L.BUY, here = st.table && st.table.ti === i; c.className = 'tbl' + (i === 3 ? ' papa' : '') + (open ? '' : ' shut');
+      var hd = document.createElement('h2'), nmT = t.name.toLowerCase().replace(/(^|\s)(papa|the)/, function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }); hd.textContent = nmT;
+      var f = document.createElement('div'); f.className = 'faces'; t.seats.forEach(function (q, k) { f.appendChild(paint(document.createElement('canvas'), q.face, 'skeptical', k === 0)); });
+      var u = document.createElement('ul'); t.seats.forEach(function (q) { var li = document.createElement('li'), n = document.createElement('b'); n.textContent = q.name + '. '; li.append(n, q.how); u.appendChild(li); });
+      var go = btn(here ? 'Back to your chair' : !open ? 'Win the table before it' : st.purse < cost ? 'Needs ' + cost + ' silver' : 'Sit down: ' + cost + ' silver, ante ' + t.ante, function () { sit(i, here ? st.table.S : null); });
+      go.id = 'sit' + i; go.disabled = !here && (!open || st.purse < cost || !!st.table); c.append(hd, f, u, go); g.appendChild(c);
+    });
+    var tx = document.createElement('div'), it = document.createElement('div'); it.className = 'intro'; tx.append(h, p); if (st.beat && !st.table) tx.appendChild(realm()); it.append(tx, hs); b.append(it, g);
+  }
+
+  function rules() {
+    var d = $('dlg'); if (d.open) return; d.onclose = null;
+    d.innerHTML = '<h2>How it plays</h2><p>Two decks and two jokers, shuffled together. Everyone buys in for 20 antes, lays four cards in front of them and holds seven.</p>' +
+      '<h3>A round</h3><ol><li>Everyone pays the ante. It goes up every four rounds.</li><li>Anyone holding a joker may play it.</li><li>Each player in turn fills their row back to four, draws up to seven, and attacks.</li><li>If exactly one king is on the table, his owner takes the pot. If not, it carries over.</li><li>The lead passes on.</li></ol>' +
+      '<h3>Attacking</h3><p>Number cards attack, and add together. A number costs its value to knock out; a face card costs 10. Cards you attack with are spent.</p>' +
+      '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> once a turn she keeps your best attacker on the table. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. Laid in your row, it is only a 1.</li>' +
+      '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li></ul>' +
+      '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. You may leave after any round with the silver in front of you, but only winning the table opens the next.</p><div class="end"></div>';
+    d.querySelector('.end').appendChild(btn('Close', function () { d.close(); })); d.showModal(); d.scrollTop = 0;
+  }
+  function chrome() { $('bFast').textContent = st.fast ? 'Quick' : 'Steady'; $('bFast').setAttribute('aria-pressed', st.fast); $('bFast').setAttribute('aria-label', 'Speed: ' + (st.fast ? 'quick' : 'steady')); $('bSound').textContent = 'Sound ' + (st.sound ? 'on' : 'off'); $('bSound').setAttribute('aria-pressed', st.sound); }
+  $('bRules').onclick = rules; $('bFast').onclick = function () { st.fast = !st.fast; save(); chrome(); }; $('bSound').onclick = function () { st.sound = !st.sound; save(); chrome(); };
+
+  // the check's own hand: a bot's choice made through the page's own buttons and cards (cards.html?probe)
+  var auto = null;
+  function probeAnswer(kind) {
+    auto = auto || L.gambler('counter'); var want = auto.ask(kind, 0, S), err = function (m) { (window.PROBE_ERR = window.PROBE_ERR || []).push(m); }, cardsIn = function (id) { return Array.prototype.slice.call(document.querySelectorAll(id)); };
+    if (kind === 'lay' || kind === 'swap') {
+      if (kind === 'swap') for (var z = 0; z < 4; z++) { var bk = seatEls[0].row.children[z]; if (bk.tagName === 'BUTTON') bk.click(); }
+      want.forEach(function (c, k) { if (c == null || draft[k] != null) return; var at = pool().sort(function (a, b) { return L.rank(a) - L.rank(b) || a - b; }).indexOf(c), e = cardsIn('#hand .card')[at]; if (!e || e.tagName !== 'BUTTON') err('no card to lay: ' + L.say(c)); else e.click(); });
+      var g = $('go'); if (g.disabled) { err(kind + ' refused: ' + L.layBad(S.P[0], draft, kind === 'swap')); answer(want); } else g.click();
+    } else if (kind === 'joker') { if (want) $('go').click(); else $('acts').children[1].click(); }
+    else if (!want) $('go').click();
+    else { want.from.forEach(function (k) { seatEls[0].row.children[k].click(); }); var q = $('queen'); if (q && q.checked !== want.queen) q.click(); var te = seatEls[want.to].row.children[want.at]; if (te.tagName !== 'BUTTON' || !te.classList.contains('can')) err('the target does not light'); te.click(); if (mode && mode.kind === 'hit' && sel.length) { err('the attack was not taken'); answer(null); } }
+  }
+  window.CARDS = { sit: sit, get S() { return S; }, get st() { return st; } };
+  chrome(); lobby();
+  if (PROBE) { st.purse = 1000; sit(+(/probe=(\d)/.exec(location.search) || [0, 0])[1] || 0); }
+})();

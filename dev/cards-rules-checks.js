@@ -1,0 +1,68 @@
+/* The card game's rules, checked one by one (dev/cards-probe.py puts this beside deep16/cards-rules.js in a blank page). Each line reads ok or FAIL. */
+'use strict';
+window.cardChecks = async function (L) {
+  var out = [], ok = function (b, t) { out.push((b ? 'ok    ' : 'FAIL  ') + t); }, H = 16;
+  function table(rows, hands) { var S = L.deal([{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }, { id: 'c', name: 'c' }], 1, 7); S.dealt = true; S.round = 1; S.lead = 0; S.deck = [2, 3, 4, 5]; S.disc = []; S.P.forEach(function (p, i) { p.front = (rows[i] || [2, 2 + H, 3, 4]).slice(); p.hand = ((hands || [])[i] || []).slice(); }); S.turn = { i: 0, tapped: [], queen: false }; return S; }
+  var a = function (from, to, at, queen) { return { from: from, to: to, at: at, queen: !!queen }; }, S, e;
+
+  S = L.deal([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], 5, 3);
+  var all = S.deck.concat(S.P[0].hand, S.P[1].hand, S.P[2].hand, S.P[3].hand);
+  ok(all.length === 106 && all.filter(function (c) { return L.rank(c) === 14; }).length === 2 && all.filter(function (c) { return L.rank(c) === 13; }).length === 8, 'two decks and two jokers: 106 cards, eight kings');
+  ok(S.P.every(function (p) { return p.hand.length === 7 && p.silver === 100; }), 'seven cards each, and twenty antes');
+
+  S = table([[13, 6, 4, 9], [11, 13, 5, 8]]);
+  ok(/jack/.test(L.hitBad(S, 0, a([3], 1, 2))), 'a jack guards the rest of his row');
+  ok(!L.hitBad(S, 0, a([1, 2], 1, 0)), '6 + 4 knocks out the jack: attackers add, a face costs 10');
+  ok(/costs 10, you have 9/.test(L.hitBad(S, 0, a([3], 1, 0))), 'a 9 alone does not');
+  ok(/cannot attack/.test(L.hitBad(S, 0, a([0], 1, 0))), 'a face card does not attack');
+  ok(/cannot attack/.test(L.hitBad(S, 0, a([3, 3], 1, 0))), 'a card counts once');
+  e = L.hit(S, 0, a([1, 2], 1, 0));
+  ok(S.P[0].front[1] == null && S.P[0].front[2] == null && S.P[1].front[0] == null && S.disc.length === 3 && !e.ace, 'the attackers are spent, the jack goes, all three to the discard');
+  ok(!L.hitBad(S, 0, a([3], 1, 2)), 'the jack down, the row behind him opens');
+
+  S = table([[12, 10, 7, 3], [13, 5, 6, 8]]);
+  e = L.hit(S, 0, a([1], 1, 0, true));
+  ok(e.kept === 10 && S.P[0].front[1] === 10 && L.ready(S, 0).indexOf(1) < 0, 'the queen keeps the attacker on the table, and it does not attack again');
+  ok(/no queen/.test(L.hitBad(S, 0, a([2], 1, 1, true))), 'she keeps one a turn');
+
+  S = table([[13, 12, 10, 3], [11, 5, 6, 8]], [[], [1, 9]]);
+  e = L.hit(S, 0, a([2], 1, 0));
+  ok(e.ace && S.P[1].front[0] === 1 && S.P[1].hand.indexOf(11) >= 0 && S.P[1].hand.indexOf(1) < 0, 'an ace in hand takes the fallen jack\'s place, the jack back to hand');
+  ok(e.slain === 13 && S.P[0].front[0] == null && S.P[0].front[1] === 12, 'and kills the attacker\'s king before the queen');
+  S = table([[2, 3, 10, 4], [11, 5, 6, 8]], [[], [1]]); e = L.hit(S, 0, a([2], 1, 0));
+  ok(e.ace && e.slain == null && S.P[1].hand.indexOf(11) >= 0, 'with no face card to kill it saves the jack still');
+
+  S = table([[2, 3, 5, 4]], [[14, 1, 6], [1 + H, 7], [14 + H, 1 + 32, 1 + 48, 9]]);
+  e = L.joker(S, 0);
+  ok(e.aces === 4 && S.claim === 0 && S.P.every(function (p) { return !L.has(p.hand, 1); }) && S.limbo.length === 4, 'the first joker burns every ace held, his own too, and claims the pot');
+  e = L.joker(S, 2);
+  ok(e.second && S.claim === 2 && L.has(S.P[2].hand, 1) && S.P[2].aces === 4 && !S.limbo.length && S.burnt === 2, 'the second takes the claim and the four aces; both jokers are gone');
+  S = table([[2, 3, 5, 4]], [[14, 14 + H]]); L.joker(S, 0); var threw = false; try { L.joker(S, 0); } catch (x) { threw = true; } ok(threw, 'one joker a player a round: nobody answers his own');
+
+  S = table([[13, 2, 3, 4]]); ok(L.owner(S) === 0, 'the only king takes the pot'); S.claim = 1; ok(L.owner(S) === 0, 'over a joker\'s claim');
+  S.P[1].front[0] = 13 + H; ok(L.owner(S) == null, 'two kings: nobody'); S.P[0].front[0] = S.P[1].front[0] = 5; ok(L.owner(S) === 1, 'no king: the joker\'s claim'); S.claim = null; ok(L.owner(S) == null, 'no king and no joker: it carries');
+
+  S = table([[2, null, 5, null]], [[14, 6, 7, 8]]);
+  ok(/stays/.test(L.layBad(S.P[0], [6, 7, 5, 8])) && !L.layBad(S.P[0], [6, 7, 5, 8], true), 'a refill keeps what stands; a joker\'s swap may move it');
+  ok(/all four/.test(L.layBad(S.P[0], [2, 6, 5, null])) && /never laid/.test(L.layBad(S.P[0], [2, 6, 5, 14])) && /not your/.test(L.layBad(S.P[0], [2, 6, 5, 6])), 'all four filled, no joker laid, no card twice');
+  S.round = 4; ok(L.ante(S) === 1, 'the ante holds four rounds'); S.round = 5; S.base = 5; ok(L.ante(S) === 10, 'then rises by the table\'s own');
+  var v = L.view(table([[2, 3, 4, 5]], [[6], [1, 13]]), 0); ok(!/hand/.test(Object.keys(v.P[1]).join()) && v.P[1].held === 2 && !('deck' in v), 'a gambler sees how many cards are held, never which');
+
+  // whole games, every table, every silver and card counted at every event
+  for (var t = 0; t < 4; t++) {
+    var T = L.TABLES[t], bad = null, ends = 0, wins = 0, long = 0, N = 60;
+    for (var g = 0; g < N && !bad; g++) {
+      var seats = [{ id: 'you', name: 'you', style: 'counter' }].concat(T.seats), k = 0, die = function () { k = (k * 1103515245 + 12345 + g) & 0x7fffffff; return k / 0x7fffffff; }, B = seats.map(function (q) { return L.gambler(q.style, die); }), gone = 0;
+      S = L.deal(seats, T.ante, g * 131 + t);
+      await L.play(S, { ask: function (kind, i, S) { return B[i].ask(kind, i, S); }, tell: function (ev) {
+        if (ev.t === 'burnt') gone += ev.n;
+        var cards = S.deck.length + S.disc.length + (ev.t === 'burnt' ? 0 : S.limbo.length) + S.P.reduce(function (n, p) { return n + p.hand.length + p.front.filter(function (c) { return c != null; }).length; }, 0), silver = S.pot + S.P.reduce(function (n, p) { return n + p.silver; }, 0);
+        if (cards + S.burnt + gone !== 106) bad = bad || 'cards ' + cards + ' at ' + ev.t + ' round ' + S.round; if (silver !== T.ante * 80 && !(ev.t === 'end' && ev.win == null)) bad = bad || 'silver ' + silver + ' at ' + ev.t;
+      } });
+      if (S.end) ends++; if (S.end.win === 0) wins++; long = Math.max(long, S.round);
+    }
+    ok(!bad && ends === N && long < 80, T.name + ': ' + ends + ' of ' + N + ' games end, the longest ' + long + ' rounds, every card and coin accounted for' + (bad ? ' -- ' + bad : ''));
+    ok(wins > N * 0.08 && wins < N * 0.7, T.name + ': a careful player wins ' + wins + ' of ' + N);
+  }
+  return out;
+};

@@ -871,6 +871,21 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eq) { D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(eq); return; }
     D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(); return;
   }
+  // A PURSE WON AT CARDS (mode=purse1224; js/company.js CO.purseDoor, deep16/?purse=<n>&lead=<who>, LONE KING's link): the number read and capped, the pick opened on the one who sat
+  // down, the NEW GAME begun with that silver and the lead alone; spent once, and a NEW GAME without it has the start's ten
+  if (get('mode', '') === 'purse1224') {
+    var Kp = roadKit(), COp = D.company;
+    try {
+      var rd = ['?purse=1831&lead=lymen', '?purse=0', '?purse=12x', '?purse=999999999', '?lead=lymen', ''].map(COp.purseOf);
+      Kp.ok('?purse read: ' + JSON.stringify(rd), JSON.stringify(rd) === JSON.stringify([1831, null, null, COp.PURSE_MAX, null, null]));
+      var pk = COp.purseDoor('?purse=1831&lead=lymen'); Kp.ok('the pick says it: ' + pk.prompt(), pk.kind === 'leadpick' && /1831 silver/.test(pk.prompt()));
+      D.scenes.length = 0; COp.Opening.prototype.go.call({ lead: 'lymen' }); var c1 = D.house.cur;
+      Kp.ok('the NEW GAME begun: ' + c1.lead + ', ' + c1.silver + ' silver, a party of ' + c1.party.length, c1.lead === 'lymen' && c1.silver === 1831 && c1.party.length === 1 && COp.purse === null);
+      D.scenes.length = 0; COp.Opening.prototype.go.call({ lead: 'barley' }); var c2 = D.house.cur, s0 = (window.DS.DATA.config || {}).startSilver || 10;
+      Kp.ok('the next NEW GAME, no purse: ' + c2.silver + ' silver', c2.silver === s0 && !/silver from the card/.test(COp.pick().prompt()));
+    } catch (ep) { Kp.done(ep); return; }
+    Kp.done(); return;
+  }
   // THE ROAD'S FIVE SONGS (mode=songs1223; js/audio.js underroad, thinwalls, thirdlamp, brokenclock, skylights): each whole, every voice a loop of one length, the echo the tune come
   // round late; the grid's story fights dealt theirs and the ladder's keeping `boss`; and every one of the road's fights on its own floor, its real scene run to the moment of the fight,
   // handing its song over (M.inPlace stopped there), the song a fight tune the floor's own does not replace
