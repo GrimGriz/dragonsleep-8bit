@@ -166,7 +166,7 @@
   };
   CP.bladeFight = function* (B, us, surprised) {
     var f = flagsOf(B), R0 = B.roam, Gu = D.gulch, st = C.state(B), rec = CP.last || (CP.last = {}), at = us.map(function (u) { return ['assassin', u.x, u.y]; }); gone(B, us); delete f.assassinsHunt;
-    var set = { list: at.map(function (q) { return q[0]; }), at: at[0].slice(1), music: 'boss', line: f8('asFight').join(' '),
+    var set = { list: at.map(function (q) { return q[0]; }), at: at[0].slice(1), music: 'brokenclock', line: f8('asFight').join(' '),
       place: function (B2, placed) { if (Gu && Gu.placeOn) Gu.placeOn(B2, placed, at, 1); rec.placed = placed.map(function (u) { return u.kind + '@' + u.x + ',' + u.y; }); },
       onSpill: function (B2) { if (!surprised) return; rec.caught = 0; B2.roam.members.forEach(function (u) { if (u.hp > 0) { u.conds.surprised = true; rec.caught++; } }); } }; // (the watch missed them, or the lie did: no turn in the first round, and Assassinate reads it)
     yield* M.inPlace(B, 'hw4blades', set);

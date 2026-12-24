@@ -3,6 +3,12 @@
 Every sprite sheet in `deep16/art/` is made by the tools in `tools/` from the sources below. The engine's floor, walls,
 stalagmites, cocoons and rubble are drawn in code (`deep16/js/iso.js`, `deep16/js/art.js`); the font is the 8-bit game's own.
 
+## Music
+
+- **The Ballad of Grizwald Gaius Grim** — by **Neal Daedalus**: the tune of the world map (`corridor`) and of General Grimlock Grim's
+  fight (`ballad`), written out for the game's synth in `js/audio.js` from a sheet Griz brought. It keeps its author's terms.
+- Every other tune in `js/audio.js` was written for this game.
+
 ## Pipeline 1 — Blender pre-render (`*_p1`), CC0
 
 - **KayKit : Adventurers Character Pack 1.0** — Kay Lousberg, www.kaylousberg.com — **CC0 1.0**.

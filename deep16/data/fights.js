@@ -373,7 +373,7 @@
       intro: 'A hum over the water that turns into two clouds, and a frog that has been waiting for whatever they drive into it.',
       from: 'the 8-bit game\'s glowseep table (insect swarms, a giant frog, a snake)', won: 'THE HUM STOPS.',
       foes: [{ id: 'is1', kind: 'insectswarm', at: [6, 4] }, { id: 'is2', kind: 'insectswarm', at: [11, 4] }, { id: 'f1', kind: 'giantfrog', at: [13, 3] }, { id: 's1', kind: 'snake', at: [4, 5] }], wave: null },
-    { id: 'blades', story: true, level: 9, map: 'restcamp', name: 'House-Cleaning', sub: 'the rest, past Torvald', music: 'boss', ambush: true,
+    { id: 'blades', story: true, level: 9, map: 'restcamp', name: 'House-Cleaning', sub: 'the rest, past Torvald', music: 'brokenclock', ambush: true,
       intro: 'You lie down on the road. Two of the sect come out of the dark at the edges, and house-cleaning does not yield. (Whoever does not see them coming loses the first round.)',
       from: 'the 8-bit game: deep.js, the sect blades at the first rest after Torvald (two assassins; the party surprised unless the watch spots them). DEADLY for four at 9', won: 'THE SECT IS SHORT TWO BLADES.',
       foes: [{ id: 'blade1', kind: 'assassin', at: [2, 2] }, { id: 'blade2', kind: 'assassin', at: [16, 11] }], wave: null },

@@ -1,6 +1,7 @@
 /* DRAGONSLEEP — a four-voice chip synth (2 pulse, triangle, noise) and the game's music.
    Every tune here is an original composition written for this game, except the corridor's: that one is transcribed
-   from a sheet Griz brought (09-29), and the ballad's is the same tune again (12-23). */
+   from a sheet Griz brought (09-29), and the ballad's is the same tune again (12-23): THE BALLAD OF GRIZWALD GAIUS GRIM,
+   by Neal Daedalus. */
 'use strict';
 (function () {
   var DS = window.DS;
@@ -357,14 +358,14 @@
         ' B5.6 C#6.2 D6.8 | F#6.6 E6.2 D6.4 B5.4 | C#6.6 D6.2 C#6.4 A5.4 | F#5.4 A5.4 C#6.8 | D6.4 B5.4 G5.4 B5.4 | G6.6 F#6.2 D6.8 | F6.4 G#6.4 F6.4 C#6.4 | B5.4 G#5.4 F5.8 |' +
         ' C#6.8 E6.8 | B5.6 C#6.2 B5.4 G#5.4 | A5.4 C#6.4 F#6.8 | F#6.4 E6.2 D6.2 A5.8 | C#6.4 E6.4 A6.8 | G#6.6 F#6.2 E6.4 B5.4 | A5.4 D6.4 F#6.4 D6.4 | F6.8 G#5.8'
     },
-    brokenclock: { // (written for the General's Cut, whose song is `ballad` since later that day; no fight plays it now) E minor in seven, a clock that drops a tick every bar over the clackers' hammers; the last bar the clock stops
+    brokenclock: { // the sect's blades, the hooded two at a sleep past Torvald (Griz, 12-24: "yes, give Broken Clock to the sect's blades"; written for the General's Cut, whose song is `ballad`) -- E minor in seven, a clock that drops a tick every bar over the clackers' hammers; the last bar the clock stops
       bpm: 160, bar: 14, bass: 'seven', pad: 'tick', hush: 6, duty: 0.25, duty2: 0.125, padVol: 0.05, melVol: 0.16,
       drumline: 'clock clock clock clock clock clock clock clock clock2 clock2 clock2 clock2 clock2 clock2 clock2 stopped',
       chords: 'Em Em F F Em Em C B Am Am Em Em F F B B',
       melody: 'E5.4 B5.4 Bb5.6 | A5.4 G5.4 E5.6 | F5.4 C6.4 B5.6 | A5.4 F5.4 C5.6 | E5.4 B5.4 Bb5.6 | G5.2 A5.2 B5.4 E6.6 | E6.4 C6.4 G5.6 | F#5.4 D#5.4 B4.6 |' +
         ' C6.4 E6.4 A5.6 | C6.2 B5.2 A5.4 E5.6 | B5.4 E6.4 G6.6 | F#6.2 E6.2 D6.4 B5.6 | C6.4 F6.4 A6.6 | G6.2 F6.2 C6.4 A5.6 | D#6.4 F#6.4 B6.6 | A6.2 F#6.2 D#6.2 B5.2 r.6'
     },
-    ballad: { // General Grimlock Grim and Beholda: THE BALLAD OF GRIZWALD GAIUS GRIM, a grimlock's fight version (12-23, Griz: "aim for a grimlock right version", "Fight version", "Base it off the
+    ballad: { // General Grimlock Grim and Beholda: THE BALLAD OF GRIZWALD GAIUS GRIM, by Neal Daedalus, a grimlock's fight version (12-23, Griz: "aim for a grimlock right version", "Fight version", "Base it off the
       // world soundtrack") -- `corridor`'s own tune and riffs, the sheet he brought 09-29, at twice the pace: "Grizwald Gaius Grim" its first five notes, "at the start of your journey the
       // mystery begins" the thirteen after. Once through as sung, the riff grunted back from under it; again an octave down and clubbed, every held note struck on the eighth, the high
       // line over it; up for the answer, and one bar of nothing, the clock stopped

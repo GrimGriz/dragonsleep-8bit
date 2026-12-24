@@ -170,3 +170,4 @@ room: compiled 2026-11-07 ~02:30Z by the lanes desk (a Claude Code desktop Code 
 - 12-23 UNDER THE ROAD: behind Third Lamp's broken seal, the drow's hold and its cut shaft, a night in the caves, and the Warded Fort's wall from below, shut.
 - 12-23 DIFFICULTY COUNTS REAL HIT POINTS (his word): the Pocket DM's label, and the road's fights sized by the stretch between beds with spell slots carried.
 - 12-23 THE HOLIDAY BUILD, the same day (his "All is well, push it to live when green"): THE DRAINED STAIR PLAYS, Marta to the king by the JOURNAL, in time or too late; every mission of the road pays, so a party of 5 at the gate is 8 at Deepholm's door; and the giants come for the Skylights the morning after Halldor is home, for this build alone.
+- 12-24 NINE FIGHT SONGS: the road's story battles leave the one boss loop, a song a place and a few for one foe; the General fights to Neal Daedalus's Ballad of Grizwald Gaius Grim, the world map's own tune.
