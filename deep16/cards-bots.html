@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- a stranger's bot may be pasted here: the page and its workers can reach no other site, and nothing on this one but these scripts and pictures -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' blob: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'none'; form-action 'none'">
+<title>Lone King bot workshop</title>
+<meta name="claude:search" content="A workshop for writing card-playing bots for Lone King. Fill any of four seats with a house gambler or your own JavaScript, run thousands of games in the browser, see who wins, and watch a game at the table.">
+<!-- THE BOT WORKSHOP (2026-12-24). Griz: "can we do easy peasy hooks for "have your bot develop a strategy to be included in the DragonSleep release"?"; "I think the bot
+     folk will want to opt to script all 4 seats". Any of the four seats is a house gambler or the visitor's own code; the games run in a Web Worker (cards-bots.js), the rules
+     are the game's own (cards-rules.js L.custom, L.src). A bot is sent as a GitHub issue; nothing ships until a person has read it. Checked by dev/cards-probe.py. -->
+<style>
+:root{color-scheme:dark;--gold:#f0c55c;--text:#f4ead4;--dim:#cbb79a;--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--text);font:17px/1.5 var(--serif);background:radial-gradient(120% 80% at 50% 0,#6d2320 0,#4a1414 38%,#1c0d0c 100%) fixed;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:20px 16px 48px}h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.05}h2{margin:0 0 6px;font-size:26px;line-height:1.15}h3{margin:16px 0 4px;font-size:19px}p{margin:8px 0;max-width:68ch}a{color:var(--gold)}
+button,.btn{display:inline-block;font:600 16px/1.2 var(--serif);color:#231812;background:linear-gradient(#f7d684,#cf9c39);border:0;border-radius:8px;padding:13px 18px;min-height:44px;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 #6a430f}
+button:hover:not(:disabled),.btn:hover{filter:brightness(1.08)}button:disabled{filter:grayscale(.7) brightness(.65);cursor:default}.quiet{background:#0004;color:var(--text);box-shadow:inset 0 0 0 1px #f4ead455}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+select,textarea{font:16px/1.4 var(--serif);color:var(--text);background:#140808;border:1px solid #f4ead455;border-radius:8px;padding:10px;width:100%;min-height:44px}
+textarea{font:14px/1.5 var(--mono);height:430px;tab-size:2;white-space:pre;overflow:auto;resize:vertical}
+.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.seat{background:radial-gradient(90% 70% at 50% 20%,#2f6c49,#163a28);border:6px solid #6b4323;border-radius:18px;padding:12px;display:grid;gap:8px;align-content:start}
+.seat.on{border-color:var(--gold)}.seat label{font-weight:700}.seat canvas{height:96px;max-width:100%;object-fit:contain;margin:auto;display:block}
+.bar{height:22px;border-radius:5px;background:#0006;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}.win{font-size:30px;font-weight:700;color:var(--gold);line-height:1.1}.small{font-size:15px;color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.acts select{width:auto}
+.edit{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:26px}.ref{background:#0005;border-radius:12px;padding:14px 18px;font-size:16px}.ref code,p code{font:14px var(--mono);color:#ffe3a1}.ref dl{margin:0}.ref dt{margin-top:9px}.ref dd{margin:0;color:var(--dim)}
+pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;overflow-x:auto;white-space:pre-wrap;margin:8px 0}
+#faults{color:#ffb79c}
+@media(max-width:860px){.seats{grid-template-columns:repeat(2,minmax(0,1fr))}.edit{grid-template-columns:minmax(0,1fr)}textarea{height:340px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body><main>
+<h1>Bring a bot to the table</h1>
+<p>Write a gambler for <a href="cards.html">Lone King</a>, or have your own AI write one. Fill any seat, or all four, with your own code, run a thousand games, and see who walks away with the silver. The best ones can go into Dragonsleep.</p>
+<div class="seats" id="seats"></div>
+<div class="acts"><button id="run">Run the games</button><label class="small" for="n">Games</label><select id="n"><option>200</option><option selected>1000</option><option>5000</option></select><button id="watch" class="quiet">Watch one at the table</button><button id="all" class="quiet">Script all four seats</button><span id="state" class="small" role="status"></span></div>
+<pre id="faults" hidden></pre>
+<div class="edit" id="edit">
+ <div><h2 id="ttl">Your code</h2><label class="small" for="code">One JavaScript object. Leave out anything you don’t want to write, and the house plays that part for you.</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+ <div class="acts"><button id="copy" class="quiet">Copy the code</button><button id="brief" class="quiet">Copy a brief for your AI</button><button id="reset" class="quiet">Put the starter back</button></div>
+ <h2>Send it in</h2><p>Sending opens a public GitHub issue with your code in it. A person reads every bot before it goes in the game. By sending it you agree that it can ship in Dragonsleep, under the game’s licence (CC BY-NC-SA 4.0), with the name you put in <code>by</code>.</p><div class="acts"><a class="btn" id="send" target="_blank" rel="noopener" href="#">Send this bot to GrimGriz</a></div></div>
+ <div class="ref"><h2>What you can write</h2><dl>
+ <dt><code>name</code>, <code>by</code>, <code>say</code></dt><dd>Your gambler’s name, yours, and one line about how they play.</dd>
+ <dt><code>knobs</code></dt><dd>The easy way: numbers only, no code. The starter lists them.</dd>
+ <dt><code>lay(v, t)</code></dt><dd>Return your row of four. Cards already down must stay where they are.</dd>
+ <dt><code>swap(v, t)</code></dt><dd>After your joker: any row of four, or <code>null</code> to leave it.</dd>
+ <dt><code>joker(v, t)</code></dt><dd>Return <code>true</code> to play it. <code>v.claim</code> isn’t <code>null</code> when you’d be answering somebody.</dd>
+ <dt><code>hit(v, t)</code></dt><dd>Return one of <code>t.legal(v)</code>, or <code>null</code> to stop. You’re asked again after every hit.</dd></dl>
+ <h3>What you can see: v</h3><dl>
+ <dt><code>v.me</code>, <code>v.hand</code></dt><dd>Your seat number, and your cards.</dd>
+ <dt><code>v.P[i]</code></dt><dd><code>front</code> (four cards or <code>null</code>), <code>held</code>, <code>silver</code>, <code>out</code>, <code>hitBy</code>, <code>aces</code> (aces they openly won with a joker).</dd>
+ <dt><code>v.pot</code>, <code>v.ante</code>, <code>v.round</code></dt><dd>The money and the clock.</dd>
+ <dt><code>v.after</code>, <code>v.burnt</code>, <code>v.claim</code></dt><dd>How many play after you, jokers gone, and whose claim it is.</dd></dl>
+ <h3>Tools: t</h3><dl><dt><code>t.rank(card)</code></dt><dd>1 ace, 2 to 10, 11 jack, 12 queen, 13 king, 14 joker.</dd>
+ <dt><code>t.legal(v)</code></dt><dd>Every attack you could make: <code>to</code>, <code>at</code>, <code>from</code>, <code>card</code>, <code>spend</code>.</dd>
+ <dt><code>t.kings(v, i)</code>, <code>t.dressed(v, i)</code></dt><dd>Kings in a row, and whether it has any face card.</dd>
+ <dt><code>t.house.hit(v)</code></dt><dd>What the house would do. Also <code>lay</code>, <code>swap</code>, <code>joker</code>.</dd></dl>
+ <p class="small">A bot sees only what a person in that chair could. A wrong answer or an error isn’t fatal: the house plays that move, and the fault is listed here.</p></div>
+</div>
+</main>
+<script src="cards-rules.js?v=d0d1f7697a"></script>
+<script src="cards-bots.js?v=d425309b35"></script>
+</body></html>

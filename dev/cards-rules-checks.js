@@ -61,6 +61,12 @@ window.cardChecks = async function (L) {
   S.round = 4; ok(L.ante(S) === 1, 'the ante holds four rounds'); S.round = 5; S.base = 5; ok(L.ante(S) === 10, 'then rises by the table\'s own');
   var v = L.view(table([[2, 3, 4, 5]], [[6], [1, 13]]), 0); ok(!/hand/.test(Object.keys(v.P[1]).join()) && v.P[1].held === 2 && !('deck' in v), 'a gambler sees how many cards are held, never which');
 
+  var fl = [], hear = function (x) { fl.push(x); }; S = table([[10, 3, 4, 5], [11, 13, 5, 8]], [[6], [1]]); var lg = L.tools(null).legal(L.view(S, 0));
+  ok(lg.length > 0 && lg.every(function (h) { return !L.hitBad(S, 0, h) && (h.to !== 1 || L.rank(h.card) === 11); }) && lg.some(function (h) { return h.to === 1; }) && lg[0].from.length === 1, 'a visitor\'s bot: every attack its tools offer is lawful, the cheapest first, the jack before what he guards');
+  var seen = null; await L.custom({ hit: function (v) { seen = v; return null; } }, hear).ask('hit', 0, S); ok(seen && !('hand' in seen.P[1]) && !('deck' in seen) && !('rng' in seen) && !fl.length, 'it is handed the view, no hand but its own');
+  L.compile('({ hit() { return typeof fetch + typeof self + typeof LoneKing + typeof localStorage === "undefinedundefinedundefinedundefined" ? null : { from: [9] } } })', hear)().ask('hit', 0, S); ok(!fl.length, 'compiled, it finds no page and no network by name');
+  L.compile('({ hit() { return { from: [0], to: 1, at: 1 } } })', hear)().ask('hit', 0, S); L.compile('nonsense here', hear)().ask('hit', 0, S); ok(fl.length === 2 && /jack/.test(fl[0]) && /load/.test(fl[1]), 'an unlawful move and code that does not load are faults, and the house plays: ' + fl.join(' | '));
+
   // whole games, every table, every silver and card counted at every event
   for (var t = 0; t < 4; t++) {
     var T = L.TABLES[t], bad = null, ends = 0, wins = 0, long = 0, N = 60;

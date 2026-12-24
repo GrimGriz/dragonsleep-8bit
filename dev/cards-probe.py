@@ -1,7 +1,7 @@
 """LONE KING, the card game by itself, checked (2026-12-24; deep16/cards.html, its rules deep16/cards-rules.js): each rule on a made table and sixty whole
 games at each of the four (dev/cards-rules-checks.js), then the page plays the first table and the last to an end through its own cards and buttons
 (cards.html?probe=<table>). Run alone: python dev/cards-probe.py -- ok or FAIL lines, exit 1 on a FAIL. It reads and writes no save."""
-import html as H, json, os, re, shutil, subprocess, sys, tempfile
+import asyncio, html as H, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import bench16
@@ -30,6 +30,24 @@ def found(text):
     return json.loads(H.unescape(m.group(1))) if m else None
 
 
+async def workshop():
+    from playwright.async_api import async_playwright
+    spec = importlib.util.spec_from_file_location('eyesharvest', os.path.join(HERE, 'eyes-harvest.py')); EH = importlib.util.module_from_spec(spec); spec.loader.exec_module(EH)
+    httpd, base = EH.serve(); errs = []
+    try:
+        async with async_playwright() as p:
+            br = await EH.launch(p)
+            async def page(q):
+                pg = await (await br.new_context()).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+                await pg.goto(base + 'deep16/' + q); await pg.wait_for_selector('#probe', state='attached', timeout=90000); return json.loads(await pg.text_content('#probe'))
+            r = await asyncio.gather(page('cards-bots.html?probe'), page('cards.html?probe#watch')); await br.close()
+            return r + [errs]
+    except Exception as e:
+        return [{'said': str(e)[:200]}, {}, [str(e)[:200]]]
+    finally:
+        httpd.shutdown()
+
+
 def main():
     d = tempfile.mkdtemp(prefix='cards-page-')
     try:
@@ -44,12 +62,20 @@ def main():
     if r is None: ok(False, 'no result from the rules\' checks')
     for line in r or []: ok(line.startswith('ok'), line[6:])
     sys.path.insert(0, os.path.join(ROOT, 'tools')); stamp = __import__('importlib').import_module('deep16-build').stamp_hash
-    tags = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(os.path.join(ROOT, 'deep16', 'cards.html'), encoding='utf-8').read())
-    ok(len(tags) == 2 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the page\'s two scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
+    tags = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(os.path.join(ROOT, 'deep16', 'cards.html'), encoding='utf-8').read() + open(os.path.join(ROOT, 'deep16', 'cards-bots.html'), encoding='utf-8').read())
+    ok(len(tags) == 4 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the two pages\' scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
     for t in (0, 3):
         r = found(dom(os.path.join(ROOT, 'deep16', 'cards.html'), '?probe=%d' % t))
         ok(bool(r) and not r['errs'], 'the page plays table %d to an end by its own buttons: %s' % (t + 1, r if r else 'no result'))
         if r: ok(r['open'] == (2 if t == 0 and r['won'] else 1), 'a table opens only when the one before it is won')
+    # the bot workshop (cards-bots.html), over http and in real time: its games run in workers, which the fast clock of --dump-dom does not wait for. The starter's games; a bot
+    # that throws, one that answers nonsense and one that does not parse, each a fault and the games played on; one that never ends, stopped; and four watched at the table
+    got = asyncio.run(workshop()); s, f = got[0].get('starter'), got[0].get('four')
+    ok(bool(s) and s['done'] == 200 and not s['faults'] and s['wins'][0] > 36, 'the workshop: the starter bot plays 200 games without a fault and holds its own: %s' % (s and s['wins']))
+    ok(bool(f) and f['done'] == 100 and f['count'][0] > 0 and f['count'][1] > 0 and f['count'][2] == 0 and f['count'][3] == 1, 'four scripted seats, one throwing, one talking nonsense, one that does not parse: the games go on, the faults named: %s' % (f and f['count']))
+    ok('never ends' in (got[0].get('said') or ''), 'a bot that never ends is stopped: %s' % got[0].get('said'))
+    ok(not any(got[1].get('slow', [True])) and got[1].get('rounds', 0) > 3, 'four bots watched at the table to an end: %s' % got[1])
+    ok(not got[2], 'no error on either page: %s' % got[2])
     print('cards-probe: ' + ('RED, %d' % bad if bad else 'GREEN'))
     sys.exit(1 if bad else 0)
 

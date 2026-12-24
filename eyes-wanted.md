@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2026-12-24 -- a cloud seat -- LONE KING's bot workshop
+- built: four seats, each a house gambler or a visitor's code; the games in a worker; one watched at the table; a bot sent as a GitHub issue (deep16/cards-bots.html, cards-bots.js, cards-rules.js L.custom)
+- see it: deep16/cards-bots.html, then WATCH ONE AT THE TABLE
+- judge: could somebody who has never seen it get a bot playing; are the words about sending one, and the licence, his (his "easy peasy hooks"; "opt to script all 4 seats")
+- commits: branch claude/sleepy-cori-yrlfjw
+
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the second (a cloud seat, before the ship, on his "Yes, build Holding Court and the tells, then ship") went through the 1 entry that stood here: `eyes-lone-king-1224`, by his hands. Benched, no card: the rules, the tells' odds, the court's tax (dev/cards-probe.py), the purse into a NEW GAME (purse1224). Nothing cut as moot.)*
 
 *(Nothing waiting before this note. THE CARDS OF 2026-12-24 (a cloud seat, before the ship, on his "live when you're done") went through the 2 entries that stood here: nine cards, a song each, `eyes-song-*-1224`, every one its own fight watched; and Ketil's word at the bells, a fourth question on `eyes-road-bells-1223`, unseen and at the same door. Benched, no card: which fight plays which song (songs1223), the fire at the last troll (stall1223). Nothing cut as moot.)*

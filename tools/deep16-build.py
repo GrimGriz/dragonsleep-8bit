@@ -55,8 +55,7 @@ def main():
     if html2 != html:
         write(idx, html2)
     # the card game's page, stamped the same way (12-24: two ships within minutes, and a browser's older script beside a newer page)
-    cards = os.path.join(D16, 'cards.html')
-    if os.path.exists(cards):
+    for cards in (os.path.join(D16, 'cards.html'), os.path.join(D16, 'cards-bots.html')):
         write(cards, re.sub(r'<script src="([^"]+)"></script>', stamp, open(cards, encoding='utf-8').read()))
     print('deep16: palette %d colours, %d sheets' % (sum(len(r) for r in pal['ramps'].values()), len(sheets)))
 

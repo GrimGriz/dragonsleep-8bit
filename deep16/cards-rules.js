@@ -6,8 +6,9 @@
    A card is a number: its rank (1 ace, 11 jack, 12 queen, 13 king, 14 joker) in the low four bits, its suit above them. A gambler is handed a VIEW, never the
    state: what a person in that chair could see. */
 'use strict';
-(function (root) {
+(function rules(root) {
   var L = {};
+  L.src = "'use strict';(" + rules + ')(self);'; // (this file as text: the bot workshop's workers are made of it, cards-bots.js)
   var R = L.rank = function (c) { return c & 15; };
   L.suit = function (c) { return c >> 4; };
   L.isFace = function (c) { return R(c) > 10 && R(c) < 14; };
@@ -229,7 +230,7 @@
     papa: { read: true, king: 'late', hunt: 5, kill: 2.2, face: 0.9, cost: 0.9, fear: 0.7, rich: 0.35, pot: 9, wait: 0, wild: 0 }
   };
   L.gambler = function (style, die) {
-    var w = Object.assign({}, base, L.STYLE[style]); die = die || Math.random;
+    var w = Object.assign({}, base, typeof style === 'object' ? style : L.STYLE[style]); die = die || Math.random;
     var B = { style: style, w: w };
     function rivalKings(v) { return v.P.reduce(function (n, p, i) { return n + (i === v.me || p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length); }, 0); }
     // who would hold the pot with these kings: kings is a list, one count a seat
@@ -303,6 +304,45 @@
     return B;
   };
 
+  /* A VISITOR'S BOT (2026-12-24, Griz: "easy peasy hooks for 'have your bot develop a strategy to be included in the DragonSleep release'"; the workshop, cards-bots.html):
+     one object, { name, by, say, knobs, lay, swap, joker, hit }, every part of it optional -- what it leaves out, throws on or answers wrongly the house plays by its knobs,
+     and `fault` hears of it. It gets the view and the tools, never the state. */
+  L.tools = function (house) {
+    var T = { rank: R, isFace: L.isFace, cost: L.cost, say: L.say, house: house };
+    T.kings = function (v, i) { return L.kings(v.P[i]); }; T.dressed = function (v, i) { return L.dressed(v.P[i]); };
+    T.legal = function (v) {
+      var me = v.P[v.me], out = [], queen = !v.queenUsed && L.has(me.front, 12), n = v.ready.length;
+      v.P.forEach(function (o, i) { if (i === v.me || o.out) return; var jack = L.has(o.front, 11); o.front.forEach(function (c, at) { if (c == null || (jack && R(c) !== 11)) return;
+        for (var m = 1; m < 1 << n; m++) { var from = v.ready.filter(function (x, b) { return m >> b & 1; }), sum = from.reduce(function (s, k) { return s + R(me.front[k]); }, 0); if (sum >= L.cost(c)) out.push({ from: from, to: i, at: at, queen: queen, card: c, spend: sum }); } }); });
+      return out.sort(function (a, b) { return a.from.length - b.from.length || a.spend - b.spend; });
+    };
+    return T;
+  };
+  L.custom = function (spec, fault, die) {
+    spec = spec || {}; fault = fault || function () {};
+    var house = L.gambler(Object.assign({}, L.STYLE.counter, spec.knobs), die), T = L.tools(house);
+    return { style: 'custom', ask: function (kind, i, S) {
+      if (typeof spec[kind] !== 'function') return house.ask(kind, i, S);
+      var a, bad = null;
+      try {
+        a = spec[kind](L.view(S, i), T);
+        if (kind === 'joker') a = !!a;
+        else if (kind === 'hit') { if (a) { a = { from: [].concat(a.from), to: a.to, at: a.at, queen: !!a.queen }; bad = L.hitBad(S, i, a); } else a = null; }
+        else if (kind === 'swap' && a == null) a = null;
+        else { a = [].concat(a); bad = L.layBad(S.P[i], a, kind === 'swap'); }
+      } catch (e) { bad = 'it threw: ' + (e && e.message || e); }
+      if (bad) { fault(kind + '(): ' + bad); return house.ask(kind, i, S); }
+      return a;
+    } };
+  };
+  // the code as text -> a maker, a fresh bot a game. The names a page has are hidden from it as a courtesy; the wall is the workshop's own page policy, which reaches no other site
+  var HIDE = ['self', 'window', 'document', 'globalThis', 'postMessage', 'close', 'fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'importScripts', 'indexedDB', 'caches', 'navigator', 'localStorage', 'Worker', 'LoneKing'];
+  L.compile = function (code, fault) {
+    var f = null, spec;
+    try { f = new Function(HIDE.join(','), '"use strict"; return (' + String(code).replace(/;\s*$/, '') + '\n);'); spec = f(); if (!spec || typeof spec !== 'object') throw new Error('it is not one object in parentheses'); } catch (e) { fault('it does not load: ' + e.message); f = null; }
+    return function () { return L.custom(f ? f() : {}, fault); };
+  };
+
   // THE FOUR TABLES: the town's own people, on the portraits that have a skeptical look (Griz, 12-24: "This is me checking you're using the portraits with skeptical
   // views as opponents and not card royalty"). Who sits where and how each one plays are drafts (invented.json lone-king-tables).
   L.TABLES = [
@@ -323,5 +363,11 @@
       { id: 'papa', name: 'Papa Urtusk', face: 'papa', style: 'papa', how: 'He doesn\u2019t need to say anything.' },
       { id: 'korvin', name: 'Korvin', face: 'korvin', style: 'counter', how: 'Counts every king.', tell: { look: 'attentive', say: 'checks his cards', t: 0.6, f: 0.45 } }] }
   ];
+  // a portrait's cell: every row of a sheet is one look, the first (idle) six frames (deep16/art/pt_*.json)
+  L.CELL = { lymen_full: [150, 155], vivian_full: [134, 155], aurdin_ochre_full: [117, 155], barley_coat_full: [133, 154], casper: [186, 158], oldhob: [183, 156], vilar: [224, 155], tam: [172, 156], idony: [208, 156],
+    vera: [187, 156], falstaff: [181, 155], talmok: [194, 155], merrick: [166, 156], venhale: [191, 155], papa: [217, 156], korvin: [225, 160] };
+  // whose face sits in a workshop chair: a house gambler's own, or one of the four's for a visitor's bot
+  L.OWN = ['vivian_full', 'lymen_full', 'aurdin_ochre_full', 'barley_coat_full'];
+  L.faceOf = function (q, i) { var f = null; if (q.style) L.TABLES.forEach(function (T) { T.seats.forEach(function (s) { if (!f && s.style === q.style) f = s.face; }); }); return f || L.OWN[i]; };
   if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.LoneKing = L;
 })(this);

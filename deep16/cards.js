@@ -3,10 +3,8 @@
 'use strict';
 (function () {
   var L = window.LoneKing, $ = function (id) { return document.getElementById(id); }, KEY = 'deep16.loneking.v1';
-  var PROBE = /[?&]probe\b/.test(location.search);
-  // a portrait's cell: every row of a sheet is one look, the first (idle) six frames (deep16/art/pt_*.json)
-  var CELL = { lymen_full: [150, 155], vivian_full: [134, 155], aurdin_ochre_full: [117, 155], barley_coat_full: [133, 154], casper: [186, 158], oldhob: [183, 156], vilar: [224, 155], tam: [172, 156], idony: [208, 156],
-    vera: [187, 156], falstaff: [181, 155], talmok: [194, 155], merrick: [166, 156], venhale: [191, 155], papa: [217, 156], korvin: [225, 160] };
+  var PROBE = /[?&]probe\b/.test(location.search), WATCH = /[?&]watch\b/.test(location.search) || location.hash === '#watch', WATCHFACE = L.OWN.slice();
+  var CELL = L.CELL;
   var LOOK = { idle: 0, attentive: 1, welcoming: 2, skeptical: 3, concerned: 4, work: 5 };
   var HEROES = [['vivian_full', 'Vivian'], ['lymen_full', 'Lymen'], ['aurdin_ochre_full', 'Aurdin'], ['barley_coat_full', 'Barley']];
   var fresh = function () { return { v: 1, purse: 100, open: 1, hero: 0, fast: false, sound: true, best: 100, beat: false, table: null }; };
@@ -61,16 +59,17 @@
   // ------------------------------------------------------------ the table on the screen
   var S = null, T = null, bots = null, mode = null, sel = [], draft = null, keep = true, leaving = false, seatEls = [], run = 0;
   var pause = function (ms) { return PROBE ? Promise.resolve() : new Promise(function (ok) { setTimeout(ok, st.fast ? ms * 0.35 : ms); }); };
-  var nm = function (i) { return i === 0 ? 'You' : S.P[i].name; }, vb = function (i, a, b) { return nm(i) + ' ' + (i === 0 ? a : b); };
+  var oth = function (i) { return i !== 0 || WATCH; }; // (somebody other than the player: everybody, when four bots are watched)
+  var nm = function (i) { return oth(i) ? S.P[i].name : 'You'; }, vb = function (i, a, b) { return nm(i) + ' ' + (oth(i) ? b : a); };
   function say(t) { $('say').textContent = t; }
   function log(t, cls) { var li = document.createElement('li'); li.textContent = t; if (cls) li.className = cls; $('log').appendChild(li); while ($('log').children.length > 90) $('log').firstChild.remove(); $('log').scrollTop = 1e6; }
 
   function seatsUp() {
     seatEls = []; $('rivals').textContent = ''; $('me').textContent = '';
     S.P.forEach(function (p, i) {
-      var d = document.createElement('div'), face = i ? T.seats[i - 1].face : HEROES[st.hero][0], f = document.createElement('div'), cv = document.createElement('canvas');
-      f.className = 'pic'; f.appendChild(cv); paint(cv, face, i ? 'skeptical' : 'idle', i === 0 || i === 1); // (the painted faces look to our left: the left-hand chair is turned to the table)
-      var who = document.createElement('div'); who.className = 'who'; who.textContent = i ? p.name : HEROES[st.hero][1];
+      var d = document.createElement('div'), face = WATCH ? WATCHFACE[i] : i ? T.seats[i - 1].face : HEROES[st.hero][0], f = document.createElement('div'), cv = document.createElement('canvas');
+      f.className = 'pic'; f.appendChild(cv); paint(cv, face, oth(i) ? 'skeptical' : 'idle', i === 0 || i === 1); // (the painted faces look to our left: the left-hand chair is turned to the table)
+      var who = document.createElement('div'); who.className = 'who'; who.textContent = oth(i) ? p.name : HEROES[st.hero][1];
       var stat = document.createElement('div'); stat.className = 'stat'; var tags = document.createElement('div'); tags.className = 'tags'; var row = document.createElement('div'); row.className = 'row';
       var habit = document.createElement('div'); habit.className = 'habit';
       if (i) { d.className = 'seat'; d.append(f, who, stat, tags, habit, row); $('rivals').appendChild(d); }
@@ -116,10 +115,10 @@
     $('pot').textContent = S.pot;
     $('ante').textContent = S.round ? 'in the pot \u00b7 round ' + S.round + ', ante ' + L.ante(S) : 'in the pot';
     var up = S.round ? L.RISE - ((S.round - 1) % L.RISE) : 0, w = S.round ? L.owner(S) : null, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0);
-    $('own').textContent = !S.round ? '' : (w != null ? 'As it stands, ' + (w === 0 ? 'you take' : nm(w) + ' takes') + ' the pot.' : nk > 1 ? nk + ' kings are out: as it stands, nobody takes the pot.' : 'No king is out: as it stands, the pot carries over.') +
+    $('own').textContent = !S.round ? '' : (w != null ? 'As it stands, ' + (oth(w) ? nm(w) + ' takes' : 'you take') + ' the pot.' : nk > 1 ? nk + ' kings are out: as it stands, nobody takes the pot.' : 'No king is out: as it stands, the pot carries over.') +
       ' The ante rises ' + (up === 1 ? 'next round.' : 'in ' + up + ' rounds.');
     hand(); acts();
-    $('purse').textContent = 'Purse: ' + st.purse + ' silver';
+    $('purse').textContent = WATCH ? 'Watching four bots' : 'Purse: ' + st.purse + ' silver';
   }
   function slotFor(i, k, p, ghost) {
     if (ghost) return cardEl(ghost[0], { cls: ghost[1] });
@@ -155,7 +154,7 @@
   function hand() {
     var h = $('hand'), p = S.P[0]; h.textContent = '';
     var left = draft ? pool().slice() : p.hand.slice(); left.sort(function (a, b) { return L.rank(a) - L.rank(b) || a - b; });
-    $('handLbl').textContent = p.out ? '' : 'Your hand';
+    $('handLbl').textContent = p.out ? '' : WATCH ? p.name + '\u2019s hand' : 'Your hand';
     left.forEach(function (c) {
       var can = draft && L.rank(c) !== 14 && draft.indexOf(null) >= 0;
       h.appendChild(cardEl(c, can ? { note: 'lay it', click: function () { draft[draft.indexOf(null)] = c; beep(SND.lay); draw(); } } : {}));
@@ -175,6 +174,7 @@
         var e = btn('End my turn', function () { answer(null); }); e.id = 'go'; a.appendChild(e);
       }
     }
+    if (WATCH) { $('leave').appendChild(btn('Back to the workshop', function () { location.href = 'cards-bots.html'; }, true)); return; }
     if (S && !S.end) { var w = btn(leaving ? 'Leaving after this round' : 'Leave the table', function () { leaving = !leaving; draw(); }, true); w.setAttribute('aria-pressed', leaving); $('leave').appendChild(w); }
   }
   function prompt() {
@@ -198,42 +198,42 @@
   async function tell(ev) {
     var i = ev.i, t;
     if (ev.t === 'dealt') { draw(); return; }
-    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (S.lead === 0 ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, k ? 'skeptical' : 'idle'); }); draw(); await pause(1000); return; }
-    if (ev.t === 'turn') { S.P.forEach(function (p, k) { look(k, k === i ? 'attentive' : k ? 'skeptical' : 'idle'); }); if (i) { say(nm(i) + '\u2019s turn.'); draw(); await pause(450); } return; }
-    if (ev.t === 'laid') { beep(SND.lay); draw(); if (i) await pause(450); return; }
+    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (!oth(S.lead) ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, oth(k) ? 'skeptical' : 'idle'); }); draw(); await pause(1000); return; }
+    if (ev.t === 'turn') { S.P.forEach(function (p, k) { look(k, k === i ? 'attentive' : oth(k) ? 'skeptical' : 'idle'); }); if (oth(i)) { say(nm(i) + '\u2019s turn.'); draw(); await pause(450); } return; }
+    if (ev.t === 'laid') { beep(SND.lay); draw(); if (oth(i)) await pause(450); return; }
     if (ev.t === 'joker') {
       beep(SND.joker);
       var n = ev.aces + (ev.aces === 1 ? ' ace' : ' aces');
-      t = (ev.second ? vb(i, 'answer', 'answers') + ' with the other joker, and ' + (i ? 'takes' : 'take') + ' the claim and ' + n + '. ' : vb(i, 'play', 'plays') + ' a joker: ' + n + ' burned. No king by the end, and the pot is ' + (i ? nm(i) + '\u2019s. ' : 'yours. ')) +
+      t = (ev.second ? vb(i, 'answer', 'answers') + ' with the other joker, and ' + (oth(i) ? 'takes' : 'take') + ' the claim and ' + n + '. ' : vb(i, 'play', 'plays') + ' a joker: ' + n + ' burned. No king by the end, and the pot is ' + (oth(i) ? nm(i) + '\u2019s. ' : 'yours. ')) +
         'The ante ' + (ev.mult === 2 ? 'doubles' : 'triples') + ': ' + ev.each + ' more each.';
-      say(t); log(t, 'big'); if (i) look(i, 'welcoming'); draw(); await pause(3000); return;
+      say(t); log(t, 'big'); if (oth(i)) look(i, 'welcoming'); draw(); await pause(3000); return;
     }
     if (ev.t === 'court') {
-      var who = ev.paid.map(function (q) { return q[0] === 0 ? 'you' : nm(q[0]); }), some = who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0];
+      var who = ev.paid.map(function (q) { return !oth(q[0]) ? 'you' : nm(q[0]); }), some = who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0];
       t = vb(i, 'hold', 'holds') + ' court! ' + (!who.length ? 'Everyone has a face card to come in with, and nobody pays.' : 'No face card, no invitation: ' + some + (who.length > 1 ? ' pay ' : who[0] === 'you' ? ' pay ' : ' pays ') + 'the peasant tax, ' + ev.ante + (who.length > 1 ? ' each.' : '.'));
       say(t); log(t, 'big'); beep(SND.court); look(i, 'welcoming'); ev.paid.forEach(function (q) { look(q[0], 'concerned'); }); draw(); await pause(who.length ? 1900 : 1300); return;
     }
-    if (ev.t === 'swapped') { t = vb(i, 'rearrange your', 'rearranges the') + ' row.'; log(t); if (i) say(t); draw(); await pause(700); return; }
+    if (ev.t === 'swapped') { t = vb(i, 'rearrange your', 'rearranges the') + ' row.'; log(t); if (oth(i)) say(t); draw(); await pause(700); return; }
     if (ev.t === 'burnt') { log(ev.n + (ev.n === 1 ? ' ace is' : ' aces are') + ' gone from the game.'); return; }
     if (ev.t === 'hit') {
       var g = {}, a = g[i] = {}, d = g[ev.to] = {};
       ev.from.forEach(function (k, n) { if (ev.used[n] !== ev.kept) a[k] = [ev.used[n], 'spent']; }); d[ev.at] = [ev.card, 'dead'];
-      var tgt = ev.to === 0 ? 'your ' : nm(ev.to) + '\u2019s ';
+      var tgt = !oth(ev.to) ? 'your ' : nm(ev.to) + '\u2019s ';
       t = vb(i, 'spend ', 'spends ').replace(/ $/, '') + ' ' + ev.used.map(L.say).join(' + ') + ' on ' + tgt + L.say(ev.card) + (ev.kept != null ? '; the queen keeps the ' + L.say(ev.kept) : '') + '.';
-      say(t); log(t); beep(SND.hit); look(ev.to, 'concerned'); draw(g); await pause(ev.ace ? 750 : i ? 1050 : 750);
+      say(t); log(t); beep(SND.hit); look(ev.to, 'concerned'); draw(g); await pause(ev.ace ? 750 : oth(i) ? 1050 : 750);
       if (ev.ace) {
-        t = (ev.to === 0 ? 'Your ace' : nm(ev.to) + '\u2019s ace') + ' steps in for the jack' + (ev.slain != null ? ' and kills ' + (i === 0 ? 'your ' : nm(i) + '\u2019s ') + L.say(ev.slain) : '') + '!';
+        t = (!oth(ev.to) ? 'Your ace' : nm(ev.to) + '\u2019s ace') + ' steps in for the jack' + (ev.slain != null ? ' and kills ' + (!oth(i) ? 'your ' : nm(i) + '\u2019s ') + L.say(ev.slain) : '') + '!';
         g = {}; if (ev.slain != null) { g[i] = {}; var gap = [0, 1, 2, 3].filter(function (k) { return S.P[i].front[k] == null && ev.from.indexOf(k) < 0; }); g[i][gap[0]] = [ev.slain, 'dead']; }
         say(t); log(t, 'big'); beep(SND.ace); look(ev.to, 'welcoming'); look(i, 'concerned'); draw(g); await pause(1700);
       }
       draw(); return;
     }
     if (ev.t === 'pot') {
-      t = ev.win == null ? (ev.kings > 1 ? ev.kings + ' kings standing. Nobody takes it: ' : 'No king standing. ') + ev.pot + ' silver carries over.' : (ev.joker ? 'No king came out. ' + vb(ev.win, 'steal', 'steals') : vb(ev.win, 'hold', 'holds') + ' the only king and ' + (ev.win ? 'takes' : 'take')) + ' the pot: ' + ev.pot + ' silver.';
+      t = ev.win == null ? (ev.kings > 1 ? ev.kings + ' kings standing. Nobody takes it: ' : 'No king standing. ') + ev.pot + ' silver carries over.' : (ev.joker ? 'No king came out. ' + vb(ev.win, 'steal', 'steals') : vb(ev.win, 'hold', 'holds') + ' the only king and ' + (oth(ev.win) ? 'takes' : 'take')) + ' the pot: ' + ev.pot + ' silver.';
       say(t); log(t, ev.win == null ? '' : 'big'); if (ev.win != null) { beep(SND.pot); look(ev.win, 'welcoming'); S.P.forEach(function (p, k) { if (k !== ev.win) look(k, 'skeptical'); }); }
       draw(); await pause(ev.win == null ? 1300 : 2100); return;
     }
-    if (ev.t === 'out') { t = vb(ev.i, 'can\u2019t', 'can\u2019t') + ' make the ante, and ' + (ev.i ? 'leaves' : 'leave') + ' the table.'; say(t); log(t, 'big'); beep(SND.out); draw(); await pause(1400); }
+    if (ev.t === 'out') { t = vb(ev.i, 'can\u2019t', 'can\u2019t') + ' make the ante, and ' + (oth(ev.i) ? 'leaves' : 'leave') + ' the table.'; say(t); log(t, 'big'); beep(SND.out); draw(); await pause(1400); }
   }
 
   async function sit(ti, back) {
@@ -265,6 +265,31 @@
     var a = document.createElement('a'), home = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) || location.protocol === 'file:' ? 'index.html' : 'https://grimgriz.github.io/dragonsleep-8bit/deep16/';
     a.className = 'go'; a.id = 'realm'; a.href = home + '?purse=' + st.purse + '&lead=' + HEROES[st.hero][1].toLowerCase(); a.textContent = 'Start Dragonsleep as ' + HEROES[st.hero][1] + ' with ' + st.purse + ' silver';
     if (home !== 'index.html') a.target = '_blank'; return a;
+  }
+  // FOUR BOTS WATCHED (cards.html?watch, from the workshop, cards-bots.html): its four seats at the first table's ante, each answering from a worker, so one that never
+  // stops only loses its chair to the house. No purse is touched
+  async function watch() {
+    var cfg = null, me = ++run, W, n = 0, wait = {}, slow = [false, false, false, false];
+    try { cfg = JSON.parse(localStorage.getItem('deep16.loneking.bots.v1')); } catch (e) { /* none kept */ }
+    var seats = cfg && cfg.seats && cfg.seats.length === 4 ? cfg.seats : ['miser', 'brawler', 'grudge', 'counter'].map(function (s) { return { style: s }; }), all = L.TABLES.reduce(function (a, T) { return a.concat(T.seats); }, []);
+    var names = seats.map(function (q, i) { if (q.style) return (all.filter(function (s) { return s.style === q.style; })[0] || { name: 'The house' }).name; var m = /\bname\s*:\s*(["'`])(.{1,28}?)\1/.exec(q.code || ''); return m ? m[2] : 'Bot ' + (i + 1); });
+    seats.forEach(function (q, i) { WATCHFACE[i] = L.faceOf(q, i); });
+    names = names.map(function (x, i) { return names.indexOf(x) !== names.lastIndexOf(x) ? x + ' ' + (i + 1) : x; });
+    T = { ante: 1, name: 'THE WORKSHOP', seats: [{}, {}, {}] }; mode = null; draft = null; sel = [];
+    S = L.deal(names.map(function (x, i) { return { id: 'b' + i, name: x }; }), 1, (Math.random() * 4294967296) | 0);
+    var src = L.src + '\n(' + function () { var L = self.LoneKing, B = null; self.onmessage = async function (m) { var d = m.data; if (d.seats) { B = d.seats.map(function (q) { return q.style ? L.gambler(q.style) : L.compile(q.code, function () { })(); }); return; } self.postMessage({ id: d.id, a: await B[d.i].ask(d.kind, d.i, d.S) }); }; } + ')();';
+    var up = function () { W = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); W.onmessage = function (m) { var f = wait[m.data.id]; delete wait[m.data.id]; if (f) f(m.data.a); }; W.postMessage({ seats: seats.map(function (q, i) { return slow[i] ? { style: 'counter' } : q; }) }); };
+    up(); $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw();
+    await L.play(S, { tell: tell, round: function () { return me !== run; }, ask: function (kind, i) {
+      return new Promise(function (ok) { var id = ++n, late = setTimeout(function () { delete wait[id]; slow[i] = true; W.terminate(); up(); log(S.P[i].name + ' took too long: the house plays that chair now.', 'big'); ok(L.gambler('counter').ask(kind, i, S)); }, 3000);
+        wait[id] = function (a) { clearTimeout(late); ok(a); }; W.postMessage({ id: id, kind: kind, i: i, S: S }); });
+    } });
+    W.terminate(); if (me !== run) return;
+    var d = $('dlg'), h = document.createElement('h2'), q = document.createElement('p'), e = document.createElement('div'), w = S.end.win; e.className = 'end'; d.textContent = '';
+    h.textContent = w == null ? 'The house takes the pot' : S.P[w].name + ' clears the table'; q.textContent = 'One game, ' + S.round + ' rounds. Run a thousand in the workshop to know who is better.';
+    e.append(btn('Watch another', function () { d.onclose = null; d.close(); watch(); }), btn('Back to the workshop', function () { location.href = 'cards-bots.html'; }, true)); d.append(h, q, e); d.onclose = function () { location.href = 'cards-bots.html'; };
+    if (PROBE) { var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify({ win: w, name: h.textContent, rounds: S.round, slow: slow }); document.body.appendChild(pr); }
+    if (!d.open) d.showModal();
   }
   function settle(ti, walked) {
     var won = S.end && S.end.win === 0, back = S.P[0].silver, next = L.TABLES[ti + 1], first = won && st.open === ti + 1 && next, papa = won && !next;
@@ -300,7 +325,7 @@
       var go = btn(here ? 'Back to your chair' : !open ? 'Win the table before it' : st.purse < cost ? 'Needs ' + cost + ' silver' : 'Sit down: ' + cost + ' silver, ante ' + t.ante, function () { sit(i, here ? st.table.S : null); });
       go.id = 'sit' + i; go.disabled = !here && (!open || st.purse < cost || !!st.table); c.append(hd, f, u, go); g.appendChild(c);
     });
-    var tx = document.createElement('div'), it = document.createElement('div'); it.className = 'intro'; tx.append(h, p); if (st.beat && !st.table) tx.appendChild(realm()); it.append(tx, hs); b.append(it, g);
+    var tx = document.createElement('div'), it = document.createElement('div'); it.className = 'intro'; tx.append(h, p); if (st.beat && !st.table) tx.appendChild(realm()); var wk = document.createElement('a'); wk.className = 'bots'; wk.href = 'cards-bots.html'; wk.textContent = 'Write a bot, or have your AI write one, and bring it to the table'; tx.appendChild(wk); it.append(tx, hs); b.append(it, g);
   }
 
   function rules() {
@@ -330,6 +355,8 @@
     else { want.from.forEach(function (k) { seatEls[0].row.children[k].click(); }); var q = $('queen'); if (q && q.checked !== want.queen) q.click(); var te = seatEls[want.to].row.children[want.at]; if (te.tagName !== 'BUTTON' || !te.classList.contains('can')) err('the target does not light'); te.click(); if (mode && mode.kind === 'hit' && sel.length) { err('the attack was not taken'); answer(null); } }
   }
   window.CARDS = { sit: sit, get S() { return S; }, get st() { return st; } };
-  chrome(); lobby();
+  chrome();
+  if (WATCH) { watch(); return; }
+  lobby();
   if (PROBE) { st.purse = 1000; sit(+(/probe=(\d)/.exec(location.search) || [0, 0])[1] || 0); }
 })();
