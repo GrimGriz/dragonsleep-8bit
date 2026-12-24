@@ -20,6 +20,7 @@ button:hover:not(:disabled),.btn:hover{filter:brightness(1.08)}button:disabled{f
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 select,textarea{font:16px/1.4 var(--serif);color:var(--text);background:#140808;border:1px solid #f4ead455;border-radius:8px;padding:10px;width:100%;min-height:44px}
 textarea{font:14px/1.5 var(--mono);height:430px;tab-size:2;white-space:pre;overflow:auto;resize:vertical}
+.prize{background:#7b2c26;border:2px solid var(--gold);border-radius:16px;padding:16px 20px;margin-top:18px}.prize p{max-width:80ch;margin:6px 0}
 .seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
 .seat{background:radial-gradient(90% 70% at 50% 20%,#2f6c49,#163a28);border:6px solid #6b4323;border-radius:18px;padding:12px;display:grid;gap:8px;align-content:start}
 .seat.on{border-color:var(--gold)}.seat label{font-weight:700}.seat canvas{height:96px;max-width:100%;object-fit:contain;margin:auto;display:block}
@@ -34,15 +35,18 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
 </head>
 <body><main>
 <h1>Bring a bot to the table</h1>
-<p>Write a gambler for <a href="cards.html">Lone King</a>, or have your own AI write one. Fill any seat, or all four, with your own code, run a thousand games, and see who walks away with the silver. The best ones can go into Dragonsleep.</p>
+<p>Write a gambler for <a href="cards.html">Lone King</a>, or have your own AI write one. Fill any seat, or all four, with your own code, run a thousand games, and see who walks away with the silver.</p>
+<section class="prize"><h2>Win a chair beside Papa Urtusk</h2>
+<p>The bots that come in play each other, and the two winners take the seats on either side of Papa at the last table. They might even get portraits of their own.</p>
+<p>Up to nine more can take over other gamblers’ seats, if they play in a way nobody at the tables does yet. If yours is picked, we’ll tell you which character plays your strategy.</p>
+<p><b>Entries close January 31, 2027.</b> Send as many bots as you like; only your best one can reach the final. <a href="#sendin">How to send one</a></p></section>
 <div class="seats" id="seats"></div>
 <div class="acts"><button id="run">Run the games</button><label class="small" for="n">Games</label><select id="n"><option>200</option><option selected>1000</option><option>5000</option></select><button id="watch" class="quiet">Watch one at the table</button><button id="all" class="quiet">Script all four seats</button><span id="state" class="small" role="status"></span></div>
 <pre id="faults" hidden></pre>
 <div class="edit" id="edit">
  <div><h2 id="ttl">Your code</h2><label class="small" for="code">One JavaScript object. Leave out anything you don’t want to write, and the house plays that part for you.</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
  <div class="acts"><button id="copy" class="quiet">Copy the code</button><button id="brief" class="quiet">Copy a brief for your AI</button><button id="reset" class="quiet">Put the starter back</button></div>
- <h2>Win a chair beside Papa</h2><p>The bots that come in play each other, and the two winners take the seats on either side of Papa Urtusk at the last table. They might even get portraits of their own. Other good ones can fill other seats in the game.</p>
- <h2>Send it in</h2><p>Sending opens a public GitHub issue with your code in it. A person reads every bot before it goes in the game. By sending it you agree that it can ship in Dragonsleep, under the game’s licence (CC BY-NC-SA 4.0), with the name you put in <code>by</code>.</p><div class="acts"><a class="btn" id="send" target="_blank" rel="noopener" href="#">Send this bot to GrimGriz</a></div></div>
+ <h2 id="sendin">Send it in</h2><p>Sending opens a public GitHub issue with your code in it. A person reads every bot before it goes in the game. By sending it you agree that it can ship in Dragonsleep, under the game’s licence (CC BY-NC-SA 4.0), with the name you put in <code>by</code>. Use the same name on every bot you send.</p><div class="acts"><a class="btn" id="send" target="_blank" rel="noopener" href="#">Send this bot to GrimGriz</a></div></div>
  <div class="ref"><h2>What you can write</h2><dl>
  <dt><code>name</code>, <code>by</code>, <code>say</code></dt><dd>Your gambler’s name, yours, and one line about how they play.</dd>
  <dt><code>knobs</code></dt><dd>The easy way: numbers only, no code. The starter lists them.</dd>

@@ -7,7 +7,7 @@ determine those two".
 READ EVERY BOT BEFORE YOU RUN IT: it is a stranger's code. It runs in a worker of a page that can reach no network, but that is a wall, not a reading.
 1. THE DOOR: each bot alone against three house gamblers, 200 games. One that does not load, never ends, or has more than one fault in twenty games is out, and why is said.
 2. THE TABLES: every bot plays about --games games against others drawn by lot, each as often as the rest; the house fills empty chairs when fewer than four came.
-3. THE FINAL: the best four play --final games together, the chairs moving round. The first two take the chairs. Closer than luck for the second chair is said, not hidden.
+3. THE FINAL: the best four, one a person by the name in `by` (RULED 12-24, on the seat's lean), play --final games together, the chairs moving round. The first two take the chairs. Closer than luck for the second chair is said, not hidden.
 Prints the standings; exits 1 when it could not be decided. Run it again with another --seed to see whether it holds."""
 import argparse, asyncio, glob, importlib.util, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -70,7 +70,12 @@ async def cup(bots, games, final, seed):
         r = await run(field, lots(len(field), games, rnd), seed + 1)
         if 'wins' not in r: res['broke'] = 'the tables: %s' % r; await br.close(); return res
         rows = sorted(({'name': b['name'], 'by': b.get('by', ''), 'house': b.get('house', False), 'k': k, 'played': r['played'][k], 'share': r['wins'][k] / r['played'][k]} for k, b in enumerate(field)), key=lambda x: -x['share'])
-        res['tables'] = rows; top = [field[x['k']] for x in rows[:4]]
+        res['tables'] = rows; top, seen = [], set()
+        for x in rows: # (one a person in the final, by the name they put in `by`)
+            me = x['by'].strip().lower()
+            if len(top) < 4 and not (me and me in seen): top.append(field[x['k']]); seen.add(me)
+        while len(top) < 4 and house: top.append(house.pop())
+        if len(top) < 4: res['broke'] = 'fewer than four people for a final'; await br.close(); return res
         r = await run(top, [[(k + g) % 4 for k in range(4)] if g // 4 % 2 else [(g - k) % 4 for k in range(4)] for g in range(final)], seed + 2); await br.close()
         if 'wins' not in r: res['broke'] = 'the final: %s' % r; return res
         fin = sorted(({'name': b['name'], 'by': b.get('by', ''), 'house': b.get('house', False), 'wins': r['wins'][k], 'share': r['wins'][k] / final} for k, b in enumerate(top)), key=lambda x: -x['wins'])

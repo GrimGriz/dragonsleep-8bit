@@ -325,7 +325,7 @@
       var go = btn(here ? 'Back to your chair' : !open ? 'Win the table before it' : st.purse < cost ? 'Needs ' + cost + ' silver' : 'Sit down: ' + cost + ' silver, ante ' + t.ante, function () { sit(i, here ? st.table.S : null); });
       go.id = 'sit' + i; go.disabled = !here && (!open || st.purse < cost || !!st.table); c.append(hd, f, u, go); g.appendChild(c);
     });
-    var tx = document.createElement('div'), it = document.createElement('div'); it.className = 'intro'; tx.append(h, p); if (st.beat && !st.table) tx.appendChild(realm()); var wk = document.createElement('a'); wk.className = 'bots'; wk.href = 'cards-bots.html'; wk.textContent = 'Write a bot, or have your AI write one, and bring it to the table'; tx.appendChild(wk); it.append(tx, hs); b.append(it, g);
+    var tx = document.createElement('div'), it = document.createElement('div'); it.className = 'intro'; tx.append(h, p); if (st.beat && !st.table) tx.appendChild(realm()); var wk = document.createElement('a'); wk.className = 'go bots'; wk.href = 'cards-bots.html'; wk.textContent = 'Bring a bot, win a chair beside Papa'; tx.appendChild(wk); it.append(tx, hs); b.append(it, g);
   }
 
   function rules() {

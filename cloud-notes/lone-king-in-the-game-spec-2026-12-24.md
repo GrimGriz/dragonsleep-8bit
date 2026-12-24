@@ -123,7 +123,8 @@ Benches: the tricks each made and missed with the die pinned; caught, saved; cau
 - **How they come:** the workshop's button opens a GitHub issue titled `Bot: <name>` with the code in it. A person reads each one before anybody runs it.
 - **How it is decided:** each accepted bot saved as one `.js` file in a folder, then `python dev/cards-cup.py <folder>`. A check at the door, tables drawn by lot, and a final of the best four; the first two take the chairs. It says when second and third are closer than luck.
 - **What the winners replace:** Venn Hale and Korvin at Papa's table (`L.TABLES[3]`, `deep16/cards-rules.js`). Until there is a portrait they need a face from the ones in the game.
-- **Not decided:** how many other slots there are (his X), when entries close, whether one person may send several, whether the winners sit at Papa's table inside the game or only in the card game by itself.
+- **Ruled** (*"Agree with the leans, those chosen for X will get to know what NPC plays their strat"*): entries close January 31, 2027. X is up to nine, the other gamblers' chairs, for bots that play in a style nobody there has. One person may send several, one of them in the final. Whoever is picked is told which character plays their strategy.
+- **Not decided:** whether the winners sit at Papa's table inside the game or only in the card game by itself.
 
 ## Open questions, his to answer
 
