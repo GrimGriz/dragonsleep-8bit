@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-24
 
+- 2026-12-24 · `d586dd24` · the second game's house · The offer to the bot people on the workshop's page and in the lobby; the card `eyes-bot-workshop-1224` (a cloud seat) · *"Agree with the leans, those chosen for X will get to know what NPC plays their strat"*
 - 2026-12-24 · `46095cb4` · the second game's house · The cup, `dev/cards-cup.py`, and the prize on the workshop's page (a cloud seat) · *"We have X number of NPC slots to fill, the "winners" get the two slots next to urtusk, we might make them portraits."*; *"They'll compete internally to determine those two"*
 - 2026-12-24 · `cfcdc117` · the second game's house · LONE KING's bot workshop, `deep16/cards-bots.html` (a cloud seat) · *"can we do easy peasy hooks for "have your bot develop a strategy to be included in the DragonSleep release"?"*; *"I think the bot folk will want to opt to script all 4 seats"*
 - 2026-12-24 · `c6a4264f` · the second game's house · LONE KING: a joker doubles the round's ante, two triple it, the peasant tax with it; the page's scripts stamped (a cloud seat) · *"What about a joker doubles the ante, with two tripling it"*; *"Jokers in"*
