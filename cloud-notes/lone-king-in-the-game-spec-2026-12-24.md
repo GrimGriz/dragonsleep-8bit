@@ -110,10 +110,12 @@ The seat's lean is 2: it uses a number the game has, and Papa doesn't sit down w
 
 Benches: the tricks each made and missed with the die pinned; caught, saved; caught, fought, won, back at the same round with the same cards; caught, fought, lost, the silver in the pot; the party's silver before and after to the coin.
 
-## His calls
+## Open questions, his to answer
 
-1. The silver: leave it, renown, or pay once?
-2. PALM A CARD: an ace or a 10, or may it take a king?
-3. Caught twice in a day goes straight to the sand?
-4. The fighter's line: his, or drafted for him to see?
-5. The name. LONE KING is the seat's.
+Asked 2026-12-24 and stored here on his word: *"Store the in game questions with the spec."* None is answered yet. The seat's leans are leans, not rulings.
+
+1. **The silver.** All four tables pay about 1,680 silver in total. Leave it, require renown for the bigger tables, or pay the full pot only once? *Lean: renown.*
+2. **The palm.** May PALM A CARD take a king, or only an ace or a 10? A king once a game adds about 6 points to the win rate; every turn, it wins 55 to 67% of games. *Lean: an ace or a 10, though that edge may prove too small.*
+3. **Caught twice in a day.** Does the second time skip the save and go straight to the sand? *Lean: yes.*
+4. **The fighter's line** before the bout: does Griz write it, or does a seat draft it for him to see? *No lean.*
+5. **The name.** LONE KING is the seat's working name. *No lean.*
