@@ -110,6 +110,14 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  .mid{gap:6px 12px}.under{grid-template-columns:minmax(0,1fr)}header strong{font-size:19px}
  .acts button{padding:10px 14px}
 }
+/* a wide screen that is not tall (a laptop's): faces, cards and gaps drawn in, so the whole table and the hand stand over the buttons */
+@media(min-width:701px) and (max-height:960px){
+ :root{--card:clamp(40px,min(5.4vw,7.6vh),76px)}
+ header{padding:4px 16px}.felt{padding:6px 20px;border-width:8px}.seat{padding:2px 4px}.seat .pic{height:clamp(64px,13.5vh,130px)}.seat .who{font-size:16px}.seat .stat{font-size:14px}.tags{min-height:20px}.row{margin-top:2px}
+ .mid{margin:6px auto;gap:4px 20px}.word{min-height:3.4em}.pot b{font-size:clamp(30px,5.4vh,50px)}.word .say{font-size:19px}
+ .me{--card:clamp(42px,min(6vw,8.2vh),80px);align-items:center}.me .pic{height:clamp(44px,8.6vh,84px)!important}
+ .hand .card{--card:clamp(40px,min(5.4vw,7.8vh),76px)}.hand{padding:4px 8px 0}.lbl{margin-top:2px}.acts{margin-top:4px;padding:6px 8px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 </style>
 </head>
