@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-24
 
+- 2026-12-24 · `c6a4264f` · the second game's house · LONE KING: a joker doubles the round's ante, two triple it, the peasant tax with it; the page's scripts stamped (a cloud seat) · *"What about a joker doubles the ante, with two tripling it"*; *"Jokers in"*
 - 2026-12-24 · `dcd89862` · the second game's house · LONE KING: HOLDING COURT, the peasant tax when a king comes out, and the tells (a cloud seat) · *"Holding court and peasant tax if you can't come to the ball"*; *"Have at least a face card on deck"*; *"Yes, build Holding Court and the tells, then ship"*
 - 2026-12-24 · `dcd89862` · eyes on the screen · The card before the ship: `eyes-lone-king-1224`, by his hands; the eyes list empty (a cloud seat)
 - 2026-12-24 · `efa105b6` · the second game's house · LONE KING, the card game, `deep16/cards.html`; its in-game spec in `cloud-notes/` (a cloud seat) · *"Build a version that is just the card game that starts you with 100 silver, progressing from the 1 silver ante, to 2 then 5 then 20 to play against papa urtusk. Use game portraits and bots that use different strategies"*
