@@ -10,64 +10,76 @@ room: a cloud seat Griz opened, branch `claude/dazzling-mccarthy-s38qpj`. Nothin
 
 ("ask" read as "all".)
 
+The same day, on the six questions below:
+
+*"We also need an adjacent number of warding wizards, ripples getting the first two with tentacles in one go might be a thing. The turned into critters retreating into the warding place is the aforementioned limping*
+
+*Your lean is the right read, that wagon meets mirrelle (she's old one warlock in play, right?) and mirror from tower up to serve/boost Mr ripples*
+
+*3 player cut away*
+*4 we'll see*
+*5 one turned into a mountain to imprison Rhollor before, now hunts him in the afterlife*
+*6 yes, they're cleric flock and turn too"*
+
 ## What it meets in the repo
 
 - **It answers his own hold**, 2026-11-14: *"I can't see past Ripples at the Warded Fort yet"* (PATCHLOG). The second game's ending page was held on the same line.
-- **It moves an older word**, 2026-11-07 (`deep16/js/world.js`, W.VESSEL's head): *"gets his butt kicked at the warded place, he'll head down to the underground route after licking his wounds for a while"*. In the new pour he is shredded, and what goes down is the mirror, as made things. Question 1.
+- **It is the older word**, 2026-11-07 (`deep16/js/world.js`, W.VESSEL's head): *"gets his butt kicked at the warded place, he'll head down to the underground route after licking his wounds for a while"*. RULED 12-25: the critters going in are that limping. So the critters are what is left of him, and he is not finished.
 - **The clerics are already in the game.** The road's werewolf is a Black Mountain cleric; Rhollor feeds off the prayers to the Empty Seat and gives them the shift (`deep16/data/foes.js`, the werewolf's `src`). The shift from priest to hybrid is drawn and plays in a fight now, and a dead one goes back to the priest.
 - **The wards.** From the cave side they read as holding something out or in, and the reader can't tell which (`PLAN.md` 11, `hw_fortfoot`). With Rhollor coming out of the place, the answer is both.
-- **The clock.** He is held at the fort from 12:30 on day 12. The Old One's wagon (`dm2`, the Mirror's lady) enters the Snoot on day 14 and is ruled north to the tower in Silverton. Question 2.
+- **The clock.** He is held at the fort from 12:30 on day 12. The Old One's wagon (`dm2`, the Mirror's lady) enters the Snoot on day 14 and is ruled north to the tower in Silverton; from there it climbs to the fort (RULED 12-25), so the scene is some days after 14.
 
-## The beats
+## The beats (re-cut on his answers)
 
-One cut scene, his words over the picture, the fort behind (the 12-09 dialog rule). Six clerics is a LEAN: his count needs at least five, and six leaves two for the second howl.
+A cut scene for the player alone, a cut-away; words over the picture, the fort behind (the 12-09 dialog rule). Six clerics and six warding wizards: the six is a LEAN, "an adjacent number" read as about as many. All twelve are Rhollor's flock, and all of them turn.
 
 1. **He feeds.** Mr. Ripples stands at the wall, still. The wards light where he faces them and go out one at a time, slowly.
-2. **The wagon.** It comes up the Coldridge with the Mirror's lady on the bench and the glass standing in the bed. She turns it to the wall. The wards go out in rows.
-3. **The defenders.** Six clerics from the road, the warding wizards with them. The wizards go to the wall and light wards again; the clerics go for the wagon. Bolts from the entourage.
-4. **Two fall. The first howl.** One cleric, then a second. The other four stop fighting, put back their heads and howl, and shift. They go through the entourage, and through the glass. It breaks across the road. Mr. Ripples does not turn round (LEAN).
-5. **Two more fall. The second howl.** This time he does it himself (LEAN). They go down as wolves and lie there as priests. The last two howl again, and something inside the wall answers.
-6. **Rhollor.** The wards that are left go out together, from the inside. He comes out and tears Mr. Ripples to pieces. The stars in the hide go out as each piece lands (LEAN).
-7. **The light.** Not long after: day comes up the road too early. The good one arrives, and Rhollor runs. LEAN: no fight between them. He looks, and he goes.
-8. **Meanwhile, the glass.** Same moment, low camera, while everyone looks at the light. The pieces turn over, stand up on legs, and go in at the open wall, one after another. The last is very small. Nobody saw. Cut.
+2. **The wagon.** The Old One's own comes up the Coldridge from the Tower in Silverton, Mirelle aboard and the Tower's mirror standing in the bed. It is turned to the wall. The wards go out in rows, and he is bigger for it (LEAN).
+3. **The flock.** Clerics and wizards from the road. The wizards light wards again; the clerics go for the wagon. Bolts from the entourage.
+4. **Two fall in one lash. The first howl.** His two tendrils go out together, one cleric and one wizard (his "might be a thing"; which two is a LEAN). The other ten howl and shift. They go through the entourage, and through the glass. It breaks across the road.
+5. **Two more fall. The second howl.** They go down as wolves and lie there as people. The last eight howl again, and something inside the wall answers.
+6. **Rhollor.** The wards that are left go out together, from the inside. He comes out and tears Mr. Ripples to pieces.
+7. **The mountain.** Not long after, the one who once became a mountain to hold Rhollor arrives, and Rhollor runs with that one after him. LEAN: the ground moves first, and the figure is stone and very large. No fight.
+8. **Meanwhile, what is left.** Low camera, while everyone looks up. The pieces of the mirror turn over, stand up on legs, and limp in at the open wall, one after another. Cut.
 
-LEAN on the close: the last shot is the door with no handle at the caves' end, from the party's side, and something scratching on the other side of it. That puts the made things on the road the party can already walk.
+LEAN on the close: the last shot is the door with no handle at the caves' end, from the party's side, and something scratching on the other side of it.
 
 ## Words, drafted (few on purpose)
 
 - 1: "It has been standing there since noon the day before yesterday. The wall is darker than it was."
 - 2, the lady: "We brought you the rest of it."
 - 3, a warding wizard: "Hold the wall! Never mind him, hold the WALL!"
-- 4: "They were praying. It was never clear, before, to what."
+- 4: no words. Everyone there knew.
 - 5: "Two of them left. They call again. This time it is not each other they are calling."
 - 6: no words.
-- 7: "Morning, four hours early." Then the good one, to the broken wall: "Out. You were not asked here."
-- 8: "Everyone was looking at the light."
+- 7: "The mountain has been looking for him." Then the voice, to Rhollor: "There you are."
+- 8: "Everyone was looking up."
 
 ## In stock, and wanted
 
 | Piece | Have | Want |
 |---|---|---|
-| Mr. Ripples | idle and walk (`ripples_blend_p1`, a review sheet), the mirror ripple in code | the shredding: pieces, or done in code from his own frames |
+| Mr. Ripples | idle and walk (`ripples_blend_p1`, a review sheet) with the two tendrils' lash in the idle, frames 4 and 5; the mirror ripple in code | the shredding: pieces, or done in code from his own frames |
 | The clerics | `werewolf_p1`: priest, shift, bite, claws, falls | a howl row |
-| The wizards | `npcwizard_*`, `eldermage_p1` | nothing |
-| The wagon and the lady | `dmwagon_p1`, `dmladymirror_p2`, `dominion_p2` | the great mirror, whole and broken |
+| The wizards | `npcwizard_*`, `eldermage_p1` | a howl, and their own shift (the drawn one starts from the priest) |
+| The wagon and its people | `dmwagon_p1`, `dmladymirror_p2`, `dominion_p2` | Mirelle, unless she is Amara (`amara_p2`); the mirror, whole and broken |
 | The made things | wolf, worg, hyena, stirge, wisp, each in three states | shards standing up into them (code first) |
 | The fort's front | no map found in `maps.js` | the wall, the gate, the wards lit and dark |
 | Rhollor | nothing, not even his symbol (`deep16-dream-polish.md`) | the figure, an emerging and a shred |
-| The good one | nothing | LEAN: light and a silhouette, no face |
+| The one who was a mountain | nothing | the figure, or LEAN: a silhouette the size of the ridge |
 
 ## For the seat that builds it
 
-- After the scene the Vessel is gone, and the code holds him at the fort for good: `W.vesselAt` and the meeting on the road (`js/ripplesfight.js`, which counts a held Vessel) both have to stop at the scene's hour. The makings already on the map wither on their own clock.
-- A party standing at the fort that day needs an answer (question 3).
+- After the scene he is no longer standing at the fort, and the code holds him there for good: `W.vesselAt` and the meeting on the road (`js/ripplesfight.js`, which counts a held Vessel) both have to stop at the scene's hour. The makings already on the map wither on their own clock.
+- A party standing at the fort that day needs an answer: the scene is the player's, not theirs. LEAN: it waits until they are elsewhere.
 - No kit for Mr. Ripples is needed: he fights nobody by the rules.
 
-## Questions that change the build
+## Answered, 2026-12-25
 
-1. **Is he gone for good?** LEAN: yes. The 11-07 "heads down to the underground route" becomes the glass going down in his place.
-2. **Which wagon?** LEAN: the Old One's own, `dm2`. The tower in Silverton is where it picks up the mirror; then it comes up the Coldridge, some days after 14.
-3. **Who sees it?** LEAN: the player, as a cut-away on the clock's day; the party learns of it afterwards from the road.
-4. **Is it the second game's ending, or the turn into its last stretch?** LEAN: the turn. Beat 8 opens something, and an ending should shut something.
-5. **Which god is the goody two shoes?** The repo has only an unnamed sun god (Aurdin's); the realm wiki is not in the cloud. The light in beat 7 assumes the sun god.
-6. **Do the wizards know what the clerics are?** LEAN: no, not until the first howl.
+1. He is not gone: the critters are him, limping. 2. The Old One's wagon, by way of the Tower, with Mirelle and the mirror. 3. The player, a cut-away. 4. Ending or turn: *"we'll see"*, open. 5. The one who became a mountain to imprison Rhollor. 6. The wizards know, and turn too.
+
+## Still open
+
+1. **Mirelle or Amara?** In this repo the Old One's warlock in play is Amara (the pact of the Mirror, invented.json `pact-of-the-mirror`), and her wagon's own road ends at the Tower. Mirelle is named once, in `deep16-art-wanted.md`, as the one who holds the chief from behind while Serica takes his eye; nothing here gives her a class or a patron, and she is not on the grid. The realm wiki may say more.
+2. **Which mountain, and is it still standing?** The map has a lone mountain, the stone monks', far to the south-west; nothing in the repo ties it to Rhollor. The name of the one who became it is not in the repo either.
+3. **"In the afterlife":** read as the hunt going on past death, in the gods' own country, with this scene the one time it crosses the road.
