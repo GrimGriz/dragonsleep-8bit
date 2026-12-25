@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `7d7f51a2` · the second game's house · LONE KING: an ace comes to the table only by stepping in for a jack (a cloud seat) · *"I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."*
+- 2026-12-25 · `7d7f51a2` · the second game's house · LONE KING: the play history saved when a table ends (a cloud seat) · *"Button to save play history when a table ends"*; *"Those can go live"*
 - 2026-12-25 · `d14a69cb` · the second game's house · LONE KING: splash damage (a cloud seat) · *"Make it so the second card has to be one less than you have left and 2 max, automatically takes out next highest available if card, splash damage"*
 - 2026-12-25 · `d14a69cb` · the second game's house · LONE KING: the armed ace (a cloud seat) · *"I think the ace should do 11 damage on the round after it appears if no one spends at least a 2 to take it out"*
 - 2026-12-25 · `d14a69cb` · the Pocket DM · THE CARD TABLES and THE BOT WORKSHOP in both tables' DOORS; bench `pocketdm1009` (a cloud seat) · *"Is the card bench a pocket DM door yet?"*
