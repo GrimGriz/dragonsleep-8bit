@@ -33,6 +33,7 @@ Every seat's notes file ends with a **For the next seat** section (10-03): the g
 
 | job | branch | state |
 |---|---|---|
+| the Warded Fort, Mr. Ripples' end (Griz's pour of 12-25, in beats; *"File this pour for back to desktop"*) | `claude/dazzling-mccarthy-s38qpj` | FILED, nothing built, waits for the desk: `cloud-notes/road-to-deepholm/THE-WARDED-FORT-2026-12-25.md`, its head says what the desk does |
 
 ## Queued (ruled, not started)
 
