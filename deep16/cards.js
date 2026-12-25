@@ -15,8 +15,10 @@
   try { var got = PROBE || HOST != null ? null : JSON.parse(localStorage.getItem(KEY)); if (got && got.v === 1) st = Object.assign(st, got); } catch (e) { /* no storage: play without it */ }
   function save() { if (PROBE || HOST != null) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* the same */ } }
 
+  var TR = null; // (the tricks of a table in the Hex, below)
   if (HOST != null) {
     st.purse = Math.max(0, +QP('silver') || 0) + L.TABLES[HOST].ante * L.BUY; st.sound = !/[?&]mute\b/.test(location.search); document.documentElement.classList.add('host');
+    var tq = QP('tr').split(',').map(Number); if (tq.length === 5) TR = { used: false, dc: +QP('dc') || 12, v: { read: tq[0], count: tq[1], stare: tq[2], palm: tq[3], talk: tq[4] }, again: /[?&]again\b/.test(location.search), stare: null };
     var hw = HEROES.map(function (q) { return q[1].toLowerCase(); }).indexOf(QP('who')); if (hw < 0) { HEROES.push(['', QP('name') || 'You']); hw = HEROES.length - 1; } st.hero = hw;
   }
 
@@ -195,8 +197,66 @@
         var e = btn('End my turn', function () { answer(null); }); e.id = 'go'; a.appendChild(e);
       }
     }
+    if (TR && !TR.used && mode && (mode.kind === 'hit' || (mode.kind === 'lay' && S.dealt))) { var tb = btn('A trick', tricks, true); tb.id = 'trick'; a.appendChild(tb); }
     if (WATCH) { $('leave').appendChild(btn('Back to the workshop', function () { location.href = 'cards-bots.html'; }, true)); return; }
     if (S && !S.end) { var w = btn(HOST != null ? (leaving ? 'Leaving when a pot is taken' : 'Leave when a pot is taken') : leaving ? 'Leaving after this round' : 'Leave the table', function () { leaving = !leaving; draw(); }, true); w.setAttribute('aria-pressed', leaving); $('leave').appendChild(w); }
+  }
+  /* THE TRICKS (2026-12-25, a table in the Hex; Griz, 12-24: "options where skill check rolls from players might apply"; "cheating = fighting a fighting slave in the sand (persuasion save
+     first caught)"; the spec's "The tricks"): one a game, the hero's own skill, one d20 against the table's number. READ THEM and STARE THEM DOWN and COUNT THE DECK are lawful; PALM A CARD
+     is cheating, and a miss is caught: the first time that day a Persuasion save, the ante and the card back; missed, or caught again the same day, the sand (js/felt.js FT.sand). */
+  var TRICKS = [
+    { id: 'read', name: 'Read them', skill: 'Insight', at: 'hit', what: 'Learn whether one of them is holding an ace.' },
+    { id: 'count', name: 'Count the deck', skill: 'Investigation', at: 'hit', what: 'Learn how many kings and aces are still in the pile.' },
+    { id: 'stare', name: 'Stare them down', skill: 'Intimidation', at: 'hit', what: 'One of them leaves you alone until your next turn. Miss, and they come for you first.' },
+    { id: 'palm', name: 'Palm a card', skill: 'Sleight of Hand', at: 'lay', what: 'Trade your lowest number for an ace or a 10 from the discards. This is cheating. Miss, and you are caught.' }];
+  function d20() { return window.CARDS.pin && window.CARDS.pin.length ? window.CARDS.pin.shift() : 1 + Math.floor(Math.random() * 20); }
+  function roll(skill, v) { var d = d20(), n = d + v, ok = n >= TR.dc; return { ok: ok, t: HEROES[st.hero][1] + ': ' + skill + ' ' + d + (v < 0 ? ' - ' : ' + ') + Math.abs(v) + ' = ' + n + ' against ' + TR.dc + '. ' }; }
+  var odds = function (v) { return Math.max(0, Math.min(100, (21 - TR.dc + v) * 5)); };
+  function lowest() { return S.P[0].hand.filter(function (c) { return L.rank(c) > 1 && L.rank(c) < 10; }).sort(function (a, b) { return L.rank(a) - L.rank(b); })[0]; }
+  function box(title, text, opts) { // a dialog of the table's own: closing it any other way is the last answer
+    return new Promise(function (done) {
+      var d = $('dlg'), h = document.createElement('h2'), p = document.createElement('p'), e = document.createElement('div'), ans = opts.length - 1; e.className = 'end'; d.textContent = ''; h.textContent = title; p.textContent = text;
+      opts.forEach(function (o, i) { var b = btn(o[0], function () { ans = i; d.close(); }, i > 0); if (o[2]) b.disabled = true; if (o[1]) { var w = document.createElement('div'); w.className = 'tr'; w.append(b, o[1]); e.appendChild(w); } else e.appendChild(b); });
+      d.append(h, p, e); d.onclose = function () { d.onclose = null; done(ans); }; if (!d.open) d.showModal(); var f = e.querySelector('button:not(:disabled)'); if (f) f.focus();
+    });
+  }
+  function told(t, big) { log(t, big ? 'big' : ''); draw(); say(t); }
+  async function tricks() {
+    if (!TR || TR.used || !mode) return;
+    var m = mode, can = function (q) { return q.at === m.kind && (q.id !== 'palm' || (lowest() != null && S.disc.some(function (c) { return L.rank(c) === 1 || L.rank(c) === 10; }))); };
+    var k = await box('One trick a game', 'Each is one roll of the d20 against ' + TR.dc + '.', TRICKS.map(function (q) { return [q.name, q.skill + ', ' + odds(TR.v[q.id]) + '%. ' + q.what + (can(q) ? '' : q.at !== m.kind ? (q.at === 'lay' ? ' Only while you fill your row.' : ' Only while you attack.') : ' Nothing to trade just now.'), !can(q)]; }).concat([['Not now']]));
+    if (mode !== m || k >= TRICKS.length) return;
+    var q = TRICKS[k], who = null, up = L.alive(S).filter(function (i) { return i; });
+    if (q.id === 'read' || q.id === 'stare') { var w = await box(q.name, 'Who?', up.map(function (i) { return [S.P[i].name]; }).concat([['Nobody, after all']])); if (mode !== m || w >= up.length) return; who = up[w]; }
+    if (q.id === 'palm') { var has = [1, 10].filter(function (r) { return S.disc.some(function (c) { return L.rank(c) === r; }); }), c = await box(q.name, 'Your ' + L.say(lowest()) + ' for which?', has.map(function (r) { return [r === 1 ? 'An ace' : 'A 10']; }).concat([['Neither, after all']])); if (mode !== m || c >= has.length) return; who = has[c]; }
+    TR.used = true; var r = roll(q.skill, TR.v[q.id]);
+    if (q.id === 'read') { if (r.ok) look(who, L.has(S.P[who].hand, 1) ? 'concerned' : 'skeptical'); told(r.t + (!r.ok ? S.P[who].name + ' gives nothing away.' : L.has(S.P[who].hand, 1) ? S.P[who].name + ' is holding an ace.' : S.P[who].name + ' has no ace.'), true); }
+    else if (q.id === 'count') { var n = function (x) { return S.deck.filter(function (c) { return L.rank(c) === x; }).length; }, a = n(13), b = n(1); told(r.t + (r.ok ? 'In the ' + S.deck.length + ' cards of the pile: ' + a + (a === 1 ? ' king, ' : ' kings, ') + b + (b === 1 ? ' ace.' : ' aces.') : 'You lose the count.'), true); }
+    else if (q.id === 'stare') { TR.stare = { i: who, ok: r.ok }; look(who, r.ok ? 'concerned' : 'skeptical'); told(r.t + (r.ok ? S.P[who].name + ' looks away, and will leave you alone until your next turn.' : S.P[who].name + ' doesn\u2019t like that, and will come for you first.'), true); }
+    else {
+      var low = lowest(), got = S.disc.filter(function (c) { return L.rank(c) === who; })[0], P = S.P[0];
+      if (r.ok) { P.hand.splice(P.hand.indexOf(low), 1, got); S.disc.splice(S.disc.indexOf(got), 1, low); draft = P.front.slice(); told(r.t + 'Nobody sees. The ' + L.say(low) + ' is gone, and ' + (who === 1 ? 'an ace is' : 'a 10 is') + ' in your hand.', true); return; }
+      draft = P.front.slice(); told(r.t + 'A hand closes on your wrist. You are caught.', true); S.P.forEach(function (p, i) { if (i) look(i, 'skeptical'); });
+      if (!TR.again) {
+        await box('Caught', r.t + 'The whole table has seen the card. You can still talk: Persuasion, ' + odds(TR.v.talk) + '%.', [['Talk your way out of it']]);
+        var s = roll('Persuasion', TR.v.talk), pay = Math.min(P.silver, L.ante(S)); TR.again = true;
+        if (s.ok) { P.silver -= pay; S.pot += pay; told(s.t + 'They let it go for the price of an ante: ' + pay + ' silver into the pot, and the card back where it was.', true); window.parent.postMessage({ type: 'lk:caught' }, '*'); return; }
+        await box('The sand', s.t + 'Nobody at the table believes a word. The Hex has one answer for a cheat: alone, on the sand, to a knockout. Win, and your chair is waiting. Lose, and your silver stays on the table.', [['Go down to the sand']]);
+      } else await box('The sand', r.t + 'Caught twice in one day, and nobody wants to hear it. Alone, on the sand, to a knockout. Win, and your chair is waiting. Lose, and your silver stays on the table.', [['Go down to the sand']]);
+      log(HEROES[st.hero][1] + ' goes down to the sand.', 'big'); hold = true; window.parent.postMessage({ type: 'lk:sand', silver: P.silver }, '*');
+    }
+  }
+  var hold = false;
+  if (HOST != null) window.addEventListener('message', function (e) { if (e.source === window.parent && e.data && e.data.type === 'lk:back' && hold) { hold = false; told('Back from the sand. Nobody at the table says a word.', true); prompt(); } });
+  // a gambler stared at: he can't see you to attack you; one who took it badly sees only you, for his first attack
+  function stared(i, k) {
+    var q = TR && TR.stare; if (!q || q.i !== i || k !== 'hit') return S;
+    if (!q.ok && q.done) return S; var c = Object.assign({}, S, { P: S.P.map(function (p, j) { return (q.ok ? j === 0 : j !== 0 && j !== i) ? Object.assign({}, p, { out: true }) : p; }) }); return c;
+  }
+  async function askBot(i, k) {
+    var s = stared(i, k), a = await bots[i - 1].ask(k, i, s);
+    if (s !== S && !TR.stare.ok) { TR.stare.done = true; if (!a) a = await bots[i - 1].ask(k, i, S); }
+    return a;
   }
   function prompt() {
     if (!mode) return;
@@ -217,7 +277,7 @@
 
   // ------------------------------------------------------------ what happened, shown
   async function tell(ev) {
-    var i = ev.i, t; note(ev);
+    var i = ev.i, t; note(ev); if (ev.t === 'turn' && i === 0 && TR) TR.stare = null;
     if (ev.t === 'dealt') { draw(); return; }
     if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (!oth(S.lead) ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, oth(k) ? 'skeptical' : 'idle'); }); draw(); await pause(1000); return; }
     if (ev.t === 'turn') { S.P.forEach(function (p, k) { look(k, k === i ? 'attentive' : oth(k) ? 'skeptical' : 'idle'); }); if (oth(i)) { say(nm(i) + '\u2019s turn.'); draw(); await pause(450); } return; }
@@ -273,7 +333,7 @@
     $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw(); window.scrollTo(0, window.innerWidth <= 700 ? $('game').offsetTop : 0); // (a phone: the table's own top, the header scrolled off)
     var walked = false;
     await L.play(S, {
-      ask: function (k, i) { return i === 0 ? askMe(k) : bots[i - 1].ask(k, i, S); },
+      ask: function (k, i) { return i === 0 ? askMe(k) : askBot(i, k); },
       tell: tell,
       left: function () { return S.P[0].out; },
       round: function () {
@@ -381,7 +441,7 @@
       '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> your jacks and kings can attack while she stands. Once a turn she keeps one attacker on the table, a king first, then a jack, then your hardest hitter. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. That is the only way an ace comes to the table: you never lay one. If nobody spends 2 to knock him out, he is <b>armed</b> the next round and hits for 11, though a jack stops him then like anyone else.</li>' +
       '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li><li><b>The stakes:</b> one joker doubles the ante for that round, and a second triples it. Everyone pays the difference at once, and the peasant tax goes up with it. If you can\u2019t cover it, you pay what you have left.</li></ul>' +
       '<h3>Faces</h3><p>Everyone at the table has a habit, and some of them mean an ace in hand. Some mean nothing. The better the table, the less it shows.</p>' +
-      '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. ' + (HOST != null ? 'You may get up with the silver in front of you only when a pot has just been taken, and so may the others. The house keeps 5% of each pot won, in whole silver.' : 'You may leave after any round with the silver in front of you, but only winning the table opens the next.') + '</p><div class="end"></div>';
+      '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. ' + (HOST != null ? '</p><h3>Tricks</h3><p>One a game, on your turn, by the skill of whoever sits: read a player for an ace, count the kings and aces left in the pile, stare somebody down, or palm a card. Only palming is cheating. Get caught and you talk your way out, or you fight for your chair on the sand.</p><h3>Getting up</h3><p>You may get up with the silver in front of you only when a pot has just been taken, and so may the others. The house keeps 5% of each pot won, in whole silver.' : 'You may leave after any round with the silver in front of you, but only winning the table opens the next.') + '</p><div class="end"></div>';
     d.querySelector('.end').appendChild(btn('Close', function () { d.close(); })); d.showModal(); d.scrollTop = 0;
   }
   function chrome() { $('bFast').textContent = st.fast ? 'Quick' : 'Steady'; $('bFast').setAttribute('aria-pressed', st.fast); $('bFast').setAttribute('aria-label', 'Speed: ' + (st.fast ? 'quick' : 'steady')); $('bSound').textContent = 'Sound ' + (st.sound ? 'on' : 'off'); $('bSound').setAttribute('aria-pressed', st.sound); }
@@ -399,7 +459,7 @@
     else if (!want) $('go').click();
     else { want.from.forEach(function (k) { seatEls[0].row.children[k].click(); }); var q = $('queen'); if (q && q.checked !== want.queen) q.click(); var te = seatEls[want.to].row.children[want.at]; if (te.tagName !== 'BUTTON' || !te.classList.contains('can')) err('the target does not light'); te.click(); if (mode && mode.kind === 'hit' && sel.length) { err('the attack was not taken'); answer(null); } }
   }
-  window.CARDS = { sit: sit, get S() { return S; }, get st() { return st; } };
+  window.CARDS = { sit: sit, bot: askBot, get S() { return S; }, get st() { return st; } };
   // KEYS AND THE PAD at a table in the Hex, where the rest of the game is played so: the arrows or WASD (the pad's cross or stick) go to the nearest button that way, E or Enter (A) presses
   // it. The table is drawn anew at every step, so the place is kept, not the button
   function steer() {

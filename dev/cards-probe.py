@@ -78,6 +78,52 @@ async def hexfloor(br, base):
     out.append((not errs, 'no errors on the floor or at the table: %s' % errs)); return out
 
 
+async def tricks(br, base):
+    """The four tricks, being caught and the sand (12-25, cards.js THE TRICKS, js/felt.js FT.sand): the die pinned, the bout stood in for."""
+    out, errs = [], []
+    async def seat(silver='100', init=''):
+        pg = await (await br.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+        await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=' + silver); await pg.wait_for_function("window.D16 && D16.roam && D16.roam.def && D16.roam.def.hexIn === 2", timeout=40000)
+        await pg.evaluate("() => { var D = D16, B = D.scenes.find(function (s) { return s.roam; }), t = B.roam.token; t.x = 7; t.y = 5; B.roam.fw = [1, 0]; window.BOUTS = []; window.ENDS = []; D.hex.bout = function* (B, r) { BOUTS.push(r.c.foe); yield 1; return ENDS.shift(); }; D.hex.toDavos = function* (B, u) { window.DAVOS = u.name; yield 1; }; " + init + " }")
+        await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(500); await pg.keyboard.press('Digit3'); await pg.wait_for_timeout(200)
+        if not await pg.query_selector('iframe'): await pg.keyboard.press('KeyE')
+        f = await (await pg.wait_for_selector('iframe', timeout=9000)).content_frame(); await f.wait_for_selector('#go'); await f.evaluate("() => { CARDS.st.fast = true; CARDS.st.sound = false; }"); return pg, f
+    async def to(pg, f, want): # (the page's own buttons till it asks for an attack, or for a row)
+        for _ in range(300):
+            k = await f.evaluate("""(want) => { if (document.getElementById('dlg').open) return 'box'; var a = document.getElementById('acts'), t = a.textContent, g = document.getElementById('go'), k = /Lay these/.test(t) ? 'lay' : /End my turn/.test(t) ? 'hit' : /Hold it/.test(t) ? 'joker' : /Done/.test(t) ? 'swap' : ''; if (!g || (k === want && CARDS.S.dealt)) return g ? k : '';
+              if (k === 'lay') { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); } else if (k === 'joker') a.children[1].click(); else if (k === 'swap') g.click(); else if (k === 'hit') g.click(); return ''; }""", want)
+            if k == want: return True
+            await pg.wait_for_timeout(50)
+        return False
+    async def pick(pg, f, *names):
+        for n in names: await f.click('dialog[open] button:has-text("%s")' % n, timeout=5000); await pg.wait_for_timeout(40)
+    said = "() => [].slice.call(document.querySelectorAll('#log li')).slice(-1)[0].textContent"
+    async def palm(pg, f, pins, *names): # (a gap in the row, an ace and a 10 in the discards, a 2 in hand)
+        await to(pg, f, 'hit'); await f.evaluate("(p) => { var S = CARDS.S, P = S.P[0]; S.disc = S.disc.concat(P.hand, [P.front[0]], [1, 10]); P.front[0] = null; P.hand = [2, 3, 6, 7, 8, 9, 12]; document.getElementById('go').click(); CARDS.pin = p; }", pins); await to(pg, f, 'lay'); await f.click('#trick'); await pick(pg, f, 'Palm', *names)
+    async def lawful():
+        pg, f = await seat(); await to(pg, f, 'hit'); none = await f.evaluate("() => { document.getElementById('trick').click(); return [].slice.call(document.querySelectorAll('#dlg .tr button')).map(function (b) { return b.disabled; }); }")
+        r = await f.evaluate("() => { CARDS.pin = [20]; CARDS.S.P[1].hand[0] = 1; return 1; }"); await pick(pg, f, 'Read', 'Casper'); a = await f.evaluate(said); gone = await f.evaluate("() => !document.getElementById('trick')")
+        out.append((none == [False, False, False, True] and 'is holding an ace' in a and gone, 'READ THEM made tells the truth, and the one trick is spent; the palm waits for the refill: ' + a)); await pg.close()
+        pg, f = await seat(); await to(pg, f, 'hit'); await f.evaluate("() => { CARDS.pin = [20]; }"); want = await f.evaluate("() => [13, 1].map(function (r) { return CARDS.S.deck.filter(function (c) { return LoneKing.rank(c) === r; }).length; })"); await f.click('#trick'); await pick(pg, f, 'Count'); a = await f.evaluate(said)
+        out.append((': %d king' % want[0] in a and ' %d ace' % want[1] in a, 'COUNT THE DECK counts the pile: %s %s' % (want, a[-70:]))); await pg.close()
+    async def stare():
+        res = []
+        for die in (20, 1):
+            pg, f = await seat(); await to(pg, f, 'hit'); await f.evaluate("(d) => { CARDS.pin = [d]; }", die); await f.click('#trick'); await pick(pg, f, 'Stare', 'Old Hob')
+            res.append(await f.evaluate("async () => { var S = CARDS.S, n = [0, 0, 0, 0, 0], first; S.P[0].front = [2, 3, 4, 5]; S.P[1].front = [11, 8, 9, 7]; S.P[3].front = [6, 8, 4, 7]; S.P[2].front = [10, 9, 8, 7]; S.turn = { i: 2, tapped: [], queen: false }; for (var k = 0; k < 60; k++) { var a = await CARDS.bot(2, 'hit'); if (!k) first = a && a.to; n[a ? a.to : 4]++; } return [n[0], first]; }")); await pg.close()
+        out.append((res[0][0] == 0 and res[1][1] == 0, 'STARE THEM DOWN made: never attacks you in 60 asks; missed: you first: %s' % res))
+    async def caught():
+        pg, f = await seat(); await palm(pg, f, [20], 'An ace'); h = await f.evaluate("() => CARDS.S.P[0].hand.map(LoneKing.rank)"); out.append((1 in h and 2 not in h and len(h) == 7, 'PALM A CARD made: the 2 for an ace, seven still in hand: %s' % h)); await pg.close()
+        pg, f = await seat(); await palm(pg, f, [-30, 20], 'A 10', 'Talk'); await pg.wait_for_timeout(100); a = await f.evaluate(said); h = await f.evaluate("() => CARDS.S.P[0].hand.map(LoneKing.rank)")
+        g = await pg.evaluate("() => { var g = D16.top(); return [g.caught, g.away, BOUTS.length]; }"); out.append(('price of an ante' in a and 2 in h and 10 not in h and g == [True, None, 0], 'caught the first time and talked out of it: an ante, the card back, no bout: ' + a)); await pg.close()
+        pg, f = await seat(init="ENDS = ['won'];"); await palm(pg, f, [-30, -30], 'An ace', 'Talk', 'Go down'); await pg.wait_for_timeout(500); b0 = await f.evaluate("() => JSON.stringify(CARDS.S.P)"); up = await pg.evaluate("() => document.querySelector('iframe').style.display"); await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(700)
+        b1 = await f.evaluate("() => JSON.stringify(CARDS.S.P)"); s = await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }); return [D16.top().kind, document.querySelector('iframe').style.display, BOUTS, B.roam.flags['hex:sandings']]; }"); out.append((up == 'none' and b0 == b1 and s == ['cards', '', ['stablefighter'], 1] and await to(pg, f, 'lay') and not await f.query_selector('#trick'), 'not believed: the sand, the bout won, the same chair and the same cards, no trick left: %s' % s)); await pg.close()
+        pg, f = await seat(init="ENDS = ['lost']; B.roam.flags['hex:caughtDay'] = D.hours.day(); B.roam.flags['hex:sandings'] = 1;"); await palm(pg, f, [-30], 'An ace', 'Go down'); await pg.wait_for_timeout(500); await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(700)
+        s = await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }); return [B.roam.silver, document.querySelectorAll('iframe').length, BOUTS, window.DAVOS || null]; }"); out.append((s == [80, 0, ['merc'], 'Vivian'], 'caught twice in a day: no talking, the hired blade next; lost: the chair and the silver gone, on to Davos: %s' % s))
+        ld = await pg.evaluate("() => { var D = D16, B = D.scenes.find(function (s) { return s.roam; }), u = B.roam.members[0], ask = []; BOUTS = []; ENDS = ['lost', 'lost', 'lost', 'lost', 'lost']; B.roam.flags['hex:sandings'] = 0; for (var i = 0; i < 5; i++) { var g = D.felt.sand(B, u), v, st; while (!(st = g.next(v)).done) { v = undefined; if (st.value && st.value.prompt) { ask.push(st.value.prompt.lines.join(' ')); v = 0; } } } return [BOUTS, ask[0]]; }"); out.append((ld[0] == ['stablefighter', 'merc', 'berserker', 'talmok', 'talmok'] and 'cheat the sand' in ld[1], 'each time a stronger one waits, his line on it: %s %s' % (ld[0], ld[1]))); await pg.close()
+    await asyncio.gather(lawful(), stare(), caught()); out.append((not errs, 'no errors in the tricks: %s' % errs)); return out
+
+
 async def workshop():
     from playwright.async_api import async_playwright
     spec = importlib.util.spec_from_file_location('eyesharvest', os.path.join(HERE, 'eyes-harvest.py')); EH = importlib.util.module_from_spec(spec); spec.loader.exec_module(EH)
@@ -92,7 +138,7 @@ async def workshop():
                 pg = await (await br.new_context(viewport={'width': w, 'height': h})).new_page(); await pg.goto(base + 'deep16/cards.html'); await pg.click('#sit0'); await pg.wait_for_selector('#go'); worst = -999
                 for y in (0, 0.5, 1): worst = max(worst, await pg.evaluate("(y) => { scrollTo(0, y * document.documentElement.scrollHeight); var q = function (s) { return document.querySelector(s).getBoundingClientRect(); }; return Math.round(q('#hand').bottom - q('#acts').top); }", y))
                 return worst
-            r = list(await asyncio.gather(page('cards-bots.html?probe'), page('cards.html?probe#watch'), hexfloor(br, base))); hx = r.pop(); laps = [await phone(*s) for s in ((375, 330), (375, 560), (375, 695), (412, 800))]; await br.close(); r[0]['laps'] = laps
+            r = list(await asyncio.gather(page('cards-bots.html?probe'), page('cards.html?probe#watch'), hexfloor(br, base), tricks(br, base))); hx = r.pop(); hx = r.pop() + hx; laps = [await phone(*s) for s in ((375, 330), (375, 560), (375, 695), (412, 800))]; await br.close(); r[0]['laps'] = laps
             return r + [errs, hx]
     except Exception as e:
         return [{'said': str(e)[:200]}, {}, [str(e)[:200]], [(False, 'the Hex table: ' + str(e)[:300])]]

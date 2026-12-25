@@ -3,7 +3,7 @@
    in a frame; what is left in front of the player comes back by postMessage. The rules are deep16/cards-rules.js's and are not repeated here. The spec, with his answers:
    cloud-notes/lone-king-in-the-game-spec-2026-12-24.md. His rulings this holds: "the buy in is meant to be the filter" (no table opens another; a short purse is told the price);
    "Yes to stack and rake" (one stack, 5% of each pot to the house); leaving only as a pot is taken, the gamblers too (the page's own, cards.js HOST).
-   The seat's drafts: which felt is whose; an hour on the town's clock; Papa plays the party once a day. The tricks and the sand are the next steps. */
+   The seat's drafts: which felt is whose; an hour on the town's clock; Papa plays the party once a day. The tricks are the page's (cards.js THE TRICKS); the sand is FT.sand. */
 'use strict';
 (function () {
   var D = window.D16, HX = D && D.hex; if (!HX) return;
@@ -18,6 +18,12 @@
     null,
     { ti: 3, name: 'PAPA\'S TABLE', ante: 20, who: 'Papa Urtusk sits with his back to the wall, Venn Hale and Korvin either side.', daily: 'hex:papaDay' }
   ];
+  // THE SAND for a cheat (his: "Yes to 3 & 4 with fighter difficulty increasing power per cheat"; the line his: "lets see if you can cheat the sand"): each time the party is sent down, the next
+  // of these waits, and the last of them every time after (the ladder the seat's). The numbers a trick is rolled against, by table: 12, 13, 15, 17, THE COSMU CLAUSE 15 (the seat's)
+  FT.SAND = [{ foe: 'stablefighter', name: 'One of the stable\'s fighters' }, { foe: 'merc', name: 'The hired blade' }, { foe: 'berserker', name: 'The visiting barbarian' }, { foe: 'talmok', name: 'Talmok, the champion,' }];
+  FT.DC = { 0: 12, 1: 13, 2: 15, 3: 17, 4: 15 };
+  FT.SKILLS = [['Insight', 'wis'], ['Investigation', 'int'], ['Intimidation', 'cha'], ['Sleight of Hand', 'dex'], ['Persuasion', 'cha']];
+  FT.skills = function (u) { var R = (window.DS || {}).R, h = u.src || u; return FT.SKILLS.map(function (s) { return R && R.skill && h.abil ? R.skill(h, s[0], s[1]) : 0; }); };
   FT.cost = function (T) { return T.ante * FT.BUY; };
   FT.LINES = { short: 'A chair here costs {cost} silver. The party has {has}.', papa: 'Papa has played you once today. Come back tomorrow.', nobody: 'Nobody in the party is on their feet to sit down.', broke: 'The table never opened. The {cost} silver is back in the purse.' };
   var fill = function (s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); };
@@ -56,12 +62,21 @@
     if (a == null || a < 0 || !able[a]) { yield 20; return; }
     R0.silver -= cost; D.sfx('coin'); if (T.daily) f[T.daily] = day;
     B.cards = [];
-    var g = new FT.Game(T, able[a], R0.silver); D.push(g); while (!g.done) yield 1; // (the floor waits under it, as under Korvin's screen)
+    var g = new FT.Game(T, able[a], R0.silver, f['hex:caughtDay'] === day), fell = null; D.push(g);
+    for (;;) { // (the floor waits under it, as under Korvin's screen; a cheat sent to the sand leaves the table as it stands, and comes back to it)
+      while (!g.done && !g.away) yield 1;
+      if (g.caught) f['hex:caughtDay'] = day;
+      if (g.done) break;
+      f['hex:caughtDay'] = day; var left = g.away.silver;
+      if ((yield* FT.sand(B, able[a])) === 'won') { g.away = null; D.push(g); continue; }
+      fell = able[a]; g.end({ silver: 0, won: false }); g.shutFrame(); B.card(R.wrap(['{y}' + T.name + '{/}', fell.name + ' loses the bout, the chair, and the ' + left + ' silver on the table.']), 360); break;
+    }
     var r = g.res;
     if (!r) { R0.silver += cost; if (T.daily) delete f[T.daily]; card(fill(FT.LINES.broke, { cost: cost })); yield 20; return; }
     R0.silver += r.silver; if (r.won) f['hex:cards' + T.ti] = 1;
     if (r.silver) D.sfx('coin');
     if (D.hours && D.hours.spend) D.hours.spend(B, 60);
+    if (fell) { yield* HX.toDavos(B, fell); return; }
     var net = r.silver - cost;
     B.card(R.wrap(['{y}' + T.name + '{/}', able[a].name + (r.won ? ' clears the table' : r.silver ? ' gets up' : ' loses the lot') + (r.silver ? ' with ' + r.silver + ' silver' : '') + (net > 0 ? ', ' + net + ' to the good.' : net < 0 && r.silver ? ', ' + -net + ' down.' : '.') + ' The party has ' + R0.silver + '.']), 360);
     // Papa's table beaten, the first time: a point of renown, and the name with it (his: "Beating urtusks table grants reknown of 'high roller'")
@@ -69,18 +84,29 @@
     yield 20;
   };
 
+  FT.sand = function* (B, u) {
+    var R = D.roam, R0 = B.roam, f = R0.flags, n = f['hex:sandings'] || 0, w = FT.SAND[Math.min(n, FT.SAND.length - 1)]; f['hex:sandings'] = n + 1;
+    var how = yield { prompt: { who: R0.token, title: 'THE SAND', lines: R.wrap([w.name + ' looks ' + u.name + ' over. "Let\'s see if you can cheat the sand."', 'Alone, to a knockout. Nobody dies of it.']), opts: [{ label: 'GRID', value: 0 }, { label: 'SIMPLE', value: 1 }] } };
+    var res = yield* HX.bout(B, { c: { id: 'cheat', label: 'CAUGHT AT CARDS', foe: w.foe }, u: u, simple: how === 1 });
+    if (res === 'won') { var m8 = R.mon8 ? R.mon8(w.foe) : null; if (m8) { window.DS.R.tally(R0.kills, [w.foe]); var pay = HX.payOne(B, u, m8.xp || 0); if (pay.length) B.card(R.wrap([pay.join(' ')]), 240); } }
+    return res;
+  };
+
   // ---------------------------------------------------------------- the page over the floor: a frame on the game's own, the floor drawn behind it (his 12-09: a dialog plays over the game)
   FT.WAIT = 60 * 20; // (frames without a word from the page, and the silver goes back)
-  FT.Game = function (T, u, silver) { this.kind = 'cards'; this.T = T; this.u = u; this.silver = silver; this.done = false; this.res = null; this.up = false; this.t = 0; };
-  FT.url = function (g) { var A = (window.DS || {}).audio; return 'cards.html?host=' + g.T.ti + '&who=' + encodeURIComponent(FT.key(g.u)) + '&name=' + encodeURIComponent(g.u.name) + '&silver=' + g.silver + (A && A.sfxVol === 0 ? '&mute' : ''); };
+  FT.Game = function (T, u, silver, again) { this.again = !!again; this.away = null; this.caught = false; this.kind = 'cards'; this.T = T; this.u = u; this.silver = silver; this.done = false; this.res = null; this.up = false; this.t = 0; };
+  FT.url = function (g) { var A = (window.DS || {}).audio; return 'cards.html?host=' + g.T.ti + '&who=' + encodeURIComponent(FT.key(g.u)) + '&name=' + encodeURIComponent(g.u.name) + '&silver=' + g.silver + '&dc=' + FT.DC[g.T.ti] + '&tr=' + FT.skills(g.u).join(',') + (g.again ? '&again' : '') + (A && A.sfxVol === 0 ? '&mute' : ''); };
   FT.Game.prototype.enter = function () {
+    if (this.fr) { this.fr.style.display = ''; this.dark(true); this.fr.focus(); this.fr.contentWindow.postMessage({ type: 'lk:back' }, '*'); return; } // (back from the sand)
     var g = this, fr = this.fr = document.createElement('iframe');
     fr.title = 'Lone King'; fr.src = FT.url(this); fr.setAttribute('allow', 'autoplay; clipboard-write; gamepad');
     fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:transparent';
-    this.shut = Array.prototype.filter.call(document.querySelectorAll('#hint'), function (e) { return e.style.visibility !== 'hidden'; }); this.shut.forEach(function (e) { e.style.visibility = 'hidden'; }); // (the page's line of keys under the screen, the same)
+    this.dark(true);
     this.hear = function (e) {
       var m = e.data; if (g.done || e.source !== fr.contentWindow || !m) return;
       if (m.type === 'lk:up') { g.up = true; fr.focus(); }
+      if (m.type === 'lk:caught') g.caught = true;
+      if (m.type === 'lk:sand' && !g.away) { g.away = { silver: Math.max(0, Math.min(Math.floor(+m.silver) || 0, FT.cost(g.T) * 4)) }; if (D.top() === g) D.pop(); }
       if (m.type === 'lk:done') g.end(m);
     };
     window.addEventListener('message', this.hear); document.body.appendChild(fr);
@@ -91,7 +117,10 @@
     var n = m ? Math.floor(+m.silver) : NaN; this.res = n >= 0 ? { silver: Math.min(n, FT.cost(this.T) * 4), won: !!m.won } : null;
     this.done = true; if (D.top() === this) D.pop();
   };
-  FT.Game.prototype.exit = function () { window.removeEventListener('message', this.hear); if (this.fr) this.fr.remove(); this.fr = null; (this.shut || []).forEach(function (e) { e.style.visibility = ''; }); if (D.canvas) D.canvas.focus(); };
+  // the page's line of keys under the screen, put out while the table is up: it would read through the felt
+  FT.Game.prototype.dark = function (on) { var h = document.getElementById('hint'); if (h) h.style.visibility = on ? 'hidden' : ''; };
+  FT.Game.prototype.exit = function () { this.dark(false); if (D.canvas) D.canvas.focus(); if (this.away && !this.done) { this.fr.style.display = 'none'; return; } this.shutFrame(); };
+  FT.Game.prototype.shutFrame = function () { window.removeEventListener('message', this.hear); if (this.fr) this.fr.remove(); this.fr = null; };
   FT.Game.prototype.update = function () { if (!this.up && ++this.t > FT.WAIT) this.end(null); };
   FT.Game.prototype.draw = function (ctx) { ctx.fillStyle = 'rgba(10,4,4,.2)'; ctx.fillRect(0, 0, D.W, D.H); ctx.fillStyle = '#0a0612'; ctx.fillRect(0, D.H - 36, D.W, 36); }; // (the foot lines put out: they would read through the felt)
 })();
