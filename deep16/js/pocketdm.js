@@ -1128,6 +1128,8 @@
     ['THE GATE', '?gate', 'the stop-and-look gate'],
     ['THE CAVERN', '?view', 'the cavern with a cursor, and no fight'],
     ['THE BROKEN CARD', '?broke', 'the card a door shows when it breaks, with a sample'],
+    ['THE CARD TABLES', '../deep16/cards.html', 'LONE KING, the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
+    ['THE BOT WORKSHOP', '../deep16/cards-bots.html', 'write a gambler for LONE KING, or have your AI write one: four seats, a thousand games'],
     ['TEST RUNS', '../test-runs.html', 'the page that builds any URL of the game, row by row'],
     ['SITUATIONS PAGE', '../situations.html', 'the eyes rows and the ?at= situations, marked and saved'],
     ['EVERY URL', 'https://github.com/GrimGriz/dragonsleep-8bit/blob/main/URLS.md', 'URLS.md: the whole list, with what each does']
@@ -1142,6 +1144,8 @@
     ['THE TESTER LADDER', '?ladder&party=ours', 'Talmok, Willem, Katarina and Torvald; you watch, or play (P) and it is recorded'],
     ['THE CLIMB', '?climb', 'one party from level 1 to 9, your own picks at each level'],
     ['THE GALLERY', '?gallery&from=pocket', 'spells, features, the Mascots and every creature\'s rows: one door, one set of keys'],
+    ['THE CARD TABLES', '../deep16/cards.html', 'LONE KING, the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
+    ['THE BOT WORKSHOP', '../deep16/cards-bots.html', 'write a gambler for LONE KING, or have your AI write one: four seats, a thousand games'],
     ['TEST RUNS', '../test-runs.html', 'the page that builds any URL of the game, row by row'],
     PD.NOTES,
     ['EVERY URL', 'https://github.com/GrimGriz/dragonsleep-8bit/blob/main/URLS.md', 'URLS.md: the whole list, with what each does'],

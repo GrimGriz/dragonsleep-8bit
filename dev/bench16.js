@@ -46437,7 +46437,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       pk3.back(); okD(pk3.screen === 'doors', 'DOORS: BACK from the notes comes back to DOORS (was ' + pk3.screen + ')');
       // one DOORS (10-17, Griz: "Usefuls is a less functional version of DOORS"): the release's eight, every door at the DM's with the notes and the Discord
       var pubL = PD.doorsFor({}).map(function (r) { return r[1]; }), dmL = PD.doorsFor({ dm: true }).map(function (r) { return r[1]; });
-      okD(pubL.length === 9 && pubL.indexOf('notes:') >= 0 && pubL.indexOf('?fight=greyfang') < 0 && dmL.indexOf('?fight=greyfang') >= 0 && dmL.indexOf('notes:') === 1 && dmL.indexOf(PK.DISCORD) === dmL.length - 1 && dmL.length === PD.DOORS.length + 3,
+      okD(pubL.length === 11 && pubL.indexOf('../deep16/cards.html') > 0 && pubL.indexOf('../deep16/cards-bots.html') > 0 && pubL.indexOf('notes:') >= 0 && pubL.indexOf('?fight=greyfang') < 0 && dmL.indexOf('?fight=greyfang') >= 0 && dmL.indexOf('notes:') === 1 && dmL.indexOf(PK.DISCORD) === dmL.length - 1 && dmL.length === PD.DOORS.length + 3,
         'DOORS: the release shows its eight and the scene simulator (' + pubL.length + ', no GreyFang), the DM\'s every door with the simulator, the notes and the Discord (' + dmL.length + ')');
       // the scene simulator the top door on both tables (12-02, Griz: "html scenes leans stand, make it the top door in the pocket DM doors"), to deep16/scenes.html
       okD(pubL[0] === PD.SCENES[1] && dmL[0] === PD.SCENES[1] && /\/deep16\/scenes\.html$/.test(PD.doorUrl(PD.SCENES[1])), 'DOORS: THE SCENE SIMULATOR is the top door of both tables, to ' + PD.doorUrl(PD.SCENES[1]));

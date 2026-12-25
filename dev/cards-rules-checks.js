@@ -67,6 +67,17 @@ window.cardChecks = async function (L) {
   L.compile('({ hit() { return typeof fetch + typeof self + typeof LoneKing + typeof localStorage === "undefinedundefinedundefinedundefined" ? null : { from: [9] } } })', hear)().ask('hit', 0, S); ok(!fl.length, 'compiled, it finds no page and no network by name');
   L.compile('({ hit() { return { from: [0], to: 1, at: 1 } } })', hear)().ask('hit', 0, S); L.compile('nonsense here', hear)().ask('hit', 0, S); ok(fl.length === 2 && /jack/.test(fl[0]) && /load/.test(fl[1]), 'an unlawful move and code that does not load are faults, and the house plays: ' + fl.join(' | '));
 
+  // the splash and the armed ace (2026-12-25)
+  S = table([[8, 2, 5, 4], [3, 4, 5, 10]]); e = L.hit(S, 0, a([0], 1, 0)); ok(e.splash === 4 && S.P[1].front[1] == null && S.P[1].front[2] === 5 && S.P[1].front[3] === 10, 'an 8 on a 3 has 5 left and takes the 4, not the 5');
+  S = table([[8, 2, 5, 4], [6, 2, 3, 9]]); e = L.hit(S, 0, a([0], 1, 0)); ok(e.splash === null && S.P[1].front[1] === 2, 'an 8 on a 6 has 2 left: a 2 stands');
+  S = table([[10, 9, 5, 4], [2, 3, 4, 2 + H]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.splash === 4 && S.P[1].front.filter(function (c) { return c != null; }).length === 2, 'two cards at the most, however much is left');
+  S = table([[10, 6, 5, 4], [11, 5, 13, 8]], [[], [1]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.ace && e.splash === null && S.P[1].front[1] === 5, 'an ace that steps in for the jack stops the splash');
+  S = table([[10, 6, 5, 4], [11, 5, 13, 8]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.splash === 5, 'no ace: the jack falls and the splash goes in behind him');
+  S = table([[1, 6, 5, 4], [13, 5, 7, 1 + H]]); S.P[0].born = [1, 1, 1, 1]; S.P[1].born = [1, 1, 1, 1]; ok(L.val(S, 0, 0) === 1 && /costs 2, you have 1/.test(L.hitBad(S, 0, a([0], 1, 3))), 'an ace is a 1 the round it appears, and costs 2 to knock out');
+  S.round = 2; ok(L.val(S, 0, 0) === 11, 'the next round it is armed'); e = L.hit(S, 0, a([0], 1, 0)); ok(e.sum === 11 && e.armed && S.P[1].front[0] == null && e.splash === null && S.P[0].front[0] == null, 'and hits a king for 11, spent as any attacker is');
+  S = table([[2, 3, 4, null]], [[1, 6]]); S.P[0].born = [1, 1, 1, 1]; S.round = 3; L.lay(S.P[0], [2, 3, 4, 1], false, 3); ok(!L.armed(S, 0, 3) && S.P[0].born[0] === 1, 'a new ace laid in round 3 waits for round 4'); S.round = 4; ok(L.armed(S, 0, 3), 'and is armed then');
+  S = table([[2, 3, 4, 5], [11, 5, 7, 8]], [[], [1]]); S.P[1].born = [1, 1, 1, 1]; S.round = 5; S.P[0].front = [10, 3, 4, 5]; L.hit(S, 0, a([0], 1, 0)); ok(!L.armed(S, 1, 0), 'an ace that stepped in for a jack is new that round too');
+
   // whole games, every table, every silver and card counted at every event
   for (var t = 0; t < 4; t++) {
     var T = L.TABLES[t], bad = null, ends = 0, wins = 0, long = 0, N = 60;

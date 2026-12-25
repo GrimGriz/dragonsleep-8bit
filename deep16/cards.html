@@ -78,7 +78,8 @@ button.card:active:not(:disabled){transform:none}
 .card.new{box-shadow:0 0 0 3px #8fd6ff,0 6px 10px #0007}
 .card.can{box-shadow:0 0 0 3px #ff8a5c,0 2px 5px #0007;cursor:pointer}
 .card.no{cursor:pointer}
-.card.behind,button.card.behind:hover:not(:disabled){filter:brightness(.55) saturate(.6)}.card.tap{filter:brightness(.62)}
+.card.behind,button.card.behind:hover:not(:disabled){filter:brightness(.55) saturate(.6)}.card .arm{position:absolute;right:6%;bottom:5%;font:700 calc(var(--card)*.3)/1 var(--serif);color:#fff;background:var(--red);border-radius:5px;padding:2px 4px}.card.armed{box-shadow:0 0 0 2px #ffb03a,0 0 14px 3px #ff8a1eb0}.card.armed.sel{box-shadow:0 0 0 3px var(--gold),0 0 16px 5px #ff8a1e}.card.dead.splash{animation-delay:.18s}
+.card.tap{filter:brightness(.62)}
 .card.dead{animation:dead .75s ease-in forwards}.card.spent{animation:spent .75s ease-in forwards}.card.in{animation:come .35s ease-out}
 @keyframes dead{0%{box-shadow:0 0 0 4px #ff4a2b}45%{transform:rotate(-7deg) scale(1.08);box-shadow:0 0 0 4px #ff4a2b}100%{transform:rotate(24deg) translateY(40px);opacity:0}}
 @keyframes spent{0%,45%{transform:translateY(-8px);box-shadow:0 0 0 4px #ffd36a}100%{transform:translateY(-34px);opacity:0}}
@@ -131,7 +132,7 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
 }
 /* X's own browser with the post under it leaves about 520 px (his screenshot, 12-25): the tags laid over the count of cards held, never a face, the gaps closed */
 @media(max-width:700px) and (max-height:600px){
- .felt{padding:3px 6px;border-width:4px}.seat .pic{height:38px}.me .pic{height:36px!important}.seat .stat{font-size:12px}.rivals .tags{position:absolute;left:0;right:0;top:67px;z-index:2}.rivals .tag{background:#1c0d0ce0}.habit{min-height:15px;line-height:15px;font-size:12px}
+ .felt{padding:3px 6px;border-width:4px}.seat .pic{height:38px}.me .pic{height:36px!important}.seat .stat{font-size:12px}.rivals .tags{position:absolute;left:0;right:0;top:62px;z-index:2}.rivals .tag{background:#1c0d0ce0}.habit{min-height:15px;line-height:15px;font-size:12px}
  .rivals .row{--card:clamp(34px,10vw,40px)}.word{min-height:4em}.word .say{font-size:14px}.word .own{font-size:12px}.mid{margin:0 auto}.me{--card:clamp(40px,12.4vw,50px)}.me .tags{height:17px}.hand{padding-top:6px}.hand .card{--card:clamp(36px,10.6vw,44px)}.acts{padding:2px;min-height:46px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
@@ -153,12 +154,12 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  </div>
  <div class="leave" id="leave"></div>
  <div class="under"><ul class="log" id="log" aria-label="What has happened"></ul>
-  <div class="help"><b>Jack</b> guards his row, and the cards behind him are shaded: hit him first. <b>Queen</b> keeps one of your attackers a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the round; a second triples it. Face cards cost 10 and never attack.</div></div>
+  <div class="help"><b>Jack</b> guards his row, and the cards behind him are shaded: hit him first. <b>Queen</b> keeps one of your attackers a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards; on the table he costs 2 to knock out, and hits for 11 from the next round. What an attack has left over can <b>splash</b> onto one more card. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the round; a second triples it. Face cards cost 10 and never attack.</div></div>
 </section>
 </main>
 <dialog id="dlg"></dialog>
 <script src="cards-guests.js?v=884cb7fa89"></script>
-<script src="cards-rules.js?v=08d6bc53b6"></script>
-<script src="cards.js?v=dde5728015"></script>
+<script src="cards-rules.js?v=5125e6a0b3"></script>
+<script src="cards.js?v=2f0a4ab1e1"></script>
 </body>
 </html>

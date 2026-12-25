@@ -12,7 +12,15 @@
   var R = L.rank = function (c) { return c & 15; };
   L.suit = function (c) { return c >> 4; };
   L.isFace = function (c) { return R(c) > 10 && R(c) < 14; };
-  L.cost = function (c) { return R(c) > 10 ? 10 : R(c); };
+  L.cost = function (c) { return R(c) > 10 ? 10 : R(c) === 1 ? 2 : R(c); };
+  /* THE ARMED ACE (2026-12-25, Griz: "I think the ace should do 11 damage on the round after it appears if no one spends at least a 2 to take it out"): an ace on deck costs 2
+     to knock out, attacks as a 1 the round it appears, and as 11 from the next. `born` is the round each slot's card came to the table (the opening deal's is round 1). */
+  L.armed = function (S, i, k) { var p = S.P[i]; return p.front[k] != null && R(p.front[k]) === 1 && !!p.born && S.round > p.born[k]; };
+  L.val = function (S, i, k) { return L.armed(S, i, k) ? 11 : R(S.P[i].front[k]); };
+  /* THE SPLASH (the same day, his: "it bothered me my 8 couldn't kill his 3 and his 4"; "Make it so the second card has to be one less than you have left and 2 max,
+     automatically takes out next highest available if card, splash damage"): what an attack has left over its target falls on the same row -- the dearest card costing at
+     least one less than what is left, one card and no more. -> its slot, or -1. The jack has gone first, so the row is open; an ace that steps in for him stops it. */
+  L.splashAt = function (row, at, left) { var b = -1; for (var k = 0; k < 4; k++) if (k !== at && row[k] != null && L.cost(row[k]) <= left - 1 && (b < 0 || L.cost(row[k]) > L.cost(row[b]))) b = k; return b; };
   L.NAMES = { 1: 'ace', 11: 'jack', 12: 'queen', 13: 'king', 14: 'joker' };
   L.say = function (c) { return L.NAMES[R(c)] || String(R(c)); };
   L.RISE = 4;      // the ante goes up by the table's own ante every four rounds
@@ -63,10 +71,11 @@
     if (used < 4 && pool.some(function (c) { return R(c) !== 14; })) return 'fill all four';
     return null;
   };
-  L.lay = function (p, row, free) {
+  L.lay = function (p, row, free, round) {
     var bad = L.layBad(p, row, free); if (bad) throw new Error('lay: ' + bad);
     var pool = p.hand.concat(p.front.filter(function (c) { return c != null; }));
     row.forEach(function (c) { if (c != null) pool.splice(pool.indexOf(c), 1); });
+    p.born = row.map(function (c, k) { return c != null && c === p.front[k] && p.born ? p.born[k] : Math.max(1, round || 0); });
     p.front = row.slice(); p.hand = pool;
   };
 
@@ -76,7 +85,7 @@
     var p = S.P[i], o = S.P[a.to], rd = L.ready(S, i), sum = 0;
     if (!o || o.out || a.to === i || o.front[a.at] == null) return 'nothing there';
     if (!a.from.length) return 'choose your cards';
-    for (var k = 0; k < a.from.length; k++) { if (rd.indexOf(a.from[k]) < 0 || a.from.indexOf(a.from[k]) !== k) return 'that card cannot attack'; sum += R(p.front[a.from[k]]); }
+    for (var k = 0; k < a.from.length; k++) { if (rd.indexOf(a.from[k]) < 0 || a.from.indexOf(a.from[k]) !== k) return 'that card cannot attack'; sum += L.val(S, i, a.from[k]); }
     if (L.has(o.front, 11) && R(o.front[a.at]) !== 11) return 'the jack stands in the way';
     if (sum < L.cost(o.front[a.at])) return 'costs ' + L.cost(o.front[a.at]) + ', you have ' + sum;
     if (a.queen && (S.turn.queen || !L.has(p.front, 12))) return 'no queen to keep one';
@@ -85,16 +94,19 @@
   L.hit = function (S, i, a) {
     var bad = L.hitBad(S, i, a); if (bad) throw new Error('hit: ' + bad);
     var p = S.P[i], o = S.P[a.to], ev = { t: 'hit', i: i, to: a.to, at: a.at, from: a.from.slice(), card: o.front[a.at], used: a.from.map(function (k) { return p.front[k]; }), kept: null, ace: false, slain: null };
-    var keep = null;
-    if (a.queen) { keep = a.from.slice().sort(function (x, y) { return R(p.front[y]) - R(p.front[x]); })[0]; S.turn.queen = true; S.turn.tapped.push(keep); ev.kept = p.front[keep]; }
+    var keep = null, sum = a.from.reduce(function (n, k) { return n + L.val(S, i, k); }, 0); ev.sum = sum; ev.armed = a.from.some(function (k) { return L.armed(S, i, k); }); ev.splash = null; ev.splashAt = -1;
+    if (a.queen) { keep = a.from.slice().sort(function (x, y) { return L.val(S, i, y) - L.val(S, i, x); })[0]; S.turn.queen = true; S.turn.tapped.push(keep); ev.kept = p.front[keep]; }
     a.from.forEach(function (k) { if (k !== keep) { S.disc.push(p.front[k]); p.front[k] = null; } });
     o.front[a.at] = null; o.hitBy = i;
     var ace = R(ev.card) === 11 ? o.hand.filter(function (c) { return R(c) === 1; })[0] : null;
     if (ace != null) {
-      o.hand.splice(o.hand.indexOf(ace), 1); o.front[a.at] = ace; o.hand.push(ev.card); ev.ace = true; if (o.aces) o.aces--;
+      o.hand.splice(o.hand.indexOf(ace), 1); o.front[a.at] = ace; if (o.born) o.born[a.at] = Math.max(1, S.round); o.hand.push(ev.card); ev.ace = true; if (o.aces) o.aces--;
       var f = [13, 12, 11].map(function (r) { return ranksAt(p.front, r); }).filter(function (k) { return k >= 0; })[0]; // (the king first, then the queen, then the jack)
       if (f != null) { ev.slain = p.front[f]; S.disc.push(p.front[f]); p.front[f] = null; }
-    } else S.disc.push(ev.card);
+    } else {
+      S.disc.push(ev.card);
+      var sp = L.splashAt(o.front, a.at, sum - L.cost(ev.card)); if (sp >= 0) { ev.splash = o.front[sp]; ev.splashAt = sp; S.disc.push(ev.splash); o.front[sp] = null; }
+    }
     return ev;
   };
   function ranksAt(row, r) { for (var k = 0; k < 4; k++) if (row[k] != null && R(row[k]) === r) return k; return -1; }
@@ -148,7 +160,8 @@
     var o = L.order(S), at = o.indexOf(i);
     return { me: i, hand: S.P[i].hand.slice(), pot: S.pot, ante: S.round ? L.ante(S) : S.base, base: S.base, round: S.round, claim: S.claim, burnt: S.burnt, order: o, after: at < 0 ? 0 : o.length - 1 - at, last: at === o.length - 1,
       queenUsed: !!(S.turn && S.turn.queen), ready: S.turn && S.turn.i === i ? L.ready(S, i) : [],
-      P: S.P.map(function (p) { return { name: p.name, front: p.front.slice(), held: p.hand.length, silver: p.silver, out: p.out, hitBy: p.hitBy, aces: p.aces }; }) };
+      vals: S.P[i].front.map(function (c, k) { return c == null ? 0 : L.val(S, i, k); }), // (what each of his own would hit for: an armed ace 11)
+      P: S.P.map(function (p) { return { name: p.name, front: p.front.slice(), held: p.hand.length, silver: p.silver, out: p.out, hitBy: p.hitBy, aces: p.aces, armed: p.front.map(function (c, k) { return L.armed(S, S.P.indexOf(p), k); }) }; }) };
   };
 
   /* THE TABLE. hooks: ask(kind, i, S) -> the answer (or a promise): 'lay' a row, 'swap' a row or null, 'joker' true/false, 'hit' an attack or null;
@@ -156,7 +169,7 @@
   L.play = async function (S, hooks) {
     var ask = hooks.ask, tell = hooks.tell || function () {}, i, k, a, ev;
     if (!S.dealt) {
-      for (i = 0; i < S.P.length; i++) { L.lay(S.P[i], await ask('lay', i, S)); L.draw(S, S.P[i]); }
+      for (i = 0; i < S.P.length; i++) { L.lay(S.P[i], await ask('lay', i, S), false, 1); L.draw(S, S.P[i]); }
       S.dealt = true; await tell({ t: 'dealt' }, S);
     }
     while (!S.end) {
@@ -192,7 +205,7 @@
         i = o[q]; S.turn = { i: i, tapped: [], queen: false };
         await tell({ t: 'turn', i: i }, S);
         var k0 = L.kings(S.P[i]);
-        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S)); await tell({ t: 'laid', i: i }, S); if ((ev = L.court(S, i, k0))) await tell(ev, S); }
+        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S), false, S.round); await tell({ t: 'laid', i: i }, S); if ((ev = L.court(S, i, k0))) await tell(ev, S); }
         L.draw(S, S.P[i]);
         while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
       }
@@ -206,7 +219,7 @@
     async function playJoker(j) {
       await tell(L.joker(S, j), S);
       var row = await ask('swap', j, S), was = L.kings(S.P[j]), c;
-      if (row) { L.lay(S.P[j], row, true); await tell({ t: 'swapped', i: j }, S); if ((c = L.court(S, j, was))) await tell(c, S); }
+      if (row) { L.lay(S.P[j], row, true, S.round); await tell({ t: 'swapped', i: j }, S); if ((c = L.court(S, j, was))) await tell(c, S); }
     }
   };
 
@@ -215,13 +228,13 @@
      hunt: what a king's fall is worth; read: knows when a king's fall hands the pot to somebody else; face, kill: what any face, any card is worth; cost: what a spent card costs;
      fear: of the ace behind a jack; rich: at the one with the most silver; grudge: at whoever hit them last; weak: at a row with little left; wild: chance; pot: the pot, in antes, worth a joker;
      wait: holds the joker to answer another's, till the pot is that many antes. */
-  var base = { king: 'now', jackAce: false, low: false, hunt: 3, read: false, face: 1, kill: 1.2, cost: 1, waste: 0.08, fear: 0.3, rich: 0, grudge: 0, weak: 0, wild: 0.1, pot: 8, wait: 0 };
+  var base = { king: 'now', jackAce: false, low: false, hunt: 3, read: false, face: 1, kill: 1.2, cost: 1, waste: 0.08, fear: 0.3, arm: true, rich: 0, grudge: 0, weak: 0, wild: 0.1, pot: 8, wait: 0 };
   L.STYLE = {
     brawler: { kill: 2.4, face: 0.6, cost: 0.8, fear: 0, pot: 4 },
-    miser: { kill: 0.6, face: 0.3, cost: 1.3, hunt: 2.4, fear: 0.9, king: 'late', low: true, pot: 14 },
+    miser: { kill: 0.6, face: 0.3, cost: 1.3, hunt: 2.4, fear: 0.9, king: 'late', low: true, arm: false, pot: 14 },
     drunk: { kill: 1.6, wild: 2.6, fear: 0, pot: 1, hunt: 1.4 },
     grudge: { grudge: 2.2, kill: 0.7, fear: 0.2 },
-    ambusher: { jackAce: true, fear: 1.3, kill: 1.1, pot: 12 },
+    ambusher: { jackAce: true, arm: false, fear: 1.3, kill: 1.1, pot: 12 },
     vulture: { weak: 1.4, rich: -0.4, kill: 0.9, fear: 0.5 },
     leveller: { rich: 1.5, kill: 1, fear: 0.3 },
     kinghunter: { hunt: 5.5, kill: 0.5, face: 0.2, fear: 0.2 },
@@ -250,7 +263,7 @@
         if (row[k] != null || !pool.length) continue;
         var ace = L.has(pool, 1), go = layKing(v, row.filter(function (c) { return c != null; }), pool), best = null, bs = -1e9;
         pool.forEach(function (c) {
-          var r = R(c), s = r === 1 ? -5 : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace && row.some(function (x) { return x != null && L.isFace(x); }) ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
+          var r = R(c), s = r === 1 ? (w.arm && !L.has(row, 1) && (pool.filter(function (x) { return R(x) === 1; }).length > 1 || !(L.has(row, 11) || L.has(pool, 11))) ? 12 : -5) : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace && row.some(function (x) { return x != null && L.isFace(x); }) ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
           s += die() * w.wild * 2; if (s > bs) { bs = s; best = c; }
         });
         row[k] = best; pool.splice(pool.indexOf(best), 1);
@@ -270,18 +283,20 @@
       var me = v.P[v.me], n = v.ready.length, best = null, bs = 0, queen = !v.queenUsed && L.has(me.front, 12);
       var ks = v.P.map(function (p) { return p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length; }), now = holds(v, ks);
       var live = v.P.filter(function (p, i) { return i !== v.me && !p.out; }), top = Math.max.apply(null, live.map(function (p) { return p.silver; }));
-      var total = v.ready.reduce(function (s, k) { return s + R(me.front[k]); }, 0), mine = ranks(me.front).filter(function (r) { return r > 10; });
+      var total = v.ready.reduce(function (s, k) { return s + v.vals[k]; }, 0), mine = ranks(me.front).filter(function (r) { return r > 10; });
       v.P.forEach(function (o, i) {
         if (i === v.me || o.out) return;
         var jack = L.has(o.front, 11);
         o.front.forEach(function (c, at) {
           if (c == null || (jack && R(c) !== 11)) return;
           for (var m = 1; m < 1 << n; m++) {
-            var from = [], sum = 0; for (var b = 0; b < n; b++) if (m >> b & 1) { from.push(v.ready[b]); sum += R(me.front[v.ready[b]]); }
+            var from = [], sum = 0; for (var b = 0; b < n; b++) if (m >> b & 1) { from.push(v.ready[b]); sum += v.vals[v.ready[b]]; }
             if (sum < L.cost(c)) continue;
-            var s = w.kill + (L.isFace(c) ? w.face : 0) - w.cost * (from.length - (queen ? 1 : 0)) - w.waste * (sum - L.cost(c));
-            if (R(c) === 13) {
-              var k2 = ks.slice(); k2[i]--; var then = holds(v, k2);
+            var sp = L.splashAt(o.front, at, sum - L.cost(c)), sc = sp < 0 ? null : o.front[sp], kc = (R(c) === 13 ? 1 : 0) + (sc != null && R(sc) === 13 ? 1 : 0);
+            var s = w.kill + (L.isFace(c) ? w.face : 0) - w.cost * (from.length - (queen ? 1 : 0)) - w.waste * (sum - L.cost(c) - (sc == null ? 0 : L.cost(sc))) + (R(c) === 1 ? 0.8 : 0);
+            if (sc != null) s += w.kill * 0.9 + (L.isFace(sc) ? w.face : 0) + (R(sc) === 1 ? 0.8 : 0);
+            if (kc) {
+              var k2 = ks.slice(); k2[i] -= kc; var then = holds(v, k2);
               s += !w.read ? w.hunt : then === v.me ? w.hunt * 1.4 : then != null && then !== now ? -w.hunt : now === i ? w.hunt : 0.3;
             }
             if (R(c) === 11) {
@@ -313,7 +328,7 @@
     T.legal = function (v) {
       var me = v.P[v.me], out = [], queen = !v.queenUsed && L.has(me.front, 12), n = v.ready.length;
       v.P.forEach(function (o, i) { if (i === v.me || o.out) return; var jack = L.has(o.front, 11); o.front.forEach(function (c, at) { if (c == null || (jack && R(c) !== 11)) return;
-        for (var m = 1; m < 1 << n; m++) { var from = v.ready.filter(function (x, b) { return m >> b & 1; }), sum = from.reduce(function (s, k) { return s + R(me.front[k]); }, 0); if (sum >= L.cost(c)) out.push({ from: from, to: i, at: at, queen: queen, card: c, spend: sum }); } }); });
+        for (var m = 1; m < 1 << n; m++) { var from = v.ready.filter(function (x, b) { return m >> b & 1; }), sum = from.reduce(function (s, k) { return s + v.vals[k]; }, 0), sp = L.splashAt(o.front, at, sum - L.cost(c)); if (sum >= L.cost(c)) out.push({ from: from, to: i, at: at, queen: queen, card: c, spend: sum, splash: sp < 0 ? null : o.front[sp] }); } }); });
       return out.sort(function (a, b) { return a.from.length - b.from.length || a.spend - b.spend; });
     };
     return T;

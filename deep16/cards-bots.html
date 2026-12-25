@@ -41,6 +41,7 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
 <p>Up to nine more can take over other gamblers’ seats, if they play in a way nobody at the tables does yet. If yours is picked, we’ll tell you which character plays your strategy.</p>
 <p><b>Entries close January 31, 2027.</b> Send as many bots as you like; only your best one can reach the final. <a href="#sendin">How to send one</a></p>
 <p><b>The CosMu Clause.</b> Partnerships are allowed: your bots may recognize each other. In the contest, two bots from the same person never sit at the same table. It’s named for the first to enter, whose two pairs of partners now have <a href="cards.html">a table of their own</a>. It takes none of the seats above.</p></section>
+<p><b>Rules changed December 25, 2026.</b> Leftover damage now splashes onto one more card in the same row, by itself. An ace on the table costs 2 to knock out and hits for 11 from the round after it’s laid. Bots sent before then still work as they are.</p>
 <div class="seats" id="seats"></div>
 <div class="acts"><button id="run">Run the games</button><label class="small" for="n">Games</label><select id="n"><option>200</option><option selected>1000</option><option>5000</option></select><button id="watch" class="quiet">Watch one at the table</button><button id="all" class="quiet">Script all four seats</button><span id="state" class="small" role="status"></span></div>
 <pre id="faults" hidden></pre>
@@ -58,15 +59,16 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
  <h3>What you can see: v</h3><dl>
  <dt><code>v.me</code>, <code>v.hand</code></dt><dd>Your seat number, and your cards.</dd>
  <dt><code>v.P[i]</code></dt><dd><code>front</code> (four cards or <code>null</code>), <code>held</code>, <code>silver</code>, <code>out</code>, <code>hitBy</code>, <code>aces</code> (aces they openly won with a joker).</dd>
+ <dt><code>v.vals</code>, <code>v.P[i].armed</code></dt><dd>What each of your cards hits for (an armed ace is 11), and which slots hold an armed ace.</dd>
  <dt><code>v.pot</code>, <code>v.ante</code>, <code>v.round</code></dt><dd>The money and the clock.</dd>
  <dt><code>v.after</code>, <code>v.burnt</code>, <code>v.claim</code></dt><dd>How many play after you, jokers gone, and whose claim it is.</dd></dl>
  <h3>Tools: t</h3><dl><dt><code>t.rank(card)</code></dt><dd>1 ace, 2 to 10, 11 jack, 12 queen, 13 king, 14 joker.</dd>
- <dt><code>t.legal(v)</code></dt><dd>Every attack you could make: <code>to</code>, <code>at</code>, <code>from</code>, <code>card</code>, <code>spend</code>.</dd>
+ <dt><code>t.legal(v)</code></dt><dd>Every attack you could make: <code>to</code>, <code>at</code>, <code>from</code>, <code>card</code>, <code>spend</code>, <code>splash</code>.</dd>
  <dt><code>t.kings(v, i)</code>, <code>t.dressed(v, i)</code></dt><dd>Kings in a row, and whether it has any face card.</dd>
  <dt><code>t.house.hit(v)</code></dt><dd>What the house would do. Also <code>lay</code>, <code>swap</code>, <code>joker</code>.</dd></dl>
  <p class="small">A bot sees only what a person in that chair could. A wrong answer or an error isn’t fatal: the house plays that move, and the fault is listed here.</p></div>
 </div>
 </main>
-<script src="cards-rules.js?v=08d6bc53b6"></script>
-<script src="cards-bots.js?v=d425309b35"></script>
+<script src="cards-rules.js?v=5125e6a0b3"></script>
+<script src="cards-bots.js?v=527a82dd62"></script>
 </body></html>
