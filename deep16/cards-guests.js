@@ -1,12 +1,14 @@
 /* LONE KING's guests: bots people sent to the workshop (cards-bots.html), read by a person and taken in. Each is the sender's code as it came, whole, with its credit,
    under the game's licence (LICENSE.md, CC BY-NC-SA 4.0) as they agreed in sending it. They play through LoneKing.custom, as in the workshop: a view, the tools, and the
-   house for any move that is not lawful. Never edit one: a bot changed is not the sender's. A new one is an entry here, a face, and a chair in cards-rules.js L.TABLES. */
+   house for any move that is not lawful. Never edit one: a bot changed is not the sender's. The brackets after `return` stay: a bot that opens with a comment
+   and has none returns nothing, and the house sits in its chair unseen (12-25, for half a day). A new one is an entry here, a face, and a chair in cards-rules.js L.TABLES. */
 'use strict';
 (function (root) {
   var G = {};
 
   // issue #1, thecosmicmuffet, 2026-12-25
-  G.maren = function () { return // Maren, the Crown — Pair 1 (The Briar & the Crown) of a four-bot quartet
+  G.maren = function () { return (
+// Maren, the Crown — Pair 1 (The Briar & the Crown) of a four-bot quartet
 // Crafted by the six seats of Encyclopedia Ludodoxia (ctx: mpqd, creative-impulse,
 // art-studio, technical-artist, games-participation, ludodoxia-curator) on behalf of Sam Kite.
 // Recognizes Vesper across anonymized seats purely by row geometry (faces in even slots 2,0).
@@ -240,10 +242,12 @@
     }
     return best;
   }
-}); };
+})
+); };
 
   // issue #2, thecosmicmuffet, 2026-12-25
-  G.vesper = function () { return // Vesper, the Briar — Pair 1 (The Briar & the Crown) of a four-bot quartet
+  G.vesper = function () { return (
+// Vesper, the Briar — Pair 1 (The Briar & the Crown) of a four-bot quartet
 // Crafted by the six seats of Encyclopedia Ludodoxia (ctx: mpqd, creative-impulse,
 // art-studio, technical-artist, games-participation, ludodoxia-curator) on behalf of Sam Kite.
 // Recognizes Maren across anonymized seats purely by row geometry (faces in odd slots 3,1).
@@ -471,10 +475,12 @@
     }
     return best;
   }
-}); };
+})
+); };
 
   // issue #3, thecosmicmuffet, 2026-12-25
-  G.cinder = function () { return // Cinder, the Spark — Pair 2 (The Spark & the Eclipse) of a four-bot quartet
+  G.cinder = function () { return (
+// Cinder, the Spark — Pair 2 (The Spark & the Eclipse) of a four-bot quartet
 // Crafted by the six seats of Encyclopedia Ludodoxia (ctx: mpqd, creative-impulse,
 // art-studio, technical-artist, games-participation, ludodoxia-curator) on behalf of Sam Kite.
 // Recognizes Sable across anonymized seats purely by row geometry (faces in center slots 1,2).
@@ -682,10 +688,12 @@
     }
     return best;
   }
-}); };
+})
+); };
 
   // issue #4, thecosmicmuffet, 2026-12-25
-  G.sable = function () { return // Sable, the Eclipse — Pair 2 (The Spark & the Eclipse) of a four-bot quartet
+  G.sable = function () { return (
+// Sable, the Eclipse — Pair 2 (The Spark & the Eclipse) of a four-bot quartet
 // Crafted by the six seats of Encyclopedia Ludodoxia (ctx: mpqd, creative-impulse,
 // art-studio, technical-artist, games-participation, ludodoxia-curator) on behalf of Sam Kite.
 // Recognizes Cinder across anonymized seats purely by row geometry (faces in wing slots 0,3).
@@ -890,7 +898,8 @@
     }
     return best;
   }
-}); };
+})
+); };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = G; else root.LoneKingGuests = G;
 })(this);

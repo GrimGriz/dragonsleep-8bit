@@ -346,7 +346,7 @@
         if (kind === 'joker') a = !!a;
         else if (kind === 'hit') { if (a) { a = { from: [].concat(a.from), to: a.to, at: a.at, queen: !!a.queen }; bad = L.hitBad(S, i, a); } else a = null; }
         else if (kind === 'swap' && a == null) a = null;
-        else { a = [].concat(a); bad = L.layBad(S.P[i], a, kind === 'swap'); }
+        else { a = [].concat(a).map(function (c) { return R(c || 0) === 1 && S.P[i].front.indexOf(c) < 0 ? null : c; }); bad = L.layBad(S.P[i], a, kind === 'swap'); } // (an ace out of the hand is a slot left empty: the bots sent before 12-25 laid one when they had nothing else)
       } catch (e) { bad = 'it threw: ' + (e && e.message || e); }
       if (bad) { fault(kind + '(): ' + bad); return house.ask(kind, i, S); }
       return a;
@@ -397,7 +397,11 @@
     return ids.map(function (id) { return T.seats.filter(function (q) { return q.id === id; })[0]; });
   };
   // a chair's player: the house's own style, or a guest's bot (cards-guests.js)
-  L.player = function (q, fault) { return q.guest ? L.custom(L.GUESTS[q.guest](), fault) : L.gambler(q.style); };
+  L.player = function (q, fault) {
+    if (!q.guest) return L.gambler(q.style);
+    var spec = L.GUESTS[q.guest] && L.GUESTS[q.guest](); if (!spec || !spec.name) { if (fault) fault('no bot came back for ' + q.guest); }
+    return L.custom(spec, fault);
+  };
   L.GUESTS = root.LoneKingGuests || {};
   // a portrait's cell: every row of a sheet is one look, the first (idle) six frames (deep16/art/pt_*.json)
   L.CELL = { lymen_full: [150, 155], vivian_full: [134, 155], aurdin_ochre_full: [117, 155], barley_coat_full: [133, 154], casper: [186, 158], oldhob: [183, 156], vilar: [224, 155], tam: [172, 156], idony: [208, 156],
