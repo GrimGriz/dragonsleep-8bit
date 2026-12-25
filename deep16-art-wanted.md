@@ -993,3 +993,74 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `stairpump_p1`, each cell anchored at the top vertex of its square; piece 7 as `vizard_p1`, the other three facings mirrored. Laid by `ST.wheelProp` and `ST.lay` (`deep16/js/stairplay.js`).
+
+## 156. The four from CosMu: Maren and Vesper on the two gambler costumes, Cinder and Sable with faces of their own (added 2026-12-25, a cloud seat, on his word)
+
+His words, 2026-12-25: *"1 art request npc gambler portrait faces and they're two of CosMu ("best" pair) / 2 rng race-class to his other names and art request for those two"*.
+
+Who they are: the first four bots sent to LONE KING's workshop (issues #1 to #4, thecosmicmuffet; `cloud-notes/lone-king-in-the-game-spec-2026-12-24.md`), two pairs of partners who know each other by a signal. Their lines are the sender's own `say`. **Best pair:** Maren and Vesper, by 45,000 games a pair beside three different pairs of the house (won 62.1% between them, against 60.4%) and 45,000 head to head (51% to 47%). **The roll** (`secrets.randbelow`, once each, no re-roll): Cinder d9=3 dwarf, d12=9 rogue, coin woman; Sable d9=4 elf, d12=1 barbarian, coin man. Which of the first two is the woman, the coin for the other two, and every look not in his words or the sender's are the seat's drafts.
+
+Stands in now: `pt_genwoman` and `pt_genman`, row `gambler`, one still each and no looks; nothing for the other two. In the zip `ASK-2026-12-25-art-156-the-four-from-cosmu.zip`: both pastes and their five references. Not sent. Strike a line before it goes if it is wrong.
+
+**Paste 1 -- Maren and Vesper**
+
+```text
+ATTACH, in this order: REF-1-maren-approved-gambler-still.png, REF-2-vesper-approved-gambler-still.png, REF-3-korvin-how-far-each-look-goes.png.
+
+TWO GAMBLERS WHO ARE SECRETLY PARTNERS -- talking portraits for a card table in a game. You drew both already, as one still each: 1 is Maren, 2 is Vesper. Keep each exactly as drawn: the face, the hair, the clothes, the cards in the hand, the coins by the other. 3 is another gambler of the same game, only to show how far a face moves from look to look: do not copy him.
+
+MAREN, THE CROWN
+
+The woman of attachment 1, unchanged. She plays like a queen collecting rent. Her line: "Pay the court, darling, or keep your crown in your pocket."
+
+HEAD 1 -- IDLE. Six frames, two bands of three, numbered 1 to 6. Frame 1 is the attached still, unchanged. Frames 2 to 6: her eyes go along the table and come back, and she blinks; the cards stay where they are.
+HEAD 2 -- FOUR LOOKS, two bands of two, the body and hands nearly still, the change in the face: ATTENTIVE, chin up, eyes on whoever is about to pay her; WELCOMING, a slow, pleased half smile, as if the pot were already hers; SKEPTICAL, one eyebrow raised over the cards; CONCERNED, the smile gone, the cards drawn in close to her chest.
+HEAD 3 -- WORK. Six frames, two bands of three, a small habit that starts and ends on Idle frame 1. She squares her cards, then taps the top coin of her pile twice with two fingers, and is still again.
+
+VESPER, THE BRIAR
+
+The man of attachment 2, unchanged. He hides an ace behind every jack and hopes you try it. His line: "Touch the jack if you like; my heart is already behind it."
+
+HEAD 1 -- IDLE. Six frames, two bands of three, numbered 1 to 6. Frame 1 is the attached still, unchanged. Frames 2 to 6: he looks down at his cards, then up from under his brows, and blinks.
+HEAD 2 -- FOUR LOOKS, two bands of two, the body and hands nearly still, the change in the face: ATTENTIVE, leaning in a very little, watching a hand reach for the wrong card; WELCOMING, an easy, crooked smile that is a warning; SKEPTICAL, eyes narrowed, mouth shut, giving nothing; CONCERNED, the brow drawn, looking at what he has just lost.
+HEAD 3 -- WORK. Six frames, two bands of three, a small habit that starts and ends on Idle frame 1. He fans his cards a little wider, closes them, then taps the top coin of his pile twice with two fingers -- the same small tap as Maren, the same two fingers. It is their signal, and a player who watches both may catch it.
+
+How every page is drawn, the same for all four people: a talking portrait, waist up, the camera level with the chest, three-quarter view turned to the viewer's left, both hands at the line of a table the game draws itself -- draw no table, no counter edge and no line under the hands. Each bust the same size and on the same baseline as its neighbours, the head's middle over the hands, alone in its own space with a clear gap round it. The same face, hair, build and clothes in every frame of one person.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather and hair lean warm brown or grey, never pink, purple or blue. No ground shadow, no gradient, glow or texture behind. Frame numbers and labels outside each frame's space. Each HEAD is its own image, filling the whole image: no title, no other panels.
+Send each person's HEAD 1 for Griz's OK first; the rest only after it, with the approved Idle attached.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+**Paste 2 -- Cinder and Sable**
+
+```text
+ATTACH, in this order: REF-3-korvin-how-far-each-look-goes.png, REF-4-how-we-draw-a-dwarf.png, REF-5-how-we-draw-an-elf.png.
+
+TWO MORE GAMBLERS WHO ARE SECRETLY PARTNERS -- talking portraits for a card table in a game, each a face of their own. 3 is another gambler of the same game, for the size, the crop, the light, the finish and how far a face moves from look to look; 4 is how we draw dwarves; 5 is how we draw elves. Copy none of their faces.
+
+CINDER, THE SPARK
+
+A dwarf woman, a rogue: broad and compact, no beard, quick dark eyes, copper-red hair cropped short and singed at the ends, a small burn scar on one cheekbone. A close-fitting brown leather jerkin over a rust-red shirt, sleeves rolled, scorched fingertips. Four playing cards held low in one hand, a spent matchstick in the other. She starts the fire and enjoys it. Her line: "Burns the aces, doubles the pot, and dares the table to blink."
+
+HEAD 1 -- IDLE. Six frames, two bands of three, numbered 1 to 6. A quick look left, a quick look back, a blink; she is never quite at rest.
+HEAD 2 -- FOUR LOOKS, two bands of two, the body and hands nearly still, the change in the face: ATTENTIVE, leaning forward, bright-eyed, somebody is about to do something foolish; WELCOMING, a wide, wicked grin with one gap in it; SKEPTICAL, head tilted, one eye half shut; CONCERNED, caught out, the matchstick stopped halfway.
+HEAD 3 -- WORK. Six frames, two bands of three, a small habit that starts and ends on Idle frame 1. She rolls the matchstick across her knuckles and back, then stands it upright on the line of the table for one frame, and picks it up.
+
+SABLE, THE ECLIPSE
+
+An elf man, a barbarian: tall, long-boned and hard-muscled, long pointed ears, weathered tan skin, ash-grey hair in a heavy braid with bone beads, a band of black war paint straight across both eyes. A sleeveless wolf-fur mantle over a bare scarred shoulder, a plain hide strap across the chest. Four playing cards look small in one big hand; the other lies flat. He is the most patient person in the room. His line: "Waits for the first spark, steals every burnt ace, and takes the dark."
+
+HEAD 1 -- IDLE. Six frames, two bands of three, numbered 1 to 6. Nearly still: one long breath, one slow blink.
+HEAD 2 -- FOUR LOOKS, two bands of two, the body and hands nearly still, the change in the face: ATTENTIVE, only the eyes move, to the side; WELCOMING, one corner of the mouth, no teeth; SKEPTICAL, looking down his nose, unblinking; CONCERNED, the brow lowered, the flat hand closing.
+HEAD 3 -- WORK. Six frames, two bands of three, a small habit that starts and ends on Idle frame 1. He lifts his flat hand, stands one finger upright on the line of the table for one frame -- the answer to Cinder standing her matchstick up -- and lays the hand flat again.
+
+How every page is drawn, the same for all four people: a talking portrait, waist up, the camera level with the chest, three-quarter view turned to the viewer's left, both hands at the line of a table the game draws itself -- draw no table, no counter edge and no line under the hands. Each bust the same size and on the same baseline as its neighbours, the head's middle over the hands, alone in its own space with a clear gap round it. The same face, hair, build and clothes in every frame of one person.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather and hair lean warm brown or grey, never pink, purple or blue. No ground shadow, no gradient, glow or texture behind. Frame numbers and labels outside each frame's space. Each HEAD is its own image, filling the whole image: no title, no other panels.
+Send each person's HEAD 1 for Griz's OK first; the rest only after it, with the approved Idle attached.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: `pt_maren`, `pt_vesper`, `pt_cinder`, `pt_sable`, rows `idle`, `attentive`, `welcoming`, `skeptical`, `concerned`, `work` in that order, as every talking portrait (`tools/portrait-sheet.py`; the four looks come on one page here, so each needs a layout of its own). The generic man and woman keep their gambler stills for the Hex's unnamed.
+
