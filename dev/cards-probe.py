@@ -40,7 +40,11 @@ async def workshop():
             async def page(q):
                 pg = await (await br.new_context()).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
                 await pg.goto(base + 'deep16/' + q); await pg.wait_for_selector('#probe', state='attached', timeout=90000); return json.loads(await pg.text_content('#probe'))
-            r = await asyncio.gather(page('cards-bots.html?probe'), page('cards.html?probe#watch')); await br.close()
+            async def phone(w, h): # (a phone's table at the first lay, scrolled to its top, half down and its end: the buttons under the hand each time, never over it)
+                pg = await (await br.new_context(viewport={'width': w, 'height': h})).new_page(); await pg.goto(base + 'deep16/cards.html'); await pg.click('#sit0'); await pg.wait_for_selector('#go'); worst = -999
+                for y in (0, 0.5, 1): worst = max(worst, await pg.evaluate("(y) => { scrollTo(0, y * document.documentElement.scrollHeight); var q = function (s) { return document.querySelector(s).getBoundingClientRect(); }; return Math.round(q('#hand').bottom - q('#acts').top); }", y))
+                return worst
+            r = list(await asyncio.gather(page('cards-bots.html?probe'), page('cards.html?probe#watch'))); laps = [await phone(*s) for s in ((375, 330), (375, 560), (375, 695), (412, 800))]; await br.close(); r[0]['laps'] = laps
             return r + [errs]
     except Exception as e:
         return [{'said': str(e)[:200]}, {}, [str(e)[:200]]]
@@ -75,6 +79,7 @@ def main():
     ok(bool(f) and f['done'] == 100 and f['count'][0] > 0 and f['count'][1] > 0 and f['count'][2] == 0 and f['count'][3] == 1, 'four scripted seats, one throwing, one talking nonsense, one that does not parse: the games go on, the faults named: %s' % (f and f['count']))
     ok('never ends' in (got[0].get('said') or ''), 'a bot that never ends is stopped: %s' % got[0].get('said'))
     ok(not any(got[1].get('slow', [True])) and got[1].get('rounds', 0) > 3, 'four bots watched at the table to an end: %s' % got[1])
+    ok(bool(got[0].get('laps')) and max(got[0]['laps']) <= 0, 'on a phone, however the page is scrolled or short, the buttons never stand over the hand: %s' % got[0].get('laps'))
     ok(not got[2], 'no error on either page: %s' % got[2])
     print('cards-probe: ' + ('RED, %d' % bad if bad else 'GREEN'))
     sys.exit(1 if bad else 0)

@@ -245,7 +245,7 @@
       st.table = { ti: ti, who: who, S: JSON.parse(JSON.stringify(S)) }; save();
     }
     bots = T.seats.map(function (q) { return L.player(q); });
-    $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw(); window.scrollTo(0, 0);
+    $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw(); window.scrollTo(0, window.innerWidth <= 700 ? $('game').offsetTop : 0); // (a phone: the table's own top, the header scrolled off)
     var walked = false;
     await L.play(S, {
       ask: function (k, i) { return i === 0 ? askMe(k) : bots[i - 1].ask(k, i, S); },
