@@ -133,7 +133,8 @@
     if (mode && mode.kind === 'hit') {
       if (i === 0) { if (L.ready(S, 0).indexOf(k) < 0) return cardEl(c, { cls: tapped ? 'tap' : '' }); return cardEl(c, { cls: sel.indexOf(k) >= 0 ? 'sel' : '', pressed: sel.indexOf(k) >= 0, note: 'attack with it', click: function () { var at = sel.indexOf(k); if (at >= 0) sel.splice(at, 1); else sel.push(k); prompt(); draw(); } }); }
       var a = { from: sel, to: i, at: k, queen: false }, ok = sel.length ? !L.hitBad(S, 0, a) : !!cheapest(i, k);
-      return cardEl(c, { cls: ok ? (sel.length ? 'can' : 'no') : 'no', note: S.P[i].name + '\u2019s, costs ' + L.cost(c), click: function () { target(i, k); } });
+      var behind = L.has(p.front, 11) && L.rank(c) !== 11; // (a jack's row: the rest shaded, 12-25, Griz: "Why can't I attack the 7?")
+      return cardEl(c, { cls: (ok ? (sel.length ? 'can' : 'no') : 'no') + (behind ? ' behind' : ''), note: S.P[i].name + '\u2019s, ' + (behind ? 'behind the jack' : 'costs ' + L.cost(c)), click: function () { target(i, k); } });
     }
     return cardEl(c, { cls: tapped ? 'tap' : '' });
   }
@@ -145,8 +146,9 @@
     return best;
   }
   function target(i, k) {
-    if (!sel.length) { var f = cheapest(i, k); if (f) { sel = f; prompt(); draw(); return; } }
+    if (!sel.length) { var f = cheapest(i, k); if (!f && L.has(S.P[i].front, 11) && L.rank(S.P[i].front[k]) !== 11) { say(S.P[i].name + '\u2019s jack guards that row. Knock him out first: he costs 10.'); return; } if (f) { sel = f; prompt(); draw(); return; } }
     var a = { from: sel.slice(), to: i, at: k, queen: false }, bad = L.hitBad(S, 0, a);
+    if (/jack/.test(bad || '')) { say(S.P[i].name + '\u2019s jack guards that row. Knock him out first: he costs 10.'); return; }
     if (bad) { say(/^costs/.test(bad) ? 'That one ' + bad + '.' : bad.charAt(0).toUpperCase() + bad.slice(1) + '.'); return; }
     if (keep && !S.turn.queen && L.has(S.P[0].front, 12)) a.queen = true;
     answer(a);

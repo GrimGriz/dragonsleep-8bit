@@ -78,7 +78,7 @@ button.card:active:not(:disabled){transform:none}
 .card.new{box-shadow:0 0 0 3px #8fd6ff,0 6px 10px #0007}
 .card.can{box-shadow:0 0 0 3px #ff8a5c,0 2px 5px #0007;cursor:pointer}
 .card.no{cursor:pointer}
-.card.tap{filter:brightness(.62)}
+.card.behind,button.card.behind:hover:not(:disabled){filter:brightness(.55) saturate(.6)}.card.tap{filter:brightness(.62)}
 .card.dead{animation:dead .75s ease-in forwards}.card.spent{animation:spent .75s ease-in forwards}.card.in{animation:come .35s ease-out}
 @keyframes dead{0%{box-shadow:0 0 0 4px #ff4a2b}45%{transform:rotate(-7deg) scale(1.08);box-shadow:0 0 0 4px #ff4a2b}100%{transform:rotate(24deg) translateY(40px);opacity:0}}
 @keyframes spent{0%,45%{transform:translateY(-8px);box-shadow:0 0 0 4px #ffd36a}100%{transform:translateY(-34px);opacity:0}}
@@ -111,9 +111,9 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  .rivals .row{grid-template-columns:repeat(2,var(--card));--card:clamp(42px,13.4vw,64px)}
  .rivals{gap:4px}.me{grid-template-columns:78px minmax(0,1fr);gap:4px 8px;--card:clamp(48px,15.5vw,76px)}
  .hand{gap:4px;padding:8px 0 2px}.hand .card{--card:clamp(38px,11.4vw,66px)}.intro{grid-template-columns:minmax(0,1fr)}.heroes{gap:6px}.heroes button{width:calc(25% - 5px);padding:6px 2px}.heroes canvas{height:70px}
- header{padding:8px 10px;gap:6px 8px}header button{padding:6px 9px;font-size:14px}.seat .stat span{display:block}.seat .stat span::before{content:none}header strong{display:none}
+ header{padding:8px 10px;gap:6px 8px}header{flex-wrap:nowrap;white-space:nowrap}header button{padding:6px 7px;font-size:13px}header .purse{font-size:14px;overflow:hidden;text-overflow:ellipsis}.seat .stat span{display:block}.seat .stat span::before{content:none}header strong{display:none}
  .seat{padding:2px}.seat .pic{height:58px}.habit{font-size:13px;min-height:17px;line-height:17px;white-space:nowrap}.row{margin-top:2px}.mid{gap:4px 12px;margin:4px auto}.pot{width:92px}.word{min-height:5.6em}.tags .tag{font-size:12px;padding:2px 5px}.word .say{font-size:16px}.word .own{font-size:14px}.lbl{margin-top:2px}.acts{margin-top:4px;padding:6px 4px}.under{grid-template-columns:minmax(0,1fr)}header strong{font-size:19px}
- .acts button{padding:10px 14px}
+ .acts{flex-wrap:nowrap}.acts label{font-size:14px;line-height:1.15}.acts button{padding:10px 14px;white-space:nowrap}
 }
 /* a wide screen that is not tall (a laptop's): faces, cards and gaps drawn in, so the whole table and the hand stand over the buttons */
 @media(min-width:701px) and (max-height:960px){
@@ -128,6 +128,11 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  .seat .pic{height:44px}.seat .who{font-size:13px;line-height:1.1}.seat .stat{line-height:1.15}.tags{height:19px}.tags .tag{padding:1px 5px}.rivals .row{--card:clamp(36px,11vw,46px);gap:3px}
  .mid{margin:2px auto}.pot b{font-size:30px}.pot span{font-size:12px;line-height:1.1;display:block}.word{min-height:4.6em}.word .say{font-size:15px;line-height:1.2}.word .own{font-size:13px;line-height:1.25;margin-top:2px}
  .me{--card:clamp(42px,13vw,56px)}.me .pic{height:44px!important}.lbl{display:none}.hand{padding-top:10px}.hand .card{--card:clamp(38px,11vw,48px)}.acts{margin-top:2px;padding:4px}
+}
+/* X's own browser with the post under it leaves about 520 px (his screenshot, 12-25): the tags laid over the count of cards held, never a face, the gaps closed */
+@media(max-width:700px) and (max-height:600px){
+ .felt{padding:3px 6px;border-width:4px}.seat .pic{height:38px}.me .pic{height:36px!important}.seat .stat{font-size:12px}.rivals .tags{position:absolute;left:0;right:0;top:67px;z-index:2}.rivals .tag{background:#1c0d0ce0}.habit{min-height:15px;line-height:15px;font-size:12px}
+ .rivals .row{--card:clamp(34px,10vw,40px)}.word{min-height:4em}.word .say{font-size:14px}.word .own{font-size:12px}.mid{margin:0 auto}.me{--card:clamp(40px,12.4vw,50px)}.me .tags{height:17px}.hand{padding-top:6px}.hand .card{--card:clamp(36px,10.6vw,44px)}.acts{padding:2px;min-height:46px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 </style>
@@ -148,12 +153,12 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
  </div>
  <div class="leave" id="leave"></div>
  <div class="under"><ul class="log" id="log" aria-label="What has happened"></ul>
-  <div class="help"><b>Jack</b> guards his row: hit him first. <b>Queen</b> keeps one of your attackers a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the round; a second triples it. Face cards cost 10 and never attack.</div></div>
+  <div class="help"><b>Jack</b> guards his row, and the cards behind him are shaded: hit him first. <b>Queen</b> keeps one of your attackers a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the round; a second triples it. Face cards cost 10 and never attack.</div></div>
 </section>
 </main>
 <dialog id="dlg"></dialog>
 <script src="cards-guests.js?v=884cb7fa89"></script>
 <script src="cards-rules.js?v=08d6bc53b6"></script>
-<script src="cards.js?v=d689b3af71"></script>
+<script src="cards.js?v=dde5728015"></script>
 </body>
 </html>
