@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `f12a9c83` · the second game's house · THE COSMU CLAUSE's four play their own code: since `d3e2c79a` it came back empty and the house played their chairs; checked now in `dev/cards-probe.py` (a cloud seat) · *"I'm curious how the CosMu bots fare"*
 - 2026-12-25 · `7d7f51a2` · the second game's house · LONE KING: an ace comes to the table only by stepping in for a jack (a cloud seat) · *"I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."*
 - 2026-12-25 · `7d7f51a2` · the second game's house · LONE KING: the play history saved when a table ends (a cloud seat) · *"Button to save play history when a table ends"*; *"Those can go live"*
 - 2026-12-25 · `d14a69cb` · the second game's house · LONE KING: splash damage (a cloud seat) · *"Make it so the second card has to be one less than you have left and 2 max, automatically takes out next highest available if card, splash damage"*
