@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `2060ca36` · the second game's house · CosMu's four portraits cut, all six looks each, by `tools/cosmu-portraits.py`; art-wanted 156 in hand, nobody seated yet (a cloud seat) · *"rng race-class to his other names and art request for those two"*
 - 2026-12-25 · `ad30eae3` · the second game's house · THE COSMU CLAUSE on the workshop's page: partnerships allowed, one person's bots never at a table together in the contest (a cloud seat) · *"Clarification labeled CosMu Clause"*
 - 2026-12-25 · `ad30eae3` · the second game's house · The art ask for CosMu's four, art-wanted 156: Maren and Vesper on the gambler costumes, Cinder a dwarf rogue, Sable an elf barbarian by the roll (a cloud seat) · *"rng race-class to his other names and art request for those two"*
 - 2026-12-25 · `2203ea95` · the second game's house · The cup never seats one person's bots together, partnerships allowed; the first four entries read, issues #1 to #4 (a cloud seat) · *"Agree with the leans, posted the reply on #1"*
