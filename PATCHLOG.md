@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `b44a5122` · the second game's house · LONE KING at the Hex's felt tables, step 1: a chair, the party's silver, 5% to the house, up when a pot is taken; checked in `dev/cards-probe.py` (a cloud seat) · *"Yes, start on the felt table in the Hex"*
 - 2026-12-25 · ruled · the second game's house · LONE KING in the game: leave as a pot is taken, the buy-in the only filter, the palm, the sand (a cloud seat) · *"the buy in is meant to be the filter"*; *"Yes to 3 & 4 with fighter difficulty increasing power per cheat"*; *"lets see if you can cheat the sand"*
 - 2026-12-25 · ruled · the second game's house · LONE KING in the game: the same stack for everyone, 5% of each pot to the house; none in the card game by itself (a cloud seat) · *"Yes to stack and rake"*
 - 2026-12-25 · `f12a9c83` · the second game's house · THE COSMU CLAUSE's four play their own code: since `d3e2c79a` it came back empty and the house played their chairs; checked now in `dev/cards-probe.py` (a cloud seat) · *"I'm curious how the CosMu bots fare"*
