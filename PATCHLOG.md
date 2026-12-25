@@ -2,6 +2,10 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-25
+
+- 2026-12-25 · `2203ea95` · the second game's house · The cup never seats one person's bots together, partnerships allowed; the first four entries read, issues #1 to #4 (a cloud seat) · *"Agree with the leans, posted the reply on #1"*
+
 ## 2026-12-24
 
 - 2026-12-24 · `d586dd24` · the second game's house · The offer to the bot people on the workshop's page and in the lobby; the card `eyes-bot-workshop-1224` (a cloud seat) · *"Agree with the leans, those chosen for X will get to know what NPC plays their strat"*
