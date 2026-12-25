@@ -151,6 +151,14 @@ His words: *"1 - I won't live under this rule :) / Yes / 2 - the buy in is meant
 
 Next: step 2, the tricks; then step 3, being caught and the sand.
 
+## The queen leads, and the refill moves, 2026-12-25
+
+From his own game at the Rail (saved with the play history): rounds 9 to 12 he had Q 6 J J on deck, nothing the 6 could hit, no gap, so no lay and no draw. His words: *"Try refilling your front line at the end of your turn and queens let you attack with Jack's (and kings?)"*; *"Give Jack a 11 attack on offense"*. Built, here and in the card game by itself:
+
+- **A turn is the attack, then the refill and the draw.**
+- **With a queen on your row, your jacks attack for 11 and your kings for 10.** They are spent as any attacker is, unless she keeps one: a king first, then a jack, then the hardest hitter (that order the seat's).
+- Measured, 800 games a table: games where a chair can do nothing for three rounds or more, 19% to 2.5% at the Rail and 11% to 2% at Papa's; rounds with no pot taken, 58% to 50%; pots won by the last to act, 54% to 48%; the length the same. The refill alone does not help the lockout. What the tables pay in the Hex under it, 500 games a row, a strong player / a careless one, of the buy-in (in place of the figures above): the Rail +60% / +30%, the Red Rug +43% / 0%, the Owners' Bench -6% / -27%, Papa's -3% / -24%, THE COSMU CLAUSE -31% / -48%. The Rail has gone soft: about 6 to 12 silver a game.
+
 ## Still open
 
 - **The name.** LONE KING is the seat's working name.

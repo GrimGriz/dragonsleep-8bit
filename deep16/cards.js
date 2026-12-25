@@ -48,7 +48,7 @@
   function cardEl(c, o) {
     o = o || {}; var e = document.createElement(o.click ? 'button' : 'div'), r = L.rank(c), s = L.suit(c);
     e.className = 'card' + (r === 14 ? ' joker' : r > 10 ? ' face' : '') + ((s === 1 || s === 2) && r !== 14 ? ' r' : '') + (o.cls ? ' ' + o.cls : '');
-    e.innerHTML = cardHTML(c) + (o.armed ? '<span class="arm">11</span>' : ''); if (o.armed) e.classList.add('armed'); e.setAttribute('aria-label', L.say(c) + (o.armed ? ', armed: hits for 11' : '') + (o.note ? ', ' + o.note : '')); if (!o.click) e.setAttribute('role', 'img');
+    e.innerHTML = cardHTML(c) + (o.armed ? '<span class="arm">11</span>' : o.led ? '<span class="arm">' + o.led + '</span>' : ''); if (o.armed) e.classList.add('armed'); e.setAttribute('aria-label', L.say(c) + (o.armed ? ', armed: hits for 11' : o.led ? ', the queen beside: hits for ' + o.led : '') + (o.note ? ', ' + o.note : '')); if (!o.click) e.setAttribute('role', 'img');
     if (o.click) { e.type = 'button'; e.onclick = o.click; if (o.pressed != null) e.setAttribute('aria-pressed', o.pressed); }
     return e;
   }
@@ -148,14 +148,14 @@
       return cardEl(c, mine ? { cls: p.front[k] === c ? '' : 'new', note: 'take it back', click: function () { draft[k] = null; beep(SND.lay); draw(); } } : {});
     }
     if (c == null) return slotEl();
-    var tapped = S.turn && S.turn.i === i && S.turn.tapped.indexOf(k) >= 0, armed = L.armed(S, i, k);
+    var tapped = S.turn && S.turn.i === i && S.turn.tapped.indexOf(k) >= 0, armed = L.armed(S, i, k), led = L.led(p.front, c) ? L.val(S, i, k) : 0;
     if (mode && mode.kind === 'hit') {
-      if (i === 0) { if (L.ready(S, 0).indexOf(k) < 0) return cardEl(c, { armed: armed, cls: tapped ? 'tap' : '' }); return cardEl(c, { armed: armed, cls: sel.indexOf(k) >= 0 ? 'sel' : '', pressed: sel.indexOf(k) >= 0, note: 'attack with it', click: function () { var at = sel.indexOf(k); if (at >= 0) sel.splice(at, 1); else sel.push(k); prompt(); draw(); } }); }
+      if (i === 0) { if (L.ready(S, 0).indexOf(k) < 0) return cardEl(c, { armed: armed, led: led, cls: tapped ? 'tap' : '' }); return cardEl(c, { armed: armed, led: led, cls: sel.indexOf(k) >= 0 ? 'sel' : '', pressed: sel.indexOf(k) >= 0, note: 'attack with it', click: function () { var at = sel.indexOf(k); if (at >= 0) sel.splice(at, 1); else sel.push(k); prompt(); draw(); } }); }
       var a = { from: sel, to: i, at: k, queen: false }, ok = sel.length ? !L.hitBad(S, 0, a) : !!cheapest(i, k);
       var behind = L.has(p.front, 11) && L.rank(c) !== 11; // (a jack's row: the rest shaded, 12-25, Griz: "Why can't I attack the 7?")
-      return cardEl(c, { armed: armed, cls: (ok ? (sel.length ? 'can' : 'no') : 'no') + (behind ? ' behind' : ''), note: S.P[i].name + '\u2019s, ' + (behind ? 'behind the jack' : 'costs ' + L.cost(c)), click: function () { target(i, k); } });
+      return cardEl(c, { armed: armed, led: led, cls: (ok ? (sel.length ? 'can' : 'no') : 'no') + (behind ? ' behind' : ''), note: S.P[i].name + '\u2019s, ' + (behind ? 'behind the jack' : 'costs ' + L.cost(c)), click: function () { target(i, k); } });
     }
-    return cardEl(c, { armed: armed, cls: tapped ? 'tap' : '' });
+    return cardEl(c, { armed: armed, led: led, cls: tapped ? 'tap' : '' });
   }
   // the fewest cards, then the least over, that knock this one out
   function cheapest(to, at) {
@@ -200,10 +200,10 @@
   }
   function prompt() {
     if (!mode) return;
-    if (mode.kind === 'lay') say(S.dealt ? 'Your turn. Fill the gaps in your row from your hand.' : 'Lay four cards in front of you to open.' + (L.has(S.P[0].hand, 1) ? ' Aces wait in hand for a jack to fall.' : ''));
+    if (mode.kind === 'lay') say(S.dealt ? 'End of your turn. Fill the gaps in your row from your hand.' : 'Lay four cards in front of you to open.' + (L.has(S.P[0].hand, 1) ? ' Aces wait in hand for a jack to fall.' : ''));
     else if (mode.kind === 'swap') say('Rearrange your row if you like: any card back to hand, any card out.');
     else if (mode.kind === 'joker') say(S.claim != null ? 'Answer with your joker? You take the claim and ' + S.limbo.length + (S.limbo.length === 1 ? ' ace' : ' aces') + '. The ante triples: ' + L.ante(S) / (S.mult || 1) + ' more each.' : 'Play your joker? The ante doubles: ' + L.ante(S) + ' more each.');
-    else { var n = sel.reduce(function (t, k) { return t + L.val(S, 0, k); }, 0); say(sel.length ? 'Attacking with ' + n + '. Pick what to knock out; what\u2019s left over can splash.' : 'Attack: pick your cards, then a target. Or pick a target first.'); }
+    else { var n = sel.reduce(function (t, k) { return t + L.val(S, 0, k); }, 0); say(sel.length ? 'Attacking with ' + n + '. Pick what to knock out; what\u2019s left over can splash.' : 'Your turn. Attack: pick your cards, then a target. Or pick a target first.' + (L.has(S.P[0].front, 12) && L.ready(S, 0).some(function (k) { return L.isFace(S.P[0].front[k]); }) ? ' Your queen lets your ' + (L.has(S.P[0].front, 11) ? L.has(S.P[0].front, 13) ? 'jack and king' : 'jack' : 'king') + ' attack too.' : '')); }
   }
   function answer(v) { var m = mode; if (!m) return; mode = null; clearTimeout(fidgetT); S.P.forEach(function (p, k) { if (k) look(k, 'skeptical'); }); draft = null; sel = []; m.ok(v); }
   function askMe(kind) {
@@ -376,9 +376,9 @@
   function rules() {
     var d = $('dlg'); if (d.open) return; d.onclose = null;
     d.innerHTML = '<h2>How it plays</h2><p>Two decks and two jokers, shuffled together. Everyone buys in for 20 antes, lays four cards in front of them and holds seven.</p>' +
-      '<h3>A round</h3><ol><li>Everyone pays the ante. It goes up every four rounds.</li><li>Anyone holding a joker may play it.</li><li>Each player in turn fills their row back to four, draws up to seven, and attacks.</li><li>If exactly one king is on the table, his owner takes the pot. If not, it carries over.</li><li>The lead passes on.</li></ol>' +
-      '<h3>Attacking</h3><p>Number cards attack, and add together. A number costs its value to knock out; a face card costs 10. Cards you attack with are spent.</p><p><b>Splash:</b> what is left over can take one more card from the same row. It takes the dearest one that costs at least one less than what you have left. An 8 on a 3 leaves 5, so it takes a 4 as well, but not a 5.</p>' +
-      '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> once a turn she keeps your best attacker on the table. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. That is the only way an ace comes to the table: you never lay one. If nobody spends 2 to knock him out, he is <b>armed</b> the next round and hits for 11, though a jack stops him then like anyone else.</li>' +
+      '<h3>A round</h3><ol><li>Everyone pays the ante. It goes up every four rounds.</li><li>Anyone holding a joker may play it.</li><li>Each player in turn attacks, then fills their row back to four and draws up to seven.</li><li>If exactly one king is on the table, his owner takes the pot. If not, it carries over.</li><li>The lead passes on.</li></ol>' +
+      '<h3>Attacking</h3><p>Number cards attack, and add together. While your queen is on the table your jacks and kings can attack too, a jack for 11 and a king for 10. A number costs its value to knock out; a face card costs 10. Cards you attack with are spent.</p><p><b>Splash:</b> what is left over can take one more card from the same row. It takes the dearest one that costs at least one less than what you have left. An 8 on a 3 leaves 5, so it takes a 4 as well, but not a 5.</p>' +
+      '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> your jacks and kings can attack while she stands. Once a turn she keeps one attacker on the table, a king first, then a jack, then your hardest hitter. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. That is the only way an ace comes to the table: you never lay one. If nobody spends 2 to knock him out, he is <b>armed</b> the next round and hits for 11, though a jack stops him then like anyone else.</li>' +
       '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li><li><b>The stakes:</b> one joker doubles the ante for that round, and a second triples it. Everyone pays the difference at once, and the peasant tax goes up with it. If you can\u2019t cover it, you pay what you have left.</li></ul>' +
       '<h3>Faces</h3><p>Everyone at the table has a habit, and some of them mean an ace in hand. Some mean nothing. The better the table, the less it shows.</p>' +
       '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. ' + (HOST != null ? 'You may get up with the silver in front of you only when a pot has just been taken, and so may the others. The house keeps 5% of each pot won, in whole silver.' : 'You may leave after any round with the silver in front of you, but only winning the table opens the next.') + '</p><div class="end"></div>';
