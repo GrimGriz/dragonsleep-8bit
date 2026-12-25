@@ -6,7 +6,8 @@ determine those two".
 
 READ EVERY BOT BEFORE YOU RUN IT: it is a stranger's code. It runs in a worker of a page that can reach no network, but that is a wall, not a reading.
 1. THE DOOR: each bot alone against three house gamblers, 200 games. One that does not load, never ends, or has more than one fault in twenty games is out, and why is said.
-2. THE TABLES: every bot plays about --games games against others drawn by lot, each as often as the rest; the house fills empty chairs when fewer than four came.
+2. THE TABLES: every bot plays about --games games against others drawn by lot, each as often as the rest, two of one person's never together; the house fills
+   a chair nobody else can.
 3. THE FINAL: the best four, one a person by the name in `by` (RULED 12-24, on the seat's lean), play --final games together, the chairs moving round. The first two take the chairs. Closer than luck for the second chair is said, not hidden.
 Prints the standings; exits 1 when it could not be decided. Run it again with another --seed to see whether it holds."""
 import argparse, asyncio, glob, importlib.util, json, math, os, sys
@@ -34,17 +35,19 @@ window.table = function (job) { return new Promise(function (ok) {
 """
 
 
-def lots(n, games, rnd):
-    """tables of four by lot, every bot as often as the rest: shuffled packs dealt out in fours, no bot twice at a table"""
-    out, pack = [], []
-    while len(out) * 4 < games * n:
-        t = []
-        while len(t) < 4:
-            if not pack: pack = list(range(n)); rnd.shuffle(pack)
-            k = next((x for x in pack if x not in t), None)
-            if k is None: pack += rnd.sample(range(n), n); continue
-            pack.remove(k); t.append(k)
-        out.append(t)
+def who(b): return (b.get('by') or '').strip().lower() or 'bot ' + b['name']
+
+
+def lots(field, house, games, rnd):
+    """tables of four by lot, every bot as often as the rest, two of one person's never at a table together (RULED 2026-12-25, Griz: "Agree with the leans": partners who know
+    each other by a signal are allowed, and are never seated together here). `field` is the bots, then the house's; the house takes a chair nobody else can"""
+    n, out, played = len(field) - house, [], [0] * len(field)
+    while min(played[:n]) < games:
+        t, seen = [], set()
+        for k in sorted(range(n), key=lambda k: (played[k], rnd.random())):
+            if len(t) < 4 and who(field[k]) not in seen: t.append(k); seen.add(who(field[k]))
+        t += rnd.sample(range(n, n + house), 4 - len(t)); rnd.shuffle(t); out.append(t)
+        for k in t: played[k] += 1
     return out
 
 
@@ -65,11 +68,11 @@ async def cup(bots, games, final, seed):
             why = 'never ends' if r.get('stuck') else r.get('error') or ('; '.join(r['faults'][0]) if any('does not load' in f for f in r['faults'][0]) or r['n'][0] > 10 else None)
             if why: res['out'].append({'name': b['name'], 'why': why})
             else: field.append(b)
-        while field and len(field) < 4: field.append(house.pop())
         if not field: await br.close(); return res
-        r = await run(field, lots(len(field), games, rnd), seed + 1)
+        n0 = len(field); field += house
+        r = await run(field, lots(field, len(house), games, rnd), seed + 1)
         if 'wins' not in r: res['broke'] = 'the tables: %s' % r; await br.close(); return res
-        rows = sorted(({'name': b['name'], 'by': b.get('by', ''), 'house': b.get('house', False), 'k': k, 'played': r['played'][k], 'share': r['wins'][k] / r['played'][k]} for k, b in enumerate(field)), key=lambda x: -x['share'])
+        rows = sorted(({'name': b['name'], 'by': b.get('by', ''), 'house': b.get('house', False), 'k': k, 'played': r['played'][k], 'share': r['wins'][k] / r['played'][k]} for k, b in enumerate(field) if k < n0), key=lambda x: -x['share'])
         res['tables'] = rows; top, seen = [], set()
         for x in rows: # (one a person in the final, by the name they put in `by`)
             me = x['by'].strip().lower()
