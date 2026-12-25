@@ -7,12 +7,6 @@
 - **An entry** is a few lines, newest at the top:
 
 ```
-### 2026-12-25 -- a cloud seat -- LONE KING's tricks, and the sand for a cheat
-- built: "A trick" on your turn at a felt table (one a game, four of them, `deep16/cards.js` THE TRICKS); caught palming, a Persuasion save, then a bout on the sand (`deep16/js/felt.js` FT.sand)
-- see it: `deep16/?roam=hex&floor=2&silver=500`, E at the Rail, sit Barley down and palm a card: he is the one most likely to be caught
-- judge: is it plain what each trick does and what it risks; does going down to the sand and back to the same chair read
-- commits: the branch `claude/sleepy-cori-yrlfjw`
-
 ### <date> -- <the seat> -- <what, a few words>
 - built: what changed, one or two lines (the files)
 - see it: where -- a door if you know one, or the floor and square, or "a fight with X"

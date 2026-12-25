@@ -165,6 +165,7 @@ From his own game at the Rail (saved with the play history): rounds 9 to 12 he h
 
 `deep16/cards.js` THE TRICKS, `deep16/js/felt.js` FT.sand. "A trick" beside the turn's buttons: one a game, the skill, the chance and what it does on each. The numbers stand as drafted (12, 13, 15, 17), THE COSMU CLAUSE 15 (the seat's). Since a turn is now the attack and then the refill, PALM A CARD comes at the end of a turn; it trades the lowest number in hand, for an ace or a 10.
 
+- **The numbers stay as they are when the party levels** (2026-12-25, *"Yes, leave it"*).
 - **The chances rise with the party:** Vivian at level 5 has +10, so the Rail's 12 is 95% for her, Papa's 17 is 70%.
 - **The sand** is Korvin's own bout with no stake: GRID or SIMPLE. The table waits as it stood. Won, back to it. Lost, the silver in front of the hero is gone, and Davos stitches them at his door, as after any lost bout.
 - **Kept on the party:** `hex:caughtDay` (the save is for the first time in a day), `hex:sandings` (how strong the next one is).

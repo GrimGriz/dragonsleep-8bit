@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · ruled · the second game's house · LONE KING in the Hex: the tricks and the sand ship; the tricks' numbers do not rise with the party (a cloud seat) · *"Yes, leave it"*
 - 2026-12-25 · `b63e3f44` · the second game's house · LONE KING in the Hex, steps 2 and 3: four tricks by skill, one a game; caught, a save, then the sand, stronger each time (a cloud seat) · *"in game build"*; *"fighter difficulty increasing power per cheat"*; *"lets see if you can cheat the sand"*
 - 2026-12-25 · `37ca810f` · the second game's house · Papa's table beaten in the Hex: a point of renown and the name High Roller; the felt tables' card (a cloud seat) · *"proceed with 1 and in game build. Beating urtusks table grants reknown of "high roller""*
 - 2026-12-25 · `05ed235a` · the second game's house · LONE KING: the queen leads, the refill at the turn's end (a cloud seat) · *"Try refilling your front line at the end of your turn and queens let you attack with Jack's (and kings?)"*; *"Give Jack a 11 attack on offense"*; *"King too, but I think that's the build"*
