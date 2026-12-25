@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `37ca810f` · the second game's house · Papa's table beaten in the Hex: a point of renown and the name High Roller; the felt tables' card (a cloud seat) · *"proceed with 1 and in game build. Beating urtusks table grants reknown of "high roller""*
 - 2026-12-25 · `05ed235a` · the second game's house · LONE KING: the queen leads, the refill at the turn's end (a cloud seat) · *"Try refilling your front line at the end of your turn and queens let you attack with Jack's (and kings?)"*; *"Give Jack a 11 attack on offense"*; *"King too, but I think that's the build"*
 - 2026-12-25 · `b44a5122` · the second game's house · LONE KING at the Hex's felt tables, step 1: a chair, the party's silver, 5% to the house, up when a pot is taken; checked in `dev/cards-probe.py` (a cloud seat) · *"Yes, start on the felt table in the Hex"*
 - 2026-12-25 · ruled · the second game's house · LONE KING in the game: leave as a pot is taken, the buy-in the only filter, the palm, the sand (a cloud seat) · *"the buy in is meant to be the filter"*; *"Yes to 3 & 4 with fighter difficulty increasing power per cheat"*; *"lets see if you can cheat the sand"*
