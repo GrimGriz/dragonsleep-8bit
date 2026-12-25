@@ -2,6 +2,18 @@
 
 room: a cloud seat Griz opened, branch `claude/dazzling-mccarthy-s38qpj`. Nothing here is built. His pour is his; every line marked LEAN is the seat's.
 
+## For the desk (filed on his word: *"File this pour for back to desktop"*)
+
+Nothing to gate or ship: this file and its row in `cloud-jobs.md` are the whole branch. What only the PC can do:
+
+1. Bring the branch onto main (`.md` only, so a records-only landing).
+2. Give it a row on the todo, and a pointer in the clock lane, which holds his 11-07 word on the Vessel's end.
+3. Read the realm wiki for what the cloud could not: Mirelle (what she is, whether the Old One is her patron, her looks for an art ask), and who became the mountain (the god's name, which mountain; `the-doors.md` and `gnoll-hills.md` are the pages this repo cites for Rhollor). Then the open questions at the foot.
+4. The fold: Rhollor, the flock and the mountain are the realm's; the scene is an event. No `invented.json` line is written yet.
+5. PATCHLOG lines, drafted:
+   - 2026-12-25 · ruled · the clock · Mr. Ripples' end at the Warded Fort is a cut scene, a cut-away for the player: Rhollor's flock turns, Rhollor comes out and shreds him, and the broken mirror goes into the warded place as made critters, which is his limping off · *"The turned into critters retreating into the warding place is the aforementioned limping"*; *"3 player cut away"*
+   - 2026-12-25 · ruled · the clock · The Old One's wagon meets Mirelle at the Tower and brings her and the mirror up to him; Amara is there too if she is still alive · *"Amara is there is she's still alive, but mirelle is someone else."*
+
 ## His words, whole
 
 *"Probably all cut scene. Mr. Ripples feeding off the warding place, loyal wagon with mirror arrives and the wards drain faster. Clerics of Rhollor and warding wizards arrive and start fighting. After the second one falls the survivors howl and shape shift, destroying the mirror and the warlock entourage. When another two of their number goes down the remaining howl again and Rhollor emerges from the warded place and literally shreads mr. Ripples.*
@@ -21,6 +33,8 @@ The same day, on the six questions below:
 *5 one turned into a mountain to imprison Rhollor before, now hunts him in the afterlife*
 *6 yes, they're cleric flock and turn too"*
 
+Then, asked whether he meant Amara: *"Amara is there is she's still alive, but mirelle is someone else."* ("is she's" read as "if she's".)
+
 ## What it meets in the repo
 
 - **It answers his own hold**, 2026-11-14: *"I can't see past Ripples at the Warded Fort yet"* (PATCHLOG). The second game's ending page was held on the same line.
@@ -34,7 +48,7 @@ The same day, on the six questions below:
 A cut scene for the player alone, a cut-away; words over the picture, the fort behind (the 12-09 dialog rule). Six clerics and six warding wizards: the six is a LEAN, "an adjacent number" read as about as many. All twelve are Rhollor's flock, and all of them turn.
 
 1. **He feeds.** Mr. Ripples stands at the wall, still. The wards light where he faces them and go out one at a time, slowly.
-2. **The wagon.** The Old One's own comes up the Coldridge from the Tower in Silverton, Mirelle aboard and the Tower's mirror standing in the bed. It is turned to the wall. The wards go out in rows, and he is bigger for it (LEAN).
+2. **The wagon.** The Old One's own comes up the Coldridge from the Tower in Silverton, Mirelle aboard, Amara beside her if she is still alive, and the Tower's mirror standing in the bed. It is turned to the wall. The wards go out in rows, and he is bigger for it (LEAN).
 3. **The flock.** Clerics and wizards from the road. The wizards light wards again; the clerics go for the wagon. Bolts from the entourage.
 4. **Two fall in one lash. The first howl.** His two tendrils go out together, one cleric and one wizard (his "might be a thing"; which two is a LEAN). The other ten howl and shift. They go through the entourage, and through the glass. It breaks across the road.
 5. **Two more fall. The second howl.** They go down as wolves and lie there as people. The last eight howl again, and something inside the wall answers.
@@ -62,7 +76,7 @@ LEAN on the close: the last shot is the door with no handle at the caves' end, f
 | Mr. Ripples | idle and walk (`ripples_blend_p1`, a review sheet) with the two tendrils' lash in the idle, frames 4 and 5; the mirror ripple in code | the shredding: pieces, or done in code from his own frames |
 | The clerics | `werewolf_p1`: priest, shift, bite, claws, falls | a howl row |
 | The wizards | `npcwizard_*`, `eldermage_p1` | a howl, and their own shift (the drawn one starts from the priest) |
-| The wagon and its people | `dmwagon_p1`, `dmladymirror_p2`, `dominion_p2` | Mirelle, unless she is Amara (`amara_p2`); the mirror, whole and broken |
+| The wagon and its people | `dmwagon_p1`, `dmladymirror_p2`, `dominion_p2`, `amara_p2` | Mirelle, a figure of her own; the mirror, whole and broken |
 | The made things | wolf, worg, hyena, stirge, wisp, each in three states | shards standing up into them (code first) |
 | The fort's front | no map found in `maps.js` | the wall, the gate, the wards lit and dark |
 | Rhollor | nothing, not even his symbol (`deep16-dream-polish.md`) | the figure, an emerging and a shred |
@@ -72,6 +86,7 @@ LEAN on the close: the last shot is the door with no handle at the caves' end, f
 
 - After the scene he is no longer standing at the fort, and the code holds him there for good: `W.vesselAt` and the meeting on the road (`js/ripplesfight.js`, which counts a held Vessel) both have to stop at the scene's hour. The makings already on the map wither on their own clock.
 - A party standing at the fort that day needs an answer: the scene is the player's, not theirs. LEAN: it waits until they are elsewhere.
+- The scene needs two casts, with Amara and without, read off whether this save's party killed her. The seat did not look up what the save keeps on that.
 - No kit for Mr. Ripples is needed: he fights nobody by the rules.
 
 ## Answered, 2026-12-25
@@ -80,6 +95,7 @@ LEAN on the close: the last shot is the door with no handle at the caves' end, f
 
 ## Still open
 
-1. **Mirelle or Amara?** In this repo the Old One's warlock in play is Amara (the pact of the Mirror, invented.json `pact-of-the-mirror`), and her wagon's own road ends at the Tower. Mirelle is named once, in `deep16-art-wanted.md`, as the one who holds the chief from behind while Serica takes his eye; nothing here gives her a class or a patron, and she is not on the grid. The realm wiki may say more.
+1. **Mirelle.** Someone else than Amara (RULED 12-25). He asked whether she is the Old One's warlock in play; this repo cannot say. It names her once, in `deep16-art-wanted.md`, as the one who holds the chief from behind while Serica takes his eye, and she is not on the grid.
 2. **Which mountain, and is it still standing?** The map has a lone mountain, the stone monks', far to the south-west; nothing in the repo ties it to Rhollor. The name of the one who became it is not in the repo either.
 3. **"In the afterlife":** read as the hunt going on past death, in the gods' own country, with this scene the one time it crosses the road.
+4. **Ending or turn** (his *"we'll see"*).
