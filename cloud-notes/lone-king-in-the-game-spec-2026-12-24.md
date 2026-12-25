@@ -127,7 +127,8 @@ Benches: the tricks each made and missed with the die pinned; caught, saved; cau
 - **Partnerships are allowed** (2026-12-25, *"Agree with the leans"*), and two bots from one person are never seated together in the cup.
 - **The first entries, 2026-12-25:** issues #1 to #4, from thecosmicmuffet: Maren, the Crown and Vesper, the Briar; Cinder, the Spark and Sable, the Eclipse. Two pairs who know each other by which slots their high cards are laid in. Read whole and clean; 32 to 33% each alone against three of the house, the signal worth 2 to 4 points a pair. Two of the nine other chairs are kept for a pair, so a player can find a secret signal at a table.
 - **CosMu's four are in** (2026-12-25, *"npc gambler portrait faces and they're two of CosMu ("best" pair)"*; *"rng race-class to his other names and art request for those two"*): Maren and Vesper, the best pair, take the two gambler costumes; Cinder is a dwarf rogue and Sable an elf barbarian, by the roll. The art ask is `deep16-art-wanted.md` section 156. The page says so under THE COSMU CLAUSE.
-- **Not decided:** at which tables they sit; whether the winners sit at Papa's table inside the game or only in the card game by itself.
+- **They have a table of their own** (*"Get those in and to live, and if we have enough contestants we can add a table and new npc to keep our contest word?"*): THE COSMU CLAUSE, a fifth table, ante 2, open from the start, three of the four at a time with a pair always among them. It spends none of the contest's chairs, so the two beside Papa and the nine others are all still to win. Their code as sent is `deep16/cards-guests.js`; a strong bot wins about 21% there, against 30% at Papa's.
+- **Not decided:** whether the winners sit at Papa's table inside the game or only in the card game by itself.
 
 ## Open questions, his to answer
 

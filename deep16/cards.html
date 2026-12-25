@@ -41,7 +41,7 @@ main{max-width:1240px;margin:auto;padding:0 16px 24px}
 .tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
 .tbl{background:radial-gradient(90% 70% at 50% 20%,#2f6c49,var(--felt2));border:7px solid var(--wood);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 22px #0007,inset 0 0 0 2px #0005}
 .tbl.papa{background:radial-gradient(90% 70% at 50% 20%,#8a2a22,#3d100e);border-color:#a4701e}
-.tbl.shut{filter:saturate(.35) brightness(.7)}
+.tbl.side{grid-column:1/-1;background:radial-gradient(90% 90% at 50% 10%,#3d2a63,#170d2b);border-color:#8a96aa}.tbl.side ul{columns:2;column-gap:28px}.tbl.side li{break-inside:avoid;margin-bottom:4px}.credit{margin:0;font-size:15px;color:var(--dim)}.credit a{color:var(--gold)}.tbl.shut{filter:saturate(.35) brightness(.7)}
 .tbl h2{font-size:22px;line-height:1.1}.tbl .faces{display:flex;justify-content:center;align-items:flex-end;height:104px}
 .tbl .faces canvas{height:100px;width:auto;max-width:42%;margin:0 -8px;object-fit:contain;object-position:bottom}
 .tbl ul{list-style:none;margin:0;padding:0;font-size:15px;flex:1}.tbl li b{color:var(--gold)}
@@ -105,6 +105,7 @@ dialog h2{font-size:30px;line-height:1.1;margin-bottom:8px}dialog h3{margin:14px
 dialog .end{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}dialog .quiet{background:#0000;color:var(--ink);box-shadow:inset 0 0 0 1px #23181277}
 dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margin:0 auto 8px}
 @media(max-width:700px){
+ .tbl.side ul{columns:1}
  main{padding:0 6px 12px}.felt{padding:6px}
  .rivals .row{grid-template-columns:repeat(2,var(--card));--card:clamp(42px,13.4vw,64px)}
  .rivals{gap:4px}.me{grid-template-columns:78px minmax(0,1fr);gap:4px 8px;--card:clamp(48px,15.5vw,76px)}
@@ -144,7 +145,8 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
 </section>
 </main>
 <dialog id="dlg"></dialog>
-<script src="cards-rules.js?v=d0d1f7697a"></script>
-<script src="cards.js?v=54b4512efe"></script>
+<script src="cards-guests.js?v=884cb7fa89"></script>
+<script src="cards-rules.js?v=08d6bc53b6"></script>
+<script src="cards.js?v=00a301dd91"></script>
 </body>
 </html>

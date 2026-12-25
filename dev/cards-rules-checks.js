@@ -83,5 +83,10 @@ window.cardChecks = async function (L) {
     ok(!bad && ends === N && long < 80, T.name + ': ' + ends + ' of ' + N + ' games end, the longest ' + long + ' rounds, every card and coin accounted for' + (bad ? ' -- ' + bad : ''));
     ok(wins > N * 0.08 && wins < N * 0.7, T.name + ': a careful player wins ' + wins + ' of ' + N);
   }
+  // the guests' own table (L.TABLES[4]): who sits, and their own code playing
+  var G = L.TABLES[4], seen2 = {}, paired = true; for (var u = 0; u < 400; u++) { var ln = L.lineup(G).map(function (q) { return q.id; }); ln.forEach(function (x) { seen2[x] = (seen2[x] || 0) + 1; }); if (ln.length !== 3 || !G.pairs.some(function (p) { return p.every(function (x) { return ln.indexOf(x) >= 0; }); })) paired = false; }
+  ok(paired && Object.keys(seen2).length === 4 && Object.keys(seen2).every(function (x) { return seen2[x] > 240; }), 'the guests\' table: three sit, a pair of partners always among them, all four in turn: ' + JSON.stringify(seen2));
+  var gf = [], gend = 0, gwin = 0; for (var h = 0; h < 40; h++) { var ls = L.lineup(G), GB = [L.gambler('counter')].concat(ls.map(function (q) { return L.player(q, function (x) { gf.push(q.id + ' ' + x); }); })); S = L.deal([{ id: 'you', name: 'you' }].concat(ls), G.ante, h * 97); await L.play(S, { ask: function (kind, i, S) { return GB[i].ask(kind, i, S); } }); if (S.end) gend++; if (S.end.win === 0) gwin++; }
+  ok(gend === 40 && !gf.length && gwin < 28, 'their own code, whole games, not one fault: ' + gend + ' of 40 end, a careful player wins ' + gwin + (gf.length ? ' -- ' + gf[0] : ''));
   return out;
 };

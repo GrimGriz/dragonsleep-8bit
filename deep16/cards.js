@@ -237,14 +237,14 @@
   }
 
   async function sit(ti, back) {
-    var me = ++run; T = L.TABLES[ti]; leaving = false; mode = null; draft = null; sel = [];
+    var me = ++run, who = back && st.table && st.table.who; T = Object.assign({}, L.TABLES[ti]); T.seats = who ? who.map(function (id) { return L.TABLES[ti].seats.filter(function (q) { return q.id === id; })[0]; }) : L.lineup(T); who = T.seats.map(function (q) { return q.id; }); leaving = false; mode = null; draft = null; sel = [];
     if (back) S = back;
     else {
       var cost = T.ante * L.BUY; if (st.purse < cost) return; st.purse -= cost;
       S = L.deal([{ id: 'you', name: 'You' }].concat(T.seats.map(function (q) { return { id: q.id, name: q.name }; })), T.ante, (Math.random() * 4294967296) | 0);
-      st.table = { ti: ti, S: JSON.parse(JSON.stringify(S)) }; save();
+      st.table = { ti: ti, who: who, S: JSON.parse(JSON.stringify(S)) }; save();
     }
-    bots = T.seats.map(function (q) { return L.gambler(q.style); });
+    bots = T.seats.map(function (q) { return L.player(q); });
     $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw(); window.scrollTo(0, 0);
     var walked = false;
     await L.play(S, {
@@ -253,7 +253,7 @@
       left: function () { return S.P[0].out; },
       round: function () {
         if (leaving) { walked = true; return true; }
-        st.table = { ti: ti, S: JSON.parse(JSON.stringify(S)) }; save(); return false;
+        st.table = { ti: ti, who: who, S: JSON.parse(JSON.stringify(S)) }; save(); return false;
       }
     });
     if (me !== run) return;
@@ -292,7 +292,7 @@
     if (!d.open) d.showModal();
   }
   function settle(ti, walked) {
-    var won = S.end && S.end.win === 0, back = S.P[0].silver, next = L.TABLES[ti + 1], first = won && st.open === ti + 1 && next, papa = won && !next;
+    var won = S.end && S.end.win === 0, back = S.P[0].silver, side = L.TABLES[ti].side, next = !side && ti < L.LAST ? L.TABLES[ti + 1] : null, first = won && st.open === ti + 1 && next, papa = won && ti === L.LAST;
     st.purse += back; st.table = null; st.best = Math.max(st.best, st.purse); if (first) st.open = ti + 2; if (papa) st.beat = true; save();
     var broke = st.purse < L.TABLES[0].ante * L.BUY, d = $('dlg'); d.textContent = '';
     var h = document.createElement('h2'), p = document.createElement('p'), e = document.createElement('div'); e.className = 'end';
@@ -318,12 +318,13 @@
     HEROES.forEach(function (q, i) { var c = btn('', function () { st.hero = i; save(); lobby(); }); c.setAttribute('aria-pressed', st.hero === i); c.append(paint(document.createElement('canvas'), q[0], 'idle'), q[1]); hs.appendChild(c); });
     var g = document.createElement('div'); g.className = 'tables';
     L.TABLES.forEach(function (t, i) {
-      var c = document.createElement('article'), open = i < st.open, cost = t.ante * L.BUY, here = st.table && st.table.ti === i; c.className = 'tbl' + (i === 3 ? ' papa' : '') + (open ? '' : ' shut');
-      var hd = document.createElement('h2'), nmT = t.name.toLowerCase().replace(/(^|\s)(papa|the)/, function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }); hd.textContent = nmT;
+      var c = document.createElement('article'), open = t.side || i < st.open, cost = t.ante * L.BUY, here = st.table && st.table.ti === i; c.className = 'tbl' + (i === L.LAST ? ' papa' : '') + (t.side ? ' side' : '') + (open ? '' : ' shut');
+      var hd = document.createElement('h2'), nmT = t.name.toLowerCase().replace(/(^|\s)(papa|the)/, function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }).replace('cosmu', 'CosMu'); hd.textContent = nmT;
       var f = document.createElement('div'); f.className = 'faces'; t.seats.forEach(function (q, k) { f.appendChild(paint(document.createElement('canvas'), q.face, 'skeptical', k === 0)); });
       var u = document.createElement('ul'); t.seats.forEach(function (q) { var li = document.createElement('li'), n = document.createElement('b'); n.textContent = q.name + '. '; li.append(n, q.how); u.appendChild(li); });
+      var credit = null; if (t.side) { var cr = document.createElement('p'), ln = document.createElement('a'); cr.className = 'credit'; ln.href = 'cards-bots.html'; ln.textContent = 'Bring one of your own.'; cr.append('Bots by ' + t.by + ', sent in by ' + t.from + '. Three of the four sit, and two of them are always partners. ', ln); credit = cr; }
       var go = btn(here ? 'Back to your chair' : !open ? 'Win the table before it' : st.purse < cost ? 'Needs ' + cost + ' silver' : 'Sit down: ' + cost + ' silver, ante ' + t.ante, function () { sit(i, here ? st.table.S : null); });
-      go.id = 'sit' + i; go.disabled = !here && (!open || st.purse < cost || !!st.table); c.append(hd, f, u, go); g.appendChild(c);
+      go.id = 'sit' + i; go.disabled = !here && (!open || st.purse < cost || !!st.table); c.append(hd, f, u); if (credit) c.appendChild(credit); c.appendChild(go); g.appendChild(c);
     });
     var tx = document.createElement('div'), it = document.createElement('div'); it.className = 'intro'; tx.append(h, p); if (st.beat && !st.table) tx.appendChild(realm()); var wk = document.createElement('a'); wk.className = 'go bots'; wk.href = 'cards-bots.html'; wk.textContent = 'Bring a bot, win a chair beside Papa'; tx.appendChild(wk); it.append(tx, hs); b.append(it, g);
   }

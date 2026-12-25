@@ -51,10 +51,10 @@ async def workshop():
 def main():
     d = tempfile.mkdtemp(prefix='cards-page-')
     try:
-        src = [open(os.path.join(ROOT, *p), encoding='utf-8').read() for p in (('deep16', 'cards-rules.js'), ('dev', 'cards-rules-checks.js'))]
+        src = [open(os.path.join(ROOT, *p), encoding='utf-8').read() for p in (('deep16', 'cards-guests.js'), ('deep16', 'cards-rules.js'), ('dev', 'cards-rules-checks.js'))]
         page = os.path.join(d, 'c.html')
         with open(page, 'w', encoding='utf-8') as f:
-            f.write('<!DOCTYPE html><meta charset="utf-8"><body><script>' + src[0] + '</script><script>' + src[1] + '</script><script>cardChecks(LoneKing).catch(function (e) { return ["FAIL  " + e.stack]; })'
+            f.write('<!DOCTYPE html><meta charset="utf-8"><body><script>' + src[0] + '</script><script>' + src[1] + '</script><script>' + src[2] + '</script><script>cardChecks(LoneKing).catch(function (e) { return ["FAIL  " + e.stack]; })'
                     '.then(function (r) { var p = document.createElement("pre"); p.id = "probe"; p.textContent = JSON.stringify(r); document.body.appendChild(p); });</script>')
         r = found(dom(page))
     finally:
@@ -63,8 +63,8 @@ def main():
     for line in r or []: ok(line.startswith('ok'), line[6:])
     sys.path.insert(0, os.path.join(ROOT, 'tools')); stamp = __import__('importlib').import_module('deep16-build').stamp_hash
     tags = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(os.path.join(ROOT, 'deep16', 'cards.html'), encoding='utf-8').read() + open(os.path.join(ROOT, 'deep16', 'cards-bots.html'), encoding='utf-8').read())
-    ok(len(tags) == 4 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the two pages\' scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
-    for t in (0, 3):
+    ok(len(tags) == 5 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the two pages\' scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
+    for t in (0, 3, 4):
         r = found(dom(os.path.join(ROOT, 'deep16', 'cards.html'), '?probe=%d' % t))
         ok(bool(r) and not r['errs'], 'the page plays table %d to an end by its own buttons: %s' % (t + 1, r if r else 'no result'))
         if r: ok(r['open'] == (2 if t == 0 and r['won'] else 1), 'a table opens only when the one before it is won')

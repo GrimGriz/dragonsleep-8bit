@@ -361,11 +361,30 @@
     { ante: 20, name: 'PAPA\u2019S TABLE', seats: [
       { id: 'venhale', name: 'Venn Hale', face: 'venhale', style: 'brawler', how: 'Clears the way for the old man.', tell: { look: 'concerned', say: 'cracks a knuckle', t: 0.6, f: 0.28 } },
       { id: 'papa', name: 'Papa Urtusk', face: 'papa', style: 'papa', how: 'He doesn\u2019t need to say anything.' },
-      { id: 'korvin', name: 'Korvin', face: 'korvin', style: 'counter', how: 'Counts every king.', tell: { look: 'attentive', say: 'checks his cards', t: 0.6, f: 0.45 } }] }
+      { id: 'korvin', name: 'Korvin', face: 'korvin', style: 'counter', how: 'Counts every king.', tell: { look: 'attentive', say: 'checks his cards', t: 0.6, f: 0.45 } }] },
+    /* THE COSMU CLAUSE, beside the four (2026-12-25, Griz: "Get those in and to live, and if we have enough contestants we can add a table and new npc to keep our contest
+       word?"): the first bots sent in, at a table of their own, so none of the contest's chairs are spent. Open from the start. Three of the four sit each time: a pair of
+       partners, who know each other by how they lay their rows, and one of the other pair (L.lineup). Their lines are their maker's own. */
+    { ante: 2, name: 'THE COSMU CLAUSE', side: true, by: 'Encyclopedia Ludodoxia (ctx) on behalf of Sam Kite', from: 'CosMu', pairs: [['maren', 'vesper'], ['cinder', 'sable']], seats: [
+      { id: 'maren', name: 'Maren, the Crown', face: 'maren', guest: 'maren', how: '\u201cPay the court, darling, or keep your crown in your pocket.\u201d' },
+      { id: 'vesper', name: 'Vesper, the Briar', face: 'vesper', guest: 'vesper', how: '\u201cTouch the jack if you like; my heart\u2019s already behind it.\u201d' },
+      { id: 'cinder', name: 'Cinder, the Spark', face: 'cinder', guest: 'cinder', how: '\u201cBurns the aces, doubles the pot, and dares the table to blink.\u201d' },
+      { id: 'sable', name: 'Sable, the Eclipse', face: 'sable', guest: 'sable', how: '\u201cWaits for the first spark, steals every burnt ace, and takes the dark.\u201d' }] }
   ];
+  L.LAST = 3; // (Papa's table: the last of the four that open one another)
+  // who sits: a table of three as it stands; a table of pairs, one pair and one of the other, the chairs shuffled
+  L.lineup = function (T, die) {
+    if (!T.pairs) return T.seats; die = die || Math.random;
+    var k = die() < 0.5 ? 0 : 1, ids = T.pairs[k].concat(T.pairs[1 - k][die() < 0.5 ? 0 : 1]);
+    for (var i = 2; i > 0; i--) { var j = Math.floor(die() * (i + 1)), x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
+    return ids.map(function (id) { return T.seats.filter(function (q) { return q.id === id; })[0]; });
+  };
+  // a chair's player: the house's own style, or a guest's bot (cards-guests.js)
+  L.player = function (q, fault) { return q.guest ? L.custom(L.GUESTS[q.guest](), fault) : L.gambler(q.style); };
+  L.GUESTS = root.LoneKingGuests || {};
   // a portrait's cell: every row of a sheet is one look, the first (idle) six frames (deep16/art/pt_*.json)
   L.CELL = { lymen_full: [150, 155], vivian_full: [134, 155], aurdin_ochre_full: [117, 155], barley_coat_full: [133, 154], casper: [186, 158], oldhob: [183, 156], vilar: [224, 155], tam: [172, 156], idony: [208, 156],
-    vera: [187, 156], falstaff: [181, 155], talmok: [194, 155], merrick: [166, 156], venhale: [191, 155], papa: [217, 156], korvin: [225, 160] };
+    vera: [187, 156], falstaff: [181, 155], talmok: [194, 155], merrick: [166, 156], venhale: [191, 155], papa: [217, 156], maren: [163, 159], vesper: [172, 164], cinder: [151, 158], sable: [152, 158], korvin: [225, 160] };
   // whose face sits in a workshop chair: a house gambler's own, or one of the four's for a visitor's bot
   L.OWN = ['vivian_full', 'lymen_full', 'aurdin_ochre_full', 'barley_coat_full'];
   L.faceOf = function (q, i) { var f = null; if (q.style) L.TABLES.forEach(function (T) { T.seats.forEach(function (s) { if (!f && s.style === q.style) f = s.face; }); }); return f || L.OWN[i]; };
