@@ -7,6 +7,12 @@
 - **An entry** is a few lines, newest at the top:
 
 ```
+### 2026-12-25 -- a cloud seat -- LONE KING at the Hex's felt tables
+- built: E (or a click) at a felt table on the gambling floor sits one of the party down; the card game plays over the floor with the party's silver (`deep16/js/felt.js`, `deep16/cards.js` HOST)
+- see it: `deep16/?roam=hex&floor=2&silver=500`; the Rail is by the west spiral, Papa's at the far east
+- judge: does the floor behind the felt help or distract; is the price clear when a chair costs more than the party has; *"the buy in is meant to be the filter, raise if that message needs be clearer"*
+- commits: the branch `claude/sleepy-cori-yrlfjw`
+
 ### <date> -- <the seat> -- <what, a few words>
 - built: what changed, one or two lines (the files)
 - see it: where -- a door if you know one, or the floor and square, or "a fight with X"

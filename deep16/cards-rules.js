@@ -168,6 +168,15 @@
 
   /* THE TABLE. hooks: ask(kind, i, S) -> the answer (or a promise): 'lay' a row, 'swap' a row or null, 'joker' true/false, 'hit' an attack or null;
      tell(ev, S) -> shown (or a promise); round(S) -> true stops the game there (the player walks); left(S), once somebody is out, the same. Plays from S as it stands at a round's start. */
+  /* THE HOUSE (2026-12-25, Griz: "Yes to stack and rake"; of leaving only when a pot is taken, the gamblers too: "Yes"). Only a table in the Hex has it: S.house = { rake: 0.05,
+     up: [the chairs that may get up] }. The cut is taken off each pot won, whole silver, rounded down. A gambler holding twice the buy-in may get up as a pot is taken, one time in
+     four, while three or more sit: so the last chair is always cleared by somebody. */
+  L.cut = function (S, pot) { return S.house ? Math.floor(pot * S.house.rake + 1e-9) : 0; };
+  L.getsUp = function (S) {
+    if (!S.house || !S.house.up || L.alive(S).length < 3) return null;
+    var c = S.house.up.filter(function (i) { return !S.P[i].out && S.P[i].silver >= 2 * L.BUY * S.base; }); if (!c.length) return null;
+    var i = c[Math.floor(rnd(S) * c.length)]; return rnd(S) < 0.25 ? i : null;
+  };
   L.play = async function (S, hooks) {
     var ask = hooks.ask, tell = hooks.tell || function () {}, i, k, a, ev;
     if (!S.dealt) {
@@ -186,8 +195,8 @@
       }
       var A = L.alive(S);
       if (A.length < 2) {
-        S.end = { win: A.length ? A[0] : null, pot: S.pot };
-        if (A.length) S.P[A[0]].silver += S.pot; // (the last one sitting takes what is in the middle; nobody left, the house does)
+        var cutE = A.length ? L.cut(S, S.pot) : 0; S.end = { win: A.length ? A[0] : null, pot: S.pot - cutE };
+        if (A.length) S.P[A[0]].silver += S.pot - cutE; // (the last one sitting takes what is in the middle; nobody left, the house does)
         S.pot = 0; await tell({ t: 'end', win: S.end.win, pot: S.end.pot }, S); break;
       }
       if (gone.length && hooks.left && await hooks.left(S)) return S; // (the player is out: the rest is not played for nobody)
@@ -212,10 +221,12 @@
         while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
       }
       S.turn = null;
-      var w = L.owner(S), pot = S.pot, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0);
-      if (w != null) { S.P[w].silver += pot; S.pot = 0; }
-      await tell({ t: 'pot', win: w, pot: pot, kings: nk, joker: w != null && nk === 0, claim: S.claim }, S);
-      S.claim = null;
+      var w = L.owner(S), pot = S.pot, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0), cut = w != null ? L.cut(S, pot) : 0;
+      if (w != null) { S.P[w].silver += pot - cut; S.pot = 0; }
+      await tell({ t: 'pot', win: w, pot: pot, kings: nk, joker: w != null && nk === 0, claim: S.claim, cut: cut }, S);
+      S.claim = null; S.taken = w != null;
+      var gu = w != null ? L.getsUp(S) : null;
+      if (gu != null) { var gp = S.P[gu]; gp.out = true; gp.left = true; S.disc = S.disc.concat(gp.hand, gp.front.filter(function (c) { return c != null; })); gp.hand = []; gp.front = [null, null, null, null]; await tell({ t: 'up', i: gu, silver: gp.silver }, S); }
     }
     return S;
     async function playJoker(j) {

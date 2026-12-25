@@ -4,19 +4,28 @@
 (function () {
   var L = window.LoneKing, $ = function (id) { return document.getElementById(id); }, KEY = 'deep16.loneking.v1';
   var PROBE = /[?&]probe\b/.test(location.search), WATCH = /[?&]watch\b/.test(location.search) || location.hash === '#watch', WATCHFACE = L.OWN.slice();
+  // HOST (2026-12-25): this page as a table in the Hex, in a frame over the gambling floor (js/felt.js). ?host=<table>&who=<hero>&name=<name>&silver=<what the party has left>: that table and
+  // no lobby, the purse the party's, nothing read from or written to the card game's own save; the silver goes back by 'lk:done'
+  var HM = /[?&]host=(\d)/.exec(location.search), HOST = HM && window.parent !== window ? +HM[1] : null, QP = function (k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; };
   var CELL = L.CELL;
   var LOOK = { idle: 0, attentive: 1, welcoming: 2, skeptical: 3, concerned: 4, work: 5 };
   var HEROES = [['vivian_full', 'Vivian'], ['lymen_full', 'Lymen'], ['aurdin_ochre_full', 'Aurdin'], ['barley_coat_full', 'Barley']];
   var fresh = function () { return { v: 1, purse: 100, open: 1, hero: 0, fast: false, sound: true, best: 100, beat: false, table: null }; };
   var st = fresh();
-  try { var got = PROBE ? null : JSON.parse(localStorage.getItem(KEY)); if (got && got.v === 1) st = Object.assign(st, got); } catch (e) { /* no storage: play without it */ }
-  function save() { if (PROBE) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* the same */ } }
+  try { var got = PROBE || HOST != null ? null : JSON.parse(localStorage.getItem(KEY)); if (got && got.v === 1) st = Object.assign(st, got); } catch (e) { /* no storage: play without it */ }
+  function save() { if (PROBE || HOST != null) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* the same */ } }
+
+  if (HOST != null) {
+    st.purse = Math.max(0, +QP('silver') || 0) + L.TABLES[HOST].ante * L.BUY; st.sound = !/[?&]mute\b/.test(location.search); document.documentElement.classList.add('host');
+    var hw = HEROES.map(function (q) { return q[1].toLowerCase(); }).indexOf(QP('who')); if (hw < 0) { HEROES.push(['', QP('name') || 'You']); hw = HEROES.length - 1; } st.hero = hw;
+  }
 
   // ------------------------------------------------------------ the pictures
   var imgs = {};
   function img(face) { return imgs[face] || (imgs[face] = new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = 'art/pt_' + face + '.png'; })); }
   // drawn at three times its cell with hard pixels, so the browser only ever scales it down
   function paint(cv, face, look, flip, frame) {
+    if (!CELL[face]) return cv; // (a hero with no face here sits without one)
     var c = CELL[face], r = LOOK[look] || 0, k = 3;
     if (cv.width !== c[0] * k) { cv.width = c[0] * k; cv.height = c[1] * k; } cv.setAttribute('aria-hidden', 'true'); cv.dataset.look = look || 'idle';
     var want = cv.dataset.look; img(face).then(function (im) { if (!im || cv.dataset.look !== want) return; var x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingEnabled = false; if (flip) { x.translate(cv.width, 0); x.scale(-1, 1); } x.drawImage(im, (frame || 0) * c[0], r * c[1], c[0], c[1], 0, 0, cv.width, cv.height); });
@@ -114,7 +123,7 @@
     S.P.forEach(function (p, i) {
       var q = seatEls[i], on = (S.turn && S.turn.i === i) || (mode && mode.kind !== 'hit' && i === 0);
       q.d.className = 'seat' + (i ? '' : ' mine') + (on ? ' on' : '') + (p.out ? ' gone' : '');
-      q.stat.innerHTML = p.out ? 'out of silver' : '<b>' + p.silver + '</b> silver' + (i ? ' <span>' + p.hand.length + ' in hand</span>' : '');
+      q.stat.innerHTML = p.left ? 'gone with ' + p.silver : p.out ? 'out of silver' : '<b>' + p.silver + '</b> silver' + (i ? ' <span>' + p.hand.length + ' in hand</span>' : '');
       q.tags.textContent = '';
       var tag = function (t, k) { var s = document.createElement('span'); s.className = 'tag' + (k ? ' k' : ''); s.textContent = t; q.tags.append(s, ' '); };
       if (!p.out) { if (S.claim === i) tag('claim', 1); if (S.round && !L.dressed(p)) tag('peasant'); if (i && p.aces) tag('+' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); }
@@ -187,7 +196,7 @@
       }
     }
     if (WATCH) { $('leave').appendChild(btn('Back to the workshop', function () { location.href = 'cards-bots.html'; }, true)); return; }
-    if (S && !S.end) { var w = btn(leaving ? 'Leaving after this round' : 'Leave the table', function () { leaving = !leaving; draw(); }, true); w.setAttribute('aria-pressed', leaving); $('leave').appendChild(w); }
+    if (S && !S.end) { var w = btn(HOST != null ? (leaving ? 'Leaving when a pot is taken' : 'Leave when a pot is taken') : leaving ? 'Leaving after this round' : 'Leave the table', function () { leaving = !leaving; draw(); }, true); w.setAttribute('aria-pressed', leaving); $('leave').appendChild(w); }
   }
   function prompt() {
     if (!mode) return;
@@ -241,10 +250,11 @@
       draw(); return;
     }
     if (ev.t === 'pot') {
-      t = ev.win == null ? (ev.kings > 1 ? ev.kings + ' kings standing. Nobody takes it: ' : 'No king standing. ') + ev.pot + ' silver carries over.' : (ev.joker ? 'No king came out. ' + vb(ev.win, 'steal', 'steals') : vb(ev.win, 'hold', 'holds') + ' the only king and ' + (oth(ev.win) ? 'takes' : 'take')) + ' the pot: ' + ev.pot + ' silver.';
+      t = ev.win == null ? (ev.kings > 1 ? ev.kings + ' kings standing. Nobody takes it: ' : 'No king standing. ') + ev.pot + ' silver carries over.' : (ev.joker ? 'No king came out. ' + vb(ev.win, 'steal', 'steals') : vb(ev.win, 'hold', 'holds') + ' the only king and ' + (oth(ev.win) ? 'takes' : 'take')) + ' the pot: ' + (ev.pot - (ev.cut || 0)) + ' silver.' + (ev.cut ? ' The house keeps ' + ev.cut + '.' : '');
       say(t); log(t, ev.win == null ? '' : 'big'); if (ev.win != null) { beep(SND.pot); look(ev.win, 'welcoming'); S.P.forEach(function (p, k) { if (k !== ev.win) look(k, 'skeptical'); }); }
       draw(); await pause(ev.win == null ? 1300 : 2100); return;
     }
+    if (ev.t === 'up') { t = nm(ev.i) + ' has had enough, and gets up with ' + ev.silver + ' silver.'; say(t); log(t, 'big'); beep(SND.out); look(ev.i, 'welcoming'); draw(); await pause(1700); return; }
     if (ev.t === 'out') { t = vb(ev.i, 'can\u2019t', 'can\u2019t') + ' make the ante, and ' + (oth(ev.i) ? 'leaves' : 'leave') + ' the table.'; say(t); log(t, 'big'); beep(SND.out); draw(); await pause(1400); }
   }
 
@@ -254,6 +264,7 @@
     else {
       var cost = T.ante * L.BUY; if (st.purse < cost) return; st.purse -= cost;
       S = L.deal([{ id: 'you', name: 'You' }].concat(T.seats.map(function (q) { return { id: q.id, name: q.name }; })), T.ante, (Math.random() * 4294967296) | 0);
+      if (HOST != null) S.house = { rake: 0.05, up: T.seats.map(function (q, k) { return q.guest || q.id === 'papa' ? 0 : k + 1; }).filter(Boolean) }; // (Papa never leaves his own table; the bots sent in play as they were sent)
       hist = { table: T.name, ante: T.ante, seats: [HEROES[st.hero][1]].concat(T.seats.map(function (q) { return q.name; })), began: new Date().toISOString(), log: [], rounds: [] };
       st.table = { ti: ti, who: who, hist: hist, S: JSON.parse(JSON.stringify(S)) }; save();
     }
@@ -266,7 +277,7 @@
       tell: tell,
       left: function () { return S.P[0].out; },
       round: function () {
-        if (leaving) { walked = true; return true; }
+        if (leaving && (HOST == null || S.taken)) { walked = true; return true; }
         st.table = { ti: ti, who: who, hist: JSON.parse(JSON.stringify(hist)), S: JSON.parse(JSON.stringify(S)) }; save(); return false;
       }
     });
@@ -305,7 +316,18 @@
     if (PROBE) { var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify({ win: w, name: h.textContent, rounds: S.round, slow: slow }); document.body.appendChild(pr); }
     if (!d.open) d.showModal();
   }
+  // a table in the Hex ended: what happened, the history to save, and back to the floor with the silver
+  function settleHost(ti, walked) {
+    var won = !!S.end && S.end.win === 0, back = S.P[0].silver, all = st.purse + back, d = $('dlg'), h = document.createElement('h2'), p = document.createElement('p'), e = document.createElement('div'), papa = won && ti === L.LAST, sent = false; e.className = 'end'; d.textContent = '';
+    h.textContent = papa ? 'You beat Papa Urtusk' : won ? 'You clear the table' : walked ? 'You get up from the table' : S.end && S.end.win == null ? 'The house takes the pot' : 'You are out';
+    p.textContent = (papa ? 'Papa Urtusk looks at you for a long moment and says nothing, which from Papa is a great deal. ' : '') + (back ? 'You bring ' + back + ' silver back to the party, ' + all + ' in all.' : 'Nothing comes back. The party has ' + all + ' silver.');
+    if (papa) { var cv = document.createElement('canvas'); paint(cv, 'papa', 'welcoming'); d.appendChild(cv); }
+    var go = btn('Back to the gambling floor', function () { d.close(); }); go.id = 'back'; e.appendChild(go); histBtns(e, h);
+    d.append(h, p, e); mode = null; draw(); $('leave').textContent = '';
+    d.onclose = function () { if (sent) return; sent = true; window.parent.postMessage({ type: 'lk:done', silver: back, won: won, walked: walked, rounds: S.round }, '*'); }; if (!d.open) d.showModal(); go.focus();
+  }
   function settle(ti, walked) {
+    if (HOST != null) { settleHost(ti, walked); return; }
     var won = S.end && S.end.win === 0, back = S.P[0].silver, side = L.TABLES[ti].side, next = !side && ti < L.LAST ? L.TABLES[ti + 1] : null, first = won && st.open === ti + 1 && next, papa = won && ti === L.LAST;
     st.purse += back; st.table = null; st.best = Math.max(st.best, st.purse); if (first) st.open = ti + 2; if (papa) st.beat = true; save();
     var broke = st.purse < L.TABLES[0].ante * L.BUY, d = $('dlg'); d.textContent = '';
@@ -318,12 +340,15 @@
     if (papa) e.appendChild(realm());
     if (broke) e.appendChild(btn('Start again with 100 silver', function () { var o = st; st = fresh(); st.hero = o.hero; st.fast = o.fast; st.sound = o.sound; st.best = o.best; save(); d.close(); }));
     else e.appendChild(btn('Back to the floor', function () { d.close(); }));
+    histBtns(e, h);
+    d.append(h, p, e); S.end = S.end || {}; d.onclose = lobby; if (PROBE) { window.PROBED = { won: won, purse: st.purse, open: st.open, back: back, title: h.textContent, rounds: S.round, errs: window.PROBE_ERR || [] }; var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify(window.PROBED); document.body.appendChild(pr); } if (!d.open) d.showModal();
+  }
+  function histBtns(e, h) {
     if (hist && hist.rounds.length) {
       var keepB = btn('Save the play history', function () { var f = history(h.textContent), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.text], { type: 'application/json' })); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 8000); keepB.textContent = 'Saved: ' + f.name; }, true); keepB.id = 'keepHist';
       var copyB = btn('Copy it', function () { var no = function () { copyB.textContent = 'Copying is blocked here'; }; try { navigator.clipboard.writeText(history(h.textContent).text).then(function () { copyB.textContent = 'Copied'; }, no); } catch (x) { no(); } }, true);
       e.append(keepB, copyB);
     }
-    d.append(h, p, e); S.end = S.end || {}; d.onclose = lobby; if (PROBE) { window.PROBED = { won: won, purse: st.purse, open: st.open, back: back, title: h.textContent, rounds: S.round, errs: window.PROBE_ERR || [] }; var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify(window.PROBED); document.body.appendChild(pr); } if (!d.open) d.showModal();
   }
 
   // ------------------------------------------------------------ the lobby
@@ -356,7 +381,7 @@
       '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> once a turn she keeps your best attacker on the table. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. That is the only way an ace comes to the table: you never lay one. If nobody spends 2 to knock him out, he is <b>armed</b> the next round and hits for 11, though a jack stops him then like anyone else.</li>' +
       '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li><li><b>The stakes:</b> one joker doubles the ante for that round, and a second triples it. Everyone pays the difference at once, and the peasant tax goes up with it. If you can\u2019t cover it, you pay what you have left.</li></ul>' +
       '<h3>Faces</h3><p>Everyone at the table has a habit, and some of them mean an ace in hand. Some mean nothing. The better the table, the less it shows.</p>' +
-      '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. You may leave after any round with the silver in front of you, but only winning the table opens the next.</p><div class="end"></div>';
+      '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. ' + (HOST != null ? 'You may get up with the silver in front of you only when a pot has just been taken, and so may the others. The house keeps 5% of each pot won, in whole silver.' : 'You may leave after any round with the silver in front of you, but only winning the table opens the next.') + '</p><div class="end"></div>';
     d.querySelector('.end').appendChild(btn('Close', function () { d.close(); })); d.showModal(); d.scrollTop = 0;
   }
   function chrome() { $('bFast').textContent = st.fast ? 'Quick' : 'Steady'; $('bFast').setAttribute('aria-pressed', st.fast); $('bFast').setAttribute('aria-label', 'Speed: ' + (st.fast ? 'quick' : 'steady')); $('bSound').textContent = 'Sound ' + (st.sound ? 'on' : 'off'); $('bSound').setAttribute('aria-pressed', st.sound); }
@@ -375,7 +400,28 @@
     else { want.from.forEach(function (k) { seatEls[0].row.children[k].click(); }); var q = $('queen'); if (q && q.checked !== want.queen) q.click(); var te = seatEls[want.to].row.children[want.at]; if (te.tagName !== 'BUTTON' || !te.classList.contains('can')) err('the target does not light'); te.click(); if (mode && mode.kind === 'hit' && sel.length) { err('the attack was not taken'); answer(null); } }
   }
   window.CARDS = { sit: sit, get S() { return S; }, get st() { return st; } };
+  // KEYS AND THE PAD at a table in the Hex, where the rest of the game is played so: the arrows or WASD (the pad's cross or stick) go to the nearest button that way, E or Enter (A) presses
+  // it. The table is drawn anew at every step, so the place is kept, not the button
+  function steer() {
+    var at = null, live = function () { var r = $('dlg').open ? $('dlg') : document; return Array.prototype.filter.call(r.querySelectorAll('button:not(:disabled),input'), function (b) { return b.offsetParent; }); };
+    var mid = function (b) { var q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; };
+    var go = function (dx, dy) {
+      var bs = live(), a = document.activeElement, on = bs.indexOf(a) >= 0, p = on ? mid(a) : at, best = null, bd = 1e9; if (!bs.length) return;
+      if (!p) { best = $('dlg').open ? bs[0] : document.querySelector('#hand button') || ($('go') && !$('go').disabled ? $('go') : bs[0]); }
+      else bs.forEach(function (b) { if (b === a) return; var q = mid(b), x = q[0] - p[0], y = q[1] - p[1], al = x * dx + y * dy, off = Math.abs(x * dy) + Math.abs(y * dx), d = al + off * 2.5; if (al > 4 && d < bd) { bd = d; best = b; } });
+      if (best) { best.focus(); at = mid(best); best.scrollIntoView({ block: 'nearest' }); }
+    };
+    var press = function () { var a = document.activeElement, bs = live(); if (bs.indexOf(a) < 0) { if (!at) { go(0, 0); return; } a = bs.sort(function (m, n) { var f = function (b) { var q = mid(b); return Math.hypot(q[0] - at[0], q[1] - at[1]); }; return f(m) - f(n); })[0]; if (!a) return; a.focus(); return; } at = mid(a); a.click(); setTimeout(function () { if (live().indexOf(document.activeElement) < 0) { var full = draft && $('go') && !$('go').disabled && !$('dlg').open && !document.querySelector('#hand button'), b = full ? $('go') : live().sort(function (m, n) { var f = function (z) { var q = mid(z); return Math.hypot(q[0] - at[0], q[1] - at[1]); }; return f(m) - f(n); })[0]; if (b) b.focus(); } }, 30); };
+    var K = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
+    window.addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey) return; if (K[e.code]) { e.preventDefault(); go(K[e.code][0], K[e.code][1]); } else if (e.code === 'KeyE' && !e.repeat) { e.preventDefault(); press(); } });
+    var was = {}; setInterval(function () {
+      var ps = navigator.getGamepads ? navigator.getGamepads() : [], n = { l: 0, r: 0, u: 0, d: 0, a: 0 };
+      for (var i = 0; i < ps.length; i++) { var g = ps[i]; if (!g) continue; var b = function (k) { return g.buttons[k] && g.buttons[k].pressed; }; if (b(14) || g.axes[0] < -0.6) n.l = 1; if (b(15) || g.axes[0] > 0.6) n.r = 1; if (b(12) || g.axes[1] < -0.6) n.u = 1; if (b(13) || g.axes[1] > 0.6) n.d = 1; if (b(0)) n.a = 1; }
+      if (n.l && !was.l) go(-1, 0); if (n.r && !was.r) go(1, 0); if (n.u && !was.u) go(0, -1); if (n.d && !was.d) go(0, 1); if (n.a && !was.a) press(); was = n;
+    }, 40);
+  }
   chrome();
+  if (HOST != null) { steer(); window.parent.postMessage({ type: 'lk:up' }, '*'); sit(HOST); if (PROBE) st.sound = false; return; }
   if (WATCH) { watch(); return; }
   lobby();
   if (PROBE) { st.purse = 1000; sit(+(/probe=(\d)/.exec(location.search) || [0, 0])[1] || 0); }

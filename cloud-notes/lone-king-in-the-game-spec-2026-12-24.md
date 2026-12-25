@@ -139,6 +139,18 @@ His words: *"1 - I won't live under this rule :) / Yes / 2 - the buy in is meant
 7. **Stacks and the rake:** everyone sits with the same stack, the buy-in and no more, and the house takes 5% of each pot won, rounded down. None in the card game by itself. A pot under 20 silver pays nothing, which is most of the Rail.
 8. **Aces** reach the table only by stepping in for a jack, and only that first strike passes one (*"I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."*): built.
 
+## Built, 2026-12-25: step 1, the felt table (with step 4's rake, stack and leaving)
+
+`deep16/js/felt.js`; the card game's own page in a frame over the floor (`cards.html?host=<table>`, `deep16/cards.js` HOST). Door: `deep16/?roam=hex&floor=2&silver=500`.
+
+- **Whose felt is whose** (the seat's): the Rail by the west spiral, the Red Rug and the Owners' Bench west of it, THE COSMU CLAUSE by the east spiral, Papa's at the far east. The sixth stands by Vair's empty chair and seats nobody.
+- **No table opens another**, his *"the buy in is meant to be the filter"*: any table the party can pay for will seat it.
+- **The gamblers getting up** (the seat's numbers): one holding twice the buy-in may leave as a pot is taken, one time in four, while three or more sit. Papa never does, nor the bots sent in. It happens about once in five games.
+- **What the tables pay now**, 500 games a row, a strong player first and a careless one second, of the buy-in: the Rail +31% / -3%, the Red Rug +27% / -8%, the Owners' Bench +6% / -22%, Papa's 0% / -29%, THE COSMU CLAUSE -46% / -56%. So the silver worry of "The silver" is mostly gone: nobody lives off Papa.
+- **A page closed mid-game** loses nothing that was not saved: the buy-in is out of the party's silver, not out of the save. The game's saves are the player's own, as with Korvin's stake.
+
+Next: step 2, the tricks; then step 3, being caught and the sand.
+
 ## Still open
 
 - **The name.** LONE KING is the seat's working name.

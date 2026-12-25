@@ -82,6 +82,18 @@ window.cardChecks = async function (L) {
   S = table([[13, 10, 11, 5], [11, 5, 6, 8]], [[], [1]]); e = L.hit(S, 0, a([1], 1, 0)); ok(e.slain === 13 && S.P[0].front[2] === 11, 'the first strike, as he steps in, passes a jack to the king');
   S = table([[2, 3, 4, 5], [11, 5, 7, 8]], [[], [1]]); S.P[1].born = [1, 1, 1, 1]; S.round = 5; S.P[0].front = [10, 3, 4, 5]; L.hit(S, 0, a([0], 1, 0)); ok(!L.armed(S, 1, 0), 'an ace that stepped in for a jack is new that round too');
 
+  // the house (2026-12-25, a table in the Hex): 5% of each pot, the gamblers getting up
+  S = table([[2, 3, 4, 5], [6, 7, 8, 9]]); ok(L.cut(S, 100) === 0 && L.getsUp(S) === null, 'the card game by itself has no rake, and nobody gets up'); S.house = { rake: 0.05, up: [1] };
+  ok(L.cut(S, 19) === 0 && L.cut(S, 20) === 1 && L.cut(S, 119) === 5 && L.cut(S, 400) === 20, 'in the Hex 5% of a pot, whole silver, rounded down: nothing under 20'); 
+  var hw = 0, hup = 0, hbad = 0, hrk = 0, hpapa = 0;
+  for (var hg = 0; hg < 60; hg++) {
+    var HT = L.TABLES[hg % 2 ? 3 : 0], HB, HP = 0; S = L.deal([{ id: 'you', name: 'You', style: 'counter' }].concat(HT.seats), HT.ante, hg * 41); S.house = { rake: 0.05, up: HT.seats.map(function (q, k) { return q.id === 'papa' ? 0 : k + 1; }).filter(Boolean) };
+    HB = [L.gambler('counter')].concat(HT.seats.map(function (q) { return L.player(q); })); var rk = 0, whole = HT.ante * L.BUY * 4, tot = function () { return S.P.reduce(function (n, p) { return n + p.silver; }, 0) + S.pot + rk; };
+    await L.play(S, { ask: function (k, i, S) { return HB[i].ask(k, i, S); }, tell: function (e) { if (e.t === 'pot') { rk += e.cut || 0; if (e.cut !== (e.win == null ? 0 : Math.floor(e.pot * 0.05))) hbad++; } if (e.t === 'end') return; if (tot() !== whole) hbad++; if (e.t === 'up') { hup++; if (e.silver < 40 * HT.ante || L.alive(S).length < 2) hbad++; if (HT.seats[e.i - 1].id === 'papa') hpapa++; } } });
+    hrk += rk; if (S.end.win === 0) hw++;
+  }
+  ok(hbad === 0 && hup > 3 && hpapa === 0 && hrk > 100, 'sixty games in the house: every silver counted at every step, the rake 5% of each pot won, ' + hup + ' gamblers up with twice their stack or more, never Papa: ' + hbad + ' wrong');
+
   // whole games, every table, every silver and card counted at every event
   for (var t = 0; t < 4; t++) {
     var T = L.TABLES[t], bad = null, ends = 0, wins = 0, long = 0, N = 60;
