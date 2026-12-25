@@ -18,9 +18,9 @@
      jack ("I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."): nobody lays one. `born` is the round each slot's card came to the table (the opening deal's is round 1). */
   L.armed = function (S, i, k) { var p = S.P[i]; return p.front[k] != null && R(p.front[k]) === 1 && !!p.born && S.round > p.born[k]; };
   // THE QUEEN LEADS (2026-12-25, Griz, on a game that locked him out of its last four rounds: "Try refilling your front line at the end of your turn and queens let you attack with
-  // Jack's (and kings?)"; "Give Jack a 11 attack on offense"): with a queen on his row a chair's jacks attack for 11 and its kings for 10. Without her a face card only stands
+  // Jack's (and kings?)"; "Give Jack a 11 attack on offense"; "King too"): with a queen on his row a chair's jacks and kings attack for 11. Without her a face card only stands
   L.led = function (row, c) { return c != null && (R(c) === 11 || R(c) === 13) && L.has(row, 12); };
-  L.val = function (S, i, k) { var c = S.P[i].front[k]; return L.armed(S, i, k) ? 11 : R(c) === 11 ? 11 : R(c) > 11 ? 10 : R(c); };
+  L.val = function (S, i, k) { var c = S.P[i].front[k]; return L.armed(S, i, k) ? 11 : R(c) > 10 ? 11 : R(c); };
   // what she keeps of the cards spent: a king, then a jack, then the hardest hitter
   L.keeps = function (row, vals, from) { var w = function (k) { var r = R(row[k]); return r > 10 ? 100 + r : vals[k]; }; return from.slice().sort(function (x, y) { return w(y) - w(x); })[0]; };
   /* THE SPLASH (the same day, his: "it bothered me my 8 couldn't kill his 3 and his 4"; "Make it so the second card has to be one less than you have left and 2 max,
