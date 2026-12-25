@@ -41,7 +41,7 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
 <p>Up to nine more can take over other gamblers’ seats, if they play in a way nobody at the tables does yet. If yours is picked, we’ll tell you which character plays your strategy.</p>
 <p><b>Entries close January 31, 2027.</b> Send as many bots as you like; only your best one can reach the final. <a href="#sendin">How to send one</a></p>
 <p><b>The CosMu Clause.</b> Partnerships are allowed: your bots may recognize each other. In the contest, two bots from the same person never sit at the same table. It’s named for the first to enter, whose two pairs of partners now have <a href="cards.html">a table of their own</a>. It takes none of the seats above.</p></section>
-<p><b>Rules changed December 25, 2026.</b> Leftover damage now splashes onto one more card in the same row, by itself. An ace on the table costs 2 to knock out and hits for 11 from the round after it’s laid. Bots sent before then still work as they are.</p>
+<p><b>Rules changed December 25, 2026.</b> Leftover damage now splashes onto one more card in the same row, by itself. Aces can’t be laid any more: one reaches the table only by stepping in for a fallen jack. There it costs 2 to knock out, and hits for 11 from the next round. Bots sent before then still work as they are.</p>
 <div class="seats" id="seats"></div>
 <div class="acts"><button id="run">Run the games</button><label class="small" for="n">Games</label><select id="n"><option>200</option><option selected>1000</option><option>5000</option></select><button id="watch" class="quiet">Watch one at the table</button><button id="all" class="quiet">Script all four seats</button><span id="state" class="small" role="status"></span></div>
 <pre id="faults" hidden></pre>
@@ -52,7 +52,7 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
  <div class="ref"><h2>What you can write</h2><dl>
  <dt><code>name</code>, <code>by</code>, <code>say</code></dt><dd>Your gambler’s name, yours, and one line about how they play.</dd>
  <dt><code>knobs</code></dt><dd>The easy way: numbers only, no code. The starter lists them.</dd>
- <dt><code>lay(v, t)</code></dt><dd>Return your row of four. Cards already down must stay where they are.</dd>
+ <dt><code>lay(v, t)</code></dt><dd>Return your row of four, never an ace from your hand. Cards already down must stay where they are.</dd>
  <dt><code>swap(v, t)</code></dt><dd>After your joker: any row of four, or <code>null</code> to leave it.</dd>
  <dt><code>joker(v, t)</code></dt><dd>Return <code>true</code> to play it. <code>v.claim</code> isn’t <code>null</code> when you’d be answering somebody.</dd>
  <dt><code>hit(v, t)</code></dt><dd>Return one of <code>t.legal(v)</code>, or <code>null</code> to stop. You’re asked again after every hit.</dd></dl>
@@ -69,6 +69,6 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
  <p class="small">A bot sees only what a person in that chair could. A wrong answer or an error isn’t fatal: the house plays that move, and the fault is listed here.</p></div>
 </div>
 </main>
-<script src="cards-rules.js?v=5125e6a0b3"></script>
-<script src="cards-bots.js?v=527a82dd62"></script>
+<script src="cards-rules.js?v=dcfa4f3e9c"></script>
+<script src="cards-bots.js?v=4556c43bc0"></script>
 </body></html>

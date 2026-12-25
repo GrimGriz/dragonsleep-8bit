@@ -75,7 +75,11 @@ window.cardChecks = async function (L) {
   S = table([[10, 6, 5, 4], [11, 5, 13, 8]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.splash === 5, 'no ace: the jack falls and the splash goes in behind him');
   S = table([[1, 6, 5, 4], [13, 5, 7, 1 + H]]); S.P[0].born = [1, 1, 1, 1]; S.P[1].born = [1, 1, 1, 1]; ok(L.val(S, 0, 0) === 1 && /costs 2, you have 1/.test(L.hitBad(S, 0, a([0], 1, 3))), 'an ace is a 1 the round it appears, and costs 2 to knock out');
   S.round = 2; ok(L.val(S, 0, 0) === 11, 'the next round it is armed'); e = L.hit(S, 0, a([0], 1, 0)); ok(e.sum === 11 && e.armed && S.P[1].front[0] == null && e.splash === null && S.P[0].front[0] == null, 'and hits a king for 11, spent as any attacker is');
-  S = table([[2, 3, 4, null]], [[1, 6]]); S.P[0].born = [1, 1, 1, 1]; S.round = 3; L.lay(S.P[0], [2, 3, 4, 1], false, 3); ok(!L.armed(S, 0, 3) && S.P[0].born[0] === 1, 'a new ace laid in round 3 waits for round 4'); S.round = 4; ok(L.armed(S, 0, 3), 'and is armed then');
+  S = table([[2, 3, 4, null]], [[1, 6]]); ok(/ace is never laid/.test(L.layBad(S.P[0], [2, 3, 4, 1])) && !L.layBad(S.P[0], [2, 3, 4, 6]), 'an ace is never laid from the hand');
+  S = table([[2, 3, 4, null]], [[1, 1 + H, 14]]); ok(!L.layBad(S.P[0], [2, 3, 4, null]), 'with nothing but aces and jokers to lay, the slot stays empty');
+  S = table([[1, 3, 4, 5]], [[6, 7]]); ok(!L.layBad(S.P[0], [6, 1, 7, 5], true), 'one already on the table may be moved by a joker\'s swap');
+  S = table([[1, 3, 4, 5], [11, 13, 7, 8]]); S.P[0].born = [1, 1, 1, 1]; S.round = 2; ok(/jack/.test(L.hitBad(S, 0, a([0], 1, 1))) && !L.hitBad(S, 0, a([0], 1, 0)), 'an armed ace minds a jack as anyone does, and can take him');
+  S = table([[13, 10, 11, 5], [11, 5, 6, 8]], [[], [1]]); e = L.hit(S, 0, a([1], 1, 0)); ok(e.slain === 13 && S.P[0].front[2] === 11, 'the first strike, as he steps in, passes a jack to the king');
   S = table([[2, 3, 4, 5], [11, 5, 7, 8]], [[], [1]]); S.P[1].born = [1, 1, 1, 1]; S.round = 5; S.P[0].front = [10, 3, 4, 5]; L.hit(S, 0, a([0], 1, 0)); ok(!L.armed(S, 1, 0), 'an ace that stepped in for a jack is new that round too');
 
   // whole games, every table, every silver and card counted at every event

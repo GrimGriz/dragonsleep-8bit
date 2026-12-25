@@ -14,7 +14,8 @@
   L.isFace = function (c) { return R(c) > 10 && R(c) < 14; };
   L.cost = function (c) { return R(c) > 10 ? 10 : R(c) === 1 ? 2 : R(c); };
   /* THE ARMED ACE (2026-12-25, Griz: "I think the ace should do 11 damage on the round after it appears if no one spends at least a 2 to take it out"): an ace on deck costs 2
-     to knock out, attacks as a 1 the round it appears, and as 11 from the next. `born` is the round each slot's card came to the table (the opening deal's is round 1). */
+     to knock out, attacks as a 1 the round it appears, and as 11 from the next. It comes to the table one way, stepping in for a fallen jack, and only that first strike passes a
+     jack ("I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."): nobody lays one. `born` is the round each slot's card came to the table (the opening deal's is round 1). */
   L.armed = function (S, i, k) { var p = S.P[i]; return p.front[k] != null && R(p.front[k]) === 1 && !!p.born && S.round > p.born[k]; };
   L.val = function (S, i, k) { return L.armed(S, i, k) ? 11 : R(S.P[i].front[k]); };
   /* THE SPLASH (the same day, his: "it bothered me my 8 couldn't kill his 3 and his 4"; "Make it so the second card has to be one less than you have left and 2 max,
@@ -65,10 +66,11 @@
       if (!free && p.front[i] != null && row[i] !== p.front[i]) return 'a card on deck stays';
       if (row[i] == null) continue;
       if (R(row[i]) === 14) return 'a joker is never laid';
+      if (R(row[i]) === 1 && p.front.indexOf(row[i]) < 0) return 'an ace is never laid: he waits for your jack to fall';
       var k = pool.indexOf(row[i]); if (k < 0) return 'not your card';
       pool.splice(k, 1); used++;
     }
-    if (used < 4 && pool.some(function (c) { return R(c) !== 14; })) return 'fill all four';
+    if (used < 4 && pool.some(function (c) { return R(c) !== 14 && R(c) !== 1; })) return 'fill all four';
     return null;
   };
   L.lay = function (p, row, free, round) {
@@ -228,13 +230,13 @@
      hunt: what a king's fall is worth; read: knows when a king's fall hands the pot to somebody else; face, kill: what any face, any card is worth; cost: what a spent card costs;
      fear: of the ace behind a jack; rich: at the one with the most silver; grudge: at whoever hit them last; weak: at a row with little left; wild: chance; pot: the pot, in antes, worth a joker;
      wait: holds the joker to answer another's, till the pot is that many antes. */
-  var base = { king: 'now', jackAce: false, low: false, hunt: 3, read: false, face: 1, kill: 1.2, cost: 1, waste: 0.08, fear: 0.3, arm: true, rich: 0, grudge: 0, weak: 0, wild: 0.1, pot: 8, wait: 0 };
+  var base = { king: 'now', jackAce: false, low: false, hunt: 3, read: false, face: 1, kill: 1.2, cost: 1, waste: 0.08, fear: 0.3, rich: 0, grudge: 0, weak: 0, wild: 0.1, pot: 8, wait: 0 };
   L.STYLE = {
     brawler: { kill: 2.4, face: 0.6, cost: 0.8, fear: 0, pot: 4 },
-    miser: { kill: 0.6, face: 0.3, cost: 1.3, hunt: 2.4, fear: 0.9, king: 'late', low: true, arm: false, pot: 14 },
+    miser: { kill: 0.6, face: 0.3, cost: 1.3, hunt: 2.4, fear: 0.9, king: 'late', low: true, pot: 14 },
     drunk: { kill: 1.6, wild: 2.6, fear: 0, pot: 1, hunt: 1.4 },
     grudge: { grudge: 2.2, kill: 0.7, fear: 0.2 },
-    ambusher: { jackAce: true, arm: false, fear: 1.3, kill: 1.1, pot: 12 },
+    ambusher: { jackAce: true, fear: 1.3, kill: 1.1, pot: 12 },
     vulture: { weak: 1.4, rich: -0.4, kill: 0.9, fear: 0.5 },
     leveller: { rich: 1.5, kill: 1, fear: 0.3 },
     kinghunter: { hunt: 5.5, kill: 0.5, face: 0.2, fear: 0.2 },
@@ -258,12 +260,12 @@
       return v.after <= 1;                                        // 'late': when at most one is left to answer
     }
     B.row = function (v, free) {
-      var old = v.P[v.me].front, row = free ? [null, null, null, null] : old.slice(), pool = v.hand.concat(free ? old.filter(function (c) { return c != null; }) : []).filter(function (c) { return R(c) !== 14; });
+      var old = v.P[v.me].front, row = free ? [null, null, null, null] : old.slice(), pool = v.hand.filter(function (c) { return R(c) !== 14 && R(c) !== 1; }).concat(free ? old.filter(function (c) { return c != null; }) : []);
       for (var k = 0; k < 4; k++) {
         if (row[k] != null || !pool.length) continue;
-        var ace = L.has(pool, 1), go = layKing(v, row.filter(function (c) { return c != null; }), pool), best = null, bs = -1e9;
+        var ace = L.has(v.hand, 1), go = layKing(v, row.filter(function (c) { return c != null; }), pool), best = null, bs = -1e9;
         pool.forEach(function (c) {
-          var r = R(c), s = r === 1 ? (w.arm && !L.has(row, 1) && (pool.filter(function (x) { return R(x) === 1; }).length > 1 || !(L.has(row, 11) || L.has(pool, 11))) ? 12 : -5) : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace && row.some(function (x) { return x != null && L.isFace(x); }) ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
+          var r = R(c), s = r === 1 ? 20 : r === 13 ? (go && !L.has(row, 13) ? 40 : -3) : r === 11 ? (L.has(row, 11) ? -1 : w.jackAce && !ace && row.some(function (x) { return x != null && L.isFace(x); }) ? 0.5 : 30) : r === 12 ? (L.has(row, 12) ? -2 : 29) : w.low ? 14 - r : r;
           s += die() * w.wild * 2; if (s > bs) { bs = s; best = c; }
         });
         row[k] = best; pool.splice(pool.indexOf(best), 1);
