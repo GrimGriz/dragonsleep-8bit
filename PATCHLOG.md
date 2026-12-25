@@ -4,6 +4,9 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `d14a69cb` · the second game's house · LONE KING: splash damage (a cloud seat) · *"Make it so the second card has to be one less than you have left and 2 max, automatically takes out next highest available if card, splash damage"*
+- 2026-12-25 · `d14a69cb` · the second game's house · LONE KING: the armed ace (a cloud seat) · *"I think the ace should do 11 damage on the round after it appears if no one spends at least a 2 to take it out"*
+- 2026-12-25 · `d14a69cb` · the Pocket DM · THE CARD TABLES and THE BOT WORKSHOP in both tables' DOORS; bench `pocketdm1009` (a cloud seat) · *"Is the card bench a pocket DM door yet?"*
 - 2026-12-25 · `a46c3709` · the second game's house · LONE KING: the cards behind a jack are shaded and the message says whose jack and what he costs; the table fits X's browser with the post up (a cloud seat) · *"Why can't I attack the 7?"*
 - 2026-12-25 · `6f00f9f8` · the second game's house · LONE KING inside X's own browser: the buttons no longer cover the hand, and the table fits a shorter phone; checked in `dev/cards-probe.py` (a cloud seat) · *"That wouldn't lower to beneath my cards, might be artifact of Twitter opening in it's own frame?"*
 - 2026-12-25 · `99975e92` · the second game's house · THE COSMU CLAUSE, a fifth table: the first four bots sent in, their code and faces; card `eyes-cosmu-table-1225` (a cloud seat) · *"Get those in and to live, and if we have enough contestants we can add a table and new npc to keep our contest word?"*
