@@ -64,6 +64,8 @@
     if (D.hours && D.hours.spend) D.hours.spend(B, 60);
     var net = r.silver - cost;
     B.card(R.wrap(['{y}' + T.name + '{/}', able[a].name + (r.won ? ' clears the table' : r.silver ? ' gets up' : ' loses the lot') + (r.silver ? ' with ' + r.silver + ' silver' : '') + (net > 0 ? ', ' + net + ' to the good.' : net < 0 && r.silver ? ', ' + -net + ' down.' : '.') + ' The party has ' + R0.silver + '.']), 360);
+    // Papa's table beaten, the first time: a point of renown, and the name with it (his: "Beating urtusks table grants reknown of 'high roller'")
+    if (r.won && T.ti === 3 && !f['hex:highRoller']) { f['hex:highRoller'] = 1; var C = D.counter, st = C && C.state(B); if (st) B.card(R.wrap(C.renown(st, 1, 'renown.papa')), 480); }
     yield 20;
   };
 

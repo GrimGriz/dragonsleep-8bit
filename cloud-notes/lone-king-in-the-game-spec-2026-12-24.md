@@ -159,6 +159,8 @@ From his own game at the Rail (saved with the play history): rounds 9 to 12 he h
 - **With a queen on your row, your jacks and kings attack for 11** (*"King too"*). They are spent as any attacker is, unless she keeps one: a king first, then a jack, then the hardest hitter (that order the seat's).
 - Measured, 800 games a table: games where a chair can do nothing for three rounds or more, 19% to 3% at the Rail and 11% to 1.4% at Papa's; rounds with no pot taken, 58% to 50%; pots won by the last to act, 54% to 48%; the length the same. The refill alone does not help the lockout. What the tables pay in the Hex under it, 500 games a row, a strong player / a careless one, of the buy-in (in place of the figures above): the Rail +53% / +34%, the Red Rug +37% / -3%, the Owners' Bench 0% / -27%, Papa's -13% / -24%, THE COSMU CLAUSE -41% / -52%. The Rail has gone soft: about 6 to 12 silver a game.
 
+**High Roller** (2026-12-25, *"Beating urtusks table grants reknown of 'high roller'"*): the first time Papa's table is beaten in the Hex, a point of renown, and the party is called High Roller after its title from then on. Built.
+
 ## Still open
 
 - **The name.** LONE KING is the seat's working name.

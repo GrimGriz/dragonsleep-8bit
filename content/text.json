@@ -130,6 +130,7 @@
   "hex.won": { "t": "{name} walks out. {n} silver.", "src": "wiki/the-hex.md (winner keeps ten)" },
   "hex.talmokDown": { "t": "The room goes quiet, then loud. Talmok gets up on his own and nods at you. They'll be talking about this at every bar in the quarter.", "src": "invented: connective" },
   "renown.talmok": { "t": "You beat the champion on the sand.", "src": "invented: connective" },
+  "renown.papa": { "t": "You beat Papa Urtusk at his own table.", "src": "Griz 2026-12-25: \"Beating urtusks table grants reknown of high roller\"" },
   "renown.card": { "t": "Your name went up on the chalk.", "src": "wiki/barley.md (named at the chalk)" },
   "hex.lost": { "t": "{name} goes down. The stake is the house's now.", "src": "invented: connective" },
   "hex.lostFronted": { "t": "{name} goes down with the crowd's five. You catch hell. Then they buy you rounds.", "src": "wiki/the-hex.md (a winner who loses the fronted 5 catches hell and gets bought rounds)" },

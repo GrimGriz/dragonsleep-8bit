@@ -219,11 +219,13 @@
   // level"; the lean RULED on his "leans otherwise approved"): C.renownOf, the save's; js/town.js T.cond reads the word)
   // renown (the first game's js/events.js EV.renown): a point on the save, and the milestone XP -- 250 a point to everyone standing -- banked for the long rest (the
   // house's way, js/house.js H.bank). Returns the lines
+  // what the corridor calls the party: the renown's own title, and High Roller after it once Papa Urtusk's table is beaten (12-25, js/felt.js; Griz: "Beating urtusks table grants reknown of 'high roller'")
+  C.title = function (st, r) { var ts = (DS.DATA.config || {}).renownTitles || ['a stranger']; return ts[Math.min(r, ts.length - 1)] + (st && st.flags['hex:highRoller'] ? ', High Roller' : ''); };
   C.renown = function (st, n, why) {
-    var H = D.house, cfg = DS.DATA.config || {}, titles = cfg.renownTitles || ['a stranger'], r;
+    var H = D.house, r;
     if (H && H.playing && H.cur) r = H.cur.renown = (H.cur.renown || 0) + n; else r = C.testRenown = (C.testRenown || 0) + n; // (a test floor, no house: kept for the page's life)
     D.sfx('levelup');
-    var lines = [L('g.renown', { n: n, why: why ? L(why) : '', title: titles[Math.min(r, titles.length - 1)] })];
+    var lines = [L('g.renown', { n: n, why: why ? L(why) : '', title: why === 'renown.papa' ? 'High Roller' : C.title(st, r) })];
     var standing = st.party.filter(function (h) { return h.hp > 0 && !h.dead; });
     if (H && H.bank && standing.length) { var bk = H.bank(250 * n * standing.length, standing); if (bk.line) lines.push(bk.line); }
     return lines;
@@ -1709,9 +1711,9 @@
   };
   C.journal = function (B) {
     var st = C.state(B); if (!st) return null;
-    var titles = (DS.DATA.config || {}).renownTitles || ['a stranger'], r = C.renownOf(st);
+    var r = C.renownOf(st);
     return {
-      renown: r, title: titles[Math.min(r, titles.length - 1)], pin: st.flags.pin || null, quests: C.quests(st),
+      renown: r, title: C.title(st, r), pin: st.flags.pin || null, quests: C.quests(st),
       rumors: (DS.DATA.rumors || []).filter(function (x) { return st.flags['heard:' + x.id]; }).map(function (x) { return x.t; }),
       setPin: function (id) { if (id) { st.flags.pin = id; D.sfx('confirm'); } else { delete st.flags.pin; D.sfx('cancel'); } }
     };

@@ -43,6 +43,7 @@ async def hexfloor(br, base):
       o.short = run(T[1], 0, 39); o.shortMade = made; res = { silver: 55, won: true }; o.won = run(T[2], 0, 30); o.flag = R0.flags['hex:cards0']; o.hour = D.hours.clockAt(B) - h0;
       res = { silver: 0, won: false }; o.lost = run(T[2], 1, 20); res = null; o.broke = run(T[2], 0, 30); o.no = run(T[2], -1, 30);
       res = { silver: 10, won: false }; o.papa = run(T[5], 0, 400); o.papa2 = run(T[5], 0, 400); D.hours.day = function () { return day() + 1; }; o.papa3 = run(T[5], 0, 400); D.hours.day = day;
+      R0.flags['hex:papaDay'] = 0; D.counter.testRenown = 0; res = { silver: 900, won: true }; o.high = run(T[5], 0, 400); R0.flags['hex:papaDay'] = 0; o.high2 = run(T[5], 0, 400); o.ren = [D.counter.testRenown, D.counter.title(D.counter.state(B), 1)];
       F.Game = G; var g = new G(T[2], R0.members[0], 0); D.push(g); g.end({ silver: 5000, won: true }); o.cap = g.res; g = new G(T[2], R0.members[0], 0); D.push(g); window.postMessage({ type: 'lk:done', silver: 70 }, '*'); o.pend = 1; window.FAKE = g; return JSON.stringify(o); }"""))
     await pg.wait_for_timeout(120); fake = await pg.evaluate("() => { var g = window.FAKE, was = g.done; g.t = 1e9; g.up = false; g.update(); return { was: was, done: g.done, res: g.res, frames: document.querySelectorAll('iframe').length }; }")
     out.append((said['felts'] == ['felt:2', 'felt:1', 'felt:0', 'felt:4', 'talk:vairseat', 'felt:3'], 'the Hex: five felts seat you, the sixth, by Vair\'s empty chair, seats nobody: %s' % said['felts']))
@@ -50,6 +51,7 @@ async def hexfloor(br, base):
     out.append((said['won']['silver'] == 65 and said['flag'] == 1 and said['hour'] == 1 and said['lost']['silver'] == 0 and len(said['won']['ask']) == 5, 'the buy-in out, what comes back in, an hour gone: 30 to 65 won, 20 to 0 lost; ' + said['won']['said']))
     out.append((said['broke']['silver'] == 30 and said['no']['silver'] == 30, 'a table that never opens gives the silver back, and NOT NOW costs nothing'))
     out.append((said['papa']['silver'] == 10 and said['papa2']['silver'] == 400 and 'tomorrow' in said['papa2']['said'] and said['papa3']['silver'] == 10, 'Papa plays once a day, and again the day after: ' + said['papa2']['said']))
+    out.append(('High Roller' in said['high']['said'] and 'High Roller' not in said['high2']['said'] and said['ren'][0] == 1 and said['ren'][1].endswith(', High Roller'), 'Papa\'s table beaten: a point of renown and the name, once: %s | %s' % (said['ren'], said['high']['said'][-160:])))
     out.append((said['cap'] == {'silver': 80, 'won': True} and fake == {'was': False, 'done': True, 'res': None, 'frames': 0}, 'never more back than four chairs brought, no word heard but the table\'s own, a silent page closed: %s %s' % (said['cap'], fake)))
     # and for real: up to the Rail, E, a chair, the four laid by keys alone, then out at the first pot taken
     await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }), t = B.roam.token; B.roam.silver = 30; B.cards = []; t.x = 7; t.y = 5; B.roam.fw = [1, 0]; }"); await pg.wait_for_timeout(300)
