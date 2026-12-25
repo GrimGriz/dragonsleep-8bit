@@ -75,7 +75,7 @@ The other three tricks are not measured. A bot can't use what it learns from REA
 ## Caught
 
 1. **The first time in a game: a Persuasion save**, against the same number as the table's. Made: pay one ante into the pot, the palmed card goes back, play on. Missed: the sand.
-2. **The second time: no save.** This can only happen once something grants a second trick; with one trick a game it is a rule in waiting. **Draft:** carry the count for the day instead, so being caught twice in a day goes straight to the sand.
+2. **The second time in a day: no save**, straight to the sand.
 
 No hero is trained in Persuasion at level 2, so it is the bare Charisma: Lymen +2, Aurdin and Vivian +1, Barley +0. At the Rail that is 55% for Lymen and 45% for Barley.
 
@@ -83,7 +83,7 @@ No hero is trained in Persuasion at level 2, so it is the bare Charisma: Lymen +
 
 - **Solo, to a knockout.** The hero who cheated goes down alone. Nobody dies.
 - **It is mostly built.** `HX.bout` already puts one hero on the Hex's sand with the others at the rail, no running, a crowd, GRID or SIMPLE, and brings a fallen hero up afterwards.
-- **The fighter:** `stablefighter`, already in the game: *"a stable's man the owner wants bled"* (CR 1/2, 32 HP, two spear attacks). At Papa's table, **draft:** the `merc` from Korvin's card.
+- **The fighter:** a stronger one each time (His answers, 5). The first is `stablefighter`, already in the game: *"a stable's man the owner wants bled"* (CR 1/2, 32 HP, two spear attacks).
 - **The table waits.** The cards stand as they were.
 
 | Bout | What happens |
@@ -92,19 +92,13 @@ No hero is trained in Persuasion at level 2, so it is the bare Charisma: Lymen +
 | **Lost** | your silver in front of you goes into the pot, you lose the chair, and Davos stitches you up as after any lost bout |
 
 - **No purse, no renown** (**draft**), so cheating is never a way to farm the bout. Its XP is paid as Korvin's are.
-- **The fighter doesn't choose this** (**draft**). He says one line before the bout, and it should not be a joke. The line is Griz's or a drafted one he sees first.
+- **The fighter doesn't choose this** (**draft**). He says one line before the bout: *"Let's see if you can cheat the sand."*
 
 ## The silver
 
 The start's purse is 10 silver, so the Rail is out of reach until the party has 20.
 
-Winning all four tables pays up to 60, 120, 300 and 1,200 silver over the buy-ins, **about 1,680 in all**. Korvin's bouts pay 5 each. That is a great deal of money early on. Three ways to hold it, **pick one**:
-
-1. **Leave it.** A player who beats Papa at cards has earned it.
-2. **Renown gates the tables:** the Red Rug at 1, the Owners' Bench at 2, Papa's at 3.
-3. **Each table pays its full pot once,** and after that plays for a tenth.
-
-The seat's lean is 2: it uses a number the game has, and Papa doesn't sit down with strangers.
+Winning all four tables pays up to 60, 120, 300 and 1,200 silver over the buy-ins, **about 1,680 in all**. Korvin's bouts pay 5 each. That is a great deal of money early on. The buy-in is the filter, and the house's 5% takes its share (His answers, 2 and 7).
 
 **The link from the card game by itself** (built: `deep16/?purse=<silver>&lead=<who>`) skips all of this. A NEW GAME started from it holds the silver won, usually 1,600 or more. That is the reward he asked for, and it does make the early shops trivial.
 
@@ -113,7 +107,7 @@ The seat's lean is 2: it uses a number the game has, and Papa doesn't sit down w
 1. **The table on the floor:** E at a felt table, the hero, the buy-in, the game over the floor, the silver back. No tricks.
 2. **The four tricks** and their numbers.
 3. **Caught:** the save, the bout, the way back to the chair. `HX.bout` needs a door that isn't Korvin's: no stake, no win, no first-time renown.
-4. **The gate on the bigger tables,** as he rules it.
+4. **The rake and the stack:** 5% of each pot won, the buy-in and no more; leaving only as a pot is taken.
 5. **The save:** a game in progress is not saved (**draft**); the buy-in is spent when you sit, as the page has it.
 
 Benches: the tricks each made and missed with the die pinned; caught, saved; caught, fought, won, back at the same round with the same cards; caught, fought, lost, the silver in the pot; the party's silver before and after to the coin.
@@ -132,17 +126,20 @@ Benches: the tricks each made and missed with the die pinned; caught, saved; cau
 - **They have a table of their own** (*"Get those in and to live, and if we have enough contestants we can add a table and new npc to keep our contest word?"*): THE COSMU CLAUSE, a fifth table, ante 2, open from the start, three of the four at a time with a pair always among them. It spends none of the contest's chairs, so the two beside Papa and the nine others are all still to win. Their code as sent is `deep16/cards-guests.js`; a strong bot wins about 16% there, against 26 to 30% at Papa's. (Corrected 2026-12-25: from 08:50 to the evening's fix their code came back empty and the house played their chairs, which is where the 21% first written here came from. Under the splash and the ace rules they do as well as before: 30 to 34% each alone against three of the house, 63% a pair.)
 - **Not decided:** whether the winners sit at Papa's table inside the game or only in the card game by itself.
 
-## Open questions, his to answer
+## His answers, 2026-12-25
 
-Asked 2026-12-24 and stored here on his word: *"Store the in game questions with the spec."* None is answered yet. The seat's leans are leans, not rulings.
+His words: *"1 - I won't live under this rule :) / Yes / 2 - the buy in is meant to be the filter, raise if that message needs be clearer / Yes to 3 & 4 with fighter difficulty increasing power per cheat / Fighter line something like 'lets see if you can cheat the sand'"*. Before it: *"Yes to stack and rake"*. Where an older section above says otherwise, this one wins.
 
-1. **The silver.** All four tables pay about 1,680 silver in total. Leave it, require renown for the bigger tables, or pay the full pot only once? *Lean: renown.*
-2. **The palm.** May PALM A CARD take a king, or only an ace or a 10? A king once a game adds about 6 points to the win rate; every turn, it wins 55 to 67% of games. *Lean: an ace or a 10, though that edge may prove too small.*
-3. **Caught twice in a day.** Does the second time skip the save and go straight to the sand? *Lean: yes.*
-4. **The fighter's line** before the bout: does Griz write it, or does a seat draft it for him to see? *No lean.*
-5. **The name.** LONE KING is the seat's working name. *No lean.*
-6. **Leaving the table in the game** (2026-12-25, his: *"in game players can leave any time a pot is taken?"*). *Lean: yes, at the moment a pot is taken and not between, so nobody walks out on one that is growing; the gamblers may do the same. The card game by itself lets you leave after any round, the pot forfeit.*
+1. **Leaving the table:** only at the moment a pot is taken, the gamblers too. The card game by itself still lets a player leave after any round, the pot forfeit.
+2. **The bigger tables:** no renown. The buy-in is the filter: 20, 40, 100, 400. The seat leaves the four as they are, because a dearer chair pays its winner more as well; the table says its price when somebody short of it asks to sit. Raise them if that is not clear enough in play.
+3. **The palm:** an ace or a 10, never a king.
+4. **Caught twice in a day:** no save, straight to the sand.
+5. **Each time a cheat is sent to the sand, a stronger fighter is waiting.** The seat's ladder, all of them in the game and on the grid: the stable fighter (CR 1/2, 32 HP), the hired blade (CR 1, 40 HP), the visiting barbarian (CR 2, 67 HP), then Talmok, the champion (CR 2, AC 15), and Talmok every time after. The count is the party's and never goes back down (**draft**).
+6. **The fighter's line:** *"Let's see if you can cheat the sand."*
+7. **Stacks and the rake:** everyone sits with the same stack, the buy-in and no more, and the house takes 5% of each pot won, rounded down. None in the card game by itself. A pot under 20 silver pays nothing, which is most of the Rail.
+8. **Aces** reach the table only by stepping in for a jack, and only that first strike passes one (*"I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."*): built.
 
-**Ruled: stacks and the rake** (2026-12-25, *"Yes to stack and rake"*, on the seat's lean). In the game everyone sits with the same stack, the buy-in and no more, and the house takes 5% of each pot won, rounded down. The card game by itself has no rake. The measures it was ruled on: twice the buy-in wins the first table 52% of the time against 34%, and Papa's 45% against 26%; 5% at Papa's takes about 5 antes a game and turns a strong player's 4% profit into a 5% loss. So a pot under 20 silver pays no rake: that is most of the Rail, by design unless he says otherwise.
+## Still open
 
-**Ruled since:** aces reach the table only by stepping in for a jack, and only that first strike passes one (2026-12-25, *"I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."*): built.
+- **The name.** LONE KING is the seat's working name.
+- **Drafts to overrule:** one hour on the town's clock a game; one sitting a day at Papa's; no help from the other three; no purse and no renown for a bout; the ladder in 5.
