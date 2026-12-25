@@ -33795,6 +33795,102 @@ true
 "door": "inn:cassia",
 "source": "deep16/_src/cassia/ART-89 (the art desk's ART-89, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
+"pt_cinder": {
+"image": "art/pt_cinder.png?v=1e93ff9829",
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"top": 152,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"attentive": {
+"y": 158,
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"welcoming": {
+"y": 316,
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"skeptical": {
+"y": 474,
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"concerned": {
+"y": 632,
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"work": {
+"y": 790,
+"fw": 151,
+"fh": 158,
+"ax": 76,
+"ay": 152,
+"frames": 6,
+"fps": 4,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+},
+"art": "ART-156",
+"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
+},
 "pt_dace": {
 "image": "art/pt_dace.png?v=0d81860026",
 "fw": 202,
@@ -40226,6 +40322,102 @@ false
 "source": "deep16/_src/lymen/HERO-DIALOGUE-1104/sources (the art desk's LYMEN, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py",
 "flip": true
 },
+"pt_maren": {
+"image": "art/pt_maren.png?v=61d69decbc",
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"top": 156,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"attentive": {
+"y": 159,
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"welcoming": {
+"y": 318,
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"skeptical": {
+"y": 477,
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"concerned": {
+"y": 636,
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"work": {
+"y": 795,
+"fw": 163,
+"fh": 159,
+"ax": 86,
+"ay": 156,
+"frames": 6,
+"fps": 4,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+},
+"art": "ART-156",
+"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
+},
 "pt_marin": {
 "image": "art/pt_marin.png?v=6cdba37aa1",
 "fw": 178,
@@ -42042,6 +42234,102 @@ true
 "door": "npc:sabeth",
 "source": "deep16/_src/sabeth/ART-123-SABETH (the art desk's ART-123-SABETH, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
 },
+"pt_sable": {
+"image": "art/pt_sable.png?v=99fc09786d",
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"top": 155,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"attentive": {
+"y": 158,
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"welcoming": {
+"y": 316,
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"skeptical": {
+"y": 474,
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"concerned": {
+"y": 632,
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"work": {
+"y": 790,
+"fw": 152,
+"fh": 158,
+"ax": 76,
+"ay": 155,
+"frames": 6,
+"fps": 4,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+},
+"art": "ART-156",
+"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
+},
 "pt_sectblade": {
 "image": "art/pt_sectblade.png?v=d626f23415",
 "fw": 170,
@@ -43182,6 +43470,102 @@ true
 "art": "ART-107",
 "door": "talk:vera",
 "source": "deep16/_src/vera/ART-107 (the art desk's ART-107, sorted out of Fresh 10-21), cut by tools/portrait-sheet.py"
+},
+"pt_vesper": {
+"image": "art/pt_vesper.png?v=58de02d17f",
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"top": 153,
+"portrait": true,
+"anims": {
+"idle": {
+"y": 0,
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"frames": 6,
+"fps": 3,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+},
+"attentive": {
+"y": 164,
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"welcoming": {
+"y": 328,
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"skeptical": {
+"y": 492,
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"concerned": {
+"y": 656,
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"frames": 1,
+"fps": 1,
+"ledge": [
+false
+]
+},
+"work": {
+"y": 820,
+"fw": 172,
+"fh": 164,
+"ax": 89,
+"ay": 153,
+"frames": 6,
+"fps": 4,
+"ledge": [
+false,
+false,
+false,
+false,
+false,
+false
+]
+}
+},
+"art": "ART-156",
+"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
 },
 "pt_vilar": {
 "image": "art/pt_vilar.png?v=8b9816712c",

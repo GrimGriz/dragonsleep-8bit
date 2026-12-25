@@ -1,0 +1,96 @@
+{
+ "image": "art/pt_vesper.png",
+ "fw": 172,
+ "fh": 164,
+ "ax": 89,
+ "ay": 153,
+ "top": 153,
+ "portrait": true,
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 172,
+   "fh": 164,
+   "ax": 89,
+   "ay": 153,
+   "frames": 6,
+   "fps": 3,
+   "ledge": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "attentive": {
+   "y": 164,
+   "fw": 172,
+   "fh": 164,
+   "ax": 89,
+   "ay": 153,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ]
+  },
+  "welcoming": {
+   "y": 328,
+   "fw": 172,
+   "fh": 164,
+   "ax": 89,
+   "ay": 153,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ]
+  },
+  "skeptical": {
+   "y": 492,
+   "fw": 172,
+   "fh": 164,
+   "ax": 89,
+   "ay": 153,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ]
+  },
+  "concerned": {
+   "y": 656,
+   "fw": 172,
+   "fh": 164,
+   "ax": 89,
+   "ay": 153,
+   "frames": 1,
+   "fps": 1,
+   "ledge": [
+    false
+   ]
+  },
+  "work": {
+   "y": 820,
+   "fw": 172,
+   "fh": 164,
+   "ax": 89,
+   "ay": 153,
+   "frames": 6,
+   "fps": 4,
+   "ledge": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "art": "ART-156",
+ "door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+ "source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
+}
