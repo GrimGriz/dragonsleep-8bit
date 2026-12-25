@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · `6f00f9f8` · the second game's house · LONE KING inside X's own browser: the buttons no longer cover the hand, and the table fits a shorter phone; checked in `dev/cards-probe.py` (a cloud seat) · *"That wouldn't lower to beneath my cards, might be artifact of Twitter opening in it's own frame?"*
 - 2026-12-25 · `99975e92` · the second game's house · THE COSMU CLAUSE, a fifth table: the first four bots sent in, their code and faces; card `eyes-cosmu-table-1225` (a cloud seat) · *"Get those in and to live, and if we have enough contestants we can add a table and new npc to keep our contest word?"*
 - 2026-12-25 · `2060ca36` · the second game's house · CosMu's four portraits cut, all six looks each, by `tools/cosmu-portraits.py`; art-wanted 156 in hand, nobody seated yet (a cloud seat) · *"rng race-class to his other names and art request for those two"*
 - 2026-12-25 · `ad30eae3` · the second game's house · THE COSMU CLAUSE on the workshop's page: partnerships allowed, one person's bots never at a table together in the contest (a cloud seat) · *"Clarification labeled CosMu Clause"*
