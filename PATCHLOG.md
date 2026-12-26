@@ -2,6 +2,10 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-26
+
+- 2026-12-26 · `83c8ce95` · the second game's house · Reginald, a cheat at the Rail who can be caught, his bout watched from the rail; art ask 157, his face and Vair's (a cloud seat) · *"we need a cheater that can be caught and show us how it is"*; *"name the cheat just Reginald, passing through, no history"*
+
 ## 2026-12-25
 
 - 2026-12-25 · ruled · the second game's house · LONE KING in the Hex: the tricks and the sand ship; the tricks' numbers do not rise with the party (a cloud seat) · *"Yes, leave it"*
