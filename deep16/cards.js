@@ -337,7 +337,8 @@
       var g = {}, a = g[i] = {}, d = g[ev.to] = {};
       ev.from.forEach(function (k, n) { if (ev.used[n] !== ev.kept) a[k] = [ev.used[n], 'spent']; }); d[ev.at] = [ev.card, 'dead']; if (ev.splash != null) d[ev.splashAt] = [ev.splash, 'dead splash'];
       var tgt = !oth(ev.to) ? 'your ' : nm(ev.to) + '\u2019s ';
-      t = vb(i, 'spend ', 'spends ').replace(/ $/, '') + ' ' + ev.used.map(L.say).join(' + ') + ' on ' + tgt + L.say(ev.card) + (ev.splash != null ? ', and the splash takes the ' + L.say(ev.splash) : '') + (ev.kept != null ? '; the queen keeps the ' + L.say(ev.kept) : '') + '.';
+      t = vb(i, 'spend ', 'spends ').replace(/ $/, '') + ' ' + ev.used.map(L.say).join(' + ') + (ev.splash != null && L.rank(ev.splash) === 13 ? ' and ' + (oth(i) ? 'takes ' : 'take ') + tgt + 'king and ' + L.say(ev.card) // (the king named first: 16 kills a king and a 5 whichever is aimed at -- 12-26, his "Yes to leans")
+        : ' on ' + tgt + L.say(ev.card) + (ev.splash != null ? ', and the splash takes the ' + L.say(ev.splash) : '')) + (ev.kept != null ? '; the queen keeps the ' + L.say(ev.kept) : '') + '.';
       say(t); log(t); beep(SND.hit); look(ev.to, 'concerned'); draw(g); await pause(ev.ace ? 750 : oth(i) ? 1050 : 750);
       if (ev.ace) {
         t = (!oth(ev.to) ? 'Your ace' : nm(ev.to) + '\u2019s ace') + ' steps in for the jack' + (ev.slain != null ? ' and kills ' + (!oth(i) ? 'your ' : nm(i) + '\u2019s ') + L.say(ev.slain) : '') + '!';

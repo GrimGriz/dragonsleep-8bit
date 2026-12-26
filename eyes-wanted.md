@@ -7,12 +7,6 @@
 - **An entry** is a few lines, newest at the top:
 
 ```
-### 2026-12-26 -- a cloud seat -- Reginald, the cheat at the Rail
-- built: the first game at the Rail in the Hex has Reginald in Old Hob's chair, who palms cards and can be caught; his bout watched from the rail (`deep16/cards.js` THE SHARP, `deep16/js/felt.js` FT.watch)
-- see it: `deep16/?roam=hex&floor=2&silver=500`, E at the Rail, play into round 2 or 3
-- judge: *"show us how it is"* -- does catching him teach what cheating risks; does his bout read, and is it worth watching
-- commits: the branch `claude/sleepy-cori-yrlfjw`
-
 ### <date> -- <the seat> -- <what, a few words>
 - built: what changed, one or two lines (the files)
 - see it: where -- a door if you know one, or the floor and square, or "a fight with X"

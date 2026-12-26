@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-26
 
+- 2026-12-26 · ruled · the second game's house · Reginald ships with a borrowed face; Vair plays at the empty felt, dearer than Papa's, when his face comes; LONE KING's log names a splashed king first (a cloud seat) · *"Yes to leans"*
 - 2026-12-26 · `83c8ce95` · the second game's house · Reginald, a cheat at the Rail who can be caught, his bout watched from the rail; art ask 157, his face and Vair's (a cloud seat) · *"we need a cheater that can be caught and show us how it is"*; *"name the cheat just Reginald, passing through, no history"*
 
 ## 2026-12-25

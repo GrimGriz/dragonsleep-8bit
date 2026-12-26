@@ -178,7 +178,7 @@ His words: *"For the game, at least the 20sp table, we need a cheater that can b
 - **The first game at the Rail** he has Old Hob's chair. From round 2 he palms at the end of his turns. A hero with 14 or more passive Perception (Barley, Vivian) sees it plainly; the others see his cuff brush the discards. Call him out, or say nothing; the third time somebody at the table has him by the wrist.
 - **Caught,** he talks and isn't believed, and goes to the sand: his real bout, watched from the rail, or stay at the table. Lost, his chair is empty and his silver is in the pot. Won, he sits back down.
 - **After that** he is there one night in three, not the same day. Half the time his cuff is only a cuff, and calling him wrong costs an ante.
-- **Vair** is not used: his chair waits for him (art ask 157).
+- **Vair, ruled** (2026-12-26, *"Yes to leans"*): when his face comes back (art ask 157) he plays at the empty felt beside his chair, the one table dearer than Papa's. Its ante, who sits with him and how he plays are open.
 
 ## Still open
 
