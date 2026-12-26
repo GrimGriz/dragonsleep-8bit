@@ -36,7 +36,7 @@ async def hexfloor(br, base):
     pg = await (await br.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=30'); await pg.wait_for_function("window.D16 && D16.roam && D16.roam.def && D16.roam.def.hexIn === 2", timeout=40000)
     # the chair's own words, FT.sit stepped by hand with a stand-in for the page
-    said = json.loads(await pg.evaluate("""() => { var D = D16, F = D.felt, B = D.scenes.find(function (s) { return s.roam; }), R0 = B.roam, G = F.Game, day = D.hours.day, h0 = D.hours.clockAt(B) || 12, o = {}, T = F.TABLES, res = null, made = 0;
+    said = json.loads(await pg.evaluate("""() => { var D = D16, F = D.felt, B = D.scenes.find(function (s) { return s.roam; }), R0 = B.roam, nosharp = (R0.flags['hex:sharp'] = 1, F.die = function () { return 1; }), G = F.Game, day = D.hours.day, h0 = D.hours.clockAt(B) || 12, o = {}, T = F.TABLES, res = null, made = 0;
       var run = function (T, ans, silver) { R0.silver = silver; B.cards = []; var g = F.sit(B, T), v, st, ask = null, n = 0; while (n++ < 90) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) { ask = st.value.prompt; v = ans; } } return { silver: R0.silver, said: (B.cards || []).map(function (c) { return c.lines.join(' '); }).join(' '), ask: ask && ask.opts.map(function (q) { return q.label; }) }; };
       F.Game = function () { this.done = false; this.kind = 'stub'; made++; var g = this; this.update = function () {}; this.enter = function () { g.res = res; g.done = true; D.pop(); }; };
       o.felts = T.map(function (T, i) { var q = F.squares(i), id = q.length ? D.roam.def.src8.triggers.filter(function (t) { return t.rect[0] === q[0][0] && t.rect[1] === q[0][1]; }).map(function (t) { return t.id; })[0] : null; return id; });
@@ -84,7 +84,7 @@ async def tricks(br, base):
     async def seat(silver='100', init=''):
         pg = await (await br.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=' + silver); await pg.wait_for_function("window.D16 && D16.roam && D16.roam.def && D16.roam.def.hexIn === 2", timeout=40000)
-        await pg.evaluate("() => { var D = D16, B = D.scenes.find(function (s) { return s.roam; }), t = B.roam.token; t.x = 7; t.y = 5; B.roam.fw = [1, 0]; window.BOUTS = []; window.ENDS = []; D.hex.bout = function* (B, r) { BOUTS.push(r.c.foe); yield 1; return ENDS.shift(); }; D.hex.toDavos = function* (B, u) { window.DAVOS = u.name; yield 1; }; " + init + " }")
+        await pg.evaluate("() => { var D = D16, B = D.scenes.find(function (s) { return s.roam; }), t = B.roam.token; t.x = 7; t.y = 5; B.roam.fw = [1, 0]; B.roam.flags['hex:sharp'] = 1; B.roam.flags['hex:sharpDay'] = D.hours.day(); window.BOUTS = []; window.ENDS = []; D.hex.bout = function* (B, r) { BOUTS.push(r.c.foe); yield 1; return ENDS.shift(); }; D.hex.toDavos = function* (B, u) { window.DAVOS = u.name; yield 1; }; " + init + " }")
         await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(500); await pg.keyboard.press('Digit3'); await pg.wait_for_timeout(200)
         if not await pg.query_selector('iframe'): await pg.keyboard.press('KeyE')
         f = await (await pg.wait_for_selector('iframe', timeout=9000)).content_frame(); await f.wait_for_selector('#go'); await f.evaluate("() => { CARDS.st.fast = true; CARDS.st.sound = false; }"); return pg, f
@@ -121,7 +121,34 @@ async def tricks(br, base):
         pg, f = await seat(init="ENDS = ['lost']; B.roam.flags['hex:caughtDay'] = D.hours.day(); B.roam.flags['hex:sandings'] = 1;"); await palm(pg, f, [-30], 'An ace', 'Go down'); await pg.wait_for_timeout(500); await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(700)
         s = await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }); return [B.roam.silver, document.querySelectorAll('iframe').length, BOUTS, window.DAVOS || null]; }"); out.append((s == [80, 0, ['merc'], 'Vivian'], 'caught twice in a day: no talking, the hired blade next; lost: the chair and the silver gone, on to Davos: %s' % s))
         ld = await pg.evaluate("() => { var D = D16, B = D.scenes.find(function (s) { return s.roam; }), u = B.roam.members[0], ask = []; BOUTS = []; ENDS = ['lost', 'lost', 'lost', 'lost', 'lost']; B.roam.flags['hex:sandings'] = 0; for (var i = 0; i < 5; i++) { var g = D.felt.sand(B, u), v, st; while (!(st = g.next(v)).done) { v = undefined; if (st.value && st.value.prompt) { ask.push(st.value.prompt.lines.join(' ')); v = 0; } } } return [BOUTS, ask[0]]; }"); out.append((ld[0] == ['stablefighter', 'merc', 'berserker', 'talmok', 'talmok'] and 'cheat the sand' in ld[1], 'each time a stronger one waits, his line on it: %s %s' % (ld[0], ld[1]))); await pg.close()
-    await asyncio.gather(lawful(), stare(), caught()); out.append((not errs, 'no errors in the tricks: %s' % errs)); return out
+    # THE SHARP (12-26): Reginald at the Rail
+    async def reginald(pin, per=18, lesson=True, watch=None):
+        w = "delete B.roam.flags['hex:sharp'];" if lesson else "B.roam.flags['hex:sharp'] = 1; B.roam.flags['hex:sharpDay'] = -1; D.felt.die = function () { return 0; };"
+        pg, f = await seat(init=w + (" D.felt.watch = function* () { yield 1; return '%s'; };" % watch if watch else '')); await f.evaluate("(p) => { CARDS.sharp.sees = p[0] >= 14; if (p[1] != null) Math.random = function () { return p[1]; }; }", [per, pin]); return pg, f
+    count = "() => { var S = CARDS.S; return [S.P.reduce(function (n, p) { return n + p.silver; }, 0) + S.pot, S.deck.length + S.disc.length + S.burnt + S.P.reduce(function (n, p) { return n + p.hand.length + p.front.filter(function (c) { return c != null; }).length; }, 0)]; }"
+    async def upto(pg, f): await to(pg, f, 'box'); return await f.evaluate("() => document.getElementById('dlg').innerText")
+    async def sharp1(): # (seen, called, not believed, watched, lost: the real bout)
+        pg, f = await reginald(None); t = await upto(pg, f); i = await f.evaluate("() => CARDS.S.P.map(function (p) { return p.name; }).indexOf('Reginald')"); left = await f.evaluate("(i) => CARDS.S.P[i].silver", i); await pick(pg, f, 'Call him out'); await f.wait_for_selector('dialog[open] h2:has-text("The sand")', timeout=6000); t2 = await f.evaluate("() => document.getElementById('dlg').innerText"); pot = await f.evaluate('() => CARDS.S.pot')
+        await pick(pg, f, 'Watch'); res = None
+        for _ in range(500):
+            await pg.wait_for_timeout(100); res = await pg.evaluate("() => { var b = D16.felt.last; return D16.top().kind === 'cards' && b ? b.units.map(function (u) { return [u.name, u.hp > 0]; }) : null; }")
+            if res: break
+            if _ % 6 == 0: await pg.keyboard.press('KeyE')
+        await pg.wait_for_timeout(300); s = await f.evaluate("(i) => { var p = CARDS.S.P[i]; return [p.out, p.silver]; }", i); pot2 = await f.evaluate('() => CARDS.S.pot'); c = await f.evaluate(count); fl = await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }); return [B.roam.flags['hex:sharp'], B.roam.flags['hex:sandings'] || 0, B.roam.members.every(function (u) { return u.hp === u.maxhp; })]; }")
+        lost = res and not res[0][1]; out.append(('up Reginald' in t and 'Nobody believes' in t2 and '%d silver goes in the pot' % left in t2 and bool(res) and ((lost and s == [True, 0] and pot2 >= pot + left) or (not lost and s[0] is False)) and c == [80, 106] and fl == [1, 0, True], 'Reginald palms, is called, is not believed, and fights for it where you can watch: %s, his %d in the pot %d to %d, every coin and card there %s' % (res, left, pot, pot2, c))); await pg.close()
+    async def sharp2(): # (never called: Casper does it the third time; and the bout won, he is back in his chair)
+        pg, f = await reginald(None, per=10, watch='won'); seen = []
+        for _ in range(3):
+            t = await upto(pg, f); seen.append(t.split('\n')[0]);
+            if t.startswith('The sand'): break
+            await pick(pg, f, 'Say nothing')
+        else: t = await upto(pg, f); seen.append(t.split('\n')[0])
+        lg = await f.evaluate("() => [].slice.call(document.querySelectorAll('#log li')).map(function (l) { return l.textContent; }).join(' | ')"); await pick(pg, f, 'Watch'); await pg.wait_for_timeout(400); s = await f.evaluate("() => { var p = CARDS.S.P.filter(function (q) { return q.name === 'Reginald'; })[0]; return [p.out, CARDS.sharp.over]; }")
+        out.append((seen == ['Reginald', 'Reginald', 'The sand'] and 'by the wrist' in lg and s == [False, True], 'nobody calls him twice, and the table does the third time; the bout won, he keeps his chair: %s %s' % (seen, s))); await pg.close()
+    async def sharp3(): # (another night: a clean cuff, called wrong)
+        pg, f = await reginald(0.9, per=10, lesson=False); t = await upto(pg, f); a = await f.evaluate("() => [CARDS.S.P[0].silver, CARDS.S.pot, LoneKing.ante(CARDS.S)]"); await pick(pg, f, 'Call him out'); await pg.wait_for_timeout(80); b = await f.evaluate("() => [CARDS.S.P[0].silver, CARDS.S.pot]"); l = await f.evaluate(said)
+        out.append(('owe the table' in t and b == [a[0] - a[2], a[1] + a[2]] and 'empty' in l, 'another night his cuff is only a cuff, and calling it wrong costs an ante: %s %s' % (a, b))); await pg.close()
+    await asyncio.gather(lawful(), stare(), caught(), sharp1(), sharp2(), sharp3()); out.append((not errs, 'no errors in the tricks: %s' % errs)); return out
 
 
 async def workshop():

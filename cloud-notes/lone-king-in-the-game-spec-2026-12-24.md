@@ -171,6 +171,15 @@ From his own game at the Rail (saved with the play history): rounds 9 to 12 he h
 - **Kept on the party:** `hex:caughtDay` (the save is for the first time in a day), `hex:sandings` (how strong the next one is).
 - **Lost silver goes to nobody the party can win it back from:** the draft had it go into the pot, but the game they left is over.
 
+## Built, 2026-12-26: Reginald, who can be caught
+
+His words: *"For the game, at least the 20sp table, we need a cheater that can be caught and show us how it is"*; *"name the cheat just Reginald, passing through, no history"*. `deep16/cards.js` THE SHARP, `deep16/js/felt.js` FT.watch. In the Hex only.
+
+- **The first game at the Rail** he has Old Hob's chair. From round 2 he palms at the end of his turns. A hero with 14 or more passive Perception (Barley, Vivian) sees it plainly; the others see his cuff brush the discards. Call him out, or say nothing; the third time somebody at the table has him by the wrist.
+- **Caught,** he talks and isn't believed, and goes to the sand: his real bout, watched from the rail, or stay at the table. Lost, his chair is empty and his silver is in the pot. Won, he sits back down.
+- **After that** he is there one night in three, not the same day. Half the time his cuff is only a cuff, and calling him wrong costs an ante.
+- **Vair** is not used: his chair waits for him (art ask 157).
+
 ## Still open
 
 - **The name.** LONE KING is the seat's working name.

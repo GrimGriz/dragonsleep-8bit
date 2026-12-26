@@ -223,7 +223,7 @@
         while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
         var k0 = L.kings(S.P[i]); // (the attack first, then the row filled and the hand drawn: at the end of the turn since 12-25)
         if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S), false, S.round); await tell({ t: 'laid', i: i }, S); if ((ev = L.court(S, i, k0))) await tell(ev, S); }
-        L.draw(S, S.P[i]);
+        if (!S.P[i].out) L.draw(S, S.P[i]); // (one taken from the table in the middle of his turn draws nothing: the cheat, cards.js THE SHARP)
       }
       S.turn = null;
       var w = L.owner(S), pot = S.pot, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0), cut = w != null ? L.cut(S, pot) : 0;
