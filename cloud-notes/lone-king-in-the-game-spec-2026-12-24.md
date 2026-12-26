@@ -182,5 +182,7 @@ His words: *"For the game, at least the 20sp table, we need a cheater that can b
 
 ## Still open
 
+- **"You clear the table" with less than you brought**, when a gambler has got up with the money. *Lean: "The table breaks up."*
+- **Vair's table:** his ante, his company, how he plays. *Leans: 50 a hand; Papa's kind of company; patient, no tell.*
 - **The name.** LONE KING is the seat's working name.
 - **Drafts to overrule:** one hour on the town's clock a game; one sitting a day at Papa's; no help from the other three; no purse and no renown for a bout; the ladder in 5.
