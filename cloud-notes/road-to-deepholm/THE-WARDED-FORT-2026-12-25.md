@@ -2,6 +2,8 @@
 
 room: a cloud seat Griz opened, branch `claude/dazzling-mccarthy-s38qpj`. Nothing here is built. His pour is his; every line marked LEAN is the seat's.
 
+The session's close, with the daily and the bolt entry drafted: `CLOSE-2026-12-26-the-warded-fort.md` beside this file.
+
 ## For the desk (filed on his word: *"File this pour for back to desktop"*)
 
 Nothing to gate or ship: this file and its row in `cloud-jobs.md` are the whole branch. What only the PC can do:
@@ -60,11 +62,11 @@ LEAN on the close: the last shot is the door with no handle at the caves' end, f
 
 ## Words, drafted (few on purpose)
 
-- 1: "It has been standing there since noon the day before yesterday. The wall is darker than it was."
+- 1: "It has not moved in days. The wall is darker than it was."
 - 2, the lady: "We brought you the rest of it."
 - 3, a warding wizard: "Hold the wall! Never mind him, hold the WALL!"
 - 4: no words. Everyone there knew.
-- 5: "Two of them left. They call again. This time it is not each other they are calling."
+- 5: "Two more down. The rest call again. This time it is not each other they are calling."
 - 6: no words.
 - 7: "The mountain has been looking for him." Then the voice, to Rhollor: "There you are."
 - 8: "Everyone was looking up."
