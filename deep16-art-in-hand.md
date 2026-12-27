@@ -8,6 +8,8 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-26 · Section 144, the neck in the north cut (NCUT-144-CUTTER-HANDOFF: three crate-wall parts, the trooper awake on his back and the one resting on his side, two breaths each, the lamp's four flames) · `deep16/_src/ART-144-NORTH-CUT-NECK/` · `tools/hwncut-sheet.py` -> `hwncut_p1` and `hwhurt_p1` · laid by `deep16/js/pinned.js` on hw_pinned; bench `northcut1227`
+- 2026-12-26 · Section 142, the north cut's mouth (HW-NCUT-142-CUTTER-HANDOFF: the tipped cart both ways, the spill, three boot-marks) · `deep16/_src/ART-142-NORTH-CUT-MOUTH/` · `tools/hwncut-sheet.py` -> `hwncut_p1` · laid by `deep16/js/highway3n.js` on hw_ncut; cut and laid nowhere: `cart_down_right`, `boots_up_left`, `boots_turn`; bench `northcut1227`
 - 2026-12-21 · Sólskaft's falls-works REDRAWN (not on the list: his own redraw with the art desk, *"what came through before ceiling is in Fresh"*; eight loose sheets, no cell map: the west wheel, the two-way hoist, Ragna's wheel with its stamps, 8 frames each; the head trough, its catch, the west and east sluices open, 4 each; a dry page of six -- the three wheels stopped, two sluices shut, an empty stone pit) · `deep16/_src/SOLSKAFT-FALLS-WORKS-1222/` · `tools/sk1222-sheet.py` -> `skfalls_p1` (46 cells), laid in place of 139's `w139_` pieces; the dry page cut, laid nowhere yet (the cutter seat works-1222)
 - 2026-12-19 · Section 141 PASTE 2, the bridge's stone face (the art desk's HWBRIDGE-P1-141-CUTTER-HANDOFF: four 64 x 192 cells -- arch span, pier, cracked arch span, deck end -- each the east face of two squares of deck, the deck's edge from 0,32 to 64,0 and 160 px of drop; his approved span-pier-span placement) · `deep16/_src/hwbridge/` (the zip in Fresh) · cut by `tools/hwbridge-sheet.py` into `hwbridge_p1` (the cells whole, not trimmed; snapped to the 64 colours on the silver ramp, hard alpha) and laid by `deep16/js/highway2.js` `HW.BRIDGE_ART` on `hw_causeway`'s east face, x 23, y 9 to 40: sixteen cells, a deck end at each end, piers at y 13 to 37 every four, spans between, the cracked one at y 27; the cave's cliff cleared out of each square's picture so the arches are open (the road seat bridge-1219; his *"yes to both, dwarf idles hit art desk usage ceiling - will be for next session"*); paste 1, the costume Idles, is still wanted on `deep16-art-wanted.md`; the block is at the end of this file
 - 2026-12-19 · Section 140, the Line Guard's shield at rest, whole (the art desk's GUARD-P2-140-CUTTER-HANDOFF, five views: Idle 4 and Walk 8 with the round shield on the left forearm, the desk's own 96 x 96 cuts on the 76 foot line) · `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/` (the zip in Fresh) · put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py` (the 64 colours, hard alpha; SW W NW mirrored, the shield there on the right arm as every mirror carries it): the Line Guard and Bloodsnout's four stand and walk with it (the cutter seat cut2-1219; his *"Start the cutter"*); the block is at the end of this file
@@ -5782,3 +5784,47 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: `pt_maren`, `pt_vesper`, `pt_cinder`, `pt_sable`, rows `idle`, `attentive`, `welcoming`, `skeptical`, `concerned`, `work` in that order, as every talking portrait (`tools/portrait-sheet.py`; the four looks come on one page here, so each needs a layout of its own). The generic man and woman keep their gambler stills for the Hex's unnamed.
+
+## 142. The north cut's mouth: the tipped cart and the boot-marks (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: Sólskaft's own hand cart turned over by the code, and boot-marks drawn by the code (`deep16/js/highway3n.js`, floor `hw_ncut`). Not sent.
+
+ATTACH, in this order: `deep16/art/skcart_p1.png`, `deep16/art/hwbreach_p1.png`.
+
+```text
+THE NORTH CUT'S MOUTH -- floor props for a tactics game, one sheet. Attached: 1 the dwarves' hand cart as our game draws it (the same cart, the same wood and iron); 2 loose pieces lying on our road's paving (the style, the size and the angle of things on the floor). Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Six pieces, each alone in its own space with a gap round it:
+1 THE TIPPED CART, two squares long, lying along the line that runs down-left: the hand cart on its side, the bed's boards facing the viewer, both wheels standing up in the air behind, the two shafts pointing up-left.
+2 THE SAME CART tipped the same way, lying along the line that runs down-right.
+3 THE SPILL, one square: a coil of rope, a small split cask with pale tallow showing in the split, a shut wooden crate.
+4 BOOT-MARKS, one square, walking up-right: the dusty prints of three or four dwarves' nailed boots, short in the stride, flat on the floor, dark and faint.
+5 BOOT-MARKS, one square, walking up-left, the same.
+6 BOOT-MARKS, one square, turning from the first way to the second.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline on pieces 1 to 3 and no outline on the marks, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No ground shadow, no floor drawn under the pieces, no glow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwncut_p1`, six cells, each anchored at the top vertex of its first square. Laid by `deep16/js/highway3n.js` in the stand-ins' places.
+
+## 144. The neck in the north cut: the crate wall and the two hurt (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: Sólskaft's cart crates in a row, a kept lamp from the funerary, and two troopers on their fight sheet's lying frame (`deep16/js/pinned.js`, floor `hw_pinned`). Not sent.
+
+ATTACH, in this order: `deep16/art/skcart_p1.png`, `deep16/art/trooper_p2.png`, `deep16/art/hwlamp_p1.png`.
+
+```text
+THE NECK -- props for a tactics game, one sheet. Attached: 1 our dwarves' crates and carts (the wood, the iron, the size); 2 the garrison trooper as he fights in our game: the two hurt dwarves here are troopers like him, the same mail, helm and beard; 3 our lamp station's things, the litters and the lamps among them. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Six pieces, each alone in its own space with a gap round it:
+1 THE CRATE WALL, LEFT PART, one square: garrison crates and full packs stacked to a dwarf's chin, wedged and roped, a shield jammed in as a shutter. It was built in a hurry by people who know how to stack.
+2 THE CRATE WALL, MIDDLE PART, one square, the same height, so that parts stand side by side along the line that runs down-right and read as one wall.
+3 THE CRATE WALL, RIGHT PART, one square, lower, its last crate broken open and empty.
+4 A HURT TROOPER lying on a spread cloak, on his back, a splinted leg, his helm beside him, awake. Two frames, side by side: he breathes in, he breathes out.
+5 A HURT TROOPER lying on his side on a spread cloak, his arm bound across his chest, eyes shut. Two frames, the same.
+6 A GARRISON LAMP on the ground, squat iron, four small panes, burning low. Four frames of its flame.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. No blood. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwpinned_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/pinned.js` in the stand-ins' places.

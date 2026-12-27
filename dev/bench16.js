@@ -24211,6 +24211,35 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   }
   // THE RULINGS OF 2026-12-27 (mode=rulings1227; the lanes desk): a voice not yet heard (js/survivors.js SV.heard), the farm valley's hamlet (js/hunger.js HG.VALLEY), and the hit
   // points Aid took given back once as a save is read (js/house.js H.aidBack)
+  // THE NORTH CUT DRAWN (mode=northcut1227; art-wanted 142 and 144, hwncut_p1 and hwhurt_p1, tools/hwncut-sheet.py): 1. the mouth: the cart, its load and the marks laid from the sheet,
+  // the load stood on by nothing, every other square still reached; 2. the neck: the crates and the lamp from the sheet; 3. the two hurt, each on his own row, two breaths each; 4. once
+  // Halldor is out nobody lies there; 5. the wall of later days keeps the lamp and not the crates
+  if (get('mode', '') === 'northcut1227') {
+    var repN = { checks: [], errors: [] }, memN = {}, stN = [D.store.get, D.store.set, D.music], RN = D.roam, HN = D.highway, PNn = HN.PIN, N3n = HN.N3, draw0 = D.spr.draw;
+    var okN = function (what, v) { repN.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memN[k] ? JSON.parse(memN[k]) : null; }; D.store.set = function (k, v) { memN[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      var floorN = function (q) { var B = RN.make(q); D.scenes.length = 0; D.push(B); for (var i = 0; i < 60; i++) D.update(); D.battle = B; return B; };
+      var SHn = D.SHEETS.hwncut_p1 || { tiles: {} }, B1n = floorN('?roam=hw_ncut&at=22,28&face=1,0&hour=12&lvl=7'), kind = function (B, k) { return B.map.props.filter(function (p) { return p.kind === k; }); };
+      var got = []; // (the boxes of the sheet each prop asks for, read off its own draw)
+      var asks = function (ps) { got = []; var im = { naturalWidth: 1 }, was = D.images[SHn.image], cx = { drawImage: function (i, x, y, w, h) { Object.keys(SHn.tiles).forEach(function (n) { if (SHn.tiles[n].indexOf([x, y, w, h].join() + ',') === 0) got.push(n); }); }, beginPath: function () { }, ellipse: function () { }, fill: function () { } }; D.images[SHn.image] = im; ps.forEach(function (p) { p.draw(cx); }); D.images[SHn.image] = was; return got; };
+      var bo = kind(B1n, 'hwboots'), b0 = asks(bo).slice(), c0 = asks(kind(B1n, 'hwtipped')).slice(), s0 = asks(kind(B1n, 'hwspill')).slice(), sp = N3n.SPILL && B1n.map.at(N3n.SPILL[0], N3n.SPILL[1]) || {}, rcN = RN.flood(B1n.roam.token, [21, 42], 400), miss = 0;
+      HN.ROWS.hw_ncut.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if ('.=r'.indexOf(r.charAt(x)) >= 0 && B1n.map.at(x, y).walk !== false && rcN[x + ',' + y] == null) miss++; });
+      okN('the mouth: ' + bo.length + ' marks (' + b0.filter(function (n) { return n === 'boots_up_right'; }).length + ' drawn), ' + c0 + ', ' + s0 + ' on ' + sp.x + ',' + sp.y + ', walked on ' + (sp.walk !== false) + '; squares cut off ' + miss, bo.length >= 14 && b0.length === bo.length && c0.join() === 'cart_down_left' && s0.join() === 'spill' && sp.walk === false && miss === 0);
+      var fits = function (B) { return asks(kind(B, 'hwfit')).slice(); }, B2n = floorN('?roam=hw_pinned&at=10,15&face=0,-1&hour=12&lvl=7'), f2 = fits(B2n);
+      okN('the neck, west to east: ' + f2.join(', '), f2.length === 5 && f2.slice(0, 4).join() === 'wall_middle,wall_left,wall_middle,wall_right' && /^lamp_0[1-4]$/.test(f2[4]));
+      var seen = {}; D.spr.draw = function (ctx, name, anim, facing, t, x, y, o) { if (name === 'hwhurt_p1') { var f = D.SHEETS.hwhurt_p1.anims[anim]; var k = anim + (f ? Math.floor(t * f.fps / 60) % f.frames : '?') + (o && o.frame != null ? ' held' : ''); seen[k] = 1; } return draw0.apply(this, arguments); };
+      if (!D.canvas) { var scN = document.createElement('canvas'); scN.id = 'screen'; scN.width = 480; scN.height = 270; document.body.appendChild(scN); D.initCanvas(); }
+      D.iso.lookAt(10, 10, 0); for (var i = 0; i < 160; i++) { D.update(); if (i % 8 === 0) { D.iso.lookAt(10, 10, 0); D.draw(); } } D.spr.draw = draw0;
+      okN('the two hurt, breathing: ' + Object.keys(seen).sort().join(', '), Object.keys(seen).sort().join() === 'idle0,idle1,resting0,resting1');
+      var hurtN = function (B) { return B.units.filter(function (u) { return u.sheet === 'hwhurt_p1'; }).length; }, n2 = hurtN(B2n), B3n = floorN('?roam=hw_pinned&at=11,34&face=0,-1&hour=12&lvl=7&flags=captainFound,captainHome');
+      okN('lying there while they are pinned ' + n2 + ', once Halldor is home ' + hurtN(B3n), n2 === 2 && hurtN(B3n) === 0);
+      var w5 = (HN.FIT.hw_pinned_wall || []).map(function (f) { return f.id; }).join(), d5 = HN.dressSheets('hw_pinned_wall').indexOf('hwncut_p1') >= 0;
+      okN('the neck walled: ' + w5 + ', its sheet asked for ' + d5, w5 === 'lamp' && d5);
+    } catch (eN) { repN.errors.push(String(eN && eN.stack || eN).slice(0, 700)); }
+    D.spr.draw = draw0; D.store.get = stN[0]; D.store.set = stN[1]; D.music = stN[2];
+    var preN = document.createElement('pre'); preN.id = 'out'; preN.textContent = 'BENCH16 ' + JSON.stringify(repN); document.body.appendChild(preN); return;
+  }
   if (get('mode', '') === 'rulings1227') {
     var rep27 = { checks: [], errors: [] }, mem27 = {}, st27 = [D.store.get, D.store.set, D.music], W27 = D.world, H27 = D.hunger, V27 = D.survivors, N27 = D.snootroad, Ho27 = D.house, R27 = window.DS.R;
     var ok27 = function (what, v) { rep27.checks.push((v ? 'ok   ' : 'FAIL ') + what); };

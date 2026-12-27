@@ -15,6 +15,7 @@
   var N3 = HW.N3 = { NCUT: 'hw_ncut', SEAL: 'hw_sealroad', MARCH: 2,
     TURN: [27, 13, 2, 1],                     // (the north cut's turn: a step on it is the way up to hw_pinned, js/pinned.js)
     CART: [25, 22],                           // (the tipped cart: two squares along y, at the south side of the cut's mouth)
+    SPILL: [24, 23],                          // (what came off it, on the road's side)
     BOOTS: [[21, 30], [22, 28], [22, 26], [23, 24], [24, 22], [25, 20], [26, 19], [27, 17], [27, 15]], // (the boot-marks' line, off the paving and in)
     WIDE: [26, 17, 3, 1] };                   // (the wide seal: the three squares before it, the wall north of them)
   var L = HW.LINES3N = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hw3n-ncut-1223, hw3n-sealroad-1223)
@@ -83,13 +84,14 @@
     cx.trig.push({ id: 'hw3nBoots', rect: [20, 28, 4, 1], on: 'step', script: 'hw:sign', text: L.boots, once: true });
     cx.trig.push({ id: 'hw3nMouth', rect: [24, 17, 1, 7], on: 'step', script: 'hw2:ncutMouth', once: true });
     cx.trig.push({ id: 'hw3nCart', rect: [N3.CART[0], N3.CART[1], 1, 2], on: 'use', script: 'hw:sign', text: L.cart });
+    cx.trig.push({ id: 'hw3nSpill', rect: [N3.SPILL[0], N3.SPILL[1], 1, 1], on: 'use', script: 'hw:sign', text: L.cart });
     cx.trig.push({ id: 'hw3nTurn', rect: N3.TURN.slice(), on: 'step', script: 'hw2:ncutTurn' });
   };
   HW.MAPX[N3.SEAL] = function (cx) {
     cx.trig.push({ id: 'hw3nNeck', rect: [25, 22, 1, 3], on: 'step', script: 'hw:sign', text: L.neck, once: true });
     cx.trig.push({ id: 'hw3nWide', rect: N3.WIDE.slice(), on: 'use', script: 'hw2:wideSeal' });
   };
-  HW.USE_NAMES.hw3nCart = 'the tipped cart'; HW.USE_NAMES.hw3nWide = 'the wide seal';
+  HW.USE_NAMES.hw3nCart = 'the tipped cart'; HW.USE_NAMES.hw3nSpill = 'the cart\'s load'; HW.USE_NAMES.hw3nWide = 'the wide seal';
   HW.FLOORX[N3.NCUT] = function (def) { def.rubble = true; };
   HW.FLOORX[N3.SEAL] = function (def) { def.rubble = true; };
   HW.WHEREX[N3.NCUT] = function (t) { return t.x >= 25 ? 'the north cut' : t.y <= 14 ? 'the made road, north' : t.y >= 27 ? 'the made road, south' : 'the made road by the north cut'; };
@@ -110,18 +112,23 @@
   };
   HW.SCRIPTS2['hw2:wideSeal'] = function* (B) { D.sfx('popup'); B.card(R.wrap([HW.hasLamp(B) ? L.wideLamp : L.wide]), 420); yield 20; };
 
-  // ---------------------------------------------------------------- the stand-ins (art-wanted 142): the boot-marks, and the cart tipped over (Sólskaft's own cart, turned)
-  var cartAsked = false;
-  var cartPic = function () {
-    var sh = D.SHEETS && D.SHEETS.skcart_p1, im = sh && D.images && D.images[sh.image];
-    if (!im || !im.naturalWidth) { if (sh && !cartAsked && D.spr && D.spr.load && !D.spr.offline) { cartAsked = true; D.spr.load(sh.image); } return null; }
-    return { im: im, b: sh.tiles.hand_cart_y_empty.split(' ')[0].split(',').map(Number) };
+  // ---------------------------------------------------------------- the cut's mouth dressed (art-wanted 142, drawn: hwncut_p1, tools/hwncut-sheet.py): the boot-marks, the cart tipped over, what it spilled
+  var ART = N3.ART = 'hwncut_p1', artAsked = false;
+  var artPic = function (name) {
+    var sh = D.SHEETS && D.SHEETS[ART], im = sh && D.images && D.images[sh.image];
+    if (!im || !im.naturalWidth) { if (sh && !artAsked && D.spr && D.spr.load && !D.spr.offline) { artAsked = true; D.spr.load(sh.image); } return null; }
+    return { im: im, b: sh.tiles[name].split(',').map(Number) };
   };
-  N3.steps = function () { // (six dwarves' boots along N3.BOOTS: [x, y, dx, dy, left or right], in squares; seeded)
-    var out = [], P = N3.BOOTS;
-    for (var d = 0; d < 6; d++) for (var i = 0; i + 1 < P.length; i++) for (var k = 0; k < 3; k++) {
-      var a = P[i], b = P[i + 1], f = (k + noise(d, i * 3 + k) * 0.7) / 3, dx = b[0] - a[0], dy = b[1] - a[1], n = Math.sqrt(dx * dx + dy * dy), off = (d % 3 - 1) * 0.32 + (k % 2 ? 0.09 : -0.09) + (noise(i, d + k) - 0.5) * 0.12;
-      out.push([a[0] + dx * f - dy / n * off, a[1] + dy * f + dx / n * off, dx / n, dy / n]);
+  var lay = function (ctx, name, x, y, gz) { // (the piece's first square; its anchor is that square's top vertex)
+    var S = artPic(name); if (!S) return; var c = iso.center(x, y, gz), a = iso.toScreen(c.x, c.y - 16), b = S.b;
+    ctx.drawImage(S.im, b[0], b[1], b[2], b[3], Math.round(a.x - b[4]), Math.round(a.y - b[5]), b[2], b[3]);
+  };
+  N3.steps = function () { // (the marks laid end to end along N3.BOOTS, one drawing a square's length: [x, y], in squares)
+    var out = [], P = N3.BOOTS, over = 0;
+    for (var i = 0; i + 1 < P.length; i++) {
+      var a = P[i], b = P[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.sqrt(dx * dx + dy * dy);
+      for (var d = over; d < n; d += 1) out.push([a[0] + dx * d / n, a[1] + dy * d / n]);
+      over = d - n;
     }
     return out;
   };
@@ -129,26 +136,18 @@
     var load0 = iso.load;
     iso.load = function (def) {
       var m = load0.apply(this, arguments); if (!def || def.key !== N3.NCUT || !m || !m.props) return m;
-      var by = {}; N3.steps().forEach(function (q) { var k = Math.round(q[0]) + ',' + Math.round(q[1]); (by[k] = by[k] || []).push(q); });
-      Object.keys(by).forEach(function (k) {
-        var xy = k.split(',').map(Number), s = m.at(xy[0], xy[1]); if (!s || !s.open) return;
-        m.props.push({ kind: 'hwboots', sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz, draw: function (ctx) {
-          var c = iso.center(s.x, s.y, s.gz);
-          by[k].forEach(function (q) {
-            var ux = q[0] - s.x, uy = q[1] - s.y, a = iso.toScreen(c.x + (ux - uy) * 32, c.y + (ux + uy) * 16), vx = (q[2] - q[3]) * 32, vy = (q[2] + q[3]) * 16, n = Math.sqrt(vx * vx + vy * vy); vx /= n; vy /= n;
-            ctx.fillStyle = 'rgba(14,11,9,0.62)'; // (a sole and a heel, along the way they walked)
-            ctx.fillRect(Math.round(a.x + vx * 2 - 1), Math.round(a.y + vy * 2 - 1), 3, 2); ctx.fillRect(Math.round(a.x - 1), Math.round(a.y - 1), 3, 2); ctx.fillRect(Math.round(a.x - vx * 3 - 1), Math.round(a.y - vy * 3), 2, 1);
-          });
-        } });
+      N3.steps().forEach(function (q) {
+        var s = m.at(Math.round(q[0]), Math.round(q[1])); if (!s || !s.open) return;
+        m.props.push({ kind: 'hwboots', sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz, draw: function (ctx) { lay(ctx, 'boots_up_right', q[0], q[1], s.gz); } });
       });
       [0, 1].forEach(function (i) { var s = m.at(N3.CART[0], N3.CART[1] + i); if (!s || !s.open) return; s.walk = false; s.pillar = true; s.stands = 'a tipped cart'; });
-      var s1 = m.at(N3.CART[0], N3.CART[1] + 1);
+      var s1 = m.at(N3.CART[0], N3.CART[1] + 1), s2 = m.at(N3.SPILL[0], N3.SPILL[1]);
       if (s1) m.props.push({ kind: 'hwtipped', sq: s1, depth: s1.x + s1.y + 0.3, gz: s1.gz, draw: function (ctx) {
-        var S = cartPic(); if (!S) return; var c = iso.center(N3.CART[0], N3.CART[1] + 0.5, s1.gz), a = iso.toScreen(c.x, c.y), b = S.b;
-        ctx.save(); ctx.imageSmoothingEnabled = false; ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(Math.round(a.x), Math.round(a.y + 5), 34, 13, -0.46, 0, 7); ctx.fill();
-        ctx.translate(Math.round(a.x), Math.round(a.y - 8)); ctx.transform(1, -0.5, 0, 1, 0, 0); ctx.scale(1, -1); ctx.transform(1, -0.5, 0, 1, 0, 0); // (turned over about the line it lies along: the bed's boards to the wall, the wheels up)
-        ctx.drawImage(S.im, b[0], b[1], b[2], b[3], -Math.round(b[2] / 2), -Math.round(b[3] / 2), b[2], b[3]); ctx.restore();
+        if (!artPic('cart_down_left')) return; var c = iso.center(N3.CART[0], N3.CART[1] + 0.5, s1.gz), a = iso.toScreen(c.x, c.y);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(Math.round(a.x), Math.round(a.y + 3), 34, 11, -0.46, 0, 7); ctx.fill();
+        lay(ctx, 'cart_down_left', N3.CART[0], N3.CART[1], s1.gz);
       } });
+      if (s2 && s2.open) { s2.walk = false; s2.stands = 'the cart\'s load'; m.props.push({ kind: 'hwspill', sq: s2, depth: s2.x + s2.y + 0.3, gz: s2.gz, draw: function (ctx) { lay(ctx, 'spill', s2.x, s2.y, s2.gz); } }); }
       m.sorted = null; return m;
     };
   }

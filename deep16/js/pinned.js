@@ -69,20 +69,21 @@
   // ---------------------------------------------------------------- the tables (as js/highway3n.js does it)
   HW.ROADS.push(PN.KEY); HW.LEADS.push('halldor'); // (walking with them, he is seen behind the party as the king is: js/highway.js HW.leadProp)
   HW.HELLOS[PN.KEY] = L.hello; HW.ARRIVE[PN.KEY] = L.arrive;
-  HW.FIT[PN.KEY] = [[9, 12, 'crate_tall'], [11, 12, 'crate_tall'], [12, 12, 'crate_low'], [13, 12, 'crate_tall']].map(function (q, i) { return { id: 'wall' + i, k: 'skcart_p1', cells: [q[2]], at: [q[0], q[1]], stand: i === 3 ? 'the crate wall' : undefined }; }) // (the last on open floor, stood on by nothing: a rock beside a crate square is drawn as a far wall, whole, and hid the wounded)
-   
-    .concat([{ id: 'lamp', k: 'skfun_p1', cells: ['kept_lamp_01', 'kept_lamp_02', 'kept_lamp_03', 'kept_lamp_04'], fps: 5, at: PN.LAMP, stand: 'a garrison lamp' }]);
+  // (art-wanted 144, drawn: hwncut_p1, tools/hwncut-sheet.py; the last crate stands on open floor, stood on by nothing: a rock beside a crate square is drawn as a far wall, whole, and hid the wounded)
+  HW.FIT[PN.KEY] = [[9, 12, 'wall_middle'], [11, 12, 'wall_left'], [12, 12, 'wall_middle'], [13, 12, 'wall_right']].map(function (q, i) { return { id: 'wall' + i, k: 'hwncut_p1', cells: [q[2]], at: [q[0], q[1]], stand: i === 3 ? 'the crate wall' : undefined }; })
+    .concat([{ id: 'lamp', k: 'hwncut_p1', cells: ['lamp_01', 'lamp_02', 'lamp_03', 'lamp_04'], fps: 5, at: PN.LAMP, stand: 'a garrison lamp' }]);
+  HW.DRESS_MORE[PN.KEY] = HW.DRESS_MORE.hw_pinned_wall = ['hwncut_p1'];
   var WHO = HW.WHO;
   WHO.halldor = { name: 'Halldor Silversands', sheet: 'pt_halldor', side: 'right' };
   WHO.hwsgt = { name: 'The drill-sergeant', sheet: 'pt_dwarf', side: 'right', row: 'sergeant' };
   WHO.hwhurt = { name: 'A trooper on a litter', sheet: 'pt_dwarf', side: 'right', row: 'trooper' };
   WHO.hwrel1 = WHO.hwrel2 = { name: 'A trooper of the relief', sheet: 'pt_dwarf', side: 'right', row: 'trooper' };
   var pinned = function (f) { return !f.captainFound; }, held = function (f) { return !!f.captainHome; };
-  PN.FOLK = [ // (`down`: lying)
+  PN.FOLK = [ // (`down`: lying, and the row of the sheet: hwhurt_p1's `idle` awake on his back, `resting` on his side)
     { id: 'halldorPin', at: PN.GAP, dir: 'down', sheet: 'halldor_p2', job: 'Halldor Silversands', when: pinned },
     { id: 'pinA', at: [8, 11], dir: 'down', sheet: 'trooper_p2', job: 'A trooper of the garrison', when: pinned }, { id: 'pinB', at: [12, 11], dir: 'down', sheet: 'trooper_p2', job: 'A trooper of the garrison', when: pinned },
     { id: 'pinC', at: [10, 10], dir: 'up', sheet: 'trooper_p2', job: 'A trooper of the garrison', when: pinned },
-    { id: 'pinD', at: [9, 9], dir: 'down', sheet: 'trooper_p2', job: 'A trooper, hurt', down: true, when: pinned }, { id: 'pinE', at: [11, 9], dir: 'down', sheet: 'trooper_p2', job: 'A trooper, hurt', down: true, when: pinned },
+    { id: 'pinD', at: [9, 9], dir: 'down', sheet: 'hwhurt_p1', job: 'A trooper, hurt', down: 'idle', when: pinned }, { id: 'pinE', at: [11, 9], dir: 'down', sheet: 'hwhurt_p1', job: 'A trooper, hurt', down: 'resting', when: pinned },
     { id: 'hwsgt', at: [12, 14], dir: 'down', sheet: 'drillsergeant_p1', job: 'The drill-sergeant', words: L.sgt, when: held },
     { id: 'hwrel1', at: [8, 14], dir: 'left', sheet: 'trooper_p1', job: 'A trooper of the relief', words: L.rel1, when: held }, { id: 'hwrel2', at: [11, 11], dir: 'up', sheet: 'trooper_p1', job: 'A trooper of the relief', words: L.rel2, when: held }
   ];
@@ -110,7 +111,7 @@
   var peopleP = T.people, fireP = T.fire;
   T.people = function (B) {
     peopleP.apply(this, arguments); if (!here()) return; var want = [];
-    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && folkOf(u.npc); if (!f) return; u.sheet = f.sheet; u.name = f.job; u.bystander = true; u.noArea = true; u.onCounter = true; /* (no bar over someone nobody can strike) */ if (f.down) { u.anim = 'prone'; u.holdFacing = true; } want.push(f.sheet); });
+    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && folkOf(u.npc); if (!f) return; u.sheet = f.sheet; u.name = f.job; u.bystander = true; u.noArea = true; u.onCounter = true; /* (no bar over someone nobody can strike) */ if (f.down) { u.anim = f.down; u.holdFacing = true; } want.push(f.sheet); });
     if (want.length && D.spr && D.spr.prefetch) D.spr.prefetch(want.concat(['phasespider_p1']));
   };
   T.fire = function* (B, trig) {
