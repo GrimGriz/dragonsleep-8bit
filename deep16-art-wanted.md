@@ -719,30 +719,6 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: a prop sheet of three cells, each anchored at the top vertex of its first square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places. (The block had lost its ending; the closing lines are its sister asks', the lanes desk, 2026-12-27.)
 
-## 146. The drow's hold: silk walls, the shaft and its cut lines, the bare place (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the caves' web sheets for walls, a black hole with a shaded rim and thread drawn by the code, a pale square with four pressed corners (`deep16/js/warway.js`, floor `hw_drowhold`). Not sent.
-
-ATTACH, in this order: `deep16/art/cavescenery_p1.png`, `deep16/art/hwcavern_p1.png`, `deep16/art/hwstores_p1.png`.
-
-```text
-THE DROW'S HOLD -- props for a tactics game, one sheet. Attached: 1 our caves' webs, cocoons and stalagmites (the stone, the silk, the size); 2 our cavern's floor and chasm edges; 3 our garrison's stores. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
-
-Seven pieces, each alone in its own space with a gap round it:
-1 A SILK WALL, one square long, running down-right: a sheet of dull violet-grey spider silk hung taut from above and pegged to the floor, a little taller than a tall man, neat, made on purpose, nothing like a wild web.
-2 THE SAME WALL running down-left.
-3 A SILK WALL WITH A DOORWAY, one square, running down-right: the sheet slit and tied back.
-4 A BEDROLL, dark cloth, rolled out flat and tidy, no pillow. Two versions.
-5 A SHAFT'S EDGE, one square of cave floor whose far side breaks off into black, running down-right, with three thick silk lines going over the lip.
-6 THE SAME EDGE running down-left, with two lines.
-7 A SILK LINE HAULED UP, lying loose on the floor in a coil, its end cut clean across.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
-Send previews for Griz's OK first; full sheets only after it.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: a prop sheet `hwbroken_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places; the hole by whoever lays the opening (`HW.wideCut`, `deep16/js/warway.js`).
-Cut as: a prop sheet `drowhold_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/warway.js` in the stand-ins' places (HW.FIT.hw_drowhold, and the shaft's own drawing).
-
 ## 147. The built wall at the end of the caves (added 2026-12-23, the same seat, the same word). Stands in now: our worked stone's wall with its sealed door, and the old marks from the second leg's seal hung on it (`deep16/js/warway.js`, floor `hw_fortfoot`). Not sent.
 
 ATTACH, in this order: `deep16/art/workedstone_p1.png`, `deep16/art/hwbreach_p1.png`, `deep16/art/cavewall_p1.png`.
@@ -898,43 +874,3 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `stairpump_p1`, each cell anchored at the top vertex of its square; piece 7 as `vizard_p1`, the other three facings mirrored. Laid by `ST.wheelProp` and `ST.lay` (`deep16/js/stairplay.js`).
-
-## 157. Reginald, the cheat at the Rail, and Galton Vair (added 2026-12-26, a cloud seat, on his word). Not sent
-
-His words, 2026-12-26: *"For the game, at least the 20sp table, we need a cheater that can be caught and show us how it is"*; *"We still need vair and can request one vair ish"*; *"name the cheat just Reginald, passing through, no history"*.
-
-**Both halves are good to go (2026-12-27).** Vair's was held for a day over the realm's *moderate* stakes against the paste's "richest gambler in the house". RULED 2026-12-27, Griz: *"he can be the richest - his main deal is sending slaves to castegut for the dominion"*. The paste stands as written; the charcoal coat is the realm's gray one. His trade is for whoever writes his words, not for the art desk.
-
-Who they are: Reginald sits in Old Hob's chair at the Rail, palms cards and is caught (`deep16/cards.js` THE SHARP). Vair is the man of the empty chair on the gambling floor: the game has one line of him, *"Galton Vair. Immaculate manners, they say."* (`hex.vairseat`, from the realm's the-hex.md, which reserves him by name only). **Both faces are the seat's drafts:** strike a line before it goes if it is wrong, or if the realm wiki has more of him.
-
-Stands in now: `pt_genman`, row `agent`, one still, for Reginald (`cards.js` ONE); nothing for Vair, and nothing seats him yet. In the zip `ASK-2026-12-26-art-157-reginald-and-vair.zip`: the paste and its three references.
-
-```text
-ATTACH, in this order: REF-1-korvin-how-far-each-look-goes.png, REF-2-reginald-stand-in-the-coat-and-gloves.png, REF-3-casper-a-plain-rich-man-of-the-same-town.png.
-
-TWO GENTLEMEN AT A CARD TABLE -- talking portraits for a game, a fighting arena's gambling floor. 1 is another gambler of the same game, only to show how far a face moves from look to look: do not copy him. 2 is the borrowed drawing Reginald wears now: keep the idea of the dark travelling coat, the red waistcoat and the gloves, and give him a face of his own. 3 is a rich man of the same town, for how plainly money dresses there: do not copy him.
-
-REGINALD, PASSING THROUGH
-
-A human man in his late thirties, a card cheat. Neat and pleasant and easy to forget: clean-shaven, light brown hair combed flat, a soft smile, a good dark brown travelling coat a little worn at the cuffs, the cuffs slightly too wide, a red waistcoat, thin gloves. Nothing about him looks dangerous. He holds his cards close and low.
-
-HEAD 1 -- IDLE. Six frames, two bands of three, numbered 1 to 6. Frames 2 to 6: he glances at the pile of played cards and away again, and blinks; the hands stay where they are.
-HEAD 2 -- FOUR LOOKS, two bands of two, the body and hands nearly still, the change in the face: ATTENTIVE, chin up, politely interested; WELCOMING, a warm smile, a little too warm; SKEPTICAL, one eyebrow up, still smiling; CONCERNED, the smile stuck on, the eyes gone wide: somebody has him by the wrist.
-HEAD 3 -- WORK. Six frames, two bands of three, a small habit that starts and ends on Idle frame 1. He smooths one cuff with two fingers, and for one frame the corner of a card shows at the edge of it.
-
-GALTON VAIR, THE HEAVY BETTOR
-
-A human man of about sixty, the richest gambler in the house, whose chair stands empty until he comes. Immaculate manners. Tall and spare and upright, silver hair brushed straight back, a narrow, calm, well-kept face, no beard. A long charcoal coat that fits perfectly, a plain high white collar, one heavy plain ring, bare clean hands folded. No jewels, no weapon, no smile offered. He never raises his voice, and everyone lowers theirs.
-
-HEAD 1 -- IDLE. Six frames, two bands of three, numbered 1 to 6. Frames 2 to 6: one slow blink and a very small turn of the ring with the thumb, and nothing else.
-HEAD 2 -- FOUR LOOKS, two bands of two, the body and hands nearly still, the change in the face: ATTENTIVE, the head inclined a little, listening; WELCOMING, a courteous nod, the eyes warm and the mouth hardly moved; SKEPTICAL, one eyebrow raised by almost nothing; CONCERNED, perfectly polite and perfectly cold.
-HEAD 3 -- WORK. Six frames, two bands of three, a small habit that starts and ends on Idle frame 1. He lifts his cards an inch, looks once, lays them down square to the edge, and folds his hands again.
-
-How every page is drawn, the same for both: a talking portrait, waist up, the camera level with the chest, three-quarter view turned to the viewer's left, both hands at the line of a table the game draws itself -- draw no table, no counter edge and no line under the hands. Each bust the same size and on the same baseline as its neighbours, the head's middle over the hands, alone in its own space with a clear gap round it. The same face, hair, build and clothes in every frame of one person.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha: nothing behind the figure); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the figure near the background: the darkest cloth, leather and hair lean warm brown or grey, never pink, purple or blue. No ground shadow, no gradient, glow or texture behind. Frame numbers and labels outside each frame's space. Each HEAD is its own image, filling the whole image: no title, no other panels.
-Send each person's HEAD 1 for Griz's OK first; the rest only after it, with the approved Idle attached.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: `pt_reginald` and `pt_vair`, the six rows of `pt_korvin` (idle, attentive, welcoming, skeptical, concerned, work), a cell each in `cards-rules.js` L.CELL. Reginald's takes the place of `ONE`.

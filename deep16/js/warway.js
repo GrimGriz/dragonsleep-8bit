@@ -32,7 +32,12 @@
     CFOES: [['stonegiant', 13, 4], ['duergar', 10, 8], ['duergar', 16, 9], ['duergar', 13, 9], ['duergar', 9, 10], ['duergar', 17, 7], ['duergar', 8, 6]],
     SHAFT: [30, 17, 2.6], BARE: [15, 11], STORES: [[13, 17], [14, 17], [15, 17], [13, 18], [14, 18]],
     LIP: 25, POCKET: [5, 33, 6, 6], RING: [7, 36], FOOTDOOR: [12, 6], CAMPAT: [17, 14], HUB: [19, 15], BOX: [18, 4],
-    WATCHP: 0.25, REST: 8, SILVER: 200, BOXSILVER: 300, LOOT: 'wandofweb' };
+    WATCHP: 0.25, REST: 8, SILVER: 200, BOXSILVER: 300, LOOT: 'wandofweb',
+    // the drow's hold drawn (art-wanted 146, drowhold_p1): the silk round the camp's north and west with a slit in each side to walk through; ten bedrolls laid facing the bare square
+    // (`y` along the grid's down-left); the shaft's south and east lips, on its own squares, their lines going over; one line hauled up beside it
+    SILK: [['silk_x', 13, 8], ['silk_x', 14, 8], ['silk_door_x', 15, 8], ['silk_x', 16, 8], ['silk_x', 17, 8], ['silk_y', 13, 9], ['silk_y', 13, 10], ['silk_door_y', 13, 11], ['silk_y', 13, 12], ['silk_y', 13, 13]],
+    BEDS: [['a_x', 14, 11], ['b_x', 14, 12], ['b_x', 17, 11], ['a_x', 17, 12], ['a_x', 18, 11], ['b_y', 15, 10], ['a_y', 16, 10], ['a_y', 15, 13], ['b_y', 16, 13], ['b_y', 15, 14]],
+    LIPS: [['lip_x', 29, 19], ['lip_x', 30, 19], ['lip_x', 31, 19], ['lip_y', 32, 16], ['lip_y', 32, 17], ['lip_y', 32, 18]], COIL: [29, 20] };
   var L = WR.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hww-*-1223)
     turnedCut: 'The seal is down and the passage behind it goes on, rough, into the dark. Every mark in the dust comes out of it and turns for Third Lamp. Go in there now and they are between you and the light.',
     into: 'You go in over the broken edge of the seal. Behind it nobody dressed anything: a neck of raw rock, grey thread in every crack.',
@@ -222,10 +227,11 @@
     if (f.drowholdWon && !f.drowholdLoot) cx.trig.push({ id: 'hwwLoot', rect: [18, 12, 1, 1], on: 'use', script: 'hw2:holdLoot' });
   };
   HW.WHEREX[WR.HOLD] = function (t) { return t.x <= 10 ? 'the top shelf' : t.x <= 21 ? 'the camp on the middle shelf' : t.y < 6 ? 'the way on, north' : 'the bottom shelf, by the shaft'; };
-  HW.DRESS_MORE[WR.HOLD] = ['cavescenery_p1', 'hwstores_p1']; HW.DRESS_MORE[WR.FOOT] = ['hwstores_p1', 'hwbreach_p1']; HW.DRESS_MORE[WR.CUT] = ['hextiles_p1'];
+  HW.DRESS_MORE[WR.HOLD] = ['drowhold_p1', 'hwstores_p1']; HW.DRESS_MORE[WR.FOOT] = ['hwstores_p1', 'hwbreach_p1']; HW.DRESS_MORE[WR.CUT] = ['hextiles_p1'];
   HW.FIT[WR.HOLD] = WR.STORES.map(function (q, i) { return { id: 'store' + i, k: 'hwstores_p1', cells: [i % 2 ? 'bonded_crate_low' : 'bonded_crate_tall'], at: q }; })
-    .concat([[13, 8], [14, 8], [16, 8], [17, 8]].map(function (q, i) { return { id: 'silkx' + i, k: 'cavescenery_p1', cells: ['web_sheet_x'], at: q }; }))
-    .concat([[13, 9], [13, 10], [13, 12], [13, 13]].map(function (q, i) { return { id: 'silky' + i, k: 'cavescenery_p1', cells: ['web_sheet_y'], at: q }; }));
+    .concat(WR.SILK.map(function (q, i) { return { id: 'silk' + i, k: 'drowhold_p1', cells: [q[0]], at: q.slice(1) }; }))
+    .concat(WR.BEDS.map(function (q, i) { return { id: 'bed' + i, k: 'drowhold_p1', cells: ['bedroll_' + q[0]], at: q.slice(1), flat: true }; }))
+    .concat(WR.LIPS.map(function (q, i) { return { id: 'lip' + i, k: 'drowhold_p1', cells: [q[0]], at: q.slice(1), flat: true }; }), [{ id: 'coil', k: 'drowhold_p1', cells: ['coil'], at: WR.COIL, flat: true }]);
 
   HW.FLOORX[WR.WAY] = function (def) { def.rubble = true; def.climb = HW.CLIMB[WR.WAY].climb; def.faces = HW.CLIMB[WR.WAY].faces.map(function (q) { return q.slice(); }); def.doorClick = HW.ledgeClick; def.hud = 'The Caves Between'; def.warRing = WR.RING.slice(); };
   HW.MAPX[WR.WAY] = function (cx) {
@@ -428,11 +434,10 @@
       var put = function (kind, s, o) { m.props.push(Object.assign({ kind: kind, sq: s, depth: s.x + s.y, layer: -0.9, gz: s.gz }, o)); m.sorted = null; };
       if (def.warShaft) m.sq.forEach(function (s) {
         if (!WR.shaftAt(s.x, s.y)) return; s.walk = false; s.chasm = true; s.stands = 'the shaft';
-        if (WR.shaftAt(s.x - 1, s.y) && WR.shaftAt(s.x, s.y - 1)) return; // (its far rim, north and west: rock going down into it, and the silk over the edge)
+        if (WR.shaftAt(s.x - 1, s.y) && WR.shaftAt(s.x, s.y - 1)) return; // (its far rim, north and west: rock going down into it; the near lips and the silk over them are drowhold_p1's, WR.LIPS)
         put('warshaft', s, { draw: function (ctx) {
-          var a = at(s.x, s.y, s.gz), up = !WR.shaftAt(s.x, s.y - 1), lf = !WR.shaftAt(s.x - 1, s.y);
-          for (var i = 0; i < 32; i++) for (var d = 0; d < 14; d += 2) { ctx.fillStyle = 'rgba(' + (74 - d * 4) + ',' + (68 - d * 4) + ',' + (62 - d * 4) + ',' + (1 - d / 15).toFixed(2) + ')'; if (up) ctx.fillRect(Math.round(a.x + i), Math.round(a.y - 16 + i / 2 + d), 1, 2); if (lf) ctx.fillRect(Math.round(a.x - i), Math.round(a.y - 16 + i / 2 + d), 1, 2); }
-          if (up) [9, 22].forEach(function (i, n) { if (noise(s.x, n + s.y) < 0.35) return; for (var k = -5; k < 15; k++) { ctx.fillStyle = 'rgba(206,202,216,' + (k < 0 ? 0.8 : 0.8 - k / 20).toFixed(2) + ')'; ctx.fillRect(Math.round(a.x + i + (k < 0 ? -k * 1.4 : Math.sin(k / 4 + n))), Math.round(a.y - 16 + i / 2 + k * (k < 0 ? 0.7 : 1)), 1, 1); } });
+          var a = at(s.x, s.y, s.gz), up = !WR.shaftAt(s.x, s.y - 1), lf = !WR.shaftAt(s.x - 1, s.y), eR = WR.shaftAt(s.x + 1, s.y), eL = WR.shaftAt(s.x, s.y + 1); // (a square at the hole's corner keeps its rim to itself)
+          for (var i = 0; i < 32; i++) for (var d = 0; d < 14; d += 2) { ctx.fillStyle = 'rgba(' + (74 - d * 4) + ',' + (68 - d * 4) + ',' + (62 - d * 4) + ',' + (1 - d / 15).toFixed(2) + ')'; if (up && (eR || d < 32 - i)) ctx.fillRect(Math.round(a.x + i), Math.round(a.y - 16 + i / 2 + d), 1, 2); if (lf && (eL || d < 32 - i)) ctx.fillRect(Math.round(a.x - i), Math.round(a.y - 16 + i / 2 + d), 1, 2); }
         } });
       });
       if (def.warBare) { var bs = m.at(def.warBare[0], def.warBare[1]); if (bs) put('warbare', bs, { draw: function (ctx) { // (two squares by two swept clean, four corners pressed into the stone)

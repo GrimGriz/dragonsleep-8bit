@@ -51,8 +51,8 @@
   WB.WHAT = { camp: 'by the fire', halls: 'at the door', lamp: 'out of the road', town: 'in the doorway' };
   WB.stand = function (B) { // (the two of them stood by the party, on the first free squares they could have walked to)
     var t = B.roam.token, rc = R.flood(t, [t.x, t.y], 3), sq = Object.keys(rc).map(function (k) { return k.split(',').map(Number); }).filter(function (q) { return rc[q.join()] >= 1 && !B.units.some(function (u) { return u.x === q[0] && u.y === q[1]; }); }).sort(function (a, b) { return rc[a.join()] - rc[b.join()]; }).slice(0, 2);
-    var us = sq.map(function (q, i) { var u = B.makeFoe({ id: 'hwword' + i, kind: 'trooper', at: q, side: 'party', ally: true }); u.name = i ? 'Sif, of Third Lamp' : 'Hroar, of Third Lamp'; u.look = true; u.npc = 'hwword' + i; u.bystander = true; u.noArea = true; u.onCounter = true; u.attacks = {}; u.sheet = i ? 'folkdwarf_p1' : 'folkdwarf_survivor_p1'; u.anim = 'idle'; u.animT = B.t; u.facing = D.spr.facingFor(t.x - q[0], t.y - q[1]); return u; });
-    us.forEach(function (u) { B.units.push(u); }); D.grid.setup(B.map, B.units); B.cache = null; if (D.spr && D.spr.prefetch) D.spr.prefetch(['folkdwarf_survivor_p1']); return us;
+    var us = sq.map(function (q, i) { var u = B.makeFoe({ id: 'hwword' + i, kind: 'trooper', at: q, side: 'party', ally: true }); u.name = i ? 'Sif, of Third Lamp' : 'Hroar, of Third Lamp'; u.look = true; u.npc = 'hwword' + i; u.bystander = true; u.noArea = true; u.onCounter = true; u.attacks = {}; u.sheet = i ? 'sif_p1' : 'folkdwarf_survivor_p1'; u.anim = 'idle'; u.animT = B.t; u.facing = D.spr.facingFor(t.x - q[0], t.y - q[1]); return u; });
+    us.forEach(function (u) { B.units.push(u); }); D.grid.setup(B.map, B.units); B.cache = null; if (D.spr && D.spr.prefetch) D.spr.prefetch(['folkdwarf_survivor_p1', 'sif_p1']); return us;
   };
   WB.play = function* (B) {
     var f = B.roam.flags, key = R.def.key, w = WB.where(key), t = B.roam.token; if (!WB.due(f)) return;

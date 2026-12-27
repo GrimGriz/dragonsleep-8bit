@@ -24211,6 +24211,37 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   }
   // THE RULINGS OF 2026-12-27 (mode=rulings1227; the lanes desk): a voice not yet heard (js/survivors.js SV.heard), the farm valley's hamlet (js/hunger.js HG.VALLEY), and the hit
   // points Aid took given back once as a save is read (js/house.js H.aidBack)
+  // THE DROW'S HOLD DRAWN, AND SIF WALKING (mode=hold1227; art-wanted 146, 154's walking figure, 157): 1. the silk, its two slits walked through; 2. ten bedrolls round the bare square and none
+  // on it; 3. the shaft's lips on its own squares, never on one a body can stand on, the coil beside it, none of the caves' webs left; 4. Sif on her own figure wherever she stands, her
+  // idle and her walk (the cutter holds her soles to the line); 5. Reginald's and Vair's faces whole
+  if (get('mode', '') === 'hold1227') {
+    var repH7 = { checks: [], errors: [] }, memH7 = {}, stH7 = [D.store.get, D.store.set, D.music], RH7 = D.roam, HH7 = D.highway;
+    var okH7 = function (what, v) { repH7.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memH7[k] ? JSON.parse(memH7[k]) : null; }; D.store.set = function (k, v) { memH7[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      var floorH7 = function (q) { var B = RH7.make(q); D.scenes.length = 0; D.push(B); for (var i = 0; i < 60; i++) D.update(); D.battle = B; return B; };
+      var W7 = HH7.WAR, F7 = '&hour=12&lvl=8&flags=raidWon,wordBelow,galleryWon,drowholdWon', B7 = floorH7('?roam=hw_drowhold&at=11,11&face=1,0' + F7);
+      var laid7 = B7.map.props.filter(function (p) { return p.kind === 'hwfit'; }), T7 = (D.SHEETS.drowhold_p1 || { tiles: {} }).tiles || {}, of7 = function (re) { return laid7.filter(function (p) { return re.test(p.caveName); }); }, at7 = function (l) { return l.map(function (p) { return p.sq.x + ',' + p.sq.y; }); };
+      var t7 = B7.roam.token, through = function (to) { var w = RH7.walkRoute(t7, to) || []; return w.map(function (q) { return (q.x != null ? [q.x, q.y] : q).join(); }); };
+      var slits = at7(of7(/^silk_door/)), into = through([14, 11]);
+      okH7('silk on ' + of7(/^silk/).length + ' squares, slits at ' + slits.join(' and ') + '; from outside to the first bed by ' + into.join(' '), of7(/^silk/).length === 10 && slits.join() === '15,8,13,11' && into.indexOf('13,11') >= 0 && slits.every(function (k) { var q = k.split(','); return B7.map.at(+q[0], +q[1]).walk !== false; }));
+      var beds = at7(of7(/^bedroll/)), bare = [0, 1, 2, 3].map(function (i) { return (W7.BARE[0] + i % 2) + ',' + (W7.BARE[1] + (i >> 1)); });
+      okH7(beds.length + ' bedrolls round the bare square, on it ' + beds.filter(function (k) { return bare.indexOf(k) >= 0; }).length, beds.length === 10 && beds.every(function (k, i) { return bare.indexOf(k) < 0 && beds.indexOf(k) === i; }));
+      var lips = of7(/^lip/), coil = of7(/^coil$/);
+      okH7('the lips on ' + at7(lips).join(' ') + ', the coil on ' + at7(coil).join() + '; webs left ' + of7(/^web/).length, lips.length === 6 && lips.every(function (p) { return p.sq.walk === false && p.sq.chasm; }) && coil.length === 1 && coil[0].sq.walk !== false && !of7(/^web/).length);
+      okH7('every piece laid has its cell', of7(/^(silk|bedroll|lip|coil)/).length === 27 && of7(/^(silk|bedroll|lip|coil)/).every(function (p) { return !!T7[p.caveName]; }));
+      var worn = [], who7 = function (B) { B.units.forEach(function (u) { if (/^Sif/.test(u.name || '') || /^sif/.test(u.npc || '')) worn.push((u.npc || u.name) + ' ' + u.sheet); }); };
+      who7(floorH7('?roam=hw_lamp3&at=10,34&face=1,0&hour=12&lvl=8&flags=lamp1,lamp2,lamp2Met,lamp3,lamp3Met,wordBelow,raidWon,raidAlone'));
+      who7(floorH7('?roam=solskaft_garrison&at=23,15&face=1,0&hour=12&lvl=7&flags=captainFound,captainHome,pinnedWon,pyroArrived,lamp1,lamp2,lamp2Met,wordBelow'));
+      var Bs7 = floorH7('?roam=hw_door&at=13,8&face=0,-1&hour=12&lvl=9'); HH7.WORD.stand(Bs7); who7(Bs7);
+      okH7('Sif on her own figure: ' + worn.join('; '), worn.length === 3 && worn.every(function (w) { return / sif_p1$/.test(w); }));
+      var A7 = (D.SHEETS.sif_p1 || { anims: {} }).anims, P7 = ['pt_reginald', 'pt_vair'].map(function (k) { var A = (D.SHEETS[k] || { anims: {} }).anims; return Object.keys(A).map(function (a) { return a + A[a].frames; }).join(); });
+      okH7('her idle and walk: ' + Object.keys(A7).map(function (a) { return a + A7[a].frames; }).join(), !!A7.idle && !!A7.walk && A7.idle.frames === 4 && A7.walk.frames === 8 && A7.idle.ay === 50 && A7.walk.ay === 50);
+      okH7('Reginald and Vair: ' + P7[0], P7[0] === 'idle6,attentive1,welcoming1,skeptical1,concerned1,work6' && P7[1] === P7[0]);
+    } catch (e) { repH7.errors.push(String(e && e.stack || e).slice(0, 700)); }
+    D.store.get = stH7[0]; D.store.set = stH7[1]; D.music = stH7[2]; var p = document.createElement('pre'); p.id = 'out'; p.textContent = 'BENCH16 ' + JSON.stringify(repH7); document.body.appendChild(p);
+    return;
+  }
   // DAGNY'S WINDOW, THE BARRACKS FLOOR AND SIF (mode=window1227; art-wanted 143, 145, 154): 1. one window two squares wide, drawn from every state she has, nobody of hers in the court;
   // her square walked on, the wall not; 2. the shutter down and the lamp out after the toll, up at a knock, and up on the floor laid afresh; 3. the three on the barracks floor, each on
   // his own row, two breaths each, no blanket of the code's under them; 4. Sif on her own face, the look each of her lines asks for

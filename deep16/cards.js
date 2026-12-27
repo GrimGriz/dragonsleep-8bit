@@ -9,8 +9,8 @@
   var HM = /[?&]host=(\d)/.exec(location.search), HOST = HM && window.parent !== window ? +HM[1] : null, QP = function (k) { var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; };
   var CELL = L.CELL;
   var LOOK = { idle: 0, attentive: 1, welcoming: 2, skeptical: 3, concerned: 4, work: 5 };
-  // THE SHARP's stand-in: a face with one look, its row (till his own art comes, deep16-art-wanted.md 157)
-  var ONE = { genman: 12 }; CELL.genman = [285, 193];
+  CELL.reginald = [225, 160]; // (THE SHARP's own face, art-wanted 157; `cuff`: his hand at his cuff, `sleeve`: a card's corner showing at it -- two frames of his `work`)
+  var MOMENT = { cuff: [5, 1], sleeve: [5, 3] };
   var HEROES = [['vivian_full', 'Vivian'], ['lymen_full', 'Lymen'], ['aurdin_ochre_full', 'Aurdin'], ['barley_coat_full', 'Barley']];
   var fresh = function () { return { v: 1, purse: 100, open: 1, hero: 0, fast: false, sound: true, best: 100, beat: false, table: null }; };
   var st = fresh();
@@ -30,7 +30,7 @@
   // drawn at three times its cell with hard pixels, so the browser only ever scales it down
   function paint(cv, face, look, flip, frame) {
     if (!CELL[face]) return cv; // (a hero with no face here sits without one)
-    var c = CELL[face], r = ONE[face] != null ? ONE[face] : LOOK[look] || 0, k = 3; if (ONE[face] != null) frame = 0;
+    var c = CELL[face], mo = MOMENT[look], r = mo ? mo[0] : LOOK[look] || 0, k = 3; if (mo) frame = mo[1];
     if (cv.width !== c[0] * k) { cv.width = c[0] * k; cv.height = c[1] * k; } cv.setAttribute('aria-hidden', 'true'); cv.dataset.look = look || 'idle';
     var want = cv.dataset.look; img(face).then(function (im) { if (!im || cv.dataset.look !== want) return; var x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingEnabled = false; if (flip) { x.translate(cv.width, 0); x.scale(-1, 1); } x.drawImage(im, (frame || 0) * c[0], r * c[1], c[0], c[1], 0, 0, cv.width, cv.height); });
     return cv;
@@ -207,7 +207,7 @@
      passing through, no history"), in Old Hob's chair at the Rail. The first time the party plays there (&sharp=1) he palms at every chance and is always caught in the
      end, by you or by Casper, and never believed: so a player sees what the sand is before risking it. Some nights after that he is back (&sharp=2): half the time his cuff is only a cuff,
      and calling him wrong costs an ante. Caught, the rules are the player's own: talk, or the sand (js/felt.js FT.watch); lost, what he had in front of him goes in the pot. */
-  var REGINALD = { id: 'reginald', name: 'Reginald', face: 'genman', style: 'counter', how: 'Passing through.', tell: { look: 'welcoming', say: 'smooths his cuffs', t: 0.8, f: 0.3 } };
+  var REGINALD = { id: 'reginald', name: 'Reginald', face: 'reginald', style: 'counter', how: 'Passing through.', tell: { look: 'cuff', say: 'smooths his cuffs', t: 0.8, f: 0.3 } };
   var SH = null, resume = null;
   if (HOST === 0 && /[?&]sharp=(\d)/.test(location.search)) SH = { lesson: /[?&]sharp=1/.test(location.search), sees: (+QP('per') || 10) >= 14, tries: 0, over: false };
   async function sharp(i) {
@@ -218,6 +218,7 @@
     if (real) { P.hand.splice(P.hand.indexOf(low), 1, got); S.disc.splice(S.disc.indexOf(got), 1, low); }
     var casper = S.P.filter(function (p) { return p.name === 'Casper Venn' && !p.out; })[0], caller = SH.lesson && SH.tries >= 3 ? (casper || S.P.filter(function (p, j) { return j && j !== i && !p.out; })[0]) : null;
     if (S.P[0].out && !caller) return;
+    look(i, real && (SH.sees || caller) ? 'sleeve' : 'cuff'); // (the corner of the card only where his hand is seen: what is said of it is all a duller eye gets)
     var saw = real && SH.sees ? 'You see it plainly: one card goes up ' + A + '\u2019s sleeve, and another comes down.' : SH.sees && !real ? A + ' straightens his cuff over the discards. As far as you can see, his hands are clean.' : A + '\u2019s cuff brushes the discards. It might be nothing.';
     if (caller) told(caller.name + ' has ' + A + ' by the wrist. \u201cShow the table your sleeve.\u201d', true);
     else {

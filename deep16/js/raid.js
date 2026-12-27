@@ -62,7 +62,7 @@
   HW.FOLK3.forEach(function (p) { if (/^(geir|hw3trooper)/.test(p.id)) { var w0 = p.when; p.when = function (f) { return !won(f) && (!w0 || w0(f)); }; } });
   var two = function (f) { return won(f) && !f.raidAlone; }, alone = function (f) { return won(f) && !!f.raidAlone; };
   HW.FOLK3.push({ id: 'heddaLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'hedda_p1', job: 'Hedda Greyseam', when: two }, { id: 'brannLamp', at: [15, 29], dir: 'up', kind: 'trooper', sheet: 'brann_p1', job: 'Brann Silversands', when: two },
-    { id: 'hroarLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: alone }, { id: 'sifLamp', at: [9, 33], dir: 'up', kind: 'trooper', sheet: 'folkdwarf_p1', job: 'Sif, of Third Lamp', when: alone },
+    { id: 'hroarLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: alone }, { id: 'sifLamp', at: [9, 33], dir: 'up', kind: 'trooper', sheet: 'sif_p1', job: 'Sif, of Third Lamp', when: alone },
     { id: 'geirDead', at: RD.GEIR.slice(), dir: 'left', kind: 'trooper', sheet: 'trooper_p2', job: 'Geir Silversands', when: won });
   var mapL = HW.MAPX[KEY];
   HW.MAPX[KEY] = function (cx) {
@@ -136,7 +136,7 @@
   // Hroar and Sif in the east barracks behind the falls, from the word they brought; told how Geir was found, once he has been
   var PT = HW.PETITION, SK = D.solskaft, bunk = function (f) { return !!(f && f.wordBelow && !f.raidAlone); };
   PT.PALLETS.hroarBunk = [26, 14]; PT.PALLETS.sifBunk = [26, 16];
-  ['hroar', 'sif'].forEach(function (k) { PT.FOLK[k + 'Bunk'] = { key: SK.GARRISON, dir: 'left', sheet: k === 'sif' ? 'folkdwarf_p1' : 'folkdwarf_survivor_p1', job: HW.WHO[k].name, when: bunk }; });
+  ['hroar', 'sif'].forEach(function (k) { PT.FOLK[k + 'Bunk'] = { key: SK.GARRISON, dir: 'left', sheet: k === 'sif' ? 'sif_p1' : 'folkdwarf_survivor_p1', job: HW.WHO[k].name, when: bunk }; });
   RD.tell = function* (B, k) {
     var f = B.roam.flags, news = won(f) && f.knifeTaken && !f.geirTold;
     yield* HW.scene(B, { name: HW.WHO[k].name, what: 'in the east barracks' }, function* (sc) {

@@ -78,7 +78,7 @@
   HW.FOLK3.forEach(function (p) { if (p.id !== 'geirDead') return; var w0 = p.when; p.when = function (f) { return w0(f) && !d2(f); }; }); // (gone home)
   var pairLamp = function (f) { return AR.pairAt(f) === 'lamp'; };
   HW.FOLK3.push({ id: 'hw3sgt', at: [9, 38], dir: 'right', kind: 'trooper', sheet: 'drillsergeant_p1', job: 'The relief\'s sergeant', when: d1 }, { id: 'hw3rel1', at: [14, 41], dir: 'down', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the relief', when: d1 },
-    { id: 'hw3rel2', at: [9, 28], dir: 'up', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the relief', when: d1 }, { id: 'hroarBack', at: [8, 34], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: pairLamp }, { id: 'sifBack', at: [18, 38], dir: 'down', kind: 'trooper', sheet: 'folkdwarf_p1', job: 'Sif, of Third Lamp', when: pairLamp });
+    { id: 'hw3rel2', at: [9, 28], dir: 'up', kind: 'trooper', sheet: 'trooper_p1', job: 'A trooper of the relief', when: d1 }, { id: 'hroarBack', at: [8, 34], dir: 'right', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: pairLamp }, { id: 'sifBack', at: [18, 38], dir: 'down', kind: 'trooper', sheet: 'sif_p1', job: 'Sif, of Third Lamp', when: pairLamp });
   Object.assign(HW.WORDS3, { hw3sgt: L.sgt, hw3rel1: L.r1, hw3rel2: L.r2, hroarBack: ['"They ask me where things are. I know where everything is. I hadn\'t noticed."'], sifBack: ['"I\'ve the south hall. I asked for it."'] });
   RD.L.after = ['"With the relief," says Hroar. "They said five days. The king\'s made it one. We\'ve packed."'];
   ['hroar', 'sif'].forEach(function (k) { var P = HW.PETITION.FOLK[k + 'Bunk'], w0 = P.when; P.when = function (f) { return w0(f) && !AR.pairAt(f); }; });
@@ -148,7 +148,7 @@
     var R0 = B.roam, f = R0.flags, t = R0.token, key = R.def.key; if (!AR.due(f) || R0.mode !== 'walk') return; if (HW.skyRunnerDue && HW.skyRunnerDue(B)) return; /* (the runner from the surface first: js/skycall.js, item 25 -- they are met on the next pass) */ f.littersMet = 1; if (clock() != null) f.littersT = clock();
     R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('popup');
     var north = !R0.fw || R0.fw[1] <= 0, pair = !!f.geirTold && !f.raidAlone, y0 = Math.max(2, t.y - 9), us = [], all, n = pair ? 6 : 4, G = D.grid;
-    for (var i = 0; i < n; i++) us.push(figure(B, 'arb' + i, i < 4 ? 'trooper_p1' : i === 4 ? 'folkdwarf_survivor_p1' : 'folkdwarf_p1', i < 4 ? 'A bearer' : i === 4 ? 'Hroar' : 'Sif', [21, Math.max(0, y0 + 1 - i)].map(function (v) { return v; })));
+    for (var i = 0; i < n; i++) us.push(figure(B, 'arb' + i, i < 4 ? 'trooper_p1' : i === 4 ? 'folkdwarf_survivor_p1' : 'sif_p1', i < 4 ? 'A bearer' : i === 4 ? 'Hroar' : 'Sif', [21, Math.max(0, y0 + 1 - i)].map(function (v) { return v; })));
     // (from the north end if the road behind them is short: strung out over the squares there are)
     us.forEach(function (u, j) { u.x = j < 4 ? 21 : 22; u.y = Math.max(1, y0 + 1 - (j < 4 ? j * 2 : 7 + (j - 4) * 2)); u.facing = D.spr.facingFor(0, 1); });
     all = us.slice(); var props = [AR.litterProp(B, us[0], us[1], true), AR.litterProp(B, us[2], us[3], false)], lamp = { id: 'arlamp', kind: 'map', x: us[0].x, y: us[0].y, bright: 15, dim: 15, color: 'fire' };
