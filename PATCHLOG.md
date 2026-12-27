@@ -4,6 +4,9 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-27
 
+- 2026-12-27 · `6ddbf46f` · the story build · The drow's hold drawn: silk walls with a slit in each side to walk through, ten bedrolls facing the bare square, the lines over the shaft's edge and one hauled up (art-wanted 146); bench `hold1227` (the lanes desk) · *"art in fresh and at the art dept ceiling again"*
+- 2026-12-27 · `6ddbf46f` · the story build · Sif stands and walks in her own figure at Third Lamp, in the barracks and out of the dark (art-wanted 154's addendum); bench `hold1227` (the lanes desk) · *"art in fresh and at the art dept ceiling again"*
+- 2026-12-27 · `6ddbf46f` · the second game's house · Reginald has his own face at the Rail, his tell a hand at his cuff, the card's corner there for a sharp eye; Galton Vair's face cut, worn nowhere yet (art-wanted 157); `cards-probe`, bench `hold1227` (the lanes desk) · *"art in fresh and at the art dept ceiling again"*
 - 2026-12-27 · `326b8543`, `2b237c43` · the story build · Dagny sits behind one wide window at Deepholm's door and no longer stands in the court; her shutter comes down after the toll and goes up at a knock (art-wanted 143); bench `window1227` (the lanes desk) · *"got some more of the art in fresh, art desk at ceiling again"*
 - 2026-12-27 · `326b8543` · the story build · Halldor and the two hurt troopers drawn on the barracks floor, breathing (art-wanted 145); bench `window1227` (the lanes desk) · *"got some more of the art in fresh, art desk at ceiling again"*
 - 2026-12-27 · `326b8543` · the story build · Sif has her own face, a look for her hands and one for the laugh gone wrong (art-wanted 154); bench `window1227` (the lanes desk) · *"got some more of the art in fresh, art desk at ceiling again"*
