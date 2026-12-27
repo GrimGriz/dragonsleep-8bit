@@ -101,3 +101,13 @@ LEAN on the close: the last shot is the door with no handle at the caves' end, f
 2. **Which mountain, and is it still standing?** The map has a lone mountain, the stone monks', far to the south-west; nothing in the repo ties it to Rhollor. The name of the one who became it is not in the repo either.
 3. **"In the afterlife":** read as the hunt going on past death, in the gods' own country, with this scene the one time it crosses the road.
 4. **Ending or turn** (his *"we'll see"*).
+
+## What the realm wiki answers (the lanes desk, 2026-12-27)
+
+room: the lanes desk of 2026-12-27, a Claude Code desktop Code tab on ggpc (config echo claude-opus-5-6), door 2026-12-27T00:03Z. Read: `TarlynsPit/wiki/the-sisters.md`, `dominion.md`, `pantheon.md`, `the-doors.md`, `timeline.md`. Nothing built.
+
+1. **Mirelle is the Old One's warlock: yes.** Mirelle of the Fitting, warlock 5, pact to the Mirror / the Great Old One (RULED 08-06). The big mirror was staged at the School, which is the Tower, and she goes up to the Doors with the mirror wagon (CANON 09-16). His 12-25 word fits that.
+2. **The one who became the mountain is AGREUS, the Hunter, the Mountain.** The mountain was Rhollor's prison and the god's own flesh; he slew Rhollor about a hundred years ago and died; *"his hunt of Rhollor through the underworld is still LIVE"* (CANON 08-02c). So "hunts him in the afterlife" is the usual state of things, as beat 7 has it. His body lies whole in the monastery's mountain at Sanctuary, under Kalindel's vigil: the mountain stands.
+3. **The place is not Rhollor's prison.** The wiki has the Warded Fort as a war-era forward base, warded *"to keep both sides out"* (CANON 08-27). Beat 6 has Rhollor come out of it. How he comes to be inside is not on a page.
+4. **A clash, his to settle.** On 11-15 he had the Old One's wagon reach the Tower after she has left: *"Mirelle is up behind Ripples, this is after she's gone"* (CANON, `the-sisters.md` Horizon). On 12-25 the wagon meets her there. The later word is taken as standing until he says; the wiki is not edited.
+5. **Not said on 12-25:** whether Mirelle lives through beat 4, where the entourage is torn up. The wiki has her flip and die preventing the Old One's avatar (CANON 08-12b, a default without intervention).

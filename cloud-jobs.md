@@ -28,13 +28,16 @@ Every seat's notes file ends with a **For the next seat** section (10-03): the g
 | a review of the development (Griz, 10-03: *"Review the development of this game and make recommendations please"*) -- an opinion, nothing ruled, nothing in the game changed; the desk checked its five "broken now" claims against the code (all hold) | `claude/optimistic-mayer-782rhy` | `cloud-notes/dev-review-notes.md` | 2b1ddef, 10-03 (fast-forward) |
 | the Keeper after the stream (his two streamed logs: the retreat, the break-free, the swirl's end, the SRD's prone engine-wide, it opens with the wall, the log asked for on live with `&log`, its card) and the Pocket DM's roster in a file of its own with a failed save reported; his answers *"1 yes / 2 SRD / 3 have it open with the wall / 4 please ... / 5 yes"* and *"pocket dm roster should save in pocket dm and not overlap with the 8bit ideally / failed save should report"*; the desk reviewed 3524606 | `claude/modest-hawking-ya9wdy` | `cloud-notes/stream-fixes-notes.md` | the cloud seat merged it on his word (*"The merge is yours."*), 10-03: main's stamps kept but for the eight scripts the branch changed; the gate GREEN with the five empty probes run for real (135/135, a `--no-sandbox` wrapper as `DEEP16_BROWSER`) |
 | the character sheet as a PDF on the Pocket DM (Griz, 10-26: *"players should be able to save pdf of character sheet"*) | `ccr-fc0b66f4-7zmda2` | `cloud-notes/sheet-pdf-notes.md` | e17175f, 10-26 (to main and live on his word: *"Keep 3 and merge live please"*) |
+| leg three and General Grim's fight re-made: the breakable screen, Garland's out of turn, the raging grimlocks, the first trailer (Griz, 12-23: *"build the leg to it"*) | `claude/laughing-rubin-waieu1` | -- (PATCHLOG 12-23) | 8c1f3215, 12-23 |
+| the road to Deepholm's door and the holiday build (Griz, 12-23: *"build us all the way to the door of deepholm"*) | `claude/road-to-deepholm` | `cloud-notes/road-to-deepholm/` (CLOSE-2026-12-23, FOR-GRIZ, QUEUE) | d3d2398d, 12-23 (to main and live on his word); its close 01816cbb |
+| nine fight songs, the General's Ballad among them (Griz, 12-24: *"live when you're done"*) | `claude/tender-darwin-b5zn00` | -- (PATCHLOG 12-23, 12-24) | b2d734ad, 12-24 |
 | LONE KING, the card game: by itself, the bot workshop and its contest, CosMu's four, the felt tables in the Hex, the tricks and the sand, Reginald (Griz, 12-24: *"I'm thinking of a card game for the gambling floor"*) | `claude/sleepy-cori-yrlfjw` | `cloud-notes/lone-king-desktop-report-2026-12-26.md`, `cloud-notes/lone-king-in-the-game-spec-2026-12-24.md` | 853455e0, 12-26 (to main and live, each ship on his word) |
+| the Warded Fort, Mr. Ripples' end (Griz's pour of 12-25, in beats; *"File this pour for back to desktop"*): a draft, nothing built | `claude/dazzling-mccarthy-s38qpj` | `cloud-notes/road-to-deepholm/THE-WARDED-FORT-2026-12-25.md`, `CLOSE-2026-12-26-the-warded-fort.md` | e690379d to 72e699d6, 12-27 (records only, the lanes desk) |
 
 ## In flight
 
 | job | branch | state |
 |---|---|---|
-| the Warded Fort, Mr. Ripples' end (Griz's pour of 12-25, in beats; *"File this pour for back to desktop"*) | `claude/dazzling-mccarthy-s38qpj` | FILED, nothing built, waits for the desk: `cloud-notes/road-to-deepholm/THE-WARDED-FORT-2026-12-25.md`, its head says what the desk does |
 
 ## Queued (ruled, not started)
 

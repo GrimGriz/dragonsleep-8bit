@@ -998,6 +998,8 @@ Cut as: a prop sheet `stairpump_p1`, each cell anchored at the top vertex of its
 
 His words, 2026-12-26: *"For the game, at least the 20sp table, we need a cheater that can be caught and show us how it is"*; *"We still need vair and can request one vair ish"*; *"name the cheat just Reginald, passing through, no history"*.
 
+**Vair's half HELD, the lanes desk, 2026-12-27; Reginald's is good to go.** The realm has more of Vair than this ask knew (`TarlynsPit/SOURCE.md`, his entry; `wiki/the-hex.md`; `wiki/barley.md`): a well-dressed *foreign* gentleman, the Dominion's agent, *moderate* stakes, immaculate manners, a gray coat (Barley's "grey-and-violet rider"), a thief who appraises fighters like stock. The paste has "about sixty, the richest gambler in the house". No page gives his age. Griz's to settle before it is sent.
+
 Who they are: Reginald sits in Old Hob's chair at the Rail, palms cards and is caught (`deep16/cards.js` THE SHARP). Vair is the man of the empty chair on the gambling floor: the game has one line of him, *"Galton Vair. Immaculate manners, they say."* (`hex.vairseat`, from the realm's the-hex.md, which reserves him by name only). **Both faces are the seat's drafts:** strike a line before it goes if it is wrong, or if the realm wiki has more of him.
 
 Stands in now: `pt_genman`, row `agent`, one still, for Reginald (`cards.js` ONE); nothing for Vair, and nothing seats him yet. In the zip `ASK-2026-12-26-art-157-reginald-and-vair.zip`: the paste and its three references.

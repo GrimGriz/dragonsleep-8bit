@@ -9,6 +9,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-25
 
+- 2026-12-25 · ruled · the clock · Mr. Ripples' end at the Warded Fort is a cut scene, a cut-away for the player: Rhollor's flock turns, Rhollor comes out and shreds him, and the broken mirror goes into the warded place as made critters, which is his limping off (a cloud seat) · *"The turned into critters retreating into the warding place is the aforementioned limping"*; *"3 player cut away"*
+- 2026-12-25 · ruled · the clock · The Old One's wagon meets Mirelle at the Tower and brings her and the mirror up to him; Amara is there too if she is still alive (a cloud seat) · *"Amara is there is she's still alive, but mirelle is someone else."*
 - 2026-12-25 · ruled · the second game's house · LONE KING in the Hex: the tricks and the sand ship; the tricks' numbers do not rise with the party (a cloud seat) · *"Yes, leave it"*
 - 2026-12-25 · `b63e3f44` · the second game's house · LONE KING in the Hex, steps 2 and 3: four tricks by skill, one a game; caught, a save, then the sand, stronger each time (a cloud seat) · *"in game build"*; *"fighter difficulty increasing power per cheat"*; *"lets see if you can cheat the sand"*
 - 2026-12-25 · `37ca810f` · the second game's house · Papa's table beaten in the Hex: a point of renown and the name High Roller; the felt tables' card (a cloud seat) · *"proceed with 1 and in game build. Beating urtusks table grants reknown of "high roller""*
