@@ -1,4 +1,4 @@
-/* LONE KING's guests: bots people sent to the workshop (cards-bots.html), read by a person and taken in. Each is the sender's code as it came, whole, with its credit,
+/* KNAVES AND BLADES's guests: bots people sent to the workshop (cards-bots.html), read by a person and taken in. Each is the sender's code as it came, whole, with its credit,
    under the game's licence (LICENSE.md, CC BY-NC-SA 4.0) as they agreed in sending it. They play through LoneKing.custom, as in the workshop: a view, the tools, and the
    house for any move that is not lawful. Never edit one: a bot changed is not the sender's. The brackets after `return` stay: a bot that opens with a comment
    and has none returns nothing, and the house sits in its chair unseen (12-25, for half a day). A new one is an entry here, a face, and a chair in cards-rules.js L.TABLES. */

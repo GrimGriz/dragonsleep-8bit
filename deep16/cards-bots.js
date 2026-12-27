@@ -70,7 +70,7 @@
     $('edit').hidden = !!q.style; if (q.style) return; $('ttl').textContent = 'Seat ' + (st.at + 1) + ': ' + nameOf(q, st.at); if ($('code').value !== q.code) $('code').value = q.code; send();
   }
   function send() {
-    var code = st.seats[st.at].code || '', nm = nameOf(st.seats[st.at], st.at), head = '**A bot for Lone King**\n\nName: ' + nm + '\nBy: ' + field('by', '') + '\n\nI agree it can ship in Dragonsleep under the game\'s licence (CC BY-NC-SA 4.0), with my name.\n\n', long = code.length > 4200;
+    var code = st.seats[st.at].code || '', nm = nameOf(st.seats[st.at], st.at), head = '**A bot for Knaves and Blades**\n\nName: ' + nm + '\nBy: ' + field('by', '') + '\n\nI agree it can ship in Dragonsleep under the game\'s licence (CC BY-NC-SA 4.0), with my name.\n\n', long = code.length > 4200;
     $('send').href = 'https://github.com/GrimGriz/dragonsleep-8bit/issues/new?title=' + encodeURIComponent('Bot: ' + nm) + '&body=' + encodeURIComponent(head + '```js\n' + (long ? '(paste the code here: it is too long for the link, use "Copy the code")' : code) + '\n```\n');
   }
 
@@ -108,7 +108,7 @@
 
   function copy(t, b) { var was = b.textContent, say = function (x) { b.textContent = x; setTimeout(function () { b.textContent = was; }, 1600); }; if (!navigator.clipboard) { say('Copying is blocked here'); return; } navigator.clipboard.writeText(t).then(function () { say('Copied'); }, function () { say('Copying is blocked here'); }); }
   function brief() {
-    return 'Write a bot for LONE KING, a card game for four. Answer with one JavaScript object in parentheses, nothing else, in the shape of the starter below.\n\nTHE GAME\n' +
+    return 'Write a bot for KNAVES AND BLADES, a card game for four. Answer with one JavaScript object in parentheses, nothing else, in the shape of the starter below.\n\nTHE GAME\n' +
       '- Two decks and two jokers, one shared pile. Four cards face up in front of each player (the row), seven in hand. Everyone starts with 20 silver.\n- A round: all pay the ante (it rises by 1 every 4 rounds); jokers may be played; each player in turn attacks, then fills their row to four and draws to seven; then the pot is checked.\n' +
       '- Attack: number cards in your row add together and are discarded. A number costs its value to knock out, a face card costs 10. While a queen is on your row your jacks and kings attack for 11 (spent like any attacker, unless she keeps one); without her, and she herself, face cards never attack.\n- Splash, automatic: what is left over also takes one more card from the same row, the dearest that costs at least one less than what is left. Never more than one. An ace that steps in for a jack stops it.\n- An ace is never laid. It reaches a row only by stepping in for a fallen jack. There it costs 2 to knock out, hits for 1 that round and for 11 from the next (armed). Only its first strike, as it steps in, passes a jack.\n- Jack: while he stands, nothing else in his row can be hit. Queen: once a turn she saves your best attacker. King: if exactly one king is on the table when the round ends, his owner takes the pot; otherwise it carries over.\n' +
       '- Ace in hand: when your jack falls it takes his place, he returns to hand, and it kills a face card of the attacker (king, then queen, then jack).\n- Holding court: when a king is laid, every other player with no face card in their row pays the ante again.\n' +

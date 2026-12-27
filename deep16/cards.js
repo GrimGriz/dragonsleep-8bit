@@ -1,4 +1,4 @@
-/* LONE KING, the page (deep16/cards.html, whose head has Griz's words): the lobby, the four tables, the player's hand. The rules are cards-rules.js's; nothing here
+/* KNAVES AND BLADES, the page (deep16/cards.html, whose head has Griz's words): the lobby, the four tables, the player's hand. The rules are cards-rules.js's; nothing here
    decides what is lawful. The state is saved at every round's start, so a page closed mid-table comes back to that round. */
 'use strict';
 (function () {
@@ -76,9 +76,9 @@
   function note(ev) { if (!hist || WATCH) return; if (ev.t === 'ante') hist.rounds.push({ round: S.round, ante: ev.ante, lead: S.lead, pot: S.pot, table: S.P.map(function (p) { return { silver: p.silver, out: p.out, row: p.front.slice(), hand: p.hand.slice() }; }), events: [] }); else { var r = hist.rounds[hist.rounds.length - 1]; if (r && ev.t !== 'turn') r.events.push(ev.t === 'laid' || ev.t === 'swapped' ? { t: ev.t, i: ev.i, row: S.P[ev.i].front.slice() } : JSON.parse(JSON.stringify(ev))); } }
   function history(title) {
     var now = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; }, read = function (c) { return c == null ? null : { 1: 'A', 11: 'J', 12: 'Q', 13: 'K', 14: 'joker' }[L.rank(c)] || L.rank(c); }, deep = function (x) { return Array.isArray(x) ? x.map(deep) : x; };
-    var name = 'lone-king-' + now.getUTCFullYear() + '-' + two(now.getUTCMonth() + 1) + '-' + two(now.getUTCDate()) + '-' + two(now.getUTCHours()) + two(now.getUTCMinutes()) + 'Z.json';
+    var name = 'knaves-and-blades-' + now.getUTCFullYear() + '-' + two(now.getUTCMonth() + 1) + '-' + two(now.getUTCDate()) + '-' + two(now.getUTCHours()) + two(now.getUTCMinutes()) + 'Z.json';
     var plain = hist.rounds.map(function (r) { return Object.assign({}, r, { table: r.table.map(function (p) { return Object.assign({}, p, { row: p.row.map(read), hand: p.hand.map(read) }); }), events: r.events.map(function (e) { var o = Object.assign({}, e); ['card', 'kept', 'slain', 'splash'].forEach(function (k) { if (o[k] != null) o[k] = read(o[k]); }); ['used', 'row'].forEach(function (k) { if (o[k]) o[k] = o[k].map(read); }); return o; }) }); });
-    return { name: name, text: JSON.stringify({ game: 'LONE KING', kind: 'lone-king-play', v: 1, table: hist.table, ante: hist.ante, seats: hist.seats, began: hist.began, ended: now.toISOString(), result: title, log: hist.log, rounds: plain }, null, 1) };
+    return { name: name, text: JSON.stringify({ game: 'KNAVES AND BLADES', kind: 'lone-king-play', v: 1, table: hist.table, ante: hist.ante, seats: hist.seats, began: hist.began, ended: now.toISOString(), result: title, log: hist.log, rounds: plain }, null, 1) };
   }
   var S = null, T = null, bots = null, mode = null, sel = [], draft = null, keep = true, leaving = false, seatEls = [], run = 0;
   var pause = function (ms) { return PROBE ? Promise.resolve() : new Promise(function (ok) { setTimeout(ok, st.fast ? ms * 0.35 : ms); }); };

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- a visitor's own bot can be watched here (?watch): the page and its workers reach no other site -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' blob: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'none'; form-action 'none'">
-<title>Lone King</title>
-<meta name="claude:search" content="Lone King, a playable card game against three computer gamblers in a fantasy gambling hall. You start with 100 silver and play four tables, antes of 1, 2, 5 and 20, up to Papa Urtusk. Painted pixel portraits sit round a green felt table; the only king left standing takes the pot.">
+<title>Knaves and Blades</title>
+<meta name="claude:search" content="Knaves and Blades, a playable card game against three computer gamblers in a fantasy gambling hall. You start with 100 silver and play four tables, antes of 1, 2, 5 and 20, up to Papa Urtusk. Painted pixel portraits sit round a green felt table; the only king left standing takes the pot.">
 <meta name="theme-color" content="#1c0d0c">
-<!-- LONE KING, the gambling floor's card game by itself (2026-12-24). Griz: "Build a version that is just the card game that starts you with 100 silver, progressing
+<!-- KNAVES AND BLADES, the gambling floor's card game by itself (2026-12-24). Griz: "Build a version that is just the card game that starts you with 100 silver, progressing
      from the 1 silver ante, to 2 then 5 then 20 to play against papa urtusk. Use game portraits and bots that use different strategies"; "You can use a better resolution
      for the separate card game". The rules and the gamblers: cards-rules.js; this page and its play: cards.js; checked by dev/cards-probe.py. It loads nothing of the
      game's but its portraits, and keeps its own purse (localStorage deep16.loneking.v1): no save of the game is read or written.
@@ -142,7 +142,7 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
 </style>
 </head>
 <body>
-<header><strong>Lone King</strong><span class="purse" id="purse"></span>
+<header><strong>Knaves and Blades</strong><span class="purse" id="purse"></span>
 <button class="quiet" id="bRules">Rules</button><button class="quiet" id="bFast" aria-pressed="false">Speed: steady</button><button class="quiet" id="bSound" aria-pressed="true">Sound: on</button></header>
 <main>
 <section class="lobby" id="lobby"></section>
@@ -161,8 +161,8 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
 </section>
 </main>
 <dialog id="dlg"></dialog>
-<script src="cards-guests.js?v=a96ceae9f0"></script>
+<script src="cards-guests.js?v=20b2ec10ef"></script>
 <script src="cards-rules.js?v=702e7e16df"></script>
-<script src="cards.js?v=b09d974002"></script>
+<script src="cards.js?v=05ebd4d732"></script>
 </body>
 </html>

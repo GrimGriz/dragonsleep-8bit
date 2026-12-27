@@ -33888,7 +33888,7 @@ false
 }
 },
 "art": "ART-156",
-"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"door": "KNAVES AND BLADES, a bot of CosMu's (cards-rules.js)",
 "source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
 },
 "pt_dace": {
@@ -40415,7 +40415,7 @@ false
 }
 },
 "art": "ART-156",
-"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"door": "KNAVES AND BLADES, a bot of CosMu's (cards-rules.js)",
 "source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
 },
 "pt_marin": {
@@ -42327,7 +42327,7 @@ false
 }
 },
 "art": "ART-156",
-"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"door": "KNAVES AND BLADES, a bot of CosMu's (cards-rules.js)",
 "source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
 },
 "pt_sectblade": {
@@ -43564,7 +43564,7 @@ false
 }
 },
 "art": "ART-156",
-"door": "LONE KING, a bot of CosMu's (cards-rules.js)",
+"door": "KNAVES AND BLADES, a bot of CosMu's (cards-rules.js)",
 "source": "the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py"
 },
 "pt_vilar": {

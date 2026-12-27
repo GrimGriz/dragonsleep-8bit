@@ -1,4 +1,4 @@
-"""LONE KING: CosMu's four -- Maren, Vesper, Cinder, Sable -- cut from the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156, back 2026-12-25) for the card table and the
+"""KNAVES AND BLADES: CosMu's four -- Maren, Vesper, Cinder, Sable -- cut from the art desk's COSMU-156-CUTTER-HANDOFF (art-wanted 156, back 2026-12-25) for the card table and the
 counter screen: deep16/art/pt_<name>.png/.json, the talking portraits' own shape (tools/portrait-sheet.py): idle 6, attentive, welcoming, skeptical, concerned, work 6.
 
     python tools/cosmu-portraits.py <the handoff's COSMU-156 folder> [name ...]     (its home on the PC: deep16/_src/cosmu/COSMU-156)
@@ -101,7 +101,7 @@ def cut(src, name):
             c = Image.new('RGBA', (W, H)); c.paste(im, (dx, dy)); done[act].append(pix.pixelate(c, 1, do_lift=False, avoid=AVOID[name]))
     on = np.max([f[..., 3] for fr in done.values() for f in fr], 0) > 0; ys, xs = np.where(on); y0, y1, x0, x1 = ys.min() - 1, ys.max() + 2, xs.min() - 1, xs.max() + 2
     fw, fh = int(x1 - x0), int(y1 - y0); foot = PAD + one.shape[0]; head = np.where(done['idle'][0][PAD:PAD + 33, :, 3])[1].mean(); ax, ay = int(round(head - x0)), int(foot - y0)
-    sheet = np.zeros((len(done) * fh, 6 * fw, 4), np.uint8); meta = {'image': 'art/pt_%s.png' % name, 'fw': fw, 'fh': fh, 'ax': ax, 'ay': ay, 'top': ay, 'portrait': True, 'anims': {}, 'art': 'ART-156', 'door': 'LONE KING, a bot of CosMu\'s (cards-rules.js)',
+    sheet = np.zeros((len(done) * fh, 6 * fw, 4), np.uint8); meta = {'image': 'art/pt_%s.png' % name, 'fw': fw, 'fh': fh, 'ax': ax, 'ay': ay, 'top': ay, 'portrait': True, 'anims': {}, 'art': 'ART-156', 'door': 'KNAVES AND BLADES, a bot of CosMu\'s (cards-rules.js)',
             'source': 'the art desk\'s COSMU-156-CUTTER-HANDOFF (art-wanted 156), cut by tools/cosmu-portraits.py'}
     for r, (act, fr) in enumerate(done.items()):
         for i, f in enumerate(fr): sheet[r * fh:(r + 1) * fh, i * fw:(i + 1) * fw] = f[y0:y1, x0:x1]

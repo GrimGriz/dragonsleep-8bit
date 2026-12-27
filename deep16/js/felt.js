@@ -1,4 +1,4 @@
-/* DEEP16 — THE FELT TABLES (2026-12-25, a cloud seat; Griz: "Yes, start on the felt table in the Hex"). LONE KING played in the Hex: E at a felt table on the gambling
+/* DEEP16 — THE FELT TABLES (2026-12-25, a cloud seat; Griz: "Yes, start on the felt table in the Hex"). KNAVES AND BLADES played in the Hex: E at a felt table on the gambling
    floor (js/hex.js HX.FELT), one of the party sits, the buy-in is paid out of the party's silver, and the card game's own page (deep16/cards.html?host) opens over the floor
    in a frame; what is left in front of the player comes back by postMessage. The rules are deep16/cards-rules.js's and are not repeated here. The spec, with his answers:
    cloud-notes/lone-king-in-the-game-spec-2026-12-24.md. His rulings this holds: "the buy in is meant to be the filter" (no table opens another; a short purse is told the price);
@@ -117,7 +117,7 @@
   FT.Game.prototype.enter = function () {
     if (this.fr) { this.fr.style.display = ''; this.dark(true); this.fr.focus(); this.fr.contentWindow.postMessage({ type: 'lk:back', won: !!(this.back && this.back.won) }, '*'); return; } // (back from the sand)
     var g = this, fr = this.fr = document.createElement('iframe');
-    fr.title = 'Lone King'; fr.src = FT.url(this); fr.setAttribute('allow', 'autoplay; clipboard-write; gamepad');
+    fr.title = 'Knaves and Blades'; fr.src = FT.url(this); fr.setAttribute('allow', 'autoplay; clipboard-write; gamepad');
     fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:transparent';
     this.dark(true);
     this.hear = function (e) {

@@ -1,4 +1,4 @@
-"""THE CUP: the bots sent to LONE KING's workshop (deep16/cards-bots.html) play each other for the two chairs beside Papa Urtusk.
+"""THE CUP: the bots sent to KNAVES AND BLADES's workshop (deep16/cards-bots.html) play each other for the two chairs beside Papa Urtusk.
 Griz, 2026-12-24: "We have X number of NPC slots to fill, the "winners" get the two slots next to urtusk, we might make them portraits. / They'll compete internally to
 determine those two".
 

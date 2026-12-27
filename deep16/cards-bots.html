@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- a stranger's bot may be pasted here: the page and its workers can reach no other site, and nothing on this one but these scripts and pictures -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' blob: 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'none'; form-action 'none'">
-<title>Lone King bot workshop</title>
-<meta name="claude:search" content="A workshop for writing card-playing bots for Lone King. Fill any of four seats with a house gambler or your own JavaScript, run thousands of games in the browser, see who wins, and watch a game at the table.">
+<title>Knaves and Blades bot workshop</title>
+<meta name="claude:search" content="A workshop for writing card-playing bots for Knaves and Blades. Fill any of four seats with a house gambler or your own JavaScript, run thousands of games in the browser, see who wins, and watch a game at the table.">
 <!-- THE BOT WORKSHOP (2026-12-24). Griz: "can we do easy peasy hooks for "have your bot develop a strategy to be included in the DragonSleep release"?"; "I think the bot
      folk will want to opt to script all 4 seats". Any of the four seats is a house gambler or the visitor's own code; the games run in a Web Worker (cards-bots.js), the rules
      are the game's own (cards-rules.js L.custom, L.src). A bot is sent as a GitHub issue; nothing ships until a person has read it. Checked by dev/cards-probe.py. -->
@@ -35,7 +35,7 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
 </head>
 <body><main>
 <h1>Bring a bot to the table</h1>
-<p>Write a gambler for <a href="cards.html">Lone King</a>, or have your own AI write one. Fill any seat, or all four, with your own code, run a thousand games, and see who walks away with the silver.</p>
+<p>Write a gambler for <a href="cards.html">Knaves and Blades</a>, or have your own AI write one. Fill any seat, or all four, with your own code, run a thousand games, and see who walks away with the silver.</p>
 <section class="prize"><h2>Win a chair beside Papa Urtusk</h2>
 <p>The bots that come in play each other, and the two winners take the seats on either side of Papa at the last table. They might even get portraits of their own.</p>
 <p>Up to nine more can take over other gamblers’ seats, if they play in a way nobody at the tables does yet. If yours is picked, we’ll tell you which character plays your strategy.</p>
@@ -70,5 +70,5 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
 </div>
 </main>
 <script src="cards-rules.js?v=702e7e16df"></script>
-<script src="cards-bots.js?v=37fbdedfa3"></script>
+<script src="cards-bots.js?v=c02327f300"></script>
 </body></html>

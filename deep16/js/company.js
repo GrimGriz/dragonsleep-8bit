@@ -321,7 +321,7 @@
     if (this.pm) { ctx.fillStyle = 'rgba(4,3,10,.6)'; ctx.fillRect(0, 0, D.W, D.H); D.ui.drawMenu(ctx, this.pm); }
   };
   // A PURSE WON AT CARDS (2026-12-24, Griz: "Beating the urtusk table congratulations and link to start the realm game with that silver?"): deep16/?purse=<silver>&lead=<who>,
-  // the link LONE KING gives whoever clears Papa's table (deep16/cards.js) -- CHOOSE WHO YOU ARE at once, and the NEW GAME begun from it holds that silver in place of the
+  // the link KNAVES AND BLADES gives whoever clears Papa's table (deep16/cards.js) -- CHOOSE WHO YOU ARE at once, and the NEW GAME begun from it holds that silver in place of the
   // start's ten. Once: back at the title, or begun, it is spent
   CO.PURSE_MAX = 99999; CO.purse = null;
   CO.purseOf = function (q) { var m = /[?&]purse=(\d{1,9})(?=&|#|$)/.exec(q || ''); return m && +m[1] > 0 ? Math.min(CO.PURSE_MAX, +m[1]) : null; };
