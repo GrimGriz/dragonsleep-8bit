@@ -16,7 +16,13 @@
   "weigh_station_x": "67,221,103,136,10,92",
   "weigh_station_y": "171,221,124,136,90,92",
   "bench_x": "296,221,114,95,10,47",
-  "bench_y": "0,388,119,97,91,47"
+  "bench_y": "0,388,119,97,91,47",
+  "toll_grille_wide_empty": "120,388,88,176,8,134",
+  "toll_grille_wide_writes1": "209,388,88,176,8,134",
+  "toll_grille_wide_writes2": "298,388,88,176,8,134",
+  "toll_grille_wide_up": "387,388,88,176,8,134",
+  "toll_grille_wide_down": "0,565,88,176,8,134",
+  "toll_grille_wide_shut": "89,565,88,176,8,134"
  },
  "cells": {
   "door_closed": {
@@ -125,6 +131,78 @@
    "anchor": [
     91,
     47
+   ]
+  },
+  "toll_grille_wide_empty": {
+   "id": "DAGNY-143 empty",
+   "foot": [
+    2,
+    1
+   ],
+   "axis": "x",
+   "anchor": [
+    8,
+    134
+   ]
+  },
+  "toll_grille_wide_writes1": {
+   "id": "DAGNY-143 writes1",
+   "foot": [
+    2,
+    1
+   ],
+   "axis": "x",
+   "anchor": [
+    8,
+    134
+   ]
+  },
+  "toll_grille_wide_writes2": {
+   "id": "DAGNY-143 writes2",
+   "foot": [
+    2,
+    1
+   ],
+   "axis": "x",
+   "anchor": [
+    8,
+    134
+   ]
+  },
+  "toll_grille_wide_up": {
+   "id": "DAGNY-143 up",
+   "foot": [
+    2,
+    1
+   ],
+   "axis": "x",
+   "anchor": [
+    8,
+    134
+   ]
+  },
+  "toll_grille_wide_down": {
+   "id": "DAGNY-143 down",
+   "foot": [
+    2,
+    1
+   ],
+   "axis": "x",
+   "anchor": [
+    8,
+    134
+   ]
+  },
+  "toll_grille_wide_shut": {
+   "id": "DAGNY-143 shut",
+   "foot": [
+    2,
+    1
+   ],
+   "axis": "x",
+   "anchor": [
+    8,
+    134
    ]
   }
  },

@@ -106,9 +106,9 @@
   // ---------------------------------------------------------------- who stands where in Sólskaft
   var WHO = HW.WHO;
   Object.assign(WHO, { hwmendA: { name: 'A trooper, mending', sheet: 'pt_dwarf', side: 'right', row: 'trooper' } }); WHO.hwmendB = WHO.hwmendA; PT.FOUR.forEach(function (k) { WHO[k] = { name: 'A trooper of the garrison', sheet: 'pt_dwarf', side: 'right', row: 'trooper' }; });
-  PT.FOLK = {
-    halldorBunk: { key: SK.GARRISON, dir: 'left', sheet: 'halldor_p2', job: 'Halldor Silversands', down: true, when: PT.mending },
-    hwmendA: { key: SK.GARRISON, dir: 'down', sheet: 'trooper_p2', job: 'A trooper, mending', down: true, when: PT.home }, hwmendB: { key: SK.GARRISON, dir: 'down', sheet: 'trooper_p2', job: 'A trooper, mending', down: true, when: PT.home },
+  PT.FOLK = { // (`down`: on the floor, and his row of hwmending_p1 -- art-wanted 145, tools/hwmending-sheet.py; the blankets are in the drawing)
+    halldorBunk: { key: SK.GARRISON, dir: 'left', sheet: 'hwmending_p1', job: 'Halldor Silversands', down: 'idle', when: PT.mending },
+    hwmendA: { key: SK.GARRISON, dir: 'down', sheet: 'hwmending_p1', job: 'A trooper, mending', down: 'listening', when: PT.home }, hwmendB: { key: SK.GARRISON, dir: 'down', sheet: 'hwmending_p1', job: 'A trooper, mending', down: 'tincup', when: PT.home },
     halldorYard: { key: SK.CART, dir: 'down', sheet: 'halldor_p2', job: 'Halldor Silversands', when: PT.inYard }
   };
   PT.FOUR.forEach(function (k) { PT.FOLK[k] = { key: SK.CART, dir: 'down', sheet: 'trooper_p1', job: 'A trooper of the garrison', when: PT.inYard }; });
@@ -128,28 +128,13 @@
     PT.BUNKS.forEach(function (q, i) { m.triggers = m.triggers.filter(function (t) { return !(t.rect && t.rect[1] === q[1] && (t.rect[0] === q[0] || t.rect[0] === q[0] + 1) && /^gsign/.test(t.id)); }); m.triggers.push({ id: 'gBunk' + i, rect: [q[0], q[1], 2, 1], on: 'use', script: 'sk:bunk', label: 'a made-up bunk' }); R.USE_NAME['gBunk' + i] = 'a made-up bunk'; });
   });
   var floor0 = M.floor;
-  M.floor = function (key) { var def = floor0.apply(this, arguments); if (def && SK.isFloor(key)) { (def.people || []).forEach(function (p) { if (PT.FOLK[p.id]) p.kind = 'trooper'; }); def.hwPallets = (def.people || []).filter(function (p) { return PT.PALLETS[p.id] && PT.FOLK[p.id] && PT.FOLK[p.id].down; }).map(function (p) { return p.at.slice(); }); } return def; };
+  M.floor = function (key) { var def = floor0.apply(this, arguments); if (def && SK.isFloor(key)) { (def.people || []).forEach(function (p) { if (PT.FOLK[p.id]) p.kind = 'trooper'; }); } return def; };
   var people0 = T.people;
   T.people = function (B) {
     people0.apply(this, arguments); if (!R.def || !SK.isFloor(R.def.key)) return; var want = [];
-    B.units.forEach(function (u) { var p = typeof u.npc === 'string' && PT.FOLK[u.npc]; if (!p) return; u.sheet = p.sheet; u.name = p.job; u.bystander = true; u.noArea = true; if (p.down) { u.anim = 'prone'; u.holdFacing = true; u.onCounter = true; } want.push(p.sheet); });
+    B.units.forEach(function (u) { var p = typeof u.npc === 'string' && PT.FOLK[u.npc]; if (!p) return; u.sheet = p.sheet; u.name = p.job; u.bystander = true; u.noArea = true; if (p.down) { u.anim = p.down; u.holdFacing = true; u.onCounter = true; } want.push(p.sheet); });
     if (want.length && D.spr && D.spr.prefetch) D.spr.prefetch(want);
   };
-  // (the stand-in, art-wanted 145: folded blankets under each of the three, drawn flat on the floor)
-  if (iso && iso.load) {
-    var load0 = iso.load;
-    iso.load = function (def) {
-      var m = load0.apply(this, arguments); if (!m || !m.props || !def || !def.hwPallets || !def.hwPallets.length) return m;
-      def.hwPallets.forEach(function (q, i) {
-        var s = m.at(q[0], q[1]); if (!s) return;
-        m.props.push({ kind: 'hwpallet', sq: s, depth: s.x + s.y, layer: -0.8, gz: s.gz, draw: function (ctx) {
-          var c = iso.center(s.x, s.y, s.gz), P = function (u, v) { var a = iso.toScreen(c.x + (u - v) * 32, c.y + (u + v) * 16); return [Math.round(a.x), Math.round(a.y)]; };
-          [[0.62, 0.36, 'rgb(58,48,44)'], [0.56, 0.3, i % 2 ? 'rgb(96,78,60)' : 'rgb(84,82,92)'], [0.56, 0.05, 'rgb(122,104,82)']].forEach(function (b) { ctx.fillStyle = b[2]; ctx.beginPath(); [[-b[0], -b[1]], [b[0], -b[1]], [b[0], b[1]], [-b[0], b[1]]].forEach(function (e, j) { var p = P(e[0], e[1]); if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill(); });
-        } });
-      });
-      m.sorted = null; return m;
-    };
-  }
 
   // ---------------------------------------------------------------- the scenes
   PT.king = function* (B) { // (the vault doors, his captain home)

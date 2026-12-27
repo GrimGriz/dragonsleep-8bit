@@ -62,7 +62,7 @@
   HW.consult = function* (B) {
     var f = B.roam.flags, t = B.roam.token, u = M.guestUnit(B, 'ingrith'); if (!CS.due(B) || !u) return;
     B.roam.path = null; t.anim = 'idle'; t.animT = B.t; u.hwHold = true; if (u.hp <= 0) { u.hp = 1; u.ko = false; } if (HW.wayOff) HW.wayOff(B);
-    HW.figOut(B, u, HW.leadSq(B, u, 0)); u.facing = D.spr.facingFor(17 - u.x, 5 - u.y); yield 20;
+    HW.figOut(B, u, HW.leadSq(B, u, 0)); u.facing = D.spr.facingFor(15 - u.x, 4 - u.y); yield 20;
     yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'Ingrith, and her cousin' }, function* (sc) { yield sc.narr([R.say8('deep.consult1')]); if (f.countDone) yield sc.by(WHO.ingrith, [R.say8('deep.consultCount')], 'grave'); });
     var steps = yield* HW.figWalk(B, u, CS.AT); u.facing = D.spr.facingFor(0, -1); yield 30;
     leaf.cells = ['door_open']; B.cache = null; D.sfx('door'); var lamp = { id: 'dooropen', kind: 'map', x: CS.AT[0], y: CS.AT[1], bright: 25, dim: 25, color: 'fire' }; B.lights = (B.lights || []).concat([lamp]);
@@ -78,6 +78,7 @@
       if (au) res.eq = (yield sc.ask([R.say8('winters.equipAsk').replace('{name}', au.src.name)], ['YES', 'NO'])) === 0;
     });
     if (r && r.eq) CS.equip(B, au);
+    HW.grilleShut(B, true); D.sfx('door'); // (her own words: "and then the grille shuts")
     B.card(R.wrap(['{y}' + nm + '{/}' + (r && r.eq ? ', in ' + au.src.name + '\'s hands.' : ' to the pack.')]), 280);
     HW.PAY.pay(B, 'thedoor'); yield 40;
     yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'shut' }, function* (sc) { yield sc.narr([].concat(R.say8('deep.consultEnd'))); });
@@ -94,6 +95,7 @@
   };
   HW.dagnySays = function* (B) {
     if (CS.due(B)) { yield* HW.consult(B); return; } if (!B.roam.flags.expansionDone) { yield* says0.apply(this, arguments); return; }
+    if (HW.FIT[HW.DOOR].some(function (g) { return g.cells === HW.N4.GRILLE.shut; })) { HW.grilleShut(B, false); D.sfx('door'); yield 20; } // (a knock on the shutter)
     yield* HW.scene(B, { name: 'Dagny Scalebeam', what: 'at the grille' }, function* (sc) { yield sc.by(WHO.dagny, L.dagnyAfter, 'attentive'); });
   };
 

@@ -140,7 +140,7 @@
   RD.tell = function* (B, k) {
     var f = B.roam.flags, news = won(f) && f.knifeTaken && !f.geirTold;
     yield* HW.scene(B, { name: HW.WHO[k].name, what: 'in the east barracks' }, function* (sc) {
-      if (news) { yield sc.narr([L.told[0]]); yield sc.by(HW.WHO.sif, [L.told[1]], 'roadpatrol'); yield sc.by(HW.WHO.hroar, [L.told[2]], 'survivor'); f.geirTold = 1; return; }
+      if (news) { yield sc.narr([L.told[0]]); yield sc.by(HW.WHO.sif, [L.told[1]], 'laugh'); yield sc.by(HW.WHO.hroar, [L.told[2]], 'survivor'); f.geirTold = 1; return; }
       if (f.geirTold) yield sc.by(HW.WHO.hroar, L.after, 'survivor'); else yield sc.by(HW.WHO[k], L.waits[k], HW.WHO[k].row);
     });
   };

@@ -157,7 +157,7 @@
     yield 30;
     yield* HW.scene(B, { name: 'On the king\'s road', what: 'a light, coming down it', look: [us[0].x, Math.min(t.y, us[0].y + 2)] }, function* (sc) {
       yield sc.narr([north ? L.see : L.seeN]); yield sc.by(WHO.bearer, [L.front], 'trooper');
-      if (pair) { yield sc.narr([L.pair[0]]); yield sc.by(WHO.hroar, [L.pair[1]], 'survivor'); yield sc.by(WHO.sif, [L.pairSif], 'roadpatrol'); } else yield sc.by(WHO.bearer, [L.plain], 'trooper');
+      if (pair) { yield sc.narr([L.pair[0]]); yield sc.by(WHO.hroar, [L.pair[1]], 'survivor'); yield sc.by(WHO.sif, [L.pairSif]); } else yield sc.by(WHO.bearer, [L.plain], 'trooper');
       yield sc.narr([L.aside]);
     });
     // off the paving, and they go by
@@ -183,7 +183,7 @@
     if (id === 'hw3sgt' && key === L3 && d2(f) && !f.knifeTaken) { // (Geir gone home before they had been to him: what he carried is kept for them)
       face(B, id); f.knifeTaken = 1; yield* HW.scene(B, { name: WHO.hw3sgt.name, what: 'at Third Lamp' }, function* (sc) { yield sc.by(WHO.hw3sgt, [L.sgtKnife], 'sergeant'); }); R.give(B, 'greyseamknife', 1, 'Geir\'s belt'); D.sfx('chest'); B.card(R.wrap(['{y}' + DS.DATA.items.greyseamknife.name + '{/} to the pack.']), 260); yield 20; return; }
     if (id === 'hroarLamp' && key === L3 && f.raidAlone && f.knifeTaken && !f.geirTold) { // (the four won it alone, and he keeps the lamp: told there how Geir was found)
-      f.geirTold = 1; face(B, id); yield* HW.scene(B, { name: WHO.hroar.name, what: 'at Third Lamp' }, function* (sc) { yield sc.narr([RD.L.told[0]]); yield sc.by(WHO.sif, [RD.L.told[1]], 'roadpatrol'); yield sc.by(WHO.hroar, [L.toldHere], 'survivor'); }); return; }
+      f.geirTold = 1; face(B, id); yield* HW.scene(B, { name: WHO.hroar.name, what: 'at Third Lamp' }, function* (sc) { yield sc.narr([RD.L.told[0]]); yield sc.by(WHO.sif, [RD.L.told[1]], 'laugh'); yield sc.by(WHO.hroar, [L.toldHere], 'survivor'); }); return; }
     if (id === 'thyra' && key === L2 && d3(f) && !f.thyraAfter) { f.thyraAfter = 1; face(B, id); yield* HW.scene(B, { name: 'Thyra Silversands', what: 'at Second Lamp' }, function* (sc) { yield sc.by(WHO.thyra, L.thyra, 'proud'); }); return; }
     if (id === 'pyro' && SK.isFloor(key) && won(f) && !f.kingAfter && !(HW.skyFoughtWithout && HW.skyFoughtWithout(f)) && !SK.shutBy(f)) { f.kingAfter = 1; face(B, id); yield* HW.scene(B, { name: 'Pyro', what: 'at the vault doors' }, function* (sc) { yield sc.by(WHO.pyro, [L.king[0]], 'grave'); yield sc.by(WHO.pyro, [L.king[1]], 'grieved'); }); return; }
     yield* fire0.apply(this, arguments);

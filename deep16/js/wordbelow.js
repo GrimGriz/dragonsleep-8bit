@@ -36,7 +36,7 @@
     sum1: 'Hedda has stopped by the broken seal. She puts her palm on the edge of it, and then looks along the wall, south, the way you would look along a street.',
     sum2: ['"This is months. They had it cut and standing, and they waited." A moment. "There was something living back there that they didn\'t care to walk past. And then there wasn\'t."', '"It wanted killing. I\'d have killed it. I only like to know how a thing got in."']
   };
-  Object.assign(HW.WHO, { hroar: { name: 'Hroar, of Third Lamp', sheet: 'pt_dwarf', side: 'right', row: 'survivor' }, sif: { name: 'Sif, of Third Lamp', sheet: 'pt_dwarf', side: 'right', row: 'roadpatrol' } });
+  Object.assign(HW.WHO, { hroar: { name: 'Hroar, of Third Lamp', sheet: 'pt_dwarf', side: 'right', row: 'survivor' }, sif: { name: 'Sif, of Third Lamp', sheet: 'pt_sif', side: 'right' } }); // (her own face, art-wanted 154: `idle` shaken, `hands`, `laugh`; no `row`, or the scene holds her on it)
   WB.due = function (f) { return !!(f && f.nestCrushed && !f.wordBelow); };
   WB.cut = function (f) { return HW.wideCut ? !!HW.wideCut(f) : !!(f && (f.wordBelow || f.raidWon)); };
   WB.last = null;
@@ -44,8 +44,8 @@
   // ---------------------------------------------------------------- the scene, on a floor (B) or at a camp on THE WORLD (B null)
   WB.where = function (key) { return !key ? 'camp' : SK.isFloor(key) ? 'halls' : HW.isFloor(key) ? 'lamp' : 'town'; };
   WB.script = function (w) { return function* (sc) {
-    yield sc.narr([L[w]]); yield sc.by(HW.WHO.hroar, L.hroar1, 'survivor'); yield sc.by(HW.WHO.sif, L.sif1, 'roadpatrol'); yield sc.by(HW.WHO.hroar, L.hroar2, 'survivor');
-    yield sc.by(HW.WHO.sif, L.sif2, 'roadpatrol'); yield sc.by(HW.WHO.hroar, w === 'halls' ? L.hroar3 : L.hroar3far, 'survivor'); yield sc.narr([L.after]);
+    yield sc.narr([L[w]]); yield sc.by(HW.WHO.hroar, L.hroar1, 'survivor'); yield sc.by(HW.WHO.sif, L.sif1); yield sc.by(HW.WHO.hroar, L.hroar2, 'survivor');
+    yield sc.by(HW.WHO.sif, L.sif2, 'hands'); yield sc.by(HW.WHO.hroar, w === 'halls' ? L.hroar3 : L.hroar3far, 'survivor'); yield sc.narr([L.after]);
   }; };
   WB.told = function (f, w) { f.wordBelow = 1; delete f.wordDue; WB.last = { at: w }; };
   WB.WHAT = { camp: 'by the fire', halls: 'at the door', lamp: 'out of the road', town: 'in the doorway' };
@@ -102,7 +102,7 @@
   R.arrive = function* (B) {
     var f = B.roam && B.roam.flags;
     if (f && f.wordDue && WB.due(f) && B.roam.mode === 'walk') { B.roam.steps++; yield* WB.play(B); return 'word'; }
-    if (B.roam && B.roam.wordSeal) { B.roam.wordSeal = false; B.roam.path = null; yield* HW.scene(B, { name: 'Sif', what: 'by the wide seal', look: [WB.SLAB[0], WB.SLAB[1] + 1] }, function* (sc) { yield sc.by(HW.WHO.sif, L.lampSif, 'roadpatrol'); }); return 'word'; }
+    if (B.roam && B.roam.wordSeal) { B.roam.wordSeal = false; B.roam.path = null; yield* HW.scene(B, { name: 'Sif', what: 'by the wide seal', look: [WB.SLAB[0], WB.SLAB[1] + 1] }, function* (sc) { yield sc.by(HW.WHO.sif, L.lampSif); }); return 'word'; }
     return yield* arrive0.apply(this, arguments);
   };
 

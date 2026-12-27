@@ -119,7 +119,7 @@
   SC.teller = function (B) {
     var k = R.def && R.def.key, here = function (id) { return B.units.some(function (u) { return u.npc === id; }); };
     if (k === 'silverton' && !R.def.room) return { who: HW.WHO.sktown, lines: L.toldTown }; if (SC.halls()) return { who: HW.WHO.skwatch, lines: L.toldHalls };
-    if (k === HW.DOOR) return here('dagny') ? { who: HW.WHO.dagny, lines: L.toldLamp } : null;
+    if (k === HW.DOOR) return { who: HW.WHO.dagny, lines: L.toldLamp }; // (at her window, always)
     for (var n in HW.LAMPS) { var lp = HW.LAMPS[n]; if (lp.key === k) return here(lp.npc) && HW.WHO[lp.npc] ? { who: HW.WHO[lp.npc], lines: L.toldLamp } : null; } return null;
   };
   SC.kind = function (B) { // (what this floor's idle beat owes: 'runner' | 'bell' | 'tell' | null)

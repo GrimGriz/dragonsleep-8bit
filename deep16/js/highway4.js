@@ -180,7 +180,8 @@
   // grille and Dagny Scalebeam, and across the north wall the door. The art desk's own pieces, drawn 12-02 and laid nowhere till now (deepholmdoor_p1): its wall pieces run along x,
   // so they all stand on the north wall, the one the eye sees. Dagny stands in the court beside her grille (the sheet shows nothing through the bars). It does not open here: the
   // consult is item 20's, roadHeld and highwaySecured item 15's. It saves; no bed, no random fights
-  var DS4 = N4.DOORAT = { sheet: 'deepholmdoor_p1', court: [5, 4, 18, 13], door: [10, 4], grille: [14, 4], board: [8, 4], weigh: [15, 12], bench: [5, 8], dagny: [15, 5] };
+  var DS4 = N4.DOORAT = { sheet: 'deepholmdoor_p1', court: [5, 4, 18, 13], door: [10, 4], grille: [14, 4], board: [8, 4], weigh: [15, 12], bench: [5, 8] };
+  N4.GRILLE = { open: ['writes1', 'writes2', 'writes1', 'writes2', 'writes1', 'writes2', 'up', 'up', 'down'].map(function (s) { return 'toll_grille_wide_' + s; }), shut: ['toll_grille_wide_shut'] };
   HW.DOOR = 'hw_door';
   Object.assign(L, { // (the seat's drafts: invented.json hw4-door-1223; the first game's own by their keys)
     marchN4: 'Three hours north on dressed stone. The light at the end of it grows until it has a floor and a lintel, and then it is a line of gold under something shut.',
@@ -202,21 +203,24 @@
   HW.DRESS_MORE[HW.DOOR] = [DS4.sheet];
   HW.FIT[HW.DOOR] = [
     { id: 'door', k: DS4.sheet, cells: ['door_closed'], at: DS4.door, foot: [3, 1], wall: true, stand: 'the door' },
-    { id: 'grilleL', k: DS4.sheet, cells: ['toll_grille_left'], at: DS4.grille, wall: true, stand: 'the toll grille' }, { id: 'grilleR', k: DS4.sheet, cells: ['toll_grille_right'], at: [DS4.grille[0] + 1, DS4.grille[1]], wall: true, stand: 'the toll grille' },
+    { id: 'grille', k: DS4.sheet, cells: N4.GRILLE.open, fps: 1.6, at: DS4.grille, foot: [2, 1], wall: true, stand: 'the toll grille' }, // (art-wanted 143, drawn: Dagny is in the window, not in the court)
     { id: 'board', k: DS4.sheet, cells: ['tariff_board'], at: DS4.board, wall: true, stand: 'the tariff board' },
     { id: 'weigh', k: DS4.sheet, cells: ['weigh_station_x'], at: DS4.weigh, foot: [2, 1], stand: 'the weigh-station' }, { id: 'bench', k: DS4.sheet, cells: ['bench_y'], at: DS4.bench, foot: [1, 2], stand: 'a stone bench' }
   ];
-  HW.FOLK4 = [{ id: 'dagny', at: DS4.dagny, dir: 'left', kind: 'trooper', sheet: 'dagny_p1', job: 'Dagny Scalebeam, at the grille' }];
-  HW.folk4Of = function (id) { return HW.FOLK4.filter(function (p) { return p.id === id; })[0] || null; };
+  // the shutter (deep.dagnyStaff: "One more thing, and then the grille shuts"): down once she has paid the toll, up again at a knock, and up whenever the floor is laid afresh
+  HW.grilleShut = function (B, shut) {
+    var g = HW.FIT[HW.DOOR].filter(function (f) { return f.id === 'grille'; })[0]; g.cells = shut ? N4.GRILLE.shut : N4.GRILLE.open;
+    if (B) { B.lights = (B.lights || []).filter(function (l) { return l.id !== 'grillelamp'; }).concat(shut ? [] : [HW.grilleLamp()]); B.cache = null; }
+  };
+  HW.grilleLamp = function () { return { id: 'grillelamp', kind: 'map', x: DS4.grille[0], y: DS4.grille[1], bright: 15, dim: 15, color: 'fire' }; };
   HW.WHO.dagny = { name: 'Dagny Scalebeam', sheet: 'pt_dagny', side: 'right' };
-  HW.FLOORX[HW.DOOR] = function (def) { def.hud = 'Deepholm\'s Door'; def.hwDress = HW.DOOR; def.hwMade = 99; (def.people || []).forEach(function (p) { var f = HW.folk4Of(p.id); if (f) p.kind = f.kind; }); };
+  HW.FLOORX[HW.DOOR] = function (def) { def.hud = 'Deepholm\'s Door'; def.hwDress = HW.DOOR; def.hwMade = 99; };
   HW.MAPX[HW.DOOR] = function (cx) {
     var t = cx.trig, use = function (id, rect, text) { t.push({ id: id, rect: rect, on: 'use', script: 'hw:sign', text: text }); };
     t.push({ id: 'hw4Door', rect: DS4.door.concat([3, 1]), on: 'use', script: 'hw2:deepDoor' }, { id: 'hw4Grille', rect: DS4.grille.concat([2, 1]), on: 'use', script: 'hw2:dagny' });
     use('hw4Board', DS4.board.concat([1, 1]), [].concat(R.say8('deep.tariffRead')).join(' ')); use('hw4Weigh', DS4.weigh.concat([2, 1]), L.weigh); use('hw4Bench', DS4.bench.concat([1, 2]), L.bench);
     if (!cx.flags.deepDoorSeen) t.push({ id: 'hw4DoorSee', rect: [5, 12, 14, 1], on: 'step', script: 'hw2:doorSee' });
-    cx.lights.push({ id: 'doorglow', kind: 'map', x: DS4.door[0] + 1, y: DS4.door[1], bright: 10, dim: 15, color: 'fire' }, { id: 'grillelamp', kind: 'map', x: DS4.grille[0], y: DS4.grille[1], bright: 15, dim: 15, color: 'fire' });
-    cx.npcs = HW.FOLK4.map(function (p) { return { id: p.id, x: p.at[0], y: p.at[1], look: p.id, dir: p.dir }; });
+    cx.lights.push({ id: 'doorglow', kind: 'map', x: DS4.door[0] + 1, y: DS4.door[1], bright: 10, dim: 15, color: 'fire' }, HW.grilleLamp()); HW.grilleShut(null, false);
   };
   Object.assign(HW.USE_NAMES, { hw4Door: 'Deepholm\'s door', hw4Grille: 'the toll grille', hw4Board: 'the tariff board', hw4Weigh: 'the weigh-station', hw4Bench: 'the bench' });
   HW.WHEREX[HW.DOOR] = function (t) { return t.y <= DS4.court[3] ? 'the court before the door' : 'the end of the made road'; };
@@ -236,13 +240,4 @@
   // (the first E on it is a look, the thing they walked four days to; every E after is a hand on it)
   HW.SCRIPTS2['hw2:deepDoor'] = function* (B) { D.sfx('popup'); var f = B.roam.flags; if (!f.deepDoorLooked) { f.deepDoorLooked = 1; B.card(R.wrap([L.lookDoor]), 420); yield 20; return; } yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'shut' }, function* (sc) { yield sc.narr([L.tryDoor]); yield sc.by(HW.WHO.dagny, [L.notTonight], 'firm'); }); };
   HW.SCRIPTS2['hw2:doorSee'] = function* (B) { var f = B.roam.flags; if (f.deepDoorSeen) return; f.deepDoorSeen = 1; D.sfx('popup'); yield* HW.scene(B, { name: 'Deepholm\'s door', what: 'the end of the road', look: [DS4.door[0] + 3, DS4.door[1] + 4] }, function* (sc) { yield sc.narr([].concat(R.say8('deep.doorSee'))); }); };
-  var T = D.town, people4 = T.people, fire4 = T.fire;
-  T.people = function (B) {
-    people4.apply(this, arguments); if (!R.def || R.def.key !== HW.DOOR) return;
-    B.units.forEach(function (u) { var f = typeof u.npc === 'string' && HW.folk4Of(u.npc); if (f) { u.sheet = f.sheet; u.name = f.job; if (D.spr && D.spr.prefetch) D.spr.prefetch([f.sheet]); } });
-  };
-  T.fire = function* (B, trig) {
-    if (!(R.def && R.def.key === HW.DOOR && trig.town === 'talk' && trig.npc === 'dagny')) { yield* fire4.apply(this, arguments); return; }
-    var u = B.units.filter(function (x) { return x.npc === 'dagny'; })[0], t = B.roam.token; if (u && !u.holdFacing) u.facing = D.spr.facingFor(t.x - u.x, t.y - u.y); yield* HW.dagnySays(B);
-  };
 })();

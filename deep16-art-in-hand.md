@@ -8,6 +8,9 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-27 · Section 154, Sif's own face (SIF-154-CUTTER-HANDOFF: shaken, looking at her hands, the laugh gone wrong) · `deep16/_src/ART-154-SIF/` · `tools/hwmending-sheet.py` -> `pt_sif` (`idle`, `hands`, `laugh`) · worn by `HW.WHO.sif`, `deep16/js/wordbelow.js`; bench `window1227`
+- 2026-12-27 · Section 145, Halldor and the two hurt on the barracks floor (BARRACKS-145-CUTTER-HANDOFF, two breaths each) · `deep16/_src/ART-145-BARRACKS-FLOOR/` · `tools/hwmending-sheet.py` -> `hwmending_p1` (`idle` Halldor, `listening`, `tincup`) · laid by `deep16/js/petition.js` on solskaft_garrison; bench `window1227`
+- 2026-12-27 · Section 143, Dagny behind her toll grille, whole (DAGNY-143-CUTTER-HANDOFF: the office empty, her four frames, the shutter) · `deep16/_src/ART-143-DAGNY-GRILLE/` · `tools/deepholmdoor-sheet.py` -> `toll_grille_wide_*` in `deepholmdoor_p1` · laid by `deep16/js/highway4.js` on hw_door; cut and laid nowhere: the empty office; bench `window1227`
 - 2026-12-26 · Section 144, the neck in the north cut (NCUT-144-CUTTER-HANDOFF: three crate-wall parts, the trooper awake on his back and the one resting on his side, two breaths each, the lamp's four flames) · `deep16/_src/ART-144-NORTH-CUT-NECK/` · `tools/hwncut-sheet.py` -> `hwncut_p1` and `hwhurt_p1` · laid by `deep16/js/pinned.js` on hw_pinned; bench `northcut1227`
 - 2026-12-26 · Section 142, the north cut's mouth (HW-NCUT-142-CUTTER-HANDOFF: the tipped cart both ways, the spill, three boot-marks) · `deep16/_src/ART-142-NORTH-CUT-MOUTH/` · `tools/hwncut-sheet.py` -> `hwncut_p1` · laid by `deep16/js/highway3n.js` on hw_ncut; cut and laid nowhere: `cart_down_right`, `boots_up_left`, `boots_turn`; bench `northcut1227`
 - 2026-12-21 · Sólskaft's falls-works REDRAWN (not on the list: his own redraw with the art desk, *"what came through before ceiling is in Fresh"*; eight loose sheets, no cell map: the west wheel, the two-way hoist, Ragna's wheel with its stamps, 8 frames each; the head trough, its catch, the west and east sluices open, 4 each; a dry page of six -- the three wheels stopped, two sluices shut, an empty stone pit) · `deep16/_src/SOLSKAFT-FALLS-WORKS-1222/` · `tools/sk1222-sheet.py` -> `skfalls_p1` (46 cells), laid in place of 139's `w139_` pieces; the dry page cut, laid nowhere yet (the cutter seat works-1222)
@@ -5828,3 +5831,62 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `hwpinned_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/pinned.js` in the stand-ins' places.
+
+## 143. Dagny behind her toll grille (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: `deepholmdoor_p1`'s two grilles with nothing behind the bars, and Dagny (`dagny_p1`) standing in the court beside them (`deep16/js/highway4.js`, floor `hw_door`). Sent. ONE OF SIX PICTURES IN HAND, 2026-12-26: Dagny looking up, a preview fitted beside the door (`deep16/_src/ART-143-DAGNY-GRILLE/`), when the art desk's usage ran out. Still to come: the empty office, the other three of her four frames (writes, writes, looks down) and the shutter.
+
+ATTACH, in this order: `deep16/art/deepholmdoor_p1.png`, `deep16/art/dagny_p1.png`, `deep16/art/pt_dagny.png`.
+
+```text
+DAGNY AT HER GRILLE -- a wall piece for a tactics game, one sheet. Attached: 1 our great door's pieces: the two narrow toll grilles in it are the stone, the bars, the angle and the size to match; 2 the woman as she walks in our game; 3 her face, close. Isometric view from above; the wall runs down to the right, and one floor square is a flat diamond 64 pixels wide and 32 tall.
+
+THE TOLL GRILLE, two squares wide: one dressed-stone wall piece the height of the attached grilles, with a single wide barred window at a dwarf's chest height, a stone counter under it worn smooth at the front edge, and a shallow tray cut in the counter for coin. Behind the bars a small lit office: shelves of ledgers, a lamp, warm yellow light.
+
+Three versions of the same piece, the stone and the bars the same in all three, pixel for pixel:
+1 EMPTY: the office lit and nobody in it.
+2 DAGNY AT THE GRILLE: the dwarf woman of the attached pictures seated behind the bars, seen from the chest up: braided hair streaked with grey, dark green coat, a round steel brooch with a level balance beam across it, an open ledger before her. Four frames, side by side: she writes, writes, looks up, looks down.
+3 SHUT: a wooden shutter closed behind the bars, no light.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: cells `toll_grille_wide_empty`, `toll_grille_wide_dagny` (4 frames) and `toll_grille_wide_shut` added to `deepholmdoor_p1`, each two squares along x on the sheet's own anchor. Laid by `deep16/js/highway4.js` where the two narrow grilles stand.
+
+## 145. Halldor and the two hurt on the barracks floor (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: `halldor_p2` and `trooper_p2` on their fight sheets' lying frame, on a flat blanket drawn by the code (`deep16/js/petition.js`, floor `solskaft_garrison`). Not sent.
+
+ATTACH, in this order: `deep16/art/halldor_p2.png`, `deep16/art/trooper_p2.png`, `deep16/art/skgarrison_p1.png`.
+
+```text
+MENDING -- three figures for a tactics game, one sheet. Attached: 1 Captain Halldor Silversands as he fights in our game (his face, beard, hair and mail are his: keep them); 2 the garrison trooper: the two hurt men here are troopers like him; 3 our garrison's bunks and stores, for the blankets' cloth and the wood. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels). Everyone is a dwarf.
+
+Three pieces, each alone in its own space with a gap round it, each in two frames side by side (he breathes in, he breathes out):
+1 HALLDOR half sitting on three folded grey blankets, propped on one elbow, one leg out straight in splints and clean linen, out of his mail and in a padded shirt, his warhammer on the floor within reach. Awake, and annoyed to be there.
+2 A HURT TROOPER lying on his back on one folded blanket, a bandaged head, his hands folded on his chest, eyes open, listening.
+3 A HURT TROOPER sitting on one folded blanket with his bound leg out in front of him and his back very straight, a tin cup in his hand.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. No blood. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `hwmending_p1`, each cell anchored at the top vertex of its square. Laid by `deep16/js/petition.js` in the stand-ins' places.
+
+## 154. Sif of Third Lamp: her own face (added 2026-12-23, the eyes seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the garrison dwarf's portrait in the road patrol's cloak (`pt_dwarf`, row `roadpatrol`), a bearded man, for somebody the words call "she". Not sent.
+
+ATTACH, in this order: `deep16/art/pt_dwarf.png`, `deep16/art/pt_thyra.png`.
+
+```text
+SIF, OF THIRD LAMP -- one talking portrait for a game, one sheet. Attached: 1 a dwarf of the same garrison, for the size, the crop at the belt, the light and the finish; 2 Thyra Silversands, another woman of the garrison, for how we draw a dwarf woman: do not copy her face. Sif is a trooper of the last lamp station on an underground road. The drow took it, her warden told her to run, and she ran, and has walked two hours in the dark to tell somebody. A dwarf woman, no beard, broad and strong, hair come out of its braid. The garrison's mail shirt with a torn cloak pulled round it, no helm, no weapon. She laughs at the wrong moments.
+
+Three busts in one row, the same size, facing left as in 1, each alone in its own space with a gap round it:
+1 SHAKEN: she has just stopped walking, looking at whoever is in front of her.
+2 LOOKING AT HER HANDS, both held open at her belt.
+3 A LAUGH THAT HAS GONE WRONG halfway, mouth still in it, eyes not.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: `pt_sif`, rows `idle`, `hands`, `laugh`. Worn by `HW.WHO.sif` (`deep16/js/wordbelow.js`).

@@ -3,7 +3,7 @@
     python -I tools/deepholmdoor-sheet.py [path to the unpacked delivery]       (writes deep16/art/deepholmdoor_p1.png/.json)
     python -I tools/deepholmdoor-sheet.py check                                 (also dev/visions/deepholmdoor-check.png: each piece at 2x on its footprint)
 
-One sheet, deepholmdoor_p1: the nine native cells of CELL-MAP.csv's 1x rows (cells/<label>.png, each also checked against its rectangle of the native reference sheet
+One sheet, deepholmdoor_p1: Dagny's wide window (art-wanted 143: toll_grille_wide_empty, _writes1, _writes2, _up, _down, _shut) and the nine native cells of CELL-MAP.csv's 1x rows (cells/<label>.png, each also checked against its rectangle of the native reference sheet
 DEEPHOLM-PROPS-NATIVE-1X.png): DOOR-CLOSED and DOOR-OPEN (3 x 1 along X, 165 x 220, the two states at the SAME anchor and identical outside the opening), TOLL-GRILLE-LEFT,
 TOLL-GRILLE-RIGHT and TARIFF-BOARD (one-square X wall modules, 66 x 166), WEIGH-STATION-X / -Y (2 x 1 / 1 x 2) and BENCH-X / -Y (2 x 1 / 1 x 2). Each piece's anchor is the
 map's `anchor_x, anchor_y`, local to its cell: the ground registration the notes name (the door's left jamb at floor level; a wall module's left front corner at floor
@@ -25,6 +25,9 @@ IP = _load('innprops', os.path.join(ROOT, 'tools', 'innprops-sheet.py'))
 pix = IP.pix
 PALSET = {tuple(int(v) for v in c) for c in pix.PAL_RGB}
 NAME = 'deepholmdoor_p1'
+# art-wanted 143, back whole 2026-12-27: one window two squares wide, six states in a row of 88 x 176, its front ground edge from (8,134) in each (the hand-off's map/cells.json)
+WIDE = os.path.join(pix.SRC, 'ART-143-DAGNY-GRILLE', 'art-wanted-143', 'DAGNY-143-TOLL-GRILLE.png')
+WIDE_NAMES = ['empty', 'writes1', 'writes2', 'up', 'down', 'shut']
 
 
 def main():
@@ -51,6 +54,12 @@ def main():
         fp = [int(v) for v in r['footprint'].replace('×', 'x').split('x')]
         items.append((nm, dict(g=g, ax=int(r['anchor_x']), ay=int(r['anchor_y']), foot=fp)))
         cells[nm] = {'id': lab, 'foot': fp, 'axis': r['axis'], 'anchor': [int(r['anchor_x']), int(r['anchor_y'])]}
+    wide = np.array(Image.open(WIDE).convert('RGBA'))
+    for i, st in enumerate(WIDE_NAMES):
+        img = wide[:, i * 88:i * 88 + 88]; solid = img[..., 3] > 0; nm = 'toll_grille_wide_' + st
+        if (solid & (img[..., 3] < 255)).any(): fails.append(nm + ': soft alpha')
+        g = np.zeros_like(img); g[solid, :3] = pix.snap(img[..., :3].astype(np.float32) / 255.0)[solid]; g[solid, 3] = 255
+        items.append((nm, dict(g=g, ax=8, ay=134, foot=[2, 1]))); cells[nm] = {'id': 'DAGNY-143 ' + st, 'foot': [2, 1], 'axis': 'x', 'anchor': [8, 134]}
     sheet, tiles = IP.pack(items, width=512)
     Image.fromarray(sheet, 'RGBA').save(os.path.join(pix.ART, NAME + '.png'), optimize=True)
     meta = {'_note': 'Deepholm\'s door (tools/deepholmdoor-sheet.py, the art desk\'s DEEPHOLM-DOOR-CUTTER-HANDOFF, art-wanted section 108 paste 4, 2026-12-02): nine native cells, each a box x,y,w,h and its anchor ax,ay (local to the cell: the door\'s left jamb at floor level, a wall module\'s left front corner at floor level, a furniture piece the start of its long ground edge). DOOR-CLOSED and DOOR-OPEN stand at the same anchor, 3 x 1 along X, and differ only inside the opening. X runs lower-right, Y lower-left. Stock: no traversal, sorting or placement.',

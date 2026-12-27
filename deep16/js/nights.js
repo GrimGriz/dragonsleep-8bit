@@ -35,7 +35,7 @@
         yield sc.narr([L.geirSit]); yield sc.by(W.geir, L.geir1, 'dry'); yield sc.by(W.geir, L.geir2, 'attentive');
         res.a = yield sc.askBy(W.geir, [L.ask], ['ASK ABOUT THE DROW', 'ASK ABOUT THE NAMES'], 'attentive');
         yield sc.by(W.geir, res.a === 0 ? L.drow : L.names, res.a === 0 ? 'uneasy' : 'grave'); if (HW.kingWalks(B) || there(B, 'king3')) yield sc.by(W.pyro, [L.king], 'attentive');
-      } else if (f.raidAlone) { yield sc.narr([L.alone[0]]); yield sc.by(W.sif, [L.alone[1]], 'survivor'); yield sc.by(W.hroar, [L.aloneH], 'survivor'); }
+      } else if (f.raidAlone) { yield sc.narr([L.alone[0]]); yield sc.by(W.sif, [L.alone[1]]); yield sc.by(W.hroar, [L.aloneH], 'survivor'); }
       else { yield sc.narr([L.brann]); yield sc.narr([f.knifeTaken ? L.knife : L.heddaPlain]); yield sc.by(W.hedda, [L.hedda], 'guarded'); }
     });
     return true;
