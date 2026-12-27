@@ -795,6 +795,14 @@ Three pieces, each alone in its own space with a gap round it:
 1 THE SEAL ON ITS FACE, three squares wide along the line that runs down-right: one great plug of pale dressed stone, fallen forward onto the paving, a hand and a half thick, cracked across into three. We see its back: rough, never dressed, its edges chewed by picks. None of the signs shows, they are under it.
 2 THE HOLE IT LEFT, a wall piece three squares wide along the same line and as tall as our seals' wall: the doorway's dressed edges clean, and nothing in it but dark, with a few grey threads of old silk hanging from the top.
 3 DRAG MARKS, one square, flat on the floor: two scraped lines where a heavy crate was pulled across paving, running down-right.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline on pieces 1 and 2 and no outline on the marks, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet of three cells, each anchored at the top vertex of its first square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places. (The block had lost its ending; the closing lines are its sister asks', the lanes desk, 2026-12-27.)
+
 ## 146. The drow's hold: silk walls, the shaft and its cut lines, the bare place (added 2026-12-23, a builder seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: the caves' web sheets for walls, a black hole with a shaded rim and thread drawn by the code, a pale square with four pressed corners (`deep16/js/warway.js`, floor `hw_drowhold`). Not sent.
 
 ATTACH, in this order: `deep16/art/cavescenery_p1.png`, `deep16/art/hwcavern_p1.png`, `deep16/art/hwstores_p1.png`.

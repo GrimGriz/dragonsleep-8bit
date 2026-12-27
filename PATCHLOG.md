@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-27
 
+- 2026-12-27 · `25137854` · shipped · main to live, 11 commits from `853455e0`: KNAVES AND BLADES, the hit points Aid took given back, the survivors' unheard voices, the farm valley's hamlet (the lanes desk) · *"Ship it"*
 - 2026-12-27 · `b9bde812` · the clock · A band of survivors picks a voice this save has not heard, while its kind has one; bench `rulings1227` (the lanes desk) · *"1-3 yes"*
 - 2026-12-27 · `b9bde812` · the clock · One of the farm valley's farms is a hamlet, and a made thing's feeding drives it out in about three saves of four; bench `rulings1227` (the lanes desk) · *"1-3 yes"*
 - 2026-12-27 · `b9bde812` · the difficulty · A save from before today has the hit points Aid took given back once, as it is read, a crawler's from before with them; bench `rulings1227` (the lanes desk) · *"7 sure"*
