@@ -12,7 +12,23 @@
   H.SLOTS = 3; H.V = 1; H.HEROES = ['barley', 'aurdin', 'vivian', 'lymen'];
   H.key = function (n) { return 'deep16.game.' + n; };
   H.cur = null; H.slot = 0; H.playing = false;
-  H.read = function (n) { var d = D.store.get(H.key(n)); if (!(d && d.v && Array.isArray(d.party) && d.party.length)) return null; H.ringNow(d); return d; };
+  H.read = function (n) { var d = D.store.get(H.key(n)); if (!(d && d.v && Array.isArray(d.party) && d.party.length)) return null; H.ringNow(d); H.aidBack(d); return d; };
+  // THE HIT POINTS AID TOOK, GIVEN BACK ONCE (RULED 2026-12-27, Griz, "7 sure"): till 12-23 Aid cast in a fight cost five of the maximum for good at the next long rest
+  // (js/roam.js R.aidOn has the mend). A save from before this is read with each of the party back at a max hit die a level, once (d.aidBack, kept as it is next saved). The
+  // sheet does not say who took them, so what a crawler drank before this comes back with it; what one drinks after stays drunk
+  H.fullHP = function (h, c) { // (a max hit die a level, less what the hero's own written sheet stands under it: Brann's and Hedda's two)
+    var of = function (x) { return x.lvl * Math.max(1, c.hd + DS.mod(x.abil.con)); }, was = (DS.DATA.heroes || {})[h.id] ? DS.R.makeHero(h.id, h.lvl) : null;
+    return of(h) - (was ? Math.max(0, of(was) - was.maxhp) : 0);
+  };
+  H.aidBack = function (d) {
+    if (d.aidBack) return d; d.aidBack = 1;
+    (d.party || []).forEach(function (h) {
+      var c = h && DS.R.CLASSES[h.cls]; if (!c || !h.abil || !(h.lvl > 0)) return;
+      var x = h.conds || {}, own = h.maxhp - (+x.aid || 0) - (+(x.fortified && x.fortified.hp) || 0) + (+(x.exhaustion && x.exhaustion.cut) || 0), up = H.fullHP(h, c) - own;
+      if (up > 0) { h.maxhp += up; if (h.hp > 0) h.hp += up; }
+    });
+    return d;
+  };
   // Winters' ring is the Ring of Water Walking since 2026-11-16 (js/counter.js C.WRING): a save written before it, the Ring of Binding on a finger or in the pack, reads as it
   H.ringNow = function (d) {
     var was = 'ringofbinding', now = 'ringwaterwalking';
@@ -42,7 +58,7 @@
   H.fresh = function (lead, made) {
     var R = DS.R, C = DS.DATA.config || {}, ids = lead && H.HEROES.indexOf(lead) >= 0 ? [lead] : H.HEROES.slice();
     var rec = { v: H.V, lead: ids[0], hired: ids.slice(), party: ids.map(function (id) { return made && made.id === id ? made : H.start(R.makeHero(id)); }), guests: [], inv: (C.startItems || []).map(function (s) { return { id: s[0], n: s[1] }; }),
-      silver: C.startSilver || 10, renown: 0, steps: 0, flags: {}, kills: {}, world: null, at: { town: 'silverton', gate: 'west', sq: null, dir: null }, made: Date.now(), saved: 0 };
+      silver: C.startSilver || 10, renown: 0, steps: 0, flags: {}, kills: {}, world: null, at: { town: 'silverton', gate: 'west', sq: null, dir: null }, made: Date.now(), saved: 0, aidBack: 1 };
     if (H.freshLvl && !lead) H.raise(rec, H.freshLvl); // (a show's door that names its level: js/roam.js WetShow, &lvl=)
     return rec;
   };

@@ -871,7 +871,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     } catch (eq) { D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(eq); return; }
     D.highway.wheelWake = wakeq; SCq.CLOCK.when = whenq; delete SCq.onFight; Kq.done(); return;
   }
-  // A PURSE WON AT CARDS (mode=purse1224; js/company.js CO.purseDoor, deep16/?purse=<n>&lead=<who>, LONE KING's link): the number read and capped, the pick opened on the one who sat
+  // A PURSE WON AT CARDS (mode=purse1224; js/company.js CO.purseDoor, deep16/?purse=<n>&lead=<who>, KNAVES AND BLADES's link): the number read and capped, the pick opened on the one who sat
   // down, the NEW GAME begun with that silver and the lead alone; spent once, and a NEW GAME without it has the start's ten
   if (get('mode', '') === 'purse1224') {
     var Kp = roadKit(), COp = D.company;
@@ -24208,6 +24208,46 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     var preRB = document.createElement('pre'); preRB.id = 'out'; preRB.textContent = 'BENCH16 ' + JSON.stringify(repRB);
     document.body.appendChild(preRB);
     return;
+  }
+  // THE RULINGS OF 2026-12-27 (mode=rulings1227; the lanes desk): a voice not yet heard (js/survivors.js SV.heard), the farm valley's hamlet (js/hunger.js HG.VALLEY), and the hit
+  // points Aid took given back once as a save is read (js/house.js H.aidBack)
+  if (get('mode', '') === 'rulings1227') {
+    var rep27 = { checks: [], errors: [] }, mem27 = {}, st27 = [D.store.get, D.store.set, D.music], W27 = D.world, H27 = D.hunger, V27 = D.survivors, N27 = D.snootroad, Ho27 = D.house, R27 = window.DS.R;
+    var ok27 = function (what, v) { rep27.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return mem27[k] ? JSON.parse(mem27[k]) : null; }; D.store.set = function (k, v) { mem27[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      H27.on = true; if (N27) N27.on = true; D.seed = 1227; W27.index(); W27.use('world'); var S27 = W27.load('?fresh&far'), T27 = 24 * 24 + 12; S27.madeFed = {};
+      var all27 = function () { return H27.sim(T27).ref.concat(H27.more ? H27.more(T27) : []).sort(function (a, b) { return a.t0 - b.t0; }); };
+      // 1. every band of 60 saves met in turn: no voice twice while its kind has one unheard; a met band keeps its own; one met before the keeping is told as it was
+      var early = [], moved = 0, old = 0, nB = 0, both = 0;
+      for (var s = 1; s <= 60; s++) {
+        S27.seed = s; S27.t = T27; S27.metRef = []; S27.svWho = {}; var said = {}, kept = {};
+        all27().forEach(function (r) {
+          var k = r.zone === 'snoot' ? 'snoot ' + r.kind : 'made ' + r.kind, n = V27.speakers(r).length, id = V27.speaker(r).id, o = said[k] = said[k] || {}; nB++;
+          if (o[id] && Object.keys(o).length < n && V27.speakers(r).some(function (x) { return !o[x.id]; })) early.push(s + ' ' + k + ' ' + id);
+          o[id] = 1; V27.hear(r); S27.metRef.push(r.id); kept[r.id] = id;
+        });
+        all27().forEach(function (r) { if (V27.speaker(r).id !== kept[r.id]) moved++; });
+        if (Object.keys(said).some(function (k) { return Object.keys(said[k]).length > 1; })) both++;
+        S27.svWho = {}; all27().forEach(function (r) { if (V27.speaker(r).id !== V27.drawn(r, V27.speakers(r)).id) old++; });
+      }
+      ok27('1 ' + nB + ' bands met in turn over 60 saves: a voice said again with one unheard ' + early.length + ' times (' + early.slice(0, 3).join(', ') + '); ' + moved + ' met bands changed speaker; ' + old + ' met before the keeping told otherwise; ' + both + ' saves heard two of a kind', nB > 300 && !early.length && !moved && !old && both > 50);
+      // 2. the hamlet: how often it is driven out, to where, and the miller heard
+      var nH = 0, to = {}, who = {}, twice = 0; S27.metRef = []; S27.svWho = {};
+      for (var q = 1; q <= 200; q++) { S27.seed = q; var hs = H27.sim(39 * 24 + 12).ref.filter(function (r) { return r.kind === 'hamlet'; }); if (hs.length) nH++; if (hs.length > 1) twice++; hs.forEach(function (r) { to[r.to] = 1; who[V27.speaker(r).id] = 1; }); }
+      ok27('2 a hamlet driven out in ' + nH + ' of 200 saves by day 40, for ' + Object.keys(to) + ', told by ' + Object.keys(who).sort() + '; twice in one save ' + twice, nH > 100 && Object.keys(to).join() === 'silverton' && !!who.first && !!who.miller && !twice);
+      // 3. Aid's hit points. Every hero at every level stands at what the mend works to, so it never raises a whole sheet
+      var offH = []; Object.keys(window.DS.DATA.heroes).forEach(function (id) { for (var lv = 1; lv <= 10; lv++) { var h; try { h = R27.makeHero(id, lv); } catch (e) { offH.push(id + ' ' + e); return; } var m0 = h.maxhp; Ho27.aidBack({ party: [h] }); if (h.maxhp !== m0) offH.push(id + ' ' + lv + ': ' + m0 + ' to ' + h.maxhp); } });
+      ok27('3a a whole sheet read is left as it is, every hero, levels 1 to 10 (' + offH.slice(0, 6).join('; ') + ')', !offH.length);
+      var rec = Ho27.fresh(); Ho27.raise(rec, 7); var full = rec.party.map(function (h) { return h.maxhp; }), mx = function (r) { return r.party.map(function (h) { return h.maxhp; }).join(); };
+      delete rec.aidBack; rec.party[0].maxhp -= 15; rec.party[0].hp = 3; rec.party[1].conds.aid = 5; rec.party[1].hp = rec.party[1].maxhp; /* (cast and not yet slept on: the mark and not the five) */ rec.party[2].maxhp -= 10; rec.party[2].hp = 0; rec.party[2].ko = true; Ho27.exhaust(rec.party[3], 4); var cut3 = rec.party[3].maxhp;
+      D.store.set(Ho27.key(1), rec); var r1 = Ho27.read(1), ok1 = r1.party[0].maxhp === full[0] && r1.party[0].hp === 18 && r1.party[1].maxhp === full[1] + 5 && r1.party[2].maxhp === full[2] && r1.party[2].hp === 0 && r1.party[3].maxhp === cut3 && r1.aidBack === 1;
+      ok27('3b a hurt save read: ' + full.join() + ' made ' + mx(rec) + ', read ' + mx(r1) + ' (the second aided, the fourth at half for exhaustion)', ok1);
+      r1.party[0].maxhp -= 5; D.store.set(Ho27.key(1), r1); var r2 = Ho27.read(1);
+      ok27('3c once: five drunk after it stay drunk (' + mx(r1) + ', read ' + mx(r2) + '); a new game never asks (' + Ho27.fresh().aidBack + ')', mx(r1) === mx(r2) && Ho27.fresh().aidBack === 1);
+    } catch (e27) { rep27.errors.push(String(e27 && e27.stack || e27).slice(0, 900)); }
+    H27.on = false; if (N27) N27.on = false; D.store.get = st27[0]; D.store.set = st27[1]; D.music = st27[2];
+    var pre27 = document.createElement('pre'); pre27.id = 'out'; pre27.textContent = 'BENCH16 ' + JSON.stringify(rep27); document.body.appendChild(pre27); return;
   }
   // THE SURVIVORS' SPEAKERS (mode=voices1222; the seat voices-1222, 2026-12-22, Griz off his Lymen playthrough: "The only escapees I encountered during my lymen playthrough all
   // said the same thing", "i do want variant speakers, lane it"): js/survivors.js SV.SPEAKERS, SV.SNOOT.SPEAKERS, SV.speaker, a door each in SV.BEATS (v<id>)

@@ -332,6 +332,21 @@
   };
   SV.speaker = function (r) {
     var l = SV.speakers(r), pin = SV.pinWho && l.filter(function (s) { return s.id === SV.pinWho; })[0]; if (pin) return pin;
+    var S = W.state(), was = S && S.svWho && S.svWho[r.id], kept = was && l.filter(function (s) { return s.id === was; })[0]; if (kept) return kept; // (met: the one who spoke, for good)
+    if (S && l.length > 1 && (S.metRef || []).indexOf(r.id) < 0) { var got = SV.heard(), nw = l.filter(function (s) { return !got[SV.voiceKey(r, s.id)]; }); if (nw.length) l = nw; } // (not met yet: a voice this save has not heard, while its kind has one)
+    return SV.drawn(r, l);
+  };
+  // A VOICE NOT YET HEARD (RULED 2026-12-27, Griz, "1-3 yes", on "should a band pick a voice you haven't heard yet in that save?"): a band not met yet draws among its kind's voices
+  // this save has not heard, and among all of them once every one has spoken. S.svWho keeps who spoke for each band met (SV.hear, as its talk opens), so a met band never
+  // changes its speaker; one met before this was kept is told by the old draw, which is the one that spoke
+  SV.voiceKey = function (r, id) { return (r.zone === 'snoot' ? 'snoot' : 'made') + ' ' + r.kind + ' ' + id; };
+  SV.heard = function () {
+    var S = W.state(), out = {}, met = (S && S.metRef) || [], who = (S && S.svWho) || {}; if (!met.length) return out;
+    HG.sim(S.t).ref.concat(HG.more ? HG.more(S.t) : []).forEach(function (r) { if (met.indexOf(r.id) >= 0) out[SV.voiceKey(r, who[r.id] || SV.drawn(r, SV.speakers(r)).id)] = 1; });
+    return out;
+  };
+  SV.hear = function (r) { var S = W.state(); if (!S) return; (S.svWho = S.svWho || {})[r.id] = SV.speaker(r).id; if (W.save) W.save(); };
+  SV.drawn = function (r, l) { // (one of a list, by the band's own hash)
     var S = W.state(), h = hash(((S && S.seed) >>> 0) + '#' + r.id + '@' + (r.hex0 || []).join(',') + '#who'); h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h ^= h >>> 12; h = Math.imul(h, 0x297a2d39); h = (h ^ (h >>> 15)) >>> 0;
     return l[h % l.length];
   };
@@ -490,7 +505,7 @@
     var S = W.state(), f = SV.find(bt.zones || bt.zone, bt.kinds, S, bt.who), as = null;
     if (!f && bt.who) { as = bt.kinds[0]; f = SV.find(bt.zones, ['farm'], S); } // (no save of the 400 has a hamlet a made thing fed on: a farm's band stands in, met as one)
     if (!f) { if (W.scene) W.scene.say('No band of that ground and kind in 400 saves.'); return; }
-    S.seed = f.seed; S.metRef = []; S.madeFed = {}; S.t = f.r.t0 + 3; S.today = 0; S.todayHex = 0;
+    S.seed = f.seed; S.metRef = []; S.svWho = {}; S.madeFed = {}; S.t = f.r.t0 + 3; S.today = 0; S.todayHex = 0;
     var live = HG.refugees().filter(function (x) { return x.id === f.r.id; })[0] || f.r; if (as) live = Object.assign({}, live, { kind: as }); SV.pinWho = bt.who || 'first'; /* (the beats of 11-14 keep each kind's first speaker: their cards ask about those words) */ S.at = live.hex.slice(); S.pos = null; S.from = null; S.rv = null;
     var pt = W.hc ? W.hc(S.at[0], S.at[1]) : null; // (the party stood in the band's hex, the camera on it: THE WORLD behind the talk is the place it happened -- js/wagon.js Wg.play's way)
     if (pt) { try { var sc0 = W.scene, lk = sc0.lookAt(pt[0], pt[1]); sc0.cam.cx = lk[0]; sc0.cam.cy = lk[1]; } catch (e) { /* (the camera only) */ } }
@@ -539,7 +554,7 @@
   };
   SV.arrivePlay = function* (B) {
     var r = SV.next, S = W.state(), site = SV.siteOf(D.roam.def), A = SV.ARRIVE[site]; SV.next = null; if (!r || !A) return;
-    (S.metRef = S.metRef || []).push(r.id); W.save();
+    SV.hear(r); (S.metRef = S.metRef || []).push(r.id); W.save();
     var MW = W.Mworld(), sx = MW && MW.sites.filter(function (s) { return s.id === site; })[0];
     var live = Object.assign({}, r, { pt: r.toPt.slice(), hex: sx && sx.hex ? sx.hex.slice() : (r.hex0 || [0, 0]).slice(), there: true, arrivedAt: site });
     SV.trail('the ' + r.kind + ' band ' + r.id + ' in at ' + A.place + ' at ' + (D.house && D.house.clockAt ? D.house.clockAt(r.arrive) : r.arrive) + ', the party there (since ' + (D.house && D.house.clockAt ? D.house.clockAt(S.svAt.since) : S.svAt.since) + ')');
@@ -565,7 +580,7 @@
     var t = f.r.arrive + (bt.arrive === 'inn' ? 1 : 0.5);
     if (bt.arrive === 'inn') In.play({ key: In.KEY, at: [24, 17], day: W.dayAt(t), hour: t % 24, inside: true, lvl: SV.LVL, flags: { reachedInn: 1, gennetNamed: 1, mealHad: 1 } });
     else { C.servicePlay({ hours: 1, door: 'inn:cassia', t: t, flags: { councilNotice: 1, councilSeen: 1 } }); if (H.cur) SV.raise(H.cur.party); }
-    var S = W.state(); S.seed = f.seed; S.metRef = []; S.madeFed = {}; S.t = t; S.svAt = { site: bt.arrive, since: f.r.arrive - 1 }; W.save();
+    var S = W.state(); S.seed = f.seed; S.metRef = []; S.svWho = {}; S.madeFed = {}; S.t = t; S.svAt = { site: bt.arrive, since: f.r.arrive - 1 }; W.save();
     if (In) In.pinned = bt.dice ? bt.dice.slice() : null;
   };
   var stepA0 = W.onStep;

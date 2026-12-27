@@ -24,6 +24,10 @@
   HG.ODDS = { hamlet: 0.9, farm: 0.6, road: 0.2, bare: 0.05 }; // (his: 90, 60, "around 5%"; a road's hex 20 -- the seat's number, his "You had stated 25% for the roads I think, and I was agreeing with it": the seat had said 20)
   HG.AVOID = ['silverton']; // (RULED 11-14, Griz: "1 - they avoid silverton": no marker enters the town's own hex, and its farmland there is nobody's meal)
   HG.DAWN = 6; HG.CART = 17; HG.STAY = 48; HG.CHARGE = 24; HG.TERRFARMS = 3; // (the dawn's hour; a cart's miles a day; hours the survivors keep at a refuge; hours a fed hyena making is charged; the farms a farmland hex with none of the scatter's holds)
+  // THE FARM VALLEY'S HAMLET (RULED 2026-12-27, Griz, "1-3 yes", on "should a made thing's feeding ever drive one out? None does now, so you never meet the miller"): the scatter's
+  // two hamlets stand south by the Pit, out of any making's reach, so one of the three stood in for this farmland hex is a hamlet, on the makings' way (fed on in about three
+  // saves of four; its people make for Silverton). It is on no map by name: which hex is the lanes desk's
+  HG.VALLEY = '22,8';
   HG.REFUGES = ['inn', 'pit', 'silverton'];
   HG.HYENA = 'gnollhills'; // (the making whose ground's table is the gnoll hills': the mirror hyenas)
   var DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
@@ -46,7 +50,7 @@
     var by = {}, sc = B.scatter, kinds = (sc && sc.kinds) || [];
     ((sc && sc.feats) || []).forEach(function (f, i) { var kd = kinds[f[0]]; if (kd !== 'farm' && kd !== 'hamlet') return; var k = K(f[3], f[4]); (by[k] = by[k] || []).push({ id: 's' + i, kind: kd }); });
     var shun = HG.shunned(MW); Object.keys(shun).forEach(function (k) { delete by[k]; });
-    Object.keys(MW.hex).forEach(function (k) { var e = MW.hex[k]; if (e.t === 'farms' && !by[k] && !shun[k]) { by[k] = []; for (var i = 0; i < HG.TERRFARMS; i++) by[k].push({ id: 't' + k + '#' + i, kind: 'farm' }); } });
+    Object.keys(MW.hex).forEach(function (k) { var e = MW.hex[k]; if (e.t === 'farms' && !by[k] && !shun[k]) { by[k] = []; for (var i = 0; i < HG.TERRFARMS; i++) by[k].push({ id: 't' + k + '#' + i, kind: k === HG.VALLEY && !i ? 'hamlet' : 'farm' }); } });
     Object.keys(by).forEach(function (k) { by[k].sort(function (a, b) { return (a.kind === 'hamlet' ? 0 : 1) - (b.kind === 'hamlet' ? 0 : 1); }); }); // (a hamlet first: the bigger light)
     FARMS.src = MW; FARMS.by = by; return by;
   };
@@ -143,7 +147,7 @@
     return out;
   };
   HG.meet = function (scene, r) {
-    var S = W.state(); (S.metRef = S.metRef || []).push(r.id); W.save(); if (D.sfx) D.sfx('confirm');
+    var S = W.state(); if (D.survivors && D.survivors.hear) D.survivors.hear(r); (S.metRef = S.metRef || []).push(r.id); W.save(); if (D.sfx) D.sfx('confirm');
     if (D.survivors && D.survivors.open && D.survivors.open(scene, r)) return; // (THE SURVIVORS' TALK, 11-14, his "Portrait talk": js/survivors.js; the card below where no game is up)
     scene.card(['{y}On the way{/}, ' + W.timeOfDay() + ':', ''].concat(HG.card(r)).concat([D.keys ? D.keys('{g}E{/}: go on') : 'E: go on']));
   };
