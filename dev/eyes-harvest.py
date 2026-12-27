@@ -56,6 +56,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def end_headers(self): self.send_header('Cache-Control', 'no-store'); super().end_headers()
 def serve():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+    http.server.ThreadingHTTPServer.request_queue_size = 256  # (as dev/card-door.py: the default backlog of 5 refused the game's scripts on Windows with several pages loading at once -- dev/cards-probe.py RED on Griz's PC, 2026-12-27)
     httpd = http.server.ThreadingHTTPServer(('127.0.0.1', port), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, 'http://127.0.0.1:%d/' % port
