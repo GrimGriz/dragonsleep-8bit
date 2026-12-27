@@ -111,3 +111,9 @@ room: the lanes desk of 2026-12-27, a Claude Code desktop Code tab on ggpc (conf
 3. **The place is not Rhollor's prison.** The wiki has the Warded Fort as a war-era forward base, warded *"to keep both sides out"* (CANON 08-27). Beat 6 has Rhollor come out of it. How he comes to be inside is not on a page.
 4. **A clash, his to settle.** On 11-15 he had the Old One's wagon reach the Tower after she has left: *"Mirelle is up behind Ripples, this is after she's gone"* (CANON, `the-sisters.md` Horizon). On 12-25 the wagon meets her there. The later word is taken as standing until he says; the wiki is not edited.
 5. **Not said on 12-25:** whether Mirelle lives through beat 4, where the entourage is torn up. The wiki has her flip and die preventing the Old One's avatar (CANON 08-12b, a default without intervention).
+
+## Ruled, 2026-12-27 (the lanes desk)
+
+- **A turn, not the ending.** Asked "is it the ending, or a turn into the last stretch?", Griz: *"4 more stretch"*.
+- **The wagon meets Mirelle at the Tower;** 12-25 stands over 11-15's "this is after she's gone". Griz: *"5 we'll go with meeting her there"*. The realm wiki's Horizon line in `the-sisters.md` is the Cowork seat's to turn.
+- **Still open:** whether Mirelle lives through beat 4; how Rhollor comes to be inside the fort; what stretch comes after.

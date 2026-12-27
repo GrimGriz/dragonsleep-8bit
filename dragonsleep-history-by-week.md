@@ -175,3 +175,4 @@ room: compiled 2026-11-07 ~02:30Z by the lanes desk (a Claude Code desktop Code 
 - 12-25 THE FIRST BOTS FROM OUTSIDE: CosMu's four, with faces of their own, at THE COSMU CLAUSE; and the rules re-made from his own play: splash damage, the armed ace, the queen who leads her jacks and kings.
 - 12-25 THE WARDED FORT SEEN PAST: Mr. Ripples' end poured whole in one message and laid out in eight beats, a cut-away for the player (a cloud seat; a draft, nothing built).
 - 12-25 to 12-26 LONE KING IN THE HEX: the felt tables seat one of the party for the party's silver; four tricks by skill; a cheat fights for his chair on the sand, a stronger man each time; High Roller for beating Papa; Reginald, a cheat you can catch.
+- 12-27 LONE KING becomes KNAVES AND BLADES, his name for it; survivors' voices stop repeating, and a hamlet can be driven out; the hit points Aid took come back once; the Warded Fort scene ruled a turn, not the ending.

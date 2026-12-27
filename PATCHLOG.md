@@ -2,6 +2,19 @@
 
 What landed, newest first, one line each: **date · commit · lane · one sentence · his word** when there is one. **A line is a line** (RULED 10-06, on a consult and its fork: 20 of the first 55 ran past 400 characters): the hash, one sentence of what, his words verbatim; the files, the numbers and the why are the bolt's and the commit's. The lines before this rule stand as written. **The gate warns, never RED, on a new line past 400 characters** (RULED 2026-11-17, Griz: *"warning"*; `dev/check.py`, the lines in a tree that `origin/main` doesn't have): trim the what, never his words. A lane is a live handoff at `..\handoff-*.md`, named by its title (the table at the head of the todo is the list); "the house" is the gate, the build and the repo. When an item lands it is cut from its lane and from `..\dragonsleep-todo-2026-10-03.md` and written here (RULED 2026-10-06, Griz: *"I'm on board"*). The story of each line is in the bolt (`..\weaving-room\dragonsleep-8bit.md`); before 2026-10-03, `git log` and the bolt are the record. A line is never edited once written. A ruling that something stays as it is gets a line too, marked `ruled`.
 
+## 2026-12-27
+
+- 2026-12-27 · `b9bde812` · the clock · A band of survivors picks a voice this save has not heard, while its kind has one; bench `rulings1227` (the lanes desk) · *"1-3 yes"*
+- 2026-12-27 · `b9bde812` · the clock · One of the farm valley's farms is a hamlet, and a made thing's feeding drives it out in about three saves of four; bench `rulings1227` (the lanes desk) · *"1-3 yes"*
+- 2026-12-27 · `b9bde812` · the difficulty · A save from before today has the hit points Aid took given back once, as it is read, a crawler's from before with them; bench `rulings1227` (the lanes desk) · *"7 sure"*
+- 2026-12-27 · `a10aad58` · the second game's house · The card game is KNAVES AND BLADES, on its pages, in the Hex and on its cards; its saves and addresses unchanged (the lanes desk) · *"10 knaves and blades"*
+- 2026-12-27 · `272fe5c1` · eyes on the screen · A card that asks him to judge words opens a door in the game, not the scene simulator (the lanes desk) · *"1-3 yes"*
+- 2026-12-27 · `f61baf14` · the gate · GitHub's gate may run 120 minutes; the probes' shared web server no longer refuses the game's scripts on Windows, which had `cards-probe` RED on his PC (the lanes desk) · *"9 yes"*
+- 2026-12-27 · ruled · the clock · The Warded Fort scene is a turn into more of the road, not the ending (the lanes desk) · *"4 more stretch"*
+- 2026-12-27 · ruled · the clock · The Old One's wagon meets Mirelle at the Tower; 12-25 stands over 11-15 (the lanes desk) · *"5 we'll go with meeting her there"*
+- 2026-12-27 · ruled · the second game's house · Galton Vair is the richest gambler in the house; art ask 157 good to go, both halves (the lanes desk) · *"6 he can be the richest - his main deal is sending slaves to castegut for the dominion"*
+- 2026-12-27 · ruled · the story build · The holiday's settings stay: the Skylights' fall, the start day, the vault doors (the lanes desk) · *"8 leave for now"*
+
 ## 2026-12-26
 
 - 2026-12-26 · ruled · the second game's house · Reginald ships with a borrowed face; Vair plays at the empty felt, dearer than Papa's, when his face comes; LONE KING's log names a splashed king first (a cloud seat) · *"Yes to leans"*

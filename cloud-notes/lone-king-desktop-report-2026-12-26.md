@@ -20,7 +20,7 @@ A cloud seat he opened himself, no desk, on `claude/sleepy-cori-yrlfjw`. It coul
 
 1. **The last one sitting with less than they brought.** A gambler far ahead can get up with the money, the rest go broke, and the game says "You clear the table" over 4 silver. *Lean: "The table breaks up" when you leave with less than the buy-in; High Roller at Papa's stands either way.*
 2. **Vair's table, once his face is back** (ruled: he plays at the empty felt, dearer than Papa's). His ante, his company, his way of playing. *Leans: 50 a hand, 1,000 silver to sit; company of Papa's kind; very patient, no tell.*
-3. **The name.** Asked three times, never answered. LONE KING is on every page and in the contest.
+3. **The name.** Asked three times, never answered. LONE KING is on every page and in the contest. **ANSWERED 2026-12-27, Griz: *"10 knaves and blades"*: KNAVES AND BLADES everywhere a player reads it.**
 4. **The silver at the Rail.** Since the queen leads, a careless player gains about 34% there. It is about 7 silver a game. *Lean: leave it.*
 5. **The stream table** (three viewers join by a link): he said *"Cloud flare and stream test will have to wait"*. It needs a free Cloudflare account, made on the PC. The design is the seat's, not ruled: his browser runs the game, a small relay passes moves, each player is sent only their own hand; a way to hide his hand on screen; a filter on names; a bot sits in for anyone who drops.
 6. **The other drafts to overrule** are listed at the end of the spec.

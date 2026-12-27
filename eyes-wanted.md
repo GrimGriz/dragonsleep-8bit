@@ -45,8 +45,6 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
-- **2026-12-27, the lanes desk: the farm valley's hamlet on the road** (`deep16/js/hunger.js` HG.VALLEY). A made thing can now drive a whole hamlet out, in about three saves of four, so the miller and the woman of the hamlet are met in play. Where: `deep16/?survivorsshow&beat=vmiller&lvl=3`. Judge: does a whole hamlet on the road read bigger than one farm's cart? His words: *"1-3 yes"*, on *"you never meet the miller"*. (The unheard voices and the Aid mend are bench `rulings1227`'s; no card.)
-
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the third (a cloud seat, on his "Agree with the leans") went through the 1 entry that stood here: `eyes-bot-workshop-1224`, by his hands. Nothing cut as moot.)*
 
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the second (a cloud seat, before the ship, on his "Yes, build Holding Court and the tells, then ship") went through the 1 entry that stood here: `eyes-lone-king-1224`, by his hands. Benched, no card: the rules, the tells' odds, the court's tax (dev/cards-probe.py), the purse into a NEW GAME (purse1224). Nothing cut as moot.)*
