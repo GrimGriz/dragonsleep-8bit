@@ -1,7 +1,7 @@
 """KNAVES AND BLADES, the card game by itself, checked (2026-12-24; deep16/cards.html, its rules deep16/cards-rules.js): each rule on a made table and sixty whole
 games at each of the four (dev/cards-rules-checks.js), then the page plays the first table and the last to an end through its own cards and buttons
 (cards.html?probe=<table>). Run alone: python dev/cards-probe.py -- ok or FAIL lines, exit 1 on a FAIL. It reads and writes no save."""
-import asyncio, html as H, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
+import asyncio, html as H, importlib.util, json, os, re, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import bench16
@@ -30,11 +30,33 @@ def found(text):
     return json.loads(H.unescape(m.group(1))) if m else None
 
 
+FLOOR = "window.D16 && D16.roam && D16.roam.def && D16.roam.def.hexIn === 2 && document.readyState === 'complete' && D16.top() && D16.top().roam && D16.top().roam.token && D16.top().roam.mode === 'walk'"
+
+
+async def chair(pg):
+    """E at the felt, the third of the party into the chair, and the table up: the keys going to it, the hand dealt, the row asked for. Each step waits for the thing itself, and a key
+    the floor did not take is pressed again: on fixed waits a slow machine pressed ahead of the table (12-27: gates RED on it, and GREEN alone)."""
+    asked = "() => { var q = D16.top().req; return !!(q && q.prompt && /WHO SITS DOWN/.test([].concat(q.prompt.lines).join(' '))); }"
+    for key, there in (('KeyE', asked), ('Digit3', "() => !!document.querySelector('iframe')")):
+        end = time.monotonic() + 40
+        while not await pg.evaluate(there):
+            if time.monotonic() > end: raise RuntimeError('the chair: %s pressed for 40 seconds and nothing came of it: %s' % (key, await pg.evaluate("() => JSON.stringify({ top: D16.top().kind || (D16.top().roam ? 'roam ' + D16.top().roam.mode : '?'), asked: D16.top().req && D16.top().req.prompt && D16.top().req.prompt.lines, frames: document.querySelectorAll('iframe').length, at: D16.roam.def && D16.roam.def.key })")))
+            if key == 'KeyE': await pg.evaluate("() => { var B = D16.top(); if (B && B.roam && !B.req) { B.roam.path = null; B.roam.token.x = 7; B.roam.token.y = 5; B.roam.fw = [1, 0]; } }")
+            await pg.keyboard.press(key)
+            try: await pg.wait_for_function(there, timeout=8000) # (long: a second E on a question that was only slow to come would answer it)
+            except Exception as e:
+                if 'Timeout' not in str(e): raise
+                if key == 'Digit3' and await pg.evaluate("() => !D16.top().req"): await pg.wait_for_selector('iframe', state='attached', timeout=20000)
+    f = await (await pg.wait_for_selector('iframe', timeout=20000)).content_frame(); await f.wait_for_selector('#go'); await f.evaluate("() => { CARDS.st.fast = true; CARDS.st.sound = false; }")
+    await pg.wait_for_function("() => { var g = D16.top(); return g.kind === 'cards' && g.up && document.activeElement === g.fr; }", timeout=20000)
+    await f.wait_for_function("() => /Lay these/.test(document.getElementById('acts').textContent) && document.querySelector('#hand button.card')", timeout=20000); return f
+
+
 async def hexfloor(br, base):
     """The same game as a felt table in the Hex (12-25, js/felt.js, cards.html?host): E at the Rail, a chair taken, a table played by keys and buttons, the silver to the coin."""
     out, errs = [], []
     pg = await (await br.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-    await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=30'); await pg.wait_for_function("window.D16 && D16.roam && D16.roam.def && D16.roam.def.hexIn === 2", timeout=40000)
+    await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=30'); await pg.wait_for_function(FLOOR, timeout=60000)
     # the chair's own words, FT.sit stepped by hand with a stand-in for the page
     said = json.loads(await pg.evaluate("""() => { var D = D16, F = D.felt, B = D.scenes.find(function (s) { return s.roam; }), R0 = B.roam, nosharp = (R0.flags['hex:sharp'] = 1, F.die = function () { return 1; }), G = F.Game, day = D.hours.day, h0 = D.hours.clockAt(B) || 12, o = {}, T = F.TABLES, res = null, made = 0;
       var run = function (T, ans, silver) { R0.silver = silver; B.cards = []; var g = F.sit(B, T), v, st, ask = null, n = 0; while (n++ < 90) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) { ask = st.value.prompt; v = ans; } } return { silver: R0.silver, said: (B.cards || []).map(function (c) { return c.lines.join(' '); }).join(' '), ask: ask && ask.opts.map(function (q) { return q.label; }) }; };
@@ -55,15 +77,16 @@ async def hexfloor(br, base):
     out.append((said['cap'] == {'silver': 80, 'won': True} and fake == {'was': False, 'done': True, 'res': None, 'frames': 0}, 'never more back than four chairs brought, no word heard but the table\'s own, a silent page closed: %s %s' % (said['cap'], fake)))
     # and for real: up to the Rail, E, a chair, the four laid by keys alone, then out at the first pot taken
     await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }), t = B.roam.token; B.roam.silver = 30; B.cards = []; t.x = 7; t.y = 5; B.roam.fw = [1, 0]; }"); await pg.wait_for_timeout(300)
-    await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(500); await pg.keyboard.press('Digit3'); await pg.wait_for_timeout(200)
-    if not await pg.query_selector('iframe'): await pg.keyboard.press('KeyE')
-    f = await (await pg.wait_for_selector('iframe', timeout=9000)).content_frame(); await f.wait_for_selector('#go'); await f.evaluate("() => { CARDS.st.fast = true; CARDS.st.sound = false; }")
+    f = await chair(pg)
     lawful = await f.evaluate("() => CARDS.S.P[0].hand.filter(function (c) { return [1, 14].indexOf(LoneKing.rank(c)) < 0; }).length")
-    await pg.keyboard.press('ArrowDown')
-    for _ in range(4): await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(60)
+    log = "() => { window.KEYS = []; window.addEventListener('keydown', function (e) { var a = document.activeElement; KEYS.push(e.code + ' at ' + a.tagName + ' ' + (a.id || a.textContent.slice(0, 14))); }, true); }"
+    await pg.evaluate(log); await f.evaluate(log); await pg.keyboard.press('ArrowDown')
+    for _ in range(4): # (the table is drawn anew under each card laid, and the cursor is put back a beat after: a key inside that beat only puts it back itself)
+        await f.wait_for_function("() => document.activeElement && document.activeElement.tagName === 'BUTTON'", timeout=20000); await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(60)
+    await f.wait_for_function("() => document.activeElement && document.activeElement.tagName === 'BUTTON'", timeout=20000)
     laid = await f.evaluate("() => [document.querySelectorAll('.me .row .card').length, !document.getElementById('go').disabled]"); await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(100)
     went = await f.evaluate("() => CARDS.S.P[0].front.filter(function (c) { return c != null; }).length")
-    out.append((laid[1] and went == min(4, lawful), 'the arrows and E alone lay the opening row: %s of %s, the button lit %s' % (went, min(4, lawful), laid[1])))
+    out.append((laid[1] and went == min(4, lawful), 'the arrows and E alone lay the opening row: %s of %s, the button lit %s%s' % (went, min(4, lawful), laid[1], '' if went else '; the keys heard, floor then table: %s %s, laid %s, %s' % (await pg.evaluate('() => KEYS'), await f.evaluate('() => KEYS'), laid, await f.evaluate("() => document.getElementById('acts').textContent + ' | ' + document.querySelector('#hand').textContent.slice(0, 80)")))))
     host = json.loads(await f.evaluate("() => JSON.stringify({ house: CARDS.S.house, purse: document.getElementById('purse').textContent, who: document.querySelector('.me .who').textContent })"))
     await f.evaluate("() => { document.querySelector('#leave button').click(); }"); end = None
     for _ in range(600):
@@ -83,20 +106,22 @@ async def tricks(br, base):
     out, errs = [], []
     async def seat(silver='100', init=''):
         pg = await (await br.new_context(viewport={'width': 1280, 'height': 720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-        await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=' + silver); await pg.wait_for_function("window.D16 && D16.roam && D16.roam.def && D16.roam.def.hexIn === 2", timeout=40000)
+        await pg.goto(base + 'deep16/?roam=hex&floor=2&silver=' + silver); await pg.wait_for_function(FLOOR, timeout=60000)
         await pg.evaluate("() => { var D = D16, B = D.scenes.find(function (s) { return s.roam; }), t = B.roam.token; t.x = 7; t.y = 5; B.roam.fw = [1, 0]; B.roam.flags['hex:sharp'] = 1; B.roam.flags['hex:sharpDay'] = D.hours.day(); window.BOUTS = []; window.ENDS = []; D.hex.bout = function* (B, r) { BOUTS.push(r.c.foe); yield 1; return ENDS.shift(); }; D.hex.toDavos = function* (B, u) { window.DAVOS = u.name; yield 1; }; " + init + " }")
-        await pg.keyboard.press('KeyE'); await pg.wait_for_timeout(500); await pg.keyboard.press('Digit3'); await pg.wait_for_timeout(200)
-        if not await pg.query_selector('iframe'): await pg.keyboard.press('KeyE')
-        f = await (await pg.wait_for_selector('iframe', timeout=9000)).content_frame(); await f.wait_for_selector('#go'); await f.evaluate("() => { CARDS.st.fast = true; CARDS.st.sound = false; }"); return pg, f
-    async def to(pg, f, want): # (the page's own buttons till it asks for an attack, or for a row)
-        for _ in range(300):
+        return pg, await chair(pg)
+    async def to(pg, f, want): # (the page's own buttons till it asks for an attack, or for a row: by the clock, since a dealt game may take five or six rounds to it)
+        end = time.monotonic() + 90; k = ''
+        while time.monotonic() < end:
             k = await f.evaluate("""(want) => { if (document.getElementById('dlg').open) return 'box'; var a = document.getElementById('acts'), t = a.textContent, g = document.getElementById('go'), k = /Lay these/.test(t) ? 'lay' : /End my turn/.test(t) ? 'hit' : /Hold it/.test(t) ? 'joker' : /Done/.test(t) ? 'swap' : ''; if (!g || (k === want && CARDS.S.dealt)) return g ? k : '';
               if (k === 'lay') { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); } else if (k === 'joker') a.children[1].click(); else if (k === 'swap') g.click(); else if (k === 'hit') g.click(); return ''; }""", want)
             if k == want: return True
             await pg.wait_for_timeout(50)
-        return False
+        raise RuntimeError('the table never asked for %s in 90 seconds; it stood at %r' % (want, k))
     async def pick(pg, f, *names):
-        for n in names: await f.click('dialog[open] button:has-text("%s")' % n, timeout=5000); await pg.wait_for_timeout(40)
+        for n in names: # (a dialog's answer is heard at its close event, a beat after the click: wait for that, or for the next one's own heading, before reading what came of it)
+            await f.wait_for_selector('dialog[open] button:has-text("%s")' % n, timeout=20000); await f.evaluate("() => { document.querySelector('#dlg h2').dataset.seen = 1; }")
+            await f.click('dialog[open] button:has-text("%s")' % n, timeout=20000)
+            await f.wait_for_function("() => { var d = document.getElementById('dlg'), h = d.querySelector('h2'); return !d.onclose || !h || !h.dataset.seen; }", timeout=20000)
     said = "() => [].slice.call(document.querySelectorAll('#log li')).slice(-1)[0].textContent"
     async def palm(pg, f, pins, *names): # (a gap in the row, an ace and a 10 in the discards, a 2 in hand)
         await to(pg, f, 'hit'); await f.evaluate("(p) => { var S = CARDS.S, P = S.P[0]; S.disc = S.disc.concat(P.hand, [P.front[0]], [1, 10]); P.front[0] = null; P.hand = [2, 3, 6, 7, 8, 9, 12]; document.getElementById('go').click(); CARDS.pin = p; }", pins); await to(pg, f, 'lay'); await f.click('#trick'); await pick(pg, f, 'Palm', *names)
@@ -125,17 +150,26 @@ async def tricks(br, base):
     async def reginald(pin, per=18, lesson=True, watch=None):
         w = "delete B.roam.flags['hex:sharp'];" if lesson else "B.roam.flags['hex:sharp'] = 1; B.roam.flags['hex:sharpDay'] = -1; D.felt.die = function () { return 0; };"
         pg, f = await seat(init=w + (" D.felt.watch = function* () { yield 1; return '%s'; };" % watch if watch else '')); await f.evaluate("(p) => { CARDS.sharp.sees = p[0] >= 14; if (p[1] != null) Math.random = function () { return p[1]; }; }", [per, pin]); return pg, f
-    count = "() => { var S = CARDS.S; return [S.P.reduce(function (n, p) { return n + p.silver; }, 0) + S.pot, S.deck.length + S.disc.length + S.burnt + S.P.reduce(function (n, p) { return n + p.hand.length + p.front.filter(function (c) { return c != null; }).length; }, 0)]; }"
-    async def upto(pg, f): await to(pg, f, 'box'); return await f.evaluate("() => document.getElementById('dlg').innerText")
-    async def sharp1(): # (seen, called, not believed, watched, lost: the real bout)
-        pg, f = await reginald(None); t = await upto(pg, f); i = await f.evaluate("() => CARDS.S.P.map(function (p) { return p.name; }).indexOf('Reginald')"); left = await f.evaluate("(i) => CARDS.S.P[i].silver", i); await pick(pg, f, 'Call him out'); await f.wait_for_selector('dialog[open] h2:has-text("The sand")', timeout=6000); t2 = await f.evaluate("() => document.getElementById('dlg').innerText"); pot = await f.evaluate('() => CARDS.S.pot')
+    count = "() => { var S = CARDS.S; return [S.P.reduce(function (n, p) { return n + p.silver; }, 0) + S.pot, S.deck.length + S.disc.length + S.burnt + S.limbo.length + [].reduce.call(document.querySelectorAll('#log li'), function (n, l) { var m = /^(\\d+) aces? (is|are) gone from the game/.exec(l.textContent); return n + (m ? +m[1] : 0); }, 0) + S.P.reduce(function (n, p) { return n + p.hand.length + p.front.filter(function (c) { return c != null; }).length; }, 0)]; }"
+    class Over(Exception): pass # (a real deal, played badly on purpose: some end before Reginald has done what the check waits for, and that is no fault)
+    async def upto(pg, f):
+        await to(pg, f, 'box'); t = await f.evaluate("() => document.getElementById('dlg').innerText")
+        if t.split('\n')[0] not in ('Reginald', 'The sand'): raise Over(' / '.join(t.split('\n')[:3])[:160])
+        return t
+    async def dealt(fn): # (dealt again when the game ended first, six deals at most; each one that ended is named)
+        for n in range(6):
+            try: await fn(); return
+            except Over as e: print('      %s, deal %d: over before Reginald (%s); dealt again' % (fn.__name__, n + 1, e))
+        out.append((False, '%s: six games in a row ended before Reginald did it' % fn.__name__))
+    async def sharp1(): # (seen, called, not believed, watched, lost: the real bout; the coins as they were when he was called -- the house has had its 5% of any pot taken by then)
+        pg, f = await reginald(None); t = await upto(pg, f); i = await f.evaluate("() => CARDS.S.P.map(function (p) { return p.name; }).indexOf('Reginald')"); left = await f.evaluate("(i) => CARDS.S.P[i].silver", i); had = (await f.evaluate(count))[0]; await pick(pg, f, 'Call him out'); await f.wait_for_selector('dialog[open] h2:has-text("The sand")', timeout=6000); t2 = await f.evaluate("() => document.getElementById('dlg').innerText"); pot = await f.evaluate('() => CARDS.S.pot')
         await pick(pg, f, 'Watch'); res = None
         for _ in range(500):
             await pg.wait_for_timeout(100); res = await pg.evaluate("() => { var b = D16.felt.last; return D16.top().kind === 'cards' && b ? b.units.map(function (u) { return [u.name, u.hp > 0]; }) : null; }")
             if res: break
             if _ % 6 == 0: await pg.keyboard.press('KeyE')
         await pg.wait_for_timeout(300); s = await f.evaluate("(i) => { var p = CARDS.S.P[i]; return [p.out, p.silver]; }", i); pot2 = await f.evaluate('() => CARDS.S.pot'); c = await f.evaluate(count); fl = await pg.evaluate("() => { var B = D16.scenes.find(function (s) { return s.roam; }); return [B.roam.flags['hex:sharp'], B.roam.flags['hex:sandings'] || 0, B.roam.members.every(function (u) { return u.hp === u.maxhp; })]; }")
-        lost = res and not res[0][1]; out.append(('up Reginald' in t and 'Nobody believes' in t2 and '%d silver goes in the pot' % left in t2 and bool(res) and ((lost and s == [True, 0] and pot2 >= pot + left) or (not lost and s[0] is False)) and c == [80, 106] and fl == [1, 0, True], 'Reginald palms, is called, is not believed, and fights for it where you can watch: %s, his %d in the pot %d to %d, every coin and card there %s' % (res, left, pot, pot2, c))); await pg.close()
+        lost = res and not res[0][1]; out.append(('up Reginald' in t and 'Nobody believes' in t2 and '%d silver goes in the pot' % left in t2 and bool(res) and ((lost and s == [True, 0] and pot2 >= pot + left) or (not lost and s[0] is False)) and c == [had, 106] and 70 <= had <= 80 and fl == [1, 0, True], 'Reginald palms, is called, is not believed, and fights for it where you can watch: %s, his %d in the pot %d to %d, every coin and card there %s' % (res, left, pot, pot2, c))); await pg.close()
     async def sharp2(): # (never called: Casper does it the third time; and the bout won, he is back in his chair)
         pg, f = await reginald(None, per=10, watch='won'); seen = []
         for _ in range(3):
@@ -148,7 +182,7 @@ async def tricks(br, base):
     async def sharp3(): # (another night: a clean cuff, called wrong)
         pg, f = await reginald(0.9, per=10, lesson=False); t = await upto(pg, f); a = await f.evaluate("() => [CARDS.S.P[0].silver, CARDS.S.pot, LoneKing.ante(CARDS.S)]"); await pick(pg, f, 'Call him out'); await pg.wait_for_timeout(80); b = await f.evaluate("() => [CARDS.S.P[0].silver, CARDS.S.pot]"); l = await f.evaluate(said)
         out.append(('owe the table' in t and b == [a[0] - a[2], a[1] + a[2]] and 'empty' in l, 'another night his cuff is only a cuff, and calling it wrong costs an ante: %s %s' % (a, b))); await pg.close()
-    await asyncio.gather(lawful(), stare(), caught(), sharp1(), sharp2(), sharp3()); out.append((not errs, 'no errors in the tricks: %s' % errs)); return out
+    await asyncio.gather(lawful(), stare(), caught(), dealt(sharp1), dealt(sharp2), dealt(sharp3)); out.append((not errs, 'no errors in the tricks: %s' % errs)); return out
 
 
 async def workshop():
