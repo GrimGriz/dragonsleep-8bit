@@ -35,7 +35,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
   - A figure that **never fights** (town folk, a costume, a turn round the compass): the gallery, `deep16/?gallery&shelf=creatures&rows=<sheet>[,<sheet>]&lvl=3` -- THE REEL plays each cued row in the five drawn views and asks at each move's end.
 - **places** (how a place reads): `steps` -- `[['<floor key>', x, y, '<what to look at>'], ...]` in walking order, the floor key as the door's floor names it, the square as the grid's corner readout shows it -- and `cues` `'step<i>'` (the step's own index) on each question about one spot, `null` for the whole place. THE GLIDE carries the camera to each step on its own, holds, and asks that step's questions there; Replay glides back to the spot. **`walk: true`** when the thing asked about shows only with the party there -- a see-through that opens round the party, an E, a cursor, words at a door: no glide; her arrows lead his feet, and a step's questions come up as the party reaches it (deep16/js/eyeswalk.js EW.tick). A step only where the floor key and square are sure from the map data or the beat's own code, never guessed; a question whose spot would give away a way to find gets no step.
 - **faces** (talking portraits): `deep16/?portraits&who=<id>` -- the faces step themselves on a card; questions at the end.
-- **words** (what someone says, a story beat): the scene simulator, `deep16/scenes.html#<id>` (the REVIEW shelf), for words; a story beat's own door for a beat. Questions at the end.
+- **words** (what someone says, a story beat): a door in the game that plays the scene where it happens (its show door, `&lvl=3`), never the scene simulator (RULED 2026-12-27, Griz: *"1-3 yes"*). Questions at the end.
 - **foes** (an AI's choice): a watched fight, `&watch&seed=N`, so it plays itself and replays the same; questions at the end.
 - **rules**: a staged beat (a show door, the dice pinned) when the rule is to be *seen*; else a bench, no card.
 - **controls, pocket, plumbing, balance, sound**: a live door -- his hands. The card arrives up with what to do; H brings the questions, one after another.
@@ -44,6 +44,8 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 **The card seat's checks before the ship:** `python tools/eyes-obj.py check`, `python dev/eyes-probe.py`, and the modes `castall1204`, `asking1204`, `moment1204` -- GREEN.
 
 ---
+
+- **2026-12-27, the lanes desk: the farm valley's hamlet on the road** (`deep16/js/hunger.js` HG.VALLEY). A made thing can now drive a whole hamlet out, in about three saves of four, so the miller and the woman of the hamlet are met in play. Where: `deep16/?survivorsshow&beat=vmiller&lvl=3`. Judge: does a whole hamlet on the road read bigger than one farm's cart? His words: *"1-3 yes"*, on *"you never meet the miller"*. (The unheard voices and the Aid mend are bench `rulings1227`'s; no card.)
 
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the third (a cloud seat, on his "Agree with the leans") went through the 1 entry that stood here: `eyes-bot-workshop-1224`, by his hands. Nothing cut as moot.)*
 
