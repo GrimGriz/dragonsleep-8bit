@@ -4,6 +4,10 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-27
 
+- 2026-12-27 · `326b8543`, `2b237c43` · the story build · Dagny sits behind one wide window at Deepholm's door and no longer stands in the court; her shutter comes down after the toll and goes up at a knock (art-wanted 143); bench `window1227` (the lanes desk) · *"got some more of the art in fresh, art desk at ceiling again"*
+- 2026-12-27 · `326b8543` · the story build · Halldor and the two hurt troopers drawn on the barracks floor, breathing (art-wanted 145); bench `window1227` (the lanes desk) · *"got some more of the art in fresh, art desk at ceiling again"*
+- 2026-12-27 · `326b8543` · the story build · Sif has her own face, a look for her hands and one for the laugh gone wrong (art-wanted 154); bench `window1227` (the lanes desk) · *"got some more of the art in fresh, art desk at ceiling again"*
+- 2026-12-27 · `cb1adbd5` · the house · The card game's check waits for the table instead of the clock: it had failed two gates on nothing (the lanes desk)
 - 2026-12-27 · `8be5dcfb` · the story build · The north cut's mouth drawn: the tipped cart, its load, the boot-marks (art-wanted 142); bench `northcut1227` (the lanes desk) · *"I got some more in fresh"*
 - 2026-12-27 · `8be5dcfb` · the story build · The neck in the north cut drawn: the crate wall, the lamp, the two hurt troopers breathing (art-wanted 144); bench `northcut1227` (the lanes desk) · *"I got some more in fresh"*
 - 2026-12-27 · `25137854` · shipped · main to live, 11 commits from `853455e0`: KNAVES AND BLADES, the hit points Aid took given back, the survivors' unheard voices, the farm valley's hamlet (the lanes desk) · *"Ship it"*
