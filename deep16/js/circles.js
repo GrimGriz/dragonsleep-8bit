@@ -123,6 +123,7 @@
     var sq = m.at(at[0], at[1]);
     return { kind: 'tower', sq: sq, depth: at[0] + at[1] + 0.5, gz: sq.gz, draw: function (ctx) {
       var out = at[2] === 'dark' || !!(D.battle && D.battle.lampOut), sh = D.SHEETS && D.SHEETS[TOWER_SHEET];   // (out: the game show's end, js/gameshow.js)
+      if (out && at[3] && sheetAt(ctx, at[3], 'dark', 0, at[0], at[1], sq.gz)) return; // (put out on purpose: a sheet of its own, Third Lamp's silk -- js/raid.js)
       if (sh && sheetAt(ctx, TOWER_SHEET, out ? 'dark' : 'lit', out ? 0 : Math.floor(now() * sh.anims.lit.fps + at[0] * 1.7) % sh.anims.lit.frames, at[0], at[1], sq.gz)) return;
       var T = towerCanvas(), p = iso.center(at[0], at[1], sq.gz), s = iso.toScreen(p.x, p.y), x0 = Math.round(s.x - T.ax), y0 = Math.round(s.y - T.ay);
       ctx.drawImage(T.canvas, x0, y0);
@@ -262,7 +263,7 @@
   // its figures, so its first frame waits for them and its first draw fetches nothing (dev/bench16.js mode=lazy1003 fights on the breach)
   C.propSheets = function (def) {
     var out = [];
-    if (def.tower) out.push(TOWER_SHEET);
+    if (def.tower) { out.push(TOWER_SHEET); if (def.tower[3]) out.push(def.tower[3]); }
     if (def.tents || (def.fire && !def.fireOwn) || def.bones) out.push(CAMP);
     if (def.rubble || def.heaps) out.push(RUBBLE);
     if (def.wagon) out.push(WAGON);
@@ -284,7 +285,7 @@
     if (def.cots) {
       var isB = function (s) { return (def.cots.b || []).some(function (q) { return q[0] === s.x && q[1] === s.y; }); };
       m.props = m.props.filter(function (p) { return !(p.kind === 'block' && p.sq.ch === 'y'); });   // (the crib's drawing; the square's rules stay)
-      m.sq.forEach(function (s) { if (s.ch === 'y') { s.stands = 'a cot'; m.props.push(cotProp(s, isB(s) ? 'b' : 'a', def.cots.sheet || 'gsbed_p1')); } });
+      m.sq.forEach(function (s) { if (s.ch === 'y') { s.stands = 'a cot'; if ((def.cots.off || []).some(function (q) { return q[0] === s.x && q[1] === s.y; })) return; m.props.push(cotProp(s, isB(s) ? 'b' : 'a', def.cots.sheet || 'gsbed_p1')); } });
       m.sorted = null;
     }
     roadProps(m, def);

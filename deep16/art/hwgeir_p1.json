@@ -1,0 +1,36 @@
+{
+ "image": "art/hwgeir_p1.png",
+ "fw": 64,
+ "fh": 48,
+ "ax": 32,
+ "ay": 26,
+ "top": 18,
+ "name": "Geir Silversands, laid out",
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 64,
+   "fh": 48,
+   "ax": 32,
+   "ay": 26,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    0
+   ]
+  },
+  "prone": {
+   "y": 0,
+   "fw": 64,
+   "fh": 48,
+   "ax": 32,
+   "ay": 26,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    0
+   ]
+  }
+ },
+ "source": "drawn by the art desk (2026-12-27, GEIR-150 cutter handoff), cut by tools/hwraid-sheet.py"
+}

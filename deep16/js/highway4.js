@@ -131,7 +131,8 @@
   N4.GAPS = [8, 12]; // (the line's two ways through: one short of the west wall, one on the paving)
   N4.LINED = 'hw_deeproad_line'; // (the floor's fittings with the line laid: HW.FIT read by def.hwDress)
   N4.wall = [8, 9, 10, 11, 12, 13, 14, 15].filter(function (x) { return N4.GAPS.indexOf(x) < 0; });
-  HW.FIT[N4.LINED] = HW.FIT[N4.DEEP].concat(N4.wall.map(function (x, i) { return { id: 'line' + i, k: 'skcart_p1', cells: [i % 3 === 1 ? 'crate_low' : 'crate_tall'], at: [x, N4.LINE[1]], stand: 'the crates' }; }));
+  // (drawn, art-wanted 151, hwline_p1: a left part, a middle with its gap to shoot through and a split right one, twice over, the two ways through between)
+  HW.FIT[N4.LINED] = HW.FIT[N4.DEEP].concat(N4.wall.map(function (x, i) { return { id: 'line' + i, k: 'hwline_p1', cells: [['line_left', 'line_mid', 'line_right'][i % 3]], at: [x, N4.LINE[1]], stand: 'the crates' }; }));
   N4.lined = function (f) { return !!(f && f.raidWon); };
   N4.FIGHTS = {
     fallback: { key: N4.DEEP, flag: 'fallbackDone', music: 'thirdlamp', rects: [[5, 27, 11, 1], [5, 12, 13, 1]], at: [12, 18], how: 'over the crates', minGap: 3, keep: L.lineKeep, done: 'deep.fallbackDone',

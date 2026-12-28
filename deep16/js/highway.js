@@ -400,7 +400,7 @@
   //   two of the other file asleep on their cots (two cots' squares: the count still nine).
   var WSTONE = 'workedstone_p1', CARTS = 'skcart_p1', FUNS = 'skfun_p1', LODGE = 'sklodge_p1', STREET = 'skstreet_p1', ASSAY = 'skassay_p1', LAMPS = 'hwlamp_p1';
   HW.DRESS_SHEETS = [WSTONE, CARTS, FUNS, LODGE, STREET, ASSAY, LAMPS];
-  HW.DRESS_MORE = {}; HW.dressSheets = function (key) { return HW.DRESS_SHEETS.concat(HW.DRESS_MORE[key] || []); }; // (a floor's own sheets past the stations' seven, asked for on that floor alone: Deepholm's door, js/highway4.js, 12-23)
+  HW.DRESS_MORE = {}; HW.dressSheets = function (key) { var l = HW.DRESS_SHEETS.concat(HW.DRESS_MORE[key] || []); (HW.FIT[key] || []).forEach(function (f) { if (f.k && l.indexOf(f.k) < 0) l.push(f.k); }); return l; }; /* (and every sheet its fittings are cut from: a sheet nobody names is never fetched, and the piece never seen -- 12-27) */ // (a floor's own sheets past the stations' seven, asked for on that floor alone: Deepholm's door, js/highway4.js, 12-23)
   HW.DRESSED = { hw_lamp1: [1, 6, 31, 23] }; // (the rock squares that are the station's: x0, y0, x1, y1)
   // a far wall's face that is something: 'L' a rock square's face toward +y (a wall along x), 'R' toward +x (along y), by the rock's own square -> [sheet, cell]
   HW.FACES = { hw_lamp1: { 'R:13,17': [WSTONE, 'wall_84_y_rune_panel'], 'R:2,17': [WSTONE, 'wall_84_y_rune_panel'], 'L:27,6': [LAMPS, 'wall_names_x_1'], 'L:28,6': [LAMPS, 'wall_names_x_2'],
@@ -1231,7 +1231,7 @@
             var S = sheetOf(f.k); if (!S) { HW.askDress(m); return; }
             var fr = HW.fitFrame(f, clockNow()), b = boxOf(f.k, fr[0], fr[1]); if (!b) return;
             var c = iso.center(s0.x, s0.y, s0.gz), a = iso.toScreen(c.x + (f.off ? f.off[0] : 0), c.y - HHY + (f.off ? f.off[1] : 0)), sx0 = 0, sx1 = b[2], ax = Math.max(0, Math.min(b[2], b[4]));
-            if (f.wall && f.k !== WSTONE) { var dc = HW.darkCell(f.k, fr[0], fr[1], iso.WALL || 168); if (dc) { ctx.drawImage(dc, Math.round(a.x - b[4]), Math.round(a.y - b[5])); return; } } // (a wall module hung as a prop -- the hearth, its fire moving: darkened up the face as the wall is)
+            if (f.wall && f.k !== WSTONE && !f.bright) { /* (`bright`: it gives the light back, the dig's seam) */ var dc = HW.darkCell(f.k, fr[0], fr[1], iso.WALL || 168); if (dc) { ctx.drawImage(dc, Math.round(a.x - b[4]), Math.round(a.y - b[5])); return; } } // (a wall module hung as a prop -- the hearth, its fire moving: darkened up the face as the wall is)
             // (`basin`: the row its floor part starts at -- the spout's pipe and its water go with the wall they come out of, the basin on the floor stays: 12-21)
             if (f.basin) { var wb = HW.wallOf(m, f, s0); if (wb && wb.occCut) { ctx.drawImage(S.im, b[0], b[1] + f.basin, b[2], b[3] - f.basin, Math.round(a.x - b[4]), Math.round(a.y - b[5]) + f.basin, b[2], b[3] - f.basin); return; } }
             // (a piece two squares long, cut at its first square's top vertex for the sort: along x the far square takes the right of it, along y the left)

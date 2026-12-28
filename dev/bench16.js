@@ -24209,6 +24209,31 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // THIRD LAMP TAKEN, GEIR, THE DROW'S LINE AND THE EATEN SEAM (mode=lamp3art1227; art-wanted 150, 151, 152): 1. theirs: every piece on its square with its cell, the squares barred no more
+  // and no fewer than the stores, cots and pool bar in Geir's own station but the hall's four and the hearth; 2. the tower on its silk sheet, and that sheet asked for; the cot on its side not
+  // drawn made up too; 3. won: none of it left, Geir on his own sheet, his shield by him and away with him; 4. the line's six parts in their order; 5. the seam and its sand, the seal cut or whole
+  if (get('mode', '') === 'lamp3art1227') {
+    var repL = { checks: [], errors: [] }, memL = {}, stL = [D.store.get, D.store.set, D.music], okL = function (what, v) { repL.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memL[k] ? JSON.parse(memL[k]) : null; }; D.store.set = function (k, v) { memL[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      var FL = '&hour=12&lvl=8&flags=lamp1,lamp2,lamp2Met', layL = function (q) { var B = D.roam.make('?roam=' + q); D.scenes.length = 0; D.push(B); for (var i = 0; i < 40; i++) D.update(); D.battle = B; return B; };
+      var ofL = function (B, k) { return B.map.props.filter(function (p) { return p.kind === 'hwfit' && ((D.SHEETS[k] || {}).tiles || {})[p.caveName]; }); }, sq = function (l) { return l.map(function (p) { return p.caveName + '@' + p.sq.x + ',' + p.sq.y; }).sort().join(' '); };
+      var barred = function (B) { return B.map.sq.filter(function (s) { return s.x >= 5 && s.x <= 19 && s.y >= 28 && s.y <= 41 && s.walk === false; }).map(function (s) { return s.x + ',' + s.y; }); };
+      var B0 = layL('hw_lamp3&at=11,46&face=0,-1' + FL), b0 = barred(B0), B1 = layL('hw_lamp3&at=11,46&face=0,-1' + FL + ',wordBelow'), b1 = barred(B1), more = b1.filter(function (k) { return b0.indexOf(k) < 0; }), less = b0.filter(function (k) { return b1.indexOf(k) < 0; });
+      okL('theirs: ' + sq(ofL(B1, 'lamp3taken_p1')), sq(ofL(B1, 'lamp3taken_p1')) === 'bar_end@14,41 bar_x@10,41 bar_x@13,41 bar_x@9,41 bar_y@15,38 bar_y@15,39 bead@12,33 bead@16,35 bead@8,38 bow_rack@8,36 cistern_cover@17,28 cistern_cover@17,29 cot_over@7,31 hearth_out@5,28 shield_split@11,39');
+      okL('barred beside Geir\'s own station: more ' + more.join(' ') + '; fewer ' + less.join(' '), more.join(' ') === '9,41 10,41 13,41 14,41' && !less.length);
+      var tw = B1.map.def.tower, cots = function (B) { return B.map.sq.filter(function (s) { return s.ch === 'y'; }).length + '/' + ((B.map.def.cots || {}).off || []).join(); };
+      okL('the tower ' + tw.join() + ', asked for ' + (D.circles ? D.circles.propSheets(B1.map.def).join() : '?') + '; cots ' + cots(B0) + ' and ' + cots(B1), tw[2] === 'dark' && tw[3] === 'lamptower_silk_p1' && !!D.SHEETS.lamptower_silk_p1 && (!D.circles || D.circles.propSheets(B1.map.def).indexOf('lamptower_silk_p1') >= 0) && cots(B0) === '3/' && cots(B1) === '3/7,31');
+      var B2 = layL('hw_lamp3&at=9,32&face=0,-1' + FL + ',wordBelow,raidWon'), g = B2.units.filter(function (u) { return u.npc === 'geirDead'; })[0] || {}, sh = D.highway.FIT.hw_lamp3_ours.filter(function (f) { return f.id === 'geirShield'; })[0] || { away: function () { return null; } }, there = sh.away(); B2.units = B2.units.filter(function (u) { return u !== g; });
+      okL('won: of theirs ' + ofL(B2, 'lamp3taken_p1').length + ', the tower ' + B2.map.def.tower.length + '; Geir on ' + g.sheet + ' ' + g.anim + ', his shield there ' + (there === false) + ', gone with him ' + sh.away(), !ofL(B2, 'lamp3taken_p1').length && B2.map.def.tower.length === 2 && g.sheet === 'hwgeir_p1' && !!((D.SHEETS.hwgeir_p1 || { anims: {} }).anims[g.anim]) && there === false && sh.away() === true);
+      var B3 = layL('hw_deeproad&at=12,23&face=0,-1' + FL + ',wordBelow,raidWon'); okL('the line: ' + sq(ofL(B3, 'hwline_p1')), sq(ofL(B3, 'hwline_p1')) === 'line_left@13,20 line_left@9,20 line_mid@10,20 line_mid@14,20 line_right@11,20 line_right@15,20' && [8, 12].every(function (x) { return B3.map.at(x, 20).walk !== false; }));
+      var seam = [FL, FL + ',wordBelow'].map(function (f) { return sq(ofL(layL('hw_sealroad&at=12,23&face=-1,0' + f), 'hwline_p1')); }); okL('the seam, the seal whole and cut: ' + seam[0] + (seam[0] === seam[1] ? ', the same' : ' / ' + seam[1]), seam[0] === seam[1] && seam[0] === 'leavings@10,22 leavings@10,23 seam_bite_y@9,23 seam_left_y@9,22 seam_left_y@9,24');
+      var FT = D.highway.FIT, lost = []; Object.keys(FT).forEach(function (k) { var l = D.highway.dressSheets(k); FT[k].forEach(function (f) { if (f.k && l.indexOf(f.k) < 0 && lost.indexOf(k + ':' + f.k) < 0) lost.push(k + ':' + f.k); }); });
+      okL('a fitting\'s sheet its floor never asks for: ' + (lost.join(' ') || 'none, over ' + Object.keys(FT).length + ' floors'), !lost.length);
+    } catch (e) { repL.errors.push(String(e && e.stack || e).slice(0, 700)); }
+    D.store.get = stL[0]; D.store.set = stL[1]; D.music = stL[2]; var pL = document.createElement('pre'); pL.id = 'out'; pL.textContent = 'BENCH16 ' + JSON.stringify(repL); document.body.appendChild(pL);
+    return;
+  }
   // THE WIDE SEAL BROKEN, DRAWN (mode=wideseal1227; art-wanted 149): 1. down: the plug on its face over its three squares, each walked on, the two scrapes by the crates, nothing of the
   // code's slabs; 2. the doorway a face a square on the back wall of what was behind it, its floor open before it; 3. whole: none of the three there, the seals on the wall
   if (get('mode', '') === 'wideseal1227') {

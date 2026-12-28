@@ -48,22 +48,29 @@
 
   // ---------------------------------------------------------------- the station by its three states: Geir's, theirs, ours
   var base = HW.FIT[KEY].slice(), alias = function (k, fit) { HW.FIT[k] = fit; ['FACES', 'DRESSED', 'DRESS_MORE'].forEach(function (t) { if (HW[t] && HW[t][KEY]) HW[t][k] = HW[t][KEY]; }); };
-  alias('hw_lamp3_taken', base.filter(function (f) { return !f.light && f.id !== 'hearth'; }).concat([{ id: 'hearth', k: 'sklodge_p1', cells: ['hearth_x_lit_01'], at: [5, 28], wall: true, stand: 'the hearth' }]).filter(function (f) { return f.id !== 'hearth'; })
-    .concat(RD.BARS.map(function (q, i) { return { id: 'bar' + i, k: 'skcart_p1', cells: [i % 3 ? 'crate_tall' : 'crate_low'], at: q.slice(), stand: 'the barricade' }; })));
-  alias('hw_lamp3_ours', base.concat([{ id: 'leavings', k: 'skcart_p1', cells: ['crate_low'], at: RD.LEAVINGS.slice(), stand: 'the drow\'s leavings' }]));
+  // (theirs, drawn: art-wanted 152, lamp3taken_p1 -- the hall's mouth barred with the stores, a pair of them pulled round to face the wheel, the hearth smothered where it burned, a cot over,
+  // the pool pegged under silk, their crossbows racked, a garrison shield in two; three violet beads, the only light they keep; the tower in its silk, def.tower's own sheet)
+  var TK = 'lamp3taken_p1'; RD.SILKTOWER = 'lamptower_silk_p1'; RD.COT = [7, 31]; RD.BEADS = [[12, 33], [8, 38], [16, 35]]; RD.TURNED = { store1: 'bar_y', store2: 'bar_y', store5: 'bow_rack' };
+  alias('hw_lamp3_taken', base.filter(function (f) { return !f.light && f.id !== 'hearth'; }).map(function (f) { return RD.TURNED[f.id] ? Object.assign({}, f, { k: TK, cells: [RD.TURNED[f.id]] }) : f; })
+    .concat(RD.BARS.map(function (q, i) { return { id: 'bar' + i, k: TK, cells: [i === 3 ? 'bar_end' : 'bar_x'], at: q.slice(), stand: 'the barricade' }; }), [{ id: 'hearth', k: TK, cells: ['hearth_out'], at: [5, 28], fps: 3, stand: 'the hearth' },
+      { id: 'cotOver', k: TK, cells: ['cot_over'], at: RD.COT.slice() }, { id: 'cover0', k: TK, cells: ['cistern_cover'], at: [17, 28] }, { id: 'cover1', k: TK, cells: ['cistern_cover'], at: [17, 29] }, { id: 'shield', k: TK, cells: ['shield_split'], at: [11, 39], flat: true }],
+      RD.BEADS.map(function (q, i) { return { id: 'bead' + i, k: TK, cells: ['bead'], at: q.slice(), fps: 2 }; })));
+  // (Geir where he fell, art-wanted 150, hwgeir_p1, and his shield by him till he is carried home)
+  RD.geirGone = function () { var B = D.battle; return !B || !(B.units || []).some(function (u) { return u.npc === 'geirDead'; }); };
+  alias('hw_lamp3_ours', base.concat([{ id: 'geirShield', k: 'hwline_p1', cells: ['geir_shield'], at: [RD.GEIR[0] + 1, RD.GEIR[1]], off: [-6, 2], flat: true, away: RD.geirGone }, { id: 'leavings', k: 'skcart_p1', cells: ['crate_low'], at: RD.LEAVINGS.slice(), stand: 'the drow\'s leavings' }]));
   RD.arrive0 = HW.ARRIVE[KEY];
   var floorx = HW.FLOORX[KEY];
   HW.FLOORX[KEY] = function (def, flags) {
     floorx.apply(this, arguments); var held = HW.lamp3Held(flags), W3 = HW.LAMPS[3];
     HW.ARRIVE[KEY] = held || won(flags) ? RD.arrive0 : L.arriveDark; // (read just after this, for the hello: no tower burns while they have it)
-    if (!held) def.hwDress = 'hw_lamp3_taken'; else if (won(flags)) def.hwDress = 'hw_lamp3_ours';
+    if (!held) { def.hwDress = 'hw_lamp3_taken'; def.tower = S3.tower.concat(['dark', RD.SILKTOWER]); def.cots = Object.assign({}, def.cots, { off: [RD.COT.slice()] }); } else if (won(flags)) def.hwDress = 'hw_lamp3_ours';
     W3.warden = !won(flags) ? 'Geir' : flags.raidAlone ? 'Hroar' : 'Hedda'; W3.npc = !won(flags) ? 'geir' : flags.raidAlone ? 'hroarLamp' : 'heddaLamp';
   };
   HW.FOLK3.forEach(function (p) { if (/^(geir|hw3trooper)/.test(p.id)) { var w0 = p.when; p.when = function (f) { return !won(f) && (!w0 || w0(f)); }; } });
   var two = function (f) { return won(f) && !f.raidAlone; }, alone = function (f) { return won(f) && !!f.raidAlone; };
   HW.FOLK3.push({ id: 'heddaLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'hedda_p1', job: 'Hedda Greyseam', when: two }, { id: 'brannLamp', at: [15, 29], dir: 'up', kind: 'trooper', sheet: 'brann_p1', job: 'Brann Silversands', when: two },
     { id: 'hroarLamp', at: [16, 36], dir: 'left', kind: 'trooper', sheet: 'folkdwarf_survivor_p1', job: 'Hroar, of Third Lamp', when: alone }, { id: 'sifLamp', at: [9, 33], dir: 'up', kind: 'trooper', sheet: 'sif_p1', job: 'Sif, of Third Lamp', when: alone },
-    { id: 'geirDead', at: RD.GEIR.slice(), dir: 'left', kind: 'trooper', sheet: 'trooper_p2', job: 'Geir Silversands', when: won });
+    { id: 'geirDead', at: RD.GEIR.slice(), dir: 'left', kind: 'trooper', sheet: 'hwgeir_p1', job: 'Geir Silversands', when: won });
   var mapL = HW.MAPX[KEY];
   HW.MAPX[KEY] = function (cx) {
     mapL.apply(this, arguments); var f = cx.flags || {};
