@@ -1142,13 +1142,13 @@
   };
   // a wall module of Sólskaft's (120 px of lit wall with its fitting) darkened up its face as the worked stone round it is: black over it by its height over the foot
   var DKC = {};
-  HW.darkCell = function (k, name, fi, span) {
-    var key = k + '|' + name + '|' + (fi || 0) + '|' + span; if (DKC[key]) return DKC[key];
+  HW.darkCell = function (k, name, fi, span, lift) { // (lift: how far up the face the piece's foot stands)
+    var key = k + '|' + name + '|' + (fi || 0) + '|' + span + '|' + (lift || 0); if (DKC[key]) return DKC[key];
     var S = sheetOf(k), q = boxOf(k, name, fi), CAV = D.caveart; if (!S || !q || !CAV) return null;
     var cv = document.createElement('canvas'); cv.width = q[2]; cv.height = q[3]; var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = false;
     cx.drawImage(S.im, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]);
     cx.globalCompositeOperation = 'source-atop';
-    for (var y = 0; y < q[3]; y++) { var a = CAV.fade(Math.max(0, q[5] + 8 - y) / span); if (a > 0.005) { cx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; cx.fillRect(0, y, q[2], 1); } }
+    for (var y = 0; y < q[3]; y++) { var a = CAV.fade((Math.max(0, q[5] + 8 - y) + (lift || 0)) / span); if (a > 0.005) { cx.fillStyle = 'rgba(0,0,0,' + a.toFixed(3) + ')'; cx.fillRect(0, y, q[2], 1); } }
     return (DKC[key] = cv);
   };
   // the rock a wall piece hangs on: a `_y` cell on the wall up x from its square (the rock at x - 1), any other on the wall up y (the rock at y - 1)
@@ -1172,7 +1172,11 @@
         var q = boxOf(WSTONE, p[0]), x0 = Math.round(o.ox + p[1] - q[4]), y0 = Math.round(o.oy + p[2] - q[5] - p[3]);
         if (!o.far) { cx.drawImage(S.im, q[0], q[1], q[2], q[3], x0, y0, q[2], q[3]); return; }
         var span = Math.max(CAV.RISE, o.top - p[3]), n = Math.ceil(span / CAV.RISE - 0.01), side = p[1] < 0 ? 'L' : p[1] > 0 ? 'R' : '';
-        var ft = side && /_plain_/.test(p[0]) ? feats[side + ':' + s.x + ',' + s.y] : null;
+        var ft = side ? feats[side + ':' + s.x + ',' + s.y] : null; if (ft && !ft[2] && !/_plain_/.test(p[0])) ft = null;
+        if (ft && ft[2]) { // (a wall of its own stone from foot to dark -- the built wall at the end of the caves, 12-27: [sheet, its lowest module, the one over it])
+          for (var kw = n - 1; kw >= 0; kw--) { var bw = boxOf(ft[0], ft[kw ? 2 : 1]), dw = bw && HW.darkCell(ft[0], ft[kw ? 2 : 1], 0, span, kw * CAV.RISE); if (dw) cx.drawImage(dw, Math.round(o.ox + p[1] - bw[4]), Math.round(o.oy + p[2] - bw[5] - p[3]) - kw * CAV.RISE); }
+          return;
+        }
         for (var k = n - 1; k >= 0; k--) {
           var nm = k === 0 && ft && ft[0] === WSTONE ? ft[1] : p[0], qq = boxOf(WSTONE, nm) || q;
           var dk = n > 1 ? HW.dark(nm, CAV.fade(k * CAV.RISE / span), CAV.fade((k + 1) * CAV.RISE / span)) : null;

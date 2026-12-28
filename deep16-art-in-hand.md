@@ -8,6 +8,8 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-27 · Section 147, the built wall at the end of the caves (BUILT-WALL-147-APPROVED-CUTTER-HANDOFF, the art desk's third try: plain, signs, slab, the two ends into the rock) · `deep16/_src/ART-147-BUILT-WALL/` · `tools/fortwall-sheet.py` -> `fortwall_p1`, one wall sixteen squares long, a cell a square · laid by `deep16/js/warway.js` (`HW.FACES.hw_fortfoot`) · the ask had it wrong: 64 px is TWO squares of wall, a square's face is 32; bench `fortwall1227`
+- 2026-12-27 · Sólskaft's falls-works, his third drawing, WHOLE (not on the list: his redraw of 12-26 to the installed grid, FALLS-WORKS-GRID-CUTTER-HANDOFF, all 45 of section 139's slots) · `deep16/_src/SOLSKAFT-FALLS-WORKS-1227/` · `tools/sk1227-sheet.py` -> `skfalls_p1` (`w1227_`), in place of the 12-21 redraw · laid by `deep16/js/skart.js` WA.FALLSLIST; the stopped wheels and shut gates cut, laid nowhere yet; bench `skfalls1227`
 - 2026-12-27 · Section 157, Reginald and Galton Vair (REGINALD-VAIR-157-CUTTER-HANDOFF: idle 6, four looks, work 6 each) · `deep16/_src/ART-157-REGINALD-VAIR/` · `tools/hwhold-sheet.py` -> `pt_reginald`, `pt_vair` · Reginald worn at the Rail, `deep16/cards.js` THE SHARP; Vair cut and worn nowhere yet: nothing seats him; bench `hold1227`, `dev/cards-probe.py`
 - 2026-12-27 · Section 154's addendum, Sif walking (SIF-154-WORLD-CUTTER-HANDOFF: five views, idle 4, walk 8) · `deep16/_src/ART-154-SIF/world/` · `tools/hwhold-sheet.py` -> `sif_p1` · worn wherever she stands: `deep16/js/raid.js`, `afterraid.js`, `wordbelow.js`; bench `hold1227`
 - 2026-12-27 · Section 146, the drow's hold (DROW-HOLD-146-CUTTER-HANDOFF: eight pieces) · `deep16/_src/ART-146-DROW-HOLD/` · `tools/hwhold-sheet.py` -> `drowhold_p1` · laid by `deep16/js/warway.js` (`WR.SILK`, `BEDS`, `LIPS`, `COIL`) on hw_drowhold; the desk's down-left shaft edge was squashed and is not used: the down-right one is turned over for it; bench `hold1227`
@@ -5957,3 +5959,24 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: `pt_reginald` and `pt_vair`, the six rows of `pt_korvin` (idle, attentive, welcoming, skeptical, concerned, work), a cell each in `cards-rules.js` L.CELL. Reginald's takes the place of `ONE`.
+
+## 147. The built wall at the end of the caves (added 2026-12-23, the same seat, the same word). Stands in now: our worked stone's wall with its sealed door, and the old marks from the second leg's seal hung on it (`deep16/js/warway.js`, floor `hw_fortfoot`). Not sent.
+
+ATTACH, in this order: `deep16/art/workedstone_p1.png`, `deep16/art/hwbreach_p1.png`, `deep16/art/cavewall_p1.png`.
+
+```text
+THE BUILT WALL -- wall pieces for a tactics game, one sheet. Attached: 1 our dwarves' worked stone (the size and the way a wall face is drawn; this wall is NOT theirs, it is older and plainer); 2 the old worn marks, the same hand that cut the signs on this wall; 3 our cave rock, which this wall is set into. Isometric view from above; a wall face is 64 pixels along the floor and 84 tall, running down-right.
+
+Five pieces, each alone in its own space with a gap round it:
+1 PLAIN WALL: very large blocks of pale grey stone, joints so close they are hairlines, no carving, worn smooth low down.
+2 THE WALL WITH SIGNS: the same, with a double row of shallow signs across it at head height, worn nearly flat. Not letters of any real alphabet.
+3 THE DOOR: a single slab of darker stone set flush in the wall, taller than a man, no handle, no keyhole, no hinge, a hairline all round it.
+4 WHERE THE WALL MEETS THE CAVE, left end: cut stone fitted tight into rough living rock.
+5 THE SAME, right end.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: cells on the worked stone's own wall phase, `fortwall_x_plain`, `_signs`, `_door`, `_end_l`, `_end_r`. Laid by `deep16/js/warway.js` (HW.FACES.hw_fortfoot).

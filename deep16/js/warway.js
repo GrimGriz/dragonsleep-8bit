@@ -227,7 +227,7 @@
     if (f.drowholdWon && !f.drowholdLoot) cx.trig.push({ id: 'hwwLoot', rect: [18, 12, 1, 1], on: 'use', script: 'hw2:holdLoot' });
   };
   HW.WHEREX[WR.HOLD] = function (t) { return t.x <= 10 ? 'the top shelf' : t.x <= 21 ? 'the camp on the middle shelf' : t.y < 6 ? 'the way on, north' : 'the bottom shelf, by the shaft'; };
-  HW.DRESS_MORE[WR.HOLD] = ['drowhold_p1', 'hwstores_p1']; HW.DRESS_MORE[WR.FOOT] = ['hwstores_p1', 'hwbreach_p1']; HW.DRESS_MORE[WR.CUT] = ['hextiles_p1'];
+  HW.DRESS_MORE[WR.HOLD] = ['drowhold_p1', 'hwstores_p1']; HW.DRESS_MORE[WR.FOOT] = ['hwstores_p1', 'fortwall_p1']; HW.DRESS_MORE[WR.CUT] = ['hextiles_p1'];
   HW.FIT[WR.HOLD] = WR.STORES.map(function (q, i) { return { id: 'store' + i, k: 'hwstores_p1', cells: [i % 2 ? 'bonded_crate_low' : 'bonded_crate_tall'], at: q }; })
     .concat(WR.SILK.map(function (q, i) { return { id: 'silk' + i, k: 'drowhold_p1', cells: [q[0]], at: q.slice(1) }; }))
     .concat(WR.BEDS.map(function (q, i) { return { id: 'bed' + i, k: 'drowhold_p1', cells: ['bedroll_' + q[0]], at: q.slice(1), flat: true }; }))
@@ -243,12 +243,14 @@
   HW.WHEREX[WR.WAY] = function (t) { return inR(WR.POCKET, t.x, t.y) ? 'the dry pocket' : t.y <= WR.SQUEEZE[0] && t.y >= WR.SQUEEZE[1] ? 'the squeeze' : t.y <= WR.LIP ? 'the caves between, over the climb' : 'the caves between'; };
 
   HW.DRESSED[WR.FOOT] = [4, 1, 21, 5];
-  HW.FACES[WR.FOOT] = (function () { var o = {}; o['L:' + WR.FOOTDOOR[0] + ',5'] = ['workedstone_p1', 'wall_84_x_sealed_door']; return o; })();
-  HW.FIT[WR.FOOT] = [{ id: 'hub', k: 'hwstores_p1', cells: ['wheel_flat'], at: WR.HUB, flat: true }].concat([-3, -1, 1, 3].map(function (i) { return { id: 'old' + i, k: 'hwbreach_p1', cells: ['old_marks_x'], at: [WR.FOOTDOOR[0] + i, 6], wall: true }; })); // (the marks round leg two's old seal, the same hand)
+  // the built wall in its own stone (art-wanted 147, 12-27, tools/fortwall-sheet.py): sixteen squares, x 5 to 20, the slab on the door's own square, the signs on the squares that read them
+  WR.SIGNS = [-3, -2, 3, 4];
+  HW.FACES[WR.FOOT] = (function () { var o = {}; for (var i = 0; i < 16; i++) { var k = (i < 10 ? '_0' : '_') + i; o['L:' + (5 + i) + ',5'] = ['fortwall_p1', 'wall' + k, 'over' + k]; } return o; })();
+  HW.FIT[WR.FOOT] = [{ id: 'hub', k: 'hwstores_p1', cells: ['wheel_flat'], at: WR.HUB, flat: true }];
   HW.FLOORX[WR.FOOT] = function (def) { def.rubble = true; def.hud = 'The End of the Caves'; def.hwDress = WR.FOOT; };
   HW.MAPX[WR.FOOT] = function (cx) {
     var d = WR.FOOTDOOR, f = cx.flags; if (!f.fortFootSeen) cx.trig.push({ id: 'hwwFoot', rect: [3, 11, 20, 1], on: 'step', script: 'hw2:fortSee' });
-    say(cx, 'hwwDoor', [d[0], 6, 1, 1], L.door, false); [-3, -1, 1, 3].forEach(function (i) { cx.trig.push({ id: 'hwwWards' + i, rect: [d[0] + i, 6, 1, 1], on: 'use', script: 'hw2:wards' }); });
+    say(cx, 'hwwDoor', [d[0], 6, 1, 1], L.door, false); WR.SIGNS.forEach(function (i) { cx.trig.push({ id: 'hwwWards' + i, rect: [d[0] + i, 6, 1, 1], on: 'use', script: 'hw2:wards' }); });
     say(cx, 'hwwHub', WR.HUB.concat([1, 1]), L.hub, false); say(cx, 'hwwOldCamp', [16, 12, 1, 5], L.oldcamp);
     cx.lights.push({ id: 'wardglow', kind: 'map', x: d[0], y: 6, bright: 0, dim: 20, color: 'violet' });
   };
@@ -264,7 +266,7 @@
   HW.WHEREX[WR.CUT] = function (t) { return t.y > 14 ? 'the way down to the nest' : t.x > 19 ? 'the way to the gallery' : 'the giant\'s cut'; };
 
   Object.assign(HW.USE_NAMES, { hwwCocoon0: 'a cocoon', hwwCocoon1: 'a cocoon', hwwCocoon2: 'a cocoon', hwwLoot: 'the drider\'s bedding', hwwRing: 'the ring of stones', hwwDoor: 'the door', hwwHub: 'a wheel\'s hub', hwwBox: 'the strongbox', hwwPot: 'the pot' });
-  WR.STORES.forEach(function (q, i) { HW.USE_NAMES['hwwStores' + i] = 'the garrison\'s stores'; }); [-3, -1, 1, 3].forEach(function (i) { HW.USE_NAMES['hwwWards' + i] = 'the old signs'; });
+  WR.STORES.forEach(function (q, i) { HW.USE_NAMES['hwwStores' + i] = 'the garrison\'s stores'; }); WR.SIGNS.forEach(function (i) { HW.USE_NAMES['hwwWards' + i] = 'the old signs'; });
   for (var ux = 0; ux < 38; ux++) { HW.USE_NAMES['hwwLipTop' + ux] = 'the edge: climb down'; for (var uy = 13; uy <= 21; uy++) HW.USE_NAMES['hwwShaft' + ux + '_' + uy] = 'the shaft'; }
 
   var floorOf = function (key, place, sub, gates, save) { return { src: key, own: true, map: HW.map(key), door: key, place: place, sub: sub, save: !!save, clock: true, iso: true,

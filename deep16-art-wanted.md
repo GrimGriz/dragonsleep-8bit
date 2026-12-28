@@ -719,27 +719,6 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: a prop sheet of three cells, each anchored at the top vertex of its first square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places. (The block had lost its ending; the closing lines are its sister asks', the lanes desk, 2026-12-27.)
 
-## 147. The built wall at the end of the caves (added 2026-12-23, the same seat, the same word). Stands in now: our worked stone's wall with its sealed door, and the old marks from the second leg's seal hung on it (`deep16/js/warway.js`, floor `hw_fortfoot`). Not sent.
-
-ATTACH, in this order: `deep16/art/workedstone_p1.png`, `deep16/art/hwbreach_p1.png`, `deep16/art/cavewall_p1.png`.
-
-```text
-THE BUILT WALL -- wall pieces for a tactics game, one sheet. Attached: 1 our dwarves' worked stone (the size and the way a wall face is drawn; this wall is NOT theirs, it is older and plainer); 2 the old worn marks, the same hand that cut the signs on this wall; 3 our cave rock, which this wall is set into. Isometric view from above; a wall face is 64 pixels along the floor and 84 tall, running down-right.
-
-Five pieces, each alone in its own space with a gap round it:
-1 PLAIN WALL: very large blocks of pale grey stone, joints so close they are hairlines, no carving, worn smooth low down.
-2 THE WALL WITH SIGNS: the same, with a double row of shallow signs across it at head height, worn nearly flat. Not letters of any real alphabet.
-3 THE DOOR: a single slab of darker stone set flush in the wall, taller than a man, no handle, no keyhole, no hinge, a hairline all round it.
-4 WHERE THE WALL MEETS THE CAVE, left end: cut stone fitted tight into rough living rock.
-5 THE SAME, right end.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
-Send previews for Griz's OK first; full sheets only after it.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: cells on the worked stone's own wall phase, `fortwall_x_plain`, `_signs`, `_door`, `_end_l`, `_end_r`. Laid by `deep16/js/warway.js` (HW.FACES.hw_fortfoot).
-
 ## 148. The giant's cut: the giant at rest, and the duergar's camp (added 2026-12-23, the same seat, the same word). Stands in now: the stone giant's fight figure on its idle row against the wall, the goblins' campfire and bones, the Hex's strongbox (`deep16/js/warway.js`, floor `hw_giantcut`). Not sent.
 
 ATTACH, in this order: `deep16/art/stonegiant_p1.png`, `deep16/art/stonegiantm_p1.png`, `deep16/art/duergar_p1.png`.

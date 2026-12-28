@@ -1172,10 +1172,10 @@
     // 2 x 3 since 139 (V, local 12-13, rows 6-8), to the covenant's gate (N, row 9) and its culvert)
     '####################',
     '#==GGqqqqJJqPqqGG==#',
-    // (the two lift wheels 3 x 3 since the redraw of 12-21, the seat works-1222: local 3-5 and 14-16; the tail pits run out from under each, one square of them open to see at row 5)
-    '#==WWW===FF=R=WWW==#',
-    '#==WWW===FF=R=WWW==#',
-    '#==WWW===FF=R=WWW==#',
+    // (the two lift wheels 2 x 3 again since 12-27, each in its own pit: local 3-4 and 15-16; a grating before each at row 5)
+    '#==WW====FF=R==WW==#',
+    '#==WW====FF=R==WW==#',
+    '#==WW====FF=R==WW==#',
     '#===F====oo=o==F===#',
     '#=Q======FF=VV===Q=#',
     '#CC======FF=VV===CC#',
@@ -1241,7 +1241,7 @@
       [12, 6, L.stamp, 'the stamp-mill wheel'], [12, 7, L.stamp, 'the stamp-mill wheel'], [12, 8, L.stamp, 'the stamp-mill wheel'], [13, 6, L.stamp, 'the stamp-mill wheel'], [13, 7, L.stamp, 'the stamp-mill wheel'], [13, 8, L.stamp, 'the stamp-mill wheel'], // (Ragna's wheel on 2 x 3 since 12-11, art-wanted 139)
       [12, 9, L.meter, 'the covenant\'s gate'], [9, 10, L.race, 'the culvert'], [10, 10, L.race, 'the culvert'], [9, 5, L.bridge, 'the footbridge'],
       [12, 1, L.conduitIn, 'the covenant\'s conduit'], [12, 10, L.covenantOut, 'the covenant\'s culvert'], [12, 2, L.channel, 'the covenant\'s channel'], [12, 3, L.channel, 'the covenant\'s channel'], [12, 4, L.channel, 'the covenant\'s channel']]; // (the conduit out of the north wall under the raised trough, the channel from it: 12-11)
-    for (var y = 2; y <= 4; y++) { [3, 4, 5].forEach(function (x) { s.push([x, y, L.wheelW, 'the west wheel'], [x + 11, y, L.wheelE, 'the east wheel']); }); } // (3 x 3 since 12-21)
+    for (var y = 2; y <= 4; y++) { [3, 4].forEach(function (x) { s.push([x, y, L.wheelW, 'the west wheel'], [x + 12, y, L.wheelE, 'the east wheel']); }); } // (2 x 3 since 12-27)
     return s;
   };
   SK.gmap = function () {
