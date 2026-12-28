@@ -14,7 +14,7 @@
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, T = D.town, SK = D.solskaft, iso = D.iso;
   if (!HW || !HW.RAID || !HW.WAR || !HW.WORD || !HW.PIN || !SK) return;
   var N3 = HW.N3, RD = HW.RAID, WR = HW.WAR, PN = HW.PIN, L3 = HW.LAMP3, L2 = HW.LAMP2, WHO = HW.WHO;
-  var AR = HW.AFTER = { H: { day1: 12, day2: 48, day3: 72, gone: 144, back: 48 }, ROW: [[13, 29], [13, 30], [13, 31]], LOOSE: [[8, 40], [14, 41]], GUARDS: [[25, 22], [28, 22]], GATE: [26, 15, 3, 1], PASS: { hw_sealroad: [20, 28, 4, 1], hw_ncut: [20, 26, 4, 1] } };
+  var AR = HW.AFTER = { H: { day1: 12, day2: 48, day3: 72, gone: 144, back: 48 }, ROW: [[13, 29], [13, 30]], LOOSE: [[8, 40], [14, 41]], GUARDS: [[25, 22], [28, 22]], GATE: [26, 15, 3, 1], PASS: { hw_sealroad: [20, 28, 4, 1], hw_ncut: [20, 26, 4, 1] } };
   var L = AR.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwar-*-1223)
     row: 'The drow, laid side by side by the way north, their own silk drawn over them. Nobody has gone through their pockets. That waits for Ingrith and the ledger.',
     loose: 'A crate of the season\'s stores, on its side where the fight left it.',
@@ -84,16 +84,21 @@
   ['hroar', 'sif'].forEach(function (k) { var P = HW.PETITION.FOLK[k + 'Bunk'], w0 = P.when; P.when = function (f) { return w0(f) && !AR.pairAt(f); }; });
   // the same hour's crates, not yet put back (js/raid.js's own dress for the lamp won back is the rows)
   HW.FIT.hw_lamp3_night = HW.FIT.hw_lamp3_ours.concat(AR.LOOSE.map(function (q, i) { return { id: 'loose' + i, k: 'skcart_p1', cells: ['crate_low'], at: q.slice(), stand: 'a crate, on its side' }; }));
-  ['FACES', 'DRESSED', 'DRESS_MORE'].forEach(function (t) { if (HW[t] && HW[t][L3]) HW[t].hw_lamp3_night = HW[t][L3]; });
+  // (drawn, art-wanted 153, tools/hwafter-sheet.py: that night the drow in their row under their silk; from the relief on, the season's stores corded and ticked where two of the crates stood)
+  var AF = 'lamp3after_p1'; HW.FIT.hw_lamp3_night.push({ id: 'row', k: AF, cells: ['drow_row'], at: AR.ROW[0].slice(), foot: [1, 2], flat: true });
+  HW.FIT.hw_lamp3_after = HW.FIT.hw_lamp3_ours.filter(function (f) { return f.id !== 'store1'; }).map(function (f) { return f.id === 'store2' ? Object.assign({}, f, { k: AF, cells: ['stores_back'], foot: [1, 2] }) : f; });
+  ['FACES', 'DRESSED', 'DRESS_MORE'].forEach(function (t) { if (HW[t] && HW[t][L3]) HW[t].hw_lamp3_night = HW[t].hw_lamp3_after = HW[t][L3]; });
+  // Geir, once they have been to him: the garrison's cloak over him and a lamp at his head that night, and on his litter with the hammer once the relief is down
+  AR.geirSheet = function (f) { return !won(f) || !f.knifeTaken ? null : d1(f) ? 'hwgeirlitter_p1' : 'hwgeircloak_p1'; };
   var fx3 = HW.FLOORX[L3], map3 = HW.MAPX[L3];
-  HW.FLOORX[L3] = function (def, f) { fx3.apply(this, arguments); if (AR.stage(f) === 1) { def.hwDress = 'hw_lamp3_night'; def.arRow = AR.ROW; } if (won(f) && !d2(f) && f.knifeTaken) def.arCloak = RD.GEIR.slice(); };
+  HW.FLOORX[L3] = function (def, f) { fx3.apply(this, arguments); if (AR.stage(f) === 1) { def.hwDress = 'hw_lamp3_night'; } else if (d1(f)) def.hwDress = 'hw_lamp3_after'; };
   HW.MAPX[L3] = function (cx) {
     map3.apply(this, arguments); var f = cx.flags || {}; if (!won(f)) return;
     if (AR.stage(f) === 1) { AR.ROW.forEach(function (q, i) { cx.trig.push({ id: 'arRow' + i, rect: q.concat([1, 1]), on: 'use', script: 'hw:sign', text: L.row }); }); AR.LOOSE.forEach(function (q, i) { cx.trig.push({ id: 'arLoose' + i, rect: q.concat([1, 1]), on: 'use', script: 'hw:sign', text: L.loose }); }); }
     if (d2(f)) cx.trig.forEach(function (t) { if (t.id === 'hw3Names') t.text = L.names; });
     if (!d2(f) && f.knifeTaken) cx.lights.push({ id: 'geirlamp', kind: 'map', x: RD.GEIR[0], y: RD.GEIR[1], bright: 5, dim: 10, color: 'fire', flame: true });
   };
-  [0, 1, 2].forEach(function (i) { HW.USE_NAMES['arRow' + i] = 'the drow, laid out'; HW.USE_NAMES['arLoose' + i] = 'a crate, on its side'; });
+  [0, 1].forEach(function (i) { HW.USE_NAMES['arRow' + i] = 'the drow, laid out'; HW.USE_NAMES['arLoose' + i] = 'a crate, on its side'; });
 
   // ================================================================ THE HOLE IN THE SEAL: two crossbows, and from day three a gate that is only drawn
   AR.HOLE = [{ id: 'holeA', at: AR.GUARDS[0], dir: 'up', sheet: 'trooperxbow_p2', job: 'A crossbow of the relief' }, { id: 'holeB', at: AR.GUARDS[1], dir: 'up', sheet: 'trooperxbow_p2', job: 'A crossbow of the relief' }];
@@ -120,9 +125,14 @@
   // ================================================================ THE NECK, WALLED: the way through it kept (the loop by the nest, and what hangs in it)
   var wallsHere = function (f) { return d3(f) && !!f.captainHome; };
   PN.FOLK.push({ id: 'hwbar', at: [8, 14], dir: 'right', sheet: 'trooper_p1', job: 'A trooper at the wall', words: L.bar, when: wallsHere }); WHO.hwbar = troop('A trooper at the wall');
-  HW.FIT.hw_pinned_wall = HW.FIT[PN.KEY].filter(function (f) { return !/^wall/.test(f.id); });
+  HW.FIT.hw_pinned_wall = HW.FIT[PN.KEY].filter(function (f) { return !/^wall/.test(f.id); })
+    // (drawn, art-wanted 153: the crew's masonry two courses up, a square at a time, the iron door in the gap standing open to whoever is by it, their trough and trowel. The last square is
+    // open floor on the plan, js/pinned.js: it is stood on by the wall, as it was by the crates)
+    .concat([9, 11, 12, 13].map(function (x, i) { return { id: 'stone' + i, k: AF, cells: [x === 13 ? 'stone_b' : 'stone_a'], at: [x, 12], stand: x === 13 ? 'the new wall' : undefined }; }),
+      [{ id: 'doorShut', k: AF, cells: ['door_shut'], at: PN.GAP.slice(), away: function () { return AR.atDoor(); } }, { id: 'doorOpen', k: AF, cells: ['door_open'], at: PN.GAP.slice(), away: function () { return !AR.atDoor(); } }, { id: 'kit', k: AF, cells: ['kit'], at: [12, 13], flat: true }]);
+  AR.atDoor = function () { var t = D.battle && D.battle.roam && D.battle.roam.token; return !!t && Math.max(Math.abs(t.x - PN.GAP[0]), Math.abs(t.y - PN.GAP[1])) <= 2; };
   var fxP = HW.FLOORX[PN.KEY], mapP = HW.MAPX[PN.KEY];
-  HW.FLOORX[PN.KEY] = function (def, f) { fxP.apply(this, arguments); if (wallsHere(f)) { def.hwDress = 'hw_pinned_wall'; def.arWall = [[9, 12], [10, 12], [11, 12], [12, 12], [13, 12]]; } };
+  HW.FLOORX[PN.KEY] = function (def, f) { fxP.apply(this, arguments); if (wallsHere(f)) { def.hwDress = 'hw_pinned_wall'; } };
   HW.MAPX[PN.KEY] = function (cx) {
     mapP.apply(this, arguments); if (!wallsHere(cx.flags || {})) return; cx.trig.forEach(function (t) { if (/^hwCrates/.test(t.id)) t.text = L.wall; });
     cx.trig.push({ id: 'arDoorIn', rect: [10, 13, 1, 1], on: 'step', script: 'hw:sign', text: L.wallIn, once: true }, { id: 'arDoorOut', rect: [10, 11, 1, 1], on: 'step', script: 'hw:sign', text: L.wallOut, once: true });
@@ -130,30 +140,17 @@
 
   // ================================================================ GEIR GOES HOME: the one scene of it
   var figure = function (B, id, sheet, name, at) { var u = B.makeFoe({ id: id, kind: 'trooper', at: at.slice(), side: 'party', ally: true }); u.name = name; u.look = true; u.npc = id; u.bystander = true; u.noArea = true; u.onCounter = true; u.attacks = {}; u.hp = u.maxhp = 4; u.sheet = sheet; u.anim = 'idle'; u.animT = B.t; B.units.push(u); return u; };
-  var spot = function (u) { var w = u.tween, k = w && w.dur ? Math.min(1, (w.t || 0) / w.dur) : 1; return w ? [w.fx + (u.x - w.fx) * k, w.fy + (u.y - w.fy) * k] : [u.x, u.y]; };
-  AR.litterProp = function (B, a, b, hammer) { // (the stand-in, art-wanted 153: poles and a covered shape between two bearers, following them)
-    var m = B.map, s = m.at(a.x, a.y) || m.at(21, 20);
-    return { kind: 'arlitter', sq: s, depth: 0, get sorted() { return 0; }, layer: undefined, gz: 0, draw: function (ctx) {
-      if (B.units.indexOf(a) < 0 || B.units.indexOf(b) < 0) return;
-      var p = spot(a), q = spot(b), P = function (v) { var c = iso.center(0, 0, 0); return iso.toScreen(c.x + (v[0] - v[1]) * 32, c.y + (v[0] + v[1]) * 16 - 12); }, A = P(p), Z = P(q);
-      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#5a4028'; ctx.lineWidth = 2; [-4, 4].forEach(function (o) { ctx.beginPath(); ctx.moveTo(A.x + o, A.y); ctx.lineTo(Z.x + o, Z.y); ctx.stroke(); });
-      var X = function (k) { return A.x + (Z.x - A.x) * k; }, Y = function (k) { return A.y + (Z.y - A.y) * k; };
-      ctx.strokeStyle = '#2c3340'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(X(0.24), Y(0.24) - 3); ctx.lineTo(X(0.76), Y(0.76) - 3); ctx.stroke(); ctx.strokeStyle = '#465064'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(X(0.28), Y(0.28) - 6); ctx.lineTo(X(0.7), Y(0.7) - 6); ctx.stroke();
-      if (hammer) { ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0.4), Y(0.4) - 9); ctx.lineTo(X(0.62), Y(0.62) - 9); ctx.stroke(); ctx.fillStyle = '#b8bcc8'; ctx.fillRect(Math.round(X(0.4)) - 3, Math.round(Y(0.4)) - 12, 6, 5); }
-      ctx.restore();
-    } };
-  };
   AR.last = null;
   AR.litters = function* (B) {
     var R0 = B.roam, f = R0.flags, t = R0.token, key = R.def.key; if (!AR.due(f) || R0.mode !== 'walk') return; if (HW.skyRunnerDue && HW.skyRunnerDue(B)) return; /* (the runner from the surface first: js/skycall.js, item 25 -- they are met on the next pass) */ f.littersMet = 1; if (clock() != null) f.littersT = clock();
     R0.path = null; t.anim = 'idle'; t.animT = B.t; D.sfx('popup');
-    var north = !R0.fw || R0.fw[1] <= 0, pair = !!f.geirTold && !f.raidAlone, y0 = Math.max(2, t.y - 9), us = [], all, n = pair ? 6 : 4, G = D.grid;
-    for (var i = 0; i < n; i++) us.push(figure(B, 'arb' + i, i < 4 ? 'trooper_p1' : i === 4 ? 'folkdwarf_survivor_p1' : 'sif_p1', i < 4 ? 'A bearer' : i === 4 ? 'Hroar' : 'Sif', [21, Math.max(0, y0 + 1 - i)].map(function (v) { return v; })));
+    var north = !R0.fw || R0.fw[1] <= 0, pair = !!f.geirTold && !f.raidAlone, y0 = Math.max(2, t.y - 9), us = [], n = pair ? 4 : 2, G = D.grid; // (two litters, each with its two bearers in the one figure -- hwlitter_p1, the hammer on the first -- its square the front bearer's; then Hroar and Sif)
+    for (var i = 0; i < n; i++) us.push(figure(B, 'arb' + i, ['hwlitter_p1', 'hwlitterb_p1', 'folkdwarf_survivor_p1', 'sif_p1'][i], ['The bearers', 'The bearers', 'Hroar', 'Sif'][i], [21, Math.max(0, y0 + 1 - i)]));
     // (from the north end if the road behind them is short: strung out over the squares there are)
-    us.forEach(function (u, j) { u.x = j < 4 ? 21 : 22; u.y = Math.max(1, y0 + 1 - (j < 4 ? j * 2 : 7 + (j - 4) * 2)); u.facing = D.spr.facingFor(0, 1); });
-    all = us.slice(); var props = [AR.litterProp(B, us[0], us[1], true), AR.litterProp(B, us[2], us[3], false)], lamp = { id: 'arlamp', kind: 'map', x: us[0].x, y: us[0].y, bright: 15, dim: 15, color: 'fire' };
-    var frame = function () { props.forEach(function (p, j) { var a = all[j * 2]; p.depth = a.x + a.y - 0.4; p.sq = B.map.at(a.x, a.y) || p.sq; }); B.map.sorted = null; lamp.x = all[0].x; lamp.y = all[0].y; };
-    B.map.props = B.map.props.concat(props); B.lights = (B.lights || []).concat([lamp]); frame(); G.setup(B.map, B.units); B.cache = null; if (D.spr && D.spr.prefetch) D.spr.prefetch(['trooper_p1', 'folkdwarf_survivor_p1']);
+    us.forEach(function (u, j) { u.x = j < 2 ? 21 : 22; u.y = Math.max(1, y0 + 1 - (j < 2 ? j * 4 : 7 + (j - 2) * 2)); u.facing = D.spr.facingFor(0, 1); });
+    var lead = us[0], lamp = { id: 'arlamp', kind: 'map', x: us[0].x, y: us[0].y, bright: 15, dim: 15, color: 'fire' };
+    var frame = function () { lamp.x = lead.x; lamp.y = lead.y; };
+    B.lights = (B.lights || []).concat([lamp]); frame(); G.setup(B.map, B.units); B.cache = null; if (D.spr && D.spr.prefetch) D.spr.prefetch(['hwlitter_p1', 'hwlitterb_p1', 'folkdwarf_survivor_p1']);
     yield 30;
     yield* HW.scene(B, { name: 'On the king\'s road', what: 'a light, coming down it', look: [us[0].x, Math.min(t.y, us[0].y + 2)] }, function* (sc) {
       yield sc.narr([north ? L.see : L.seeN]); yield sc.by(WHO.bearer, [L.front], 'trooper');
@@ -169,14 +166,14 @@
       AR.last.steps++; frame(); yield 14;
       var off = us.filter(function (u) { return u.y >= yEnd; }); if (off.length) { us = us.filter(function (u) { return off.indexOf(u) < 0; }); B.units = B.units.filter(function (u) { return off.indexOf(u) < 0; }); if (!us.length) break; if (off.some(function (u) { return u.id === 'arb0'; })) B.lights = B.lights.filter(function (l) { return l !== lamp; }); }
     }
-    B.units = B.units.filter(function (u) { return !/^arb\d$/.test(u.npc || ''); }); B.lights = B.lights.filter(function (l) { return l !== lamp; }); B.map.props = B.map.props.filter(function (p) { return props.indexOf(p) < 0; }); B.map.sorted = null; G.setup(B.map, B.units); B.cache = null;
+    B.units = B.units.filter(function (u) { return !/^arb\d$/.test(u.npc || ''); }); B.lights = B.lights.filter(function (l) { return l !== lamp; }); G.setup(B.map, B.units); B.cache = null;
     B.card(R.wrap([L.gone]), 300); yield 30;
   };
   HW.SCRIPTS2['hw2:litters'] = function* (B) { yield* AR.litters(B); };
 
   // ================================================================ who stands where, and what they say
   var people0 = T.people, fire0 = T.fire;
-  T.people = function (B) { people0.apply(this, arguments); if (!R.def || R.def.key !== N3.SEAL) return; B.units.forEach(function (u) { var p = typeof u.npc === 'string' && hole(u.npc); if (p) { u.sheet = p.sheet; u.name = p.job; } }); if (D.spr && D.spr.prefetch) D.spr.prefetch(['trooperxbow_p2']); };
+  T.people = function (B) { people0.apply(this, arguments); if (R.def && R.def.key === L3) { var gs = AR.geirSheet(B.roam && B.roam.flags); if (gs) B.units.forEach(function (u) { if (u.npc === 'geirDead') { u.sheet = gs; if (D.spr && D.spr.prefetch) D.spr.prefetch([gs]); } }); } if (!R.def || R.def.key !== N3.SEAL) return; B.units.forEach(function (u) { var p = typeof u.npc === 'string' && hole(u.npc); if (p) { u.sheet = p.sheet; u.name = p.job; } }); if (D.spr && D.spr.prefetch) D.spr.prefetch(['trooperxbow_p2']); };
   T.fire = function* (B, trig) {
     var f = (B.roam && B.roam.flags) || {}, key = R.def && R.def.key, id = trig && trig.town === 'talk' ? trig.npc : null;
     if (id && key === N3.SEAL && hole(id)) { face(B, id); yield* HW.scene(B, { name: WHO[id].name, what: 'at the wide seal' }, function* (sc) { yield sc.by(WHO[id], id === 'holeB' ? L.guardB : d3(f) ? L.guardGate : L.guardA, 'trooper'); }); return; }
@@ -189,27 +186,17 @@
     yield* fire0.apply(this, arguments);
   };
 
-  // ================================================================ WHAT THE CODE DRAWS (stand-ins, art-wanted 153): the row, the cloak, the gate, the wall
+  // ================================================================ WHAT THE CODE DRAWS: the wide seal's gate (art-wanted 153's was drawn one square wide, and hangs in the neck's new wall)
   if (iso && iso.load) {
     var load0 = iso.load;
     iso.load = function (def) {
-      var m = load0.apply(this, arguments); if (!def || !m || !m.props || !(def.arRow || def.arCloak || def.arGate || def.arWall)) return m;
+      var m = load0.apply(this, arguments); if (!def || !m || !m.props || !def.arGate) return m;
       var put = function (kind, s, o) { if (s) m.props.push(Object.assign({ kind: kind, sq: s, depth: s.x + s.y, gz: s.gz }, o)); }, at = function (x, y, z) { var c = iso.center(0, 0, 0); return iso.toScreen(c.x + (x - y) * 32, c.y + (x + y) * 16 - (z || 0)); };
-      var shape = function (ctx, s, along, col, lit) { var d = along === 'x' ? [1, 0] : [0, 1], g = s.gz || 0, a = at(s.x - d[0] * 0.36, s.y - d[1] * 0.36, g + 3), b = at(s.x + d[0] * 0.36, s.y + d[1] * 0.36, g + 3); ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(a.x, a.y + 4); ctx.lineTo(b.x, b.y + 4); ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.strokeStyle = lit; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a.x, a.y - 3); ctx.lineTo(a.x + (b.x - a.x) * 0.8, a.y + (b.y - a.y) * 0.8 - 3); ctx.stroke(); ctx.restore(); };
-      (def.arRow || []).forEach(function (q) { var s = m.at(q[0], q[1]); put('arrow', s, { draw: function (ctx) { shape(ctx, s, 'x', '#2a2434', '#453c56'); } }); });
-      if (def.arCloak) { var cs = m.at(def.arCloak[0], def.arCloak[1]); put('arcloak', cs, { depth: cs.x + cs.y + 0.9, draw: function (ctx) { var a = at(cs.x - 0.5, cs.y - 0.1, cs.gz + 6), b = at(cs.x + 0.6, cs.y + 0.1, cs.gz + 6); ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#2c3340'; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.strokeStyle = '#465064'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(a.x + 3, a.y - 5); ctx.lineTo(b.x - 6, b.y - 5); ctx.stroke(); ctx.restore(); } }); }
       if (def.arGate) [0, 1, 2].forEach(function (i) { var s = m.at(def.arGate[0] + i, def.arGate[1]); put('argate', s, { depth: s.x + s.y - 0.45, draw: function (ctx) { // (on the far side of its square; swung back against the west side when the party is within three squares)
         var t = D.battle && D.battle.roam && D.battle.roam.token, near = t && Math.max(Math.abs(t.x - (def.arGate[0] + 1)), Math.abs(t.y - def.arGate[1])) <= 3; m.arGateOpen = !!near; if (near && i) return;
         var a = near ? at(s.x - 0.5, s.y + 0.5, s.gz) : at(s.x - 0.5, s.y - 0.5, s.gz), b = near ? at(s.x - 0.5, s.y - 0.5, s.gz) : at(s.x + 0.5, s.y - 0.5, s.gz), h = 46;
         for (var k = 0; k <= 5; k++) { var x = Math.round(a.x + (b.x - a.x) * k / 5), y = Math.round(a.y + (b.y - a.y) * k / 5); ctx.fillStyle = '#17181d'; ctx.fillRect(x - 1, y - h, 4, h); ctx.fillStyle = '#6e7480'; ctx.fillRect(x, y - h, 2, h); }
         [6, 24, 43].forEach(function (z) { ctx.strokeStyle = '#17181d'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a.x, a.y - z); ctx.lineTo(b.x, b.y - z); ctx.stroke(); ctx.strokeStyle = '#8b919c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y - z - 1); ctx.lineTo(b.x, b.y - z - 1); ctx.stroke(); });
-      } }); });
-      (def.arWall || []).forEach(function (q) { var s = m.at(q[0], q[1]), door = q[0] === PN.GAP[0]; put('arwall', s, { depth: s.x + s.y + (door ? -0.45 : 0.3), draw: function (ctx) { // (blocks two courses high; at the gap a door standing open against the block beside it)
-        var h = 34, g = s.gz, A = at(s.x - 0.5, s.y + 0.18, g), B1 = at(s.x + 0.5, s.y + 0.18, g), C = at(s.x + 0.5, s.y - 0.18, g), E = at(s.x - 0.5, s.y - 0.18, g);
-        var quad = function (p, col) { ctx.fillStyle = col; ctx.beginPath(); p.forEach(function (v, i) { if (i) ctx.lineTo(v[0], v[1]); else ctx.moveTo(v[0], v[1]); }); ctx.closePath(); ctx.fill(); };
-        if (door) { quad([[E.x, E.y], [A.x, A.y], [A.x, A.y - h + 4], [E.x, E.y - h + 4]], '#4a4e58'); ctx.strokeStyle = '#1c1d22'; ctx.strokeRect(Math.round(A.x) - 1, Math.round(A.y - h / 2), 3, 3); return; }
-        quad([[A.x, A.y], [B1.x, B1.y], [B1.x, B1.y - h], [A.x, A.y - h]], '#6f675f'); quad([[B1.x, B1.y], [C.x, C.y], [C.x, C.y - h], [B1.x, B1.y - h]], '#544d47'); quad([[A.x, A.y - h], [B1.x, B1.y - h], [C.x, C.y - h], [E.x, E.y - h]], '#9a9084');
-        ctx.strokeStyle = '#3f3a35'; ctx.lineWidth = 1; [h / 3, h * 2 / 3].forEach(function (z) { ctx.beginPath(); ctx.moveTo(A.x, A.y - z); ctx.lineTo(B1.x, B1.y - z); ctx.stroke(); }); [[0.5, 0, h / 3], [0.25, h / 3, h * 2 / 3], [0.75, h / 3, h * 2 / 3], [0.5, h * 2 / 3, h]].forEach(function (v) { var x = A.x + (B1.x - A.x) * v[0], y = A.y + (B1.y - A.y) * v[0]; ctx.beginPath(); ctx.moveTo(x, y - v[1]); ctx.lineTo(x, y - v[2]); ctx.stroke(); });
       } }); });
       m.sorted = null; return m;
     };

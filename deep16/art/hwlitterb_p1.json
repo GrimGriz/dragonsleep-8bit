@@ -1,0 +1,36 @@
+{
+ "image": "art/hwlitterb_p1.png",
+ "fw": 104,
+ "fh": 92,
+ "ax": 20,
+ "ay": 85,
+ "top": 46,
+ "name": "Two bearers and the lad from the south hall",
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 104,
+   "fh": 92,
+   "ax": 20,
+   "ay": 85,
+   "fps": 9,
+   "drawn": [
+    0
+   ],
+   "frames": 1
+  },
+  "walk": {
+   "y": 0,
+   "fw": 104,
+   "fh": 92,
+   "ax": 20,
+   "ay": 85,
+   "fps": 9,
+   "drawn": [
+    0
+   ],
+   "frames": 6
+  }
+ },
+ "source": "drawn by the art desk (2026-12-27, THIRD-LAMP-153 cutter handoff), cut by tools/hwafter-sheet.py"
+}

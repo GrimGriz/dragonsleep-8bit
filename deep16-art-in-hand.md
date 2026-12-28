@@ -8,6 +8,7 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-27 · Section 153, Third Lamp after the raid (THIRD-LAMP-153-CUTTER-HANDOFF, nineteen pieces) · `deep16/_src/ART-153-THIRD-LAMP-AFTER/` · `tools/hwafter-sheet.py` -> `lamp3after_p1`, `hwgeircloak_p1`, `hwgeirlitter_p1`, `hwlitter_p1`, `hwlitterb_p1` · laid by `deep16/js/afterraid.js`; the masonry laid two courses high along the neck, the iron door hung in it; the walk up-right (six frames) not cut, nobody carries north; bench `after1227`
 - 2026-12-27 · Section 152, Third Lamp taken (THIRD-LAMP-152-CUTTER-HANDOFF, all ten pieces) · `deep16/_src/ART-152-THIRD-LAMP-RAID/` · `tools/hwraid-sheet.py` -> `lamp3taken_p1`, `lamptower_silk_p1` · laid by `deep16/js/raid.js` (hw_lamp3_taken); the cistern's cover was drawn two squares by one and is laid twice over the pool; bench `lamp3art1227`
 - 2026-12-27 · Section 151, the drow's line and the eaten seam (DROW-LINE-SEAM-151-CUTTER-HANDOFF, six pieces) · `deep16/_src/ART-151-DROW-LINE-SEAM/` · `tools/hwraid-sheet.py` -> `hwline_p1` · laid by `deep16/js/highway4.js` (N4.LINED) and `deep16/js/seam.js`; the seam turned over for its wall and its grey lifted; bench `lamp3art1227`
 - 2026-12-27 · Section 150, Geir fallen, and his shield (GEIR-150-CUTTER-HANDOFF) · `deep16/_src/ART-150-GEIR-FALLEN/` · `tools/hwraid-sheet.py` -> `hwgeir_p1`, `hwline_p1` (`geir_shield`) · worn by `deep16/js/raid.js`'s geirDead; bench `lamp3art1227`
@@ -6091,3 +6092,28 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `lamp3taken_p1`, each cell anchored at the top vertex of its square, piece 1 as `lamptower_p1`'s own cell. Laid by `deep16/js/raid.js` in the state `hw_lamp3_taken`.
+
+## 153. Third Lamp after the raid, in the days that follow (added 2026-12-23, the same seat, the same word; what Pyro orders is `cloud-notes/road-to-deepholm/PLAN.md`, "After the raid"). Stands in now: the held station's own fittings, one crate for the drow's leavings, a trooper lying for Geir (150 asks for Geir himself). Not sent.
+
+ATTACH, in this order: `deep16/art/hwlamp_p1.png`, `deep16/art/hwstores_p1.png`, `deep16/art/hwseal_p1.png`, `deep16/art/trooper_p1.png`.
+
+```text
+THIRD LAMP, WON BACK -- figures and props for a tactics game, one sheet. Attached: 1 our lamp station's fittings (the litters and the wall of names are ours: keep them); 2 our garrison's stores; 3 our seals in the road's wall; 4 our garrison trooper, for the dwarves' size, armour and colours. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Nine pieces, each alone in its own space with a gap round it:
+1 THE DEAD UNDER A CLOAK: a dwarf's shape on his back beneath a garrison cloak, boots showing, a small lit lamp on the floor at his head. Plain, not bloody.
+2 THREE DROW LAID IN A ROW, covered with their own dark silk, only the shapes. One square and a half long.
+3 A LOADED LITTER: our empty litter with a covered dwarf on it, a hammer laid along the cloth.
+4 THE LITTER CARRIED: two garrison dwarves, one at each end, walking down-right, the covered litter between them. Six frames of the walk.
+5 THE SAME PAIR walking up-right, seen from behind. Six frames.
+6 THE STORES PUT BACK: crates in a straight stack two high, corded, a chalk tick on each.
+7 AN IRON GATE set across a rough hole in cut stone, one square, running down-right: heavy flat bars, a dwarf's work, new. Shut.
+8 THE SAME GATE standing open.
+9 A CREW'S MASONRY HALF DONE: a low course of new dressed blocks, a mortar trough, a trowel, one block with a few runes just begun on it.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `lamp3after_p1`, each cell anchored at the top vertex of its square; pieces 4 and 5 as walk rows, the other two facings mirrored. Laid by item 24's seat.

@@ -1,0 +1,36 @@
+{
+ "image": "art/hwgeirlitter_p1.png",
+ "fw": 80,
+ "fh": 53,
+ "ax": 40,
+ "ay": 36,
+ "top": 30,
+ "name": "Geir Silversands, on the litter",
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 80,
+   "fh": 53,
+   "ax": 40,
+   "ay": 36,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    0
+   ]
+  },
+  "prone": {
+   "y": 0,
+   "fw": 80,
+   "fh": 53,
+   "ax": 40,
+   "ay": 36,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    0
+   ]
+  }
+ },
+ "source": "drawn by the art desk (2026-12-27, THIRD-LAMP-153 cutter handoff), cut by tools/hwafter-sheet.py"
+}

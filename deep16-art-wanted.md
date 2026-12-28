@@ -700,31 +700,6 @@ Cut as: a fight sheet `wight_p1` in all eight facings (SW W NW mirrored), the ro
 
 ## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too. -- IN HAND 2026-12-19 (the art desk's GUARD-P2-140-CUTTER-HANDOFF, extracted to `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/`, its zip left in Fresh for the desk: put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py`, by the cutter seat cut2-1219; his *"Start the cutter"*) -- the block is on `deep16-art-in-hand.md`
 
-## 153. Third Lamp after the raid, in the days that follow (added 2026-12-23, the same seat, the same word; what Pyro orders is `cloud-notes/road-to-deepholm/PLAN.md`, "After the raid"). Stands in now: the held station's own fittings, one crate for the drow's leavings, a trooper lying for Geir (150 asks for Geir himself). Not sent.
-
-ATTACH, in this order: `deep16/art/hwlamp_p1.png`, `deep16/art/hwstores_p1.png`, `deep16/art/hwseal_p1.png`, `deep16/art/trooper_p1.png`.
-
-```text
-THIRD LAMP, WON BACK -- figures and props for a tactics game, one sheet. Attached: 1 our lamp station's fittings (the litters and the wall of names are ours: keep them); 2 our garrison's stores; 3 our seals in the road's wall; 4 our garrison trooper, for the dwarves' size, armour and colours. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
-
-Nine pieces, each alone in its own space with a gap round it:
-1 THE DEAD UNDER A CLOAK: a dwarf's shape on his back beneath a garrison cloak, boots showing, a small lit lamp on the floor at his head. Plain, not bloody.
-2 THREE DROW LAID IN A ROW, covered with their own dark silk, only the shapes. One square and a half long.
-3 A LOADED LITTER: our empty litter with a covered dwarf on it, a hammer laid along the cloth.
-4 THE LITTER CARRIED: two garrison dwarves, one at each end, walking down-right, the covered litter between them. Six frames of the walk.
-5 THE SAME PAIR walking up-right, seen from behind. Six frames.
-6 THE STORES PUT BACK: crates in a straight stack two high, corded, a chalk tick on each.
-7 AN IRON GATE set across a rough hole in cut stone, one square, running down-right: heavy flat bars, a dwarf's work, new. Shut.
-8 THE SAME GATE standing open.
-9 A CREW'S MASONRY HALF DONE: a low course of new dressed blocks, a mortar trough, a trowel, one block with a few runes just begun on it.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
-Send previews for Griz's OK first; full sheets only after it.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: a prop sheet `lamp3after_p1`, each cell anchored at the top vertex of its square; pieces 4 and 5 as walk rows, the other two facings mirrored. Laid by item 24's seat.
-
 ## 155. The wheel on the Flooded Stair, and the man in the vizard (added 2026-12-23, the stair seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a wheel, a post and a pipe drawn by the code, a dotted ring for the filings, and a hooded bandit for the masked man (`deep16/js/stairplay.js`, the Wet's landing). Not sent.
 
 ATTACH, in this order: `deep16/art/skwheels_p1.png`, `deep16/art/hask_p0.png`, `deep16/art/wheelwright_p1.png`.

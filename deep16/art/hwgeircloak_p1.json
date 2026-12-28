@@ -1,0 +1,36 @@
+{
+ "image": "art/hwgeircloak_p1.png",
+ "fw": 48,
+ "fh": 34,
+ "ax": 24,
+ "ay": 21,
+ "top": 18,
+ "name": "Geir Silversands, under a cloak",
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 48,
+   "fh": 34,
+   "ax": 24,
+   "ay": 21,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    0
+   ]
+  },
+  "prone": {
+   "y": 0,
+   "fw": 48,
+   "fh": 34,
+   "ax": 24,
+   "ay": 21,
+   "frames": 1,
+   "fps": 1,
+   "drawn": [
+    0
+   ]
+  }
+ },
+ "source": "drawn by the art desk (2026-12-27, THIRD-LAMP-153 cutter handoff), cut by tools/hwafter-sheet.py"
+}
