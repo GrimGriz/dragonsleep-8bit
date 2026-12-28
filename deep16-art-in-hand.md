@@ -8,6 +8,7 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-27 · Section 149, the wide seal broken from behind (WIDE-SEAL-149-CUTTER-HANDOFF: the plug on its face, the hole it left, the drag marks) · `deep16/_src/ART-149-WIDE-SEAL/` · `tools/wideseal-sheet.py` -> `wideseal_p1` · laid by `deep16/js/wordbelow.js` (`HW.FIT.hw_sealroad`) once the seal is cut; the hole was drawn a window 28 px clear and is run up to a doorway's 84 from its own stone; bench `wideseal1227`
 - 2026-12-27 · Section 148, the giant's cut (GIANTCUT-148-CUTTER-HANDOFF: both stone giants sitting, two breaths each; the pot on its fire, four frames; three stone seats; the strongbox shut and open) · `deep16/_src/ART-148-GIANTS-CUT/` · `tools/giantcut-sheet.py` -> `giantcut_p1` · laid by `deep16/js/warway.js` (`WR.campFit`, `SEATS`, `SIT`) on hw_giantcut; the goblins' fire and bones and the Hex's box go from there; bench `giantcut1227`
 - 2026-12-27 · Section 147, the built wall at the end of the caves (BUILT-WALL-147-APPROVED-CUTTER-HANDOFF, the art desk's third try: plain, signs, slab, the two ends into the rock) · `deep16/_src/ART-147-BUILT-WALL/` · `tools/fortwall-sheet.py` -> `fortwall_p1`, one wall sixteen squares long, a cell a square · laid by `deep16/js/warway.js` (`HW.FACES.hw_fortfoot`) · the ask had it wrong: 64 px is TWO squares of wall, a square's face is 32; bench `fortwall1227`
 - 2026-12-27 · Sólskaft's falls-works, his third drawing, WHOLE (not on the list: his redraw of 12-26 to the installed grid, FALLS-WORKS-GRID-CUTTER-HANDOFF, all 45 of section 139's slots) · `deep16/_src/SOLSKAFT-FALLS-WORKS-1227/` · `tools/sk1227-sheet.py` -> `skfalls_p1` (`w1227_`), in place of the 12-21 redraw · laid by `deep16/js/skart.js` WA.FALLSLIST; the stopped wheels and shut gates cut, laid nowhere yet; bench `skfalls1227`
@@ -6002,3 +6003,22 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `giantcut_p1`; the sitting giant three squares by three on its own anchor. Laid by `deep16/js/warway.js` (def.warGiant, HW.FIT.hw_giantcut).
+
+## 149. The wide seal, broken from behind (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: three pale slabs drawn by the code and two of Solskaft's crates (`deep16/js/wordbelow.js`, floor `hw_sealroad`). Not sent.
+
+ATTACH, in this order: `deep16/art/hwseal_p1.png`, `deep16/art/skcart_p1.png`.
+
+```text
+THE BROKEN SEAL -- props for a tactics game, one sheet. Attached: 1 our road's seals, Rekknar's sign cut in pale stone: the same stone, the same sign; 2 our garrison's crates. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Three pieces, each alone in its own space with a gap round it:
+1 THE SEAL ON ITS FACE, three squares wide along the line that runs down-right: one great plug of pale dressed stone, fallen forward onto the paving, a hand and a half thick, cracked across into three. We see its back: rough, never dressed, its edges chewed by picks. None of the signs shows, they are under it.
+2 THE HOLE IT LEFT, a wall piece three squares wide along the same line and as tall as our seals' wall: the doorway's dressed edges clean, and nothing in it but dark, with a few grey threads of old silk hanging from the top.
+3 DRAG MARKS, one square, flat on the floor: two scraped lines where a heavy crate was pulled across paving, running down-right.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline on pieces 1 and 2 and no outline on the marks, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet of three cells, each anchored at the top vertex of its first square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places. (The block had lost its ending; the closing lines are its sister asks', the lanes desk, 2026-12-27.)

@@ -12,7 +12,7 @@
 (function () {
   var D = window.D16, DS = window.DS, M = D.mines, HW = D.highway, R = D.roam, SK = D.solskaft, N3 = HW && HW.N3, iso = D.iso;
   if (!HW || !HW.NEST || !HW.LAMP3 || !N3) return;
-  var WB = HW.WORD = { SAFE: [21, 8, [0, 1]], HALL: [5, 47, 15, 1], SUM: [20, 25, 4, 1], SLAB: [26, 18], CRATES: [[28, 24], [25, 24]] };
+  var WB = HW.WORD = { SAFE: [21, 8, [0, 1]], HALL: [5, 47, 15, 1], SUM: [20, 25, 4, 1], SLAB: [26, 18], CRATES: [[28, 24], [25, 24]], DRAGS: [[26, 24], [27, 24], [24, 24]] };
   var L = WB.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwwb-*-1223)
     camp: 'Somebody is standing at the edge of the fire\'s light with his hands held out to show there is nothing in them. There is another behind him, holding on to the back of his belt.',
     halls: 'A hammering at the outer door, and boots, and then your own door. Two dwarves, with the road on them to the eyes. Someone has put a blanket round one of them and she has not noticed.',
@@ -109,9 +109,14 @@
   // ---------------------------------------------------------------- the road below the lamp: the seal down, Hedda's sum, the way shut till the muster
   var seals0 = HW.sealsOf;
   HW.sealsOf = function (key, flags) { var s = seals0.apply(this, arguments); return key === N3.SEAL && WB.cut(flags) ? s.filter(function (q) { return q[2] !== 'wide'; }) : s; };
-  HW.FIT[N3.SEAL] = WB.CRATES.map(function (q, i) { return { id: 'drag' + i, k: 'skcart_p1', cells: [i ? 'crate_low' : 'crate_tall'], at: q.slice(), stand: 'a garrison crate' }; });
+  HW.FIT[N3.SEAL] = WB.CRATES.map(function (q, i) { return { id: 'drag' + i, k: 'skcart_p1', cells: [i ? 'crate_low' : 'crate_tall'], at: q.slice(), stand: 'a garrison crate' }; })
+    // the broken seal drawn (art-wanted 149, wideseal_p1): the plug on its face over three squares, walked over, and the scrapes the crates left; the doorway it stood in on the back
+    // wall of what was behind it, a face a square, the dark of it the way into the gallery
+    .concat([{ id: 'slab', k: 'wideseal_p1', cells: ['slab'], at: WB.SLAB.slice(), flat: true }], WB.DRAGS.map(function (q, i) { return { id: 'scrape' + i, k: 'wideseal_p1', cells: ['drag'], at: q.slice(), flat: true }; }),
+      [0, 1, 2].map(function (i) { return { id: 'hole' + i, k: 'wideseal_p1', cells: ['hole_' + i], at: [N3.WIDE[0] + i, N3.WIDE[1] - 3], wall: true }; }));
+  HW.DRESS_MORE[N3.SEAL] = (HW.DRESS_MORE[N3.SEAL] || []).concat(['wideseal_p1']);
   var floorx0 = HW.FLOORX[N3.SEAL];
-  HW.FLOORX[N3.SEAL] = function (def, flags) { if (floorx0) floorx0.apply(this, arguments); if (WB.cut(flags)) { def.hwDress = N3.SEAL; def.hwSlab = WB.SLAB.slice(); } };
+  HW.FLOORX[N3.SEAL] = function (def, flags) { if (floorx0) floorx0.apply(this, arguments); if (WB.cut(flags)) { def.hwDress = N3.SEAL; } };
   var mapS = HW.MAPX[N3.SEAL];
   HW.MAPX[N3.SEAL] = function (cx) {
     mapS.apply(this, arguments); var f = cx.flags || {};
@@ -132,26 +137,6 @@
     if (trig.script === 'hw:north' && R.def && R.def.key === N3.SEAL && WB.northShut(B.roam.flags)) { M.stepBack(B); D.sfx('popup'); B.card(R.wrap([L.gateFirst]), 420); yield 20; return; }
     yield* trigger0.apply(this, arguments);
   };
-  // the stand-in (art-wanted 149): the seal on its face, three broken slabs of pale stone across the passage's floor, and the scrape the crates left
-  if (iso && iso.load) {
-    var load0 = iso.load;
-    iso.load = function (def) {
-      var m = load0.apply(this, arguments); if (!m || !m.props || !def || !def.hwSlab) return m;
-      var a = def.hwSlab;
-      [[0, 0.1, 0.44], [1, 0, 0.47], [2, 0.12, 0.42]].forEach(function (p, i) {
-        var s = m.at(a[0] + p[0], a[1]); if (!s || !s.open) return;
-        m.props.push({ kind: 'hwslab', sq: s, depth: s.x + s.y, layer: -0.8, gz: s.gz, draw: function (ctx) {
-          var c = iso.center(s.x, s.y, s.gz), P = function (u, v, z) { var q = iso.toScreen(c.x + (u - v) * 32, c.y + (u + v) * 16); return [Math.round(q.x), Math.round(q.y - z)]; };
-          var poly = function (pts, z, col) { ctx.fillStyle = col; ctx.beginPath(); pts.forEach(function (e, j) { var q = P(e[0], e[1], z); if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill(); };
-          var h = p[2], j = p[1], sh = [[-h, -h + j], [h - 0.1 * i, -h], [h, h - 0.14], [-h + 0.16, h]];
-          for (var z = 0; z < 6; z++) poly(sh, z, z < 5 ? 'rgb(94,88,84)' : 'rgb(158,150,140)');
-          ctx.strokeStyle = 'rgb(74,68,66)'; ctx.lineWidth = 1; ctx.beginPath(); var q0 = P(-h * 0.7, 0.1, 6), q1 = P(0, -0.12 + j, 6), q2 = P(h * 0.8, 0.16, 6); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke();
-        } });
-      });
-      m.sorted = null; return m;
-    };
-  }
-
   // ---------------------------------------------------------------- Third Lamp, taken: its south hall (QUEUE item 9 puts the raid on hw2:raid)
   var mapL = HW.MAPX[HW.LAMP3];
   HW.MAPX[HW.LAMP3] = function (cx) { mapL.apply(this, arguments); if (!HW.lamp3Held(cx.flags)) cx.trig.push({ id: 'hw3Raid', rect: WB.HALL.slice(), on: 'step', script: 'hw2:raid' }); };

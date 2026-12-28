@@ -700,25 +700,6 @@ Cut as: a fight sheet `wight_p1` in all eight facings (SW W NW mirrored), the ro
 
 ## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too. -- IN HAND 2026-12-19 (the art desk's GUARD-P2-140-CUTTER-HANDOFF, extracted to `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/`, its zip left in Fresh for the desk: put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py`, by the cutter seat cut2-1219; his *"Start the cutter"*) -- the block is on `deep16-art-in-hand.md`
 
-## 149. The wide seal, broken from behind (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: three pale slabs drawn by the code and two of Solskaft's crates (`deep16/js/wordbelow.js`, floor `hw_sealroad`). Not sent.
-
-ATTACH, in this order: `deep16/art/hwseal_p1.png`, `deep16/art/skcart_p1.png`.
-
-```text
-THE BROKEN SEAL -- props for a tactics game, one sheet. Attached: 1 our road's seals, Rekknar's sign cut in pale stone: the same stone, the same sign; 2 our garrison's crates. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
-
-Three pieces, each alone in its own space with a gap round it:
-1 THE SEAL ON ITS FACE, three squares wide along the line that runs down-right: one great plug of pale dressed stone, fallen forward onto the paving, a hand and a half thick, cracked across into three. We see its back: rough, never dressed, its edges chewed by picks. None of the signs shows, they are under it.
-2 THE HOLE IT LEFT, a wall piece three squares wide along the same line and as tall as our seals' wall: the doorway's dressed edges clean, and nothing in it but dark, with a few grey threads of old silk hanging from the top.
-3 DRAG MARKS, one square, flat on the floor: two scraped lines where a heavy crate was pulled across paving, running down-right.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline on pieces 1 and 2 and no outline on the marks, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
-Send previews for Griz's OK first; full sheets only after it.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: a prop sheet of three cells, each anchored at the top vertex of its first square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places. (The block had lost its ending; the closing lines are its sister asks', the lanes desk, 2026-12-27.)
-
 ## 150. Geir Silversands, fallen (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a garrison trooper on his fight sheet's lying frame (`deep16/js/raid.js`, floor `hw_lamp3` once the raid is won). Not sent.
 
 ATTACH, in this order: `deep16/art/geir_p1.png`, `deep16/art/trooper_p2.png`.
