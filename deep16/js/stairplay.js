@@ -323,18 +323,18 @@
 
   ST.onTold = function (B, id, o, S) {
     var n = o.narr || ''; if (!ST.live) return;
-    if (id === 'wheel' && /Then there is nobody there/.test(n)) ST.clear(B, 'fifth');
+    if (id === 'wheel' && /Then there is nobody there/.test(n)) { B.roam.ringGap = 1; ST.clear(B, 'fifth'); } // (his boot through the filings: ST.pump draws the gap)
     if (id === 'wheel' && /They go up the daytime way/.test(n)) ST.clear(B);
     if (id === 'catch' && /They go up the stair/.test(n)) { var stays = S && S.turned; B.units = B.units.filter(function (u) { return !(typeof u.npc === 'string' && SK.isCrew(u.npc) && !(stays && u.npc === 'wheelwright')); }); D.grid.setup(B.map, B.units); B.cache = null; } // (the wheelwright who came over has a line to her yet)
   }; // (the floor is drawn live behind the words: he goes as he is said to)
 
   // ---------------------------------------------------------------- THE WHEEL ON THE LANDING (grid squares of the Wet)
-  ST.WHEEL = { AT: { hask: [21, 22], wheelwright: [20, 23], crewA: [22, 23], crewSkell: [23, 23] }, FIFTH: [23, 22], IN: [20, 17, 23, 23], LAMP: [21, 23], PROP: [20, 24] };
+  ST.WHEEL = { AT: { hask: [21, 22], wheelwright: [22, 23], crewA: [20, 22], crewSkell: [23, 21] }, FIFTH: [23, 22], IN: [20, 17, 23, 23], LAMP: [21, 23] }; // (12-27: three of the four stood clear of the pump, drawn now and as big as it is: it stands on the stair's first step before the landing's west half, its bellows at 23,23)
   ST.near = function (t) { var a = ST.WHEEL.IN; return t.x >= a[0] && t.x <= a[2] && t.y >= a[1] && t.y <= a[3]; };
   ST.lay = function (B) { // (the four stood there, their lamp lit, and the fifth while the Keeper is in the water)
     var f = B.roam.flags, WH = ST.WHEEL, R0 = B.roam; if (R0.stairLaid) return; R0.stairLaid = 1;
     Object.keys(WH.AT).forEach(function (id) { ST.stand(B, id === 'crewSkell' ? 'crewA' : id, [WH.AT[id]]); }); // (the second hand as the fight has him, a crewman: in Skell's hood he was the masked man's double)
-    if (!f.keeperDone) { var u = ST.stand(B, 'crewA', [WH.FIFTH]); if (u) { u.npc = 'fifth'; u.name = 'A man in a vizard'; u.id = 'ss_fifth'; if (D.SHEETS.bandit_p1) u.sheet = 'bandit_p1'; u.facing = D.spr.facingFor(0, 1); } }
+    if (!f.keeperDone) { var u = ST.stand(B, 'crewA', [WH.FIFTH]); if (u) { u.npc = 'fifth'; u.name = 'A man in a vizard'; u.id = 'ss_fifth'; if (D.SHEETS.vizard_p1) u.sheet = 'vizard_p1'; u.facing = D.spr.facingFor(0, 1); } }
     ST.lampOn(true);
   };
   ST.lampOn = function (on) { var d = R.def; if (!d || !d.wet) return; d.ownLights = (d.ownLights || []).filter(function (l) { return l.id !== 'stairLamp'; }); if (on) d.ownLights.push({ id: 'stairLamp', kind: 'map', x: ST.WHEEL.LAMP[0], y: ST.WHEEL.LAMP[1], bright: 10, dim: 20, color: 'fire', flame: true, seep: true }); };
@@ -528,23 +528,25 @@
     WY.TOWN[SK.BELOW] = [[SK.KEY, [7, SK.Y(13)]]]; WY.TOWN[SK.KEY].push([SK.BELOW, [7, SK.Y(13)]]);
   }
 
-  // ---------------------------------------------------------------- THE WHEEL, drawn (a stand-in: deep16-art-wanted.md 155). A wheel on its post over the stair's first step, a bellows, pipe up the passage
-  var props0 = D.walls && D.walls.props;
-  ST.wheelProp = function (B) {
-    var f = B.roam.flags, turning = ST.atWheel(f), q = ST.WHEEL.PROP, gz = B.map.gz(q[0], q[1] - 1), at = function (x, y, z) { var c = D.iso.center(x, y, gz + (z || 0)); return D.iso.toScreen(c.x, c.y); };
-    return { stairWheel: true, depth: q[0] + q[1] - 0.6, gz: gz, layer: 1, draw: function (ctx) {
-      var z = D.iso.zoom || 1, c = at(q[0] + 0.5, q[1] - 0.45, 26), a = turning ? B.t / 26 : 0.4, r = 19 * z, k; ctx.save(); ctx.lineCap = 'round';
-      var line = function (p, w, col) { ctx.strokeStyle = col; ctx.lineWidth = w * z; ctx.beginPath(); p.forEach(function (s, i) { if (i) ctx.lineTo(s.x, s.y); else ctx.moveTo(s.x, s.y); }); ctx.stroke(); };
-      var pipe = [at(21, 24, 2), at(21.4, 22.6, 2), at(22.4, 20, 2), at(22.4, 15, 2), at(22.4, 10, 2)]; line(pipe, 4.5, '#1c1a1a'); line(pipe, 2.6, '#6d655c');                    // the pipe
-      line([at(q[0] + 0.5, q[1] - 0.45, 0), at(q[0] + 0.5, q[1] - 0.45, 30)], 5, '#2a1c12'); line([at(q[0] + 0.5, q[1] - 0.45, 0), at(q[0] + 0.5, q[1] - 0.45, 30)], 3, '#6b4a2c'); // its post
-      ctx.translate(Math.round(c.x), Math.round(c.y)); ctx.scale(0.62, 1);
-      [[r, 5 * z, '#1c120a'], [r, 3 * z, '#7a5632']].forEach(function (o) { ctx.strokeStyle = o[2]; ctx.lineWidth = o[1]; ctx.beginPath(); ctx.arc(0, 0, o[0], 0, 7); ctx.stroke(); });
-      for (k = 0; k < 6; k++) { ctx.strokeStyle = '#5c4026'; ctx.lineWidth = 2.4 * z; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a + k * Math.PI / 3) * r, Math.sin(a + k * Math.PI / 3) * r); ctx.stroke(); }
-      ctx.fillStyle = '#8d8377'; ctx.beginPath(); ctx.arc(0, 0, 3.4 * z, 0, 7); ctx.fill(); ctx.restore();
-      if (turning && !f.keeperDone) { ctx.save(); ctx.fillStyle = '#c9c4ba'; for (k = 0; k < 26; k++) { var p = at(21.5 + Math.cos(k / 26 * 6.283) * 1.7, 24.2 + Math.sin(k / 26 * 6.283) * 0.7, 1); ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(1.6 * z), Math.ceil(z)); } ctx.restore(); } // (the ring of filings)
-    } };
+  // ---------------------------------------------------------------- THE PUMP, drawn (art-wanted 155: stairpump_p1, tools/stairpump-sheet.py): the wheel on the stair's first step, its hose in the
+  // water, eight frames of a turn while they work it and the pin through it by day; the bellows on the landing, going with it; pipe up the passage; and the ring of filings, poured on the
+  // stone round the stair's mouth, so the half of it the landing holds, with the gap in it once he has scuffed one
+  var PK = 'stairpump_p1'; ST.PUMP = { WHEEL: [21, 24.15], BELLOWS: [23.1, 23.2], ELBOW: [21.95, 22.55], PIPES: 12, RING: [21.5, 23.5], TICKS: 20 };
+  ST.pump = function (B) {
+    var f = B.roam.flags, turning = ST.atWheel(f), P = ST.PUMP, gz = B.map.gz(20, 23), at = function (q) { var c = D.iso.center(q[0], q[1], gz); return D.iso.toScreen(c.x, c.y); }, n = turning ? Math.floor(B.t / P.TICKS) : 0;
+    var piece = function (nm, fr, q, depth, clip) { return { stairWheel: true, pump: nm + (fr ? ':' + fr : ''), depth: depth, gz: gz, layer: 1, draw: function (ctx) {
+      var sh = D.SHEETS && D.SHEETS[PK], im = sh && D.images[sh.image]; if (!sh) return; if (!im || !im.naturalWidth) { if (D.spr && D.spr.load) D.spr.load(sh.image); return; }
+      var b = sh.tiles[nm].split(' ')[fr || 0].split(',').map(Number), a = at(q), x = Math.round(a.x - b[4]), y = Math.round(a.y - b[5]);
+      if (!clip) { ctx.drawImage(im, b[0], b[1], b[2], b[3], x, y, b[2], b[3]); return; }
+      var e0 = at([q[0] - 3, clip]), e1 = at([q[0] + 3, clip]); ctx.save(); ctx.beginPath(); ctx.moveTo(e0.x, e0.y); ctx.lineTo(e1.x, e1.y); ctx.lineTo(e1.x, e1.y - 200); ctx.lineTo(e0.x, e0.y - 200); ctx.closePath(); ctx.clip(); ctx.drawImage(im, b[0], b[1], b[2], b[3], x, y, b[2], b[3]); ctx.restore();
+    } }; };
+    var out = [], E = P.ELBOW, k, q; for (k = P.PIPES; k > 0; k--) { q = [E[0], E[1] - k]; out.push(piece('pipe', 0, q, q[0] + q[1] - 1)); }
+    out.push(piece('corner', 0, E, E[0] + E[1] - 1));
+    if (turning && !f.keeperDone) out.push(piece(B.roam.ringGap ? 'ring_gap' : 'ring', 0, P.RING, 40.5, P.RING[1]));
+    out.push(piece('bellows_' + [0, 1, 2, 1][n % 4], 0, P.BELLOWS, P.BELLOWS[0] + P.BELLOWS[1]), piece(turning ? 'turn' : 'pinned', turning ? n % 8 : 0, P.WHEEL, P.WHEEL[0] + P.WHEEL[1])); return out;
   };
-  if (props0) D.walls.props = function (B) { var out = props0.apply(this, arguments); if (B && B.roam && B.map && R.def && R.def.wet && B.roam.flags && (ST.wheelStands(B.roam.flags) && ST.inPlay(B))) out.push(ST.wheelProp(B)); return out; };
+  var props0 = D.walls && D.walls.props;
+  if (props0) D.walls.props = function (B) { var out = props0.apply(this, arguments); if (B && B.roam && B.map && R.def && R.def.wet && B.roam.flags && (ST.wheelStands(B.roam.flags) && ST.inPlay(B))) out = out.concat(ST.pump(B)); return out; };
 
   // ================================================================ THE MISSION'S DOORS: deep16/?stairplay (&beat=<id>): a NEW GAME staged at a turn of it and then the player's, the real mission on its own flags
   var KNOW = { stairWord: 1, stairClock: 1, stairHint: 1, stairRing: 1 }, ALL = Object.assign({ stairWho: 1, stairWhoBy: 'gull', stairHow: 2, stairPaid: 1, stairPaidBy: 'brennock', stairKnows: 1, stairWhen: 1 }, KNOW), WET = [31, 22]; // (the first game's square: the passage's middle, 22,12 on the grid)

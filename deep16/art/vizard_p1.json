@@ -1,0 +1,21 @@
+{
+ "image": "art/vizard_p1.png",
+ "fw": 24,
+ "fh": 56,
+ "ax": 12,
+ "ay": 53,
+ "top": 48,
+ "name": "A man in a vizard",
+ "anims": {
+  "idle": {
+   "y": 0,
+   "fw": 24,
+   "fh": 56,
+   "ax": 12,
+   "ay": 53,
+   "frames": 2,
+   "fps": 1
+  }
+ },
+ "source": "drawn by the art desk (2026-12-27, STAIR-WHEEL-VIZARD-155 cutter handoff), cut by tools/stairpump-sheet.py; SW W NW mirrored"
+}

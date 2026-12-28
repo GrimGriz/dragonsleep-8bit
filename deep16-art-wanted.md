@@ -700,25 +700,3 @@ Cut as: a fight sheet `wight_p1` in all eight facings (SW W NW mirrored), the ro
 
 ## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too. -- IN HAND 2026-12-19 (the art desk's GUARD-P2-140-CUTTER-HANDOFF, extracted to `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/`, its zip left in Fresh for the desk: put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py`, by the cutter seat cut2-1219; his *"Start the cutter"*) -- the block is on `deep16-art-in-hand.md`
 
-## 155. The wheel on the Flooded Stair, and the man in the vizard (added 2026-12-23, the stair seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a wheel, a post and a pipe drawn by the code, a dotted ring for the filings, and a hooded bandit for the masked man (`deep16/js/stairplay.js`, the Wet's landing). Not sent.
-
-ATTACH, in this order: `deep16/art/skwheels_p1.png`, `deep16/art/hask_p0.png`, `deep16/art/wheelwright_p1.png`.
-
-```text
-THE PUMP ON THE DROWNED STAIR -- props and one figure for a tactics game, one sheet. Attached: 1 our dwarven water wheels, for the view, the light and the finish: this one is NOT dwarven work; 2 a night-crew boss and 3 the wheelwright who built it, for size and colours. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
-
-Seven pieces, each alone in its own space with a gap round it:
-1 THE WHEEL, turned by hand: a rough new timber wheel as tall as a man on two stout posts, an iron crank bar through it, a leather hose going down in front. Made in a hurry by a good carpenter. Eight frames of one turn, the last leading back to the first.
-2 THE SAME WHEEL standing still, a wooden pin through it.
-3 A BELLOWS beside it, as big as a barrel: closed, half open, open.
-4 A LENGTH OF PIPE lying on the floor, one square long, running down-right, wrapped at the joint. It must tile end to end.
-5 THE SAME PIPE turning a corner.
-6 A RING OF GREY METAL FILINGS poured on stone, two squares across, thin, a little uneven, and the same ring with one gap scuffed in it.
-7 A MAN IN A CRUDE CARNIVAL MASK, standing: a long plain dark coat, gloves, a painted wooden face that is not his, hands folded. No weapon, no staff. Standing in five views: down, down-right, right, up-right, up. Two frames each, hardly moving.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
-Send previews for Griz's OK first; full sheets only after it.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: a prop sheet `stairpump_p1`, each cell anchored at the top vertex of its square; piece 7 as `vizard_p1`, the other three facings mirrored. Laid by `ST.wheelProp` and `ST.lay` (`deep16/js/stairplay.js`).

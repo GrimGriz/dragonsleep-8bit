@@ -8,6 +8,7 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-27 · Section 155, the pump on the drowned stair and the man in the vizard (STAIR-WHEEL-VIZARD-155-CUTTER-HANDOFF, 26 cells) · `deep16/_src/ART-155-STAIR-WHEEL-VIZARD/` · `tools/stairpump-sheet.py` -> `stairpump_p1`, `vizard_p1` · laid by `deep16/js/stairplay.js` ST.pump and ST.lay; the scuffed ring's native cell came empty and is cut from the source page; bench `pump1227`
 - 2026-12-27 · Section 153, Third Lamp after the raid (THIRD-LAMP-153-CUTTER-HANDOFF, nineteen pieces) · `deep16/_src/ART-153-THIRD-LAMP-AFTER/` · `tools/hwafter-sheet.py` -> `lamp3after_p1`, `hwgeircloak_p1`, `hwgeirlitter_p1`, `hwlitter_p1`, `hwlitterb_p1` · laid by `deep16/js/afterraid.js`; the masonry laid two courses high along the neck, the iron door hung in it; the walk up-right (six frames) not cut, nobody carries north; bench `after1227`
 - 2026-12-27 · Section 152, Third Lamp taken (THIRD-LAMP-152-CUTTER-HANDOFF, all ten pieces) · `deep16/_src/ART-152-THIRD-LAMP-RAID/` · `tools/hwraid-sheet.py` -> `lamp3taken_p1`, `lamptower_silk_p1` · laid by `deep16/js/raid.js` (hw_lamp3_taken); the cistern's cover was drawn two squares by one and is laid twice over the pool; bench `lamp3art1227`
 - 2026-12-27 · Section 151, the drow's line and the eaten seam (DROW-LINE-SEAM-151-CUTTER-HANDOFF, six pieces) · `deep16/_src/ART-151-DROW-LINE-SEAM/` · `tools/hwraid-sheet.py` -> `hwline_p1` · laid by `deep16/js/highway4.js` (N4.LINED) and `deep16/js/seam.js`; the seam turned over for its wall and its grey lifted; bench `lamp3art1227`
@@ -6117,3 +6118,26 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: a prop sheet `lamp3after_p1`, each cell anchored at the top vertex of its square; pieces 4 and 5 as walk rows, the other two facings mirrored. Laid by item 24's seat.
+
+## 155. The wheel on the Flooded Stair, and the man in the vizard (added 2026-12-23, the stair seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a wheel, a post and a pipe drawn by the code, a dotted ring for the filings, and a hooded bandit for the masked man (`deep16/js/stairplay.js`, the Wet's landing). Not sent.
+
+ATTACH, in this order: `deep16/art/skwheels_p1.png`, `deep16/art/hask_p0.png`, `deep16/art/wheelwright_p1.png`.
+
+```text
+THE PUMP ON THE DROWNED STAIR -- props and one figure for a tactics game, one sheet. Attached: 1 our dwarven water wheels, for the view, the light and the finish: this one is NOT dwarven work; 2 a night-crew boss and 3 the wheelwright who built it, for size and colours. Isometric view from above, each floor square a flat diamond twice as wide as it is tall (64 by 32 pixels).
+
+Seven pieces, each alone in its own space with a gap round it:
+1 THE WHEEL, turned by hand: a rough new timber wheel as tall as a man on two stout posts, an iron crank bar through it, a leather hose going down in front. Made in a hurry by a good carpenter. Eight frames of one turn, the last leading back to the first.
+2 THE SAME WHEEL standing still, a wooden pin through it.
+3 A BELLOWS beside it, as big as a barrel: closed, half open, open.
+4 A LENGTH OF PIPE lying on the floor, one square long, running down-right, wrapped at the joint. It must tile end to end.
+5 THE SAME PIPE turning a corner.
+6 A RING OF GREY METAL FILINGS poured on stone, two squares across, thin, a little uneven, and the same ring with one gap scuffed in it.
+7 A MAN IN A CRUDE CARNIVAL MASK, standing: a long plain dark coat, gloves, a painted wooden face that is not his, hands folded. No weapon, no staff. Standing in five views: down, down-right, right, up-right, up. Two frames each, hardly moving.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `stairpump_p1`, each cell anchored at the top vertex of its square; piece 7 as `vizard_p1`, the other three facings mirrored. Laid by `ST.wheelProp` and `ST.lay` (`deep16/js/stairplay.js`).

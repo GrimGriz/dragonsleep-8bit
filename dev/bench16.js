@@ -24209,6 +24209,26 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // THE PUMP AND THE MASKED MAN, DRAWN (mode=pump1227; art-wanted 155), on the mission's own beats: 1. by night the wheel goes round all eight frames and the bellows with it, the ring whole;
+  // 2. each piece named is in the sheet; 3. the man in his own sheet, on every facing; the five on squares of their own that can be stood on, none under the pump; 4. his boot through the
+  // ring; 5. by day the pin through it, the bellows shut, no ring
+  if (get('mode', '') === 'pump1227') {
+    var repP = { checks: [], errors: [] }, memP = {}, stP2 = [D.store.get, D.store.set, D.music], okP = function (what, v) { repP.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memP[k] ? JSON.parse(memP[k]) : null; }; D.store.set = function (k, v) { memP[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      var SP = D.stair, stage2 = function (id) { D.scenes.length = 0; SP.stage(SP.BEATS.filter(function (b) { return b.id === id; })[0]); var B = D.top(); D.battle = B; return B; };
+      var named = function (B) { return D.walls.props(B).filter(function (p) { return p.stairWheel; }).map(function (p) { return p.pump || 'by the code'; }); }, tl = (D.SHEETS.stairpump_p1 || {}).tiles || {};
+      var BN = stage2('wheel'), t0 = BN.t, seen2 = {}; for (var k2 = 0; k2 < 8; k2++) { BN.t = t0 + k2 * 20; named(BN).forEach(function (n) { seen2[n] = 1; }); } BN.t = t0; var all2 = Object.keys(seen2), turns = all2.filter(function (n) { return /^turn/.test(n); }).length;
+      okP('by night: ' + turns + ' frames of the turn, bellows ' + all2.filter(function (n) { return /^bellows/.test(n); }).length + ', pipe ' + named(BN).filter(function (n) { return n === 'pipe'; }).length + ' and its corner ' + !!seen2.corner + ', ring ' + !!seen2.ring + ', gap ' + !!seen2.ring_gap, turns === 8 && seen2.bellows_0 && seen2.bellows_1 && seen2.bellows_2 && seen2.corner && seen2.ring && !seen2.ring_gap && !seen2.pinned);
+      okP('every piece in the sheet, the turn eight frames', all2.concat(['pinned', 'ring_gap']).every(function (n) { return !!tl[n.split(':')[0]]; }) && (tl.turn || '').split(' ').length === 8);
+      SP.lay(BN); var fg = BN.units.filter(function (u) { return u.stairFig; }), five = fg.filter(function (u) { return u.npc === 'fifth'; })[0] || {}, sqs = fg.map(function (u) { return u.x + ',' + u.y; }), vs = (D.SHEETS.vizard_p1 || { anims: {} }).anims.idle;
+      okP('the five at ' + sqs.join(' ') + ', the man in ' + five.sheet, fg.length === 5 && five.sheet === 'vizard_p1' && !!vs && vs.frames === 2 && !vs.drawn && sqs.every(function (s, i) { return sqs.indexOf(s) === i; }) && fg.every(function (u) { return u.y <= 23 && BN.map.at(u.x, u.y).walk !== false && !(u.x === 23 && u.y === 23) && !(u.x === 20 && u.y === 23); }));
+      var lv = SP.live; SP.live = true; SP.onTold(BN, 'wheel', { narr: 'Then there is nobody there.' }, null); SP.live = lv; var af = named(BN); okP('his boot through it: the ring ' + (af.indexOf('ring_gap') >= 0 ? 'gapped' : 'whole') + ', the man gone ' + !BN.units.some(function (u) { return u.npc === 'fifth'; }), af.indexOf('ring_gap') >= 0 && af.indexOf('ring') < 0 && !BN.units.some(function (u) { return u.npc === 'fifth'; }));
+      D.world.state().t += 14; var dy = named(BN); BN.t += 20; var dy2 = named(BN); okP('by day: ' + dy.filter(function (n) { return n !== 'pipe'; }).join(', '), dy.join() === dy2.join() && dy.filter(function (n) { return n !== 'pipe'; }).join() === 'corner,bellows_0,pinned');
+    } catch (e) { repP.errors.push(String(e && e.stack || e).slice(0, 700)); }
+    D.store.get = stP2[0]; D.store.set = stP2[1]; D.music = stP2[2]; var pP = document.createElement('pre'); pP.id = 'out'; pP.textContent = 'BENCH16 ' + JSON.stringify(repP); document.body.appendChild(pP);
+    return;
+  }
   // THIRD LAMP AFTER THE RAID, DRAWN (mode=after1227; art-wanted 153): 1. the station by the days: the row that night only, the stores put back from the relief on, Geir as they left him,
   // cloaked, on his litter, gone; 2. the same squares barred on every one of them but the loose crates' own; 3. the neck: its wall bars every square of it but the door, and the door
   // stands open to whoever is by it; 4. the litters: two figures, the hammer's first, walking
