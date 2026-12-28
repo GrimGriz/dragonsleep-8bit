@@ -8,6 +8,7 @@ how: nothing here is wanted. When a block on `deep16-art-wanted.md` comes back a
 
 ## BUILT FROM THE LIST (newest first)
 
+- 2026-12-27 · Section 148, the giant's cut (GIANTCUT-148-CUTTER-HANDOFF: both stone giants sitting, two breaths each; the pot on its fire, four frames; three stone seats; the strongbox shut and open) · `deep16/_src/ART-148-GIANTS-CUT/` · `tools/giantcut-sheet.py` -> `giantcut_p1` · laid by `deep16/js/warway.js` (`WR.campFit`, `SEATS`, `SIT`) on hw_giantcut; the goblins' fire and bones and the Hex's box go from there; bench `giantcut1227`
 - 2026-12-27 · Section 147, the built wall at the end of the caves (BUILT-WALL-147-APPROVED-CUTTER-HANDOFF, the art desk's third try: plain, signs, slab, the two ends into the rock) · `deep16/_src/ART-147-BUILT-WALL/` · `tools/fortwall-sheet.py` -> `fortwall_p1`, one wall sixteen squares long, a cell a square · laid by `deep16/js/warway.js` (`HW.FACES.hw_fortfoot`) · the ask had it wrong: 64 px is TWO squares of wall, a square's face is 32; bench `fortwall1227`
 - 2026-12-27 · Sólskaft's falls-works, his third drawing, WHOLE (not on the list: his redraw of 12-26 to the installed grid, FALLS-WORKS-GRID-CUTTER-HANDOFF, all 45 of section 139's slots) · `deep16/_src/SOLSKAFT-FALLS-WORKS-1227/` · `tools/sk1227-sheet.py` -> `skfalls_p1` (`w1227_`), in place of the 12-21 redraw · laid by `deep16/js/skart.js` WA.FALLSLIST; the stopped wheels and shut gates cut, laid nowhere yet; bench `skfalls1227`
 - 2026-12-27 · Section 157, Reginald and Galton Vair (REGINALD-VAIR-157-CUTTER-HANDOFF: idle 6, four looks, work 6 each) · `deep16/_src/ART-157-REGINALD-VAIR/` · `tools/hwhold-sheet.py` -> `pt_reginald`, `pt_vair` · Reginald worn at the Rail, `deep16/cards.js` THE SHARP; Vair cut and worn nowhere yet: nothing seats him; bench `hold1227`, `dev/cards-probe.py`
@@ -5980,3 +5981,24 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 ```
 
 Cut as: cells on the worked stone's own wall phase, `fortwall_x_plain`, `_signs`, `_door`, `_end_l`, `_end_r`. Laid by `deep16/js/warway.js` (HW.FACES.hw_fortfoot).
+
+## 148. The giant's cut: the giant at rest, and the duergar's camp (added 2026-12-23, the same seat, the same word). Stands in now: the stone giant's fight figure on its idle row against the wall, the goblins' campfire and bones, the Hex's strongbox (`deep16/js/warway.js`, floor `hw_giantcut`). Not sent.
+
+ATTACH, in this order: `deep16/art/stonegiant_p1.png`, `deep16/art/stonegiantm_p1.png`, `deep16/art/duergar_p1.png`.
+
+```text
+THE GIANT AT REST -- figures and props for a tactics game, one sheet. Attached: 1 and 2 our two stone giants as they fight in our game: the same bodies, clothes and size, exactly; 3 our duergar, for size. Isometric view from above, the figures facing down-right toward the viewer.
+
+Five pieces, each alone in its own space with a gap round it:
+1 THE FIRST GIANT SITTING on the ground with the back against a wall that is not drawn, knees up, arms on the knees, club across the lap, so still they could be part of the rock. Two frames, side by side: breath in, breath out.
+2 THE SECOND GIANT, the same pose, two frames.
+3 A DUERGAR COOKING FIRE, small and nearly smokeless, a squat iron pot on it with its lid on. Four frames of the flame.
+4 THREE LOW STONE SEATS round nothing, worn.
+5 A SMALL IRON STRONGBOX, dwarf-made, shut; and the same open and empty.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: a prop sheet `giantcut_p1`; the sitting giant three squares by three on its own anchor. Laid by `deep16/js/warway.js` (def.warGiant, HW.FIT.hw_giantcut).

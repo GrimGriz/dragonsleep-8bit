@@ -227,7 +227,7 @@
     if (f.drowholdWon && !f.drowholdLoot) cx.trig.push({ id: 'hwwLoot', rect: [18, 12, 1, 1], on: 'use', script: 'hw2:holdLoot' });
   };
   HW.WHEREX[WR.HOLD] = function (t) { return t.x <= 10 ? 'the top shelf' : t.x <= 21 ? 'the camp on the middle shelf' : t.y < 6 ? 'the way on, north' : 'the bottom shelf, by the shaft'; };
-  HW.DRESS_MORE[WR.HOLD] = ['drowhold_p1', 'hwstores_p1']; HW.DRESS_MORE[WR.FOOT] = ['hwstores_p1', 'fortwall_p1']; HW.DRESS_MORE[WR.CUT] = ['hextiles_p1'];
+  HW.DRESS_MORE[WR.HOLD] = ['drowhold_p1', 'hwstores_p1']; HW.DRESS_MORE[WR.FOOT] = ['hwstores_p1', 'fortwall_p1']; HW.DRESS_MORE[WR.CUT] = ['giantcut_p1'];
   HW.FIT[WR.HOLD] = WR.STORES.map(function (q, i) { return { id: 'store' + i, k: 'hwstores_p1', cells: [i % 2 ? 'bonded_crate_low' : 'bonded_crate_tall'], at: q }; })
     .concat(WR.SILK.map(function (q, i) { return { id: 'silk' + i, k: 'drowhold_p1', cells: [q[0]], at: q.slice(1) }; }))
     .concat(WR.BEDS.map(function (q, i) { return { id: 'bed' + i, k: 'drowhold_p1', cells: ['bedroll_' + q[0]], at: q.slice(1), flat: true }; }))
@@ -256,8 +256,18 @@
   };
   HW.WHEREX[WR.FOOT] = function (t) { return t.y <= 11 ? 'the foot of the built wall' : 'the end of the caves'; };
 
-  HW.FIT[WR.CUT] = [{ id: 'box', k: 'hextiles_p1', cells: ['hx_strongbox'], at: WR.BOX, stand: 'the strongbox' }];
-  HW.FLOORX[WR.CUT] = function (def, f) { def.rubble = true; def.hud = 'The Giant\'s Cut'; def.hwDress = WR.CUT; def.fire = [13, 11]; def.bones = [[9, 7], [17, 11]]; if (!f.giantWon) def.warGiant = [13, 4]; HW.HELLOS[WR.CUT] = f.nestCrushed || !M.FLOORS[WR.NEST] ? L.helloC : L.helloCWest; };
+  // the duergar's camp drawn (art-wanted 148, giantcut_p1): the pot on its fire, three stone seats round it (stepped over, as the floor is), the strongbox shut till it is opened, and
+  // the giant sitting against the north wall, breathing -- gone while one stands (the look at them, the fight), and never sat down again once it has been up
+  WR.SEATS = [['a', 11, 9], ['b', 12, 12], ['c', 14, 10]]; WR.SIT = [14, 5];
+  WR.giantUp = function () { var B = D.battle; return !!B && (B.units || []).some(function (u) { return /^stonegiant/.test(u.kind); }); };
+  WR.campFit = function (f) {
+    var l = [{ id: 'box', k: 'giantcut_p1', cells: [f.giantBox ? 'box_open' : 'box'], at: WR.BOX, stand: 'the strongbox' }, { id: 'pot', k: 'giantcut_p1', cells: ['pot'], at: [13, 11], fps: 7 }]
+      .concat(WR.SEATS.map(function (q) { return { id: 'seat' + q[0], k: 'giantcut_p1', cells: ['seat_' + q[0]], at: q.slice(1), flat: true }; }));
+    if (!f.giantWon && !f.giantFought) l.push({ id: 'giant', k: 'giantcut_p1', cells: ['giant' + (f.giantLook || 1)], at: WR.SIT, off: [0, 16], fps: 0.7, away: WR.giantUp });
+    return l;
+  };
+  HW.FIT[WR.CUT] = WR.campFit({});
+  HW.FLOORX[WR.CUT] = function (def, f) { def.rubble = true; def.hud = 'The Giant\'s Cut'; def.hwDress = WR.CUT; def.fire = [13, 11]; def.fireOwn = true; if (!f.giantWon && !f.giantLook) f.giantLook = D.rand() < 0.5 ? 1 : 2; HW.FIT[WR.CUT] = WR.campFit(f); if (f.giantFought && !f.giantWon) def.warGiant = [13, 4, f.giantLook]; HW.HELLOS[WR.CUT] = f.nestCrushed || !M.FLOORS[WR.NEST] ? L.helloC : L.helloCWest; };
   HW.MAPX[WR.CUT] = function (cx) {
     var f = cx.flags; edge(cx, cx.w - 1, 'east'); set(cx, 'hwwGiantE', [20, 8, 1, 5], 'hw2:giant', 'giantWon'); set(cx, 'hwwGiantS', [6, 15, 6, 1], 'hw2:giant', 'giantWon');
     cx.trig.push({ id: 'hwwBox', rect: WR.BOX.concat([1, 1]), on: 'use', script: 'hw2:giantBox' }); say(cx, 'hwwPot', [13, 11, 1, 1], L.pot, false);
@@ -372,7 +382,7 @@
   };
   HW.SCRIPTS2['hw2:giantBox'] = function* (B) {
     var f = B.roam.flags; D.sfx('popup'); if (f.giantBox || !f.giantWon) { B.card(R.wrap([L.boxDone]), 200); yield 20; return; }
-    f.giantBox = 1; B.roam.silver = (B.roam.silver || 0) + WR.BOXSILVER; D.sfx('coin'); B.card(R.wrap([L.box, 'Found ' + WR.BOXSILVER + ' sp.']), 320); yield 20;
+    f.giantBox = 1; HW.FIT[WR.CUT].forEach(function (q) { if (q.id === 'box') q.cells = ['box_open']; }); B.roam.silver = (B.roam.silver || 0) + WR.BOXSILVER; D.sfx('coin'); B.card(R.wrap([L.box, 'Found ' + WR.BOXSILVER + ' sp.']), 320); yield 20;
   };
 
   // ================================================================ THE CAVES BETWEEN: the edge down, the pocket, the trace
@@ -451,8 +461,8 @@
         var a = at(rs.x, rs.y, rs.gz); ctx.fillStyle = 'rgba(20,16,16,0.7)'; ctx.beginPath(); ctx.ellipse(a.x, a.y, 11, 5, 0, 0, 7); ctx.fill();
         for (var i = 0; i < 9; i++) { var an = i / 9 * 6.283, x = Math.round(a.x + Math.cos(an) * 14), y = Math.round(a.y + Math.sin(an) * 7); ctx.fillStyle = '#4a4540'; ctx.fillRect(x - 3, y - 2, 6, 4); ctx.fillStyle = '#7c756c'; ctx.fillRect(x - 3, y - 3, 5, 2); }
       } }); }
-      if (def.warGiant) { var gs = m.at(def.warGiant[0], def.warGiant[1]); if (gs) put('wargiant', gs, { layer: undefined, depth: gs.x + gs.y + 1, draw: function (ctx) { // (the giant's own figure, still, till the fight has it: gone while one stands)
-        var B = D.battle; if (B && (B.units || []).some(function (u) { return /^stonegiant/.test(u.kind); })) return; var a = at(gs.x + 1, gs.y + 1, gs.gz); D.spr.draw(ctx, 'stonegiant_p1', 'idle', D.spr.facingFor(0, 1), 0, a.x, a.y, {});
+      if (def.warGiant) { var gs = m.at(def.warGiant[0], def.warGiant[1]); if (gs) put('wargiant', gs, { layer: undefined, depth: gs.x + gs.y + 1, draw: function (ctx) { // (the giant on its feet, after a fight the party ran from: gone while the fight's own stands)
+        if (WR.giantUp()) return; var a = at(gs.x + 1, gs.y + 1, gs.gz); D.spr.draw(ctx, def.warGiant[2] === 2 ? 'stonegiantm_p1' : 'stonegiant_p1', 'idle', D.spr.facingFor(0, 1), 0, a.x, a.y, {});
       } }); }
       return m;
     };

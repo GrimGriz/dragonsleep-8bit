@@ -206,6 +206,7 @@
   //                                     drawn for iso.js's loose stones; the rough ground's rules unchanged
   //   `fire: [gx, gy]`                 a campfire in its ring of stones: difficult ground that burns (js/oil.js, the campfire); its light is the
   //                                     map's `lights` entry
+  //                                     (`fireOwn: true`: the floor draws its own fire on that square, the duergar's pot: js/warway.js)
   //   `bones: [[gx, gy]]`              gnawed bones on the floor, a look
   var RUBBLE = 'rubble_p1', CAMP = 'goblincamp_p1', WAGON = 'dmwagon_p1';
   function standProp(sq, sheet, row, gx, gy, front) {     // front: the square nearest the camera, for the sort
@@ -240,7 +241,7 @@
         m.props.push(flatProp(s, RUBBLE, !chips && D.hash('scatter' + s.x + ',' + s.y) % 2 ? 'scatterB' : 'scatterA'));
       });
     }
-    if (def.fire) { var fs = m.at(def.fire[0], def.fire[1]); if (fs) { fs.difficult = true; fs.campfire = true; m.campfires = [[fs.x, fs.y]]; m.props.push(standProp(fs, CAMP, 'fire', def.fire[0], def.fire[1], fs)); } }   // (its rules: js/oil.js, the campfire)
+    if (def.fire) { var fs = m.at(def.fire[0], def.fire[1]); if (fs) { fs.difficult = true; fs.campfire = true; m.campfires = [[fs.x, fs.y]]; if (!def.fireOwn) m.props.push(standProp(fs, CAMP, 'fire', def.fire[0], def.fire[1], fs)); } }   // (its rules: js/oil.js, the campfire)
     (def.bones || []).forEach(function (b) { var bs = m.at(b[0], b[1]); if (bs) m.props.push(flatProp(bs, CAMP, 'bones')); });
     // THE DOMINION'S PRISON WAGON (2026-11-25, the cutter seat cutter-1125b; art-wanted 107, the art desk's ART-169, tools/dmwagon-sheet.py): `wagon: [x0, y0,
     // piece]` lays dmwagon_p1's piece over the map's two-by-two W at x0..x0+1, y0..y0+1 -- its anchor the footprint's centre, iso.center(x0 + 0.5, y0 + 0.5),
@@ -262,7 +263,7 @@
   C.propSheets = function (def) {
     var out = [];
     if (def.tower) out.push(TOWER_SHEET);
-    if (def.tents || def.fire || def.bones) out.push(CAMP);
+    if (def.tents || (def.fire && !def.fireOwn) || def.bones) out.push(CAMP);
     if (def.rubble || def.heaps) out.push(RUBBLE);
     if (def.wagon) out.push(WAGON);
     return out;

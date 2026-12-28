@@ -1224,6 +1224,7 @@
           } });
           m.props.push({ kind: 'hwfit', hwFit: f.id, caveName: f.code || f.cells[0], sq: s, depth: s.x + s.y + (f.split ? 0.7 : f.over ? 0.6 : f.wall && !f.stand ? -0.4 : low ? 0 : 0.3), layer: low ? -0.9 : undefined, gz: s.gz, draw: function (ctx) {
             if (f.code) { HW.CODEFIT[f.code](ctx, s0); return; }
+            if (f.away && f.away()) return; // (a piece that isn't there just now: the giant at the wall, once it is up)
             // (12-19, his note in the barrack-cut seen into: "them ropes on the front wall seem to be floating in air" -- the shaft-harness and a lamp bracket hung on the
             // bay's side of the wall between the bay and the room, which is cut to its stub while the party is in the room: a piece hung on a wall goes when its wall is cut)
             if (f.wall && !f.stand) { var wq = HW.wallOf(m, f, s0); if (wq && wq.occCut) return; }

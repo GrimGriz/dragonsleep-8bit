@@ -24209,6 +24209,30 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preRB);
     return;
   }
+  // THE GIANT'S CAMP DRAWN (mode=giantcut1227; art-wanted 148): 1. the pot on the fire's square and no goblin fire or bones, three seats round it and every one stepped over; 2. the giant
+  // sitting against the wall, two breaths, the look the game's coin gave it; 3. away while one stands, and on its feet, not sitting, after a fight run from; gone once it is beaten; 4. the
+  // box shut, open once it is opened, there and on the floor laid afresh
+  if (get('mode', '') === 'giantcut1227') {
+    var repGC = { checks: [], errors: [] }, memGC = {}, stGC = [D.store.get, D.store.set, D.music], RGC = D.roam, HGC = D.highway, WGC = HGC.WAR;
+    var okGC = function (what, v) { repGC.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    D.store.get = function (k) { return memGC[k] ? JSON.parse(memGC[k]) : null; }; D.store.set = function (k, v) { memGC[k] = JSON.stringify(v); return true; }; D.music = function () { };
+    try {
+      var floorGC = function (more, fl) { var B = RGC.make('?roam=hw_giantcut&at=21,10&face=-1,0&hour=12&lvl=8&flags=raidWon,wordBelow,galleryWon' + (more || '')); D.scenes.length = 0; D.push(B); for (var i = 0; i < 40; i++) D.update(); D.battle = B; return B; };
+      var fitGC = function (id) { return (HGC.FIT.hw_giantcut || []).filter(function (f) { return f.id === id; })[0] || { cells: [] }; }, propGC = function (B, re) { return B.map.props.filter(function (p) { return re.test(p.hwFit || p.kind + ' ' + (p.row || '')); }); };
+      var TGC = (D.SHEETS.giantcut_p1 || { tiles: {} }).tiles, B1 = floorGC(), seats = propGC(B1, /^seat/), pot = propGC(B1, /^pot$/), old = propGC(B1, /^roadprop bones|^roadprop $/);
+      okGC('the pot at ' + pot.map(function (p) { return p.sq.x + ',' + p.sq.y; }).join() + ', it burns ' + !!(pot[0] && pot[0].sq.campfire) + '; the goblins\' left ' + old.length + '; seats at ' + seats.map(function (p) { return p.sq.x + ',' + p.sq.y; }).join(' ') + ', every one walked on ' + seats.every(function (p) { return p.sq.walk !== false; }),
+        pot.length === 1 && pot[0].sq.x === 13 && pot[0].sq.y === 11 && pot[0].sq.campfire && !old.length && seats.length === 3 && seats.every(function (p) { return p.sq.walk !== false && p.sq.ch === '.'; }) && (TGC.pot || '').split(' ').length === 4);
+      var g1 = fitGC('giant'), look = B1.roam.flags.giantLook, br = {}; for (var tGC = 0; tGC < 6000; tGC += 100) br[HGC.fitFrame(g1, tGC).join('/')] = 1;
+      okGC('the giant sits: ' + Object.keys(br).join(' ') + ', the coin ' + look, propGC(B1, /^giant$/).length === 1 && (look === 1 || look === 2) && Object.keys(br).join() === 'giant' + look + '/0,giant' + look + '/1' && !propGC(B1, /^wargiant/).length);
+      var sits = !g1.away(); B1.units.push({ kind: 'stonegiant' }); var gone = g1.away(); B1.units.pop(); // (as the look at them and the fight stand one)
+      var B2 = floorGC(',giantFought'), up2 = propGC(B2, /^wargiant/).length + '/' + propGC(B2, /^giant$/).length, B3 = floorGC(',giantWon'), up3 = propGC(B3, /^wargiant/).length + '/' + propGC(B3, /^giant$/).length;
+      okGC('there ' + sits + ', away while one stands ' + gone + '; run from, standing/sitting ' + up2 + '; beaten ' + up3, sits && gone && up2 === '1/0' && up3 === '0/0');
+      var shut = fitGC('box').cells[0], gen = HGC.SCRIPTS2['hw2:giantBox'](B3), kGC = 0; while (kGC++ < 400 && !gen.next().done) { } var opened = fitGC('box').cells[0], had = B3.roam.flags.giantBox; floorGC(',giantWon,giantBox'); var kept = fitGC('box').cells[0]; floorGC(); var again = fitGC('box').cells[0];
+      okGC('the box ' + [shut, opened, kept, again].join(', ') + ', its squares barred as before ' + (B3.map.at(WGC.BOX[0], WGC.BOX[1]).walk === false), !!had && [shut, opened, kept, again].join() === 'box,box_open,box_open,box' && !!TGC.box && !!TGC.box_open && B3.map.at(WGC.BOX[0], WGC.BOX[1]).walk === false);
+    } catch (e) { repGC.errors.push(String(e && e.stack || e).slice(0, 700)); }
+    D.store.get = stGC[0]; D.store.set = stGC[1]; D.music = stGC[2]; var pGC = document.createElement('pre'); pGC.id = 'out'; pGC.textContent = 'BENCH16 ' + JSON.stringify(repGC); document.body.appendChild(pGC);
+    return;
+  }
   // THE BUILT WALL IN ITS OWN STONE (mode=fortwall1227; art-wanted 147, 12-27): (1) sixteen squares of it, foot and over, each with its cell, on the rock behind the cave's north
   // edge, none of the garrison's worked stone or the second leg's hung marks left;
   // (2) the door's words on the slab's square, the signs' words on the squares the signs are cut over (RED: the worked stone's wall and its arched door)

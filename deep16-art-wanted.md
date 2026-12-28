@@ -719,27 +719,6 @@ Draw every page with the image generator, never with code: no Pillow, no script-
 
 Cut as: a prop sheet of three cells, each anchored at the top vertex of its first square. Laid by `deep16/js/wordbelow.js` in the stand-ins' places. (The block had lost its ending; the closing lines are its sister asks', the lanes desk, 2026-12-27.)
 
-## 148. The giant's cut: the giant at rest, and the duergar's camp (added 2026-12-23, the same seat, the same word). Stands in now: the stone giant's fight figure on its idle row against the wall, the goblins' campfire and bones, the Hex's strongbox (`deep16/js/warway.js`, floor `hw_giantcut`). Not sent.
-
-ATTACH, in this order: `deep16/art/stonegiant_p1.png`, `deep16/art/stonegiantm_p1.png`, `deep16/art/duergar_p1.png`.
-
-```text
-THE GIANT AT REST -- figures and props for a tactics game, one sheet. Attached: 1 and 2 our two stone giants as they fight in our game: the same bodies, clothes and size, exactly; 3 our duergar, for size. Isometric view from above, the figures facing down-right toward the viewer.
-
-Five pieces, each alone in its own space with a gap round it:
-1 THE FIRST GIANT SITTING on the ground with the back against a wall that is not drawn, knees up, arms on the knees, club across the lap, so still they could be part of the rock. Two frames, side by side: breath in, breath out.
-2 THE SECOND GIANT, the same pose, two frames.
-3 A DUERGAR COOKING FIRE, small and nearly smokeless, a squat iron pot on it with its lid on. Four frames of the flame.
-4 THREE LOW STONE SEATS round nothing, worn.
-5 A SMALL IRON STRONGBOX, dwarf-made, shut; and the same open and empty.
-
-16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. A transparent background (a PNG with alpha); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No floor drawn, no ground shadow, no labels touching a piece. ONE sheet filling the whole image: no title, no other panels.
-Send previews for Griz's OK first; full sheets only after it.
-Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
-```
-
-Cut as: a prop sheet `giantcut_p1`; the sitting giant three squares by three on its own anchor. Laid by `deep16/js/warway.js` (def.warGiant, HW.FIT.hw_giantcut).
-
 ## 150. Geir Silversands, fallen (added 2026-12-23, the road seat on the road to Deepholm's door, on his *"with art asks assumed and code drawn stand-ins"*). Stands in now: a garrison trooper on his fight sheet's lying frame (`deep16/js/raid.js`, floor `hw_lamp3` once the raid is won). Not sent.
 
 ATTACH, in this order: `deep16/art/geir_p1.png`, `deep16/art/trooper_p2.png`.
