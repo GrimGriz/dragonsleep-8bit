@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2026-12-27
 
+- 2026-12-27 · `17f48246` · the story build · Sólskaft's falls-works in his third drawing, all of it: each lift wheel in its own pit on 2 x 3 squares, the water falling onto its crown, Ragna's wheel smaller; bench `skfalls1227` (the lanes desk) · *"got a zip in fresh, why aren't we doing the fall works - what number are we waiting on?"*
+- 2026-12-27 · `17f48246` · the story build · The wall at the end of the caves in its own stone, sixteen squares of big worn blocks with the signs and the slab, fitted into the rock at both ends (art-wanted 147); bench `fortwall1227` (the lanes desk) · *"got a zip in fresh, why aren't we doing the fall works - what number are we waiting on?"*
 - 2026-12-27 · `6ddbf46f` · the story build · The drow's hold drawn: silk walls with a slit in each side to walk through, ten bedrolls facing the bare square, the lines over the shaft's edge and one hauled up (art-wanted 146); bench `hold1227` (the lanes desk) · *"art in fresh and at the art dept ceiling again"*
 - 2026-12-27 · `6ddbf46f` · the story build · Sif stands and walks in her own figure at Third Lamp, in the barracks and out of the dark (art-wanted 154's addendum); bench `hold1227` (the lanes desk) · *"art in fresh and at the art dept ceiling again"*
 - 2026-12-27 · `6ddbf46f` · the second game's house · Reginald has his own face at the Rail, his tell a hand at his cuff, the card's corner there for a sharp eye; Galton Vair's face cut, worn nowhere yet (art-wanted 157); `cards-probe`, bench `hold1227` (the lanes desk) · *"art in fresh and at the art dept ceiling again"*
