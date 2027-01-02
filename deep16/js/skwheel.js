@@ -6,6 +6,8 @@
      Ingrith stands by it from then on, unless she is somewhere else: at First Lamp about the breach, at her ledger, or walking with the party. ONE INGRITH (asked and built
      2027-01-01; Griz: "Ingrith in Solskaft - performs function from within party?"): walking with them she asks for the lot herself at the wheel, and steps out to spin it; away from it, her
      slate is on the stool and the lot is written to her page (the desk's reading). The price, the lamps it reaches and the crossing are the same.
+     GONE THROUGH DEEPHOLM'S DOOR (flags.expansionDone; js/consult.js) she is not there either, and the slate works the wheel from then on (RULED 2027-01-02, Griz: "your lean on the ingrith
+     slate"). Nothing in the story brings her home yet: a piece that does says so in SW.gone.
      The rescue's one crossing (js/pinned.js HW.bringHome) lands here: the wounded, the captain, the king, and the four if they ride. */
 'use strict';
 (function () {
@@ -20,10 +22,12 @@
     slate: 'Ingrith is not here. Her stool is, and on it the slate and the box of silvered chalk. Across the slate, in capitals: THE LOT, FIVE HUNDRED SILVER. WRITE IT DOWN.',
     short: 'You have not got five hundred silver, and the slate has room under it for people who say they will bring it later. Nobody has used it.',
     paid: 'The silver goes in the tin, and five hundred goes on Ingrith\'s page in your own hand. Then a lot of silvered chalk, out of the box and across the wheel.',
+    house: ['You lay the vizard face up beside the slate, and write on her page what the booth\'s hand said: twelve nights paid ahead, by the house with the knacker\'s ledger.', 'There is no column on it for a purse. You rule one. She will want it straight.'],
     hut: 'Ingrith has a stool, a slate, and a box of silvered chalk with a number written on the lid.'
   };
   SW.open = function (f) { return !!(f && f.captainHome) && !SK.shutBy(f); };
-  SW.ingrithHere = function (f) { var CS = HW.CONSULT; return SW.open(f) && !(f.ingrithMorning && !f.breachSealed) && !(CS && (CS.desk(f) || CS.walking(f))); }; // (never two of her: js/consult.js)
+  SW.gone = function (f) { return !!(f && f.expansionDone); };
+  SW.ingrithHere = function (f) { var CS = HW.CONSULT; return SW.open(f) && !SW.gone(f) && !(f.ingrithMorning && !f.breachSealed) && !(CS && (CS.desk(f) || CS.walking(f))); }; // (never two of her: js/consult.js)
   HW.LAMPS[SW.N] = { key: SK.KEY, at: SW.AT, face: [1, 0], name: 'SÓLSKAFT', reached: 'captainHome', lit: 'skWheelLit', needsLit: false, warden: 'Ingrith', npc: 'skingrith', open: SW.open, text: L.text, textLit: L.lit };
 
   // Ingrith by it: one of js/petition.js's folk, on the street's floor
@@ -44,6 +48,7 @@
     if (trig.script !== 'sk:wheel') { yield* trigger0.apply(this, arguments); return; }
     if (!SW.open(B.roam.flags)) { D.sfx('popup'); B.card(R.wrap([L.kings]), 360); yield 20; return; }
     var f = B.roam.flags, her = M.hasGuest(B, 'ingrith'), ST = D.stair; if (her && ST && ST.playFor && ST.inPlay && ST.inPlay(B) && ST.playFor(B, 'skingrith')) { yield* ST.play(B, ST.playFor(B, 'skingrith')); return; } // (the stair's news for her, had here while she walks)
+    if (!her && SW.gone(f) && ST && ST.playFor && ST.inPlay && ST.inPlay(B) && ST.playFor(B, 'skingrith')) { D.sfx('popup'); yield* HW.scene(B, { name: 'The treasury\'s wheel', what: 'and Ingrith\'s slate' }, function* (sc) { yield sc.narr([L.house[0]]); yield sc.narr([L.house[1]]); }); f.stairFifth = 1; return; } // (and left on her page once she has gone: the mission is done either way)
     if (HW.charges(f) > 0 || !HW.spinDests(f, SW.N).length || (!her && SW.ingrithHere(f))) { yield* HW.wheel(B, SW.N); return; }
     yield* (her ? SW.within : SW.slate)(B);
   };

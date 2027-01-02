@@ -98,7 +98,7 @@
     "elsbethTold": "set: js/events.js, js/situations.js; read: content/quests.json, js/events.js",
     "escortsOut": "set: js/deep.js, js/situations.js; read: maps/solskaft.json",
     "ettercapDone": "set: js/events.js, js/scenes.js, js/situations.js; read: content/quests.json, js/events.js, maps/gulch.json",
-    "expansionDone": "set: deep16/js/save.js, js/deep.js, js/situations.js; read: content/quests.json, js/deep.js",
+    "expansionDone": "set: deep16/js/consult.js, deep16/js/save.js, js/deep.js, js/situations.js; read: content/quests.json, js/deep.js, deep16/js/consult.js, roadpay.js, skwheel.js (Ingrith gone: her slate works the wheel, 2027-01-02), stairplay.js",
     "fallbackDone": "set: js/situations.js; read: maps/highway_4.json; deep16/js/highway4.js (N4.FIGHTS, 12-23)",
     "familiar": "set: deep16/js/battle.js, deep16/js/camp.js, js/embed.js; read: deep16/js/battle.js, deep16/js/camp.js, deep16/js/familiar.js",
     "familiarGone": "set: js/embed.js, js/familiar.js; read: js/familiar.js",

@@ -52,10 +52,10 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - commits: branch claude/roadfix2-0101
 
 ### 2027-01-02 -- the road seat roadfix-0101 -- one Ingrith: the treasury's wheel worked from inside the party
-- built: with Ingrith walking along she asks for the silver at the wheel herself, steps out, spins it and goes over with them; with her at her ledger, a slate by the wheel asks instead (deep16/js/skwheel.js). Price, lamps, the silver and never two of her are benched (mode=roadfix20101)
-- see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=9&guest=ingrith&silver=1200&flags=pyroMet,lamp1,lamp1circle,lamp2,lamp2Met,lamp3,lamp3Met,pyroArrived,captainFound,captainHome,petition,nestCrushed,wordBelow,mustered,raidWon,highwaySecured,roadHeld,pyroConsent,skylightsWon,breachSealed,ingrithEscort`, E at the wheel; the slate: the same without `&guest=ingrith` and `,ingrithEscort`
-- judge: does she read as stepping out of the party to do it, and going with you; the slate's words (no stool or slate is drawn there). His "performs function from within party?"
-- commits: branch claude/roadfix2-0101
+- built: with Ingrith walking along she asks for the silver at the wheel herself, steps out, spins it and goes over with them; with her at her ledger, or gone through Deepholm's door after the consult, a slate by the wheel asks instead (deep16/js/skwheel.js). Price, lamps, the silver and never two of her are benched (mode=roadfix20101)
+- see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=9&guest=ingrith&silver=1200&flags=pyroMet,lamp1,lamp1circle,lamp2,lamp2Met,lamp3,lamp3Met,pyroArrived,captainFound,captainHome,petition,nestCrushed,wordBelow,mustered,raidWon,highwaySecured,roadHeld,pyroConsent,skylightsWon,breachSealed,ingrithEscort`, E at the wheel; the slate, as it stands after the consult: the same without `&guest=ingrith`, `expansionDone` for `ingrithEscort`
+- judge: does she read as stepping out of the party to do it, and going with you; the slate's words (no stool or slate is drawn there). His "performs function from within party?" and "your lean on the ingrith slate"
+- commits: branch claude/roadfix2-0101 and claude/roadfix3-0101
 
 ### 2027-01-01 -- the road seat roadfix-0101 -- the circle is paid for with the king along
 - built: a spin the party asks a warden for costs the five hundred silver in any company, the king or Ingrith walking along or not; before, it was free with either (deep16/js/highway2.js, highway3n.js). The price, the silver taken, a party short of it and the story's own free crossings are benched at every wheel (mode=roadfix0101)
