@@ -134,6 +134,8 @@
      while a claim stands the joker lies under one of his owner's cards, its edge showing. Bright, he would take the pot as it stands; any king on the table puts him to sleep, and the last
      king's fall wakes him. Nothing can attack him: he is no button. The second joker burns the first where he lies. JK: where he lies, and what the next drawing shows once */
   var JK = { i: null, k: 0, slid: false, burns: null, up: null }, FX = null;
+  // who acts last, and so where the round ends (2027-01-02, Griz: "Is there an indicator of where the round ends?")
+  function lastUp() { var o = L.order(S); return o.length > 1 ? o[o.length - 1] : -1; }
   function kingsOut() { return S.P.reduce(function (n, p) { return n + L.kings(p); }, 0); }
   function tuck(row, k, cls, strip, say) {
     var e = cardEl(14, { cls: 'tuck ' + cls, note: say }), s = document.createElement('span'); s.className = 'strip'; s.textContent = strip; var art = window.KBFX.pic(strip === 'asleep' ? 'joker_asleep' : 'joker_awake'); if (art) { e.classList.add('drawn'); e.textContent = ''; e.appendChild(art); } e.appendChild(s);
@@ -156,7 +158,7 @@
       q.stat.innerHTML = p.sand ? 'on the sand' : p.left ? 'gone with ' + p.silver : p.out ? 'out of silver' : '<b>' + p.silver + '</b> silver' + (i || BIG ? ' <span>' + p.hand.length + ' in hand</span>' : '');
       q.tags.textContent = '';
       var tag = function (t, k) { var s = document.createElement('span'); s.className = 'tag' + (k ? ' k' : ''); s.textContent = t; q.tags.append(s, ' '); };
-      if (!p.out) { if (S.claim === i) { tag('claim', 1); if (kingsOut()) q.tags.firstChild.className += ' z'; } if (S.round && !L.dressed(p)) tag('peasant'); if ((i || BIG) && p.aces) tag('+' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); } if (NET) NET.tags(i).forEach(function (t) { tag(t); });
+      if (!p.out) { if (S.claim === i) { tag('claim', 1); if (kingsOut()) q.tags.firstChild.className += ' z'; } if (S.round && !L.dressed(p)) tag('peasant'); if ((i || BIG) && p.aces) tag('+' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); if (S.round && lastUp() === i) tag('last'); } if (NET) NET.tags(i).forEach(function (t) { tag(t); });
       var tl = tellOf(i); q.habit.textContent = tl ? tl.say : '';
       q.row.textContent = '';
       var shown = []; for (var k = 0; k < 4; k++) { var gh = (ghosts[i] || {})[k]; shown.push(gh ? gh[0] : i === 0 && draft ? draft[k] : p.front[k]); q.row.appendChild(slotFor(i, k, p, gh)); }
@@ -348,7 +350,7 @@
   async function tell(ev) {
     var i = ev.i, t; note(ev); if (ev.t === 'turn' && i === 0 && TR) TR.stare = null;
     if (ev.t === 'dealt') { draw(); return; }
-    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (!oth(S.lead) ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, oth(k) ? 'skeptical' : 'idle'); }); draw(); FX.pay(L.alive(S).map(function (k) { return [k, ev.ante]; }), 'ante', S.base); await pause(1000); return; }
+    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (!oth(S.lead) ? 'You lead' : nm(S.lead) + ' leads') + (lastUp() < 0 ? '.' : !oth(lastUp()) ? ', and you act last.' : ', and ' + nm(lastUp()) + ' acts last.')); S.P.forEach(function (p, k) { look(k, oth(k) ? 'skeptical' : 'idle'); }); draw(); FX.pay(L.alive(S).map(function (k) { return [k, ev.ante]; }), 'ante', S.base); await pause(1000); return; }
     if (ev.t === 'turn') { S.P.forEach(function (p, k) { look(k, k === i ? 'attentive' : oth(k) ? 'skeptical' : 'idle'); }); if (oth(i)) { say(nm(i) + '\u2019s turn.'); draw(); await pause(450); } return; }
     if (ev.t === 'laid') { beep(SND.lay); draw(); if (oth(i)) await pause(450); return; }
     if (ev.t === 'joker') {
