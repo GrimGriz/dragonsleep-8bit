@@ -40,7 +40,7 @@ Each decision gets one verdict:
 | Druid | 2 | Circle | 2: the Land, the Moon | the Land | the Circle of the Pelt (BUILT 10-30, §6.2) | met |
 | Fighter | 3 | Martial Archetype | 3: Champion, Battle Master, Eldritch Knight | Champion | the Threshing Floor (BUILT 10-30 on the grid, §2.1); the Drillyard (BUILT 10-30, §6.1) | met; asked on the Pocket DM's maker since 10-30, not on Barley's own pick |
 | Monk | 3 | Monastic Tradition | 3: the Open Hand, Shadow, the Four Elements | the Open Hand | -- | SHORT 2 |
-| Paladin | 3 | Sacred Oath | 4: Devotion, the Ancients, Vengeance, the Oathbreaker (DMG) | Devotion | the Oath of the Green Return (BUILT 10-30, §2.2) | SHORT 2; asked on the Pocket DM's maker since 10-30, not on Lymen's own pick |
+| Paladin | 3 | Sacred Oath | 4: Devotion, the Ancients, Vengeance, the Oathbreaker (DMG) | Devotion | the Oath of the Green Return (BUILT 10-30, §2.2); the Oath of the Ledger (BUILT 2027-01-01, §7.1) | SHORT 1; asked on the Pocket DM's maker since 10-30 and on Lymen's own level-up at 3 in the second game since 11-03 |
 | Ranger | 3 | Ranger Archetype | 2: Hunter, Beast Master | Hunter | the Grey Road (GreyFang's) | met |
 | Rogue | 3 | Roguish Archetype | 3: Thief, Assassin, Arcane Trickster | Thief | Cutthroat (Vivian's other road; Stab Debut since 10-29); the Lampwright (BUILT 11-03, 7.2) | met |
 | Sorcerer | 1 | Sorcerous Origin | 2: Draconic, Wild Magic | Draconic | -- | SHORT 1 |
@@ -57,7 +57,7 @@ Each decision gets one verdict:
 | Ranger | 1, 3, 6, 7 | Favored Enemy, Natural Explorer, the Hunter's choices | all of them | the same | the Hunter's Prey whole (Colossus Slayer; Giant Killer and Horde Breaker 2026-11-20, the maker's PREY tab) and Defensive Tactics (its three, by a spec); Favored Enemy, Natural Explorer and the 11th's Multiattack not | WHOLE, some unbuilt |
 | Rogue 1, 6; Bard 3, 10 | | Expertise | any two skills | the same | Vivian's page (the maker keeps no skills, the Pocket DM lane §2g) | WHOLE, built for the four |
 
-**The count to invent:** 23 subclasses (bard 1, cleric 5, druid 1, fighter 2, monk 2, paladin 3, rogue 1, sorcerer 1, warlock 1, wizard 6) and 40 feats. By CLAUDE.md's pull rule (the playable classes at the playable levels): the four's classes first -- fighter 2, paladin 3, rogue 1, wizard 6, and the feats -- then the Pocket DM's other eight.
+**The count to invent:** 22 subclasses (bard 1, cleric 5, druid 1, fighter 2, monk 2, paladin 2 *(the Ledger built 2027-01-01)*, rogue 1, sorcerer 1, warlock 1, wizard 6) and 40 feats. By CLAUDE.md's pull rule (the playable classes at the playable levels): the four's classes first -- fighter 2, paladin 2, rogue 1, wizard 6, and the feats -- then the Pocket DM's other eight.
 
 **Where they are asked:** neither pick asks the fighter's archetype or the paladin's oath at 3 (Barley is a Champion and Lymen sworn to Devotion by their sheets), and the Pocket DM's maker asks a subclass only for the classes with one of ours (`R.SUBCLASSES`: barbarian, cleric, ranger, rogue, warlock, wizard).
 
@@ -113,7 +113,7 @@ Lymen's road: *"Self-ordained under Kalindel, the generative nature of the plane
 
 ## 3. The rest, waiting (rows for later batches)
 
-- **Subclasses, by the count (§1):** the fighter's second and the paladin's second (DRAFTED 10-31, §7.1) and third; the rogue's second (DRAFTED 10-31, §7.2; its Shutter redrafted the same evening); the wizard's six more; then bard 1, druid 1, monk 2, sorcerer 1, warlock 1, cleric 5 -- **the cleric's five one a god of the pantheon, after the Halfway Inn** (RULED 10-31, *"just making sure lymen's had one, cleric & pantheon domains after the Inn"*; Kalindel's oath is the Green Return already, and the Oath of the Ledger is read as Rekknar's). **The finish line** (RULED 10-31, *"Agreed, when main story character classes are built out"*): the paladin's, the rogue's and the wizard's to the count, and the four asked their subclass in the second game -- then the inn.
+- **Subclasses, by the count (§1):** the fighter's second; the paladin's third (its second, the Oath of the Ledger, BUILT 2027-01-01, §7.1); the rogue's second (DRAFTED 10-31, §7.2; its Shutter redrafted the same evening); the wizard's six more; then bard 1, druid 1, monk 2, sorcerer 1, warlock 1, cleric 5 -- **the cleric's five one a god of the pantheon, after the Halfway Inn** (RULED 10-31, *"just making sure lymen's had one, cleric & pantheon domains after the Inn"*; Kalindel's oath is the Green Return already, and the Oath of the Ledger is read as Rekknar's). **The finish line** (RULED 10-31, *"Agreed, when main story character classes are built out"*): the paladin's, the rogue's and the wizard's to the count, and the four asked their subclass in the second game -- then the inn.
 - **Feats:** 34 more after §2.3's six, open by prerequisite.
 - **The whole lists, the SRD's own unbuilt:** 28 invocations, 4 metamagic, the Pact of the Chain, 6 lands, 9 dragon ancestors, the ranger's choices.
   - *Since built (the lane has each):* the six lands and the ten ancestors (10-31); Subtle and Empowered Spell (10-31); **2026-11-20, the feats seat:** the Hunter's Prey whole (Giant Killer, Horde Breaker beside Colossus Slayer) and three invocations (Armor of Shadows, Eldritch Spear, Thirsting Blade) -- seven invocations built now. Still unbuilt: the other invocations, Distant and Extended Spell, the Pact of the Chain, Favored Enemy, Natural Explorer, the Hunter's 11th.
@@ -236,18 +236,20 @@ Griz, by the lanes desk (10-30 ~02:55Z), on the case for leaving the minor PHB s
 
 Griz, 10-31, to the leveling seat: *"yeah fix it and do the next two things, we're usually burning so much more usage on art cutting"* -- the lane's item 9, by the pull rule the four's classes first (§1: the paladin SHORT 2, the rogue SHORT 1). PROPOSED, nothing built; each beside the PHB's in `..\leveling-feats-side-by-side.md` for the reading lamp. Every engine named is on the grid already.
 
-### 7.1 The paladin's second of ours: the Oath of the Ledger -- Vengeance's role (*the paladin sworn against one foe*) -- not before the Halfway Inn (11-03, his "2 no")
+### 7.1 The paladin's second of ours: the Oath of the Ledger -- Vengeance's role (*the paladin sworn against one foe*) (BUILT 2027-01-01, the grid: `deep16/js/features.js` F.ledger, F.markDebt, F.debtPaid, F.callIn; `mode=ledgeroath0101`)
 
-A paladin who keeps the account: every hurt done to one in her care is owed, and she collects it in person.
+Held 11-03 till after the Halfway Inn (his "2 no"); built on his 2027-01-02 word, *"build your lean - Ly is male tho ;)"*. Built as drafted; what the draft left open is in the leveling lane, 2027-01-01, for his overrule. One Channel Divinity pays for each of the two, and a paladin has one a short rest, so CALL IT IN comes only when a rest has given the use back within the minute, which a fight never does: **asked of him.**
+
+A paladin who keeps the account: every hurt done to one in his care is owed, and he collects it in person.
 
 - **Tenets.** Every hurt is owed. Collect it in person. Pay your own debts first.
 - **Oath spells** (all SRD and built on the grid; none on Devotion's, the Ancients' or Vengeance's lists): 3rd, Heroism and Hellish Rebuke; 5th, Warding Bond and Spiritual Weapon; 9th, Bestow Curse and Slow.
-- **3, Channel Divinity: Mark the Debt.** A bonus action: one creature within 30 ft that the paladin can see, and that has harmed one of her friends since her last turn, is **owed** for 1 minute. Each time she hits it, the friend it harmed last regains hit points equal to her CHA modifier (at least 1).
-- **3, Channel Divinity: Call It In.** An action: each creature owed to her within 30 ft makes a WIS save against her spell DC or is pulled up to 15 ft straight toward her (the grid's pull, as Rootdrag's).
-- **7, Aura of Arrears.** A creature owed to her that starts its turn within 10 ft of her takes radiant damage equal to her CHA modifier (at least 1). At 18, 30 ft.
+- **3, Channel Divinity: Mark the Debt.** A bonus action: one creature within 30 ft that the paladin can see, and that has harmed one of his friends since his last turn, is **owed** for 1 minute. Each time he hits it, the friend it harmed last regains hit points equal to his CHA modifier (at least 1).
+- **3, Channel Divinity: Call It In.** An action: each creature owed to him within 30 ft makes a WIS save against his spell DC or is pulled up to 15 ft straight toward him (the grid's pull, as Rootdrag's).
+- **7, Aura of Arrears.** A creature owed to him that starts its turn within 10 ft of him takes radiant damage equal to his CHA modifier (at least 1). At 18, 30 ft.
 - **15, 20:** waiting.
 
-**NOT** the PHB's Oath of Vengeance: no vow that gives her advantage, no frightening or slowing (Abjure Enemy), no free move when she makes an opportunity attack, no reaction strike at 15, no Hunter's Mark or Misty Step among its spells. Hers heals the one wronged when she hits, drags the debtor in, and burns it for standing near her. Not Devotion (no blessed weapon), not the Ancients (no vines, no resistance aura), not the DMG's Oathbreaker. Called to Account (§6.5, her spell already) holds a foe to her; the Ledger makes it pay. **The engines:** a friend harmed (`B.hurt`'s source), the grid's pull (Rootdrag), a radiant aura at the turn's start (the Spirit Guardians shape).
+**NOT** the PHB's Oath of Vengeance: no vow that gives him advantage, no frightening or slowing (Abjure Enemy), no free move when he makes an opportunity attack, no reaction strike at 15, no Hunter's Mark or Misty Step among its spells. His heals the one wronged when he hits, drags the debtor in, and burns it for standing near him. Not Devotion (no blessed weapon), not the Ancients (no vines, no resistance aura), not the DMG's Oathbreaker. Called to Account (§6.5, his spell already) holds a foe to him; the Ledger makes it pay. **The engines:** a friend harmed (`B.hurt`'s source), the grid's pull (Rootdrag), a radiant aura at the turn's start (the Spirit Guardians shape).
 
 ### 7.2 The rogue's second of ours: the Lampwright -- the Arcane Trickster's role (*a rogue with a little magic*) (BUILT 11-03, the grid: `deep16/js/features.js` F.lamp, F.pinLight, F.ownLight; `light.js` L.levelSeen; `mode=lampwright1103`)
 

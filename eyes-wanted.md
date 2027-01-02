@@ -57,6 +57,13 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: from the road the old seal is hidden whole, in the notch it is seen whole: is that what he meant? His "going into the notch should make sure the walls that would block that view go transparent, good to block partial when not 'in' the notch"
 - commits: branch claude/roadfix-0101-1ee8a7
 
+### 2027-01-01 -- ledger-0101 -- the Oath of the Ledger, a paladin's third oath
+- built: MARK THE DEBT, CALL IT IN and the AURA OF ARREARS on the grid, a small gold coin over one that owes (`deep16/js/features.js`, `looks.js`); the oath on Lymen's level-up at 3 and on the Pocket DM's maker, whose line under an oath now shows whole, five rows (`pocket.js`)
+- see it: `deep16/?gallery&shelf=features&feature=markthedebt&only=markthedebt,callitin,auraofarrears&lvl=3` -- the debt marked and paid twice; two that owe pulled across the floor; one that owes burning at 10 ft inside the aura's ring. On the page a paladin made to level 3, step 3, the third oath
+- judge: does the coin read as "this one owes him"; does the pull read as a pull toward him, not a walk; does the friend's healing read as coming from his hit
+- commits: branch `claude/ledger-0101-0e2750` -- *"build your lean - Ly is male tho ;)"*
+
+
 *(Nothing waiting before this note. THE CARDS OF 2026-12-27 (the lanes desk, before the ship of 12-27, on his "Ship it") went through the 9 entries that stood here, of 12-26 and 12-27: 19 cards and no scene. Fifteen made fresh where a card of his named a stand-in: `eyes-road-*-drawn-1223` (northcut, pinned, word, seal with the eaten vein, raid, geir, litters, hold, fort, crates, door, consult with the shutter), `eyes-stair-3-wheel-drawn-1223`, `eyes-felt-reginald-1227`, `eyes-solskaft-wheels-1227`; four new: `eyes-road-mending-1223`, `-lampnight-1223`, `-giantcamp-1223`, `-neckwall-1223`. The road's and the stair's ids keep the 1223 so that her deck still deals them in walking order; their titles say 12-27. Every door opened headless. Benched, no card: every square, path and sheet the entries named (northcut1227, giantcut1227, wideseal1227, lamp3art1227, after1227, pump1227). Cut as moot: the fifteen they replace. The relief's morning (the stores put back, Geir on his litter) has no card of its own: the litter is on the litters' card.)*
 
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the third (a cloud seat, on his "Agree with the leans") went through the 1 entry that stood here: `eyes-bot-workshop-1224`, by his hands. Nothing cut as moot.)*
