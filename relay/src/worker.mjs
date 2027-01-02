@@ -30,7 +30,7 @@ export class Room {
     this.table = new Table({ L, now: () => Date.now(), word, save: (t) => { state.storage.put('room', t); }, wake: (ms) => { state.storage.setAlarm(Date.now() + ms); }, wait: (ms) => this.fast ? Promise.resolve() : new Promise((ok) => setTimeout(ok, ms)),
       here: (i) => state.getWebSockets().some((w) => this.of(w).seat === i), send: (to, m) => this.send(to, m) });
     if (typeof WebSocketRequestResponsePair !== 'undefined') state.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); // (a window says 'ping' now and then so nothing between drops a quiet line; Cloudflare answers, and the room sleeps on)
-    state.blockConcurrencyWhile(async () => { const t = await state.storage.get('room'); if (t) this.table.load(t); });
+    state.blockConcurrencyWhile(async () => { const t = await state.storage.get('room'); if (t) await this.table.load(t); });
   }
   of(w) { return w.deserializeAttachment() || { seat: null }; }
   // to a chair's windows, or to all of them ('table' and 'all' are every window: what is said to them is public)

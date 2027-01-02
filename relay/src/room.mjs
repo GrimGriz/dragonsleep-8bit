@@ -9,7 +9,8 @@
 
    THE HOST SITS FIRST: a room is made with a host's word, and nobody else may sit till whoever holds it has.
    SLEEP: Cloudflare may put a quiet room out of memory at any moment. The state at the round's start and every answer since are kept, and a room that wakes plays those answers again,
-   silently, to where it stood: the rules draw all their chance from the state itself. */
+   silently, to where it stood: the rules draw all their chance from the state itself. The question it slept on keeps its number and its time (`open`), so an answer on its way is still
+   good (2027-01-02, Griz's first table: it slept as he thought, and woke by telling the last moments over and asking him again). */
 import { named } from './names.mjs';
 
 export const CLOCK = 45000, GONE = 20000, KEEP = 3 * 3600 * 1000;
@@ -25,8 +26,8 @@ export class Table {
   constructor(o) { this.o = o; this.L = o.L; this.r = null; this.S = null; this.ask = null; this.run = 0; this.old = []; }
 
   make(code, host) { this.r = { v: 1, code, host, phase: 'lobby', clock: true, n: 0, seats: [null, null, null, null], snap: null, said: [], last: null }; this.keep(); }
-  load(text) { this.r = JSON.parse(text); if (this.r.phase === 'play') this.play(true); }
-  keep() { this.r.at = this.o.now(); this.o.save(JSON.stringify(this.r)); this.o.wake(this.r.phase === 'play' ? 30000 : KEEP); }
+  load(text) { this.r = JSON.parse(text); return this.r.phase === 'play' ? new Promise((ok) => { this.awake = ok; this.play(true); }) : null; } // (a promise: nobody is heard till it stands where it stood)
+  keep() { this.r.at = this.o.now(); this.o.save(JSON.stringify(this.r)); const a = this.ask; this.o.wake(this.r.phase !== 'play' ? KEEP : a && a.until != null ? Math.max(50, Math.min(30000, a.until - this.r.at)) : 30000); }
   seatOf(key) { return typeof key === 'string' && key.length > 8 ? this.r.seats.findIndex((q) => q && q.key === key) : -1; }
 
   // ------------------------------------------------------------ the chairs
@@ -71,31 +72,33 @@ export class Table {
   }
   async play(again) {
     const L = this.L, r = this.r, me = ++this.run, S = this.S = copy(r.snap), house = STYLES.map((s) => L.gambler(s)); let first = again && S.dealt;
-    this.old = again ? r.said.slice() : []; this.ask = null; S.P.forEach((p, i) => { p.name = r.seats[i].name; });
-    const quiet = () => this.old.length > 0, mine = () => me === this.run;
+    this.old = again ? r.said.slice() : []; this.ask = null; let waking = again; const up = () => { waking = false; if (this.awake) { this.awake(); this.awake = null; } }; // (waking: silent till the first thing nobody has answered yet) S.P.forEach((p, i) => { p.name = r.seats[i].name; });
+    const mine = () => me === this.run;
     try {
       await L.play(S, {
         ask: async (kind, i) => {
           if (this.old.length) return this.old.shift();
           const q = r.seats[i], lost = q.gone && this.o.now() - q.gone > GONE; let a;
-          if (q.bot || lost) a = house[i].ask(kind, i, S); else a = await this.put(kind, i, house[i]);
+          if (q.bot || lost) { up(); a = house[i].ask(kind, i, S); } else { const p = this.put(kind, i, house[i], waking ? r.open : null); up(); a = await p; }
           if (!mine()) return new Promise(() => {}); // (another game has begun over this one: this one stops here)
           r.said.push(a == null ? null : a); this.keep(); return a;
         },
-        tell: async (ev) => { if (quiet() || !mine()) return; this.show(this.tellable(ev)); if (PACE[ev.t]) await this.o.wait(ev.t === 'hit' && ev.ace ? PACE.ace : PACE[ev.t]); },
+        tell: async (ev) => { if (waking || !mine()) return; this.show(this.tellable(ev)); if (PACE[ev.t]) await this.o.wait(ev.t === 'hit' && ev.ace ? PACE.ace : PACE[ev.t]); },
         round: () => { if (!mine()) return true; if (first) { first = false; return false; } r.snap = copy(S); r.said = []; this.keep(); return false; }
       });
-    } catch (e) { if (mine()) { r.phase = 'lobby'; r.snap = null; this.S = null; this.keep(); this.o.send('table', { t: 'no', why: 'The game broke, and the table is clear: ' + String(e && e.message).slice(0, 120) }); this.show(); } return; }
-    if (!mine()) return;
+    } catch (e) { up(); if (mine()) { r.phase = 'lobby'; r.snap = null; this.S = null; this.keep(); this.o.send('table', { t: 'no', why: 'The game broke, and the table is clear: ' + String(e && e.message).slice(0, 120) }); this.show(); } return; }
+    up(); if (!mine()) return;
     r.phase = 'over'; r.last = { win: S.end && S.end.win, name: S.end && S.end.win != null ? r.seats[S.end.win].name : null, rounds: S.round, silver: S.P.map((p) => p.silver) }; r.snap = null; r.said = []; this.ask = null; this.S = null; this.keep(); this.show();
   }
   // a question put to a person: answered by them, or for them when their time is up
-  put(kind, i, bot) { return new Promise((ok) => { this.ask = { n: ++this.r.n, kind, i, until: null, ok, bot }; this.deadline(); this.show(); }); }
+  put(kind, i, bot, was) { return new Promise((ok) => {
+    if (was && was.kind === kind && was.i === i) { this.ask = { n: was.n, kind, i, until: was.until, ok, bot }; this.keep(); return; } // (the one it slept on: everybody has heard it)
+    this.ask = { n: ++this.r.n, kind, i, until: null, ok, bot }; this.deadline(); this.show(); }); }
   deadline() {
     const a = this.ask, q = this.r.seats[a.i], t = this.o.now(); a.until = !this.o.here(a.i) || q.gone ? (q.gone || t) + GONE : this.r.clock ? t + CLOCK : null;
-    if (a.until != null) this.o.wake(Math.max(50, Math.min(30000, a.until - t)));
+    this.r.open = { n: a.n, kind: a.kind, i: a.i, until: a.until }; this.keep();
   }
-  settle(v) { const a = this.ask; this.ask = null; a.ok(v); }
+  settle(v) { const a = this.ask; this.ask = null; this.r.open = null; a.ok(v); }
   stand() { const a = this.ask; if (a) this.settle(a.bot.ask(a.kind, a.i, this.S)); }
   // the clock: called when it was asked to be, or later
   tick() {
