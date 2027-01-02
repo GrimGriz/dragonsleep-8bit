@@ -116,11 +116,11 @@
     B.laid = null;
     L.forEach(function (x) { B.card(['{y}' + Nm(B, x.u) + '{/}: {c}LAY A COURSE{/}' + (x.again ? ' -- the ring is laid anew' : ''), '  a low ring of force stones: half cover (+2 AC, DEX saves) for ' + x.u.name + ' and any friend within 5 ft of it, from outside it, till the end of ' + x.u.name + '\'s next turn'], 260); });
   }
-  // (Resilient Sphere is an evocation in the SRD; the draft he ruled on names it among the spells that lay a course, so it does)
+  // (the school is the spell's own record, content/spells.json: Resilient Sphere is an evocation there and in the SRD, and lays none -- RULED 2027-01-02)
   // the cast: a wrap of the whole of it, so the ring stands once the spell is out. A spell's own use again (the sphere rolled, the lights moved) is no casting
   var cast0 = M.cast, ask0 = M.counterAsk;
   M.cast = function* (B, u, id, slot, t) {
-    var sp = M.data(id), lays = !!(B && !B.roam && WT.drystone(u) && sp && (sp.school === 'abjuration' || id === 'resilientsphere') && sp.level >= 1);
+    var sp = M.data(id), lays = !!(B && !B.roam && WT.drystone(u) && sp && sp.school === 'abjuration' && sp.level >= 1);
     if (lays) { var ex = M.EFFECT && M.EFFECT[id], g = ex && ex.geo ? ex.geo(B, u, M.geo(id)) || M.geo(id) : M.geo(id); if (g && (g.again || g.move)) lays = false; u.castLost = false; }
     var r = yield* cast0.apply(this, arguments);
     if (lays && !u.castLost && WT.lay(B, u)) { laidCards(B); yield 16; }
@@ -235,8 +235,11 @@
           onSq(x, y, function (c) {
             var I = D.iso, z = I.map.gz(x, y), at = function (a, b) { var q = I.center(x + a, y + b, z); return I.toScreen(q.x, q.y); }, edge = function (p, q) { c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); };
             c.save(); I.rhombus(c, x, y, z, 0); c.globalAlpha = 0.14; c.fillStyle = P('glow', 1); c.fill();
-            c.globalAlpha = 0.6; c.strokeStyle = P('glow', 1); c.lineWidth = 1;
+            // (the edge in the stones' pale grey over a dark line: the blue it had was the move squares' own, and was lost under them)
+            for (var k = 0; k < 2; k++) {
+            c.globalAlpha = k ? 0.95 : 0.6; c.strokeStyle = k ? P('silver', 6) : P('outline', 0); c.lineWidth = k ? 1 : 3;
             if (dy === -1) edge(at(-0.5, -0.5), at(0.5, -0.5)); if (dy === 1) edge(at(-0.5, 0.5), at(0.5, 0.5)); if (dx === -1) edge(at(-0.5, -0.5), at(-0.5, 0.5)); if (dx === 1) edge(at(0.5, -0.5), at(0.5, 0.5));
+            }
             c.restore();
           });
         })(dx, dy);

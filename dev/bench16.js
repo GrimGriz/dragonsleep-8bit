@@ -26245,8 +26245,9 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     try {
       D.seed = 102; window.DS.autoPicks = true;
       // 1. what lays it
-      var laid = [], not = []; [['protectionfromevilandgood', 1, 'u'], ['mageArmor', 1, 'u'], ['dispelmagic', 3, 'u'], ['banishment', 4, 'f'], ['stoneskin', 4, 'u'], ['resilientsphere', 4, 'f']].forEach(function (q) { var o = fightDs(7); dieDs(5); castDs(o, q[0], q[1], o[q[2]]); (o.ring() ? laid : not).push(q[0]); });
-      okDs('each lays a course: ' + laid.join(', ') + (not.length ? '; NOT ' + not.join(', ') : ''), laid.length === 6);
+      var laid = [], not = []; [['protectionfromevilandgood', 1, 'u'], ['mageArmor', 1, 'u'], ['dispelmagic', 3, 'u'], ['banishment', 4, 'f'], ['stoneskin', 4, 'u']].forEach(function (q) { var o = fightDs(7); dieDs(5); castDs(o, q[0], q[1], o[q[2]]); (o.ring() ? laid : not).push(q[0]); });
+      okDs('each lays a course: ' + laid.join(', ') + (not.length ? '; NOT ' + not.join(', ') : ''), laid.length === 5);
+      var RS = fightDs(7); dieDs(5); castDs(RS, 'resilientsphere', 4, RS.f); okDs('Resilient Sphere, an evocation by its record (' + D.magic.data('resilientsphere').school + '), cast (slots ' + RS.u.slots[3] + ') and no ring laid: ' + !RS.ring(), RS.u.slots[3] === 8 && !RS.ring());
       var A = fightDs(3); dieDs(5); castDs(A, 'burninghands', 1, { x: A.X, y: A.Y - 1 }); var n1 = A.ring(); D.magic.cast && castDs(fightDs(3, 'the Rimeglass'), 'protectionfromevilandgood', 1, D.battle.units.filter(function (w) { return w.cls === 'wizard'; })[0]); var n2 = (D.battle.rings || []).length;
       var A0 = fightDs(3); A0.u.known.push('resistance'); castDs(A0, 'resistance', 0, A0.u); var n3 = A0.ring();
       okDs('Burning Hands lays none (' + !n1 + '), nor an abjuration by a wizard of the Rimeglass (' + !n2 + '), nor a cantrip, Resistance (' + !n3 + ')', !n1 && !n2 && !n3);

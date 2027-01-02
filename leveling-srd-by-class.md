@@ -281,4 +281,4 @@ His word, 2027-01-02, on the two drafts at the foot of `..\leveling-feats-side-b
 - **6, Topple It.** A bonus action while the ring stands: each foe within 5 ft of it saves STR against his spell DC or falls prone, and the ring is gone.
 - **10, 14:** waiting, past the cap.
 
-The SRD calls Resilient Sphere an evocation; the draft names it among the spells that lay a course, and it does. What each differs from in the PHB is in the side-by-side file. General Grim's Abjurationist is his alone.
+The spell's own school decides what lays a course (`content/spells.json`): Resilient Sphere, which the draft had named, is an evocation and lays none (RULED 2027-01-02, Griz: *"check somewhere, back when we added schools to spells we probably did all those determinations"*). What each differs from in the PHB is in the side-by-side file. General Grim's Abjurationist is his alone.
