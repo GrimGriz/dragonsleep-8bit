@@ -319,7 +319,8 @@
   // south wall, as tall as the cavern, stood whole between it and the eye from every square but the seal's. Each notch (the seal's square and the two east of it) is a
   // room of the floor as First Lamp's are (js/highway.js THE ROOMS SEEN INTO, HW.roomCut): with the party in it, the rock under its south edge and what stands in front
   // of its floor on the screen is cut to the near wall's stub -- 9,28 and 9,29 among them -- and put back when they walk out
-  HW.ROOMS.hw_delve = HW.SEALS.hw_delve.map(function (s) { return [s[0], s[1], s[0] + 2, s[1], s[2] === 'old' ? 'the old seal\'s notch' : 'a seal\'s notch', 3]; }); // (three rows of the rock under it: the seal is on the notch's west wall, and 8,29 stood over it still)
+  // (two of the three: the seal at 8,36 has no rock over it from any square measured, and its cut only opened a black wedge beside it -- taken out 2027-01-01)
+  HW.ROOMS.hw_delve = HW.SEALS.hw_delve.filter(function (s) { return s[1] !== 36; }).map(function (s) { return [s[0], s[1], s[0] + 2, s[1], s[2] === 'old' ? 'the old seal\'s notch' : 'a seal\'s notch', 3]; }); // (three rows of the rock under it: the seal is on the notch's west wall, and 8,29 stood over it still)
   HW.BULETTE = {
     rects: [[10, 24, 10, 1], [10, 16, 10, 1]],   // (across the road and its shoulders a little short of the hole, from either end)
     at: [22, 20], flag: 'buletteDead', minGap: 4,
@@ -609,10 +610,10 @@
     var a = yield who ? sc.askBy(who, [W.ask], labels, 'attentive') : sc.ask([W.ask], labels, 'attentive');
     return a >= 0 && a < dests.length ? dests[a] : 0;
   };
-  HW.wardenSpin = function* (B, n, a) {
+  HW.wardenSpin = function* (B, n, a, said) { // (`said`: the paying in other words, where no warden is by to take it -- js/skwheel.js SW.slate)
     var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null; if (!to || !st || st.silver() < HW.LOT) return;
     st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: 'lot', left: HW.charges(flags) };
-    D.sfx('confirm'); B.card(R.wrap([here.warden + HW.WARDEN_SPIN.paid]), 300); yield 30;
+    D.sfx('confirm'); B.card(R.wrap([said || here.warden + HW.WARDEN_SPIN.paid]), 300); yield 30;
     var SW = yield* HW.crossShow(B, n, a, true);
     yield* M.go(B, to.key, to.at.slice(), to.face.slice(), SW.shown ? [] : [L2.wheelGo]);
   };

@@ -196,6 +196,9 @@
     if (CP.roadDue(B, trig)) { if (trig.script === 'hw:back') M.stepBack(B); yield* HW.blades(B, 'road'); return; }
     yield* trigger0.apply(this, arguments);
   };
+  // (and by the wheel when it is the warden asked to spin it: before the silver is paid. Until 2027-01-01 that way went past them)
+  var spin0 = HW.wardenSpin;
+  HW.wardenSpin = function* (B) { if (CP.roadDue(B, { id: 'hw3Wheel' })) { yield* HW.blades(B, 'road'); return; } yield* spin0.apply(this, arguments); };
   // THE SCENE SIMULATOR'S STAGE (flag copperStage, a test door's alone: deep16/scenes-review.js r-cleric-1223, r-blades-1223): someone standing there to be spoken to, as nobody is in the game
   var T = D.town, STAGE = {}; STAGE[N4.CUT] = { id: 'csCleric', at: [11, 6], sheet: 'torvald_p1', name: 'The cleric' }; STAGE[HW.LAMP3] = { id: 'csBlade', at: [11, 50], sheet: 'sectblade_p1', name: 'A hooded dwarf' };
   Object.keys(STAGE).forEach(function (key) {

@@ -45,6 +45,18 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2027-01-02 -- the road seat roadfix-0101 -- the road's guests stop at the vault doors, and wait
+- built: the king, Ingrith, Brann and Hedda, Halldor and his four (or Halldor hurt) go no further than Solskaft. At the vault doors, and at the burial hall's stair, each says so the first time and hangs back; a card's line after that; they fall in again when the party is back, the mission still on (deep16/js/gatewait.js). Every guest by both ways, the save, the circles taking them as before: benched (mode=roadfix20101)
+- see it: `deep16/?roam=solskaft&at=18,29&face=0,1&hour=12&lvl=6&guest=pyro&flags=pyroMet,pyroArrived,lamp1,lamp2,lamp2Met`, out of the vault doors just south, then E at them from Silverton to come back; `&guest=brann,hedda` with `captainHome,escortsOut,mustered` added for the two
+- judge: the words: does each read as that one's own reason to stay; on the way back in, do you notice they have joined you again? His "they hang back and 'wait for the party' to pick them back up"
+- commits: branch claude/roadfix2-0101
+
+### 2027-01-02 -- the road seat roadfix-0101 -- one Ingrith: the treasury's wheel worked from inside the party
+- built: with Ingrith walking along she asks for the silver at the wheel herself, steps out, spins it and goes over with them; with her at her ledger, a slate by the wheel asks instead (deep16/js/skwheel.js). Price, lamps, the silver and never two of her are benched (mode=roadfix20101)
+- see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=9&guest=ingrith&silver=1200&flags=pyroMet,lamp1,lamp1circle,lamp2,lamp2Met,lamp3,lamp3Met,pyroArrived,captainFound,captainHome,petition,nestCrushed,wordBelow,mustered,raidWon,highwaySecured,roadHeld,pyroConsent,skylightsWon,breachSealed,ingrithEscort`, E at the wheel; the slate: the same without `&guest=ingrith` and `,ingrithEscort`
+- judge: does she read as stepping out of the party to do it, and going with you; the slate's words (no stool or slate is drawn there). His "performs function from within party?"
+- commits: branch claude/roadfix2-0101
+
 ### 2027-01-01 -- the road seat roadfix-0101 -- the circle is paid for with the king along
 - built: a spin the party asks a warden for costs the five hundred silver in any company, the king or Ingrith walking along or not; before, it was free with either (deep16/js/highway2.js, highway3n.js). The price, the silver taken, a party short of it and the story's own free crossings are benched at every wheel (mode=roadfix0101)
 - see it: `deep16/?roam=hw_lamp2&at=22,12&face=-1,0&hour=12&lvl=6&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,pyroLeads&silver=700`, E on Thyra (the unseen `eyes-words-warden-spin-1222` is the same talk with no king: one card could ask both)
@@ -52,7 +64,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - commits: branch claude/roadfix-0101-1ee8a7
 
 ### 2027-01-01 -- the road seat roadfix-0101 -- the seal notches, seen into from in the notch
-- built: nothing new on the floors. Leg two's notches already clear the rock over their seals from in the notch and put it back on the road; leg one's nine seals have no rock over them from anywhere, so nothing is cut there. Both benched (mode=roadfix0101)
+- built: nothing new on the floors. Leg two's notches at 8,27 and 8,8 already clear the rock over their seals from in the notch and put it back on the road; the one at 8,36 is cut no longer (2027-01-02: nothing hides it, and the cut opened a black wedge); leg one's nine seals have no rock over them from anywhere, so nothing is cut there. Both benched (mode=roadfix0101)
 - see it: `deep16/?roam=hw_delve&at=14,27&face=-1,0&hour=17&lvl=6&flags=buletteDead`, walk to 9,27 and back (`walk: true`); leg one's for the other, `deep16/?roam=hw_mouth&at=12,41&face=-1,0&hour=17&lvl=6&flags=hwSquad`, walk to 8,41
 - judge: from the road the old seal is hidden whole, in the notch it is seen whole: is that what he meant? His "going into the notch should make sure the walls that would block that view go transparent, good to block partial when not 'in' the notch"
 - commits: branch claude/roadfix-0101-1ee8a7

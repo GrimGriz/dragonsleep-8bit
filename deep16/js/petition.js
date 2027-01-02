@@ -7,7 +7,7 @@
      A NIGHT     a long rest on any of Sólskaft's floors, or 24 hours of THE WORLD's clock from the first step back in: halldorUp. (The first game asked two errands; most are not on the grid.)
      THE YARD    the lane inside the highway's gate, on the cart level: Halldor and four. The first step across it is his to speak; after that, a word with him.
      THE FIVE    walk in the party's token as guests, `fated` (down at 0, up at 1 when the fight is done: their ends are the story's). They keep to the road and Sólskaft: out of the
-                 vault doors they wait in the yard. Till nestCrushed (QUEUE item 7 takes them home: PT.leave).
+                 vault doors they wait for the party (js/gatewait.js). Till nestCrushed (QUEUE item 7 takes them home: PT.leave).
      GEIR        turns the party back at Third Lamp's north end till raidWon. HW.lamp3NorthShut(flags) is the one place that says so (QUEUE item 8 has the lamp taken: its line is there).
                  South through the lamp is never shut: a save made at the door before this walks home. */
 'use strict';
@@ -37,7 +37,6 @@
     go: '"The north cut, off the road just past Second Lamp, and past the neck. We\'re with you."', // (deep.halldorGo has it short of the lamp, the first game's place for it; RULED 10-14, past it)
     yardKing: '"The king wants you first. Vault doors. He\'s something in a chest that\'ll matter, against what those things carry in their teeth. Then come back to me."',
     joinAgain: 'Halldor sees you coming down the lane and has his shield on his arm before you reach him. The four fall in.',
-    waitYard: '"I\'m no use to you up there in the sunshine." Halldor stops short of the vault doors, and his four with him. "We\'ll be in the yard when you want the road."',
     neck: ['Halldor stands in the gap he held for two days and puts his hand flat on the rock past it. He keeps it there a good while.', '"She\'s awake. Not on the end of a day\'s walk, and not with that lot between us and the lamp. Let me get them set."'],
     geir: 'Boots behind you, not hurrying. Geir Silversands has come the whole length of his station to say one thing, and he waits until he has his breath to say it.',
     geirHalls: '"He gave you the halls. I had that by the wheel, with a good deal of swearing in it. He didn\'t say road."',
@@ -73,19 +72,13 @@
   var setup0 = R.setup;
   R.setup = function (B) {
     var out = setup0.apply(this, arguments), f = flagsOf(B); if (!B.roam || !R.def || !PT.walking(f)) return out;
-    if (!PT.keeps(R.def.key)) { if (M.hasGuest(B, 'halldor')) { PT.leave(B); f.halldorWaits = 1; } return out; } // (any way off the road and out of Sólskaft but the vault doors, which say so)
-    PT.set(B); return out;
+    PT.set(B); return out; // (out of Sólskaft and off the road they wait for the party: js/gatewait.js. Before 2027-01-01 they went to the yard: flags.halldorWaits, still answered there for a save that has it)
   };
   // one of them down when a fight is over is up again, at 1
   var into0 = R.into;
   R.into = function (B, list) { (B.roam ? B.roam.members : []).forEach(function (u) { if (B.roam && PT.walking(B.roam.flags) && u.fated && u.src && u.src.guest && u.hp <= 0) { u.hp = 1; u.ko = false; u.dead = false; if (u.src) u.src.ko = false; u.anim = 'idle'; u.animT = B.t; } }); return into0.apply(this, arguments); };
   // a night in a bed is theirs too (js/house.js rests the save's party of four; a guest's sheet is on its figure)
   PT.rested = function (B) { ['halldor'].concat(PT.FOUR).forEach(function (k) { var u = M.guestUnit(B, k); if (u) { u.hp = u.maxhp; u.ko = false; } }); };
-  var town0 = SK.toTown;
-  SK.toTown = function* (B) {
-    if (PT.walking(flagsOf(B)) && M.hasGuest(B, 'halldor')) { B.roam.flags.halldorWaits = 1; PT.leave(B); B.card(R.wrap([L.waitYard]), 300); yield 60; }
-    yield* town0.apply(this, arguments);
-  };
 
   // ---------------------------------------------------------------- A NIGHT IN SÓLSKAFT (any long rest on its floors: Ásdís's cot, the barracks' bunks)
   var H = D.house;

@@ -3,7 +3,9 @@
    small wheel, three across, in the strongroom off the throne room (js/solskaft.js SK.TREASURY).
      It answers the party from captainHome: before it the wheel is the king's own, and is only looked at. Never while Sólskaft is shut to them (SK.shutBy).
      It costs what the lamps' cost (10-14, no free ride): a charge of the Ledger-Lamp, or the lot in silver, paid here to Ingrith, whose ledger it is.
-     Ingrith stands by it from then on, unless she is at First Lamp about the breach.
+     Ingrith stands by it from then on, unless she is somewhere else: at First Lamp about the breach, at her ledger, or walking with the party. ONE INGRITH (asked and built
+     2027-01-01; Griz: "Ingrith in Solskaft - performs function from within party?"): walking with them she asks for the lot herself at the wheel, and steps out to spin it; away from it, her
+     slate is on the stool and the lot is written to her page (the desk's reading). The price, the lamps it reaches and the crossing are the same.
      The rescue's one crossing (js/pinned.js HW.bringHome) lands here: the wounded, the captain, the king, and the four if they ride. */
 'use strict';
 (function () {
@@ -15,10 +17,13 @@
     text: 'A wheel of signs set flush in the treasury\'s floor, three paces across. It is the only thing in the room.',
     lit: 'The treasury\'s wheel stands a hand above the floor, its signs lit, and the bare walls have their colour back.',
     ingrith: ['"He told me that chest was empty, I expect he told you. It\'s on page nine."', '"This room had the mountain\'s silver in it. Now it has a draught, and people arriving. I have started a page for the people."'],
+    slate: 'Ingrith is not here. Her stool is, and on it the slate and the box of silvered chalk. Across the slate, in capitals: THE LOT, FIVE HUNDRED SILVER. WRITE IT DOWN.',
+    short: 'You have not got five hundred silver, and the slate has room under it for people who say they will bring it later. Nobody has used it.',
+    paid: 'The silver goes in the tin, and five hundred goes on Ingrith\'s page in your own hand. Then a lot of silvered chalk, out of the box and across the wheel.',
     hut: 'Ingrith has a stool, a slate, and a box of silvered chalk with a number written on the lid.'
   };
   SW.open = function (f) { return !!(f && f.captainHome) && !SK.shutBy(f); };
-  SW.ingrithHere = function (f) { return SW.open(f) && !(f.ingrithMorning && !f.breachSealed); };
+  SW.ingrithHere = function (f) { var CS = HW.CONSULT; return SW.open(f) && !(f.ingrithMorning && !f.breachSealed) && !(CS && (CS.desk(f) || CS.walking(f))); }; // (never two of her: js/consult.js)
   HW.LAMPS[SW.N] = { key: SK.KEY, at: SW.AT, face: [1, 0], name: 'SÓLSKAFT', reached: 'captainHome', lit: 'skWheelLit', needsLit: false, warden: 'Ingrith', npc: 'skingrith', open: SW.open, text: L.text, textLit: L.lit };
 
   // Ingrith by it: one of js/petition.js's folk, on the street's floor
@@ -38,8 +43,28 @@
   M.trigger = function* (B, trig, at) {
     if (trig.script !== 'sk:wheel') { yield* trigger0.apply(this, arguments); return; }
     if (!SW.open(B.roam.flags)) { D.sfx('popup'); B.card(R.wrap([L.kings]), 360); yield 20; return; }
-    yield* HW.wheel(B, SW.N);
+    var f = B.roam.flags, her = M.hasGuest(B, 'ingrith'), ST = D.stair; if (her && ST && ST.playFor && ST.inPlay && ST.inPlay(B) && ST.playFor(B, 'skingrith')) { yield* ST.play(B, ST.playFor(B, 'skingrith')); return; } // (the stair's news for her, had here while she walks)
+    if (HW.charges(f) > 0 || !HW.spinDests(f, SW.N).length || (!her && SW.ingrithHere(f))) { yield* HW.wheel(B, SW.N); return; }
+    yield* (her ? SW.within : SW.slate)(B);
   };
+  SW.within = function* (B) {
+    D.sfx('popup'); var r = yield* HW.scene(B, { name: 'Ingrith Scalebeam', what: 'at the treasury\'s wheel' }, function* (sc, res) { res.to = yield* HW.wardenAsk(sc, HW.WHO.ingrith, B, SW.N); });
+    if (r && r.to) yield* HW.wardenSpin(B, SW.N, r.to);
+  };
+  SW.slate = function* (B) {
+    var st = D.counter.state(B), dests = HW.spinDests(B.roam.flags, SW.N), labels = dests.map(function (m) { return 'TO ' + HW.LAMPS[m].name + ', ' + HW.LOT + ' SP'; }).concat(['NOT NOW']);
+    D.sfx('popup'); var r = yield* HW.scene(B, { name: 'The treasury\'s wheel', what: 'and Ingrith\'s slate' }, function* (sc, res) { if (st.silver() < HW.LOT) { yield sc.narr([L.slate]); yield sc.narr([L.short]); return; } var a = yield sc.ask([L.slate], labels); res.to = dests[a] || 0; });
+    if (r && r.to) yield* HW.wardenSpin(B, SW.N, r.to, L.paid);
+  };
+  // her own spin, shown: she steps out of the party and walks to the wheel's edge as a lamp's warden does, and goes over with them
+  var cross0 = HW.crossShow;
+  HW.crossShow = function* (B, n, to, byWarden) {
+    var u = n === SW.N && byWarden ? M.guestUnit(B, 'ingrith') : null; if (!u) return yield* cross0.apply(this, arguments);
+    HW.figOut(B, u, HW.leadSq(B, u, 0)); u.npc = 'skingrith'; try { return yield* cross0.apply(this, arguments); } finally { delete u.npc; HW.figIn(B, u); }
+  };
+  // (nor two of her where a scene of the stair's has her down the burial hall: the one walking with them is not drawn while she stands there)
+  var leaders0 = HW.leaders;
+  HW.leaders = function (B) { var us = leaders0.apply(this, arguments); return us.some(function (u) { return HW.leadId(u) === 'ingrith'; }) && B.units.some(function (u) { return u.npc === 'ingrith'; }) ? us.filter(function (u) { return HW.leadId(u) !== 'ingrith'; }) : us; };
   // her talk: the page, and the wheel's spin asked and paid in it, as the lamps' wardens have it
   var fire0 = T.fire;
   T.fire = function* (B, trig) {

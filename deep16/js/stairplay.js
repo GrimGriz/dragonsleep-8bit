@@ -243,7 +243,7 @@
   ST.askedToday = function (f, id) { return f['stairAsk:' + id] === ST.nightOf(ST.now()); };
   ST.playFor = function (B, npc) {
     var f = B.roam.flags; ST.sync(f);
-    if (/^(skingrith|ingrith)$/.test(npc)) return f.stairHouse && f.stairMask && !f.stairFifth && f.stairDone ? 'ingrithHouse' : null;
+    if (/^(skingrith|ingrith|ingrithToll)$/.test(npc)) return f.stairHouse && f.stairMask && !f.stairFifth && f.stairDone ? 'ingrithHouse' : null;
     if (npc === 'stairbooth') return 'booth';
     if (ST.shut(f)) return null;
     if (npc === 'hobCamp' && ST.mayStart(f)) return 'hob';

@@ -3,7 +3,7 @@
    goes on being a road, and the party walks home.
      THE WORD   the king at his vault doors, once the road is held to the door (highwaySecured, js/roadheld.js): pyroConsent
      THE WALK   Ingrith at her ledger in the tollhouse: she comes down with them as a guest (ingrithEscort), sets the way to the door as she did to the breach (HW.GOALS), and cannot be
-                lost on it. She does not go up into Silverton: out of the vault doors she is back at her ledger, and they ask her again
+                lost on it. She does not go up into Silverton: she waits at the vault doors, her escort still on (js/gatewait.js)
      THE DOOR   it opens the width of one dwarf, and she goes through. Dagny's toll: the Sunshaft Staff. The milestone (RULED 09-26d): 5,000 each, in the road's table since 12-23 (js/roadpay.js). expansionDone
      HOME       the king asks once; a night in Sólskaft has the first game's morning */
 'use strict';
@@ -13,7 +13,6 @@
   var WY = HW.GUIDE, WHO = HW.WHO, CS = HW.CONSULT = { DESK: [5, 4], AT: [11, 5], STAFF: 'sunshaftstaff',
     ROAD: ['hw_mouth', 'hw_breach', 'hw_grickden', 'hw_cavern', 'hw_lamp1', 'hw_causeway', 'hw_delve', 'hw_lamp2', HW.LEG3, HW.N3.NCUT, HW.N3.SEAL, HW.LAMP3, HW.N4.DEEP, HW.N4.WATER, HW.N4.CUT, HW.DOOR] };
   var L = CS.L = { // (the seat's drafts, RULED 09-24 the drafts stand: invented.json hwcs-*-1223)
-    waitTown: '"I\'ve no business up there." Ingrith stops short of the vault doors. "You\'ll find me at the ledger when you want the road."',
     again: '"The ledger\'s still under my arm. I didn\'t put it down."',
     dagnyAfter: ['"She\'s been to see her aunt, and she\'s been to see the assay, and now they\'ve all gone into a room." Dagny looks at the door behind her. "It\'s a small room. I give it a week."'],
     doorAfter: 'You put a hand to the door. It hums, as it did. Somewhere in that is one more pair of boots than there was.',
@@ -42,17 +41,12 @@
   };
   // she cannot be lost on the way: down at 0, up at 1 when it is over
   CS.set = function (B) { var u = M.guestUnit(B, 'ingrith'); if (u) u.fated = true; };
-  var setup0 = R.setup, into0 = R.into, town0 = SK.toTown;
+  var setup0 = R.setup, into0 = R.into;
   R.setup = function (B) {
     var out = setup0.apply(this, arguments), f = B.roam && B.roam.flags; if (!f || !R.def || !CS.walking(f)) return out;
-    if (!WY.keeps(R.def.key)) { M.guestOut(B, 'ingrith'); delete f.ingrithEscort; return out; } // (off the road and out of Sólskaft any other way: she is at her ledger)
-    if (!M.hasGuest(B, 'ingrith')) M.guestIn(B, 'ingrith'); CS.set(B); return out;
+    if (WY.keeps(R.def.key) && !f.guestsHeld && !M.hasGuest(B, 'ingrith')) M.guestIn(B, 'ingrith'); CS.set(B); return out; // (out of Sólskaft and off the road she waits for them: js/gatewait.js)
   };
   R.into = function (B) { var f = B.roam && B.roam.flags, u = CS.walking(f) && M.guestUnit(B, 'ingrith'); if (u && u.hp <= 0) { u.hp = 1; u.ko = false; u.dead = false; if (u.src) u.src.ko = false; u.anim = 'idle'; u.animT = B.t; } return into0.apply(this, arguments); };
-  SK.toTown = function* (B) {
-    if (CS.due(B)) { M.guestOut(B, 'ingrith'); delete B.roam.flags.ingrithEscort; B.card(R.wrap([L.waitTown]), 320); yield 60; }
-    yield* town0.apply(this, arguments);
-  };
   // the way is hers again, as it was to the breach: down the made road to the door
   var goal0 = HW.GOALS.ingrith;
   HW.GOALS.ingrith = function (f) { return !CS.walking(f) ? goal0.apply(this, arguments) : R.def && CS.ROAD.indexOf(R.def.key) >= 0 ? { key: HW.DOOR, rect: [CS.AT[0] - 1, CS.AT[1], 3, 1], say: 'Deepholm\'s door' } : null; };
