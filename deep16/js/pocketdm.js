@@ -4,7 +4,7 @@
    "CAMPAIGN button shows with the 3 clicks and thats where you build your own ladder".
    THE DOOR: the high seat, the right lamp, the left lamp, in that order, on the title (Pocket.titleClick); the same three put it away. st.dm is the switch.
    THE DM'S TABLE (js/pocket.js reads st.dm): no locks -- the level cap 12, Pyro without the trial, GreyFang and every Mascot on the roster, the story's named
-   in the dial's pot; the class floor's knobs on the foes screen (the party flies, a legendary foe, a breath, the dark); DOORS, every door of URLS.md.
+   in the dial's pot; the class floor's knobs on the foes screen (the party flies, a legendary foe, a breath, the dark); DOORS, the ones in use (URLS.md has every one).
    THE CAMPAIGN (his: "each of the icons (and humanoids) is it's own shop and CR is in silver, i.e. 50 silver = 1/2 CR and the creatures are priced top to bottom
    (or otherwise sortable). Store the receipts of what they purchase as a 'unit' at that CR value"; "one store can be 'aberrations, oozes, etc.'"; "they start
    with 1000 and get double the CR of the ladder encounter for each fight on the ladder (always able to create units)"): five shops by the creature's type, 100 sp
@@ -1094,44 +1094,23 @@
     this.btn(ctx, 'CLEAR IT', 192, 236, 64, 15, function () { var ask = self.ask || D.askTwice.bind(null, self); if (ask('Take every fight off ' + m.name + '?')) { m.slots = []; self.unitPick = null; self.keep(); } }, { dis: !m.slots.length, small: true });
     this.btn(ctx, 'SAVE TO THE FOLDER', D.W - 150, 236, 130, 15, function () { PD.saveModule(self, m); }, { pri: true, dis: !m.slots.length, why: 'no fights yet' }); // (into the modules folder, THE CAMP's LOAD MODULE reads it; a download without one)
   };
-  // DOORS: every door of URLS.md (10-08 and before), opened in a tab of its own so the table stays where it is
+  // DOORS, each opened in a tab of its own so the table stays where it is. Every door of URLS.md from 10-08; the ones in use since 2027-01-01 (Griz: "with the DM mode on, please
+  // clean out the doors that havent' been relevant in the last two months and see if a link to the existing version of the card came can go on there"): 23 of October's test doors
+  // cut, each still an address in URLS.md; the card game up from the foot of the list
   PD.DOORS = [
-    ['STORY REALM GAME', './', 'the second game, from its title (11-06: the Pocket DM\'s way out, as the front page\'s button)'],
-    ['THE FIRST GAME', '../', 'the first game, the story from its title'], // (not "THE 8-BIT GAME": 11-16, his "references to 8-bit as well")
-    ['ROUND SIX', '../?round6', 'all four at 4th on Fountain Street, nearly every quest done'],
-    ['LEVEL THREE', '../?lvl3', 'all four just made 3rd, the first two quests done'],
-    ['DOWN TO THE WET', '../?at=wet3&lead=lymen', 'a level-3 party led by Lymen, the gates down to the Wet open'],
-    ['PRONE, 8-BIT', '../?at=prone8', 'a show: sleet over two ogres and a worg, each falling on its side'],
-    ['THE SKYLIGHTS', '?fight=edifice', 'the Edifice\'s defend fight: two stone giants, two trolls, Pyro'],
-    ['THE SKYLIGHTS, SQUASHED', '?fight=edifice&hscale=1', 'the same with heights drawn half as tall, as every map was before 10-14'],
-    ['GREYFANG\'S PIT', '?fight=greyfang', 'the Harbinger comes for GreyFang in public; GreyFang\'s end'],
-    ['GREYFANG\'S PIT, READ', '?fight=greyfang&callN=read', 'the pack, the toying and the mirror double read off the party'],
-    ['THE HARBINGER', '?fight=harbinger', 'the made gnoll on the Gnoll Hills: the ladder\'s 7th'],
-    ['RINGS OF FLYING', '?fight=flyingrings', 'four rings in the pack, put them on and fly at bats and stirges'],
-    ['RINGS OF FLYING, WATCHED', '?fight=flyingrings&watch', 'the AI puts the rings on and flies'],
-    ['THE ONE GALLERY', '?gallery&from=pocket', 'spells, features, the Mascots, every creature\'s rows'],
-    ['THE KEEPER\'S LOOKS', '?fxgallery&keeper', 'the Keeper\'s looks and rules, a scene at a time'],
-    ['ROWS: DARKMANTLE', '?rows=darkmantle', 'every row of a creature\'s sheet (rows=<creature>)'],
-    ['SHOW: THE GRICK', '?show=grick', 'two of a creature against four watchers, every row twice'],
-    ['THE GAME SHOW', '?gameshow', 'the Monster Party Game Show: the lighthouse, the jump in'],
-    ['THE GAME SHOW AT THE LAMP', '?gameshow&at=lamp', 'straight to Third Lamp Station'],
-    ['THE MASCOT GALLERY', '?mpgallery', 'the four Mascots\' kits, an ability at a time, 1st to 9th'],
-    ['THE MASCOTS, OPEN', '?pocket&mascots', 'this table with all four Mascots on the roster'],
-    ['THE LADDER', '?ladder', 'the story\'s fights, rung by rung, the four heroes'],
-    ['THE TESTER LADDER', '?ladder&party=ours', 'Talmok, Willem, Katarina, Torvald: watched, or P to play'],
-    ['THE CLIMB', '?climb', 'one party from 1st to 9th'],
-    ['THE CLASS FLOOR', '?npc=cleric,wizard&lvl=5', 'the listed foes against our four at a level'],
-    ['HIDEOUS LAUGHTER', '?npc=hyena,hyena,hyena&vs=bard&lvl=3', 'a bard against three hyenas: cast it yourself'],
-    ['SEVEN FAMILIARS', '?npc=clacker,goblin,goblin&vs=wizard,wizard,wizard,wizard,wizard,wizard,wizard&fam=owl,snowyowl,bat,rat,spider,frog,snake&lvl=5&dark', 'seven wizards, one of each familiar, in the dark'],
-    ['THE CLACKERS', '?npc=clacker,clacker&lvl=4', 'two clackers against our four at 4th'],
-    ['THE COCOON GALLERY', '?fight=gallery', 'two drow captains and a phase spider'], // (by its id since 11-26: ./ is the second game's title, STORY REALM GAME above)
-    ['THE GATE', '?gate', 'the stop-and-look gate'],
-    ['THE CAVERN', '?view', 'the cavern with a cursor, and no fight'],
-    ['THE BROKEN CARD', '?broke', 'the card a door shows when it breaks, with a sample'],
-    ['THE CARD TABLES', '../deep16/cards.html', 'KNAVES AND BLADES, the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
+    ['KNAVES AND BLADES', '../deep16/cards.html', 'the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
     ['THE BOT WORKSHOP', '../deep16/cards-bots.html', 'write a gambler for KNAVES AND BLADES, or have your AI write one: four seats, a thousand games'],
-    ['TEST RUNS', '../test-runs.html', 'the page that builds any URL of the game, row by row'],
+    ['STORY REALM GAME', './', 'the second game, from its title'],
+    ['THE FIRST GAME', '../', 'the first game, the story from its title'], // (not "THE 8-BIT GAME": 11-16, his "references to 8-bit as well")
+    ['THE LADDER', '?ladder', 'the story\'s fights, rung by rung, the four heroes'],
+    ['THE CLIMB', '?climb', 'one party from 1st to 9th'],
+    ['THE SKYLIGHTS', '?fight=edifice', 'the Edifice\'s defend fight: two stone giants, two trolls, Pyro'],
+    ['THE HARBINGER', '?fight=harbinger', 'the made gnoll on the Gnoll Hills: the ladder\'s 7th'],
+    ['THE CLASS FLOOR', '?npc=cleric,wizard&lvl=5', 'the listed foes against our four at a level'],
+    ['THE ONE GALLERY', '?gallery&from=pocket', 'spells, features, the Mascots, every creature\'s rows'],
+    ['THE GAME SHOW', '?gameshow', 'the Monster Party Game Show: the lighthouse, the jump in'],
     ['SITUATIONS PAGE', '../situations.html', 'the eyes rows and the ?at= situations, marked and saved'],
+    ['TEST RUNS', '../test-runs.html', 'the page that builds any URL of the game, row by row'],
     ['EVERY URL', 'https://github.com/GrimGriz/dragonsleep-8bit/blob/main/URLS.md', 'URLS.md: the whole list, with what each does']
   ];
   // ONE DOORS (10-17, Griz: "Usefuls is a less functional version of DOORS"): the release's title had USEFULS, eight rows that left the page; both tables now have
@@ -1144,7 +1123,7 @@
     ['THE TESTER LADDER', '?ladder&party=ours', 'Talmok, Willem, Katarina and Torvald; you watch, or play (P) and it is recorded'],
     ['THE CLIMB', '?climb', 'one party from level 1 to 9, your own picks at each level'],
     ['THE GALLERY', '?gallery&from=pocket', 'spells, features, the Mascots and every creature\'s rows: one door, one set of keys'],
-    ['THE CARD TABLES', '../deep16/cards.html', 'KNAVES AND BLADES, the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
+    ['KNAVES AND BLADES', '../deep16/cards.html', 'the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
     ['THE BOT WORKSHOP', '../deep16/cards-bots.html', 'write a gambler for KNAVES AND BLADES, or have your AI write one: four seats, a thousand games'],
     ['TEST RUNS', '../test-runs.html', 'the page that builds any URL of the game, row by row'],
     PD.NOTES,
@@ -1158,7 +1137,7 @@
   PD.doorUrl = function (u) { if (/^https?:/.test(u)) return u; if (/^\.\.\//.test(u) || u === './') return new URL(u, location.href).href; return location.origin + location.pathname + u; };
   Pocket.prototype.drawDoors = function (ctx) {
     var self = this, per = 11, list = PD.doorsFor(this.st);
-    head(ctx, 'DOORS', this.st.dm ? 'every door of the game, each in a tab of its own · the whole list is URLS.md' : 'the other doors of the grid and the pages beside the game, each in a tab of its own');
+    head(ctx, 'DOORS', this.st.dm ? 'the doors in use, each in a tab of its own · every other is in URLS.md' : 'the other doors of the grid and the pages beside the game, each in a tab of its own');
     var from = Math.min(this.scroll, Math.max(0, list.length - per)); this.scroll = from;
     var b0 = this.btns.length;
     list.slice(from, from + per).forEach(function (r, i) {
@@ -1296,7 +1275,7 @@
   };
   // the words are the seat's drafts (CLAUDE.md: the drafts stand till he changes them; invented.json pocket-dm-eggs)
   PD.EGGS = {
-    dm: { title: 'THE DM\'S POCKET DM', lines: ['The high seat takes you.', 'Every creature on the shelves, every door of the game, and a campaign of your own: CAMPAIGN and DOORS, on the left.', '{g}The seat, the right lamp, the left lamp again puts it away.{/}'], sfx: 'levelup' },
+    dm: { title: 'THE DM\'S POCKET DM', lines: ['The high seat takes you.', 'Every creature on the shelves, the game\'s own doors, and a campaign of your own: CAMPAIGN and DOORS, on the left.', '{g}The seat, the right lamp, the left lamp again puts it away.{/}'], sfx: 'levelup' },
     release: { title: 'THE RELEASE EDITION', lines: ['The high seat is empty again.', '{g}Your campaign keeps; the DM\'s screens wait behind the same three.{/}'], sfx: 'cancel' },
     denny: { who: 'denny', title: 'DENNY JOINS THE ROSTER', lines: ['A Lobstamonkee in a denim jacket drops off the high seat.', '"Somebody new at the table? Make room. DENIM DAMAGE!"', '{g}Denny is on the roster now: cycle a seat at THE PARTY.{/}'], sfx: 'levelup', clip: 'audio/denim_damage.mp3' },
     beholda: { who: 'beholda', title: 'BEHOLDA JOINS THE ROSTER', lines: ['An eye opens in the Sunshaft\'s light, and floats down to the stone.', '"A whole campaign, saved? Oh, I have to watch this one."', '{g}Beholda is on the roster now: cycle a seat at THE PARTY.{/}'], sfx: 'levelup' },

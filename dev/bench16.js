@@ -46993,8 +46993,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       pk3.back(); okD(pk3.screen === 'doors', 'DOORS: BACK from the notes comes back to DOORS (was ' + pk3.screen + ')');
       // one DOORS (10-17, Griz: "Usefuls is a less functional version of DOORS"): the release's eight, every door at the DM's with the notes and the Discord
       var pubL = PD.doorsFor({}).map(function (r) { return r[1]; }), dmL = PD.doorsFor({ dm: true }).map(function (r) { return r[1]; });
-      okD(pubL.length === 11 && pubL.indexOf('../deep16/cards.html') > 0 && pubL.indexOf('../deep16/cards-bots.html') > 0 && pubL.indexOf('notes:') >= 0 && pubL.indexOf('?fight=greyfang') < 0 && dmL.indexOf('?fight=greyfang') >= 0 && dmL.indexOf('notes:') === 1 && dmL.indexOf(PK.DISCORD) === dmL.length - 1 && dmL.length === PD.DOORS.length + 3,
-        'DOORS: the release shows its eight and the scene simulator (' + pubL.length + ', no GreyFang), the DM\'s every door with the simulator, the notes and the Discord (' + dmL.length + ')');
+      okD(pubL.length === 11 && pubL.indexOf('../deep16/cards.html') > 0 && pubL.indexOf('../deep16/cards-bots.html') > 0 && pubL.indexOf('notes:') >= 0 && pubL.indexOf('?fight=edifice') < 0 && dmL.indexOf('?fight=edifice') >= 0 && dmL.indexOf('?fight=greyfang') < 0 && dmL.indexOf('../deep16/cards.html') === 2 && dmL.indexOf('notes:') === 1 && dmL.indexOf(PK.DISCORD) === dmL.length - 1 && dmL.length === PD.DOORS.length + 3,
+        'DOORS: the release shows its eight and the scene simulator (' + pubL.length + ', no Skylights), the DM\'s the doors in use, the card game first of them, with the simulator, the notes and the Discord (' + dmL.length + ')');
       // the scene simulator the top door on both tables (12-02, Griz: "html scenes leans stand, make it the top door in the pocket DM doors"), to deep16/scenes.html
       okD(pubL[0] === PD.SCENES[1] && dmL[0] === PD.SCENES[1] && /\/deep16\/scenes\.html$/.test(PD.doorUrl(PD.SCENES[1])), 'DOORS: THE SCENE SIMULATOR is the top door of both tables, to ' + PD.doorUrl(PD.SCENES[1]));
       // SAVE ALL on THE FIGHTS (10-17, Griz: "a save on the previous page with all the fights that saves all the fights and all the notes with them"): one file
@@ -47011,7 +47011,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       PD.SHOPS.forEach(function (sh) { if (sh.id === 'villains') return; pk.shop = sh.id; pk.go('shop'); drew.push(drawOK(pk, 'shop ' + sh.id)); });
       ['dm', 'release', 'denny', 'beholda', 'rascal', 'goose'].forEach(function (e) { pk.go('title'); PD.egg(pk, e); pk.t += 60; drew.push(drawOK(pk, 'egg ' + e)); pk.egg = null; });
       okD(drew.every(Boolean), 'every new screen draws: the notes, the title at the DM\'s, THE CAMPAIGN, THE SHOPS, THE VILLAINS, THE MARKS, THE UNITS, THE LOCATIONS, YOUR MODULES, BUILD, DOORS, the foes with the knobs, the five shops, the six eggs');
-      okD(PD.DOORS.length >= 30 && PD.DOORS.every(function (r) { return r[0] && r[1] && r[2]; }) && /\?fight=greyfang$/.test(PD.doorUrl('?fight=greyfang')), 'DOORS: ' + PD.DOORS.length + ' doors, each a name, a link and what it does');
+      okD(PD.DOORS.length >= 10 && PD.DOORS.length <= 20 && PD.DOORS.every(function (r) { return r[0] && r[1] && r[2]; }) && /\?fight=edifice$/.test(PD.doorUrl('?fight=edifice')), 'DOORS: ' + PD.DOORS.length + ' doors, each a name, a link and what it does');
       // n. the front door's OPTIONS rows, and MENU TYPE in the grid
       var fr = window.DS.MENU.gridRows(null).map(function (r) { return r.label; }); // (one list wherever it opens since 10-15, the menus lane §2.1: mode=options1015)
       okD(fr[0] === 'GRID SCALE' && fr[1] === 'MENU TYPE' && fr.indexOf('MENU STYLE') < 0,'OPTIONS on the front door: GRID SCALE and MENU TYPE in MENU STYLE\'s place (' + fr.join(', ') + ')');

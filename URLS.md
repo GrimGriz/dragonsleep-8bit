@@ -49,6 +49,13 @@ Base: **https://grimgriz.github.io/dragonsleep-8bit/deep16/**. One mode per URL:
 | [`?gameshow`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?gameshow) | The Monster Party Game Show (the lane's seat 1): the title over the lighthouse, the idle wander, the jump in, Third Lamp's arrival. **TUTORIAL ON** on the title (10-07) walks Denny's kit on the lighthouse floor before the jump in. `&at=lamp`, `&fast`. |
 | [`?gate`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?gate) | The stop-and-look gate. |
 | [`?view`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?view) | The cavern with a cursor, and no fight. |
+| [`?fight=edifice&hscale=1`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?fight=edifice&hscale=1) | From the DM table's DOORS till 2027-01-01: the Skylights with heights drawn half as tall, as every map was before 10-14. |
+| [`?fight=greyfang&callN=read`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?fight=greyfang&callN=read) | From the DM table's DOORS till 2027-01-01: GreyFang's pit with the Harbinger's pack, its toying and its mirror double read off the party. |
+| [`?fight=flyingrings&watch`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?fight=flyingrings&watch) | From the DM table's DOORS till 2027-01-01: the Rings of Flying with the AI putting them on. |
+| [`?show=grick`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?show=grick) | From the DM table's DOORS till 2027-01-01: two of a creature against four watchers, every row twice (`show=<creature>`). |
+| [`?gameshow&at=lamp`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?gameshow&at=lamp) | From the DM table's DOORS till 2027-01-01: the Game Show straight to Third Lamp Station. |
+| [`?pocket&mascots`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?pocket&mascots) | From the DM table's DOORS till 2027-01-01: the Pocket DM with all four Mascots on the roster. |
+| [`?fight=gallery`](https://grimgriz.github.io/dragonsleep-8bit/deep16/?fight=gallery) | From the DM table's DOORS till 2027-01-01: the Cocoon Gallery by its id: two drow captains and a phase spider. |
 
 ### The class floor's options (`?npc=`)
 
