@@ -25,7 +25,7 @@ self.onmessage = async function (m) {
         if (S.claim != null) { if (nk) asleep = true; else if (asleep) { asleep = false; woke = true; add('claimWakes'); } }
         if (e.t === 'ante') { add('rounds'); add('silverAnte', e.ante * L.alive(S).length / T.ante); ms += 1000; asleep = woke = false; }
         if (e.t === 'turn') {
-          add('turns'); var can = L.tools(null).legal(L.view(S, i)).length > 0, gap = L.gaps(S.P[i]) > 0; if (!can) add('noAttack'); if (!can && !gap) { add('deadTurns'); dead[i]++; if (dead[i] === 3) stuck[i] = 1; } else dead[i] = 0; ms += i ? 450 : 0; N.cur = 0;
+          add('turns'); var rdy = L.ready(S, i).length; add('open' + Math.min(rdy, 3)); add('standing', 4 - L.gaps(S.P[i])); var can = L.tools(null).legal(L.view(S, i)).length > 0, gap = L.gaps(S.P[i]) > 0; if (!can) add('noAttack'); if (!can && !gap) { add('deadTurns'); dead[i]++; if (dead[i] === 3) stuck[i] = 1; } else dead[i] = 0; ms += i ? 450 : 0; N.cur = 0;
           if (S.P[i].front.some(function (c, k) { return L.armed(S, i, k); })) add('armedTurns');
         }
         if (e.t === 'hit') {
@@ -43,7 +43,7 @@ self.onmessage = async function (m) {
           ms += e.win == null ? 1300 : 2100; if (e.win == null) { carried++; add(e.kings > 1 ? 'carryMany' : 'carryNone'); } else { add(e.joker ? 'potJoker' : 'potKing'); add('potSize', e.pot / T.ante); var o = L.order(S); if (o[o.length - 1] === e.win) add('potLast'); if (e.win === S.lead) add('potLead'); add('wait_' + Math.min(carried, 6)); carried = 0; }
           if (e.claim != null) { add('claims'); if (e.joker) { add('claimPaid'); if (woke) add('claimWokePaid'); } }
         }
-        if (e.t === 'out') { add('outs'); if (!e.i) outAt = S.round; } if (e.t === 'up') { add('ups'); ms += 1700; }
+        if (e.t === 'out') { add('outs'); if (S.round <= 6) add('early'); if (!e.i) outAt = S.round; } if (e.t === 'up') { add('ups'); ms += 1700; }
       } });
     lens.push(S.round); if (long >= 5) add('long5'); if (drought >= 3) add('starved'); add('games'); add('ms', ms); add('stuckGames', stuck.some(Boolean) ? 1 : 0); add('stuckMe', stuck[0]); if (S.end.win === 0) add('won'); if (S.end.win == null) add('nobody'); add('back', S.P[0].silver / (T.ante * L.BUY)); if (outAt != null) { add('meOut'); add('meOutAt', outAt); } add('endCarried', (S.end.pot || 0) / T.ante);
   }
@@ -71,12 +71,12 @@ async def measure(rules, guests, tables, games, player, house, browsers=6):
 ROWS = [ # (what, how)
     ('you win, %', lambda n, l: 100 * n('won') / n('games')), ('silver back, % of the buy-in', lambda n, l: 100 * n('back') / n('games')),
     ('rounds, the middle game', lambda n, l: l[len(l) // 2]), ('rounds, one game in ten longer than', lambda n, l: l[int(len(l) * .9)]), ('minutes of showing, no thinking, Steady', lambda n, l: n('ms') / n('games') / 60000), ('you go out in round', lambda n, l: n('meOutAt') / max(1, n('meOut'))),
-    ('rounds nobody takes, %', lambda n, l: 100 * (n('carryNone') + n('carryMany')) / n('rounds')), ('  no king out, %', lambda n, l: 100 * n('carryNone') / n('rounds')), ('  two kings or more, %', lambda n, l: 100 * n('carryMany') / n('rounds')),
+    ('somebody out by round 6, a game', lambda n, l: n('early') / n('games')), ('rounds nobody takes, %', lambda n, l: 100 * (n('carryNone') + n('carryMany')) / n('rounds')), ('  no king out, %', lambda n, l: 100 * n('carryNone') / n('rounds')), ('  two kings or more, %', lambda n, l: 100 * n('carryMany') / n('rounds')),
     ('games with 5 rounds running and no pot taken, %', lambda n, l: 100 * n('long5') / n('games')), ('games that END on 3 or more such rounds, %', lambda n, l: 100 * n('starved') / n('games')), ('rounds with no attack at all, %', lambda n, l: 100 * n('quiet') / n('rounds')), ('  where nobody could have, %', lambda n, l: 100 * n('quietNoChoice') / max(1, n('quiet'))), ('games with 3 of them running, %', lambda n, l: 100 * n('still3') / n('games')),
     ('rounds with two left, a game', lambda n, l: n('duelRounds') / n('games')), ('  nobody takes, %', lambda n, l: 100 * n('duelCarry') / max(1, n('duelRounds'))), ('  no attack at all, %', lambda n, l: 100 * n('duelQuiet') / max(1, n('duelRounds'))),
     ('pots won by the last to act, %', lambda n, l: 100 * n('potLast') / max(1, n('potKing') + n('potJoker'))), ('pots won by the one who leads, %', lambda n, l: 100 * n('potLead') / max(1, n('potKing') + n('potJoker'))), ('pots a joker takes, %', lambda n, l: 100 * n('potJoker') / max(1, n('potKing') + n('potJoker'))), ('a pot when taken, antes', lambda n, l: n('potSize') / max(1, n('potKing') + n('potJoker'))),
     ('turns with no attack possible, %', lambda n, l: 100 * n('noAttack') / n('turns')), ('turns with nothing at all to do, %', lambda n, l: 100 * n('deadTurns') / n('turns')), ('games somebody is stuck 3 rounds, %', lambda n, l: 100 * n('stuckGames') / n('games')), ('games YOU are, %', lambda n, l: 100 * n('stuckMe') / n('games')),
-    ('attacks a turn', lambda n, l: n('hits') / n('turns')), ('attacks that splash, %', lambda n, l: 100 * n('splash') / max(1, n('hits'))),
+    ('turns opening with nothing that can attack, %', lambda n, l: 100 * n('open0') / n('turns')), ('  with one, %', lambda n, l: 100 * n('open1') / n('turns')), ('cards standing as a turn opens', lambda n, l: n('standing') / n('turns')), ('attacks a turn', lambda n, l: n('hits') / n('turns')), ('attacks that splash, %', lambda n, l: 100 * n('splash') / max(1, n('hits'))),
     ('courts a game', lambda n, l: n('courts') / n('games')), ('silver in from the tax, % of antes', lambda n, l: 100 * n('silverTax') / n('silverAnte')),
     ('jokers a game', lambda n, l: (n('joker1') + n('joker2')) / n('games')), ('  answered, %', lambda n, l: 100 * n('joker2') / max(1, n('joker1'))), ('  the claim pays, %', lambda n, l: 100 * n('claimPaid') / max(1, n('claims'))), ('  a sleeping claim wakes, a game', lambda n, l: n('claimWakes') / n('games')), ('  and then pays, a game', lambda n, l: n('claimWokePaid') / n('games')),
     ('aces stepping in, a game', lambda n, l: n('aceSteps') / n('games')), ('attacks with an ace, a game', lambda n, l: n('aceAttacks') / n('games')), ('  armed, a game', lambda n, l: n('armedHits') / n('games')), ('aces knocked out, a game', lambda n, l: n('aceFalls') / n('games')),
