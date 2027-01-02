@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2027-01-01
 
+- 2027-01-01 · `c1865d9d` · the second game's house · KNAVES AND BLADES: the streamed table's relay on Cloudflare, `knaves-relay.grimgriz.workers.dev`, built from `live` when `relay/` changes; its address in the pages (the lanes desk) · *"Press Deploy"*
 - 2027-01-01 · `90fb80f6` · the second game's house · KNAVES AND BLADES: the streamed table's two pages, `deep16/cards-table.html` for the stream and `cards-join.html` for each player; waits on Cloudflare for the relay's address; `dev/stream-probe.py` (the lanes desk) · *"I'll have my playing hand in a browser window just like the other folk"*
 - 2027-01-01 · `90fb80f6` · the second game's house · KNAVES AND BLADES: "Done attacking" when there are gaps to fill; two kings win nobody anything, said in the rules; The CosMu Clause named the hardest table (the lanes desk) · *"you can grant that approval unless its a faulty request"*
 - 2027-01-01 · `c56e2167` · shipped · main to live, 26 commits from `864ef8a0`: the Ledger, Aurdin's two traditions, the road's guests, the DM's doors, KNAVES AND BLADES with its art; the full gate GREEN at 625, 67 files read back the same (the lanes desk) · *"we'll ship it all together"*
