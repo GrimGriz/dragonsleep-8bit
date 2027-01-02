@@ -67,7 +67,7 @@
     if (key === 'show') return val === 'secondact' ? { k: 'secondact', name: 'the second act' } : { k: 'show', name: 'the test ground' };
     return { k: GALLERY[key] ? 'gallery' : key, name: PLACES[key] || key };
   };
-  function dated(id) { var m = /-(\d{4})([a-z]?)$/.exec(id); return m ? +m[1] * 30 + (m[2] ? m[2].charCodeAt(0) - 96 : 0) : 0; } // (situations.html's)
+  function dated(id) { var m = /-(\d{4})([a-z]?)$/.exec(id); return m ? (+m[1] + (+m[1] < 900 ? 1200 : 0)) * 30 + (m[2] ? m[2].charCodeAt(0) - 96 : 0) : 0; } // (situations.html's. An id says no year, and the list began in an October: a month before September is the year after's -- 2027-01-02, when -0102 was dealt as the oldest card of all; bench: mode=shelfask0102)
   // the order she deals in: the rows not yet noted whose door the bar rides, pri first, then by place (the biggest first -- counted over the whole list, noted or
   // not, so a place's leftovers are dealt next and not sent to the back), the newest first in a place
   T.order = function (E, FB) {

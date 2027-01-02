@@ -57,6 +57,7 @@
     B.req = null; B.wait = 0; B.waitFx = false; B.active = null; B.one.paused = false;
     B.co = S.restart();
   }
+  OG.restart = restart; // (a card's R on the FEATURES shelf: js/gallery.js)
   function step(B, d) {
     var S = st(B), n = count(B); if (!n) return;
     S.i = ((S.i + d) % n + n) % n;

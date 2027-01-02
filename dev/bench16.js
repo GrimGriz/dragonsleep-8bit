@@ -41499,6 +41499,46 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(prePq);
     return;
   }
+  // A CARD'S FEATURES, ONE AFTER ANOTHER (mode=shelfask0102; the card seat cards-0102, 2027-01-02; js/gallery.js fxFeatures `asked`, ../js/tour.js THE MOMENT): a card on the FEATURES shelf plays down its
+  // &only= list, each feature's questions up once it has been shown, the shelf held; R plays that one again; the last, then what no feature asked. And her deal over the new year
+  if (get('mode', '') === 'shelfask0102') {
+    var repF = { checks: [], errors: [] }, okF = function (c, s) { repF.checks.push((c ? 'ok   ' : 'FAIL ') + s); };
+    var TF = window.DS.TOUR, keepF = ['dsl-situations-feedback:v1', 'dsl-swann-deck:v1', 'dsl-swann-asking:v1'], lsF = {}, eyes0F = window.DS.EYES, sc0F = window.DS.EYES_SCENES, nav0F = TF.nav, dl0F = TF.navDelay;
+    keepF.forEach(function (k) { try { lsF[k] = localStorage.getItem(k); } catch (e) { lsF[k] = null; } });
+    try {
+      // 1. the real list: a card on this shelf that names its moments names features its own door plays
+      var idsF = Object.keys(eyes0F).filter(function (id) { return /shelf=features/.test(eyes0F[id].url) && (eyes0F[id].cues || []).some(Boolean); });
+      var badF = idsF.filter(function (id) { var r = eyes0F[id], on = ((/[?&]only=([^&]*)/.exec(r.url) || [])[1] || '').split(','); return r.cues.some(function (c) { return c && on.indexOf(c) < 0; }) || on.some(function (x) { return !D.FEATURES[x] || r.cues.indexOf(x) < 0; }); });
+      okF(!badF.length, 'js/eyes.js: ' + idsF.length + ' cards on the shelf name their moments, each a feature its door plays, and every feature played is asked about' + (badF.length ? ': ' + badF.join(', ') : ''));
+      // 2. a card of two features and a question for the whole
+      var QF = '?gallery&shelf=features&feature=wronganswer&only=wronganswer,telltheothers&lvl=3', idF = 'eyes-shelf-f-0102', navF = [];
+      window.DS.EYES = {}; window.DS.EYES[idF] = { pri: 1, title: 'f', pt: 'p', look: 'two features', url: 'deep16/' + QF, obj: 'Watch.', kind: 'rules', asks: ['First?', 'First again?', 'Second?', 'Whole?'], cues: ['wronganswer', 'wronganswer', 'telltheothers', null] }; window.DS.EYES_SCENES = {};
+      localStorage.removeItem('dsl-situations-feedback:v1'); localStorage.removeItem('dsl-swann-asking:v1'); TF.nav = function (h) { navF.push(h); }; TF.navDelay = 0;
+      var dF = { no: 1, at: '2027-01-02T00:00:00.000Z', ids: [idF], shown: [] }; localStorage.setItem('dsl-swann-deck:v1', JSON.stringify(dF));
+      var barF = TF.mount(0, { deck: dF }), BF = D.oneGallery.door(QF), SF = BF.gallery, didF = [], errF = null; D.scenes.length = 0; D.scenes.push(BF); D.battle = BF; BF.enter();
+      var keyF = function (code, k) { document.body.dispatchEvent(new KeyboardEvent('keydown', { code: code, key: k, bubbles: true })); document.body.dispatchEvent(new KeyboardEvent('keyup', { code: code, key: k, bubbles: true })); D.input.clear(); };
+      var tillF = function (f) { var g = 0; while (!f() && g++ < 20000) D.update(); return f(); }, upF = function () { return barF.up; }, qF = function () { return barF.asking.asks[barF.ask.i].q; }, nowF = function () { return SF.ids[SF.i] + ' ' + qF() + (TF.holding ? ' held' : ''); };
+      var saidF = function (id) { return ((SF.report[id] || {}).tail || []).join(' / '); };
+      tillF(upF); didF.push(nowF()); var shownF = /THE WRONG ANSWER/.test(saidF('wronganswer')), coF = BF.co; for (var hF = 0; hF < 200; hF++) D.update(); var stillF = BF.co === coF && SF.i === 0 && TF.holding;
+      okF(!!SF.ids && didF[0] === 'wronganswer First? held' && shownF && stillF, 'the first feature shown, its question up and the shelf held: "' + didF[0] + '"');
+      okF(/\[17,4\]>4/.test(saidF('wronganswer')), 'the save that is worse for it shows its two dice, 17 and 4: ' + ((saidF('wronganswer').match(/d20 \[[^\]]*\]>\d+/g) || []).join(', ')));
+      delete SF.report.wronganswer; keyF('KeyR', 'r'); var downF = !barF.up && !TF.holding; tillF(upF); var againF = downF && !!SF.report.wronganswer && nowF() === 'wronganswer First? held' && !navF.length;
+      okF(againF, 'R: that feature played again, and its question again after it, no reload (' + againF + ')');
+      keyF('KeyY', 'y'); didF.push(nowF()); keyF('KeyY', 'y'); tillF(upF); didF.push(nowF()); var toldF = /tell the others/.test(saidF('telltheothers')); keyF('KeyY', 'y'); tillF(upF); didF.push(nowF());
+      okF(toldF && didF.slice(1).join(' | ') === 'wronganswer First again? held | telltheothers Second? held | telltheothers Whole?', 'then the next, by itself, and at the end what no feature asked: ' + didF.slice(1).join(' | '));
+      keyF('KeyY', 'y'); var fbF = JSON.parse(localStorage.getItem('dsl-situations-feedback:v1') || '{}')[idF] || {}; okF(fbF.v === 'works' && navF.length === 1, 'answered to its end: ' + fbF.v + ', and on');
+      TF.unmount();
+      // 3. no card: the shelf waits at its first entry for a key, as it always has
+      var B2 = D.oneGallery.door(QF), S2 = B2.gallery; D.scenes.length = 0; D.scenes.push(B2); D.battle = B2; B2.enter(); for (var n2 = 0; n2 < 4000; n2++) D.update();
+      okF(S2.i === 0 && !!(B2.req && B2.req.gallery) && !S2.report.telltheothers, 'with no card the shelf stops at its first entry and waits');
+      // 4. her deal and the new year: January's cards before December's, each year in its own order
+      var mkF = function (ids) { var o = {}; ids.forEach(function (i) { o[i] = { pri: 2, title: i, pt: 'p', look: 'l', obj: 'o', url: 'deep16/?roam=solskaft' }; }); return o; };
+      var ordF = TF.order(mkF(['eyes-a-1006', 'eyes-b-1227', 'eyes-c-0102', 'eyes-d-1231', 'eyes-e-0115']), {}).join(' ');
+      okF(ordF === 'eyes-e-0115 eyes-c-0102 eyes-d-1231 eyes-b-1227 eyes-a-1006', 'her deal over the new year, the newest first: ' + ordF);
+    } catch (eF) { repF.errors.push(String(eF && eF.stack || eF).slice(0, 900)); }
+    finally { try { TF.unmount(); } catch (e) { } window.DS.EYES = eyes0F; window.DS.EYES_SCENES = sc0F; TF.nav = nav0F; TF.navDelay = dl0F; keepF.forEach(function (k) { if (lsF[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, lsF[k]); }); }
+    repF.errors = repF.errors.concat(errs); var preF = document.createElement('pre'); preF.id = 'out'; preF.textContent = 'BENCH16 ' + JSON.stringify(repF); document.body.appendChild(preF); return;
+  }
   // THE ASKING, 12-04 (mode=asking1204; js/tour.js THE ASKING, deep16/js/onegallery.js THE REEL, deep16/js/battle.js Battle.prototype.finish -> T.played -- a Code tab
   // he opened on the eyes rows and her card; Griz: "the battle plays then a pop-up (Does X (keep back) look right? (Yes, No, Replay) - with a notes box that pops up on
   // "No". Then scene replays for the next question. All questions answered finishes the card and flips the next one."; then "That's the build."): a card whose row

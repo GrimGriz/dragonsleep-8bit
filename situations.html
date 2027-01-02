@@ -124,7 +124,7 @@
   var PER = 6, ROWS = [], pg = +(get('dsl-situations-page') || 0) || 0;
   // one lane's rows alone (10-31, Griz: "a special version of situations.html with just the maps stuff"): ?lane=the maps,the world map -- a row whose pt begins with one of them
   var LANES = (function () { var m = /[?&]lane=([^&#]+)/.exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase().split(',').map(function (w) { return w.trim(); }).filter(Boolean) : null; })();
-  function dated(id) { var m = /-(\d{4})([a-z]?)$/.exec(id); return m ? +m[1] * 30 + (m[2] ? m[2].charCodeAt(0) - 96 : 0) : 0; }
+  function dated(id) { var m = /-(\d{4})([a-z]?)$/.exec(id); return m ? (+m[1] + (+m[1] < 900 ? 1200 : 0)) * 30 + (m[2] ? m[2].charCodeAt(0) - 96 : 0) : 0; }
   function build() {
     var E = window.DS.EYES || {}, S = window.DS.SITUATIONS || {}, all = [], n = 0;
     Object.keys(E).forEach(function (id) { all.push({ id: id, s: E[id], pri: E[id].pri || 3, eyes: true, o: n++ }); });

@@ -726,7 +726,7 @@
       wronganswer: wrongPin, telltheothers: wrongPin, // (the Open Question: the first save made, the next one's two dice 17 and 4)
       unarmoreddefense_barbarian: acPin, unarmoreddefense_monk: acPin, fightingstyle_defense: acPin
     };
-    function wrongPin(r, c) { return r.save && r.who && r.who.side === 'foe' ? (!c.learnt ? 18 : r.k === 0 ? 17 : 4) : undefined; }
+    function wrongPin(r, c) { return r.save && r.who && r.who.side === 'foe' ? (!c.learnt ? 18 : (c.wrongDie = (c.wrongDie || 0) + 1) % 2 ? 17 : 4) : undefined; } // (each foe's pair: counted from what he learned, not from the demonstration's first save -- both dice fell 4 and nothing showed as the worse)
     function acPin(r, c) { return !r.save && r.who && r.who.side === 'foe' && c.acPins && c.acPins.length ? c.acPins.shift() : undefined; }
     function pick(c) { return function (r) { var f = FPIN[c.id], v = f ? f(r, c) : undefined; return v !== undefined ? v : r.save ? (r.who && r.who.side === 'foe' ? 2 : 19) : 19; }; }
 
@@ -766,9 +766,24 @@
           }
         }
         yield 50;
+        if (asked(id)) { // (her card: this one's questions now, the shelf held while they are up; then the next asked about, and after the last what no feature asked)
+          var T = window.DS.TOUR; if (T.moment(id)) while (T.holding) yield 1;
+          if (S.i + 1 < S.ids.length) { S.i++; continue; }
+          T.played('scene');
+        }
         var v = S.auto ? 1 : yield { gallery: true };
         if (S.ids.length) S.i = ((S.i + (v == null ? 1 : v)) % S.ids.length + S.ids.length) % S.ids.length;
       }
+    }
+    // A CARD'S FEATURES, ONE AFTER ANOTHER (2027-01-02, the card seat cards-0102; THE MOMENT, ../js/tour.js): on a card whose questions name features of an &only= list as
+    // their `cues`, the shelf plays down the list by itself, each feature's questions up once it has been shown; R plays that feature again and asks again. Before, the shelf
+    // stopped at the first and no question ever came up but by H. (bench: mode=shelfask0102)
+    function asked(id) {
+      var T = B.one && window.DS && window.DS.TOUR, A = T && T.bar && T.bar.asking; if (!A || !only || S.auto) return false;
+      var at = function (cue) { return S.ids.map(function (x) { return x.toLowerCase(); }).indexOf(String(cue || '').toLowerCase()); };
+      if (!A.asks.some(function (a) { return a.cue && at(a.cue) >= 0; })) return false;
+      if (!S.played) { S.played = true; T.replayer = function (cue) { var k = at(cue); if (D.battle !== B || k < 0) return false; S.i = k; D.oneGallery.restart(B); return true; }; }
+      return true;
     }
     return B;
   };
