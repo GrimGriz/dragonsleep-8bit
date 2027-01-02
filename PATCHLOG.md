@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2027-01-01
 
+- 2027-01-01 · `54083a02` · the second game's house · KNAVES AND BLADES: who acts last is tagged and said as each round opens, in the game and on the stream (the lanes desk) · *"Is there an indicator of where the round ends?"*
+- 2027-01-01 · `5ef0560b`, `54083a02` · the second game's house · KNAVES AND BLADES: the relay no longer throws away the move that wakes it after ten quiet seconds, nor tells the last moments twice; found in the record of his first table; `dev/relay.py check` (the lanes desk) · *"done playing, look for other oddities"*
 - 2027-01-01 · `d7447fbd` · shipped · main to live, from `c56e2167`: the streamed table and its relay; the full gate GREEN at 626, no card seat on his word; a table played on the live site to round 2 (the lanes desk) · *"Ship it"*
 - 2027-01-01 · `d7447fbd` · the second game's house · Three card checks that could go RED on a busy machine mended: a socket's reset, the Hex's chair, the relay's sleeps (the lanes desk)
 - 2027-01-01 · `c1865d9d` · the second game's house · KNAVES AND BLADES: the streamed table's relay on Cloudflare, `knaves-relay.grimgriz.workers.dev`, built from `live` when `relay/` changes; its address in the pages (the lanes desk) · *"Press Deploy"*
