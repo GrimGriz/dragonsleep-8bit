@@ -16,6 +16,9 @@ def ok(b, t):
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def do_GET(self): # (a tab's picture, which a whole Chrome asks any site for and GitHub's did, 2027-01-02: two gates RED there on its 404 and GREEN here, where the headless shell never asks)
+        if self.path.split('?')[0] == '/favicon.ico': self.send_response(204); self.end_headers()
+        else: super().do_GET()
 
 
 async def main(shots=None):
@@ -27,7 +30,7 @@ async def main(shots=None):
     async with async_playwright() as p:
         stop, port = await R.up(p, 0, fast=not shots); br = await EH.launch(p); q = '?relay=%d' % port + ('' if shots else '&probe')
         async def page(path, size, ctx=None):
-            ctx = ctx or await br.new_context(viewport={'width': size[0], 'height': size[1]}); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(path[:24] + ' ' + str(e)[:200])); pg.on('console', lambda m: errs.append(path[:24] + ' ' + m.text[:200]) if m.type == 'error' else None)
+            ctx = ctx or await br.new_context(viewport={'width': size[0], 'height': size[1]}); pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(path[:24] + ' ' + str(e)[:200])); pg.on('console', lambda m: errs.append(path[:24] + ' ' + m.text[:200] + ' ' + str((m.location or {}).get('url', ''))[-80:]) if m.type == 'error' else None)
             pg.heard = []; pg.on('websocket', lambda w: w.on('framereceived', lambda d: pg.heard.append(d if isinstance(d, str) else str(d)))); await pg.goto(base + path); return pg
         async def shot(pg, n):
             if shots: await pg.screenshot(path=os.path.join(shots, n + '.png'))
