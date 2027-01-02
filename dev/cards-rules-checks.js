@@ -1,6 +1,8 @@
 /* The card game's rules, checked one by one (dev/cards-probe.py puts this beside deep16/cards-rules.js in a blank page). Each line reads ok or FAIL. */
 'use strict';
-window.cardChecks = async function (L) {
+window.cardChecks = async function (L, seed) {
+  // the gamblers' chance, seeded (2027-01-02): on Math.random the sixty games in the house were sixty others each run, and "more than 3 got up" went RED on a run where 3 did
+  var chance = (seed == null ? 1 : seed) | 0; Math.random = function () { chance = (chance + 0x6D2B79F5) | 0; var t = Math.imul(chance ^ (chance >>> 15), 1 | chance); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   var out = [], ok = function (b, t) { out.push((b ? 'ok    ' : 'FAIL  ') + t); }, H = 16;
   function table(rows, hands) { var S = L.deal([{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }, { id: 'c', name: 'c' }], 1, 7); S.dealt = true; S.round = 1; S.lead = 0; S.deck = [2, 3, 4, 5]; S.disc = []; S.P.forEach(function (p, i) { p.front = (rows[i] || [2, 2 + H, 3, 4]).slice(); p.hand = ((hands || [])[i] || []).slice(); }); S.turn = { i: 0, tapped: [], queen: false }; return S; }
   var a = function (from, to, at, queen) { return { from: from, to: to, at: at, queen: !!queen }; }, S, e;

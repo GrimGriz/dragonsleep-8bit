@@ -29,6 +29,17 @@
   var DS = window.DS = window.DS || {};
   var G1 = 'Eyes: first', G2 = 'Eyes: built this week', G3 = 'Eyes: built before, never seen';
   DS.EYES = {
+    // THE CARD TABLE, 2027-01-02 (cards-0102, the same ship): two cards on the game's own page, shown on situations.html (her table deals only deep16/? doors). Cut as moot: eyes-lone-king-1224
+    'eyes-lone-king-0102': { pri: 1, group: G2, title: 'KNAVES AND BLADES BY ITSELF, UNDER THE NEW RULES: a wiped row filled before the attack, a joker\'s raise for the whole table, BY YOUR HANDS (01-02)', pt: 'the second game\'s house, 2027-01-02 (deep16/cards-fx.js, cards.js, cards-rules.js; art-wanted 158; dev/cards-probe.py)',
+      obj: 'Sit at the Rail and play a table out. Do the new rules, the faces and Holding Court make it worth another hand?',
+      kind: 'controls', asks: ['With your row wiped, does filling it first give you enough to attack with?', 'With a joker\'s raise staying, is a table about the right length?', 'Did a face ever make you hold off a jack?', 'Does Holding Court make a king worth bringing out?'],
+      url: 'deep16/cards.html',
+      look: 'A LIVE DOOR, a page of its own with its own purse; no save is touched. Your "my attack row can get wiped before my turn and leave me nothing to attack with" and "should be the rest of the table (as the jokers are burnt)". Benched, no card: every rule, the queen keeping an ace first, sixty games a table, the purse carried into a NEW GAME (cards-probe, purse1224).' },
+    'eyes-cards-round-0102': { pri: 1, group: G2, title: 'KNAVES AND BLADES, ONE ROUND SHOWN: the silver moving, both jokers, the claim asleep and awake under a card, art 158 (01-02)', pt: 'the second game\'s house, 2027-01-02 (deep16/cards-fx.js, cards.js, cards-rules.js; art-wanted 158; dev/cards-probe.py)',
+      obj: 'Watch one round of cards play itself, about 18 seconds. Can you follow the silver, and whose the pot is?',
+      kind: 'rules', asks: ['Do the bowl, the silver and the jokers sit right at this size?', 'Can you tell the ante, a joker\'s stake and the peasant tax apart?', 'Does the joker under a card say who has the claim, and that a king puts him to sleep?', 'Is the joker out of the middle soon enough to read the words he covers?'],
+      url: 'deep16/cards.html?show',
+      look: 'It plays by itself; "Show it again" stands at its end. Your "come from the hand that played it and land in the middle", "re-appear from fireballs around the second joker" and "the joker slides under an existing card to show you\'ve got the pot". A joker is in the middle about three seconds, over the line that says what he did. The silver is tagged: -2 the ante, "-2 more, x2" the joker, "-6 tax" the king\'s.' },
     // THE CARDS OF 2027-01-02 (the card seat cards-0102, before the ship, on his "Ship first"): the eyes list's seven entries as seven cards, written last card first. The three of the
     // FEATURES shelf play down their `only` list and ask at each (deep16/js/gallery.js A CARD'S FEATURES). No card: the seal notches, which changed nothing on the floors (mode=roadfix0101).
     // Cut as moot: eyes-words-warden-spin-1222 (the same talk, asked again here with the king there).
@@ -251,11 +262,6 @@
       kind: 'controls', asks: ['Is the offer worded as you would say it?', 'Could somebody new get a bot playing from this page alone?', 'Is watching four bots at the table fun?'],
       url: 'deep16/cards-bots.html',
       look: 'A LIVE DOOR, a page of its own; no save is touched. Benched, no card: a bot that throws, talks nonsense, does not parse or never ends (cards-probe).' },
-    'eyes-lone-king-1224': { pri: 1, group: G2, title: 'KNAVES AND BLADES: THE GAMBLING FLOOR\'S CARD GAME BY ITSELF, four tables up to Papa Urtusk, BY YOUR HANDS (12-24)', pt: 'the second game\'s house (cloud-notes/lone-king-in-the-game-spec-2026-12-24.md; deep16/cards.html; dev/cards-probe.py)',
-      obj: 'Sit at the Rail and play a table out. Do the faces, the ace and Holding Court make it a game worth another hand?',
-      kind: 'controls', asks: ['Did a face ever make you hold off a jack?', 'Does Holding Court make a king worth bringing out?', 'Do the three at a table play differently from each other?', 'Is a table about the right length?'],
-      url: 'deep16/cards.html',
-      look: 'A LIVE DOOR, a page of its own with its own purse; no save is touched. Benched, no card: every rule, sixty games a table, and the purse carried into a NEW GAME (cards-probe, purse1224).' },
     'eyes-road-bells-1223': { pri: 1, group: G2, title: 'THE ROAD, BETWEEN 4 AND 5: THE BELLS AT SOLSKAFT: the giants, the morning after Halldor is home, BY YOUR HANDS (level 7) (12-23)', pt: 'the road to Deepholm\'s door (cloud-notes/road-to-deepholm/QUEUE.md item 30; deep16/js/skycall.js; mode=skyhome1223)',
       obj: 'You wake to bells. Hear Ketil, then RUN TO IT or ARM FIRST, and hold the Skylights. Is this the moment for it?',
       kind: 'balance', asks: ['Does it read as the giants coming while Halldor lies there?', 'Is ARM FIRST, an hour to get ready, the right kindness?', 'At 7 and rested, is it a hard fight worth having, not a wall?', 'Does Ketil\'s word as you arm or go up sound like him?'],
