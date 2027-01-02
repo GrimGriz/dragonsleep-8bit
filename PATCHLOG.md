@@ -4,6 +4,7 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2027-01-01
 
+- 2027-01-01 · `c56e2167` · shipped · main to live, 26 commits from `864ef8a0`: the Ledger, Aurdin's two traditions, the road's guests, the DM's doors, KNAVES AND BLADES with its art; the full gate GREEN at 625, 67 files read back the same (the lanes desk) · *"we'll ship it all together"*
 - 2027-01-01 · `47e6691f` · eyes on the screen · The card table's card before the ship (cards-0102); two cards, the staged round and a game under the new rules, in the place of `eyes-lone-king-1224`; the card checks' chance seeded
 - 2027-01-01 · `b584505a` · the second game's house · KNAVES AND BLADES: art 158 in the table, the bowl and its tipping, the silver, both jokers, the burning ace (cut in `2eef973c`); the code's drawings stand in if it fails to load (cardtable-0102, cutter158-0102) · *"need a cutter for the art that just came in"*
 - 2027-01-01 · `52176dca` · the second game's house · KNAVES AND BLADES: a row with nothing that can attack is filled before the attack; a joker's raise stays to the table's end; the contest's page says so, dated (cardtable-0102) · *"should be the rest of the table (as the jokers are burnt)"*; *"build both"*
