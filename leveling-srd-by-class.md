@@ -44,7 +44,7 @@ Each decision gets one verdict:
 | Ranger | 3 | Ranger Archetype | 2: Hunter, Beast Master | Hunter | the Grey Road (GreyFang's) | met |
 | Rogue | 3 | Roguish Archetype | 3: Thief, Assassin, Arcane Trickster | Thief | Cutthroat (Vivian's other road; Stab Debut since 10-29); the Lampwright (BUILT 11-03, 7.2) | met |
 | Sorcerer | 1 | Sorcerous Origin | 2: Draconic, Wild Magic | Draconic | -- | SHORT 1 |
-| Warlock | 1 | Otherworldly Patron | 3: the Fiend, the Archfey, the Great Old One | the Fiend | the Mirror (Amara's) | SHORT 1 |
+| Warlock | 1 | Otherworldly Patron | 3: the Fiend, the Archfey, the Great Old One | the Fiend | the Mirror (Amara's); the Pact of the Fae King (BUILT 2026-11-25) | met |
 | Wizard | 2 | Arcane Tradition | 8: the eight schools | Evocation | the Rimeglass (Willem's), the Open Question, the Drystone (8) | SHORT 4 |
 | every class | 4, 8 (the fighter's 6 too; the rogue's 10) | a feat or the increase | 42 feats, none gated by class (only by a score, armor worn, or casting) | Grappler | Symmetric Fighting (his, 10-15); both open by score since 10-30 | SHORT 40 (six drafted, §2.3) |
 | every class | any level | multiclassing | the PHB's rules | **the SRD's own rules** (`srd/03-beyond-1st-level.md`) | none | WHOLE, unbuilt: out of the story game for now; the Pocket DM's after DEEP16 wraps (RULED 10-30) |
@@ -57,7 +57,7 @@ Each decision gets one verdict:
 | Ranger | 1, 3, 6, 7 | Favored Enemy, Natural Explorer, the Hunter's choices | all of them | the same | the Hunter's Prey whole (Colossus Slayer; Giant Killer and Horde Breaker 2026-11-20, the maker's PREY tab) and Defensive Tactics (its three, by a spec); Favored Enemy, Natural Explorer and the 11th's Multiattack not | WHOLE, some unbuilt |
 | Rogue 1, 6; Bard 3, 10 | | Expertise | any two skills | the same | Vivian's page (the maker keeps no skills, the Pocket DM lane §2g) | WHOLE, built for the four |
 
-**The count to invent:** 22 subclasses (bard 1, cleric 5, druid 1, fighter 2, monk 2, paladin 2 *(the Ledger built 2027-01-01)*, rogue 1, sorcerer 1, warlock 1, wizard 6) and 40 feats. By CLAUDE.md's pull rule (the playable classes at the playable levels): the four's classes first -- fighter 2, paladin 2, rogue 1, wizard 6, and the feats -- then the Pocket DM's other eight.
+**The count to invent** (recounted from the table 2027-01-01, the lanes desk)**:** 14 subclasses (bard 1, cleric 5, monk 2, paladin 1, sorcerer 1, wizard 4) and the feats still short of the PHB's. By CLAUDE.md's pull rule (the playable classes at the playable levels): the four's classes first -- paladin 1, wizard 4, and the feats -- then the Pocket DM's other eight.
 
 **Where they are asked:** neither pick asks the fighter's archetype or the paladin's oath at 3 (Barley is a Champion and Lymen sworn to Devotion by their sheets), and the Pocket DM's maker asks a subclass only for the classes with one of ours (`R.SUBCLASSES`: barbarian, cleric, ranger, rogue, warlock, wizard).
 
