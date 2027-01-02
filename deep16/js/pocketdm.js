@@ -1096,11 +1096,11 @@
   };
   // DOORS, each opened in a tab of its own so the table stays where it is. Every door of URLS.md from 10-08; the ones in use since 2027-01-01 (Griz: "with the DM mode on, please
   // clean out the doors that havent' been relevant in the last two months and see if a link to the existing version of the card came can go on there"): 23 of October's test doors
-  // cut, each still an address in URLS.md; the card game up from the foot of the list
+  // cut, each still an address in URLS.md; the card game up from the foot of the list, under STORY REALM GAME (first since 11-06)
   PD.DOORS = [
+    ['STORY REALM GAME', './', 'the second game, from its title'],
     ['KNAVES AND BLADES', '../deep16/cards.html', 'the gambling floor\'s card game by itself: 100 silver, up to Papa Urtusk'],
     ['THE BOT WORKSHOP', '../deep16/cards-bots.html', 'write a gambler for KNAVES AND BLADES, or have your AI write one: four seats, a thousand games'],
-    ['STORY REALM GAME', './', 'the second game, from its title'],
     ['THE FIRST GAME', '../', 'the first game, the story from its title'], // (not "THE 8-BIT GAME": 11-16, his "references to 8-bit as well")
     ['THE LADDER', '?ladder', 'the story\'s fights, rung by rung, the four heroes'],
     ['THE CLIMB', '?climb', 'one party from 1st to 9th'],
