@@ -370,11 +370,12 @@
   // spells?" -- "yes"): they draw on one use (u.feats.channel), and the list says how many are left
   // (greenagain, feedthem: the Oath of the Green Return's -- GREEN AGAIN and the free FEED THEM toggle beside it, RULED 2026-11-24, Griz: "Toggle the feed them as free action channel
   // divinity ring"; GREEN AGAIN had sat under SKILLS since 10-30, against this list's rule -- js/features.js F.commands)
-  var CHANNEL = { sacred: 1, turnundead: 1, turnunholy: 1, preservelife: 1, doubling: 1, showing: 1, holddoor: 1, greenagain: 1, feedthem: 1 };
+  var CHANNEL = { sacred: 1, turnundead: 1, turnunholy: 1, preservelife: 1, doubling: 1, showing: 1, holddoor: 1, greenagain: 1, feedthem: 1, markdebt: 1, callin: 1 }; // (markdebt, callin: the Oath of the Ledger's, 2027-01-01)
   // A TAB WITH ONLY A FREE TOGGLE TO FLIP (2026-11-26, Griz, on the Green Return's FEED THEM: ASK / HOLD: "makes it look like you can channel divinity when you can't", then "a
   // different form of highlight when the only thing to do in channel divinity tab is flip a free toggle?"): every entry that can be picked costs nothing ('F') -- the tab is
   // marked `toggleOnly` and priced free, and the ring and the list draw it apart from one with a Channel Divinity to spend (a dashed rim at part strength; a dimmer name)
   function chanFree(cd) { var live = cd.filter(function (x) { return x.ok; }); return live.length > 0 && live.every(function (x) { return x.cost === 'F'; }); }
+  function chanCost(cd) { var live = cd.filter(function (x) { return x.ok; }); return chanFree(cd) ? 'F' : live.length && live.every(function (x) { return x.cost === 'B'; }) ? 'B' : 'A'; } // (the tab's price: a bonus action where that is all it has to offer -- MARK THE DEBT, 2027-01-01)
   // the PLAYS, a tab of their own as CHANNEL DIVINITY is (RULED 2026-11-20, Griz: "Rather than a hit reaction, a chosen move?", "3 - agreed, doe plays get their own tab like
   // channel divinity or something?"): the Drillyard's plays readied before the swing, CALL THE MARK, and Soldiering's WHEEL -- js/features.js F.playCommands. The tab counts the openings
   var PLAYS = { callmark: 1, play_pinshield: 1, play_bind: 1, play_breakstride: 1, play_takelegs: 1, play_spook: 1, play_wheel: 1 }; // (the Ledger's two on-hit plays, 11-25)
@@ -435,7 +436,7 @@
     fronts.forEach(function (x) { out.push(x); });
     ['hide', 'breakfree', 'escapegrip', 'freenet', 'detach', 'pullout', 'breaktendril', 'takerope', 'bucketrope', 'barreltorch', 'passage', 'spells'].forEach(function (k) { if (top[k]) out.push(top[k]); }); // (detach: PULL IT OFF, the darkmantle -- 10-01, Griz: "Didn't see a pull it off out there"; breaktendril: BREAK THE TENDRIL, the roper's -- 10-02; takerope, bucketrope: TAKE THE ROPE and TAKE A ROPE, 10-04 night -- the first sat under ACTIONS where nothing listed it, Griz: "never managed to take up the hook")
     if (pl.length) out.push(playsTab(u, pl));
-    if (cd.length) { var left = (u.feats && u.feats.channel) || 0; out.push({ id: 'channel', label: 'CHANNEL DIVINITY (' + left + ')', cost: chanFree(cd) ? 'F' : 'A', toggleOnly: chanFree(cd), ok: cd.some(function (x) { return x.ok; }), why: left ? 'nothing there to do now' : 'spent (a short rest brings it back)', sub: 'channel', icon: 'sacred', items: cd }); }
+    if (cd.length) { var left = (u.feats && u.feats.channel) || 0; out.push({ id: 'channel', label: 'CHANNEL DIVINITY (' + left + ')', cost: chanCost(cd), toggleOnly: chanFree(cd), ok: cd.some(function (x) { return x.ok; }), why: left ? 'nothing there to do now' : 'spent (a short rest brings it back)', sub: 'channel', icon: 'sacred', items: cd }); }
     // SHOVE beside GRAPPLE under ACTIONS (RULED 11-16, Griz on the lanes order's 23: "Y - consider whether we need subcategories on the ring."; the menus lane §2.8, found 10-16: SHOVE
     // (10-13) was in neither ACTIONS nor the first ring's list, so the classic RING never showed it -- RING2 had it among the actions by its cost): the SRD's two special melee attacks
     // side by side, each one attack of the Attack action; with no hand free for a grapple, SHOVE stands among the actions alone
@@ -481,7 +482,7 @@
     if (q2) top.beside = q2;
     if (wd) { if (q && !q2) top.beside = q; top.attack = wd; } // (11-24)
     var q3 = againSpell(B, u); if (q3 && !(q && q.id === q3.id) && !(q2 && q2.id === q3.id)) top.again = q3;
-    if (cd.length) { var left = (u.feats && u.feats.channel) || 0; A.push({ id: 'channel', label: 'CHANNEL DIVINITY (' + left + ')', cost: chanFree(cd) ? 'F' : 'A', toggleOnly: chanFree(cd), ok: cd.some(function (x) { return x.ok; }), why: left ? 'nothing there to do now' : 'spent (a short rest brings it back)', sub: 'channel', icon: 'sacred', items: cd }); }
+    if (cd.length) { var left = (u.feats && u.feats.channel) || 0; A.push({ id: 'channel', label: 'CHANNEL DIVINITY (' + left + ')', cost: chanCost(cd), toggleOnly: chanFree(cd), ok: cd.some(function (x) { return x.ok; }), why: left ? 'nothing there to do now' : 'spent (a short rest brings it back)', sub: 'channel', icon: 'sacred', items: cd }); }
     var skillsFirst = function (a, b) { return (b.skill ? 1 : 0) - (a.skill ? 1 : 0); }; // (the skills lead each ring, the plain actions and the free odds and ends after -- PUT AWAY was the front of the blue ring, 10-08)
     A = foldUnder(A).sort(skillsFirst); Bn = foldUnder(Bn).sort(skillsFirst);
     // SPELLS by ACTION and BONUS before the level (10-15, the menus lane §2.6, Griz: "Spells on the Ring2 should be divided by Action/Bonus prior to level. The action wheel should
@@ -3227,6 +3228,7 @@
     if (q.heated) c.push('{o}heated metal{/}');
     if (q.marked) c.push('{o}marked{/}');
     if (q.branded) c.push('{o}branded{/}');
+    if (q.owed) c.push('{o}owes ' + q.owed.name + '{/}'); // (MARK THE DEBT, the Oath of the Ledger's)
     if (q.guided) c.push('{y}lit up{/}');
     if (q.reckless) c.push('{o}reckless{/}');
     if (q.raging) c.push('{r}raging{/}');

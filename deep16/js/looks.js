@@ -855,6 +855,7 @@
   var ICON_SHIELD = ['hhhhh', '#ooo#', '#ooo#', '.#o#.', '..#..'], ICON_THOUGHT = ['.###...', '#...#..', '.###...', '....o..', '.....o.'];
   var ICON_BANG = ['..#..', '..#..', '..#..', '.....', '..#..'], ICON_CLOUD = ['..AAA..', '.ABBBB.', 'BBBBBBC', '...Z...', '..Z....'];
   var ICON_HELD = ['..#..', '.#o#.', '#oXo#', '.#o#.', '..#..'], ICON_DOME = ['..###..', '.#...#.', '#..o..#', '#.....#', '#######'];
+  var ICON_COIN = ['.###.', '#hoo#', '#oXo#', '#ooo#', '.###.']; // (a debt owed: the Oath of the Ledger's, 2027-01-01)
   var RING8 = [[0, -2], [1, -1], [2, 0], [1, 1], [0, 2], [-1, 1], [-2, 0], [-1, -1]];
   // the colours of the spell a creature holds (its school's, or the element of its damage: LK.of), asked once per spell
   var CONC_EL = {};
@@ -876,6 +877,7 @@
     if (c.incapacitated && !(c.paralyzed || c.stunned || c.asleep || c.laughing || c.hypnotized)) L.push(function (x) { badge(ctx, x, by, VI); for (var d = 0; d < 3; d++) px(ctx, x - 2 + d * 2, by + 1, Math.floor(t / 9) % 3 === d ? P('bone', 1) : P('stone', 4)); });
     if (c.surprised) L.push(function (x) { badge(ctx, x, by, P('fire', 1)); icon(ctx, x, by, ICON_BANG, { '#': (t >> 3) & 1 ? P('bone', 2) : P('gold', 4) }); });
     if (c.heroism) L.push(function (x) { var HE = FX.EL.holy; badge(ctx, x, by, GO); icon(ctx, x, by, ICON_CROWN, { H: HE.c[0], M: HE.c[1], D: HE.c[2] }); });
+    if (c.owed) L.push(function (x) { badge(ctx, x, by, P('red', 3)); icon(ctx, x, by, ICON_COIN, { '#': P('gold', 3), o: P('gold', 4), h: P('bone', 2), X: (t + ph) % 40 < 20 ? P('red', 3) : P('gold', 2) }); }); // (it owes a paladin of the Ledger)
     if (c.foresight) L.push(function (x) { badge(ctx, x, by, GO); var shut = (t + ph) % 100 < 5; icon(ctx, x, by, shut ? ICON_SHUT : ICON_EYE, { '#': shut ? P('bone', 1) : P('gold', 3), o: P('bone', 2), X: P('glow', 1) }); });
     if (c.energyWard) L.push(function (x) { var EW = FX.EL[c.energyWard.type] || FX.EL.arcane; badge(ctx, x, by, EW.c[2]); icon(ctx, x, by, ICON_SHIELD, { h: EW.c[0], '#': EW.c[1], o: EW.c[2] }); });
     if (c.freeMove) L.push(function (x) { badge(ctx, x, by, GO); var gap = Math.floor(t / 7) % 8; RING8.forEach(function (q, j) { if (j !== gap && j !== (gap + 1) % 8) px(ctx, x + q[0], by + q[1], P('glow', 2)); }); px(ctx, x + RING8[gap][0], by + RING8[gap][1], P('bone', 2)); });

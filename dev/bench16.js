@@ -26660,7 +26660,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
         !!aB && aB.kind === 'archetype' && aB.word === 'MARTIAL ARCHETYPE' && aB.took === null && rowsB === 'Champion, the Drillyard, the Threshing Floor' && b3.subclass == null && mB.chooses === 'Barley chooses a martial archetype next.' && !mB.some(function (m) { return /Champion: critical/.test(m); }));
       var l3 = RSa.makeHero('lymen'); l3.xp = RSa.XP_LEVEL[3]; var mL = RSa.levelUp(l3), recL = (l3.picks || [])[0], aL = recL && recL.asks[0], rowsL = aL ? RSa.pickRows(l3, recL, aL).map(function (r) { return r.name; }).join(', ') : '';
       okSa('Lymen at 3: asked ' + (aL && aL.word) + ' -- ' + rowsL + '; the subclass ' + l3.subclass + '; Divine Favor ' + (l3.known.indexOf('divinefavor') >= 0) + '; "' + mL.chooses + '"',
-        !!aL && aL.word === 'SACRED OATH' && aL.took === null && rowsL === 'Oath of Devotion, the Oath of the Green Return' && l3.subclass == null && l3.known.indexOf('divinefavor') >= 0 && mL.chooses === 'Lymen chooses a sacred oath next.');
+        !!aL && aL.word === 'SACRED OATH' && aL.took === null && rowsL === 'Oath of Devotion, the Oath of the Green Return, the Oath of the Ledger' && l3.subclass == null && l3.known.indexOf('divinefavor') >= 0 && mL.chooses === 'Lymen chooses a sacred oath next.');
       // 2. THE THRESHING FLOOR chosen: its line, its rise at once and again at a long rest (not a short), no crit on 19, Hard Ground on the figure, nothing waiting
       var lT = RSa.applyPick(b3, recB, { archetype: 'the Threshing Floor' }), uT = D.save.unitOf(b3, false, null), up0 = b3.feats.upOff; b3.feats.upOff = 0; RSa.refresh(b3, false); var upS = b3.feats.upOff; RSa.refresh(b3, true); var upL = b3.feats.upOff;
       okSa('the Threshing Floor: "' + lT.join(' ') + '"; the rise ' + up0 + ' (spent, a short rest ' + upS + ', a long ' + upL + '); crit ' + RSa.critRange(b3) + '; the figure ' + uT.subclass + ', Hard Ground ' + D.rules.hardGround(uT) + '; waiting ' + RSa.picksDue(b3),
@@ -26925,6 +26925,88 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preF4);
     return;
   }
+  // THE OATH OF THE LEDGER (mode=ledgeroath0101; 2027-01-01 -- Griz, "build your lean - Ly is male tho ;)"; leveling-srd-by-class.md 7.1): the paladin's third choice at 3, on
+  // Lymen's own level-up and the Pocket DM's maker; its spells in Devotion's place, each castable on the grid; MARK THE DEBT offered only on one that harmed a friend since his
+  // last turn (a blow, a spell; not harm to himself, not harm before his last turn's end); each hit of his heals the friend it harmed last by CHA; CALL IT IN pulls those that
+  // owe up to 15 ft and stops beside him; the AURA OF ARREARS at 7 and not at 6; the minute; the AI's; the FEATURES shelf
+  if (get('mode', '') === 'ledgeroath0101') {
+    var repLg = { checks: [], errors: [] }, d0Lg = D.d, LG = 'the Oath of the Ledger', GLg = D.grid, FLg = D.features, RLg = window.DS.R;
+    function okLg(what, v) { repLg.checks.push((v ? 'ok   ' : 'FAIL ') + what); }
+    function runLg(g) { var v, k = 0, st; while (g && k++ < 40000) { st = g.next(v); v = undefined; if (st.done) break; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } }
+    function mkLg(lvl, sub) { // (the paladin, the fighter beside him, a goblin beside both or by the fighter; a second goblin far off)
+      var B = D.npcFight('?npc=ogre,goblin&lvl=' + lvl + '&vs=paladin:' + lvl + ',fighter:' + lvl, {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next(); B.dark = false;
+      var ps = B.units.filter(function (w) { return w.side === 'party'; }), p = ps.filter(function (w) { return w.cls === 'paladin'; })[0], f = ps.filter(function (w) { return w !== p; })[0], fs = B.units.filter(function (w) { return w.side === 'foe'; }), o = fs.filter(function (w) { return w.kind === 'ogre'; })[0], g = fs.filter(function (w) { return w !== o; })[0];
+      p.subclass = sub || LG; if (p.src) p.src.subclass = p.subclass; p.slots = [0, 0, 0]; p.hp = p.maxhp; f.hp = Math.floor(f.maxhp / 2); g.maxhp = g.hp = 60; o.maxhp = o.hp = 90; g.conds = {}; o.conds = {};
+      var cx = Math.floor(GLg.map.w / 2), cy = Math.floor(GLg.map.h / 2), w0 = B.units; B.units = [p, f, g, o]; f.x = cx + 1; f.y = cy; p.x = cx; p.y = cy; g.x = cx + 1; g.y = cy - 1; o.x = cx; o.y = cy + 5;
+      GLg.setup(B.map, B.units); D.rules.startTurn(p); B.active = p; p.feats.channel = 1; p.reaction = 1; B.striker = null; return { B: B, p: p, f: f, g: g, o: o, cx: cx, cy: cy };
+    }
+    function cmdLg(h, id) { return h.B.commands(h.p).filter(function (c) { return c.id === id; })[0] || null; }
+    function blowLg(h, w, t, to) { var a = h.B.active; h.B.active = w; D.d = function (n) { return n === 20 ? to || 19 : d0Lg(n); }; try { runLg(h.B.attack(w, t, Object.assign({}, w.weapon || w.attacks[Object.keys(w.attacks)[0]], { atk: 40, dice: '1d4', mod: 0 }))); } finally { D.d = d0Lg; h.B.active = a; } }
+    function tailLg(h, n) { return (h.B.log || []).slice(n).join(' / '); }
+    try {
+      D.seed = 101;
+      // 1. the choice, and the spells
+      var scLg = RLg.SUBCLASSES.paladin, shLg = D.npc.sheet(Object.assign(D.npc.spec('paladin:9'), { subclass: LG })), ALL = ['heroism', 'hellishrebuke', 'wardingbond', 'spiritualweapon', 'bestowcurse', 'slow'];
+      okLg('1 the choice at 3: ' + scLg.opts.map(function (o) { return o.name; }).join(' / ') + '; the Ledger\'s at 3, 5, 9: ' + [3, 5, 9].map(function (l) { return RLg.oathSpells({ cls: 'paladin', subclass: LG, lvl: l }).length; }).join(','),
+        scLg.opts.length === 3 && scLg.opts[2].name === LG && !scLg.opts[2].srd && RLg.oathSpells({ cls: 'paladin', subclass: LG, lvl: 3 }).join() === 'heroism,hellishrebuke' && RLg.oathSpells({ cls: 'paladin', subclass: LG, lvl: 9 }).join() === ALL.join());
+      okLg('1 a made paladin 9 knows them all, each once, none of Devotion\'s own', ALL.every(function (id) { return shLg.known.filter(function (x) { return x === id; }).length === 1; }) && shLg.known.indexOf('sanctuary') < 0 && !RLg.devotion(shLg));
+      var h0 = mkLg(9); h0.p.known = ALL.slice(); h0.p.slots = [4, 3, 2]; h0.p.slotsMax = [4, 3, 2]; var ls0 = D.magic.list(h0.B, h0.p);
+      okLg('1 on the grid: ' + ALL.map(function (id) { var e = ls0.filter(function (x) { return x.id === id; })[0]; return id + ' ' + (D.SPELLS[id] ? D.SPELLS[id].shape : 'NONE') + (e && e.ok ? '' : ' (' + (e ? e.why : 'not listed') + ')'); }).join(', '),
+        ALL.every(function (id) { var e = ls0.filter(function (x) { return x.id === id; })[0]; return id === 'hellishrebuke' ? D.SPELLS[id].shape === 'reaction' : !!(e && e.ok); }));
+      h0.p.hp = h0.p.maxhp; h0.g.x = h0.cx; h0.g.y = h0.cy - 1; GLg.setup(h0.B.map, h0.B.units); var s0 = h0.p.slots.join(), hpG = h0.g.hp; blowLg(h0, h0.g, h0.p);
+      okLg('1 HELLISH REBUKE answers a blow at him: slots ' + s0 + ' -> ' + h0.p.slots.join() + ', the goblin ' + hpG + ' -> ' + h0.g.hp, h0.g.hp < hpG && h0.p.slots[0] === 3);
+      // 2. Lymen's own level-up, and the figure it makes
+      var apLg = window.DS.autoPicks; window.DS.autoPicks = true; var lyL = RLg.makeHero('lymen'); lyL.xp = RLg.XP_LEVEL[3]; RLg.levelUp(lyL); var rcL = (lyL.picks || [])[0], rwL = RLg.pickRows(lyL, rcL, rcL.asks[0]).map(function (r) { return r.name; }), lnL = RLg.applyPick(lyL, rcL, { archetype: LG }), uL = D.save.unitOf(lyL, false, null);
+      okLg('2 Lymen at 3 is offered ' + rwL.join(', ') + '; "' + lnL.join(' ') + '"; the figure the Ledger\'s ' + FLg.ledger(uL) + ', devoted ' + D.rules.devoted(uL) + ', knows Hellish Rebuke ' + (uL.known.indexOf('hellishrebuke') >= 0), rwL.indexOf(LG) === 2 && lnL.join(' ') === 'Lymen\'s sacred oath: ' + LG + '.' && FLg.ledger(uL) && !D.rules.devoted(uL) && !FLg.green(uL) && uL.known.indexOf('hellishrebuke') >= 0 && uL.known.indexOf('heroism') >= 0);
+      var m7 = []; for (var lv7 = 4; lv7 <= 7; lv7++) { lyL.xp = RLg.XP_LEVEL[lv7]; m7 = RLg.levelUp(lyL); } window.DS.autoPicks = apLg;
+      okLg('2 at 7: ' + m7.filter(function (m) { return /Aura/.test(m); }).join(' | '), m7.some(function (m) { return /^Aura of Arrears/.test(m); }) && !m7.some(function (m) { return /Devotion|Deep Roots/.test(m); }));
+      var codeL = '~paladin.3.halfelf.15-11-14-8-12-16.longsword_chainmail_shield_handaxe_____.wut.bless-command-shieldoffaith-calledtoaccount.protection.ledger', spL = D.npc.spec(codeL);
+      okLg('2 the Pocket DM\'s code word keeps it: ' + spL.subclass + '; its words on the maker ' + D.wrap(scLg.opts[2].desc, D.W - 60).length + ' rows (five drawn; the Green Return\'s ' + D.wrap(scLg.opts[1].desc, D.W - 60).length + ')', spL.subclass === LG && scLg.opts.every(function (o) { return D.wrap(o.desc, D.W - 60).length <= 5; }));
+      // 3. MARK THE DEBT: who may be marked
+      var h1 = mkLg(5), a1 = cmdLg(h1, 'markdebt'); okLg('3 nobody has hurt a friend: not offered ("' + (a1 && a1.why) + '"); Sacred Weapon ' + !!cmdLg(h1, 'sacred'), a1 && !a1.ok && !cmdLg(h1, 'sacred'));
+      blowLg(h1, h1.g, h1.p); okLg('3 the goblin hurts the paladin himself: still not offered', !cmdLg(h1, 'markdebt').ok);
+      blowLg(h1, h1.g, h1.f); var t1 = FLg.markable(h1.B, h1.p); okLg('3 the goblin hurts the fighter: offered, on ' + t1.map(function (w) { return w.kind; }).join(), cmdLg(h1, 'markdebt').ok && t1.length === 1 && t1[0] === h1.g);
+      D.magic.endTurn(h1.B, h1.p); okLg('3 his turn ended since: not offered', FLg.markable(h1.B, h1.p).length === 0);
+      var far = mkLg(5); blowLg(far, far.g, far.f); far.g.x = far.cx + 8; GLg.setup(far.B.map, far.B.units); okLg('3 more than 30 ft off: not offered', FLg.markable(far.B, far.p).length === 0);
+      var sp1 = mkLg(5); sp1.B.castBy = sp1.g.id; sp1.B.hurt(sp1.f, 3, 'fire', { magic: true }); sp1.B.castBy = null; okLg('3 harmed by a spell of the goblin\'s on another\'s turn: offered', FLg.markable(sp1.B, sp1.p)[0] === sp1.g);
+      var ff = mkLg(5); ff.B.active = ff.g; ff.B.castBy = ff.p.id; ff.B.hurt(ff.f, 3, 'fire', { magic: true }); ff.B.castBy = null; ff.B.active = ff.p; okLg('3 his own spell on a friend, in the goblin\'s turn: nobody owes', FLg.markable(ff.B, ff.p).length === 0);
+      // 4. the mark and what it pays
+      var h2 = mkLg(5); blowLg(h2, h2.g, h2.f); var f2 = h2.f.hp, cha = Math.max(1, D.mod(h2.p.abil.cha)); runLg(h2.B.exec(h2.p, { do: 'markdebt', target: h2.g }));
+      okLg('4 MARK THE DEBT: the bonus action ' + h2.p.turn.bonus + ', the action ' + h2.p.turn.action + ', the channel ' + h2.p.feats.channel + ', owed ' + !!h2.g.conds.owed, h2.p.turn.bonus === 0 && h2.p.turn.action === 1 && h2.p.feats.channel === 0 && FLg.owes(h2.B, h2.p, h2.g));
+      h2.g.x = h2.cx; h2.g.y = h2.cy - 1; GLg.setup(h2.B.map, h2.B.units); blowLg(h2, h2.p, h2.g); var f2a = h2.f.hp; blowLg(h2, h2.p, h2.g); var f2b = h2.f.hp;
+      okLg('4 two hits of his: the fighter ' + f2 + ' -> ' + f2a + ' -> ' + f2b + ' (CHA ' + cha + ')', f2a === f2 + cha && f2b === f2a + cha);
+      blowLg(h2, h2.p, h2.g, 1); blowLg(h2, h2.f, h2.g); okLg('4 a miss of his, a hit of the fighter\'s: nothing paid (' + h2.f.hp + ')', h2.f.hp === f2b);
+      h2.f.hp = 0; h2.f.ko = true; blowLg(h2, h2.p, h2.g); okLg('4 the friend down at 0: the hit stands him up at ' + h2.f.hp, h2.f.hp === cha && !h2.f.ko);
+      h2.g.hp = 1; var f2d = h2.f.hp; blowLg(h2, h2.p, h2.g); okLg('4 the blow that drops it pays too: ' + f2d + ' -> ' + h2.f.hp + ', the goblin dead ' + h2.g.dead, h2.g.dead && h2.f.hp === f2d + cha);
+      var h3 = mkLg(5); blowLg(h3, h3.g, h3.f); runLg(h3.B.exec(h3.p, { do: 'markdebt' })); h3.B.round += 9; D.rules.startTurn(h3.p); var k9 = FLg.owes(h3.B, h3.p, h3.g); h3.B.round += 1; D.rules.startTurn(h3.p); okLg('4 the minute: owed in the tenth round ' + k9 + ', after it ' + !!h3.g.conds.owed, k9 && !h3.g.conds.owed);
+      // 5. CALL IT IN
+      function callLg(roll, gx, gy, ox, oy) { var h = mkLg(5); h.p.feats.channel = 2; blowLg(h, h.g, h.f); blowLg(h, h.o, h.f); h.f.hp = h.f.maxhp; [h.g, h.o].forEach(function (w) { w.conds.owed = { by: h.p.id, name: h.p.name, till: h.B.round + 10 }; }); h.g.x = h.cx + gx; h.g.y = h.cy + gy; h.o.x = h.cx + ox; h.o.y = h.cy + oy; GLg.setup(h.B.map, h.B.units); h.d0 = GLg.dist(h.p, h.g); h.e0 = GLg.dist(h.p, h.o); h.cmd = cmdLg(h, 'callin'); D.d = function (n) { return n === 20 ? roll : d0Lg(n); }; try { runLg(h.B.exec(h.p, { do: 'callin' })); } finally { D.d = d0Lg; } return h; }
+      var c1 = callLg(1, 0, -5, 0, 2); okLg('5 CALL IT IN, both saves failed: the goblin ' + c1.d0 + ' ft -> ' + GLg.dist(c1.p, c1.g) + ', the ogre ' + c1.e0 + ' -> ' + GLg.dist(c1.p, c1.o) + ' (stops beside him); the action ' + c1.p.turn.action, c1.cmd.ok && c1.d0 - GLg.dist(c1.p, c1.g) === 15 && c1.e0 > 5 && GLg.dist(c1.p, c1.o) === 5 && c1.p.turn.action === 0);
+      var c2 = callLg(20, 0, -5, 0, 2); okLg('5 both saved: neither moves', GLg.dist(c2.p, c2.g) === c2.d0 && GLg.dist(c2.p, c2.o) === c2.e0);
+      var c3 = callLg(1, -5, -1, 0, 7); okLg('5 off the line (5 over, 1 up): ' + (c3.g.x - c3.cx) + ',' + (c3.g.y - c3.cy) + ' (want -2,0); the ogre past 30 ft not called (' + c3.e0 + ' -> ' + GLg.dist(c3.p, c3.o) + ')', c3.g.x - c3.cx === -2 && c3.g.y === c3.cy && GLg.dist(c3.p, c3.o) === c3.e0);
+      var c4 = mkLg(5); c4.p.feats.channel = 2; okLg('5 nobody owes: not offered ("' + cmdLg(c4, 'callin').why + '")', !cmdLg(c4, 'callin').ok);
+      // 6. the AURA OF ARREARS
+      function auraLg(lvl, d) { var h = mkLg(lvl); h.g.conds.owed = { by: h.p.id, name: h.p.name, till: h.B.round + 10 }; h.g.x = h.cx; h.g.y = h.cy - d; GLg.setup(h.B.map, h.B.units); var a = h.g.hp; h.B.active = h.g; D.rules.startTurn(h.g); h.took = a - h.g.hp; return h; }
+      var q7 = auraLg(7, 2), q7f = auraLg(7, 3), q6 = auraLg(6, 2), q0 = mkLg(7), q0h = q0.g.hp; D.rules.startTurn(q0.g);
+      okLg('6 the AURA OF ARREARS: at 7, 10 ft off, ' + q7.took + ' (CHA ' + Math.max(1, D.mod(q7.p.abil.cha)) + '); 15 ft off ' + q7f.took + '; at 6 ' + q6.took + '; one that owes nothing ' + (q0h - q0.g.hp), q7.took === Math.max(1, D.mod(q7.p.abil.cha)) && q7f.took === 0 && q6.took === 0 && q0.g.hp === q0h);
+      // 7. the AI's
+      var h7 = mkLg(5); blowLg(h7, h7.g, h7.f); h7.p.guest = true; h7.p.feats.lay = 0; D.rules.startTurn(h7.p); h7.p.feats.channel = 1; h7.B.active = h7.p; var n7 = (h7.B.log || []).length; runLg(D.tactics.turn(h7.B, h7.p)); var l7 = tailLg(h7, n7);
+      okLg('7 the AI\'s paladin marks the goblin before its blows: ' + /MARK THE DEBT/.test(l7) + ', the goblin owes ' + !!h7.g.conds.owed + ', no Sacred Weapon ' + !h7.p.conds.sacred, /MARK THE DEBT/.test(l7) && !!h7.g.conds.owed && !h7.p.conds.sacred);
+      // 8. the ring's tab, the condition line, and the shelf
+      var h8 = mkLg(5), tab0 = D.ui.cmds(h8.B, h8.p).filter(function (x) { return x.id === 'channel'; })[0]; blowLg(h8, h8.g, h8.f); var tb = D.ui.cmds(h8.B, h8.p).filter(function (x) { return x.id === 'channel'; })[0];
+      okLg('8 the ring\'s tab: ' + (tb && tb.label + ', ' + tb.items.map(function (x) { return x.id; }).join() + ', cost ' + tb.cost + ', open ' + tb.ok) + '; before the blow, open ' + (tab0 && tab0.ok), tb && tb.items.map(function (x) { return x.id; }).join() === 'markdebt,callin' && tb.cost === 'B' && tb.ok && tab0 && !tab0.ok);
+      var inTab = h8.B.commands(h8.p).filter(function (c) { return c.id === 'markdebt' || c.id === 'callin'; }).map(function (c) { return c.label + ' ' + c.cost; }).join(', ');
+      okLg('8 the two commands: ' + inTab, inTab === 'MARK THE DEBT B, CALL IT IN A');
+      var Bs = D.fxGallery('?fxgallery&features&only=markthedebt,callitin,auraofarrears'); D.battle = Bs; Bs.one = Bs.one || { shelf: 'features' }; Bs.enter();
+      var Ss = Bs.gallery, gs = 0, vs, done = 0, rep = {};
+      while (Bs.co && gs++ < 600000 && done < 3) { var st = Bs.co.next(vs); vs = undefined; if (st.done) break; var y = st.value; if (!y || typeof y === 'number' || y.fx || y.entry || y.scene) continue; if (y.prompt) { vs = y.prompt.opts[0].value; continue; } if (y.gallery) { var id = Ss.ids[Ss.i]; rep[id] = (Ss.report[id] && Ss.report[id].tail || []).join(' / ').replace(/\{\/?[a-z]*\}/g, ''); done++; vs = 1; } }
+      okLg('8 the shelf: ' + ['markthedebt', 'callitin', 'auraofarrears'].map(function (k) { return k + ' "' + (rep[k] || '').slice(0, 260) + '"'; }).join('; '), /MARK THE DEBT --/.test(rep.markthedebt || '') && /THE DEBT: .* pays/.test(rep.markthedebt || '') && /CALL IT IN --/.test(rep.callitin || '') && /PULLED/.test(rep.callitin || '') && /in arrears/.test(rep.auraofarrears || ''));
+    } catch (e) { repLg.errors.push(String(e && e.stack || e)); }
+    D.d = d0Lg;
+    var preLg = document.createElement('pre'); preLg.id = 'out'; preLg.textContent = 'BENCH16 ' + JSON.stringify(repLg);
+    document.body.appendChild(preLg);
+    return;
+  }
   // THE OATH OF THE GREEN RETURN (mode=greenreturn1030; the leveling lane §8 D and item 18, 10-30 -- RULED, Griz: "i'd say yes"; leveling-srd-by-class.md 2.2): the paladin's
   // choice at 3 (Devotion, the SRD's, and ours) on R.SUBCLASSES; the oath's spells in Devotion's place; Sacred Weapon and Turn the Unholy Devotion's alone; GREEN AGAIN raises
   // one of its own at 0 for the paladin's level and costs it as many (not offered when it would take its last); WHAT FALLS, FEEDS heals a hurt friend beside a foe that drops, and
@@ -26945,7 +27027,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       D.seed = 1030;
       var R0 = window.DS.R, sc = R0.SUBCLASSES.paladin, gsh = D.npc.sheet(Object.assign(D.npc.spec('paladin:5'), { subclass: GR })), dsh = D.npc.sheet(D.npc.spec('paladin:5'));
       okGr('the choice at 3: ' + (sc ? sc.word + ' ' + sc.opts.map(function (o) { return o.name; }).join(' / ') : 'none') + '; a Green Return paladin 5 knows ' + ['longstrider', 'barkskin', 'spikegrowth', 'sanctuary'].map(function (id) { return id + ' ' + (gsh.known.indexOf(id) >= 0); }).join(', ') + '; its oath spells ' + R0.oathSpells(gsh).join(',') + '; Devotion\'s ' + R0.oathSpells(dsh).join(','),
-        sc && sc.at === 3 && sc.opts.length === 2 && sc.opts[0].srd && sc.opts[1].name === GR && gsh.subclass === GR && ['longstrider', 'barkskin', 'spikegrowth'].every(function (id) { return gsh.known.indexOf(id) >= 0; }) && gsh.known.indexOf('sanctuary') < 0 && R0.oathSpells(gsh).join() === 'goodberry,longstrider,barkskin,spikegrowth' && R0.oathSpells(dsh)[0] === 'protectionfromevilandgood');
+        sc && sc.at === 3 && sc.opts.length === 3 /* (the Ledger the third, 2027-01-01) */ && sc.opts[0].srd && sc.opts[1].name === GR && gsh.subclass === GR && ['longstrider', 'barkskin', 'spikegrowth'].every(function (id) { return gsh.known.indexOf(id) >= 0; }) && gsh.known.indexOf('sanctuary') < 0 && R0.oathSpells(gsh).join() === 'goodberry,longstrider,barkskin,spikegrowth' && R0.oathSpells(dsh)[0] === 'protectionfromevilandgood');
       var hd = mkGr(5, false), hg = mkGr(5, true);
       okGr('Devotion\'s SACRED WEAPON ' + !!cmdOf(hd, 'sacred') + ', turning ' + D.features.unholy(hd.p) + '; the Green Return\'s ' + !!cmdOf(hg, 'sacred') + ', ' + D.features.unholy(hg.p) + ' (want true true, false false)', !!cmdOf(hd, 'sacred') && D.features.unholy(hd.p) && !cmdOf(hg, 'sacred') && !D.features.unholy(hg.p));
       // GREEN AGAIN

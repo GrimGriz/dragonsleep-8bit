@@ -1262,19 +1262,23 @@
     return true;
   };
   // a shove away from `from`, n squares (Thunderwave's 10 ft): each square only if the body can stand there
-  M.push = function (B, from, w, n) {
+  // (`pull`: drawn the other way, a square at a time straight toward `from`, and no farther than beside it -- CALL IT IN, the Oath of the Ledger's, 2027-01-01)
+  M.push = function (B, from, w, n, pull) {
     if (!w || w.dead || w.hp <= 0 || w.bound) return;
     if (D.features && D.features.holdGround && D.features.holdGround(B, w, 'push')) return; // (the Drillyard's HOLD GROUND: not moved -- js/features.js, 10-30)
     if (w.hang && G.hanging(w)) { B.clingSave(w, 0, w.hang.rope ? ' is knocked off the rope' : ' is knocked off the face'); return; } // (a climber pushed -- Thunderwave, Gust of Wind -- comes off and falls its height, no second save; it had walked its foot square along the street and stood there unhurt. 10-05, Griz: "2 agreed")
     if (w.riding) return; // (a rider -- a darkmantle on a head, a familiar on its wizard -- goes where the one it rides goes: battle.js mount)
     if (w.conds && w.conds.engulfed) return; // (one engulfed goes where its holder goes: js/engulf.js, 11-25)
+    var toward = function () { var mid = function (k) { return from[k] + ((from.size || 1) - 1) / 2 - w[k] - ((w.size || 1) - 1) / 2; }, gx = mid('x'), gy = mid('y'); dx = Math.abs(gx) < 1 ? 0 : Math.sign(gx); dy = Math.abs(gy) < 1 ? 0 : Math.sign(gy); return G.dist(from, w) > 5 && !!(dx || dy); };
     var dx = Math.sign(w.x - from.x), dy = Math.sign(w.y - from.y), x0 = w.x, y0 = w.y, moved = 0, st = G.map.def.step, fell = 0, aloft = G.aloft && G.aloft(w);
+    if (pull && !toward()) return;
     if (!dx && !dy) return;
     // over an edge: a square 10 ft or more below the one it stands on is where it goes down, and the push ends there (SRD 5.1, Falling: "1d6 bludgeoning damage for every
     // 10 feet it fell ... lands prone"; the shove's knock-off, battle.js knockOff, the same dice). Before, the push set Vivian down on the street from the Skylights' 45 ft
     // roof with no fall (the grid's rules §2h, "unchecked"; the bug-fix seat, 10-14, dev/bench16.js fix1014). One in the air moves in the air
     var oozeH = null;
     for (var i = 0; i < n; i++) {
+      if (pull && i && !toward()) break;
       // Ooze Cube (SRD 5.1: "Other creatures can enter the space, but a creature that does so is subjected to the cube's Engulf and has disadvantage on the saving throw"):
       // pushed on into a gelatinous cube with room for it -- the Engulf, after the push (js/engulf.js, 11-25)
       if (!G.canStand(w, w.x + dx, w.y + dy)) { var dq = G.map.at(w.x + dx, w.y + dy); if (dq && dq.deep) FX.float('stopped at the water', w, D.PAL.ramps.silver[5]); /* (the black water's edge, 12-23: a push toward the deep ends on the stones, and says so) */ if (D.engulf && !w.object) oozeH = D.engulf.oozeAt(B, w.x + dx, w.y + dy, w); break; }
@@ -1286,7 +1290,7 @@
     if (!moved) return;
     if (B.forced) B.forced(w); // (a forced move: the readied strikes asked when the action is done -- battle.js readyForced, the grid's rules §2.5)
     w.tween = { fx: x0, fy: y0, fz: G.gzAt(w, x0, y0), t: 0, dur: B.pace(fell ? 16 : 10, true), mode: fell ? 'drop' : undefined }; // (a shove on an AI-run unit's turn keeps to the pace: Battle.prototype.pace)
-    FX.float('pushed ' + moved * 5 + ' ft', w, D.PAL.ramps.silver[5]);
+    FX.float((pull ? 'pulled ' : 'pushed ') + moved * 5 + ' ft', w, D.PAL.ramps.silver[5]);
     if (fell) {
       var ftF = Math.floor(fell / st) * 2.5, tlF = G.map.at(w.x, w.y), wet = !!(tlF && tlF.ch === '~'), fdF = D.roll(Math.max(1, Math.floor(ftF / (wet ? 20 : 10))) + 'd6'); // (into water, as the shove's: the dice for every 20 ft)
       if (!w.noProne && !RU.immuneTo(w, 'prone') && !(D.features && D.features.holdGround && D.features.holdGround(B, w, 'prone'))) w.conds.prone = true;

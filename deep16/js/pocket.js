@@ -2209,15 +2209,16 @@
         if (m.lvl >= scl.at) {
           var curS = (h && h.subclass) || scl.opts[0].name, bw = Math.floor((D.W - 60) / scl.opts.length) - 6;
           scl.opts.forEach(function (o, i) {
-            self.btn(ctx, o.name + (o.srd ? '' : ' *'), 30 + i * (bw + 6), yS + 12, bw, 13, function () {
+            var lbS = o.name + (o.srd ? '' : ' *'); if (D.textWidth(lbS) > bw - 6) lbS = lbS.replace(/^the /, ''); // (three to a row: "the Oath of the Green Return *" ran past its button, 2027-01-01)
+            self.btn(ctx, lbS, 30 + i * (bw + 6), yS + 12, bw, 13, function () {
               if (curS === o.name) return;
               m.sub = o.srd ? null : o.name;
               if (R.CLASSES[m.cls].caster) m.known = null;
             }, { on: curS === o.name, small: true });
           });
           var oc = R.subOpt(m.cls, curS), yD = yS + 32;
-          if (oc) D.wrap(oc.desc, D.W - 60).slice(0, 3).forEach(function (w) { D.text(ctx, w, 30, yD, P('bone', 2)); yD += 10; });
-          D.text(ctx, '* ours, not the SRD\'s', 30, yS + 64, P('stone', 5));
+          if (oc) D.wrap(oc.desc, D.W - 60).slice(0, 5).forEach(function (w) { D.text(ctx, w, 30, yD, P('bone', 2)); yD += 10; });
+          D.text(ctx, '* ours, not the SRD\'s', D.W - 30, yS, P('stone', 5), 'right'); // (beside the word, so the line under has its five rows: two of ours were cut at three -- 2027-01-01)
         }
       }
     } else if (step === 4) {

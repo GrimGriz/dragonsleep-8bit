@@ -736,6 +736,92 @@
     return t ? { kind: 'feature', why: 'Green Again', score: 40, go: function* () { yield* F.greenAgain(B, u, t); } } : null;
   });
 
+  // ------------------------------------------------------------------ the paladin: the Oath of the Ledger (ours, 2027-01-01 -- Griz, 2027-01-02: "build your lean - Ly is male
+  // tho ;)"; leveling-srd-by-class.md 7.1; invented.json #the-oath-of-the-ledger): every hurt is owed, and he collects it in person. Channel Divinity, MARK THE DEBT -- a bonus
+  // action: one he can see within 30 ft that has harmed a friend of his since his last turn owes him for a minute (conds.owed), and each time he hits it the friend it harmed
+  // last regains his CHA modifier, at least 1 (F.debtPaid, off battle.js's hits); CALL IT IN -- an action: each that owes him within 30 ft saves WIS or is pulled up to 15 ft
+  // straight toward him (M.push's `pull`); at 7 the AURA OF ARREARS -- one that owes him and starts its turn within 10 ft (30 at 18) takes his CHA modifier in radiant
+  var LEDGER = 'the Oath of the Ledger';
+  F.ledger = function (u, lvl) { return !!(u && u.cls === 'paladin' && u.subclass === LEDGER && u.lvl >= (lvl || 3)); };
+  function ledgerCha(u) { return Math.max(1, D.mod(u.abil.cha)); }
+  // who harmed whom (battle.js hurt, each time damage is taken): the spell's caster while a spell is cast, else whose blow it is, else the creature whose turn it is -- kept on
+  // the one that did it as a count, B.harmN, by the one it harmed. Harm its own side did it is no debt
+  F.harmed = function (B, u) {
+    var cs = B.castBy != null ? unitById(B, B.castBy) : null, near = [cs, B.striker].filter(Boolean);
+    var by = near.length ? near.filter(function (w) { return w !== u && G.hostile(w, u); })[0] : B.active && B.active !== u && G.hostile(B.active, u) ? B.active : null;
+    if (!by || u.object) return;
+    B.harmN = (B.harmN || 0) + 1; (by.harms = by.harms || {})[u.id] = B.harmN;
+  };
+  // the friend of p's that w harmed last, and when (never p himself): null when none
+  F.harmedLast = function (B, p, w) {
+    var best = null;
+    Object.keys((w && w.harms) || {}).forEach(function (id) { var f = unitById(B, id); if (!f || f === p || f.side !== p.side || f.object) return; if (!best || w.harms[id] > best.n) best = { f: f, n: w.harms[id] }; });
+    return best;
+  };
+  F.owes = function (B, p, w) { var o = w && w.conds && w.conds.owed; return !!(o && o.by === p.id && B.round < o.till); };
+  F.debtors = function (B, p) { return B.units.filter(function (w) { return F.owes(B, p, w) && !w.dead && w.hp > 0 && G.dist(p, w) <= 30; }); };
+  F.markable = function (B, p) {
+    var since = (B.debtFrom && B.debtFrom[p.id]) || 0;
+    return B.units.filter(function (w) { if (!G.hostile(p, w) || w.dead || w.hp <= 0 || w.object || w.ethereal || F.owes(B, p, w) || G.dist(p, w) > 30 || !M.sees(B, p, w)) return false; var h = F.harmedLast(B, p, w); return !!h && h.n > since; });
+  };
+  F.markDebt = function* (B, u, t) {
+    var h = F.harmedLast(B, u, t), n = ledgerCha(u);
+    u.turn.bonus = 0; u.feats.channel--; t.conds.owed = { by: u.id, name: u.name, till: B.round + 10 };
+    D.sfx('confirm'); FX.ring(t, 'gold', 30); FX.sparkle(t, 'gold', 12);
+    B.card(['{y}' + Nm(B, u) + '{/}: {y}MARK THE DEBT{/} -- ' + nm(B, t) + ' owes for ' + (h ? nm(B, h.f) : 'the hurt') + '.  {g}(Channel Divinity: a minute; each hit of ' + u.name + '\'s gives back ' + n + ' HP){/}'], 300);
+    yield 30;
+  };
+  // his hit on one that owes him: the friend it harmed last is healed (nothing when that friend is whole, or past healing)
+  F.debtPaid = function (B, att, tgt) {
+    if (!F.ledger(att) || !F.owes(B, att, tgt)) return;
+    var h = F.harmedLast(B, att, tgt); if (!h || h.f.dead || h.f.slain || h.f.hp >= h.f.maxhp) return;
+    var got = B.heal(h.f, ledgerCha(att)); if (!(got > 0)) return;
+    FX.sparkle(h.f, 'gold', 10);
+    B.card(['  {y}THE DEBT{/}: ' + nm(B, tgt) + ' pays -- ' + nm(B, h.f) + ' {n}+' + got + ' HP{/}'], 220);
+  };
+  F.canCall = function (u) { return feat(u, 'channel'); }; // (what CALL IT IN is paid with: a use of Channel Divinity, as drafted)
+  F.callIn = function* (B, u) {
+    var ts = F.debtors(B, u); if (!ts.length || !F.canCall(u)) return;
+    u.turn.action = 0; u.feats.channel--; D.sfx('magic'); FX.ring(u, 'gold', 60);
+    var lines = ['{y}' + Nm(B, u) + '{/}: {y}CALL IT IN{/} -- WIS DC ' + u.spellDC + '  {g}(Channel Divinity){/}'], drawn = [];
+    ts.forEach(function (w) { var sv = RU.save(w, 'wis', u.spellDC); lines.push('  ' + Nm(B, w) + ': WIS ' + RU.saveText(sv) + '  ' + (sv.ok ? '{n}HOLDS{/}' : '{o}PULLED{/}')); if (!sv.ok) drawn.push(w); });
+    B.card(lines, 420);
+    yield 24;
+    drawn.sort(function (a, b) { return G.dist(u, a) - G.dist(u, b); }).forEach(function (w) { M.push(B, u, w, 3, true); }); // (the nearest first, out of the next one's way)
+    yield 24;
+  };
+  var onStartLg = M.onStart;
+  M.onStart = function (B, u) {
+    var r = onStartLg.apply(this, arguments), o = u && u.conds && u.conds.owed;
+    if (B && u && F.ledger(u)) B.units.forEach(function (w) { var q = w.conds && w.conds.owed; if (q && q.by === u.id && B.round >= q.till) { delete w.conds.owed; if (!w.dead && w.hp > 0) B.card(['{g}' + Nm(B, w) + ' owes ' + u.name + ' no more: the minute is up.{/}'], 200); } });
+    if (B && o && u.hp > 0 && !u.dead) {
+      var p = unitById(B, o.by);
+      if (p && F.ledger(p, 7) && F.owes(B, p, u) && G.standing(p) && !p.conds.asleep && G.dist(p, u) <= (p.lvl >= 18 ? 30 : 10)) {
+        var n = ledgerCha(p); FX.sparkle(u, 'gold', 12);
+        B.card([Nm(B, u) + ' starts its turn in arrears: {r}' + n + '{/} radiant  {g}(' + p.name + '\'s Aura of Arrears){/}'], 240);
+        B.hurt(u, n, 'radiant', { magic: true });
+      }
+    }
+    return r;
+  };
+  var endTurnLg = M.endTurn;
+  M.endTurn = function (B, u) { var r = endTurnLg.apply(this, arguments); if (B && F.ledger(u)) (B.debtFrom = B.debtFrom || {})[u.id] = B.harmN || 0; return r; }; // ("since his last turn": from that turn's end)
+  // the AI's: the debt marked before the blows, on the one it can get to this turn -- the friend most hurt first -- when the hits will have something to give back; CALL IT IN when
+  // none that owes is in reach of its walk
+  TX.FIRST.push(function* (B, u) {
+    if (mine(u) || !F.ledger(u) || !feat(u, 'channel') || !u.turn || !(u.turn.bonus > 0) || !RU.canAct(u)) return;
+    var reach = G.reachOf(u) + (u.turn.move || 0);
+    var ts = F.markable(B, u).map(function (w) { return { w: w, f: F.harmedLast(B, u, w).f }; }).filter(function (q) { return G.dist(u, q.w) <= reach && q.w.hp > 8 && !q.f.dead && !q.f.slain && q.f.hp < q.f.maxhp; })
+      .sort(function (a, b) { return a.f.hp / a.f.maxhp - b.f.hp / b.f.maxhp || G.dist(u, a.w) - G.dist(u, b.w); });
+    if (ts.length) yield* F.markDebt(B, u, ts[0].w);
+  });
+  TX.ACTIONS.push(function (B, u) {
+    if (!F.ledger(u) || !F.canCall(u) || !u.turn.action || u.turn.attacksLeft || (u.side === 'party' && !u.guest)) return null;
+    var ts = F.debtors(B, u), reach = G.reachOf(u) + (u.turn.move || 0);
+    if (!ts.length || ts.some(function (w) { return G.dist(u, w) <= reach; })) return null;
+    return { kind: 'feature', why: 'Call It In', score: 3 * ts.reduce(function (s, w) { return s + TX.pFail(w, 'wis', u.spellDC); }, 0), go: function* () { yield* F.callIn(B, u); } };
+  });
+
   // ================================================================== our own subclasses (RULED 09-28g, Griz, on the four past the SRD: "Sufficiently
   // distinct -- Kat supposed to be Cleric of trickster deity trapped in mirror"; the past-the-SRD principle, invented.json #past-the-srd:
   // our name, our words, a function of our own). Drafted by the seat, standing as approved (the game's law, 09-24); their lists are
@@ -3612,6 +3698,13 @@
       why: !(T.bonus > 0) ? 'the bonus action is spent' : 'no one within 30 ft that you can see', note: 'Cunning Action: a mote on one within 30 ft -- DEX DC ' + u.spellDC + ' -- bright 10 ft, no hiding, nothing gained by being invisible, till your next turn' }); }
     if (F.green(u)) { var gdC = F.greenDown(B, u); out.push({ id: 'greenagain', label: 'GREEN AGAIN', cost: 'A', icon: 'sacred', skill: true, ok: act && chan(u) && gdC.length > 0 && u.hp > u.lvl, // (the Oath of the Green Return, ours: 10-30)
       why: !chan(u) ? CHAN_WHY : !act ? 'the action is spent' : !gdC.length ? 'no one of yours down within 30 ft that you can see' : 'it would take your last hit points', note: 'Channel Divinity: one of yours at 0 HP within 30 ft stands with ' + u.lvl + ' HP, and you lose as many' }); }
+    if (F.ledger(u)) { // (the Oath of the Ledger, ours: 2027-01-01)
+      var mkC = F.markable(B, u), cdC = F.debtors(B, u);
+      out.push({ id: 'markdebt', label: 'MARK THE DEBT', cost: 'B', icon: 'sacred', skill: true, ok: T.bonus > 0 && chan(u) && mkC.length > 0,
+        why: !chan(u) ? CHAN_WHY : !(T.bonus > 0) ? 'the bonus action is spent' : 'no one in sight within 30 ft has hurt a friend since your last turn', note: 'Channel Divinity, a bonus action: one that hurt a friend owes you for a minute -- each hit of yours on it gives that friend ' + ledgerCha(u) + ' HP' });
+      out.push({ id: 'callin', label: 'CALL IT IN', cost: 'A', icon: 'sacred', skill: true, ok: act && F.canCall(u) && cdC.length > 0,
+        why: !F.canCall(u) ? CHAN_WHY : !act ? 'the action is spent' : 'no one within 30 ft owes you', note: 'Channel Divinity, an action: each that owes you within 30 ft, WIS DC ' + u.spellDC + ' or pulled up to 15 ft straight to you' });
+    }
     if (F.green(u) && mine(u) && !u.ally) { var fdH = F.feedHeld(u); out.push({ id: 'feedthem', label: 'FEED THEM: ' + (fdH ? 'HOLD' : 'ASK'), cost: 'F', icon: 'sacred', skill: true, ok: true, // (WHAT FALLS, FEEDS asked or held: F.feedHeld, 11-24)
       note: fdH ? 'free: WHAT FALLS, FEEDS is held -- no ask when one falls, the reaction and the use kept. A click asks again' : 'free: WHAT FALLS, FEEDS is asked when one falls near a hurt friend. A click holds it -- no ask, the use kept -- till you turn it back' }); }
     if (u.cls === 'bard' && u.lvl >= 6) out.push({ id: 'countercharm', label: 'COUNTERCHARM', cost: 'A', icon: 'sacred', skill: true, ok: act && !u.conds.countercharm && !u.conds.incapacitated,
@@ -3680,6 +3773,12 @@
         t = c.target && gdE.indexOf(c.target) >= 0 ? c.target : gdE.length > 1 ? yield* pickOne(B, u, 'GREEN AGAIN', gdE, 'One at 0 HP: it stands with ' + u.lvl + ' HP, and you lose as many.') : gdE[0];
         if (t) yield* F.greenAgain(B, u, t); return;
       }
+      case 'markdebt': { // (the Oath of the Ledger's, ours: 2027-01-01)
+        var mkE = F.ledger(u) ? F.markable(B, u) : []; if (!mkE.length || !chan(u) || !(u.turn.bonus > 0)) return;
+        t = c.target && mkE.indexOf(c.target) >= 0 ? c.target : mkE.length > 1 ? yield* pickOne(B, u, 'MARK THE DEBT', mkE, 'One that hurt a friend: it owes you for a minute, and each hit of yours on it gives that friend ' + ledgerCha(u) + ' HP.') : mkE[0];
+        if (t) yield* F.markDebt(B, u, t); return;
+      }
+      case 'callin': if (F.ledger(u) && u.turn.action > 0 && !u.turn.attacksLeft) yield* F.callIn(B, u); return;
       case 'feedthem': { // (FEED THEM: ASK or HOLD, free -- F.feedHeld, 11-24)
         u.feats = u.feats || {};
         if (u.feats.feedHold) delete u.feats.feedHold; else u.feats.feedHold = true;

@@ -278,6 +278,7 @@
     fortunesdue: { mate: null, nfoe: 1 }, // (the feat Fortune's Due, ours, 10-30)
     holdthethread: { mate: null, nfoe: 1 }, untempled: { mate: null, nfoe: 1 }, suddendark: { mate: null, nfoe: 1 }, standin: { mate: 'flank', nfoe: 1 }, // (the first batch's feats, ours, 10-30)
     greenagain: { nfoe: 1 }, whatfallsfeeds: { mate: 'flank', nfoe: 1 }, auraofdeeproots: { nfoe: 1 }, // (the Oath of the Green Return, ours, 10-30)
+    markthedebt: { nfoe: 1 }, callitin: { foe: 5, nfoe: 2 }, auraofarrears: { foe: 2, nfoe: 1 }, // (the Oath of the Ledger, ours, 2027-01-01)
     keepback: { foe: 4, nfoe: 1, mate: null }, setagainst: { foe: 6, nfoe: 1, mate: null }, // (the feat Long Guard, ours, 10-30: the foe 20 ft and 30 ft off)
     heldbreath: { foe: 3, mate: null }, // (the feat Held Breath, ours, 10-30: a shot from where it stands)
     wearthebeast: { mate: null }, thickpelt: { mate: null }, twoparts: { mate: null }, // (the Circle of the Pelt, ours, 10-30)
@@ -505,10 +506,14 @@
       flurry: function* (c) { yield* swing(c, null, 1, true); },                                                    // (after the Attack action)
       unshape: function* (c) { yield* D.features.wildShape(B, c.hero, 'wolf'); },                                   // (a shape to come out of)
       greenagain: function* (c) { var m = c.mate; if (m) { m.hp = 0; m.ko = true; m.conds.prone = true; } yield 20; }, // (one of ours down beside the paladin: the Green Return, 10-30)
+      // (the Oath of the Ledger, 2027-01-01: the foe's blow on the friend beside him, which is the debt; then two that owe, across the floor)
+      markdebt: function* (c) { var f = c.foes[0], m = c.mate; f.x = m.x; f.y = m.y - 1; D.grid.setup(D.grid.map, B.units); B.active = f; yield* fire(B.attack(f, m, Object.assign({}, f.weapon, { atk: 40, dice: '1d4' }))); B.active = c.hero; yield 40; },
+      callin: function* (c) { c.foes.forEach(function (f) { f.harms = {}; f.harms[c.mate.id] = B.harmN = (B.harmN || 0) + 1; f.conds.owed = { by: c.hero.id, name: c.hero.name, till: B.round + 10 }; }); yield 50; },
       suddendark: function* (c) { B.lights = (B.lights || []).concat([{ id: 'gal-torch', kind: 'torch', x: c.hero.x + 2, y: c.hero.y - 2, bright: 20, dim: 20, color: 'gold', flame: true }]); B.lightMap = null; yield 30; } // (a torch burning on the floor: Sudden Dark, 10-30)
     };
     var AIM = { lay: function (c) { return c.mate || c.hero; }, greenagain: function (c) { return c.mate; }, suddendark: function (c) { var l = (B.lights || []).filter(function (x) { return x.id === 'gal-torch'; })[0]; return l ? { x: l.x, y: l.y, l: l, name: 'the torch on the floor' } : null; } };
     var THEN = {
+      markdebt: function* (c) { yield 20; yield* swing(c, c.foes[0], 2, false); yield 40; }, // (his hits on the one that owes: the friend healed -- 2027-01-01)
       rage: function* (c) { yield* swing(c, null, 3, true); }, reckless: function* (c) { yield* swing(c, null, 1, true); }, sacred: function* (c) { yield* swing(c, null, 3, false); },
       'meta-quickened': function* (c) { yield* castOne(c, 'magicmissile'); },
       'meta-twinned': function* (c) { if (c.hero.turn.meta && c.foes[1]) c.hero.turn.meta.t2 = c.foes[1]; yield* castOne(c, 'firebolt', c.foes[0]); },
@@ -600,6 +605,8 @@
       // of the 7th -- the roots hold
       whatfallsfeeds: function* (c) { var t = c.foes[0], m = c.mate; if (m) m.hp = Math.max(1, Math.floor(m.maxhp / 2)); t.hp = 1; yield 20; yield* swing(c, t, 3, true); yield 40; },
       auraofdeeproots: function* (c) { yield 20; if (c.mate) { D.magic.push(B, c.foes[0], c.mate, 2); yield 50; } D.magic.push(B, c.foes[0], c.hero, 2); yield 50; },
+      // the AURA OF ARREARS (the Oath of the Ledger's 7, 2027-01-01): one that owes starts its turn 10 ft off, and burns
+      auraofarrears: function* (c) { var f = c.foes[0]; f.harms = {}; f.harms[c.mate.id] = B.harmN = (B.harmN || 0) + 1; f.conds.owed = { by: c.hero.id, name: c.hero.name, till: B.round + 10 }; yield 40; D.rules.startTurn(f); yield 60; },
       // the first batch's feats (ours, 10-30; js/features.js): HOLD THE THREAD -- Blur held, a hard blow, the save pinned to fail and a slot spent; UNTEMPLED -- a short rest's
       // half pool; STAND IN -- a foe's blow at the friend beside, which hits the friend's AC and not the fighter's: the fighter leans in, takes it, and it misses (no one moves since 10-31)
       holdthethread: function* (c) { var u = c.hero; D.magic.concentrate(B, u, 'blur', 'Blur', function () {}); yield 20; B.hurt(u, 8, 'slashing', {}); D.magic.concCheck(B, u, 24); yield 50; },

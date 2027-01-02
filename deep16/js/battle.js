@@ -2762,6 +2762,7 @@
     var self = this;
     rides.forEach(function (r) { if (!tgt.dead) self.hurt(tgt, r[0], r[1], { magic: true, blow: blT }); }); // (the riders their own kind, as attack()'s)
     if (!tgt.dead) this.hurt(tgt, dr.total, ox.type, { magic: mag, blow: blT });
+    if (D.features && D.features.debtPaid) D.features.debtPaid(this, u, tgt); // (the off hand's hit is a hit too: the Oath of the Ledger's)
     var tookT = blT.took - (blT.oil || 0); // (the oil's own burn apart: js/oil.js, its own card -- 12-02 evening)
     if (all > 0 && tookT !== all && !tgt.dead && tgt.hp > 0) this.card(cardT(tookT), 300, cidT, shT(tookT));
     this.blowEnd(tgt, blT);
@@ -3256,6 +3257,7 @@
     if (ext && !tgt.dead) this.hurt(tgt, ext, atk.extraType || atk.type, blowSrc);
     for (var xi = 0; xi < xtra.length; xi++) if (!tgt.dead) this.hurt(tgt, xtra[xi][0], xtra[xi][1], { magic: true, blow: bl }); // (a mark's, a curse's: a spell's)
     if (!tgt.dead) this.hurt(tgt, dmg, atk.type, blowSrc);
+    if (D.features && D.features.debtPaid) D.features.debtPaid(this, att, tgt); // (a hit on one that owes: the Oath of the Ledger's, 2027-01-01)
     // the card's total says what lands (11-03 night, his "3 - yes": "= 15" read on the card and "Talmok resists slashing: 8 > 4" on the next line, 11 dealt): the blow re-carded
     // in place with what its parts took (`bl.took`, after resistance, vulnerability, immunity, a ward) -- unless it killed mid-blow, its later parts never dealt
     var sumT = dmg + fire + rad + ext + xtra.reduce(function (a, x) { return a + x[0]; }, 0);
@@ -3800,7 +3802,8 @@
   Battle.prototype.attack = function* (att, tgt, atk, o) {
     var throws0 = this.thrownLeft(att, atk);
     o = o || {}; this.harrySnap(); // (o.struck: the one the blow hit -- "a friend strikes a foe"; harrySnap: the look "a friend harries a foe" is told from, 11-13)
-    yield* attack0.call(this, att, tgt, atk, o);
+    var str0 = this.striker; this.striker = att; // (whose blow this is, for its length: js/features.js F.harmed)
+    try { yield* attack0.call(this, att, tgt, atk, o); } finally { this.striker = str0; }
     if (this.flying && this.flying.u === att) this.landThrow(); // (the thrown weapon on the floor, or gone: 11-10)
     if (throws0 > 0 && throws0 !== Infinity && !this.thrownLeft(att, atk)) this.card(['{g}(' + Battle.nm(att) + ' has thrown ' + (att.side === 'foe' && !att.named ? 'its' : 'the') + ' last ' + atk.name.toLowerCase().replace(/^thrown /, '') + '){/}'], 160); // (spendThrow)
     yield* this.readyForced();
@@ -4001,6 +4004,7 @@
     // its parts carry one `blow` record and bank what they took, and the caller asks once at the end, Battle.blowEnd -- the grid's rules §2.1, SRD 5.1 "half the damage you take")
     noteN();
     if (resisted && src && src.blow) src.blow.halved = true;
+    if (n > 0 && D.features && D.features.harmed) D.features.harmed(this, u); // (who has harmed whom: MARK THE DEBT, the Oath of the Ledger's -- js/features.js, 2027-01-01)
     var took = n, conc = function (B) { if (took > 0 && !(src && src.carried)) { if (src && src.blow) src.blow.took += took; else D.magic.concCheck(B, u, took); } };
     // the hurt hooks read the damage taken as concentration does, a temp-HP soak and a beast's hit points included: a pattern's trance broken, a laughing one's save, FIRST
     // BLOOD's rage, a Turn Undead's terror ended (D.magic.onHurt's chain: grimoire.js, features.js, monsterrules.js) -- once a blow, with the whole of it (11-10, his record of

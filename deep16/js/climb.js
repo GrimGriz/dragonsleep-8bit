@@ -97,7 +97,7 @@
   }
   // the abilities in a card's width, and a subclass in a word
   function abils(h) { return ABIL.map(function (k) { return k.charAt(0).toUpperCase() + (k === 'cha' ? 'h' : '') + h.abil[k]; }).join(' '); }
-  var SUB = { 'School of Evocation': 'evoker', 'Oath of Devotion': 'Devotion', 'the Oath of the Green Return': 'the Green Return' };
+  var SUB = { 'School of Evocation': 'evoker', 'Oath of Devotion': 'Devotion', 'the Oath of the Green Return': 'the Green Return', 'the Oath of the Ledger': 'the Ledger' };
   function sub(h) { return h.subclass ? ' (' + (SUB[h.subclass] || h.subclass) + ')' : ''; }
 
   // ------------------------------------------------------------------ the climb's screen: the party, the rung, the fight drawn

@@ -324,7 +324,9 @@
     // Weapon, Turn the Unholy, its spells, the Aura of Devotion -- R.devotion, RU.devoted), the Green Return ours -- deep16/js/features.js F.greenAgain, M.onKill, F.holdGround
     paladin: { at: 3, word: 'SACRED OATH', opts: [
       { id: 'devotion', name: 'Oath of Devotion', srd: true, desc: 'Sacred Weapon: CHA to hit for a minute. Turn the Unholy. Protection from Evil and Good and Sanctuary always prepared (Lesser Restoration at 5). At 7, the Aura of Devotion: no charm within 10 ft.' },
-      { id: 'greenreturn', name: 'the Oath of the Green Return', desc: "Lymen's road, ours: what falls, feeds. Longstrider always prepared (Barkskin and Spike Growth at 5, Daylight at 9). Channel Divinity -- GREEN AGAIN: an action, one at 0 HP within 30 ft stands with your paladin level in HP, and you lose as many; WHAT FALLS, FEEDS: your reaction as one you see drops within 30 ft, each friend within 10 ft of it 1d6 + CHA. At 7, the Aura of Deep Roots: you and friends within 10 ft cannot be pushed or knocked prone." }] },
+      { id: 'greenreturn', name: 'the Oath of the Green Return', desc: "Lymen's road, ours: what falls, feeds. Longstrider always prepared (Barkskin and Spike Growth at 5, Daylight at 9). Channel Divinity -- GREEN AGAIN: an action, one at 0 HP within 30 ft stands with your paladin level in HP, and you lose as many; WHAT FALLS, FEEDS: your reaction as one you see drops within 30 ft, each friend within 10 ft of it 1d6 + CHA. At 7, the Aura of Deep Roots: you and friends within 10 ft cannot be pushed or knocked prone." },
+      // (the Oath of the Ledger, ours: 2027-01-01 -- Griz, "build your lean - Ly is male tho ;)"; leveling-srd-by-class.md 7.1; deep16/js/features.js F.ledger, F.markDebt, F.callIn)
+      { id: 'ledger', name: 'the Oath of the Ledger', desc: "Ours: every hurt is owed. Channel Divinity -- MARK THE DEBT: a bonus action, one that hurt a friend owes you for a minute, and each hit of yours on it gives that friend your CHA modifier in HP; CALL IT IN: an action, those that owe you save WIS or are pulled 15 ft to you. At 7, the Aura of Arrears: one that owes you burns within 10 ft. Heroism and Hellish Rebuke always prepared (Warding Bond, Spiritual Weapon at 5; Bestow Curse, Slow at 9)." }] },
     cleric: { at: 1, word: 'DIVINE DOMAIN', opts: [
       { id: 'life', name: 'Life Domain', srd: true, desc: 'Disciple of Life: a healing spell heals 2 + its level more. At 2, Preserve Life (Channel Divinity); at 6, healing others heals the cleric too; at 8, Divine Strike.' },
       { id: 'window', name: 'the Window', desc: "Kat's: the menders of Tronupholen. The Hand on the Neck: a bonus-action touch, and the first blow to land on that one is rolled again. At 2, The Doubling; at 6, The Showing (Channel Divinity). Illusions always prepared." },
@@ -1046,10 +1048,16 @@
   // Truth, its pair, isn't built; nor the 9th's -- Beacon of Hope and Dispel Magic are grid-only spells, HELD in the 8-bit since 10-03; the grid's class paladin has them, js/classes.js). Both games (the 3rd's pair was the grid's alone till 09-28g)
   // (a paladin sworn to the Oath of the Green Return, ours, keeps its own oath's: Longstrider at 3, Barkskin and Spike Growth at 5, Daylight at 9 -- Goodberry and Meld
   // into Stone not built; deep16/js/classes.js NPC.SUBS. Every other paladin is Devotion's, as R.champion reads the fighter -- the leveling lane §8 item 18, 10-30)
-  R.devotion = function (h) { return h.cls === 'paladin' && h.subclass !== 'the Oath of the Green Return'; };
+  // (the Oath of the Ledger, ours, its own as well -- 2027-01-01: R.OWN_OATHS, each oath of ours by the paladin level its spells come at)
+  R.OWN_OATHS = {
+    'the Oath of the Green Return': { 3: ['goodberry', 'longstrider'], 5: ['barkskin', 'spikegrowth'], 9: ['daylight'] },
+    'the Oath of the Ledger': { 3: ['heroism', 'hellishrebuke'], 5: ['wardingbond', 'spiritualweapon'], 9: ['bestowcurse', 'slow'] }
+  };
+  R.devotion = function (h) { return h.cls === 'paladin' && !R.OWN_OATHS[h.subclass]; };
   R.oathSpells = function (h) {
     if (h.cls !== 'paladin' || h.lvl < 3) return [];
-    if (!R.devotion(h)) return ['goodberry', 'longstrider'].concat(h.lvl >= 5 ? ['barkskin', 'spikegrowth'] : [], h.lvl >= 9 ? ['daylight'] : []);
+    var own = R.OWN_OATHS[h.subclass];
+    if (own) return own[3].concat(h.lvl >= 5 ? own[5] : [], h.lvl >= 9 ? own[9] : []);
     return ['protectionfromevilandgood', 'sanctuary'].concat(h.lvl >= 5 ? ['lesserrestoration'] : [], h.lvl >= 9 ? ['beaconofhope', 'dispelmagic'] : []); // (the 9th's two, the SRD's, built on the grid -- held out while the first game shared this list; 11-03. Zone of Truth, the 5th's other, is not built)
   };
   R.prepCount = function (h) {

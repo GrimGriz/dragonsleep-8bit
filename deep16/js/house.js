@@ -510,7 +510,7 @@
     if (this.phase === 'spells' && s && s.prep) { // (prepHero: a spell in or out; the oath's and the book's rituals listed, always ready, uncounted)
       var h = s.prep, n = R.prepCount(h), pool = R.prepPool(h);
       var pr = pool.map(function (id) { var sp = DS.DATA.spells[id], on = h.prepared.indexOf(id) >= 0; return { label: (on ? '■ ' : '□ ') + (sp.short || sp.name), right: 'L' + sp.level, value: id, color: on ? null : '#C8D0E8', desc: sp.desc }; });
-      R.oathSpells(h).forEach(function (id) { var sp = DS.DATA.spells[id]; pr.push({ label: '◆ ' + sp.name, right: 'OATH', value: id, disabled: true, desc: say('g.prepOath', { spell: sp.name }) }); });
+      R.oathSpells(h).forEach(function (id) { var sp = DS.DATA.spells[id]; pr.push({ label: '◆ ' + sp.name, right: 'OATH', value: id, disabled: true, desc: say('g.prepOath', { spell: sp.name, oath: R.devotion(h) ? 'the Oath of Devotion' : h.subclass }) }); });
       R.ritualsOf(h).forEach(function (id) { var sp = DS.DATA.spells[id]; pr.push({ label: '◆ ' + sp.name, right: 'RITUAL', value: id, disabled: true, desc: say('g.prepRitual', { spell: sp.name }) }); });
       return { title: h.name.toUpperCase() + ': ' + h.prepared.length + ' OF ' + n + ' PREPARED', rows: pr };
     }
