@@ -105,7 +105,7 @@
     $('game').style.setProperty('--r', st.fast ? 0.35 : 1);
     if (FX) FX.clear();
     FX = window.KBFX({ layer: $('fx'), pot: document.querySelector('.pot'), bowl: $('bowl'), still: STILL, quiet: PROBE, rate: function () { return st.fast ? 0.35 : 1; },
-      seat: function (i) { var q = seatEls[i]; return { purse: q.stat.querySelector('b') || q.stat, face: q.cv, hand: i ? q.stat.querySelector('span') || q.stat : $('hand') }; }, card: function () { var e = cardEl(14), art = window.KBFX.pic('joker', 'awake'); if (art) { e.textContent = ''; e.appendChild(art); } return e; } }); JK = { i: null, k: 0, slid: false, burns: null, up: null };
+      seat: function (i) { var q = seatEls[i]; return { purse: q.stat.querySelector('b') || q.stat, face: q.cv, hand: i ? q.stat.querySelector('span') || q.stat : $('hand') }; }, card: function () { var e = cardEl(14), art = window.KBFX.pic('joker_awake'); if (art) { e.classList.add('drawn'); e.textContent = ''; e.appendChild(art); } return e; } }); JK = { i: null, k: 0, slid: false, burns: null, up: null };
   }
   function look(i, l) { var q = seatEls[i]; if (q && q.cv.dataset.look !== l) paint(q.cv, q.face, l, q.flip); }
 
@@ -133,7 +133,7 @@
   var JK = { i: null, k: 0, slid: false, burns: null, up: null }, FX = null;
   function kingsOut() { return S.P.reduce(function (n, p) { return n + L.kings(p); }, 0); }
   function tuck(row, k, cls, strip, say) {
-    var e = cardEl(14, { cls: 'tuck ' + cls, note: say }), s = document.createElement('span'); s.className = 'strip'; s.textContent = strip; var art = window.KBFX.pic('joker', strip === 'asleep' ? 'asleep' : 'awake'); if (art) { e.textContent = ''; e.appendChild(art); } e.appendChild(s);
+    var e = cardEl(14, { cls: 'tuck ' + cls, note: say }), s = document.createElement('span'); s.className = 'strip'; s.textContent = strip; var art = window.KBFX.pic(strip === 'asleep' ? 'joker_asleep' : 'joker_awake'); if (art) { e.classList.add('drawn'); e.textContent = ''; e.appendChild(art); } e.appendChild(s);
     e.style.setProperty('--c', k + 1); e.style.setProperty('--c2', k % 2 + 1); e.style.setProperty('--r2', (k >> 1) + 1); row.appendChild(e);
   }
   function jokers(i, p, row, shown) {

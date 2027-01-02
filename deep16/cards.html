@@ -96,7 +96,12 @@ button.card:active:not(:disabled){transform:none}
 .fx{--card:clamp(44px,5.2vw,72px)}.fx>.card{position:absolute;pointer-events:none;transition:none;will-change:transform}.fx .jk{box-shadow:0 0 0 2px #ffd76a,0 0 26px 10px #b26bffb0;z-index:2}
 .ace{width:calc(var(--card)*.56);height:calc(var(--card)*.78);border-radius:4px;background:linear-gradient(#fffaf0,#eadfc4);color:var(--ink);font:700 calc(var(--card)*.42)/calc(var(--card)*.78) var(--serif);text-align:center;box-shadow:0 2px 7px #0008;transition:background .18s,color .18s,box-shadow .18s}
 .ace.burning{background:linear-gradient(#ffe9b0,#ff9b3d 55%,#7a1d08);color:#4a1006;box-shadow:0 -4px 18px 9px #ff7a1ed0,0 0 5px 2px #ffe08a}
-.card .art,.ace .art{display:block;width:100%;height:100%}.ace.ball .art{visibility:hidden}.ace.ball{border-radius:50%;height:calc(var(--card)*.56);background:radial-gradient(circle at 50% 60%,#fff6c8 0 18%,#ffb640 42%,#e0480f 72%,#7a1d08);color:#0000;box-shadow:0 -5px 20px 9px #ff7a1ed0}
+/* drawn (cards-art.js) */
+@media(min-width:701px){.mid{max-width:none;margin-left:calc(33.3% - 82px)!important;margin-right:0!important}.mid .word{max-width:640px}.pot{width:164px}}
+.rivals{position:relative;z-index:1}.card.drawn{background:none}.card .art{display:block;width:100%;height:100%}.tuck.drawn .strip,.card.tuck.zz.drawn .strip{background:none}.card.tuck.zz.drawn{filter:none}.card.tuck.zz.drawn .strip{color:#f4efff;text-shadow:0 1px 2px #000}
+.bowl .art{width:118px;margin:0 0 -22px -4px}.bowl.mir .art{transform:scaleX(-1);transform-origin:44.7% 50%}.silver.handful,.silver.purse{width:clamp(22px,2.6vw,36px)}
+.ace.drawn{background:none;box-shadow:none;width:calc(var(--card)*.64);height:auto}.ace.drawn .art{height:auto}.ace.drawn.ball{width:calc(var(--card)*.56);height:calc(var(--card)*.56);overflow:hidden}.ace.drawn.burning{background:none;box-shadow:none}.ace.ball .art{visibility:hidden}.ace.drawn.ball{background:radial-gradient(circle at 50% 60%,#fff6c8 0 18%,#ffb640 42%,#e0480f 72%,#7a1d08);box-shadow:0 -5px 20px 9px #ff7a1ed0}
+.ace.ball{border-radius:50%;height:calc(var(--card)*.56);background:radial-gradient(circle at 50% 60%,#fff6c8 0 18%,#ffb640 42%,#e0480f 72%,#7a1d08);color:#0000;box-shadow:0 -5px 20px 9px #ff7a1ed0}
 .mote{width:14px;height:14px;border-radius:50%;background:#e9d4ff;box-shadow:0 0 12px 6px #a972ff}
 .row{position:relative;isolation:isolate;--tuck:max(13px,calc(var(--card)*.24))}
 .card.over{top:calc(var(--tuck)*-1)}.card.tuck{position:absolute;left:0;top:0;z-index:-1;grid-column:var(--c);grid-row:1;pointer-events:none}
@@ -128,7 +133,7 @@ dialog h2{font-size:30px;line-height:1.1;margin-bottom:8px}dialog h3{margin:14px
 dialog .end{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}dialog .quiet{background:#0000;color:var(--ink);box-shadow:inset 0 0 0 1px #23181277}
 dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margin:0 auto 8px}
 @media(max-width:700px){
- .rivals .card.tuck{grid-column:var(--c2);grid-row:var(--r2)}.pot{min-width:0}.bowl{bottom:22px;width:70px}.rivals .tag.k{display:none}
+ .rivals .card.tuck{grid-column:var(--c2);grid-row:var(--r2)}.pot{min-width:0}.bowl{bottom:22px;width:70px}.bowl .art{width:96px!important;margin:0 0 -18px -8px!important}.rivals .tag.k{display:none}
  .tbl.side ul{columns:1}
  main{padding:0 6px 12px}.felt{padding:6px}
  .rivals .row{grid-template-columns:repeat(2,var(--card));--card:clamp(42px,13.4vw,64px)}
@@ -186,7 +191,8 @@ dialog canvas{display:block;height:170px;max-width:100%;object-fit:contain;margi
 <dialog id="dlg"></dialog>
 <script src="cards-guests.js?v=20b2ec10ef"></script>
 <script src="cards-rules.js?v=f8f48d1ffe"></script>
-<script src="cards-fx.js?v=27f6d0212c"></script>
-<script src="cards.js?v=f0ff177555"></script>
+<script src="cards-art.js?v=58d3d3f9cd"></script>
+<script src="cards-fx.js?v=5ae2277f50"></script>
+<script src="cards.js?v=b1383d8357"></script>
 </body>
 </html>
