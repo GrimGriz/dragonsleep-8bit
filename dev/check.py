@@ -93,6 +93,7 @@ ALL_SCRIPTS = [['dev/snoot-headless-probe.py', 'days=5'], ['dev/bench8.py', 'lym
                ['dev/bench8.py', 'offhand1015'], # (the OFFHAND, 10-15, the menus lane §2.5: EQUIP's place, its list, the light there in the field and the fight, a shield the action)
                ['dev/bench8.py', 'noeggs1021'], # (the eggs off the first game's load screen, 10-21, his "pull the eggs off the 8 bit loads": no row carries them, CONTINUE FROM and SAVE WHERE? draw one line a save; eggs1015 before it)
                ['dev/bench8.py', 'wetfloor1020'], # (the Wet on its own 8-bit floor again, 10-20 -- in place of roam8, the Wet on the grid: no frame in warrens_d, a save there loads on the floor, the Settling's triggers play the 8-bit battle)
+               ['dev/stream-probe.py'], # (2027-01-02, the streamed table's two pages: a table opened, a host and two viewers sat, a whole game by their own buttons, a drop and a refresh, no hand on the stream)
                ['dev/bench8.py', 'payout1014'], # (a won fight's payout lifted into js/rules.js, 10-14, the party-token map lane: the same XP, coin, drops, parts, tally and lines -- one copy the grid's roam pays by too)
                ['dev/bench8.py', 'fixes1013'], # (the bug-fix seat's 8-bit checks, 10-13: a paladin's level-up names what opens; the Elixir of Health in the field; walking into a person talks)
                ['dev/bench8.py', 'lamp1013'], # (the one Ledger-Lamp, 10-13: a save holding two -- the Skylights' doubled pack -- loads with one, the lit one kept)
@@ -106,7 +107,6 @@ ALL_SCRIPTS = [['dev/snoot-headless-probe.py', 'days=5'], ['dev/bench8.py', 'lym
                ['dev/records-tidy.py', 'selftest'], # (12-11, the records-tidy seat, his "folder the processed": a made-up play-records/ tidied -- records.py's fights and a SINCE by a moved file the same after, nothing lost, a clear and a changed verdict kept out of redundant/; no browser, a second)
                ['dev/scenes-probe.py'], # (11-25, the scenes seat, his "15-17, sure": the scene simulator, deep16/scenes.html, headless -- every REVIEW row and a scene of each kind played by the game's own code, their words and marks, nothing broke, nothing saved; `all` stays by hand)
                ['dev/relay.py', 'check'], # (2027-01-02, the streamed table's relay, relay/: whole games by several windows, none sent another's cards, a room put to sleep and woken; six seconds)
-               ['dev/stream-probe.py'], # (2027-01-02, the streamed table's two pages: a table opened, a host and two viewers sat, a whole game by their own buttons, a drop and a refresh, no hand on the stream)
                ['dev/cards-probe.py'], # (12-24, the card game by itself, deep16/cards.html: its rules one by one, sixty whole games a table, and the page played to an end by its own buttons)
                ['dev/walk8.py', 'leg=gulch', 'n=1', 'check']] # (here-to-there, 10-03: one walk of the shortest leg sure to meet a fight -- 35 steps in the gulch's zone against a countdown of at most 26 -- so the walker can't rot)
 

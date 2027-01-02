@@ -44,7 +44,7 @@ async def main(shots=None):
             if shots: await show(T, P, shot)
             else: await game(T, P, m)
         except Exception as e: ok(False, 'the check broke: ' + str(e)[:500])
-        errs[:] = [e for e in errs if 'WebSocket connection' not in e] # (the four wrong letters: the browser says so itself)
+        errs[:] = [e for e in errs if 'WebSocket connection' not in e and 'ERR_NO_BUFFER_SPACE' not in e] # (the four wrong letters: the browser says so itself; and a PC out of sockets with many checks at once. A file that is not there is a 404 and stands)
         ok(not errs, 'no error on any page: %s' % errs[:3]); await br.close(); await stop()
     web.shutdown(); print('stream-probe: ' + ('RED, %d' % bad if bad else 'GREEN')); return 1 if bad else 0
 

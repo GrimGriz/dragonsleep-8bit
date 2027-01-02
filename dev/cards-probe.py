@@ -40,9 +40,9 @@ async def chair(pg):
     the floor did not take is pressed again: on fixed waits a slow machine pressed ahead of the table (12-27: gates RED on it, and GREEN alone)."""
     asked = "() => { var q = D16.top().req; return !!(q && q.prompt && /WHO SITS DOWN/.test([].concat(q.prompt.lines).join(' '))); }"
     for key, there in (('KeyE', asked), ('Digit3', "() => !!document.querySelector('iframe')")):
-        end = time.monotonic() + 40
+        end = time.monotonic() + 100 # (40 till 2027-01-02: RED twice in a full gate with every browser busy, and GREEN alone in the same minute)
         while not await pg.evaluate(there):
-            if time.monotonic() > end: raise RuntimeError('the chair: %s pressed for 40 seconds and nothing came of it: %s' % (key, await pg.evaluate("() => JSON.stringify({ top: D16.top().kind || (D16.top().roam ? 'roam ' + D16.top().roam.mode : '?'), asked: D16.top().req && D16.top().req.prompt && D16.top().req.prompt.lines, frames: document.querySelectorAll('iframe').length, at: D16.roam.def && D16.roam.def.key })")))
+            if time.monotonic() > end: raise RuntimeError('the chair: %s pressed for 100 seconds and nothing came of it: %s' % (key, await pg.evaluate("() => JSON.stringify({ top: D16.top().kind || (D16.top().roam ? 'roam ' + D16.top().roam.mode : '?'), asked: D16.top().req && D16.top().req.prompt && D16.top().req.prompt.lines, frames: document.querySelectorAll('iframe').length, at: D16.roam.def && D16.roam.def.key })")))
             if key == 'KeyE': await pg.evaluate("() => { var B = D16.top(); if (B && B.roam && !B.req) { B.roam.path = null; B.roam.token.x = 7; B.roam.token.y = 5; B.roam.fw = [1, 0]; } }")
             await pg.keyboard.press(key)
             try: await pg.wait_for_function(there, timeout=8000) # (long: a second E on a question that was only slow to come would answer it)
