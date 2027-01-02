@@ -4,7 +4,10 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2027-01-01
 
-- 2027-01-01 · `54083a02` · the second game's house · KNAVES AND BLADES: who acts last is tagged and said as each round opens, in the game and on the stream (the lanes desk) · *"Is there an indicator of where the round ends?"*
+- 2027-01-01 · `de040a69` · the second game's house · KNAVES AND BLADES: an ace in hand saves the jack and is discarded, still killing a face card of the attacker's; no ace comes to the table, so the armed ace is gone (the lanes desk) · *"saving the Jack and discarding the ace"*
+- 2027-01-01 · `de040a69` · the second game's house · KNAVES AND BLADES: one who would pay the peasant tax may bring a face card from hand into an open slot instead; a bot's `court` (the lanes desk) · *"bring a face card to court in leiu of the peasant tax"*
+- 2027-01-01 · `de040a69` · the second game's house · KNAVES AND BLADES: when nobody can pay the ante, whoever has the most silver left takes the pot, and a tie splits it; the contest's page says all three rules, dated (the lanes desk) · *"+rest of the fixes and ship"*
+- 2027-01-01 · `de040a69` · the second game's house · KNAVES AND BLADES: a drawn button for who went first, in place of the "last" tag, never shipped; whoever takes the pot as it stands is lit, going dark as you lay your king (the lanes desk) · *"even if I haven't finalized"*
 - 2027-01-01 · `5ef0560b`, `54083a02` · the second game's house · KNAVES AND BLADES: the relay no longer throws away the move that wakes it after ten quiet seconds, nor tells the last moments twice; found in the record of his first table; `dev/relay.py check` (the lanes desk) · *"done playing, look for other oddities"*
 - 2027-01-01 · `d7447fbd` · shipped · main to live, from `c56e2167`: the streamed table and its relay; the full gate GREEN at 626, no card seat on his word; a table played on the live site to round 2 (the lanes desk) · *"Ship it"*
 - 2027-01-01 · `d7447fbd` · the second game's house · Three card checks that could go RED on a busy machine mended: a socket's reset, the Hex's chair, the relay's sleeps (the lanes desk)
