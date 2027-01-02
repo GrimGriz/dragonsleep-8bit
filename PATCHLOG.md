@@ -4,6 +4,8 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2027-01-01
 
+- 2027-01-01 · `d7447fbd` · shipped · main to live, from `c56e2167`: the streamed table and its relay; the full gate GREEN at 626, no card seat on his word; a table played on the live site to round 2 (the lanes desk) · *"Ship it"*
+- 2027-01-01 · `d7447fbd` · the second game's house · Three card checks that could go RED on a busy machine mended: a socket's reset, the Hex's chair, the relay's sleeps (the lanes desk)
 - 2027-01-01 · `c1865d9d` · the second game's house · KNAVES AND BLADES: the streamed table's relay on Cloudflare, `knaves-relay.grimgriz.workers.dev`, built from `live` when `relay/` changes; its address in the pages (the lanes desk) · *"Press Deploy"*
 - 2027-01-01 · `90fb80f6` · the second game's house · KNAVES AND BLADES: the streamed table's two pages, `deep16/cards-table.html` for the stream and `cards-join.html` for each player; waits on Cloudflare for the relay's address; `dev/stream-probe.py` (the lanes desk) · *"I'll have my playing hand in a browser window just like the other folk"*
 - 2027-01-01 · `90fb80f6` · the second game's house · KNAVES AND BLADES: "Done attacking" when there are gaps to fill; two kings win nobody anything, said in the rules; The CosMu Clause named the hardest table (the lanes desk) · *"you can grant that approval unless its a faulty request"*

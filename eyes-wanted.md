@@ -49,7 +49,7 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - built: `deep16/cards-table.html` (the stream's: four rows, the pot, the last three lines, a camera that leans in, a corner left for his own) and `deep16/cards-join.html` (each player's hand); three wording changes on the card game's own page
 - see it: `deep16/cards-table.html` on live (the relay is up). **No card**: he tries it with a friend (his "Ship it", on shipping without a card seat)
 - judge: does the camera help or get in the way; can the cards be read on the stream; is 45 seconds right. His hands, with a friend or two, before a stream: likely a word in chat and not a card
-- commits: PATCHLOG, 2027-01-02
+- commits: `90fb80f6`, `c1865d9d`; shipped `d7447fbd`
 
 *(Nothing waiting before this note. THE CARD TABLE'S ENTRY OF 2027-01-02 (cards-0102, the same ship, on his "we'll ship it all together"): 2 cards -- `eyes-cards-round-0102`, the staged round, and `eyes-lone-king-0102`, a table by his hands under the new rules. Both are on situations.html, not dealt by her: the page has no bar. Benched, no card: the queen keeping an ace first (cards-probe). Cut as moot: `eyes-lone-king-1224`.)*
 
