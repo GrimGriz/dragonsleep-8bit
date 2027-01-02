@@ -360,7 +360,9 @@
   // a spell's weight at a use: damage worth, control worth, a heal, a buff -- the spell's own `ai` where it has one
   // the spells that give hit points back (the no-foe branch of TX.turn tends the hurt with them first: heal on a plan, 12-19)
   TX.HEALS = /^(curewounds|healingword|masscurewounds|masshealingword|prayerofhealing|heal|massheal|goodberry)$/;
-  function spellPlans(B, u, fs, allies) {
+  // (TX.weighing: whose spells are being weighed, for what a target's save owes to the one casting -- js/traditions.js, the Open Question)
+  function spellPlans(B, u, fs, allies) { var k = TX.weighing; TX.weighing = u; try { return spellPlans0(B, u, fs, allies); } finally { TX.weighing = k; } }
+  function spellPlans0(B, u, fs, allies) {
     var out = [], list = M.list(B, u).filter(function (e) { return e.ok; });
     list.forEach(function (e) {
       var ev = (M.EFFECT && M.EFFECT[e.id] && M.EFFECT[e.id].ai) || TX.EVAL[e.id] || TX.EVAL['shape:' + e.g.shape];

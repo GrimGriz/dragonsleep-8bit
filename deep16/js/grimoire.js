@@ -133,14 +133,14 @@
     // the saves at a turn's end
     [['laughing', 'wis', 'stops laughing'], ['blindedBy', 'con', 'can see again'], ['slowed', 'wis', 'shakes off the slow'], ['enfeebled', 'con', 'feels the strength come back'], ['confused', 'wis', 'comes to its senses'], ['sickened', 'wis', 'shakes off the sickness']].forEach(function (q) { // (Eyebite's sickened: a WIS save at the end of each of its turns, SRD 5.1)
       var s = c[q[0]]; if (!s || !s.dc || u.hp <= 0) return;
-      var sv = RU.save(u, q[1], s.dc);
+      var sv = RU.saveBy(s, u, q[1], s.dc);
       B.card([Nm(B, u) + ' fights it off: ' + q[1].toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + s.dc + '  ' + (sv.ok ? '{n}' + q[2].toUpperCase() + '{/}' : '{g}not yet{/}')], 240);
       if (sv.ok) endCond(B, u, q[0]);
     });
     // Fear: a save only out of the caster's sight
     if (c.feared && c.feared.dc) {
       var src = B.units.filter(function (w) { return w.id === c.feared.by; })[0];
-      if (!src || !G.los(u, src).clear || !M.sees(B, u, src)) { var sv2 = RU.save(u, 'wis', c.feared.dc, false, 'frightened'); B.card([Nm(B, u) + ', out of sight of the fear: WIS ' + RU.saveText(sv2) + ' vs DC ' + c.feared.dc + '  ' + (sv2.ok ? '{n}IT PASSES{/}' : '{g}still afraid{/}')], 240); if (sv2.ok) endCond(B, u, 'feared'); }
+      if (!src || !G.los(u, src).clear || !M.sees(B, u, src)) { var sv2 = RU.saveBy(c.feared, u, 'wis', c.feared.dc, false, 'frightened'); B.card([Nm(B, u) + ', out of sight of the fear: WIS ' + RU.saveText(sv2) + ' vs DC ' + c.feared.dc + '  ' + (sv2.ok ? '{n}IT PASSES{/}' : '{g}still afraid{/}')], 240); if (sv2.ok) endCond(B, u, 'feared'); }
     }
     // Eyebite's panic (SRD 5.1): it ends when the target has got to a place at least 60 ft from the caster where it can no longer see them
     if (c.feared && c.feared.eyebite) {
@@ -175,7 +175,7 @@
   M.sanctuary = function (B, att, tgt) {
     var s = tgt.conds.sanctuary;
     if (M.zoneShut(B, s, tgt, 'is warded (Sanctuary)')) return true; // (the Globe of Invulnerability: the ward was cast from outside the globe the warded one stands in -- no save asked, the blow is the attacker's own)
-    var sv = RU.save(att, 'wis', s.dc);
+    var sv = RU.saveBy(s, att, 'wis', s.dc);
     B.card(['{p}' + Nm(B, tgt) + ' is warded (Sanctuary).{/} ' + Nm(B, att) + ': WIS ' + RU.saveText(sv) + ' vs DC ' + s.dc + '  ' + (sv.ok ? '{n}STRIKES ANYWAY{/}' : '{g}cannot bring itself to: the blow is lost{/}')], 300);
     return sv.ok;
   };
@@ -206,7 +206,7 @@
       if (u.turn && u.turn['aura' + a.by]) return;
       if (u.turn) u.turn['aura' + a.by] = true;
       if (M.zoneShut(B, a, u, how + ' in the spirits\' ring')) return; // (the Globe of Invulnerability: cast from outside it, the ring does nothing to one inside)
-      var r = D.roll(a.dice), sv = RU.save(u, 'wis', a.dc), d = sv.ok ? Math.floor(r.total / 2) : r.total;
+      var r = D.roll(a.dice), sv = RU.saveBy(a, u, 'wis', a.dc), d = sv.ok ? Math.floor(r.total / 2) : r.total;
       FX.sparkle(u, a.ramp || 'bone', 12);
       B.card([Nm(B, u) + ' ' + how + ' in the spirits\' ring: WIS ' + RU.saveText(sv) + ' vs DC ' + a.dc + '  ' + a.dice + ' ' + RU.fmtRolls(r.rolls) + ' -> {r}' + d + '{/} ' + a.type], 300);
       B.hurt(u, d, a.type, MAGIC);
@@ -230,7 +230,7 @@
   function slip(B, u, g, how) {
     if (u.noProne || RU.immuneTo(u, 'prone') || u.conds.prone) return false;
     if (M.zoneShut(B, g, u, how)) return false; // (inside a globe the grease was cast from outside of: nothing to slip on)
-    var sv = RU.save(u, 'dex', g.dc);
+    var sv = RU.saveBy(g, u, 'dex', g.dc);
     B.card([Nm(B, u) + ' ' + how + ': DEX ' + RU.saveText(sv) + ' vs DC ' + g.dc + '  ' + (sv.ok ? '{n}keeps their feet{/}' : '{o}down{/}')], 240);
     if (!sv.ok && !(D.features && D.features.holdGround && D.features.holdGround(B, u, 'prone'))) u.conds.prone = true; // (HOLD GROUND, the Aura of Deep Roots: js/features.js F.holdGround, 10-30)
     return !sv.ok;
@@ -1706,7 +1706,7 @@
     var key = B.round + ':' + (B.active ? B.active.id : '-');
     if (!every) { if (z.hit[w.id] === key) return; z.hit[w.id] = key; }
     if (M.zoneShut(B, z, w, how)) return; // (the Globe of Invulnerability: the beam and the sphere were cast from outside it)
-    var r = D.roll(z.dice), sv = RU.save(w, z.save, z.dc), d = sv.ok ? Math.floor(r.total / 2) : r.total;
+    var r = D.roll(z.dice), sv = RU.saveBy(z, w, z.save, z.dc), d = sv.ok ? Math.floor(r.total / 2) : r.total;
     FX.sparkle(w, z.id === 'moonbeam' ? 'bone' : 'fire', 12);
     B.card([Nm(B, w) + ' ' + how + ': ' + z.save.toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + z.dc + '  ' + z.dice + ' ' + RU.fmtRolls(r.rolls) + ' -> {r}' + d + '{/} ' + z.type], 300);
     B.hurt(w, d, z.type, MAGIC);
@@ -1933,7 +1933,7 @@
       if (!G.standing(u) || u.object || u.ethereal) return;
       var sq = gustSq(B, z); if (!sq.length || !G.inArea(u, sq)) return;
       if (M.zoneShut(B, z, u, 'starts a turn in the gust')) return;
-      var sv = RU.save(u, 'str', z.dc), x0 = u.x, y0 = u.y;
+      var sv = RU.saveBy(z, u, 'str', z.dc), x0 = u.x, y0 = u.y;
       if (!sv.ok) gustPush(B, z, u);
       var moved = Math.max(Math.abs(u.x - x0), Math.abs(u.y - y0)) * 5;
       B.card([Nm(B, u) + ' starts a turn in the gust: STR ' + RU.saveText(sv) + ' vs DC ' + z.dc + '  ' + (sv.ok ? '{n}stands firm{/}' : '{o}blown ' + moved + ' ft along it{/}' + (moved < 15 ? ' {g}(stopped)' + '{/}' : ''))], 260);
@@ -2108,7 +2108,7 @@
       if (u.turn && u.turn['ward' + wd.x + ',' + wd.y]) return;
       if (u.turn) u.turn['ward' + wd.x + ',' + wd.y] = true;
       if (M.zoneShut(B, wd, u, 'comes within the guardian\'s reach')) return; // (the Globe of Invulnerability)
-      var sv = RU.save(u, 'dex', wd.dc), n = Math.min(wd.left, sv.ok ? 10 : 20); wd.left -= n;
+      var sv = RU.saveBy(wd, u, 'dex', wd.dc), n = Math.min(wd.left, sv.ok ? 10 : 20); wd.left -= n;
       B.card([Nm(B, u) + ' comes within the guardian\'s reach: DEX ' + RU.saveText(sv) + ' vs DC ' + wd.dc + '  {r}' + n + '{/} radiant' + (wd.left <= 0 ? '  {g}(the guardian is spent){/}' : '')], 300);
       B.hurt(u, n, 'radiant', MAGIC);
     });
@@ -2330,7 +2330,7 @@
     }
   };
   function killAt(B, u) { return (B.darks || []).filter(function (d) { return d.kind === 'kill' && G.foot(u).some(function (p) { return d.sq.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); }); }); }
-  function killHurt(B, u, d, what) { if (M.zoneShut(B, d, u, what)) return; var sv = RU.save(u, 'con', d.dc, RU.vsPoison(u)), r = D.roll(d.dice), n = sv.ok ? Math.floor(r.total / 2) : r.total; B.card([Nm(B, u) + ' ' + what + ': CON ' + RU.saveText(sv) + ' vs DC ' + d.dc + '  ' + d.dice + ' = {r}' + n + '{/} poison'], 240); B.hurt(u, n, 'poison', MAGIC); }
+  function killHurt(B, u, d, what) { if (M.zoneShut(B, d, u, what)) return; var sv = RU.saveBy(d, u, 'con', d.dc, RU.vsPoison(u)), r = D.roll(d.dice), n = sv.ok ? Math.floor(r.total / 2) : r.total; B.card([Nm(B, u) + ' ' + what + ': CON ' + RU.saveText(sv) + ' vs DC ' + d.dc + '  ' + d.dice + ' = {r}' + n + '{/} poison'], 240); B.hurt(u, n, 'poison', MAGIC); }
   var onStartK = M.onStart;
   M.onStart = function (B, u) {
     onStartK(B, u);
@@ -2474,7 +2474,7 @@
     if (!n || u.hp <= 0) return;
     var dm = u.dominated;
     if (dm) {
-      var by = B.units.filter(function (w) { return w.id === dm.by; })[0], sv = RU.save(u, 'wis', dm.dc);
+      var by = B.units.filter(function (w) { return w.id === dm.by; })[0], sv = RU.saveBy(dm, u, 'wis', dm.dc);
       B.card([Nm(B, u) + ', hurt, fights the domination: WIS ' + RU.saveText(sv) + ' vs DC ' + dm.dc + '  ' + (sv.ok ? '{n}FREE{/}' : '{o}still his{/}')], 220);
       if (sv.ok && by && by.conc && by.conc.id === (dm.spell || 'dominatebeast')) M.endConc(B, by, 'it broke free'); else if (sv.ok) freeDominated(B, u, by || { id: dm.by });
     }
@@ -2496,7 +2496,7 @@
       if (M.zoneShut(B, g, u, 'starts its turn in the tentacles')) return; // (the Globe of Invulnerability)
       var r = u.conds.restrained;
       if (r && r.kind === 'tentacles') { var d0 = D.roll('3d6'); B.card([Nm(B, u) + ' is crushed by the tentacles  3d6 = {r}' + d0.total + '{/}'], 240); B.hurt(u, d0.total, 'bludgeoning', MAGIC); }
-      else if (!RU.immuneTo(u, 'restrained')) { var sv = RU.save(u, 'dex', g.dc), d1 = sv.ok ? null : D.roll('3d6'); B.card([Nm(B, u) + ' in the tentacles: DEX ' + RU.saveText(sv) + ' vs DC ' + g.dc + '  ' + (sv.ok ? '{n}slips them{/}' : '{o}seized{/}  3d6 = {r}' + d1.total + '{/} bludgeoning')], 240); if (!sv.ok) { B.hurt(u, d1.total, 'bludgeoning', MAGIC); if (u.hp > 0) u.conds.restrained = { dc: g.dc, by: g.by, kind: 'tentacles' }; } }
+      else if (!RU.immuneTo(u, 'restrained')) { var sv = RU.saveBy(g, u, 'dex', g.dc), d1 = sv.ok ? null : D.roll('3d6'); B.card([Nm(B, u) + ' in the tentacles: DEX ' + RU.saveText(sv) + ' vs DC ' + g.dc + '  ' + (sv.ok ? '{n}slips them{/}' : '{o}seized{/}  3d6 = {r}' + d1.total + '{/} bludgeoning')], 240); if (!sv.ok) { B.hurt(u, d1.total, 'bludgeoning', MAGIC); if (u.hp > 0) u.conds.restrained = { dc: g.dc, by: g.by, kind: 'tentacles' }; } }
     });
   };
   var onEndD = M.onEnd;
@@ -2505,13 +2505,13 @@
     // Phantasmal Killer: the fear's bite at a turn's end
     var k = u.conds.killer;
     // (the Globe of Invulnerability: the phantom was cast from outside it -- neither the bite nor the save that ends it happens in there)
-    if (k && u.hp > 0 && !M.zoneShut(B, k, u, 'faces the phantom')) { var sv = RU.save(u, 'wis', k.dc, false, 'frightened'); if (sv.ok) { delete u.conds.killer; if (u.conds.frightened && u.conds.frightened.by === k.by) delete u.conds.frightened; B.card([Nm(B, u) + ' faces the phantom down: WIS ' + RU.saveText(sv) + '  {n}IT BREAKS{/}'], 240); var by = B.units.filter(function (w) { return w.id === k.by; })[0]; if (by && by.conc && by.conc.id === 'phantasmalkiller') delete by.conc; } else { var r = D.roll(k.dice); B.card([Nm(B, u) + ' and the phantom: WIS ' + RU.saveText(sv) + '  {r}' + r.total + '{/} psychic'], 240); B.hurt(u, r.total, 'psychic', MAGIC); } }
+    if (k && u.hp > 0 && !M.zoneShut(B, k, u, 'faces the phantom')) { var sv = RU.saveBy(k, u, 'wis', k.dc, false, 'frightened'); if (sv.ok) { delete u.conds.killer; if (u.conds.frightened && u.conds.frightened.by === k.by) delete u.conds.frightened; B.card([Nm(B, u) + ' faces the phantom down: WIS ' + RU.saveText(sv) + '  {n}IT BREAKS{/}'], 240); var by = B.units.filter(function (w) { return w.id === k.by; })[0]; if (by && by.conc && by.conc.id === 'phantasmalkiller') delete by.conc; } else { var r = D.roll(k.dice); B.card([Nm(B, u) + ' and the phantom: WIS ' + RU.saveText(sv) + '  {r}' + r.total + '{/} psychic'], 240); B.hurt(u, r.total, 'psychic', MAGIC); } }
     // Contagion: three failed CON saves and it takes hold (the blinding sickness, for the fight); three saved and it is gone
     var ct = u.conds.contagion;
     // (the Globe of Invulnerability: no save is rolled in there, and the disease neither gains nor loses ground)
-    if (ct && u.hp > 0 && !ct.held && !M.zoneShut(B, ct, u, 'fights the disease')) { var s2 = RU.save(u, 'con', ct.dc); if (s2.ok) ct.good++; else ct.bad++; B.card([Nm(B, u) + ' fights the disease: CON ' + RU.saveText(s2) + '  ' + ct.bad + ' failed, ' + ct.good + ' saved'], 200); if (ct.good >= 3) { delete u.conds.contagion; if (u.conds.poisoned && u.conds.poisoned.contagion) delete u.conds.poisoned; } else if (ct.bad >= 3) { ct.held = true; u.conds.blinded = { by: 'contagion' }; B.card(['{o}The sickness takes ' + Nm(B, u) + '\'s sight.{/}'], 240); } }
+    if (ct && u.hp > 0 && !ct.held && !M.zoneShut(B, ct, u, 'fights the disease')) { var s2 = RU.saveBy(ct, u, 'con', ct.dc); if (s2.ok) ct.good++; else ct.bad++; B.card([Nm(B, u) + ' fights the disease: CON ' + RU.saveText(s2) + '  ' + ct.bad + ' failed, ' + ct.good + ' saved'], 200); if (ct.good >= 3) { delete u.conds.contagion; if (u.conds.poisoned && u.conds.poisoned.contagion) delete u.conds.poisoned; } else if (ct.bad >= 3) { ct.held = true; u.conds.blinded = { by: 'contagion' }; B.card(['{o}The sickness takes ' + Nm(B, u) + '\'s sight.{/}'], 240); } }
     // Insect Plague: ending a turn in the locusts
-    (M.groundAt(B, u.x, u.y) || []).forEach(function (g) { if (g.kind !== 'insects' || u.hp <= 0 || M.zoneShut(B, g, u, 'ends its turn in the locusts')) return; var sv3 = RU.save(u, 'con', g.dc), r3 = D.roll(g.dice), n3 = sv3.ok ? Math.floor(r3.total / 2) : r3.total; B.card([Nm(B, u) + ' in the locusts: CON ' + RU.saveText(sv3) + '  {r}' + n3 + '{/} piercing'], 200); B.hurt(u, n3, 'piercing', MAGIC); });
+    (M.groundAt(B, u.x, u.y) || []).forEach(function (g) { if (g.kind !== 'insects' || u.hp <= 0 || M.zoneShut(B, g, u, 'ends its turn in the locusts')) return; var sv3 = RU.saveBy(g, u, 'con', g.dc), r3 = D.roll(g.dice), n3 = sv3.ok ? Math.floor(r3.total / 2) : r3.total; B.card([Nm(B, u) + ' in the locusts: CON ' + RU.saveText(sv3) + '  {r}' + n3 + '{/} piercing'], 200); B.hurt(u, n3, 'piercing', MAGIC); });
   };
   var stepD = M.stepInto;
   M.stepInto = function (B, u) {
@@ -2519,8 +2519,8 @@
     M.wardTurn(B, u);
     (M.groundOn(B, u) || []).forEach(function (g) {
       if (u.hp <= 0 || u.dead || !u.turn) return;
-      if (g.kind === 'insects' && !u.turn['bugs' + g.by]) { u.turn['bugs' + g.by] = true; if (M.zoneShut(B, g, u, 'walks into the locusts')) return; var sv = RU.save(u, 'con', g.dc), r = D.roll(g.dice), n = sv.ok ? Math.floor(r.total / 2) : r.total; B.card([Nm(B, u) + ' walks into the locusts: CON ' + RU.saveText(sv) + '  {r}' + n + '{/} piercing'], 200); B.hurt(u, n, 'piercing', MAGIC); }
-      if (g.kind === 'tentacles' && !u.turn['tent' + g.by] && !(u.conds.restrained && u.conds.restrained.kind === 'tentacles') && !RU.immuneTo(u, 'restrained')) { u.turn['tent' + g.by] = true; if (M.zoneShut(B, g, u, 'steps into the tentacles')) return; var s2 = RU.save(u, 'dex', g.dc), d2 = s2.ok ? null : D.roll('3d6'); B.card([Nm(B, u) + ' steps into the tentacles: DEX ' + RU.saveText(s2) + '  ' + (s2.ok ? '{n}slips them{/}' : '{o}seized{/}  3d6 = {r}' + d2.total + '{/} bludgeoning')], 240); if (!s2.ok) { B.hurt(u, d2.total, 'bludgeoning', MAGIC); if (u.hp > 0) u.conds.restrained = { dc: g.dc, by: g.by, kind: 'tentacles' }; stop = true; } }
+      if (g.kind === 'insects' && !u.turn['bugs' + g.by]) { u.turn['bugs' + g.by] = true; if (M.zoneShut(B, g, u, 'walks into the locusts')) return; var sv = RU.saveBy(g, u, 'con', g.dc), r = D.roll(g.dice), n = sv.ok ? Math.floor(r.total / 2) : r.total; B.card([Nm(B, u) + ' walks into the locusts: CON ' + RU.saveText(sv) + '  {r}' + n + '{/} piercing'], 200); B.hurt(u, n, 'piercing', MAGIC); }
+      if (g.kind === 'tentacles' && !u.turn['tent' + g.by] && !(u.conds.restrained && u.conds.restrained.kind === 'tentacles') && !RU.immuneTo(u, 'restrained')) { u.turn['tent' + g.by] = true; if (M.zoneShut(B, g, u, 'steps into the tentacles')) return; var s2 = RU.saveBy(g, u, 'dex', g.dc), d2 = s2.ok ? null : D.roll('3d6'); B.card([Nm(B, u) + ' steps into the tentacles: DEX ' + RU.saveText(s2) + '  ' + (s2.ok ? '{n}slips them{/}' : '{o}seized{/}  3d6 = {r}' + d2.total + '{/} bludgeoning')], 240); if (!s2.ok) { B.hurt(u, d2.total, 'bludgeoning', MAGIC); if (u.hp > 0) u.conds.restrained = { dc: g.dc, by: g.by, kind: 'tentacles' }; stop = true; } }
     });
     return stop || u.hp <= 0;
   };
@@ -2884,7 +2884,7 @@
   M.danceSave = function (B, u) {
     var dn = u.conds.dancing; if (!dn || !u.turn) return;
     u.turn.action = 0; u.turn.attacksLeft = 0;
-    var s3 = RU.save(u, 'wis', dn.dc), by3 = B.units.filter(function (w) { return w.id === dn.by; })[0];
+    var s3 = RU.saveBy(dn, u, 'wis', dn.dc), by3 = B.units.filter(function (w) { return w.id === dn.by; })[0];
     B.card([Nm(B, u) + ' dances in place, and spends ' + (u.side === 'party' && !u.guest ? 'the' : 'its') + ' action on the save: WIS ' + RU.saveText(s3) + ' vs DC ' + dn.dc + '  ' + (s3.ok ? '{n}IT REGAINS CONTROL{/}' : '{g}still dancing{/}')], 240);
     if (s3.ok) { if (by3 && by3.conc && by3.conc.id === 'irresistibledance') M.endConc(B, by3, 'it broke free'); else delete u.conds.dancing; }
   };
@@ -2965,7 +2965,7 @@
   M.beadBurst = function (B, u, bd) {
     var sq = G.sphere(bd.x, bd.y, 20), list = caughtIn(B, sq), r = D.roll((12 + bd.grown) + 'd6'), lines = ['{o}The bead bursts!{/}  ' + (12 + bd.grown) + 'd6 = ' + r.total + ' fire  DEX DC ' + bd.dc];
     FX.bloom(bd.x, bd.y, sq, 'fire');
-    list.forEach(function (w) { if (M.zoneGlobed(B, bd, w)) { lines.push('  ' + Nm(B, w) + ': {c}inside the globe: untouched{/}'); return; } var sv = RU.save(w, 'dex', bd.dc, false, null, r.total), n = sv.ok ? Math.floor(r.total / 2) : r.total; lines.push('  ' + Nm(B, w) + ': ' + RU.saveText(sv) + ' -> {r}' + n + '{/}'); B.hurt(w, n, 'fire', MAGIC); }); // (the Globe of Invulnerability: the bead was cast from outside it)
+    list.forEach(function (w) { if (M.zoneGlobed(B, bd, w)) { lines.push('  ' + Nm(B, w) + ': {c}inside the globe: untouched{/}'); return; } var sv = RU.saveBy(bd, w, 'dex', bd.dc, false, null, r.total), n = sv.ok ? Math.floor(r.total / 2) : r.total; lines.push('  ' + Nm(B, w) + ': ' + RU.saveText(sv) + ' -> {r}' + n + '{/}'); B.hurt(w, n, 'fire', MAGIC); }); // (the Globe of Invulnerability: the bead was cast from outside it)
     B.cardCut(lines, 8, 420);
     B.beads = (B.beads || []).filter(function (b) { return b !== bd; });
   };
@@ -3120,8 +3120,8 @@
     (M.groundAt(B, u.x, u.y) || []).forEach(function (g) {
       if (g.kind !== 'quake' || u.hp <= 0) return;
       if (M.zoneShut(B, g, u, 'starts its turn in the quake')) return; // (the Globe of Invulnerability)
-      if (!u.conds.prone && !u.noProne) { var sv = RU.save(u, 'dex', g.dc); if (!sv.ok) { u.conds.prone = true; B.card([Nm(B, u) + ' is thrown down by the quake.'], 200); } }
-      if (u.conc && u.conc.id !== 'earthquake') { var s2 = RU.save(u, 'con', g.dc); if (!s2.ok) M.endConc(B, u, 'the quake'); }
+      if (!u.conds.prone && !u.noProne) { var sv = RU.saveBy(g, u, 'dex', g.dc); if (!sv.ok) { u.conds.prone = true; B.card([Nm(B, u) + ' is thrown down by the quake.'], 200); } }
+      if (u.conc && u.conc.id !== 'earthquake') { var s2 = RU.saveBy(g, u, 'con', g.dc); if (!s2.ok) M.endConc(B, u, 'the quake'); }
     });
     if (u.conds.feeble) { u.turn.bonusSpell = true; u.turn.spellAction = 'leveled'; } // (no spells: magic.js list asks conds.feeble too)
   };
@@ -3134,13 +3134,13 @@
     if (st && !st.done && u.hp > 0 && !M.zoneShut(B, st, u, 'against the stone')) {
       if (st.once && st.skip) st.skip = false; // (begun in its own turn: the save is at the end of the next one -- M.stoneBegin)
       else {
-        var sv = RU.save(u, 'con', st.dc); if (sv.ok) st.good++; else st.bad++;
+        var sv = RU.saveBy(st, u, 'con', st.dc); if (sv.ok) st.good++; else st.bad++;
         B.card([Nm(B, u) + ' against the stone: CON ' + RU.saveText(sv) + '  ' + (st.once ? (sv.ok ? '{n}the stone lets go{/}' : '{o}it takes hold{/}') : st.bad + ' failed, ' + st.good + ' saved')], 200);
         if (st.good >= (st.once ? 1 : 3)) { delete u.conds.stoning; if (u.conds.restrained && u.conds.restrained.kind === 'stone') delete u.conds.restrained; }
         else if (st.bad >= (st.once ? 1 : 3)) M.petrify(B, u, { by: st.by });
       }
     }
-    var ps = u.conds.stunned; if (ps && ps.pws && u.hp > 0) { var s4 = RU.save(u, 'con', ps.dc); if (s4.ok) { delete u.conds.stunned; B.card([Nm(B, u) + ' shakes off the word.'], 200); } }
+    var ps = u.conds.stunned; if (ps && ps.pws && u.hp > 0) { var s4 = RU.saveBy(ps, u, 'con', ps.dc); if (s4.ok) { delete u.conds.stunned; B.card([Nm(B, u) + ' shakes off the word.'], 200); } }
     var mz = u.conds.banished; if (mz && mz.maze) { var r = D.d(20) + D.mod(u.abil.int); if (r >= 20) { delete u.conds.banished; u.ethereal = false; B.card(['{p}' + Nm(B, u) + ' finds the way out of the maze.{/}'], 240); } }
   };
   var stepE = M.stepInto;
@@ -3151,7 +3151,7 @@
       var c = B.units.filter(function (w) { return w.id === g.by; })[0]; if (!c || !G.hostile(c, u)) return;
       g.fired = true; B.grounds = B.grounds.filter(function (x) { return x !== g; });
       var lines = ['{y}The glyph flares!{/}  WIS DC ' + g.dc];
-      B.units.filter(function (w) { return G.hostile(c, w) && G.standing(w) && G.dist(u, w) <= 60; }).forEach(function (w) { if (M.zoneGlobed(B, g, w)) { lines.push('  ' + Nm(B, w) + ': {c}inside the globe: untouched{/}'); return; } var sv = RU.save(w, 'wis', g.dc); lines.push('  ' + Nm(B, w) + ': ' + (sv.ok ? '{n}steady{/}' : '{p}stunned{/}')); if (!sv.ok) w.conds.stunned = { by: g.by, dc: g.dc, pws: true }; });
+      B.units.filter(function (w) { return G.hostile(c, w) && G.standing(w) && G.dist(u, w) <= 60; }).forEach(function (w) { if (M.zoneGlobed(B, g, w)) { lines.push('  ' + Nm(B, w) + ': {c}inside the globe: untouched{/}'); return; } var sv = RU.saveBy(g, w, 'wis', g.dc); lines.push('  ' + Nm(B, w) + ': ' + (sv.ok ? '{n}steady{/}' : '{p}stunned{/}')); if (!sv.ok) w.conds.stunned = { by: g.by, dc: g.dc, pws: true }; });
       B.cardCut(lines, 8, 360); stop = true;
     });
     return stop;

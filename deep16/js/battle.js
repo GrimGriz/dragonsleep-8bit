@@ -3003,6 +3003,7 @@
     if (tgt.conds.helped && tgt.conds.helped.side === att.side) delete tgt.conds.helped; // help is spent on the first swing
     // the one-shot marks, spent by this roll: Guiding Bolt's glow on the target, Vicious Mockery on the attacker, True Strike
     if (tgt.conds.guided) delete tgt.conds.guided;
+    if (D.traditions) D.traditions.spendTold(att, tgt); // (Tell the Others, the Open Question's 6th: js/traditions.js)
     if (att.conds.mocked) delete att.conds.mocked;
     if (att.conds.trueStrike && att.conds.trueStrike.ready && att.conds.trueStrike.at === tgt.id) { delete att.conds.trueStrike; if (att.conc && att.conc.id === 'truestrike') D.magic.endConc(this, att, 'the swing'); } // (True Strike: the first attack roll at it on the next turn -- advantage, and the spell is spent: rules.js edges, magic.js startTurn)
     var sacred = att.conds.sacred && !atk.spell ? att.conds.sacred.atk : 0; // (Sacred Weapon: the weapon he holds, a bow as well as a blade -- SRD 5.1; 10-06, it was melee only)

@@ -63,6 +63,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: does the coin read as "this one owes him"; does the pull read as a pull toward him, not a walk; does the friend's healing read as coming from his hit; CALL IT IN stands on the wheel only once something owes him
 - commits: branch `claude/ledger-0101-0e2750` -- *"build your lean - Ly is male tho ;)"*
 
+### 2027-01-02 -- aurdin-0101 -- the Open Question, a wizard's tradition of ours
+- built: THE WRONG ANSWER (2) and TELL THE OTHERS (6), on your "go on the aurdin seat/seats"; offered at NEW GAME, at Aurdin's joining and on the Pocket DM's maker (`deep16/js/traditions.js`)
+- see it: `deep16/?gallery&shelf=features&feature=wronganswer&only=wronganswer` (Burning Hands saved against, then cast again and the save at disadvantage) and `...&feature=telltheothers&only=telltheothers` (the friend beside the foe strikes with advantage); both play with the dice pinned
+- judge: does the card THE WRONG ANSWER say plainly what was learned; does the second save read as the worse of two dice because of it; does "adv: tell the others" read as the friend's. The odds, the once a foe, the cantrips and the save are benched (`openquestion0101`)
+- commits: branch `claude/aurdin-0101-11254b`
+
 
 *(Nothing waiting before this note. THE CARDS OF 2026-12-27 (the lanes desk, before the ship of 12-27, on his "Ship it") went through the 9 entries that stood here, of 12-26 and 12-27: 19 cards and no scene. Fifteen made fresh where a card of his named a stand-in: `eyes-road-*-drawn-1223` (northcut, pinned, word, seal with the eaten vein, raid, geir, litters, hold, fort, crates, door, consult with the shutter), `eyes-stair-3-wheel-drawn-1223`, `eyes-felt-reginald-1227`, `eyes-solskaft-wheels-1227`; four new: `eyes-road-mending-1223`, `-lampnight-1223`, `-giantcamp-1223`, `-neckwall-1223`. The road's and the stair's ids keep the 1223 so that her deck still deals them in walking order; their titles say 12-27. Every door opened headless. Benched, no card: every square, path and sheet the entries named (northcut1227, giantcut1227, wideseal1227, lamp3art1227, after1227, pump1227). Cut as moot: the fifteen they replace. The relief's morning (the stores put back, Geir on his litter) has no card of its own: the litter is on the litters' card.)*
 

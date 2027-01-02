@@ -26143,6 +26143,80 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     document.body.appendChild(preFn);
     return;
   }
+  // THE OPEN QUESTION (mode=openquestion0101; the seat aurdin-0101, 2027-01-02 -- Griz: "go on the aurdin seat/seats"; js/traditions.js): a foe's save against a levelled spell marks its
+  // next save of that ability against the wizard's spells, once a creature; a cantrip teaches nothing; a running spell's save counts (the Web's, a Hold's); the harm's own saves do
+  // not; at 6 the first friend to strike has advantage; the class AI weighs the mark; the pick, the sheet and the save
+  if (get('mode', '') === 'openquestion0101') {
+    var repOq = { checks: [], errors: [] }, ROq = window.DS.R, d0Oq = D.d, cardOq = [], apOq = window.DS.autoPicks;
+    var okOq = function (what, v) { repOq.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var runOq = function (g) { var v, k = 0, st; while (k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = st.value.prompt.opts[0].value; } };
+    var plainOq = function () { return cardOq.join(' | ').replace(/\{[a-z\/]*\}/g, ''); };
+    // the d20s named in turn, the last one kept
+    var dieOq = function () { var q = Array.prototype.slice.call(arguments), i = 0; D.d = function (k) { return k === 20 ? q[Math.min(i++, q.length - 1)] : d0Oq(k); }; };
+    // a wizard of lvl, a fighter friend beside the first of two foes, the foes 10 ft off in the cone
+    var fightOq = function (lvl, subc) {
+      var B = D.npcFight('?npc=fighter,fighter&lvl=' + lvl + '&vs=wizard:' + lvl + ',fighter:' + lvl, {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next();
+      var c0 = B.card; B.card = function (ls) { cardOq.push([].concat(ls).join(' ')); return c0.apply(this, arguments); };
+      var P = function (s, c) { return B.units.filter(function (w) { return w.side === s && (!c || w.cls === c); }); }, o = { B: B, u: P('party', 'wizard')[0], m: P('party', 'fighter')[0], f: P('foe')[0], g: P('foe')[1] };
+      o.u.subclass = subc || 'the Open Question'; var sq = null, GG = D.grid;
+      for (var y = 4; y < GG.map.h - 4 && !sq; y++) for (var x = 4; x < GG.map.w - 4 && !sq; x++) { var all = true; for (var dy = -3; dy <= 1; dy++) for (var dx = -1; dx <= 2; dx++) { var s = GG.map.at(x + dx, y + dy); if (!s || !s.open || s.pillar) all = false; } if (all) sq = [x, y]; }
+      o.u.x = sq[0]; o.u.y = sq[1]; o.f.x = sq[0]; o.f.y = sq[1] - 2; o.g.x = sq[0] + 1; o.g.y = sq[1] - 2; o.m.x = sq[0] - 1; o.m.y = sq[1] + 1;
+      [o.f, o.g].forEach(function (w) { w.hp = w.maxhp = 400; w.feats = {}; w.saves = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }; }); o.u.slots = [9, 9, 9]; o.u.known = ['burninghands', 'acidsplash', 'fireball', 'web', 'holdperson', 'firebolt'];
+      o.turn = function (w) { D.rules.startTurn(w); B.active = w; }; cardOq = []; return o;
+    };
+    var castOq = function (o, id, slot, t) { o.turn(o.u); runOq(D.magic.cast(o.B, o.u, id, slot, t)); };
+    var markOq = function (w, u) { var c = w.conds['wrongAnswer:' + u.id]; return c ? c.ab : null; };
+    try {
+      D.seed = 101; window.DS.autoPicks = true;
+      // 1. the mark: one saves (18), one fails (2); the next DEX save of the first rolls two dice and keeps the worse, the other's one
+      var A = fightOq(3), at = { x: A.f.x, y: A.f.y };
+      dieOq(18, 2); castOq(A, 'burninghands', 1, at); var m1 = markOq(A.f, A.u), m2 = markOq(A.g, A.u), c1 = plainOq(); cardOq = [];
+      okOq('Burning Hands, one saves and one does not: marked ' + m1 + ' / ' + m2 + '; the card: ' + /THE WRONG ANSWER.*next DEX save/.test(c1) + '; said after the saves ' + (c1.indexOf('saved') < c1.indexOf('THE WRONG ANSWER')) + '; under its name ' + D.ui.condText(A.f).replace(/\{[a-z\/]*\}/g, ''),
+        m1 === 'dex' && m2 === null && /THE WRONG ANSWER.*next DEX save/.test(c1) && c1.indexOf('saved') < c1.indexOf('THE WRONG ANSWER') && /wrong answer: DEX/.test(D.ui.condText(A.f)) && !/TELL THE OTHERS/.test(c1));
+      dieOq(19, 3, 2); castOq(A, 'burninghands', 1, at); var c2 = plainOq(); cardOq = [];
+      okOq('the next DEX save: ' + (c2.match(/d20 \[19,3\]>3[^|]*?\(dis: the wrong answer\)/) || ['NOT at disadvantage'])[0].slice(0, 90) + '; the mark spent ' + (markOq(A.f, A.u) === null), /d20 \[19,3\]>3/.test(c2) && /wrong answer/.test(c2) && markOq(A.f, A.u) === null);
+      dieOq(18); castOq(A, 'burninghands', 1, at);
+      okOq('once a creature: it saves again and is not marked again (' + markOq(A.f, A.u) + '); the other, its first save, is (' + markOq(A.g, A.u) + ')', markOq(A.f, A.u) === null && markOq(A.g, A.u) === 'dex');
+      // 2. a cantrip teaches nothing; a save of another ability leaves the mark; a friend caught in the fire teaches nothing; another tradition learns nothing
+      var C = fightOq(3); dieOq(18); castOq(C, 'acidsplash', 0, C.f); var k1 = markOq(C.f, C.u);
+      castOq(C, 'burninghands', 1, { x: C.f.x, y: C.f.y }); var k2 = markOq(C.f, C.u); dieOq(18, 18, 18); var hs = (function () { C.B.castLevel = 2; C.B.castBy = C.u.id; try { return D.rules.save(C.f, 'wis', 13); } finally { C.B.castLevel = null; C.B.castBy = null; } })();
+      okOq('a cantrip teaches nothing (' + k1 + '), Burning Hands does (' + k2 + '); a WIS save next, one die (' + hs.rolls.length + '), the DEX mark kept (' + markOq(C.f, C.u) + ')', k1 === null && k2 === 'dex' && hs.rolls.length === 1 && markOq(C.f, C.u) === 'dex');
+      dieOq(18, 4); castOq(C, 'acidsplash', 0, C.f); okOq('a cantrip may be the spell its next save is against: the mark spent (' + markOq(C.f, C.u) + ')', markOq(C.f, C.u) === null);
+      var E = fightOq(3); E.m.x = E.g.x; E.m.y = E.g.y; E.g.x += 1; dieOq(18); castOq(E, 'burninghands', 1, { x: E.f.x, y: E.f.y }); var kF = markOq(E.m, E.u);
+      var R = fightOq(3, 'the Rimeglass'); dieOq(18); castOq(R, 'burninghands', 1, { x: R.f.x, y: R.f.y });
+      okOq('a friend in the fire is not marked (' + kF + '), the foe is (' + markOq(E.f, E.u) + '); a wizard of the Rimeglass marks no one (' + markOq(R.f, R.u) + ')', kF === null && markOq(E.f, E.u) === 'dex' && markOq(R.f, R.u) === null);
+      // 3. a save a running spell asks: the Web's at a turn's start; Hold Person's at a turn's end. The harm's own saves (a concentration) are none
+      var W = fightOq(5); dieOq(1); castOq(W, 'web', 2, { x: W.f.x, y: W.f.y }); var w0 = markOq(W.f, W.u); delete W.f.conds.restrained; W.turn(W.f); W.f.turn.webSaved = false; delete W.f.conds.restrained; dieOq(18); D.magic.webCatch(W.B, W.f, 'starts'); var w1 = markOq(W.f, W.u);
+      var H = fightOq(5); H.u.conc = null; dieOq(1); castOq(H, 'holdperson', 2, H.f); var held = !!H.f.conds.paralyzed, h0 = markOq(H.f, H.u); H.turn(H.f); dieOq(18); D.magic.endTurn(H.B, H.f); var h1 = markOq(H.f, H.u);
+      okOq('the Web: failed ' + w0 + ', then a turn\'s start saved ' + w1 + '; Hold Person: held ' + held + ' ' + h0 + ', the turn\'s end saved ' + h1, w0 === null && w1 === 'dex' && held && h0 === null && h1 === 'wis');
+      var N = fightOq(3); N.f.conc = { id: 'bless', name: 'Bless', undo: function () { } }; dieOq(1, 1, 18); castOq(N, 'burninghands', 1, { x: N.f.x, y: N.f.y }); okOq('hurt by it, a concentration held: no lesson in that (' + markOq(N.f, N.u) + ')', markOq(N.f, N.u) === null);
+      // 4. a minute: ten of his turns, and it is gone
+      var T = fightOq(3); dieOq(18); castOq(T, 'burninghands', 1, { x: T.f.x, y: T.f.y }); for (var i = 0; i < 9; i++) D.magic.tick(T.B, T.u, 'start'); var t9 = markOq(T.f, T.u); D.magic.tick(T.B, T.u, 'start');
+      okOq('nine of his turns on, marked ' + t9 + '; the tenth, ' + markOq(T.f, T.u), t9 === 'dex' && markOq(T.f, T.u) === null);
+      // 5. TELL THE OTHERS: none at 5; at 6 the friend's first attack has advantage, the second not; not his own; gone at the end of his next turn
+      var V = fightOq(5); V.m.x = V.f.x - 1; V.m.y = V.f.y; dieOq(18); castOq(V, 'burninghands', 1, { x: V.f.x, y: V.f.y }); var e5 = D.rules.edges(V.m, V.f, V.m.weapon).adv.indexOf('tell the others');
+      var S = fightOq(6); S.m.x = S.f.x - 1; S.m.y = S.f.y; dieOq(18); castOq(S, 'burninghands', 1, { x: S.f.x, y: S.f.y }); var cS = plainOq(), eU = D.rules.edges(S.u, S.f, S.u.weapon).adv.indexOf('tell the others'), eM = D.rules.edges(S.m, S.f, S.m.weapon).adv.indexOf('tell the others');
+      S.turn(S.m); cardOq = []; dieOq(12); runOq(S.B.attack(S.m, S.f, S.m.weapon)); var cM = plainOq(), eA = D.rules.edges(S.m, S.f, S.m.weapon).adv.indexOf('tell the others');
+      okOq('TELL THE OTHERS: at 5 ' + (e5 >= 0) + '; at 6 the wizard\'s own ' + (eU >= 0) + ', the friend\'s ' + (eM >= 0) + ', after the blow ' + (eA >= 0) + '; on the cards ' + /TELL THE OTHERS/.test(cS) + ' ' + /adv: [^|]*tell the others/.test(cM),
+        e5 < 0 && eU < 0 && eM >= 0 && eA < 0 && /TELL THE OTHERS/.test(cS) && /adv: [^|]*tell the others/.test(cM));
+      var has = function () { return !!S.g.conds['told:' + S.u.id]; }, g0 = has(); D.magic.tick(S.B, S.u, 'end'); var g1 = has(); D.magic.tick(S.B, S.u, 'end');
+      okOq('told of on his turn: at its end ' + g1 + ', at the end of his next ' + has(), g0 && g1 && !has());
+      // 6. the class AI: the marked foe's odds weighed for the one who marked it, and for no one else
+      var X = fightOq(3); dieOq(18); castOq(X, 'burninghands', 1, { x: X.f.x, y: X.f.y }); var TXo = D.tactics, p0 = TXo.pFail(X.f, 'dex', 13); TXo.weighing = X.u; var p1 = TXo.pFail(X.f, 'dex', 13), p2 = TXo.pFail(X.f, 'wis', 13); TXo.weighing = null;
+      delete X.f.conds['wrongAnswer:' + X.u.id]; delete X.g.conds['wrongAnswer:' + X.u.id]; X.turn(X.u); X.u.known = ['burninghands']; var q0 = TXo.spellPlansFor(X.B, X.u)[0]; X.f.conds['wrongAnswer:' + X.u.id] = { by: X.u.id, ab: 'dex' }; var q1 = TXo.spellPlansFor(X.B, X.u)[0];
+      okOq('the class AI: a DEX save failed ' + p0.toFixed(2) + ' -> ' + p1.toFixed(2) + ' (WIS ' + p2.toFixed(2) + '); Burning Hands weighed ' + (q0 && q0.score.toFixed(1)) + ' -> ' + (q1 && q1.score.toFixed(1)), p1 > p0 && p2 === p0 && !!q0 && !!q1 && q1.score > q0.score);
+      D.d = d0Oq;
+      // 7. the pick and the sheet: Aurdin's page offers it, chosen it is on STATUS at 2 and 6, and in the save; the maker's word carries it; the register's two
+      var hA = D.house.start(ROq.makeHero('aurdin')); ROq.askStart(hA, 'NEW GAME'); var rA = hA.picks[0], rows = ROq.pickRows(hA, rA, rA.asks[0]).map(function (r) { return r.name; });
+      ROq.applyPick(hA, rA, { archetype: 'the Open Question' }); var feOq = function (h) { return window.DS.MENU.featureLines(h).map(function (f) { return f.t; }); }, f2 = feOq(hA); for (var L = 3; L <= 6; L++) { hA.xp = ROq.XP_LEVEL[L]; ROq.levelUp(hA); } ROq.autoPicks(hA); var f6 = feOq(hA), svA = JSON.parse(JSON.stringify(hA)), uA = D.save.unitOf(svA, false, null);
+      okOq('Aurdin\'s page: ' + rows.join(', ') + '; at 2 ' + JSON.stringify(f2.filter(function (t) { return /Question|Evoc|Rime/.test(t); })) + ', at 6 ' + JSON.stringify(f6.filter(function (t) { return /Tell|Potent|Rime/.test(t); })) + '; saved and read, his figure is of ' + uA.subclass,
+        rows.indexOf('the Open Question') >= 0 && f2.some(function (t) { return /^the Open Question: The Wrong Answer/.test(t); }) && !f2.some(function (t) { return /Sculpt|Rime/.test(t); }) && f6.some(function (t) { return /^Tell the Others/.test(t); }) && uA.subclass === 'the Open Question' && D.traditions.question(uA, 6));
+      var spM = Object.assign(D.npc.spec('wizard:6'), { subclass: 'the Open Question' }), wd = D.npc.code(spM), bk = D.npc.spec(wd), FE = D.FEATURES || {};
+      okOq('the maker\'s word ' + wd + ' read back: ' + (bk && bk.subclass) + '; the shelf: ' + ['wronganswer', 'telltheothers'].map(function (k) { return k + ' ' + (FE[k] ? FE[k].lvl : 'MISSING'); }).join(', '), !!bk && bk.subclass === 'the Open Question' && FE.wronganswer && FE.wronganswer.lvl === 2 && FE.telltheothers && FE.telltheothers.lvl === 6);
+    } catch (eOq) { repOq.errors.push(String(eOq && eOq.stack || eOq).slice(0, 900)); }
+    D.d = d0Oq; window.DS.autoPicks = apOq; if (errs.length) repOq.errors = repOq.errors.concat(errs);
+    var preOq = document.createElement('pre'); preOq.id = 'out'; preOq.textContent = 'BENCH16 ' + JSON.stringify(repOq); document.body.appendChild(preOq); return;
+  }
   // THE LAMPWRIGHT AND EXPERTISE AT 1 (mode=lampwright1103; the leveling lane, 11-03 later -- Griz: "1 yes, 2 no, 3 after, 4 yes / We should at least have their choices to 6 if
   // not 9 before we divert usage to the inn"): Vivian's Expertise asked at the start (her pair marked; the skill numbers follow the choice; the 6th's defaults step around it);
   // the Lampwright on her page at 3 (Wick-Lore's cantrips by INT); HOODED LAMP (her own light shows her to no one); PIN THE LIGHT (the button, the DEX save, the mote's light,
@@ -26695,7 +26769,8 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
       var kA = RSa.askStart(sA, 'NEW GAME'), kA2 = RSa.askStart(sA), kB = RSa.askStart(sB), kL = RSa.askStart(sL), kV = RSa.askStart(sV), rA = sA.picks && sA.picks[0], rB = sB.picks && sB.picks[0], rL = sL.picks && sL.picks[0];
       var rowsA = rA ? RSa.pickRows(sA, rA, rA.asks[0]).map(function (r) { return r.name; }).join('/') : '';
       okSa('the start asks: Aurdin ' + (rA && rA.start + ' at ' + rA.lvl + ' ' + rA.asks.map(function (a) { return a.word + ' took ' + a.took; }).join()) + ' -- ' + rowsA + ' (again: ' + kA2 + '); Barley ' + (rB && rB.lvl + ' ' + rB.asks.map(function (a) { return a.key + ' took ' + a.took + ' of ' + a.rows.length; }).join()) + '; Lymen ' + (rL && rL.lvl + ' ' + rL.asks.map(function (a) { return a.key + ' took ' + a.took + ' of ' + a.rows.length; }).join()) + '; Vivian ' + kV,
-        kA && !kA2 && rA.start === 'NEW GAME' && rA.lvl === 2 && rA.asks.length === 1 && rA.asks[0].word === 'ARCANE TRADITION' && rA.asks[0].took === null && rowsA === 'School of Evocation/the Rimeglass' &&
+        kA && !kA2 && rA.start === 'NEW GAME' && rA.lvl === 2 && rA.asks.length === 1 && rA.asks[0].word === 'ARCANE TRADITION' && rA.asks[0].took === null && rowsA === window.DS.R.SUBCLASSES.wizard.opts.map(function (o) { return o.name; }).join('/') && /^School of Evocation\/the Rimeglass/.test(rowsA) && // (every tradition the wizard has: two more of ours since 2027-01-02)
+       
         kB && rB.lvl === 1 && rB.start === 'JOINS THE PARTY' && rB.asks.length === 1 && rB.asks[0].key === 'style' && rB.asks[0].took === 'gwf' && rB.asks[0].rows.length === 6 && kL && rL.lvl === 2 && rL.asks[0].took === 'defense' && rL.asks[0].rows.length === 4 && kV && sV.picks[0].asks[0].key === 'expertise1'); // (Vivian's Expertise at 1 since 11-03 later: mode=lampwright1103)
       // 7. NEW GAME: CHOOSE WHO YOU ARE, Aurdin, BEGIN -- the page over the lead pick (ARCANE TRADITION, nothing marked), the Rimeglass, then the opening, and the game begun with it
       window.DS.autoPicks = false; HSa.playing = false; HSa.cur = null; while (D.scenes.length) D.pop();
@@ -44216,6 +44291,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   if (get('mode', '') === 'featurewalk') {
     var EXPECT_W = { soldiering_wheel: /WHEEL/, soldiering_wall: /THE LINE STEPS FORWARD[\s\S]*thrusts past the wall/, soldiering_pike: /vs AC \d+(?!\d| \+\d+ cover)/, soldiering_pikewall: /sets the pike behind[\s\S]*keeps[^\n]*HELD OFF/, sneakattack: /sneak 1d6/, colossusslayer: /colossus slayer/, divinesmite: /smite \d/, stunningstrike: /stunning strike/, openhandtechnique: /open hand/, uncannydodge: /uncanny dodge/,
       deflectmissiles: /deflects the missile/, evasion_monk: /evasion/, evasion_rogue: /evasion/, firstblood: /FIRST BLOOD/, answerback: /answers back/, downinthesand: /down in the sand/, rimedoubles: /breaks to rime/,
+      wronganswer: /THE WRONG ANSWER[\s\S]*dis: the wrong answer/, telltheothers: /TELL THE OTHERS[\s\S]*adv: [^\n]*tell the others/, // (the Open Question, ours: 2027-01-02)
       rimestep: /Rime Step/, sculptspells: /sculpted/, potentcantrip: /potent/, elementalaffinity: /affinity/, discipleoflife: /CURE WOUNDS/, blessedhealer: /blessed healer/, destroyundead: /DESTROYED/,
       darkonesblessing: /Dark One's Blessing/, agonizingblast: /1d10\+\d/, pactoftheblade: /\(pact\)/, pactofthetome: /SACRED FLAME/, auraofprotection: /aura \+/, auraofdevotion: /proof against/,
       gonefromsight: /GONE FROM SIGHT/, heshowsneverspeaks: /proof against/, thepastime: /THE PASTIME[\s\S]*put back out of the glass/, // (the Pact of the Fae King, ours: 11-25)

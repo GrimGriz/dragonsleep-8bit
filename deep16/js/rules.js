@@ -181,6 +181,14 @@
     var k = B.saveFrom; B.saveFrom = from && from.src ? { src: from.src } : from ? { x: from.x, y: from.y, size: 1, conds: {} } : null;
     try { return RU.save(u, ab, dc, adv0, against, dmg, dis0); } finally { B.saveFrom = k; }
   };
+  // a save a spell already running asks (the Web's, a Hold's at the turn's end, the tentacles'): `rec` is what the spell left -- who cast it (`by`) and its level (`lv`, stamped as
+  // the cast ends: js/grimoire.js M.cast) -- so the save is known for one against that caster's spell (js/traditions.js, the Open Question; 2027-01-02). The rest as RU.save
+  RU.saveBy = function (rec, u, ab, dc, adv0, against, dmg, dis0) {
+    var B = D.battle, lv = rec && rec.lv != null ? rec.lv : rec && rec.spell && D.magic.data(rec.spell) ? D.magic.data(rec.spell).level : null;
+    if (!B || lv == null || rec.by == null) return RU.save(u, ab, dc, adv0, against, dmg, dis0);
+    var k = B.saveBy; B.saveBy = { by: rec.by, lv: lv };
+    try { return RU.save(u, ab, dc, adv0, against, dmg, dis0); } finally { B.saveBy = k; }
+  };
   RU.save = function (u, ab, dc, adv0, against, dmg, dis0) { // (dis0: a disadvantage the caller knows of -- Shatter on a creature of stone, js/magic.js area, 10-06)
     var c = u.conds, bonus = (u.saves ? u.saves[ab] : D.mod(u.abil[ab])) + RU.aura(u) + (c.wardingBond ? 1 : 0) - (ab === 'dex' && c.slowed ? 2 : 0);
     // the sorcerer's metamagic, for the spell being cast now (js/features.js M.cast: B.meta): Careful Spell -- a chosen friend of his simply

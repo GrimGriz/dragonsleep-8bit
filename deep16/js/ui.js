@@ -3230,6 +3230,7 @@
     if (q.branded) c.push('{o}branded{/}');
     if (q.owed) c.push('{o}owes ' + q.owed.name + '{/}'); // (MARK THE DEBT, the Oath of the Ledger's)
     if (q.guided) c.push('{y}lit up{/}');
+    if (D.traditions) c = c.concat(D.traditions.words(q)); // (the Open Question's marks: js/traditions.js)
     if (q.reckless) c.push('{o}reckless{/}');
     if (q.raging) c.push('{r}raging{/}');
     if (q.inspired) c.push('{y}inspired' + (q.inspired.n > 1 ? ' x' + q.inspired.n : '') + '{/}');

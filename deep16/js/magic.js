@@ -954,7 +954,7 @@
     var stink = stinks.filter(function (d) { return !(M.zoneGlobed && M.zoneGlobed(B, d, u)); })[0]; // (the Globe of Invulnerability: a cloud cast from outside it does nothing to one inside; the fog itself stays -- js/light.js)
     if (stinks.length && !stink && M.zoneShut && !(RU.immuneTo(u, 'poisoned') || (u.immune && u.immune.indexOf('poison') >= 0))) M.zoneShut(B, stinks[0], u, 'starts its turn in the yellow cloud');
     if (stink && !(RU.immuneTo(u, 'poisoned') || (u.immune && u.immune.indexOf('poison') >= 0))) {
-      var sv = RU.save(u, 'con', stink.dc, RU.vsPoison(u)); // (the save is against poison: Protection from Poison)
+      var sv = RU.saveBy(stink, u, 'con', stink.dc, RU.vsPoison(u)); // (the save is against poison: Protection from Poison)
       B.card([who + ' in the yellow cloud: CON ' + RU.saveText(sv) + ' vs DC ' + stink.dc + '  ' + (sv.ok ? '{n}holds it down{/}' : '{o}retching and reeling: the action is gone{/}')]);
       if (!sv.ok) { u.turn.action = 0; u.turn.attacksLeft = 0; }
     }
@@ -964,11 +964,11 @@
     if (sleet) {
       if (u.turn) u.turn.sleetSaved = true; // (one save a turn: starting in it counts)
       if (!u.conds.prone && !u.noProne && !RU.immuneTo(u, 'prone')) {
-        var s2 = RU.save(u, 'dex', sleet.dc);
+        var s2 = RU.saveBy(sleet, u, 'dex', sleet.dc);
         B.card([who + ' on the ice: DEX ' + RU.saveText(s2) + ' vs DC ' + sleet.dc + '  ' + (s2.ok ? '{n}keeps their feet{/}' : '{o}down{/}')]);
         if (!s2.ok) { u.conds.prone = true; u.turn.move = Math.floor(u.speed / 2); }
       }
-      if (u.conc && u.conc.id !== 'sleetstorm') { var s3 = RU.save(u, 'con', sleet.dc); B.card([who + ' holds ' + u.conc.name + ' in the sleet? CON ' + RU.saveText(s3) + ' vs DC ' + sleet.dc + '  ' + (s3.ok ? '{n}HELD{/}' : '{o}LOST{/}')]); if (!s3.ok) M.endConc(B, u, 'the sleet'); }
+      if (u.conc && u.conc.id !== 'sleetstorm') { var s3 = RU.saveBy(sleet, u, 'con', sleet.dc); B.card([who + ' holds ' + u.conc.name + ' in the sleet? CON ' + RU.saveText(s3) + ' vs DC ' + sleet.dc + '  ' + (s3.ok ? '{n}HELD{/}' : '{o}LOST{/}')]); if (!s3.ok) M.endConc(B, u, 'the sleet'); }
     }
   };
   // ice underfoot (Sleet Storm): difficult ground (grid.js stepCost)
@@ -979,7 +979,7 @@
     if (!d && !u.conds.prone && !u.noProne && !RU.immuneTo(u, 'prone') && !(u.turn && u.turn.sleetSaved) && M.zoneShut) { var sh = (B.darks || []).filter(function (x) { return x.kind === 'sleet' && G.inArea(u, x.sq); })[0]; if (sh) { if (u.turn) u.turn.sleetSaved = true; M.zoneShut(B, sh, u, 'steps onto the ice'); } return false; } // (inside the globe: untouched, said once a turn)
     if (!d || u.conds.prone || u.noProne || RU.immuneTo(u, 'prone') || (u.turn && u.turn.sleetSaved)) return false;
     if (u.turn) u.turn.sleetSaved = true;
-    var sv = RU.save(u, 'dex', d.dc), who = u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}';
+    var sv = RU.saveBy(d, u, 'dex', d.dc), who = u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}';
     B.card([who + ' steps onto the ice: DEX ' + RU.saveText(sv) + ' vs DC ' + d.dc + '  ' + (sv.ok ? '{n}keeps their feet{/}' : '{o}down on the ice{/}')]);
     if (sv.ok) return false;
     u.conds.prone = true; return true;
@@ -997,7 +997,7 @@
     var wb = M.webAt(B, u);
     if (!wb && M.zoneShut && !u.webWalker && !u.conds.restrained && !RU.immuneTo(u, 'restrained') && !(u.turn && u.turn.webSaved)) { var shut = M.webAt(B, u, true); if (shut) { if (u.turn) u.turn.webSaved = true; M.zoneShut(B, shut, u, how === 'enters' ? 'blunders into the web' : u.side === 'foe' ? 'starts its turn in the web' : 'starts the turn in the web'); } }
     if (!wb || u.webWalker || u.conds.restrained || RU.immuneTo(u, 'restrained') || (u.turn && u.turn.webSaved)) return false;
-    var sv = RU.save(u, 'dex', wb.dc), who = u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}';
+    var sv = RU.saveBy(wb, u, 'dex', wb.dc), who = u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}';
     if (u.turn) u.turn.webSaved = true;
     B.card([who + (how === 'enters' ? ' blunders into the web' : u.side === 'foe' ? ' starts its turn in the web' : ' starts the turn in the web') + ': DEX ' /* ("Barley starts its turn in the web", 11-30 02:46: a hero is no "it" -- 12-02 evening) */ + RU.saveText(sv) + ' vs DC ' + wb.dc + '  ' + (sv.ok ? '{n}pulls through{/}' : '{p}stuck fast{/}')]);
     if (sv.ok) return false;
@@ -1013,7 +1013,7 @@
     if (u.conds.poisoned && u.conds.poisoned.save && !u.conds.paralyzed) M.poisonSave(B, u);
     var p = u.conds.paralyzed;
     if (p && p.save) {
-      var sv = RU.save(u, p.save, p.dc, !!p.poison && RU.vsPoison(u), 'paralyzed'); // (the chuul's and the crawler's hold is a poison: Protection from Poison)
+      var sv = RU.saveBy(p, u, p.save, p.dc, !!p.poison && RU.vsPoison(u), 'paralyzed'); // (the chuul's and the crawler's hold is a poison: Protection from Poison)
       B.card([(u.side === 'foe' ? '{r}The ' + B.shortName(u) + '{/}' : '{y}' + u.name + '{/}') + ' strains against the hold: ' + p.save.toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + p.dc + '  ' + (sv.ok ? '{n}FREE{/}' : '{g}still held{/}')], undefined, undefined, D.clog ? D.clog.save(B, u, p.save, sv.ok, sv.ok ? D.clog.cond('paralyzed', false) : '{g}held{/}') : undefined); // (the combat log's shorthand: js/clog.js, 12-02)
       if (sv.ok && p.poison) delete u.conds.poisoned; // (the chuul's, the crawler's: paralyzed while poisoned; one save ends both)
       if (sv.ok) { delete u.conds.paralyzed; var c = B.units.filter(function (w) { return w.conc && (w.conc.id === 'holdmonster' || w.conc.id === 'holdperson') && w.id === p.by; })[0]; if (c) delete c.conc; }

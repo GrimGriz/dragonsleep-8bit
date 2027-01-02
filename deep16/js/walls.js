@@ -135,7 +135,7 @@
   // ------------------------------------------------------------------ the turns: into it, and a turn's end in it (or by the fire's far side)
   function hurt(B, v, w, dexpr, type, save, what) {
     var r = D.roll(dexpr), n = r.total, line = Nm(B, v) + ' ' + what;
-    if (save) { var sv = RU.save(v, save, w.dc); n = sv.ok ? Math.floor(r.total / 2) : r.total; line += ': ' + save.toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + w.dc; }
+    if (save) { var sv = RU.saveBy(w, v, save, w.dc); n = sv.ok ? Math.floor(r.total / 2) : r.total; line += ': ' + save.toUpperCase() + ' ' + RU.saveText(sv) + ' vs DC ' + w.dc; }
     B.card([line + '  ' + dexpr + ' = {r}' + n + '{/} ' + type], 240);
     B.hurt(v, n, type, { magic: true });
   }

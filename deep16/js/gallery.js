@@ -289,6 +289,7 @@
     wicklore: { mate: null }, hoodedlamp: { mate: null }, pinthelight: { foe: 3, mate: null }, byherownlight: { mate: null }, // (the Lampwright, ours, 11-03: no friend beside the foe)
     evasion_monk: { foe: 0, mate: null, wiz: 1 }, evasion_rogue: { foe: 0, mate: null, wiz: 1 },
     sculptspells: { foe: 3, mate: 'flank', lvl: 5 }, potentcantrip: { foe: 3, mate: null }, elementalaffinity: { foe: 2 }, rimestep: { foe: 3 },
+    wronganswer: { foe: 2, mate: null }, telltheothers: { foe: 2, mate: 'flank' }, // (the Open Question, ours, 2027-01-02)
     quickenedspell: { foe: 3 }, twinnedspell: { foe: 3 }, carefulspell: { foe: 2, mate: 'flank' }, heightenedspell: { foe: 2 }, subtlespell: { foe: 2 }, empoweredspell: { foe: 2 },
     secondwind: { hurt: 1 }, wholenessofbody: { hurt: 1 }, blessedhealer: { hurt: 1 },
     hide: { foe: 3, nfoe: 1, mate: 'between' }, supremesneak: { foe: 3, nfoe: 1, mate: 'between' }, cunningaction: { foe: 3, nfoe: 1, mate: 'between' },
@@ -378,7 +379,7 @@
       if (st.wiz) { wiz = make('wizard:9', 'foe', 'g-wiz', cx, cy - 5, 0); units.push(wiz); }
       if (st.hurt) hero.hp = Math.max(1, Math.floor(hero.maxhp / 2));
       B.units = units; D.grid.setup(D.grid.map, B.units);
-      ['grounds', 'auras', 'wards', 'spirits', 'darks', 'webs', 'zones', 'beads', 'walls', 'shells'].forEach(function (k2) { if (B[k2]) B[k2] = []; }); B.wallMap = null; B.overgrown = null;
+      ['grounds', 'auras', 'wards', 'spirits', 'darks', 'webs', 'zones', 'beads', 'walls', 'shells'].forEach(function (k2) { if (B[k2]) B[k2] = []; }); B.wallMap = null; B.overgrown = null; B.answered = null; B.learnt = null;
       B.lights = (B.lights || []).filter(function (l) { return l.kind === 'map'; }); B.lightMap = null;
       // (a bow needs its arrows in the pack; the pack is the fixture's)
       if (hero.weapon && hero.weapon.ammo && !B.inv.some(function (x) { return x.id === hero.weapon.ammo; })) B.inv.push({ id: hero.weapon.ammo, n: 99 });
@@ -491,6 +492,12 @@
       if (pick && pick.t) return pick.t;
       return e.g.shape === 'self' ? u : /touch|allies/.test(e.g.shape) || e.g.side === 'ally' ? (e.g.shape === 'allies' ? { units: [u].concat(c.mate ? [c.mate] : []) } : (c.mate && D.grid.dist(u, c.mate) <= 5 ? c.mate : u))
         : /sphere|cube|cone|line|wave|teleport/.test(e.g.shape) ? { x: foes[0].x, y: foes[0].y } : /rays|darts/.test(e.g.shape) ? { units: [foes[0], foes[1] || foes[0], foes[0]].slice(0, e.g.n || 3) } : foes[0];
+    }
+    // Burning Hands cast till the first foe has saved against it once (the one gallery pins the first save made, FPIN; where the dice fall as they fall its save is made sure)
+    function* wrongOnce(c) {
+      var t = c.foes[0], own = t.saves; if (!B.one) t.saves = Object.assign({}, own, { dex: 30 });
+      for (var i = 0; i < 6 && !D.traditions.wrong(c.hero, c.foes[0]); i++) { if (i) { D.rules.startTurn(c.hero); B.active = c.hero; } yield* castOne(c, 'burninghands', { x: c.foes[0].x, y: c.foes[0].y }); yield 20; }
+      c.learnt = true; t.saves = own;
     }
     function* castOne(c, id, target) {
       var u = c.hero;
@@ -672,6 +679,10 @@
       sculptspells: function* (c) { yield* castOne(c, 'fireball', { x: c.foes[0].x, y: c.foes[0].y }); },
       potentcantrip: function* (c) { yield* castOne(c, 'acidsplash', c.foes[0]); },
       rimestep: function* (c) { yield* castOne(c, 'mirrorimage', c.hero); },
+      // the Open Question (ours, 2027-01-02): Burning Hands saved against, and the mark; the same spell again, and the foe's DEX save at disadvantage. TELL THE OTHERS: the
+      // friend beside the foe strikes first, with advantage
+      wronganswer: function* (c) { yield* wrongOnce(c); yield 70; D.rules.startTurn(c.hero); B.active = c.hero; yield* castOne(c, 'burninghands', { x: c.foes[0].x, y: c.foes[0].y }); yield 50; },
+      telltheothers: function* (c) { yield* wrongOnce(c); yield 70; if (c.mate) { D.rules.startTurn(c.mate); B.active = c.mate; yield* fire(B.exec(c.mate, { do: 'attack', target: c.foes[0] })); B.active = c.hero; } yield 50; },
       auraofprotection: evasion,
       steelwill: wizCast('fear'), auraofdevotion: wizCast('charmperson'), wakeful: wizCast('sleep'),
       mindlessrage: function* (c) { yield* fire(B.exec(c.hero, { do: 'rage' })); yield* wizCast('fear')(c); },
@@ -708,8 +719,10 @@
       brutalcritical: function (r) { return !r.save && r.who && r.who.side === 'party' ? 20 : undefined; },
       improvedcritical: function (r) { return !r.save && r.who && r.who.side === 'party' ? 19 : undefined; },
       indomitable: function (r) { return r.save && r.who && r.who.side === 'party' ? (r.k === 0 ? 2 : 19) : undefined; },
+      wronganswer: wrongPin, telltheothers: wrongPin, // (the Open Question: the first save made, the next one's two dice 17 and 4)
       unarmoreddefense_barbarian: acPin, unarmoreddefense_monk: acPin, fightingstyle_defense: acPin
     };
+    function wrongPin(r, c) { return r.save && r.who && r.who.side === 'foe' ? (!c.learnt ? 18 : r.k === 0 ? 17 : 4) : undefined; }
     function acPin(r, c) { return !r.save && r.who && r.who.side === 'foe' && c.acPins && c.acPins.length ? c.acPins.shift() : undefined; }
     function pick(c) { return function (r) { var f = FPIN[c.id], v = f ? f(r, c) : undefined; return v !== undefined ? v : r.save ? (r.who && r.who.side === 'foe' ? 2 : 19) : 19; }; }
 

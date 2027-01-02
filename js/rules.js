@@ -353,7 +353,9 @@
       { id: 'pelt', name: 'the Circle of the Pelt', desc: "Ours: the druid fights in its own body with a beast's parts on it. WEAR THE BEAST, a bonus action and a use of Wild Shape: CLAWS (1d8, WIS), HIDE (AC at least 13 + WIS) or HAUNCHES (10 ft more speed, up for 5 ft), and temporary HP twice the druid level; spells and concentration kept. At 6, two parts at once, the claws magical." }] },
     wizard: { at: 2, word: 'ARCANE TRADITION', opts: [
       { id: 'evocation', name: 'School of Evocation', srd: true, desc: 'Sculpt Spells: an evocation spares the friends caught in it. At 6, Potent Cantrip: a cantrip saved against still does half.' },
-      { id: 'rimeglass', name: 'the Rimeglass', desc: "Willem's: illusion with the cold in it. Rime Doubles: a blow that breaks a Mirror Image slows the one who struck by 10 ft. At 6, Rime Step: an illusion cast, and the wizard is 10 ft off, away from the foes." }] }
+      { id: 'rimeglass', name: 'the Rimeglass', desc: "Willem's: illusion with the cold in it. Rime Doubles: a blow that breaks a Mirror Image slows the one who struck by 10 ft. At 6, Rime Step: an illusion cast, and the wizard is 10 ft off, away from the foes." },
+      // (the Open Question, ours: 2027-01-02, Griz, "go on the aurdin seat/seats"; leveling-srd-by-class.md 8; deep16/js/traditions.js)
+      { id: 'openquestion', name: 'the Open Question', desc: "Ours: the wizard who learns by being wrong. The Wrong Answer: a foe that saves against a spell of 1st level or higher has disadvantage on its next save of that ability against the wizard's spells, within a minute; once for each foe between long rests. At 6, Tell the Others: the first friend to attack that foe has advantage." }] }
   };
   // an option by its id or its name, for a class
   R.subOpt = function (cls, key) { var s = R.SUBCLASSES[cls]; return s ? s.opts.filter(function (o) { return o.id === key || o.name === key; })[0] || null : null; };

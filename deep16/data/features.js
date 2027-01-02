@@ -1,6 +1,6 @@
 /* DEEP16 -- the class features register (the feature walk, 09-30; Griz: "4 separate" -- the features get a gallery and an ear lamp of
    their own, apart from the spells'). Every class feature the grid has for the twelve SRD 5.1 classes to level 9 (the druid to 12), the
-   SRD subclasses the class NPCs take (js/classes.js NPC.CLASSES `sub`), and our own five (the Path of the Sand, the Rimeglass, the Window,
+   SRD subclasses the class NPCs take (js/classes.js NPC.CLASSES `sub`), and our own (the Path of the Sand, the Rimeglass, the Open Question, the Window,
    the Vigil, and the pact of the Mirror). Read by the feature gallery (?fxgallery&features; js/gallery.js) and, with a regex, by the
    lamp's builder (dev/srd-spells/build_feature_walk_lamp.py) -- so ONE FEATURE TO A LINE, every string in double quotes (the words carry
    apostrophes), no double quote inside a string, no // in a line.
@@ -171,10 +171,12 @@
   pactoftheblade: { name: "Pact of the Blade", cls: "warlock", lvl: 3, sub: null, kind: "passive", src: "SRD 5.1 Warlock (Pact Boon)", words: "A pact weapon appears in your hand. You are proficient with it, and it counts as magical.", cmd: "" },
   repellingblast: { name: "Repelling Blast", cls: "warlock", lvl: 5, sub: null, kind: "passive", src: "SRD 5.1 Warlock (Eldritch Invocation)", words: "A creature Eldritch Blast hits is pushed 10 feet away from you.", cmd: "" },
   darkonesownluck: { name: "Dark One's Own Luck", cls: "warlock", lvl: 6, sub: "The Fiend", kind: "passive", src: "SRD 5.1 The Fiend", words: "Once a short rest, add a d10 to a saving throw you would fail by 10 or less, when the failure matters. It is taken at once, without asking.", cmd: "" },
-  // ------------------------------------------------------------------ wizard (School of Evocation; ours: the Rimeglass)
+  // ------------------------------------------------------------------ wizard (School of Evocation; ours: the Rimeglass, the Open Question)
   arcanerecovery: { name: "Arcane Recovery", cls: "wizard", lvl: 1, sub: null, kind: "passive", src: "SRD 5.1 Wizard (the 8-bit game's camp skill; not in a fight)", words: "Once a day, a short rest brings back spent spell slots, together up to half your level rounded up, none higher than 5th.", cmd: "" },
   sculptspells: { name: "Sculpt Spells", cls: "wizard", lvl: 2, sub: "School of Evocation", kind: "passive", src: "SRD 5.1 School of Evocation", words: "Friends caught in an evocation spell you cast are spared: up to 1 + the spell's level of them take none of it.", cmd: "" },
   rimedoubles: { name: "Rime Doubles", cls: "wizard", lvl: 2, sub: "the Rimeglass", kind: "passive", src: "ours: the Rimeglass (invented.json #the-rimeglass)", words: "A blow that breaks one of your false images (Mirror Image) breaks rime over the one who struck: its speed is 10 feet less till the end of its next turn.", cmd: "" },
   potentcantrip: { name: "Potent Cantrip", cls: "wizard", lvl: 6, sub: "School of Evocation", kind: "passive", src: "SRD 5.1 School of Evocation", words: "A cantrip that a creature saves against still deals half its damage when the save is passed.", cmd: "" },
-  rimestep: { name: "Rime Step", cls: "wizard", lvl: 6, sub: "the Rimeglass", kind: "passive", src: "ours: the Rimeglass (invented.json #the-rimeglass)", words: "When you cast an illusion of the 1st level or higher, you step 10 feet through the rime, to the square farthest from your foes.", cmd: "" }
+  rimestep: { name: "Rime Step", cls: "wizard", lvl: 6, sub: "the Rimeglass", kind: "passive", src: "ours: the Rimeglass (invented.json #the-rimeglass)", words: "When you cast an illusion of the 1st level or higher, you step 10 feet through the rime, to the square farthest from your foes.", cmd: "" },
+  wronganswer: { name: "The Wrong Answer", cls: "wizard", lvl: 2, sub: "the Open Question", kind: "passive", src: "ours: the Open Question (invented.json #the-open-question)", words: "When a foe saves against a spell of the 1st level or higher that you cast, you learn how it did it: its next save of the same ability against a spell of yours, within a minute, is at disadvantage. Once for each foe between long rests; cantrips teach nothing.", cmd: "" },
+  telltheothers: { name: "Tell the Others", cls: "wizard", lvl: 6, sub: "the Open Question", kind: "passive", src: "ours: the Open Question (invented.json #the-open-question)", words: "When you learn a foe's answer, the first attack a friend makes at it before the end of your next turn has advantage.", cmd: "" }
 };
