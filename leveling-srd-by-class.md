@@ -45,7 +45,7 @@ Each decision gets one verdict:
 | Rogue | 3 | Roguish Archetype | 3: Thief, Assassin, Arcane Trickster | Thief | Cutthroat (Vivian's other road; Stab Debut since 10-29); the Lampwright (BUILT 11-03, 7.2) | met |
 | Sorcerer | 1 | Sorcerous Origin | 2: Draconic, Wild Magic | Draconic | -- | SHORT 1 |
 | Warlock | 1 | Otherworldly Patron | 3: the Fiend, the Archfey, the Great Old One | the Fiend | the Mirror (Amara's) | SHORT 1 |
-| Wizard | 2 | Arcane Tradition | 8: the eight schools | Evocation | the Rimeglass (Willem's) | SHORT 6 |
+| Wizard | 2 | Arcane Tradition | 8: the eight schools | Evocation | the Rimeglass (Willem's), the Open Question, the Drystone (8) | SHORT 4 |
 | every class | 4, 8 (the fighter's 6 too; the rogue's 10) | a feat or the increase | 42 feats, none gated by class (only by a score, armor worn, or casting) | Grappler | Symmetric Fighting (his, 10-15); both open by score since 10-30 | SHORT 40 (six drafted, §2.3) |
 | every class | any level | multiclassing | the PHB's rules | **the SRD's own rules** (`srd/03-beyond-1st-level.md`) | none | WHOLE, unbuilt: out of the story game for now; the Pocket DM's after DEEP16 wraps (RULED 10-30) |
 | Fighter 1, Paladin 2, Ranger 2 | | Fighting Style | 6, 4, 4 | the same | all six (`R.STYLES`) | WHOLE, built |
@@ -264,3 +264,21 @@ Drafted from Vivian, *"the candle girl on the east side"* -- the road is any rog
 *(REDRAFTED 10-31 on his look -- *"The Lampwright is stand alone solid, but didn't we just make something that is essentially that 'shutter' (overlap where you'd think a themed rogue would take both?)"*, then *"Go on shutter redraft"*: the Shutter darkened a light for a turn, too near Sudden Dark, and is cut. Now she makes light and puts it where she wants it, and Sudden Dark puts out everyone else's: a rogue with both darkens the room and leaves one target lit while her own lamp never shows her. The two add up; nothing repeats.)*
 
 **NOT** the PHB's Arcane Trickster: no wizard spells, no spell slots, no enchantment or illusion, no spectral hand that picks pockets, no edge on saves against her spells, no stealing spells. Not Sudden Dark (§2.3, a feat), which puts a nonmagical flame out: she puts nothing out. The nearest in the SRD is Faerie Fire, which outlines creatures for a minute and gives advantage on attacks against them; a pinned mote is one creature for one round, on her bonus action, with no advantage. Not the Thief (no fast hands), not the Assassin or Cutthroat (nothing about who acts first). **The engines:** Light and Dancing Lights (built), the floor's lights (`deep16/js/light.js`), hiding by light (`seenBy`; Hooded Lamp wants a light's maker skipped when it reads its maker), the invisible on the grid, Sneak Attack's conditions (`deep16/js/rules.js`).
+
+## 8. The wizard's first two of six: the Open Question and the Drystone (BUILT 2027-01-02, the grid)
+
+His word, 2027-01-02, on the two drafts at the foot of `..\leveling-feats-side-by-side.md`: *"go on the aurdin seat/seats"*. Built as drafted by the seat `aurdin-0101`: `deep16/js/traditions.js`; offered at NEW GAME, at Aurdin's joining and on the Pocket DM's maker; `mode=openquestion0101`, `mode=drystone0101`. Four of the wizard's six are still wanted.
+
+### 8.1 The Open Question -- Divination's role (*the wizard who learns by being wrong*)
+
+- **2, The Wrong Answer.** When a foe saves against a spell of 1st level or higher the wizard cast, its next save of the same ability against a spell of his, within a minute, is at disadvantage. Once for each foe between long rests. Cantrips teach nothing.
+- **6, Tell the Others.** When he learns a foe's answer, the first attack a friend makes at it before the end of his next turn has advantage.
+- **10, 14:** waiting, past the cap.
+
+### 8.2 The Drystone -- Abjuration's role (*the wizard who builds walls*)
+
+- **2, Lay a Course.** An abjuration of 1st level or higher cast in a fight stands a low ring of force stones round his square until the end of his next turn. He and any friend within 5 ft of that square have half cover from attacks from outside the ring (+2 AC and DEX saves). It stays where it was laid. Cover does not stack with cover.
+- **6, Topple It.** A bonus action while the ring stands: each foe within 5 ft of it saves STR against his spell DC or falls prone, and the ring is gone.
+- **10, 14:** waiting, past the cap.
+
+The SRD calls Resilient Sphere an evocation; the draft names it among the spells that lay a course, and it does. What each differs from in the PHB is in the side-by-side file. General Grim's Abjurationist is his alone.

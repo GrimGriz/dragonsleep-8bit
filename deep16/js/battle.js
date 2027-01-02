@@ -2935,6 +2935,7 @@
     var los = G.los(att, tgt), cover = melee && G.dist(att, tgt) <= 5 ? 0 : los.cover;
     if (melee && cover && los.wall && D.features && D.features.pikeThrough && D.features.pikeThrough(att, atk)) cover = 0;
     if (D.features && D.features.wallShot) D.features.wallShot(att, tgt, atk, melee); // (a missile at a set shield wall: its count of rounds under fire -- js/features.js, 11-20) // (Soldiering's pike rank: a pike strikes through the wall at no penalty -- js/features.js, 11-20)
+    if (cover < 2 && D.traditions && D.traditions.ringCover(att, tgt)) cover = 2; // (the Drystone's ring, from melee too: a blow from outside it -- js/traditions.js, 2027-01-02)
     if (!melee && tgt.hcover && cover < 2) cover = 2; // (the Snoot's headless field, js/headless.js: one who holds his walls is behind half cover from every shot -- SRD 5.1 Cover, 11-14)
     if (!melee && !atk.spell && cover === 2 && D.features && D.features.breathOn && D.features.breathOn(att)) cover = 0; // (Held Breath, a feat of ours: half cover ignored -- 10-30)
     if (att.conc && att.conc.id === 'calledtoaccount' && D.magic.accountedBy && G.hostile(att, tgt)) { var acT0 = D.magic.accountedBy(this, att); if (acT0 && acT0 !== tgt) D.magic.endConc(this, att, 'an attack at another'); } // (Called to Account ends: 10-30)
@@ -3047,6 +3048,7 @@
         else if (D.spr.anim(tgt.sheet, 'castup')) { tgt.anim = 'castup'; tgt.animT = this.t; } // (or its gesture for a spell aimed at no one creature: the General's Hand Weave, 11-10)
         ac += 5; hit = false; crit = false;
         line += '  {c}SHIELD +5{/}';
+        if (D.traditions) D.traditions.lay(this, tgt); // (the Drystone: a Shield lays a course -- js/traditions.js, 2027-01-02)
       }
     }
     // the SHIELD GUARDIAN's Shield (SRD 5.1, its reaction: "When a creature makes an attack against the wearer of the guardian's amulet, the guardian grants a +2 bonus to the

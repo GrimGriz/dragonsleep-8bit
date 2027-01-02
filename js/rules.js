@@ -355,7 +355,8 @@
       { id: 'evocation', name: 'School of Evocation', srd: true, desc: 'Sculpt Spells: an evocation spares the friends caught in it. At 6, Potent Cantrip: a cantrip saved against still does half.' },
       { id: 'rimeglass', name: 'the Rimeglass', desc: "Willem's: illusion with the cold in it. Rime Doubles: a blow that breaks a Mirror Image slows the one who struck by 10 ft. At 6, Rime Step: an illusion cast, and the wizard is 10 ft off, away from the foes." },
       // (the Open Question, ours: 2027-01-02, Griz, "go on the aurdin seat/seats"; leveling-srd-by-class.md 8; deep16/js/traditions.js)
-      { id: 'openquestion', name: 'the Open Question', desc: "Ours: the wizard who learns by being wrong. The Wrong Answer: a foe that saves against a spell of 1st level or higher has disadvantage on its next save of that ability against the wizard's spells, within a minute; once for each foe between long rests. At 6, Tell the Others: the first friend to attack that foe has advantage." }] }
+      { id: 'openquestion', name: 'the Open Question', desc: "Ours. The Wrong Answer: a foe that saves against your spell (1st level or higher) saves worse the next time, at disadvantage; once a foe between long rests. At 6, Tell the Others: the first friend to attack that foe has advantage." },
+      { id: 'drystone', name: 'the Drystone', desc: "Ours. Lay a Course: an abjuration cast in a fight, Shield too, stands a ring of stones till your next turn ends: half cover for you and friends within 5 ft. At 6, Topple It: it falls on the foes beside it, STR save or prone." }] }
   };
   // an option by its id or its name, for a class
   R.subOpt = function (cls, key) { var s = R.SUBCLASSES[cls]; return s ? s.opts.filter(function (o) { return o.id === key || o.name === key; })[0] || null : null; };

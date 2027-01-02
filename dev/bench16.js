@@ -26217,6 +26217,88 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
     D.d = d0Oq; window.DS.autoPicks = apOq; if (errs.length) repOq.errors = repOq.errors.concat(errs);
     var preOq = document.createElement('pre'); preOq.id = 'out'; preOq.textContent = 'BENCH16 ' + JSON.stringify(repOq); document.body.appendChild(preOq); return;
   }
+  // THE DRYSTONE (mode=drystone0101; the seat aurdin-0101, 2027-01-02 -- Griz: "go on the aurdin seat/seats"; js/traditions.js): an abjuration cast in a fight lays the ring, Shield
+  // and Counterspell among them, a cantrip, another school or a spell countered none; half cover within 5 ft of it from outside it, in melee too, never added to other cover, on DEX
+  // saves; it stays where it was laid and goes at the end of his next turn; TOPPLE IT at 6; the class AI's; the pick, the sheet, the maker
+  if (get('mode', '') === 'drystone0101') {
+    var repDs = { checks: [], errors: [] }, RDs = window.DS.R, d0Ds = D.d, cardDs = [], apDs = window.DS.autoPicks, GDs = D.grid, WDs = D.traditions || {};
+    var okDs = function (what, v) { repDs.checks.push((v ? 'ok   ' : 'FAIL ') + what); };
+    var runDs = function (g, say) { var v, k = 0, st; while (k++ < 4000) { st = g.next(v); v = undefined; if (st.done) return st.value; if (st.value && st.value.prompt) v = say ? say(st.value.prompt) : st.value.prompt.opts[0].value; } };
+    var plainDs = function () { return cardDs.join(' | ').replace(/\{[a-z\/]*\}/g, ''); };
+    var dieDs = function () { var q = Array.prototype.slice.call(arguments), i = 0; D.d = function (k) { return k === 20 ? q[Math.min(i++, q.length - 1)] : d0Ds(k); }; };
+    // a wizard of lvl with a fighter friend beside, two foes 20 ft north, on open ground
+    var fightDs = function (lvl, subc, vs) {
+      var B = D.npcFight('?npc=' + (vs || 'fighter,fighter') + '&lvl=' + lvl + '&vs=wizard:' + lvl + ',fighter:' + lvl, {}); D.battle = B; B.enter(); while (!B.order.length) B.co.next();
+      var c0 = B.card; B.card = function (ls) { cardDs.push([].concat(ls).join(' ')); return c0.apply(this, arguments); };
+      var P = function (s, c) { return B.units.filter(function (w) { return w.side === s && (!c || w.cls === c); }); }, o = { B: B, u: P('party', 'wizard')[0], m: P('party', 'fighter')[0], f: P('foe')[0], g: P('foe')[1] };
+      o.u.subclass = subc || 'the Drystone'; var sq = null;
+      for (var y = 6; y < GDs.map.h - 3 && !sq; y++) for (var x = 4; x < GDs.map.w - 4 && !sq; x++) { var all = true, z = GDs.map.gz(x, y); for (var dy = -5; dy <= 2; dy++) for (var dx = -2; dx <= 3; dx++) { var s = GDs.map.at(x + dx, y + dy); if (!s || !s.open || s.pillar || GDs.map.gz(x + dx, y + dy) !== z) all = false; } if (all) sq = [x, y]; }
+      if (!sq) throw new Error('no open ground for the stage'); o.X = sq[0]; o.Y = sq[1];
+      o.at = function (w, dx, dy) { w.x = o.X + dx; w.y = o.Y + dy; };
+      o.at(o.u, 0, 0); o.at(o.m, 1, 0); o.at(o.f, 0, -4); o.at(o.g, 2, -4);
+      [o.f, o.g].forEach(function (w) { w.hp = w.maxhp = 400; w.feats = {}; w.saves = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }; });
+      o.u.slots = [9, 9, 9, 9, 9]; o.u.known = ['shield', 'mageArmor', 'protectionfromevilandgood', 'dispelmagic', 'counterspell', 'banishment', 'stoneskin', 'resilientsphere', 'burninghands', 'magicmissile'];
+      o.turn = function (w) { D.rules.startTurn(w); B.active = w; }; o.ring = function () { return (B.rings || [])[0] || null; }; cardDs = []; return o;
+    };
+    var castDs = function (o, id, slot, t) { o.turn(o.u); runDs(D.magic.cast(o.B, o.u, id, slot, t)); };
+    var covDs = function (a, b) { return GDs.los(a, b).cover; };
+    try {
+      D.seed = 102; window.DS.autoPicks = true;
+      // 1. what lays it
+      var laid = [], not = []; [['protectionfromevilandgood', 1, 'u'], ['mageArmor', 1, 'u'], ['dispelmagic', 3, 'u'], ['banishment', 4, 'f'], ['stoneskin', 4, 'u'], ['resilientsphere', 4, 'f']].forEach(function (q) { var o = fightDs(7); dieDs(5); castDs(o, q[0], q[1], o[q[2]]); (o.ring() ? laid : not).push(q[0]); });
+      okDs('each lays a course: ' + laid.join(', ') + (not.length ? '; NOT ' + not.join(', ') : ''), laid.length === 6);
+      var A = fightDs(3); dieDs(5); castDs(A, 'burninghands', 1, { x: A.X, y: A.Y - 1 }); var n1 = A.ring(); D.magic.cast && castDs(fightDs(3, 'the Rimeglass'), 'protectionfromevilandgood', 1, D.battle.units.filter(function (w) { return w.cls === 'wizard'; })[0]); var n2 = (D.battle.rings || []).length;
+      var A0 = fightDs(3); A0.u.known.push('resistance'); castDs(A0, 'resistance', 0, A0.u); var n3 = A0.ring();
+      okDs('Burning Hands lays none (' + !n1 + '), nor an abjuration by a wizard of the Rimeglass (' + !n2 + '), nor a cantrip, Resistance (' + !n3 + ')', !n1 && !n2 && !n3);
+      // 2. the cover: who has it and from where
+      var C = fightDs(3); var b0 = covDs(C.f, C.m); dieDs(5); castDs(C, 'protectionfromevilandgood', 1, C.u); var txt = plainDs();
+      C.at(C.g, 1, -1); var inn = covDs(C.g, C.m), own = covDs(C.f, C.u), fr = covDs(C.f, C.m); C.at(C.g, 2, -4); C.at(C.m, 2, 0); var far = covDs(C.f, C.m); C.at(C.m, 1, 0);
+      okDs('the card ' + /LAY A COURSE/.test(txt) + '; the friend beside: cover ' + b0 + ' -> ' + fr + ', the wizard ' + own + '; from a foe inside the 5 ft ' + inn + '; a friend 10 ft off ' + far + '; a foe shot at, none ' + covDs(C.m, C.f), /LAY A COURSE/.test(txt) && b0 === 0 && fr === 2 && own === 2 && inn === 0 && far === 0 && covDs(C.m, C.f) === 0);
+      cardDs = []; dieDs(10); runDs(C.B.attack(C.f, C.m, Object.assign({}, C.f.weapon, { ranged: true, range: [80, 320] }))); var t1 = plainDs(); C.at(C.f, 2, 0); cardDs = []; dieDs(10); runDs(C.B.attack(C.f, C.m, Object.assign({}, C.f.weapon, { ranged: false }))); var t2 = plainDs(); C.at(C.f, 1, 1); cardDs = []; dieDs(10); runDs(C.B.attack(C.f, C.m, Object.assign({}, C.f.weapon, { ranged: false }))); var t3 = plainDs();
+      okDs('on the blow: a shot +2 (' + /\+2 cover/.test(t1) + '), a melee blow from outside the ring +2 (' + /\+2 cover/.test(t2) + '), one from beside it none (' + !/cover/.test(t3) + ')', /\+2 cover/.test(t1) && /\+2 cover/.test(t2) && /vs AC/.test(t3) && !/cover/.test(t3));
+      // 3. it never adds to other cover: a body in the way is +2 still; a shield wall's +5 stands
+      C.at(C.f, 0, -4); C.at(C.m, 0, -1); C.at(C.u, 0, 1); C.B.rings[0].x = C.X; C.B.rings[0].y = C.Y; C.at(C.u, 0, 0); var wc0 = D.features.wallCover, s1 = covDs(C.f, C.u), wl; D.features.wallCover = function () { return 5; }; try { wl = covDs(C.f, C.u); } finally { D.features.wallCover = wc0; }
+      okDs('a body in the way and the ring: +' + s1 + '; a shield wall in the way and the ring: +' + wl, s1 === 2 && wl === 5);
+      // 4. DEX saves, by where the effect comes from; no other save
+      C.at(C.m, 1, 0); dieDs(10); var sv = function (ab, x, y) { C.B.saveFrom = { x: C.X + x, y: C.Y + y, size: 1, conds: {} }; try { return D.rules.save(C.m, ab, 13).cover || 0; } finally { C.B.saveFrom = null; } };
+      okDs('a DEX save from outside +' + sv('dex', 0, -4) + ', from inside +' + sv('dex', 0, 1) + ', a WIS save +' + sv('wis', 0, -4), sv('dex', 0, -4) === 2 && sv('dex', 0, 1) === 0 && sv('wis', 0, -4) === 0);
+      // 5. it stays where it was laid, and its time
+      C.at(C.u, 0, 2); var off = covDs(C.f, C.u), st = covDs(C.f, C.m), rg = C.ring(); D.magic.tick(C.B, C.u, 'end'); var e1 = !!C.ring(); D.magic.tick(C.B, C.f, 'end'); D.magic.tick(C.B, C.u, 'start'); var e2 = !!C.ring(); D.magic.tick(C.B, C.u, 'end');
+      okDs('he walks 10 ft off: his cover ' + off + ', the friend\'s ' + st + ', the ring where it was ' + (rg && rg.x === C.X && rg.y === C.Y) + '; the end of this turn ' + e1 + ', his next ' + e2 + ', its end ' + !!C.ring(), off === 0 && st === 2 && !!rg && rg.x === C.X && rg.y === C.Y && e1 && e2 && !C.ring());
+      var K = fightDs(3); castDs(K, 'protectionfromevilandgood', 1, K.u); K.at(K.u, 1, 1); castDs(K, 'protectionfromevilandgood', 1, K.u); var two = K.B.rings.length, mv = K.ring().y === K.Y + 1; K.u.dead = true; K.B.round = (K.B.round || 0) + 2; D.magic.tick(K.B, K.f, 'start');
+      okDs('cast again from another square: one ring (' + two + '), moved ' + mv + '; the wizard dead, it goes in two rounds ' + !K.ring(), two === 1 && mv && !K.ring());
+      // 6. Shield: raised on the foe's turn, the ring up after that blow and till the end of his next turn; against the darts too
+      var S = fightDs(3); S.turn(S.f); S.u.reaction = 1; dieDs(12); cardDs = []; var acS = D.rules.ac(S.u); runDs(S.B.attack(S.f, S.u, Object.assign({}, S.f.weapon, { ranged: true, range: [80, 320], atk: acS - 11 }))); var tS = plainDs(), r6 = S.ring(), i1 = tS.lastIndexOf('SHIELD +5'), i2 = tS.indexOf('LAY A COURSE');
+      var sf = covDs(S.f, S.m), h1, h2; D.magic.tick(S.B, S.f, 'end'); h1 = !!S.ring(); D.magic.tick(S.B, S.u, 'end'); h2 = !!S.ring();
+      okDs('Shield on a shot: the barrier ' + (i1 >= 0) + ', then the ring ' + (i2 > i1) + ', that blow without its cover ' + !/\+2 cover/.test(tS) + ', the friend after it +' + sf + '; past the foe\'s turn ' + h1 + ', past the end of his own ' + h2, !!r6 && i1 >= 0 && i2 > i1 && !/\+2 cover/.test(tS) && sf === 2 && h1 && !h2);
+      var Q = fightDs(3, null, 'wizard,fighter'); var qw = Q.B.units.filter(function (w) { return w.side === 'foe' && w.cls === 'wizard'; })[0]; qw.known = ['magicmissile']; qw.slots = [4, 2]; Q.u.reaction = 1; Q.u.known = ['shield']; Q.turn(qw); runDs(D.magic.cast(Q.B, qw, 'magicmissile', 1, { units: [Q.u, Q.u, Q.u] }));
+      okDs('Shield against Magic Missile lays it: ' + !!Q.ring() + ' (the barrier ' + !!Q.u.conds.shield + ')', !!Q.ring() && !!Q.u.conds.shield);
+      // 7. Counterspell lays it; an abjuration countered does not
+      var W = fightDs(7, null, 'wizard,fighter'), ww = W.B.units.filter(function (w) { return w.side === 'foe' && w.cls === 'wizard'; })[0]; ww.known = ['fireball', 'counterspell']; ww.slots = [4, 3, 3, 3]; ww.reaction = 1; W.u.reaction = 1; W.at(ww, 0, -4); W.turn(ww); cardDs = [];
+      runDs(D.magic.cast(W.B, ww, 'fireball', 3, { x: W.X, y: W.Y }), function (p) { var y = p.opts.filter(function (x) { return x.value; })[0]; return y ? y.value : p.opts[0].value; }); var c7 = plainDs(), r7 = !!W.ring(); W.B.rings = []; cardDs = []; ww.reaction = 1; W.u.reaction = 0; castDs(W, 'banishment', 4, W.g); W.u.reaction = 0; var c8 = plainDs();
+      okDs('his Counterspell stops a Fireball and lays one: ' + /COUNTERSPELL/.test(c7) + ' ' + r7 + '; his Banishment countered (' + /COUNTERSPELL/.test(c8) + ') lays none: ' + !W.ring(), /COUNTERSPELL/.test(c7) && r7 && /COUNTERSPELL/.test(c8) && !W.ring());
+      // 8. TOPPLE IT
+      var btn = function (o) { return D.features.commands(o.B, o.u).filter(function (c) { return c.id === 'toppleit'; })[0] || null; };
+      var V = fightDs(5); castDs(V, 'protectionfromevilandgood', 1, V.u); var v5 = btn(V); var T = fightDs(6); T.turn(T.u); var t0 = btn(T); castDs(T, 'protectionfromevilandgood', 1, T.u); var tt1 = btn(T); T.at(T.f, 0, -1); T.at(T.g, -1, -1); var tt2 = btn(T);
+      okDs('the button: at 5 ' + !!v5 + '; at 6 with no ring "' + (t0 && t0.why) + '", no foe beside "' + (tt1 && tt1.why) + '", two beside: ok ' + (tt2 && tt2.ok), !v5 && t0 && !t0.ok && /no ring/.test(t0.why) && tt1 && !tt1.ok && /no foe/.test(tt1.why) && tt2 && tt2.ok);
+      cardDs = []; dieDs(2, 19); runDs(T.B.exec(T.u, { do: 'toppleit' })); var t8 = plainDs();
+      okDs('toppled, 2 and 19 rolled: prone ' + !!T.f.conds.prone + ' / ' + !!T.g.conds.prone + ', the friend ' + !!T.m.conds.prone + '; the ring gone ' + !T.ring() + ', the bonus action ' + T.u.turn.bonus + '; the card ' + /TOPPLE IT.*STR DC/.test(t8), !!T.f.conds.prone && !T.g.conds.prone && !T.m.conds.prone && !T.ring() && T.u.turn.bonus === 0 && /TOPPLE IT.*STR DC/.test(t8));
+      var N = fightDs(6); castDs(N, 'protectionfromevilandgood', 1, N.u); N.at(N.f, 0, -1); N.f.noProne = true; N.at(N.u, 0, 2); dieDs(2); runDs(N.B.exec(N.u, { do: 'toppleit' })); okDs('from 10 ft off the ring still falls where it stands (' + !N.ring() + '); one that cannot be knocked prone keeps its feet (' + !N.f.conds.prone + ')', !N.ring() && !N.f.conds.prone);
+      // 9. the class AI, a foe wizard of 6: the ring about to go out comes down; a fresh one stays up
+      var I = fightDs(6, null, 'wizard,fighter'), iw = I.B.units.filter(function (w) { return w.side === 'foe' && w.cls === 'wizard'; })[0]; iw.subclass = 'the Drystone'; iw.classAI = true; I.at(iw, 0, -4); I.at(I.u, 0, -3); I.at(I.m, 1, -3); dieDs(2);
+      var aft = function () { D.tactics.AFTER.forEach(function (fn) { if (/toppleAt/.test(String(fn))) runDs(fn(I.B, iw)); }); };
+      I.turn(iw); WDs.lay(I.B, iw); aft(); var a1 = !!I.ring(); D.magic.tick(I.B, iw, 'end'); I.turn(iw); aft();
+      okDs('the class AI: its ring fresh, left up ' + a1 + '; at the end of its next turn, toppled ' + !I.ring() + ', prone ' + !!I.u.conds.prone + ' ' + !!I.m.conds.prone, a1 && !I.ring() && !!I.u.conds.prone && !!I.m.conds.prone);
+      D.d = d0Ds;
+      // 10. the pick, the sheet, the save, the maker, the shelf
+      var hA = D.house.start(RDs.makeHero('aurdin')); RDs.askStart(hA, 'NEW GAME'); var rA = hA.picks[0], rows = RDs.pickRows(hA, rA, rA.asks[0]).map(function (r) { return r.name; }); RDs.applyPick(hA, rA, { archetype: 'the Drystone' });
+      var feDs = function (h) { return window.DS.MENU.featureLines(h).map(function (f) { return f.t; }); }, f2 = feDs(hA); for (var L = 3; L <= 6; L++) { hA.xp = RDs.XP_LEVEL[L]; RDs.levelUp(hA); } RDs.autoPicks(hA); var f6 = feDs(hA), uA = D.save.unitOf(JSON.parse(JSON.stringify(hA)), false, null);
+      okDs('Aurdin\'s page: ' + rows.join(', ') + '; at 2 ' + JSON.stringify(f2.filter(function (t) { return /Dryst|Quest|Evoc|Rime/.test(t); })) + ', at 6 ' + JSON.stringify(f6.filter(function (t) { return /Topple|Tell|Rime/.test(t); })) + '; saved and read, ' + uA.subclass, rows.indexOf('the Drystone') >= 0 && f2.some(function (t) { return /^the Drystone: Lay a Course/.test(t); }) && f6.some(function (t) { return /^Topple It/.test(t); }) && !f6.some(function (t) { return /^Tell|Rime/.test(t); }) && WDs.drystone(uA, 6));
+      var wd = D.npc.code(Object.assign(D.npc.spec('wizard:6'), { subclass: 'the Drystone' })), bk = D.npc.spec(wd), FE = D.FEATURES || {}; okDs('the maker\'s word ' + wd + ' read back: ' + (bk && bk.subclass) + '; the shelf: ' + ['layacourse', 'toppleit'].map(function (k) { return k + ' ' + (FE[k] ? FE[k].lvl : 'MISSING'); }).join(', '), bk && bk.subclass === 'the Drystone' && FE.layacourse && FE.layacourse.lvl === 2 && FE.toppleit && FE.toppleit.lvl === 6);
+    } catch (eDs) { repDs.errors.push(String(eDs && eDs.stack || eDs).slice(0, 900)); }
+    D.d = d0Ds; window.DS.autoPicks = apDs; if (errs.length) repDs.errors = repDs.errors.concat(errs);
+    var preDs = document.createElement('pre'); preDs.id = 'out'; preDs.textContent = 'BENCH16 ' + JSON.stringify(repDs); document.body.appendChild(preDs); return;
+  }
   // THE LAMPWRIGHT AND EXPERTISE AT 1 (mode=lampwright1103; the leveling lane, 11-03 later -- Griz: "1 yes, 2 no, 3 after, 4 yes / We should at least have their choices to 6 if
   // not 9 before we divert usage to the inn"): Vivian's Expertise asked at the start (her pair marked; the skill numbers follow the choice; the 6th's defaults step around it);
   // the Lampwright on her page at 3 (Wick-Lore's cantrips by INT); HOODED LAMP (her own light shows her to no one); PIN THE LIGHT (the button, the DEX save, the mote's light,
@@ -44291,7 +44373,7 @@ if (window.D16) window.D16.benchPage = true; // (a bench's page: the inn's night
   if (get('mode', '') === 'featurewalk') {
     var EXPECT_W = { soldiering_wheel: /WHEEL/, soldiering_wall: /THE LINE STEPS FORWARD[\s\S]*thrusts past the wall/, soldiering_pike: /vs AC \d+(?!\d| \+\d+ cover)/, soldiering_pikewall: /sets the pike behind[\s\S]*keeps[^\n]*HELD OFF/, sneakattack: /sneak 1d6/, colossusslayer: /colossus slayer/, divinesmite: /smite \d/, stunningstrike: /stunning strike/, openhandtechnique: /open hand/, uncannydodge: /uncanny dodge/,
       deflectmissiles: /deflects the missile/, evasion_monk: /evasion/, evasion_rogue: /evasion/, firstblood: /FIRST BLOOD/, answerback: /answers back/, downinthesand: /down in the sand/, rimedoubles: /breaks to rime/,
-      wronganswer: /THE WRONG ANSWER[\s\S]*dis: the wrong answer/, telltheothers: /TELL THE OTHERS[\s\S]*adv: [^\n]*tell the others/, // (the Open Question, ours: 2027-01-02)
+      wronganswer: /THE WRONG ANSWER[\s\S]*dis: the wrong answer/, telltheothers: /TELL THE OTHERS[\s\S]*adv: [^\n]*tell the others/, layacourse: /LAY A COURSE[\s\S]*\+2 cover/, // (the Open Question and the Drystone, ours: 2027-01-02)
       rimestep: /Rime Step/, sculptspells: /sculpted/, potentcantrip: /potent/, elementalaffinity: /affinity/, discipleoflife: /CURE WOUNDS/, blessedhealer: /blessed healer/, destroyundead: /DESTROYED/,
       darkonesblessing: /Dark One's Blessing/, agonizingblast: /1d10\+\d/, pactoftheblade: /\(pact\)/, pactofthetome: /SACRED FLAME/, auraofprotection: /aura \+/, auraofdevotion: /proof against/,
       gonefromsight: /GONE FROM SIGHT/, heshowsneverspeaks: /proof against/, thepastime: /THE PASTIME[\s\S]*put back out of the glass/, // (the Pact of the Fae King, ours: 11-25)

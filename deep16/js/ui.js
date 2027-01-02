@@ -3094,6 +3094,7 @@
         var bits = [(rngd ? dR : d) + ' ft' + (dR !== d ? ' {g}(' + (rngd ? d + ' by squares' : dR + ' true') + '){/}' : '') + (!sp ? UI.reachWord(B, u, w) : '')];
         if (!l.clear) bits.push('{o}no line{/}');
         else if (l.cover && d > 5) bits.push('{c}' + (l.cover >= 5 ? 'three-quarters cover (+5)' : 'half cover (+2)') + ': ' + l.why + '{/}'); // (+5: the shield wall's, 11-20)
+        else if (D.traditions && D.traditions.ringCover(u, w)) bits.push('{c}half cover (+2): the ring of stones{/}'); // (the Drystone's, from melee too: 2027-01-02)
         if (e.adv.length) bits.push('{n}adv: ' + e.adv.join(', ') + '{/}');
         if (e.dis.length) bits.push('{o}dis: ' + e.dis.join(', ') + '{/}');
         if (e.pen) bits.push('{o}' + e.penWhy + ' ' + e.pen + '{/}');

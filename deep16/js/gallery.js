@@ -290,6 +290,7 @@
     evasion_monk: { foe: 0, mate: null, wiz: 1 }, evasion_rogue: { foe: 0, mate: null, wiz: 1 },
     sculptspells: { foe: 3, mate: 'flank', lvl: 5 }, potentcantrip: { foe: 3, mate: null }, elementalaffinity: { foe: 2 }, rimestep: { foe: 3 },
     wronganswer: { foe: 2, mate: null }, telltheothers: { foe: 2, mate: 'flank' }, // (the Open Question, ours, 2027-01-02)
+    layacourse: { foe: 3, mate: 'whole' }, toppleit: { foe: 1, mate: 'whole' }, // (the Drystone, ours, 2027-01-02)
     quickenedspell: { foe: 3 }, twinnedspell: { foe: 3 }, carefulspell: { foe: 2, mate: 'flank' }, heightenedspell: { foe: 2 }, subtlespell: { foe: 2 }, empoweredspell: { foe: 2 },
     secondwind: { hurt: 1 }, wholenessofbody: { hurt: 1 }, blessedhealer: { hurt: 1 },
     hide: { foe: 3, nfoe: 1, mate: 'between' }, supremesneak: { foe: 3, nfoe: 1, mate: 'between' }, cunningaction: { foe: 3, nfoe: 1, mate: 'between' },
@@ -379,7 +380,7 @@
       if (st.wiz) { wiz = make('wizard:9', 'foe', 'g-wiz', cx, cy - 5, 0); units.push(wiz); }
       if (st.hurt) hero.hp = Math.max(1, Math.floor(hero.maxhp / 2));
       B.units = units; D.grid.setup(D.grid.map, B.units);
-      ['grounds', 'auras', 'wards', 'spirits', 'darks', 'webs', 'zones', 'beads', 'walls', 'shells'].forEach(function (k2) { if (B[k2]) B[k2] = []; }); B.wallMap = null; B.overgrown = null; B.answered = null; B.learnt = null;
+      ['grounds', 'auras', 'wards', 'spirits', 'darks', 'webs', 'zones', 'beads', 'walls', 'shells'].forEach(function (k2) { if (B[k2]) B[k2] = []; }); B.wallMap = null; B.overgrown = null; B.answered = null; B.learnt = null; B.rings = []; B.laid = null;
       B.lights = (B.lights || []).filter(function (l) { return l.kind === 'map'; }); B.lightMap = null;
       // (a bow needs its arrows in the pack; the pack is the fixture's)
       if (hero.weapon && hero.weapon.ammo && !B.inv.some(function (x) { return x.id === hero.weapon.ammo; })) B.inv.push({ id: hero.weapon.ammo, n: 99 });
@@ -509,6 +510,7 @@
 
     // ---- a button: what must be so before the ring offers it (PRE), who it is aimed at (AIM), and what follows to show it working (THEN)
     var PRE = {
+      toppleit: function* (c) { yield* castOne(c, 'protectionfromevilandgood', c.hero); yield 60; }, // (a ring to topple: the Drystone, 2027-01-02)
       surge: function* (c) { yield* swing(c, null, 1, true); c.hero.turn.action = 0; c.hero.turn.attacksLeft = 0; }, // (Action Surge is after the action)
       flurry: function* (c) { yield* swing(c, null, 1, true); },                                                    // (after the Attack action)
       unshape: function* (c) { yield* D.features.wildShape(B, c.hero, 'wolf'); },                                   // (a shape to come out of)
@@ -679,6 +681,8 @@
       sculptspells: function* (c) { yield* castOne(c, 'fireball', { x: c.foes[0].x, y: c.foes[0].y }); },
       potentcantrip: function* (c) { yield* castOne(c, 'acidsplash', c.foes[0]); },
       rimestep: function* (c) { yield* castOne(c, 'mirrorimage', c.hero); },
+      // the Drystone (ours, 2027-01-02): an abjuration cast, the ring up, and a shot at the friend beside the wizard, +2 on the AC it must beat
+      layacourse: function* (c) { var m = c.mate, f = c.foes[0]; yield* castOne(c, 'protectionfromevilandgood', c.hero); yield 60; if (!m || !f) return; D.rules.startTurn(f); B.active = f; var far = Object.assign({}, f.alt || f.weapon, { ranged: true, range: [80, 320], atk: D.rules.ac(m) - 18 }); yield* fire(B.attack(f, m, far)); B.active = c.hero; yield 60; },
       // the Open Question (ours, 2027-01-02): Burning Hands saved against, and the mark; the same spell again, and the foe's DEX save at disadvantage. TELL THE OTHERS: the
       // friend beside the foe strikes first, with advantage
       wronganswer: function* (c) { yield* wrongOnce(c); yield 70; D.rules.startTurn(c.hero); B.active = c.hero; yield* castOne(c, 'burninghands', { x: c.foes[0].x, y: c.foes[0].y }); yield 50; },

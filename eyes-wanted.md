@@ -63,6 +63,13 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - judge: does the coin read as "this one owes him"; does the pull read as a pull toward him, not a walk; does the friend's healing read as coming from his hit; CALL IT IN stands on the wheel only once something owes him
 - commits: branch `claude/ledger-0101-0e2750` -- *"build your lean - Ly is male tho ;)"*
 
+### 2027-01-02 -- aurdin-0101 -- the Drystone, a wizard's tradition of ours, and its ring of stones
+- built: LAY A COURSE (2) and TOPPLE IT (6), on your "go on the aurdin seat/seats"; the ring is drawn by the engine, no sheet: two courses of pale stones round the laid square, the sheltered squares tinted and edged in blue (`deep16/js/traditions.js`)
+- see it: `deep16/?gallery&shelf=features&feature=layacourse&only=layacourse` (an abjuration cast, the ring up, a throw at the friend beside missing by the +2) and `deep16/?gallery&shelf=features&feature=toppleit&only=toppleit` (the ring comes down, both foes flat); the dice pinned. By hand: `deep16/?npc=fighter,fighter&lvl=6&vs=~wizard.6.human..________....drystone`, TOPPLE IT under SKILLS on the wheel
+- judge: does the ring read as a low wall of stones; can you tell which squares it shelters; do the stones read as falling outward when toppled (it is quick, under half a second). The cover, the stacking, the clock, Shield, Counterspell and the saves are benched (`drystone0101`)
+- commits: branch `claude/aurdin-0101-11254b`
+
+
 ### 2027-01-02 -- aurdin-0101 -- the Open Question, a wizard's tradition of ours
 - built: THE WRONG ANSWER (2) and TELL THE OTHERS (6), on your "go on the aurdin seat/seats"; offered at NEW GAME, at Aurdin's joining and on the Pocket DM's maker (`deep16/js/traditions.js`)
 - see it: `deep16/?gallery&shelf=features&feature=wronganswer&only=wronganswer` (Burning Hands saved against, then cast again and the save at disadvantage) and `...&feature=telltheothers&only=telltheothers` (the friend beside the foe strikes with advantage); both play with the dice pinned
