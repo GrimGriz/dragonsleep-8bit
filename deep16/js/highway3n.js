@@ -304,7 +304,6 @@
     }
     yield* trigger3n.apply(this, arguments);
   };
-  var cross3 = HW.crossShow, free3 = HW.spinsFree;
+  var cross3 = HW.crossShow;
   HW.crossShow = function* (B, n) { if (n === 3 && HW.kingRejoins(B)) yield 30; return yield* cross3.apply(this, arguments); };
-  HW.spinsFree = function (B) { return free3.apply(this, arguments) || !!(R.def && R.def.key === HW.LAMP3 && B.roam.flags.pyroAtThird); }; // (the king standing there: "Not a coin, in that company")
 })();

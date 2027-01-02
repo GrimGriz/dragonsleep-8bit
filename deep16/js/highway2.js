@@ -565,11 +565,11 @@
     paid: ' takes the silver and writes it in the ledger, then casts a lot of silvered chalk from the station\'s store across the wheel.',
     // (RULED 2026-12-19, Griz, relayed by the lanes desk: "Yeah, people/party without a lamp have to pay the component cost - when they have the ledger lamp they
     // maintain charges or not without the person, person can nod/acknowledge lantern carriers and those that can go without paying (like King and Ingrith at best) -
-    // confirm SRD spell component price/use charge". So: a charged Ledger-Lamp is the party's own business at the wheel, and the warden only nods at it; the king or
-    // Ingrith walking with them goes without paying -- the warden spins it from the store for the asking; everyone else pays the lot)
-    nod: '"You carry the ledger\'s lamp, and it has a charge in it. The wheel is yours to spin. You don\'t need me for it."',
-    free: '"The wheel? Not a coin, in that company. The store is the king\'s and the ledger\'s to spend. Where to?"',
-    freely: ' casts a lot of silvered chalk from the station\'s store across the wheel, and writes nothing in the ledger against you.'
+    // confirm SRD spell component price/use charge". So: a charged Ledger-Lamp is the party's own business at the wheel, and the warden only nods at it. The king or
+    // Ingrith walking along made it free till 2027-01-01: RE-RULED 2026-12-20, Griz: "King and Ingrith alone, they can bring the party. If player is doing it (not done
+    // for story) - would still charge the group for the spin up when ingrith and the king are walking with them". So a spin the PLAYER asks for costs the lot in any
+    // company; the story's own crossings (js/pinned.js HW.bringHome, js/skycall.js SC.wheelUp) never come through the ask, and cost nothing)
+    nod: '"You carry the ledger\'s lamp, and it has a charge in it. The wheel is yours to spin. You don\'t need me for it."'
   };
   // THE CROSSING SHOWN (2026-12-20, the road seat bridge-1219). Asked by the lanes desk "Second Lamp's wheel still says and does not show. Play it with figures too?",
   // his answer: "5 yes" -- after his notes of 12-20, "it reads instead of animates", "he doesn't actually arrive through the wheel portal". Both lamps' wheels, both
@@ -598,23 +598,21 @@
     if (S.shown) { HW.arriveSpin = HW.LAMPS[to].key; D.sfx('magic'); yield 12; }
     return S;
   };
-  HW.spinsFree = function (B) { return !!(M.hasGuest(B, 'pyro') || M.hasGuest(B, 'ingrith')); };
   HW.wardenNodDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) > 0 && HW.spinDests(flags, n).length > 0; };
   HW.spinDests = function (flags, n) { return Object.keys(HW.LAMPS).map(Number).filter(function (m) { var d = HW.LAMPS[m]; return m !== n && flags[d.reached] && (!d.needsLit || flags[d.lit]) && (!d.open || d.open(flags)); }); }; // (`open`: a lamp that can be lost -- Third Lamp's, js/highway3n.js HW.lamp3Held)
   HW.wardenSpinDue = function (flags, n) { var here = HW.LAMPS[n]; return !!here && (!here.needsLit || !!flags[here.lit]) && HW.charges(flags) <= 0 && HW.spinDests(flags, n).length > 0; };
   // (the ask, inside the warden's own talk on the open screen: `who` the speaker's face -- HW.WHO -- or null on a screen that is one speaker's already, Ulf's)
   HW.wardenAsk = function* (sc, who, B, n) {
     var flags = B.roam.flags, st = Cn && Cn.state ? Cn.state(B) : null, silver = st ? st.silver() : 0, dests = HW.spinDests(flags, n), W = HW.WARDEN_SPIN;
-    var free = HW.spinsFree(B);
-    if (!free && silver < HW.LOT) { yield who ? sc.by(who, [W.poor], 'attentive') : sc.say([W.poor], 'attentive'); return 0; }
-    var labels = dests.map(function (m) { return 'TO ' + HW.LAMPS[m].name + (free ? '' : ', ' + HW.LOT + ' SP'); }).concat(['NOT NOW']), line = free ? W.free : W.ask;
-    var a = yield who ? sc.askBy(who, [line], labels, 'attentive') : sc.ask([line], labels, 'attentive');
+    if (silver < HW.LOT) { yield who ? sc.by(who, [W.poor], 'attentive') : sc.say([W.poor], 'attentive'); return 0; }
+    var labels = dests.map(function (m) { return 'TO ' + HW.LAMPS[m].name + ', ' + HW.LOT + ' SP'; }).concat(['NOT NOW']);
+    var a = yield who ? sc.askBy(who, [W.ask], labels, 'attentive') : sc.ask([W.ask], labels, 'attentive');
     return a >= 0 && a < dests.length ? dests[a] : 0;
   };
   HW.wardenSpin = function* (B, n, a) {
-    var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null, free = HW.spinsFree(B); if (!to || (!free && (!st || st.silver() < HW.LOT))) return;
-    if (!free) st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: free ? 'free' : 'lot', left: HW.charges(flags) };
-    D.sfx('confirm'); B.card(R.wrap([here.warden + (free ? HW.WARDEN_SPIN.freely : HW.WARDEN_SPIN.paid)]), 300); yield 30;
+    var flags = B.roam.flags, here = HW.LAMPS[n], to = HW.LAMPS[a], st = Cn && Cn.state ? Cn.state(B) : null; if (!to || !st || st.silver() < HW.LOT) return;
+    st.silver(-HW.LOT); flags[here.lit] = 1; flags[to.lit] = 1; HW.wheelLast = { from: n, to: a, paid: 'lot', left: HW.charges(flags) };
+    D.sfx('confirm'); B.card(R.wrap([here.warden + HW.WARDEN_SPIN.paid]), 300); yield 30;
     var SW = yield* HW.crossShow(B, n, a, true);
     yield* M.go(B, to.key, to.at.slice(), to.face.slice(), SW.shown ? [] : [L2.wheelGo]);
   };

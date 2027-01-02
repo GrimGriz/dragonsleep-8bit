@@ -1042,6 +1042,9 @@
   // rooms' east edge) stood whole in front of whoever was inside. Taken Sólskaft's way (js/skart.js A.hookSee, WHAT MAKES THE ROOM VISIBLE): in a room, its walls toward the eye
   // -- the row under its south edge and the column past its east edge -- and every whole wall standing between the eye and its floor are cut to the near wall's stub (the
   // occluder's own cut: q.rock 'near', q.occCut), put back when the party walks out; outside a room the floor's occluder as before
+  // (leg one's seal notches are no rooms: his 12-20 "going into the notch should make sure the walls that would block that view go transparent" was asked of them too, and
+  // measured 2027-01-01 no wall stands over any of leg one's nine whole seals from any square -- their notches are open below. Cut as leg two's are, the rock beside each
+  // seal went and left black holes, and nothing more was seen. mode=roadfix0101 holds it: a floor re-drawn so that rock covers a seal wants its room here)
   HW.ROOMS = { hw_lamp1: [[3, 8, 11, 14, 'the barrack-cut'], [3, 16, 11, 22, 'the rune-room']] };
   HW.roomAt = function (key, x, y) { return (HW.ROOMS[key] || []).filter(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]; })[0] || null; };
   HW.roomCut = function (m, b) {

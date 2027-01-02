@@ -45,6 +45,18 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2027-01-01 -- the road seat roadfix-0101 -- the circle is paid for with the king along
+- built: a spin the party asks a warden for costs the five hundred silver in any company, the king or Ingrith walking along or not; before, it was free with either (deep16/js/highway2.js, highway3n.js). The price, the silver taken, a party short of it and the story's own free crossings are benched at every wheel (mode=roadfix0101)
+- see it: `deep16/?roam=hw_lamp2&at=22,12&face=-1,0&hour=12&lvl=6&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,pyroLeads&silver=700`, E on Thyra (the unseen `eyes-words-warden-spin-1222` is the same talk with no king: one card could ask both)
+- judge: the words alone -- does Thyra asking the party for the silver read right with the king standing there? His "would still charge the group for the spin up when ingrith and the king are walking with them"
+- commits: branch claude/roadfix-0101-1ee8a7
+
+### 2027-01-01 -- the road seat roadfix-0101 -- the seal notches, seen into from in the notch
+- built: nothing new on the floors. Leg two's notches already clear the rock over their seals from in the notch and put it back on the road; leg one's nine seals have no rock over them from anywhere, so nothing is cut there. Both benched (mode=roadfix0101)
+- see it: `deep16/?roam=hw_delve&at=14,27&face=-1,0&hour=17&lvl=6&flags=buletteDead`, walk to 9,27 and back (`walk: true`); leg one's for the other, `deep16/?roam=hw_mouth&at=12,41&face=-1,0&hour=17&lvl=6&flags=hwSquad`, walk to 8,41
+- judge: from the road the old seal is hidden whole, in the notch it is seen whole: is that what he meant? His "going into the notch should make sure the walls that would block that view go transparent, good to block partial when not 'in' the notch"
+- commits: branch claude/roadfix-0101-1ee8a7
+
 *(Nothing waiting before this note. THE CARDS OF 2026-12-27 (the lanes desk, before the ship of 12-27, on his "Ship it") went through the 9 entries that stood here, of 12-26 and 12-27: 19 cards and no scene. Fifteen made fresh where a card of his named a stand-in: `eyes-road-*-drawn-1223` (northcut, pinned, word, seal with the eaten vein, raid, geir, litters, hold, fort, crates, door, consult with the shutter), `eyes-stair-3-wheel-drawn-1223`, `eyes-felt-reginald-1227`, `eyes-solskaft-wheels-1227`; four new: `eyes-road-mending-1223`, `-lampnight-1223`, `-giantcamp-1223`, `-neckwall-1223`. The road's and the stair's ids keep the 1223 so that her deck still deals them in walking order; their titles say 12-27. Every door opened headless. Benched, no card: every square, path and sheet the entries named (northcut1227, giantcut1227, wideseal1227, lamp3art1227, after1227, pump1227). Cut as moot: the fifteen they replace. The relief's morning (the stores put back, Geir on his litter) has no card of its own: the litter is on the litters' card.)*
 
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the third (a cloud seat, on his "Agree with the leans") went through the 1 entry that stood here: `eyes-bot-workshop-1224`, by his hands. Nothing cut as moot.)*
