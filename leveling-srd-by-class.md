@@ -238,14 +238,14 @@ Griz, 10-31, to the leveling seat: *"yeah fix it and do the next two things, we'
 
 ### 7.1 The paladin's second of ours: the Oath of the Ledger -- Vengeance's role (*the paladin sworn against one foe*) (BUILT 2027-01-01, the grid: `deep16/js/features.js` F.ledger, F.markDebt, F.debtPaid, F.callIn; `mode=ledgeroath0101`)
 
-Held 11-03 till after the Halfway Inn (his "2 no"); built on his 2027-01-02 word, *"build your lean - Ly is male tho ;)"*. Built as drafted; what the draft left open is in the leveling lane, 2027-01-01, for his overrule. One Channel Divinity pays for each of the two, and a paladin has one a short rest, so CALL IT IN comes only when a rest has given the use back within the minute, which a fight never does: **asked of him.**
+Held 11-03 till after the Halfway Inn (his "2 no"); built on his 2027-01-02 word, *"build your lean - Ly is male tho ;)"*. Built as drafted; what the draft left open is in the leveling lane, 2027-01-01, for his overrule. Read as Rekknar's oath (an earlier seat's reading, 2026-10-31, standing for his overrule); Lymen stays self-ordained under Kalindel on his own sheet, and how the two sit together is asked of him. **RULED 2027-01-02, Griz:** *"have the call it in just show up on the wheel after a mark the debt, not light up the channel divinity ring"* -- so CALL IT IN left Channel Divinity.
 
-A paladin who keeps the account: every hurt done to one in his care is owed, and he collects it in person.
+A paladin who keeps the account in Rekknar's ledger: every hurt done to one in his care is owed, and he collects it in person.
 
 - **Tenets.** Every hurt is owed. Collect it in person. Pay your own debts first.
 - **Oath spells** (all SRD and built on the grid; none on Devotion's, the Ancients' or Vengeance's lists): 3rd, Heroism and Hellish Rebuke; 5th, Warding Bond and Spiritual Weapon; 9th, Bestow Curse and Slow.
 - **3, Channel Divinity: Mark the Debt.** A bonus action: one creature within 30 ft that the paladin can see, and that has harmed one of his friends since his last turn, is **owed** for 1 minute. Each time he hits it, the friend it harmed last regains hit points equal to his CHA modifier (at least 1).
-- **3, Channel Divinity: Call It In.** An action: each creature owed to him within 30 ft makes a WIS save against his spell DC or is pulled up to 15 ft straight toward him (the grid's pull, as Rootdrag's).
+- **3, Call It In.** On the wheel itself, and only while a debt he marked stands; it spends no Channel Divinity *(his ruling above)*. An action, once a mark *(the desk's reading, standing for his overrule)*: each creature owed to him within 30 ft makes a WIS save against his spell DC or is pulled up to 15 ft straight toward him (the grid's pull, as Rootdrag's).
 - **7, Aura of Arrears.** A creature owed to him that starts its turn within 10 ft of him takes radiant damage equal to his CHA modifier (at least 1). At 18, 30 ft.
 - **15, 20:** waiting.
 

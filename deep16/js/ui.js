@@ -370,7 +370,7 @@
   // spells?" -- "yes"): they draw on one use (u.feats.channel), and the list says how many are left
   // (greenagain, feedthem: the Oath of the Green Return's -- GREEN AGAIN and the free FEED THEM toggle beside it, RULED 2026-11-24, Griz: "Toggle the feed them as free action channel
   // divinity ring"; GREEN AGAIN had sat under SKILLS since 10-30, against this list's rule -- js/features.js F.commands)
-  var CHANNEL = { sacred: 1, turnundead: 1, turnunholy: 1, preservelife: 1, doubling: 1, showing: 1, holddoor: 1, greenagain: 1, feedthem: 1, markdebt: 1, callin: 1 }; // (markdebt, callin: the Oath of the Ledger's, 2027-01-01)
+  var CHANNEL = { sacred: 1, turnundead: 1, turnunholy: 1, preservelife: 1, doubling: 1, showing: 1, holddoor: 1, greenagain: 1, feedthem: 1, markdebt: 1 }; // (markdebt: the Oath of the Ledger's, 2027-01-01; its CALL IT IN stands on the wheel itself)
   // A TAB WITH ONLY A FREE TOGGLE TO FLIP (2026-11-26, Griz, on the Green Return's FEED THEM: ASK / HOLD: "makes it look like you can channel divinity when you can't", then "a
   // different form of highlight when the only thing to do in channel divinity tab is flip a free toggle?"): every entry that can be picked costs nothing ('F') -- the tab is
   // marked `toggleOnly` and priced free, and the ring and the list draw it apart from one with a Channel Divinity to spend (a dashed rim at part strength; a dimmer name)

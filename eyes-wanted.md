@@ -58,9 +58,9 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 - commits: branch claude/roadfix-0101-1ee8a7
 
 ### 2027-01-01 -- ledger-0101 -- the Oath of the Ledger, a paladin's third oath
-- built: MARK THE DEBT, CALL IT IN and the AURA OF ARREARS on the grid, a small gold coin over one that owes (`deep16/js/features.js`, `looks.js`); the oath on Lymen's level-up at 3 and on the Pocket DM's maker, whose line under an oath now shows whole, five rows (`pocket.js`)
-- see it: `deep16/?gallery&shelf=features&feature=markthedebt&only=markthedebt,callitin,auraofarrears&lvl=3` -- the debt marked and paid twice; two that owe pulled across the floor; one that owes burning at 10 ft inside the aura's ring. On the page a paladin made to level 3, step 3, the third oath
-- judge: does the coin read as "this one owes him"; does the pull read as a pull toward him, not a walk; does the friend's healing read as coming from his hit
+- built: MARK THE DEBT, CALL IT IN and the AURA OF ARREARS on the grid, a small gold coin over one that owes (`deep16/js/features.js`, `looks.js`); CALL IT IN on the wheel itself after a mark, not in the CHANNEL DIVINITY ring (his word); the oath on Lymen's level-up at 3 and on the Pocket DM's maker, whose line under an oath now shows whole, five rows (`pocket.js`)
+- see it: `deep16/?gallery&shelf=features&feature=markthedebt&only=markthedebt,callitin,auraofarrears&lvl=3` -- the debt marked and paid twice; two that owe pulled across the floor; one that owes burning at 10 ft inside the aura's ring. On the page a paladin made to level 3, step 3, the third oath. By his hands: a fight with that paladin, the wheel before a mark and after
+- judge: does the coin read as "this one owes him"; does the pull read as a pull toward him, not a walk; does the friend's healing read as coming from his hit; CALL IT IN stands on the wheel only once something owes him
 - commits: branch `claude/ledger-0101-0e2750` -- *"build your lean - Ly is male tho ;)"*
 
 

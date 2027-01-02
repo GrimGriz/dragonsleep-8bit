@@ -739,8 +739,9 @@
   // ------------------------------------------------------------------ the paladin: the Oath of the Ledger (ours, 2027-01-01 -- Griz, 2027-01-02: "build your lean - Ly is male
   // tho ;)"; leveling-srd-by-class.md 7.1; invented.json #the-oath-of-the-ledger): every hurt is owed, and he collects it in person. Channel Divinity, MARK THE DEBT -- a bonus
   // action: one he can see within 30 ft that has harmed a friend of his since his last turn owes him for a minute (conds.owed), and each time he hits it the friend it harmed
-  // last regains his CHA modifier, at least 1 (F.debtPaid, off battle.js's hits); CALL IT IN -- an action: each that owes him within 30 ft saves WIS or is pulled up to 15 ft
-  // straight toward him (M.push's `pull`); at 7 the AURA OF ARREARS -- one that owes him and starts its turn within 10 ft (30 at 18) takes his CHA modifier in radiant
+  // last regains his CHA modifier, at least 1 (F.debtPaid, off battle.js's hits); CALL IT IN -- an action, once a mark while that debt stands, no use of Channel Divinity
+  // (RULED 2027-01-02, Griz: "have the call it in just show up on the wheel after a mark the debt, not light up the channel divinity ring"): each that
+  // owes him within 30 ft saves WIS or is pulled up to 15 ft straight toward him (M.push's `pull`); at 7 the AURA OF ARREARS -- one that owes him and starts its turn within 10 ft (30 at 18) takes his CHA modifier in radiant
   var LEDGER = 'the Oath of the Ledger';
   F.ledger = function (u, lvl) { return !!(u && u.cls === 'paladin' && u.subclass === LEDGER && u.lvl >= (lvl || 3)); };
   function ledgerCha(u) { return Math.max(1, D.mod(u.abil.cha)); }
@@ -779,11 +780,13 @@
     FX.sparkle(h.f, 'gold', 10);
     B.card(['  {y}THE DEBT{/}: ' + nm(B, tgt) + ' pays -- ' + nm(B, h.f) + ' {n}+' + got + ' HP{/}'], 220);
   };
-  F.canCall = function (u) { return feat(u, 'channel'); }; // (what CALL IT IN is paid with: a use of Channel Divinity, as drafted)
+  F.uncalled = function (B, p) { return B.units.filter(function (w) { return F.owes(B, p, w) && !w.dead && w.hp > 0 && !w.conds.owed.called; }); };
+  F.canCall = function (B, p) { return F.uncalled(B, p).length > 0; }; // (what CALL IT IN is paid with: a debt he marked that has not been called -- once a mark)
   F.callIn = function* (B, u) {
-    var ts = F.debtors(B, u); if (!ts.length || !F.canCall(u)) return;
-    u.turn.action = 0; u.feats.channel--; D.sfx('magic'); FX.ring(u, 'gold', 60);
-    var lines = ['{y}' + Nm(B, u) + '{/}: {y}CALL IT IN{/} -- WIS DC ' + u.spellDC + '  {g}(Channel Divinity){/}'], drawn = [];
+    var ts = F.debtors(B, u), un = F.uncalled(B, u); if (!ts.length || !un.length) return;
+    (ts.filter(function (w) { return un.indexOf(w) >= 0; })[0] || un[0]).conds.owed.called = true; // (one mark's call spent: one in reach first)
+    u.turn.action = 0; D.sfx('magic'); FX.ring(u, 'gold', 60);
+    var lines = ['{y}' + Nm(B, u) + '{/}: {y}CALL IT IN{/} -- WIS DC ' + u.spellDC], drawn = [];
     ts.forEach(function (w) { var sv = RU.save(w, 'wis', u.spellDC); lines.push('  ' + Nm(B, w) + ': WIS ' + RU.saveText(sv) + '  ' + (sv.ok ? '{n}HOLDS{/}' : '{o}PULLED{/}')); if (!sv.ok) drawn.push(w); });
     B.card(lines, 420);
     yield 24;
@@ -816,7 +819,7 @@
     if (ts.length) yield* F.markDebt(B, u, ts[0].w);
   });
   TX.ACTIONS.push(function (B, u) {
-    if (!F.ledger(u) || !F.canCall(u) || !u.turn.action || u.turn.attacksLeft || (u.side === 'party' && !u.guest)) return null;
+    if (!F.ledger(u) || !F.canCall(B, u) || !u.turn.action || u.turn.attacksLeft || (u.side === 'party' && !u.guest)) return null;
     var ts = F.debtors(B, u), reach = G.reachOf(u) + (u.turn.move || 0);
     if (!ts.length || ts.some(function (w) { return G.dist(u, w) <= reach; })) return null;
     return { kind: 'feature', why: 'Call It In', score: 3 * ts.reduce(function (s, w) { return s + TX.pFail(w, 'wis', u.spellDC); }, 0), go: function* () { yield* F.callIn(B, u); } };
@@ -3702,8 +3705,8 @@
       var mkC = F.markable(B, u), cdC = F.debtors(B, u);
       out.push({ id: 'markdebt', label: 'MARK THE DEBT', cost: 'B', icon: 'sacred', skill: true, ok: T.bonus > 0 && chan(u) && mkC.length > 0,
         why: !chan(u) ? CHAN_WHY : !(T.bonus > 0) ? 'the bonus action is spent' : 'no one in sight within 30 ft has hurt a friend since your last turn', note: 'Channel Divinity, a bonus action: one that hurt a friend owes you for a minute -- each hit of yours on it gives that friend ' + ledgerCha(u) + ' HP' });
-      out.push({ id: 'callin', label: 'CALL IT IN', cost: 'A', icon: 'sacred', skill: true, ok: act && F.canCall(u) && cdC.length > 0,
-        why: !F.canCall(u) ? CHAN_WHY : !act ? 'the action is spent' : 'no one within 30 ft owes you', note: 'Channel Divinity, an action: each that owes you within 30 ft, WIS DC ' + u.spellDC + ' or pulled up to 15 ft straight to you' });
+      if (F.canCall(B, u)) out.push({ id: 'callin', label: 'CALL IT IN', cost: 'A', icon: 'debt', skill: true, front: true, ok: act && cdC.length > 0, // (on the wheel itself, only after a mark: his word, above)
+        why: !act ? 'the action is spent' : 'no one within 30 ft owes you', note: 'An action, once a mark: each that owes you within 30 ft, WIS DC ' + u.spellDC + ' or pulled up to 15 ft straight to you' });
     }
     if (F.green(u) && mine(u) && !u.ally) { var fdH = F.feedHeld(u); out.push({ id: 'feedthem', label: 'FEED THEM: ' + (fdH ? 'HOLD' : 'ASK'), cost: 'F', icon: 'sacred', skill: true, ok: true, // (WHAT FALLS, FEEDS asked or held: F.feedHeld, 11-24)
       note: fdH ? 'free: WHAT FALLS, FEEDS is held -- no ask when one falls, the reaction and the use kept. A click asks again' : 'free: WHAT FALLS, FEEDS is asked when one falls near a hurt friend. A click holds it -- no ask, the use kept -- till you turn it back' }); }
