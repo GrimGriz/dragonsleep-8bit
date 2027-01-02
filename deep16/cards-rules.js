@@ -21,8 +21,8 @@
   // Jack's (and kings?)"; "Give Jack a 11 attack on offense"; "King too"): with a queen on his row a chair's jacks and kings attack for 11. Without her a face card only stands
   L.led = function (row, c) { return c != null && (R(c) === 11 || R(c) === 13) && L.has(row, 12); };
   L.val = function (S, i, k) { var c = S.P[i].front[k]; return L.armed(S, i, k) ? 11 : R(c) > 10 ? 11 : R(c); };
-  // what she keeps of the cards spent: a king, then a jack, then the hardest hitter
-  L.keeps = function (row, vals, from) { var w = function (k) { var r = R(row[k]); return r > 10 ? 100 + r : vals[k]; }; return from.slice().sort(function (x, y) { return w(y) - w(x); })[0]; };
+  // what she keeps of the cards spent: an ace, armed or not (2027-01-02, Griz: "Q protection to aces as top priority (over king at present?)"), then a king, a jack, the hardest hitter
+  L.keeps = function (row, vals, from) { var w = function (k) { var r = R(row[k]); return r === 1 ? 200 + vals[k] : r > 10 ? 100 + r : vals[k]; }; return from.slice().sort(function (x, y) { return w(y) - w(x); })[0]; };
   /* THE SPLASH (the same day, his: "it bothered me my 8 couldn't kill his 3 and his 4"; "Make it so the second card has to be one less than you have left and 2 max,
      automatically takes out next highest available if card, splash damage"): what an attack has left over its target falls on the same row -- the dearest card costing at
      least one less than what is left, one card and no more. -> its slot, or -1. The jack has gone first, so the row is open; an ace that steps in for him stops it. */
@@ -126,12 +126,12 @@
     if (c == null) throw new Error('joker: none held');
     if (S.claim === i) throw new Error('joker: one a player a round');
     p.hand.splice(p.hand.indexOf(c), 1); S.burnt++;
-    var ev = { t: 'joker', i: i, second: second, over: S.claim, aces: 0 };
-    if (!second) S.P.forEach(function (q) { if (q.out) return; q.hand = q.hand.filter(function (x) { if (R(x) !== 1) return true; S.limbo.push(x); return false; }); q.aces = 0; });
+    var ev = { t: 'joker', i: i, second: second, over: S.claim, aces: 0, from: [], paid: [] }; // (from: whose hands the aces burned out of, and how many; paid: what each one put in, for the picture)
+    if (!second) S.P.forEach(function (q, j) { if (q.out) return; var h0 = q.hand.length; q.hand = q.hand.filter(function (x) { if (R(x) !== 1) return true; S.limbo.push(x); return false; }); q.aces = 0; if (q.hand.length < h0) ev.from.push([j, h0 - q.hand.length]); });
     else { p.hand = p.hand.concat(S.limbo); p.aces = S.limbo.length; }
     ev.aces = S.limbo.length; if (second) S.limbo = [];
     var one = L.ante(S) / (S.mult || 1); S.mult = (S.mult || 1) + 1; ev.mult = S.mult; ev.each = one;
-    S.P.forEach(function (q) { if (q.out) return; var n = Math.min(q.silver, one); q.silver -= n; S.pot += n; });
+    S.P.forEach(function (q, j) { if (q.out) return; var n = Math.min(q.silver, one); q.silver -= n; S.pot += n; ev.paid.push([j, n]); });
     S.claim = i;
     return ev;
   };

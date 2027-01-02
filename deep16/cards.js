@@ -99,6 +99,12 @@
       else { d.className = 'seat mine'; d.append(f, who, stat, tags); var r = document.createElement('div'); r.append(row); $('me').append(d, r); }
       seatEls.push({ d: d, cv: cv, stat: stat, tags: tags, habit: habit, row: row, face: face, flip: i === 0 || i === 1 });
     });
+    fxUp();
+  }
+  function fxUp() {
+    if (FX) FX.clear();
+    FX = window.KBFX({ layer: $('fx'), pot: document.querySelector('.pot'), bowl: $('bowl'), still: STILL, quiet: PROBE, rate: function () { return st.fast ? 0.4 : 1; },
+      seat: function (i) { var q = seatEls[i]; return { purse: q.stat.querySelector('b') || q.stat, face: q.cv }; } }); JK = { i: null, k: 0, slid: false, burns: null, up: null };
   }
   function look(i, l) { var q = seatEls[i]; if (q && q.cv.dataset.look !== l) paint(q.cv, q.face, l, q.flip); }
 
@@ -120,6 +126,22 @@
     }, 2600);
   }
 
+  /* THE JOKER ON THE TABLE (2027-01-02, Griz: "the 'jokers with how they play' where the joker slides under an existing card to show you've got the pot (effectively functions as a king, right)"):
+     while a claim stands the joker lies under one of his owner's cards, its edge showing. Bright, he would take the pot as it stands; any king on the table puts him to sleep, and the last
+     king's fall wakes him. Nothing can attack him: he is no button. The second joker burns the first where he lies. JK: where he lies, and what the next drawing shows once */
+  var JK = { i: null, k: 0, slid: false, burns: null, up: null }, FX = null;
+  function kingsOut() { return S.P.reduce(function (n, p) { return n + L.kings(p); }, 0); }
+  function tuck(row, k, cls, strip, say) {
+    var e = cardEl(14, { cls: 'tuck ' + cls, note: say }), s = document.createElement('span'); s.className = 'strip'; s.textContent = strip; var art = window.KBFX.pic('joker', strip === 'asleep' ? 'asleep' : 'awake'); if (art) { e.textContent = ''; e.appendChild(art); } e.appendChild(s);
+    e.style.setProperty('--c', k + 1); e.style.setProperty('--c2', k % 2 + 1); e.style.setProperty('--r2', (k >> 1) + 1); row.appendChild(e);
+  }
+  function jokers(i, p, row, shown) {
+    if (JK.burns && JK.burns[0] === i) { tuck(row, JK.burns[1], 'burns', 'burned', 'burned by the other joker'); }
+    if (S.claim !== i || p.out) return;
+    if (JK.i !== i) { JK.i = i; JK.k = 0; } if (shown[JK.k] == null) { var at = [0, 1, 2, 3].filter(function (k) { return shown[k] != null; })[0]; if (at != null) JK.k = at; } // (his card fallen, he lies under the next; none left, in the open)
+    var up = !kingsOut(), cls = (up ? 'up' : 'zz') + (JK.slid ? ' slid' : up && JK.up === false ? ' wake' : ''); JK.up = up; if (shown[JK.k] != null) row.children[JK.k].classList.add('over');
+    tuck(row, JK.k, cls, up ? 'claim' : 'asleep', (oth(i) ? p.name + '\u2019s' : 'your') + ' claim on the pot, ' + (up ? 'good while no king is on the table' : 'asleep while a king is on the table') + '; nothing can attack it');
+  }
   // ghosts: { seat: { slot: [card, class] } }, what an attack just took off the table, shown leaving it
   function draw(ghosts) {
     if (!S) return;
@@ -130,16 +152,18 @@
       q.stat.innerHTML = p.sand ? 'on the sand' : p.left ? 'gone with ' + p.silver : p.out ? 'out of silver' : '<b>' + p.silver + '</b> silver' + (i ? ' <span>' + p.hand.length + ' in hand</span>' : '');
       q.tags.textContent = '';
       var tag = function (t, k) { var s = document.createElement('span'); s.className = 'tag' + (k ? ' k' : ''); s.textContent = t; q.tags.append(s, ' '); };
-      if (!p.out) { if (S.claim === i) tag('claim', 1); if (S.round && !L.dressed(p)) tag('peasant'); if (i && p.aces) tag('+' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); }
+      if (!p.out) { if (S.claim === i) { tag('claim', 1); if (kingsOut()) q.tags.firstChild.className += ' z'; } if (S.round && !L.dressed(p)) tag('peasant'); if (i && p.aces) tag('+' + p.aces + (p.aces === 1 ? ' ace' : ' aces')); if (S.lead === i && S.round) tag('leads'); }
       var tl = tellOf(i); q.habit.textContent = tl ? tl.say : '';
       q.row.textContent = '';
-      for (var k = 0; k < 4; k++) q.row.appendChild(slotFor(i, k, p, (ghosts[i] || {})[k]));
+      var shown = []; for (var k = 0; k < 4; k++) { var gh = (ghosts[i] || {})[k]; shown.push(gh ? gh[0] : i === 0 && draft ? draft[k] : p.front[k]); q.row.appendChild(slotFor(i, k, p, gh)); }
+      jokers(i, p, q.row, shown);
     });
+    JK.slid = false; JK.burns = null; if (S.claim == null) { JK.i = null; JK.up = null; } FX.pot(S.pot, S.base);
     $('pot').textContent = S.pot;
     $('ante').textContent = S.round ? 'in the pot \u00b7 round ' + S.round + ', ante ' + L.ante(S) : 'in the pot';
     var up = S.round ? L.RISE - ((S.round - 1) % L.RISE) : 0, w = S.round ? L.owner(S) : null, nk = S.P.reduce(function (n, p) { return n + L.kings(p); }, 0);
     $('own').textContent = !S.round ? '' : (w != null ? 'As it stands, ' + (oth(w) ? nm(w) + ' takes' : 'you take') + ' the pot.' : nk > 1 ? nk + ' kings are out: as it stands, nobody takes the pot.' : 'No king is out: as it stands, the pot carries over.') +
-      ' The ante rises ' + (up === 1 ? 'next round.' : 'in ' + up + ' rounds.');
+      (S.claim != null && nk && !S.P[S.claim].out ? ' ' + (oth(S.claim) ? nm(S.claim) + '\u2019s' : 'Your') + ' joker sleeps till no king is left.' : ' The ante rises ' + (up === 1 ? 'next round.' : 'in ' + up + ' rounds.'));
     hand(); acts();
     $('purse').textContent = WATCH ? 'Watching four bots' : 'Purse: ' + st.purse + ' silver';
   }
@@ -195,7 +219,8 @@
         if (mode.kind === 'swap') a.appendChild(btn('Keep my row as it was', function () { answer(null); }, true));
       } else if (mode.kind === 'joker') { var j = btn('Play the joker', function () { answer(true); }); j.id = 'go'; a.append(j, btn('Hold it', function () { answer(false); }, true)); }
       else if (mode.kind === 'hit') {
-        if (L.has(S.P[0].front, 12) && !S.turn.queen) { var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.id = 'queen'; c.checked = keep; c.onchange = function () { keep = c.checked; }; l.append(c, 'Queen keeps my best'); a.appendChild(l); }
+        if (L.has(S.P[0].front, 12) && !S.turn.queen) { var l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.id = 'queen'; c.checked = keep; c.onchange = function () { keep = c.checked; }; l.append(c, sel.length ? 'Queen keeps my ' + L.say(S.P[0].front[L.keeps(S.P[0].front, [0, 1, 2, 3].map(function (k) { return S.P[0].front[k] == null ? 0 : L.val(S, 0, k); }), sel)]) : 'Queen keeps my best'); // (the one she would keep, by name, once the cards are picked)
+          a.appendChild(l); }
         var e = btn('End my turn', function () { answer(null); }); e.id = 'go'; a.appendChild(e);
       }
     }
@@ -224,18 +249,18 @@
     else {
       say(saw); var k = await box(A, saw + (SH.lesson ? ' Palming a card is cheating, and anyone at the table may call it.' : ' Call it wrong, and you owe the table an ante.'), [['Call him out'], ['Say nothing']]);
       if (k) { log(A + '\u2019s cuff brushes the discards. You say nothing.'); return; }
-      if (!real) { var fine = Math.min(S.P[0].silver, L.ante(S)); S.P[0].silver -= fine; S.pot += fine; told('You call ' + A + ' out, and his sleeve is empty. You owe the pot an ante for it: ' + fine + ' silver.', true); await pause(1500); return; }
+      if (!real) { var fine = Math.min(S.P[0].silver, L.ante(S)); S.P[0].silver -= fine; S.pot += fine; FX.pay([[0, fine]], 'fine', S.base); told('You call ' + A + ' out, and his sleeve is empty. You owe the pot an ante for it: ' + fine + ' silver.', true); await pause(1500); return; }
       told('You call ' + A + ' out, and the card is in his sleeve.', true);
     }
     var at = P.hand.indexOf(got); P.hand.splice(at, 1, low); S.disc.splice(S.disc.indexOf(low), 1, got); SH.over = true; look(i, 'concerned');
     var d = SH.lesson ? 1 + Math.floor(Math.random() * 8) : d20(), n = d + 3, line = A + ': Persuasion ' + d + ' + 3 = ' + n + ' against ' + TR.dc + '. ';
     window.parent.postMessage({ type: 'lk:sharp' }, '*');
-    if (n >= TR.dc) { var pay = Math.min(P.silver, L.ante(S)); P.silver -= pay; S.pot += pay; told(line + 'He is so sorry, and so polite about it, that they let it go for an ante.', true); await pause(1800); return; }
+    if (n >= TR.dc) { var pay = Math.min(P.silver, L.ante(S)); P.silver -= pay; S.pot += pay; FX.pay([[i, pay]], 'fine', S.base); told(line + 'He is so sorry, and so polite about it, that they let it go for an ante.', true); await pause(1800); return; }
     log(line + 'Nobody believes him.', 'big');
     var w = await box('The sand', line + 'Nobody believes him. ' + 'The Hex has one answer for a cheat: alone, on the sand, to a knockout. If he wins, his chair is waiting. If he loses, his ' + P.silver + ' silver goes in the pot.', [['Watch from the rail'], ['Stay at the table']]), won;
     if (!w) { won = await new Promise(function (ok) { resume = ok; window.parent.postMessage({ type: 'lk:watch' }, '*'); }); } else won = Math.random() < 0.1;
     if (won) { told(A + ' comes back up the stairs, bleeding on his good coat, and takes his chair. Nobody can say a word about it.', true); await pause(2200); return; }
-    var left = P.silver; S.pot += left; P.silver = 0; P.out = true; P.sand = true; S.disc = S.disc.concat(P.hand, P.front.filter(function (c) { return c != null; })); P.hand = []; P.front = [null, null, null, null];
+    var left = P.silver; S.pot += left; FX.pay([[i, left]], 'left', S.base); P.silver = 0; P.out = true; P.sand = true; S.disc = S.disc.concat(P.hand, P.front.filter(function (c) { return c != null; })); P.hand = []; P.front = [null, null, null, null];
     beep(SND.out); told(A + ' isn\u2019t coming back up. The ' + left + ' silver he left goes in the pot.', true); await pause(2400);
   }
   /* THE TRICKS (2026-12-25, a table in the Hex; Griz, 12-24: "options where skill check rolls from players might apply"; "cheating = fighting a fighting slave in the sand (persuasion save
@@ -277,7 +302,7 @@
       if (!TR.again) {
         await box('Caught', r.t + 'The whole table has seen the card. You can still talk: Persuasion, ' + odds(TR.v.talk) + '%.', [['Talk your way out of it']]);
         var s = roll('Persuasion', TR.v.talk), pay = Math.min(P.silver, L.ante(S)); TR.again = true;
-        if (s.ok) { P.silver -= pay; S.pot += pay; told(s.t + 'They let it go for the price of an ante: ' + pay + ' silver into the pot, and the card back where it was.', true); window.parent.postMessage({ type: 'lk:caught' }, '*'); return; }
+        if (s.ok) { P.silver -= pay; S.pot += pay; FX.pay([[0, pay]], 'fine', S.base); told(s.t + 'They let it go for the price of an ante: ' + pay + ' silver into the pot, and the card back where it was.', true); window.parent.postMessage({ type: 'lk:caught' }, '*'); return; }
         await box('The sand', s.t + 'Nobody at the table believes a word. The Hex has one answer for a cheat: alone, on the sand, to a knockout. Win, and your chair is waiting. Lose, and your silver stays on the table.', [['Go down to the sand']]);
       } else await box('The sand', r.t + 'Caught twice in one day, and nobody wants to hear it. Alone, on the sand, to a knockout. Win, and your chair is waiting. Lose, and your silver stays on the table.', [['Go down to the sand']]);
       log(HEROES[st.hero][1] + ' goes down to the sand.', 'big'); hold = true; window.parent.postMessage({ type: 'lk:sand', silver: P.silver }, '*');
@@ -317,7 +342,7 @@
   async function tell(ev) {
     var i = ev.i, t; note(ev); if (ev.t === 'turn' && i === 0 && TR) TR.stare = null;
     if (ev.t === 'dealt') { draw(); return; }
-    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (!oth(S.lead) ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, oth(k) ? 'skeptical' : 'idle'); }); draw(); await pause(1000); return; }
+    if (ev.t === 'ante') { log('Round ' + S.round + ': everyone pays ' + ev.ante + '.', 'rd'); say('Round ' + S.round + '. Everyone pays ' + ev.ante + '. ' + (!oth(S.lead) ? 'You lead.' : nm(S.lead) + ' leads.')); S.P.forEach(function (p, k) { look(k, oth(k) ? 'skeptical' : 'idle'); }); draw(); FX.pay(L.alive(S).map(function (k) { return [k, ev.ante]; }), 'ante', S.base); await pause(1000); return; }
     if (ev.t === 'turn') { S.P.forEach(function (p, k) { look(k, k === i ? 'attentive' : oth(k) ? 'skeptical' : 'idle'); }); if (oth(i)) { say(nm(i) + '\u2019s turn.'); draw(); await pause(450); } return; }
     if (ev.t === 'laid') { beep(SND.lay); draw(); if (oth(i)) await pause(450); return; }
     if (ev.t === 'joker') {
@@ -325,24 +350,27 @@
       var n = ev.aces + (ev.aces === 1 ? ' ace' : ' aces');
       t = (ev.second ? vb(i, 'answer', 'answers') + ' with the other joker, and ' + (oth(i) ? 'takes' : 'take') + ' the claim and ' + n + '. ' : vb(i, 'play', 'plays') + ' a joker: ' + n + ' burned. No king by the end, and the pot is ' + (oth(i) ? nm(i) + '\u2019s. ' : 'yours. ')) +
         'The ante ' + (ev.mult === 2 ? 'doubles' : 'triples') + ': ' + ev.each + ' more each.';
-      say(t); log(t, 'big'); if (oth(i)) look(i, 'welcoming'); draw(); await pause(3000); return;
+      say(t); log(t, 'big'); if (oth(i)) look(i, 'welcoming'); JK.slid = true; if (ev.second && JK.i != null) JK.burns = [JK.i, JK.k]; JK.up = null; draw();
+      if (ev.second) FX.steal(i, ev.aces); else FX.burn(ev.from); FX.pay(ev.paid, 'stake', S.base, ev.mult); await pause(3000); return;
     }
     if (ev.t === 'court') {
       var who = ev.paid.map(function (q) { return !oth(q[0]) ? 'you' : nm(q[0]); }), some = who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0];
       t = vb(i, 'hold', 'holds') + ' court! ' + (!who.length ? 'Everyone has a face card to come in with, and nobody pays.' : 'No face card, no invitation: ' + some + (who.length > 1 ? ' pay ' : who[0] === 'you' ? ' pay ' : ' pays ') + 'the peasant tax, ' + ev.ante + (who.length > 1 ? ' each.' : '.'));
-      say(t); log(t, 'big'); beep(SND.court); look(i, 'welcoming'); ev.paid.forEach(function (q) { look(q[0], 'concerned'); }); draw(); await pause(who.length ? 1900 : 1300); return;
+      say(t); log(t, 'big'); beep(SND.court); look(i, 'welcoming'); ev.paid.forEach(function (q) { look(q[0], 'concerned'); }); draw(); FX.pay(ev.paid, 'tax', S.base); await pause(who.length ? 1900 : 1300); return;
     }
     if (ev.t === 'swapped') { t = vb(i, 'rearrange your', 'rearranges the') + ' row.'; log(t); if (oth(i)) say(t); draw(); await pause(700); return; }
-    if (ev.t === 'burnt') { log(ev.n + (ev.n === 1 ? ' ace is' : ' aces are') + ' gone from the game.'); return; }
+    if (ev.t === 'burnt') { log(ev.n + (ev.n === 1 ? ' ace is' : ' aces are') + ' gone from the game.'); FX.ash(ev.n); return; }
     if (ev.t === 'hit') {
       var g = {}, a = g[i] = {}, d = g[ev.to] = {};
       ev.from.forEach(function (k, n) { if (ev.used[n] !== ev.kept) a[k] = [ev.used[n], 'spent']; }); d[ev.at] = [ev.card, 'dead']; if (ev.splash != null) d[ev.splashAt] = [ev.splash, 'dead splash'];
+      // (the last king down with a claim on the pot: the joker wakes, and it is said with the attack that did it)
+      var wakes = S.claim != null && !S.P[S.claim].out && !kingsOut() && [ev.card, ev.splash, ev.slain].concat(ev.used.filter(function (c) { return c !== ev.kept; })).some(function (c) { return c != null && L.rank(c) === 13; }) ? ' No king is left, and ' + (oth(S.claim) ? nm(S.claim) + '\u2019s' : 'your') + ' joker wakes.' : '';
       var tgt = !oth(ev.to) ? 'your ' : nm(ev.to) + '\u2019s ';
       t = vb(i, 'spend ', 'spends ').replace(/ $/, '') + ' ' + ev.used.map(L.say).join(' + ') + (ev.splash != null && L.rank(ev.splash) === 13 ? ' and ' + (oth(i) ? 'takes ' : 'take ') + tgt + 'king and ' + L.say(ev.card) // (the king named first: 16 kills a king and a 5 whichever is aimed at -- 12-26, his "Yes to leans")
-        : ' on ' + tgt + L.say(ev.card) + (ev.splash != null ? ', and the splash takes the ' + L.say(ev.splash) : '')) + (ev.kept != null ? '; the queen keeps the ' + L.say(ev.kept) : '') + '.';
-      say(t); log(t); beep(SND.hit); look(ev.to, 'concerned'); draw(g); await pause(ev.ace ? 750 : oth(i) ? 1050 : 750);
+        : ' on ' + tgt + L.say(ev.card) + (ev.splash != null ? ', and the splash takes the ' + L.say(ev.splash) : '')) + (ev.kept != null ? '; the queen keeps the ' + L.say(ev.kept) : '') + '.' + (ev.ace ? '' : wakes);
+      say(t); log(t); beep(SND.hit); look(ev.to, 'concerned'); draw(g); if (ev.kept != null) { var kr = seatEls[i].row.children, qk = [0, 1, 2, 3].filter(function (k) { return S.P[i].front[k] != null && L.rank(S.P[i].front[k]) === 12; })[0]; FX.kept(kr[qk], kr[ev.from[ev.used.indexOf(ev.kept)]], L.rank(ev.kept) === 1); } await pause(ev.ace ? 750 : oth(i) ? 1050 : 750);
       if (ev.ace) {
-        t = (!oth(ev.to) ? 'Your ace' : nm(ev.to) + '\u2019s ace') + ' steps in for the jack' + (ev.slain != null ? ' and kills ' + (!oth(i) ? 'your ' : nm(i) + '\u2019s ') + L.say(ev.slain) : '') + '!';
+        t = (!oth(ev.to) ? 'Your ace' : nm(ev.to) + '\u2019s ace') + ' steps in for the jack' + (ev.slain != null ? ' and kills ' + (!oth(i) ? 'your ' : nm(i) + '\u2019s ') + L.say(ev.slain) : '') + '!' + wakes;
         g = {}; if (ev.slain != null) { g[i] = {}; var gap = [0, 1, 2, 3].filter(function (k) { return S.P[i].front[k] == null && ev.from.indexOf(k) < 0; }); g[i][gap[0]] = [ev.slain, 'dead']; }
         say(t); log(t, 'big'); beep(SND.ace); look(ev.to, 'welcoming'); look(i, 'concerned'); draw(g); await pause(1700);
       }
@@ -351,9 +379,10 @@
     if (ev.t === 'pot') {
       t = ev.win == null ? (ev.kings > 1 ? ev.kings + ' kings standing. Nobody takes it: ' : 'No king standing. ') + ev.pot + ' silver carries over.' : (ev.joker ? 'No king came out. ' + vb(ev.win, 'steal', 'steals') : vb(ev.win, 'hold', 'holds') + ' the only king and ' + (oth(ev.win) ? 'takes' : 'take')) + ' the pot: ' + (ev.pot - (ev.cut || 0)) + ' silver.' + (ev.cut ? ' The house keeps ' + ev.cut + '.' : '');
       say(t); log(t, ev.win == null ? '' : 'big'); if (ev.win != null) { beep(SND.pot); look(ev.win, 'welcoming'); S.P.forEach(function (p, k) { if (k !== ev.win) look(k, 'skeptical'); }); }
-      draw(); await pause(ev.win == null ? 1300 : 2100); return;
+      if (ev.win != null) FX.take(ev.win, ev.pot - (ev.cut || 0), S.base, ev.cut); draw(); await pause(ev.win == null ? 1300 : 2100); return;
     }
     if (ev.t === 'up') { t = nm(ev.i) + ' has had enough, and gets up with ' + ev.silver + ' silver.'; say(t); log(t, 'big'); beep(SND.out); look(ev.i, 'welcoming'); draw(); await pause(1700); return; }
+    if (ev.t === 'end' && ev.win != null && ev.pot) { t = vb(ev.win, 'are', 'is') + ' the last one sitting, and ' + (oth(ev.win) ? 'takes' : 'take') + ' the ' + ev.pot + ' silver left in the pot.'; say(t); log(t, 'big'); beep(SND.pot); FX.take(ev.win, ev.pot, S.base); draw(); await pause(1700); return; }
     if (ev.t === 'out') { t = vb(ev.i, 'can\u2019t', 'can\u2019t') + ' make the ante, and ' + (oth(ev.i) ? 'leaves' : 'leave') + ' the table.'; say(t); log(t, 'big'); beep(SND.out); draw(); await pause(1400); }
   }
 
@@ -414,6 +443,21 @@
     e.append(btn('Watch another', function () { d.onclose = null; d.close(); watch(); }), btn('Back to the workshop', function () { location.href = 'cards-bots.html'; }, true)); d.append(h, q, e); d.onclose = function () { location.href = 'cards-bots.html'; };
     if (PROBE) { var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify({ win: w, name: h.textContent, rounds: S.round, slow: slow }); document.body.appendChild(pr); }
     if (!d.open) d.showModal();
+  }
+  /* ONE ROUND SHOWN (cards.html?show, 2027-01-02): the silver and the jokers as they move, by the game's own rules on a made table, every choice already made. The ante; Casper's joker burns the
+     aces held; Vilar's burns his and takes them; Old Hob's king comes out, holds court and puts the claim to sleep; your ace takes the king, your queen keeps the ace, the joker wakes and the
+     pot is Vilar's. No purse is read or kept */
+  async function show() {
+    var me = ++run, H = 16; T = L.TABLES[0]; mode = null; draft = null; sel = []; hist = null;
+    S = L.deal([{ id: 'you', name: 'You' }].concat(T.seats.map(function (q) { return { id: q.id, name: q.name }; })), T.ante, 7); S.dealt = true; S.round = 5; S.lead = 0; S.pot = 14;
+    [[[12, 1, 8, 4], [2, 3, 5, 6, 7, 1 + H, 9]], [[12 + H, 6, 3, 10], [14, 4, 5, 7, 8, 9, 2]], [[9 + H, 5, 7, 4], [13, 1 + 2 * H, 3, 2, 6, 8, 10]], [[8 + H, 6, 5, 10 + H], [14 + H, 2, 4, 7, 9, 3, 6]]].forEach(function (q, i) { S.P[i].front = q[0]; S.P[i].hand = q[1]; S.P[i].born = [1, 1, 1, 1]; S.P[i].silver = [17, 12, 20, 17][i]; });
+    $('lobby').hidden = true; $('game').hidden = false; $('log').textContent = ''; seatsUp(); draw(); await pause(900);
+    var hit = { 2: [{ from: [0], to: 1, at: 1, queen: false }], 0: [{ from: [1], to: 2, at: 0, queen: true }] }, once = false;
+    await L.play(S, { tell: tell, round: function () { if (once || me !== run) return true; once = true; return false; }, ask: async function (k, i) {
+      if (k === 'joker') return i === 1 || i === 3; if (k === 'swap') return null; if (k === 'hit') { var a = (hit[i] || []).shift() || null; if (a && !i) await pause(900); return a; }
+      var row = S.P[i].front.slice(), pool = S.P[i].hand.filter(function (c) { return L.rank(c) !== 1 && L.rank(c) !== 14; }).sort(function (a, b) { return L.rank(b) - L.rank(a); }); return row.map(function (c) { return c == null ? pool.shift() : c; }); } });
+    if (me !== run) return; if (PROBE) { var pr = document.createElement('pre'); pr.id = 'probe'; pr.textContent = JSON.stringify({ seen: FX.seen, silver: S.P.map(function (p) { return p.silver; }), pot: S.pot, said: [].map.call($('log').children, function (l) { return l.textContent; }) }); document.body.appendChild(pr); return; }
+    $('acts').textContent = ''; $('leave').textContent = ''; $('acts').append(btn('Show it again', show), btn('To the gambling floor', function () { location.href = 'cards.html'; }, true));
   }
   // a table in the Hex ended: what happened, the history to save, and back to the floor with the silver
   function settleHost(ti, walked) {
@@ -477,7 +521,7 @@
     d.innerHTML = '<h2>How it plays</h2><p>Two decks and two jokers, shuffled together. Everyone buys in for 20 antes, lays four cards in front of them and holds seven.</p>' +
       '<h3>A round</h3><ol><li>Everyone pays the ante. It goes up every four rounds.</li><li>Anyone holding a joker may play it.</li><li>Each player in turn attacks, then fills their row back to four and draws up to seven.</li><li>If exactly one king is on the table, his owner takes the pot. If not, it carries over.</li><li>The lead passes on.</li></ol>' +
       '<h3>Attacking</h3><p>Number cards attack, and add together. While your queen is on the table your jacks and kings can attack too, for 11. A number costs its value to knock out; a face card costs 10. Cards you attack with are spent.</p><p><b>Splash:</b> what is left over can take one more card from the same row. It takes the dearest one that costs at least one less than what you have left. An 8 on a 3 leaves 5, so it takes a 4 as well, but not a 5.</p>' +
-      '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> your jacks and kings can attack while she stands. Once a turn she keeps one attacker on the table, a king first, then a jack, then your hardest hitter. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. That is the only way an ace comes to the table: you never lay one. If nobody spends 2 to knock him out, he is <b>armed</b> the next round and hits for 11, though a jack stops him then like anyone else.</li>' +
+      '<h3>The cards that matter</h3><ul><li><b>Jack:</b> while he stands, nothing else in his row can be hit.</li><li><b>Queen:</b> your jacks and kings can attack while she stands. Once a turn she keeps one attacker on the table: an ace first, then a king, then a jack, then your hardest hitter. It can\u2019t attack again that turn.</li><li><b>King:</b> alone on the table at the end of the round, he wins the pot. When he comes out he <b>holds court</b>: every other player with no jack, queen or king on deck is a peasant, and pays the ante again into the pot.</li><li><b>Ace:</b> held in hand, it takes a fallen jack\u2019s place. The jack goes back to hand, and the ace kills a face card of the attacker\u2019s: king first, then queen, then jack. That is the only way an ace comes to the table: you never lay one. If nobody spends 2 to knock him out, he is <b>armed</b> the next round and hits for 11, though a jack stops him then like anyone else.</li>' +
       '<li><b>Joker:</b> burns every ace in every hand, lets you rearrange your row, and takes the pot if no king is out when the round ends. If somebody answers with the other joker, theirs burns yours and gets the claim and the burned aces. One each a round. A joker never comes back.</li><li><b>The stakes:</b> one joker doubles the ante for that round, and a second triples it. Everyone pays the difference at once, and the peasant tax goes up with it. If you can\u2019t cover it, you pay what you have left.</li></ul>' +
       '<h3>Faces</h3><p>Everyone at the table has a habit, and some of them mean an ace in hand. Some mean nothing. The better the table, the less it shows.</p>' +
       '<h3>Out</h3><p>If you can\u2019t pay the ante you are out, and keep what you have left. The last one sitting takes what is in the pot. If nobody can pay, the house takes it. ' + (HOST != null ? '</p><h3>Tricks</h3><p>One a game, on your turn, by the skill of whoever sits: read a player for an ace, count the kings and aces left in the pile, stare somebody down, or palm a card. Only palming is cheating, and you aren\u2019t the only one who might try it. Get caught and you talk your way out, or you fight for your chair on the sand.</p><h3>Getting up</h3><p>You may get up with the silver in front of you only when a pot has just been taken, and so may the others. The house keeps 5% of each pot won, in whole silver.' : 'You may leave after any round with the silver in front of you, but only winning the table opens the next.') + '</p><div class="end"></div>';
@@ -498,7 +542,7 @@
     else if (!want) $('go').click();
     else { want.from.forEach(function (k) { seatEls[0].row.children[k].click(); }); var q = $('queen'); if (q && q.checked !== want.queen) q.click(); var te = seatEls[want.to].row.children[want.at]; if (te.tagName !== 'BUTTON' || !te.classList.contains('can')) err('the target does not light'); te.click(); if (mode && mode.kind === 'hit' && sel.length) { err('the attack was not taken'); answer(null); } }
   }
-  window.CARDS = { get sharp() { return SH; }, sit: sit, bot: askBot, get S() { return S; }, get st() { return st; } };
+  window.CARDS = { get sharp() { return SH; }, sit: sit, bot: askBot, get fx() { return FX; }, get S() { return S; }, get st() { return st; } };
   // KEYS AND THE PAD at a table in the Hex, where the rest of the game is played so: the arrows or WASD (the pad's cross or stick) go to the nearest button that way, E or Enter (A) presses
   // it. The table is drawn anew at every step, so the place is kept, not the button
   function steer() {
@@ -522,6 +566,7 @@
   chrome();
   if (HOST != null) { steer(); window.parent.postMessage({ type: 'lk:up' }, '*'); sit(HOST); if (PROBE) st.sound = false; return; }
   if (WATCH) { watch(); return; }
+  if (/[?&]show\b/.test(location.search)) { show(); return; }
   lobby();
   if (PROBE) { st.purse = 1000; sit(+(/probe=(\d)/.exec(location.search) || [0, 0])[1] || 0); }
 })();

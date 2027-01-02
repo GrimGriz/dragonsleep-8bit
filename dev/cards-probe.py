@@ -1,9 +1,11 @@
 """KNAVES AND BLADES, the card game by itself, checked (2026-12-24; deep16/cards.html, its rules deep16/cards-rules.js): each rule on a made table and sixty whole
 games at each of the four (dev/cards-rules-checks.js), then the page plays the first table and the last to an end through its own cards and buttons
 (cards.html?probe=<table>). Run alone: python dev/cards-probe.py -- ok or FAIL lines, exit 1 on a FAIL. It reads and writes no save."""
+from concurrent.futures import ThreadPoolExecutor
 import asyncio, html as H, importlib.util, json, os, re, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8', errors='replace')  # (a joker's star in a line broke the whole check on a Windows console, 2027-01-02)
 import bench16
 
 bad = 0
@@ -208,6 +210,40 @@ async def workshop():
         httpd.shutdown()
 
 
+def shown(r):
+    """One round shown (cards.html?show, 2027-01-02): what the picture was told to move is what the rules moved, to the coin."""
+    if not r: ok(False, 'the round shown: no result'); return
+    pays = [(x['kind'], x['list']) for x in r['seen'] if x['t'] == 'pay']; rest = [x for x in r['seen'] if x['t'] != 'pay']; take = [x for x in rest if x['t'] == 'take']
+    ok([k for k, _ in pays] == ['ante', 'stake', 'stake', 'tax'] and pays[3][1] == [[3, 6]] and all(len(q) == 4 for _, q in pays[:3]), 'the round shown: the ante, two jokers\' stakes and the peasant tax each go to the pot as what they are: %s' % pays)
+    ok(len(take) == 1 and take[0]['i'] == 3 and take[0]['n'] == 14 + sum(n for _, q in pays for _, n in q), 'and the pot that goes to its winner is every coin of them and what was there before: %s' % take)
+    ok([x['t'] for x in rest] == ['burn', 'steal', 'kept', 'take'] and rest[0]['from'] == [[0, 1], [2, 1]] and rest[1] == {'t': 'steal', 'i': 3, 'n': 2} and rest[2]['ace'], 'the first joker burns the two aces held, the second takes them, the queen keeps the ace: %s' % rest)
+    ok(any('joker wakes' in t for t in r['said']), 'and the last king\'s fall waking the joker is said')
+
+
+async def seen():
+    """The joker's card on the table as drawn, in real time (12-27's page drew none): under one of his owner's cards, no button, asleep while a king stands, awake after; at two sizes, and with reduced motion nothing flies."""
+    from playwright.async_api import async_playwright
+    spec = importlib.util.spec_from_file_location('eyesharvest2', os.path.join(HERE, 'eyes-harvest.py')); EH = importlib.util.module_from_spec(spec); spec.loader.exec_module(EH)
+    httpd, base = EH.serve(); out = []
+    LOOK = """() => { var t = document.querySelector('.card.tuck:not(.burns)'), over = document.querySelector('.card.over'), q = function (e) { return e.getBoundingClientRect(); }; if (t && over) { var a = q(t), b = q(over); (window.SAW = window.SAW || {})[t.classList.contains('zz') ? 'asleep' : 'awake'] = { edge: Math.round(a.bottom - b.bottom), side: Math.round(Math.abs(a.left - b.left)), tag: t.tagName, seat: [].indexOf.call(document.querySelectorAll('.rivals .row'), t.parentNode) }; }
+      if (document.querySelector('.card.tuck.burns')) window.BURNED = 1; window.FLEW = Math.max(window.FLEW || 0, document.querySelectorAll('#fx .silver').length); window.WIDE = Math.max(window.WIDE || 0, document.documentElement.scrollWidth - innerWidth); window.CHIPS = (window.CHIPS || 0) + document.querySelectorAll('#fx .chip').length;
+      return /Show it again/.test(document.getElementById('acts').textContent) ? { saw: window.SAW, burned: window.BURNED, flew: window.FLEW, wide: window.WIDE, chips: window.CHIPS, left: document.querySelectorAll('#fx *').length } : null; }"""
+    try:
+        async with async_playwright() as p:
+            br = await EH.launch(p)
+            async def one(w, h, still):
+                pg = await (await br.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce' if still else 'no-preference')).new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200])); await pg.goto(base + 'deep16/cards.html?show'); end, r = time.monotonic() + 60, None
+                while time.monotonic() < end and not r: r = await pg.evaluate(LOOK); await pg.wait_for_timeout(50)
+                await pg.wait_for_timeout(1800); left = await pg.evaluate("() => document.querySelectorAll('#fx *').length"); return r, left, errs
+            for name, (r, left, errs) in zip(('1280 wide', '375 wide', '375 wide, reduced motion'), await asyncio.gather(one(1280, 800, False), one(375, 695, False), one(375, 695, True))):
+                s = (r or {}).get('saw') or {}; fine = all(k in s and s[k]['edge'] >= 9 and s[k]['side'] <= 3 and s[k]['tag'] == 'DIV' for k in ('asleep', 'awake'))
+                out.append((bool(r) and fine and r['burned'] == 1 and r['wide'] <= 0 and r['chips'] > 0 and (r['flew'] == 0 if 'reduced' in name else r['flew'] > 3) and left == 0 and not errs, 'the joker under his owner\'s card, %s: awake, asleep under a king, the first one burned, the silver flying and gone: %s, %s left, %s' % (name, r, left, errs)))
+            await br.close()
+    except Exception as e: out.append((False, 'the round shown, drawn: ' + str(e)[:300]))
+    finally: httpd.shutdown()
+    return out
+
+
 def main():
     d = tempfile.mkdtemp(prefix='cards-page-')
     try:
@@ -216,28 +252,32 @@ def main():
         with open(page, 'w', encoding='utf-8') as f:
             f.write('<!DOCTYPE html><meta charset="utf-8"><body><script>' + src[0] + '</script><script>' + src[1] + '</script><script>' + src[2] + '</script><script>cardChecks(LoneKing).catch(function (e) { return ["FAIL  " + e.stack]; })'
                     '.then(function (r) { var p = document.createElement("pre"); p.id = "probe"; p.textContent = JSON.stringify(r); document.body.appendChild(p); });</script>')
-        r = found(dom(page))
+        with ThreadPoolExecutor(6) as ex: # (side by side: four pages on the fast clock, the rules, and the workshop with the Hex's floor)
+            cards = os.path.join(ROOT, 'deep16', 'cards.html'); jobs = {t: ex.submit(lambda q: found(dom(cards, q)), '?probe=%d' % t) for t in (0, 3, 4)}; jobs['show'] = ex.submit(lambda: found(dom(cards, '?show&probe')))
+            rj, wj, ej = ex.submit(lambda: found(dom(page))), ex.submit(lambda: asyncio.run(workshop())), ex.submit(lambda: asyncio.run(seen()))
+            pages = {k: j.result() for k, j in jobs.items()}; r, got, eyes = rj.result(), wj.result(), ej.result()
     finally:
         shutil.rmtree(d, ignore_errors=True)
     if r is None: ok(False, 'no result from the rules\' checks')
     for line in r or []: ok(line.startswith('ok'), line[6:])
     sys.path.insert(0, os.path.join(ROOT, 'tools')); stamp = __import__('importlib').import_module('deep16-build').stamp_hash
     tags = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(os.path.join(ROOT, 'deep16', 'cards.html'), encoding='utf-8').read() + open(os.path.join(ROOT, 'deep16', 'cards-bots.html'), encoding='utf-8').read())
-    ok(len(tags) == 5 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the two pages\' scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
+    ok(len(tags) == 6 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the two pages\' scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
+    shown(pages['show'])
     for t in (0, 3, 4):
-        r = found(dom(os.path.join(ROOT, 'deep16', 'cards.html'), '?probe=%d' % t))
+        r = pages[t]
         ok(bool(r) and not r['errs'], 'the page plays table %d to an end by its own buttons: %s' % (t + 1, r if r else 'no result'))
         if r: ok(r['open'] == (2 if t == 0 and r['won'] else 1), 'a table opens only when the one before it is won')
     # the bot workshop (cards-bots.html), over http and in real time: its games run in workers, which the fast clock of --dump-dom does not wait for. The starter's games; a bot
     # that throws, one that answers nonsense and one that does not parse, each a fault and the games played on; one that never ends, stopped; and four watched at the table
-    got = asyncio.run(workshop()); s, f = got[0].get('starter'), got[0].get('four')
+    s, f = got[0].get('starter'), got[0].get('four')
     ok(bool(s) and s['done'] == 200 and not s['faults'] and s['wins'][0] > 36, 'the workshop: the starter bot plays 200 games without a fault and holds its own: %s' % (s and s['wins']))
     ok(bool(f) and f['done'] == 100 and f['count'][0] > 0 and f['count'][1] > 0 and f['count'][2] == 0 and f['count'][3] == 1, 'four scripted seats, one throwing, one talking nonsense, one that does not parse: the games go on, the faults named: %s' % (f and f['count']))
     ok('never ends' in (got[0].get('said') or ''), 'a bot that never ends is stopped: %s' % got[0].get('said'))
     ok(not any(got[1].get('slow', [True])) and got[1].get('rounds', 0) > 3, 'four bots watched at the table to an end: %s' % got[1])
     ok(bool(got[0].get('laps')) and max(got[0]['laps']) <= 0, 'on a phone, however the page is scrolled or short, the buttons never stand over the hand: %s' % got[0].get('laps'))
     ok(not got[2], 'no error on either page: %s' % got[2])
-    for good, what in got[3]: ok(good, what)
+    for good, what in got[3] + eyes: ok(good, what)
     print('cards-probe: ' + ('RED, %d' % bad if bad else 'GREEN'))
     sys.exit(1 if bad else 0)
 

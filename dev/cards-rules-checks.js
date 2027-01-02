@@ -34,6 +34,7 @@ window.cardChecks = async function (L) {
 
   S = table([[2, 3, 5, 4]], [[14, 1, 6], [1 + H, 7], [14 + H, 1 + 32, 1 + 48, 9]]);
   e = L.joker(S, 0);
+  ok(e.from.join(' ') === '0,1 1,1 2,2' && e.paid.join(' ') === '0,1 1,1 2,1', 'and says whose hands they burned out of, and what each one paid: ' + e.from.join(' ') + ' | ' + e.paid.join(' '));
   ok(e.aces === 4 && S.claim === 0 && S.P.every(function (p) { return !L.has(p.hand, 1); }) && S.limbo.length === 4, 'the first joker burns every ace held, his own too, and claims the pot');
   e = L.joker(S, 2);
   ok(e.second && S.claim === 2 && L.has(S.P[2].hand, 1) && S.P[2].aces === 4 && !S.limbo.length && S.burnt === 2, 'the second takes the claim and the four aces; both jokers are gone');
@@ -90,6 +91,11 @@ window.cardChecks = async function (L) {
   S = table([[12, 13, 11, 5], [11, 2, 6, 7]], [[], [1]]); L.hit(S, 0, a([3, 2], 1, 0, true)); ok(S.P[0].front[1] == null && S.P[0].front[2] === 11, 'an ace behind their jack still kills his king');
   S = L.deal([{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }], 1, 5); var ord = [], OB2 = [L.gambler('brawler'), L.gambler('brawler')], wrong = 0, gapsAt = 0;
   await L.play(S, { ask: function (k, i, S) { return OB2[i].ask(k, i, S); }, tell: function (ev) { if (ev.t === 'turn') { ord = []; } else if (ev.t === 'hit' || ev.t === 'laid') { if (ev.t === 'hit' && ord.indexOf('laid') >= 0) wrong++; ord.push(ev.t); if (ev.t === 'laid' && L.gaps(S.P[ev.i])) gapsAt++; } } }); ok(!wrong && gapsAt < 4 && S.end, 'a turn is the attack, then the row filled: never an attack after the refill');
+
+  // the queen keeps an ace first (2027-01-02, Griz: "Q protection to aces as top priority")
+  S = table([[12, 1, 13, 11], [13, 5, 6, 8]]); S.P[0].born = [1, 1, 1, 1]; S.round = 2; e = L.hit(S, 0, a([1, 2, 3], 1, 0, true)); ok(e.kept === 1 && S.P[0].front[1] === 1 && S.P[0].front[2] == null && S.P[0].front[3] == null && L.armed(S, 0, 1), 'an armed ace, a king and a jack spent together: the queen keeps the ace, and it is armed still');
+  S = table([[12, 1, 13, 5], [13, 9, 6, 8]]); S.P[0].born = [1, 1, 1, 1]; e = L.hit(S, 0, a([1, 2], 1, 0, true)); ok(!e.armed && e.sum === 12 && e.kept === 1 && S.P[0].front[2] == null, 'an ace not armed yet goes before a king too'); S.round = 2; ok(L.armed(S, 0, 1), 'and, kept, it is armed the next round');
+  S = table([[12, 1, 1 + H, 5], [13, 9, 6, 8]]); S.P[0].born = [1, 2, 1, 1]; S.round = 2; e = L.hit(S, 0, a([1, 2], 1, 0, true)); ok(e.kept === 1 + H, 'of two aces, the armed one'); S = table([[12, 13, 11, 9], [13, 9, 6, 8]]); ok(L.keeps(S.P[0].front, [0, 11, 11, 9], [3, 2, 1]) === 1 && L.keeps(S.P[0].front, [0, 11, 11, 9], [3, 2]) === 2, 'with no ace the order is as it was: king, jack, hardest hitter');
 
   // the house (2026-12-25, a table in the Hex): 5% of each pot, the gamblers getting up
   S = table([[2, 3, 4, 5], [6, 7, 8, 9]]); ok(L.cut(S, 100) === 0 && L.getsUp(S) === null, 'the card game by itself has no rake, and nobody gets up'); S.house = { rake: 0.05, up: [1] };
