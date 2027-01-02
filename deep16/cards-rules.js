@@ -40,13 +40,13 @@
   L.kings = function (p) { return p.out ? 0 : ranks(p.front).filter(function (r) { return r === 13; }).length; };
   L.has = function (cards, r) { return ranks(cards).indexOf(r) >= 0; };
   L.gaps = function (p) { return p.front.filter(function (c) { return c == null; }).length; };
-  L.ante = function (S) { return S.base * (1 + Math.floor((S.round - 1) / L.RISE)) * (S.mult || 1); }; // (mult: the jokers down this round, L.joker)
+  L.ante = function (S) { return S.base * (1 + Math.floor((S.round - 1) / L.RISE)) * (S.mult || 1); }; // (mult: one more for every joker played at this table, L.joker)
   L.alive = function (S) { return S.P.map(function (p, i) { return i; }).filter(function (i) { return !S.P[i].out; }); };
   L.order = function (S) { var n = S.P.length, o = []; for (var k = 0; k < n; k++) { var i = (S.lead + k) % n; if (!S.P[i].out) o.push(i); } return o; };
 
   // seats: [{ id, name }]
   L.deal = function (seats, base, seed) {
-    var S = { v: 1, seed: seed | 0, rng: seed | 0, base: base, round: 0, lead: 0, pot: 0, deck: [], disc: [], burnt: 0, claim: null, limbo: [], turn: null, dealt: false, end: null };
+    var S = { v: 1, seed: seed | 0, rng: seed | 0, base: base, round: 0, lead: 0, pot: 0, deck: [], disc: [], burnt: 0, mult: 1, claim: null, limbo: [], turn: null, dealt: false, end: null };
     for (var d = 0; d < 2; d++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) S.deck.push(r + 16 * s);
     S.deck.push(14, 14 + 16); shuffle(S, S.deck);
     S.P = seats.map(function (q) { return { id: q.id, name: q.name, hand: [], front: [null, null, null, null], silver: base * L.BUY, out: false, hitBy: null, aces: 0 }; });
@@ -119,6 +119,8 @@
   function ranksAt(row, r) { for (var k = 0; k < 4; k++) if (row[k] != null && R(row[k]) === r) return k; return -1; }
 
   /* THE JOKER: the first burns every ace held and claims the pot; the second burns the first, takes those aces and the claim.
+     THE RAISE STAYS (2027-01-02, Griz: "I think the jokers are only raising the ante for the round, should be the rest of the table (as the jokers are burnt)"; "build both"): the ante is
+     doubled, and tripled by the second, from there to the table's end, whichever round the second comes in.
      Its stakes (2026-12-24, Griz: "What about a joker doubles the ante, with two tripling it"; "Jokers in"): the round's ante is doubled, and tripled by the second,
      and everyone, whoever played it too, pays the difference there and then, or what they have left; the peasant tax that round is the raised ante. */
   L.joker = function (S, i) {
@@ -190,7 +192,7 @@
     }
     while (!S.end) {
       if (hooks.round && await hooks.round(S)) return S;
-      S.round++; S.mult = 1;
+      S.round++; S.mult = S.mult || 1;
       if (S.round > 1) { do { S.lead = (S.lead + 1) % S.P.length; } while (S.P[S.lead].out); }
       var ante = L.ante(S), gone = L.alive(S).filter(function (q) { return S.P[q].silver < ante; });
       for (k = 0; k < gone.length; k++) {
@@ -220,6 +222,9 @@
       for (var q = 0; q < o.length; q++) {
         i = o[q]; S.turn = { i: i, tapped: [], queen: false };
         await tell({ t: 'turn', i: i }, S);
+        // THE ROW FILLED FIRST (2027-01-02, Griz: "my attack row can get wiped before my turn and leave me nothing to attack with"; "build both"): only when nothing left on it can attack. No card is
+        // drawn for it, and what is open at the turn's end is filled then as ever
+        if (L.gaps(S.P[i]) && !L.ready(S, i).length) { S.turn.first = true; var kf = L.kings(S.P[i]); L.lay(S.P[i], await ask('lay', i, S), false, S.round); S.turn.first = false; await tell({ t: 'laid', i: i, first: true }, S); if ((ev = L.court(S, i, kf))) await tell(ev, S); }
         while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
         var k0 = L.kings(S.P[i]); // (the attack first, then the row filled and the hand drawn: at the end of the turn since 12-25)
         if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S), false, S.round); await tell({ t: 'laid', i: i }, S); if ((ev = L.court(S, i, k0))) await tell(ev, S); }

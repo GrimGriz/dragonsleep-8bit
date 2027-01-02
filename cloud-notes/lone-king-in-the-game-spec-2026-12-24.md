@@ -196,6 +196,21 @@ His words: *"Q protection to aces as top priority (over king at present?)"*. Bui
 
 Not in any table above, and found now: a round in two nobody takes the pot; about one game in four ends on three or more such rounds running. The review and its numbers: the house lane's 2027-01-02 section.
 
+## The row filled first, and the joker's raise that stays, 2027-01-02
+
+His words: *"my attack row can get wiped before my turn and leave me nothing to attack with and we might allow filling the row before and after the attack phase?"*; *"I think the jokers are only raising the ante for the round, should be the rest of the table (as the jokers are burnt)"*; on the seat's narrower version of the first, *"build both"*. Built, here and in the card game by itself:
+
+- **When nothing on a row can attack as its owner's turn begins, they fill it first**, then attack, then fill and draw as before. No card is drawn for the first filling. (Filling both times always was measured and left: the last to act would take about two pots in three.)
+- **A joker's raise stays to the table's end:** the ante doubled, and tripled once the second is played, whichever round that is.
+
+What it does, 2,500 games a table, the card game by itself: a game is 10 rounds where it was 16; 23% end on three or more rounds nobody takes, where it was 30%; the last to act takes 50 to 54% of the pots at the four tables; **somebody is out by round 6 in about seven games of ten, where it was almost never.** What a player gets back of the buy-in in the Hex, in place of the table above:
+
+| | The Rail | The Red Rug | The Owners' Bench | Papa's | The CosMu Clause |
+|---|---|---|---|---|---|
+| strong | +37% | +20% | -5% | -2% | -31% |
+| middling | +25% | +7% | -16% | -13% | -36% |
+| careless | +13% | -2% | -22% | -29% | -44% |
+
 ## Still open
 
 - **"You clear the table" with less than you brought**, when a gambler has got up with the money. *Lean: "The table breaks up."*

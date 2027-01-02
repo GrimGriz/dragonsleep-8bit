@@ -5,7 +5,7 @@
      pot:    { src: 'art/kb_pot.png', cell: [w, h], at: { empty: 0, small: 1, large: 2, heaped: 3, taking: 4 } }    (a row of cells)
      silver: { src: 'art/kb_silver.png', cell: [w, h], at: { coin: 0, stack: 1, tall: 2 } }
      joker:  { src: 'art/kb_joker.png', cell: [w, h], at: { awake: 0, asleep: 1 } }    (the card under a row; its word is written over the plain ribbon at the foot)
-     ember:  { src: 'art/kb_ember.png', cell: [w, h], at: { lit: 0 } }    (an ace on fire)
+     ember:  { src: 'art/kb_ember.png', cell: [w, h], at: { lit: 0 } }    (an ace, whole; the page's own glow sets it alight)
    With `prefers-reduced-motion` nothing flies: the words beside each purse still say what was paid and for what. */
 'use strict';
 (function () {
@@ -68,20 +68,44 @@
       if (cut) { var d = piece('coin', from); d.classList.add('fine'); fly(d, from, [from[0], from[1] + 70], 200 * r, 700 * r); }
       after((420 + all.length * 80) * r, function () { held = false; o.bowl.className = 'bowl'; var w = want; want = null; if (w) setBowl(w); });
     };
-    /* the first joker: every ace held goes from its hand onto the fire by the pot, and lies there burning till the round's jokers are done. from: [[seat, how many]]. The second
-       joker takes them out of it (F.steal); nobody answering, they are ash (F.ash) */
-    var fire = null; function hearth() { if (fire && fire.isConnected) return fire; fire = document.createElement('div'); fire.className = 'fire'; o.pot.appendChild(fire); return fire; }
-    var ACE = ART.ember ? pic('ember', 'lit').outerHTML : '<b>A</b>';
-    F.burn = function (from) {
-      var n = from.reduce(function (s, q) { return s + q[1]; }, 0); saw({ t: 'burn', from: from, n: n }); if (o.quiet || !n) return; var r = o.rate(), h = hearth(), j = 0; h.textContent = '';
-      var lit = function () { var c = document.createElement('div'); c.className = 'ember'; c.innerHTML = ACE; h.appendChild(c); };
-      from.forEach(function (q) { for (var k = 0; k < q[1]; k++) { if (!move()) { lit(); continue; } var a = mid(o.seat(q[0]).face), d = put('ember loose', ACE, a); fly(d, a, mid(o.bowl), (250 + j++ * 90) * r, 650 * r, lit); } });
+    /* THE JOKER (2027-01-02, Griz: "make the animation of a joker being played come from the hand that played it and land in the middle, have the aces it pulls from hands come from those hands
+       and swirl around it then 'burn', then slide the joker under a card of the person who played it - have the aces re-appear from fireballs around the second joker then fly into the hand
+       of the person who played it"). hands(i): where every joker and ace lay, looked up before the table is drawn without them. joker(q): plays it, and says when he leaves the middle. */
+    F.hands = function () {
+      if (!move()) return null; var of = function (w) { return [].filter.call(document.querySelectorAll('#hand .card'), function (e) { return (e.getAttribute('aria-label') || '').indexOf(w) === 0; }).map(mid); };
+      return { joker: of('joker'), aces: of('ace') };
     };
-    F.steal = function (i, n) { saw({ t: 'steal', i: i, n: n }); if (o.quiet) return; var h = fire, r = o.rate(), a = mid(o.bowl), b = mid(o.seat(i).face); if (h) h.remove(); fire = null; if (!move()) return; for (var k = 0; k < Math.min(8, n); k++) { var d = put('ember loose cool', ACE, a); fly(d, a, b, (350 + k * 90) * r, 700 * r); } };
-    F.ash = function (n) { saw({ t: 'ash', n: n }); var h = fire; fire = null; if (!h) return; h.classList.add('out'); after(move() ? 700 : 0, function () { h.remove(); }); };
+    F.later = function (ms, fn) { if (!move()) fn(); else after(ms, fn); };
+    var centre = function () { var a = mid(o.pot.parentNode); return [o.layer.clientWidth / 2, a[1]]; };
+    F.joker = function (q) {
+      var n = q.take || q.burn.reduce(function (s, x) { return s + x[1]; }, 0); if (q.take) saw({ t: 'steal', i: q.i, n: n }); else saw({ t: 'burn', from: q.burn, n: n });
+      if (!move()) return 0;
+      var r = o.rate(), c = centre(), C = 'translate(-50%,-50%) ', R = Math.min(96, o.layer.clientWidth * 0.2), T = function (p, more) { return C + 'translate(' + (p[0] - c[0]) + 'px,' + (p[1] - c[1]) + 'px) ' + (more || ''); };
+      var home = mid(o.seat(q.i).hand), start = q.mine && q.at && q.at.joker[0] || home, leave = (!n ? 1300 : q.take ? 2400 : 2450) * r, land = 550 * r, away = 420 * r;
+      // he lies hidden under the card till he has come there himself
+      var t = q.tuck, over = q.over; if (t) t.classList.add('hid'); if (over) over.classList.remove('over');
+      var slot = t ? mid(t) : home, side = [slot[0], slot[1] + (t ? t.offsetHeight * 1.1 : 0) * (q.mine ? -1 : 1)], j = o.card(); j.classList.add('jk'); j.style.left = c[0] + 'px'; j.style.top = c[1] + 'px'; o.layer.appendChild(j);
+      var scale = t ? t.offsetWidth / j.offsetWidth : 1, all = leave + away;
+      j.animate([{ transform: T(start, 'scale(.6) rotate(-14deg)'), opacity: 0, easing: 'ease-out' }, { transform: T([(start[0] + c[0]) / 2, (start[1] + c[1]) / 2], 'scale(1.1) rotate(8deg)'), opacity: 1, offset: land * 0.5 / all }, { transform: T(c, 'scale(1.35) rotate(0deg)'), offset: land / all }, { transform: T(c, 'scale(1.25)'), offset: (land + 120 * r) / all },
+        { transform: T(c, 'scale(1.3)'), offset: leave / all, easing: 'ease-in' }, { transform: T(side, 'scale(' + scale + ')'), opacity: 1 }], { duration: all, fill: 'both' });
+      after(all, function () { j.remove(); if (t) t.classList.remove('hid'); if (over) over.classList.add('over'); });
+      // a place on the ring: k of n, `turn` of the way round from its own start
+      var ring = function (k, turn, far) { var w = 2 * Math.PI * (k / Math.max(3, n) + turn) - Math.PI / 2; return [c[0] + Math.cos(w) * R * far * 1.25, c[1] + Math.sin(w) * R * far * 0.8]; }, ACE = pic('ember', 'lit') ? null : 'A', k = 0;
+      var ace = function (cls, p) { var d = put('ace ' + cls, pic('ember', 'lit') || ACE, c); d.dataset.from = Math.round(p[0]) + ',' + Math.round(p[1]); return d; };
+      if (q.take) for (; k < n; k++) (function (k) { // out of the fire: balls of it swell on the ring and turn, are aces again, and go to the hand that played him
+        var d = ace('ball', home), t0 = land, dur = 1750 * r + k * 35 * r, f = [{ transform: T(ring(k, 0, 0.55), 'scale(.1)'), opacity: 0 }]; for (var s = 1; s <= 10; s++) f.push({ transform: T(ring(k, s * 0.09, Math.min(1, 0.55 + s * 0.09)), 'scale(' + Math.min(1.15, 0.3 + s * 0.17) + ')'), opacity: 1, offset: s * 0.06 });
+        f.push({ transform: T(ring(k, 1, 1), 'scale(1.1)'), opacity: 1, offset: 0.68, easing: 'ease-in' }, { transform: T(home, 'scale(.7)'), opacity: 1, offset: 0.97 }, { transform: T(home, 'scale(.5)'), opacity: 0 });
+        d.animate(f, { duration: dur, delay: t0, fill: 'both' }); after(t0 + dur * 0.5, function () { d.classList.remove('ball'); }); after(t0 + dur, function () { d.remove(); });
+      })(k);
+      else q.burn.forEach(function (x) { for (var m = 0; m < x[1]; m++, k++) (function (k, m) { // in from the hands that held them, round him, and up in flames
+        var h = !x[0] && q.at && q.at.aces[m] || mid(o.seat(x[0]).hand), d = ace('', h), t0 = (380 + k * 45) * r, dur = leave - t0, f = [{ transform: T(h, 'scale(.6)'), opacity: 0 }, { transform: T(h, 'scale(1)'), opacity: 1, offset: 0.06, easing: 'ease-in-out' }]; for (var s = 0; s <= 12; s++) f.push({ transform: T(ring(k, s * 0.11, 1 - s * 0.022), 'scale(1)'), opacity: 1, offset: 0.34 + s * 0.045 });
+        f.push({ transform: T(ring(k, 1.42, 0.6), 'scale(.15) rotate(50deg)'), opacity: 0 }); d.animate(f, { duration: dur, delay: t0, fill: 'both' }); after(t0 + dur * 0.68, function () { d.classList.add('burning'); }); after(t0 + dur, function () { d.remove(); });
+      })(k, m); });
+      return leave;
+    };
     // the queen keeping a card: a light runs along the row from her to it
     F.kept = function (q, k, ace) { saw({ t: 'kept', ace: !!ace }); if (o.quiet || !q || !k) return; q.classList.add('keeper'); k.classList.add('kept'); if (ace) k.classList.add('kace'); if (!move()) return; var a = mid(q), b = mid(k), d = put('mote', '', a); fly(d, a, b, 0, 420 * o.rate()); };
-    F.clear = function () { later.forEach(clearTimeout); later = []; held = false; want = null; o.layer.textContent = ''; if (fire) fire.remove(); fire = null; o.bowl.className = 'bowl'; };
+    F.clear = function () { later.forEach(clearTimeout); later = []; held = false; want = null; o.layer.textContent = ''; o.bowl.className = 'bowl'; };
     return F;
   };
   window.KBFX.ART = ART; window.KBFX.pic = pic;

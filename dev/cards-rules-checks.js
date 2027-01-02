@@ -43,7 +43,7 @@ window.cardChecks = async function (L) {
   S = table([[2, 3, 5, 4]], [[14], [14 + H], []]); S.round = 5; S.pot = 6; S.P[2].silver = 1; e = L.joker(S, 0);
   ok(e.mult === 2 && L.ante(S) === 4 && S.P[0].silver === 18 && S.P[1].silver === 18 && S.P[2].silver === 0 && S.pot === 11, 'a joker doubles the round\'s ante: everyone pays the difference, its player too, and one who cannot pays what is left');
   L.joker(S, 1); ok(L.ante(S) === 6 && S.P[0].silver === 16 && S.pot === 15, 'the second triples it');
-  S.P[1].front = [13, 2, 3, 4]; S.P[0].front = [2, 3, 4, 5]; e = L.court(S, 1, 0); ok(e.ante === 6 && S.P[0].silver === 10, 'the peasant tax that round is the raised ante');
+  var later = S; S.P[1].front = [13, 2, 3, 4]; S.P[0].front = [2, 3, 4, 5]; e = L.court(S, 1, 0); ok(e.ante === 6 && S.P[0].silver === 10, 'the peasant tax after is the raised ante');
 
   S = table([[13, 2, 3, 4]]); ok(L.owner(S) === 0, 'the only king takes the pot'); S.claim = 1; ok(L.owner(S) === 0, 'over a joker\'s claim');
   S.P[1].front[0] = 13 + H; ok(L.owner(S) == null, 'two kings: nobody'); S.P[0].front[0] = S.P[1].front[0] = 5; ok(L.owner(S) === 1, 'no king: the joker\'s claim'); S.claim = null; ok(L.owner(S) == null, 'no king and no joker: it carries');
@@ -90,7 +90,13 @@ window.cardChecks = async function (L) {
   S = table([[12, 13, 11, 5], [9, 2, 6, 7]]); ok(L.val(S, 0, 1) === 11 && /cannot attack/.test(L.hitBad(S, 0, a([0], 1, 0))), 'a king attacks for 11 too'); e = L.hit(S, 0, a([1, 2], 1, 0, true)); ok(e.sum === 22 && e.kept === 13 && S.P[0].front[2] == null && e.splash === 7, 'king and jack together: she keeps the king, the jack is spent, the splash takes the 7');
   S = table([[12, 13, 11, 5], [11, 2, 6, 7]], [[], [1]]); L.hit(S, 0, a([3, 2], 1, 0, true)); ok(S.P[0].front[1] == null && S.P[0].front[2] === 11, 'an ace behind their jack still kills his king');
   S = L.deal([{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }], 1, 5); var ord = [], OB2 = [L.gambler('brawler'), L.gambler('brawler')], wrong = 0, gapsAt = 0;
-  await L.play(S, { ask: function (k, i, S) { return OB2[i].ask(k, i, S); }, tell: function (ev) { if (ev.t === 'turn') { ord = []; } else if (ev.t === 'hit' || ev.t === 'laid') { if (ev.t === 'hit' && ord.indexOf('laid') >= 0) wrong++; ord.push(ev.t); if (ev.t === 'laid' && L.gaps(S.P[ev.i])) gapsAt++; } } }); ok(!wrong && gapsAt < 4 && S.end, 'a turn is the attack, then the row filled: never an attack after the refill');
+  await L.play(S, { ask: function (k, i, S) { return OB2[i].ask(k, i, S); }, tell: function (ev) { if (ev.t === 'turn') { ord = []; } else if (ev.t === 'hit' || ev.t === 'laid') { if (ev.t === 'hit' && ord.indexOf('laid') >= 0) wrong++; if (!ev.first) ord.push(ev.t); if (ev.t === 'laid' && L.gaps(S.P[ev.i])) gapsAt++; } } }); ok(!wrong && gapsAt < 4 && S.end, 'a turn is the attack, then the row filled: never an attack after the refill at its end');
+  // the row filled first when nothing on it can attack, and the joker's raise that stays (2027-01-02)
+  var firsts = 0, early = 0, kept = 0, owed = 0, low = 9; for (var fg = 0; fg < 20; fg++) { S = L.deal([{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }, { id: 'c', name: 'c' }], 1, fg * 17); var FB = [0, 1, 2].map(function () { return L.gambler('brawler'); }), open = null, mult = 1;
+    await L.play(S, { ask: function (k, i, S) { if (k === 'lay' && S.turn && S.turn.first) { firsts++; if (L.ready(S, i).length) early++; } return FB[i].ask(k, i, S); }, tell: function (ev) { if (ev.t === 'turn') { open = L.gaps(S.P[ev.i]) && !L.ready(S, ev.i).length; } if ((ev.t === 'laid' && ev.first) || ev.t === 'hit') { if (ev.first && !open) early++; open = false; } if (ev.t === 'pot' && open) owed++;
+      if (ev.t === 'joker') mult++; if (ev.t === 'ante') { if (ev.ante !== (1 + Math.floor((S.round - 1) / 4)) * mult) kept++; } } }); }
+  ok(firsts > 20 && !early && !owed, 'a row with nothing that can attack is filled before the attack, ' + firsts + ' times in twenty games, and never a row that had something: ' + early);
+  ok(!kept, 'a joker\'s raise stays to the table\'s end: every ante of twenty games is the rising one, doubled after one joker and tripled after two');
 
   // the queen keeps an ace first (2027-01-02, Griz: "Q protection to aces as top priority")
   S = table([[12, 1, 13, 11], [13, 5, 6, 8]]); S.P[0].born = [1, 1, 1, 1]; S.round = 2; e = L.hit(S, 0, a([1, 2, 3], 1, 0, true)); ok(e.kept === 1 && S.P[0].front[1] === 1 && S.P[0].front[2] == null && S.P[0].front[3] == null && L.armed(S, 0, 1), 'an armed ace, a king and a jack spent together: the queen keeps the ace, and it is armed still');

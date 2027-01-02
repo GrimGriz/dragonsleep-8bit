@@ -13,9 +13,9 @@
 import { named } from './names.mjs';
 
 export const CLOCK = 45000, GONE = 20000, KEEP = 3 * 3600 * 1000;
-const PACE = { ante: 1000, turn: 450, laid: 450, joker: 3000, court: 1900, swapped: 700, hit: 1050, ace: 2450, pot: 2100, out: 1400, end: 1700 }; // (the page's own pauses, cards.js tell)
+const PACE = { ante: 1000, turn: 450, laid: 450, joker: 4000, court: 1900, swapped: 700, hit: 1050, ace: 2450, pot: 2100, out: 1400, end: 1700 }; // (the page's own pauses, cards.js tell)
 // what each happening may say, and no other word of it
-const SAY = { dealt: [], ante: ['ante'], turn: ['i'], laid: ['i'], swapped: ['i'], burnt: ['n'], joker: ['i', 'second', 'over', 'aces', 'from', 'paid', 'mult', 'each'], court: ['i', 'ante', 'paid'],
+const SAY = { dealt: [], ante: ['ante'], turn: ['i'], laid: ['i', 'first'], swapped: ['i'], burnt: ['n'], joker: ['i', 'second', 'over', 'aces', 'from', 'paid', 'mult', 'each'], court: ['i', 'ante', 'paid'],
   hit: ['i', 'to', 'at', 'from', 'card', 'used', 'kept', 'ace', 'slain', 'splash', 'splashAt', 'sum', 'armed'], pot: ['win', 'pot', 'kings', 'joker', 'claim', 'cut'], out: ['i', 'left'], end: ['win', 'pot'] };
 const STYLES = ['miser', 'brawler', 'vulture', 'counter'], BOTS = ['Casper', 'Talmok', 'Vera', 'Korvin'];
 const copy = (x) => JSON.parse(JSON.stringify(x)), whole = (n, top) => Number.isInteger(n) && n >= 0 && n < top;
@@ -125,7 +125,7 @@ export class Table {
   }
   hand(i) {
     const S = this.S, q = this.r.seats[i], a = this.ask; if (!q || q.bot) return null;
-    return { t: 'hand', seat: i, host: q.host, view: S ? this.L.view(S, i) : null, ask: a && a.i === i ? { n: a.n, kind: a.kind, until: a.until } : null };
+    return { t: 'hand', seat: i, host: q.host, view: S ? this.L.view(S, i) : null, ask: a && a.i === i ? { n: a.n, kind: a.kind, until: a.until, first: !!(S.turn && S.turn.first) } : null };
   }
   show(ev) { if (ev) this.o.send('all', { t: 'ev', ev }); this.o.send('all', this.table()); this.r.seats.forEach((q, i) => { const h = this.hand(i); if (h) this.o.send(i, h); }); }
 }
