@@ -4,7 +4,9 @@ What landed, newest first, one line each: **date · commit · lane · one senten
 
 ## 2027-01-01
 
-- 2027-01-01 · `f6986a36` · the Pocket DM · With DM mode on, DOORS keeps the fourteen in use, KNAVES AND BLADES near the top (it was 35th of 39); twenty-three of October's test doors off it, each still in URLS.md; bench `pocketdm1009` (the lanes desk) · *"please clean out the doors that havent' been relevant in the last two months"*
+- 2027-01-01 · `d6060e56` · eyes on the screen · The cards before the ship, the eyes list's seven entries as seven cards, one older cut, two left to their benches; the FEATURES shelf plays every feature a card asks about, and a new year's rows deal as the newest; bench `shelfask0102` (cards-0102)
+- 2027-01-01 · `ce44b6de` · the story build · After the consult Ingrith is gone through Deepholm's door and her slate works the treasury's wheel; the mask-booth's news can be left on her page there; bench `roadfix20101` (roadfix-0101) · *"your lean on the ingrith slate"*
+- 2027-01-01 · `f6986a36`, `dcccf597` · the Pocket DM · With DM mode on, DOORS keeps the fourteen in use, KNAVES AND BLADES near the top (it was 35th of 39); twenty-three of October's test doors off it, each still in URLS.md; bench `pocketdm1009` (the lanes desk) · *"please clean out the doors that havent' been relevant in the last two months"*
 - 2027-01-01 · `1ae43104` · the story build · The road's guests stop at Sólskaft's two ways into the human realm and wait, the mission still on, and fall in again when the party is back; bench `roadfix20101` (roadfix-0101) · *"catch them at the solskaft gate, won't follow the players into the human realm"*
 - 2027-01-01 · `1ae43104` · the story build · One Ingrith in Sólskaft: walking with the party she asks the treasury wheel's silver herself and steps out to spin it; at her ledger, a slate asks (roadfix-0101) · *"Ingrith in Solskaft - performs function from within party?"*
 - 2027-01-01 · `1ae43104` · the story build · A spin asked of Third Lamp's warden meets the two blades when they are due, before any silver is paid: it skipped them; the needless cut at leg two's 8,36 out (roadfix-0101)
