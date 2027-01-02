@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-page="table">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the relay alone may be spoken to: Cloudflare's, or this PC's own while it is being built (cards-relay.js) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.workers.dev wss://*.workers.dev http://localhost:* ws://localhost:*; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Knaves and Blades: the table</title>
+<meta name="theme-color" content="#1c0d0c">
+<!-- THE STREAMED TABLE, the page on the stream (2027-01-02; cards-stream.js). No hand is ever sent to it -->
+<link rel="stylesheet" href="cards.css?v=1d23f1f2d6">
+<link rel="stylesheet" href="cards-stream.css?v=02020d2027">
+</head>
+<body>
+<div id="stage">
+ <section id="front"></section>
+ <section id="game" hidden>
+  <div id="view"><div id="cam"><div class="felt">
+   <div class="rivals" id="rivals"></div>
+   <div class="mid"><div class="pot"><div class="bowl" id="bowl"></div><b id="pot">0</b><span id="ante"></span></div></div>
+   <div class="fx" id="fx" aria-hidden="true"></div>
+  </div></div></div>
+  <div id="strip"><div id="now"><b id="round"></b><small>Table <span id="small"></span></small></div>
+   <div><ul id="lines" aria-live="polite"></ul><div class="own" id="own"></div><div id="clock"></div></div></div>
+ </section>
+ <div id="corner"><span>Your camera goes here</span></div>
+ <div id="toast" role="status"></div>
+ <button class="quiet snd" id="bSound" aria-pressed="true">Sound: on</button>
+</div>
+<div hidden><div id="me"></div><div id="hand"></div><div id="handLbl"></div><div id="acts"></div><div id="leave"></div><div id="say"></div><ul id="log"></ul><button id="bRules"></button><button id="bFast"></button></div>
+<dialog id="dlg"></dialog>
+<script src="cards-rules.js?v=f8f48d1ffe"></script>
+<script src="cards-art.js?v=58d3d3f9cd"></script>
+<script src="cards-fx.js?v=8bdbfd43c2"></script>
+<script src="cards-relay.js?v=01244ec688"></script>
+<script src="cards-stream.js?v=4cf9a3f955"></script>
+<script src="cards.js?v=26159b3131"></script>
+</body>
+</html>

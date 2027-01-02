@@ -113,6 +113,7 @@ export class Table {
   }
 
   // ------------------------------------------------------------ what is told
+  time(a) { return a.until == null ? null : Math.max(0, a.until - this.o.now()); } // (ms left, or null: no clock. Never a time of day: a window's own clock may be minutes out)
   tellable(ev) { const w = SAY[ev.t]; if (!w) return null; const o = { t: ev.t }; w.forEach((k) => { if (ev[k] !== undefined) o[k] = ev[k]; }); return o; }
   // THE TABLE: field by field, and never a hand, a pile or the seed
   table() {
@@ -120,12 +121,12 @@ export class Table {
     const o = { t: 'table', code: r.code, phase: r.phase, clock: r.clock, last: r.last, seats: r.seats.map((q) => q && { name: q.name, bot: q.bot, host: q.host, away: !!q.gone }) };
     if (S) Object.assign(o, { pot: S.pot, base: S.base, round: S.round, ante: S.round ? L.ante(S) : S.base, lead: S.lead, claim: S.claim, burnt: S.burnt, limbo: S.limbo.length, owner: S.round ? L.owner(S) : null, turn: S.turn ? { i: S.turn.i, tapped: S.turn.tapped.slice() } : null,
       P: S.P.map((p, i) => ({ front: p.front.slice(), held: p.hand.length, silver: p.silver, out: p.out, aces: p.aces, armed: p.front.map((c, k) => L.armed(S, i, k)) })),
-      waiting: a && a.kind !== 'joker' ? { i: a.i, until: a.until } : null }); // (only whoever holds a joker is asked about one: who is asked would say who holds it)
+      waiting: a && a.kind !== 'joker' ? { i: a.i, left: this.time(a) } : null }); // (only whoever holds a joker is asked about one: who is asked would say who holds it)
     return o;
   }
   hand(i) {
     const S = this.S, q = this.r.seats[i], a = this.ask; if (!q || q.bot) return null;
-    return { t: 'hand', seat: i, host: q.host, view: S ? this.L.view(S, i) : null, ask: a && a.i === i ? { n: a.n, kind: a.kind, until: a.until, first: !!(S.turn && S.turn.first) } : null };
+    return { t: 'hand', seat: i, host: q.host, view: S ? this.L.view(S, i) : null, ask: a && a.i === i ? { n: a.n, kind: a.kind, left: this.time(a), first: !!(S.turn && S.turn.first) } : null };
   }
   show(ev) { if (ev) this.o.send('all', { t: 'ev', ev }); this.o.send('all', this.table()); this.r.seats.forEach((q, i) => { const h = this.hand(i); if (h) this.o.send(i, h); }); }
 }

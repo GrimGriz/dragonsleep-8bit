@@ -31,7 +31,7 @@
     var F = { seen: [], big: 'empty' }, later = [], held = false, want = null;
     var saw = function (x) { F.seen.push(x); if (F.seen.length > 400) F.seen.shift(); };
     var after = function (ms, fn) { var t = setTimeout(function () { later.splice(later.indexOf(t), 1); fn(); }, ms); later.push(t); };
-    var mid = function (e) { var a = e.getBoundingClientRect(), b = o.layer.getBoundingClientRect(); return [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; };
+    var mid = function (e) { var a = e.getBoundingClientRect(), b = o.layer.getBoundingClientRect(); var z = o.layer.offsetWidth ? b.width / o.layer.offsetWidth : 1; return [(a.left + a.width / 2 - b.left) / z, (a.top + a.height / 2 - b.top) / z]; }; // (z: the stream's camera leans in, and the layer with it)
     var move = function () { return !o.still && !o.quiet && o.layer.animate; };
     function put(cls, html, at) { var d = document.createElement('div'); d.className = cls; if (typeof html === 'string') d.innerHTML = html; else d.appendChild(html); d.style.left = at[0] + 'px'; d.style.top = at[1] + 'px'; o.layer.appendChild(d); return d; }
     // one thing from here to there in an arc; it is gone by the clock, so a page in the background never fills up with them

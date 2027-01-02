@@ -45,6 +45,12 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 ---
 
+### 2027-01-02 -- the lanes desk -- the streamed table's two pages
+- built: `deep16/cards-table.html` (the stream's: four rows, the pot, the last three lines, a camera that leans in, a corner left for his own) and `deep16/cards-join.html` (each player's hand); three wording changes on the card game's own page
+- see it: needs the relay on Cloudflare and its address in `deep16/cards-relay.js`; **no card before that**. Then `deep16/cards-table.html`
+- judge: does the camera help or get in the way; can the cards be read on the stream; is 45 seconds right. His hands, with a friend or two, before a stream: likely a word in chat and not a card
+- commits: PATCHLOG, 2027-01-02
+
 *(Nothing waiting before this note. THE CARD TABLE'S ENTRY OF 2027-01-02 (cards-0102, the same ship, on his "we'll ship it all together"): 2 cards -- `eyes-cards-round-0102`, the staged round, and `eyes-lone-king-0102`, a table by his hands under the new rules. Both are on situations.html, not dealt by her: the page has no bar. Benched, no card: the queen keeping an ace first (cards-probe). Cut as moot: `eyes-lone-king-1224`.)*
 
 *(Nothing waiting before this note. THE CARD SEAT OF 2027-01-02 (cards-0102, before the ship, on his "Ship first") went through the 7 entries that stood here, of 01-01 and 01-02: 7 cards and no scene -- the king at the vault doors, Ingrith at the treasury's wheel, her slate after the consult, Thyra's price with the king there (the words alone), and on the FEATURES shelf the Oath of the Ledger, the Drystone and the Open Question, which now plays down a card's features by itself and asks at each (mode=shelfask0102). Every door opened headless. Benched, no card: the seal notches, which changed nothing on the floors, and the circle's price (roadfix0101); the other guests, both ways out, the save (roadfix20101); CALL IT IN on the wheel before a mark and after, the maker's page (ledgeroath0101). Cut as moot: `eyes-words-warden-spin-1222`.)*

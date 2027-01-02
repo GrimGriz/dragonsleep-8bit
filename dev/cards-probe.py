@@ -93,7 +93,7 @@ async def hexfloor(br, base):
     await f.evaluate("() => { document.querySelector('#leave button').click(); }"); end = None
     for _ in range(600):
         end = await f.evaluate("""() => { var d = document.getElementById('dlg'), S = CARDS.S; if (d.open) return { text: d.innerText, back: S.P[0].silver, taken: S.taken, out: S.P[0].out, ls: localStorage.getItem('deep16.loneking.v1') };
-          var g = document.getElementById('go'), a = document.getElementById('acts'); if (!g) return null; if (/Lay these|Done/.test(a.textContent)) { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); }
+          var g = document.getElementById('go'), a = document.getElementById('acts'); if (!g) return null; if (/Lay these|Done(?! att)/.test(a.textContent)) { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); }
           else if (/Hold it/.test(a.textContent)) a.children[1].click(); else g.click(); return null; }""")
         if end: break
         await pg.wait_for_timeout(60)
@@ -114,7 +114,7 @@ async def tricks(br, base):
     async def to(pg, f, want): # (the page's own buttons till it asks for an attack, or for a row: by the clock, since a dealt game may take five or six rounds to it)
         end = time.monotonic() + 90; k = ''
         while time.monotonic() < end:
-            k = await f.evaluate("""(want) => { if (document.getElementById('dlg').open) return 'box'; var a = document.getElementById('acts'), t = a.textContent, g = document.getElementById('go'), k = /Lay these/.test(t) ? 'lay' : /End my turn/.test(t) ? 'hit' : /Hold it/.test(t) ? 'joker' : /Done/.test(t) ? 'swap' : ''; if (!g || (k === want && CARDS.S.dealt)) return g ? k : '';
+            k = await f.evaluate("""(want) => { if (document.getElementById('dlg').open) return 'box'; var a = document.getElementById('acts'), t = a.textContent, g = document.getElementById('go'), k = /Lay these/.test(t) ? 'lay' : /End my turn|Done attacking/.test(t) ? 'hit' : /Hold it/.test(t) ? 'joker' : /Done/.test(t) ? 'swap' : ''; if (!g || (k === want && CARDS.S.dealt)) return g ? k : '';
               if (k === 'lay') { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); } else if (k === 'joker') a.children[1].click(); else if (k === 'swap') g.click(); else if (k === 'hit') g.click(); return ''; }""", want)
             if k == want: return True
             await pg.wait_for_timeout(50)
@@ -263,8 +263,8 @@ def main():
     if r is None: ok(False, 'no result from the rules\' checks')
     for line in r or []: ok(line.startswith('ok'), line[6:])
     sys.path.insert(0, os.path.join(ROOT, 'tools')); stamp = __import__('importlib').import_module('deep16-build').stamp_hash
-    tags = re.findall(r'<script src="([^"?]+)\?v=([0-9a-f]+)"', open(os.path.join(ROOT, 'deep16', 'cards.html'), encoding='utf-8').read() + open(os.path.join(ROOT, 'deep16', 'cards-bots.html'), encoding='utf-8').read())
-    ok(len(tags) == 7 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the two pages\' scripts stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
+    tags = re.findall(r'(?:src|href)="([^"?]+)\?v=([0-9a-f]+)"', ''.join(open(os.path.join(ROOT, 'deep16', c), encoding='utf-8').read() for c in ('cards.html', 'cards-bots.html', 'cards-table.html', 'cards-join.html')))
+    ok(len(tags) == 24 and all(stamp(os.path.join(ROOT, 'deep16', s)) == v for s, v in tags), 'the four pages\' scripts and styles stamped with their own bytes (else run tools/deep16-build.py): %s' % tags)
     shown(pages['show'])
     for t in (0, 3, 4):
         r = pages[t]

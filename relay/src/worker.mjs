@@ -29,6 +29,7 @@ export class Room {
     this.state = state; this.fast = false;
     this.table = new Table({ L, now: () => Date.now(), word, save: (t) => { state.storage.put('room', t); }, wake: (ms) => { state.storage.setAlarm(Date.now() + ms); }, wait: (ms) => this.fast ? Promise.resolve() : new Promise((ok) => setTimeout(ok, ms)),
       here: (i) => state.getWebSockets().some((w) => this.of(w).seat === i), send: (to, m) => this.send(to, m) });
+    if (typeof WebSocketRequestResponsePair !== 'undefined') state.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); // (a window says 'ping' now and then so nothing between drops a quiet line; Cloudflare answers, and the room sleeps on)
     state.blockConcurrencyWhile(async () => { const t = await state.storage.get('room'); if (t) this.table.load(t); });
   }
   of(w) { return w.deserializeAttachment() || { seat: null }; }
@@ -44,7 +45,7 @@ export class Room {
     return new Response(null, { status: 101, webSocket: theirs });
   }
   webSocketMessage(w, text) {
-    const no = (why) => w.send(JSON.stringify({ t: 'no', why })); let m = null;
+    const no = (why) => w.send(JSON.stringify({ t: 'no', why })); let m = null; if (text === 'ping') { w.send('pong'); return; }
     if (typeof text !== 'string' || text.length > LONG) { w.close(1009, 'too long'); return; }
     const t = Date.now(); if (!w.seen || t - w.seen > 1000) { w.seen = t; w.count = 0; } if (++w.count > 20 && !this.fast) { w.close(1008, 'too many'); return; }
     try { m = JSON.parse(text); } catch (e) { no('What was that?'); return; } if (!m || typeof m !== 'object' || !this.table.r) { no('What was that?'); return; }

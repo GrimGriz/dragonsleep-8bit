@@ -106,6 +106,7 @@ ALL_SCRIPTS = [['dev/snoot-headless-probe.py', 'days=5'], ['dev/bench8.py', 'lym
                ['dev/records-tidy.py', 'selftest'], # (12-11, the records-tidy seat, his "folder the processed": a made-up play-records/ tidied -- records.py's fights and a SINCE by a moved file the same after, nothing lost, a clear and a changed verdict kept out of redundant/; no browser, a second)
                ['dev/scenes-probe.py'], # (11-25, the scenes seat, his "15-17, sure": the scene simulator, deep16/scenes.html, headless -- every REVIEW row and a scene of each kind played by the game's own code, their words and marks, nothing broke, nothing saved; `all` stays by hand)
                ['dev/relay.py', 'check'], # (2027-01-02, the streamed table's relay, relay/: whole games by several windows, none sent another's cards, a room put to sleep and woken; six seconds)
+               ['dev/stream-probe.py'], # (2027-01-02, the streamed table's two pages: a table opened, a host and two viewers sat, a whole game by their own buttons, a drop and a refresh, no hand on the stream)
                ['dev/cards-probe.py'], # (12-24, the card game by itself, deep16/cards.html: its rules one by one, sixty whole games a table, and the page played to an end by its own buttons)
                ['dev/walk8.py', 'leg=gulch', 'n=1', 'check']] # (here-to-there, 10-03: one walk of the shortest leg sure to meet a fight -- 35 steps in the gulch's zone against a countdown of at most 26 -- so the walker can't rot)
 

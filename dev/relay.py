@@ -118,7 +118,7 @@ async def check():
     print('relay: ' + ('RED, %d' % bad if bad else 'GREEN')); return 1 if bad else 0
 
 
-async def up(p, port):
+async def up(p, port, fast=False):
     """the relay behind a real socket: -> (the server to stop, its port)"""
     from aiohttp import web
     live, n = {}, [0]
@@ -128,6 +128,7 @@ async def up(p, port):
         if t is None: await w.close()
         else: await w.send_str(t)
     br, pg, errs = await page(p, out)
+    if fast: await pg.evaluate('() => { FAST = true; }')
     async def handle(req):
         o = req.headers.get('Origin', '')
         if req.headers.get('Upgrade', '').lower() == 'websocket':

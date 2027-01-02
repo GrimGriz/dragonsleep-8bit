@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-page="join">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the relay alone may be spoken to: Cloudflare's, or this PC's own while it is being built (cards-relay.js) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.workers.dev wss://*.workers.dev http://localhost:* ws://localhost:*; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Knaves and Blades: sit down</title>
+<meta name="theme-color" content="#1c0d0c">
+<!-- THE STREAMED TABLE, a player's own window (2027-01-02; cards-stream.js): the letters and a name, then the hand and the buttons of cards.html -->
+<link rel="stylesheet" href="cards.css?v=1d23f1f2d6">
+<link rel="stylesheet" href="cards-stream.css?v=02020d2027">
+</head>
+<body>
+<header><strong>Knaves and Blades</strong><span class="purse"></span>
+<button class="quiet" id="bTable" hidden>The table</button><button class="quiet" id="bRules">Rules</button><button class="quiet" id="bSound" aria-pressed="false">Sound: off</button></header>
+<main>
+<div id="toast" role="status"></div>
+<section id="front">
+ <div id="join"><h1 id="title">Sit down</h1><p id="lead">Four chairs at a table on the stream. Your hand is in this window, and nobody else sees it.</p>
+  <form id="form"><label>The table’s four letters<input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <label>Your name, as the stream will show it<input id="name" name="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+  <p id="why" role="status"></p><button id="sit">Sit down</button></form>
+  <ul id="four"><li>Lay four cards in front of you.</li><li>On your turn, spend numbers to knock out other players’ cards.</li><li>The only king standing when the round ends takes the pot.</li><li>An ace in your hand waits behind your jack. When the jack falls, the ace steps in.</li></ul></div>
+ <div id="room" hidden></div>
+</section>
+<section id="game" hidden>
+ <div class="felt">
+  <div class="rivals" id="rivals"></div>
+  <div class="mid"><div class="pot"><div class="bowl" id="bowl"></div><b id="pot">0</b><span id="ante"></span></div>
+   <div class="word"><div class="say" id="say" aria-live="polite"></div><div class="own" id="own"></div></div></div>
+  <div class="me" id="me"></div>
+  <div class="lbl" id="handLbl"></div><div class="hand" id="hand"></div>
+  <div id="clock"></div><div class="acts" id="acts"></div>
+  <div class="fx" id="fx" aria-hidden="true"></div>
+ </div>
+ <div class="under"><ul class="log" id="log" aria-label="What has happened"></ul></div>
+</section>
+</main>
+<div hidden><div id="leave"></div><button id="bFast"></button></div>
+<dialog id="dlg"></dialog>
+<script src="cards-rules.js?v=f8f48d1ffe"></script>
+<script src="cards-art.js?v=58d3d3f9cd"></script>
+<script src="cards-fx.js?v=8bdbfd43c2"></script>
+<script src="cards-relay.js?v=01244ec688"></script>
+<script src="cards-stream.js?v=4cf9a3f955"></script>
+<script src="cards.js?v=26159b3131"></script>
+</body>
+</html>

@@ -55,8 +55,9 @@ def main():
     if html2 != html:
         write(idx, html2)
     # the card game's page, stamped the same way (12-24: two ships within minutes, and a browser's older script beside a newer page)
-    for cards in (os.path.join(D16, 'cards.html'), os.path.join(D16, 'cards-bots.html')):
-        write(cards, re.sub(r'<script src="([^"]+)"></script>', stamp, open(cards, encoding='utf-8').read()))
+    look = lambda m: '<link rel="stylesheet" href="%s?v=%s">' % (m.group(1), stamp_hash(os.path.join(D16, m.group(1)))) # (their styles too, since 2027-01-02: the streamed table's pages share them)
+    for cards in [os.path.join(D16, c) for c in ('cards.html', 'cards-bots.html', 'cards-table.html', 'cards-join.html')]:
+        write(cards, re.sub(r'<link rel="stylesheet" href="([^"?]+)[^"]*">', look, re.sub(r'<script src="([^"]+)"></script>', stamp, open(cards, encoding='utf-8').read())))
     print('deep16: palette %d colours, %d sheets' % (sum(len(r) for r in pal['ramps'].values()), len(sheets)))
 
 
