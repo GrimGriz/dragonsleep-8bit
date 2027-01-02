@@ -16,7 +16,10 @@ const root = {};
   L.suit = function (c) { return c >> 4; };
   L.isFace = function (c) { return R(c) > 10 && R(c) < 14; };
   L.cost = function (c) { return R(c) > 10 ? 10 : R(c) === 1 ? 2 : R(c); };
-  /* THE ARMED ACE (2026-12-25, Griz: "I think the ace should do 11 damage on the round after it appears if no one spends at least a 2 to take it out"): an ace on deck costs 2
+  /* THE ACE SAVES THE JACK (2027-01-02, Griz, after his first streamed table: "consider attacking a jack with an ace behind it saving the Jack and discarding the ace"; his go on building it
+     with the kill kept): a jack knocked down with an ace in his owner's hand stands where he stood, the ace is discarded for him, and it still kills a face card of the attacker's. So no ace
+     comes to the table any more, and what follows here and in L.keeps about one standing there is only for a table saved before that day.
+     THE ARMED ACE, as it was (2026-12-25, Griz: "I think the ace should do 11 damage on the round after it appears if no one spends at least a 2 to take it out"): an ace on deck costs 2
      to knock out, attacks as a 1 the round it appears, and as 11 from the next. It comes to the table one way, stepping in for a fallen jack, and only that first strike passes a
      jack ("I like aces only ignoring Jack 'taunt' when they're first triggered. Kill the king then the jack next round if they've left your ace alone."): nobody lays one. `born` is the round each slot's card came to the table (the opening deal's is round 1). */
   L.armed = function (S, i, k) { var p = S.P[i]; return p.front[k] != null && R(p.front[k]) === 1 && !!p.born && S.round > p.born[k]; };
@@ -74,7 +77,7 @@ const root = {};
       if (!free && p.front[i] != null && row[i] !== p.front[i]) return 'a card on deck stays';
       if (row[i] == null) continue;
       if (R(row[i]) === 14) return 'a joker is never laid';
-      if (R(row[i]) === 1 && p.front.indexOf(row[i]) < 0) return 'an ace is never laid: he waits for your jack to fall';
+      if (R(row[i]) === 1 && p.front.indexOf(row[i]) < 0) return 'an ace is never laid: he waits in your hand to save a jack';
       var k = pool.indexOf(row[i]); if (k < 0) return 'not your card';
       pool.splice(k, 1); used++;
     }
@@ -110,7 +113,7 @@ const root = {};
     o.front[a.at] = null; o.hitBy = i;
     var ace = R(ev.card) === 11 ? o.hand.filter(function (c) { return R(c) === 1; })[0] : null;
     if (ace != null) {
-      o.hand.splice(o.hand.indexOf(ace), 1); o.front[a.at] = ace; if (o.born) o.born[a.at] = Math.max(1, S.round); o.hand.push(ev.card); ev.ace = true; if (o.aces) o.aces--;
+      o.hand.splice(o.hand.indexOf(ace), 1); o.front[a.at] = ev.card; S.disc.push(ace); ev.ace = true; ev.shield = ace; if (o.aces) o.aces--;
       var f = [13, 12, 11].map(function (r) { return ranksAt(p.front, r); }).filter(function (k) { return k >= 0; })[0]; // (the king first, then the queen, then the jack)
       if (f != null) { ev.slain = p.front[f]; S.disc.push(p.front[f]); p.front[f] = null; }
     } else {
@@ -145,6 +148,14 @@ const root = {};
      the ball"; then "Have at least a face card on deck"; "Yes, build Holding Court and the tells, then ship"): a king comes out -- laid, or brought out by a joker's swap;
      the opening deal calls none -- and everyone else with no face card on deck pays the ante again into the pot, or what they have left. */
   L.dressed = function (p) { return p.front.some(function (c) { return c != null && L.isFace(c); }); };
+  /* COME TO COURT (2027-01-02, Griz: "Consider allowing people with a face card and a slot available to bring a face card to court in leiu of the peasant tax"): one who would pay, with an
+     open slot and a face card in hand, may put it there instead, whosever turn it is. A king brought so holds no court of his own, but he is a king on the table like any other. */
+  L.courtiers = function (S, j) { var p = S.P[j]; return p.out || L.dressed(p) || p.front.indexOf(null) < 0 ? [] : p.hand.filter(L.isFace); };
+  L.comeBad = function (S, j, c) { return L.courtiers(S, j).indexOf(c) < 0 ? 'no such face card to bring to court' : null; };
+  L.come = function (S, j, c) {
+    var bad = L.comeBad(S, j, c); if (bad) throw new Error('court: ' + bad);
+    var p = S.P[j], k = p.front.indexOf(null); p.hand.splice(p.hand.indexOf(c), 1); p.front[k] = c; if (p.born) p.born[k] = Math.max(1, S.round); return { t: 'came', i: j, card: c };
+  };
   L.court = function (S, i, kings0) {
     if (L.kings(S.P[i]) <= kings0) return null;
     var a = L.ante(S), ev = { t: 'court', i: i, ante: a, paid: [] };
@@ -176,7 +187,7 @@ const root = {};
       P: S.P.map(function (p) { return { name: p.name, front: p.front.slice(), held: p.hand.length, silver: p.silver, out: p.out, hitBy: p.hitBy, aces: p.aces, armed: p.front.map(function (c, k) { return L.armed(S, S.P.indexOf(p), k); }) }; }) };
   };
 
-  /* THE TABLE. hooks: ask(kind, i, S) -> the answer (or a promise): 'lay' a row, 'swap' a row or null, 'joker' true/false, 'hit' an attack or null;
+  /* THE TABLE. hooks: ask(kind, i, S) -> the answer (or a promise): 'court' a face card from the hand or null, 'lay' a row, 'swap' a row or null, 'joker' true/false, 'hit' an attack or null;
      tell(ev, S) -> shown (or a promise); round(S) -> true stops the game there (the player walks); left(S), once somebody is out, the same. Plays from S as it stands at a round's start. */
   /* THE HOUSE (2026-12-25, Griz: "Yes to stack and rake"; of leaving only when a pot is taken, the gamblers too: "Yes"). Only a table in the Hex has it: S.house = { rake: 0.05,
      up: [the chairs that may get up] }. The cut is taken off each pot won, whole silver, rounded down. A gambler holding twice the buy-in may get up as a pot is taken, one time in
@@ -205,9 +216,13 @@ const root = {};
       }
       var A = L.alive(S);
       if (A.length < 2) {
-        var cutE = A.length ? L.cut(S, S.pot) : 0; S.end = { win: A.length ? A[0] : null, pot: S.pot - cutE };
-        if (A.length) S.P[A[0]].silver += S.pot - cutE; // (the last one sitting takes what is in the middle; nobody left, the house does)
-        S.pot = 0; await tell({ t: 'end', win: S.end.win, pot: S.end.pot }, S); break;
+        // the last one sitting takes what is in the middle. NOBODY LEFT (2027-01-02: his first table's 74 silver went to the house): of those who just failed to pay, whoever has the most left takes it,
+        // and two with the same split it, an odd coin to the one nearer the lead. `win` is null only for a split
+        var cutE = L.cut(S, S.pot), most = A.length ? 0 : Math.max.apply(null, gone.map(function (q) { return S.P[q].silver; })), T = A.length ? A : gone.filter(function (q) { return S.P[q].silver === most; }), N = S.P.length;
+        T = T.slice().sort(function (x, y) { return (x - S.lead + N) % N - (y - S.lead + N) % N; }); var rest = S.pot - cutE;
+        S.end = { win: T.length === 1 ? T[0] : null, pot: rest, broke: !A.length, split: T.length > 1 ? T : null };
+        T.forEach(function (q, x) { S.P[q].silver += Math.floor(rest / T.length) + (x < rest % T.length ? 1 : 0); S.P[q].out = false; });
+        S.pot = 0; await tell({ t: 'end', win: S.end.win, pot: rest, broke: S.end.broke, split: S.end.split }, S); break;
       }
       if (gone.length && hooks.left && await hooks.left(S)) return S; // (the player is out: the rest is not played for nobody)
       if (S.P[S.lead].out) { do { S.lead = (S.lead + 1) % S.P.length; } while (S.P[S.lead].out); }
@@ -227,10 +242,10 @@ const root = {};
         await tell({ t: 'turn', i: i }, S);
         // THE ROW FILLED FIRST (2027-01-02, Griz: "my attack row can get wiped before my turn and leave me nothing to attack with"; "build both"): only when nothing left on it can attack. No card is
         // drawn for it, and what is open at the turn's end is filled then as ever
-        if (L.gaps(S.P[i]) && !L.ready(S, i).length) { S.turn.first = true; var kf = L.kings(S.P[i]); L.lay(S.P[i], await ask('lay', i, S), false, S.round); S.turn.first = false; await tell({ t: 'laid', i: i, first: true }, S); if ((ev = L.court(S, i, kf))) await tell(ev, S); }
+        if (L.gaps(S.P[i]) && !L.ready(S, i).length) { S.turn.first = true; var kf = L.kings(S.P[i]); L.lay(S.P[i], await ask('lay', i, S), false, S.round); S.turn.first = false; await tell({ t: 'laid', i: i, first: true }, S); await holdCourt(i, kf); }
         while (L.ready(S, i).length && (a = await ask('hit', i, S))) { ev = L.hit(S, i, a); await tell(ev, S); }
         var k0 = L.kings(S.P[i]); // (the attack first, then the row filled and the hand drawn: at the end of the turn since 12-25)
-        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S), false, S.round); await tell({ t: 'laid', i: i }, S); if ((ev = L.court(S, i, k0))) await tell(ev, S); }
+        if (L.gaps(S.P[i])) { L.lay(S.P[i], await ask('lay', i, S), false, S.round); await tell({ t: 'laid', i: i }, S); await holdCourt(i, k0); }
         if (!S.P[i].out) L.draw(S, S.P[i]); // (one taken from the table in the middle of his turn draws nothing: the cheat, cards.js THE SHARP)
       }
       S.turn = null;
@@ -244,8 +259,14 @@ const root = {};
     return S;
     async function playJoker(j) {
       await tell(L.joker(S, j), S);
-      var row = await ask('swap', j, S), was = L.kings(S.P[j]), c;
-      if (row) { L.lay(S.P[j], row, true, S.round); await tell({ t: 'swapped', i: j }, S); if ((c = L.court(S, j, was))) await tell(c, S); }
+      var row = await ask('swap', j, S), was = L.kings(S.P[j]);
+      if (row) { L.lay(S.P[j], row, true, S.round); await tell({ t: 'swapped', i: j }, S); await holdCourt(j, was); }
+    }
+    // a king out: round from his chair, whoever may bring a face card is asked, then the rest pay
+    async function holdCourt(i, was) {
+      if (L.kings(S.P[i]) <= was) return;
+      for (var q = 1, n = S.P.length; q < n; q++) { var j = (i + q) % n, c = L.courtiers(S, j).length ? await ask('court', j, S) : null; if (c != null) await tell(L.come(S, j, c), S); }
+      var e = L.court(S, i, was); if (e) await tell(e, S);
     }
   };
 
@@ -298,6 +319,7 @@ const root = {};
     };
     B.lay = function (v) { return B.row(v, false); };
     B.swap = function (v) { return B.row(v, true); };
+    B.court = function (v) { return v.hand.filter(L.isFace).sort(function (a, b) { return R(a) - R(b); })[0]; }; // (a jack before a queen, a king only when he is all there is)
     B.joker = function (v) {
       var rk = rivalKings(v), po = v.pot / v.ante;
       if (v.claim != null) return true;                           // somebody's joker is down: answer it
@@ -331,7 +353,7 @@ const root = {};
             if (R(c) === 11) {
               if (L.has(o.front, 13) && total - sum >= 10 && (!w.read || now === i || ks[v.me])) s += w.hunt * 0.8;  // (the king behind him is in reach)
               var p = o.read != null ? o.read : o.aces ? 1 : Math.min(0.75, o.held * 0.075);
-              s -= w.fear * p * (1 + mine.length + (mine.indexOf(13) >= 0 ? 2 : 0));
+              s -= w.fear * p * (1 + mine.length + (mine.indexOf(13) >= 0 ? 2 : 0)) + (w.fear ? p * w.kill : 0); // (and with an ace behind him he won't fall at all)
             }
             if (L.isFace(c) && L.has(v.hand, 13) && o.front.filter(function (x) { return x != null && L.isFace(x); }).length === 1) s += 0.5; // (a king in hand: their last face card down, they pay at his court)
             if (o.silver === top) s += w.rich;
@@ -371,6 +393,7 @@ const root = {};
       try {
         a = spec[kind](L.view(S, i), T);
         if (kind === 'joker') a = !!a;
+        else if (kind === 'court') { a = a == null ? null : a; bad = a == null ? null : L.comeBad(S, i, a); }
         else if (kind === 'hit') { if (a) { a = { from: [].concat(a.from), to: a.to, at: a.at, queen: !!a.queen }; bad = L.hitBad(S, i, a); } else a = null; }
         else if (kind === 'swap' && a == null) a = null;
         else { a = [].concat(a).map(function (c) { return R(c || 0) === 1 && S.P[i].front.indexOf(c) < 0 ? null : c; }); bad = L.layBad(S.P[i], a, kind === 'swap'); } // (an ace out of the hand is a slot left empty: the bots sent before 12-25 laid one when they had nothing else)

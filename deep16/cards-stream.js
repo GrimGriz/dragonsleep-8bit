@@ -72,7 +72,7 @@
   // one happening, its chairs turned. A joker's `from` is chairs, an attack's is its own four slots
   function turned(e) {
     var o = Object.assign({}, e), pairs = function (x) { return x.map(function (p) { return [at(p[0]), p[1]]; }); };
-    ['i', 'to', 'over', 'win', 'claim'].forEach(function (k) { if (o[k] != null) o[k] = at(o[k]); }); if (o.paid) o.paid = pairs(o.paid); if (o.t === 'joker') o.from = pairs(o.from); return o;
+    ['i', 'to', 'over', 'win', 'claim'].forEach(function (k) { if (o[k] != null) o[k] = at(o[k]); }); if (o.paid) o.paid = pairs(o.paid); if (o.split) o.split = o.split.map(at); if (o.t === 'joker') o.from = pairs(o.from); return o;
   }
   // the state cards.js draws from, made of what was told. What was not told is not there: a rival's hand is so many blanks
   function table() {
@@ -97,7 +97,7 @@
   // StreamYard gives a page no way to move its layout, so the table moves itself: in on the one whose turn it is, on both ends of an attack, out again for the pot and the jokers
   function lean(ev) {
     if (!BIG || still) return; var x = 0.5, y = 0.5, z = 1, s = function (i) { return [i === 0 || i === 3 ? 0.2 : 0.8, i < 2 ? 0.27 : 0.73]; };
-    if (ev.t === 'turn') { var a = s(ev.i); x = a[0]; y = a[1]; z = 1.3; } else if (ev.t === 'hit') { var b = s(ev.i), c = s(ev.to); x = (b[0] + c[0]) / 2; y = (b[1] + c[1]) / 2; z = b[0] === c[0] || b[1] === c[1] ? 1.12 : 1; } else if (ev.t === 'laid' || ev.t === 'swapped') return;
+    if (ev.t === 'turn') { var a = s(ev.i); x = a[0]; y = a[1]; z = 1.3; } else if (ev.t === 'hit') { var b = s(ev.i), c = s(ev.to); x = (b[0] + c[0]) / 2; y = (b[1] + c[1]) / 2; z = b[0] === c[0] || b[1] === c[1] ? 1.12 : 1; } else if (ev.t === 'laid' || ev.t === 'swapped' || ev.t === 'came') return;
     var f = $('cam'), W = f.offsetWidth, H = f.offsetHeight, far = function (p, w) { return Math.max(w - w * z, Math.min(0, w / 2 - p * w * z)); }; f.style.transform = 'translate(' + far(x, W) + 'px,' + far(y, H) + 'px) scale(' + z + ')'; f.dataset.at = ev.t + ':' + (ev.i == null ? '' : ev.i);
   }
   setInterval(function () {
@@ -106,7 +106,7 @@
   }, 250);
 
   // ------------------------------------------------------------ before a game and after it
-  function last() { var l = t.last; return l ? (l.name ? l.name + ' clears the table in ' + l.rounds + ' rounds.' : 'Nobody can pay, and the house takes the pot.') : ''; }
+  function last() { var l = t.last; return !l ? '' : l.split ? l.split.join(' and ') + ' split the last pot after ' + l.rounds + ' rounds.' : !l.name ? 'The table is clear.' : l.name + (l.broke ? ' takes the last pot after ' : ' clears the table in ') + l.rounds + ' rounds.'; }
   function front() {
     asking = null; off(); C.S = null; shown = ''; $('game').hidden = true; $('front').hidden = false; document.documentElement.classList.remove('on'); if (BIG) { bigFront(); return; }
     var b = $('room'), host = h && h.host; b.textContent = ''; if (seat == null) return; form(false); b.append(el('h1', t.last ? 'The table is clear' : 'You\u2019re sitting'));

@@ -9,8 +9,8 @@
 <title>Knaves and Blades: sit down</title>
 <meta name="theme-color" content="#1c0d0c">
 <!-- THE STREAMED TABLE, a player's own window (2027-01-02; cards-stream.js): the letters and a name, then the hand and the buttons of cards.html -->
-<link rel="stylesheet" href="cards.css?v=1d23f1f2d6">
-<link rel="stylesheet" href="cards-stream.css?v=02020d2027">
+<link rel="stylesheet" href="cards.css?v=e6a299f9da">
+<link rel="stylesheet" href="cards-stream.css?v=b7658d66e1">
 </head>
 <body>
 <header><strong>Knaves and Blades</strong><span class="purse"></span>
@@ -22,7 +22,7 @@
   <form id="form"><label>The table’s four letters<input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
   <label>Your name, as the stream will show it<input id="name" name="name" maxlength="14" autocomplete="off" spellcheck="false"></label>
   <p id="why" role="status"></p><button id="sit">Sit down</button></form>
-  <ul id="four"><li>Lay four cards in front of you.</li><li>On your turn, spend numbers to knock out other players’ cards.</li><li>The only king standing when the round ends takes the pot.</li><li>An ace in your hand waits behind your jack. When the jack falls, the ace steps in.</li></ul></div>
+  <ul id="four"><li>Lay four cards in front of you.</li><li>On your turn, spend numbers to knock out other players’ cards.</li><li>The only king standing when the round ends takes the pot.</li><li>An ace in your hand saves your jack, and kills one of the attacker’s face cards.</li></ul></div>
  <div id="room" hidden></div>
 </section>
 <section id="game" hidden>
@@ -40,11 +40,11 @@
 </main>
 <div hidden><div id="leave"></div><button id="bFast"></button></div>
 <dialog id="dlg"></dialog>
-<script src="cards-rules.js?v=f8f48d1ffe"></script>
+<script src="cards-rules.js?v=29c71714c3"></script>
 <script src="cards-art.js?v=58d3d3f9cd"></script>
 <script src="cards-fx.js?v=8bdbfd43c2"></script>
 <script src="cards-relay.js?v=09636984ab"></script>
-<script src="cards-stream.js?v=4cf9a3f955"></script>
-<script src="cards.js?v=8b558dbbc3"></script>
+<script src="cards-stream.js?v=29e1ffdc78"></script>
+<script src="cards.js?v=d323622427"></script>
 </body>
 </html>

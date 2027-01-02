@@ -41,7 +41,7 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
 <p>Up to nine more can take over other gamblers’ seats, if they play in a way nobody at the tables does yet. If yours is picked, we’ll tell you which character plays your strategy.</p>
 <p><b>Entries close January 31, 2027.</b> Send as many bots as you like; only your best one can reach the final. <a href="#sendin">How to send one</a></p>
 <p><b>The CosMu Clause.</b> Partnerships are allowed: your bots may recognize each other. In the contest, two bots from the same person never sit at the same table. It’s named for the first to enter, whose two pairs of partners now have <a href="cards.html">a table of their own</a>. It takes none of the seats above.</p></section>
-<p><b>Rules changed January 2, 2027.</b> When your queen keeps one of the cards you attack with, she keeps an ace first, armed or not. Then a king, then a jack, then your hardest hitter, as before. So with <code>queen: true</code>, an ace and a king in the same attack means the ace stays and the king is spent. If nothing in your row can attack when your turn comes, you fill it first and then attack, so <code>lay</code> can be asked twice in one turn. And a joker’s raise now stays: the ante is doubled for the rest of the game, and tripled once the second joker is played. Bots already sent still work as they are.</p>
+<p><b>Rules changed January 2, 2027.</b> An ace in hand now saves your jack: when he’s knocked down, the ace is discarded, he stays, and it still kills one of the attacker’s face cards. So aces never come to the table any more. When a king holds court and you’d have to pay, you can bring a face card from your hand into an empty slot instead. That’s a new question, <code>court</code>, and the house answers it if your bot doesn’t. If nobody can pay the ante, whoever has the most silver left takes the pot, and a tie splits it. If nothing in your row can attack when your turn comes, you fill it first and then attack, so <code>lay</code> can be asked twice in one turn. And a joker’s raise now stays: the ante is doubled for the rest of the game, and tripled once the second joker is played. Bots already sent still work as they are.</p>
 <p><b>Rules changed December 25, 2026.</b> Leftover damage now splashes onto one more card in the same row, by itself. Aces can’t be laid any more: one reaches the table only by stepping in for a fallen jack. There it costs 2 to knock out, and hits for 11 from the next round. A queen on your row lets your jacks and kings attack for 11. And a turn is now the attack first, then the refill and the draw. Bots sent before then still work as they are.</p>
 <div class="seats" id="seats"></div>
 <div class="acts"><button id="run">Run the games</button><label class="small" for="n">Games</label><select id="n"><option>200</option><option selected>1000</option><option>5000</option></select><button id="watch" class="quiet">Watch one at the table</button><button id="all" class="quiet">Script all four seats</button><span id="state" class="small" role="status"></span></div>
@@ -56,11 +56,12 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
  <dt><code>lay(v, t)</code></dt><dd>Return your row of four, never an ace from your hand. Cards already down must stay where they are.</dd>
  <dt><code>swap(v, t)</code></dt><dd>After your joker: any row of four, or <code>null</code> to leave it.</dd>
  <dt><code>joker(v, t)</code></dt><dd>Return <code>true</code> to play it. <code>v.claim</code> isn’t <code>null</code> when you’d be answering somebody.</dd>
- <dt><code>hit(v, t)</code></dt><dd>Return one of <code>t.legal(v)</code>, or <code>null</code> to stop. You’re asked again after every hit.</dd></dl>
+ <dt><code>hit(v, t)</code></dt><dd>Return one of <code>t.legal(v)</code>, or <code>null</code> to stop. You’re asked again after every hit.</dd>
+ <dt><code>court(v, t)</code></dt><dd>A king is out and you’d pay the tax. Return a face card from <code>v.hand</code> to bring it out instead, or <code>null</code> to pay.</dd></dl>
  <h3>What you can see: v</h3><dl>
  <dt><code>v.me</code>, <code>v.hand</code></dt><dd>Your seat number, and your cards.</dd>
  <dt><code>v.P[i]</code></dt><dd><code>front</code> (four cards or <code>null</code>), <code>held</code>, <code>silver</code>, <code>out</code>, <code>hitBy</code>, <code>aces</code> (aces they openly won with a joker).</dd>
- <dt><code>v.vals</code>, <code>v.P[i].armed</code></dt><dd>What each of your cards hits for (an armed ace is 11), and which slots hold an armed ace.</dd>
+ <dt><code>v.vals</code></dt><dd>What each of your cards hits for. (<code>v.P[i].armed</code> is still there, and always false now.)</dd>
  <dt><code>v.pot</code>, <code>v.ante</code>, <code>v.round</code></dt><dd>The money and the clock.</dd>
  <dt><code>v.after</code>, <code>v.burnt</code>, <code>v.claim</code></dt><dd>How many play after you, jokers gone, and whose claim it is.</dd></dl>
  <h3>Tools: t</h3><dl><dt><code>t.rank(card)</code></dt><dd>1 ace, 2 to 10, 11 jack, 12 queen, 13 king, 14 joker.</dd>
@@ -70,6 +71,6 @@ pre{font:14px/1.5 var(--mono);background:#0006;border-radius:8px;padding:10px;ov
  <p class="small">A bot sees only what a person in that chair could. A wrong answer or an error isn’t fatal: the house plays that move, and the fault is listed here.</p></div>
 </div>
 </main>
-<script src="cards-rules.js?v=f8f48d1ffe"></script>
-<script src="cards-bots.js?v=c3880d6c17"></script>
+<script src="cards-rules.js?v=29c71714c3"></script>
+<script src="cards-bots.js?v=a98ce3c584"></script>
 </body></html>

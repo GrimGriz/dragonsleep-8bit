@@ -13,7 +13,7 @@
      for the separate card game". The rules and the gamblers: cards-rules.js; this page and its play: cards.js; checked by dev/cards-probe.py. It loads nothing of the
      game's but its portraits, and keeps its own purse (localStorage deep16.loneking.v1): no save of the game is read or written.
      cards.html?probe plays it by itself for the check. The name is a draft. -->
-<link rel="stylesheet" href="cards.css?v=1d23f1f2d6">
+<link rel="stylesheet" href="cards.css?v=e6a299f9da">
 </head>
 <body>
 <header><strong>Knaves and Blades</strong><span class="purse" id="purse"></span>
@@ -32,14 +32,14 @@
  </div>
  <div class="leave" id="leave"></div>
  <div class="under"><ul class="log" id="log" aria-label="What has happened"></ul>
-  <div class="help"><b>Jack</b> guards his row, and the cards behind him are shaded: hit him first. <b>Queen</b> lets your jacks and kings attack for 11, and keeps one attacker a turn, an ace before any other. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again. <b>Ace</b> in hand takes a fallen jack’s place and kills one of the attacker’s face cards; you never lay one. Left alone, he hits for 11 from the next round, and costs 2 to knock out. What an attack has left over can <b>splash</b> onto one more card. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the rest of the table; the second triples it. Face cards cost 10, and attack only beside a queen.</div></div>
+  <div class="help"><b>Jack</b> guards his row, and the cards behind him are shaded: hit him first. <b>Queen</b> lets your jacks and kings attack for 11, and keeps one attacker a turn. <b>King</b>, if he is the only one on the table when the round ends, takes the pot. When he comes out he <b>holds court</b>, and anyone with no face card on deck pays the ante again, or brings one from their hand into an empty slot. <b>Ace</b> in hand saves your jack: it’s discarded, he stays, and it kills one of the attacker’s face cards. You never lay one. What an attack has left over can <b>splash</b> onto one more card. <b>Joker</b> burns every ace in hand and claims the pot if no king is out, and doubles the ante for the rest of the table; the second triples it. Face cards cost 10, and attack only beside a queen.</div></div>
 </section>
 </main>
 <dialog id="dlg"></dialog>
 <script src="cards-guests.js?v=20b2ec10ef"></script>
-<script src="cards-rules.js?v=f8f48d1ffe"></script>
+<script src="cards-rules.js?v=29c71714c3"></script>
 <script src="cards-art.js?v=58d3d3f9cd"></script>
 <script src="cards-fx.js?v=8bdbfd43c2"></script>
-<script src="cards.js?v=8b558dbbc3"></script>
+<script src="cards.js?v=d323622427"></script>
 </body>
 </html>

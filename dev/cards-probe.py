@@ -114,8 +114,8 @@ async def tricks(br, base):
     async def to(pg, f, want): # (the page's own buttons till it asks for an attack, or for a row: by the clock, since a dealt game may take five or six rounds to it)
         end = time.monotonic() + 90; k = ''
         while time.monotonic() < end:
-            k = await f.evaluate("""(want) => { if (document.getElementById('dlg').open) return 'box'; var a = document.getElementById('acts'), t = a.textContent, g = document.getElementById('go'), k = /Lay these/.test(t) ? 'lay' : /End my turn|Done attacking/.test(t) ? 'hit' : /Hold it/.test(t) ? 'joker' : /Done/.test(t) ? 'swap' : ''; if (!g || (k === want && CARDS.S.dealt)) return g ? k : '';
-              if (k === 'lay') { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); } else if (k === 'joker') a.children[1].click(); else if (k === 'swap') g.click(); else if (k === 'hit') g.click(); return ''; }""", want)
+            k = await f.evaluate("""(want) => { if (document.getElementById('dlg').open) return 'box'; var a = document.getElementById('acts'), t = a.textContent, g = document.getElementById('go'), k = /Lay these/.test(t) ? 'lay' : /End my turn|Done attacking/.test(t) ? 'hit' : /Hold it/.test(t) ? 'joker' : /Done/.test(t) ? 'swap' : /Pay [0-9]/.test(t) ? 'court' : ''; if (!g || (k === want && CARDS.S.dealt)) return g ? k : '';
+              if (k === 'lay') { for (var n = 0; n < 5 && document.getElementById('go').disabled; n++) { var q = document.querySelectorAll('#hand button.card'); if (!q.length) break; q[q.length - 1].click(); } document.getElementById('go').click(); } else if (k === 'joker') a.children[1].click(); else if (k === 'swap') g.click(); else if (k === 'hit' || k === 'court') g.click(); return ''; }""", want)
             if k == want: return True
             await pg.wait_for_timeout(50)
         raise RuntimeError('the table never asked for %s in 90 seconds; it stood at %r' % (want, k))
@@ -216,7 +216,7 @@ def shown(r):
     pays = [(x['kind'], x['list']) for x in r['seen'] if x['t'] == 'pay']; rest = [x for x in r['seen'] if x['t'] != 'pay']; take = [x for x in rest if x['t'] == 'take']
     ok([k for k, _ in pays] == ['ante', 'stake', 'stake', 'tax'] and pays[3][1] == [[3, 6]] and all(len(q) == 4 for _, q in pays[:3]), 'the round shown: the ante, two jokers\' stakes and the peasant tax each go to the pot as what they are: %s' % pays)
     ok(len(take) == 1 and take[0]['i'] == 3 and take[0]['n'] == 14 + sum(n for _, q in pays for _, n in q), 'and the pot that goes to its winner is every coin of them and what was there before: %s' % take)
-    ok([x['t'] for x in rest] == ['burn', 'steal', 'kept', 'take'] and rest[0]['from'] == [[0, 1], [2, 1]] and rest[1] == {'t': 'steal', 'i': 3, 'n': 2} and rest[2]['ace'], 'the first joker burns the two aces held, the second takes them, the queen keeps the ace: %s' % rest)
+    ok([x['t'] for x in rest] == ['burn', 'steal', 'kept', 'take'] and rest[0]['from'] == [[0, 1], [2, 1]] and rest[1] == {'t': 'steal', 'i': 3, 'n': 2} and not rest[2]['ace'], 'the first joker burns the two aces held, the second takes them, the queen keeps the jack: %s' % rest)
     ok(any('joker wakes' in t for t in r['said']), 'and the last king\'s fall waking the joker is said')
 
 

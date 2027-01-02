@@ -14,10 +14,10 @@
 import { named } from './names.mjs';
 
 export const CLOCK = 45000, GONE = 20000, KEEP = 3 * 3600 * 1000;
-const PACE = { ante: 1000, turn: 450, laid: 450, joker: 4000, court: 1900, swapped: 700, hit: 1050, ace: 2450, pot: 2100, out: 1400, end: 1700 }; // (the page's own pauses, cards.js tell)
+const PACE = { ante: 1000, turn: 450, laid: 450, joker: 4000, court: 1900, came: 1100, swapped: 700, hit: 1050, ace: 2450, pot: 2100, out: 1400, end: 1700 }; // (the page's own pauses, cards.js tell)
 // what each happening may say, and no other word of it
 const SAY = { dealt: [], ante: ['ante'], turn: ['i'], laid: ['i', 'first'], swapped: ['i'], burnt: ['n'], joker: ['i', 'second', 'over', 'aces', 'from', 'paid', 'mult', 'each'], court: ['i', 'ante', 'paid'],
-  hit: ['i', 'to', 'at', 'from', 'card', 'used', 'kept', 'ace', 'slain', 'splash', 'splashAt', 'sum', 'armed'], pot: ['win', 'pot', 'kings', 'joker', 'claim', 'cut'], out: ['i', 'left'], end: ['win', 'pot'] };
+  hit: ['i', 'to', 'at', 'from', 'card', 'used', 'kept', 'ace', 'slain', 'splash', 'splashAt', 'sum', 'armed', 'shield'], came: ['i', 'card'], pot: ['win', 'pot', 'kings', 'joker', 'claim', 'cut'], out: ['i', 'left'], end: ['win', 'pot', 'broke', 'split'] };
 const STYLES = ['miser', 'brawler', 'vulture', 'counter'], BOTS = ['Casper', 'Talmok', 'Vera', 'Korvin'];
 const copy = (x) => JSON.parse(JSON.stringify(x)), whole = (n, top) => Number.isInteger(n) && n >= 0 && n < top;
 
@@ -88,7 +88,7 @@ export class Table {
       });
     } catch (e) { up(); if (mine()) { r.phase = 'lobby'; r.snap = null; this.S = null; this.keep(); this.o.send('table', { t: 'no', why: 'The game broke, and the table is clear: ' + String(e && e.message).slice(0, 120) }); this.show(); } return; }
     up(); if (!mine()) return;
-    r.phase = 'over'; r.last = { win: S.end && S.end.win, name: S.end && S.end.win != null ? r.seats[S.end.win].name : null, rounds: S.round, silver: S.P.map((p) => p.silver) }; r.snap = null; r.said = []; this.ask = null; this.S = null; this.keep(); this.show();
+    r.phase = 'over'; r.last = { win: S.end && S.end.win, name: S.end && S.end.win != null ? r.seats[S.end.win].name : null, broke: !!(S.end && S.end.broke), split: S.end && S.end.split ? S.end.split.map((i) => r.seats[i].name) : null, rounds: S.round, silver: S.P.map((p) => p.silver) }; r.snap = null; r.said = []; this.ask = null; this.S = null; this.keep(); this.show();
   }
   // a question put to a person: answered by them, or for them when their time is up
   put(kind, i, bot, was) { return new Promise((ok) => {
@@ -109,6 +109,7 @@ export class Table {
     const a = this.ask, S = this.S, L = this.L; if (!a || a.i !== i || m.n !== a.n) return 'That question has passed.';
     let v = null;
     if (a.kind === 'joker') v = m.a === true;
+    else if (a.kind === 'court') { if (m.a != null) { const bad = L.comeBad(S, i, m.a); if (bad) return bad; v = m.a; } }
     else if (a.kind === 'hit') {
       if (m.a != null) { const h = m.a; if (!Array.isArray(h.from) || h.from.length > 4 || !h.from.every((k) => whole(k, 4)) || !whole(h.to, 4) || !whole(h.at, 4)) return 'That is not an attack.'; v = { from: h.from.slice(), to: h.to, at: h.at, queen: h.queen === true }; const bad = L.hitBad(S, i, v); if (bad) return bad; }
     } else if (m.a != null || a.kind === 'lay') { if (!Array.isArray(m.a) || m.a.length !== 4 || !m.a.every((c) => c === null || whole(c, 64))) return 'four slots'; v = m.a.slice(); const bad = L.layBad(S.P[i], v, a.kind === 'swap'); if (bad) return bad; }
@@ -124,7 +125,7 @@ export class Table {
     const o = { t: 'table', code: r.code, phase: r.phase, clock: r.clock, last: r.last, seats: r.seats.map((q) => q && { name: q.name, bot: q.bot, host: q.host, away: !!q.gone }) };
     if (S) Object.assign(o, { pot: S.pot, base: S.base, round: S.round, ante: S.round ? L.ante(S) : S.base, lead: S.lead, claim: S.claim, burnt: S.burnt, limbo: S.limbo.length, owner: S.round ? L.owner(S) : null, turn: S.turn ? { i: S.turn.i, tapped: S.turn.tapped.slice() } : null,
       P: S.P.map((p, i) => ({ front: p.front.slice(), held: p.hand.length, silver: p.silver, out: p.out, aces: p.aces, armed: p.front.map((c, k) => L.armed(S, i, k)) })),
-      waiting: a && a.kind !== 'joker' ? { i: a.i, left: this.time(a) } : null }); // (only whoever holds a joker is asked about one: who is asked would say who holds it)
+      waiting: a && a.kind !== 'joker' && a.kind !== 'court' ? { i: a.i, left: this.time(a) } : null }); // (only whoever holds a joker is asked about one, and only a face card in hand may come to court: who is asked would say who holds it)
     return o;
   }
   hand(i) {

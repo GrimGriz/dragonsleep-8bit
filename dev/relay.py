@@ -62,8 +62,8 @@ CHECK = r"""async () => {
   ok(all.every((w) => !w.bad.length) && h.hands > 20, 'every window is sent its own cards and nobody else\'s, field by field, ' + all.reduce((n, w) => n + w.log.length, 0) + ' messages: ' + (all.map((w) => w.bad[0]).filter(Boolean)[0] || 'clean'));
   ok([scr, thief].every((w) => w.log.every((x) => !/"hand"|"view"|"key"|"seed"|"deck"|"rng"/.test(x))) && !all.some((w) => w.log.some((x) => x.includes(c.host))), 'the window on the stream never hears a hand, a key, the pile or the host\'s word');
   const jk = []; // who is asked about a joker is not said to the others
-  for (let g = 0; g < 12 && jk.length < 3; g++) { h.say({ t: 'start' }); await until(() => scr.table.phase === 'play'); while (scr.table.phase === 'play') { const q = R.rooms[c.code].obj.table; if (q.ask && q.ask.kind === 'joker') jk.push(q.table().waiting); await nap(0); } }
-  ok(jk.length && jk.every((x) => x === null), 'nobody is told who is being asked about a joker (' + jk.length + ' seen)');
+  for (let g = 0; g < 12 && jk.length < 3; g++) { h.say({ t: 'start' }); await until(() => scr.table.phase === 'play'); while (scr.table.phase === 'play') { const q = R.rooms[c.code].obj.table; if (q.ask && (q.ask.kind === 'joker' || q.ask.kind === 'court')) jk.push(q.table().waiting); await nap(0); } }
+  ok(jk.length && jk.every((x) => x === null), 'nobody is told who is being asked about a joker, or to court (' + jk.length + ' seen)');
 
   const loud = await win(c.code), rm = R.room(c.code); rm.fast = false; for (let k = 0; k < 30 && loud.sock.open; k++) loud.say({ t: 'answer' }); await nap(30); rm.fast = true; ok(loud.shut, 'a window that will not stop talking is shut');
 

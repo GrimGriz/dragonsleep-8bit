@@ -64,9 +64,18 @@ async def game(T, P, m):
     def own(pg, n): return all(json.loads(x)['seat'] == n for x in pg.heard if '"t":"hand"' in x)
     ok(own(G, 0) and own(E, 1) and own(V, 2), 'and each player\'s window only its own')
     ok('clears the table' in await T.inner_text('#front') or 'the house takes' in await T.inner_text('#front'), 'the table says who won, and the letters are up for the next'); ok('next game' in await G.inner_text('#start'), 'and the host may start the next')
+    hl = await V.evaluate(HOLDS); ok(hl == HELD, 'the button is on whoever went first; the only king lights up, goes dark as I lay mine and before I settle it, and comes back as I take it back: %s' % hl)
     # removed: the chair goes, and the window says so
-    G.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await G.click('.chairs li:nth-child(2) button:has-text("Remove")'); await E.wait_for_function("() => /given your chair away/.test(document.getElementById('why').textContent)", timeout=5000); ok(await G.evaluate("() => STREAM.t.seats[1]") is None, 'a chair taken away: ' + await E.inner_text('#why'))
+    G.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await G.click('.chairs li:nth-child(2) button:has-text("Remove")'); await E.wait_for_function("() => /given your chair away/.test(document.getElementById('why').textContent)", timeout=5000); await G.wait_for_function("() => STREAM.t.seats[1] === null", timeout=5000); ok(True, 'a chair taken away: ' + await E.inner_text('#why'))
 
+
+# a made table on a player's own page: Griz holds the only king; then a row laid and unlaid by the hand's own buttons
+HELD = {'button': [2], 'start': [[1], 1], 'mine': [[], 0], 'back': [[1], 1], 'alone': [[0], 1], 'say': 'As it stands, you take the pot.'}
+HOLDS = """async () => { var C = STREAM.C, L = LoneKing, g = document.getElementById('game'), f = document.getElementById('front'), o = {}; g.hidden = false; f.hidden = true;
+  var S = L.deal([0, 1, 2, 3].map(function (i) { return { id: 's' + i, name: 'P' + i }; }), 1, 5); S.dealt = true; S.round = 3; S.lead = 2; [[2, 3, 4, null], [13, 5, 6, 7], [2, 3, 4, 5], [8, 9, 6, 7]].forEach(function (r, i) { S.P[i].front = r; S.P[i].born = [1, 1, 1, 1]; }); S.P[0].hand = [13 + 16, 6, 8, 9]; S.turn = { i: 0, tapped: [], queen: false }; C.S = S; C.seats(); C.draw();
+  var seats = [document.querySelector('.seat.mine')].concat([].slice.call(document.querySelectorAll('.rivals .seat'))), lit = function () { return [seats.map(function (s, i) { return s.classList.contains('takes') ? i : -1; }).filter(function (i) { return i >= 0; }), document.querySelectorAll('.card.takes').length]; };
+  o.button = seats.map(function (s, i) { return s.querySelector('.puck').hidden ? -1 : i; }).filter(function (i) { return i >= 0; }); o.start = lit(); C.ask('lay'); var king = function () { return [].filter.call(document.querySelectorAll('#hand button.card'), function (b) { return /^king/.test(b.getAttribute('aria-label')); })[0]; };
+  king().click(); o.mine = lit(); document.querySelector('.me .row button.card').click(); o.back = lit(); S.P[1].front[0] = 10; C.draw(); king().click(); o.alone = lit(); o.say = document.getElementById('own').textContent.split('.')[0] + '.'; C.off(); g.hidden = true; f.hidden = false; return o; }"""
 
 # (the table as a player sees it, laid out again after the game: where its buttons end against where the screen does)
 FITS = """() => { var g = document.getElementById('game'), f = document.getElementById('front'), a = document.getElementById('acts'), b = document.createElement('button'); g.hidden = false; f.hidden = true; b.textContent = 'End my turn'; a.appendChild(b); document.getElementById('clock').textContent = '45 seconds left'; scrollTo(0, innerWidth <= 700 ? g.offsetTop : 0);
@@ -89,6 +98,7 @@ async def show(T, P, shot):
         for w, pg in (('host', G), ('phone', E), ('laptop', V)):
             k = await pg.evaluate("() => STREAM.C.mode && STREAM.C.mode.kind")
             if k and (w, k) not in seen: seen.add((w, k)); await pg.evaluate("() => { window.HOLD = 1; }"); await pg.wait_for_timeout(200); await shot(pg, '2-%s-%s' % (w, k)); await pg.evaluate("() => { window.HOLD = 0; }")
+        if 'lit' not in seen and await T.evaluate("() => !!document.querySelector('.card.takes')"): seen.add('lit'); await shot(T, '31-table-lit')
         if await T.evaluate("() => STREAM.t.phase") == 'over': break
         await T.wait_for_timeout(120)
     await T.wait_for_timeout(300); await shot(T, '30-table-last'); lag = await T.evaluate("() => STREAM.behind"); ok(lag < 4, 'the table keeps up with the relay: %d behind' % lag); ok(True, 'pictures: %s' % sorted(map(str, seen)))

@@ -51,3 +51,4 @@ dialog .chairs li{background:#2318120f}dialog .chairs span,dialog .chairs b.none
 #corner{position:absolute;right:0;bottom:0;width:416px;height:234px;background:#0b0504;border-top-left-radius:18px;display:grid;place-items:center;color:#8d7b68;font-size:20px}.on #corner span{visibility:hidden}
 #stage #toast{position:absolute;font-size:20px}#stage .snd{position:absolute;right:430px;bottom:10px;padding:8px 12px;font-size:16px;opacity:.5;min-height:0}
 @media(max-width:700px){[data-page=join] #front{margin:12px auto}.chairs div{margin-left:0;width:100%}}
+#stage .puck{width:58px;right:auto;left:4px;bottom:2px}#stage .seat:nth-child(2) .puck,#stage .seat:nth-child(3) .puck{left:auto;right:4px}#stage .seat.takes .who{text-shadow:0 0 16px #ffb92e}

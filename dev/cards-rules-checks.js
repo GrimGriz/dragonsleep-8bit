@@ -29,10 +29,11 @@ window.cardChecks = async function (L, seed) {
 
   S = table([[13, 12, 10, 3], [11, 5, 6, 8]], [[], [1, 9]]);
   e = L.hit(S, 0, a([2], 1, 0));
-  ok(e.ace && S.P[1].front[0] === 1 && S.P[1].hand.indexOf(11) >= 0 && S.P[1].hand.indexOf(1) < 0, 'an ace in hand takes the fallen jack\'s place, the jack back to hand');
+  ok(e.ace && e.shield === 1 && S.P[1].front[0] === 11 && S.P[1].hand.join() === '9' && S.disc.join() === '10,1,13', 'an ace in hand saves the jack: he stands where he stood, the ace to the discard');
   ok(e.slain === 13 && S.P[0].front[0] == null && S.P[0].front[1] === 12, 'and kills the attacker\'s king before the queen');
   S = table([[2, 3, 10, 4], [11, 5, 6, 8]], [[], [1]]); e = L.hit(S, 0, a([2], 1, 0));
-  ok(e.ace && e.slain == null && S.P[1].hand.indexOf(11) >= 0, 'with no face card to kill it saves the jack still');
+  ok(e.ace && e.slain == null && S.P[1].front[0] === 11 && !S.P[1].hand.length, 'with no face card to kill it saves the jack still');
+  S.P[0].front[2] = 10; e = L.hit(S, 0, a([2], 1, 0)); ok(!e.ace && S.P[1].front[0] == null, 'and once: hit again with no ace behind him, he falls');
 
   S = table([[2, 3, 5, 4]], [[14, 1, 6], [1 + H, 7], [14 + H, 1 + 32, 1 + 48, 9]]);
   e = L.joker(S, 0);
@@ -70,11 +71,11 @@ window.cardChecks = async function (L, seed) {
   L.compile('({ hit() { return typeof fetch + typeof self + typeof LoneKing + typeof localStorage === "undefinedundefinedundefinedundefined" ? null : { from: [9] } } })', hear)().ask('hit', 0, S); ok(!fl.length, 'compiled, it finds no page and no network by name');
   L.compile('({ hit() { return { from: [0], to: 1, at: 1 } } })', hear)().ask('hit', 0, S); L.compile('nonsense here', hear)().ask('hit', 0, S); ok(fl.length === 2 && /jack/.test(fl[0]) && /load/.test(fl[1]), 'an unlawful move and code that does not load are faults, and the house plays: ' + fl.join(' | '));
 
-  // the splash and the armed ace (2026-12-25)
+  // the splash and the armed ace (2026-12-25; since 2027-01-02 no ace comes to the table, and the armed one is a table saved before then)
   S = table([[8, 2, 5, 4], [3, 4, 5, 10]]); e = L.hit(S, 0, a([0], 1, 0)); ok(e.splash === 4 && S.P[1].front[1] == null && S.P[1].front[2] === 5 && S.P[1].front[3] === 10, 'an 8 on a 3 has 5 left and takes the 4, not the 5');
   S = table([[8, 2, 5, 4], [6, 2, 3, 9]]); e = L.hit(S, 0, a([0], 1, 0)); ok(e.splash === null && S.P[1].front[1] === 2, 'an 8 on a 6 has 2 left: a 2 stands');
   S = table([[10, 9, 5, 4], [2, 3, 4, 2 + H]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.splash === 4 && S.P[1].front.filter(function (c) { return c != null; }).length === 2, 'two cards at the most, however much is left');
-  S = table([[10, 6, 5, 4], [11, 5, 13, 8]], [[], [1]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.ace && e.splash === null && S.P[1].front[1] === 5, 'an ace that steps in for the jack stops the splash');
+  S = table([[10, 6, 5, 4], [11, 5, 13, 8]], [[], [1]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.ace && e.splash === null && S.P[1].front[1] === 5, 'an ace that saves the jack stops the splash');
   S = table([[10, 6, 5, 4], [11, 5, 13, 8]]); e = L.hit(S, 0, a([0, 1], 1, 0)); ok(e.splash === 5, 'no ace: the jack falls and the splash goes in behind him');
   S = table([[1, 6, 5, 4], [13, 5, 7, 1 + H]]); S.P[0].born = [1, 1, 1, 1]; S.P[1].born = [1, 1, 1, 1]; ok(L.val(S, 0, 0) === 1 && /costs 2, you have 1/.test(L.hitBad(S, 0, a([0], 1, 3))), 'an ace is a 1 the round it appears, and costs 2 to knock out');
   S.round = 2; ok(L.val(S, 0, 0) === 11, 'the next round it is armed'); e = L.hit(S, 0, a([0], 1, 0)); ok(e.sum === 11 && e.armed && S.P[1].front[0] == null && e.splash === null && S.P[0].front[0] == null, 'and hits a king for 11, spent as any attacker is');
@@ -82,8 +83,7 @@ window.cardChecks = async function (L, seed) {
   S = table([[2, 3, 4, null]], [[1, 1 + H, 14]]); ok(!L.layBad(S.P[0], [2, 3, 4, null]), 'with nothing but aces and jokers to lay, the slot stays empty');
   S = table([[1, 3, 4, 5]], [[6, 7]]); ok(!L.layBad(S.P[0], [6, 1, 7, 5], true), 'one already on the table may be moved by a joker\'s swap');
   S = table([[1, 3, 4, 5], [11, 13, 7, 8]]); S.P[0].born = [1, 1, 1, 1]; S.round = 2; ok(/jack/.test(L.hitBad(S, 0, a([0], 1, 1))) && !L.hitBad(S, 0, a([0], 1, 0)), 'an armed ace minds a jack as anyone does, and can take him');
-  S = table([[13, 10, 11, 5], [11, 5, 6, 8]], [[], [1]]); e = L.hit(S, 0, a([1], 1, 0)); ok(e.slain === 13 && S.P[0].front[2] === 11, 'the first strike, as he steps in, passes a jack to the king');
-  S = table([[2, 3, 4, 5], [11, 5, 7, 8]], [[], [1]]); S.P[1].born = [1, 1, 1, 1]; S.round = 5; S.P[0].front = [10, 3, 4, 5]; L.hit(S, 0, a([0], 1, 0)); ok(!L.armed(S, 1, 0), 'an ace that stepped in for a jack is new that round too');
+  S = table([[13, 10, 11, 5], [11, 5, 6, 8]], [[], [1]]); e = L.hit(S, 0, a([1], 1, 0)); ok(e.slain === 13 && S.P[0].front[2] === 11, 'the ace passes a jack to kill the king');
 
   // the queen leads (2026-12-25): jacks and kings for 11; and the turn's order, the attack before the refill
   S = table([[12, 6, 11, 11 + H], [13, 8, 8 + H, 9]]); ok(L.ready(S, 0).join() === '1,2,3' && L.val(S, 0, 2) === 11, 'with a queen on his row a chair\'s jacks attack, for 11, and she herself does not');
@@ -104,6 +104,18 @@ window.cardChecks = async function (L, seed) {
   S = table([[12, 1, 13, 11], [13, 5, 6, 8]]); S.P[0].born = [1, 1, 1, 1]; S.round = 2; e = L.hit(S, 0, a([1, 2, 3], 1, 0, true)); ok(e.kept === 1 && S.P[0].front[1] === 1 && S.P[0].front[2] == null && S.P[0].front[3] == null && L.armed(S, 0, 1), 'an armed ace, a king and a jack spent together: the queen keeps the ace, and it is armed still');
   S = table([[12, 1, 13, 5], [13, 9, 6, 8]]); S.P[0].born = [1, 1, 1, 1]; e = L.hit(S, 0, a([1, 2], 1, 0, true)); ok(!e.armed && e.sum === 12 && e.kept === 1 && S.P[0].front[2] == null, 'an ace not armed yet goes before a king too'); S.round = 2; ok(L.armed(S, 0, 1), 'and, kept, it is armed the next round');
   S = table([[12, 1, 1 + H, 5], [13, 9, 6, 8]]); S.P[0].born = [1, 2, 1, 1]; S.round = 2; e = L.hit(S, 0, a([1, 2], 1, 0, true)); ok(e.kept === 1 + H, 'of two aces, the armed one'); S = table([[12, 13, 11, 9], [13, 9, 6, 8]]); ok(L.keeps(S.P[0].front, [0, 11, 11, 9], [3, 2, 1]) === 1 && L.keeps(S.P[0].front, [0, 11, 11, 9], [3, 2]) === 2, 'with no ace the order is as it was: king, jack, hardest hitter');
+
+  // come to court, and the pot nobody can pay for (2027-01-02)
+  S = table([[13, 2, 3, 4], [5, null, 7, null], [null, 2, 3, 4]], [[], [6, 12, 11], [9, 8]]); S.round = 3; S.P[1].born = [1, 1, 1, 1];
+  ok(L.courtiers(S, 1).join() === '12,11' && !L.courtiers(S, 2).length && /no such/.test(L.comeBad(S, 1, 6)) && /no such/.test(L.comeBad(S, 1, 13)), 'an open slot and a face card in hand may come to court; no face card, no number, none that is not held');
+  e = L.come(S, 1, 12); ok(S.P[1].front.join() === '5,12,7,' && S.P[1].hand.join() === '6,11' && S.P[1].born[1] === 3 && !L.courtiers(S, 1).length, 'she takes the first open slot, and one is enough'); e = L.court(S, 0, 0); ok(e.paid.join() === '2,1' && S.P[1].silver === 20, 'and pays no tax; the one who could not come pays');
+  S = table([[13, 2, 3, 4], [5, 6, 7, 8]], [[], [11]]); ok(!L.courtiers(S, 1).length, 'a full row has no room to come');
+  var called = [], came = 0, kcourt = 0, asked = 0; for (var cg = 0; cg < 30; cg++) { S = L.deal([{ id: 'a', name: 'a' }, { id: 'b', name: 'b' }, { id: 'c', name: 'c' }, { id: 'd', name: 'd' }], 1, cg * 23); var CB = [0, 1, 2, 3].map(function () { return L.gambler('counter'); }), lastK = null;
+    await L.play(S, { ask: function (k, i, S) { if (k === 'court') { asked++; if (!L.courtiers(S, i).length) called.push('asked with none'); return (cg % 3) ? L.gambler('counter').court(L.view(S, i)) : null; } return CB[i].ask(k, i, S); }, tell: function (ev) { if (ev.t === 'came') { came++; lastK = L.rank(ev.card) === 13 ? ev.i : null; } if (ev.t === 'court') { if (lastK === ev.i) kcourt++; lastK = null; ev.paid.forEach(function (q) { if (L.dressed(S.P[q[0]])) called.push('paid dressed'); }); } } }); }
+  ok(came > 20 && asked > came && !called.length && !kcourt, 'thirty games: ' + asked + ' asked to court, ' + came + ' came, nobody asked who had none to bring, and a king brought holds no court: ' + called.slice(0, 2));
+  var end = async function (silver, pot) { var got = null; S = table([[2, 3, 4, 5], [2, 3, 4, 5], [2, 3, 4, 5]]); S.round = 8; S.lead = 0; S.pot = pot; S.P.forEach(function (p, i) { p.silver = silver[i]; }); await L.play(S, { ask: function () { return null; }, tell: function (ev) { if (ev.t === 'end') got = ev; } }); return got; };
+  e = await end([0, 2, 1], 74); ok(e.win === 1 && e.broke && S.end.win === 1 && S.P.map(function (p) { return p.silver; }).join() === '0,76,1', 'nobody can pay: the one with the most left takes the pot'); e = await end([1, 0, 1], 7); ok(e.win === null && e.split.join() === '2,0' && S.P.map(function (p) { return p.silver; }).join() === '4,0,5', 'two with the same split it, the odd coin to the one nearer the lead: ' + e.split);
+  e = await end([0, 50, 1], 9); ok(e.win === 1 && !e.broke && S.P[1].silver === 59, 'the last one sitting still takes what is left');
 
   // the house (2026-12-25, a table in the Hex): 5% of each pot, the gamblers getting up
   S = table([[2, 3, 4, 5], [6, 7, 8, 9]]); ok(L.cut(S, 100) === 0 && L.getsUp(S) === null, 'the card game by itself has no rake, and nobody gets up'); S.house = { rake: 0.05, up: [1] };
