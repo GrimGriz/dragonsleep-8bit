@@ -180,6 +180,22 @@ His words: *"For the game, at least the 20sp table, we need a cheater that can b
 - **After that** he is there one night in three, not the same day. Half the time his cuff is only a cuff, and calling him wrong costs an ante.
 - **Vair, ruled** (2026-12-26, *"Yes to leans"*): when his face comes back (art ask 157) he plays at the empty felt beside his chair, the one table dearer than Papa's. Its ante, who sits with him and how he plays are open.
 
+## The queen keeps an ace first, and fresh numbers, 2027-01-02
+
+His words: *"Q protection to aces as top priority (over king at present?)"*. Built: of the cards an attack spends, the queen keeps an ace, armed or not, then a king, then a jack, then the hardest hitter. An ace kept before he is armed is armed the next round.
+
+**Every table measured before and after on the same seeds** (`python dev/cards-measure.py`, 6,000 games a table, luck about 1 point): nothing moved by more than luck. What a player gets back of the buy-in in the Hex, a strong one (Papa's own way of playing) / a middling one (Korvin's) / a careless one (Old Hob's):
+
+| | The Rail | The Red Rug | The Owners' Bench | Papa's | The CosMu Clause |
+|---|---|---|---|---|---|
+| strong | +52% | +32% | +7% | -4% | -37% |
+| middling | +35% | +10% | -14% | -18% | -50% |
+| careless | +31% | +4% | -22% | -31% | -58% |
+
+**These take the place of** the payouts under "Built, 2026-12-25: step 1" and "The queen leads" above, and of *"a strong bot wins about 16% there, against 26 to 30% at Papa's"* (now 17% and 30% in the Hex). The palming table above ("Why one trick") was measured before the splash, the ace rules and the queen's lead, and has not been run again. So was "The Rail has gone soft: about 6 to 12 silver a game": it is 6 to 10.
+
+Not in any table above, and found now: a round in two nobody takes the pot; about one game in four ends on three or more such rounds running. The review and its numbers: the house lane's 2027-01-02 section.
+
 ## Still open
 
 - **"You clear the table" with less than you brought**, when a gambler has got up with the money. *Lean: "The table breaks up."*

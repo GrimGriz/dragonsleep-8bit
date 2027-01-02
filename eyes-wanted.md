@@ -47,6 +47,56 @@ Set 2026-12-04 in the session that built it, on his words: *"the battle plays th
 
 *(Nothing waiting before this note. THE CARD SEAT OF 2027-01-02 (cards-0102, before the ship, on his "Ship first") went through the 7 entries that stood here, of 01-01 and 01-02: 7 cards and no scene -- the king at the vault doors, Ingrith at the treasury's wheel, her slate after the consult, Thyra's price with the king there (the words alone), and on the FEATURES shelf the Oath of the Ledger, the Drystone and the Open Question, which now plays down a card's features by itself and asks at each (mode=shelfask0102). Every door opened headless. Benched, no card: the seal notches, which changed nothing on the floors, and the circle's price (roadfix0101); the other guests, both ways out, the save (roadfix20101); CALL IT IN on the wheel before a mark and after, the maker's page (ledgeroath0101). Cut as moot: `eyes-words-warden-spin-1222`.)*
 
+### 2027-01-02 -- cardtable-0102 -- KNAVES AND BLADES: silver that moves, the joker under a card, the queen keeping an ace
+- built: silver flies from each purse to the pot and from the pot to the winner; the pot is a bowl that fills, heaps and tips; the joker lies under one of his owner's cards, bright while the claim is good, asleep while any king stands; the first joker burns the aces, the second burns the first and takes them; the queen keeps an ace first (`deep16/cards-fx.js`, `cards.js`, `cards.html`, `cards-rules.js`). The bowl, coins and joker are stand-ins: art ask 158
+- see it: `deep16/cards.html?show` (one staged round, about 16 seconds, "Show it again" at its end); by hand, any table in `deep16/cards.html`, or the Hex's felt
+- judge: can he tell ante, joker stake and peasant tax apart; does the joker under the card say who has the claim, and that a king puts him to sleep; is it too slow or too busy; his words, *"the joker slides under an existing card to show you've got the pot"*, *"Q protection to aces as top priority"*
+- commits: branch `claude/cardtable2-0102`
+
+### 2027-01-02 -- the road seat roadfix-0101 -- the road's guests stop at the vault doors, and wait
+- built: the king, Ingrith, Brann and Hedda, Halldor and his four (or Halldor hurt) go no further than Solskaft. At the vault doors, and at the burial hall's stair, each says so the first time and hangs back; a card's line after that; they fall in again when the party is back, the mission still on (deep16/js/gatewait.js). Every guest by both ways, the save, the circles taking them as before: benched (mode=roadfix20101)
+- see it: `deep16/?roam=solskaft&at=18,29&face=0,1&hour=12&lvl=6&guest=pyro&flags=pyroMet,pyroArrived,lamp1,lamp2,lamp2Met`, out of the vault doors just south, then E at them from Silverton to come back; `&guest=brann,hedda` with `captainHome,escortsOut,mustered` added for the two
+- judge: the words: does each read as that one's own reason to stay; on the way back in, do you notice they have joined you again? His "they hang back and 'wait for the party' to pick them back up"
+- commits: branch claude/roadfix2-0101
+
+### 2027-01-02 -- the road seat roadfix-0101 -- one Ingrith: the treasury's wheel worked from inside the party
+- built: with Ingrith walking along she asks for the silver at the wheel herself, steps out, spins it and goes over with them; with her at her ledger, or gone through Deepholm's door after the consult, a slate by the wheel asks instead (deep16/js/skwheel.js). Price, lamps, the silver and never two of her are benched (mode=roadfix20101)
+- see it: `deep16/?roam=solskaft&at=8,3&face=-1,0&hour=12&lvl=9&guest=ingrith&silver=1200&flags=pyroMet,lamp1,lamp1circle,lamp2,lamp2Met,lamp3,lamp3Met,pyroArrived,captainFound,captainHome,petition,nestCrushed,wordBelow,mustered,raidWon,highwaySecured,roadHeld,pyroConsent,skylightsWon,breachSealed,ingrithEscort`, E at the wheel; the slate, as it stands after the consult: the same without `&guest=ingrith`, `expansionDone` for `ingrithEscort`
+- judge: does she read as stepping out of the party to do it, and going with you; the slate's words (no stool or slate is drawn there). His "performs function from within party?" and "your lean on the ingrith slate"
+- commits: branch claude/roadfix2-0101 and claude/roadfix3-0101
+
+### 2027-01-01 -- the road seat roadfix-0101 -- the circle is paid for with the king along
+- built: a spin the party asks a warden for costs the five hundred silver in any company, the king or Ingrith walking along or not; before, it was free with either (deep16/js/highway2.js, highway3n.js). The price, the silver taken, a party short of it and the story's own free crossings are benched at every wheel (mode=roadfix0101)
+- see it: `deep16/?roam=hw_lamp2&at=22,12&face=-1,0&hour=12&lvl=6&guest=pyro&flags=lamp1,lamp1circle,lamp2,lamp2Met,pyroArrived,pyroLeads&silver=700`, E on Thyra (the unseen `eyes-words-warden-spin-1222` is the same talk with no king: one card could ask both)
+- judge: the words alone -- does Thyra asking the party for the silver read right with the king standing there? His "would still charge the group for the spin up when ingrith and the king are walking with them"
+- commits: branch claude/roadfix-0101-1ee8a7
+
+### 2027-01-01 -- the road seat roadfix-0101 -- the seal notches, seen into from in the notch
+- built: nothing new on the floors. Leg two's notches at 8,27 and 8,8 already clear the rock over their seals from in the notch and put it back on the road; the one at 8,36 is cut no longer (2027-01-02: nothing hides it, and the cut opened a black wedge); leg one's nine seals have no rock over them from anywhere, so nothing is cut there. Both benched (mode=roadfix0101)
+- see it: `deep16/?roam=hw_delve&at=14,27&face=-1,0&hour=17&lvl=6&flags=buletteDead`, walk to 9,27 and back (`walk: true`); leg one's for the other, `deep16/?roam=hw_mouth&at=12,41&face=-1,0&hour=17&lvl=6&flags=hwSquad`, walk to 8,41
+- judge: from the road the old seal is hidden whole, in the notch it is seen whole: is that what he meant? His "going into the notch should make sure the walls that would block that view go transparent, good to block partial when not 'in' the notch"
+- commits: branch claude/roadfix-0101-1ee8a7
+
+### 2027-01-01 -- ledger-0101 -- the Oath of the Ledger, a paladin's third oath
+- built: MARK THE DEBT, CALL IT IN and the AURA OF ARREARS on the grid, a small gold coin over one that owes (`deep16/js/features.js`, `looks.js`); CALL IT IN on the wheel itself after a mark, not in the CHANNEL DIVINITY ring (his word); the oath on Lymen's level-up at 3 and on the Pocket DM's maker, whose line under an oath now shows whole, five rows (`pocket.js`)
+- see it: `deep16/?gallery&shelf=features&feature=markthedebt&only=markthedebt,callitin,auraofarrears&lvl=3` -- the debt marked and paid twice; two that owe pulled across the floor; one that owes burning at 10 ft inside the aura's ring. On the page a paladin made to level 3, step 3, the third oath. By his hands: a fight with that paladin, the wheel before a mark and after
+- judge: does the coin read as "this one owes him"; does the pull read as a pull toward him, not a walk; does the friend's healing read as coming from his hit; CALL IT IN stands on the wheel only once something owes him
+- commits: branch `claude/ledger-0101-0e2750` -- *"build your lean - Ly is male tho ;)"*
+
+### 2027-01-02 -- aurdin-0101 -- the Drystone, a wizard's tradition of ours, and its ring of stones
+- built: LAY A COURSE (2) and TOPPLE IT (6), on your "go on the aurdin seat/seats"; the ring is drawn by the engine, no sheet: two courses of pale stones round the laid square, the sheltered squares tinted blue and edged in the stones' pale grey (`deep16/js/traditions.js`)
+- see it: `deep16/?gallery&shelf=features&feature=layacourse&only=layacourse` (an abjuration cast, the ring up, a throw at the friend beside missing by the +2) and `deep16/?gallery&shelf=features&feature=toppleit&only=toppleit` (the ring comes down, both foes flat); the dice pinned. By hand: `deep16/?npc=fighter,fighter&lvl=6&vs=~wizard.6.human..________....drystone`, TOPPLE IT under SKILLS on the wheel
+- judge: does the ring read as a low wall of stones; can you tell which squares it shelters; do the stones read as falling outward when toppled (it is quick, under half a second). The cover, the stacking, the clock, Shield, Counterspell and the saves are benched (`drystone0101`)
+- commits: branch `claude/aurdin-0101-11254b`
+
+
+### 2027-01-02 -- aurdin-0101 -- the Open Question, a wizard's tradition of ours
+- built: THE WRONG ANSWER (2) and TELL THE OTHERS (6), on your "go on the aurdin seat/seats"; offered at NEW GAME, at Aurdin's joining and on the Pocket DM's maker (`deep16/js/traditions.js`)
+- see it: `deep16/?gallery&shelf=features&feature=wronganswer&only=wronganswer` (Burning Hands saved against, then cast again and the save at disadvantage) and `...&feature=telltheothers&only=telltheothers` (the friend beside the foe strikes with advantage); both play with the dice pinned
+- judge: does the card THE WRONG ANSWER say plainly what was learned; does the second save read as the worse of two dice because of it; does "adv: tell the others" read as the friend's. The odds, the once a foe, the cantrips and the save are benched (`openquestion0101`)
+- commits: branch `claude/aurdin-0101-11254b`
+
+
 *(Nothing waiting before this note. THE CARDS OF 2026-12-27 (the lanes desk, before the ship of 12-27, on his "Ship it") went through the 9 entries that stood here, of 12-26 and 12-27: 19 cards and no scene. Fifteen made fresh where a card of his named a stand-in: `eyes-road-*-drawn-1223` (northcut, pinned, word, seal with the eaten vein, raid, geir, litters, hold, fort, crates, door, consult with the shutter), `eyes-stair-3-wheel-drawn-1223`, `eyes-felt-reginald-1227`, `eyes-solskaft-wheels-1227`; four new: `eyes-road-mending-1223`, `-lampnight-1223`, `-giantcamp-1223`, `-neckwall-1223`. The road's and the stair's ids keep the 1223 so that her deck still deals them in walking order; their titles say 12-27. Every door opened headless. Benched, no card: every square, path and sheet the entries named (northcut1227, giantcut1227, wideseal1227, lamp3art1227, after1227, pump1227). Cut as moot: the fifteen they replace. The relief's morning (the stores put back, Geir on his litter) has no card of its own: the litter is on the litters' card.)*
 
 *(Nothing waiting before this note. THE CARD OF 2026-12-24, the third (a cloud seat, on his "Agree with the leans") went through the 1 entry that stood here: `eyes-bot-workshop-1224`, by his hands. Nothing cut as moot.)*

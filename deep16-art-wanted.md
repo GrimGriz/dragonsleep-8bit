@@ -700,3 +700,67 @@ Cut as: a fight sheet `wight_p1` in all eight facings (SW W NW mirrored), the ro
 
 ## 140. The Line Guard's shield at rest: Idle and Walk with the shield, in all five views (added 2026-12-19, the re-cutter recut-1219, started by the lanes desk of 12-19 on his *"Do seats for the 'open from 12-11'"*) -- his NOTES of 12-11, verbatim: *"Spear shield guys in last one need shield idle, push looks like they pulled the shield out of their bum"*, and his answer that day, *"it had 5 pikes in formation, turns out the 4 in front were spears with shields - i saw two of the four in front whip out shields for a shield push animation"*. `guard_p2`'s Idle and Walk (ART-WANTED-77, 11-18) carry the spear and no shield; only its Push (ART-158, 11-24) carries the round shield, so in THE LINE the four in front stand as spearmen and the shield appears from nowhere at the shove. The art in hand has no shield at rest in any view (`deep16/_src/guard/`: the 77 combat pages, the 86 spear pages, the 158 soldiering pages), so the shield is drawn, not cut. Worn by the Line Guard (`deep16/data/foes.js` guard) and, for now, Bloodsnout's four stable fighters (`deep16/data/fights.js`, his *"put them in guard_p2 for now"*, 11-19): they would carry the shield at rest too. -- IN HAND 2026-12-19 (the art desk's GUARD-P2-140-CUTTER-HANDOFF, extracted to `deep16/_src/guard/2026-12-19-ART-WANTED-140-SHIELD/`, its zip left in Fresh for the desk: put in place of `guard_p2`'s `idle` and `walk` by `tools/guard-shield-sheet.py`, by the cutter seat cut2-1219; his *"Start the cutter"*) -- the block is on `deep16-art-in-hand.md`
 
+## 158. The card table's pot, its silver and its joker (added 2027-01-02, the cardtable seat, started by the lanes desk on his word). Not sent
+
+His words, 2027-01-02: *"Do an art request for the pot and for silver and let's animate it on top of the number change. animations for the jokers and their interplay as well"*; *"the 'jokers with how they play' where the joker slides under an existing card to show you've got the pot"*.
+
+KNAVES AND BLADES (`deep16/cards.html`). Stands in now, drawn by the code in `deep16/cards-fx.js` and `cards.js`: a wooden bowl with silver at four heights, a coin and two stacks that fly, the joker's card with a plain ribbon for the word *claim* or *asleep*, an orange card for a burning ace. The looks are the seat's drafts. To see them move: `deep16/cards.html?show`. In the zip `ASK-2027-01-02-art-158-pot-silver-joker.zip`: three pastes and the references. (The art desk's own old count also has an ART-158, the Line Guard's push of 11-24: a different thing, as 150 to 157 were.)
+
+### THE POT
+
+```text
+ATTACH, in this order: REF-1-the-table-as-it-plays.png, REF-2-casper-the-shading.png.
+
+THE POT -- the bowl of silver in the middle of a card table, in a fighting arena's gambling hall. 1 is the game with a plain stand-in bowl: it shows where the pot sits, how small it is seen, and that the game writes the count of silver across the bowl's belly. Do not copy the stand-in. 2 is a gambler from the same game, for the pixel style and shading only.
+
+The bowl: a wide, low wooden bowl, turned from one dark warm-brown piece, its rim bound in dull iron with four rivets, worn smooth and a little chipped by years of hands. The belly is plain and dark, with no carving, so that a number can be read over it. The coins are thick silver coins, pale grey with a white glint, the same coin everywhere.
+
+ONE SHEET, one row of eight drawings of the same bowl in the same place, numbered 1 to 8:
+1 EMPTY: the bare bowl, its dark inside showing.
+2 SMALL: a few coins in the bottom, just seen over the rim.
+3 LARGE: coins filled level with the rim.
+4 HEAPED: coins piled in a high mound well over the rim, two sliding off the top.
+5 to 8 TAKEN: the heaped bowl is tipped to the right by nobody's hand and emptied: 5 it starts to tip, 6 tipped halfway with coins pouring over the rim, 7 tipped far over with the last coins going, 8 it rocks back, empty. The bowl's foot stays on the same spot in all four.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. Seen from the front and a little above, as an object standing on a card table. A transparent background (a PNG with alpha: nothing behind the object); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the object near the background: the darkest darks lean warm brown or grey, never pink, purple or blue. No ground shadow, no table, no gradient, glow or texture behind. Every drawing stands apart with clear space around it, each the same size and on the same baseline, numbers and labels outside each drawing's space. ONE image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### SILVER
+
+```text
+ATTACH, in this order: REF-1-the-table-as-it-plays.png, REF-2-casper-the-shading.png.
+
+SILVER -- the coins of a card table in a fighting arena's gambling hall, drawn as single pieces that fly across the table. 1 is the game with plain stand-in coins: it shows how small they are seen. Do not copy the stand-ins. 2 is a gambler from the same game, for the pixel style and shading only.
+
+The coin: thick, hand-struck, pale grey silver with a white glint and a dark grey edge, a plain raised ring near the rim and a worn bare middle. No letters, no face, no number.
+
+ONE SHEET, two rows.
+Row 1, COIN, six drawings numbered 1 to 6: one coin turning in the air, 1 face on, 2 turned a little, 3 nearly edge on, 4 edge on, 5 nearly edge on the other way, 6 turned a little the other way, so that 6 leads back to 1.
+Row 2, STACKS, four drawings numbered 1 to 4: 1 a short stack of five coins, a little uneven; 2 a tall stack of ten, leaning slightly; 3 a loose handful of six coins in a low heap; 4 a small tied leather purse, full, one coin at its mouth.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. Seen from the front and a little above, as an object standing on a card table. A transparent background (a PNG with alpha: nothing behind the object); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the object near the background: the darkest darks lean warm brown or grey, never pink, purple or blue. No ground shadow, no table, no gradient, glow or texture behind. Every drawing stands apart with clear space around it, each the same size and on the same baseline, numbers and labels outside each drawing's space. ONE image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+### THE JOKER, AND AN ACE BURNING
+
+```text
+ATTACH, in this order: REF-1-the-table-as-it-plays.png, REF-3-the-joker-under-a-card.png, REF-2-casper-the-shading.png.
+
+THE JOKER -- a playing card in a game set in a fighting arena's gambling hall. 1 is the game as it plays. 2 is a close look: the joker lies UNDER another card, so most of the time only his foot shows, and while any king is on the table he sleeps. 3 is a gambler from the same game, for the pixel style and shading only. Do not copy the stand-in card.
+
+The card: an upright playing card, five wide to seven high, rounded corners, a dark wine-red field inside a thin gold border. On it a jester, head and shoulders, in a two-horned cap of red and gold with a round bell on each tip, a sharp clever face, one finger to his lips. The bottom quarter of the card is a plain flat gold ribbon from edge to edge with nothing on it: the game writes a word there. A gold star in the top left corner. No letters anywhere.
+
+ONE SHEET, two rows.
+Row 1, THE CARD, two drawings numbered 1 and 2, the same card exactly: 1 AWAKE: eyes open and bright, a thin smile, the bells up; 2 ASLEEP: eyes shut, the head sunk on one shoulder, the bells hanging, every colour dulled, the ribbon grey.
+Row 2, AN ACE BURNING, six drawings numbered 1 to 6: a small cream playing card with one plain dagger on it and no letters, five wide to seven high. 1 whole, a lick of flame at one corner; 2 and 3 burning well, the flames moving, the dagger still seen; 4 mostly black with a bright edge; 5 a curl of ash with embers; 6 a few sparks.
+
+16-bit pixel art, SNES-era action RPG style, crisp dark outline, readable at small size. Seen from the front and a little above, as an object standing on a card table. A transparent background (a PNG with alpha: nothing behind the object); if transparency cannot be done, one flat hot-pink background (#FF00FF) and nothing else on it. No colour of the object near the background: the darkest darks lean warm brown or grey, never pink, purple or blue. No ground shadow, no table, no gradient, glow or texture behind. Every drawing stands apart with clear space around it, each the same size and on the same baseline, numbers and labels outside each drawing's space. ONE image: no title, no other panels.
+Send previews for Griz's OK first; full sheets only after it.
+Draw every page with the image generator, never with code: no Pillow, no script-drawn pages.
+```
+
+Cut as: `art/kb_pot.png`, `art/kb_silver.png`, `art/kb_joker.png`, `art/kb_ember.png`, each one row of equal cells, named in `deep16/cards-fx.js` ART with its cell and its columns (its head says how); nothing else changes. The bowl's taken frames and the coin's turn are more than the code shows now: it tips the bowl and flies one coin, and takes the frames once they are here.
